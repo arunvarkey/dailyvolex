@@ -1,0 +1,1324 @@
+{
+  "id": "2026-11-01",
+  "kind": "daily",
+  "builtAt": "2026-11-01T09:31:35.995Z",
+  "pool": 537,
+  "feedErrors": [
+    "indian-express: HTTP 403",
+    "gnews-business: fetch failed"
+  ],
+  "refusals": {
+    "read": 537,
+    "published": 13,
+    "refused": 254,
+    "consideredNotChosen": 270,
+    "byRule": {
+      "older than the window": {
+        "count": 143,
+        "samples": [
+          {
+            "title": "Spain train disaster clouds Sánchez chances of re-election",
+            "source": "BBC News"
+          },
+          {
+            "title": "Global nature talks reach deal but money remains an issue",
+            "source": "BBC News"
+          },
+          {
+            "title": "Police deployed during stand-off over control of top Poland court",
+            "source": "BBC News"
+          },
+          {
+            "title": "G20 'family photo' cancelled after protests over presence of Russian minister",
+            "source": "BBC News"
+          },
+          {
+            "title": "They strangled us, says founder of Russian newspaper shut under pressure from authorities",
+            "source": "BBC News"
+          },
+          {
+            "title": "The fight to save Canadian town threatened by Trump's tariffs",
+            "source": "BBC News"
+          },
+          {
+            "title": "Crypto giant Binance attempting to recover $6.3bn stolen in hack linked to North Korea",
+            "source": "BBC News"
+          },
+          {
+            "title": "CCTV and zip ties: How US mail-in votes are secured and counted",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 80,
+        "samples": [
+          {
+            "title": "Ukrainian evacuees reunite with family after years trapped in Russia-occupied city",
+            "source": "BBC News"
+          },
+          {
+            "title": "How the downfall of Serbia's Vučiċ mirrored that of Hungary's Orbán",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ethiopian PM puts ministers through military training",
+            "source": "BBC News"
+          },
+          {
+            "title": "Emotional reunions with loved ones for Oleshky evacuees",
+            "source": "BBC News"
+          },
+          {
+            "title": "I've been stuck on a tiny Pacific island for years and can't get a transit visa to fly home",
+            "source": "BBC News"
+          },
+          {
+            "title": "Malawi cattle farmers travel farther as El Nino worsens drought",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Israel’s war on homes: From Hebron to Gaza and southern Lebanon",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Gaza doctors struggle with bereavement, overwork, trauma amid genocidal war",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "Watch: Heidi Klum as giant severed hand for Halloween bash",
+            "source": "BBC News"
+          },
+          {
+            "title": "Video. Latest news bulletin | November 1st, 2026 – Morning",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "SA vs AUS: Kagiso Rabada scripts history, breaks Dale Steyn's world record in third Test",
+            "source": "The Times of India"
+          },
+          {
+            "title": "INDIA Bloc Rally, BJP Protest March LIVE Updates: Rahul Gandhi, Other INDIA Bloc Leaders Reach Ramlila Maidan For Mega Rally",
+            "source": "NDTV"
+          },
+          {
+            "title": "Video: Cab Flips After 3 Vehicles Collide At High Speed In Gurugram",
+            "source": "NDTV"
+          },
+          {
+            "title": "Watch: Chaos at Bengaluru airport as flyer finds chicken in veg biriyani",
+            "source": "Times of India"
+          },
+          {
+            "title": "Watch: NASA’s pencil-thin X-59 supersonic jet spotted flying across US skies",
+            "source": "Times of India"
+          },
+          {
+            "title": "India tour of New Zealand: India vs New Zealand fifth and final T20I in Hamilton",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "No, France is not ‘burning’",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "India Protests",
+            "source": "Post Register"
+          },
+          {
+            "title": "India Protests",
+            "source": "Post Register"
+          },
+          {
+            "title": "India Auspicious Day",
+            "source": "Post Register"
+          },
+          {
+            "title": "Mumbai vs. Food Inspector",
+            "source": "God's World News"
+          },
+          {
+            "title": "Bulgaria Election",
+            "source": "Post Register"
+          },
+          {
+            "title": "Strengthening India’s Space Sovereignty",
+            "source": "www.pib.gov.in"
+          },
+          {
+            "title": "KPMG 2026 India CEO Outlook",
+            "source": "kpmg.com"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Trump says remaining Iran nuke sites can be hit in ‘10 minutes’ as Mojtaba warns of attacks without ‘geographic limits’",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Days After Cylone Arnab, Another Storm May Hit Andhra Coast On November 3",
+            "source": "NDTV"
+          },
+          {
+            "title": "India is betting big on electric buses. Infrastructure, finances could hit the brakes",
+            "source": "ThePrint"
+          },
+          {
+            "title": "A world-first focus on long-term outcomes could transform UK government – or create new spending fights",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Dalal Street Weak Ahead: Nifty stands on firmer footing, but can it break past 23,450?",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Reflections on a life in physics and the state of science",
+            "source": "University World News"
+          },
+          {
+            "title": "Reflections on a life in physics and the state of science",
+            "source": "University World News"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet Soumyashree Thanapati, the Class 10 girl from Odisha who beat 33 rivals at a national science semina",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Sebi to release FII compliance consultation paper within weeks, says chairman Tuhin Kanta Pandey",
+            "source": "Economic Times"
+          }
+        ]
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "top",
+      "label": "TOP STORIES",
+      "stories": [
+        {
+          "headline": "Rahul Gandhi Leads INDIA Bloc's Delhi March, BJP Holds Counter Rally",
+          "display": "Rahul Gandhi Leads INDIA Bloc's Delhi March, BJP Holds Counter Rally",
+          "original": "Rahul Gandhi Leads INDIA Bloc's Delhi March, BJP Holds Counter Rally",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "NDTV · Times of India · India Today",
+          "sourceNames": [
+            "NDTV",
+            "Times of India",
+            "India Today"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Bennett, Coleman & Co",
+            "Living Media"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.ndtv.com/delhi-news/india-bloc-and-bjp-to-hold-rival-marches-in-delhi-traders-warn-of-diwali-losses-12265869#publisher=newsstand",
+          "summary": "Ramlila Maidan protest: The BJP has dismissed the Opposition bloc INDIA's exercise as \"melodrama\"",
+          "feedImage": "https://c.ndtvimg.com/2026-11/u8smp3j8_protest_625x300_01_November_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/delhi-news/india-bloc-and-bjp-to-hold-rival-marches-in-delhi-traders-warn-of-diwali-losses-12265869#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-11/u8smp3j8_protest_625x300_01_November_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/india-not-a-banana-republic-bjp-attacks-rahul-gandhi-ahead-of-india-bloc-rally/articleshow/135419924.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135420377,imgsize-783132.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTkwtdS00bktNS0VkendqajdkZHFmTWJRMFcteDNtRkNVaDhkODh2Z2I1cDZSaXJ5ZFZWaUc3bWl3dDlVUnNrWmQtSnJSSFhXOGMyTG16LUdoVURUMEJFNG94ck1jOVhJdWJxVHJ3V2xxdENMUy0tOHFCYTdJUVIzRWt6VFFhdnVrelplanczbGVGNXNIcDhXNGxJYnR3TnhJREtJOUh5RENndE5aTGJxcVN2UkNRdEZRS1N1WXNJTFM4d9IBxwFBVV95cUxNWEVPT0NOVkZadVVSbFljSTlDODB0X2VMQmRWZnF5V3NRNV9hTzVieFBaS2k5eDRwY24tNEd0VGtNN0NKclN",
+              "source": "India Today",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQVUpHZWNBVjdOa1hHMS1jRmktWlE1cmQ3dG5HWV9aVFhJMWdqNWJCSzVMdGtOdmk1WXdFY21JbGpPRU5UT25yeVVBcmVQVWVXMFVYZFhFMVZudXNkX3FVTTE5NUpxOC1IR1IyRTZpLUUyMjNfdFRST2hucWtsSVZKNDBzR2NWZW0wWV9RX3JyQW1hN21QeHZnTDVXSnplZzdZcDd2RnVRaHdoNld3OUZFQlNTM19JMldkUjMwMtIBxAFBVV95cUxPSHl5aG9zcXV2Z3hsV2ZobUJ1Yk9CSklOT3FqSllPcjZqOFhNaHRsOEl5dDh6RUF5Zl9MV29IUFVLYmtWMUlmOXlYNXR",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-01T09:08:40.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.3,
+          "photo": {
+            "path": "work/photos/top/photo-top-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/india-not-a-banana-republic-bjp-attacks-rahul-gandhi-ahead-of-india-bloc-rally/articleshow/135419924.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-135420377,imgsize-783132.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rahul Gandhi Leads INDIA Bloc's Delhi March, BJP Holds Counter Rally”. Reported by NDTV · Times of India · India Today — 3 independent newsrooms. Behind the text is a library photograph, Photo: Times of India. It is not a photograph of this event."
+        },
+        {
+          "headline": "Crypto firm Binance covers 90% of losses after $6.3bn hack",
+          "display": "Crypto firm Binance covers 90% of losses after $6.3bn hack",
+          "original": "Crypto firm Binance covers 90% of losses after $6.3bn hack",
+          "truncated": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "link": "https://www.bbc.co.uk/news/articles/ckpdg3ql4169o?at_medium=RSS&at_campaign=rss",
+          "summary": "The Federal Bureau of Investigation (FBI) says North Korea was responsible for the hack.",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2e52/live/ccbb9490-d53e-11f1-93de-81de9e959fac.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/ckpdg3ql4169o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2e52/live/ccbb9490-d53e-11f1-93de-81de9e959fac.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/business/2026/nov/01/binance-losses-covered-hack-fbi-north-korea-cryptocurrency",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/014fc1ce91dea85eaf93eb5754927a50e19c8040/379_0_3791_3034/master/3791.jpg?width=140&quality=85&auto=format&fit=max&s=6a7cfc1b21df806cb00a9c0f6face02f"
+            }
+          ],
+          "published": "2026-11-01T09:28:06.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.65,
+          "photo": {
+            "path": "work/photos/top/photo-top-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/ckpdg3ql4169o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/2e52/live/ccbb9490-d53e-11f1-93de-81de9e959fac.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Crypto firm Binance covers 90% of losses after $6.3bn hack”. Reported by BBC News · The Guardian — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "Six Indian tourists stranded in Nepal, rescue efforts underway",
+          "display": "Six Indian tourists stranded in Nepal, rescue efforts underway",
+          "original": "Six Indian tourists stranded in Nepal, rescue efforts underway",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Hindu · NDTV",
+          "sourceNames": [
+            "The Hindu",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a rescue, a release or a recovery",
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/indian-tourists-stranded-in-nepal-rescue-efforts/article71652398.ece",
+          "summary": "The Indian tourists had ventured into the area despite warnings from security personnel and the Nepali guide accompanying them, says an official",
+          "feedImage": "https://th-i.thgim.com/public/incoming/of2ubc/article71652409.ece/alternates/LANDSCAPE_1200/iStock-911162238.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/indian-tourists-stranded-in-nepal-rescue-efforts/article71652398.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/of2ubc/article71652409.ece/alternates/LANDSCAPE_1200/iStock-911162238.jpg"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/6-indians-stranded-in-nepals-deepest-lake-amid-snowfall-rescue-ops-underway-12266281#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-09/6ck9ke1s_avalanche_625x300_27_September_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-11-01T09:24:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.6,
+          "photo": {
+            "path": "work/photos/top/photo-top-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/indian-tourists-stranded-in-nepal-rescue-efforts/article71652398.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/of2ubc/article71652409.ece/alternates/LANDSCAPE_1200/iStock-911162238.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Six Indian tourists stranded in Nepal, rescue efforts underway”. Reported by The Hindu · NDTV — 2 independent newsrooms. Behind the text is a library photograph, Photo: The Hindu. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "top-1",
+          "story": "Rahul Gandhi Leads INDIA Bloc's Delhi March, BJP Holds Counter Rally",
+          "files": [
+            "data/editions/2026-11-01/top/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/top/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/top/1/alt.json",
+          "caption": "data/editions/2026-11-01/caption-top-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-2",
+          "story": "Crypto firm Binance covers 90% of losses after $6.3bn hack",
+          "files": [
+            "data/editions/2026-11-01/top/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/top/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/top/2/alt.json",
+          "caption": "data/editions/2026-11-01/caption-top-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-3",
+          "story": "Six Indian tourists stranded in Nepal, rescue efforts underway",
+          "files": [
+            "data/editions/2026-11-01/top/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/top/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/top/3/alt.json",
+          "caption": "data/editions/2026-11-01/caption-top-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "reel",
+          "id": "top-reel",
+          "files": [
+            "data/editions/2026-11-01/top/reel.mp4"
+          ],
+          "cover": "data/editions/2026-11-01/top/1/slide-1.jpg",
+          "caption": "data/editions/2026-11-01/caption-top-1.txt",
+          "alts": "",
+          "noAlts": "Instagram does not accept alt text on a reel; the caption carries the headline.",
+          "seconds": 12.7,
+          "bytes": 1018920,
+          "story": "Rahul Gandhi Leads INDIA Bloc's Delhi March, BJP Holds Counter Rally",
+          "footage": "the photograph, pushed in",
+          "spoken": "Daily Volex. Rahul Gandhi Leads INDIA Bloc's Delhi March, BJP Holds Counter Rally. Reported by NDTV, Times of India and India Today."
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Jagan Reddy Alleges Violence In Andhra Local Body Elections, Demands Re-Polling",
+          "display": "Jagan Reddy Alleges Violence In Andhra Local Body Elections, Demands Re-Polling",
+          "original": "Jagan Reddy Alleges Violence In Andhra Local Body Elections, Demands Re-Polling",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Hindu · NDTV",
+          "sourceNames": [
+            "The Hindu",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.ndtv.com/india-news/jagan-reddy-alleges-violence-in-andhra-pradesh-local-body-elections-in-pulivendula-demands-re-polling-12266546#publisher=newsstand",
+          "summary": "Andhra Pradesh is holding polling across 92 urban local bodies, comprising 13 municipal corporations and 79 municipalities and nagar panchayats.",
+          "feedImage": "https://c.ndtvimg.com/2026-11/to5btd5s_jagan-reddy_625x300_01_November_26.jpeg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/andhra-pradesh/andhra-pradesh-urban-local-body-elections/article71651976.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/news/national/fv96c0/article71652230.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-11-01%20at%2010.43.27%20AM.jpeg"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/jagan-reddy-alleges-violence-in-andhra-pradesh-local-body-elections-in-pulivendula-demands-re-polling-12266546#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-11/to5btd5s_jagan-reddy_625x300_01_November_26.jpeg"
+            }
+          ],
+          "published": "2026-11-01T07:55:36.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/andhra-pradesh/andhra-pradesh-urban-local-body-elections/article71651976.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/news/national/fv96c0/article71652230.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-11-01%20at%2010.43.27%20AM.jpeg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Jagan Reddy Alleges Violence In Andhra Local Body Elections, Demands Re-Polling”. Reported by The Hindu · NDTV — 2 independent newsrooms. Behind the text is a library photograph, Photo: The Hindu. It is not a photograph of this event."
+        },
+        {
+          "headline": "PM Modi greets people of six States on foundation day",
+          "display": "PM Modi greets people of six States on foundation day",
+          "original": "PM Modi greets people of six States on foundation day",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Hindu · NDTV",
+          "sourceNames": [
+            "The Hindu",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/pm-modi-greets-people-of-six-states-on-foundation-day/article71652205.ece",
+          "summary": "Six States celebrating Foundation Day on November 1 are: Madhya Pradesh, Chhattisgarh, Haryana, Karnataka, Tamil Nadu and Keralam",
+          "feedImage": "https://th-i.thgim.com/public/incoming/muufvf/article71652218.ece/alternates/LANDSCAPE_1200/PTI10_31_2026_000279B.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/pm-modi-greets-people-of-six-states-on-foundation-day/article71652205.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/muufvf/article71652218.ece/alternates/LANDSCAPE_1200/PTI10_31_2026_000279B.jpg"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/pm-modi-greets-people-of-6-states-on-foundation-day-12266062#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-05/hdnr11jk_pm-modi-pti_625x300_16_May_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-11-01T06:53:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/pm-modi-greets-people-of-six-states-on-foundation-day/article71652205.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/muufvf/article71652218.ece/alternates/LANDSCAPE_1200/PTI10_31_2026_000279B.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi greets people of six States on foundation day”. Reported by The Hindu · NDTV — 2 independent newsrooms. Behind the text is a library photograph, Photo: The Hindu. It is not a photograph of this event."
+        },
+        {
+          "headline": "Anantapur chainsaw attack: A.P. Minister Nara Lokesh says Class 10 girl stable",
+          "display": "Anantapur chainsaw attack: A.P. Minister Nara Lokesh says Class 10 girl stable",
+          "original": "Anantapur chainsaw attack: A.P. Minister Nara Lokesh says Class 10 girl stable after bleeding controlled",
+          "truncated": true,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Hindu · ANI News",
+          "sourceNames": [
+            "The Hindu",
+            "ANI News"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "ANI Media Pvt Ltd"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.thehindu.com/news/national/andhra-pradesh/anantapur-chainsaw-attack-ap-minister-nara-lokesh-says-class-10-girl-stable-after-bleeding-controlled/article71651991.ece",
+          "summary": "The Minister said that the medical team at Manipal Hospital stabilised the girl’s condition with blood transfusions and supportive treatment",
+          "feedImage": "https://th-i.thgim.com/public/incoming/n4zsk2/article71652321.ece/alternates/LANDSCAPE_1200/20260418265L.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/andhra-pradesh/anantapur-chainsaw-attack-ap-minister-nara-lokesh-says-class-10-girl-stable-after-bleeding-controlled/article71651991.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/n4zsk2/article71652321.ece/alternates/LANDSCAPE_1200/20260418265L.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQbkx4YXU4SXR6ZUxDQU5rVW9Wd0N3Mzk0YVNvaldQUS04QTNRckwxR3IwM09LNDYxQnFCVnViYW5oSktjeEFLT2lHWlo4bXFvV1RvS3hFMXpIZGUzNk95WUV2dFkyZ2c3R21hMUJzanB0blVZa1RiV08wb01PT0lzOHFOaF9NY2I3ZEVaSWc3U3hCM1VGZkt2eENJcFpjdTZlRUEtVzlzWS1ZcVVHUGtudmQtZDhKZFJZVkwteXdFVTVWUFl4RG1YZ0FrTVdDenk4Mm52WFVGNUxFYjlNWERaSzVGY202eGVQMlJIWnBqNUhBcGhNWVQyUkpsTDB6NE15UVF1YWlB?oc=5",
+              "source": "ANI News",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-01T08:12:18.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.7,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/andhra-pradesh/anantapur-chainsaw-attack-ap-minister-nara-lokesh-says-class-10-girl-stable-after-bleeding-controlled/article71651991.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/n4zsk2/article71652321.ece/alternates/LANDSCAPE_1200/20260418265L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Anantapur chainsaw attack: A.P. Minister Nara Lokesh says Class 10 girl stable”. Reported by The Hindu · ANI News — 2 independent newsrooms. Behind the text is a library photograph, Photo: The Hindu. It is not a photograph of this event."
+        },
+        {
+          "headline": "After meeting Mamata, Dipke says CJP to skip INDIA bloc rally: We're neutral",
+          "display": "After meeting Mamata, Dipke says CJP to skip INDIA bloc rally: We're neutral",
+          "original": "After meeting Mamata, Dipke says CJP to skip INDIA bloc rally: We're neutral",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "NDTV · India Today",
+          "sourceNames": [
+            "NDTV",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxObF9DNVNwTnhDSHZEZnphU1lYSFY2bUF6Vkp2Rlk4M0ZTQ2VuZVlHSW5SdGdvTnFuZDNkOXZSanhnSFBMLVVSRWpfZkJhOUgzVHE0dXl4T3JsWUFjcDhHdnhLVlcxVlhsZWU3LWNRWkRmaDRrSmdoVkpxNU5IU1QzT3Q2V0VYVnpDR3ZJNG1tRk42V0FnQ3pYRFdnYW1IY2sza1ROeVY3X1lYUEJfckFxVGxmeG40ZGJFQVNKa29LOUhDVzBkNlk5aGZPclV4ZThPUmNsb2ZLUTVqc2JQX09HX05DWm5aN0N2UnFJbldhSUNwM3ZBTWZqX2VFcUVjSzdWSkF1Z0RWSjE1eFh",
+          "summary": "After meeting Mamata, Dipke says CJP to skip INDIA bloc rally: We're neutral &nbsp;&nbsp; India Today",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/india-blocs-delhi-rally-ramlila-maidan-cjp-supports-india-bloc-rally-but-keeps-distance-says-neutral-platform-12264371#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-10/b1a7u014_abhijeet-dipke_625x300_17_October_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxObF9DNVNwTnhDSHZEZnphU1lYSFY2bUF6Vkp2Rlk4M0ZTQ2VuZVlHSW5SdGdvTnFuZDNkOXZSanhnSFBMLVVSRWpfZkJhOUgzVHE0dXl4T3JsWUFjcDhHdnhLVlcxVlhsZWU3LWNRWkRmaDRrSmdoVkpxNU5IU1QzT3Q2V0VYVnpDR3ZJNG1tRk42V0FnQ3pYRFdnYW1IY2sza1ROeVY3X1lYUEJfckFxVGxmeG40ZGJFQVNKa29LOUhDVzBkNlk5aGZPclV4ZThPUmNsb2ZLUTVqc2JQX09HX05DWm5aN0N2UnFJbldhSUNwM3ZBTWZqX2VFcUVjSzdWSkF1Z0RWSjE1eFh",
+              "source": "India Today",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-01T05:40:58.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.1,
+          "photoError": "every candidate failed to download (HTTP 403)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “After meeting Mamata, Dipke says CJP to skip INDIA bloc rally: We're neutral”. Reported by NDTV · India Today — 2 independent newsrooms. Behind the text is a brand graphic of concentric rings and a halftone pattern."
+        },
+        {
+          "headline": "India opposition holds major rally against voter roll revisions",
+          "display": "India opposition holds major rally against voter roll revisions",
+          "original": "India opposition holds major rally against voter roll revisions",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "DW.com · BBC",
+          "sourceNames": [
+            "DW.com",
+            "BBC"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Germany",
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "DE",
+            "GB"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNS09QVUljNWxnMDB1UndSazY1QlZLZUNFbVR3d3Zwa0lySC1MQjI0eGozYl90Rjhwb3Fma3ZpeXFxbVVub21leERkczJNZGxSQXQ4WnF0N0dVbWl0cGFEM291d3Q3Q24zc3JxM3hDek9oSk1oWVFrZlh5bUo5RFZVZ19YQno4dHBoYkFRd0s4SEdmSjk2Qmx4Zmk4SVNWRU4tN2F4THhCeW9NTlVoUVZv?oc=5",
+          "summary": "India opposition holds major rally against voter roll revisions &nbsp;&nbsp; DW.com",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNS09QVUljNWxnMDB1UndSazY1QlZLZUNFbVR3d3Zwa0lySC1MQjI0eGozYl90Rjhwb3Fma3ZpeXFxbVVub21leERkczJNZGxSQXQ4WnF0N0dVbWl0cGFEM291d3Q3Q24zc3JxM3hDek9oSk1oWVFrZlh5bUo5RFZVZ19YQno4dHBoYkFRd0s4SEdmSjk2Qmx4Zmk4SVNWRU4tN2F4THhCeW9NTlVoUVZv?oc=5",
+              "source": "DW.com",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBkZVJlSWV0RXVQNlpUckJvWnh1b0h3RWtEaU8wQTh0SGp4OXBlbHZqeUZfY0hRbmlwdE1YVE5jc2ZwLXJBSVNfSXFBcXBhMEtITzRNYTVLM1lkQW8?oc=5",
+              "source": "BBC",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-01T06:56:15.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.9,
+          "articlePhotoError": "BBC: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "File photo: Vyacheslav Argenberg / CC BY 4.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Hampi,_India,_Stone_ornaments_at_Vijaya_Vitthala_Temple.jpg",
+            "query": "India",
+            "relevance": 0.17,
+            "title": "Hampi, India, Stone ornaments at Vijaya Vitthala Temple",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Hampi%2C_India%2C_Stone_ornaments_at_Vijaya_Vitthala_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1280",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India opposition holds major rally against voter roll revisions”. Reported by DW.com · BBC — 2 independent newsrooms. Behind the text is a library photograph captioned “Hampi, India, Stone ornaments at Vijaya Vitthala Temple”, credited to Vyacheslav Argenberg / CC BY 4.0. It is not a photograph of this event."
+        },
+        {
+          "headline": "India to face hosts New Zealand in 5th & final T20I at Seddon Park in Hamilton",
+          "display": "India to face hosts New Zealand in 5th & final T20I at Seddon Park in Hamilton",
+          "original": "India to face hosts New Zealand in 5th & final T20I at Seddon Park in Hamilton",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "News On AIR · Yahoo Sports",
+          "sourceNames": [
+            "News On AIR",
+            "Yahoo Sports"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of India"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSnVQU281akw1VDFuQ1NteDlhT3AwOUxJYnFLc3hQN2pObFhwckU1QVo3TGNQMUxFd0J5RGpRU2NuRzhVeEhSNy1TSG1Oa2p6YmgydU03bzl0RS1YUUk3UzRhbDZqZmM1NUVOZ0djZWJ2OU9jSkExTlY2Y3RJRWlTenY0UnN4S1lnaFVLVUJ3VEFTOUlZRmotTnZmYjdWQTdWaHFwdw?oc=5",
+          "summary": "India to face hosts New Zealand in 5th & final T20I at Seddon Park in Hamilton &nbsp;&nbsp; News On AIR",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSnVQU281akw1VDFuQ1NteDlhT3AwOUxJYnFLc3hQN2pObFhwckU1QVo3TGNQMUxFd0J5RGpRU2NuRzhVeEhSNy1TSG1Oa2p6YmgydU03bzl0RS1YUUk3UzRhbDZqZmM1NUVOZ0djZWJ2OU9jSkExTlY2Y3RJRWlTenY0UnN4S1lnaFVLVUJ3VEFTOUlZRmotTnZmYjdWQTdWaHFwdw?oc=5",
+              "source": "News On AIR",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZFdCWEM4dVctLUVIaDAyTzNRNDBILTd5c1pGU24xRlR1RDRHQklZM2lvUW5oMV82TjRBeVpKSmlxSVBjVGp4SFltYngtU0pyT3BxTUVWdlFOYm56cFM1NDk1b1Z1M1M0QzJQT0x5WUdWUmtubUZEQnVuZ0EtZ0RaNGg2NUQ1STRhM3F3TzdsX3FZNHc?oc=5",
+              "source": "Yahoo Sports",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-01T06:01:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.9,
+          "articlePhotoError": "Yahoo Sports: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "File photo: Bjankuloski06 / CC BY 4.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Grassy_area,_Seddon_Park,_Pukekohe.jpg",
+            "query": "Seddon Park",
+            "relevance": 0.33,
+            "title": "Grassy area, Seddon Park, Pukekohe",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Grassy_area%2C_Seddon_Park%2C_Pukekohe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1280",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India to face hosts New Zealand in 5th & final T20I at Seddon Park in Hamilton”. Reported by News On AIR · Yahoo Sports — 2 independent newsrooms. Behind the text is a library photograph captioned “Grassy area, Seddon Park, Pukekohe”, credited to Bjankuloski06 / CC BY 4.0. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Jagan Reddy Alleges Violence In Andhra Local Body Elections, Demands Re-Polling",
+          "files": [
+            "data/editions/2026-11-01/india/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/india/1/alt.json",
+          "caption": "data/editions/2026-11-01/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "PM Modi greets people of six States on foundation day",
+          "files": [
+            "data/editions/2026-11-01/india/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/india/2/alt.json",
+          "caption": "data/editions/2026-11-01/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Anantapur chainsaw attack: A.P. Minister Nara Lokesh says Class 10 girl stable",
+          "files": [
+            "data/editions/2026-11-01/india/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/india/3/alt.json",
+          "caption": "data/editions/2026-11-01/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "After meeting Mamata, Dipke says CJP to skip INDIA bloc rally: We're neutral",
+          "files": [
+            "data/editions/2026-11-01/india/4/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/india/4/alt.json",
+          "caption": "data/editions/2026-11-01/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "India opposition holds major rally against voter roll revisions",
+          "files": [
+            "data/editions/2026-11-01/india/5/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/india/5/alt.json",
+          "caption": "data/editions/2026-11-01/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "India to face hosts New Zealand in 5th & final T20I at Seddon Park in Hamilton",
+          "files": [
+            "data/editions/2026-11-01/india/6/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/india/6/alt.json",
+          "caption": "data/editions/2026-11-01/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Shops looted as German cost of living protests turn violent",
+          "display": "Shops looted as German cost of living protests turn violent",
+          "original": "Shops looted as German cost of living protests turn violent",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · NDTV",
+          "sourceNames": [
+            "BBC News",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/cqj34gnd3n30o?at_medium=RSS&at_campaign=rss",
+          "summary": "The protests in cities across Germany - including Berlin, Hamburg and Frankfurt - came on the same day hundreds of thousands also protested in France.",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0ace/live/3e4ef120-d5d4-11f1-8629-7b9503d639be.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cqj34gnd3n30o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0ace/live/3e4ef120-d5d4-11f1-8629-7b9503d639be.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUTRDQklTbXNQZmZfSENvWjNEWU1Wand5eUZCdElYMHVfdGQzQnBsb3c4OEdBcU00VF93R0M3T01LR2ZtNldEdWFwbGgwclItUzMxYVJMaDhvVTVjZ3ZFamxyT3ZuSFZMMUNKVnBsaGM1NkFnV3dOVm05QkZWLUl1NHNKazdZRzlkN1puLS10Y3hRUng5Zy14bG1TdFBjX3FBVHphZW9HeXp2MXFs0gG0AUFVX3lxTFBteThsUS14UGEyUXYzYW91cTN6dDNsYVVFQ3A5S3o2RlpZMmVrU21tQlVZNGxDRTZaZTlWMjNLVFZ5cHFFaFJvaUlDdTNNOTFxQmwzSEVleUVad2d",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/molotov-cocktails-looted-shops-germanys-gen-z-protests-turn-violent-12266095#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-11/7295s3ao_germany-protests-person-in-a-batman-costume-gestures-while-fire-burns-in-a-street_625x300_01_November_26.jpeg"
+            }
+          ],
+          "published": "2026-11-01T08:43:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.85,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cqj34gnd3n30o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/0ace/live/3e4ef120-d5d4-11f1-8629-7b9503d639be.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Shops looted as German cost of living protests turn violent”. Reported by BBC News · NDTV — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "Bangladesh forms wage board amid garment workers protests | World News",
+          "display": "Bangladesh forms wage board amid garment workers protests | World News",
+          "original": "Bangladesh forms wage board amid garment workers protests | World News",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "Al Jazeera · Hindustan Times",
+          "sourceNames": [
+            "Al Jazeera",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWtYSWZKMWVWSmNkbUR1cGw3MVdUYkJ2WXR2WWtWeE5IUmRyWGRFdE1GeTFTcDlaUjM0al9kYzB3T2h4cW1xWEJTMEQ4OURQd2o5dDYwaE01UWtWUnEyM19oRUh4dDdGTnBmNWFJQ3dqSFB4a25RYlo3MnV0azUxZ09sdHVhRDFHd1RZZWpEUTJKY3NwWWcza0E2aHFjNG1QQndGdGpGZE54R2UteHAxbFJEY0JJcTNQc0M0TtIBwgFBVV95cUxPRmozRTdVNGZDZ24yQTBqbUpPdERaYmVENFl5SFVLQldhNnhsS0QzUVM0dFpZc3NrY0NEX2JVRGpoWk5EaGFDbkNDRV9",
+          "summary": "Bangladesh forms wage board amid garment workers protests | World News &nbsp;&nbsp; Hindustan Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/11/1/bangladesh-forms-wage-board-amid-garment-worker-protests?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWtYSWZKMWVWSmNkbUR1cGw3MVdUYkJ2WXR2WWtWeE5IUmRyWGRFdE1GeTFTcDlaUjM0al9kYzB3T2h4cW1xWEJTMEQ4OURQd2o5dDYwaE01UWtWUnEyM19oRUh4dDdGTnBmNWFJQ3dqSFB4a25RYlo3MnV0azUxZ09sdHVhRDFHd1RZZWpEUTJKY3NwWWcza0E2aHFjNG1QQndGdGpGZE54R2UteHAxbFJEY0JJcTNQc0M0TtIBwgFBVV95cUxPRmozRTdVNGZDZ24yQTBqbUpPdERaYmVENFl5SFVLQldhNnhsS0QzUVM0dFpZc3NrY0NEX2JVRGpoWk5EaGFDbkNDRV9",
+              "source": "Hindustan Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-01T09:23:53.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.4,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/11/1/bangladesh-forms-wage-board-amid-garment-worker-protests?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/2026-09-22T020929Z_596030997_RC2UKNAVHD10_RTRMADP_3_IRAN-CRISIS-ENERGY-BANGLADESH-1793513847.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Bangladesh forms wage board amid garment workers protests | World News”. Reported by Al Jazeera · Hindustan Times — 2 independent newsrooms. Behind the text is a library photograph, Photo: Al Jazeera. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Shops looted as German cost of living protests turn violent",
+          "files": [
+            "data/editions/2026-11-01/world/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/world/1/alt.json",
+          "caption": "data/editions/2026-11-01/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Bangladesh forms wage board amid garment workers protests | World News",
+          "files": [
+            "data/editions/2026-11-01/world/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/world/2/alt.json",
+          "caption": "data/editions/2026-11-01/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "IIT Guwahati to Introduce Diploma, BTech Courses in Semiconductor Technology Through Tata",
+          "display": "IIT Guwahati to Introduce Diploma, BTech Courses in Semiconductor Technology Through Tata",
+          "original": "IIT Guwahati to Introduce Diploma, BTech Courses in Semiconductor Technology Through Tata Electronics Partnership",
+          "truncated": true,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "source": "NDTV · NKTV",
+          "sourceNames": [
+            "NDTV",
+            "NKTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQV1J4SVVsUmo4U3lucFhzcHptbUhoZ2NRd21NQ2M4ZXNYekNmZ1g0ZUdvdjNqOWstVS10MURDdDNIZnhHTGRWc3BqbG9EZjNOT3g3NVNkdmtPUDQ0d0otTnp4alp0Ulg1RHJaRWszSUJfaWFrOXFWbnhCd2ZxLUNfSV9GaUkzSDJ5Vmh0ZS1oVXNDLUNha1RTcm1OX0Y5bjlsM1BZSDhNVlZIY3V6RkcwZFBrUEdLdVJHZjJOY3JKa3dsUjhIc3NSa3JHX3IxZw?oc=5",
+          "summary": "IIT Guwahati to Introduce Diploma, BTech Courses in Semiconductor Technology Through Tata Electronics Partnership &nbsp;&nbsp; NKTV",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcldQWkJLZjhITllCVndwWHd2MWFqYTE1MEstcmp3cjZYcDhLQ1pnbTB2bmhBczZPSXBkdm42M0p6bV9aNGVhOGgtNkdoTmdOcGhJR05mTTkxTjFSTnFKcDJReDkwSkF3MDlMcmFzanFoSW41OVpUQzhKNF9VWEJoWW85VTdvWHl4QXduaHpjT3RaZk91V1BRalJlYk91Mi1LUmZKU2lmMHNOOV9jZFdSbVJ0QlNCUdIBvgFBVV95cUxOa21jOVlBc1ItUHhTWWJ4RkdRRVBLWE56dENzcnBLd3dMRER0Z1lwV05sX19uSlhzSmIyOGN4SW5walFyNWFJUDN0MXFyWk9tek1",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQV1J4SVVsUmo4U3lucFhzcHptbUhoZ2NRd21NQ2M4ZXNYekNmZ1g0ZUdvdjNqOWstVS10MURDdDNIZnhHTGRWc3BqbG9EZjNOT3g3NVNkdmtPUDQ0d0otTnp4alp0Ulg1RHJaRWszSUJfaWFrOXFWbnhCd2ZxLUNfSV9GaUkzSDJ5Vmh0ZS1oVXNDLUNha1RTcm1OX0Y5bjlsM1BZSDhNVlZIY3V6RkcwZFBrUEdLdVJHZjJOY3JKa3dsUjhIc3NSa3JHX3IxZw?oc=5",
+              "source": "NKTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-01T08:32:40.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "NKTV: the article declares no picture",
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "File photo: Wpcpey / CC BY 4.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:HKSTP_Data_Technology_Hub_202011.jpg",
+            "query": "technology data centre",
+            "relevance": 0.13,
+            "title": "HKSTP Data Technology Hub 202011",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/HKSTP_Data_Technology_Hub_202011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “IIT Guwahati to Introduce Diploma, BTech Courses in Semiconductor Technology Through Tata”. Reported by NDTV · NKTV — 2 independent newsrooms. Behind the text is a library photograph captioned “HKSTP Data Technology Hub 202011”, credited to Wpcpey / CC BY 4.0. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "IIT Guwahati to Introduce Diploma, BTech Courses in Semiconductor Technology Through Tata",
+          "files": [
+            "data/editions/2026-11-01/tech/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/tech/1/alt.json",
+          "caption": "data/editions/2026-11-01/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "label": "HEALTH",
+      "stories": [
+        {
+          "headline": "Nara Lokesh deploys mental health teams after Rapthadu school attack",
+          "display": "Nara Lokesh deploys mental health teams after Rapthadu school attack",
+          "original": "Nara Lokesh deploys mental health teams after Rapthadu school attack",
+          "truncated": false,
+          "usable": true,
+          "category": "HEALTH",
+          "source": "ANI News · The News Mill",
+          "sourceNames": [
+            "ANI News",
+            "The News Mill"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "ANI Media Pvt Ltd"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNV2xXaUh5ZlRTbWM0NU5BUzVxNldFZmZ6VkVkc3ZUbS1mSS1LTFlVTHhhTVBfY3BIaEVib3pUa0NXZWNBbzRYZGtVckJta3YyMmR0ZnpYN0ZjNVpMM0hLeGtQckVONE9tNzBPdjczVXdSZEZ0eHhtcU9WX084SVVOVWdRckRmU0xnZWZ4VU1VT1pjcTVwUDhrUTJGRmZuMDNmb3NUclBqVlhIdHBnUDlGbGQtaw?oc=5",
+          "summary": "Nara Lokesh deploys mental health teams after Rapthadu school attack &nbsp;&nbsp; The News Mill",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNeVBQQ2xsQjBoVW1QbjJOQmpjRjhVTkF6d3hsRGJlYTZEcENRN3Q3VjFKbGhOTWZtd3JBQUxCUUpySVVtcFk2eGItOGhTcGM3ZUhfTGNqS3ZWaW8zS0MyZWE5SVoycTI5dEhVSjA0TS1UcVZpcDJhQVh3alMyV2dPaTlBTHB3Y0hyUk1Ma3V4ZEM2QmlxWjQ0bWN3Z09yOEc1c0xBanJwREMyUkFZU2tCWkl5NWZrSExHc2t0SHpndDdWUlJKRUNtcDRzWWY5UjhLRVUtaTEzY1ZheEp6Q18tNmV4Z2NBblYwb1BIQW94NmFyckpidk9OZTg0SXlEQXJFN0Y4Mk43cFlXRDR",
+              "source": "ANI News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNV2xXaUh5ZlRTbWM0NU5BUzVxNldFZmZ6VkVkc3ZUbS1mSS1LTFlVTHhhTVBfY3BIaEVib3pUa0NXZWNBbzRYZGtVckJta3YyMmR0ZnpYN0ZjNVpMM0hLeGtQckVONE9tNzBPdjczVXdSZEZ0eHhtcU9WX084SVVOVWdRckRmU0xnZWZ4VU1VT1pjcTVwUDhrUTJGRmZuMDNmb3NUclBqVlhIdHBnUDlGbGQtaw?oc=5",
+              "source": "The News Mill",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-01T04:47:10.000Z",
+          "topic": "health",
+          "section": "health",
+          "tier": "notable",
+          "score": 7.65,
+          "articlePhotoError": "The News Mill: the article declares no picture",
+          "photo": {
+            "path": "work/photos/health/photo-health-2.jpg",
+            "credit": "File photo: M Santosh / CC0",
+            "license": "cc0",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Nara_Lokesh_at_public_meet.jpg",
+            "query": "Nara Lokesh",
+            "relevance": 0.29,
+            "title": "Nara Lokesh at public meet",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Nara_Lokesh_at_public_meet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1280",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Nara Lokesh deploys mental health teams after Rapthadu school attack”. Reported by ANI News · The News Mill — 2 independent newsrooms. Behind the text is a library photograph captioned “Nara Lokesh at public meet”, credited to M Santosh / CC0. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "health-1",
+          "story": "Nara Lokesh deploys mental health teams after Rapthadu school attack",
+          "files": [
+            "data/editions/2026-11-01/health/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-01/health/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-01/health/1/alt.json",
+          "caption": "data/editions/2026-11-01/caption-health-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ]
+}
