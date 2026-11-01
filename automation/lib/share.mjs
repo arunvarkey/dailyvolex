@@ -83,7 +83,16 @@ const NOT_PAID_FOR = [
  *
  * Returns { points, reasons }. Points are capped at MAX_SHARE_POINTS so no
  * combination of signals can carry a story out of its tier. */
-export function shareScore(headline, story = {}) {
+/* `weights` is what lib/performance.mjs learned from posts that actually went
+ * out: a multiplier per signal, keyed by the same `why` string. Absent — or
+ * absent for one signal — means the judgement above stands, which is the
+ * state this starts in and stays in until enough posts have been measured to
+ * say otherwise.
+ *
+ * The cap is applied AFTER the weights. No amount of learning can carry a
+ * story out of its tier; the loop can only reorder within one. That is the
+ * property of this file that must not change, and it is tested. */
+export function shareScore(headline, story = {}, { weights = null } = {}) {
   const h = String(headline || '');
   if (!h.trim()) return { points: 0, reasons: [] };
 
@@ -95,11 +104,12 @@ export function shareScore(headline, story = {}) {
   for (const s of SIGNALS) {
     if (!s.test(h, story)) continue;
     reasons.push(s.why);
-    points += s.points;
+    const w = Number(weights?.[s.why]);
+    points += s.points * (Number.isFinite(w) && w > 0 ? w : 1);
   }
   return { points: Math.min(MAX_SHARE_POINTS, Math.round(points * 100) / 100), reasons };
 }
 
-export function sharePoints(headline, story) {
-  return shareScore(headline, story).points;
+export function sharePoints(headline, story, opts) {
+  return shareScore(headline, story, opts).points;
 }

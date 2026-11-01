@@ -36,7 +36,8 @@ const ok = (name, cond, detail = '') => {
 
 const load = f => yaml.load(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'));
 const docs = {};
-for (const f of ['daily.yml', 'approve.yml', 'token-check.yml', 'watch.yml', 'correct.yml']) {
+for (const f of ['daily.yml', 'approve.yml', 'token-check.yml', 'watch.yml',
+                 'correct.yml', 'insights.yml']) {
   try { docs[f] = load(f); ok(`${f} parses`, true); }
   catch (e) { ok(`${f} parses`, false, e.message); }
 }
@@ -564,6 +565,40 @@ ok('the band still stops clear of Instagram’s caption UI', (() => {
    half ending at 96% black, so the credit rendered at about 3% white. The
    pictures are the outlets' own and the credit is what names them, so an
    unreadable one is no attribution at all. */
+/* The only workflow that looks backwards. It reads the account's own numbers
+   with the same credential publish.mjs writes with, and must never post. */
+ok('measuring what was posted cannot post', (() => {
+  const steps = docs['insights.yml']?.jobs?.measure?.steps || [];
+  const bodies = steps.map(st => `${st.run || ''}${st.with?.script || ''}`).join('\n');
+  return steps.length > 0
+    && /insights\.mjs/.test(bodies)
+    && !/publish\.mjs/.test(bodies)
+    && !/IG_USER_ID/.test(JSON.stringify(docs['insights.yml']));
+})(), 'the loop reads; only approve.yml writes to the account');
+
+ok('what the numbers mean is decided by a module, not the workflow', (() => {
+  const steps = docs['insights.yml']?.jobs?.measure?.steps || [];
+  const bodies = steps.map(st => `${st.run || ''}${st.with?.script || ''}`).join('\n');
+  /* Naming data/weights.json is fine — the step has to commit it. Working out
+     what goes IN it is not: these weights reorder a front page, so they have
+     to live where they can be tested and argued with. The way that rule gets
+     broken is a `node -e` one-liner, so that is what is banned. */
+  const nodeCalls = [...bodies.matchAll(/node\s+(\S+)/g)].map(m => m[1]);
+  return steps.length > 0
+    && nodeCalls.length > 0
+    && nodeCalls.every(c => c.endsWith('.mjs'));
+})(), 'every expensive bug in this repo’s history was logic inside YAML');
+
+ok('a post is left to settle before it is measured', (() => {
+  const steps = docs['insights.yml']?.jobs?.measure?.steps || [];
+  return steps.some(st => /--after-hours/.test(st.run || ''));
+})(), 'an hours-old reach figure is how far a post has got, not how far it went');
+
+ok('the insights run reports itself like every other', (() => {
+  const steps = docs['insights.yml']?.jobs?.measure?.steps || [];
+  return steps.some(st => /report-run/.test(st.uses || ''));
+})());
+
 /* The strip along the foot of every card used to say "DAILYVOLEX ··· TODAY'S
    NEWS", which tells you what you are already looking at. It is the only
    furniture on every card, and most posts are a single card with no other

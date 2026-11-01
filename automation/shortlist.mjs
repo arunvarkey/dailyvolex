@@ -139,14 +139,34 @@ async function main() {
   // quietly eating real news leaves no trace anywhere.
   const rejected = [];
 
+  /* What the posts that actually went out taught the ranking.
+   *
+   * Written by automation/insights.mjs from reach and shares on published
+   * posts. Absent until there are enough measured posts to learn from, and
+   * absent is the normal state — the editorial judgement in lib/share.mjs
+   * stands on its own and this only ever reweights it, within bounds. */
+  const weightsFile = await readJson(join(ROOT, 'data/weights.json'), {});
+  const learned = weightsFile.weights && Object.keys(weightsFile.weights).length
+    ? weightsFile.weights : null;
+  const learnedNote = learned
+    ? Object.entries(learned)
+        .filter(([, w]) => w !== 1)
+        .sort((a, b) => b[1] - a[1])
+        .map(([why, w]) => `${why} ×${w}`)
+        .join('; ') || null
+    : null;
+  if (learnedNote) log(`ranking with what ${weightsFile.sample || '?'} measured posts taught it`);
+
   const sections = sectioned
-    ? selectSections(items, { history, count, perSection, minSources, maxAgeHours, rejected })
+    ? selectSections(items, { history, count, perSection, minSources, maxAgeHours,
+                              rejected, weights: learned })
     : null;
   const chosen = sections
     ? sections.find(s => s.id === 'top').clusters
     : (() => {
-        rankEligible(items, { now: Date.now(), maxAgeHours, rejected });
-        return selectStories(items, { history, count, minSources, maxAgeHours });
+        rankEligible(items, { now: Date.now(), maxAgeHours, rejected, weights: learned });
+        return selectStories(items, { history, count, minSources, maxAgeHours,
+                                      weights: learned });
       })();
 
   if (breaking && !chosen.length) {
@@ -262,6 +282,9 @@ async function main() {
     kind: breaking ? 'breaking' : 'daily',
     pool: items.length,
     feedErrors: errors,
+    // What the posts that went out taught the ranking, in one line, so the
+    // approval issue can say it rather than leaving it in a file.
+    learned: learnedNote,
     sections: sections
       ? sections.map(s => ({ id: s.id, label: s.label, stories: s.clusters.map(toStory) }))
       // A breaking story is one story, and it still belongs to a section —

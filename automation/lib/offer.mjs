@@ -48,6 +48,14 @@ export function warningsFor(edition) {
   }
   if (edition.feedErrors?.length) out.push(`Feeds that failed: ${edition.feedErrors.join('; ')}`);
 
+  /* What the posts that already went out have taught the ranking.
+   *
+   * Stated here rather than left in a file, because it is an editorial rule
+   * nobody wrote down: the order of today's stories was decided partly by how
+   * last month's performed. Whoever approves should be told that, and be able
+   * to disagree with it. */
+  if (edition.learned) out.push(`Reach, learned from posts so far: ${edition.learned}`);
+
   /* Said once, at the top, rather than on every card. The outlets' own
      photographs are used without a licence — a deliberate decision, and one
      the person approving the post should see stated every time rather than

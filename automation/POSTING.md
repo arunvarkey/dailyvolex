@@ -121,6 +121,26 @@ one a reader would pass on goes first. It pays for:
 The approval issue prints the reason under each headline (`reach: carries a
 figure people can repeat; …`) so you can disagree with the order.
 
+**And after about a dozen posts, it stops being my guess.** A second workflow
+runs each morning after the post has settled, asks Instagram how far it
+reached and how often it was shared or saved, and writes that beside the story
+in the ledger. Then it compares: did stories carrying a figure really get
+forwarded more than stories that did not?
+
+Whatever the answer is, the ranking moves towards it — a third of the way at a
+time, bounded to between half and twice the original weight, and never below
+twelve measured posts. So one viral Tuesday cannot rewrite the editorial
+rules, and no signal can be switched off entirely. The approval issue tells
+you what it has learned in a line you can disagree with:
+
+```
+Reach, learned from posts so far: carries a figure people can repeat ×1.3;
+says how many people it happened to ×0.9
+```
+
+Shares per thousand *reached*, not raw shares — otherwise it would just learn
+to prefer whatever Instagram already pushed.
+
 **What it will not do, and this is deliberate.** It does not pay for outrage
 ("slams", "blasts", "shocking"), celebrity, speculation about what might
 happen, headlines phrased as questions, or stories about what somebody said

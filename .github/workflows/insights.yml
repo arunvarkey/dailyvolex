@@ -1,0 +1,64 @@
+name: Measure what was posted
+
+# The only workflow that looks backwards. It asks Instagram how far each
+# published post reached and how often it was shared or saved, writes that
+# beside the story in the ledger, and recomputes the weights the ranking uses.
+#
+# Posts NOTHING. It reads the account's own numbers with the same credential
+# publish.mjs writes with.
+
+on:
+  schedule:
+    - cron: '40 3 * * *'      # 09:10 IST, after the morning's post has settled
+
+  workflow_dispatch:
+    inputs:
+      after-hours:
+        description: 'Leave a post this many hours before measuring it'
+        default: '24'
+
+permissions:
+  contents: write           # commit the ledger and the learned weights
+
+concurrency:
+  group: dailyvolex-insights
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # What the numbers mean, and what is done with them, is decided by
+      # lib/performance.mjs, which is pure and tested. This step hands it the
+      # ledger and the token and nothing else.
+      - name: Ask Instagram how the posts did
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: node automation/insights.mjs --after-hours "${{ inputs.after-hours || '24' }}"
+
+      - name: Keep what was learned
+        run: |
+          if git diff --quiet -- data/ledger.json data/weights.json; then
+            echo "nothing changed"
+            exit 0
+          fi
+          automation/push-data.sh "Measured posts $(date -u +%Y-%m-%d)" \
+            data/ledger.json data/weights.json
+
+      # Unattended automation that fails quietly is not automation.
+      - name: Report the run
+        if: always()
+        continue-on-error: true
+        uses: ./.github/actions/report-run
+        with:
+          status: ${{ job.status }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          note: 'Nothing was posted. The ranking is running on its previous weights.'

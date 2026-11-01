@@ -381,7 +381,7 @@ function freshnessScore(ts, now) {
   return 0;
 }
 
-export function rankClusters(clusters, { now = Date.now() } = {}) {
+export function rankClusters(clusters, { now = Date.now(), weights = null } = {}) {
   return clusters.map(c => {
     const newest = Math.max(...c.items.map(i => i.published || 0));
     const outlets = independentSources(c.items.map(i => i.source));
@@ -402,7 +402,7 @@ export function rankClusters(clusters, { now = Date.now() } = {}) {
      * shareable minor story still cannot out-rank a lead. It decides which of
      * two stories that matter equally goes first, and nothing else. The
      * reasons are kept so the ordering can be argued with. */
-    const share = shareScore(lead.title, lead);
+    const share = shareScore(lead.title, lead, { weights });
     const score = TIER_POINTS[tier]
       + share.points
       + (sources * 1.5)
@@ -515,7 +515,7 @@ export function rejectionReason(item, { now = Date.now(), maxAgeHours = 24 } = {
 /* `rejected` is an optional array to collect what was refused, so a caller
    can report it without running the filters twice. */
 export function rankEligible(items, { now = Date.now(), maxAgeHours = 24,
-                                      rejected = null } = {}) {
+                                      rejected = null, weights = null } = {}) {
   const fresh = [];
   for (const item of items) {
     const why = rejectionReason(item, { now, maxAgeHours });
@@ -526,14 +526,15 @@ export function rankEligible(items, { now = Date.now(), maxAgeHours = 24,
     fresh.push(item);
   }
 
-  return rankClusters(cluster(fresh), { now });
+  return rankClusters(cluster(fresh), { now, weights });
 }
 
 export function selectStories(items, { history = [], count = 3, now = Date.now(),
                                        minSources = 1, maxAgeHours = 24,
                                        maxPerTopic = 2, maxPerBeat = 2,
-                                       allowMinorInTop = false } = {}) {
-  const ranked = rankEligible(items, { now, maxAgeHours });
+                                       allowMinorInTop = false,
+                                       weights = null } = {}) {
+  const ranked = rankEligible(items, { now, maxAgeHours, weights });
   const chosen = [];
   const takenTitles = [];
   const perTopic = new Map();
@@ -618,12 +619,16 @@ export function selectSections(items, { history = [], count = 3, perSection = 3,
                                         maxAgeHours = 24, maxPerTopic = 2,
                                         maxPerBeat = 2,
                                         allowRepeatsInSections = false,
-                                        rejected = null } = {}) {
+                                        rejected = null,
+                                        // What the posts that went out taught
+                                        // the ranking. Null until there are
+                                        // enough measured ones to say.
+                                        weights = null } = {}) {
   // Collected once here; selectStories below screens the same items again,
   // so it must not also collect or every refusal would be logged twice.
-  const ranked = rankEligible(items, { now, maxAgeHours, rejected });
+  const ranked = rankEligible(items, { now, maxAgeHours, rejected, weights });
   const top = selectStories(items, { history, count, now, minSources,
-                                     maxAgeHours, maxPerTopic, maxPerBeat });
+                                     maxAgeHours, maxPerTopic, maxPerBeat, weights });
 
   const eligible = (c, chosenHere, titlesInTop) =>
     c.sources >= Math.max(minSources, sectionMinSources)

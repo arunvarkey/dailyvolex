@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+/* What happened after the post.
+ *
+ * Everything else in this repository runs before a post goes out. This is the
+ * only part that looks back: it asks Instagram how far each published post
+ * reached and how often it was shared or saved, writes that beside the story
+ * in the ledger, and recomputes the weights that lib/share.mjs ranks with.
+ *
+ *   node automation/insights.mjs [--after-hours 24] [--limit 50] [--dry-run]
+ *
+ * Needs IG_ACCESS_TOKEN — the same credential publish.mjs uses, against the
+ * same graph.facebook.com. No third party reads this account's numbers and
+ * nothing new has to be authorised.
+ *
+ * A post is left alone for `after-hours` first. Instagram's reach figure for
+ * the first few hours is not the post's reach, it is how far it has got so
+ * far, and learning from that would teach the ranking to prefer whatever the
+ * algorithm happened to push early.
+ *
+ * Never fails a run. A story with no numbers is a story the loop does not
+ * learn from yet, which is the state everything starts in.
+ */
+
+import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { readJson } from './lib/store.mjs';
+import { learn, summarise } from './lib/performance.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..');
+const GRAPH = 'https://graph.facebook.com/v21.0';
+
+function arg(name, fallback) {
+  const i = process.argv.indexOf(`--${name}`);
+  return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--')
+    ? process.argv[i + 1] : fallback;
+}
+const FLAG = n => process.argv.includes(`--${n}`);
+
+/* Never print the token: this runs in CI and its log is readable. */
+function redact(s, token) {
+  let out = String(s || '').replace(/access_token=[^&\s]+/gi, 'access_token=***');
+  if (token && token.length >= 8) out = out.split(token).join('***');
+  return out;
+}
+
+/* Reach, shares and saves for one published post.
+ *
+ * The metric names differ by media type and Instagram returns an error for
+ * one it does not have rather than omitting it, so they are asked for one
+ * call at a time and a missing one is simply absent. */
+export async function insightsFor(mediaId, token, { fetchImpl = fetch } = {}) {
+  const out = {};
+  const wanted = ['reach', 'shares', 'saved', 'likes', 'comments', 'views'];
+  const url = `${GRAPH}/${encodeURIComponent(mediaId)}/insights`
+    + `?metric=${wanted.join(',')}&access_token=${encodeURIComponent(token)}`;
+  try {
+    const res = await fetchImpl(url);
+    const json = await res.json();
+    for (const row of json?.data || []) {
+      const v = row?.values?.[0]?.value;
+      if (row?.name && Number.isFinite(Number(v))) out[row.name] = Number(v);
+    }
+    // Asking for every metric at once fails outright when one does not apply
+    // to this media type, so fall back to asking for them singly.
+    if (!Object.keys(out).length && json?.error) {
+      for (const m of wanted) {
+        try {
+          const r = await fetchImpl(`${GRAPH}/${encodeURIComponent(mediaId)}/insights`
+            + `?metric=${m}&access_token=${encodeURIComponent(token)}`);
+          const j = await r.json();
+          const v = j?.data?.[0]?.values?.[0]?.value;
+          if (Number.isFinite(Number(v))) out[m] = Number(v);
+        } catch { /* one missing metric is not a failure */ }
+      }
+    }
+    if (!Object.keys(out).length)
+      return { insights: null, error: redact(json?.error?.message || 'no metrics returned', token) };
+    return { insights: { ...out, at: new Date().toISOString() }, error: null };
+  } catch (e) {
+    return { insights: null, error: redact(e?.message || String(e), token) };
+  }
+}
+
+/* Which rows are worth asking about: published, old enough to have settled,
+   and either never measured or measured while still young. */
+export function dueForInsights(ledger, { now = Date.now(), afterHours = 24,
+                                         limit = 50, refreshBeforeDays = 7 } = {}) {
+  const cutoff = now - afterHours * 3600000;
+  return (ledger?.posted || []).filter(e => {
+    if (!e.mediaId) return false;
+    const posted = Date.parse(e.posted || '') || 0;
+    if (!posted || posted > cutoff) return false;
+    if (!e.insights) return true;
+    // Re-ask once while the post is still young, because a day-old reach
+    // figure is not a week-old one.
+    const measured = Date.parse(e.insights.at || '') || 0;
+    return measured && (measured - posted) < refreshBeforeDays * 86400000
+      && (now - measured) > 86400000;
+  }).slice(0, limit);
+}
+
+async function main() {
+  const token = process.env.IG_ACCESS_TOKEN;
+  const ledgerPath = join(ROOT, arg('ledger', 'data/ledger.json'));
+  const weightsPath = join(ROOT, arg('weights', 'data/weights.json'));
+  const ledger = await readJson(ledgerPath, { posted: [] });
+
+  const due = dueForInsights(ledger, {
+    afterHours: Math.max(0, parseInt(arg('after-hours', '24'), 10) || 24),
+    limit: Math.max(1, parseInt(arg('limit', '50'), 10) || 50),
+  });
+
+  if (!token) {
+    console.log('No IG_ACCESS_TOKEN set — nothing to measure yet.');
+  } else if (!due.length) {
+    console.log('Nothing new to measure.');
+  } else {
+    console.log(`Asking Instagram about ${due.length} post(s)…`);
+    let got = 0;
+    for (const entry of due) {
+      const { insights, error } = await insightsFor(entry.mediaId, token);
+      if (insights) {
+        entry.insights = insights;
+        got++;
+        console.log(`  ${String(entry.title || '').slice(0, 44)}`
+          + `  reach ${insights.reach ?? '?'}`
+          + ` · shares ${insights.shares ?? '?'}`
+          + ` · saves ${insights.saved ?? '?'}`);
+      } else {
+        console.log(`  ${String(entry.title || '').slice(0, 44)}  — ${error}`);
+      }
+    }
+    console.log(`measured ${got} of ${due.length}`);
+  }
+
+  /* Recompute from the whole record every time rather than incrementally.
+     The ledger is a few hundred rows; doing the arithmetic from scratch means
+     the weights can always be reproduced from what is committed, which is the
+     only way an editorial decision made by a loop stays arguable. */
+  const previous = (await readJson(weightsPath, {})).weights || {};
+  const result = learn(ledger, { previous });
+  console.log(summarise(result));
+
+  if (FLAG('dry-run')) { console.log('DRY RUN — nothing written'); return; }
+
+  await writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+  await writeFile(weightsPath, JSON.stringify({
+    weights: result.weights,
+    sample: result.sample,
+    learned: result.learned,
+    signals: result.signals,
+    updated: new Date().toISOString(),
+  }, null, 2) + '\n', 'utf8');
+  console.log(`written to ${arg('weights', 'data/weights.json')}`);
+}
+
+if (process.argv[1] && process.argv[1].endsWith('insights.mjs'))
+  main().catch(err => { console.error(`insights failed: ${err.message}`); process.exit(1); });

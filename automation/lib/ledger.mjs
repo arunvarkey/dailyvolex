@@ -75,6 +75,13 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
       ...(reel ? { reelMediaId: reel.mediaId || null,
                    reelPermalink: reel.permalink || null } : {}),
       kind: story.kind || p.kind || null,
+      /* Why the ranking expected this one to be passed on.
+       *
+       * Recorded beside the media id so that what was predicted and what
+       * happened end up in the same row. Without it the loop cannot close:
+       * reach and shares arrive later keyed on the media id, and there would
+       * be nothing to attribute them to. */
+      shareReasons: story.shareReasons || [],
       posted: at,
     });
   }

@@ -61,11 +61,15 @@ export const dirFor = id => join(EDITIONS, id);
 /* A new edition, holding the editorial decisions and nothing else. The
    stages after this one add posts; none of them rewrites what is here. */
 export function create({ id, kind = 'daily', sections, refusals = null,
-                         feedErrors = [], pool = 0 }) {
+                         feedErrors = [], pool = 0, learned = null }) {
   return {
     id, kind,
     builtAt: new Date().toISOString(),
     pool, feedErrors, refusals,
+    // What the posts that already went out taught the ranking, in one line,
+    // so the approval issue can say so. Null until enough have been measured,
+    // which is the normal state to start in.
+    learned,
     sections: sections.map(s => ({
       id: s.id, label: s.label, stories: s.stories, posts: [],
     })),

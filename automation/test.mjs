@@ -29,6 +29,9 @@ import { approvalIssue, warningsFor, superseded,
 import { record } from './lib/ledger.mjs';
 import { tierOf, isCryptoVertical, TIER_POINTS } from './lib/importance.mjs';
 import { shareScore, sharePoints, MAX_SHARE_POINTS } from './lib/share.mjs';
+import { learn, summarise, shareRate, MIN_POSTS, MIN_PER_SIGNAL,
+         WEIGHT_FLOOR, WEIGHT_CEIL } from './lib/performance.mjs';
+import { dueForInsights } from './insights.mjs';
 import { similarity, cluster, selectStories, selectSections, isRepeat, isTopical, isAdvice,
          isSpeculation, isJunk, isPressRelease, isUnverified, isOpinion, isTooThin,
          rankClusters, rankEligible, rejectionReason, cluster as clusterBy,
@@ -2450,6 +2453,159 @@ ok('the subject cap survives the pass that fills empty slots', (() => {
     ];
     const picked = selectStories(items, { count: 2, maxAgeHours: 99999 });
     return /sentenced/.test(picked[0]?.lead?.title || '');
+  })());
+}
+
+/* ── Learning from what actually got shared ───────────────────────
+   The share signals were my guess, written before this channel had a reader.
+   This replaces the guess with the record. A learning loop pointed at
+   engagement is also how a news account becomes a content account without
+   anybody deciding to, so most of these test the guards rather than the
+   learning. */
+{
+  const FIGURE = 'carries a figure people can repeat';
+  const SCALE  = 'says how many people it happened to';
+
+  /* n posts, of which `hot` carry FIGURE and did well. */
+  const ledgerOf = (n, { hot = 0, hotRate = 20, coldRate = 5 } = {}) => ({
+    posted: Array.from({ length: n }, (_, i) => ({
+      title: `story ${i}`, mediaId: `m${i}`,
+      shareReasons: i < hot ? [FIGURE] : [SCALE],
+      insights: { reach: 1000, shares: i < hot ? hotRate : coldRate, saved: 0 },
+    })),
+  });
+
+  ok('share rate is per thousand reached, not a raw count', (() => {
+    const small = shareRate({ insights: { reach: 100, shares: 10, saved: 0 } });
+    const big   = shareRate({ insights: { reach: 10000, shares: 50, saved: 0 } });
+    return small > big;
+  })(), 'raw shares reward whatever the algorithm already pushed, not the story');
+
+  ok('a saved post counts, and counts for less than a share',
+     shareRate({ insights: { reach: 1000, shares: 0, saved: 2 } })
+       < shareRate({ insights: { reach: 1000, shares: 2, saved: 0 } })
+     && shareRate({ insights: { reach: 1000, shares: 0, saved: 2 } }) > 0);
+
+  ok('a post nobody measured teaches nothing',
+     shareRate({ title: 'x' }) === null
+     && shareRate({ insights: { reach: 0, shares: 5 } }) === null,
+     'dividing by a reach of nobody is not a lesson');
+
+  /* The guards. Each of these is a way the loop could run away. */
+  ok('nothing is learned from too few posts', (() => {
+    const r = learn(ledgerOf(MIN_POSTS - 1, { hot: 4 }));
+    return r.learned === false && /nothing is learned below/.test(r.why);
+  })(), 'a channel that retunes on its third post has learned the weather');
+
+  ok('a signal with nothing to compare against is left alone', (() => {
+    const r = learn(ledgerOf(20, { hot: MIN_PER_SIGNAL - 1 }));
+    return (r.weights[FIGURE] ?? 1) === 1;
+  })());
+
+  ok('a signal that really did better gains weight', (() => {
+    const r = learn(ledgerOf(20, { hot: 8, hotRate: 20, coldRate: 5 }));
+    return r.learned && r.weights[FIGURE] > 1;
+  })());
+
+  ok('a signal that did worse loses weight', (() => {
+    const r = learn(ledgerOf(20, { hot: 8, hotRate: 2, coldRate: 10 }));
+    return r.weights[FIGURE] < 1;
+  })());
+
+  ok('a weight is clamped, so no signal becomes everything or nothing', (() => {
+    const wild = learn(ledgerOf(20, { hot: 8, hotRate: 10000, coldRate: 0.01 }));
+    const dead = learn(ledgerOf(20, { hot: 8, hotRate: 0.0001, coldRate: 500 }));
+    return wild.weights[FIGURE] <= WEIGHT_CEIL && dead.weights[FIGURE] >= WEIGHT_FLOOR;
+  })(), 'a signal worth zero is a signal the editorial judgement no longer controls');
+
+  ok('it moves part of the way, not all of it', (() => {
+    const r = learn(ledgerOf(20, { hot: 8, hotRate: 20, coldRate: 5 }));
+    // Observed 4×; a third of the way from 1 is about 2, and the ceiling is 2.
+    return r.weights[FIGURE] < 4;
+  })(), 'one viral morning must not rewrite the editorial rules');
+
+  ok('learning is cumulative, not recomputed from nothing each time', (() => {
+    const first  = learn(ledgerOf(20, { hot: 8, hotRate: 20, coldRate: 5 }));
+    const second = learn(ledgerOf(20, { hot: 8, hotRate: 20, coldRate: 5 }),
+                         { previous: first.weights });
+    return second.weights[FIGURE] >= first.weights[FIGURE];
+  })());
+
+  ok('the arithmetic is kept, so a weight can be argued with', (() => {
+    const r = learn(ledgerOf(20, { hot: 8, hotRate: 20, coldRate: 5 }));
+    const d = r.signals[FIGURE];
+    return d.withCount === 8 && d.withoutCount === 12
+      && d.withRate > d.withoutRate && typeof d.observed === 'number';
+  })());
+
+  ok('and said in one line a person can read',
+     /shares per 1,000 reached/.test(
+       summarise(learn(ledgerOf(20, { hot: 8, hotRate: 20, coldRate: 5 })))));
+
+  /* The property that matters most: learning cannot break the cap, so it
+     cannot carry a story out of its tier however popular that kind of story
+     turns out to be. */
+  ok('no learned weight can lift a story out of its tier', (() => {
+    const maxed = Object.fromEntries(
+      ['carries a figure people can repeat', 'says how many people it happened to',
+       'a first, a record or a largest', 'somebody is held to account',
+       'a rescue, a release or a recovery', 'it happened where the readers are']
+        .map(w => [w, WEIGHT_CEIL]));
+    const everything = sharePoints(
+      'First ever: thousands rescued as record floods hit Kerala, 40 killed,'
+      + ' minister resigns and is sentenced', {}, { weights: maxed });
+    return everything <= MAX_SHARE_POINTS
+      && TIER_POINTS[tierOf('Apple launches iPhone 18 with satellite messaging')]
+         + everything < TIER_POINTS[tierOf('Earthquake kills at least 40 in northern Afghanistan')];
+  })(), 'the loop may reorder within a tier and must never reorder across one');
+
+  ok('an absent weight means the judgement stands', (() => {
+    const h = 'Meta fined $25bn for lies over user data privacy';
+    return sharePoints(h) === sharePoints(h, {}, { weights: null })
+        && sharePoints(h) === sharePoints(h, {}, { weights: { 'something else': 2 } });
+  })());
+
+  ok('a nonsense weight is ignored rather than obeyed', (() => {
+    const h = 'Meta fined $25bn for lies over user data privacy';
+    for (const w of [0, -3, NaN, 'lots', null, undefined])
+      if (sharePoints(h, {}, { weights: { [FIGURE]: w } }) !== sharePoints(h)) return false;
+    return true;
+  })(), 'a weights file is data on disk and may be anything');
+
+  /* Which posts to ask Instagram about. */
+  const hoursAgo = h => new Date(Date.now() - h * 3600000).toISOString();
+  ok('a post is left to settle before it is measured', (() => {
+    const due = dueForInsights({ posted: [
+      { mediaId: 'a', posted: hoursAgo(2) },
+      { mediaId: 'b' },                           // no posted time at all
+    ] }, { afterHours: 24 });
+    return due.length === 0;
+  })(), 'a two-hour-old reach figure is how far it has got, not how far it went');
+
+  ok('a settled post is measured', (() => {
+    const due = dueForInsights({ posted: [{ mediaId: 'a', posted: hoursAgo(30) }] },
+                               { afterHours: 24 });
+    return due.length === 1;
+  })());
+
+  ok('a post that was never published is never asked about', (() => {
+    return dueForInsights({ posted: [{ mediaId: null, posted: hoursAgo(30) }] }).length === 0;
+  })(), 'an approval that failed leaves a row with no media id');
+
+  ok('a post measured while young is asked again later', (() => {
+    const due = dueForInsights({ posted: [{
+      mediaId: 'a', posted: hoursAgo(72),
+      insights: { reach: 10, at: hoursAgo(48) },
+    }] }, { afterHours: 24 });
+    return due.length === 1;
+  })(), 'a day-old reach figure is not a week-old one');
+
+  ok('a post measured long after it settled is left alone', (() => {
+    const due = dueForInsights({ posted: [{
+      mediaId: 'a', posted: hoursAgo(24 * 40),
+      insights: { reach: 10, at: hoursAgo(24 * 20) },
+    }] }, { afterHours: 24 });
+    return due.length === 0;
   })());
 }
 
