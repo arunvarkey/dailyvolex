@@ -1,0 +1,1436 @@
+{
+  "id": "2026-11-03",
+  "kind": "daily",
+  "builtAt": "2026-11-03T09:52:24.584Z",
+  "pool": 574,
+  "feedErrors": [
+    "indian-express: HTTP 403"
+  ],
+  "refusals": {
+    "read": 574,
+    "published": 14,
+    "refused": 210,
+    "consideredNotChosen": 350,
+    "byRule": {
+      "says nothing happened": {
+        "count": 92,
+        "samples": [
+          {
+            "title": "Thousands of European troops to rehearse Ukraine deployment in event of peace",
+            "source": "BBC News"
+          },
+          {
+            "title": "Man guilty of stealing cash from farm owned by South African president",
+            "source": "BBC News"
+          },
+          {
+            "title": "Bollywood film star Ranbir Kapoor on AI, movies and fatherhood",
+            "source": "BBC News"
+          },
+          {
+            "title": "What we know about the alert app hack in Ukraine and Russia",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cyclone Murasu makes landfall on India’s eastern coast",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "When will we know the US midterm election results?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "A response to Andy Burnham: We need an apology and reparations",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "One dead after two helicopters collide near Mount Everest in Nepal",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "older than the window": {
+        "count": 85,
+        "samples": [
+          {
+            "title": "'I couldn't be silent': Iranian teen's mother seeking justice after daughter shot dead",
+            "source": "BBC News"
+          },
+          {
+            "title": "Democrats have high hopes for midterms - but are the polls right?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sinkholes, scarred land and scapegoats: the scourge of illegal gold mining in Johannesburg",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Sudanese diaspora and human rights groups denounce UAE nominee for UN top job",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Egypt fines prominent editor Lina Attalah and shuts independent news outlet Mada Masr",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Africa’s ‘unprecedented’ Ebola outbreak could reach UK, says top health official",
+            "source": "The Guardian"
+          },
+          {
+            "title": "UK sanctions Sudanese military leaders implicated in El Fasher ‘campaign of rape’",
+            "source": "The Guardian"
+          },
+          {
+            "title": "UK was ‘vehement’ slavery reparations should not be on Commonwealth summit agenda",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "not news": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "Cricket World Cup: India vs Pakistan gets more ticket requests than final",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Bullock doesn’t see ‘economy cracking at this point’ – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Video. Latest news bulletin | November 3rd, 2026 – Morning",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "Cyclone Murasu LIVE updates: No loss of life in Andhra Pradesh due to Cyclone Murasu, says NDRF",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Andhra Pradesh civic polls result LIVE | TDP takes early lead; HC clears Pulivendula count; rain, missing keys delay counting",
+            "source": "The Hindu"
+          },
+          {
+            "title": "'Everything is available': SC flags open sale of firecrackers in Delhi despite restrictions",
+            "source": "Times of India"
+          },
+          {
+            "title": "Cricket World Cup: India vs Pakistan gets more ticket requests than final",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "India tour of New Zealand: New Zealand vs India first ODI in Auckland preview",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Uncertainty is certain: India is resilient and will emerge stronger",
+            "source": "Economic Times"
+          },
+          {
+            "title": "China to expand global access to yuan assets, promote Hong Kong as offshore hub",
+            "source": "Economic Times"
+          },
+          {
+            "title": "US midterm elections today: Can Trump’s pain be Dalal Street’s gain? Analysts estimate impact in 3 possible scenarios",
+            "source": "Economic Times"
+          },
+          {
+            "title": "LTCG abolition may cost just Rs 40,000–50,000 crore, SBI estimates show",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Beyond tech: Kotak MF’s Shibani Kurian on India’s next innovation-led winners",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Chinese yuan set for biggest daily drop in six months after PBOC tightens FX reserves",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "A might-is-right world",
+            "source": "Asia News Network"
+          },
+          {
+            "title": "Business Daily",
+            "source": "BBC News"
+          },
+          {
+            "title": "Middle East",
+            "source": "MUFG Research"
+          },
+          {
+            "title": "FX Daily Snapshot",
+            "source": "MUFG Research"
+          },
+          {
+            "title": "What is the zeptoverse?",
+            "source": "BBC"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Gold, Silver Prices Fall Ahead Of Dhanteras: Should You Buy Now Or Wait?",
+            "source": "NDTV"
+          },
+          {
+            "title": "Smallcap stocks to buy this Diwali! 5 stocks with upside potential of up to 37%. Do you own any?",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Hunting for Diwali winners? 8 brokerages name 58 stocks with big upside potential; Eternal, L&T among top picks",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Why is market rising today? Sensex jumps over 1,000 pts, Nifty above 23,700. 6 key factors behind today's rally",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Why Sikkim's First Yak Festival Was Held In A Village Near China Border",
+            "source": "NDTV"
+          },
+          {
+            "title": "Introducing the FIGO Journal Club: Strengthening research literacy through global dialogue",
+            "source": "FIGO.org"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Queues and chaos at many Tasmac outlets amid ₹10 price hike, shop closure rumours in Tamil Nadu",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | Israel's Arab Parties Have Never Had This Much Power. And Netanyahu Isn't Liking It",
+            "source": "NDTV"
+          }
+        ]
+      }
+    }
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "top",
+      "label": "TOP STORIES",
+      "stories": [
+        {
+          "headline": "Indian seafarer killed in attack on ship near Oman; 13 others rescued: MEA",
+          "display": "Indian seafarer killed in attack on ship near Oman; 13 others rescued: MEA",
+          "original": "Indian seafarer killed in attack on ship near Oman; 13 others rescued: MEA",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Hindu · Times of India · Reuters",
+          "sourceNames": [
+            "The Hindu",
+            "Times of India",
+            "Reuters"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co",
+            "Thomson Reuters (Trust Principles)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN",
+            "GB"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a rescue, a release or a recovery",
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/india-seafarer-killed-in-attack-on-ship-near-oman-mea-west-asia-conflict/article71659910.ece",
+          "summary": "The deceased seafarer was identified as Gandhar Nahim Ajij from Gujarat; India reiterates call for immediate de-escalation of tensions in the region",
+          "feedImage": "https://th-i.thgim.com/public/incoming/y9m7y9/article71659894.ece/alternates/LANDSCAPE_1200/2026-11-03T063124Z_67379626_RC23GOA1QB4H_RTRMADP_3_IRAN-CRISIS-OMAN-HORMUZ.JPG",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/india-seafarer-killed-in-attack-on-ship-near-oman-mea-west-asia-conflict/article71659910.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/y9m7y9/article71659894.ece/alternates/LANDSCAPE_1200/2026-11-03T063124Z_67379626_RC23GOA1QB4H_RTRMADP_3_IRAN-CRISIS-OMAN-HORMUZ.JPG"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/targeting-civilian-infrastructure-must-end-mea-after-indian-national-killed-in-attack-on-ship-in-oman/articleshow/135485434.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135485577,imgsize-39704.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPS2NuSE5mVy01YUNOTlhhdTA0UEo5ZEVKeFZJeVE2NDhKZzlVUFFKNjhSY3loRU5HTlhmS05jcmdfQWdXbmExTDBjTUhoek16elpLc3lJYkxoRzU2dU85WC1XYllVeXoxRndsYno4bU9XR1FtczVZa1dzQ3BTa2VVbW1CRFBZX3FDa015TGZYNDFSTHllYjA4d1hVeG5uM3JxS0hHWnFLZUhpSkdWNXdaWmFaSTIzWUU?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSTFsUGY4TWJ1azlxc2VOLVVFSmtPLUZVbW9EZ2xjVU1Pclc2RXZ3QXpVSEtDNTlyS0lsT0trUmtQWWNSbG1ubnNXdjNFcHRzODdtUHdWV3Z2eTNHVjJ4c0JrN0k1WDFTd05FMTAwN3JGUFhJeEltazBZQUI5VFpvdzZ0OV83aU5BOXR5cHJXMHhhaTdVekZBY2VncnVZdk1YQXA4Zkp0ZzVtU2FjbEhMWE05T1NGNEhKY3A5RnN5bVotbW82TlFUVWdkONIB0gFBVV95cUxOb2JJMG5OV1RhMDRyZ0ZQYVZITzNKdlFaNlFENFVrNllNV09IbHM1MEJWNjBjdEhYV0dqSnN",
+              "source": "The Hindu",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-03T08:50:17.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 18.1,
+          "photo": {
+            "path": "work/photos/top/photo-top-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/india-seafarer-killed-in-attack-on-ship-near-oman-mea-west-asia-conflict/article71659910.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/y9m7y9/article71659894.ece/alternates/LANDSCAPE_1200/2026-11-03T063124Z_67379626_RC23GOA1QB4H_RTRMADP_3_IRAN-CRISIS-OMAN-HORMUZ.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Indian seafarer killed in attack on ship near Oman; 13 others rescued: MEA”. Reported by The Hindu · Times of India · Reuters — 3 independent newsrooms. Behind the text is a library photograph, Photo: The Hindu. It is not a photograph of this event."
+        },
+        {
+          "headline": "Russian bombing kills 29 people at Ukraine aid centre, Kyiv says",
+          "display": "Russian bombing kills 29 people at Ukraine aid centre, Kyiv says",
+          "original": "Russian bombing kills 29 people at Ukraine aid centre, Kyiv says",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/cjy56dndlyz0o?at_medium=RSS&at_campaign=rss",
+          "summary": "Officials say at least nine 3,000kg aerial bombs hit a southern Ukrainian village in what the president called an \"utterly horrific\" attack.",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ee1e/live/8480acc0-d6eb-11f1-a741-236ee91c2e25.png",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cjy56dndlyz0o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ee1e/live/8480acc0-d6eb-11f1-a741-236ee91c2e25.png"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/nov/03/russia-bombs-ukrainian-aid-centre-komyshuvakha",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/436bce2007dc08d0bcfdb3fe1f57b9790f46f3a1/213_0_3774_3019/master/3774.jpg?width=140&quality=85&auto=format&fit=max&s=3f8efb8327129f011f6c0a3cb6ed0f5a"
+            }
+          ],
+          "published": "2026-11-03T07:24:12.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 15.55,
+          "photo": {
+            "path": "work/photos/top/photo-top-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cjy56dndlyz0o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/ee1e/live/8480acc0-d6eb-11f1-a741-236ee91c2e25.png",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Russian bombing kills 29 people at Ukraine aid centre, Kyiv says”. Reported by BBC News · The Guardian — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "German bond yields rise as oil climbs ahead of US Midterm elections",
+          "display": "German bond yields rise as oil climbs ahead of US Midterm elections",
+          "original": "German bond yields rise as oil climbs ahead of US Midterm elections",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA MARKETS",
+          "source": "BBC News · NDTV · Economic Times",
+          "sourceNames": [
+            "BBC News",
+            "NDTV",
+            "Economic Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Adani Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/german-bond-yields-rise-as-oil-climbs-ahead-of-us-midterm-elections/articleshow/135490769.cms",
+          "summary": "German government bond yields rose as rebounding oil prices and caution ahead of the US midterm elections weighed on sentiment. The 10-year Bund yield climbed further from a two-month low, while investors assessed ECB rate expectations and global risk appetite.",
+          "feedImage": "https://img.etimg.com/photo/msid-135490769,imgsize-173898.cms",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cx240mrm3g8vo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/935d/live/479e54b0-d745-11f1-b441-2b33b063138f.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaUctSFpQYXVsZEZEdERJeHVnSGNHQzBRRHFqam9wOXhhTEJpdVNFaFNmNFRNUzZUOEVCUDk3U0ZLbUFHZ0Y1ZVUzSTZsUG14b0dnUlp4LWtjN0VoM3BpLVBCNDlJV2NUMkFSN19OMHF0bUJtaGI3MURLQW5KbnJTeEVnMWRxUHE5RGNyYmxGTThjOXoyQjRZVm9wdmZLdnlRNmVQSHZzUlp2QUl0UUU3TG5saF9ZbTJucllXV1B2V25pN0xTRXktZlNXdzFfTWhDeVHSAdoBQVVfeXFMT1pKX0VLSW1rbEctUDlGWWxKY0FKSHVsenpUUkdDNFBnRFloeVVQWHBCZUlZZk9",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQQ2lmdWtJYWRFRk1xR2FzZk53dnRiYmtmVmFzWUNtUVNtdzU5ckwyTWpodno0WTZseGh4TWU1TTVmdVRaN3hZclYzcm5XZDZZeWxsaDVvR1NHVkF5Ykk0bkFvaG9yTGNzREl3NzNXckp5V0ZwWVpFX1h2djcxZVN0T1I2XzY4SEgtS0Z5MGd3am5xbUNpT2g4REZJYkZhV2FTNl9Vd3JSdFk0a2pGd2ZtStIBuAFBVV95cUxNTUVoZU1Nb2x6NGxkaWVNdUlzZlBvNnF6aGJzS3p5OGpaZEtGSWRjMnFqV1RvelZ5dGhiMXFOTGJLMnhTZ1NNOFVqdDdhNWY4WEhZeGZjcDl",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/president-donald-trump-approval-near-record-low-at-32-percent-ahead-of-midterm-elections-report-12275371#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-11/3ojpnjkk_donald-trump_625x300_03_November_26.jpeg"
+            }
+          ],
+          "published": "2026-11-03T09:22:01.000Z",
+          "topic": "markets-india",
+          "section": "business",
+          "tier": "notable",
+          "score": 10.35,
+          "photo": {
+            "path": "work/photos/top/photo-top-4.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cx240mrm3g8vo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/935d/live/479e54b0-d745-11f1-b441-2b33b063138f.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “German bond yields rise as oil climbs ahead of US Midterm elections”. Reported by BBC News · NDTV · Economic Times — 3 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "top-1",
+          "story": "Indian seafarer killed in attack on ship near Oman; 13 others rescued: MEA",
+          "files": [
+            "data/editions/2026-11-03/top/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/top/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/top/1/alt.json",
+          "caption": "data/editions/2026-11-03/caption-top-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-2",
+          "story": "Russian bombing kills 29 people at Ukraine aid centre, Kyiv says",
+          "files": [
+            "data/editions/2026-11-03/top/2/slide-1.jpg",
+            "data/editions/2026-11-03/top/2/slide-2.jpg",
+            "data/editions/2026-11-03/top/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/top/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/top/2/alt.json",
+          "caption": "data/editions/2026-11-03/caption-top-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-3",
+          "story": "German bond yields rise as oil climbs ahead of US Midterm elections",
+          "files": [
+            "data/editions/2026-11-03/top/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/top/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/top/3/alt.json",
+          "caption": "data/editions/2026-11-03/caption-top-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Indian Sailor Killed In Attack On Cargo Vessel 'Al Jusufi' Off Oman Coast",
+          "display": "Indian Sailor Killed In Attack On Cargo Vessel 'Al Jusufi' Off Oman Coast",
+          "original": "Indian Sailor Killed In Attack On Cargo Vessel 'Al Jusufi' Off Oman Coast",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "NDTV · India Today",
+          "sourceNames": [
+            "NDTV",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNakdsME5pNS1HaDk1UWRQUFAyamJidERjVTM5YVdDaEY3dHgyV1lBU1drZm5YOFJ0SGVPS0RKZkExWW5ITmFDV2NzVDRnOFBEcjVUTW50d1I3dkV1MnhwN0MzOW1QNjRTWk84Q0I0eUVZR1I5aTZWa2stRTlnWGJYcnlYaUM5UklpNkcwRnFjMjV4OU9QVXIyOUZiXzM5clZmcWEycDE4LXFXZV9yVDUwVTRn0gG6AUFVX3lxTFBaeGFmWXBoa0RYUms1MDVCb0JpbFZCTnVTWEZKNE01RkJhbWpZSzl1elFlSS00Y1ZYa3U3YTlGX0lHc0FBRkZUaGJkZVFSaU5uQWxjaFA",
+          "summary": "Indian Sailor Killed In Attack On Cargo Vessel 'Al Jusufi' Off Oman Coast &nbsp;&nbsp; NDTV",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNakdsME5pNS1HaDk1UWRQUFAyamJidERjVTM5YVdDaEY3dHgyV1lBU1drZm5YOFJ0SGVPS0RKZkExWW5ITmFDV2NzVDRnOFBEcjVUTW50d1I3dkV1MnhwN0MzOW1QNjRTWk84Q0I0eUVZR1I5aTZWa2stRTlnWGJYcnlYaUM5UklpNkcwRnFjMjV4OU9QVXIyOUZiXzM5clZmcWEycDE4LXFXZV9yVDUwVTRn0gG6AUFVX3lxTFBaeGFmWXBoa0RYUms1MDVCb0JpbFZCTnVTWEZKNE01RkJhbWpZSzl1elFlSS00Y1ZYa3U3YTlGX0lHc0FBRkZUaGJkZVFSaU5uQWxjaFA",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQRjhyTFhLcEswazEycFcyY2I5RkdhU01ZYzZyUEhpcHAxX29YdmNWLXY0UEVDNEk5NUotcVJHR3Q2RHRBWHlYNDdaN2JZYXdHMW9ubmVUUV8tRVhlcXNwZVBqV0Y1aUNqNjV2WEthdjU1ZTZXd0I4RUJ5VnEzbmNaM1RIQ1JUV2dlOU9zNTdXVVF0ZVg1bHoteUlOdk5DTTN5NklERTdUWWI3UWh6QzlnWTFnVHRJQjg3eVMwS2Q5S3lYWFQ3SW5xZkZ30gHPAUFVX3lxTFBaVV9GN0FwWFVwcHlSdUJ2SHBIdnF0MlpyUFBEMDZWQkJDWHIzT3hjeldqVjVILXltaWpiWEo",
+              "source": "India Today",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-03T05:41:02.000Z",
+          "topic": "world",
+          "section": "india",
+          "tier": "lead",
+          "score": 14.9,
+          "articlePhotoError": "India Today: HTTP 400",
+          "photoError": "a library photograph would misrepresent a story about people in harm (searched \"(none)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Indian Sailor Killed In Attack On Cargo Vessel 'Al Jusufi' Off Oman Coast”. Reported by NDTV · India Today — 2 independent newsrooms. Behind the text is a brand graphic of concentric rings and a halftone pattern."
+        },
+        {
+          "headline": "India and Israel Vote Against Pakistan-Backed UN Arms Control Resolution",
+          "display": "India and Israel Vote Against Pakistan-Backed UN Arms Control Resolution",
+          "original": "India and Israel Vote Against Pakistan-Backed UN Arms Control Resolution",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Hindu · The Times of India · Open Magazine",
+          "sourceNames": [
+            "The Hindu",
+            "The Times of India",
+            "Open Magazine"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQXzdxYV9sOEp2MHBIUXVNVWI1NmtRdm1QemZkZUZkcnlJd0JYNlhMVVBKaHBxS1I0VXlJa1ZKVVEtQzgzakNNUGNvMTJOekxUalNYM2NDdEFZUXBHelFQUGUzTURBR0RONld2YmFCN3RGNVdOV0lJNjV6TmhYeVhUMktqY2tzenY5elVZeUpjZXFQZlVZaXROMlBzVDNqS3hsVnJ1bWJVd2IyUQ?oc=5",
+          "summary": "India and Israel Vote Against Pakistan-Backed UN Arms Control Resolution &nbsp;&nbsp; Open Magazine",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNWWlpd1hmVjdLVmZ4M2tKcXB1VTBKYkM5Q19faWhVUURiUzltTVNtVDNlbER3czBKY2lpRlZ5YWtsZXQxaXphbzgyWkNValZJRmxLWHZQUUZSeS1lVGY2N2NHc1otSHlaSFZLRW5SM21La05LRXJ0TV9SVVRzMHpNQllPa0RaYTVXUTNkWTRPeTBhWjFPZ3FFd2NkanA3bkdsZ2hDenI2Rlp3R2RoUExJZnhYLTZRTDZLRjFHOGtJaGZaYW00RlFFQzRaYTFsQdIB1AFBVV95cUxNaGpfaldKb0ZaWGh1S3EyWnlaODNJazZrY0ZSMHFMMGRpYmZlcFRuRjNFN3U4ZjN3Z1V",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQaGl1Z05fME53MVlMQnNnLVhnQVlISExENmVnSGFqTkNqSncwcGVrUlY2ek13VWJsX3FEUGNDdnZwS0hkSXRYM3FfQ2Ftbm55UWhOcG40RW5meDlwSVVPOFk5V3hrYWxBcmtHeHgwOXVBbVJNM3c2R0tHMXBMZTVUNWtEWm0yeWw2MjliNi1FZ3pJNTNQbnFiTS0zdno0T3ZCTGlkRzFWSDhjUV83VmZWREoya0JVam1OWUtkOWk0c2RVRF9VQ19rcmV1ZERpWHJKU2VyMlJnYUx2NUtSRFpmd09OclHSAeoBQVVfeXFMTkNsdmdCaDN1RUJqVXZtTFl4VzZZTVRYOFdZV3V",
+              "source": "The Times of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQXzdxYV9sOEp2MHBIUXVNVWI1NmtRdm1QemZkZUZkcnlJd0JYNlhMVVBKaHBxS1I0VXlJa1ZKVVEtQzgzakNNUGNvMTJOekxUalNYM2NDdEFZUXBHelFQUGUzTURBR0RONld2YmFCN3RGNVdOV0lJNjV6TmhYeVhUMktqY2tzenY5elVZeUpjZXFQZlVZaXROMlBzVDNqS3hsVnJ1bWJVd2IyUQ?oc=5",
+              "source": "Open Magazine",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-03T09:04:41.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.7,
+          "articlePhotoError": "Open Magazine: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "File photo: Vyacheslav Argenberg / CC BY 4.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Hampi,_India,_Stone_ornaments_at_Vijaya_Vitthala_Temple.jpg",
+            "query": "India",
+            "relevance": 0.13,
+            "title": "Hampi, India, Stone ornaments at Vijaya Vitthala Temple",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Hampi%2C_India%2C_Stone_ornaments_at_Vijaya_Vitthala_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1280",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India and Israel Vote Against Pakistan-Backed UN Arms Control Resolution”. Reported by The Hindu · The Times of India · Open Magazine — 3 independent newsrooms. Behind the text is a library photograph captioned “Hampi, India, Stone ornaments at Vijaya Vitthala Temple”, credited to Vyacheslav Argenberg / CC BY 4.0. It is not a photograph of this event."
+        },
+        {
+          "headline": "Bombay HC asks BMC to re-upload Dia Mirza’s firecracker appeal",
+          "display": "Bombay HC asks BMC to re-upload Dia Mirza’s firecracker appeal",
+          "original": "Bombay HC asks BMC to re-upload Dia Mirza’s firecracker appeal, says ‘deeply pained’ by controversy",
+          "truncated": true,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Hindu · Times of India",
+          "sourceNames": [
+            "The Hindu",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.thehindu.com/news/national/maharashtra/bombay-hc-asks-bmc-to-re-upload-dia-mirzas-firecracker-appeal-says-deeply-pained-by-controversy/article71659945.ece",
+          "summary": "The BJP forced the Mumbai municipal corporation administration to pull down a video message recorded by actor Dia Mirza for eco-friendly Deepavali",
+          "feedImage": "https://th-i.thgim.com/public/news/national/nmob9/article71659995.ece/alternates/LANDSCAPE_1200/dia%20mirza%20pti.png",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/maharashtra/bombay-hc-asks-bmc-to-re-upload-dia-mirzas-firecracker-appeal-says-deeply-pained-by-controversy/article71659945.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/news/national/nmob9/article71659995.ece/alternates/LANDSCAPE_1200/dia%20mirza%20pti.png"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/city/mumbai/unfortunate-bombay-hc-pulls-up-bmc-over-removal-of-dia-mirzas-eco-friendly-diwali-video-seeks-restoration/articleshow/135486372.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135488766,imgsize-265019.cms"
+            }
+          ],
+          "published": "2026-11-03T08:39:31.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.7,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/maharashtra/bombay-hc-asks-bmc-to-re-upload-dia-mirzas-firecracker-appeal-says-deeply-pained-by-controversy/article71659945.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/news/national/nmob9/article71659995.ece/alternates/LANDSCAPE_1200/dia%20mirza%20pti.png",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bombay HC asks BMC to re-upload Dia Mirza’s firecracker appeal”. Reported by The Hindu · Times of India — 2 independent newsrooms. Behind the text is a library photograph, Photo: The Hindu. It is not a photograph of this event."
+        },
+        {
+          "headline": "Two helicopters crash near Everest base camp, killing Indian tourist",
+          "display": "Two helicopters crash near Everest base camp, killing Indian tourist",
+          "original": "Two helicopters crash near Everest base camp, killing Indian tourist",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "Al Jazeera · Times of India",
+          "sourceNames": [
+            "Al Jazeera",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.aljazeera.com/video/newsfeed/2026/11/3/two-helicopters-crash-near-everest-base-camp-killing-indian-tourist?traffic_source=rss",
+          "summary": "Two helicopters have collided while preparing to land in Nepal’s Mount Everest region, killing an Indian tourist.",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/11/3/two-helicopters-crash-near-everest-base-camp-killing-indian-tourist?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/south-asia/one-killed-two-injured-as-helicopters-collide-near-mount-everest-in-nepal/articleshow/135481608.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135482601,imgsize-18744575.cms"
+            }
+          ],
+          "published": "2026-11-03T07:34:36.000Z",
+          "topic": "world",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "photoError": "every candidate failed to download (not an image (image/gif))",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Two helicopters crash near Everest base camp, killing Indian tourist”. Reported by Al Jazeera · Times of India — 2 independent newsrooms. Behind the text is a brand graphic of concentric rings and a halftone pattern."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Indian Sailor Killed In Attack On Cargo Vessel 'Al Jusufi' Off Oman Coast",
+          "files": [
+            "data/editions/2026-11-03/india/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/india/1/alt.json",
+          "caption": "data/editions/2026-11-03/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "India and Israel Vote Against Pakistan-Backed UN Arms Control Resolution",
+          "files": [
+            "data/editions/2026-11-03/india/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/india/2/alt.json",
+          "caption": "data/editions/2026-11-03/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Bombay HC asks BMC to re-upload Dia Mirza’s firecracker appeal",
+          "files": [
+            "data/editions/2026-11-03/india/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/india/3/alt.json",
+          "caption": "data/editions/2026-11-03/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Two helicopters crash near Everest base camp, killing Indian tourist",
+          "files": [
+            "data/editions/2026-11-03/india/4/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/india/4/alt.json",
+          "caption": "data/editions/2026-11-03/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Major test for Australia's social media ban begins in High Court",
+          "display": "Major test for Australia's social media ban begins in High Court",
+          "original": "Major test for Australia's social media ban begins in High Court",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · Al Jazeera · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera",
+            "The Guardian"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar",
+            "Scott Trust"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/ck79py02p1jlo?at_medium=RSS&at_campaign=rss",
+          "summary": "Lawyers for Reddit and a digital rights group are arguing the world-leading policy robs children of their right to free communication.",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2ab0/live/69114010-d75b-11f1-8f6b-d71817972456.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/ck79py02p1jlo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2ab0/live/69114010-d75b-11f1-8f6b-d71817972456.jpg"
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/11/3/australias-high-court-hears-bid-to-overturn-under-16s-social-media-ban?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/australia-news/2026/nov/03/reddit-under-16s-social-media-ban-australia-high-court",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/593f4c0d03990046121aef0f7507437a4c10e99e/1198_0_7857_6286/master/7857.jpg?width=140&quality=85&auto=format&fit=max&s=94c295a57275ccfd0522770e4c55d91d"
+            }
+          ],
+          "published": "2026-11-03T07:53:38.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.35,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/ck79py02p1jlo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/2ab0/live/69114010-d75b-11f1-8f6b-d71817972456.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Major test for Australia's social media ban begins in High Court”. Reported by BBC News · Al Jazeera · The Guardian — 3 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "Spanish footballer dies aged 30 after suffering cardiac arrest in on-field collision",
+          "display": "Spanish footballer dies aged 30 after suffering cardiac arrest in on-field collision",
+          "original": "Spanish footballer dies aged 30 after suffering cardiac arrest in on-field collision",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "BBC News · Times of India",
+          "sourceNames": [
+            "BBC News",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://timesofindia.indiatimes.com/sports/football/top-stories/spanish-footballer-dies-aged-30-a-day-after-cardiac-arrest-following-on-field-collision-with-goalkeeper/articleshow/135491042.cms",
+          "summary": "In a heartbreaking event, Jesus de Miguel, a 30-year-old striker for Tenerife, tragically died from a cardiac arrest while playing against FC Andorra. The incident unfolded after a collision with the goalkeeper, prompting medical personnel to rush to his aid both on the field and later in the ambulance. Sadly, their efforts were in vain.",
+          "feedImage": "https://static.toiimg.com/photo/msid-135491234,imgsize-102760.cms",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/sport/football/articles/ck62yvz046pjo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7ae7/live/95eedac0-d76a-11f1-a956-ff083523ef77.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/football/top-stories/spanish-footballer-dies-aged-30-a-day-after-cardiac-arrest-following-on-field-collision-with-goalkeeper/articleshow/135491042.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135491234,imgsize-102760.cms"
+            }
+          ],
+          "published": "2026-11-03T09:35:20.000Z",
+          "topic": "india",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.25,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/sport/football/articles/ck62yvz046pjo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/7ae7/live/95eedac0-d76a-11f1-a956-ff083523ef77.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Spanish footballer dies aged 30 after suffering cardiac arrest in on-field collision”. Reported by BBC News · Times of India — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "US carries out 'limited strikes' on Qeshm Island in Iran",
+          "display": "US carries out 'limited strikes' on Qeshm Island in Iran",
+          "original": "US carries out 'limited strikes' on Qeshm Island in Iran",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "The Guardian · Sky News",
+          "sourceNames": [
+            "The Guardian",
+            "Sky News"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Scott Trust"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "trust"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNNDZMeXJRb2V1VTZBSkg2YjJNUXhEMkZJMkZtUkNGMTJoOGZwUkptWTdVR1N4QUVSYTY4QnZ1ZFpodFFweTZGSlFUbkNxZWlSNUJKeHdMYmo4aDVSVTZMLVJwNXROeUVxcWVtYUlhV1Nib3hTRUo2RmZRUkZhUnBDZXZYSVRoVGd3VG5tZmpiZmRYSms1?oc=5",
+          "summary": "US carries out 'limited strikes' on Qeshm Island in Iran &nbsp;&nbsp; Sky News",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.theguardian.com/world/2026/nov/03/us-strikes-irans-qeshm-island",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/a507f65a0fdc95194e0fcde19ff9269175f70390/500_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=5a6b3474d5c77f470e55369507906489"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOd3daWnVFR1JkRnZ1NTVRbEE5Vk15QTVMR2p1WXJSRXh5TEFpc0FFV1JBdWJhNWVvWnEtNmQ0UGF6c3g0YW1zMmpnYVdLSXVBVEJDc25odUEtS25LeDB5VUE0aGlQenlweXhoUmVPMkRENFpTWm5hZFlISzUtMHBJLQ?oc=5",
+              "source": "The Guardian",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNNDZMeXJRb2V1VTZBSkg2YjJNUXhEMkZJMkZtUkNGMTJoOGZwUkptWTdVR1N4QUVSYTY4QnZ1ZFpodFFweTZGSlFUbkNxZWlSNUJKeHdMYmo4aDVSVTZMLVJwNXROeUVxcWVtYUlhV1Nib3hTRUo2RmZRUkZhUnBDZXZYSVRoVGd3VG5tZmpiZmRYSms1?oc=5",
+              "source": "Sky News",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-03T09:22:30.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.4,
+          "photoError": "every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US carries out 'limited strikes' on Qeshm Island in Iran”. Reported by The Guardian · Sky News — 2 independent newsrooms. Behind the text is a brand graphic of concentric rings and a halftone pattern."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Major test for Australia's social media ban begins in High Court",
+          "files": [
+            "data/editions/2026-11-03/world/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/world/1/alt.json",
+          "caption": "data/editions/2026-11-03/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Spanish footballer dies aged 30 after suffering cardiac arrest in on-field collision",
+          "files": [
+            "data/editions/2026-11-03/world/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/world/2/alt.json",
+          "caption": "data/editions/2026-11-03/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "US carries out 'limited strikes' on Qeshm Island in Iran",
+          "files": [
+            "data/editions/2026-11-03/world/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/world/3/alt.json",
+          "caption": "data/editions/2026-11-03/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "BLS E-Services Q2 Results: Net profit rises 12% YoY pc to Rs 20.5 cr",
+          "display": "BLS E-Services Q2 Results: Net profit rises 12% YoY pc to Rs 20.5 cr",
+          "original": "BLS E-Services Q2 Results: Net profit rises 12% YoY pc to Rs 20.5 cr",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA MARKETS",
+          "source": "Upstox · Economic Times",
+          "sourceNames": [
+            "Upstox",
+            "Economic Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://economictimes.indiatimes.com/markets/stocks/earnings/bls-e-services-q2-results-net-profit-rises-12-yoy-pc-to-rs-20-5-cr/articleshow/135490084.cms",
+          "summary": "BLS E-Services reported a 12.4 percent year-on-year increase in profit after tax for Q2 FY27. The total income for the quarter reached Rs 428.1 crore, up 55.1 percent year-on-year. Additionally, the company's operating EBITDA rose to Rs 28.8 crore, marking a 43.8 percent increase from the previous year. The Business Correspondent segment also achieved a Gross Transaction Value of over Rs 41,400 cr",
+          "feedImage": "https://img.etimg.com/photo/msid-135490084,imgsize-110292.cms",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPWEhrcURDOGkzN3JZSTI5NEx0aV8tWlBEdnQ3WU1mUFFwSE9ZTnFBZkV5aC1yYW5aU3puVFk5cXdtR2FSUW1jLU82N2cxSXNJTUZFVjdldUQwZUJGR1dQU05IVkhEMkVac1FSZWFzQkZKak5UX29QcEJMZHV0N2RNajByU1VHRTBXNWxuVnBMdW5lWEt6UnktRUg3ZjZTZ1JWN3hZaHFsRGpWLUxqTHFjaTlWNzljNnBmS2VjdWs3d0FMdzQwS3lqYVBsYUkyTXRnemc4clkzT3VwUEU0Z2syV09STzIxWER3bEFIYUFBcFVxTkVQTFRHLTI4bw?oc=5",
+              "source": "Upstox",
+              "feedImage": null
+            },
+            {
+              "link": "https://economictimes.indiatimes.com/markets/stocks/earnings/bls-e-services-q2-results-net-profit-rises-12-yoy-pc-to-rs-20-5-cr/articleshow/135490084.cms",
+              "source": "Economic Times",
+              "feedImage": "https://img.etimg.com/photo/msid-135490084,imgsize-110292.cms"
+            },
+            {
+              "link": "https://economictimes.indiatimes.com/markets/stocks/news/krbl-shares-rally-9-after-q2-net-profit-jumps-51-yoy/articleshow/135484252.cms",
+              "source": "Economic Times",
+              "feedImage": "https://img.etimg.com/photo/msid-135484252,imgsize-224240.cms"
+            }
+          ],
+          "published": "2026-11-03T09:01:01.000Z",
+          "topic": "markets-india",
+          "section": "business",
+          "tier": "notable",
+          "score": 7.8,
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: Economic Times",
+            "license": "publisher",
+            "pageUrl": "https://economictimes.indiatimes.com/markets/stocks/earnings/bls-e-services-q2-results-net-profit-rises-12-yoy-pc-to-rs-20-5-cr/articleshow/135490084.cms",
+            "query": "(the feed)",
+            "url": "https://img.etimg.com/photo/msid-135490084,imgsize-110292.cms",
+            "size": "1200×900",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “BLS E-Services Q2 Results: Net profit rises 12% YoY pc to Rs 20.5 cr”. Reported by Upstox · Economic Times — 2 independent newsrooms. Behind the text is a library photograph, Photo: Economic Times. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "BLS E-Services Q2 Results: Net profit rises 12% YoY pc to Rs 20.5 cr",
+          "files": [
+            "data/editions/2026-11-03/business/1/slide-1.jpg",
+            "data/editions/2026-11-03/business/1/slide-2.jpg",
+            "data/editions/2026-11-03/business/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/business/1/alt.json",
+          "caption": "data/editions/2026-11-03/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "UK also affected by cyber-attack which hit European supermarket fridges",
+          "display": "UK also affected by cyber-attack which hit European supermarket fridges",
+          "original": "UK also affected by cyber-attack which hit European supermarket fridges",
+          "truncated": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/ckq6ndq8l6v0o?at_medium=RSS&at_campaign=rss",
+          "summary": "Supermarkets in countries including Ireland, Sweden and Belgium reported fridges being hiked in temperature on Monday.",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d3db/live/57d6aa20-d769-11f1-a956-ff083523ef77.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cq1kd1nee80eo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/31c7/live/152ec730-d6c3-11f1-93e1-3b657b665bcf.jpg"
+            },
+            {
+              "link": "https://www.bbc.co.uk/news/videos/cmwyvrgk9p0ro?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7ffe/live/f76751a0-d6ee-11f1-93e1-3b657b665bcf.png"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/nov/02/supermarket-freezers-across-europe-hit-by-second-suspected-cyber-attack",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/47506f81531a77d5b27d52c5ed4d7ac3485d3802/528_0_5356_4284/master/5356.jpg?width=140&quality=85&auto=format&fit=max&s=bd257e87d40e0fdc3ad4b8c235a0da6b"
+            },
+            {
+              "link": "https://www.bbc.co.uk/news/articles/ckq6ndq8l6v0o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d3db/live/57d6aa20-d769-11f1-a956-ff083523ef77.jpg"
+            }
+          ],
+          "published": "2026-11-03T09:43:44.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 8.85,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cq1kd1nee80eo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/31c7/live/152ec730-d6c3-11f1-93e1-3b657b665bcf.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “UK also affected by cyber-attack which hit European supermarket fridges”. Reported by BBC News · The Guardian — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "UK also affected by cyber-attack which hit European supermarket fridges",
+          "files": [
+            "data/editions/2026-11-03/tech/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/tech/1/alt.json",
+          "caption": "data/editions/2026-11-03/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE",
+      "stories": [
+        {
+          "headline": "IIT Kanpur, BIT Mesra sign five-year pact for joint research, student exchanges",
+          "display": "IIT Kanpur, BIT Mesra sign five-year pact for joint research, student exchanges",
+          "original": "IIT Kanpur, BIT Mesra sign five-year pact for joint research, student exchanges",
+          "truncated": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "source": "India Today · ThePrint",
+          "sourceNames": [
+            "India Today",
+            "ThePrint"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZkZIaGJLcXdMeldnUHcxaUEyVi1oSGVYblFmcGNJYnozYmNZb3BaOEg4R3kzZDZPd0dOWjNpSkRDRmpnNjBrbGdwdkJ4cVNtU24xNThoNEJoTW8ycWVBQkhYcVpFVkFIOVZZZTZjSHdpMk5mbzI1cUdoS3lzTjVjWGtGWnAzV1V6TWszMTZCUUFEcWszR0IzLTd6Ykt5MmtCbHFxbUNyNkdXbU9kaTQ5VVB2cFZ6Q2RXWmZVTVZwWk4xSDZMcXFsOGV5Yks4a2NFXzlVV2doemRqLS01YnJ1Y1IzQ1gtaTVHWVHSAe8BQVVfeXFMTUd5NUZnWUE1VU00RVg3ZmJKczZsZ21",
+          "summary": "IIT Kanpur, BIT Mesra sign five-year pact for joint research, student exchanges &nbsp;&nbsp; India Today",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZkZIaGJLcXdMeldnUHcxaUEyVi1oSGVYblFmcGNJYnozYmNZb3BaOEg4R3kzZDZPd0dOWjNpSkRDRmpnNjBrbGdwdkJ4cVNtU24xNThoNEJoTW8ycWVBQkhYcVpFVkFIOVZZZTZjSHdpMk5mbzI1cUdoS3lzTjVjWGtGWnAzV1V6TWszMTZCUUFEcWszR0IzLTd6Ykt5MmtCbHFxbUNyNkdXbU9kaTQ5VVB2cFZ6Q2RXWmZVTVZwWk4xSDZMcXFsOGV5Yks4a2NFXzlVV2doemRqLS01YnJ1Y1IzQ1gtaTVHWVHSAe8BQVVfeXFMTUd5NUZnWUE1VU00RVg3ZmJKczZsZ21",
+              "source": "India Today",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQWDZZR3NFV1NxVmxtb1BpbEpFMFlEUzl2VHlpZUZjNzYwbk15eF9mQWdaUlRRM0tFUURtMThXa1BxVGNpOWJleHI2THAyWXowMjBPVUsyQWt4amFjNDdNX050VDZvcllOMWtiNW5tLXN5czNLYm1oQUtqbmRjaUFlTlpWVF9YaEc5RHd0NU5ycTJtM0pFODJsZHN6MVp0bGxYdDR2Z1F2MklSRm5iaG5CdUt1WVRIM1dLNzdr0gHAAUFVX3lxTFBnSXRCQmphZFJJVHFLX0VUaUhuN2pKdFA3NXVOaWFHbDNZM2dvYTdiM25DZUdwMmc3OHpiTWJaSU9hVnJfQ1BLMl8wSDR",
+              "source": "ThePrint",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-03T08:32:18.000Z",
+          "topic": "science",
+          "section": "science",
+          "tier": "notable",
+          "score": 7.95,
+          "articlePhotoError": "ThePrint: HTTP 400",
+          "photoError": "no image matched the story closely enough (searched \"BIT Mesra\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “IIT Kanpur, BIT Mesra sign five-year pact for joint research, student exchanges”. Reported by India Today · ThePrint — 2 independent newsrooms. Behind the text is a brand graphic of concentric rings and a halftone pattern."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "IIT Kanpur, BIT Mesra sign five-year pact for joint research, student exchanges",
+          "files": [
+            "data/editions/2026-11-03/science/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/science/1/alt.json",
+          "caption": "data/editions/2026-11-03/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "label": "HEALTH",
+      "stories": [
+        {
+          "headline": "Health Ministry Plans New Drug And Medical Device Import Gateways",
+          "display": "Health Ministry Plans New Drug And Medical Device Import Gateways",
+          "original": "Health Ministry Plans New Drug And Medical Device Import Gateways",
+          "truncated": false,
+          "usable": true,
+          "category": "HEALTH",
+          "source": "ANI News · NDTV",
+          "sourceNames": [
+            "ANI News",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "Sarkaritel.com"
+          ],
+          "owners": [
+            "ANI Media Pvt Ltd",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU0pSUEt4UWNpNU9UZjM1dDJjNjY3U1d1RVE0TlFwVHV5anp3b1I0NHVkOTlieFRqbzNYV2FtOVBnMGxtbklBZDNhcEo2RFNEc0JXY0dxNDJZcE14Mk4wckxVTFhKY2JWSEpnQ3RISk5sMVp3eEw1ZFpwU29KWWNXa19ZN3hZMHd0aEliXzI1TE8?oc=5",
+          "summary": "Health Ministry Plans New Drug And Medical Device Import Gateways &nbsp;&nbsp; Sarkaritel.com",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU0pSUEt4UWNpNU9UZjM1dDJjNjY3U1d1RVE0TlFwVHV5anp3b1I0NHVkOTlieFRqbzNYV2FtOVBnMGxtbklBZDNhcEo2RFNEc0JXY0dxNDJZcE14Mk4wckxVTFhKY2JWSEpnQ3RISk5sMVp3eEw1ZFpwU29KWWNXa19ZN3hZMHd0aEliXzI1TE8?oc=5",
+              "source": "Sarkaritel.com",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPcldxUFJQTW9OU2xKTmljWFd5YW5SbHFmbXFPQWFWeUpFOER0clFZazEwWHFvYVlvMVNRSFROQ0U2Yk1UbUtOd2ZXcWF6Q1FobjYzc29GZTVkbkJfTDRzaHlOb3pScGNqdTFZM3k1dlNNUkY0clozQ01PZUxMb0twMTlqQ3BKbnNFLWZXZUJfT1h3dFE1QW1vd29NVzhLN00xbjNyV2Q1ZURGXzFiU3dleGc0aFVyLVZNUnNQblN4aHJ4bVZnWV9KWHdRdDhaTTVvTDlmX0dWZW1sV2FfajVuSVFmQlYwV25abmV4UFJJTnVfMkZpZ2ZSclVsbUY?oc=5",
+              "source": "ANI News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc3RTQ1d2dWxnTkw1VzNWNE5aaGdWdFpNMDBWWEJRbG5GV1RKMmVVcGZCTzRTYVhwMU0yYUN3LWwxUXVDa1o5a2ljUlhKWU9WVVBJVTZRV2oyTkdUYzQ4dVBGUDM4WnZMNGpEa0tKblJhY0FGekh1dER2ejFtZ0RqeVdyMHQ0VkFfSkYxM2haQi1xdk0yZmNTN3kyc05mSGxVblhqUTk3N1N1UDliOHc?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-03T09:37:46.000Z",
+          "topic": "health",
+          "section": "health",
+          "tier": "notable",
+          "score": 7.95,
+          "articlePhotoError": "NDTV: the article declares no picture",
+          "photo": {
+            "path": "work/photos/health/photo-health-2.jpg",
+            "credit": "File photo: Unknown author Unknown author or not pro / Public Domain",
+            "license": "pdm",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Medical_Department_-_Sanitary_Service_-_Sanitation_-_A_German_device_turned_to_good_account_-_NARA_-_45499029.jpg",
+            "query": "Medical Device Import",
+            "relevance": 0.33,
+            "title": "Medical Department   Sanitary Service   Sanitation   A German device turned to good account   NARA   45499029",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Medical_Department_-_Sanitary_Service_-_Sanitation_-_A_German_device_turned_to_good_account_-_NARA_-_45499029.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1317",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Health Ministry Plans New Drug And Medical Device Import Gateways”. Reported by ANI News · NDTV — 2 independent newsrooms. Behind the text is a library photograph captioned “Medical Department Sanitary Service Sanitation A German device…”, credited to Unknown author Unknown author or not pro / Public Domain. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "health-1",
+          "story": "Health Ministry Plans New Drug And Medical Device Import Gateways",
+          "files": [
+            "data/editions/2026-11-03/health/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-03/health/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-03/health/1/alt.json",
+          "caption": "data/editions/2026-11-03/caption-health-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ]
+}
