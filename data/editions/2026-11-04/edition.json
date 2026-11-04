@@ -1,0 +1,843 @@
+{
+  "id": "2026-11-04",
+  "kind": "daily",
+  "builtAt": "2026-11-04T09:40:38.501Z",
+  "pool": 574,
+  "feedErrors": [
+    "indian-express: HTTP 403"
+  ],
+  "refusals": {
+    "read": 574,
+    "published": 7,
+    "refused": 229,
+    "consideredNotChosen": 338,
+    "byRule": {
+      "says nothing happened": {
+        "count": 116,
+        "samples": [
+          {
+            "title": "Delhi air quality worsens ahead of Diwali as firework restrictions enter force",
+            "source": "BBC News"
+          },
+          {
+            "title": "ANC under pressure to reverse South Africa decline",
+            "source": "BBC News"
+          },
+          {
+            "title": "Key moments from a night of midterm election firsts",
+            "source": "BBC News"
+          },
+          {
+            "title": "How sporting events are being impacted by Middle East conflict",
+            "source": "BBC News"
+          },
+          {
+            "title": "The transplanted Scot doing famous father proud in New Zealand",
+            "source": "BBC News"
+          },
+          {
+            "title": "Key takeaways from the 2026 midterm elections in California",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Who determines Iran’s fighting and negotiating position amid US threats?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Republicans fuming after Democrat Talarico flips Texas Senate blue",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "older than the window": {
+        "count": 82,
+        "samples": [
+          {
+            "title": "Film star Ranbir Kapoor on AI, movies and fatherhood",
+            "source": "BBC News"
+          },
+          {
+            "title": "What Florida jet audio and flight data tells us about its final moments",
+            "source": "BBC News"
+          },
+          {
+            "title": "'All this food is now useless': Piles of rubbish after shop freezers hit by cyber-attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "What we know about the alert app hack in Ukraine and Russia",
+            "source": "BBC News"
+          },
+          {
+            "title": "Why a US-Russia showdown left Morocco celebrating",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sinkholes, scarred land and scapegoats: the scourge of illegal gold mining in Johannesburg",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Sudanese diaspora and human rights groups denounce UAE nominee for UN top job",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Egypt fines prominent editor Lina Attalah and shuts independent news outlet Mada Masr",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "not news": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "Photos: Champions League and Tenerife fans pay tribute to De Miguel",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Video. Latest news bulletin | November 4th, 2026 – Morning",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "News in Pics | November 4, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Playing XI - NZ vs IND 1st ODI | India tour of New Zealand Squad",
+            "source": "Cricinfo"
+          },
+          {
+            "title": "South Africa Women vs India Women at Benoni, 1st T20I, 26 Dec 2026",
+            "source": "BCCI"
+          },
+          {
+            "title": "NZL vs IND: New Zealand vs India, 2nd ODI, 7 Nov 2026 – Match Details | India in New Zealand 2026/27 | Match Centre",
+            "source": "BCCI"
+          },
+          {
+            "title": "New Zealand vs India at Mount Maunganui, 4th ODI, 13 Nov 2026",
+            "source": "BCCI"
+          },
+          {
+            "title": "India Under-19s Women vs England Under-19s Women at Vadodara, 1st T20I, 26 Nov 2026",
+            "source": "BCCI"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Diabetes",
+            "source": "World Health Organization (WHO)"
+          },
+          {
+            "title": "Sanitation",
+            "source": "World Health Organization (WHO)"
+          },
+          {
+            "title": "Two centenaries in Mylapore/Santhome",
+            "source": "The Hindu"
+          },
+          {
+            "title": "What in the World",
+            "source": "BBC News"
+          },
+          {
+            "title": "Tech Life",
+            "source": "BBC News"
+          },
+          {
+            "title": "Middle East",
+            "source": "MUFG Research"
+          },
+          {
+            "title": "Sanitation",
+            "source": "World Health Organization (WHO)"
+          },
+          {
+            "title": "Diabetes",
+            "source": "World Health Organization (WHO)"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "ideaForge Technology shares: Drone stock jumps 5%; delivers 48% YTD returns | Should you buy after Q2 Results 2026?",
+            "source": "TradingView"
+          },
+          {
+            "title": "ideaForge Technology shares: Drone stock jumps 5%; delivers 48% YTD returns | Should you buy after Q2 Results 2026?",
+            "source": "Livemint"
+          },
+          {
+            "title": "Bharat Electronics shares gain 3% as Motilal raises target price after Q2; Elara Capital upgrades to Buy",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Bajaj Finserv shares rise 2%, extend gains after Q2 results. Why Jefferies reduced target price but still sees 34% upside",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Emcure Pharma shares hit 10% upper circuit after FY27 guidance hike; Jefferies raises target price by 8%",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Diwali 2026: Will banking stocks shine in Samvat 2083? Analysts list top picks",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "US midterm election results: What Trump & Republicans' loss means for India",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "US midterm election results: What Trump & Republicans' loss means for India",
+            "source": "The Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Meet Counterpoint Research at Japan Cloud & Datacenter Convention 2026",
+            "source": "Counterpoint Research"
+          },
+          {
+            "title": "Meet Amy Acton: Physician and former Ohio health director beats Vivek Ramaswamy to become Ohio’s first wo",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Entering the new Samvat: How to position your portfolio for long-term wealth creation",
+            "source": "Economic Times"
+          },
+          {
+            "title": "US midterm elections: Early Democratic wins rattle Wall Street",
+            "source": "Economic Times"
+          }
+        ]
+      }
+    }
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "top",
+      "label": "TOP STORIES",
+      "stories": [
+        {
+          "headline": "Spanish transport minister resigns after train crash killed 69 people",
+          "display": "Spanish transport minister resigns after train crash killed 69 people",
+          "original": "Spanish transport minister resigns after train crash killed 69 people",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · Al Jazeera · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera",
+            "The Guardian",
+            "Times of India"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar",
+            "Scott Trust",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "GB",
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "somebody is held to account"
+          ],
+          "link": "https://www.aljazeera.com/news/2026/11/4/spanish-transport-minister-resigns-after-train-crash-killed-69-people?traffic_source=rss",
+          "summary": "Oscar Puente says he could not 'continue in office' after two major train accidents in less than a year.",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c6wydqd4yxdyo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6eee/live/c7353ed0-d81e-11f1-a701-fddedf244c16.jpg"
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/11/4/spanish-transport-minister-resigns-after-train-crash-killed-69-people?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/nov/03/spain-transport-minister-oscar-puente-resigns-deadly-train-crash",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/87ed16bf606ca94cb0176e05a3d9a12455babf27/823_250_3176_2542/master/3176.jpg?width=140&quality=85&auto=format&fit=max&s=ffc8a58088a475c1495e4aa15b274d66"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/europe/cannot-remain-in-office-spain-transport-minister-quits-six-days-after-train-disaster-kills-69/articleshow/135518690.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135518750,imgsize-111070.cms"
+            }
+          ],
+          "published": "2026-11-04T07:18:08.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 19.85,
+          "photo": {
+            "path": "work/photos/top/photo-top-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c6wydqd4yxdyo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/6eee/live/c7353ed0-d81e-11f1-a701-fddedf244c16.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Spanish transport minister resigns after train crash killed 69 people”. Reported by BBC News · Al Jazeera · The Guardian — 4 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "Georgia elects first Black woman governor in US",
+          "display": "Georgia elects first Black woman governor in US",
+          "original": "Georgia elects first Black woman governor in US",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · Al Jazeera · NDTV",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera",
+            "NDTV"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar",
+            "Adani Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/video/newsfeed/2026/11/4/us-elects-its-first-black-woman-governor?traffic_source=rss",
+          "summary": "Al Jazeera’s Matthew Torres reports on the historic gubernatorial election win in Georgia.",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c9146d88pl32o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ee47/live/138d4020-d80b-11f1-915d-779ac405bbbc.jpg"
+            },
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/11/4/us-elects-its-first-black-woman-governor?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTmR2c3IweGNaT19iUk1iUTd0Q2kwcEE1eVFvajJRMWc1OWp1X0hJX2dJTWg2U3dqcl9rcjhLVERHZXNDcUlfZk5KTW5EYmFBQjFQb3NselEyZXR6T0NfWm5kWnVpYWZPR0tvRkpEdlp5SXhPempCdy1JUERsa3FKQkY3WDNfTG5acWM2MERHMGxLamJicFMwWEZPazNOa0Q4MU5wc0dhN1JnNnRsNTJfa2RwMmhqalo2bWU5ajg0MzRoUE5CSUFSQ1h3X0UxeTkyM2U00gHbAUFVX3lxTE01SmQ2aUJmUVBISF83UnlyUzhNRmhDZ200VDNpNVJwOF9PSDlqZ19yVU84U0h",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-04T08:19:27.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.35,
+          "photo": {
+            "path": "work/photos/top/photo-top-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c9146d88pl32o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/ee47/live/138d4020-d80b-11f1-915d-779ac405bbbc.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Georgia elects first Black woman governor in US”. Reported by BBC News · Al Jazeera · NDTV — 3 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "India Science and Technology Scoreboard: NITI Aayog Launch",
+          "display": "India Science and Technology Scoreboard: NITI Aayog Launch",
+          "original": "India Science and Technology Scoreboard: NITI Aayog Launch",
+          "truncated": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "source": "News On AIR · Vajiram & Ravi · Swarajya",
+          "sourceNames": [
+            "News On AIR",
+            "Vajiram & Ravi",
+            "Swarajya"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Government of India"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNSzRLMS13aHp6ZkpZZWFfNC1oVW5BTmVLS2R0NnVvVjM3T3NQQ2VWSVBFQXI5OGFaNE5QZk5KZl9yZ2p5dGI2Zy1HaDI3Y0tVQWtyTjlucHpsQ1BoTlRBcFFKVkNDM2dlcDRXWjRsdFlCb0ZCTEJsMHc5WS1zdnlHdHpNanFzbElmV0E4?oc=5",
+          "summary": "India Science and Technology Scoreboard: NITI Aayog Launch &nbsp;&nbsp; Vajiram & Ravi",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNeTRZNmNCcnNaN1pJcEs4U2pWY1lXY0xfT2k4cF9CLVFsRG15ZmRDdnhUWmNLR2dSMlp3LUlBZzI3UDIyRnRKQTJVZHhVZWg3bGxmQWtOdVdsLW11MEtZNGlkMEJPZTdsc0FXS1RrcTd0MG5HZnZtRWhxaHJkZ1lLNFlqeUZLZDYzOUYxMXdzNEUyRGJiblVwR0g5TUdpZUJpdTZhVkVsbTF3VGJRcjJXSnZJZnBaQXY0RFlnc3gtcTZVckU?oc=5",
+              "source": "News On AIR",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNSzRLMS13aHp6ZkpZZWFfNC1oVW5BTmVLS2R0NnVvVjM3T3NQQ2VWSVBFQXI5OGFaNE5QZk5KZl9yZ2p5dGI2Zy1HaDI3Y0tVQWtyTjlucHpsQ1BoTlRBcFFKVkNDM2dlcDRXWjRsdFlCb0ZCTEJsMHc5WS1zdnlHdHpNanFzbElmV0E4?oc=5",
+              "source": "Vajiram & Ravi",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOZTVqc2VOVnF1eDlzcEFINFpFOHFycVJXbnhsWEVxSC1ETm8yajl6WXBndkhfY3ZpN2QwVW1DVnNDMUVwbFJmT3ZQaktjQy1RM1ZLSElidTJLZGpfbmozbm1YMW5YRGJoczVyN3ZwTlVOWmhHcVJzR2NPczU0REdrMGY3UFFnT2s1Y29PWnlCTjJGTVlGQjFiMV9DUmhFc1pOMUhOWmFmbWZoOGFUNmllM2RBX3k4QWNZUElVdGVhZXBaU1ltdmVNaXpxeTJrT2J0VDE1bkVwSi02RTNOZ21RR1VfVFJONzZ2QXFZMWNLdGpHTjJLVWhZ0gGHAkFVX3lxTFA1LXB0OWQta2l",
+              "source": "Swarajya",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-04T08:45:17.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 9.85,
+          "articlePhotoError": "Swarajya: HTTP 400",
+          "photo": {
+            "path": "work/photos/top/photo-top-4.jpg",
+            "credit": "File photo: Biswarup Ganguly / CC BY 3.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Science_and_Technology_Heritage_of_India_-_Science_Exploration_Hall_-_Science_City_-_Kolkata_2016-03-29_3120.JPG",
+            "query": "India Science",
+            "relevance": 0.5,
+            "title": "Science and Technology Heritage of India   Science Exploration Hall   Science City   Kolkata 2016 03 29 3120",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Science_and_Technology_Heritage_of_India_-_Science_Exploration_Hall_-_Science_City_-_Kolkata_2016-03-29_3120.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1275",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “India Science and Technology Scoreboard: NITI Aayog Launch”. Reported by News On AIR · Vajiram & Ravi · Swarajya — 3 independent newsrooms. Behind the text is a library photograph captioned “Science and Technology Heritage of India Science Exploration Hall…”, credited to Biswarup Ganguly / CC BY 3.0. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "top-1",
+          "story": "Spanish transport minister resigns after train crash killed 69 people",
+          "files": [
+            "data/editions/2026-11-04/top/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-04/top/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-04/top/1/alt.json",
+          "caption": "data/editions/2026-11-04/caption-top-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-2",
+          "story": "Georgia elects first Black woman governor in US",
+          "files": [
+            "data/editions/2026-11-04/top/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-04/top/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-04/top/2/alt.json",
+          "caption": "data/editions/2026-11-04/caption-top-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-3",
+          "story": "India Science and Technology Scoreboard: NITI Aayog Launch",
+          "files": [
+            "data/editions/2026-11-04/top/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-04/top/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-04/top/3/alt.json",
+          "caption": "data/editions/2026-11-04/caption-top-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "US Gets 1st Muslim Senator As Abdul El-Sayed Wins Michigan Senate Race",
+          "display": "US Gets 1st Muslim Senator As Abdul El-Sayed Wins Michigan Senate Race",
+          "original": "US Gets 1st Muslim Senator As Abdul El-Sayed Wins Michigan Senate Race",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "Al Jazeera · NDTV",
+          "sourceNames": [
+            "Al Jazeera",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.ndtv.com/world-news/us-midterms-america-gets-1st-muslim-senator-as-democrat-abdul-el-sayed-wins-michigan-senate-race-12281218#publisher=newsstand",
+          "summary": "The Michigan doctor won despite a last-minute hiccup in his campaign when Congresswoman Haley Stevens, who lost the Democratic primary to El-Sayed, came out in support of Rogers at the 11th hour.",
+          "feedImage": "https://c.ndtvimg.com/2026-11/9uosttqo_abdul-elsayed-_625x300_04_November_26.jpeg",
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/11/4/democrat-abdul-el-sayed-wins-election-to-us-senate-from-michigan-2?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/11/4/el-sayed-defeats-rogers-to-win-senate-seat-in-michigan?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/us-midterms-america-gets-1st-muslim-senator-as-democrat-abdul-el-sayed-wins-michigan-senate-race-12281218#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-11/9uosttqo_abdul-elsayed-_625x300_04_November_26.jpeg"
+            }
+          ],
+          "published": "2026-11-04T08:39:42.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photoError": "every candidate failed to download (HTTP 403)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “US Gets 1st Muslim Senator As Abdul El-Sayed Wins Michigan Senate Race”. Reported by Al Jazeera · NDTV — 2 independent newsrooms. Behind the text is a brand graphic of concentric rings and a halftone pattern."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "US Gets 1st Muslim Senator As Abdul El-Sayed Wins Michigan Senate Race",
+          "files": [
+            "data/editions/2026-11-04/india/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-04/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-04/india/1/alt.json",
+          "caption": "data/editions/2026-11-04/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Binance says fake job interviews used as part of $6.3bn crypto hack",
+          "display": "Binance says fake job interviews used as part of $6.3bn crypto hack",
+          "original": "Binance says fake job interviews used as part of $6.3bn crypto hack",
+          "truncated": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "link": "https://www.bbc.co.uk/news/articles/ck5ynwz9gy67o?at_medium=RSS&at_campaign=rss",
+          "summary": "An engineer was contacted through a legitimate job-hunting platform and invited to bogus job interviews with fake company representatives, Binance says.",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b517/live/8d68c970-d7a0-11f1-84dd-e55f4bec0ecd.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/ck5ynwz9gy67o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b517/live/8d68c970-d7a0-11f1-84dd-e55f4bec0ecd.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/technology/2026/nov/02/binance-cryptocurrency-exchange-hack",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/5a2878d35143dc13d3a8fd841eed958d041cea3c/204_0_3267_2613/master/3267.jpg?width=140&quality=85&auto=format&fit=max&s=5fda70b85bb3ee904f5b16d17aab6e6c"
+            }
+          ],
+          "published": "2026-11-03T16:19:29.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.525,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/ck5ynwz9gy67o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/b517/live/8d68c970-d7a0-11f1-84dd-e55f4bec0ecd.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Binance says fake job interviews used as part of $6.3bn crypto hack”. Reported by BBC News · The Guardian — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "South Africans vote in local elections seen as test for embattled ANC",
+          "display": "South Africans vote in local elections seen as test for embattled ANC",
+          "original": "South Africans vote in local elections seen as test for embattled ANC",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "Al Jazeera · The Guardian",
+          "sourceNames": [
+            "Al Jazeera",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/11/4/south-africans-vote-in-local-elections-seen-as-test-for-embattled-anc?traffic_source=rss",
+          "summary": "Municipal failures have contributed to declining public trust, President Cyril Ramaphosa has admitted.",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/11/4/south-africans-vote-in-local-elections-seen-as-test-for-embattled-anc?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/nov/04/anc-south-africa-local-elections-water-outages-power-cuts",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/ab849d0dfce7fca0440c040983efe4e27460cf1e/1440_0_7200_5760/master/7200.jpg?width=140&quality=85&auto=format&fit=max&s=d1afb9ab291e0f9db2fa068014f10740"
+            }
+          ],
+          "published": "2026-11-04T06:57:06.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.1,
+          "photoError": "every candidate failed to download (only 7 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “South Africans vote in local elections seen as test for embattled ANC”. Reported by Al Jazeera · The Guardian — 2 independent newsrooms. Behind the text is a brand graphic of concentric rings and a halftone pattern."
+        },
+        {
+          "headline": "'Americans Said No To War': Top Iran Negotiator On Trump's Midterm Setback",
+          "display": "'Americans Said No To War': Top Iran Negotiator On Trump's Midterm Setback",
+          "original": "'Americans Said No To War': Top Iran Negotiator On Trump's Midterm Setback",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "NDTV · Times of India",
+          "sourceNames": [
+            "NDTV",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.ndtv.com/world-news/donald-trumps-us-midterm-elections-setback-americans-said-no-to-middle-east-war-says-top-iran-negotiator-mohammad-bagher-ghalibaf-12281058#publisher=newsstand",
+          "summary": "Democrats seized control of the US Congress, delivering a major setback to Donald Trump.",
+          "feedImage": "https://c.ndtvimg.com/2026-11/valfhpls_mohammad-bagher-ghalibaf-donald-trump_625x300_04_November_26.jpeg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOUklsb2gxWmItUXVLMlFCVms2UDZqLUFxdHoyZHgtNjZPRHF0dm5pSFc5dUpzaWYwdjZIcGMwM3FHWnI1dGlxMi05M2hIalYxRmgxaF96WC1VSF8tREpRUXJTR21ULUM4akVEdV8yVklWckY3V3JSMm1qVEJnTDdwaC1MejN0Rm92ZFBRNXI4N2dqbEFud09fU3FTTjJwc2pJVHc1ZEVEYU03Uzg4NGZXend6YkR1dVhGdGIzZTNqOTNzRGQ2S3hwYW03UjFfRzZKVlN1YVU1QXBVTHc0WW5sWXh1cDZhLW9FSWFUZ1hLUGF2LUptZnBpd25tMnZ6c2fSAYcCQVVfeXFMTmY",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/donald-trumps-us-midterm-elections-setback-americans-said-no-to-middle-east-war-says-top-iran-negotiator-mohammad-bagher-ghalibaf-12281058#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-11/valfhpls_mohammad-bagher-ghalibaf-donald-trump_625x300_04_November_26.jpeg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/us/us-mid-term-elections/news/iran-war-inflation-or-trump-fatigue-what-drove-democrats-midterm-surge/articleshow/135526305.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135526573,imgsize-91660.cms"
+            }
+          ],
+          "published": "2026-11-04T07:14:37.000Z",
+          "topic": "india",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/world/us/us-mid-term-elections/news/iran-war-inflation-or-trump-fatigue-what-drove-democrats-midterm-surge/articleshow/135526305.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-135526573,imgsize-91660.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Americans Said No To War': Top Iran Negotiator On Trump's Midterm Setback”. Reported by NDTV · Times of India — 2 independent newsrooms. Behind the text is a library photograph, Photo: Times of India. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Binance says fake job interviews used as part of $6.3bn crypto hack",
+          "files": [
+            "data/editions/2026-11-04/world/1/slide-1.jpg",
+            "data/editions/2026-11-04/world/1/slide-2.jpg",
+            "data/editions/2026-11-04/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-11-04/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-04/world/1/alt.json",
+          "caption": "data/editions/2026-11-04/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "South Africans vote in local elections seen as test for embattled ANC",
+          "files": [
+            "data/editions/2026-11-04/world/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-04/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-04/world/2/alt.json",
+          "caption": "data/editions/2026-11-04/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "'Americans Said No To War': Top Iran Negotiator On Trump's Midterm Setback",
+          "files": [
+            "data/editions/2026-11-04/world/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-04/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-04/world/3/alt.json",
+          "caption": "data/editions/2026-11-04/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ]
+}
