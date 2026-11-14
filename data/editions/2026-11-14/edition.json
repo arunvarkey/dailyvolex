@@ -1,0 +1,1334 @@
+{
+  "id": "2026-11-14",
+  "kind": "daily",
+  "builtAt": "2026-11-14T09:15:26.013Z",
+  "pool": 573,
+  "feedErrors": [
+    "indian-express: HTTP 403"
+  ],
+  "refusals": {
+    "read": 573,
+    "published": 13,
+    "refused": 253,
+    "consideredNotChosen": 307,
+    "byRule": {
+      "says nothing happened": {
+        "count": 120,
+        "samples": [
+          {
+            "title": "The Peruvian city that has embraced Pope Leo as one of its own",
+            "source": "BBC News"
+          },
+          {
+            "title": "How the Jensen Huang scandal created a headache for business-friendly Singapore",
+            "source": "BBC News"
+          },
+          {
+            "title": "Protesters heckle Hakeem Jeffries at Democratic conference",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "The ANC’s implosion was decades in the making",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Ukraine is running out of options, and Russia knows it",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Siege fuels disease fears in Yemen’s Taiz",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Could one daily pill narrow the diabetes treatment gap in the Global South?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Paranoid or practical? Britain’s ‘Be Ready’ citizen campaign",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "older than the window": {
+        "count": 105,
+        "samples": [
+          {
+            "title": "African Miss Universe beauty queens in limbo as US visa restrictions bite",
+            "source": "BBC News"
+          },
+          {
+            "title": "Will the Eurovision Song Contest succeed in Asia?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Military cemetery decorum: The tradition behind Hegseth's Veterans Day reprimand",
+            "source": "BBC News"
+          },
+          {
+            "title": "'We've got to run': Inside ruined Ukraine power plant under constant drone threat",
+            "source": "BBC News"
+          },
+          {
+            "title": "Zimbabwean author Simbarashe Kundizeza cleared of using AI to write prize-winning story",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Lewis Hamilton visits Egypt’s Rafah crossing and Gaza aid facilities",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Collision of two trains in Egypt kills at least seven",
+            "source": "The Guardian"
+          },
+          {
+            "title": "How African philosophies inspired a new approach to staging film festivals in Manchester",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "not news": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Watch: Cruise ship seen sinking after collision with cargo ship in New Orleans",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Divers explore US ship sunk off Florida coast to create new reef",
+            "source": "BBC News"
+          },
+          {
+            "title": "Canada’s Carney touts Philippine trade deal on Asia tour",
+            "source": "Al Arabiya English"
+          },
+          {
+            "title": "Watch: Passengers jump into water as luxury ship collides with tanker on Mississippi River",
+            "source": "Times of India"
+          },
+          {
+            "title": "Watch: Rahul Gandhi rides pillion with gig worker during Hyderabad rally",
+            "source": "Times of India"
+          },
+          {
+            "title": "NZ vs IND, 2026: Kuldeep Yadav released from Test squad; Gurnoor Brar included",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "NZ vs IND, 3rd ODI, India tour of New Zealand 2026 - Commentary",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "NZ vs IND 5th ODI: India's misfiring batting seeks strong finish in Mount Maunganui",
+            "source": "Cricbuzz"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "India Kashmir Boat Race",
+            "source": "Post Register"
+          },
+          {
+            "title": "Philippines ASEAN Canada",
+            "source": "Post Register"
+          },
+          {
+            "title": "New Audi A5 spied in India",
+            "source": "CarWale"
+          },
+          {
+            "title": "Economic Key Facts Germany",
+            "source": "kpmg.com"
+          },
+          {
+            "title": "Business Rates: Budget 2026",
+            "source": "Newmark"
+          },
+          {
+            "title": "Tech Now",
+            "source": "BBC News"
+          },
+          {
+            "title": "World Diabetes Day",
+            "source": "World Health Organization (WHO)"
+          },
+          {
+            "title": "A Note of Thanks",
+            "source": "Boston University"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Opinion: Opinion: Jensen Huang's Rise, Fall And America's Silicon Achilles' Heel",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion: Sonia Gandhi, 'Belonging' And Why This Story Lies On Other Side Of Politics - By Shashi Tharoor",
+            "source": "NDTV"
+          },
+          {
+            "title": "Column | 4 reasons to eat dark chocolate every day, according to science",
+            "source": "The Washington Post"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Wall Street’s wild ride delivers big paydays and bigger bruises",
+            "source": "Economic Times"
+          },
+          {
+            "title": "MAN Industries PAT rises to Rs 82 cr in Q2",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Razorpay, Sembcorp Green Infra get Sebi nod to float IPOs",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "MoSPI Committee Recommends Dedicated Accounts For AI, Data And R&D Economy",
+            "source": "KNN India"
+          },
+          {
+            "title": "6 out of 10 top performing largecap stocks in November delivered multibagger returns in long run. Do you own any?",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Meet Hargurjit Singh Minhas, who returned to Punjab after eight years in Greece and built a sugarcane bus",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Dyania Health, NVIDIA partner on AI analysis of patient records",
+            "source": "MobiHealthNews"
+          }
+        ]
+      }
+    }
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "top",
+      "label": "TOP STORIES",
+      "stories": [
+        {
+          "headline": "CRPF removes jawan from service for posting death threat to Commander on social media",
+          "display": "CRPF removes jawan from service for posting death threat to Commander on social media",
+          "original": "CRPF removes jawan from service for posting death threat to Commander on social media",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Hindu · Times of India",
+          "sourceNames": [
+            "The Hindu",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/crpf-removes-jawan-from-service-for-posting-death-threat-to-commander-on-social-media/article71701093.ece",
+          "summary": "The battalion’s Commanding Officer conducted an inquiry, following which the jawan was terminated from service on Friday (November 13, 2026)",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/crpf-removes-jawan-from-service-for-posting-death-threat-to-commander-on-social-media/article71701093.ece",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/crpf-terminates-jawan-for-threatening-to-kill-commander-in-social-media-post/articleshow/135825169.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135825624,imgsize-1917223.cms"
+            }
+          ],
+          "published": "2026-11-14T08:10:24.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 16.1,
+          "photo": {
+            "path": "work/photos/top/photo-top-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/crpf-terminates-jawan-for-threatening-to-kill-commander-in-social-media-post/articleshow/135825169.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-135825624,imgsize-1917223.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CRPF removes jawan from service for posting death threat to Commander on social media”. Reported by The Hindu · Times of India — 2 independent newsrooms. Behind the text is a library photograph, Photo: Times of India. It is not a photograph of this event."
+        },
+        {
+          "headline": "Microsoft announces full recovery from global outage",
+          "display": "Microsoft announces full recovery from global outage",
+          "original": "Microsoft announces full recovery from global outage",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · NHKニュース · Northeastern Global News",
+          "sourceNames": [
+            "BBC News",
+            "NHKニュース",
+            "Northeastern Global News",
+            "Al Jazeera"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "QA"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1QblhJcHAtRjQ2SzFiYjRFSkVycXBQM0hHdTJqVU9MWVhpNDJ0LUEtcW1KaG8tZ2JXR3gyck9PSUlTS0hCUlk3LWdNSHFvbU1palg2RjZzLVZWaEs4cnBJcDJGdw?oc=5",
+          "summary": "Microsoft announces full recovery from global outage &nbsp;&nbsp; NHKニュース",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c6rrg51rkz09o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5f18/live/9b3a5370-df98-11f1-a9ad-6774a3284d10.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8yR053WENWTzRjZE9uRHZQSHVQNWNydGxacVlYRzlMNW0xTndLMG1kVWxhczZMRDJyM0JEaWYxZ1Jua19jRkRfYjZsV3pWMGpqLTBubVBTNWpTeEU?oc=5",
+              "source": "BBC",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1QblhJcHAtRjQ2SzFiYjRFSkVycXBQM0hHdTJqVU9MWVhpNDJ0LUEtcW1KaG8tZ2JXR3gyck9PSUlTS0hCUlk3LWdNSHFvbU1palg2RjZzLVZWaEs4cnBJcDJGdw?oc=5",
+              "source": "NHKニュース",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbW5CV3htWXNNYTFBaWJUTllaXzVjV3RDZC13ZE5xZ09WQi1SYUxEUUI3YjJCYzdrRnh1MGhnY2tFRmhiWnNzVnBaZEQ4d3IweHBQaGE5cy1XT1prckFWek1hcEZDSURoMDh3b1Qxc1FhXy0ycEMyXzc0aThNbDhreUdaZGNnNEIyUEE?oc=5",
+              "source": "Northeastern Global News",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-14T07:30:56.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 14.85,
+          "photo": {
+            "path": "work/photos/top/photo-top-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c6rrg51rkz09o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/5f18/live/9b3a5370-df98-11f1-a9ad-6774a3284d10.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Microsoft announces full recovery from global outage”. Reported by BBC News · NHKニュース · Northeastern Global News — 4 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "Flights slowly resume after US aviation agency lifts nationwide ground stop",
+          "display": "Flights slowly resume after US aviation agency lifts nationwide ground stop",
+          "original": "Flights slowly resume after US aviation agency lifts nationwide ground stop",
+          "truncated": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "source": "The Indian Express · The Guardian",
+          "sourceNames": [
+            "The Indian Express",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "GB"
+          ],
+          "fundings": [
+            "commercial",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "says how many people it happened to"
+          ],
+          "link": "https://www.theguardian.com/world/2026/nov/13/faa-nationwide-ground-stop-flights",
+          "summary": "Transportation secretary Sean Duffy says the airspace is now open and the problem has been identified Chaos at US airports as stoppage grinds travel plans to a halt What to know about the rare nationwide ground stop issued by the FAA Flights in the US have slowly started resuming after being grounded for several hours on Friday due to a major communications outage, but authorities have warned that",
+          "feedImage": "https://i.guim.co.uk/img/media/81eae192052ffa6405a52ee2ee448552f4d92481/683_0_6827_5464/master/6827.jpg?width=140&quality=85&auto=format&fit=max&s=fd2dbf21f21395c9bf79c41eeb755986",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPT2Q0SzAwUVBUNGJFaF95SzRTUlZRc0dsRXZhcjJtZU5DT1VXTUVyeTZaVzZ2RUlYRnp4M3p3ZXRYNlg1cHlTaFp6Q2xWdmdFZjBMVTdoeVNPNlQ5MzZDbTNUcVpaQWdNbDBjeGFoYWE1cG1OMTJSTUJuMVViQzItellGSjEweFBuOG1JQi15d0diaFI4czhvcy1pMHkyMDhac1RGTjB6LVJPWkoxX2RVWWdXZ1VIeGRQeWxIRUJqamTSAccBQVVfeXFMTzBueGhXd1ZKcWlBZFBWcmJoaHFlOV9WcGk1bTdUSmI2ajZhaVlFYy05X3NJeUl5Tmg1WW1QSjVlR0lGX1JBcVV",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/nov/13/faa-nationwide-ground-stop-flights",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/81eae192052ffa6405a52ee2ee448552f4d92481/683_0_6827_5464/master/6827.jpg?width=140&quality=85&auto=format&fit=max&s=fd2dbf21f21395c9bf79c41eeb755986"
+            }
+          ],
+          "published": "2026-11-14T02:15:53.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "significant",
+          "score": 10.95,
+          "photoError": "every candidate failed to download (only 5 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Flights slowly resume after US aviation agency lifts nationwide ground stop”. Reported by The Indian Express · The Guardian — 2 independent newsrooms. Behind the text is a brand graphic of concentric rings and a halftone pattern."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "top-1",
+          "story": "CRPF removes jawan from service for posting death threat to Commander on social media",
+          "files": [
+            "data/editions/2026-11-14/top/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/top/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/top/1/alt.json",
+          "caption": "data/editions/2026-11-14/caption-top-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-2",
+          "story": "Microsoft announces full recovery from global outage",
+          "files": [
+            "data/editions/2026-11-14/top/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/top/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/top/2/alt.json",
+          "caption": "data/editions/2026-11-14/caption-top-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-3",
+          "story": "Flights slowly resume after US aviation agency lifts nationwide ground stop",
+          "files": [
+            "data/editions/2026-11-14/top/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/top/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/top/3/alt.json",
+          "caption": "data/editions/2026-11-14/caption-top-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "reel",
+          "id": "top-reel",
+          "files": [
+            "data/editions/2026-11-14/top/reel.mp4"
+          ],
+          "cover": "data/editions/2026-11-14/top/1/slide-1.jpg",
+          "caption": "data/editions/2026-11-14/caption-top-1.txt",
+          "alts": "",
+          "noAlts": "Instagram does not accept alt text on a reel; the caption carries the headline.",
+          "seconds": 11,
+          "bytes": 2078857,
+          "story": "CRPF removes jawan from service for posting death threat to Commander on social media",
+          "footage": "the photograph, pushed in",
+          "spoken": "Daily Volex. CRPF removes jawan from service for posting death threat to Commander on social media. Reported by The Hindu and Times of India."
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "India add Brar to test squad for New Zealand series, release Kuldeep",
+          "display": "India add Brar to test squad for New Zealand series, release Kuldeep",
+          "original": "India add Brar to test squad for New Zealand series, release Kuldeep",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "Times of India · BCCI · Cricinfo",
+          "sourceNames": [
+            "Times of India",
+            "BCCI",
+            "Cricinfo",
+            "Reuters"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Thomson Reuters (Trust Principles)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "GB"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNOTYyWGE2QnJBZmRyME1LdGtyLU9Dd1UweTF0TDFQOHQ4c2ExMUF6N3FSX2FHZ3V6NG9UVDNKNG94N1FSUHZELU1MUjRKUDl6Q0VCS0tXLWwyRGp6OXU3UzE3ckVZVjRka3NDNHdsNlExUzVXTTRvblFfbTVnLUxva2VFMTVTaVpQNklFa09ja2V4anpxMUgwSjE3N0xqX0k5Yi1XY1ZfZ2M3NHZwMjU2Sg?oc=5",
+          "summary": "India add Brar to test squad for New Zealand series, release Kuldeep &nbsp;&nbsp; Reuters",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-new-zealand/ind-vs-nz-gurnoor-brar-added-to-test-squad-kuldeep-yadav-released-as-india-go-heavier-on-pace/articleshow/135823318.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135823582,imgsize-104489.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPN0djMDR2WnN5T2pkc1NnSjY2WHRvZmowV2NTY3JqVmlXSFNFeW9LZWE3cl9LZTY1eFYtWWRQZ09EMkMtdmZ0dS1xVjZBelpOTnhOR1d4MEZEeDZ5LW13S0tsX3NZaVAzb3dJYlVxN0xONFlLb2FkVEN0aGt6OTVvbVF5bHhSQU1jbDRxYkUyUmRGVkR4d1E1RTNUUQ?oc=5",
+              "source": "BCCI",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQVg2eHF2SDRVTVd6UWxaeFV3Y01XZHFlb1o1cVBobEVCeVdmSXVnZXpYNFlJMmVzQkRaakhSQ2hPaEhVUnJhNE5NMHlXSTdWTl95Rk82dE43a2JVQmNQN2hYY251UkM3d1R5MGVOaWxoYVo4UFJ0WkYtOEQxWjViUjNLMmNOc3dQcTVWSFk2ZXp5QlM0LWRNUEZ0RUJxV0lUSzRSbmdFekVLbG5wTmJaQWo5a01UeFQ50gHKAUFVX3lxTFBHbnJubGJfUjBmczBac2hjZV8wR1lIUFo1QkcwUlVwWndSVFdZNDI1Qmk0cE9NU0JFUEJoRjNtREQwNE43Q2VhNkxsblc2dXd",
+              "source": "Cricinfo",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNOTYyWGE2QnJBZmRyME1LdGtyLU9Dd1UweTF0TDFQOHQ4c2ExMUF6N3FSX2FHZ3V6NG9UVDNKNG94N1FSUHZELU1MUjRKUDl6Q0VCS0tXLWwyRGp6OXU3UzE3ckVZVjRka3NDNHdsNlExUzVXTTRvblFfbTVnLUxva2VFMTVTaVpQNklFa09ja2V4anpxMUgwSjE3N0xqX0k5Yi1XY1ZfZ2M3NHZwMjU2Sg?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-14T05:19:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 11.05,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-new-zealand/ind-vs-nz-gurnoor-brar-added-to-test-squad-kuldeep-yadav-released-as-india-go-heavier-on-pace/articleshow/135823318.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-135823582,imgsize-104489.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India add Brar to test squad for New Zealand series, release Kuldeep”. Reported by Times of India · BCCI · Cricinfo — 4 independent newsrooms. Behind the text is a library photograph, Photo: Times of India. It is not a photograph of this event."
+        },
+        {
+          "headline": "'Deeply sorry': Microsoft services return after mega outage",
+          "display": "'Deeply sorry': Microsoft services return after mega outage",
+          "original": "'Deeply sorry': Microsoft services return after mega outage; tech giant reveals what happened",
+          "truncated": true,
+          "usable": true,
+          "category": "INDIA",
+          "source": "Times of India · Deccan Herald",
+          "sourceNames": [
+            "Times of India",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://timesofindia.indiatimes.com/technology/tech-news/microsoft-365-outage-ends-after-over-24-hours-outlook-teams-restored-as-company-says-underlying-issue-addressed/articleshow/135825217.cms",
+          "summary": "Microsoft 365 outage update: The company says it has completed efforts to address the underlying issue and restored service for Outlook, Teams and Copilot after a disruption lasting over 24 hours. The outage, which began on November 12, hit users in at least 74 countries, including India. Microsoft traced it to an earlier network capacity upgrade, ruled out a cyberattack and promised a full post-i",
+          "feedImage": "https://static.toiimg.com/photo/msid-135825496,imgsize-46034.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/technology/tech-news/microsoft-365-outage-ends-after-over-24-hours-outlook-teams-restored-as-company-says-underlying-issue-addressed/articleshow/135825217.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135825496,imgsize-46034.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdFNqSkxpSXl2ZS1FSWQ0dUpXZ0JxaUljZnVaVU0wVmVmYkpmcThrdmRaWUpyY1JMV25qTjJrd0ZtOWF3UmNkWG1lazQ0NFpEVEVsa3dOVUY2aWJUVjBkQzJRZ0JpVVlrUFp4cWhEc2R4dmQ1TGh3ZHUyVUg2OWxfTzJjNVg4TDE0S3dTaUZJb0hlOUFLYnFsT09NeTc3OVNjT0Y5dGRnNUZYb3NkYm82N3hIYTgwRTZiUW9hS3hXYVZBUlE?oc=5",
+              "source": "Deccan Herald",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-14T06:52:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 11.05,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/technology/tech-news/microsoft-365-outage-ends-after-over-24-hours-outlook-teams-restored-as-company-says-underlying-issue-addressed/articleshow/135825217.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-135825496,imgsize-46034.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Deeply sorry': Microsoft services return after mega outage”. Reported by Times of India · Deccan Herald — 2 independent newsrooms. Behind the text is a library photograph, Photo: Times of India. It is not a photograph of this event."
+        },
+        {
+          "headline": "India supports UNGA resolution on permanent sovereignty of Palestinian people",
+          "display": "India supports UNGA resolution on permanent sovereignty of Palestinian people",
+          "original": "India supports UNGA resolution on permanent sovereignty of Palestinian people",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "Business Standard · The Hindu",
+          "sourceNames": [
+            "Business Standard",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Business Standard Pvt Ltd",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/india-supports-unga-resolution-on-permanent-sovereignty-of-palestinian-people/article71701074.ece",
+          "summary": "It demanded that Israel “cease the exploitation, damage, cause of loss or depletion and endangerment of the natural resources in the Occupied Palestinian Territory, including East Jerusalem, and in the occupied Syrian Golan",
+          "feedImage": "https://th-i.thgim.com/public/incoming/riphr3/article71701111.ece/alternates/LANDSCAPE_1200/Britain_Palestine_Action_Protest__5248.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNcXg1cE1QZm82QWFDblR5bHRDVEpVOXJWSEtMNXMwbndVS2N6aXdLNnJ5Q3RGUnBfV3Y2YmlxeHlfajVpX1A1dy1tZ1BpcnY1SDNtTV9sclA2bk5fV0s5c29MT3M0ajJtMWVKak1WclRaVXRuSDMyRjZfbE9qX3U3SjFIanl6OXJXRlpiX2tySWxQUkpmQnROdVp4cHdzUklvWTMyNzV5R3MwRHBBWG5NbS10ZmFadFkwTWoxcjZYcmRtQUVrX21mMjJmMnByd9IB0wFBVV95cUxOSl9TTnZNVXhTdFc0b2FPOWlObDZhY3diSmV0aUt6dW55eExQRXZvSk1POVl4YWlRSFN",
+              "source": "Business Standard",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/news/national/india-supports-unga-resolution-on-permanent-sovereignty-of-palestinian-people/article71701074.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/riphr3/article71701111.ece/alternates/LANDSCAPE_1200/Britain_Palestine_Action_Protest__5248.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNTlloN1M2WVJKM2JyV0hOY0UycXNSMl9xWnFrMHhfYURmN2hCVkVhRDFRQ3NKLWR0ZHkyQXdZRDd2bGZxVGFfU05oeHNhOHRyUFVuVjV2X3ZHS1BCZ1FzY2xlZ2ttSHB6NklkNnJ3X2M0emRUeHhSNUJXSERTRlA2MnJvM2ZmdmZXVnJGTnhZTVowcUkxNUNWODQtZ2NucDFxY2p5N2pTOGh4aGhndVBiTzVNSFhWTEpkemRZRHNuczhKM3NxVHFJTG9zTGdVWldWNnfSAdgBQVVfeXFMUFhaQWY4NVdUNzRrNGp2QzItQzc0WmxXZHF3UWZFbW1velpWSHZUbTNTUThQQmI",
+              "source": "The Hindu",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-14T08:16:13.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/india-supports-unga-resolution-on-permanent-sovereignty-of-palestinian-people/article71701074.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/riphr3/article71701111.ece/alternates/LANDSCAPE_1200/Britain_Palestine_Action_Protest__5248.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India supports UNGA resolution on permanent sovereignty of Palestinian people”. Reported by Business Standard · The Hindu — 2 independent newsrooms. Behind the text is a library photograph, Photo: The Hindu. It is not a photograph of this event."
+        },
+        {
+          "headline": "Rahul Gandhi promises social security, insurance cover for gig workers in Telangana",
+          "display": "Rahul Gandhi promises social security, insurance cover for gig workers in Telangana",
+          "original": "Rahul Gandhi promises social security, insurance cover for gig workers in Telangana",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Hindu · The Federal",
+          "sourceNames": [
+            "The Hindu",
+            "The Federal"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/telangana/rahul-gandhi-promises-social-security-insurance-cover-for-gig-workers-in-telangana/article71701082.ece",
+          "summary": "Mr Gandhi said every gig worker would receive ₹5 lakh in accident insurance and ₹10 lakh in health insurance. A social security contribution mechanism under which 1% of every transaction, including deliveries and cab rides, would be contributed towards the workers’ future security",
+          "feedImage": "https://th-i.thgim.com/public/incoming/qwhsem/article71701259.ece/alternates/LANDSCAPE_1200/Rahul%20Gandhi%2008.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/telangana/rahul-gandhi-promises-social-security-insurance-cover-for-gig-workers-in-telangana/article71701082.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/qwhsem/article71701259.ece/alternates/LANDSCAPE_1200/Rahul%20Gandhi%2008.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZWw0LW9idU9fMDJTclloVExpbWV2V2xZblE5eEZOY2pfVFFNaWgwTF9rN3ZZVkpEb3pyNG9QUDF5RWVaOTVUUXVXN0tMUC10bm00b0R1TUVRczRrcGl1WjY0WkIzbm9mWGZZU1QxVHMzLUlCRU9rXzdvS3VlVWZ4TnRCeW9kTDFVM1pIZWx6dHpjYzZvOXltYjV1aHVNeTNGRHRhUHBfUE84TUk1dXk1U3FkeWRnaVh1S0JFb0lTMA?oc=5",
+              "source": "The Federal",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-14T08:39:09.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/telangana/rahul-gandhi-promises-social-security-insurance-cover-for-gig-workers-in-telangana/article71701082.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/qwhsem/article71701259.ece/alternates/LANDSCAPE_1200/Rahul%20Gandhi%2008.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rahul Gandhi promises social security, insurance cover for gig workers in Telangana”. Reported by The Hindu · The Federal — 2 independent newsrooms. Behind the text is a library photograph, Photo: The Hindu. It is not a photograph of this event."
+        },
+        {
+          "headline": "Just 7.2 points apart! Magnus Carlsen risks losing world No. 1 crown after 15 years",
+          "display": "Just 7.2 points apart! Magnus Carlsen risks losing world No. 1 crown after 15 years",
+          "original": "Just 7.2 points apart! Magnus Carlsen risks losing world No. 1 crown after 15 years",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "Chess.com · Times of India",
+          "sourceNames": [
+            "Chess.com",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "it happened where the readers are"
+          ],
+          "link": "https://timesofindia.indiatimes.com/sports/chess/just-7-2-points-apart-magnus-carlsen-risks-losing-world-no-1-crown-after-15-years/articleshow/135824247.cms",
+          "summary": "Magnus Carlsen faces increasing challenges to his world No. 1 title following a series of disappointing results. Fabiano Caruana has narrowed the rating gap significantly after showing exceptional form, including victories in the same tournament where Carlsen unexpectedly lost to Haik Martirosyan. Meanwhile, Arjun Erigaisi overcame Wesley So, and R Vaishali clinched her first win, reshaping the le",
+          "feedImage": "https://static.toiimg.com/photo/msid-135824315,imgsize-92710.cms",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTmlxTXhrUGRKb1JLbDFFb2dpS3pmOElYaGo2ZHZEVC1tSUxzN2JqUkVENGhmUEc5UWxUZGZLRDZnT1F3ekhWY29RRHZqUjRVejA5dk5icGFvZktUXzhOQ2lLZzR1bV9aWjFsZE5ua0Z5cEg5c3BJUXVxWkkwV0I0YW4wSWFTelVPUFAzZQ?oc=5",
+              "source": "Chess.com",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/chess/just-7-2-points-apart-magnus-carlsen-risks-losing-world-no-1-crown-after-15-years/articleshow/135824247.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135824315,imgsize-92710.cms"
+            }
+          ],
+          "published": "2026-11-14T05:51:13.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.85,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/chess/just-7-2-points-apart-magnus-carlsen-risks-losing-world-no-1-crown-after-15-years/articleshow/135824247.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-135824315,imgsize-92710.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Just 7.2 points apart! Magnus Carlsen risks losing world No. 1 crown after 15 years”. Reported by Chess.com · Times of India — 2 independent newsrooms. Behind the text is a library photograph, Photo: Times of India. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "India add Brar to test squad for New Zealand series, release Kuldeep",
+          "files": [
+            "data/editions/2026-11-14/india/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/india/1/alt.json",
+          "caption": "data/editions/2026-11-14/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "'Deeply sorry': Microsoft services return after mega outage",
+          "files": [
+            "data/editions/2026-11-14/india/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/india/2/alt.json",
+          "caption": "data/editions/2026-11-14/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "India supports UNGA resolution on permanent sovereignty of Palestinian people",
+          "files": [
+            "data/editions/2026-11-14/india/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/india/3/alt.json",
+          "caption": "data/editions/2026-11-14/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Rahul Gandhi promises social security, insurance cover for gig workers in Telangana",
+          "files": [
+            "data/editions/2026-11-14/india/4/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/india/4/alt.json",
+          "caption": "data/editions/2026-11-14/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Just 7.2 points apart! Magnus Carlsen risks losing world No. 1 crown after 15 years",
+          "files": [
+            "data/editions/2026-11-14/india/5/slide-1.jpg",
+            "data/editions/2026-11-14/india/5/slide-2.jpg",
+            "data/editions/2026-11-14/india/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/india/5/alt.json",
+          "caption": "data/editions/2026-11-14/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Goalkeeper Owono handed 12-match ban after De Miguel death",
+          "display": "Goalkeeper Owono handed 12-match ban after De Miguel death",
+          "original": "Goalkeeper Owono handed 12-match ban after De Miguel death",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "Al Jazeera · Times of India",
+          "sourceNames": [
+            "Al Jazeera",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/sports/2026/11/14/jesus-de-miguel-death-goalkeeper-owono-12-match-ban-collision-tenerife-andorra?traffic_source=rss",
+          "summary": "Owono and De Miguel ⁠collided during a Spanish second-tier match between FC Andorra and ​Tenerife on November 2.",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/sports/2026/11/14/jesus-de-miguel-death-goalkeeper-owono-12-match-ban-collision-tenerife-andorra?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/football/top-stories/jesus-owono-handed-12-match-ban-after-jesus-de-miguels-death-fc-andorra-goalkeeper-yet-to-decide-on-return/articleshow/135822885.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-135822946,imgsize-169651.cms"
+            }
+          ],
+          "published": "2026-11-14T05:59:49.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 15.1,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/football/top-stories/jesus-owono-handed-12-match-ban-after-jesus-de-miguels-death-fc-andorra-goalkeeper-yet-to-decide-on-return/articleshow/135822885.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-135822946,imgsize-169651.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Goalkeeper Owono handed 12-match ban after De Miguel death”. Reported by Al Jazeera · Times of India — 2 independent newsrooms. Behind the text is a library photograph, Photo: Times of India. It is not a photograph of this event."
+        },
+        {
+          "headline": "Hungary seizes $18m cash tied to ex-Orban-era minister in probe",
+          "display": "Hungary seizes $18m cash tied to ex-Orban-era minister in probe",
+          "original": "Hungary seizes $18m cash tied to ex-Orban-era minister in probe",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "Al Jazeera · U.S. News & World Report",
+          "sourceNames": [
+            "Al Jazeera",
+            "U.S. News & World Report"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "QA"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "link": "https://www.aljazeera.com/video/newsfeed/2026/11/14/hungary-seizes-18m-cash-tied-to-ex-orban-era-minister-in-probe?traffic_source=rss",
+          "summary": "Anti-corruption authorities in Hungary say they found around $18 million in hidden cash.",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/11/14/hungary-seizes-18m-cash-tied-to-ex-orban-era-minister-in-probe?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOY1duQlk2V0VDMGt2WE5vcFhGM2QwcUZ5ZTluNHl0SjFMaDFiUGIxT01YVXFnNVpTemdiODNSNE0ycmZXVHhjRHZpbGk1SDVmYXYyNDRxeHgzUHlmOWlfY2F3enprWUlDWVZNWVZEUzZFX011dmo0S2FiYVIzTnp6NFM4dVB2WHg3OXVkYndzbVJNUTVYUXJKSGZ3dlJKaVRnTktfandvV0tQU0lTYzhJcWp2RQ?oc=5",
+              "source": "U.S. News & World Report",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-14T08:39:07.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.2,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/video/newsfeed/2026/11/14/hungary-seizes-18m-cash-tied-to-ex-orban-era-minister-in-probe?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/image-1794645541.jpg?resize=1920%2C1080&quality=80",
+            "size": "1920×1080",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Hungary seizes $18m cash tied to ex-Orban-era minister in probe”. Reported by Al Jazeera · U.S. News & World Report — 2 independent newsrooms. Behind the text is a library photograph, Photo: Al Jazeera. It is not a photograph of this event."
+        },
+        {
+          "headline": "Trump, Putin and Xi plan historic joint meeting in China next week, White House says",
+          "display": "Trump, Putin and Xi plan historic joint meeting in China next week, White House says",
+          "original": "Trump, Putin and Xi plan historic joint meeting in China next week, White House says",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · NDTV",
+          "sourceNames": [
+            "BBC News",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/ckz74jzpy18do?at_medium=RSS&at_campaign=rss",
+          "summary": "Trump will discuss the \"reduction of nuclear weapons\" during the unprecedented talks, a spokeswoman says.",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/172e/live/be162960-dfc9-11f1-81be-1f9bcd2a4214.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/ckz74jzpy18do?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/172e/live/be162960-dfc9-11f1-81be-1f9bcd2a4214.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE42UEI2dkxFV01OSy1NQkZLQmhkc01KaWFqcEwySVJNYUZOeDNSdko2T0JodkN1RU9LdFBMeGJ2SWhhZXdxMHVxNy1idnhqZ3FIODhKMlFlYUVCYWs?oc=5",
+              "source": "BBC",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOU2tpVU9FRHhSU1JjcDJuckRUTUFIWnBPTHRlUUlwTGdyMDlpX2V6YnZid2taUnAwa3dzak9MNGhod2ppQU9fYWtzSVpLVVFkY000eGROU0pGX21NQnNURGw5YzNKclRuVEJoUWZ2U2x2RmVJSWJSS09VZ1VheFFibTF0TGhCMlQtZXRlRmlIdS1CWnN0QVFDWFk2Vi1CbUxOSDdvQWE5a0xvd3JETW1yVkYxWkMtUG42LUt2Y0hR0gHGAUFVX3lxTFB0ZUM5ejdQeGl3RFJ0R25WWXBrdFlCeklRcGJmbWFkeGpYLTVRazZ2WHVoai1tSXZfLUpXSHpnMnFqQ2JMRFJzUEZ",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-14T05:52:31.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/ckz74jzpy18do?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/172e/live/be162960-dfc9-11f1-81be-1f9bcd2a4214.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump, Putin and Xi plan historic joint meeting in China next week, White House says”. Reported by BBC News · NDTV — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "German spies granted sweeping new powers",
+          "display": "German spies granted sweeping new powers",
+          "original": "German spies granted sweeping new powers",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · Al Jazeera",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "QA"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/11/14/german-spies-granted-sweeping-new-powers?traffic_source=rss",
+          "summary": "Parliament passes legislation months after a thwarted attack at Leipzig-Halle airport, which Berlin linked to Russia.",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c6jre3z03w4go?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4a89/live/8263f580-df76-11f1-b844-3146c4983677.jpg"
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/11/14/german-spies-granted-sweeping-new-powers?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-14T04:41:11.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c6jre3z03w4go?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/4a89/live/8263f580-df76-11f1-b844-3146c4983677.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “German spies granted sweeping new powers”. Reported by BBC News · Al Jazeera — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Goalkeeper Owono handed 12-match ban after De Miguel death",
+          "files": [
+            "data/editions/2026-11-14/world/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/world/1/alt.json",
+          "caption": "data/editions/2026-11-14/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Hungary seizes $18m cash tied to ex-Orban-era minister in probe",
+          "files": [
+            "data/editions/2026-11-14/world/2/slide-1.jpg",
+            "data/editions/2026-11-14/world/2/slide-2.jpg",
+            "data/editions/2026-11-14/world/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/world/2/alt.json",
+          "caption": "data/editions/2026-11-14/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Trump, Putin and Xi plan historic joint meeting in China next week, White House says",
+          "files": [
+            "data/editions/2026-11-14/world/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/world/3/alt.json",
+          "caption": "data/editions/2026-11-14/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "German spies granted sweeping new powers",
+          "files": [
+            "data/editions/2026-11-14/world/4/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/world/4/alt.json",
+          "caption": "data/editions/2026-11-14/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Microsoft says consumer products services recovered; still monitoring enterprise services",
+          "display": "Microsoft says consumer products services recovered; still monitoring enterprise services",
+          "original": "Microsoft says consumer products services recovered; still monitoring enterprise services",
+          "truncated": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "source": "France 24 · The Hindu",
+          "sourceNames": [
+            "France 24",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPdFd1dy00cWtzd2thdHRxRmtUdzdGODNpR3BsUFI0OXNoY1VnYlRyWElrX3Y1dkhRWElNV2Q1RndhRXdNS2lUSUxNNC1XUUZ4VENQdnpTSkk5TlNzM1BLZ0J1YWZsMjdZdWd4UENRTTBubFhZVHJfMW0xanh2Y0JLUkJPbWM3c0djNlJoTzFfbE5zaGxOUUdEMFVDbDlpVTFlWHVrbTVJMkNaWHlzMDNSNG92MUNmMWJhcjlRSWQ0RWdTS2hyVl9meWlpWVd5dTFLLUw0bzdxTi1nbkNWdHNtYVdGYlpYMTRv0gHvAUFVX3lxTE9FQ2ZqX1VRblpqak5XbnRpRDNPR29OcC0",
+          "summary": "Microsoft says consumer products services recovered; still monitoring enterprise services &nbsp;&nbsp; The Hindu",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNUVWZkN3RFlINDhBd0RycHNDWWo2bzhVTGR5YUxsYXNIclo3YXNXN19LM1NxMU5CSGhOdm9mT1ktUkM4YmEtOHVBMkNVeWdNcFl1OGsyZFM2bjdWRlhxbXg1ZklvRVg2NGVrUHJnSU51TFpwNGJFU1FWRGh3VFVVUVcwNHlkYnVSN2RzYlBqdUo5dFJzT3NQcVpGSm1QSV9fczFIeG5EMS1kVllxV0dRVmlsdTdPOFJqbDNISWNNY0dCZw?oc=5",
+              "source": "France 24",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPdFd1dy00cWtzd2thdHRxRmtUdzdGODNpR3BsUFI0OXNoY1VnYlRyWElrX3Y1dkhRWElNV2Q1RndhRXdNS2lUSUxNNC1XUUZ4VENQdnpTSkk5TlNzM1BLZ0J1YWZsMjdZdWd4UENRTTBubFhZVHJfMW0xanh2Y0JLUkJPbWM3c0djNlJoTzFfbE5zaGxOUUdEMFVDbDlpVTFlWHVrbTVJMkNaWHlzMDNSNG92MUNmMWJhcjlRSWQ0RWdTS2hyVl9meWlpWVd5dTFLLUw0bzdxTi1nbkNWdHNtYVdGYlpYMTRv0gHvAUFVX3lxTE9FQ2ZqX1VRblpqak5XbnRpRDNPR29OcC0",
+              "source": "The Hindu",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-14T07:00:45.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 7.5,
+          "articlePhotoError": "The Hindu: HTTP 400",
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "File photo: Mike Mozart / CC BY 2.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Microsoft_Policies.jpg",
+            "query": "Microsoft",
+            "relevance": 0.13,
+            "title": "Microsoft Policies",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Microsoft_Policies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1345",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Microsoft says consumer products services recovered; still monitoring enterprise services”. Reported by France 24 · The Hindu — 2 independent newsrooms. Behind the text is a library photograph captioned “Microsoft Policies”, credited to Mike Mozart / CC BY 2.0. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Microsoft says consumer products services recovered; still monitoring enterprise services",
+          "files": [
+            "data/editions/2026-11-14/tech/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-14/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-14/tech/1/alt.json",
+          "caption": "data/editions/2026-11-14/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ]
+}
