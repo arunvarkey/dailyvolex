@@ -1,0 +1,818 @@
+{
+  "id": "2026-11-20",
+  "kind": "daily",
+  "builtAt": "2026-11-20T10:19:06.576Z",
+  "pool": 585,
+  "feedErrors": [
+    "indian-express: HTTP 403"
+  ],
+  "refusals": {
+    "read": 585,
+    "published": 7,
+    "refused": 239,
+    "consideredNotChosen": 339,
+    "byRule": {
+      "says nothing happened": {
+        "count": 126,
+        "samples": [
+          {
+            "title": "Anthropic becomes one of world's most valuable public companies in stock market debut",
+            "source": "BBC News"
+          },
+          {
+            "title": "Israeli military completes ground operation in Gaza beyond Yellow Line",
+            "source": "BBC News"
+          },
+          {
+            "title": "How did Anthropic's stock market debut unfold?",
+            "source": "BBC News"
+          },
+          {
+            "title": "BBC correspondents discuss what Trump, Xi and Putin got out of historic talks",
+            "source": "BBC News"
+          },
+          {
+            "title": "'It's a dream come true' – South African DJ celebrates featuring in GTA 6",
+            "source": "BBC News"
+          },
+          {
+            "title": "Searching for the next Messi at the Under-17 World Cup",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Russia unleashes retaliatory barrage on Kyiv bridges",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Lionel Messi of Inter Miami tops Major League Soccer salaries",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "older than the window": {
+        "count": 90,
+        "samples": [
+          {
+            "title": "Van Gogh painting sells for record $190.4m after row over its Nazi history",
+            "source": "BBC News"
+          },
+          {
+            "title": "Survivors of Uganda's deadly landslide seek justice at the UN",
+            "source": "BBC News"
+          },
+          {
+            "title": "Elon Musk says record $446m spending on US midterms was 'pretty foolish'",
+            "source": "BBC News"
+          },
+          {
+            "title": "Inside the old gas pipeline where Ukraine is fighting an underground war with Russia",
+            "source": "BBC News"
+          },
+          {
+            "title": "Russian arrested for spying on US defence company Palantir over Ukraine support",
+            "source": "BBC News"
+          },
+          {
+            "title": "This is a remarkable diplomatic moment for China's Xi - but it comes with pitfalls",
+            "source": "BBC News"
+          },
+          {
+            "title": "One in four women globally unable to refuse sex within marriage, says UN",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Fears grow that US will put Nobel-winning judge under sanctions after Myanmar genocide ruling",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "Drinking-water",
+            "source": "World Health Organization (WHO)"
+          },
+          {
+            "title": "Sexually transmitted infections (STIs)",
+            "source": "World Health Organization (WHO)"
+          },
+          {
+            "title": "India-bound Hyundai Neira unveiled",
+            "source": "CarWale"
+          },
+          {
+            "title": "Banking Technology Trends 2027",
+            "source": "Temenos"
+          },
+          {
+            "title": "Middle East",
+            "source": "MUFG Research"
+          },
+          {
+            "title": "The Stormy Southwest Pacific",
+            "source": "NASA Science (.gov)"
+          },
+          {
+            "title": "FX Daily Snapshot",
+            "source": "MUFG Research"
+          },
+          {
+            "title": "Sexually transmitted infections (STIs)",
+            "source": "World Health Organization (WHO)"
+          }
+        ]
+      },
+      "not news": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Ukraine allies warn ‘Yalta format’ will not bring about peace – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Cyclone 'Akvan' LIVE: Odisha's coastal districts witness rough sea and strong winds as landfall begins",
+            "source": "The Hindu"
+          },
+          {
+            "title": "IBPS PO Mains result 2026: Results expected today, check steps to download scorecard",
+            "source": "Times of India"
+          },
+          {
+            "title": "Rathinam University to host Coimbatore District Science Quiz tomorrow",
+            "source": "The Covai Mail"
+          },
+          {
+            "title": "Gold Rate Live Updates: Gold, silver prices slide up to 3% on MCX. Buy the dip or wait?",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Stock Market Live Updates | Closing Bell: Sensex rockets 898 pts, Nifty ends at 25,800; bank stocks lead gainers",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Share Market Today: This Tech Company Is Taking AI To Police Stations. Should You Buy Stock?",
+            "source": "NDTV"
+          },
+          {
+            "title": "How Virtual Cells Could Transform Medicine",
+            "source": "The New York Times"
+          },
+          {
+            "title": "Axis Direct names 35 top stocks to buy; ICICI Bank, HUL and Maruti Suzuki feature in list",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Positive Breakout: These 5 stocks cross above their 200 DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "From access to appropriate use: Why medicine literacy matters",
+            "source": "PATH"
+          },
+          {
+            "title": "From Mental Health Awareness to Treatment: Lessons from Nepal’s Counselling Experiment",
+            "source": "The Policy Edge"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Anthropic's historic debut to put AI's promise and peril on Wall Street trial",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Six listed REIT firms distribute Rs 3,234 cr in Q2 to over 5.25 lakh unitholders",
+            "source": "Economic Times"
+          }
+        ]
+      }
+    }
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "top",
+      "label": "TOP STORIES",
+      "stories": [
+        {
+          "headline": "Myanmar Found Guilty Of Genocide, But Will It Help The Rohingya?",
+          "display": "Myanmar Found Guilty Of Genocide, But Will It Help The Rohingya?",
+          "original": "Myanmar Found Guilty Of Genocide, But Will It Help The Rohingya?",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · The Guardian · NDTV",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian",
+            "NDTV"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust",
+            "Adani Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPbUdoS3RnVnI1T3dwLU9nWVhWNWpXOTFDNVo5blVNNTVDNXZoQnJUWkdDLUFJZ0NMXzhtNnlPWFVkcDNveGJ5ZDQ3VHlPU19xdG1nQ2dXTTJQbUp6b3YxWDVSNk9jVFEyUkVFdklQeml1NTVqVXdGZTJ5OUpiZ21hTm52cHZ1SmpFSnRwTS1SOU9lNVZRcTVsRFBvYTI0dEs3WW9QTS1R0gGuAUFVX3lxTE5DUExRclRERC1MRXlRM1BUNGNWczRJRWZTVFpuVFVTVmNUVlVwdUpvb0hsejhEdjYzRWNqOS1jNzhiYzlOaUlxUU1YUmt2NFhiZWN2LW9NWmpyUUlicmUtcDN",
+          "summary": "Myanmar Found Guilty Of Genocide, But Will It Help The Rohingya? &nbsp;&nbsp; NDTV",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c804wzp20ddvo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d789/live/7c1a8b30-e435-11f1-99b6-a35a62fa4264.jpg"
+            },
+            {
+              "link": "https://www.bbc.co.uk/news/videos/c60qj10j0ld5o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4dea/live/12de9420-e441-11f1-99a1-253766e7ad8b.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/nov/19/genocide-rohingya-international-court-of-justice-ruling-myanmar",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/16e3b91946d9a70788aadd1f8242b43c0244fe94/443_0_2913_2329/master/2913.jpg?width=140&quality=85&auto=format&fit=max&s=dd0fed01b92f1c8ac94e55192bc965d1"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPbUdoS3RnVnI1T3dwLU9nWVhWNWpXOTFDNVo5blVNNTVDNXZoQnJUWkdDLUFJZ0NMXzhtNnlPWFVkcDNveGJ5ZDQ3VHlPU19xdG1nQ2dXTTJQbUp6b3YxWDVSNk9jVFEyUkVFdklQeml1NTVqVXdGZTJ5OUpiZ21hTm52cHZ1SmpFSnRwTS1SOU9lNVZRcTVsRFBvYTI0dEs3WW9QTS1R0gGuAUFVX3lxTE5DUExRclRERC1MRXlRM1BUNGNWczRJRWZTVFpuVFVTVmNUVlVwdUpvb0hsejhEdjYzRWNqOS1jNzhiYzlOaUlxUU1YUmt2NFhiZWN2LW9NWmpyUUlicmUtcDN",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-20T07:55:56.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 17.05,
+          "photo": {
+            "path": "work/photos/top/photo-top-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c804wzp20ddvo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/d789/live/7c1a8b30-e435-11f1-99b6-a35a62fa4264.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Myanmar Found Guilty Of Genocide, But Will It Help The Rohingya?”. Reported by BBC News · The Guardian · NDTV — 3 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "Nepal PM Balendra Shah to Visit India on November 22–23",
+          "display": "Nepal PM Balendra Shah to Visit India on November 22–23",
+          "original": "Nepal PM Balendra Shah to Visit India on November 22–23",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "NDTV · Times of India · DD India",
+          "sourceNames": [
+            "NDTV",
+            "Times of India",
+            "DD India",
+            "The Hindu"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Bennett, Coleman & Co",
+            "Government of India",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNeXB6WlBvNENwb0w2QWJSdm9uZTZ4Q0NWQVBtYXV2Y1lEX2xuQlVXWUwzY0d5TjlLVk5vcndMLVJsV3Y4NTduaVlsQzhBRm5TVG0wRHBnV0ZCZlRQcVpjYktMVVlQZ09veE02QnZMN1FNakZDTlJOWnlvMmRGVllTQUpkazNUWklrUGp0NFd3VQ?oc=5",
+          "summary": "Nepal PM Balendra Shah to Visit India on November 22–23 &nbsp;&nbsp; DD India",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPWFFGUzFFSkdzWUMxcG90S2E3bXp1aFh5bElYcGFaWV9UTzhIS1g2am1mdkljRU9FQWVZMDIydF8ybTBMWmQ5ODdwSlB4RjFpck5nTHQ0ZGE3TVV0Z1NUaWJjbmRoQ0ZDR2dreEMzY0V6bVhsbDRWamp1WXBRa2pTT3pPQmVwa0FwaDdHcmIwdHZmdFh1eEJBdkZZcU5qVEdxcjZSSm5TenNJZGtFOFNfZVpXNVNKS3BNVnhReHRyemNBR3Zk0gHMAUFVX3lxTE1BXzFzODV1ZzNITHVDbnVPdHJqVlQ3Tm1Eam1uQk5sU1k1OUMweFdoR2VGNXc2bGFBTWFqN3dnX1g3cVQ",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/nepal-pm-balendra-shah-to-visit-india-on-november-22-for-first-bilateral-foreign-trip-12353595#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-05/3lnj6rbc_balendra-shah_625x300_16_May_26.jpg?im=FitAndFill,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/nepal-pm-balen-shahs-first-india-visit-on-november-23-talks-with-pm-modi-on-agenda/articleshow/136016205.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136016716,imgsize-23662.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNeXB6WlBvNENwb0w2QWJSdm9uZTZ4Q0NWQVBtYXV2Y1lEX2xuQlVXWUwzY0d5TjlLVk5vcndMLVJsV3Y4NTduaVlsQzhBRm5TVG0wRHBnV0ZCZlRQcVpjYktMVVlQZ09veE02QnZMN1FNakZDTlJOWnlvMmRGVllTQUpkazNUWklrUGp0NFd3VQ?oc=5",
+              "source": "DD India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-20T09:07:31.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 11.8,
+          "photo": {
+            "path": "work/photos/top/photo-top-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/nepal-pm-balen-shahs-first-india-visit-on-november-23-talks-with-pm-modi-on-agenda/articleshow/136016205.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136016716,imgsize-23662.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Nepal PM Balendra Shah to Visit India on November 22–23”. Reported by NDTV · Times of India · DD India — 4 independent newsrooms. Behind the text is a library photograph, Photo: Times of India. It is not a photograph of this event."
+        },
+        {
+          "headline": "California investigates Nvidia over whether chip exports ended up in China",
+          "display": "California investigates Nvidia over whether chip exports ended up in China",
+          "original": "California investigates Nvidia over whether chip exports ended up in China",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · The Guardian · Telangana Today",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian",
+            "Telangana Today"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.theguardian.com/technology/2026/nov/20/california-investigates-nvidia-over-whether-chip-exports-ended-up-in-china",
+          "summary": "State attorney says scandal ‘raises bright red flags’ and aims to find out if company misled investors California has served an investigative subpoena on Nvidia after a scandal that prompted the departure of co-founder and longtime chief executive Jensen Huang. Rob Bonta, the US state’s attorney general, issued the subpoena as part of an investigation into whether exports of the California-based c",
+          "feedImage": "https://i.guim.co.uk/img/media/d8e256cb4f13741672cadb73a1484717745e43a9/424_0_4240_3392/master/4240.jpg?width=140&quality=85&auto=format&fit=max&s=f875503b0a0e2e369b1530c1955aa42a",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cqn70vxp5p4no?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2b75/live/e227dc20-e46c-11f1-950d-9b3226707024.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/technology/2026/nov/20/california-investigates-nvidia-over-whether-chip-exports-ended-up-in-china",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/d8e256cb4f13741672cadb73a1484717745e43a9/424_0_4240_3392/master/4240.jpg?width=140&quality=85&auto=format&fit=max&s=f875503b0a0e2e369b1530c1955aa42a"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMUpHQkg0MjRHell3WndMd2dydmF4ZnRsOWQtWkd5eHBjaVdfQVMtZmMyLXp3V2d2UHBtVVVYMlE1ai0ybEdwX09JM2Q1aXZ0MG5nbUE4NTBTRXlpeVo2MkdnMW1CQ2FIalp4SGcySmJVZkJkYTFVME9PWnJhdmliMWcxUDU5Z2NVLVNoVmtrb1c4VWlONlVuRVU0ekowOVhGZmc?oc=5",
+              "source": "Telangana Today",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-20T09:18:30.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.35,
+          "photo": {
+            "path": "work/photos/top/photo-top-4.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cqn70vxp5p4no?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/2b75/live/e227dc20-e46c-11f1-950d-9b3226707024.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “California investigates Nvidia over whether chip exports ended up in China”. Reported by BBC News · The Guardian · Telangana Today — 3 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "top-1",
+          "story": "Myanmar Found Guilty Of Genocide, But Will It Help The Rohingya?",
+          "files": [
+            "data/editions/2026-11-20/top/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-20/top/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-20/top/1/alt.json",
+          "caption": "data/editions/2026-11-20/caption-top-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-2",
+          "story": "Nepal PM Balendra Shah to Visit India on November 22–23",
+          "files": [
+            "data/editions/2026-11-20/top/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-20/top/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-20/top/2/alt.json",
+          "caption": "data/editions/2026-11-20/caption-top-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-3",
+          "story": "California investigates Nvidia over whether chip exports ended up in China",
+          "files": [
+            "data/editions/2026-11-20/top/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-20/top/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-20/top/3/alt.json",
+          "caption": "data/editions/2026-11-20/caption-top-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Supreme Court Allows One-Time Lighting Of Deepam At Thiruparankundram Hill",
+          "display": "Supreme Court Allows One-Time Lighting Of Deepam At Thiruparankundram Hill",
+          "original": "Supreme Court Allows One-Time Lighting Of Deepam At Thiruparankundram Hill",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Hindu · NDTV",
+          "sourceNames": [
+            "The Hindu",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.ndtv.com/india-news/supreme-court-allows-one-time-lighting-of-karthigai-deepam-at-thiruparankundram-hill-12353634#publisher=newsstand",
+          "summary": "The top court, however, stayed the Madras High Court judgment allowing the lighting of the traditional Karthigai Deepam lamp atop Thiruparankundram hill.",
+          "feedImage": "https://c.ndtvimg.com/2025-10/001ut9gg_thiruparankundram-hill_625x300_11_October_25.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/tamil-nadu/supreme-court-allows-lighting-of-lamp-on-the-deepathoon-as-a-limited-one-time-arrangement/article71723742.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/ml1sva/article71723824.ece/alternates/LANDSCAPE_1200/9871_10_1_2026_19_30_1_1_9D9D21DC_98E1_4DD7_B870_84C50B4CCFBD.JPEG"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/supreme-court-allows-one-time-lighting-of-karthigai-deepam-at-thiruparankundram-hill-12353634#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2025-10/001ut9gg_thiruparankundram-hill_625x300_11_October_25.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-11-20T09:44:07.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/tamil-nadu/supreme-court-allows-lighting-of-lamp-on-the-deepathoon-as-a-limited-one-time-arrangement/article71723742.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/ml1sva/article71723824.ece/alternates/LANDSCAPE_1200/9871_10_1_2026_19_30_1_1_9D9D21DC_98E1_4DD7_B870_84C50B4CCFBD.JPEG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court Allows One-Time Lighting Of Deepam At Thiruparankundram Hill”. Reported by The Hindu · NDTV — 2 independent newsrooms. Behind the text is a library photograph, Photo: The Hindu. It is not a photograph of this event."
+        },
+        {
+          "headline": "Balen Shah to begin two-day India visit Sunday",
+          "display": "Balen Shah to begin two-day India visit Sunday",
+          "original": "Balen Shah to begin two-day India visit Sunday, ‘substantive’ economic package for Nepal on the cards",
+          "truncated": true,
+          "usable": true,
+          "category": "INDIA",
+          "source": "Reuters · ThePrint",
+          "sourceNames": [
+            "Reuters",
+            "ThePrint"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "trust"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOOUlxd1p3YmFTa3BETVJkam5rOVNPUElLa3hoTW1Qd0c0ZXpVNlM5Q3JEQzMybExRdnU0dEZiMjN3M3NhODBNZlRTb25raGh3a1I5clN0VWs3amF3dVBkT01od3JTcU11SVAtU2lDa2k0TzhoT3JSTjBMRDlCY2JTZEZpOG5nN2FOY2hqa3RLVi1UaldWcmFJakwzbjFZT3BpUllGbUdCd1ZVR09xVkxYdV9xMUtnb3pwN3NMdmdHZ2otZ2xOOVc3RjVRRTktN1YtMDZn0gHYAUFVX3lxTE5IQWRLa2Z5clpOQVBpbW5WcDFpX3VWM3d5SWhBYUtZZzdNNWNuLUdERE9FUmR",
+          "summary": "Balen Shah to begin two-day India visit Sunday, ‘substantive’ economic package for Nepal on the cards &nbsp;&nbsp; ThePrint",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeWFBbWZpV0haLUdMd1N5UmRDa3JKcGtDamx2NUxfa3RmeHNEYTR5V1E1YW43VFNIV1FVMTVmRkxhNkI1S2N4YVZLX0FKVzNpVVhGbXV5MVRySnJEX01rUUN0MTlYOU1TX2p3ajcwUzhqRHA1NkhrSUxqMzFKdlozU05aRG1VbFlHZ1RfM1VhUjFpMElGWEpQel9GWGpnX3B4?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOOUlxd1p3YmFTa3BETVJkam5rOVNPUElLa3hoTW1Qd0c0ZXpVNlM5Q3JEQzMybExRdnU0dEZiMjN3M3NhODBNZlRTb25raGh3a1I5clN0VWs3amF3dVBkT01od3JTcU11SVAtU2lDa2k0TzhoT3JSTjBMRDlCY2JTZEZpOG5nN2FOY2hqa3RLVi1UaldWcmFJakwzbjFZT3BpUllGbUdCd1ZVR09xVkxYdV9xMUtnb3pwN3NMdmdHZ2otZ2xOOVc3RjVRRTktN1YtMDZn0gHYAUFVX3lxTE5IQWRLa2Z5clpOQVBpbW5WcDFpX3VWM3d5SWhBYUtZZzdNNWNuLUdERE9FUmR",
+              "source": "ThePrint",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-20T09:18:59.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.2,
+          "articlePhotoError": "ThePrint: HTTP 400",
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "File photo: Prayushk / CC BY 4.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Balen_with_Rabi.webp",
+            "query": "Balen Shah",
+            "relevance": 0.4,
+            "title": "Balen with Rabi",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Balen_with_Rabi.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1280",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Balen Shah to begin two-day India visit Sunday”. Reported by Reuters · ThePrint — 2 independent newsrooms. Behind the text is a library photograph captioned “Balen with Rabi”, credited to Prayushk / CC BY 4.0. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Supreme Court Allows One-Time Lighting Of Deepam At Thiruparankundram Hill",
+          "files": [
+            "data/editions/2026-11-20/india/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-20/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-20/india/1/alt.json",
+          "caption": "data/editions/2026-11-20/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Balen Shah to begin two-day India visit Sunday",
+          "files": [
+            "data/editions/2026-11-20/india/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-20/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-20/india/2/alt.json",
+          "caption": "data/editions/2026-11-20/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Not Unanimous, Not Fair: Myanmar On International Court's Genocide Ruling",
+          "display": "Not Unanimous, Not Fair: Myanmar On International Court's Genocide Ruling",
+          "original": "Not Unanimous, Not Fair: Myanmar On International Court's Genocide Ruling",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Guardian · NDTV",
+          "sourceNames": [
+            "The Guardian",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Scott Trust",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.ndtv.com/world-news/not-unanimous-not-fair-myanmar-on-international-courts-rohingya-genocide-ruling-12353487#publisher=newsstand",
+          "summary": "The ICJ's president said Myanmar's security forces killed thousands of Rohingya civilians, committed \"widespread sexual violence\".",
+          "feedImage": "https://c.ndtvimg.com/2026-11/fsvk6gn4_myanmar-reuters_625x300_20_November_26.jpeg",
+          "sources": [
+            {
+              "link": "https://www.theguardian.com/global-development/2026/nov/19/everyone-struggled-for-this-justice-tears-in-court-as-rohingya-vindicated-in-myanmar-genocide-ruling",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/4e0b4c5c18a104b80eb856eb0e127b220dae2103/219_0_3448_2758/master/3448.jpg?width=140&quality=85&auto=format&fit=max&s=5ed800299799e0f85c0522c5daefd9d0"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPX0w2RWRMb1NYcEFRUmFHbDJyMWxrbkJzTWV6MXJVb0NpUldkSlktUGUwUkhSeHMwdmNxMnR3aFhoOXhZMGp4X081OWg2Vl85enlfenRzS19IY2xmME9SRXNtWTZLMWR0cVM4bWc1QWJsNk5UdXUtbzJmV1hKOXl3WTc0NEJtUVdLTS1TUFg4ZHk2TTVIdExZeC16ZUJOWnZKOVhIUFpWaS1MNWlKZW9JVFpLektqR0VCMTd6U9IBxAFBVV95cUxPVnFvWjFMNHR0a0tGejJqNFJSTkFSYlFKUWlOU3dEeXhDcGNhRjNXM2cyWkE3bG9FR0FSd1JrTW9vUVlINHJPNDdaZlF",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/not-unanimous-not-fair-myanmar-on-international-courts-rohingya-genocide-ruling-12353487#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-11/fsvk6gn4_myanmar-reuters_625x300_20_November_26.jpeg"
+            }
+          ],
+          "published": "2026-11-20T09:27:09.000Z",
+          "topic": "india",
+          "section": "world",
+          "tier": "lead",
+          "score": 15.8,
+          "photoError": "every candidate failed to download (only 6 KB — furniture, not a photograph; HTTP 401; HTTP 403)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Not Unanimous, Not Fair: Myanmar On International Court's Genocide Ruling”. Reported by The Guardian · NDTV — 2 independent newsrooms. Behind the text is a brand graphic of concentric rings and a halftone pattern."
+        },
+        {
+          "headline": "Hippo Fiona dies days after swallowing visitor’s hat",
+          "display": "Hippo Fiona dies days after swallowing visitor’s hat",
+          "original": "Hippo Fiona dies days after swallowing visitor’s hat",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · Al Jazeera",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "QA"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/video/newsfeed/2026/11/20/beloved-hippo-fiona-dies-days-after-swallowing-visitors-hat?traffic_source=rss",
+          "summary": "Hippo Fiona, who became a global sensation after being born six weeks premature in 2017, has died at Cincinnati Zoo.",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cwz0k3172xzko?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ff3b/live/b1a3a370-e464-11f1-99a1-253766e7ad8b.jpg"
+            },
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/11/20/beloved-hippo-fiona-dies-days-after-swallowing-visitors-hat?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-20T02:51:44.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cwz0k3172xzko?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/ff3b/live/b1a3a370-e464-11f1-99a1-253766e7ad8b.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Hippo Fiona dies days after swallowing visitor’s hat”. Reported by BBC News · Al Jazeera — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Not Unanimous, Not Fair: Myanmar On International Court's Genocide Ruling",
+          "files": [
+            "data/editions/2026-11-20/world/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-20/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-20/world/1/alt.json",
+          "caption": "data/editions/2026-11-20/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Hippo Fiona dies days after swallowing visitor’s hat",
+          "files": [
+            "data/editions/2026-11-20/world/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-20/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-20/world/2/alt.json",
+          "caption": "data/editions/2026-11-20/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ]
+}
