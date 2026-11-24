@@ -1,0 +1,1220 @@
+{
+  "id": "2026-11-24",
+  "kind": "daily",
+  "builtAt": "2026-11-24T12:49:02.391Z",
+  "pool": 576,
+  "feedErrors": [
+    "indian-express: HTTP 403"
+  ],
+  "refusals": {
+    "read": 576,
+    "published": 12,
+    "refused": 237,
+    "consideredNotChosen": 327,
+    "byRule": {
+      "older than the window": {
+        "count": 110,
+        "samples": [
+          {
+            "title": "Ukraine shares video of strikes on Russian ships off Libya",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Danger seems greater all the time': Ukrainians search for missing after Russian strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Five takeaways from the failed climate talks COP31",
+            "source": "BBC News"
+          },
+          {
+            "title": "San Francisco is enjoying an AI boom, but worries about a crash are growing",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukraine confirms it used naval drones to strike two Russian ships off Libya",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Russian warship sinks in Benghazi after suspected Ukrainian drone attack",
+            "source": "The Guardian"
+          },
+          {
+            "title": "California’s coastal communities on alert as biggest waves in years hit state",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Race to replant five South African baobabs after export blocked",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 108,
+        "samples": [
+          {
+            "title": "King Charles and Elton John pay tribute to Australian music legend Molly Meldrum",
+            "source": "BBC News"
+          },
+          {
+            "title": "First Lady Melania Trump welcomes this year's White House Christmas tree",
+            "source": "BBC News"
+          },
+          {
+            "title": "The ‘eighth front’: Why Israel’s influence war in the US is failing",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Why Eisenkot is negotiating with Netanyahu",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Arsenal vs Dortmund: Champions League – Predictions, how to watch, lineups",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "India’s best known bottled water under scrutiny",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Barbados town’s three-year deal with Bristol ‘part of the reparative process’",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World Chess Championship 2026 Game 1: Gukesh Dommaraju v Javokhir Sindarov – live",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "not news": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Watch: Moment troops raid home and capture Mexican drug lord",
+            "source": "BBC News"
+          },
+          {
+            "title": "Nvidia live: Jensen Huang reinstatement reverberates through markets",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "‘State-sanctioned theft’: Australian news outlets demand content is protected from AI scraping – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Explained: Why has US put Nvidia-linked Megaspeed on trade blacklist?",
+            "source": "Business Standard"
+          },
+          {
+            "title": "Thirupparankundram 'deepathoon' row LIVE: Tamil Nadu BJP chief arrested, tight security in hillock on Karthigai Deepam day",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Video: Bengaluru woman dies after boyfriend pushes her during argument at lodge",
+            "source": "Times of India"
+          },
+          {
+            "title": "Maharashtra FDA warns gyms against unauthorised sale of health supplements",
+            "source": "Business Standard"
+          },
+          {
+            "title": "Nasdaq surges 6%, Dow soars 1,400 pts as markets rebound on Huang’s return: Stock Market Live Updates",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Analysis-India Seizes Nepal Flood Crisis to Rebuild Influence as China Gains Ground",
+            "source": "U.S. News & World Report"
+          },
+          {
+            "title": "Opinion: Opinion | There Are 5 Reasons Iran Won't Drop A Dirty Bomb On The US - And One Reason It Might",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion: Opinion | BJP Seals Punjab Deal With Akalis. But What Explains Its Demand For More Seats?",
+            "source": "NDTV"
+          },
+          {
+            "title": "What Jensen Huang’s return as Nvidia CEO means for Colette Kress",
+            "source": "Times of India"
+          },
+          {
+            "title": "Explainer: What Balendra Shah’s Delhi Visit Means for India–Nepal Ties",
+            "source": "India's World"
+          },
+          {
+            "title": "The case for economic decisions being led by local news",
+            "source": "London Business School"
+          },
+          {
+            "title": "What the Return of Measles Means for the U.S.",
+            "source": "Time Magazine"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "QNu Labs and NIELIT Partner on Quantum Technology Training in India",
+            "source": "The Quantum Insider"
+          },
+          {
+            "title": "QNu Labs and NIELIT Partner on Quantum Technology Training in India",
+            "source": "The Quantum Insider"
+          },
+          {
+            "title": "Press Release: New research shows how fashion businesses can unlock second-hand supply",
+            "source": "Ellen MacArthur Foundation"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Middle East",
+            "source": "MUFG Research"
+          }
+        ]
+      }
+    }
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "top",
+      "label": "TOP STORIES",
+      "stories": [
+        {
+          "headline": "Russian strike kills two in Ukraine, days after ship attack off Libya",
+          "display": "Russian strike kills two in Ukraine, days after ship attack off Libya",
+          "original": "Russian strike kills two in Ukraine, days after ship attack off Libya",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · Al Jazeera",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "QA"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/11/24/russian-attack-kills-two-people-in-ukraines-zaporizhzhia?traffic_source=rss",
+          "summary": "Russian attack on Zaporizhzhia destroyed a house and damaged a five-storey apartment building, Ukrainian officials said.",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cm894p88jzxpo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/363b/live/dab0da20-e771-11f1-99a1-253766e7ad8b.jpg"
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/11/24/russian-attack-kills-two-people-in-ukraines-zaporizhzhia?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-24T09:51:26.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 15.55,
+          "photo": {
+            "path": "work/photos/top/photo-top-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cm894p88jzxpo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/363b/live/dab0da20-e771-11f1-99a1-253766e7ad8b.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Russian strike kills two in Ukraine, days after ship attack off Libya”. Reported by BBC News · Al Jazeera — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "Ex-Bangladesh PM Sheikh Hasina announces plan to return home within weeks",
+          "display": "Ex-Bangladesh PM Sheikh Hasina announces plan to return home within weeks",
+          "original": "Ex-Bangladesh PM Sheikh Hasina announces plan to return home within weeks",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · Al Jazeera · NDTV",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera",
+            "NDTV",
+            "upi",
+            "India's World"
+          ],
+          "corroboration": 5,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar",
+            "Adani Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPcGIwVTA0NktNUEUyS09tZXZXT2NZOWdVUm0xZjVHSll3bXdaTXpiQUVQbFFIeEdwV3V5Rl9tSDVGNkFJQUxObThITUFHZDRQS2t1OWk0TzFXLXVSTWJvNHFQYTVqbjFnY3R1eGwwbjRUaFZmOVN5a2dRVklud2UzdHp0WnI0NFhCR3NLZENWRHBRSlltV0pvejhwZ2FDSjdMWlBnamlEZFJyOGkyWW5LVGIwRdIBuAFBVV95cUxQaFZsb0sydW1HMHVqZnFPNkQ0aXhtOTlhXzN6X05tTjZsbFoyWU9jNnM5UXhLaVRrSzVITGk2dVhyX3lRV285dDVTT1QxSW5JaWk5bko",
+          "summary": "Ex-Bangladesh PM Sheikh Hasina announces plan to return home within weeks &nbsp;&nbsp; upi",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c60rk1yj07xeo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5191/live/b1f565b0-e7c1-11f1-b55c-09f84acff1b4.jpg"
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/11/24/sheikh-hasina-plans-to-return-to-bangladesh-from-exile-on-december-16?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQRjJ0S3dfc0dZT3VBUFFHZDF1eWhmWXo4bE02VWxpelpEdkU3X1N2WUMtUDdFSEhXeFJEOVFnbkFPaEw2dHpjZ0x0NVRTNDA3RV85RWFBd3V1N3c0bHRrcUFFek5ZamNaSk9ZUUNSb241Z1phak9uNzc0YkZwc1V5TGhwaFFLSWdBOWxubThnYmN6RDY5UHlGZDJ3UHZ1YVpDTzlRdjFyWExZdDRLRVdBU2piNVVZSEtYWTQ2ajVRS2dUSDE1dThlcFhlODZNd9IB1gFBVV95cUxOZWtpTDVWcVVvS0VIR0VyNmk1NDVHV3drUjNCOHBrcmdZeF9qdnk1dUxCOGN6TlhNVGJ",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOFgxN1ZIbmtxenQ2eG0yRnJtTjI2bXg1RW5vV3Atc0NLMTQ3TTY0UVEwemlVSE1jRjJnWWY5RjBTaEVVQVpJVXM3Nm5XVkxPYjZKNnlRdlFWOW9LVE5SRVBxLWtCRFdjZnFJcVU3ZVdfZlRrZ0lQenNUYW4tRm9zaE5aNWFDU0RRdVAzbU4tRURsTUxBb1FIVmZFZjJHTDlDRGk1S1NVUE1qQXBzY3djYXNPcnrSAbwBQVVfeXFMTXJLUjZGanh0bHR0WmNvUzFIQnp6QjZIVkZKWW1mN3ZXclBnNzlMV00yMDVkWk9JSElwZDU3MWxtV3I0RHNGbGlGeUMtbDdvWUp4VFF",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-24T11:31:43.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 13.35,
+          "photo": {
+            "path": "work/photos/top/photo-top-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c60rk1yj07xeo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/5191/live/b1f565b0-e7c1-11f1-b55c-09f84acff1b4.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ex-Bangladesh PM Sheikh Hasina announces plan to return home within weeks”. Reported by BBC News · Al Jazeera · NDTV — 5 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "German Ifo business sentiment rises for the seventh consecutive month",
+          "display": "German Ifo business sentiment rises for the seventh consecutive month",
+          "original": "German Ifo business sentiment rises for the seventh consecutive month",
+          "truncated": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "source": "WSJ · Reuters",
+          "sourceNames": [
+            "WSJ",
+            "Reuters"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "News Corp",
+            "Thomson Reuters (Trust Principles)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "GB"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZzEyRnVZTXVxc2UteWNuOXNYSjI0TmpmNzVZUFNobm1QQndpd2hrTGRodUZzdGk2T3Ayc2t3Wnp6WkFJbU44WVI1eUs0akluNUJpTWlzOU96bVZlNnl4Qkd3NnI5cUs3UGgtOHRSc2VuRm12ekxJWk9sLUFhdFFTWVRvWkNDWlJ2cmFlaEVKM09Ielc2bGNONA?oc=5",
+          "summary": "German Ifo business sentiment rises for the seventh consecutive month &nbsp;&nbsp; Reuters",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNQjAtZVJpLXdBRHhBRTMtSGtBR2dkRHBnLW8tMnpUYzBVOEl3SU9KV041Vi1rMFNFNEJJYlpjU2NmQllGLTdWdFRORjBQTFp4Y2hlY1NNYUVlZmRDUURwTWNGbWFncjl1aG5XUlItMDdNalNEZk1raFAzSGlWNE9aNzJidHVLWDhVUU8zMzFuZmZPVzBUYkZndHVsZG13Z3VocnR5WTZLaDBtYjg5MTNHd2J4MXpDQmt2TzgtQlVRSTFOMnFFR3ZkREJIbklreWFkeEE?oc=5",
+              "source": "WSJ",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZzEyRnVZTXVxc2UteWNuOXNYSjI0TmpmNzVZUFNobm1QQndpd2hrTGRodUZzdGk2T3Ayc2t3Wnp6WkFJbU44WVI1eUs0akluNUJpTWlzOU96bVZlNnl4Qkd3NnI5cUs3UGgtOHRSc2VuRm12ekxJWk9sLUFhdFFTWVRvWkNDWlJ2cmFlaEVKM09Ielc2bGNONA?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-24T10:26:20.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 7.5,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/top/photo-top-4.jpg",
+            "credit": "File photo: Carsten Engel / CC0",
+            "license": "cc0",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Ifo_Gesch%C3%A4ftsklima_M%C3%A4rz_2013.png",
+            "query": "German Ifo",
+            "relevance": 0.17,
+            "title": "Ifo Geschäftsklima März 2013",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Ifo_Gesch%C3%A4ftsklima_M%C3%A4rz_2013.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1342×420",
+            "edge": 1342,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “German Ifo business sentiment rises for the seventh consecutive month”. Reported by WSJ · Reuters — 2 independent newsrooms. Behind the text is a library photograph captioned “Ifo Geschäftsklima März 2013”, credited to Carsten Engel / CC0. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "top-1",
+          "story": "Russian strike kills two in Ukraine, days after ship attack off Libya",
+          "files": [
+            "data/editions/2026-11-24/top/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/top/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/top/1/alt.json",
+          "caption": "data/editions/2026-11-24/caption-top-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-2",
+          "story": "Ex-Bangladesh PM Sheikh Hasina announces plan to return home within weeks",
+          "files": [
+            "data/editions/2026-11-24/top/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/top/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/top/2/alt.json",
+          "caption": "data/editions/2026-11-24/caption-top-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-3",
+          "story": "German Ifo business sentiment rises for the seventh consecutive month",
+          "files": [
+            "data/editions/2026-11-24/top/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/top/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/top/3/alt.json",
+          "caption": "data/editions/2026-11-24/caption-top-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Vaibhav Sooryavanshi slams fastest 100 and 200 in List A cricket",
+          "display": "Vaibhav Sooryavanshi slams fastest 100 and 200 in List A cricket",
+          "original": "Vaibhav Sooryavanshi slams fastest 100 and 200 in List A cricket",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "Yahoo Sports · The Indian Express · Cricinfo",
+          "sourceNames": [
+            "Yahoo Sports",
+            "The Indian Express",
+            "Cricinfo"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOYlFZLUZIeDUtcGR6ZmlmSm5hSldhc1VlMG1SN2JiV3Y0RjExZjAzQnZfdXlkeTUyZVlEQmZLZXdfeGdCdTFjTUNvdm5iTUhpNVhpUjNRY25CNGJhYkJybG1UcGt3UDJkRlVoMUxXUVEwakg4SG1BU2pqNjVvQkpQMlVIbUN0ZFY3MmFUeWlrdU81dUVCT2xoclhHTDJIS3c0bDNkSWUyQnVoZWFmT0xLUVpsZXR3eENuXzRkcGpyREbSAdIBQVVfeXFMUFk1YWw2V0lIVWNqMURTQ1BIYWNHSFFieE5icDdCVU5jeVBHYmgyZ2JVZlVtbFJfNDBtUVBwT0U2dzZzZ0pmMnA",
+          "summary": "Vaibhav Sooryavanshi slams fastest 100 and 200 in List A cricket &nbsp;&nbsp; Cricinfo",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPN25tenRjbXVvTWFCRXo5cFl1ZlRfRkNJSEE1c1R6RW5NZ0kzNzZEaEx1cG93a2FxN1k3UGN2Ul9aTXQ1QmNWSWxIdTlHc1VWQl9jQ0RBaUdQdmJfMVkxVThFUVp5S2hkaXFKZFVyaXdIVldFcU94QmFMTmVTbXFScHRLS1EtQjhVVWxMNnd3cko?oc=5",
+              "source": "Yahoo Sports",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPUTF4QmFZZV80TWdEcVlTQ1M5amRpbWFockZwcEJ0akQ4NFh2Z0lMZk9oTTQ4VWRJZDVlRWZ1a1FtR2E0TW96Z190VTVTMTJYbTRqVVdSaUs2MTlVQnZ0cEsxUnpkd3JYeXRlMW5tTEdhR0sweS02Y0tQQnBtcmRZQUJJektuM0VBTnhMRzRIbHhBbF9fS3Jfd1dNdVowbUVGaHNMSU9xY1ExaV94UWVINUNNalZPRXFxaExSSExncHU0VUNoTjFVX29yazI1V1hEX3NKTW9KanV6SlA1MU5GcVdaQVF3QjFTMHRER2lNWGJVQ2M0YmhZ0gH-AUFVX3lxTFBheE9VVEV2MkJ",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOYlFZLUZIeDUtcGR6ZmlmSm5hSldhc1VlMG1SN2JiV3Y0RjExZjAzQnZfdXlkeTUyZVlEQmZLZXdfeGdCdTFjTUNvdm5iTUhpNVhpUjNRY25CNGJhYkJybG1UcGt3UDJkRlVoMUxXUVEwakg4SG1BU2pqNjVvQkpQMlVIbUN0ZFY3MmFUeWlrdU81dUVCT2xoclhHTDJIS3c0bDNkSWUyQnVoZWFmT0xLUVpsZXR3eENuXzRkcGpyREbSAdIBQVVfeXFMUFk1YWw2V0lIVWNqMURTQ1BIYWNHSFFieE5icDdCVU5jeVBHYmgyZ2JVZlVtbFJfNDBtUVBwT0U2dzZzZ0pmMnA",
+              "source": "Cricinfo",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-24T11:32:11.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.3,
+          "articlePhotoError": "Cricinfo: HTTP 400",
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "File photo: lissy8 / CC BY 2.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Banned_Books_Week_list_of_challenged_books_University_of_St._Francis_Library.jpg",
+            "query": "List",
+            "relevance": 0.2,
+            "title": "Banned Books Week list of challenged books University of St. Francis Library",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Banned_Books_Week_list_of_challenged_books_University_of_St._Francis_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1280",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Vaibhav Sooryavanshi slams fastest 100 and 200 in List A cricket”. Reported by Yahoo Sports · The Indian Express · Cricinfo — 3 independent newsrooms. Behind the text is a library photograph captioned “Banned Books Week list of challenged books University of St. Francis…”, credited to lissy8 / CC BY 2.0. It is not a photograph of this event."
+        },
+        {
+          "headline": "Hyundai Motor India To Hike Vehicle Prices By Up To ₹8,000 From December 1",
+          "display": "Hyundai Motor India To Hike Vehicle Prices By Up To ₹8,000 From December 1",
+          "original": "Hyundai Motor India To Hike Vehicle Prices By Up To ₹8,000 From December 1",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "Reuters · ACKO Drive",
+          "sourceNames": [
+            "Reuters",
+            "ACKO Drive"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "trust"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNQXFLZHJLQ0pTZUxhbnJFUmdZYVYxXy1KbUh0ZjVSLTFpejRBbkJKSEhIVFB4UHZoWVJlS09laTJNYTB3VG1UQW9oUWdnN0thRHhBR0R3RjYzRmVMYjFCbUhfUlZvNm1oODdiZEFwbWx2R0FPTUY2c0N4RFFLR2dmaTBmZXNGZlJUMTFjMGVpRldieE0ySzJ5ZnI0eFppWm9TYUZR?oc=5",
+          "summary": "Hyundai Motor India To Hike Vehicle Prices By Up To ₹8,000 From December 1 &nbsp;&nbsp; ACKO Drive",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOT1dNS0RJeDVvNU9rMUE0VEhSemhDZm5hUVQ2NkVUQzVnUXlMQmFCWjU4dDg1YWVwSkRrSTJxdm8tMWFVdkUtMllzeEF1dFhtSmxzX3dmZzRaTU9GSzZwbHkyQy1PeHJNdUlCMGNmcnp6dzBWaTFkTW01MXBCZHhMckdfZ05DZVBHbW1FanU1QWhLRDhXLTNQS3hpWFJQSmgtb2ZUUHdwV0RRcFNRX0hRazhuRF9naFBxZVdLUm1ZUQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSVd6b3hkc0EzRnVLV1hqN1Rrei1uelRwSlRoTW5TdkRpb3RXSGsxRl9mbXBlWmN1dldVal9QS2o5N3JwVzQzTGo0OERDTUs4NkFkTXBid2pPbUtUTmFyWlZyWmhEU0I1NzhnZHhhOUswb0hoejNNaFlWWmFaTF84MFFCSzgwa2VTUnNBaUhjZ0ZuSTU0cXRYSDdTalE3aThqaDcyVEduTmRKek11cmc?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNQXFLZHJLQ0pTZUxhbnJFUmdZYVYxXy1KbUh0ZjVSLTFpejRBbkJKSEhIVFB4UHZoWVJlS09laTJNYTB3VG1UQW9oUWdnN0thRHhBR0R3RjYzRmVMYjFCbUhfUlZvNm1oODdiZEFwbWx2R0FPTUY2c0N4RFFLR2dmaTBmZXNGZlJUMTFjMGVpRldieE0ySzJ5ZnI0eFppWm9TYUZR?oc=5",
+              "source": "ACKO Drive",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-24T11:55:33.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9,
+          "articlePhotoError": "ACKO Drive: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "File photo: L.vivian.richard at English Wikipedia / Public Domain",
+            "license": "pdm",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:HyundaiChennai.JPG",
+            "query": "Hyundai Motor India",
+            "relevance": 0.6,
+            "title": "HyundaiChennai",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/HyundaiChennai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Hyundai Motor India To Hike Vehicle Prices By Up To ₹8,000 From December 1”. Reported by Reuters · ACKO Drive — 2 independent newsrooms. Behind the text is a library photograph captioned “HyundaiChennai”, credited to L.vivian.richard at English Wikipedia / Public Domain. It is not a photograph of this event."
+        },
+        {
+          "headline": "Leader of India’s Cockroach movement says he was stopped from boarding flight to UK",
+          "display": "Leader of India’s Cockroach movement says he was stopped from boarding flight to UK",
+          "original": "Leader of India’s Cockroach movement says he was stopped from boarding flight to UK",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQLW42eEZLZ3lwcndHM1hDZGl3NHFZOWdNTThMT1dWdlhBOWZkYms4S1NKckxZVGZEV3U4dW1OMWhyYVZFWVB3TjFnSHVHY3VMbnk4dUNyZU15ZmcwLW9oem1xTXRydnZqTWtXYW5TQTdGSnlETjBELUtvaFpoR2F2M1BzeGdJZnpWcnRua2tjYkxTMDlZa3ZaMWxyZEJqNHpuV3lYZjJGUU9OZVI2cVpzMGZrTkFaNnNHeUE?oc=5",
+          "summary": "Leader of India’s Cockroach movement says he was stopped from boarding flight to UK &nbsp;&nbsp; The Guardian",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cm5y1ezx2gqyo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/82d4/live/df8de260-e7c4-11f1-998f-6307777df073.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/nov/24/leader-india-coackroach-movement-says-stopped-from-boarding-flight-to-uk",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/9f22a19d170e05a9273e32830ab1c24735bb14bb/282_0_4240_3392/master/4240.jpg?width=140&quality=85&auto=format&fit=max&s=f28a485b17afa0360785cef4796b99af"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQLW42eEZLZ3lwcndHM1hDZGl3NHFZOWdNTThMT1dWdlhBOWZkYms4S1NKckxZVGZEV3U4dW1OMWhyYVZFWVB3TjFnSHVHY3VMbnk4dUNyZU15ZmcwLW9oem1xTXRydnZqTWtXYW5TQTdGSnlETjBELUtvaFpoR2F2M1BzeGdJZnpWcnRua2tjYkxTMDlZa3ZaMWxyZEJqNHpuV3lYZjJGUU9OZVI2cVpzMGZrTkFaNnNHeUE?oc=5",
+              "source": "The Guardian",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-24T09:21:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cm5y1ezx2gqyo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/82d4/live/df8de260-e7c4-11f1-998f-6307777df073.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Leader of India’s Cockroach movement says he was stopped from boarding flight to UK”. Reported by BBC News · The Guardian — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "Intruders break into Prince William's country home in major security breach",
+          "display": "Intruders break into Prince William's country home in major security breach",
+          "original": "Intruders break into Prince William's country home in major security breach",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "NDTV · Times of India",
+          "sourceNames": [
+            "NDTV",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://timesofindia.indiatimes.com/world/uk/intruders-break-into-prince-williams-country-home-in-major-security-breach/articleshow/136129465.cms",
+          "summary": null,
+          "feedImage": "https://static.toiimg.com/photo/msid-136130203,imgsize-124296.cms",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQWWdnVy1rMG02MExadXI3elJNZThNT1NjMlBGX09pR1BqUXYtVFFSSExfUm9qQnJFME9zczc4QlZxVmZaeUtnOEZQNi13a3BzRTZuQmEzUWluWWJOQkhqYmR1ZHh2dENFZld3ZHhUS3ZhTEVnYkpscFQtbzhCN2dUOHhmTU1aM2gwXzZwWXcxRmRFY25LeHhUcWY1cjdLTVZSeXBBcE95c2o5WW4yWmItSWdR0gG6AUFVX3lxTE9FVVNkcG8tVEh0UF9HM2N2TGpXMVhFbEtSYkZpMmJrYkV3WlM2SXEtSjFhdlZwZFRVLUo0TTE0dG9fTzlmOV9ZTXBBNDJSZ2tlZVpyMkV",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/uk/intruders-break-into-prince-williams-country-home-in-major-security-breach/articleshow/136129465.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136130203,imgsize-124296.cms"
+            }
+          ],
+          "published": "2026-11-24T12:16:36.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/world/uk/intruders-break-into-prince-williams-country-home-in-major-security-breach/articleshow/136129465.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136130203,imgsize-124296.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Intruders break into Prince William's country home in major security breach”. Reported by NDTV · Times of India — 2 independent newsrooms. Behind the text is a library photograph, Photo: Times of India. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Vaibhav Sooryavanshi slams fastest 100 and 200 in List A cricket",
+          "files": [
+            "data/editions/2026-11-24/india/1/slide-1.jpg",
+            "data/editions/2026-11-24/india/1/slide-2.jpg",
+            "data/editions/2026-11-24/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/india/1/alt.json",
+          "caption": "data/editions/2026-11-24/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Hyundai Motor India To Hike Vehicle Prices By Up To ₹8,000 From December 1",
+          "files": [
+            "data/editions/2026-11-24/india/2/slide-1.jpg",
+            "data/editions/2026-11-24/india/2/slide-2.jpg",
+            "data/editions/2026-11-24/india/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/india/2/alt.json",
+          "caption": "data/editions/2026-11-24/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Leader of India’s Cockroach movement says he was stopped from boarding flight to UK",
+          "files": [
+            "data/editions/2026-11-24/india/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/india/3/alt.json",
+          "caption": "data/editions/2026-11-24/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Intruders break into Prince William's country home in major security breach",
+          "files": [
+            "data/editions/2026-11-24/india/4/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/india/4/alt.json",
+          "caption": "data/editions/2026-11-24/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Vietnam restaurant blast kills at least six",
+          "display": "Vietnam restaurant blast kills at least six",
+          "original": "Vietnam restaurant blast kills at least six",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "Al Jazeera · Times of India",
+          "sourceNames": [
+            "Al Jazeera",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/11/24/vietnam-restaurant-blast-kills-at-least-six?traffic_source=rss",
+          "summary": "At least 10 wounded after blast at restaurant in the Dong Da district in Hanoi as rescue operations under way.",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/11/24/vietnam-restaurant-blast-kills-at-least-six?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/six-dead-as-powerful-explosion-rips-through-restaurant-in-vietnam-several-homes-damaged/articleshow/136126088.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136126365,imgsize-58781.cms"
+            }
+          ],
+          "published": "2026-11-24T11:17:20.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 15.4,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/six-dead-as-powerful-explosion-rips-through-restaurant-in-vietnam-several-homes-damaged/articleshow/136126088.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136126365,imgsize-58781.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Vietnam restaurant blast kills at least six”. Reported by Al Jazeera · Times of India — 2 independent newsrooms. Behind the text is a library photograph, Photo: Times of India. It is not a photograph of this event."
+        },
+        {
+          "headline": "Trump faces backlash after saying he 'convinced' Nvidia to reinstate CEO Jensen Huang",
+          "display": "Trump faces backlash after saying he 'convinced' Nvidia to reinstate CEO Jensen Huang",
+          "original": "Trump faces backlash after saying he 'convinced' Nvidia to reinstate CEO Jensen Huang",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · NDTV",
+          "sourceNames": [
+            "BBC News",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/cq5y1k8ez407o?at_medium=RSS&at_campaign=rss",
+          "summary": "Nvidia had come under pressure from President Trump to reappoint Huang, whose comeback helped add $1tn to the company's stock value.",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c94d/live/cfb736f0-e78a-11f1-a5c2-c57ab9df3111.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cq5y1k8ez407o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c94d/live/cfb736f0-e78a-11f1-a5c2-c57ab9df3111.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeEtVZTBvcjBpSUEwSEw1OW5Hb2tvZk5HYVZCTWJLQ3RPRl9SdHBrQzVzcWhpYlgyMElhN1VabWE2NGVSYkFXNXkybWZuS2haOENsRUNtTzAzU2FqeFNGbGlEOXZaXzdHWHJkWXVxdlNIYjNOeGIzLUlrUTI1V3hzd2s0WTlLQ3k4NDhXWWNPbmc1aFNVS214a0VfZ1ZvcWV5OWw4dk8wczZ3ZknSAbMBQVVfeXFMTW8wX0J2STFqUWJVQzZMeThMRV9Jc0N2V0xWMGdSNE8xMmN2dWZPTmxObS1EVHlSWEZidTM2SnFvTHNMX0Z6Y096aXR6bmJfd0lEaWpBOE5vZ2pkQUV",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-24T10:53:37.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.85,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cq5y1k8ez407o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/c94d/live/cfb736f0-e78a-11f1-a5c2-c57ab9df3111.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump faces backlash after saying he 'convinced' Nvidia to reinstate CEO Jensen Huang”. Reported by BBC News · NDTV — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "Butt of the joke: Trump impersonator mocks president at Canada press dinner",
+          "display": "Butt of the joke: Trump impersonator mocks president at Canada press dinner",
+          "original": "Butt of the joke: Trump impersonator mocks president at Canada press dinner",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.theguardian.com/world/2026/nov/23/canada-trump-impersonator-press-dinner",
+          "summary": "Carney watches on as comedian lampoons US leader and his interest in men’s backsides at correspondents’ event Ottawa Canada’s prime minister, Mark Carney, was joined on stage in Ottawa by a Donald Trump impersonator who mocked the US president to raucous laughter from a crowd of politicians and journalists at a parliamentary press gallery dinner on Saturday. With coiffed hair and an ill-fitting su",
+          "feedImage": "https://i.guim.co.uk/img/media/fd2a6955fac805e0a3ba873c88fcd4cd86fea573/448_0_3149_2519/master/3149.jpg?width=140&quality=85&auto=format&fit=max&s=0c0ba3332a8a70d5b715b83efe23e0cd",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cr930y92dyx4o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9f36/live/7d4e5560-e758-11f1-b407-33329b1ec67a.png"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/nov/23/canada-trump-impersonator-press-dinner",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/fd2a6955fac805e0a3ba873c88fcd4cd86fea573/448_0_3149_2519/master/3149.jpg?width=140&quality=85&auto=format&fit=max&s=0c0ba3332a8a70d5b715b83efe23e0cd"
+            }
+          ],
+          "published": "2026-11-23T22:41:48.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.725,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cr930y92dyx4o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/9f36/live/7d4e5560-e758-11f1-b407-33329b1ec67a.png",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Butt of the joke: Trump impersonator mocks president at Canada press dinner”. Reported by BBC News · The Guardian — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Vietnam restaurant blast kills at least six",
+          "files": [
+            "data/editions/2026-11-24/world/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/world/1/alt.json",
+          "caption": "data/editions/2026-11-24/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Trump faces backlash after saying he 'convinced' Nvidia to reinstate CEO Jensen Huang",
+          "files": [
+            "data/editions/2026-11-24/world/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/world/2/alt.json",
+          "caption": "data/editions/2026-11-24/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Butt of the joke: Trump impersonator mocks president at Canada press dinner",
+          "files": [
+            "data/editions/2026-11-24/world/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/world/3/alt.json",
+          "caption": "data/editions/2026-11-24/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Space technology's economic impact must go beyond launches, manufacturing: Jitendra Singh",
+          "display": "Space technology's economic impact must go beyond launches, manufacturing: Jitendra Singh",
+          "original": "Space technology's economic impact must go beyond launches, manufacturing: Jitendra Singh",
+          "truncated": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "source": "DD News · BusinessLine · Daily Excelsior",
+          "sourceNames": [
+            "DD News",
+            "BusinessLine",
+            "Daily Excelsior",
+            "Greater Kashmir"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Government of India"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 3,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOUEJfelotTV9SUTVEaUUwTTUwWmxRM3JwUkJPRjRQQlprTExpOUFwc1docTZnUWd3RjZvY2V3VlY0V3N3a3JQTFE0Q3NFanFtQ3V3YWtrSDVKNHNzNXZ5UDFOQ3BxSkpjNng5V25Pbk8xNVJTcG1uNEhTaUlXUHVDa3l3QWdzNVVTZzFVWU10eEF4VjdCelRKaFdwbmRIZjVlUW9IQVc4NnZfdzg3SXhER2dDTmN2WDVCY1ZYVHZ0bnRUbU5qSHBxSjNCaUM2U1Fs0gHWAUFVX3lxTE9LR1RRMl9ZbFJpWnZNZi1ESHFVNklabjNodHRVVWpYOTZ4aWVaMi1HQXdrMVd4d1d",
+          "summary": "Space technology's economic impact must go beyond launches, manufacturing: Jitendra Singh &nbsp;&nbsp; Greater Kashmir",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbFp6c294TnhUakR4Z1lVVW1VS2txVDdLaGN4dUNXWEgwOF9QLU56REI4WmhvekFoTXN5YnNkOWM4TWNZNGE0UFVwdXR3Wk5Mb0l3NDJBMGxrbzM3YlIteno1RFZxZnVBRDl4T3RNd3FyN1VrbnR4dTlOajI5dzMtUEtpdXNHeWFMTU53SUdhai1iLVlQa201N3d1X3A4Zk1oUnhEcGhxTDl4Vi1rNXNDcHAwWlVhZ2JXMENtVnVPZUJ1M19U?oc=5",
+              "source": "DD News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQcVROZXFpYkxLN0tidTZVVjRIVUZLWnBYZnU3ZmpKNXFXVDFsS0puWTRmOGlXQmE2ZnVqcmRkVVVRYjVBZHdqZmVCeW9HQmZCTzNIMHFRMjhPZU9xWmJnVjBzU1hPNVI4X0lqemZ6TDFOaG9vVlNFS1cwVzJpdkU0d1ZyNXR3VU9oRDd0WFJZbmtZZmxRa09TNDgxbUJISVU2R1pZSmE3Q2V6eE1rd2FYTWE1aXBjYkdqWThhN2FmRzJaaHlpcVlMWFY0QTM4MlRhVzhNTFlaTlY3U1VDZTlwOTV4X0_SAesBQVVfeXFMT3M3OFVnUDA5ZjJtV2lrd240aFpQcGg0Q3BVMXp",
+              "source": "BusinessLine",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPc1AyMWxFT2k0aTk0ODlVMVIzWHZUaHo2SXlpbTQ2Yk1pUHRYWm5hdkVzY1pyQkxwOTNpY050c2xoa3pzbzRqTlAwOFh4blQ2UDVDMVFEdjF5VjN2cFpmQl8yZDZ3M3ZnVkNsOVBRT1FxcEJYVnl5dDloWTQxQmRUNHlrY0lsV2hNSEFGSl9WV2I3WER2UVlkdjdmOGHSAaABQVVfeXFMT2VheVRtMzBkM25uN0IyMjBzOEFBVXZ4WERYQ2l5a1hUZk51WXJwMzlXSWtMOVlzSWJESmx3Wm00cDdRRXhldl9uR1NJOC0yVmo1WFFnZ2VpTEZPNkNhc1pzaE1XVzZyOHREREU",
+              "source": "Daily Excelsior",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOUEJfelotTV9SUTVEaUUwTTUwWmxRM3JwUkJPRjRQQlprTExpOUFwc1docTZnUWd3RjZvY2V3VlY0V3N3a3JQTFE0Q3NFanFtQ3V3YWtrSDVKNHNzNXZ5UDFOQ3BxSkpjNng5V25Pbk8xNVJTcG1uNEhTaUlXUHVDa3l3QWdzNVVTZzFVWU10eEF4VjdCelRKaFdwbmRIZjVlUW9IQVc4NnZfdzg3SXhER2dDTmN2WDVCY1ZYVHZ0bnRUbU5qSHBxSjNCaUM2U1Fs0gHWAUFVX3lxTE9LR1RRMl9ZbFJpWnZNZi1ESHFVNklabjNodHRVVWpYOTZ4aWVaMi1HQXdrMVd4d1d",
+              "source": "Greater Kashmir",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-24T12:34:47.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 10.8,
+          "articlePhotoError": "Greater Kashmir: HTTP 400",
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "File photo: Press Information Bureau, Government of  / CC BY 3.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:PK_Sinha,_IAS,_Dr._PK_Misra,_IAS_and_Dr._Jitendra_Singh_welcoming_Narendra_Modi.jpg",
+            "query": "Jitendra Singh",
+            "relevance": 0.29,
+            "title": "PK Sinha, IAS, Dr. PK Misra, IAS and Dr. Jitendra Singh welcoming Narendra Modi",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/PK_Sinha%2C_IAS%2C_Dr._PK_Misra%2C_IAS_and_Dr._Jitendra_Singh_welcoming_Narendra_Modi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1328",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Space technology's economic impact must go beyond launches, manufacturing: Jitendra Singh”. Reported by DD News · BusinessLine · Daily Excelsior — 4 independent newsrooms. Behind the text is a library photograph captioned “PK Sinha, IAS, Dr. PK Misra, IAS and Dr. Jitendra Singh welcoming…”, credited to Press Information Bureau, Government of / CC BY 3.0. It is not a photograph of this event."
+        },
+        {
+          "headline": "CM DK Shivakumar visits Maishima incineration plant in Osaka; studies advanced technology",
+          "display": "CM DK Shivakumar visits Maishima incineration plant in Osaka; studies advanced technology",
+          "original": "CM DK Shivakumar visits Maishima incineration plant in Osaka; studies advanced technology",
+          "truncated": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "source": "Public TV English · ANI News",
+          "sourceNames": [
+            "Public TV English",
+            "ANI News"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "ANI Media Pvt Ltd"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQYVBuSWI1N2lPS2Y1dG5qWlA3T1ZHbmNJNVVMb1o3d0hPenY4Z202Y3hKX3cwRzZGS2swV0tMRnhaYW1iYjAzamt5VzdQRlBpdEQzQk96VFhJQ2pWLW5KYUQ1VHFiLXZUX2VXMTUxOWZ6SWpKbGxYSVFlTWNnVHd5QWtBdnFXVXNxb3pEX2MwYmNRZVhuZDJnVGxFUEh1c3hzS1U4eDRJSHowdmdidGk3amItS1VfUDBi?oc=5",
+          "summary": "CM DK Shivakumar visits Maishima incineration plant in Osaka; studies advanced technology &nbsp;&nbsp; Public TV English",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQYVBuSWI1N2lPS2Y1dG5qWlA3T1ZHbmNJNVVMb1o3d0hPenY4Z202Y3hKX3cwRzZGS2swV0tMRnhaYW1iYjAzamt5VzdQRlBpdEQzQk96VFhJQ2pWLW5KYUQ1VHFiLXZUX2VXMTUxOWZ6SWpKbGxYSVFlTWNnVHd5QWtBdnFXVXNxb3pEX2MwYmNRZVhuZDJnVGxFUEh1c3hzS1U4eDRJSHowdmdidGk3amItS1VfUDBi?oc=5",
+              "source": "Public TV English",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQOERLUV9KUW5JbFcxV24yMkpEV2FjZ2VMT3hNYzdxdktnLWJXRHRMa3VoTWx5M0Q2azFpWm1oQVJzU21EOVV6bFZfcEhJTVMtRFJuNWFZWnpPQTdnOWZVN0dzQnFvOVFldHU1YWVtUGtEaWtaalVVa0dyT2dlTjkwSWVZRjVldzAwZ04wUDE4NmpORDlQeGFjc0RrZlYxb255bWZNUXI4QTk4ZkI5eTF3MnhzTjNZcER4UGR2YU9RYml1bm94YlllOE9ZaS1aWWJUYzhZVUR3b0tTQ1BSblFVTEc3MVZXRWc?oc=5",
+              "source": "ANI News",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-11-24T10:23:19.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 7.5,
+          "articlePhotoError": "ANI News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/tech/photo-tech-3.jpg",
+            "credit": "File photo: 国土地理院 / CC BY 4.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Maishima_Sub-Baseball_Stadium_aerial_photograph.jpg",
+            "query": "Maishima",
+            "relevance": 0.22,
+            "title": "Maishima Sub Baseball Stadium aerial photograph",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Maishima_Sub-Baseball_Stadium_aerial_photograph.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1452×1089",
+            "edge": 1452,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “CM DK Shivakumar visits Maishima incineration plant in Osaka; studies advanced technology”. Reported by Public TV English · ANI News — 2 independent newsrooms. Behind the text is a library photograph captioned “Maishima Sub Baseball Stadium aerial photograph”, credited to 国土地理院 / CC BY 4.0. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Space technology's economic impact must go beyond launches, manufacturing: Jitendra Singh",
+          "files": [
+            "data/editions/2026-11-24/tech/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/tech/1/alt.json",
+          "caption": "data/editions/2026-11-24/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "tech-2",
+          "story": "CM DK Shivakumar visits Maishima incineration plant in Osaka; studies advanced technology",
+          "files": [
+            "data/editions/2026-11-24/tech/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-11-24/tech/2/slide-1.jpg",
+          "alts": "data/editions/2026-11-24/tech/2/alt.json",
+          "caption": "data/editions/2026-11-24/caption-tech-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ]
+}
