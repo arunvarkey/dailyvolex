@@ -43,6 +43,11 @@ jobs:
         # two posts and sending them, coming back, Posted, and the editor.
         run: node automation/test-app.mjs
 
+      - name: Race two runs pushing at once
+        # Real clones and a real rejected push: the record of what was posted
+        # must survive an edition being built around it.
+        run: node automation/test-push.mjs
+
       - name: Check the graphics actually came out
         # Finding none at all is a failure in its own right rather than a
         # quietly empty loop — which is what it was when sections moved the

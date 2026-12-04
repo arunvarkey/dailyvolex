@@ -14,6 +14,8 @@
  *   /approve india world      both desks
  *   /approve all              every post in the edition
  *   /approve india reel       those posts AND the reel that goes with them
+ *   /approve india-2 now      that story, this minute rather than at the next
+ *                             good time for the people reading
  *
  * Naming nothing posts one story: the conservative reading of an ambiguous
  * approval. (While editions still had a mixed TOP STORIES section, a bare
@@ -31,7 +33,7 @@
 
 import { posts as allPosts } from './edition.mjs';
 
-const WORDS = { ALL: 'all', REEL: 'reel' };
+const WORDS = { ALL: 'all', REEL: 'reel', NOW: 'now' };
 
 /* Decide what an approval comment asks for.
  *
@@ -51,7 +53,11 @@ export function plan(edition, comment, {
 
   const wantsReel = asked.includes(WORDS.REEL);
   const wantsAll  = asked.includes(WORDS.ALL);
-  const named     = asked.filter(a => a !== WORDS.REEL && a !== WORDS.ALL);
+  /* `now` — post this minute, whatever the hour is where the readers are.
+     Without it an approval waits for the next good time (lib/timing.mjs).
+     It says when, not what, so it is not one of the things being named. */
+  const wantsNow  = asked.includes(WORDS.NOW);
+  const named     = asked.filter(a => a !== WORDS.REEL && a !== WORDS.ALL && a !== WORDS.NOW);
 
   /* A word is either a section — which approves every post in it — or a
      single post id like "top-2". A section is now several posts, one per
@@ -143,7 +149,7 @@ export function plan(edition, comment, {
   const left = carousels.filter(p => !taken.has(p.id));
 
   return {
-    posts: out, asked, labels: out.map(p => p.label).join(', '),
+    posts: out, asked, now: wantsNow, labels: out.map(p => p.label).join(', '),
     remaining: left.map(p => ({ id: p.id, label: p.story || p.sectionLabel })),
     /* Written here rather than in the workflow, because what `/approve`
        means is decided in this file and nowhere else. */

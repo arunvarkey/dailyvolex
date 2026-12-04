@@ -21,7 +21,7 @@
  * learn from yet, which is the state everything starts in.
  */
 
-import { writeFile } from 'node:fs/promises';
+import { writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readJson } from './lib/store.mjs';
@@ -101,11 +101,50 @@ export function dueForInsights(ledger, { now = Date.now(), afterHours = 24,
   }).slice(0, limit);
 }
 
+/* Put measurements into a record: each one beside the post it measured,
+   found by its media id. Pure — a record and measurements in, how many
+   landed out. */
+export function applyMeasured(ledger, measured = []) {
+  const byId = new Map((measured || []).filter(m => m && m.mediaId && m.insights)
+    .map(m => [String(m.mediaId), m.insights]));
+  let n = 0;
+  for (const row of ledger?.posted || []) {
+    const got = row.mediaId && byId.get(String(row.mediaId));
+    if (got) { row.insights = got; n++; }
+  }
+  return n;
+}
+
 async function main() {
   const token = process.env.IG_ACCESS_TOKEN;
   const ledgerPath = join(ROOT, arg('ledger', 'data/ledger.json'));
   const weightsPath = join(ROOT, arg('weights', 'data/weights.json'));
   const ledger = await readJson(ledgerPath, { posted: [] });
+
+  /* --apply: write measurements that were taken a moment ago into the record
+   * AS IT STANDS NOW, without asking Instagram anything.
+   *
+   * Measuring and writing used to be one step: read the record, ask about
+   * each post, write the record back. A post that went out during that
+   * minute was in the record on main and not in this run's copy of it, and
+   * the copy won. Posts now go out through the same hour this runs in. So
+   * the measuring step only measures, into work/, and the writing is done
+   * by this — from a record fetched fresh, as many times as it takes. */
+  const applyFile = arg('apply');
+  if (applyFile) {
+    const measured = await readJson(join(ROOT, applyFile), []);
+    if (!Array.isArray(measured) || !measured.length) { console.log('nothing was measured — nothing to write'); return; }
+    const n = applyMeasured(ledger, measured);
+    const previous = (await readJson(weightsPath, {})).weights || {};
+    const result = learn(ledger, { previous });
+    await writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+    await writeFile(weightsPath, JSON.stringify({
+      weights: result.weights, sample: result.sample, learned: result.learned,
+      signals: result.signals, updated: new Date().toISOString(),
+    }, null, 2) + '\n', 'utf8');
+    console.log(`wrote ${n} measurement${n === 1 ? '' : 's'} into the record as it stands`);
+    return;
+  }
 
   const due = dueForInsights(ledger, {
     afterHours: Math.max(0, parseInt(arg('after-hours', '24'), 10) || 24),
@@ -133,6 +172,17 @@ async function main() {
       }
     }
     console.log(`measured ${got} of ${due.length}`);
+  }
+
+  // What was just measured, on its own, for --apply to write into a fresh
+  // copy of the record.
+  const outFile = arg('out');
+  if (outFile && !FLAG('dry-run')) {
+    const measured = due.filter(e => e.insights && e.mediaId)
+      .map(e => ({ mediaId: e.mediaId, insights: e.insights }));
+    await mkdir(dirname(join(ROOT, outFile)), { recursive: true });
+    await writeFile(join(ROOT, outFile), JSON.stringify(measured, null, 2) + '\n', 'utf8');
+    console.log(`${measured.length} measurement${measured.length === 1 ? '' : 's'} kept in ${outFile}`);
   }
 
   /* Recompute from the whole record every time rather than incrementally.

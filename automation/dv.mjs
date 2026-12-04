@@ -23,7 +23,7 @@
  * about, without GitHub and without Instagram.
  */
 
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, rm, appendFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -32,6 +32,9 @@ import { load, validate, posts, prune, KEEP_EDITIONS } from './lib/edition.mjs';
 import { approvalIssue, warningsFor, superseded } from './lib/offer.mjs';
 import { plan } from './lib/plan.mjs';
 import { record } from './lib/ledger.mjs';
+import { decide, sayWhen, indiaClock, GAP_MINUTES } from './lib/timing.mjs';
+import { entryFor, takenTimes, indexOf, isStale, wake } from './lib/held.mjs';
+import { sleepUntil } from './lib/wait.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -170,7 +173,7 @@ async function cmdDay() {
 
 /* What an approval actually published, written into the permanent record.
    Runs after publish.mjs, from the approval workflow only. */
-async function cmdRecord() {
+async function cmdRecord({ strict = false } = {}) {
   const edition = await loadEdition();
   const planFile = arg('plan', 'work/plan.json');
   const decided = JSON.parse(await readFile(join(ROOT, planFile), 'utf8'));
@@ -184,6 +187,7 @@ async function cmdRecord() {
     edition, plan: decided,
     published: Array.isArray(receipts) ? receipts : [],
     issue: arg('issue', null),
+    onlyPublished: strict,
   });
   await writeFile(path, JSON.stringify(after, null, 2) + '\n', 'utf8');
   const added = after.posted.length - (before.posted?.length || 0);
@@ -198,6 +202,153 @@ async function cmdPrune() {
   const keep = Math.max(1, parseInt(arg('keep', String(KEEP_EDITIONS)), 10) || KEEP_EDITIONS);
   const gone = await prune(ROOT, keep);
   console.log(gone.length ? `removed ${gone.length}: ${gone.join(', ')}` : `nothing to remove (keeping ${keep})`);
+}
+
+/* ── Holding an approval until its time ───────────────────────────
+ *
+ * An approval is "post this at the next good time for the people reading",
+ * unless it says `now`. lib/timing.mjs decides the time; these four commands
+ * are how the run that the owner's approval started carries it out:
+ *
+ *   hold    work out the times; if any is later than now, write them down
+ *   due     on waking: is it still wanted, and what is left to post
+ *   until   sleep to the first of them
+ *   settle  afterwards: record what went out, and stop holding it
+ *
+ * The times are kept in data/held/. The posts are not: they are worked out
+ * again from the owner's words by the job that publishes.
+ */
+const HELD_DIR = 'data/held';
+const HELD_INDEX = 'data/held.json';
+const WAIT_JOB_SECONDS = 5.5 * 3600;      // a job may run six hours; leave room
+
+async function heldEntries() {
+  let names = [];
+  try { names = await readdir(join(ROOT, HELD_DIR)); } catch { return []; }
+  const out = [];
+  for (const n of names.filter(n => n.endsWith('.json')).sort()) {
+    const e = await readJson(join(ROOT, HELD_DIR, n), null);
+    if (e && e.run && Array.isArray(e.posts)) out.push(e);
+  }
+  return out;
+}
+
+/* Rebuild the index from the files, dropping the ones long past. */
+async function writeHeldIndex(now = Date.now()) {
+  for (const e of await heldEntries())
+    if (isStale(e, now)) await rm(join(ROOT, HELD_DIR, `${e.run}.json`), { force: true });
+  const index = indexOf(await heldEntries(), now);
+  await writeFile(join(ROOT, HELD_INDEX), JSON.stringify(index, null, 2) + '\n', 'utf8');
+  return index;
+}
+
+async function output(pairs) {
+  if (!process.env.GITHUB_OUTPUT) return;
+  await appendFile(process.env.GITHUB_OUTPUT,
+    Object.entries(pairs).map(([k, v]) => `${k}=${String(v).replace(/[\r\n]+/g, ' ')}`).join('\n') + '\n');
+}
+
+async function cmdHold() {
+  const edition = await loadEdition();
+  const decided = JSON.parse(await readFile(join(ROOT, arg('plan', 'work/plan.json')), 'utf8'));
+  const run = arg('run', process.env.GITHUB_RUN_ID || 'local');
+  const now = Date.now();
+
+  // One time per story: a reel goes with the post it was made from.
+  const stories = decided.posts.filter(p => p.kind !== 'reel');
+  const ledger = await readJson(join(ROOT, 'data/ledger.json'), { posted: [] });
+  const taken = takenTimes(await heldEntries(), ledger.posted || [],
+    { now, gapMinutes: GAP_MINUTES, except: run });
+  const times = decide(stories.map(p => p.id),
+    { now, kind: edition.kind, rightNow: !!decided.now, taken });
+  const dueOf = new Map(times.map(t => [t.id, t.due]));
+
+  let last = new Date(now).toISOString();
+  const posts = decided.posts.map(p => {
+    const due = dueOf.get(p.id) || last;
+    last = due;
+    return { id: p.id, label: p.label, due };
+  });
+  const held = times.some(t => t.held);
+  const first = Math.min(...posts.map(p => Date.parse(p.due)));
+  const finalDue = Math.max(...posts.map(p => Date.parse(p.due)));
+
+  const file = join(ROOT, HELD_DIR, `${run}.json`);
+  if (held) {
+    await mkdir(join(ROOT, HELD_DIR), { recursive: true });
+    await writeFile(file, JSON.stringify(entryFor({
+      run, runUrl: arg('run-url', null), issue: arg('issue', null), from: arg('from', 'offer'),
+      edition: edition.id, sha: arg('sha', null), words: decided.asked?.join(' ') || '',
+      now, posts,
+    }), null, 2) + '\n', 'utf8');
+  } else {
+    await rm(file, { force: true });
+  }
+  await writeHeldIndex(now);
+
+  // How long the waiting jobs sleep. The last stretch — under a minute and a
+  // half — is left for the job that publishes, which waits to the second.
+  const wait = Math.max(0, Math.floor((first - now) / 1000) - 90);
+  const wait1 = Math.min(wait, WAIT_JOB_SECONDS);
+  const wait2 = Math.min(Math.max(0, wait - wait1), WAIT_JOB_SECONDS);
+
+  const several = posts.length > 1 && finalDue - first > 60000;
+  const say = !held ? 'now'
+    : sayWhen(new Date(first), now) + (several ? `, the last at ${indiaClock(new Date(finalDue))}` : '');
+  await write(arg('out', 'work/when.json'), { held, posts, first: new Date(first).toISOString(), say });
+  await output({ go: held ? 'held' : 'now', wait1, wait2, say });
+  console.log(held ? `held: goes out at ${say}` : 'not held: goes out now');
+}
+
+async function cmdDue() {
+  const edition = await loadEdition();
+  const planFile = join(ROOT, arg('plan', 'work/plan.json'));
+  const decided = JSON.parse(await readFile(planFile, 'utf8'));
+  const run = arg('run', process.env.GITHUB_RUN_ID || 'local');
+  // Both as they stand on main this minute, handed in as files: the working
+  // tree's data/ is pinned to the commit that was approved.
+  const entry = await readJson(join(ROOT, arg('held-file', 'work/held-now.json')), null);
+  const ledger = await readJson(join(ROOT, arg('ledger', 'work/ledger-now.json')), { posted: [] });
+
+  const w = wake({
+    plan: decided, entry: entry && String(entry.run) === String(run) ? entry : null,
+    wasHeld: arg('go', 'now') === 'held', edition: edition.id,
+    ledgerRows: ledger.posted || [],
+  });
+  if (w.go) {
+    // The plan the publisher reads is what is still to go out, and nothing
+    // that went out while this was waiting.
+    await writeFile(planFile, JSON.stringify({ ...decided, posts: w.posts,
+      labels: w.posts.map(p => p.label).join(', ') }, null, 2) + '\n', 'utf8');
+    await write(arg('out', 'work/schedule.json'), { posts: w.schedule });
+  }
+  await output({ go: w.go ? 'yes' : 'no', reason: w.reason,
+                 labels: w.posts.map(p => p.label).join(', ') });
+  console.log(w.go ? `${w.posts.length} to post: ${w.schedule.map(x => `${x.id} at ${indiaClock(x.due)} IST`).join(', ')}`
+                   : `nothing to post — ${w.reason}`);
+}
+
+async function cmdUntil() {
+  const s = await readJson(join(ROOT, arg('schedule', 'work/schedule.json')), { posts: [] });
+  const first = Math.min(...(s.posts || []).map(p => Date.parse(p.due)).filter(Number.isFinite));
+  if (Number.isFinite(first)) await sleepUntil(first);
+}
+
+/* Stop holding an approval without posting it: the run was cancelled. */
+async function cmdRelease() {
+  const run = arg('run', process.env.GITHUB_RUN_ID || 'local');
+  await rm(join(ROOT, HELD_DIR, `${run}.json`), { force: true });
+  await writeHeldIndex();
+  console.log(`no longer holding anything for run ${run}`);
+}
+
+async function cmdSettle() {
+  // What went out is recorded — only what went out, so a run that failed
+  // part-way through leaves the rest free to be approved again.
+  await cmdRecord({ strict: true });
+  const run = arg('run', process.env.GITHUB_RUN_ID || 'local');
+  await rm(join(ROOT, HELD_DIR, `${run}.json`), { force: true });
+  await writeHeldIndex();
 }
 
 /* Raise the app's version when the app has changed. Run after editing
@@ -216,7 +367,9 @@ async function cmdStamp() {
 }
 
 const COMMANDS = { offer: cmdOffer, supersede: cmdSupersede, plan: cmdPlan,
-                   record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp };
+                   record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
+                   hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
+                   release: cmdRelease };
 
 async function main() {
   const name = process.argv[2];

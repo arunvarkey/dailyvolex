@@ -114,6 +114,30 @@ real bug has been, and purity is what makes them checkable.
 A workflow may contain checkout, node, one command, and a push. Nothing else.
 If a workflow has to decide something, the decision belongs in a module.
 
+### When a post goes out
+
+Approving is "post this at the next good time for the people reading", not
+"post this second". `lib/timing.mjs` is the whole rule: inside the morning,
+the lunch hour or the evening **in India** it goes at once; outside them it
+waits for the next; several approved together go out minutes apart; `now` on
+the end of an approval, a breaking story and a correction never wait. The app
+loads that same file to say the time under the button.
+
+The waiting is done **by the run the approval started**. `approve.yml` is
+`decide` → `wait` → `wait-more` → `publish` (a job may run six hours and the
+night is eight and a half), and it still has no trigger but the owner's
+comment or issue: no schedule, no queue for a second workflow to drain. What
+is posted is worked out again from the owner's words by the job that posts.
+`data/held/<run>.json` records only *when* — for the app, and so the next
+approval keeps clear of times already given out. Cancelling the run calls a
+held post off.
+
+Two files are written by every approval and no longer one at a time: the
+record (`data/ledger.json`) and the held list. They are pushed only by
+`push-shared.sh`, which takes them from main afresh on every attempt.
+`push-data.sh`, for a run's own output, re-stages only what the run changed.
+`test-push.mjs` races real clones to hold both to that.
+
 ### The owner's app
 
 `index.html` is two things: the renderer the run draws cards with, and the

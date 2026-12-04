@@ -32,7 +32,7 @@ import { tierOf, isCryptoVertical, TIER_POINTS } from './lib/importance.mjs';
 import { shareScore, sharePoints, MAX_SHARE_POINTS } from './lib/share.mjs';
 import { learn, summarise, shareRate, MIN_POSTS, MIN_PER_SIGNAL,
          WEIGHT_FLOOR, WEIGHT_CEIL } from './lib/performance.mjs';
-import { dueForInsights } from './insights.mjs';
+import { dueForInsights, applyMeasured } from './insights.mjs';
 import { similarity, cluster, selectStories, selectSections, isRepeat, isTopical, isAdvice,
          isSpeculation, isJunk, isPressRelease, isUnverified, isOpinion, isTooThin,
          rankClusters, rankEligible, rejectionReason, cluster as clusterBy,
@@ -46,6 +46,10 @@ import { doubtsAbout } from './lib/doubts.mjs';
 import { fetchAll } from './lib/rss.mjs';
 import { questionFor } from './caption.mjs';
 import { buildOf, fingerprint, nextBuild, isStamped, stamp } from './lib/appversion.mjs';
+import { WINDOWS, GAP_MINUTES, MIN_GAP_MINUTES, windowAt, nextGoodTime, slots, decide,
+         indiaClock, fromNow, sayWhen, waits } from './lib/timing.mjs';
+import { entryFor, takenTimes, indexOf, isStale, wake, alreadyPosted, lastDue } from './lib/held.mjs';
+import { sleepUntil } from './lib/wait.mjs';
 import { secondLineOf } from './lib/compose.mjs';
 import { makeHeadline, tidy, sourceLine, categoryFor } from './lib/headline.mjs';
 import { canonicalSource, isRepublisher, independentSources,
@@ -4644,6 +4648,201 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
     real.includes("fetch('index.html?check'") && real.includes("location.replace('./?b='")
     && /classList\.contains\('in-editor'\)/.test(real.slice(real.indexOf('function watchForANewerApp'))));
 }
+
+
+/* ══ When a post goes out ═════════════════════════════════════════
+ *
+ * Approving used to mean posting that second. The first three posts went
+ * out between 1:36 and 1:53 in the morning in India. An approval is now
+ * "the next good time for the people reading", unless it says `now`. */
+{
+  const at = iso => new Date(iso);
+  // India is five and a half hours ahead of UTC: 01:30 UTC is 07:00 there.
+  ok('half past one at night in India is not a good time',
+    windowAt(at('2026-12-04T20:06:00Z')) === null);
+  ok('eight in the morning is, and so are lunch and the evening',
+    windowAt(at('2026-12-05T02:30:00Z'))?.name === 'morning'
+    && windowAt(at('2026-12-05T07:30:00Z'))?.name === 'lunch'
+    && windowAt(at('2026-12-05T14:00:00Z'))?.name === 'evening');
+  ok('the minute a window closes is outside it',
+    windowAt(at('2026-12-05T04:30:00Z')) === null && windowAt(at('2026-12-05T04:29:00Z'))?.name === 'morning');
+  ok('inside a good time, the next good time is now',
+    nextGoodTime(at('2026-12-05T02:40:00Z')).toISOString() === '2026-12-05T02:40:00.000Z');
+  ok('at night, it is seven the next morning in India',
+    nextGoodTime(at('2026-12-04T20:06:00Z')).toISOString() === '2026-12-05T01:30:00.000Z');
+  ok('after the morning, it is the lunch hour; after lunch, the evening',
+    nextGoodTime(at('2026-12-05T05:30:00Z')).toISOString() === '2026-12-05T07:00:00.000Z'
+    && nextGoodTime(at('2026-12-05T09:00:00Z')).toISOString() === '2026-12-05T13:00:00.000Z');
+  ok('late in the evening, it is tomorrow morning',
+    nextGoodTime(at('2026-12-05T17:30:00Z')).toISOString() === '2026-12-06T01:30:00.000Z');
+  ok('nobody ever waits more than a night', (() => {
+    let worst = 0;
+    for (let m = 0; m < 1440; m += 5) {
+      const now = Date.parse('2026-12-05T00:00:00Z') + m * 60000;
+      worst = Math.max(worst, nextGoodTime(now) - now);
+    }
+    return worst <= 8.5 * 3600000;
+  })(), 'the waiting jobs are sized for this');
+
+  const clocks = (n, now, opts = {}) => slots(n, { now: at(now), ...opts }).map(indiaClock).join(', ');
+  ok('three approved in the night go out from seven, twenty minutes apart',
+    clocks(3, '2026-12-04T20:06:00Z') === '7:00 am, 7:20 am, 7:40 am');
+  ok('three approved in the morning: the first now, the rest after it',
+    clocks(3, '2026-12-05T02:40:00Z') === '8:10 am, 8:30 am, 8:50 am');
+  ok('twelve at once stay in one sitting, closer together',
+    (() => { const t = slots(12, { now: at('2026-12-04T20:06:00Z') });
+      const gaps = t.slice(1).map((x, i) => (x - t[i]) / 60000);
+      return gaps.every(g => g === 15) && indiaClock(t.at(-1)) === '9:45 am'; })());
+  ok('but never closer than eight minutes',
+    (() => { const t = slots(12, { now: at('2026-12-05T06:30:00Z') });       // lunch is ninety minutes
+      return t.slice(1).every((x, i) => (x - t[i]) / 60000 >= MIN_GAP_MINUTES); })());
+  ok('a time already given out is kept clear of',
+    clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z', '2026-12-05T01:50:00Z'] }) === '7:40 am');
+  ok('and so is a post that went out a few minutes ago',
+    clocks(2, '2026-12-05T02:40:00Z', { taken: ['2026-12-05T02:35:00Z'] }) === '8:25 am, 8:45 am');
+  ok('no two times in one sitting are the same',
+    new Set(slots(9, { now: at('2026-12-04T20:06:00Z') }).map(Number)).size === 9);
+
+  const d = decide(['a', 'b'], { now: at('2026-12-04T20:06:00Z') });
+  ok('an approval at night is held', d.every(x => x.held) && d[0].due === '2026-12-05T01:30:00.000Z');
+  ok('an approval at a good time is not, for the first of them',
+    (() => { const x = decide(['a', 'b'], { now: at('2026-12-05T02:40:00Z') });
+      return x[0].held === false && x[1].held === true; })());
+  ok('`now` posts this minute whatever the hour',
+    decide(['a', 'b'], { now: at('2026-12-04T20:06:00Z'), rightNow: true })
+      .every(x => !x.held && x.due === '2026-12-04T20:06:00.000Z'));
+  ok('a breaking story never waits, and neither does a correction',
+    !waits('breaking') && !waits('correction') && waits('daily')
+    && decide(['a'], { now: at('2026-12-04T20:06:00Z'), kind: 'breaking' })[0].held === false
+    && decide(['a'], { now: at('2026-12-04T20:06:00Z'), kind: 'correction' })[0].held === false);
+
+  ok('the time is said in India’s clock, wherever it is read',
+    indiaClock('2026-12-05T01:30:00Z') === '7:00 am' && indiaClock('2026-12-05T13:00:00Z') === '6:30 pm'
+    && indiaClock('2026-12-05T06:30:00Z') === '12:00 pm' && indiaClock('2026-12-04T18:35:00Z') === '12:05 am');
+  ok('and how long that is from now',
+    fromNow('2026-12-05T01:30:00Z', at('2026-12-04T20:06:00Z')) === 'in 5 h 24 min'
+    && fromNow('2026-12-05T01:30:00Z', at('2026-12-05T01:18:00Z')) === 'in 12 min'
+    && fromNow('2026-12-05T01:30:00Z', at('2026-12-04T23:30:00Z')) === 'in 2 h'
+    && fromNow('2026-12-05T01:30:00Z', at('2026-12-05T01:30:00Z')) === 'now');
+  ok('“tomorrow” is said when it is',
+    sayWhen('2026-12-06T01:30:00Z', at('2026-12-05T17:30:00Z')) === '7:00 am tomorrow India time (in 8 h)'
+    && sayWhen('2026-12-05T01:30:00Z', at('2026-12-04T20:06:00Z')) === '7:00 am India time (in 5 h 24 min)');
+  ok('the rules can be loaded by a browser: nothing in them is Node’s',
+    !/from 'node:|require\(|process\./.test(readFileSync(join(TEST_ROOT, 'automation/lib/timing.mjs'), 'utf8')),
+    'the app loads this same file to say when a post will go out');
+}
+
+/* `now` is a word in an approval. It says when, not what. */
+{
+  const e = create({ id: '2026-12-05', sections: [
+    { id: 'india', label: 'INDIA', stories: [{ headline: 'a' }, { headline: 'b' }] }] });
+  for (const [n, story] of [[1, 'a'], [2, 'b']])
+    attachPost(e, 'india', { id: `india-${n}`, kind: 'carousel', section: 'india', story,
+      files: [`data/editions/2026-12-05/india/${n}/1.png`], caption: `c${n}.txt` });
+  ok('`/approve india-2 now` is that post, now',
+    (() => { const p = plan(e, '/approve india-2 now'); return !p.error && p.now === true
+      && p.posts.map(x => x.id).join() === 'india-2'; })());
+  ok('without the word it is not now', plan(e, '/approve india-2').now === false);
+  ok('a bare `/approve now` is still only the first post',
+    (() => { const p = plan(e, '/approve now'); return p.now && p.posts.map(x => x.id).join() === 'india-1'; })());
+  ok('`now` is never taken for the name of a post',
+    !plan(e, '/approve india now').error && plan(e, '/approve india now').posts.length === 2);
+}
+
+/* What is being held. It decides when, and never what. */
+{
+  const now = Date.parse('2026-12-04T20:06:00Z');
+  const mine = entryFor({ run: 111, runUrl: 'https://x/runs/111', issue: '99', edition: '2026-12-04-evening',
+    sha: 'a'.repeat(40), words: 'india-1 india-2', now,
+    posts: [{ id: 'india-1', label: 'One', due: '2026-12-05T01:30:00.000Z' },
+            { id: 'india-2', label: 'Two', due: '2026-12-05T01:50:00.000Z' }] });
+  ok('a held approval records its run, its times and nothing it could be posted from',
+    mine.run === '111' && mine.issue === 99 && mine.posts.length === 2
+    && !('files' in mine.posts[0]) && !('urls' in mine.posts[0]) && !('caption' in mine.posts[0]));
+  ok('its times are spoken for; another run’s own are not held against it',
+    takenTimes([mine], [], { now }).length === 2
+    && takenTimes([mine], [], { now, except: 111 }).length === 0);
+  ok('a post that went out a few minutes ago is spoken for too, an old one is not',
+    takenTimes([], [{ posted: new Date(now - 5 * 60000).toISOString() },
+                    { posted: new Date(now - 3 * 3600000).toISOString() }], { now }).length === 1);
+  ok('the index is the entries and nothing that changes by itself',
+    JSON.stringify(indexOf([mine], now)) === JSON.stringify(indexOf([mine], now + 60000))
+    && indexOf([mine], now).held[0].posts[1].due === '2026-12-05T01:50:00.000Z');
+  ok('an approval whose times are hours past is forgotten',
+    !isStale(mine, Date.parse('2026-12-05T03:00:00Z')) && isStale(mine, Date.parse('2026-12-05T08:00:00Z'))
+    && indexOf([mine], Date.parse('2026-12-05T08:00:00Z')).held.length === 0
+    && lastDue(mine) === Date.parse('2026-12-05T01:50:00.000Z'));
+
+  const thePlan = { posts: [
+    { id: 'india-1', kind: 'carousel', label: 'One' },
+    { id: 'india-1-reel', kind: 'reel', label: 'One (reel)' },
+    { id: 'india-2', kind: 'carousel', label: 'Two' }] };
+  const w = wake({ plan: thePlan, entry: mine, wasHeld: true, edition: '2026-12-04-evening', now });
+  ok('waking, a run posts what it held, at the times it was given',
+    w.go && w.schedule.map(x => `${x.id}@${x.due.slice(11, 16)}`).join()
+      === 'india-1@01:30,india-1-reel@01:30,india-2@01:50');
+  ok('a reel goes with the post it was made from', w.schedule[1].due === w.schedule[0].due);
+  ok('a held approval whose file is gone was called off, and posts nothing',
+    (() => { const x = wake({ plan: thePlan, entry: null, wasHeld: true, edition: 'e', now });
+      return x.go === false && x.reason === 'called off' && x.posts.length === 0; })());
+  ok('a post that went out meanwhile is not posted twice',
+    (() => { const x = wake({ plan: thePlan, entry: mine, wasHeld: true, edition: '2026-12-04-evening', now,
+        ledgerRows: [{ edition: '2026-12-04-evening', post: 'india-2', title: 'whatever' }] });
+      return x.go && !x.posts.some(p => p.id === 'india-2') && x.posts.length === 2; })());
+  ok('and when all of it did, there is nothing to do',
+    (() => { const x = wake({ plan: { posts: [thePlan.posts[2]] }, entry: mine, wasHeld: true,
+        edition: '2026-12-04-evening', now,
+        ledgerRows: [{ edition: '2026-12-04-evening', post: 'india-2' }] });
+      return x.go === false && x.reason === 'already posted'; })());
+  ok('the same post id in another edition is another post',
+    !alreadyPosted({ id: 'india-2', label: 'Two' }, '2026-12-05', [{ edition: '2026-12-04-evening', post: 'india-2' }])
+    && alreadyPosted({ id: 'india-2', label: 'Two' }, '2026-12-05', [{ title: 'Two' }]));
+  ok('an approval that was never held posts everything now',
+    (() => { const x = wake({ plan: thePlan, entry: null, wasHeld: false, edition: 'e', now });
+      return x.go && x.schedule.every(s => s.due === new Date(now).toISOString()); })());
+}
+
+/* Posts go out minutes apart, so a run can fail with some out and some not. */
+ok('only what Instagram gave a receipt for is recorded, when asked', (() => {
+  const e = create({ id: '2026-12-05', sections: [{ id: 'india', label: 'INDIA', stories: [
+    { display: 'One', headline: 'One', link: 'https://x/1' }, { display: 'Two', headline: 'Two', link: 'https://x/2' }] }] });
+  const planned = { posts: [
+    { id: 'india-1', kind: 'carousel', section: 'india', label: 'One', files: ['a.jpg'] },
+    { id: 'india-2', kind: 'carousel', section: 'india', label: 'Two', files: ['b.jpg'] }] };
+  const receipts = [{ post: 'india-1', section: 'india', kind: 'carousel', mediaId: '1', permalink: 'https://www.instagram.com/p/a/' }];
+  const strict = record({ posted: [] }, { edition: e, plan: planned, published: receipts, onlyPublished: true });
+  const loose = record({ posted: [] }, { edition: e, plan: planned, published: receipts });
+  return strict.posted.length === 1 && strict.posted[0].post === 'india-1' && loose.posted.length === 2;
+})(), 'writing the unposted one down would tell the app it went out');
+
+await (async () => {
+  let clock = 0; const said = [], slept = [];
+  await sleepUntil(new Date(12 * 60000), { now: () => clock, say: m => said.push(m),
+    sleep: async ms => { slept.push(ms); clock += ms; } });
+  ok('waiting says how long is left, every few minutes',
+    said.length === 3 && /12 min to go/.test(said[0]) && /2 min to go/.test(said[2])
+    && slept.join() === [300000, 300000, 120000].join());
+  clock = 0; slept.length = 0;
+  await sleepUntil(new Date(10 * 3600000), { now: () => clock, say: () => {}, maxMs: 3600000,
+    sleep: async ms => { slept.push(ms); clock += ms; } });
+  ok('and never past the limit it was given', clock === 3600000);
+  clock = 5000; let calls = 0;
+  await sleepUntil(new Date(1000), { now: () => clock, say: () => {}, sleep: async () => { calls++; } });
+  ok('a time already past is not waited for', calls === 0);
+})();
+
+
+/* Measurements are written into the record as it stands, by media id — not
+   by writing back the copy the measuring started from. */
+ok('a measurement lands beside the post it measured, and nowhere else', (() => {
+  const ledger = { posted: [
+    { title: 'New, posted while the measuring ran', mediaId: '3' },
+    { title: 'A', mediaId: '1' }, { title: 'B', mediaId: '2' }, { title: 'No id' }] };
+  const n = applyMeasured(ledger, [{ mediaId: '1', insights: { reach: 900 } },
+                                   { mediaId: '9', insights: { reach: 5 } }, { mediaId: '2' }]);
+  return n === 1 && ledger.posted[1].insights.reach === 900 && !ledger.posted[0].insights
+    && !ledger.posted[2].insights && ledger.posted.length === 4;
+})());
 
 
 console.log(`\n${passed} passed, ${failed} failed`);

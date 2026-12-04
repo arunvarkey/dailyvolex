@@ -42,16 +42,19 @@ jobs:
       - name: Ask Instagram how the posts did
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: node automation/insights.mjs --after-hours "${{ inputs.after-hours || '24' }}"
+        run: |
+          node automation/insights.mjs --after-hours "${{ inputs.after-hours || '24' }}" \
+            --out work/measured.json
 
+      # Written into the record as it stands on main at that moment, not into
+      # the copy this run started with. This runs at ten past nine in the
+      # morning in India, which is when approved posts are going out; a post
+      # recorded while Instagram was being asked about the others was being
+      # overwritten by this step's older copy of the file.
       - name: Keep what was learned
         run: |
-          if git diff --quiet -- data/ledger.json data/weights.json; then
-            echo "nothing changed"
-            exit 0
-          fi
-          automation/push-data.sh "Measured posts $(date -u +%Y-%m-%d)" \
-            data/ledger.json data/weights.json
+          automation/push-shared.sh "Measured posts $(date -u +%Y-%m-%d)" -- \
+            node automation/insights.mjs --apply work/measured.json
 
       # Unattended automation that fails quietly is not automation.
       - name: Report the run

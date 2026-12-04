@@ -4,11 +4,26 @@ name: Publish on approval
 # approves — never on a schedule, and never from anyone else.
 #
 # Two ways to approve, both the owner's:
-#   · comment  /approve top reel  on the approval issue
-#   · open an issue titled  /approve top reel  — which is what the Approve
+#   · comment  /approve india-2  on the approval issue
+#   · open an issue titled  /approve india-2  — which is what the Approve
 #     button in the app does, because a static page cannot hold a credential
 #     and GitHub will prefill a new issue from a link. Two taps, no typing,
 #     and the gate is the same one.
+#
+# An approval means "post this at the next good time for the people reading",
+# unless it says `now`. The owner approves when it suits them; the first
+# three posts this channel made went out at half past one in the morning in
+# India. So the run the approval started does not post at once: it works out
+# the time (automation/lib/timing.mjs), WAITS, and then posts. Nothing else
+# was added that can publish — no schedule, no queue that a second workflow
+# drains. What goes out is still worked out from the owner's own words, by
+# the run those words started.
+#
+#   decide      what was approved, and when it should go out
+#   wait        sleep until then (and wait-more, because a job may only run
+#               six hours and the night is longer than that)
+#   publish     the one job that is given the Instagram secrets
+#   called-off  if the owner cancels the run while it waits
 
 on:
   issue_comment:
@@ -20,12 +35,16 @@ permissions:
   contents: write
   issues: write
 
-concurrency:
-  group: dailyvolex-publish
-  cancel-in-progress: false
+# No lock across the whole workflow. There was one, and it was right while an
+# approval took a minute. A run now sits for hours, and GitHub keeps only ONE
+# run waiting behind a lock — a third approval would silently cancel the
+# second. What the lock protected is protected where it is touched instead:
+# the record and the list of held posts are only ever pushed by
+# automation/push-shared.sh, which starts again from main if main has moved.
 
 jobs:
-  publish:
+  # ── What was approved, and when it should go out ────────────────
+  decide:
     # The owner, and the word /approve. For a comment, also an open approval
     # issue — without that gate anybody who can comment could publish to the
     # account. For a new issue, authorship IS the gate: only the owner can
@@ -49,9 +68,11 @@ jobs:
        github.event.issue.user.login == github.repository_owner)
 
     runs-on: ubuntu-latest
-    # A reel container is transcoded by Meta before it can be published,
-    # which takes minutes rather than seconds. Ten was sized for images.
-    timeout-minutes: 30
+    timeout-minutes: 10
+    outputs:
+      go:    ${{ steps.hold.outputs.go }}
+      wait1: ${{ steps.hold.outputs.wait1 }}
+      wait2: ${{ steps.hold.outputs.wait2 }}
 
     steps:
       - uses: actions/checkout@v4
@@ -149,26 +170,268 @@ jobs:
             console.log('labels=' + p.labels);
           " >> "$GITHUB_OUTPUT"
 
+      # When. Decided by automation/lib/timing.mjs: inside one of the hours
+      # people in India are on their phones it goes now; outside them it
+      # waits for the next; several approved together go out minutes apart;
+      # `now`, a breaking story and a correction never wait.
+      #
+      # If it waits, the time is written to data/held/ so the app can say so
+      # and the next approval keeps clear of it. That is pushed by the helper
+      # that starts again from main when main has moved, and the times are
+      # worked out afresh on each attempt — two approvals a few seconds apart
+      # do not get given the same minute.
+      - name: Work out when it should go out, and hold it until then
+        id: hold
+        run: |
+          automation/push-shared.sh "Held for a better hour" -- \
+            node automation/dv.mjs hold \
+              --plan work/plan.json \
+              --edition "${{ steps.pin.outputs.edition }}" \
+              --sha "${{ steps.at.outputs.sha }}" \
+              --from "${{ steps.pin.outputs.from }}" \
+              --issue "${{ github.event.issue.number }}" \
+              --run "${{ github.run_id }}" \
+              --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+              --out work/when.json
+
+      - name: Say when it will go out
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const say = body => github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, body });
+            if ('${{ job.status }}' !== 'success') {
+              await say(`❌ That approval could not be acted on — see [the run](${run}). Nothing was posted.`);
+              return;
+            }
+            let when = {};
+            try { when = require(`${process.env.GITHUB_WORKSPACE}/work/when.json`); } catch (e) {}
+            // Going out now: the publishing job says so in a moment.
+            if (!when.held) return;
+            const what = `${{ steps.plan.outputs.labels }}` || 'the post';
+            await say(`🕖 Approved: **${what}**.\n\nGoes out at **${when.say}**.`
+              + `\n\nTo stop it, cancel [this run](${run}). To post it this minute instead,`
+              + ` approve it again with \`now\` on the end.`);
+
+  # ── Waiting ─────────────────────────────────────────────────────
+  # A job may run for six hours. From the end of one good stretch of the day
+  # to the start of the next can be eight and a half, so the wait is two jobs.
+  wait:
+    needs: decide
+    if: needs.decide.outputs.go == 'held' && needs.decide.outputs.wait1 != '0' && needs.decide.outputs.wait1 != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - name: Wait for a better hour
+        env:
+          WAIT: ${{ needs.decide.outputs.wait1 }}
+        run: |
+          end=$(( $(date +%s) + ${WAIT:-0} ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            left=$(( end - $(date +%s) ))
+            echo "waiting — $(( (left + 59) / 60 )) min to go"
+            sleep $(( left < 300 ? left : 300 ))
+          done
+
+  wait-more:
+    needs: [decide, wait]
+    if: needs.decide.outputs.go == 'held' && needs.decide.outputs.wait2 != '0' && needs.decide.outputs.wait2 != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - name: Wait for a better hour
+        env:
+          WAIT: ${{ needs.decide.outputs.wait2 }}
+        run: |
+          end=$(( $(date +%s) + ${WAIT:-0} ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            left=$(( end - $(date +%s) ))
+            echo "waiting — $(( (left + 59) / 60 )) min to go"
+            sleep $(( left < 300 ? left : 300 ))
+          done
+
+  # ── Posting ─────────────────────────────────────────────────────
+  publish:
+    needs: [decide, wait, wait-more]
+    # The same gate as `decide`, written out again rather than inherited: this
+    # is the job that holds the secrets, and it does not post on the strength
+    # of another job's say-so. Then: not cancelled, and each wait either
+    # finished or was not needed.
+    if: >
+      needs.decide.result == 'success' &&
+      !cancelled() &&
+      (needs.wait.result == 'success' || needs.wait.result == 'skipped') &&
+      (needs.wait-more.result == 'success' || needs.wait-more.result == 'skipped') &&
+      (
+        (github.event_name == 'issue_comment' &&
+         github.event.issue.state == 'open' &&
+         contains(github.event.issue.labels.*.name, 'awaiting-approval') &&
+         (startsWith(github.event.comment.body, '/approve') ||
+          startsWith(github.event.comment.body, '/Approve')) &&
+         github.event.comment.user.login == github.repository_owner)
+        ||
+        (github.event_name == 'issues' &&
+         (startsWith(github.event.issue.title, '/approve') ||
+          startsWith(github.event.issue.title, '/Approve')) &&
+         github.event.issue.user.login == github.repository_owner)
+      )
+
+    runs-on: ubuntu-latest
+    # Up to three hours of waiting left over from the jobs above, then the
+    # posts themselves, minutes apart. A reel container is transcoded by Meta
+    # before it can be published, which takes minutes rather than seconds.
+    timeout-minutes: 345
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The whole history, so the commit an edition was published at can
+          # be found from the edition itself. It is 1.2 MB since the prune.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # What posts has to be what was offered, not whatever is newest. A
+      # re-run can rebuild the same edition id with different stories — this
+      # morning's did — so the commit matters as well as the id.
+      #
+      # A comment carries both in its image URLs. A new issue from the app
+      # carries only the id, and the commit is found from it: the last commit
+      # that touched that edition's directory is the one it was offered at.
+      - name: Work out what is being approved
+        id: pin
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const byComment = context.eventName === 'issue_comment';
+            const words = byComment
+              ? context.payload.comment.body
+              : context.payload.issue.title;
+
+            let sha = '', edition = '';
+            if (byComment) {
+              const body = context.payload.issue.body || '';
+              const m = body.match(new RegExp(
+                `raw\\.githubusercontent\\.com/${context.repo.owner}/${context.repo.repo}`
+                + `/([0-9a-f]{40})/data/editions/([A-Za-z0-9_.-]+)/`, 'i'));
+              if (!m) return core.setFailed(
+                'this issue does not name a commit and an edition — refusing to guess what it meant');
+              sha = m[1];
+              edition = m[2];
+            } else {
+              const m = (context.payload.issue.body || '').match(/edition:\s*([A-Za-z0-9_.-]+)/i);
+              if (!m) return core.setFailed(
+                'this approval names no edition — the app fills that in, so it was written by hand');
+              edition = m[1];
+            }
+
+            // Never through a shell: a person wrote these words.
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/comment.txt', words, 'utf8');
+
+            core.setOutput('sha', sha);
+            core.setOutput('edition', edition);
+            // Where this came from, read off the event and carried to the
+            // planner. An offer stays open while it still offers something; an
+            // issue the app opened is a command and closes when it is done.
+            core.setOutput('from', byComment ? 'offer' : 'command');
+            core.notice(`approving ${edition}${sha ? ` as offered at ${sha}` : ''}: ${words.trim()}`);
+
+      # When the approval named a commit, take data/ from it. When it came
+      # from the app it named only the edition, so find the commit that last
+      # touched that edition's directory — that is the one it was offered at,
+      # and it is exact rather than "whatever is newest".
+      - name: Check out exactly what was approved
+        id: at
+        env:
+          SHA: ${{ steps.pin.outputs.sha }}
+          EDITION: ${{ steps.pin.outputs.edition }}
+        run: |
+          set -e
+          if [ -z "$SHA" ]; then
+            SHA=$(git log -1 --format=%H -- "data/editions/$EDITION")
+            [ -n "$SHA" ] || { echo "no commit has ever carried edition $EDITION"; exit 1; }
+            echo "edition $EDITION was offered at $SHA"
+          fi
+          git checkout "$SHA" -- data/
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+      # What `/approve top business` means is decided by automation/lib/plan.mjs,
+      # which is pure and tested directly. It used to live in this file, where
+      # it could not be run anywhere but GitHub and was tested by evaluating
+      # JavaScript out of a YAML string — and a bug in it does not fail
+      # loudly, it posts the wrong thing under the channel's name.
+      - name: Work out what was approved
+        id: plan
+        run: |
+          node automation/dv.mjs plan \
+            --comment-file work/comment.txt \
+            --edition "${{ steps.pin.outputs.edition }}" \
+            --sha "${{ steps.at.outputs.sha }}" \
+            --from "${{ steps.pin.outputs.from }}" \
+            --out work/plan.json
+          node -e "
+            const p = require('./work/plan.json');
+            console.log('labels=' + p.labels);
+          " >> "$GITHUB_OUTPUT"
+
+      # Hours may have passed. Is it still wanted? The time this run was
+      # given is read from main as it stands now, and so is the record: a
+      # held approval whose file is gone was called off, and a post that went
+      # out meanwhile — approved again with `now` — is not posted twice.
+      - name: See what is still to go out
+        id: due
+        run: |
+          git fetch -q origin main
+          git show "origin/main:data/held/${{ github.run_id }}.json" > work/held-now.json 2>/dev/null \
+            || rm -f work/held-now.json
+          git show origin/main:data/ledger.json > work/ledger-now.json 2>/dev/null \
+            || rm -f work/ledger-now.json
+          node automation/dv.mjs due \
+            --plan work/plan.json \
+            --edition "${{ steps.pin.outputs.edition }}" \
+            --run "${{ github.run_id }}" \
+            --go "${{ needs.decide.outputs.go }}" \
+            --held-file work/held-now.json \
+            --ledger work/ledger-now.json \
+            --out work/schedule.json
+
+      # The last of the waiting, to the minute, before the secrets are read.
+      - name: Wait for the time it was given
+        if: steps.due.outputs.go == 'yes'
+        run: node automation/dv.mjs until --schedule work/schedule.json
+
       - name: Post to Instagram
+        if: steps.due.outputs.go == 'yes'
         env:
           IG_USER_ID:      ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: node automation/publish.mjs --plan work/plan.json
+        run: node automation/publish.mjs --plan work/plan.json --schedule work/schedule.json
 
       # The record outlives the day: the next run reads it to avoid
       # repeating a story, and a correction reads it to find the media id of
       # the post it has to be attached to. Decided by lib/ledger.mjs, which
-      # is pure and tested — it was forty lines of JavaScript inside a shell
-      # string inside this file.
+      # is pure and tested.
+      #
+      # Runs even when the posting step failed, and records only what
+      # Instagram gave a receipt for: posts go out minutes apart now, so a
+      # run can fail with three out and two not, and the three are posted
+      # whether or not anything wrote it down. data/ledger.json and the held
+      # file are pushed by the helper that takes them from main afresh.
       - name: Remember what was posted, so it never comes round again
+        if: always() && steps.due.outputs.go == 'yes'
         run: |
-          # The pinned checkout replaced data/ wholesale, the ledger
-          # included. That file is the running record and may have gained
-          # entries since, so take the current one back before adding to it.
-          git checkout HEAD -- data/ledger.json 2>/dev/null || true
-          node automation/dv.mjs record --issue "${{ github.event.issue.number }}" \
-            --edition "${{ steps.pin.outputs.edition }}"
-          automation/push-data.sh "Posted $(date -u +%Y-%m-%d)" data/ledger.json
+          automation/push-shared.sh "Posted $(date -u +%Y-%m-%d)" -- \
+            node automation/dv.mjs settle \
+              --issue "${{ github.event.issue.number }}" \
+              --edition "${{ steps.pin.outputs.edition }}" \
+              --run "${{ github.run_id }}"
 
       # Closed only when there is nothing left to offer.
       #
@@ -184,7 +447,20 @@ jobs:
         with:
           script: |
             const ok = '${{ job.status }}' === 'success';
-            const what = `${{ steps.plan.outputs.labels }}` || 'the post';
+            const what = `${{ steps.due.outputs.labels }}` || `${{ steps.plan.outputs.labels }}` || 'the post';
+            // Woke to find there was nothing to do: called off, or it went
+            // out another way while this was waiting.
+            if (ok && '${{ steps.due.outputs.go }}' === 'no') {
+              const why = `${{ steps.due.outputs.reason }}`;
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: why === 'already posted'
+                  ? 'ℹ️ Nothing to do — that had already been posted by the time this was due.'
+                  : 'ℹ️ Not posted — it was called off before its time.',
+              });
+              return;
+            }
             let left = { remaining: [], remainingNote: '' };
             try { left = require(`${process.env.GITHUB_WORKSPACE}/work/plan.json`); } catch (e) {}
             const more = ok && left.remainingNote ? `\n\n${left.remainingNote}` : '';
@@ -208,3 +484,30 @@ jobs:
             } else if (ok) {
               core.notice(`${(left.remaining || []).length} post(s) still offered — issue left open`);
             }
+
+  # ── Called off ──────────────────────────────────────────────────
+  # The owner cancelled the run while it was waiting. Nothing was posted;
+  # what was being held is let go, so the app stops saying it will go out.
+  called-off:
+    needs: [decide, wait, wait-more, publish]
+    if: cancelled() && needs.decide.outputs.go == 'held'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Stop holding it
+        run: |
+          automation/push-shared.sh "Called off" -- \
+            node automation/dv.mjs release --run "${{ github.run_id }}"
+      - name: Say so on the issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '🛑 Called off before its time. Anything that had not gone out yet will not; approve it again if you want it.',
+            });

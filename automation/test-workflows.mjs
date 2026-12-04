@@ -69,6 +69,104 @@ ok('publishing requires an open issue', /issue\.state == 'open'/.test(cond));
 const secretSteps = (a?.jobs?.publish?.steps || [])
   .filter(s => JSON.stringify(s.env || {}).includes('IG_'));
 ok('exactly one step is given the Instagram secrets', secretSteps.length === 1, `${secretSteps.length}`);
+
+/* ── An approval waits for a good time, inside its own run ───────
+ *
+ * Approving means "post at the next good time for the people reading". The
+ * easy way to build that is a queue and a second workflow on a timer that
+ * drains it — and then something other than the owner's approval can cause
+ * a post, which is the one thing this repository exists to prevent. So the
+ * waiting is done by the run the approval started. These are the properties
+ * that make that true, and keep it true. */
+const jobsOfApprove = Object.entries(a?.jobs || {});
+const oneLine = v => String(v || '').replace(/\s+/g, ' ').trim();
+ok('across every job, still exactly one step is given the Instagram secrets', (() => {
+  const all = jobsOfApprove.flatMap(([name, j]) => (j.steps || [])
+    .filter(st => JSON.stringify(st.env || {}).includes('IG_')).map(() => name));
+  return all.length === 1 && all[0] === 'publish';
+})());
+ok('nothing in the publisher is a timer, a queue-drainer or a dispatch', (() => {
+  const text = JSON.stringify(a);
+  return !/schedule|workflow_dispatch|repository_dispatch|workflow_run/.test(JSON.stringify(Object.keys(on(a) || {})))
+    && !/createWorkflowDispatch|createDispatchEvent/.test(text);
+})());
+ok('the job that decides and the job that posts are behind the same gate', (() => {
+  const gate = oneLine(a?.jobs?.decide?.if);
+  return gate.length > 100 && oneLine(a?.jobs?.publish?.if).includes(gate)
+    && /repository_owner/.test(gate) && /awaiting-approval/.test(gate);
+})(), 'the job with the secrets does not post on another job’s say-so');
+ok('they read the approval with the very same steps', (() => {
+  const reading = j => JSON.stringify((j?.steps || []).slice(0, 5));
+  const names = (a?.jobs?.decide?.steps || []).slice(0, 5).map(st => st.name || st.uses);
+  return reading(a?.jobs?.decide) === reading(a?.jobs?.publish)
+    && names.includes('Work out what is being approved') && names.includes('Work out what was approved');
+})(), 'what is posted is worked out again from the owner’s words, not carried across');
+ok('the waiting jobs wait and do nothing else', (() => {
+  return ['wait', 'wait-more'].every(name => {
+    const j = a?.jobs?.[name];
+    const steps = j?.steps || [];
+    return steps.length === 1 && /sleep/.test(steps[0].run || '') && !steps[0].uses
+      && !/git |node |curl/.test(steps[0].run || '');
+  });
+})());
+ok('no job is asked to run longer than a job may', (() => {
+  return jobsOfApprove.every(([, j]) => (j['timeout-minutes'] || 360) < 360);
+})(), 'six hours is the limit; a job cut off by it posts nothing and says nothing');
+ok('the wait is split, because the night is longer than one job', (() => {
+  return oneLine(a?.jobs?.wait?.if).includes("needs.decide.outputs.go == 'held'")
+    && oneLine(a?.jobs?.['wait-more']?.if).includes('wait2')
+    && JSON.stringify(a?.jobs?.['wait-more']?.needs) === JSON.stringify(['decide', 'wait']);
+})());
+ok('posting runs after the waits, and not at all if the run was cancelled', (() => {
+  const c = oneLine(a?.jobs?.publish?.if);
+  return JSON.stringify(a?.jobs?.publish?.needs) === JSON.stringify(['decide', 'wait', 'wait-more'])
+    && /!cancelled\(\)/.test(c) && /^needs\.decide\.result == 'success'/.test(c)
+    && /needs\.wait\.result == 'success' \|\| needs\.wait\.result == 'skipped'/.test(c);
+})(), 'cancelling the run is how the owner calls a held post off');
+ok('on waking it checks the post is still wanted before the secrets are read', (() => {
+  const steps = a?.jobs?.publish?.steps || [];
+  const due = steps.findIndex(st => /dv\.mjs due/.test(st.run || ''));
+  const until = steps.findIndex(st => /dv\.mjs until/.test(st.run || ''));
+  const post = steps.findIndex(st => JSON.stringify(st.env || {}).includes('IG_'));
+  return due > 0 && until > due && post > until
+    && /steps\.due\.outputs\.go == 'yes'/.test(steps[post].if || '')
+    && /origin\/main:data\/held\//.test(steps[due].run) && /origin\/main:data\/ledger\.json/.test(steps[due].run)
+    && /--schedule work\/schedule\.json/.test(steps[post].run);
+})(), 'a post called off, or already out, must not go out when the run wakes');
+ok('what went out is recorded even when posting failed part-way', (() => {
+  const st = (a?.jobs?.publish?.steps || []).find(x => /dv\.mjs settle/.test(x.run || ''));
+  return st && /always\(\)/.test(st.if || '') && /push-shared\.sh/.test(st.run);
+})(), 'posts go out minutes apart; three out and two not is a real outcome');
+ok('there is no lock a waiting run could hold against the next approval',
+  a?.concurrency === undefined && jobsOfApprove.every(([, j]) => j.concurrency === undefined),
+  'GitHub keeps one run waiting behind a lock and cancels the rest');
+ok('the record and the held list are only pushed by the helper that starts again from main', (() => {
+  const runs = jobsOfApprove.flatMap(([, j]) => (j.steps || []).map(st => st.run || ''));
+  return runs.filter(r => /dv\.mjs (hold|settle|release)/.test(r)).every(r => /push-shared\.sh/.test(r))
+    && !runs.some(r => /push-data\.sh/.test(r));
+})(), 'push-data.sh lets this run’s copy win, which is wrong for a file every approval writes');
+ok('cancelling a waiting run lets go of what it held, and says so', (() => {
+  const j = a?.jobs?.['called-off'];
+  return /^cancelled\(\)/.test(oneLine(j?.if)) && (j?.steps || []).some(st => /dv\.mjs release/.test(st.run || ''))
+    && !JSON.stringify(j).includes('IG_') && !JSON.stringify(j).includes('publish.mjs');
+})());
+ok('the helper for shared files never force-pushes and never carries a copy across', (() => {
+  const sh = fs.readFileSync(join(ROOT, 'automation/push-shared.sh'), 'utf8');
+  return !/--force|\+HEAD/.test(sh) && /git reset -q --mixed origin\/main/.test(sh)
+    && /git checkout -q origin\/main -- /.test(sh);
+})());
+ok('measuring how posts did does not write back an older copy of the record', (() => {
+  const steps = docs['insights.yml']?.jobs?.measure?.steps || [];
+  const measure = steps.find(st => JSON.stringify(st.env || {}).includes('IG_'));
+  const keep = steps.find(st => /--apply work\/measured\.json/.test(st.run || ''));
+  return measure && /--out work\/measured\.json/.test(measure.run || '')
+    && keep && /push-shared\.sh/.test(keep.run) && !JSON.stringify(keep.env || {}).includes('IG_')
+    && !steps.some(st => /push-data\.sh/.test(st.run || ''));
+})(), 'it runs in the hour approved posts go out');
+ok('a run re-stages only what it changed when main has moved', (() => {
+  const sh = fs.readFileSync(join(ROOT, 'automation/push-data.sh'), 'utf8');
+  return /git diff --name-only -z HEAD~1 HEAD/.test(sh) && /restage_and_commit/.test(sh);
+})(), 'its twenty-minute-old copy of the record was overwriting a newer one');
 ok('the daily job is never given the Instagram secrets',
   !JSON.stringify(docs['daily.yml']).includes('IG_'));
 /* The watch runs every fifteen minutes. If it could reach the account

@@ -21,7 +21,8 @@ const KEEP = 400;        // plenty to catch repeats, small enough to stay quick
  * `published` what publish.mjs got back from Instagram, one per post
  * `edition`   the stories behind each post
  */
-export function record(ledger, { edition, plan, published = [], issue = null, now = null }) {
+export function record(ledger, { edition, plan, published = [], issue = null, now = null,
+                                 onlyPublished = false }) {
   const at = now || new Date().toISOString();
   const planned = (plan?.posts || []);
 
@@ -52,6 +53,12 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
   const items = [];
   for (const [i, p] of planned.entries()) {
     if (p.kind === 'reel') continue;          // recorded on the post it follows
+    /* Only what Instagram gave a receipt for, when asked. Posts now go out
+       minutes apart over an hour or two, so a run can fail with some of
+       them out and some not — and writing them all down would tell the app
+       the rest were posted, and the next edition that their stories had
+       been covered. */
+    if (onlyPublished && !byPost.has(p.id)) continue;
     const section = sectionsById.get(p.section) || {};
     // The post was named with its story's headline; that is the link back.
     const story = (section.stories || []).find(s => (s.display || s.headline) === p.label)

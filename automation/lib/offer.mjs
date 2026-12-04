@@ -247,6 +247,12 @@ function dailyIssueAt(edition, { raw, read }, detail) {
             + ` or \`/approve ${first ? first.id : 'india'}\` for everything under ${first ? first.label : 'INDIA'}.`,
           '`/approve all` posts everything. A bare `/approve` posts '
             + (hasTop ? 'Top stories only.' : `the first one only (\`${eg}\`).`),
+          /* When, which is no longer "that second". Said here because this
+             is where the words are typed, and a post that does not appear
+             the moment it is approved otherwise looks like one that failed. */
+          'An approved post goes out at the **next good time for readers in India** — the morning,'
+            + ' the lunch hour or the evening there — and several go out a few minutes apart.'
+            + ` Put \`now\` on the end to post this minute: \`/approve ${eg} now\`.`,
           reels.length
             ? `Add \`reel\` to post the reel as well — \`/approve ${first ? first.id : 'india'} reel\`.`
               + ' A reel never goes out on its own, because Instagram accepts no description on one.'
@@ -287,6 +293,8 @@ function breakingIssue(edition, { raw, read }) {
       '---',
       '**Comment `/approve` to post this to Instagram.**'
         + ' Anything else, or no reply, and it is never posted.',
+      // A breaking story is the one thing that never waits for a better hour.
+      'It goes out the moment it is approved, whatever the time is in India.',
       'Close this issue to discard it — the watch stays quiet until you do.',
     ]),
   };

@@ -437,12 +437,19 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .posted-row{display:flex;align-items:flex-start;gap:.55rem;padding:.55rem;text-decoration:none;color:inherit}
 .tp-when{font-style:normal;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--ui-muted)}
 .posted-go{flex:0 0 auto;color:var(--ui-muted);font-size:.8rem;line-height:1.2}
+/* When it would go out, under the button that sends it. */
+.today-whennote{font-size:.66rem;line-height:1.5;color:var(--ui-muted);margin-top:-.15rem}
+.today-whennote b{color:var(--ui-strong);font-weight:700}
+.today-whennote a{color:var(--tp);font-weight:600;white-space:nowrap}
 /* Shown only while something is ticked. */
-.today-bar{position:sticky;bottom:0;display:flex;align-items:center;gap:.4rem;padding:.4rem;
+.today-bar{position:sticky;bottom:0;display:flex;flex-direction:column;gap:.3rem;padding:.4rem;
   background:var(--ui-surface);border:1px solid var(--ui-border2);border-radius:12px;
   box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:5}
 .today-bar[hidden]{display:none}
+.today-bar-row{display:flex;align-items:center;gap:.4rem}
 .today-bar .today-btn{flex:1;margin:0}
+.today-bar .today-whennote{margin:0;padding:0 .2rem .1rem;text-align:center}
+.today-bar .today-whennote:empty{display:none}
 .today-bar-x{flex:0 0 auto;background:transparent;border:0;color:var(--ui-muted);
   font:inherit;font-size:.7rem;font-weight:700;padding:.5rem .6rem;cursor:pointer}
 .today-checks>summary{align-items:center}
@@ -757,6 +764,8 @@ aside > *, .right-panel > * { flex-shrink:0 }
   .today-bar{position:fixed;left:.7rem;right:.7rem;bottom:calc(60px + var(--sa-bottom) + .6rem);
     padding:.5rem;border-radius:16px;z-index:90}
   .today-bar-x{font-size:.92rem;padding:.8rem .7rem}
+  .today-whennote{font-size:.9rem;margin-top:-.3rem}
+  #todayBody.has-picked{padding-bottom:7rem}
   .today-slides{gap:.65rem;margin:0 -.85rem;padding:0 .85rem .35rem;scroll-padding:0 .85rem}
   .today-slides img{width:min(76vw,330px);border-radius:10px}
   .today-story{padding:.85rem;gap:.5rem;border-radius:12px}
@@ -1457,7 +1466,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-d'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5119,6 +5128,59 @@ async function loadToday() {
     return st ? (posted.get(st.link) || posted.get(st.original) || null) : null;
   };
 
+  /* When a post goes out.
+   *
+   * Approving no longer means posting that second: it means the next good
+   * time for the people reading, in India, and several approved together go
+   * out some minutes apart. The rules are automation/lib/timing.mjs and this
+   * page loads that very file, so the time said under the button is the time
+   * the publisher will choose — there is no second copy of the rules here to
+   * drift. If it cannot be loaded the button still works; it just does not
+   * say when.
+   *
+   * data/held.json is what has been approved and is waiting for its time. */
+  let T = window.__dvTiming || null;
+  if (!T) try {
+    /* Fetched as text and imported from memory, not imported by address. A
+       browser will only import a module the server labels as JavaScript,
+       and not every server labels a .mjs file that way — the one the tests
+       use does not. This way it does not matter what the label is. */
+    const src = await (await fetch('automation/lib/timing.mjs' + v)).text();
+    const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    try { T = window.__dvTiming = await import(url); } finally { URL.revokeObjectURL(url); }
+  } catch (e) { /* no preview, then */ }
+  const heldPosts = new Map();        // post id -> { due, runUrl }, this edition's
+  const spokenFor = [];               // every time already given out, any edition
+  let heldTotal = 0;                  // how many posts are being held in all
+  try {
+    const r = await fetch('data/held.json' + bust, { cache: 'no-store' });
+    if (r.ok) for (const e of ((await r.json()).held || [])) for (const p of (e.posts || [])) {
+      heldTotal++;
+      spokenFor.push(p.due);
+      if (e.edition === data.id) heldPosts.set(p.id, { due: p.due, runUrl: e.runUrl || '' });
+    }
+  } catch (e) { /* nothing held is where this starts */ }
+  for (const row of new Set(posted.values()))
+    if (row.posted && Date.now() - Date.parse(row.posted) < 30 * 60000) spokenFor.push(row.posted);
+
+  // "7:00 am India time", and what that is on this phone if it is elsewhere.
+  const here = iso => new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+    .toLowerCase().replace(/\s+/g, ' ');
+  const bothClocks = iso => {
+    if (!T) return here(iso);
+    const india = T.indiaClock(iso);
+    const mine = here(iso);
+    return mine === india ? `${india} India time` : `${india} India time (${here(iso)} for you)`;
+  };
+  // When these would go out if approved this second.
+  const wouldGo = ids => {
+    if (!T || !ids.length) return null;
+    try {
+      const d = T.decide(ids, { now: Date.now(), kind: data.kind || 'daily', taken: spokenFor });
+      return { first: d[0], last: d[d.length - 1], held: d.some(x => x.held) };
+    } catch (e) { return null; }
+  };
+
   // "INDIA" → "India": the label is set in capitals for the cards.
   const deskName = l => { const t = String(l || ''); return t ? t[0] + t.slice(1).toLowerCase() : ''; };
 
@@ -5161,7 +5223,14 @@ async function loadToday() {
     } catch (e) { /* private browsing: it simply is not remembered */ }
   };
   const sentMap = readSent();
+  /* Held: approved, and waiting for its time. Once the record of that has
+     reached this page it replaces "Sent", which was only ever the phone's
+     own memory of a tap. Twenty minutes past its time and still not posted,
+     it has not gone out, and says so rather than going on promising. */
+  const heldAt = post => heldPosts.get(post.id) || null;
+  const lapsed = h => h && Date.now() - Date.parse(h.due) > 20 * 60000;
   const sentAt = post => {
+    if (heldAt(post)) return 0;
     const t = sentMap[post.id];
     return t && Date.now() - t < SENT_FOR ? t : 0;
   };
@@ -5184,11 +5253,27 @@ async function loadToday() {
         ? ' ' + new Date(done.posted).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}${
         done.permalink ? ` <a target="_blank" rel="noopener" href="${esc(done.permalink)}">see it on Instagram</a>` : ''}</div>`;
     const what = post.id + (post.reel ? ' reel' : '');
-    if (sent) return `<div class="today-sent"><b>Sent for posting.</b> If you tapped Submit on GitHub,
-        it will show as posted here in a minute or two.
+    const nowLink = label => `<a data-approve="${esc(post.id)}" target="_blank" rel="noopener"
+        href="${approveUrl(what + ' now')}">${label}</a>`;
+    const held = heldAt(post);
+    if (held && lapsed(held)) return `<div class="today-sent"><b>Was due at ${esc(bothClocks(held.due))}
+        and has not gone out.</b> ${held.runUrl ? `<a target="_blank" rel="noopener"
+        href="${esc(held.runUrl)}">See what happened</a> · ` : ''}${nowLink('Post it now')}</div>`;
+    if (held) return `<div class="today-sent"><b>Goes out at ${esc(bothClocks(held.due))}</b>${
+        T ? ' — ' + esc(T.fromNow(held.due)) : ''}. Approved; nothing more to do.
+        ${held.runUrl ? `<a target="_blank" rel="noopener" href="${esc(held.runUrl)}">Stop it</a> · ` : ''}${
+        nowLink('Post it now instead')}</div>`;
+    if (sent) return `<div class="today-sent"><b>Sent.</b> If you tapped Submit on GitHub,
+        this will say when it goes out in a minute or two.
         <a data-approve="${esc(post.id)}" target="_blank" rel="noopener" href="${approveUrl(what)}">Send it again</a></div>`;
+    const go = wouldGo([post.id]);
+    const when = !go ? ''
+      : go.held ? `Goes out at <b>${esc(bothClocks(go.first.due))}</b>, ${esc(T.fromNow(go.first.due))} —
+          the next good time for readers in India.`
+      : 'Goes out straight away — it is a good time in India now.';
     return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
-       href="${approveUrl(what)}">Approve &amp; post${post.reel ? ' (with the reel)' : ''}</a>`;
+       href="${approveUrl(what)}">Approve &amp; post${post.reel ? ' (with the reel)' : ''}</a>
+      ${when ? `<p class="today-whennote">${when}${go.held ? ` ${nowLink('Post it this minute instead')}` : ''}</p>` : ''}`;
   };
 
   const postHtml = (post, pi) => {
@@ -5204,6 +5289,7 @@ async function loadToday() {
     const cap = captions[pi];
     const done = wentOut(post);
     const sent = done ? 0 : sentAt(post);
+    const held = done ? null : heldAt(post);
     const notes = stories.flatMap(notesOf);
     const n = st0.corroboration || 1;
 
@@ -5257,6 +5343,8 @@ async function loadToday() {
     }).join('');
 
     const state = done ? '<i class="tp-state ok">Posted</i>'
+      : held ? `<i class="tp-state wait">${lapsed(held) ? 'Did not go out'
+          : esc(T ? T.indiaClock(held.due) + ' IST' : here(held.due))}</i>`
       : sent ? '<i class="tp-state wait">Sent</i>' : '';
     const edit = stories.length ? `<button type="button" class="today-btn ghost today-use"
         data-story="${storyIndex.get(stories[0])}">Edit this card</button>` : '';
@@ -5270,10 +5358,10 @@ async function loadToday() {
           <span class="tp-head">${esc(post.headline || '')}</span>
           <span class="tp-meta">${slides.length} card${slides.length === 1 ? '' : 's'} · ${
             n > 1 ? n + ' newsrooms' : '1 source'}${
-            notes.length && !done ? ` · <em>${notes.length} to check</em>` : ''}${
+            notes.length && !done && !held ? ` · <em>${notes.length} to check</em>` : ''}${
             post.reel ? ' · reel' : ''}</span>
         </span>
-        ${done || sent ? '' : `<button type="button" class="tp-pick" data-pick="${esc(post.id)}"
+        ${done || sent || held ? '' : `<button type="button" class="tp-pick" data-pick="${esc(post.id)}"
           aria-pressed="${picked.has(post.id) ? 'true' : 'false'}" aria-label="Select this post"></button>`}
       </summary>
       <div class="tp-body">
@@ -5286,7 +5374,7 @@ async function loadToday() {
             Watch it before you approve — it is the only thing here you cannot
             check by looking at a still.</p>
         </div>` : ''}
-        ${done ? '' : notes.map(w => `<div class="today-warn">${esc(w)}</div>`).join('')}
+        ${done || held ? '' : notes.map(w => `<div class="today-warn">${esc(w)}</div>`).join('')}
         ${actionHtml(post, done, sent)}
         ${storyHtml}
         ${cap ? `<details class="tp-cap"><summary>Caption</summary>
@@ -5311,7 +5399,8 @@ async function loadToday() {
   const todo = indexed.filter(x => !wentOut(x.p));
   const gone = indexed.filter(x => wentOut(x.p));
   // A post that has been sent is not one still waiting for a decision.
-  const waiting = todo.filter(x => !sentAt(x.p));
+  const waiting = todo.filter(x => !sentAt(x.p) && !heldAt(x.p));
+  const holding = todo.filter(x => heldAt(x.p) && !lapsed(heldAt(x.p)));
   const desks = new Set(todo.map(x => x.p.section));
   let lastDesk = null;
   const blocks = todo.map(({ p, i }) => {
@@ -5371,7 +5460,8 @@ async function loadToday() {
     : data.kind === 'breaking' ? 'Breaking' : data.kind === 'correction' ? 'Correction' : 'Today';
   const counts = [
     waiting.length ? `${waiting.length} to post` : (todo.length ? '' : 'all posted'),
-    todo.length - waiting.length ? `${todo.length - waiting.length} sent` : '',
+    holding.length ? `${holding.length} waiting for ${holding.length === 1 ? 'its' : 'their'} time` : '',
+    todo.filter(x => sentAt(x.p)).length ? `${todo.filter(x => sentAt(x.p)).length} sent` : '',
     gone.length && todo.length ? `${gone.length} posted` : '',
   ].filter(Boolean).join(' · ');
 
@@ -5390,8 +5480,11 @@ async function loadToday() {
     <a class="today-link" target="_blank" rel="noopener"
        href="https://github.com/${REPO}/issues?q=is%3Aopen+label%3Aawaiting-approval">Open the approval issue on GitHub</a>
     <div class="today-bar" id="pickBar" hidden>
-      <a class="today-btn today-approve" id="pickGo" data-approve="" target="_blank" rel="noopener" href="#">Post selected</a>
-      <button type="button" class="today-bar-x" id="pickClear">Clear</button>
+      <div class="today-bar-row">
+        <a class="today-btn today-approve" id="pickGo" data-approve="" target="_blank" rel="noopener" href="#">Post selected</a>
+        <button type="button" class="today-bar-x" id="pickClear">Clear</button>
+      </div>
+      <p class="today-whennote" id="pickWhen"></p>
     </div>`;
 
   if (scroller) scroller.scrollTop = scrollTop;
@@ -5399,6 +5492,12 @@ async function loadToday() {
   /* Ticking several and posting them in one go: one trip to GitHub and one
      Submit, where it was a trip and a Submit for every post. The command is
      the same one, with more than one post named in it. */
+  function onApprove(ev) {
+    const ids = (ev.currentTarget.dataset.approve || '').split(/\s+/).filter(Boolean);
+    markSent(ids);
+    picked.clear();
+    setTimeout(loadToday, 600);
+  }
   const bar = document.getElementById('pickBar'), go = document.getElementById('pickGo');
   const syncPicked = () => {
     for (const id of [...picked]) if (!waiting.some(x => x.p.id === id)) picked.delete(id);
@@ -5411,6 +5510,19 @@ async function loadToday() {
       go.href = approveUrl(ids.join(' '));
       go.dataset.approve = ids.join(' ');
       go.textContent = ids.length === 1 ? 'Post the one selected' : `Post the ${ids.length} selected`;
+      // When they would go out, and the way to send them this minute instead.
+      const note = document.getElementById('pickWhen');
+      const w = wouldGo(ids);
+      if (note) {
+        note.innerHTML = !w ? ''
+          : (w.held || ids.length > 1
+              ? `${w.held ? 'From' : 'Now, then to'} <b>${esc(w.held ? bothClocks(w.first.due) : T.indiaClock(w.last.due) + ' India time')}</b>${
+                  w.held && ids.length > 1 ? `, the last at ${esc(T.indiaClock(w.last.due))}` : ''}.`
+              : 'Goes out straight away.')
+            + (w.held ? ` <a data-approve="${esc(ids.join(' '))}" target="_blank" rel="noopener"
+                 href="${approveUrl(ids.join(' ') + ' now')}">Post now instead</a>` : '');
+        note.querySelectorAll('[data-approve]').forEach(a => a.addEventListener('click', onApprove));
+      }
     }
   };
   body.querySelectorAll('.tp-pick').forEach(b => b.addEventListener('click', e => {
@@ -5425,18 +5537,14 @@ async function loadToday() {
   syncPicked();
 
   // Remember what was sent, so the row can say so when the app is back.
-  body.querySelectorAll('[data-approve]').forEach(a => a.addEventListener('click', () => {
-    const ids = (a.dataset.approve || '').split(/\s+/).filter(Boolean);
-    markSent(ids);
-    picked.clear();
-    setTimeout(loadToday, 600);
-  }));
+  body.querySelectorAll('[data-approve]').forEach(a => a.addEventListener('click', onApprove));
 
   /* While something is Sent, look at the record every so often, and redraw
      only when it has changed — a list that redraws under a thumb that is
      swiping through cards is worse than one that is a few seconds late. */
   clearTimeout(window.__todayPoll);
-  if (todo.some(x => sentAt(x.p))) {
+  const soon = x => { const h = heldAt(x.p); return h && Date.parse(h.due) - Date.now() < 10 * 60000 && !lapsed(h); };
+  if (todo.some(x => sentAt(x.p) || soon(x))) {
     const known = posted.size;
     const look = async () => {
       if (document.visibilityState === 'visible') {
@@ -5445,6 +5553,10 @@ async function loadToday() {
           const rows = r.ok ? ((await r.json()).posted || []) : null;
           const now = rows ? new Set(rows.flatMap(x => [x.link, x.title].filter(Boolean))).size : known;
           if (now !== known) return loadToday();
+          // A tap that has become a held approval: say its time.
+          const h = await fetch('data/held.json?t=' + Date.now(), { cache: 'no-store' });
+          const held = h.ok ? ((await h.json()).held || []).flatMap(e => e.posts || []).length : 0;
+          if (held !== heldTotal) return loadToday();
         } catch (e) { /* offline: the next look will do */ }
       }
       window.__todayPoll = setTimeout(look, 20000);

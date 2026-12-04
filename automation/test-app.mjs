@@ -20,7 +20,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 
@@ -37,6 +37,19 @@ const latest = JSON.parse(readFileSync(join(ROOT, 'data/latest.json'), 'utf8'));
 const edition = JSON.parse(readFileSync(join(ROOT, latest.dir, 'edition.json'), 'utf8'));
 const ledger = JSON.parse(readFileSync(join(ROOT, 'data/ledger.json'), 'utf8')).posted || [];
 const offered = edition.sections.flatMap(s => (s.posts || []).filter(p => p.kind === 'carousel'));
+
+/* One post is already approved and waiting for its time — the fourth —
+   so the screen has all four states to show: waiting to be decided, sent,
+   held for a time, and (from the record) posted. Put back afterwards. */
+const HELD_FILE = join(ROOT, 'data/held.json');
+let heldBefore = null;
+try { heldBefore = readFileSync(HELD_FILE, 'utf8'); } catch { /* none yet */ }
+const heldPost = offered[3];
+const heldDue = new Date(Date.now() + 2 * 3600000 + 7 * 60000).toISOString();
+const RUN_URL = 'https://github.com/arunvarkey/dailyvolex/actions/runs/111';
+writeFileSync(HELD_FILE, JSON.stringify({ held: [{ run: '111', runUrl: RUN_URL, issue: 99,
+  edition: edition.id, heldAt: new Date().toISOString(),
+  posts: [{ id: heldPost.id, label: heldPost.story, due: heldDue }] }] }, null, 2) + '\n');
 
 const { server, port } = await serve(ROOT);
 const chrome = await launchChrome({ port: 9400 });
@@ -96,6 +109,35 @@ try {
       const at = kids.findIndex(c => /today-approve/.test(c));
       return at > 0 && kids.slice(0, at).every(c => /today-slides|today-warn|today-reel/.test(c)); })()`));
 
+  /* ── When it goes out ───────────────────────────────────────── */
+  const heldRow = `${rows}.find(d => d.dataset.id === ${JSON.stringify(heldPost.id)})`;
+  ok('the page has loaded the publisher’s own timing rules',
+    await js(`!!window.__dvTiming && typeof window.__dvTiming.decide === 'function'`),
+    'without them it cannot say when anything will go out');
+  ok('a post that is waiting for its time says the time, on the row',
+    /^\d{1,2}:\d{2} (am|pm) IST$/.test(await js(`${heldRow}.querySelector('summary .tp-state.wait').textContent.trim()`)),
+    await js(`${heldRow}.querySelector('summary .tp-state')?.textContent`));
+  ok('and cannot be ticked: it is already approved',
+    await js(`!${heldRow}.querySelector('.tp-pick')`));
+  ok('opened, it says when — in India’s time — and how to stop it or post it now', (() => true)()
+    && await js(`(() => { const d = ${heldRow}; d.open = true; const box = d.querySelector('.today-sent');
+      const links = [...box.querySelectorAll('a')];
+      return /Goes out at [0-9]{1,2}:[0-9]{2} (am|pm) India time/.test(box.textContent)
+        && links.some(a => a.href === ${JSON.stringify(RUN_URL)} && /Stop it/.test(a.textContent))
+        && links.some(a => decodeURIComponent(a.href).includes('title=/approve ${heldPost.id} now'))
+        && !d.querySelector('a.today-btn.today-approve'); })()`));
+  await js(`${heldRow}.open = false; 0`);
+  ok('the button says when the post would go out, before it is pressed',
+    await js(`(() => { const d = ${rows}[0]; const n = d.querySelector('.today-whennote');
+      return !!n && (/India time/.test(n.textContent) || /straight away/.test(n.textContent)); })()`),
+    'the timing rules are the same file the publisher uses, loaded by the page');
+  ok('where it would wait, there is a way to post it this minute',
+    await js(`(() => { const n = ${rows}[0].querySelector('.today-whennote');
+      if (!n) return false;
+      if (/straight away/.test(n.textContent)) return true;       // a good time in India right now
+      const a = n.querySelector('a[data-approve]');
+      return !!a && decodeURIComponent(a.href).includes('title=/approve ${offered[0].id} now'); })()`));
+
   /* ── Posting several with one trip to GitHub ─────────────────── */
   ok('nothing is offered for posting until something is ticked',
     await js(`document.getElementById('pickBar').hidden === true`));
@@ -114,11 +156,12 @@ try {
   await js(`(() => { const a = document.getElementById('pickGo');
     a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); })()`);
   ok('after sending, those rows say Sent instead of asking again',
-    await until(`document.querySelectorAll('#todayBody .tp-state.wait').length === 2`));
+    await until(`[...document.querySelectorAll('#todayBody .tp-state.wait')].filter(x => x.textContent.trim() === 'Sent').length === 2`));
   ok('a post that has been sent cannot be ticked a second time',
-    await js(`${rows}.filter(d => d.querySelector('.tp-state.wait')).every(d => !d.querySelector('.tp-pick'))`));
+    await js(`${rows}.filter(d => d.querySelector('.tp-state.wait')).length === 3
+      && ${rows}.filter(d => d.querySelector('.tp-state.wait')).every(d => !d.querySelector('.tp-pick'))`));
   ok('and the count at the top is of what is still waiting',
-    new RegExp(`^${offered.length - 2} to post · 2 sent`).test(await js(`document.querySelector('.today-sub').textContent.trim()`)),
+    new RegExp(`^${offered.length - 3} to post · 1 waiting for its time · 2 sent`).test(await js(`document.querySelector('.today-sub').textContent.trim()`)),
     await js(`document.querySelector('.today-sub').textContent.trim()`));
   ok('and the row that was open is still open',
     await js(`${rows}.find(d => d.dataset.id === ${JSON.stringify(first)}).open === true`));
@@ -234,6 +277,7 @@ try {
 } finally {
   await closeChrome(chrome);
   server.close();
+  if (heldBefore != null) writeFileSync(HELD_FILE, heldBefore);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

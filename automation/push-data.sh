@@ -58,6 +58,31 @@ if ! stage_and_commit; then
   exit 0
 fi
 
+# What this run actually changed — and only that is ever staged again.
+#
+# The paths handed in are usually all of data/. Re-staging all of data/ after
+# main has moved does not only add this run's output to the new tip: it also
+# puts back this run's COPY of every file under data/ that it never touched.
+# A copy taken when the run started, twenty minutes ago. So a post approved
+# while the morning's edition was being built had its row in the record
+# quietly reverted by the edition's push — the story then looked unposted to
+# the app and uncovered to the next run. Posts now go out through the same
+# hour the edition is built in, so that stopped being unlikely.
+#
+# The first commit is the honest list: it was made on the base the run
+# started from, so its diff is exactly what the run wrote, added or deleted.
+mapfile -d '' -t CHANGED < <(git diff --name-only -z HEAD~1 HEAD 2>/dev/null)
+
+restage_and_commit() {
+  [ ${#CHANGED[@]} -gt 0 ] || return 1
+  for f in "${CHANGED[@]}"; do git add -A -- "$f" 2>/dev/null || true; done
+  if git diff --cached --quiet; then
+    return 1
+  fi
+  git commit -q -m "$MSG"
+  return 0
+}
+
 for attempt in 1 2 3 4 5; do
   if git push -q origin HEAD:main; then
     echo "pushed on attempt $attempt"
@@ -77,10 +102,10 @@ for attempt in 1 2 3 4 5; do
   # as a parent, which is the worst shape a bug like this can take.
   #
   # --mixed puts the index back to the new tip and leaves the working tree
-  # alone, so re-staging only our own paths adds our output to the current
-  # main instead of replacing it.
+  # alone, so re-staging only the files this run changed adds our output to
+  # the current main instead of replacing it.
   git reset -q --mixed origin/main
-  if ! stage_and_commit; then
+  if ! restage_and_commit; then
     echo "another run already published the same data — nothing left to push"
     report_sha
     exit 0
