@@ -72,6 +72,20 @@ async function cmdOffer() {
   const edition = await loadEdition();
   const sha = arg('sha', process.env.GITHUB_SHA);
   if (!sha) throw new Error('--sha is required: the issue has to pin the commit it is showing');
+  /* The full forty, not an abbreviation.
+   *
+   * raw.githubusercontent serves a short sha perfectly well, so an issue
+   * built with one LOOKS right — every card loads. But the edition id is
+   * read back out of those URLs by a pattern that wants forty hex
+   * characters, and two things read it: the publisher, to pin what it is
+   * about to post, and the withdrawal of stale offers. With a short sha both
+   * silently fail to recognise the issue. One was rebuilt by hand that way
+   * and became an offer that could not be approved and could not be
+   * superseded, while looking entirely normal. */
+  if (!/^[0-9a-f]{40}$/i.test(sha))
+    throw new Error(`--sha must be the full 40-character commit, not "${sha}":`
+      + ' the edition is read back out of the image URLs, and a short one is'
+      + ' unreadable to both the publisher and the withdrawal of old offers');
   const issue = approvalIssue(edition, {
     ...repoSlug(), sha, read,
     // The GitHub issue a correction was asked for on, so the draft can point
