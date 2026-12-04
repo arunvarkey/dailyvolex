@@ -7,7 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DailyVolex">
-<meta name="theme-color" content="#060608">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130F" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <!-- Vendored, not from a CDN: the exporter must work on a flaky connection
      and without trusting a third-party host. Deferred so they never delay
@@ -43,24 +44,67 @@
 /* ─────────────────────────────────────────────────────
    DailyVolex Pro — Content Studio UI
    ───────────────────────────────────────────────────── */
+/* The app is the colour of the cards it makes.
+ *
+ * It was #060608 with a red accent on everything — an alarm panel around a
+ * set of paper cards — and the owner said in as many words that black and
+ * red was not the feeling they wanted. The cards went to paper weeks ago;
+ * the screen they are approved on did not follow.
+ *
+ * Same ink, same paper, same single warm accent as the `paper` card theme.
+ * The semantic colours (--ok, --warn, --lead, --info) exist because the old
+ * ones were neon chosen to glow on black and are unreadable on cream. */
 :root {
-  --ui-bg:      #060608;
-  --ui-surface: #0c0c12;
-  --ui-panel:   #0f0f16;
-  --ui-card:    #16161f;
-  --ui-card2:   #1c1c28;
-  --ui-border:  rgba(255,255,255,0.055);
-  --ui-border2: rgba(255,255,255,0.10);
-  --ui-text:    #c8cfe8;
-  --ui-muted:   #484d6a;
-  --ui-dim:     #252838;
+  --ui-bg:      #F4F1EA;
+  --ui-surface: #EEEAE0;
+  --ui-panel:   #F4F1EA;
+  --ui-card:    #FBF9F5;
+  --ui-card2:   #EFEBE2;
+  --ui-border:  rgba(20,17,14,0.11);
+  --ui-border2: rgba(20,17,14,0.20);
+  --ui-text:    #2A2622;
+  --ui-strong:  #14110E;
+  --ui-muted:   #6A635A;
+  --ui-dim:     #D8D2C5;
+  --ui-tint:    rgba(20,17,14,0.05);
+  --ok:   #2F6B4F;  --ok-bg:   rgba(47,107,79,0.12);
+  --warn: #7A5A14;  --warn-bg: #F6EEDA;
+  --lead: #B23A14;  --lead-bg: rgba(178,58,20,0.11);
+  --info: #1D4E89;  --info-bg: rgba(29,78,137,0.10);
   --font:       'Inter', sans-serif;
-  --font-head:  'Space Grotesk', sans-serif;
+  --font-head:  'Newsreader', Georgia, serif;
   --font-mono:  'JetBrains Mono', monospace;
-  --tp: #BB1919;
-  --ta: #ff4444;
-  --tg: rgba(187,25,25,0.15);
+  --tp: #B23A14;
+  --ta: #B23A14;
+  --tg: rgba(178,58,20,0.12);
   --radius: 10px;
+  color-scheme: light dark;
+}
+/* Warm dark, not black. A phone at night should not be a white slab, and a
+   pure-black frame makes every photograph on a card look like it is in
+   mourning. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ui-bg:      #15130F;
+    --ui-surface: #1A1713;
+    --ui-panel:   #15130F;
+    --ui-card:    #1D1A15;
+    --ui-card2:   #26221B;
+    --ui-border:  rgba(242,237,226,0.09);
+    --ui-border2: rgba(242,237,226,0.17);
+    --ui-text:    #DCD5C8;
+    --ui-strong:  #F5F0E6;
+    --ui-muted:   #9A9183;
+    --ui-dim:     #3A342B;
+    --ui-tint:    rgba(242,237,226,0.06);
+    --ok:   #7FC2A0;  --ok-bg:   rgba(127,194,160,0.14);
+    --warn: #D9B868;  --warn-bg: #2A2416;
+    --lead: #E0794F;  --lead-bg: rgba(224,121,79,0.15);
+    --info: #86B4E6;  --info-bg: rgba(134,180,230,0.14);
+    --tp: #D8653A;
+    --ta: #D8653A;
+    --tg: rgba(216,101,58,0.16);
+  }
 }
 /* iOS safe-area insets, named once. viewport-fit=cover lets the app paint
    edge to edge, so the notch / Dynamic Island, the home bar and the landscape
@@ -98,7 +142,7 @@ header{
   background:linear-gradient(135deg,var(--ta),var(--tp));
   font-family:var(--font-head);font-weight:800;font-size:13px;color:#fff;letter-spacing:-.5px
 }
-.brand-name{font-family:var(--font-head);font-weight:700;font-size:.95rem;color:#fff;letter-spacing:.2px}
+.brand-name{font-family:var(--font-head);font-weight:700;font-size:.95rem;color:var(--ui-strong);letter-spacing:.2px}
 .brand-pipe{width:1px;height:20px;background:var(--ui-border2);margin:0 .25rem}
 
 /* Visual Layout Cards in header */
@@ -125,7 +169,7 @@ header{
 }
 .lcard[data-layout="facts"] .lcard-thumb::after{
   content:'';position:absolute;bottom:0;left:0;right:0;height:70%;
-  background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.06) 5px,transparent 5px,transparent 10px)
+  background:repeating-linear-gradient(180deg,var(--ui-tint) 0,var(--ui-tint) 5px,transparent 5px,transparent 10px)
 }
 .lcard[data-layout="quote"] .lcard-thumb::after{
   content:'';position:absolute;inset:4px;border-radius:50%;
@@ -174,7 +218,7 @@ aside{
   font-family:var(--font);text-align:left
 }
 .theme-btn:hover{background:var(--ui-card2);color:var(--ui-text)}
-.theme-btn.active{background:var(--ui-card2);color:#fff;border-color:var(--tp);box-shadow:0 0 0 1px var(--tp) inset}
+.theme-btn.active{background:var(--ui-card2);color:var(--ui-strong);border-color:var(--tp);box-shadow:0 0 0 1px var(--tp) inset}
 .tdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
 
 /* Ratio picker */
@@ -200,7 +244,7 @@ aside{
   outline:none;border-color:var(--tp);box-shadow:0 0 0 3px rgba(187,25,25,.1)
 }
 .field textarea{min-height:68px;line-height:1.5}
-.field select option{background:#16161f}
+.field select option{background:var(--ui-card)}
 
 /* ── Center Preview ── */
 .preview-area{
@@ -253,24 +297,24 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .today-slides{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.2rem;
   scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .today-slides img{width:138px;flex:0 0 auto;border-radius:8px;scroll-snap-align:start;
-  background:#000;border:1px solid var(--ui-border)}
+  background:var(--ui-card2);border:1px solid var(--ui-border)}
 .today-story{background:var(--ui-card);border:1px solid var(--ui-border);
   border-radius:10px;padding:.55rem .6rem;display:flex;flex-direction:column;gap:.25rem}
 .today-story p{margin:0;font-size:.78rem;font-weight:600;line-height:1.4}
 .today-meta{font-size:.68rem;color:var(--ui-muted);display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
 .today-pill{font-size:.6rem;font-weight:800;padding:.08rem .36rem;border-radius:999px}
-.today-pill.multi{background:rgba(61,214,140,.16);color:#3dd68c}
-.today-pill.single{background:rgba(242,169,59,.18);color:#f2a93b}
+.today-pill.multi{background:var(--ok-bg);color:var(--ok)}
+.today-pill.single{background:var(--warn-bg);color:var(--warn)}
 /* Where a story sits in the hierarchy, shown inline so the judgement the
    ranking made is visible on the phone and not only in the repo. */
 .today-tier{font-size:.55rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
   padding:.1rem .34rem;border-radius:4px;margin-right:.35rem;vertical-align:.08em;
   background:var(--ui-card2);color:var(--ui-muted)}
-.today-tier.t-lead{background:rgba(187,25,25,.2);color:#ff6b6b}
-.today-tier.t-significant{background:rgba(61,140,214,.18);color:#5ab0f0}
+.today-tier.t-lead{background:var(--lead-bg);color:var(--lead)}
+.today-tier.t-significant{background:var(--info-bg);color:var(--info)}
 /* Ownership concentration: a fact about the sources, not a verdict. */
-.today-warn{font-size:.64rem;line-height:1.45;color:#f2a93b;
-  background:rgba(242,169,59,.1);border-left:2px solid rgba(242,169,59,.5);
+.today-warn{font-size:.64rem;line-height:1.45;color:var(--ui-text);
+  background:var(--warn-bg);border-left:2px solid var(--warn);
   border-radius:4px;padding:.3rem .45rem;margin-top:.1rem}
 /* One collapsible block per section post. */
 .today-post{background:var(--ui-card);border:1px solid var(--ui-border);
@@ -303,10 +347,17 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .today-reel video{width:100%;max-width:300px;display:block;margin:0 auto;
   border-radius:12px;background:#000;border:1px solid var(--ui-border)}
 .today-reelnote{font-size:.72rem;opacity:.6;margin:.4rem 0 0;text-align:center;line-height:1.45}
-.today-approve{background:linear-gradient(135deg,#166534,#14532d);border:1px solid #22c55e;
-  color:#dcfce7;font-weight:700;text-decoration:none;letter-spacing:.01em}
-.today-approve:hover{filter:brightness(1.15)}
-.today-checks summary{color:#fca5a5}
+.today-approve{background:var(--tp);border:1px solid var(--tp);
+  color:#FFF8F2;font-weight:700;text-decoration:none;letter-spacing:.01em}
+.today-approve:hover{filter:brightness(1.08)}
+/* Posting everything is still posting, so it keeps the accent — outlined
+   rather than filled, because it is the heavier decision and should not be
+   the easiest thing on the screen to hit by accident. */
+.today-btn.today-all{color:var(--tp);border:1.5px solid var(--tp)}
+.today-done{display:flex;align-items:center;gap:.5rem;padding:.7rem .2rem;
+  font-size:.86rem;font-weight:700;color:var(--ok)}
+.today-done a{margin-left:auto;color:var(--ui-muted);font-weight:500}
+.today-checks summary{color:var(--warn)}
 .today-empty{color:var(--ui-muted);font-size:.76rem;text-align:center;padding:1.6rem .6rem;line-height:1.6}
 
 .right-panel{
@@ -332,7 +383,7 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
   background:linear-gradient(135deg,var(--tp),color-mix(in srgb,var(--tp) 50%,#000));
   display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0
 }
-.panel-head-title{font-family:var(--font-head);font-weight:700;font-size:.8rem;color:#fff}
+.panel-head-title{font-family:var(--font-head);font-weight:700;font-size:.8rem;color:var(--ui-strong)}
 .panel-body{padding:.6rem .75rem;display:flex;flex-direction:column;gap:.5rem}
 
 /* Viral features panel — special styling */
@@ -348,7 +399,7 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
   border-bottom:1px solid rgba(187,25,25,.15)
 }
 .viral-head-icon{font-size:1rem}
-.viral-head-title{font-family:var(--font-head);font-weight:700;font-size:.8rem;color:#fff}
+.viral-head-title{font-family:var(--font-head);font-weight:700;font-size:.8rem;color:var(--ui-strong)}
 .viral-head-badge{
   margin-left:auto;font-size:.58rem;font-weight:700;
   background:var(--tp);color:#fff;padding:.15rem .45rem;border-radius:20px;letter-spacing:.3px
@@ -378,7 +429,7 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
   font-size:.64rem;font-weight:700;cursor:pointer;color:var(--ui-muted);
   background:transparent;transition:all .12s;font-family:var(--font)
 }
-.cat-chip:hover{color:#fff;border-color:rgba(187,25,25,.4)}
+.cat-chip:hover{color:var(--ui-strong);border-color:rgba(187,25,25,.4)}
 .cat-chip.active-chip{color:var(--tp);border-color:var(--tp);background:rgba(187,25,25,.08)}
 
 /* Export buttons */
@@ -402,14 +453,16 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 /* Toast */
 #toast{
   position:fixed;bottom:1.5rem;right:1.5rem;z-index:100;
-  background:rgba(10,10,18,.97);border:1px solid rgba(187,25,25,.5);border-radius:10px;
-  padding:.7rem 1rem;color:#fff;font-size:.78rem;font-weight:500;
+  /* The inverse of whatever the page is: ink on paper by day, paper on ink
+     by night. It was painted dark by hand and vanished in dark mode. */
+  background:var(--ui-strong);border:1px solid var(--ui-strong);border-radius:10px;
+  padding:.7rem 1rem;color:var(--ui-bg);font-size:.78rem;font-weight:500;
   display:flex;align-items:center;gap:.55rem;max-width:260px;
-  box-shadow:0 8px 28px rgba(0,0,0,.6),0 0 20px rgba(187,25,25,.08);
+  box-shadow:0 8px 26px rgba(20,17,14,.22);
   pointer-events:none;opacity:0;transform:translateY(8px);transition:all .22s
 }
 #toast.show{opacity:1;transform:translateY(0)}
-.spin{width:13px;height:13px;border:2px solid rgba(255,255,255,.15);
+.spin{width:13px;height:13px;border:2px solid var(--ui-border2);
   border-top-color:var(--tp);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0;display:none}
 #toast.loading .spin{display:block}
 @keyframes spin{100%{transform:rotate(360deg)}}
@@ -452,7 +505,7 @@ aside > *, .right-panel > * { flex-shrink:0 }
   border:1px solid var(--ui-border);background:transparent;color:var(--ui-muted);
   font-size:.78rem;line-height:1;cursor:pointer;transition:all .15s
 }
-.erow-del:hover{color:#fff;border-color:var(--ta);background:rgba(255,68,68,.12)}
+.erow-del:hover{color:var(--ui-strong);border-color:var(--ta);background:rgba(255,68,68,.12)}
 
 .add-row-btn{
   width:100%;padding:.38rem;border-radius:6px;border:1px dashed var(--ui-border2);
@@ -534,7 +587,40 @@ aside > *, .right-panel > * { flex-shrink:0 }
   .today-panel{ display:none }
   .today-panel.mob-active{
     display:flex;position:absolute;inset:0;width:auto;z-index:40;
-    border-right:0;overflow-y:auto}
+    border-right:0;overflow-y:auto;
+    padding:1rem .9rem calc(1.2rem + 68px);gap:.85rem}
+
+  /* On a phone this tab is the whole job, and it was set at the sizes of a
+     desktop sidebar: captions under ten pixels, a tier label under eight,
+     and each card a 138-pixel thumbnail of a 1080-pixel design. The owner
+     is approving what is written on those cards. They have to be able to
+     read them without bringing the phone to their nose, so a card is most
+     of the screen wide and the next one shows at the edge to say there is
+     more. */
+  .today-head h2{font-family:var(--font-head);font-size:1.7rem;font-weight:600;
+    letter-spacing:-.015em;color:var(--ui-strong)}
+  .today-when{font-size:.86rem}
+  .today-post{padding:.85rem;gap:.75rem;border-radius:14px}
+  .today-post>summary{font-size:1.02rem;line-height:1.35;color:var(--ui-strong);gap:.6rem}
+  .today-post>summary b{font-size:.72rem;letter-spacing:.09em;color:var(--tp);
+    font-weight:700;white-space:nowrap}
+  .today-count{font-size:.8rem;white-space:nowrap}
+  .today-slides{gap:.65rem;margin:0 -.85rem;padding:0 .85rem .35rem;scroll-padding:0 .85rem}
+  .today-slides img{width:min(76vw,330px);border-radius:10px}
+  .today-story{padding:.85rem;gap:.5rem;border-radius:12px}
+  .today-story p{font-family:var(--font-head);font-size:1.3rem;font-weight:600;
+    line-height:1.26;color:var(--ui-strong)}
+  .today-meta{font-size:.88rem;gap:.45rem;line-height:1.5}
+  .today-pill{font-size:.76rem;padding:.16rem .55rem}
+  .today-tier{font-size:.68rem;padding:.16rem .45rem;vertical-align:.2em}
+  .today-warn{font-size:.92rem;line-height:1.5;padding:.6rem .7rem;border-radius:6px}
+  .today-use{font-size:.88rem;padding:.5rem .85rem;border-radius:9px}
+  .today-cap{font-size:.98rem;line-height:1.6;max-height:260px;color:var(--ui-text);
+    padding:.8rem .85rem;border-radius:12px}
+  .today-btn{font-size:1.08rem;padding:1rem;border-radius:12px}
+  .today-btn+.today-btn{margin-top:0}
+  .today-empty{font-size:1rem}
+  .today-reelnote{font-size:.88rem}
 
   /* Bottom-sheet panels */
   aside.mob-active,
@@ -549,7 +635,7 @@ aside > *, .right-panel > * { flex-shrink:0 }
     border:none;
     border-top:1px solid var(--ui-border2);
     border-radius:18px 18px 0 0;
-    box-shadow:0 -10px 44px rgba(0,0,0,.75);
+    box-shadow:0 -10px 36px rgba(20,17,14,.18);
     width:100%;
     flex-direction:column;
     padding:1rem calc(.85rem + var(--sa-right)) calc(1rem + var(--sa-bottom)) calc(.85rem + var(--sa-left));
@@ -658,10 +744,10 @@ aside > *, .right-panel > * { flex-shrink:0 }
 #fileOffer{
   position:fixed;z-index:130;left:.6rem;right:.6rem;
   bottom:calc(68px + var(--sa-bottom));
-  background:rgba(16,16,24,.98);border:1px solid var(--tp);border-radius:14px;
-  padding:.85rem .9rem;box-shadow:0 12px 40px rgba(0,0,0,.7)
+  background:var(--ui-card);border:1px solid var(--tp);border-radius:14px;
+  padding:.85rem .9rem;box-shadow:0 12px 34px rgba(20,17,14,.2)
 }
-.fo-title{font-family:var(--font-head);font-weight:700;font-size:.9rem;color:#fff}
+.fo-title{font-family:var(--font-head);font-weight:700;font-size:.9rem;color:var(--ui-strong)}
 .fo-sub{font-size:.72rem;color:var(--ui-muted);margin-top:.15rem;line-height:1.45}
 .fo-size{font-family:var(--font-mono);font-size:.68rem;color:var(--ui-muted);font-weight:400;margin-left:.3rem}
 .fo-actions{display:flex;gap:.5rem;margin-top:.6rem;align-items:stretch}
@@ -687,10 +773,10 @@ aside > *, .right-panel > * { flex-shrink:0 }
   display:none;position:fixed;z-index:120;
   left:calc(.6rem + var(--sa-left));right:calc(.6rem + var(--sa-right));
   bottom:calc(68px + var(--sa-bottom));
-  background:rgba(16,16,24,.97);border:1px solid var(--ui-border2);
+  background:var(--ui-card);border:1px solid var(--ui-border2);
   border-radius:14px;padding:.7rem .8rem;
   align-items:center;gap:.65rem;
-  box-shadow:0 10px 34px rgba(0,0,0,.65);
+  box-shadow:0 10px 30px rgba(20,17,14,.18);
   backdrop-filter:blur(12px)
 }
 #installHint.show{display:flex}
@@ -701,7 +787,7 @@ aside > *, .right-panel > * { flex-shrink:0 }
   font-family:var(--font-head);font-weight:800;font-size:.72rem;color:#fff
 }
 .ih-text{display:flex;flex-direction:column;gap:2px;line-height:1.4;min-width:0}
-.ih-text strong{font-size:.76rem;color:#fff;font-weight:600}
+.ih-text strong{font-size:.76rem;color:var(--ui-strong);font-weight:600}
 .ih-text span{font-size:.68rem;color:var(--ui-muted)}
 .ih-text b{color:var(--ui-text);font-weight:600}
 .ih-install{
@@ -822,7 +908,20 @@ body.headless main{padding:0!important}
 
   <div class="sl">Theme</div>
   <div class="theme-grid">
-    <button class="theme-btn active" data-theme="bbc">
+    <!-- The three paper themes come first because they are what is posted.
+         They were missing from this picker entirely: the cards went to paper
+         and the one screen for choosing a theme could not choose it, and
+         showed BBC as selected over a card that was plainly not. -->
+    <button class="theme-btn active" data-theme="paper">
+      <span class="tdot" style="background:#B23A14"></span>Paper
+    </button>
+    <button class="theme-btn" data-theme="ivory">
+      <span class="tdot" style="background:#1B4D3E"></span>Ivory
+    </button>
+    <button class="theme-btn" data-theme="slate">
+      <span class="tdot" style="background:#1D4ED8"></span>Slate
+    </button>
+    <button class="theme-btn" data-theme="bbc">
       <span class="tdot" style="background:#BB1919;box-shadow:0 0 6px #BB1919"></span>BBC
     </button>
     <button class="theme-btn" data-theme="cnn">
@@ -1113,8 +1212,12 @@ const VIDEO_LOOKS = {
    ═══════════════════════════════════════════════ */
 const S = {
   layout: 'breaking',
-  theme:  'bbc',
-  ratio:  '9:16',
+  // The house design, at the shape a post is. This opened on the dark `bbc`
+  // theme at 9:16 — a card nobody has been sent since the cards went to
+  // paper — so the Preview tab showed something other than what is posted,
+  // and the whole app took its accent from a theme no longer in use.
+  theme:  'paper',
+  ratio:  '4:5',
   brand:  { name:'DailyVolex', handle:'@dailyvolex' },
   breaking: {
     category: 'BREAKING NEWS',
@@ -4868,8 +4971,34 @@ async function loadToday() {
     + `?title=${encodeURIComponent('/approve ' + words)}`
     + `&body=${encodeURIComponent(`edition: ${data.id}\n\nApproved from the DailyVolex app.`)}`;
 
+  /* Already published, so it is not offered again.
+   *
+   * Approving a story left its green button exactly where it was. Tapping it
+   * a second time would have been refused by the publisher eventually, but
+   * the screen gave no sign that anything had happened the first time —
+   * which on a phone, a minute later, reads as "it did not work".
+   *
+   * Matched on the article's own link rather than the post's id: "top-1" is
+   * a position, and tomorrow's top-1 is a different story. */
+  const posted = new Map();
+  try {
+    const r = await fetch('data/ledger.json' + bust, { cache: 'no-store' });
+    if (r.ok) for (const row of ((await r.json()).posted || [])) {
+      if (row.link) posted.set(row.link, row);
+      if (row.title) posted.set(row.title, row);
+    }
+  } catch (e) { /* nothing posted yet is where this starts */ }
+  const wentOut = post => {
+    const st = (post.stories || [])[0];
+    return st ? (posted.get(st.link) || posted.get(st.original) || null) : null;
+  };
+
   const approveBtn = (post) => {
     if (!post.images.length) return '';
+    const done = wentOut(post);
+    if (done) return `<div class="today-done">✓ Posted${done.posted
+        ? ' ' + new Date(done.posted).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}${
+        done.permalink ? ` <a target="_blank" rel="noopener" href="${esc(done.permalink)}">see it</a>` : ''}</div>`;
     const what = post.id + (post.reel ? ' reel' : '');
     return `<a class="today-btn today-approve" target="_blank" rel="noopener"
        href="${approveUrl(what)}">Approve &amp; post${post.reel ? ' (with the reel)' : ''}</a>`;
@@ -4926,20 +5055,33 @@ async function loadToday() {
   /* What the approval issue would warn about, in front of the button rather
      than buried under it. The pipeline's confidence is not evidence, and the
      person tapping Approve is the one deciding. */
-  const checks = [];
-  for (const p of posts) for (const st of p.stories) {
-    if ((st.corroboration || 1) < 2)
-      checks.push(`Only one newsroom behind "${(st.display || '').slice(0, 40)}…"`);
-    for (const c of (st.concentration || [])) checks.push(c);
+  /* The edition's own list, which is the one the approval issue prints.
+   *
+   * This tab used to work its own out, and it came to a shorter and calmer
+   * answer: one newsroom, shared ownership, feeds that failed. The issue
+   * also says which headlines were shortened and what they lost, which
+   * stories have no photograph and why, and that the pictures are the
+   * outlets' own and unlicensed. Two screens that disagree about how sure
+   * the pipeline is are worse than either alone — and this is the one the
+   * owner actually approves from. lib/doubts.mjs computes it once and it is
+   * stored on the edition; the rest is only for editions saved before that. */
+  const checks = Array.isArray(data.warnings) ? data.warnings.slice() : [];
+  if (!Array.isArray(data.warnings)) {
+    for (const p of posts) for (const st of p.stories) {
+      if ((st.corroboration || 1) < 2)
+        checks.push(`Only one newsroom behind "${(st.display || '').slice(0, 40)}…"`);
+      for (const c of (st.concentration || [])) checks.push(c);
+    }
+    if ((data.feedErrors || []).length)
+      checks.push(`${data.feedErrors.length} feed${data.feedErrors.length > 1 ? 's' : ''} failed to load`);
   }
-  if ((data.feedErrors || []).length)
-    checks.push(`${data.feedErrors.length} feed${data.feedErrors.length > 1 ? 's' : ''} failed to load`);
   const warnHtml = checks.length
     ? `<details class="today-post today-checks"><summary><b>Check before you post</b>
          <span class="today-count">${checks.length}</span></summary>
        ${checks.map(c => `<div class="today-warn">${esc(c)}</div>`).join('')}</details>`
     : '';
 
+  const left = posts.filter(p => !wentOut(p));
   body.innerHTML = `
     <div class="today-head">
       <h2>${posts.length === 1 ? "Today's post" : `Today — ${posts.length} posts`}</h2>
@@ -4947,9 +5089,11 @@ async function loadToday() {
     </div>
     ${warnHtml}
     ${blocks}
-    ${posts.length > 1 ? `<a class="today-btn today-approve" target="_blank" rel="noopener"
-       href="${approveUrl('all' + (posts.some(p => p.reel) ? ' reel' : ''))}">Approve all ${
-       posts.length} posts</a>` : ''}
+    ${left.length > 1 ? `<a class="today-btn ghost today-all" target="_blank" rel="noopener"
+       href="${approveUrl(left.length === posts.length
+         ? 'all' + (posts.some(p => p.reel) ? ' reel' : '')
+         : left.map(p => p.id).join(' '))}">Approve ${
+       left.length === posts.length ? 'all' : 'the other'} ${left.length} posts</a>` : ''}
     <a class="today-btn ghost" target="_blank" rel="noopener"
        href="https://github.com/${REPO}/issues?q=is%3Aopen+label%3Aawaiting-approval">Open the approval issue</a>
     <button class="today-btn ghost" id="refreshToday">Check for a newer post</button>`;

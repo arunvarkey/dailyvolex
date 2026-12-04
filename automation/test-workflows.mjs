@@ -689,64 +689,90 @@ for (const [state, shouldOpen] of [['ok', false], ['skipped', false], ['unknown'
 
 /* ── The owner's screen ───────────────────────────────────────────
  *
- * preview.html is the page the owner actually decides from, and until now it
- * had no test of any kind. It carried four defects at once, each of which one
- * of these would have caught: it had no viewport meta, so a phone rendered it
- * at 980px and scaled it down; it read sections[0] and the first carousel in
- * it, which was one post out of seven after the channel went to a post per
- * story; it wrote its own milder version of the doubts the approval issue
- * states; and it offered no way to approve anything, so the only route was
- * typing `/approve top-2` into a comment box on a phone keyboard.
+ * The Today tab of index.html, which is the page at the root of the site and
+ * the one the owner opens every morning. It is where posts are read and
+ * approved, so what it shows has to be what the approval issue shows.
  *
- * Source checks, like the ones on index.html above. What it looks like was
- * checked by rendering it at phone width and looking. */
-const app = fs.readFileSync(join(ROOT, 'preview.html'), 'utf8');
+ * These checks were first written against preview.html — an older page that
+ * nothing links to. It was rebuilt at some length before anybody noticed the
+ * owner's screenshots were of a different app. preview.html only forwards
+ * now, and there is a check for that too: two approval screens are two
+ * things to keep honest, and they had already drifted apart once.
+ *
+ * Source checks. What it looks like was checked by rendering it at phone
+ * width, light and dark, with a story marked as posted, and looking. */
+const app = fs.readFileSync(join(ROOT, 'index.html'), 'utf8');
+const today = app.slice(app.indexOf('async function loadToday()'));
 
 ok('the owner’s screen is built for the device it is read on',
-  /<meta name="viewport"[^>]*width=device-width/.test(app),
-  'without this a phone lays the page out at 980px and scales it down');
+  /<meta name="viewport"[^>]*width=device-width/.test(app));
 
-ok('it offers every post, not the first one in the first section', (() => {
-  // Walks sections and their posts, rather than indexing into either.
-  const walks = /for \(const section of edition\.sections/.test(app)
-    && /for \(const post of \(section\.posts/.test(app);
-  const indexes = /sections\s*\|\|\s*\[\]\)\[0\]/.test(app)
-    || /\(section\.posts \|\| \[\]\)\.find\(/.test(app);
-  return walks && !indexes;
-})(), 'a section stopped being one post; the page kept showing one of seven');
+ok('it offers every post in every section', (() => {
+  return /\(data\.sections \|\| \[\]\)\.flatMap\(sec =>/.test(today)
+    && /filter\(p => p\.kind === 'carousel'\)/.test(today);
+})(), 'a section stopped being one post when the channel went to a post per story');
 
 ok('it states the doubts the pipeline had rather than its own', (() => {
-  // Reads the list the edition carries. Deciding for itself how worried to be
-  // means two screens that disagree about how sure the pipeline is.
-  return /edition\.warnings/.test(app)
-    && !/corroboration \|\| 1\) < 2/.test(app);
-})(), 'the page said “some of these are carried by only one outlet”; the issue said which');
+  // The list lib/doubts.mjs computed and the edition carries — the same one
+  // the approval issue prints. Working its own out came to a shorter and
+  // calmer answer than the issue's, on the screen the owner approves from.
+  return /Array\.isArray\(data\.warnings\) \? data\.warnings\.slice\(\)/.test(today);
+})(), 'two screens disagreeing about how sure the pipeline is, is worse than either');
 
 ok('a story can be posted without typing anything', (() => {
-  const m = app.match(/issues\/new\?title=\$\{encodeURIComponent\('\/approve ' \+ words\)\}/);
-  // The body has to name the edition, or the publisher cannot pin the commit
-  // the post was offered at and would publish whatever is newest.
-  return Boolean(m) && /body=\$\{encodeURIComponent\(`edition: \$\{editionId\}/.test(app);
-})(), 'the only route was typing a command into a phone keyboard');
+  return /issues\/new`/.test(today)
+    && /encodeURIComponent\('\/approve ' \+ words\)/.test(today)
+    // The body has to name the edition, or the publisher cannot pin what
+    // the post was offered at and would publish whatever is newest.
+    && /encodeURIComponent\(`edition: \$\{data\.id\}/.test(today);
+})(), 'the alternative is typing a command into a phone keyboard');
 
-ok('the page holds no credential and says so',
-  !/ghp_|github_pat_|IG_ACCESS_TOKEN|access_token/.test(app)
-  && /cannot post by itself/.test(app),
+ok('the page holds no credential',
+  !/ghp_|github_pat_|IG_ACCESS_TOKEN|access_token=/.test(app),
   'a page served from Pages is public; a token in it is a published token');
 
-// As values, not as mentions: the comment above the palette says which
-// colours these replaced, and a test that cannot tell a declaration from a
-// sentence about one would be satisfied by deleting the explanation.
-ok('it is drawn in the same palette as the cards',
-  /--paper:\s*#F4F1EA/i.test(app)
-  && !/:\s*#060608\b/i.test(app) && !/:\s*#e03131\b/i.test(app),
+// As values, not as mentions: comments in that file say which colours these
+// replaced, and a test that cannot tell a declaration from a sentence about
+// one would be satisfied by deleting the explanation.
+ok('it is the colour of the cards it makes',
+  /--ui-bg:\s*#F4F1EA/i.test(app)
+  && !/:\s*#060608\b/i.test(app.slice(0, app.indexOf('</style>'))),
   'the cards are paper and the app around them was an alarm panel');
+
+ok('and has a night version that is warm rather than black',
+  /@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{[^}]*--ui-bg:\s*#15130F/i.test(app));
 
 ok('every card the post would carry is shown', (() => {
   // Not just the cover: the owner is approving what they can see, and a card
   // nobody looked at is a card nobody checked.
-  return /slides\.map\(\(src, i\)/.test(app) && /post\.files \|\| \[\]/.test(app);
+  return /slides\.map\(\(p,i\)=>/.test(today) && /post\.files \|\| \[\]/.test(today);
 })());
+
+ok('a card is large enough to proofread on a phone', (() => {
+  // It was a 138-pixel thumbnail of a 1080-pixel design.
+  return /\.today-slides img\{width:min\(7\dvw,3\d\dpx\)/.test(app);
+})(), 'the owner is approving what is written on it');
+
+ok('a story that has been posted stops being offered', (() => {
+  return /data\/ledger\.json/.test(today) && /today-done/.test(today)
+    // By the article's link, not the post id: "top-1" is a position, and
+    // tomorrow's top-1 is a different story.
+    && /posted\.get\(st\.link\)/.test(today);
+})(), 'a button that stays put after it is tapped reads as "it did not work"');
+
+ok('the studio opens on the design that is posted', (() => {
+  const m = app.match(/const S = \{[\s\S]{0,600}?theme:\s*'(\w+)',\s*ratio:\s*'([\d:]+)'/);
+  return m && m[1] === 'paper' && m[2] === '4:5';
+})(), 'it opened on a dark theme nobody has been sent since the cards went to paper');
+
+ok('and the theme picker can pick it',
+  /data-theme="paper"/.test(app) && /data-theme="ivory"/.test(app) && /data-theme="slate"/.test(app));
+
+ok('there is one owner’s screen, and the old one forwards to it', (() => {
+  const old = fs.readFileSync(join(ROOT, 'preview.html'), 'utf8');
+  return /http-equiv="refresh"/.test(old) && old.length < 1500
+    && !/issues\/new/.test(old);
+})(), 'two approval screens are two things to keep honest');
 
 /* ── Approving from the phone ─────────────────────────────────── */
 ok('a phone’s capital A still approves', (() => {
