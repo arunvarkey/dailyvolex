@@ -33,14 +33,35 @@ stage_and_commit() {
   return 0
 }
 
+# The commit that CARRIES this run's output, for whoever has to link to it.
+#
+# $GITHUB_SHA is the commit that triggered the run, and it is always one
+# commit too early: the edition is rendered and committed here, after it.
+# Every approval issue this channel ever opened pointed its card images at
+# $GITHUB_SHA, so every one of them showed broken images — raw.githubusercontent
+# 404s a path that did not exist at that commit — and nothing could be
+# approved, because the publisher checks the files exist at the pinned commit
+# and refuses when they do not.
+#
+# It is reported from here rather than read in the workflow because this
+# script is the only thing that knows: when main has moved underneath a long
+# run, it re-parents the staged tree onto the new tip, and the commit that
+# ends up holding the cards is one only this loop ever sees.
+report_sha() {
+  [ -n "${GITHUB_OUTPUT:-}" ] && echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  return 0
+}
+
 if ! stage_and_commit; then
   echo "nothing changed — not pushing"
+  report_sha
   exit 0
 fi
 
 for attempt in 1 2 3 4 5; do
   if git push -q origin HEAD:main; then
     echo "pushed on attempt $attempt"
+    report_sha
     exit 0
   fi
   echo "push rejected (attempt $attempt) — re-parenting onto the current main"
@@ -61,6 +82,7 @@ for attempt in 1 2 3 4 5; do
   git reset -q --mixed origin/main
   if ! stage_and_commit; then
     echo "another run already published the same data — nothing left to push"
+    report_sha
     exit 0
   fi
   sleep $((attempt * 3))

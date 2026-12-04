@@ -135,6 +135,10 @@ jobs:
         if: steps.pick.outputs.empty != 'yes'
         # Instagram pulls the image from a public URL rather than accepting an
         # upload, so the file has to be reachable before it can be posted.
+        id: published
+        # id so the approval issue can pin the commit that actually carries
+        # the cards. $GITHUB_SHA is the commit that triggered this run, which
+        # is one commit too early — the edition is committed in this step.
         run: automation/push-data.sh "Shortlist for $(date -u +%Y-%m-%d)"
 
       # The issue body is decided by automation/lib/offer.mjs, which is pure
@@ -143,7 +147,7 @@ jobs:
       # every expensive bug in this repo's history was in that layer.
       - name: Write the approval issue
         if: steps.pick.outputs.empty != 'yes'
-        run: node automation/dv.mjs offer --sha "$GITHUB_SHA" --out work/issue.json
+        run: node automation/dv.mjs offer --sha "${{ steps.published.outputs.sha }}" --out work/issue.json
 
       - name: Ask for approval
         id: ask

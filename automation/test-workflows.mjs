@@ -774,6 +774,51 @@ ok('the workflow reads where the approval came from and carries it', (() => {
     && steps.some(st => /--from "\$\{\{ steps\.pin\.outputs\.from \}\}"/.test(st.run || ''));
 })(), 'reading the event is plumbing; what it means is a decision');
 
+/* ── The commit the offer points at ───────────────────────────────
+ *
+ * The bug this exists to stop was in every approval issue this channel ever
+ * opened, from the first one, and it is why nothing was ever posted.
+ *
+ * The issue pins the commit its card images are fetched from, and it was
+ * pinning $GITHUB_SHA — the commit that TRIGGERED the run. The edition is
+ * rendered and committed during the run, after that commit, so the paths did
+ * not exist at it: raw.githubusercontent answered 404 to every card, the
+ * owner opened an issue of broken images, and approving it would have been
+ * refused anyway, because the publisher checks the files exist at the pinned
+ * commit before posting. Checked on a live issue: all three images 404.
+ *
+ * The commit that carries the cards is the one push-data.sh made, and only
+ * that script knows it — when main has moved under a long run it re-parents
+ * the staged tree onto the new tip. So it reports the sha and the workflow
+ * carries it to the offer, which is plumbing, not a decision. */
+for (const [file, job] of [['daily.yml', 'build'], ['watch.yml', null], ['correct.yml', null]]) {
+  const jobs = docs[file]?.jobs || {};
+  const steps = Object.values(job ? { j: jobs[job] } : jobs).flatMap(j => j?.steps || []);
+  const offer = steps.find(st => /dv\.mjs offer/.test(st.run || ''));
+  if (!offer) { ok(`${file} offers something to approve`, false, 'no offer step'); continue; }
+
+  ok(`${file} does not pin the offer to the commit that triggered the run`,
+    !/GITHUB_SHA/.test(offer.run || ''),
+    'the edition does not exist at that commit — every card 404s');
+
+  ok(`${file} pins it to the commit that carries the cards`,
+    /steps\.published\.outputs\.sha/.test(offer.run || ''), offer.run);
+
+  ok(`${file} takes that sha from the step that pushed them`, (() => {
+    const pub = steps.find(st => st.id === 'published');
+    return Boolean(pub) && /push-data\.sh/.test(pub.run || '');
+  })(), 'only push-data.sh knows which commit the data landed on');
+}
+
+ok('push-data.sh reports the commit it pushed', (() => {
+  const sh = fs.readFileSync(join(ROOT, 'automation/push-data.sh'), 'utf8');
+  // On every exit that leaves the data published, including the two where
+  // another run got there first.
+  return /report_sha\(\)/.test(sh)
+    && (sh.match(/^\s*report_sha$/gm) || []).length >= 3
+    && /GITHUB_OUTPUT/.test(sh);
+})(), 'a run whose sha is not reported opens an issue of broken images');
+
 /* ── The second wave of pictures ──────────────────────────────────
  *
  * Which photograph goes on a card is decided in imageFor, which downloads

@@ -65,8 +65,18 @@ export function browserHeaders({ accept = 'text/html,application/xhtml+xml,appli
   };
 }
 
-/* The headers for fetching an image file. */
+/* The headers for fetching an image file.
+ *
+ * Deliberately NOT advertising AVIF, which a browser does. An accept header
+ * is a request, and a modern CDN honours it: the first live run after this
+ * file landed lost two photographs to "not an image (image/avif)", because
+ * we had asked for a format the pipeline cannot read. pixels.mjs measures
+ * JPEG, PNG, WebP and GIF, and an unmeasurable picture is one that cannot be
+ * rejected for being too small.
+ *
+ * Saying what we can actually use is both more honest and more effective
+ * than copying a browser's list wholesale. */
 export const imageHeaders = (referer = null) =>
-  browserHeaders({ accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8', referer });
+  browserHeaders({ accept: 'image/webp,image/apng,image/jpeg,image/png,image/*;q=0.8', referer });
 
 export const botHeaders = () => ({ 'user-agent': BOT_AGENT });

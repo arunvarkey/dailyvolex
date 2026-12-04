@@ -91,6 +91,10 @@ jobs:
 
       - name: Publish the graphic so Instagram can fetch it
         if: steps.look.outputs.found == 'yes'
+        id: published
+        # id so the approval issue can pin the commit that actually carries
+        # the cards. $GITHUB_SHA is the commit that triggered this run, which
+        # is one commit too early — the edition is committed in this step.
         run: automation/push-data.sh "Breaking story for $(date -u +'%Y-%m-%d %H:%M') UTC"
 
       - name: Remember what was offered, even when nothing broke
@@ -105,7 +109,7 @@ jobs:
       # docs/ARCHITECTURE.md on why no workflow may decide anything.
       - name: Write the approval issue
         if: steps.look.outputs.found == 'yes'
-        run: node automation/dv.mjs offer --sha "$GITHUB_SHA" --out work/issue.json
+        run: node automation/dv.mjs offer --sha "${{ steps.published.outputs.sha }}" --out work/issue.json
 
       - name: Ask for approval
         if: steps.look.outputs.found == 'yes'
