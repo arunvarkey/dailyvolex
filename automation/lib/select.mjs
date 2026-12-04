@@ -287,7 +287,7 @@ export function similarity(a, b) {
 }                                                // a short headline inside a
                                                  // long one still counts.
 
-import { looksLikeNews } from './verbs.mjs';
+import { looksLikeNews, NEWS_VERBS } from './verbs.mjs';
 
 /* What a headline is ABOUT, as far as word counting can tell.
  *
@@ -302,6 +302,9 @@ export function documentFrequency(titles) {
   const df = new Map();
   for (const t of titles)
     for (const w of keyWords(t)) df.set(w, (df.get(w) || 0) + 1);
+  // How many headlines that was, so "common" can be a proportion rather
+  // than a number that is only right for one size of day.
+  df.total = titles.length;
   return df;
 }
 
@@ -309,16 +312,66 @@ export function subjectsOf(title, df, { min = 2, max = 4 } = {}) {
   const out = new Set();
   for (const w of keyWords(title)) {
     if (/^\d+$/.test(w)) continue;
+    /* A verb is what happened, not what it happened to. "rules" turning up
+       in two headlines out of three hundred is rare, and says nothing: a
+       court ruling and a football federation's are not one story. Left in,
+       any two unrelated stories that shared an uncommon verb were taken for
+       the same subject, and the second was dropped without a word. */
+    if (NEWS_VERBS.has(w)) continue;
     const n = df.get(w) || 0;
     if (n >= min && n <= max) out.add(w);
   }
   return out;
 }
 
+/* The words a headline is about rather than what happened in it: not a
+   number, not a verb, and not so common across the day that sharing it says
+   nothing. "india" is in a quarter of the headlines; "nuclear" is in eight. */
+function topicWords(title, df) {
+  const ceiling = Math.max(6, Math.round((df.total || 0) * 0.08));
+  const out = new Set();
+  for (const w of keyWords(title)) {
+    if (/\d/.test(w)) continue;
+    if (NEWS_VERBS.has(w)) continue;
+    if ((df.get(w) || 0) > ceiling) continue;
+    out.add(w);
+  }
+  return out;
+}
+
+/* Are these two headlines about the same thing?
+ *
+ * One rare word in common is enough: "lula" in three headlines out of a few
+ * hundred is a subject. That rule is the original one and it still stands.
+ *
+ * But it has a hole exactly where it matters most. The bigger a story is,
+ * the more outlets write it up in words too different to cluster, and the
+ * more headlines its vocabulary turns up in — until none of its words is
+ * rare any more and the rule concludes there is no subject at all. On
+ * 2026-12-04 the lead story went out three times:
+ *
+ *     "Munitions blast kills five at Russian nuclear research centre"
+ *     "Russia says spontaneous propellant detonation killed 5 at nuclear
+ *      research centre"
+ *     "What is Russia's Sarov nuclear arms research centre, where five staff
+ *      were killed?"
+ *
+ * "nuclear", "research" and "centre" were each in more than four headlines
+ * that day, because it was the biggest story of the day.
+ *
+ * What stays rare when the words stop being rare is the COMBINATION. So the
+ * second test is three topic words in common — nouns, not verbs: two court
+ * rulings share "supreme", "court" and "rules", and only two of those say
+ * what the story is about. Two prime ministers share two. A blast at a
+ * nuclear research centre shares three with itself and with nothing else.
+ */
 export function sharesSubject(a, b, df, opts) {
   const A = subjectsOf(a, df, opts);
-  if (!A.size) return false;
   for (const w of subjectsOf(b, df, opts)) if (A.has(w)) return true;
+
+  const TA = topicWords(a, df);
+  let together = 0;
+  for (const w of topicWords(b, df)) if (TA.has(w) && ++together >= 3) return true;
   return false;
 }
 

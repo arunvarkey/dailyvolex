@@ -98,6 +98,8 @@ export function sortIntoSections(ranked, {
    * "jio" in three of them is a subject, and a section does not need the
    * same subject three times. */
   const df = documentFrequency(ranked.map(c => c.lead.title));
+  // Every headline already in the edition, whichever post it is in.
+  const elsewhere = [...titlesInTop];
 
   for (const section of SECTIONS) {
     if (section.id === 'top') continue;
@@ -115,6 +117,16 @@ export function sortIntoSections(ranked, {
         // told three times — that is what the second pass is for, and it is
         // how all three Jio cards got in.
         if (chosen.some(x => sharesSubject(c.lead.title, x.lead.title, df))) continue;
+        /* And not a subject the edition already has, anywhere in it.
+         *
+         * This looked only at its own section. Top takes its stories first,
+         * and they are held back from the sections by identity — the same
+         * cluster cannot appear twice. A DIFFERENT cluster about the same
+         * event could, and did: Top led with the blast at the research
+         * centre, twice, and SCIENCE ran the explainer about it. Every post
+         * in an edition goes to one account on one morning; a reader does
+         * not experience them as sections. */
+        if (elsewhere.some(t => sharesSubject(c.lead.title, t, df))) continue;
         // A minor story never publishes — not in Top, and not riding along in
         // a section either. The old rule only required one story above minor
         // per section, so a product launch still went out beside real news.
@@ -122,6 +134,7 @@ export function sortIntoSections(ranked, {
         if (!eligible(c, chosen, titlesInTop)) continue;
         chosen.push(c);
         taken.add(c);
+        elsewhere.push(c.lead.title);
         perTopic.set(c.lead.topic, (perTopic.get(c.lead.topic) || 0) + 1);
       }
     };

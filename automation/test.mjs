@@ -2623,6 +2623,80 @@ ok('the subject cap survives the pass that fills empty slots', (() => {
   return india.clusters.length === 1;
 })(), 'a shorter section is better than the same story three times');
 
+/* ── The rule switched itself off on the biggest story of the day ──
+ *
+ * A subject was one rare word: in two to four of the day's headlines. But
+ * the bigger a story is, the more outlets write it up in words too different
+ * to cluster, and the more headlines its vocabulary lands in — until none of
+ * its words is rare, and the rule concludes it has no subject. On 2026-12-04
+ * the lead story went out as three posts out of ten.
+ *
+ * What stays rare when the words stop being rare is the combination.
+ */
+{
+  const SAROV = [
+    'Munitions blast kills five at Russian nuclear research centre',
+    'Russia says spontaneous propellant detonation killed 5 at nuclear research centre',
+    "What is Russia's Sarov nuclear arms research centre, where five staff were killed?",
+  ];
+  const PAIRS = [
+    ['Supreme Court rules against the government on electoral bonds',
+     'Supreme Court rules for the petitioners in the land case'],
+    ['UK prime minister announces a new housing plan',
+     'Japan prime minister resigns after an election defeat'],
+    ['Israel and Gaza ceasefire talks resume in Cairo',
+     'Israel strikes a Gaza hospital, killing twelve'],
+  ];
+  // A real day: the big story's words and the perennial ones are all common,
+  // which is exactly the condition the old rule could not see through.
+  const day = [...SAROV, ...PAIRS.flat()];
+  for (let i = 0; i < 6; i++) day.push(`Nuclear research centre blast: another outlet's version ${i}`);
+  for (const t of ['Supreme Court hears the plea', 'High Court and Supreme Court differ',
+                   'Supreme Court issues notice', 'Court adjourns as supreme bench rises'])
+    day.push(t);
+  for (let i = 0; i < 5; i++) day.push(`Prime minister visits region ${i} as minister defends budget`);
+  for (let i = 0; i < 6; i++) day.push(`Israel Gaza border update ${i}`);
+  for (let i = 0; i < 250; i++) day.push(`Unrelated story ${i} about something else entirely`);
+  const DF = documentFrequency(day);
+
+  ok('on a big day the story’s own words are no longer rare',
+    DF.get('nuclear') > 4 && DF.get('research') > 4 && DF.get('centre') > 4,
+    'which is the condition the rule used to stop working under');
+  ok('and it is still recognised as one story, told three ways',
+    sharesSubject(SAROV[0], SAROV[1], DF) && sharesSubject(SAROV[0], SAROV[2], DF)
+    && sharesSubject(SAROV[1], SAROV[2], DF));
+  ok('two rulings from one court are two stories',
+    !sharesSubject(PAIRS[0][0], PAIRS[0][1], DF),
+    'they share an institution and a verb, not a subject');
+  ok('so are two prime ministers', !sharesSubject(PAIRS[1][0], PAIRS[1][1], DF));
+  ok('and two events in one conflict', !sharesSubject(PAIRS[2][0], PAIRS[2][1], DF));
+
+  /* The original rule had this hole all along: an uncommon verb counted as a
+     rare word, so two unrelated stories that both "slashed" something were
+     taken for one subject and the second was dropped without a word. */
+  ok('a verb is never a subject', (() => {
+    const two = ['Regulator slashes fees for small exporters', 'Airline slashes routes to the islands'];
+    const df = documentFrequency([...two, ...day]);
+    return !subjectsOf(two[0], df).has('slashes') && !sharesSubject(two[0], two[1], df);
+  })(), 'what happened is not what it happened to');
+
+  /* Each section checked only itself. Top takes its stories first, and they
+     are held back from the sections by identity — the same cluster cannot
+     run twice. A different cluster about the same event could, and did. */
+  ok('a section does not run a subject the front page already has', (() => {
+    const cl = (title, topic) => ({ lead: { title, topic }, tier: 'significant' });
+    const top = [cl(SAROV[0], 'world')];
+    const ranked = [...top, cl(SAROV[2], 'science'),
+                    cl('New telescope images a planet forming around a young star', 'science'),
+                    ...day.slice(20, 60).map(t => cl(t, 'tech'))];
+    // The same day's headlines, so the frequencies are the same ones.
+    for (const t of day.slice(0, 20)) ranked.push(cl(t, 'business'));
+    const science = sortIntoSections(ranked, { top, perSection: 6 }).find(s => s.id === 'science');
+    const titles = (science?.clusters || []).map(c => c.lead.title);
+    return !titles.includes(SAROV[2]) && titles.some(t => /telescope/.test(t));
+  })(), 'every post in an edition goes to one account on one morning');
+}
+
 /* Top never had the subject rule, and Top is the post people see. It went
    out with three cards about one Brazilian election, written three ways by
    three outlets. Clustering cannot catch that: the three share 0.38 to 0.44
