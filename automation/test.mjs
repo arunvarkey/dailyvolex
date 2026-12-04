@@ -1344,9 +1344,19 @@ ok('an outlet’s photograph is declared without naming the outlet', (() => {
   // was printed along its bottom edge and read aloud here; both are gone.
   const a = altForStory({ ...altStory, backdrop: null,
     photo: { from: 'article', credit: 'Photo: Reuters', title: 'Kabul street scene' } });
-  return /library photograph/.test(a) && /not a photograph of this event/.test(a)
-    && !/Reuters|credited to/.test(a);
-})(), 'the one thing that could mislead — that it is a file picture — still has to be said');
+  return /photograph published with the report/.test(a) && !/Reuters|credited to/.test(a);
+})());
+/* "A library photograph. It is not a photograph of this event" was written
+   when every picture came from Wikimedia. It went on being said of the
+   outlets' own pictures — telling a blind reader that a photograph taken
+   that day and published with the story was not of the event. */
+ok('and is not called a library picture, or said not to be of the event', (() => {
+  const a = altForStory({ ...altStory, backdrop: null,
+    photo: { from: 'article', credit: 'Photo: Reuters' } });
+  return !/library/.test(a) && !/not a photograph of this event/.test(a);
+})(), 'what it shows is not known from here, so nothing is claimed about it');
+ok('the closing card is described as the card that asks',
+  /follow @dailyvolex/i.test(composeStoryPost({ ...altStory, headline: altStory.display }, {}).at(-1).alt));
 
 ok('a cover lists what is inside it', (() => {
   const a = altForCover({ sectionLabel: 'TOP STORIES', stories: [

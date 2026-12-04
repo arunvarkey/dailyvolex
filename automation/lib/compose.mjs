@@ -333,8 +333,10 @@ export function composeFollow(opts = {}) {
       point: points,
       bg: 'editorial',
     },
-    alt: `A closing card from ${handle} inviting a follow. It reads:`
-       + ` ${handle}, the day's news every morning — ${points.join('; ')}.`,
+    // What the card says now. It described the one before it — the handle
+    // and a tagline — for a run after the card had been changed to ask.
+    alt: `A closing card. It reads: For more like this, follow ${handle}`
+       + ` — the day's news, every morning. ${points.join('; ')}.`,
   };
 }
 

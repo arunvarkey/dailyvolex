@@ -467,6 +467,10 @@ async function main() {
           console.log(`rendered ${dir}/${name}  ${slide.dims.w}x${slide.dims.h}`
             + `  ${(slide.bytes.length / 1024).toFixed(0)} KB  ${spec.kind}`
             + (slide.fontsOk === false ? '  !! WEB FONTS DID NOT LOAD' : '')
+            // The page knows whether its picture arrived and nothing else
+            // can tell: a card without one is a valid card. Eight stories
+            // went out bare for a whole run with not a line in this log.
+            + (spec.params?.img && slide.imageReady !== true ? '  !! PHOTO DID NOT LOAD' : '')
             + (slide.jsErrors.length ? `  (page errors: ${slide.jsErrors.join(' | ')})` : ''));
           if (slide.fontsOk === false) fontWarnings++;
         }

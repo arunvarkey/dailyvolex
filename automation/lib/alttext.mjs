@@ -37,9 +37,24 @@ function backdropPhrase(story) {
    * What stays either way is the part that could otherwise mislead: that it
    * is a file picture, not a photograph of the event. */
   if (story?.photo) {
+    /* Two different pictures, and for a long time one sentence for both.
+     *
+     * "A library photograph. It is not a photograph of this event" was
+     * written when every picture came from Wikimedia, and it was true of
+     * every one of them. It went on being said after the pictures started
+     * coming from the outlets' own reports — so a blind reader was told that
+     * a photograph of the man walking back into his country, taken that day
+     * and published with the story, was not a photograph of the event.
+     *
+     * What can be said of an outlet's picture is where it came from, and
+     * nothing about what it shows: that is not known from here, and some of
+     * them are file pictures too. */
+    if (story.photo.from === 'article')
+      return 'The card carries the photograph published with the report.';
+
     const subject = story.photo.title ? clip(story.photo.title, 70) : null;
     const credit = creditToShow(story.photo);
-    return `Behind the text is a library photograph`
+    return `The card carries a library photograph`
       + (subject ? ` captioned “${subject}”` : '')
       + (credit ? `, ${credit.replace(/^File photo:\s*/i, 'credited to ')}` : '')
       + `. It is not a photograph of this event.`;
