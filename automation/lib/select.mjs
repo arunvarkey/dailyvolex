@@ -28,6 +28,12 @@ function normalise(title) {
     .replace(/\bper cent\b|\bpercent\b/g, 'pct')
     .replace(/\bfederal reserve\b/g, 'fed')
     .replace(/\breserve bank of india\b/g, 'rbi')
+    // The same institution, written the way a foreign wire writes it. Without
+    // this, "India central bank hikes policy rate to 6.00%" and "Reserve Bank
+    // of India MPC hikes repo rates … to 6%" had one word in common, and the
+    // rate rise went out as two posts.
+    .replace(/\bindia(n|'s|’s)? central bank\b/g, 'rbi')
+    .replace(/\b(us|u\.s\.|american) central bank\b/g, 'fed')
     .replace(/\bsecurities and exchange commission\b/g, 'sec')
     .replace(/\bexchange[- ]traded funds?\b/g, 'etf')
     .replace(/[^a-z0-9$%. ]/g, ' ');
@@ -288,6 +294,7 @@ export function similarity(a, b) {
                                                  // long one still counts.
 
 import { looksLikeNews, NEWS_VERBS } from './verbs.mjs';
+import { hasWireSlug } from './voice.mjs';
 
 /* What a headline is ABOUT, as far as word counting can tell.
  *
@@ -334,7 +341,28 @@ function topicWords(title, df) {
     if (/\d/.test(w)) continue;
     if (NEWS_VERBS.has(w)) continue;
     if ((df.get(w) || 0) > ceiling) continue;
-    out.add(w);
+    // "rate" and "rates" are one word for this purpose. Nothing cleverer than
+    // a plural: this is counting what two headlines have in common, and a
+    // stemmer that turned "policy" and "police" into one word would count
+    // things they do not.
+    out.add(w.length > 3 && !/ss$/.test(w) ? w.replace(/ies$/, 'y').replace(/s$/, '') : w);
+  }
+  return out;
+}
+
+/* The figures a headline states, as numbers rather than as text, so that
+   "6.00%" and "6%" are the same figure and "6,000" is six thousand.
+ *
+ * Only figures specific enough to mean something when two headlines share
+ * one: a percentage, or a number of three digits or more. A bare "5" is in
+ * a dozen unrelated headlines a day, and a year is in more. */
+function figuresIn(title) {
+  const out = new Set();
+  for (const m of String(title || '').matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(%|percent|per cent)?/gi)) {
+    const n = parseFloat(m[1].replace(/,/g, ''));
+    if (!Number.isFinite(n)) continue;
+    if (m[2]) { out.add(`${n}%`); continue; }
+    if (n >= 100 && !(n >= 1900 && n <= 2100 && Number.isInteger(n))) out.add(String(n));
   }
   return out;
 }
@@ -360,18 +388,34 @@ function topicWords(title, df) {
  * that day, because it was the biggest story of the day.
  *
  * What stays rare when the words stop being rare is the COMBINATION. So the
- * second test is three topic words in common — nouns, not verbs: two court
+ * second test is three things in common — nouns, not verbs: two court
  * rulings share "supreme", "court" and "rules", and only two of those say
  * what the story is about. Two prime ministers share two. A blast at a
  * nuclear research centre shares three with itself and with nothing else.
+ *
+ * A figure counts as one of the three, because two newsrooms describing one
+ * event choose different words and are handed the same number:
+ *
+ *     "India central bank hikes policy rate to 6.00% on inflation risks"
+ *     "Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%"
+ *
+ * went out as two posts on 2026-12-04. Between them they agree on "bank",
+ * "rate", and six per cent — and on nothing else, since one says central and
+ * the other Reserve, one policy and the other repo. It must be the figure
+ * AND two words, never the figure alone: plenty of unrelated things happen
+ * at six per cent.
  */
 export function sharesSubject(a, b, df, opts) {
   const A = subjectsOf(a, df, opts);
   for (const w of subjectsOf(b, df, opts)) if (A.has(w)) return true;
 
   const TA = topicWords(a, df);
-  let together = 0;
-  for (const w of topicWords(b, df)) if (TA.has(w) && ++together >= 3) return true;
+  let words = 0;
+  for (const w of topicWords(b, df)) if (TA.has(w)) words++;
+  if (words >= 3) return true;
+  if (words < 2) return false;
+  const FA = figuresIn(a);
+  for (const f of figuresIn(b)) if (FA.has(f)) return true;
   return false;
 }
 
@@ -446,6 +490,9 @@ function freshnessScore(ts, now) {
  */
 export function isTeaser(title) {
   const t = String(title || '').trim();
+  // A wire's label for the kind of item — "VIEW …", "FACTBOX-…" — marks a
+  // roundup or a sidebar, not the report of the event.
+  if (hasWireSlug(t)) return true;
   if (/\?\s*$/.test(t)) return true;                       // ends by asking
   if (/\?\s+\S/.test(t)) return true;                      // asks, then dangles
   if (/^(what|why|how|who|when|where|which)\b/i.test(t)) return true;

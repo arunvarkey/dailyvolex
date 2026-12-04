@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parseFeed, imageIn } from './lib/rss.mjs';
+import * as imageryNs from './lib/imagery.mjs';
 import { licenceFrom, toResult as commonsResult } from './lib/commons.mjs';
 import { altForStory, altForCover, altForEntry, altForClosing } from './lib/alttext.mjs';
 import { statFor, prefersStat } from './lib/statcard.mjs';
@@ -1072,6 +1073,17 @@ const img = (o) => ({ url:'https://x/i.jpg', width:2000, height:1300, creator:'A
 
 ok('CC0 is usable', isUsable(img({ license:'cc0' })));
 ok('public domain is usable', isUsable(img({ license:'pdm' })));
+/* "India central bank hikes policy rate to 6.00%" went out over a ruined
+   temple. The photograph was tagged India and Central India, and two words
+   out of eight cleared the bar. */
+ok('a picture that shares only a place with the story is not a picture of it', (() => {
+  const { relevance: rel } = imageryNs;
+  const h = 'India central bank hikes policy rate to 6.00% on inflation risks';
+  const temple = { title: 'Vittala Temple, Hampi', tags: [{ name: 'India' }, { name: 'Central India' }, { name: 'ruins' }] };
+  const bank   = { title: 'Reserve Bank of India headquarters', tags: [{ name: 'bank' }, { name: 'India' }] };
+  return rel(temple, h) === 0 && rel(bank, h) > 0;
+})(), 'under a headline it says "this is the thing", and it is not');
+
 ok('CC-BY is usable, with credit', isUsable(img({ license:'by' })));
 ok('share-alike is REFUSED', !isUsable(img({ license:'by-sa' })), 'by-sa');
 ok('non-commercial is REFUSED', !isUsable(img({ license:'by-nc' })), 'by-nc');
@@ -1978,6 +1990,31 @@ ok('the cover lists the headlines it is a cover for', (() => {
     return !cards.some(c => /BBC/.test(JSON.stringify(c.params)));
   })());
 
+  /* Three second lines from the live run of 2026-12-04 that should not have
+     been printed. */
+  const { hasWireSlug } = await import('./lib/voice.mjs');
+  ok('a line cut off in the middle of naming somebody is not a line',
+     standfirst("India no longer an 'Assembling Nation'; Emerging as a Global Manufacturing Hub "
+       + 'Driven by Indigenous Technologies and Innovation: Dr') === '',
+     '"…and Innovation: Dr" went onto a card');
+  ok('a wire’s label for the kind of item is not part of a headline',
+     hasWireSlug('VIEW India raises policy rate by a surprise 50 bps as inflation risks grow')
+     && hasWireSlug('FACTBOX-What the rate decision means for borrowers')
+     && !hasWireSlug('NASA contractor admits to listing stolen lunar rover wheel')
+     && !hasWireSlug('UK, France ambassadors summoned by Russia'),
+     'it is addressed to subscribers’ terminals');
+  ok('and such a line is not used as a second line', standfirstFor(
+       ['VIEW India raises policy rate by a surprise 50 bps as inflation risks grow'],
+       'Reserve Bank of India MPC hikes repo rates', { statements: true }) === null);
+  ok('a second headline has to add something, not reorder the first', standfirstFor(
+       ['India no longer an assembling nation, emerging as a global manufacturing hub, says minister'],
+       'India moving beyond ‘assembling nation’ tag, emerging as global manufacturing hub: Jitendra Singh',
+       { statements: true }) === null
+     && /propellant/.test(standfirstFor(
+       ['Russia says spontaneous propellant detonation killed 5 at nuclear research centre'],
+       'Munitions blast kills five at Russian nuclear research centre', { statements: true }) || ''),
+     'another newsroom’s headline was written to replace this one, so it is mostly the same words');
+
   ok('and nothing is returned rather than the headline said twice',
      standfirstFor(['Ceasefire talks resume in Geneva — Reuters'], 'Ceasefire talks resume in Geneva') === null);
 
@@ -2716,6 +2753,25 @@ ok('the subject cap survives the pass that fills empty slots', (() => {
     'they share an institution and a verb, not a subject');
   ok('so are two prime ministers', !sharesSubject(PAIRS[1][0], PAIRS[1][1], DF));
   ok('and two events in one conflict', !sharesSubject(PAIRS[2][0], PAIRS[2][1], DF));
+
+  /* Two newsrooms describing one event choose different words and are handed
+     the same number. These went out as two posts on 2026-12-04. */
+  ok('a shared figure and two shared words is one story', (() => {
+    const pair = ['India central bank hikes policy rate to 6.00% on inflation risks',
+                  'Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%'];
+    const noise = [];
+    for (let i = 0; i < 8; i++) noise.push(`RBI governor speaks at event ${i} on the rate outlook`);
+    const df = documentFrequency([...pair, ...noise, ...day]);
+    return sharesSubject(pair[0], pair[1], df);
+  })(), 'one says central and the other Reserve, one policy and the other repo');
+  ok('but a figure alone is not a subject', (() => {
+    const two = ['Company reports 6,000 job cuts across its plants',
+                 'Economy lost 6,000 jobs in November as hiring slowed'];
+    const far = ['Sensex falls 1.2% as banks drag the index',
+                 'Central bank holds its rate at 6% for a third meeting'];
+    const df = documentFrequency([...two, ...far, ...day]);
+    return !sharesSubject(two[0], two[1], df) && !sharesSubject(far[0], far[1], df);
+  })(), 'plenty of unrelated things happen at six per cent');
 
   /* The original rule had this hole all along: an uncommon verb counted as a
      rare word, so two unrelated stories that both "slashed" something were

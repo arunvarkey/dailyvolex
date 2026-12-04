@@ -1977,7 +1977,9 @@ function drawBranding(theme) {
   const y = topSafe + 22;
 
   const mark = (S.brand.handle || S.brand.name || '').trim();
-  if (mark) {
+  // Not on the closing card, where the handle is the headline: it was printed
+  // twice, once small in the corner and once across the middle.
+  if (mark && S.layout !== 'follow') {
     ctx.save();
     /* Quiet, but present. At 34% over the old heavily-darkened photograph it
        read; over a photograph that is now allowed to keep its light it
@@ -2453,52 +2455,69 @@ function drawFollowLight(theme) {
   const pad=HEADLINE.gutter[S.ratio] || HEADLINE.gutter['4:5'];
   const maxW=W-pad*2;
   beginShift();
-  const tH=introT(0,560), tP=introT(240,520), tL=introT(480,600);
-
-  /* Spread across the frame rather than clustered in the middle with a third
-     of the card empty under it. The handle sits high, the proof sits low, and
-     the space between them is the composition. */
+  const tK=introT(0,360), tH=introT(120,560), tP=introT(320,520), tL=introT(520,600);
   const T=typeOf();
-  const hSz=fitText(d.handle||'', maxW, S.ratio==='9:16'?150:132, 56, String(T.hw), T.display);
-  const hy=H*0.34;
+
+  /* The card that asks, asking.
+   *
+   * It was the handle, a tagline and three small lines at the foot — a
+   * signature rather than a request. The owner asked for a page that says
+   * follow us for more of this, and the word was nowhere on it. So it is two
+   * lines of display type, the way a headline is: what to do, and whom.
+   * The kicker sits where every other card's kicker sits, so the three cards
+   * of a post share one grid. */
+  const top=Math.round(H*0.17);
+  ctx.save();
+  ctx.globalAlpha=tK;
+  ctx.font=`700 23px '${T.mono}'`;
+  ctx.fillStyle=theme.p;
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  ctx.fillText('FOR MORE LIKE THIS', pad, top);
+  ctx.restore();
+
+  const hSz=fitText(d.handle||'', maxW, S.ratio==='9:16'?168:150, 56, String(T.hw), T.display);
+  const lead=hSz*1.02;
+  const y1=top+62;
   ctx.save();
   ctx.globalAlpha=tH;
   ctx.font=`${T.hw} ${hSz}px '${T.display}'`;
+  ctx.textAlign='left'; ctx.textBaseline='top';
   ctx.fillStyle=inkOf(theme,1);
-  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-  ctx.fillText(d.handle||'', pad, hy+(1-tH)*16);
+  ctx.fillText('Follow', pad, y1+(1-tH)*16);
+  ctx.fillStyle=theme.p;
+  ctx.fillText(d.handle||'', pad, y1+lead+(1-tH)*16);
   ctx.restore();
 
-  const ruleY=hy+Math.round(hSz*0.30);
+  const ruleY=y1+lead*2+30;
   ctx.save();
   ctx.fillStyle=theme.p;
   ctx.fillRect(pad, ruleY, Math.round(160*tH), 4);
   ctx.restore();
 
-  const pSz=fitText(d.promise||'', maxW, 38, 22, '400', 'Inter');
-  const py=ruleY+34;
+  const pSz=fitText(d.promise||'', maxW, 42, 24, '400', T.body);
   ctx.save();
   ctx.globalAlpha=tP;
-  ctx.font=`400 ${pSz}px 'Inter'`;
+  ctx.font=`400 ${pSz}px '${T.body}'`;
   ctx.fillStyle=softOf(theme,1);
   ctx.textAlign='left'; ctx.textBaseline='top';
-  ctx.fillText(d.promise||'', pad, py);
+  ctx.fillText(d.promise||'', pad, ruleY+34);
   ctx.restore();
 
+  /* Why. Set in ink at a size that is read, not in grey at a size that is
+     noticed: these three lines are the reason to do what the card asks. */
   ctx.save();
   ctx.globalAlpha=tL;
   const rows=(d.points||[]).slice(0,3);
-  // Anchored to the foot of the card, so the gap above them is deliberate
-  // space rather than whatever was left over.
-  const base=H-Math.round(H*0.14)-(rows.length-1)*62;
+  const step=S.ratio==='9:16'?84:76;
+  const base=H-Math.round(H*0.105)-(rows.length-1)*step;
   rows.forEach((t,i)=>{
-    const y=base+i*62;
+    const y=base+i*step;
     ctx.fillStyle=theme.p;
-    ctx.fillRect(pad, y+10, 18, 2);
-    ctx.font=`400 29px 'Inter'`;
-    ctx.fillStyle=softOf(theme,1);
+    ctx.fillRect(pad, y+12, 22, 3);
+    ctx.font=`500 34px '${T.body}'`;
+    ctx.fillStyle=inkOf(theme,.86);
     ctx.textAlign='left'; ctx.textBaseline='middle';
-    ctx.fillText(t, pad+40, y+11);
+    ctx.fillText(t, pad+44, y+13);
   });
   ctx.restore();
   endShift();

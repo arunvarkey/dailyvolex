@@ -134,7 +134,7 @@ story is what matters, and a library picture of something else is not the
 story. Those images belong to Reuters, AP, Getty or the publisher, and a
 rights holder can issue a takedown against any of them. The approval issue
 states it on every run — "N of M pictures are the outlets' own photographs,
-used without a licence and credited to them by name" — so whoever approves a
+used without a licence and with no credit on the card" — so whoever approves a
 post sees the position restated rather than having to remember it.
 
 This paragraph used to say the opposite, and said it for weeks after the

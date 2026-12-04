@@ -248,6 +248,16 @@ export function queriesFor(headline, topic) {
  * because its tags said "market" and "holiday" — it shared two words with the
  * headline and nothing whatever with the story. An overlap made entirely of
  * words like those is not an overlap. */
+/* Words that say WHERE and nothing else. */
+const PLACE_ONLY = new Set(('india indian china chinese russia russian ukraine ukrainian pakistan '
+  + 'pakistani bangladesh nepal lanka japan japanese korea korean israel israeli gaza iran iranian '
+  + 'iraq syria france french germany german britain british england london paris berlin moscow '
+  + 'beijing tokyo europe european america american canada canadian brazil mexico africa african '
+  + 'asia asian delhi mumbai kerala bengaluru bangalore chennai kolkata hyderabad punjab gujarat '
+  + 'kashmir bihar assam tamil nadu maharashtra karnataka states united kingdom north south east '
+  + 'west northern southern eastern western central city state country national international '
+  + 'world global region regional capital').split(' '));
+
 export function relevance(item, headline) {
   const words = new Set(String(headline).toLowerCase()
     .replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
@@ -256,8 +266,16 @@ export function relevance(item, headline) {
 
   const hay = [item.title || '', ...(item.tags || []).map(t => t.name || t)]
     .join(' ').toLowerCase();
-  let hits = 0;
-  for (const w of words) if (hay.includes(w)) hits++;
+  let hits = 0, about = 0;
+  for (const w of words) if (hay.includes(w)) { hits++; if (!PLACE_ONLY.has(w)) about++; }
+  /* It has to match on something the story is ABOUT.
+   *
+   * "India central bank hikes policy rate to 6.00%" was illustrated with a
+   * ruined temple: the photograph was tagged India, and Central India, and
+   * two words out of eight cleared the bar. A picture that shares only a
+   * country with the story is a picture of the country. Under a headline it
+   * says "this is the thing", and it is not. */
+  if (!about) return 0;
   return hits / words.size;
 }
 

@@ -77,9 +77,13 @@ export function doubtsAbout(edition) {
      have to remember. */
   const all = (edition?.sections || []).flatMap(s => s.stories || []);
   const fromArticle = all.filter(s => s.photo?.from === 'article').length;
+  /* It used to add "and credited to them by name". That stopped being true
+     the day the credits came off the cards, and the sentence went on saying
+     it — in the one list whose whole purpose is to tell the owner the truth
+     about what they are approving. */
   if (fromArticle) out.push(
     `${fromArticle} of ${all.length} pictures are the outlets' own photographs,`
-    + ' used without a licence and credited to them by name.'
+    + ' used without a licence and with no credit on the card.'
     + ' A rights holder can issue a takedown against these.');
   return out;
 }

@@ -73,7 +73,17 @@ export function standfirst(text, { min = 40, max = 240 } = {}) {
   if (/[.!?…:;,–—-]$/.test(t)) return '';     // a teaser, or cut at a join
   if (/[.!?]\s/.test(t)) return '';           // more than one thought; not a standfirst
   if (endsDangling(t)) return '';
+  // Cut off in the middle of naming somebody: "…and Innovation: Dr" went onto
+  // a card. A title is not a word a line can end on.
+  if (/\b(dr|mr|mrs|ms|prof|sen|rep|gen|col|lt|capt|sgt|justice|hon|st|shri|smt)\.?$/i.test(t)) return '';
   return t;
+}
+
+/* A wire service's own label for the KIND of item this is, set in capitals
+   at the front: "VIEW India raises policy rate…", "FACTBOX-…", "UPDATE 2-…".
+   It is addressed to subscribers' terminals. On a card it reads as a typo. */
+export function hasWireSlug(title) {
+  return /^(INSTANT VIEW|VIEW|FACTBOX|EXPLAINER|ANALYSIS|WRAPUP|UPDATE|RPT|REFILE|CORRECTED|TIMELINE|BREAKINGVIEWS|COLUMN|GRAPHIC|TAKE FIVE|LIVE MARKETS)\b[\s:\-–—0-9]/.test(String(title || '').trim());
 }
 
 /* The best line any outlet in the cluster published about the story.
@@ -122,6 +132,15 @@ export function standfirstFor(candidates, headline, { avoid = [], statements = f
     if (!line) continue;
     // A question is a hook, and the second card is where the hook pays off.
     if (statements && /\?\s*$/.test(line)) continue;
+    if (statements && hasWireSlug(line)) continue;
+    /* A second headline has to ADD something, and the bar is higher for it
+       than for a standfirst. A standfirst was written to follow its headline;
+       another newsroom's headline was written to replace it, so it is mostly
+       the same words. "India moving beyond ‘assembling nation’ tag, emerging
+       as global manufacturing hub" was followed on its second card by "India
+       no longer an 'Assembling Nation'; Emerging as a Global Manufacturing
+       Hub…" — the first card again, in a different order. */
+    if (statements && overlap(line, headline) > 0.5) continue;
     if (sameThing(line, headline)) continue;
     if (namesAnOutlet(line, avoid)) continue;
     if (line.length > best.length) best = line;
@@ -157,16 +176,21 @@ export function scriptFor(story, { handle = 'Daily Volex' } = {}) {
   return { lines, text: lines.join(' ') };
 }
 
-/* Two strings saying the same thing, for the purpose of not saying it twice. */
-export function sameThing(a, b) {
+/* How much of the shorter line's substance is in the other one, 0 to 1. */
+export function overlap(a, b) {
   const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ')
     .replace(/\s+/g, ' ').trim();
   const A = new Set(norm(a).split(' ').filter(w => w.length > 3));
   const B = new Set(norm(b).split(' ').filter(w => w.length > 3));
-  if (!A.size || !B.size) return false;
+  if (!A.size || !B.size) return 0;
   let shared = 0;
   for (const w of A) if (B.has(w)) shared++;
-  return shared / Math.min(A.size, B.size) > 0.7;
+  return shared / Math.min(A.size, B.size);
+}
+
+/* Two strings saying the same thing, for the purpose of not saying it twice. */
+export function sameThing(a, b) {
+  return overlap(a, b) > 0.7;
 }
 
 /* Roughly how long the script takes to read, for pacing the pictures to it.
