@@ -76,7 +76,7 @@ function backdropPhrase(story) {
 }
 
 /* A single story card. */
-export function altForStory(story, { handle = '@dailyvolex' } = {}) {
+export function altForStory(story, { handle = '@dailyvolex', paper = false } = {}) {
   if (!story) return '';
   const headline = clip(story.display || story.headline, 320);
   const parts = [];
@@ -103,7 +103,11 @@ export function altForStory(story, { handle = '@dailyvolex' } = {}) {
    * reader something no sighted reader is shown, which is the mirror of
    * the failure this file exists to prevent. */
 
-  parts.push(backdropPhrase(story));
+  /* On a paper card there is nothing behind the text to describe unless
+     there is a photograph: the dark themes drew a pattern or a chart back
+     there and said so, and the sentence went on being said of cards that are
+     ink on plain paper. */
+  if (!paper || story.photo) parts.push(backdropPhrase(story));
   return clip(parts.join(' '), MAX);
 }
 
@@ -122,15 +126,9 @@ export function altForCover(entry, { handle = '@dailyvolex' } = {}) {
 
 /* The closing card, which carries no story — it says how the channel works. */
 export function altForClosing({ handle = '@dailyvolex' } = {}) {
-  /* Two of the four claims here were false. The cards do not name the
-     outlets any more, and the pictures are not openly licensed — they are
-     the outlets' own photographs, used without one. Omitting a credit is a
-     decision the owner made; telling a reader the picture is licensed when
-     it is not would be a different thing entirely. */
-  return `The closing card of a ${handle} post. It lists how these posts are made:`
-    + ' every story is carried by two or more independent newsrooms; nothing is'
-    + ' posted without a person reading it first; and corrections are posted in'
-    + ' the open rather than deleted.';
+  // What a reader is offered, and nothing about how it is produced.
+  return `The closing card of a ${handle} post. It reads: for more like this, follow`
+    + ` ${handle} — the day's news, every morning.`;
 }
 
 /* Alt text for every slide of a rendered entry, in slide order. */

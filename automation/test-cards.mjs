@@ -84,16 +84,20 @@ try {
   ok('and a card given none does not pretend to have one',
      bare.imageReady === null, `dvImageReady=${bare.imageReady}`);
 
-  /* The second card is the photograph, full frame. When the image does not
-     load this one is not merely worse, it is empty: a kicker on paper. */
+  /* The second card is a page of type. The photograph is on the first card,
+     once: it used to be on both, and the owner's word for that was "the same
+     image twice". So this card must ask for no picture, and must still be a
+     page rather than a line with a blank frame under it. */
   const second = withPhoto[1];
-  if (second && (second.kind === 'scene' || second.kind === 'detail')) {
+  ok('the second card asks for no photograph',
+     second && second.kind === 'detail' && !('img' in second.params),
+     second ? `${second.kind} img=${second.params.img}` : 'none');
+  if (second) {
     const r = await draw(second, 2);
-    ok(`the second card (${second.kind}) draws the photograph too`,
-       r.imageReady === true, `dvImageReady=${r.imageReady}`);
-  } else {
-    ok('the post has a second card built from the photograph',
-       false, second ? second.kind : 'none');
+    ok('and draws without one', r.imageReady === null, `dvImageReady=${r.imageReady}`);
+    ok('as a page of type, not a line over an empty frame',
+       r.bytes > bare.bytes * 0.75,
+       `${(r.bytes / 1024).toFixed(0)} KB against ${(bare.bytes / 1024).toFixed(0)} KB for a full headline card`);
   }
 
   /* A Commons picture still carries its credit, and must still draw. */

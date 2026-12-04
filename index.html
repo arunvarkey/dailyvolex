@@ -1279,6 +1279,8 @@ const S = {
   detail: {
     kicker: 'WORLD NEWS',
     text:   'Rescue teams reached the worst-hit valley at first light, and officials said the toll was expected to rise.',
+    // The story's headline, set small at the foot of the text page.
+    foot:   'Earthquake kills at least 40 in northern Afghanistan',
     source: 'BBC News · Reuters',
     ticker: '', showTicker: true,
   },
@@ -1287,10 +1289,12 @@ const S = {
   follow: {
     handle:  '@dailyvolex',
     promise: 'The day\u2019s news, every morning',
+    // What a reader gets and what they can do — nothing about how it is made.
+    share:   'Know someone who should see this? Send it to them.',
+    beats:   'India · World · Business · Technology · Science',
     points: [
-      'Two or more newsrooms on every story',
-      'The outlets named on every card',
-      'Corrections posted in the open',
+      'India and the world',
+      'Business, technology and science',
     ],
     ticker: '', showTicker: true,
   },
@@ -2418,34 +2422,69 @@ function drawBreakingLight(theme) {
 }
 
 function drawDetailLight(theme) {
-  const d=S.detail, { W,H,pad,maxW,top }=paperGeom(theme);
+  const d=S.detail, { H,pad,maxW,top,hasPic }=paperGeom(theme);
+  const T=typeOf();
   beginShift();
-  const tK=introT(0,400), tT=introT(160,620);
+  const tK=introT(0,400), tT=introT(160,620), tF=introT(420,520);
 
   ctx.save();
   ctx.globalAlpha=tK;
-  ctx.font=`700 23px '${typeOf().mono}'`;
+  ctx.font=`700 23px '${T.mono}'`;
   ctx.fillStyle=theme.p;
   ctx.textAlign='left'; ctx.textBaseline='top';
   ctx.fillText((d.kicker||'').toUpperCase(), pad, top);
   ctx.restore();
 
-  const bottom=H-Math.round(H*0.09);
-  const bandH=bottom-(top+56);
-  // Grown into the band for the same reason the headline is.
-  const T=typeOf();
-  let sz=S.ratio==='9:16'?96:84, lines=[];
+  /* The running foot: the story's own headline, small, at the bottom.
+   *
+   * This page has no photograph on it — the picture is on the first card,
+   * once, and showing it again under different words was the same image
+   * twice. So it has to hold up as a page of type, and it has to make sense
+   * to somebody who is sent this card alone: the foot says what story the
+   * line above belongs to, the way a running head does in a magazine. */
+  let bottom=H-Math.round(H*0.09);
+  let footLines=[];
+  if (!hasPic && d.foot) {
+    ctx.font=`500 27px '${T.body}'`;
+    footLines=wrapLines(d.foot, maxW).slice(0,3);
+    const footH=footLines.length*38;
+    const footTop=bottom-footH;
+    ctx.save();
+    ctx.globalAlpha=tF;
+    ctx.fillStyle=`rgba(${theme.pr},.9)`;
+    ctx.fillRect(pad, footTop-30, 56, 3);
+    ctx.font=`500 27px '${T.body}'`;
+    ctx.fillStyle=softOf(theme,1);
+    ctx.textAlign='left'; ctx.textBaseline='top';
+    footLines.forEach((l,i)=>ctx.fillText(l, pad, footTop+i*38));
+    ctx.restore();
+    bottom=footTop-30-Math.round(H*0.05);
+  }
+
+  /* The line itself, as large as the page will hold.
+   *
+   * It stopped at 84 pixels, which is right under a photograph and left the
+   * lower half of a text page empty. A page of type is set to fill its
+   * measure: a short line is a statement at display size, a long one comes
+   * down until it fits, and the block is weighed against the space and set
+   * a little above centre, where the eye puts the middle. */
+  const cap=hasPic ? (S.ratio==='9:16'?96:84) : (S.ratio==='9:16'?156:136);
+  const lead=hasPic ? 1.34 : 1.2;
+  const first=top+56;
+  const bandH=bottom-first;
+  let sz=cap, lines=[];
   for (; sz>=28; sz-=2) {
     ctx.font=`${T.dw} ${sz}px '${T.display}'`;
     lines=wrapLines(d.text||'', maxW);
-    if (lines.length*sz*1.34 <= bandH) break;
+    if (lines.length*sz*lead <= bandH) break;
   }
+  const off=hasPic ? 0 : Math.max(0, (bandH-lines.length*sz*lead)*0.36);
   ctx.save();
   ctx.globalAlpha=tT;
   ctx.font=`${T.dw} ${sz}px '${T.display}'`;
-  ctx.fillStyle=inkOf(theme,.92);
+  ctx.fillStyle=inkOf(theme,.94);
   ctx.textAlign='left'; ctx.textBaseline='top';
-  lines.forEach((l,i)=>ctx.fillText(l, pad, top+56+i*sz*1.34+(1-tT)*16));
+  lines.forEach((l,i)=>ctx.fillText(l, pad, first+off+i*sz*lead+(1-tT)*16));
   ctx.restore();
   endShift();
 }
@@ -2458,12 +2497,17 @@ function drawFollowLight(theme) {
   const tK=introT(0,360), tH=introT(120,560), tP=introT(320,520), tL=introT(520,600);
   const T=typeOf();
 
-  /* The card that asks, asking.
+  /* The card that asks, asking — and nothing on it about how the channel is
+   * made.
    *
-   * It was the handle, a tagline and three small lines at the foot — a
-   * signature rather than a request. The owner asked for a page that says
-   * follow us for more of this, and the word was nowhere on it. So it is two
-   * lines of display type, the way a headline is: what to do, and whom.
+   * Its lower half used to be three lines of process: how many newsrooms,
+   * who reads it before it goes out, what happens to mistakes. The owner's
+   * instruction is that the channel does not talk about how it is produced,
+   * and a reader deciding whether to follow is not asking that anyway. They
+   * are asking what they will get and what to do. So: follow, in headline
+   * type; the promise; then the second thing a reader can do with a story,
+   * which is pass it on; and along the foot, what the channel covers.
+   *
    * The kicker sits where every other card's kicker sits, so the three cards
    * of a post share one grid. */
   const top=Math.round(H*0.17);
@@ -2494,7 +2538,7 @@ function drawFollowLight(theme) {
   ctx.fillRect(pad, ruleY, Math.round(160*tH), 4);
   ctx.restore();
 
-  const pSz=fitText(d.promise||'', maxW, 42, 24, '400', T.body);
+  const pSz=fitText(d.promise||'', maxW, 44, 24, '400', T.body);
   ctx.save();
   ctx.globalAlpha=tP;
   ctx.font=`400 ${pSz}px '${T.body}'`;
@@ -2503,22 +2547,33 @@ function drawFollowLight(theme) {
   ctx.fillText(d.promise||'', pad, ruleY+34);
   ctx.restore();
 
-  /* Why. Set in ink at a size that is read, not in grey at a size that is
-     noticed: these three lines are the reason to do what the card asks. */
+  // The foot: what the channel covers, in the kicker's own voice.
+  const footY=H-Math.round(H*0.085);
   ctx.save();
   ctx.globalAlpha=tL;
-  const rows=(d.points||[]).slice(0,3);
-  const step=S.ratio==='9:16'?84:76;
-  const base=H-Math.round(H*0.105)-(rows.length-1)*step;
-  rows.forEach((t,i)=>{
-    const y=base+i*step;
-    ctx.fillStyle=theme.p;
-    ctx.fillRect(pad, y+12, 22, 3);
-    ctx.font=`500 34px '${T.body}'`;
-    ctx.fillStyle=inkOf(theme,.86);
-    ctx.textAlign='left'; ctx.textBaseline='middle';
-    ctx.fillText(t, pad+44, y+13);
-  });
+  if (d.beats) {
+    ctx.fillStyle=inkOf(theme,.16);
+    ctx.fillRect(pad, footY-46, maxW, 2);
+    const bSz=fitText(d.beats.toUpperCase(), maxW, 23, 15, '600', T.mono);
+    ctx.font=`600 ${bSz}px '${T.mono}'`;
+    ctx.fillStyle=softOf(theme,1);
+    ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    ctx.fillText(d.beats.toUpperCase(), pad, footY);
+  }
+
+  /* The other thing to do with a story. Set as a second, quieter headline
+     above the foot rather than as a caption: a share reaches somebody who
+     has never seen the account, which a follow cannot. */
+  if (d.share) {
+    const sSz=S.ratio==='9:16'?56:50;
+    ctx.font=`${T.dw} ${sSz}px '${T.display}'`;
+    const sl=wrapLines(d.share, maxW).slice(0,3);
+    const blockBottom=d.beats ? footY-46-44 : footY;
+    const y0=blockBottom-sl.length*sSz*1.16;
+    ctx.fillStyle=inkOf(theme,.92);
+    ctx.textAlign='left'; ctx.textBaseline='top';
+    sl.forEach((l,i)=>ctx.fillText(l, pad, y0+i*sSz*1.16+(1-tL)*12));
+  }
   ctx.restore();
   endShift();
 }
@@ -4819,6 +4874,13 @@ function applyUrlStory() {
   // Card 2 and card 3 of a post.
   set('kicker',  v => S.detail.kicker  = v.slice(0,40));
   set('detail',  v => S.detail.text    = v.slice(0,320));
+  // A rendered card carries only what it is given. This function runs only
+  // for one, so the studio's sample text is cleared first — otherwise the
+  // text page would print the sample headline under a real story.
+  S.detail.foot = ''; S.follow.share = ''; S.follow.beats = '';
+  set('foot',    v => S.detail.foot    = v.slice(0,160));
+  set('share',   v => S.follow.share   = v.slice(0,90));
+  set('beats',   v => S.follow.beats   = v.slice(0,90));
   set('handle',  v => S.follow.handle  = v.slice(0,40));
   set('promise', v => S.follow.promise = v.slice(0,80));
   const points = q.getAll('point').filter(Boolean).slice(0,3).map(v => v.slice(0,70));

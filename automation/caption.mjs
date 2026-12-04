@@ -96,11 +96,11 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
    * "share if you agree", which is the register this channel does not use. */
   lines.push('',
     'Know someone who should see this? Send it to them.',
-    // "with the outlets named" was true when this was written and is not any
-    // more. A promise a reader can check and find false is worse than no
-    // promise, so it says the one that is still true.
-    `Follow ${handle} for more stories like this — every morning, two or more`
-      + ' newsrooms behind every story.',
+    // Nothing about how it is made. This line has ended "with the outlets
+    // named" and then "two or more newsrooms behind every story"; the owner's
+    // instruction is that the channel does not describe its own production,
+    // and what a reader is being offered is the stories.
+    `Follow ${handle} for more stories like this, every morning.`,
     '');
 
   const topics = new Set(

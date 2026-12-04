@@ -22,6 +22,8 @@ import { backdropFor } from './imagery.mjs';
 import { statFor, prefersStat } from './statcard.mjs';
 import { altForStory, altForCover, altForClosing } from './alttext.mjs';
 import { creditToShow } from './credit.mjs';
+
+const PAPER_THEMES = new Set(['paper', 'ivory', 'slate']);
 import { standfirst, sameThing, namesAnOutlet } from './voice.mjs';
 
 /* What goes behind this card when there is no photograph. */
@@ -99,7 +101,9 @@ export function composeStory(story, opts = {}) {
     if (credit) params.credit = credit;
   }
 
-  story.alt = altForStory(story);
+  // The house themes are paper; so is the renderer's default when none is
+  // named. Only the old dark themes have a backdrop worth describing.
+  story.alt = altForStory(story, { paper: !opts.theme || PAPER_THEMES.has(opts.theme) });
   return { kind: 'story', story, params, alt: story.alt };
 }
 
@@ -126,14 +130,13 @@ export function composeCover(stories, opts = {}) {
 export function composeClosing(opts = {}) {
   const params = {
     auto: '1', layout: 'stories', theme: opts.theme, ratio: opts.ratio,
-    label: 'HOW THIS IS MADE', date: opts.date, bg: 'editorial',
+    label: 'FOR MORE LIKE THIS', date: opts.date, bg: 'editorial',
     // Each of these has to be checkable by a reader. Two were not: the cards
     // no longer name the outlets, and the pictures are not openly licensed.
     item: [
-      'Every story carried by two or more independent newsrooms',
-      'Nothing posted without a human reading it',
-      'Headlines shortened, never rewritten',
-      'Corrections posted in the open, never deleted',
+      'India and the world',
+      'Business, technology and science',
+      'The day\u2019s news, every morning',
       `Follow ${opts.handle || '@dailyvolex'}`,
     ],
   };
@@ -274,20 +277,18 @@ export function composeDetail(story, opts = {}) {
         kicker: story.category || opts.label || 'NEWS',
         detail: sentence,
         bg: story.backdrop || opts.bg || 'editorial',
-        /* The same photograph as card one. Without it this card was a
-           sentence on a black screen, which is what a card looks like when
-           it has failed to load. The picture is the story's own, so showing
-           it twice is not padding — it is the same scene, read twice. */
-        ...(story.photo ? { img: story.photo.path,
-             ...(creditToShow(story.photo) ? { credit: creditToShow(story.photo) } : {}) } : {}),
+        /* No photograph. It carried the same one as card one — "the same
+           scene, read twice" — and the owner's answer to that was that it is
+           the same image twice. The picture is on the first card, once. This
+           one is a page of type, with the story's headline as its running
+           foot so that it still says what it is about when it is sent on by
+           itself. */
+        foot: headline,
       },
-      // Said as what it is. A second newsroom's headline is not "the opening
-      // line of the report", and a blind reader is owed the difference.
-      alt: `A card from ${opts.handle || '@dailyvolex'} carrying `
-         + (story.summaryFrom === 'headline'
-            ? 'how a second newsroom reported it'
-            : 'the opening line of the report')
-         + `: “${sentence}”`,
+      // What is on the card and nothing about where it came from: the line,
+      // and the headline it sits under.
+      alt: `A text card from ${opts.handle || '@dailyvolex'}. It reads: “${sentence}”`
+         + ` Underneath, in small type, the headline: “${headline}”.`,
     };
   }
 
@@ -316,27 +317,29 @@ export function composeDetail(story, opts = {}) {
  */
 export function composeFollow(opts = {}) {
   const handle = opts.handle || '@dailyvolex';
-  /* These have to stay true. "The outlets named on every card" was one of
-     them, and the cards no longer name them — a promise a reader can check
-     and find false is worse than no promise. */
-  const points = [
-    'Two or more newsrooms on every story',
-    'Nothing posted without a human reading it',
-    'Corrections posted in the open',
-  ];
+  /* Nothing here about how the channel is made.
+   *
+   * These were three lines of process — how many newsrooms stand behind a
+   * story, who reads it before it goes out, what happens to mistakes. They
+   * were true, and the owner's instruction is that the channel does not
+   * describe its own production anywhere a reader can see. A reader deciding
+   * whether to follow is not asking how it is made; they are asking what
+   * they will get, and what to do. So that is what the card says. */
+  const promise = 'The day\u2019s news, every morning';
+  const share = 'Know someone who should see this? Send it to them.';
+  const beats = 'India · World · Business · Technology · Science';
   return {
     kind: 'follow',
     params: {
       auto: '1', layout: 'follow', theme: opts.theme, ratio: opts.ratio,
-      handle,
-      promise: 'The day\u2019s news, every morning',
-      point: points,
+      handle, promise, share, beats,
+      // The dark layout still draws a short list; it gets the same subjects.
+      point: ['India and the world', 'Business, technology and science'],
       bg: 'editorial',
     },
-    // What the card says now. It described the one before it — the handle
-    // and a tagline — for a run after the card had been changed to ask.
     alt: `A closing card. It reads: For more like this, follow ${handle}`
-       + ` — the day's news, every morning. ${points.join('; ')}.`,
+       + ` — the day's news, every morning. ${share}`
+       + ` Along the foot: ${beats.replace(/ · /g, ', ')}.`,
   };
 }
 

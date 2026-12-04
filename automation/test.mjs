@@ -1231,10 +1231,9 @@ ok('a blind reader is told the figure is the card',
 /* A section post was a cover plus three cards. People swipe for about as
    long as there is something to swipe to, and Meta's API takes ten items. */
 
-ok('a carousel ends on a card about how it is made', (() => {
+ok('a carousel ends on a card that asks for the follow', (() => {
   const a = altForClosing();
-  return /closing card/.test(a) && /two or more independent newsrooms/.test(a)
-    && /corrections are posted in the open/.test(a);
+  return /closing card/.test(a) && /follow @dailyvolex/i.test(a);
 })(), 'a post used to stop dead on its last story');
 
 ok('the closing card is described too, so no slide goes out silent', (() => {
@@ -1716,6 +1715,46 @@ ok(`${kind} caption is not a bare count`, !/^\d+ stories/.test(caption.trim()), 
          .some(w => /without a licence/.test(w)));
   }
 
+  /* Nothing a reader can see says how the channel is made.
+   *
+   * The owner's instruction, and a different rule from the one above. The
+   * closing card used to list its own process — how many newsrooms stand
+   * behind a story, who reads it before it goes out, what happens to
+   * mistakes — and the caption ended on the same note. All of it was true.
+   * None of it is what a reader is being offered, and it is not to be said.
+   *
+   * Asked of the channel's own furniture on a story whose headline has none
+   * of these words in it: a story ABOUT an algorithm may of course say so. */
+  {
+    const story = {
+      display: 'Ceasefire talks resume in Geneva after months of stalemate',
+      headline: 'Ceasefire talks resume in Geneva after months of stalemate',
+      category: 'WORLD NEWS', source: 'Reuters · AP', sourceNames: ['Reuters', 'AP'],
+      corroboration: 2, topic: 'world',
+      summary: 'Delegations arrived on Tuesday for the first direct meeting since the spring.',
+      photo: { path: 'work/photos/x.jpg', credit: 'Photo: Reuters', from: 'article' },
+    };
+    const cards = composeStoryPost(story, { theme: 'paper', ratio: '4:5' });
+    const published = [
+      ...cards.flatMap(c => Object.values(c.params || {}).flat().map(String)),
+      ...cards.map(c => c.alt || ''),
+      buildCaption({ kind: 'story', ...story }),
+    ].join('\n');
+    const PROCESS = /automat|\bbots?\b|algorithm|\bAI\b|pipeline|machine|\bhuman|newsroom|generated|how (this|it) is made|corroborat|aggregat|curat|approved|reviewed|verified/i;
+    ok('nothing published says how the channel is made',
+       !PROCESS.test(published), (published.match(PROCESS) || [])[0] + ' — in: '
+         + (published.split('\n').find(l => PROCESS.test(l)) || '').slice(0, 120));
+    ok('the closing card offers the stories, and a way to pass one on', (() => {
+      const f = cards.at(-1).params;
+      return f.layout === 'follow' && /every morning/.test(f.promise) && /send it/i.test(f.share);
+    })());
+    ok('a paper card with no photograph is not said to have a pattern behind it', (() => {
+      const bare = composeStoryPost({ ...story, photo: undefined, backdrop: 'editorial' },
+                                    { theme: 'paper', ratio: '4:5' });
+      return !/behind the text|concentric|halftone/i.test(bare[0].alt);
+    })(), 'it is ink on plain paper');
+  }
+
   const solo = buildCaption({ kind: 'story', display: 'Rupee steadies', source: 'Mint' });
   ok('a single-outlet story names it no more than a corroborated one does',
      !/Mint|Source/.test(solo), solo);
@@ -1890,7 +1929,9 @@ ok('a headline that is not about a number does not', (() => {
 ok('the backdrop chosen is the backdrop written down', (() => {
   const story = { headline: 'Cabinet approves a port scheme', display: 'Cabinet approves a port scheme',
     source: 'The Hindu', topic: 'india' };
-  const spec = composeStory(story, {});
+  // On a dark theme, which is where there is a backdrop. A paper card is ink
+  // on paper and is described as such further down.
+  const spec = composeStory(story, { theme: 'bbc' });
   // The description has to say what is actually behind the headline. It
   // called every card "a plain brand design" when nothing recorded this.
   return story.backdrop && spec.params.bg === story.backdrop
@@ -2046,12 +2087,15 @@ ok('the cover lists the headlines it is a cover for', (() => {
     const cards = composeStoryPost({ ...withLine(), summary: null }, {});
     return cards.map(x => x.kind).join() === 'story,follow';
   })(), 'a swipe onto the photograph you have just looked at is the swipe not paying');
-  ok('a second newsroom’s headline is described as what it is', (() => {
+  ok('the text card is described as what is on it', (() => {
     const cards = composeStoryPost({ ...withLine(), summaryFrom: 'headline',
       summary: 'Russia says spontaneous propellant detonation killed five at the research centre' }, {});
-    return /how a second newsroom reported it/.test(cards[1].alt)
-      && !/opening line/.test(cards[1].alt);
-  })(), 'a blind reader is owed the difference');
+    // The line, and the headline under it — and nothing about where either
+    // came from, which the channel does not talk about.
+    return /It reads: “Russia says spontaneous propellant/.test(cards[1].alt)
+      && /the headline: “Ceasefire talks resume in Geneva”/.test(cards[1].alt)
+      && !/newsroom|report/i.test(cards[1].alt);
+  })());
 
   /* The numeral 5, four hundred pixels high, in the accent colour. */
   ok('a single digit does not get a card of its own',
@@ -2083,12 +2127,23 @@ ok('the cover lists the headlines it is a cover for', (() => {
     return composeStoryPost(s, {})[1].kind !== 'detail';
   })(), 'a second card that restates the first is the swipe not paying');
 
-  ok('card two carries the same photograph as card one', (() => {
-    const s = { ...numeric(), photo: { path: 'work/photos/x.jpg', credit: 'Photo: X' },
+  /* It used to carry the photograph from card one — "the same scene, read
+     twice" — and the owner's answer was that it is the same image twice. The
+     picture is on the first card, once. */
+  ok('the photograph is on the first card and not repeated on the second', (() => {
+    const s = { ...numeric(), photo: { path: 'work/photos/x.jpg', credit: 'Photo: X', from: 'article' },
       summary: 'Rescue teams reached the worst-hit valley at first light and'
         + ' officials said the toll was expected to rise.' };
-    return composeStoryPost(s, {})[1].params.img === 'work/photos/x.jpg';
-  })(), 'without it the card was a sentence on a black screen');
+    const cards = composeStoryPost(s, {});
+    return cards[0].params.img === 'work/photos/x.jpg'
+      && cards.slice(1).every(c => !('img' in c.params));
+  })(), 'one picture, shown once');
+  ok('and the text page carries the headline as its running foot', (() => {
+    const s = { ...numeric(),
+      summary: 'Rescue teams reached the worst-hit valley at first light and'
+        + ' officials said the toll was expected to rise.' };
+    return composeStoryPost(s, {})[1].params.foot === s.display;
+  })(), 'so the card still says what it is about when it is sent on alone');
 
   /* The bug this exists to catch: composeStory took the stat layout AND the
      figure got a card of its own, so cards one and two came out byte-for-byte
@@ -2108,9 +2163,10 @@ ok('the cover lists the headlines it is a cover for', (() => {
   const follow = post[2].params;
   ok('the last card asks for the follow by name',
      follow.handle === '@dailyvolex' && follow.layout === 'follow');
-  ok('it gives reasons rather than repeating the word follow',
-     (follow.point || []).length === 3
-     && !follow.point.some(t => /follow/i.test(t)), (follow.point || []).join(' | '));
+  ok('it says what a reader gets and what they can do',
+     /every morning/.test(follow.promise || '') && /send it/i.test(follow.share || '')
+     && /India/.test(follow.beats || ''),
+     [follow.promise, follow.share, follow.beats].join(' | '));
   ok('and it no longer claims the cards name the outlets',
      !(follow.point || []).some(t => /outlets named/i.test(t)),
      'a promise a reader can check and find false is worse than no promise');
