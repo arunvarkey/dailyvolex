@@ -19,55 +19,15 @@
  */
 
 import { posts as allPosts } from './edition.mjs';
+import { doubtsAbout } from './doubts.mjs';
 
 const MB = n => `${((n || 0) / 1048576).toFixed(1)} MB`;
 
 /* Everything the run was unsure about, in the owner's words rather than the
-   pipeline's. */
-export function warningsFor(edition) {
-  const out = [];
-  for (const s of edition.sections || []) {
-    const many = (edition.sections || []).length > 1 || (s.stories || []).length > 1;
-    const tag = many ? `${s.label}: ` : '';
-    for (const story of s.stories || []) {
-      if (story.kind === 'correction') continue;
-      const who = `${tag}"${String(story.display || story.headline || '').slice(0, 44)}…"`;
-      if ((story.corroboration ?? 0) < 2) out.push(`${who} has only ONE newsroom behind it.`);
-      if (story.republishers?.length)
-        out.push(`${tag}also carried by ${story.republishers.join(', ')}`
-          + ' — not counted as corroboration.');
-      for (const c of (story.concentration || [])) out.push(`${tag}${c}`);
-      if (story.truncated) out.push(`${who} was shortened to fit the card.`);
-      if (story.photoError) out.push(`${tag}no photo — ${story.photoError}`);
-      // Used anyway, because a small photograph beats none — but said, because
-      // it will look soft on the card and the owner is the one approving it.
-      if (story.photoSmall)
-        out.push(`${tag}the only picture any outlet offered is ${story.photoSmall}`
-          + ' — smaller than the card, so it will look soft.');
-    }
-  }
-  if (edition.feedErrors?.length) out.push(`Feeds that failed: ${edition.feedErrors.join('; ')}`);
-
-  /* What the posts that already went out have taught the ranking.
-   *
-   * Stated here rather than left in a file, because it is an editorial rule
-   * nobody wrote down: the order of today's stories was decided partly by how
-   * last month's performed. Whoever approves should be told that, and be able
-   * to disagree with it. */
-  if (edition.learned) out.push(`Reach, learned from posts so far: ${edition.learned}`);
-
-  /* Said once, at the top, rather than on every card. The outlets' own
-     photographs are used without a licence — a deliberate decision, and one
-     the person approving the post should see stated every time rather than
-     have to remember. */
-  const all = (edition.sections || []).flatMap(s => s.stories || []);
-  const fromArticle = all.filter(s => s.photo?.from === 'article').length;
-  if (fromArticle) out.push(
-    `${fromArticle} of ${all.length} pictures are the outlets' own photographs,`
-    + ' used without a licence and credited to them by name.'
-    + ' A rights holder can issue a takedown against these.');
-  return out;
-}
+   pipeline's — now in lib/doubts.mjs, because the app on the phone has to
+   state exactly the same doubts and was computing its own shorter list.
+   Re-exported under the name the issue has always called it. */
+export { doubtsAbout as warningsFor } from './doubts.mjs';
 
 function checkBlock(warnings) {
   return warnings.length ? `\n### ⚠️ Check\n${warnings.map(w => `- ${w}`).join('\n')}` : '';
@@ -179,7 +139,7 @@ function dailyIssue(edition, { raw, read }) {
       '', menu, '',
       '---', '',
       blocks.join('\n\n'),
-      checkBlock(warningsFor(edition)),
+      checkBlock(doubtsAbout(edition)),
       refusedBlock(edition.refusals) ? `\n${refusedBlock(edition.refusals)}` : '',
       '',
       '---',
@@ -219,7 +179,7 @@ function breakingIssue(edition, { raw, read }) {
       s.link ? `\n${s.link}` : '',
       '',
       captionBlock(read(carousel.caption), '### Caption'),
-      checkBlock(warningsFor(edition)),
+      checkBlock(doubtsAbout(edition)),
       '',
       '---',
       '**Comment `/approve` to post this to Instagram.**'

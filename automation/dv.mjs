@@ -108,6 +108,13 @@ async function cmdPlan() {
   const decided = plan(edition, comment, {
     ...repoSlug(), sha,
     exists: f => existsSync(join(ROOT, f)),
+    /* Where the approval came from: the offer itself, or an issue the app on
+       the phone opened. The workflow reads that off the event and carries it
+       here; what it MEANS — whether that issue closes afterwards, and what the
+       reply tells the owner to do next — is decided in lib/plan.mjs.
+       Spelled as a word rather than a flag because an empty argument is
+       indistinguishable from an absent one. */
+    fromOffer: arg('from', 'offer') !== 'command',
   });
   if (decided.error) { console.error(`refusing to publish: ${decided.error}`); process.exit(2); }
   console.log(`posting: ${decided.labels}`);

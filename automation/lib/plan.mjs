@@ -37,7 +37,7 @@ const WORDS = { ALL: 'all', REEL: 'reel' };
  * there at the approved commit without this needing a disk.
  */
 export function plan(edition, comment, {
-  owner = null, repo = null, sha = null, exists = () => true,
+  owner = null, repo = null, sha = null, exists = () => true, fromOffer = true,
 } = {}) {
   const available = allPosts(edition);
   const carousels = available.filter(p => p.kind === 'carousel');
@@ -141,9 +141,28 @@ export function plan(edition, comment, {
     remaining: left.map(p => ({ id: p.id, label: p.story || p.sectionLabel })),
     /* Written here rather than in the workflow, because what `/approve`
        means is decided in this file and nowhere else. */
-    remainingNote: left.length
-      ? `Still offered — comment ${left.map(p => `\`/approve ${p.id}\``).join(' · ')}`
-        + `, or \`/approve all\` for the rest.`
-      : '',
+    remainingNote: !left.length ? ''
+      : fromOffer
+        ? `Still offered — comment ${left.map(p => `\`/approve ${p.id}\``).join(' · ')}`
+          + `, or \`/approve all\` for the rest.`
+        /* An approval from the phone is a command, not the offer. Telling
+           somebody to comment `/approve top-3` here would be telling them to
+           comment on the wrong issue: the gate requires an open, labelled
+           offer, so a comment on this one does nothing at all. */
+        : `${left.length} post${left.length === 1 ? '' : 's'} still offered`
+          + ` — tap another on the phone, or comment on the approval issue.`,
+
+    /* Whether the issue this came from should be closed now.
+     *
+     * An approval issue is an OFFER, and it stays open while it still offers
+     * something: approving one story used to close it, and because a comment
+     * can only approve an open issue, the other six became unreachable.
+     *
+     * An issue the app opened is not an offer, it is a command — its title IS
+     * the words `/approve top-2`. It offers nothing, nothing can be approved
+     * by commenting on it, and leaving it open means seven taps leave seven
+     * open issues on the owner's phone. So a command closes when it is done,
+     * whatever is left to offer elsewhere. */
+    closeAfter: fromOffer ? !left.length : true,
   };
 }

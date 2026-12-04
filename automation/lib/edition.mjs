@@ -27,6 +27,7 @@
 import { join } from 'node:path';
 import { mkdir, readdir, rm } from 'node:fs/promises';
 import { readJson, writeJson } from './store.mjs';
+import { doubtsAbout } from './doubts.mjs';
 
 export const EDITIONS = join('data', 'editions');
 export const LATEST   = join('data', 'latest.json');
@@ -147,7 +148,15 @@ export function postById(edition, id) {
 export async function save(root, edition) {
   const dir = join(root, dirFor(edition.id));
   await mkdir(dir, { recursive: true });
-  await writeJson(join(dir, 'edition.json'), edition);
+  /* Recomputed on every save, which is to say after every stage that could
+     change the answer: the render is what discovers that a photograph is
+     missing or too small, and the caption stage saves last. The app on the
+     phone reads this list rather than working out its own — it is a static
+     page and the only way for it to have doubts of its own would be to
+     duplicate the editorial logic in untested page JavaScript, which is how
+     it came to be less worried than the issue was. */
+  await writeJson(join(dir, 'edition.json'),
+    { ...edition, warnings: doubtsAbout(edition) });
   // A pointer to the current edition, so nothing has to glob a directory and
   // guess which is newest — the phone's Today tab included.
   await writeJson(join(root, LATEST), {

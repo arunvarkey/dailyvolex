@@ -685,5 +685,92 @@ for (const [state, shouldOpen] of [['ok', false], ['skipped', false], ['unknown'
   void closed;
 }
 
+/* ── The owner's screen ───────────────────────────────────────────
+ *
+ * preview.html is the page the owner actually decides from, and until now it
+ * had no test of any kind. It carried four defects at once, each of which one
+ * of these would have caught: it had no viewport meta, so a phone rendered it
+ * at 980px and scaled it down; it read sections[0] and the first carousel in
+ * it, which was one post out of seven after the channel went to a post per
+ * story; it wrote its own milder version of the doubts the approval issue
+ * states; and it offered no way to approve anything, so the only route was
+ * typing `/approve top-2` into a comment box on a phone keyboard.
+ *
+ * Source checks, like the ones on index.html above. What it looks like was
+ * checked by rendering it at phone width and looking. */
+const app = fs.readFileSync(join(ROOT, 'preview.html'), 'utf8');
+
+ok('the owner’s screen is built for the device it is read on',
+  /<meta name="viewport"[^>]*width=device-width/.test(app),
+  'without this a phone lays the page out at 980px and scales it down');
+
+ok('it offers every post, not the first one in the first section', (() => {
+  // Walks sections and their posts, rather than indexing into either.
+  const walks = /for \(const section of edition\.sections/.test(app)
+    && /for \(const post of \(section\.posts/.test(app);
+  const indexes = /sections\s*\|\|\s*\[\]\)\[0\]/.test(app)
+    || /\(section\.posts \|\| \[\]\)\.find\(/.test(app);
+  return walks && !indexes;
+})(), 'a section stopped being one post; the page kept showing one of seven');
+
+ok('it states the doubts the pipeline had rather than its own', (() => {
+  // Reads the list the edition carries. Deciding for itself how worried to be
+  // means two screens that disagree about how sure the pipeline is.
+  return /edition\.warnings/.test(app)
+    && !/corroboration \|\| 1\) < 2/.test(app);
+})(), 'the page said “some of these are carried by only one outlet”; the issue said which');
+
+ok('a story can be posted without typing anything', (() => {
+  const m = app.match(/issues\/new\?title=\$\{encodeURIComponent\('\/approve ' \+ words\)\}/);
+  // The body has to name the edition, or the publisher cannot pin the commit
+  // the post was offered at and would publish whatever is newest.
+  return Boolean(m) && /body=\$\{encodeURIComponent\(`edition: \$\{editionId\}/.test(app);
+})(), 'the only route was typing a command into a phone keyboard');
+
+ok('the page holds no credential and says so',
+  !/ghp_|github_pat_|IG_ACCESS_TOKEN|access_token/.test(app)
+  && /cannot post by itself/.test(app),
+  'a page served from Pages is public; a token in it is a published token');
+
+// As values, not as mentions: the comment above the palette says which
+// colours these replaced, and a test that cannot tell a declaration from a
+// sentence about one would be satisfied by deleting the explanation.
+ok('it is drawn in the same palette as the cards',
+  /--paper:\s*#F4F1EA/i.test(app)
+  && !/:\s*#060608\b/i.test(app) && !/:\s*#e03131\b/i.test(app),
+  'the cards are paper and the app around them was an alarm panel');
+
+ok('every card the post would carry is shown', (() => {
+  // Not just the cover: the owner is approving what they can see, and a card
+  // nobody looked at is a card nobody checked.
+  return /slides\.map\(\(src, i\)/.test(app) && /post\.files \|\| \[\]/.test(app);
+})());
+
+/* ── Approving from the phone ─────────────────────────────────── */
+ok('a phone’s capital A still approves', (() => {
+  const c = a?.jobs?.publish?.if || '';
+  // GitHub's expression language has no lowercase function, so both
+  // spellings are written out. The planner that reads the words is already
+  // case-insensitive; this gate was not, and the mismatch failed in silence.
+  return /startsWith\(github\.event\.comment\.body, '\/Approve'\)/.test(c)
+    && /startsWith\(github\.event\.issue\.title, '\/Approve'\)/.test(c);
+})(), 'a phone keyboard capitalises the first letter of a comment');
+
+ok('whether to close the issue is the planner’s answer', (() => {
+  const steps = a?.jobs?.publish?.steps || [];
+  const say = steps.find(st => /issues\.update/.test(st.with?.script || ''));
+  const body = say?.with?.script || '';
+  // An offer stays open while it still offers something; an issue the app
+  // opened is a command and closes when it is done. Which of the two this is
+  // is decided in lib/plan.mjs, not here.
+  return /left\.closeAfter/.test(body) && !/remaining \|\| \[\]\)\.length\)\s*\{/.test(body);
+})(), 'seven taps would otherwise leave seven open issues on the owner’s phone');
+
+ok('the workflow reads where the approval came from and carries it', (() => {
+  const steps = a?.jobs?.publish?.steps || [];
+  return steps.some(st => /setOutput\('from', byComment/.test(st.with?.script || ''))
+    && steps.some(st => /--from "\$\{\{ steps\.pin\.outputs\.from \}\}"/.test(st.run || ''));
+})(), 'reading the event is plumbing; what it means is a decision');
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

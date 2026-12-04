@@ -1,0 +1,66 @@
+/* Everything the run was unsure about, in the owner's words.
+ *
+ * This was inside offer.mjs, which built the approval issue. It is out here
+ * because there are two places the owner decides from now — the issue, and the
+ * app on their phone — and the second one was recomputing a shorter, more
+ * confident version of this list in page JavaScript nobody tested. The app
+ * said "some of these are carried by only one outlet"; the issue said which
+ * ones, that two of them share an owner, that a photograph is missing and that
+ * the pictures are unlicensed. Two screens disagreeing about how sure the
+ * pipeline is, is worse than either of them alone.
+ *
+ * So the doubts are computed once, by this function, and stored on the edition
+ * at save. The issue renders them and the app renders them. Neither decides
+ * anything, and they cannot drift apart.
+ *
+ * Pure. An edition in, lines out.
+ */
+
+/* The rule the whole list exists for: the pipeline's confidence is not
+   evidence, and the owner is the one deciding. Nothing here is a blocker —
+   every one of these posts can still go out. They are stated so that the
+   person approving knows what they are approving. */
+export function doubtsAbout(edition) {
+  const out = [];
+  for (const s of edition?.sections || []) {
+    const many = (edition.sections || []).length > 1 || (s.stories || []).length > 1;
+    const tag = many ? `${s.label}: ` : '';
+    for (const story of s.stories || []) {
+      if (story.kind === 'correction') continue;
+      const who = `${tag}"${String(story.display || story.headline || '').slice(0, 44)}…"`;
+      if ((story.corroboration ?? 0) < 2) out.push(`${who} has only ONE newsroom behind it.`);
+      if (story.republishers?.length)
+        out.push(`${tag}also carried by ${story.republishers.join(', ')}`
+          + ' — not counted as corroboration.');
+      for (const c of (story.concentration || [])) out.push(`${tag}${c}`);
+      if (story.truncated) out.push(`${who} was shortened to fit the card.`);
+      if (story.photoError) out.push(`${tag}no photo — ${story.photoError}`);
+      // Used anyway, because a small photograph beats none — but said, because
+      // it will look soft on the card and the owner is the one approving it.
+      if (story.photoSmall)
+        out.push(`${tag}the only picture any outlet offered is ${story.photoSmall}`
+          + ' — smaller than the card, so it will look soft.');
+    }
+  }
+  if (edition?.feedErrors?.length) out.push(`Feeds that failed: ${edition.feedErrors.join('; ')}`);
+
+  /* What the posts that already went out have taught the ranking.
+   *
+   * Stated here rather than left in a file, because it is an editorial rule
+   * nobody wrote down: the order of today's stories was decided partly by how
+   * last month's performed. Whoever approves should be told that, and be able
+   * to disagree with it. */
+  if (edition?.learned) out.push(`Reach, learned from posts so far: ${edition.learned}`);
+
+  /* Said once, at the top, rather than on every card. The outlets' own
+     photographs are used without a licence — a deliberate decision, and one
+     the person approving the post should see stated every time rather than
+     have to remember. */
+  const all = (edition?.sections || []).flatMap(s => s.stories || []);
+  const fromArticle = all.filter(s => s.photo?.from === 'article').length;
+  if (fromArticle) out.push(
+    `${fromArticle} of ${all.length} pictures are the outlets' own photographs,`
+    + ' used without a licence and credited to them by name.'
+    + ' A rights holder can issue a takedown against these.');
+  return out;
+}

@@ -1667,6 +1667,27 @@ ok('attaching to a section that is not there is an error, not a silent no-op', (
     back.id === saved.id && back.sections.length === saved.sections.length);
   ok('the latest pointer finds the edition without globbing a directory',
     JSON.parse(await readFile(join(tmp, 'data', 'latest.json'), 'utf8')).id === saved.id);
+
+  /* The doubts travel with the edition.
+   *
+   * There are two screens the owner decides from now — the approval issue and
+   * the app on their phone — and the app is a static page that cannot import
+   * a module. It was therefore writing its own, milder version of the doubts:
+   * it said "some of these are carried by only one outlet" where the issue
+   * said which ones, that two of them share an owner, that a photograph is
+   * missing and that the pictures are unlicensed. Storing the list at save is
+   * what makes the two screens unable to disagree. */
+  const single = { ...editionFixture() };
+  single.sections = single.sections.map(s => ({
+    ...s, stories: s.stories.map(st => ({ ...st, corroboration: 1 })) }));
+  await save(tmp, single);
+  const stored = await load(tmp);
+  ok('an edition carries the doubts the pipeline had',
+    Array.isArray(stored.warnings) && stored.warnings.length > 0,
+    JSON.stringify(stored.warnings));
+  ok('and they are the same ones the approval issue states',
+    JSON.stringify(stored.warnings) === JSON.stringify(warningsFor(single)),
+    'two screens disagreeing about how sure the pipeline is, is worse than either');
 }
 
 /* ── Composition ──────────────────────────────────────────────────
@@ -2139,6 +2160,23 @@ ok('the body is within GitHub limits', issue.body.length < 65536, `${issue.body.
   ok('a reel is not something left over',
      !plan(ed, '/approve top-1').remaining.some(r => /reel/.test(r.id)),
      'a reel never goes out alone, so it is not an offer of its own');
+
+  /* An offer stays open while it still offers something. An issue the app on
+     the phone opened is not an offer — its title IS the words `/approve
+     top-1`, nothing can be approved by commenting on it, and leaving it open
+     means seven taps leave seven open issues. */
+  ok('an offer with posts left in it stays open',
+     plan(ed, '/approve top-1').closeAfter === false);
+  ok('an offer with nothing left closes',
+     plan(ed, '/approve all').closeAfter === true);
+  ok('an approval tapped on the phone closes its own issue',
+     plan(ed, '/approve top-1', { fromOffer: false }).closeAfter === true,
+     'seven taps would otherwise leave seven open issues');
+  ok('and is not told to comment on an issue that cannot approve anything',
+     !/\/approve top-2/.test(plan(ed, '/approve top-1', { fromOffer: false }).remainingNote),
+     'the gate needs an open, labelled offer — a comment here does nothing');
+  ok('but is still told something is left',
+     /still offered/.test(plan(ed, '/approve top-1', { fromOffer: false }).remainingNote));
 }
 
 /* A one-section edition — a breaking story or a correction. Both are a

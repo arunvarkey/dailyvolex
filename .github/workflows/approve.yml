@@ -30,15 +30,22 @@ jobs:
     # issue — without that gate anybody who can comment could publish to the
     # account. For a new issue, authorship IS the gate: only the owner can
     # open an issue that this will act on.
+    # `/Approve` is here because a phone keyboard capitalises the first letter
+    # of a comment, and the gate was case-sensitive while the planner that
+    # reads the words is not. The failure was silent: the comment posted, no
+    # run started, nothing said why. GitHub's expression language has no
+    # lowercase function, so the two spellings are written out.
     if: >
       (github.event_name == 'issue_comment' &&
        github.event.issue.state == 'open' &&
        contains(github.event.issue.labels.*.name, 'awaiting-approval') &&
-       startsWith(github.event.comment.body, '/approve') &&
+       (startsWith(github.event.comment.body, '/approve') ||
+        startsWith(github.event.comment.body, '/Approve')) &&
        github.event.comment.user.login == github.repository_owner)
       ||
       (github.event_name == 'issues' &&
-       startsWith(github.event.issue.title, '/approve') &&
+       (startsWith(github.event.issue.title, '/approve') ||
+        startsWith(github.event.issue.title, '/Approve')) &&
        github.event.issue.user.login == github.repository_owner)
 
     runs-on: ubuntu-latest
@@ -98,6 +105,10 @@ jobs:
 
             core.setOutput('sha', sha);
             core.setOutput('edition', edition);
+            // Where this came from, read off the event and carried to the
+            // planner. An offer stays open while it still offers something; an
+            // issue the app opened is a command and closes when it is done.
+            core.setOutput('from', byComment ? 'offer' : 'command');
             core.notice(`approving ${edition}${sha ? ` as offered at ${sha}` : ''}: ${words.trim()}`);
 
       # When the approval named a commit, take data/ from it. When it came
@@ -131,6 +142,7 @@ jobs:
             --comment-file work/comment.txt \
             --edition "${{ steps.pin.outputs.edition }}" \
             --sha "${{ steps.at.outputs.sha }}" \
+            --from "${{ steps.pin.outputs.from }}" \
             --out work/plan.json
           node -e "
             const p = require('./work/plan.json');
@@ -184,12 +196,15 @@ jobs:
                 : `❌ Publishing failed — see [the run](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}).`
                   + ` Anything already posted before the failure stayed posted; the rest did not go out.`,
             });
-            if (ok && !(left.remaining || []).length) {
+            // Whether to close is the planner's answer, not this file's: an
+            // offer stays open while it still offers something, and an issue
+            // the app opened is a command that closes when it is done.
+            if (ok && left.closeAfter) {
               await github.rest.issues.update({
                 owner: context.repo.owner, repo: context.repo.repo,
                 issue_number: context.issue.number, state: 'closed',
               });
-              core.notice('everything offered has been posted — issue closed');
+              core.notice('nothing left to offer here — issue closed');
             } else if (ok) {
-              core.notice(`${left.remaining.length} post(s) still offered — issue left open`);
+              core.notice(`${(left.remaining || []).length} post(s) still offered — issue left open`);
             }
