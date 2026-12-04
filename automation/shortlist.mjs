@@ -216,7 +216,10 @@ async function main() {
       original: c.lead.title,
       truncated: h.truncated,
       usable: h.usable,
-      category: categoryFor(c.lead.topic, c.lead.title),
+      // The label follows the section the story was sorted into, not only
+      // the feed it arrived on — they are decided by different rules and
+      // had been allowed to disagree.
+      category: categoryFor(c.lead.topic, c.lead.title, sectionOf(c.lead.topic, c.lead.title)),
       source: sourceLine(c.sourceNames),
       sourceNames: c.sourceNames,
       corroboration: c.sources,

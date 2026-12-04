@@ -614,6 +614,36 @@ ok('sections other than india and world are left alone',
   sectionOf('tech', 'EU opens an investigation into a chipmaker') === 'tech'
   && sectionOf('business', 'Regulator fines a bank in Germany') === 'business');
 
+/* A science feed carried "Munitions blast kills five at Russian nuclear
+   research centre", and it went out with SCIENCE printed above the headline.
+   It arrived on that feed because of where it happened. Five people dying is
+   not a development in science. */
+ok('people killed is news, whichever desk’s feed carried it',
+  sectionOf('science', 'Munitions blast kills five at Russian nuclear research centre') === 'world'
+  && sectionOf('tech', 'Tesla crash kills two in Bengaluru as autopilot is investigated') === 'india');
+ok('but a subject desk keeps what is actually its subject',
+  sectionOf('science', 'New telescope images a planet forming around a young star') === 'science'
+  // It exploded, and nobody died: that is still a story about a rocket.
+  && sectionOf('science', 'SpaceX rocket explodes on the launch pad during a fuelling test') === 'science',
+  'this is not a list of bad news');
+ok('and deaths do not move a story off the health desk',
+  sectionOf('health', 'Cholera outbreak kills 12 in Sudan as clinics run out of supplies') === 'health',
+  'deaths are what a great deal of health reporting is about');
+
+/* The label came from the feed and the section was worked out separately, so
+   a story could be moved and leave its label behind — sitting in one section
+   with another section's name printed on the card. */
+ok('a story that is moved takes the name of where it was moved to', (() => {
+  const blast = 'Munitions blast kills five at Russian nuclear research centre';
+  const kenya = 'Kenya floods displace thousands after weeks of rain';
+  return categoryFor('science', blast, sectionOf('science', blast)) === 'WORLD NEWS'
+      && categoryFor('india', kenya, sectionOf('india', kenya)) === 'WORLD NEWS'
+      && categoryFor('science', 'New telescope images a planet', 'science') === 'SCIENCE';
+})(), 'a blast that killed five went out headed SCIENCE');
+ok('a market story keeps its market label wherever it is sorted',
+  categoryFor('world', 'Sensex closes at a record high as banks rally',
+              sectionOf('world', 'Sensex closes at a record high as banks rally')) === 'INDIA MARKETS');
+
 /* "2 newsrooms, 1 owner" read as though they shared an owner, when only one
    of the two was in the register at all. */
 ok('an unrecorded owner is reported as unrecorded, not as a shared one', (() => {

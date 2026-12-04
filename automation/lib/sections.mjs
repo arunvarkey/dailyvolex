@@ -46,11 +46,27 @@ for (const s of SECTIONS) for (const t of s.topics || []) BY_TOPIC.set(t, s.id);
 const FOREIGN = /\b(kenya|kenyan|nigeria|china|chinese|japan|japanese|korea|korean|russia|russian|ukraine|ukrainian|israel|israeli|gaza|palestin\w+|iran|iranian|iraq|syria|afghan\w*|pakistan\w*|bangladesh\w*|sri lanka\w*|nepal\w*|myanmar|france|french|germany|german|britain|british|uk|england|spain|spanish|italy|italian|canada|canadian|australia\w*|brazil\w*|mexico|egypt|turkey|turkish|saudi|qatar|uae|indonesia\w*|vietnam\w*|thailand|philippines|malaysia|singapore|taiwan|hong kong|europe|european union|eu|nato|united nations|un security council|washington|white house|kremlin|beijing|moscow|london|paris|berlin|tokyo|geneva|brussels)\b/i;
 const HOME = /\b(india|indian|delhi|mumbai|bengaluru|bangalore|chennai|kolkata|hyderabad|kerala|punjab|gujarat|maharashtra|tamil nadu|karnataka|bihar|assam|modi|lok sabha|rajya sabha|supreme court of india|rbi|sebi|nse|bse|sensex|nifty)\b/i;
 
+/* People killed or attacked. Deliberately about people and nothing wider: a
+   rocket that explodes on the pad is a science story, and an outbreak is a
+   health one — this is not a list of bad news, it is the point at which what
+   happened outranks the desk it was filed under. */
+const LIVES = /\b(kill(s|ed|ing)?|dead|dies|died|deaths?|death toll|wounded|injured|massacre|shooting|gunman|gunmen|airstrikes?|air strikes?|bombing|bombed|hostages?|terror(ist|ists|ism)?|militants?)\b/i;
+
+/* Desks named for a subject rather than a place. Health is not one of them
+   here: deaths are what a great deal of health reporting is about. */
+const SUBJECT_DESKS = new Set(['tech', 'science']);
+
 export function sectionOf(topic, headline) {
   const base = BY_TOPIC.get(topic) || 'top';
   if (!headline) return base;
 
   const h = String(headline);
+  /* A science feed carried "Munitions blast kills five at Russian nuclear
+     research centre", so it was filed under SCIENCE and went out with that
+     word printed above the headline. It arrived on that feed because of
+     where it happened. Five people dying is not a development in science. */
+  if (SUBJECT_DESKS.has(base) && LIVES.test(h))
+    return HOME.test(h) && !FOREIGN.test(h) ? 'india' : 'world';
   // A story filed under India that names a foreign place and nothing at home.
   if (base === 'india' && FOREIGN.test(h) && !HOME.test(h)) return 'world';
   // And the reverse: a world feed carrying an India story.

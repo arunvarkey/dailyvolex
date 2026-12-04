@@ -291,8 +291,20 @@ const BY_CONTENT = [
   [/\b(bitcoin|btc|ethereum|crypto|blockchain|stablecoin|solana|xrp)\b/i, 'BUSINESS'],
 ];
 
-export function categoryFor(topic, headline) {
+/* `section` is where sections.mjs decided the story belongs, when the caller
+ * knows it. It matters when that is not where the feed filed it.
+ *
+ * The label used to come from the feed's topic alone, while the section was
+ * worked out separately and could move the story: an India feed carrying a
+ * story about Kenya is sent to WORLD, a science feed carrying five deaths is
+ * sent to WORLD. The story moved and its label stayed behind — so a card
+ * could sit in one section with another section's name printed on it, and a
+ * blast that killed five went out headed SCIENCE. A story that has been
+ * moved to a place takes that place's name. */
+export function categoryFor(topic, headline, section = null) {
   if (headline) for (const [re, label] of BY_CONTENT) if (re.test(headline)) return label;
+  if (section === 'world' && topic !== 'world') return 'WORLD NEWS';
+  if (section === 'india' && topic !== 'india') return 'INDIA';
   return categoryForTopic(topic);
 }
 
