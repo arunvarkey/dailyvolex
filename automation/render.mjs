@@ -16,7 +16,7 @@ import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { readFileSync, renameSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, join, extname, normalize } from 'node:path';
+import { dirname, join, extname, normalize, basename } from 'node:path';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { findImage, downloadImage } from './lib/imagery.mjs';
 import { imageFromArticle, isFurniture, biggerVariants,
@@ -100,9 +100,17 @@ export async function renderUrl(url, index, { quality = JPEG_QUALITY } = {}) {
 
     const dims = await page.evaluate(`JSON.stringify({w:cv.width,h:cv.height})`);
     const fontsOk = await page.evaluate('window.dvFontsOk');
+    /* Whether the photograph actually arrived. The page knows — it sets this
+       from the image's own onload — and nothing outside it could tell: a card
+       whose picture never loaded draws a layout this app fully supports, so
+       it comes back a valid JPEG of the right size with no error anywhere.
+       That is how every outlet photograph stopped appearing for a whole run
+       without a single line in the log. */
+    const imageReady = await page.evaluate('window.dvImageReady === undefined'
+      + ' ? null : window.dvImageReady');
     page.close();
     return { bytes: Buffer.from(dataUrl.split(',')[1], 'base64'), dims: JSON.parse(dims),
-             fontsOk, jsErrors: page.errors.slice(0, 3) };
+             fontsOk, imageReady, jsErrors: page.errors.slice(0, 3) };
   } finally {
     await closeChrome(chrome);
   }
@@ -512,5 +520,7 @@ async function main() {
 
 /* Only when run as a stage. The reel stage imports the capture above, and an
    unguarded call here would make that import re-render the whole day. */
-if (process.argv[1] && process.argv[1].endsWith('render.mjs'))
+// basename, not endsWith: `automation/test-render.mjs` ends with
+// "render.mjs" too, so importing the test ran the whole day's render.
+if (process.argv[1] && basename(process.argv[1]) === 'render.mjs')
   main().catch(err => { console.error('render failed:', err.message); process.exit(1); });

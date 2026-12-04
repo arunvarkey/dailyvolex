@@ -4534,18 +4534,34 @@ function applyUrlStory() {
   // Draw the card with nothing behind it, so ffmpeg can lay it over footage.
   set('overlay', v => { S.overlayOnly = v === '1' || v === 'true'; });
 
-  // A photograph, with the credit it must carry. Same-origin paths only: this
-  // page is rendered headlessly and must not be made to fetch arbitrary hosts.
+  // A photograph. Same-origin paths only: this page is rendered headlessly
+  // and must not be made to fetch arbitrary hosts.
   const imgPath = str('img', 300);
   if (imgPath && !/^[a-z]+:|^\/\//i.test(imgPath)) {
     S.bgCredit = str('credit', 120) || '';
-    if (S.bgCredit) {
-      const im = new Image();
-      im.onload  = () => { S.bgImage = im; window.dvImageReady = true; };
-      im.onerror = () => { S.bgImage = null; window.dvImageReady = 'failed'; };
-      im.src = imgPath;
-      window.dvWaitingForImage = true;
-    }
+    /* The photograph is loaded whether or not a credit came with it.
+     *
+     * This used to read `if (S.bgCredit)`: a card would not fetch its own
+     * picture unless a credit arrived alongside, because the licences
+     * required the credit and a picture drawn without one broke them.
+     *
+     * The day the outlets' credits were removed, that guard quietly became
+     * "no outlet photograph is ever loaded". The next live run downloaded,
+     * measured and committed a photograph for eight stories, and every one
+     * of their cards rendered as bare type, with the photo-only card coming
+     * out blank. Nothing failed and nothing was logged — the image was
+     * simply never asked for, and a card with no picture is a layout this
+     * app supports.
+     *
+     * The rule it was enforcing has not gone away; it has moved to where the
+     * licence is actually known. lib/credit.mjs decides which pictures carry
+     * a credit, and a Commons picture under CC BY still gets one. This page
+     * cannot tell a licence from a URL, so it draws what it is handed. */
+    const im = new Image();
+    im.onload  = () => { S.bgImage = im; window.dvImageReady = true; };
+    im.onerror = () => { S.bgImage = null; window.dvImageReady = 'failed'; };
+    im.src = imgPath;
+    window.dvWaitingForImage = true;
   }
 
   set('category', v => S.breaking.category = v.slice(0,40).toUpperCase());
