@@ -31,6 +31,7 @@
  * continue-on-error.
  */
 
+import { browserHeaders } from './lib/agent.mjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdtemp, writeFile, rm, stat, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -97,7 +98,7 @@ async function getFootage(url, out) {
   try {
     if (direct) {
       const res = await fetch(url, {
-        headers: { 'user-agent': 'DailyVolex/1.0 (+https://github.com/arunvarkey/dailyvolex)' },
+        headers: browserHeaders({ accept: 'video/*,*/*;q=0.8' }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const buf = Buffer.from(await res.arrayBuffer());

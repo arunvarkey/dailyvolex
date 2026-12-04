@@ -10,6 +10,8 @@
  *   node automation/probe-images.mjs
  */
 
+import { BOT_AGENT } from './lib/agent.mjs';
+
 const API = 'https://api.openverse.org/v1/images/';
 const QUERIES = ['india', 'Marco Rubio', 'Jaishankar', 'King Charles',
                  'Google Cloud', 'Afghanistan', 'Fighter Jets', 'Mumbai'];
@@ -24,7 +26,7 @@ async function one(q, timeoutMs = 25000) {
   try {
     const res = await fetch(url, {
       signal: ctrl.signal,
-      headers: { 'user-agent': 'DailyVolex/1.0 (+https://github.com/arunvarkey/dailyvolex)' },
+      headers: { 'user-agent': BOT_AGENT },
     });
     const ms = Date.now() - t0;
     let count = null;
@@ -60,7 +62,7 @@ async function commons(q, timeoutMs = 25000) {
   const t0 = Date.now();
   try {
     const res = await fetch(url, { signal: ctrl.signal, headers: {
-      'user-agent': 'DailyVolex/1.0 (https://github.com/arunvarkey/dailyvolex)' } });
+      'user-agent': BOT_AGENT } });
     const ms = Date.now() - t0;
     let count = null;
     try { count = Object.keys((await res.json())?.query?.pages || {}).length; } catch {}

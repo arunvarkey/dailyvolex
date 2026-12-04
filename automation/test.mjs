@@ -3014,6 +3014,70 @@ ok('a script tag that will not parse is skipped, not thrown on',
 ok('and a page with only broken structured data yields nothing',
   imageUrlFrom('<script type="application/ld+json">{ oops, </script>', PAGE().base) === null);
 
+/* ── Who this channel says it is ──────────────────────────────────
+ *
+ * Two answers, and which one a request gets is a decision. Wikimedia and
+ * Openverse are open APIs that ask to be told what is calling them, and
+ * block things that pretend to be browsers. Publishers are the other way
+ * round: several answer 403 to anything that is not one, and their stories
+ * went out over a gradient while the photograph sat on a page this run had
+ * declined to read. The owner's instruction is to fetch them anyway.
+ */
+{
+  const { BOT_AGENT, BROWSER_AGENT, browserHeaders, imageHeaders, botHeaders }
+    = await import('./lib/agent.mjs');
+
+  /* A user agent is sent to every host this thing ever touches. An address
+     in one is an address published to all of them, so the only contact
+     detail it carries is the repository. */
+  ok('the bot names the project and leaks no personal address',
+     /^DailyVolex\/1\.0 /.test(BOT_AGENT)
+     && !/@/.test(BOT_AGENT.replace(/https?:\/\/[^\s)]+/g, '')),
+     BOT_AGENT);
+  ok('and neither does the browser agent',
+     !/@|dailyvolex|arunvarkey/i.test(BROWSER_AGENT), BROWSER_AGENT);
+
+  ok('a browser request looks like one', (() => {
+    const h = browserHeaders();
+    // A bare fetch sends no accept-language at all, which is one of the
+    // things the same edge rules look at.
+    return h['user-agent'] === BROWSER_AGENT && /en/.test(h['accept-language'] || '')
+      && /text\/html/.test(h.accept || '');
+  })());
+  ok('an image request asks for an image', /image\//.test(imageHeaders().accept));
+  ok('and carries the article as its referer when there is one',
+     imageHeaders('https://bbc.co.uk/news/1').referer === 'https://bbc.co.uk/news/1',
+     'hotlink protection answers 403 to an image requested from nowhere');
+  ok('with no referer invented when there is none',
+     !('referer' in imageHeaders(null)));
+  ok('the bot sends its name and nothing else',
+     Object.keys(botHeaders()).join() === 'user-agent');
+
+  /* The routing, which is the part that matters: the same download function
+     fetches an outlet's photograph and a Commons file, and they must not be
+     asked for in the same voice. */
+  const asked = [];
+  const stub = async (url, init) => {
+    asked.push(init?.headers?.['user-agent']);
+    return { ok: true, status: 200,
+             headers: { get: () => 'image/jpeg' },
+             arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer };
+  };
+  const { downloadImage } = await import('./lib/imagery.mjs');
+  const { mkdtemp } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const tmp = await mkdtemp(join(tmpdir(), 'dv-ua-'));
+
+  await downloadImage('https://i.bbci.co.uk/a.jpg', join(tmp, 'a.jpg'),
+    { fetchImpl: stub, publisher: true });
+  await downloadImage('https://upload.wikimedia.org/b.jpg', join(tmp, 'b.jpg'),
+    { fetchImpl: stub, publisher: false });
+
+  ok('an outlet’s picture is fetched as a browser', asked[0] === BROWSER_AGENT, asked[0]);
+  ok('a Commons file is fetched as this bot', asked[1] === BOT_AGENT,
+     asked[1] + ' — Wikimedia asks for a name and blocks requests dressed as browsers');
+}
+
 /* ── Asking every outlet, and asking them at the right moment ──────
  *
  * A story is carried by two or more newsrooms by design. The picture hunt

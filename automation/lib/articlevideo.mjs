@@ -11,6 +11,8 @@
  * of the page body.
  */
 
+import { browserHeaders } from './agent.mjs';
+
 const META = [
   /<meta[^>]+property=["']og:video:secure_url["'][^>]+content=["']([^"']+)["']/i,
   /<meta[^>]+property=["']og:video:url["'][^>]+content=["']([^"']+)["']/i,
@@ -64,10 +66,7 @@ export async function videoFromArticle(link, {
     const res = await fetchImpl(link, {
       signal: ctrl.signal,
       redirect: 'follow',
-      headers: {
-        'user-agent': 'DailyVolex/1.0 (+https://github.com/arunvarkey/dailyvolex)',
-        accept: 'text/html,application/xhtml+xml',
-      },
+      headers: browserHeaders(),
     });
     if (!res.ok) return { video: null, error: `HTTP ${res.status}` };
 

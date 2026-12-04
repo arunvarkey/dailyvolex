@@ -182,8 +182,10 @@ ok('no source photograph is written where it would be committed', (() => {
   // under work/, and neither may name data/pending.
   // Holding a candidate while a bigger one is looked for added a second
   // write, so this checks every destination, not just the download's.
+  // `dest` is what matters, not the shape of the call — it takes options now
+  // (which agent to fetch as, and the article to name as the referer).
   return /const dest = join\(WORK_PHOTOS/.test(r)
-    && /downloadImage\(url, dest\)/.test(r)
+    && /downloadImage\(url, dest\b/.test(r)
     && /path: `work\/photos\//.test(r)
     && !/renameSync\([^)]*data\//.test(r)
     && !/photo-\$\{index\}[^\n]*data\/pending/.test(r);

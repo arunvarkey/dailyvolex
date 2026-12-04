@@ -8,6 +8,8 @@
  * everything is treated as text, never as markup, and lengths are capped.
  */
 
+import { BOT_AGENT } from './agent.mjs';
+
 const MAX_ITEMS_PER_FEED = 40;
 const MAX_FIELD = 400;
 
@@ -146,7 +148,7 @@ export async function fetchFeed(feed, { timeoutMs = 15000, fetchImpl = fetch } =
       signal: ctrl.signal,
       headers: {
         // Some publishers serve an error page to an unidentified client.
-        'user-agent': 'DailyVolex/1.0 (+https://github.com/arunvarkey/dailyvolex)',
+        'user-agent': BOT_AGENT,
         'accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*',
       },
     });

@@ -17,6 +17,7 @@
  */
 
 import { searchCommons } from './commons.mjs';
+import { imageHeaders, botHeaders } from './agent.mjs';
 
 const API = 'https://api.openverse.org/v1/images/';
 const USABLE = ['cc0', 'pdm', 'by'];
@@ -329,7 +330,9 @@ async function searchOnce(q, { fetchImpl, timeoutMs, exclude }) {
   try {
     const res = await fetchImpl(url, {
       signal: ctrl.signal,
-      headers: { 'user-agent': 'DailyVolex/1.0 (+https://github.com/arunvarkey/dailyvolex)' },
+      // An open API run on somebody's budget, and rate limited. It is told
+      // exactly what this is.
+      headers: botHeaders(),
     });
     if (res.status === 429) return { results: [], error: 'rate limited by Openverse (429)' };
     if (!res.ok) return { results: [], error: `HTTP ${res.status}` };
@@ -447,10 +450,21 @@ export async function findImage(headline, { fetchImpl = fetch, timeoutMs = 20000
 
 /* Fetch the file itself. Refuses anything that is not actually an image, and
    anything implausibly large, since this runs unattended. */
-export async function downloadImage(url, destPath, { fetchImpl = fetch, maxBytes = 30_000_000 } = {}) {
+export async function downloadImage(url, destPath, {
+  fetchImpl = fetch, maxBytes = 30_000_000, publisher = false, referer = null,
+} = {}) {
   const { writeFile } = await import('node:fs/promises');
+  /* Who to say we are, which depends on whose server this is.
+   *
+   * A publisher's image CDN runs the same edge rules as its article pages,
+   * and several answer 403 to anything that is not a browser — there is no
+   * point reading the og:image off a page that let us in if the picture it
+   * names then turns us away. Wikimedia's file servers get the identified
+   * agent, because Wikimedia asks for one and a request dressed as a browser
+   * is the kind they block. The caller knows which it has; the candidate
+   * carries its licence. */
   const res = await fetchImpl(url, {
-    headers: { 'user-agent': 'DailyVolex/1.0 (+https://github.com/arunvarkey/dailyvolex)' },
+    headers: publisher ? imageHeaders(referer) : botHeaders(),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 

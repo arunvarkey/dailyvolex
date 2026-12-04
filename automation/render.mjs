@@ -303,7 +303,13 @@ async function imageFor(story, index, opts, dir = '') {
     for (const url of [cand.smallerUrl, cand.url].filter(Boolean)) {
     try {
       const dest = join(WORK_PHOTOS, dir, name);
-      const { bytes } = await downloadImage(url, dest);
+      // An outlet's picture is fetched as a browser would fetch it, from the
+      // article it was published on; a Commons file is fetched as this bot.
+      // lib/agent.mjs has the decision and the reasoning behind it.
+      const { bytes } = await downloadImage(url, dest, {
+        publisher: cand.licence === 'publisher',
+        referer: cand.pageUrl || null,
+      });
       // A masthead or a share icon declared as og:image comes back a few
       // kilobytes. A photograph does not, and a card wearing a newspaper's
       // logo looks like a mistake because it is one.

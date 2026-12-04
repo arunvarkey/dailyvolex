@@ -24,6 +24,8 @@
 
 /* Where a page declares its own illustration, best first. og:image is what
    every social platform reads, so it is the one outlets actually maintain. */
+import { browserHeaders } from './agent.mjs';
+
 const META = [
   /<meta[^>]+property=["']og:image(?::url)?["'][^>]+content=["']([^"']+)["']/i,
   /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image(?::url)?["']/i,
@@ -136,12 +138,12 @@ export async function imageFromArticle(link, {
     const res = await fetchImpl(link, {
       signal: ctrl.signal,
       redirect: 'follow',
-      headers: {
-        // Identified, not disguised. A site that would rather this did not
-        // happen can say so, and several do.
-        'user-agent': 'DailyVolex/1.0 (+https://github.com/arunvarkey/dailyvolex)',
-        accept: 'text/html,application/xhtml+xml',
-      },
+      // A browser's headers. This used to identify itself as a bot, and a
+      // handful of outlets answer 403 to one — their stories went out over a
+      // gradient while the photograph sat on a page we had declined to read.
+      // The owner's decision; the reasoning is in lib/agent.mjs and reversing
+      // it is one line there.
+      headers: browserHeaders(),
     });
     if (!res.ok) return { image: null, error: `HTTP ${res.status}` };
 

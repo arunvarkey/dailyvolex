@@ -17,6 +17,8 @@
  * the finished graphic to be licensed the same way.
  */
 
+import { botHeaders } from './agent.mjs';
+
 const API = 'https://commons.wikimedia.org/w/api.php';
 
 /* Commons gives a machine-ish code in extmetadata.License and a human one in
@@ -102,7 +104,7 @@ export async function searchCommons(q, { fetchImpl = fetch, timeoutMs = 15000,
     const res = await fetchImpl(url, {
       signal: ctrl.signal,
       // Wikimedia asks clients to identify themselves and is strict about it.
-      headers: { 'user-agent': 'DailyVolex/1.0 (https://github.com/arunvarkey/dailyvolex)' },
+      headers: botHeaders(),
     });
     if (res.status === 429) return { results: [], error: 'rate limited by Commons (429)' };
     if (!res.ok) return { results: [], error: `HTTP ${res.status}` };
