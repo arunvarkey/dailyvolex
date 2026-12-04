@@ -1,21 +1,19 @@
 {
   "id": "2026-12-04",
   "kind": "daily",
-  "builtAt": "2026-12-04T15:30:25.421Z",
-  "pool": 502,
+  "builtAt": "2026-12-04T16:05:23.900Z",
+  "pool": 582,
   "feedErrors": [
-    "guardian-world: HTTP 403",
-    "indian-express: HTTP 403",
-    "guardian-business: HTTP 403"
+    "indian-express: HTTP 403"
   ],
   "refusals": {
-    "read": 502,
-    "published": 10,
-    "refused": 193,
-    "consideredNotChosen": 299,
+    "read": 582,
+    "published": 13,
+    "refused": 229,
+    "consideredNotChosen": 340,
     "byRule": {
       "says nothing happened": {
-        "count": 136,
+        "count": 146,
         "samples": [
           {
             "title": "From Adidas to the UN: Why mosaic art is fuelling a row between Morocco and Algeria",
@@ -52,7 +50,7 @@
         ]
       },
       "older than the window": {
-        "count": 49,
+        "count": 73,
         "samples": [
           {
             "title": "Race to form new Israeli governing coalition hit by ultimatum",
@@ -79,28 +77,36 @@
             "source": "BBC News"
           },
           {
-            "title": "Petrol prices fall 16p in November in biggest monthly drop on record",
-            "source": "BBC News"
+            "title": "Voters prepare to drop their marbles in ‘uniquely Gambian’ electoral process",
+            "source": "The Guardian"
           },
           {
-            "title": "Tech companies issue urgent call for advanced security over AI threat",
-            "source": "BBC News"
+            "title": "Ibrahim Mahama tops annual art power list for second consecutive year",
+            "source": "The Guardian"
           }
         ]
       },
       "not news": {
-        "count": 3,
+        "count": 5,
         "samples": [
           {
             "title": "Watch: Key moments from Jensen Huang’s first public US Senate hearing",
             "source": "BBC News"
           },
           {
+            "title": "Watch: PM Modi offers prayers at Tirumala Temple after delimitation win",
+            "source": "Times of India"
+          },
+          {
             "title": "Watch: Posters defaced, fists fly as IYC-BJP workers clash over delimitation",
             "source": "Times of India"
           },
           {
-            "title": "S&P drops 1%, Nasdaq tumbles 500 pts as Nvidia falls on report of delayed quarterly filing: Stock Market Live Updates",
+            "title": "India vs Sri Lanka | Siraj back in both ODI and T20 squads, Sanju Samson dropped",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Nasdaq tumbles 500 pts, S&P drops 1% as Nvidia falls on report of delayed quarterly filing: Stock Market Live Updates",
             "source": "Economic Times"
           }
         ]
@@ -149,45 +155,61 @@
       "label": "TOP STORIES",
       "stories": [
         {
-          "headline": "Munitions blast kills five at Russian nuclear research centre",
-          "display": "Munitions blast kills five at Russian nuclear research centre",
-          "original": "Munitions blast kills five at Russian nuclear research centre",
+          "headline": "Five killed in explosion at Russian nuclear centre, officials say",
+          "display": "Five killed in explosion at Russian nuclear centre, officials say",
+          "original": "Five killed in explosion at Russian nuclear centre, officials say",
           "truncated": false,
           "usable": true,
-          "category": "SCIENCE",
-          "source": "BBC News · The Guardian · Open Magazine",
+          "category": "WORLD NEWS",
+          "source": "BBC News · The Guardian · Al Jazeera",
           "sourceNames": [
             "BBC News",
             "The Guardian",
+            "Al Jazeera",
             "Open Magazine",
-            "Euronews.com",
-            "The Hindustan Gazette"
+            "Reuters",
+            "WSJ",
+            "The Times of India"
           ],
-          "corroboration": 5,
+          "corroboration": 7,
           "republishers": [],
           "owners": [
             "BBC (licence fee)",
-            "Scott Trust"
+            "Scott Trust",
+            "Government of Qatar",
+            "Thomson Reuters (Trust Principles)",
+            "News Corp",
+            "Bennett, Coleman & Co"
           ],
-          "ownerCount": 2,
+          "ownerCount": 6,
           "countries": [
-            "GB"
+            "GB",
+            "QA",
+            "US",
+            "IN"
           ],
           "fundings": [
             "state",
-            "trust"
+            "trust",
+            "conglomerate"
           ],
-          "unknownOwners": 3,
+          "unknownOwners": 1,
           "concentration": [],
           "shareReasons": [],
-          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNWl1b1k1d21fMlp6aXQ2N0hxR0hPNDNWS1kwWjRTVXFULU1ReFZheWdxajZ5dXhmcFJXR3g0MzNkSjFSZE1DeGI2THdJZXhja0VMMUhEZzhRTXhfdWxzZl9NV2JiN3Y2dFV0dlU3c0ZMVDV4V204bk1fRnZrMUpiVUNiSHptaXRfdWtRS0xlamFqWnBabEtQVU42bjZ2QmNEQWktMzZhUTFTdkRx?oc=5",
-          "summary": "Munitions blast kills five at Russian nuclear research centre &nbsp;&nbsp; Euronews.com",
-          "feedImage": null,
+          "link": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&at_campaign=rss",
+          "summary": "Emergency officials say there is \"no threat\" after the incident at a nuclear research and development facility.",
+          "summaryFrom": "standfirst",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7e8a/live/ca0dab10-eff7-11f1-99b6-a35a62fa4264.jpg",
           "sources": [
             {
               "link": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&at_campaign=rss",
               "source": "BBC News",
-              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c33a/live/3f4229a0-efd1-11f1-a094-5fdc692f3e33.jpg"
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7e8a/live/ca0dab10-eff7-11f1-99b6-a35a62fa4264.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/04/russian-nuclear-research-centre-serious-incident",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/8af18a1211c1e28872163b467da5d17ff125ba4c/519_0_4371_3497/master/4371.jpg?width=140&quality=85&auto=format&fit=max&s=da8c26ce262d66f111eec1762963af0f"
             },
             {
               "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1tbUlROWhhVDBPNHBacmtrWTJ2ZE9wRGd2dmwydkdiUHJmbXd3S1NQWUJDWFNuN25tQnRMVHdtQ0d6dGdaajZTMld4bzBCVll6MWJzWWtPYzBpbHc?oc=5",
@@ -195,28 +217,23 @@
               "feedImage": null
             },
             {
-              "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOMksyR21zS0FUX3FmZHN3WEVmeDJMb1U4azBXbkdRdVFJVnBIdlVzeXpUOTR5TmNkaXlkUFk0RFA2UGJJUnl2QkMtNkpYeFVQRDI2WFVfeTAxN3dRY20yYzk1MVlYRFR5V29EQ05ESUZjdmdWRWdhZF85dlVyam1Fb1NZX1NpSE9WR0NqNzBhNzBFMFRyMDBON0dn?oc=5",
-              "source": "The Guardian",
-              "feedImage": null
-            },
-            {
-              "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQVZkbjhobXBYQ1BoYTRGM0thX1lIdjZkbURURGRSMF9fdDFiaS1Yd3lVb0RWM2VaakppQ1JnTmJWX25zZUtJaUhuSWN5Y3gtMFZEYjkyUzRYZm5icXpuVjFXZnZ3OW9DWnhsQnE4ZXF4TjA4Y21jbHlwUHdLSmFpSnV5OC1iSDJzSTg3aVBJcjA3em45dEVobzlPTG11Z2RjbXl5SHFn?oc=5",
-              "source": "Open Magazine",
+              "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPQ3RTRjlyWjI5MkhxNGJENXJKWFB5VHpVQjFiVFNsM0hIaDM2NmZqMEJ4VTNOUmZpWEJYQWtsTDhTRm1uNWotSEpMR0VIVTY3ZExoV3pkOUJMdXBFZ0xKR3k3b1NCSHNKMl91NHpuT2w0Yzg0TmtYWGkzT3I0YVNVOVhEbmlFRUQ3VUVLMnBzdjBxSXdjTlFFX0xmYWU4b3NwQ3pmU0ZYdFbSAa4BQVVfeXFMTnlSRjZvOTdTaGR0UWhOSkV4WVM4VnhPSTVLUnkzNi05U1RiV3MzRnRzYVpVY2NvUU5uOFpYazdBSzdMcDhKOWNMSnp4NkoyVmR6cjlOdWNrMmh5NWFIdTB",
+              "source": "Al Jazeera",
               "feedImage": null
             }
           ],
-          "published": "2026-12-04T15:03:40.000Z",
-          "topic": "science",
-          "section": "science",
+          "published": "2026-12-04T15:41:38.000Z",
+          "topic": "world",
+          "section": "world",
           "tier": "lead",
-          "score": 20.35,
+          "score": 23.35,
           "photo": {
             "path": "work/photos/top/photo-top-2.jpg",
             "credit": "Photo: BBC News",
             "license": "publisher",
             "pageUrl": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo?at_medium=RSS&at_campaign=rss",
             "query": "(the feed)",
-            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/c33a/live/3f4229a0-efd1-11f1-a094-5fdc692f3e33.jpg",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/7e8a/live/ca0dab10-eff7-11f1-99b6-a35a62fa4264.jpg",
             "size": "1024×576",
             "edge": 1024,
             "from": "article"
@@ -224,105 +241,60 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Munitions blast kills five at Russian nuclear research centre”. Behind the text is a library photograph. It is not a photograph of this event."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Five killed in explosion at Russian nuclear centre, officials say”. Behind the text is a library photograph. It is not a photograph of this event."
         },
         {
-          "headline": "Russia says spontaneous propellant detonation killed 5 at nuclear research centre",
-          "display": "Russia says spontaneous propellant detonation killed 5 at nuclear research centre",
-          "original": "Russia says spontaneous propellant detonation killed 5 at nuclear research centre",
+          "headline": "Labor market dealt major blow as U.S. economy lost 6,000 jobs in November",
+          "display": "Labor market dealt major blow as U.S. economy lost 6,000 jobs in November",
+          "original": "Labor market dealt major blow as U.S. economy lost 6,000 jobs in November",
           "truncated": false,
           "usable": true,
-          "category": "SCIENCE",
-          "source": "Business Standard · The Hindu · The Times of India",
-          "sourceNames": [
-            "Business Standard",
-            "The Hindu",
-            "The Times of India"
-          ],
-          "corroboration": 3,
-          "republishers": [],
-          "owners": [
-            "Business Standard Pvt Ltd",
-            "The Hindu Group (family-held)",
-            "Bennett, Coleman & Co"
-          ],
-          "ownerCount": 3,
-          "countries": [
-            "IN"
-          ],
-          "fundings": [
-            "commercial",
-            "conglomerate"
-          ],
-          "unknownOwners": 0,
-          "concentration": [],
-          "shareReasons": [],
-          "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPTlJhaG5Md3VrbnV2Mk9uSlZOdGtfWEFTdDl0d3lpU0hmQlhGT1hISXUzczhsVUhBUDVLN0tjeXJKRm5PeUNuUnZZUEFDdHNiZzRuLWJPYk9UOGhhWHdIOWxkZDNBU3VjRUYycWxhRXRIYkF4bjhGQzhudDlmMFdIVUZxaGZHTUJQYjZHQ0FHYWdFcnpoWlUxc1FHNk11ZEg3cDFfV2p5emtweGFFeVczOFNRcjd3QVgwYVdzY1pXc3lnZHE4azdYX2R1V0tMcWVfTVZ3NHB5b0lBYUZzS2w5dThibzZ2TEk2QUZnRNIB8gFBVV95cUxNb2tFWVlrdTFwQjI0SFQyU2VTYl9",
-          "summary": "Russia says spontaneous propellant detonation killed 5 at nuclear research centre &nbsp;&nbsp; The Times of India",
-          "feedImage": null,
-          "sources": [
-            {
-              "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTzRMSWZlYmFiY1d3eWRPWmhBZ3JLVk9YRU1hbFAzOENERktYMDRRekdsOFl3R21UUFBVQ3ZybEExNF9BVkN6WkJrSFUzM0ltdWcwSlFVZEh1cDdjcnc5WW9NUGpfN2VQS1ozTVlkX0V5eHpsVDd2WVM5dTM2TDFfcDM1ZGY0UUhkdzNUOWF5LTBCQlhZOHFjbHZOVG1COUxYeGIzUDdscllqaWlPNWRJZUMybTZsOTdDcmVkQ2hNblBZTVVWbTNmQdIBzgFBVV95cUxNR2VGVkVhOHM4SlowNWFZV1FJenNPcU1xbkRodmR4NFUxcjVvZmFDVWdhdEZyRGQ5di1wUnF0Rml",
-              "source": "Business Standard",
-              "feedImage": null
-            },
-            {
-              "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQOWp1VnVTS2tCNk1xZlBCbmVKQTFZT3NIV18yckhSYk9kSkJWakpmR0NHLUVHaDROM2QtMnNjMnJlUXVDLV9jQlM1c1dVb3BkVk9fM1BlTFVhVWFmbUlUajlIOUlzUUFGOE5wU1JlVWFnQm5QNHNIVmk5U2dFOVhsd0dzaDlRVE0xZmExSW9aR1p0bFFnX1JCQUdIQnROSTNobHktbXlnS3FJTjNBRmcyaXdSY3dadk80dVFIOUI0RnZOS1hJUjBSam5B0gHQAUFVX3lxTFB0MFFSaV83UWt6UEVzNVNqT3ppdlQxYkxPTXJBZ2RzQ3pVWnhjM2Z0anJZdHdxWXA0VC1HcmR",
-              "source": "The Hindu",
-              "feedImage": null
-            },
-            {
-              "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPTlJhaG5Md3VrbnV2Mk9uSlZOdGtfWEFTdDl0d3lpU0hmQlhGT1hISXUzczhsVUhBUDVLN0tjeXJKRm5PeUNuUnZZUEFDdHNiZzRuLWJPYk9UOGhhWHdIOWxkZDNBU3VjRUYycWxhRXRIYkF4bjhGQzhudDlmMFdIVUZxaGZHTUJQYjZHQ0FHYWdFcnpoWlUxc1FHNk11ZEg3cDFfV2p5emtweGFFeVczOFNRcjd3QVgwYVdzY1pXc3lnZHE4azdYX2R1V0tMcWVfTVZ3NHB5b0lBYUZzS2w5dThibzZ2TEk2QUZnRNIB8gFBVV95cUxNb2tFWVlrdTFwQjI0SFQyU2VTYl9",
-              "source": "The Times of India",
-              "feedImage": null
-            }
-          ],
-          "published": "2026-12-04T11:57:00.000Z",
-          "topic": "science",
-          "section": "science",
-          "tier": "lead",
-          "score": 16.15,
-          "articlePhotoError": "Business Standard: HTTP 400; The Hindu: HTTP 400; The Times of India: HTTP 400",
-          "photoError": "a library photograph would misrepresent a story about people in harm (searched \"(none)\")",
-          "photo": null,
-          "layout": "breaking",
-          "stat": null,
-          "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Russia says spontaneous propellant detonation killed 5 at nuclear research centre”. Behind the text is a brand graphic of concentric rings and a halftone pattern."
-        },
-        {
-          "headline": "A weakening labor market The economy lost 6,000 jobs in November as wage growth continued",
-          "display": "A weakening labor market The economy lost 6,000 jobs in November as wage growth continued",
-          "original": "A weakening labor market The economy lost 6,000 jobs in November as wage growth continued to slow",
-          "truncated": true,
-          "usable": true,
           "category": "BUSINESS",
-          "source": "India Today · Economic Policy Institute",
+          "source": "Al Jazeera · India Today · Economic Policy Institute",
           "sourceNames": [
+            "Al Jazeera",
             "India Today",
-            "Economic Policy Institute"
+            "Economic Policy Institute",
+            "The Hill",
+            "NBC News"
           ],
-          "corroboration": 2,
-          "republishers": [],
+          "corroboration": 5,
+          "republishers": [
+            "TradingView"
+          ],
           "owners": [
+            "Government of Qatar",
             "Living Media"
           ],
-          "ownerCount": 1,
+          "ownerCount": 2,
           "countries": [
+            "QA",
             "IN"
           ],
           "fundings": [
+            "state",
             "commercial"
           ],
-          "unknownOwners": 1,
+          "unknownOwners": 3,
           "concentration": [],
           "shareReasons": [
             "carries a figure people can repeat"
           ],
-          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOeFNxUnRDTm9XRVplRThkVWNPNlZ4Q0FNcGg4NEtuUDNDVi05Wk05UjBkZDN0RDZoWmtfZmhzR2xhN3dJeFprRmh4UVE3LUFWUmZPcjJZM3p3Z3NIZUJSZEFwdEYtXzhUVVB2VTkxLVg5WEhTREFYX3Nkb0k5TFl0cjY3N3JtWlE4RjF2RndLMnpzcXFJbnZ2UDVtVExhOG1QUUJuWmhfLVVST2V6emt6UFVIRUc4TWVaQ1pRakxLZw?oc=5",
-          "summary": "A weakening labor market The economy lost 6,000 jobs in November as wage growth continued to slow &nbsp;&nbsp; Economic Policy Institute",
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZE5uSFpCSE9Pb2lZc0o4dC05Sm5mY0FCUDBibFVqUFVrOTMzdzJCRDNrdXk3S183SWhnY0dldHQ5Rnd1QmlESmVPU2t2ajNZblBjc2d4TDB2WmpKaW5RVzZsbEFYSGNqTExEUFMxdFM1QVRtYUNyaGRrNzNLQlFmUUgwNVFIUWhaT1RKMTNyMmtxQlNPVU96aXJWOVVxbWdieVVEc3JKbTRDcERrdXhnVFd6cHJjZw?oc=5",
+          "summary": "Unemployment rate holds at 4 percent, but job market struggles with slower than expected growth.",
+          "summaryFrom": "standfirst",
           "feedImage": null,
           "sources": [
+            {
+              "link": "https://www.aljazeera.com/economy/2026/12/4/us-job-market-shrinks-as-economy-loses-6000-jobs?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYUVQOFd3ajkwUlBNTmJPcFZXajdjckk3SHRUSWxXVkRrM2dJNWtDRkM1RkIySzZ5NVZHZkJGQ0VONUR0YmV2ZkR5aGtQbUpSLWh0NnRzSUdrRkk2WTlFM2JzM3VndTlGM21DbWFNTlNJbWY5RUlJblRmNmRnNURRR0xORTJQTlh3dHp0RUhPUmNBVDBETW1F0gGcAUFVX3lxTE5DWGEtSXR6SkVnNF9HWjdTdHE3R2VDa3NabUJ0UjlHTF9tWGVzLXhKYmtsY2JTVmJDamtQR1pNWEtqcFRYdmw2OVltY0ctcmgzR1hURzYzNmRYTEJkc29RYUtvUGRoYjVDeVlIaXJNd0R",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
             {
               "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQS2ZubmE4V3ZKTEhTRXQyZTZjYTFiWmdGajlfLVRqMkd3cVp3M1NXbWV4eGc1b29xXy1aWTFBTmh6S0E5UlpEWXg2SDhuVVpKcnlpOVh5QTE2NmRrMV9FM2o3bFpsNTFPdEl0R0dURWxwTkZBOUF3TzZHei1xeVo2R182M1VpcnpPd21LMWFVd1RVc3RUMXlPQVVxTUNuTndEMDJVMFR4ejBzSlktS1hETnV3RlY2a1FJbnVqSU1WMHJWSTlKVE9JZGwzaUkxb1UyZXFkMXJiRXVhWVFnamdyRXBNOUFQM29qTV9NdFZyQdIB9AFBVV95cUxNalMzR0VRTEFKVnNkR3RHT2R",
               "source": "India Today",
@@ -334,25 +306,109 @@
               "feedImage": null
             }
           ],
-          "published": "2026-12-04T15:13:43.000Z",
+          "published": "2026-12-04T15:34:12.000Z",
           "topic": "business",
           "section": "business",
           "tier": "notable",
-          "score": 8.6,
-          "articlePhotoError": "India Today: HTTP 400; Economic Policy Institute: the article declares no picture",
-          "photoError": "no image matched the story closely enough (searched \"office towers business district\")",
-          "photo": null,
+          "score": 13.7,
+          "articlePhotoError": "Al Jazeera: HTTP 400; India Today: HTTP 400; Economic Policy Institute: the article declares no picture",
+          "photo": {
+            "path": "work/photos/top/photo-top-3.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/economy/2026/12/4/us-job-market-shrinks-as-economy-loses-6000-jobs?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b12cbdfb9a27-1796393951.jpg?resize=1688%2C1080",
+            "size": "1688×1080",
+            "edge": 1688,
+            "from": "article"
+          },
           "layout": "breaking",
           "stat": null,
-          "backdrop": "chart",
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “A weakening labor market The economy lost 6,000 jobs in November as wage growth continued”. Behind the text is a generated market chart. It is decorative, not real data."
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Labor market dealt major blow as U.S. economy lost 6,000 jobs in November”. Behind the text is a library photograph. It is not a photograph of this event."
+        },
+        {
+          "headline": "India moving beyond ‘assembling nation’ tag, emerging as global manufacturing hub: Jitendra Singh",
+          "display": "India moving beyond ‘assembling nation’ tag, emerging as global manufacturing hub: Jitendra Singh",
+          "original": "India moving beyond ‘assembling nation’ tag, emerging as global manufacturing hub: Jitendra Singh",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "DD News · www.pib.gov.in · pib.gov.in",
+          "sourceNames": [
+            "DD News",
+            "www.pib.gov.in",
+            "pib.gov.in"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Government of India"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTlFDRUd1SGwxbnVNMGtnMW91Yy1Ccnk5UmdxVUdrTnFuSC1qRDZVampldVdBMWRaZm92bEtvZHhhaWJSaS1lVmV3VlpldGVqRlRjWWlBcHVxTXJHdUVBUFJmSkZaeUdjVTlOOTZoY2E5Q1drSEZ3X3Ric0tHVXFfY1dzakl0WUpycUpDdTg5V2plZ3ZqV2xpaVg2UXhNWUFvRGg3YWNEMzBMNWtlUlR0MzkydkZIZUlWaHRz?oc=5",
+          "summary": "India no longer an 'Assembling Nation'; Emerging as a Global Manufacturing Hub Driven by Indigenous Technologies and Innovation: Dr",
+          "summaryFrom": "headline",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTlFDRUd1SGwxbnVNMGtnMW91Yy1Ccnk5UmdxVUdrTnFuSC1qRDZVampldVdBMWRaZm92bEtvZHhhaWJSaS1lVmV3VlpldGVqRlRjWWlBcHVxTXJHdUVBUFJmSkZaeUdjVTlOOTZoY2E5Q1drSEZ3X3Ric0tHVXFfY1dzakl0WUpycUpDdTg5V2plZ3ZqV2xpaVg2UXhNWUFvRGg3YWNEMzBMNWtlUlR0MzkydkZIZUlWaHRz?oc=5",
+              "source": "DD News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA3ZnY4NVdGNkFqbGE2ZUJEMlRQcE1heDlxNER6dHZLUVgtMkpXb0R6WUJHYzJpVUY5TE92eDhBS1NoLW1NOE45OGxfdDBjNEJyclg1NnFjYmY5NkJjWEZPWWJjdjFrRndlRDdPZUgxYnp3bERWNGZxUS1aZw?oc=5",
+              "source": "www.pib.gov.in",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5uZF9JZmwtSjhIRlhtUEl5V3BncXVMM3ZkbkstM0ZlUHlaTXh4NWhBdU5GSEhTYm55QkZyTzFvWGtjT2pkYUNvYWV3bDFZb0NHcVpKNms2Zm9iNEE3V3hveWg3Yw?oc=5",
+              "source": "pib.gov.in",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-04T13:27:58.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 12.55,
+          "articlePhotoError": "DD News: the article declares no picture; www.pib.gov.in: the article declares no picture; pib.gov.in: the article declares no picture",
+          "photo": {
+            "path": "work/photos/top/photo-top-4.jpg",
+            "credit": "File photo: Press Information Bureau, Government of  / CC BY 3.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:PK_Sinha,_IAS,_Dr._PK_Misra,_IAS_and_Dr._Jitendra_Singh_welcoming_Narendra_Modi.jpg",
+            "query": "Jitendra Singh",
+            "relevance": 0.25,
+            "title": "PK Sinha, IAS, Dr. PK Misra, IAS and Dr. Jitendra Singh welcoming Narendra Modi",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/PK_Sinha%2C_IAS%2C_Dr._PK_Misra%2C_IAS_and_Dr._Jitendra_Singh_welcoming_Narendra_Modi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1328",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India moving beyond ‘assembling nation’ tag, emerging as global manufacturing hub: Jitendra Singh”. Behind the text is a library photograph captioned “PK Sinha, IAS, Dr. PK Misra, IAS and Dr. Jitendra Singh welcoming…”, credited to Press Information Bureau, Government of / CC BY 3.0. It is not a photograph of this event."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "top-1",
-          "story": "Munitions blast kills five at Russian nuclear research centre",
+          "story": "Five killed in explosion at Russian nuclear centre, officials say",
           "files": [
             "data/editions/2026-12-04/top/1/slide-1.jpg",
             "data/editions/2026-12-04/top/1/slide-2.jpg",
@@ -367,7 +423,7 @@
         {
           "kind": "carousel",
           "id": "top-2",
-          "story": "Russia says spontaneous propellant detonation killed 5 at nuclear research centre",
+          "story": "Labor market dealt major blow as U.S. economy lost 6,000 jobs in November",
           "files": [
             "data/editions/2026-12-04/top/2/slide-1.jpg",
             "data/editions/2026-12-04/top/2/slide-2.jpg",
@@ -382,7 +438,7 @@
         {
           "kind": "carousel",
           "id": "top-3",
-          "story": "A weakening labor market The economy lost 6,000 jobs in November as wage growth continued",
+          "story": "India moving beyond ‘assembling nation’ tag, emerging as global manufacturing hub: Jitendra Singh",
           "files": [
             "data/editions/2026-12-04/top/3/slide-1.jpg",
             "data/editions/2026-12-04/top/3/slide-2.jpg",
@@ -401,15 +457,15 @@
       "label": "INDIA",
       "stories": [
         {
-          "headline": "Rajnath Singh invites global defence leaders to Aero India 2027, calls for stronger",
-          "display": "Rajnath Singh invites global defence leaders to Aero India 2027, calls for stronger",
+          "headline": "Rajnath Singh invites global defence leaders to Aero India 2027, calls for stronger international partnerships",
+          "display": "Rajnath Singh invites global defence leaders to Aero India 2027, calls for stronger international partnerships",
           "original": "Rajnath Singh invites global defence leaders to Aero India 2027, calls for stronger international partnerships",
-          "truncated": true,
+          "truncated": false,
           "usable": true,
           "category": "INDIA",
-          "source": "DD News · www.pib.gov.in",
+          "source": "DD India · www.pib.gov.in",
           "sourceNames": [
-            "DD News",
+            "DD India",
             "www.pib.gov.in"
           ],
           "corroboration": 2,
@@ -429,13 +485,14 @@
           "shareReasons": [
             "it happened where the readers are"
           ],
-          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzJpeE5FbFBNZi1rNndXcHpCQmtRTjJFMTZvdFVSN3JfWk1PUWhSR3ZWVS0wbWctSUM0QU9SZXZsVGxweUNQUWdobUotR1doZVQ2M21lWUpWS2ROLWZPbDVSaFc0UUd6bmhhWUtkSVNCWHBsa1hpTWZZdldFSkFWS3FoQVVhSENCRkNkZ0tDUTBpT283bktuYkxreWROa2NuQm5lbW9fXzMzQ2xpdjloMUdOc2NPMDRKT09pbGtScm83UEdVREVJRzR4MjdEMTVE?oc=5",
-          "summary": "Rajnath Singh invites global defence leaders to Aero India 2027, calls for stronger international partnerships &nbsp;&nbsp; DD News",
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQYnB4Ull5OHlWVV82Q1BSY3ZtTWVHQ0hvMEVOb01BbVo4bS1ZaC1fSGFWRTEzQnVGNXBlQ3U5U3FyTkRRUi11X3htbnJwXy1iMHVqZldQVzJucjdpdnNqOVN6czVfMGQyTUw1YTBDcExxY3lKeHBrdk1abE9idG5OUGFvV2pEcHpFdkkxenpXa0txUmlqeFVwTGZabmw2dWZIUm85NzJkbnA0MEJTa1FTbHlGRE5OaGRiTFEtVEdJZG9CUWRXbGRVMHU5ODE4UjBzTHdTME8xNA?oc=5",
+          "summary": null,
+          "summaryFrom": null,
           "feedImage": null,
           "sources": [
             {
-              "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzJpeE5FbFBNZi1rNndXcHpCQmtRTjJFMTZvdFVSN3JfWk1PUWhSR3ZWVS0wbWctSUM0QU9SZXZsVGxweUNQUWdobUotR1doZVQ2M21lWUpWS2ROLWZPbDVSaFc0UUd6bmhhWUtkSVNCWHBsa1hpTWZZdldFSkFWS3FoQVVhSENCRkNkZ0tDUTBpT283bktuYkxreWROa2NuQm5lbW9fXzMzQ2xpdjloMUdOc2NPMDRKT09pbGtScm83UEdVREVJRzR4MjdEMTVE?oc=5",
-              "source": "DD News",
+              "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQYnB4Ull5OHlWVV82Q1BSY3ZtTWVHQ0hvMEVOb01BbVo4bS1ZaC1fSGFWRTEzQnVGNXBlQ3U5U3FyTkRRUi11X3htbnJwXy1iMHVqZldQVzJucjdpdnNqOVN6czVfMGQyTUw1YTBDcExxY3lKeHBrdk1abE9idG5OUGFvV2pEcHpFdkkxenpXa0txUmlqeFVwTGZabmw2dWZIUm85NzJkbnA0MEJTa1FTbHlGRE5OaGRiTFEtVEdJZG9CUWRXbGRVMHU5ODE4UjBzTHdTME8xNA?oc=5",
+              "source": "DD India",
               "feedImage": null
             },
             {
@@ -444,19 +501,19 @@
               "feedImage": null
             }
           ],
-          "published": "2026-12-04T15:16:47.000Z",
+          "published": "2026-12-04T15:17:20.000Z",
           "topic": "india",
           "section": "india",
           "tier": "significant",
           "score": 11.2,
-          "articlePhotoError": "DD News: the article declares no picture; www.pib.gov.in: the article declares no picture",
+          "articlePhotoError": "DD India: the article declares no picture; www.pib.gov.in: the article declares no picture",
           "photo": {
             "path": "work/photos/india/photo-india-2.jpg",
             "credit": "File photo: [1] / CC BY 4.0",
             "license": "by",
             "pageUrl": "https://commons.wikimedia.org/w/index.php?curid=159903532",
             "query": "Rajnath Singh",
-            "relevance": 0.44,
+            "relevance": 0.36,
             "title": "Prime Minister Kishida received a courtesy call from H.E. Dr. S. Jaishankar, Minister of External Affairs and H.E. Mr. Rajnath Singh, Minister of Defence of India on 9 September 2022",
             "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Prime_Minister_Kishida_received_a_courtesy_call_from_H.E._Dr._S._Jaishankar%2C_Minister_of_External_Affairs_and_H.E._Mr._Rajnath_Singh%2C_Minister_of_Defence_of_India_on_9_September_2022.jpg",
             "size": "2600×1715",
@@ -466,80 +523,7 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rajnath Singh invites global defence leaders to Aero India 2027, calls for stronger”. Behind the text is a library photograph captioned “Prime Minister Kishida received a courtesy call from H.E. Dr. S.…”, credited to [1] / CC BY 4.0. It is not a photograph of this event."
-        },
-        {
-          "headline": "Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%",
-          "display": "Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%",
-          "original": "Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%",
-          "truncated": false,
-          "usable": true,
-          "category": "INDIA",
-          "source": "NDTV · The Hindu · Free Press Kashmir",
-          "sourceNames": [
-            "NDTV",
-            "The Hindu",
-            "Free Press Kashmir"
-          ],
-          "corroboration": 3,
-          "republishers": [],
-          "owners": [
-            "Adani Group",
-            "The Hindu Group (family-held)"
-          ],
-          "ownerCount": 2,
-          "countries": [
-            "IN"
-          ],
-          "fundings": [
-            "conglomerate",
-            "commercial"
-          ],
-          "unknownOwners": 1,
-          "concentration": [],
-          "shareReasons": [
-            "it happened where the readers are"
-          ],
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWDJod2NmZzR1RWZlU0tjcjdlQUUzSVdCQVA2QXBpMno5RVFNTlF1bHY5TFZmd0FFeG9yUm5XRVVfR2dWNVB2Y3dkdkdVMGRQZW4tNTROWEl4NGEzQkdpV0RzaV9OQTRfVXMzQUY5aFVoRTNGWnpXVUEyUU1BbFNYZlp1MkRnQm96ek5NcFE5YnJhZG9RNko4NGlfNmpxME9fbGpiY3kxX0ZUWHlpSFHSAbQBQVVfeXFMTTk2N1p2MDc5ZEkya2Q4blV0T0JFbjZrT3ozM0dBbWI4ZVE5Uno3dXJmbDhCZVRLSEUwb3NXRlRRdjFnOEpZZFhwMExIcDlFZXgzRjVpbGoxQTB",
-          "summary": "Reserve Bank of India MPC hikes repo rates by 50 basis points to 6% &nbsp;&nbsp; The Hindu",
-          "feedImage": null,
-          "sources": [
-            {
-              "link": "https://www.ndtv.com/business-news/rbi-mpc-meeting-live-updates-repo-rate-decision-today-governor-sanjay-malhotra-announcement-12415016#publisher=newsstand",
-              "source": "NDTV",
-              "feedImage": "https://c.ndtvimg.com/2026-12/xlkvs44xk_rpi-mpc-live_625x300_04_December_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720"
-            },
-            {
-              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWDJod2NmZzR1RWZlU0tjcjdlQUUzSVdCQVA2QXBpMno5RVFNTlF1bHY5TFZmd0FFeG9yUm5XRVVfR2dWNVB2Y3dkdkdVMGRQZW4tNTROWEl4NGEzQkdpV0RzaV9OQTRfVXMzQUY5aFVoRTNGWnpXVUEyUU1BbFNYZlp1MkRnQm96ek5NcFE5YnJhZG9RNko4NGlfNmpxME9fbGpiY3kxX0ZUWHlpSFHSAbQBQVVfeXFMTTk2N1p2MDc5ZEkya2Q4blV0T0JFbjZrT3ozM0dBbWI4ZVE5Uno3dXJmbDhCZVRLSEUwb3NXRlRRdjFnOEpZZFhwMExIcDlFZXgzRjVpbGoxQTB",
-              "source": "The Hindu",
-              "feedImage": null
-            },
-            {
-              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZjd0SEVZQ1c1ZEFjaUQzSmw5MGgzY2lTelpsNk8xQTdKcVc1MEdUU1l0UkhTT291Q2F2cUlKVkJwNUd3dFhsUzdZeUpGbXhFVk5peHoyQ1ViU2NwSGc1cFU3Q1EwWFJHaFVrcFl1T09CZVcwdmw3ajdDZnViMV9tYjdoOUhveHNUWHg0ckRldW5UV0NpamJ5Y3JwVWRHcnI1S3pvSzVxRktOOHVXU3hsNGdMQVhKeDVid2ZmSGFhTUo2aDJZWVNaUEgzRC1WQdIBzgFBVV95cUxQZjd0SEVZQ1c1ZEFjaUQzSmw5MGgzY2lTelpsNk8xQTdKcVc1MEdUU1l0UkhTT291Q2F",
-              "source": "Free Press Kashmir",
-              "feedImage": null
-            }
-          ],
-          "published": "2026-12-04T14:37:44.000Z",
-          "topic": "india",
-          "section": "india",
-          "tier": "notable",
-          "score": 10.3,
-          "photo": {
-            "path": "work/photos/india/photo-india-3.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/business-news/rbi-mpc-meeting-live-updates-repo-rate-decision-today-governor-sanjay-malhotra-announcement-12415016#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/xlkvs44xk_rpi-mpc-live_625x300_04_December_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
-          "layout": "breaking",
-          "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%”. Behind the text is a library photograph. It is not a photograph of this event."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rajnath Singh invites global defence leaders to Aero India 2027, calls for stronger international partnerships”. Behind the text is a library photograph captioned “Prime Minister Kishida received a courtesy call from H.E. Dr. S.…”, credited to [1] / CC BY 4.0. It is not a photograph of this event."
         },
         {
           "headline": "India announce white-ball squads for Sri Lanka series",
@@ -574,7 +558,8 @@
             "it happened where the readers are"
           ],
           "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNc2s1NEpDMHZibEM2NFVjcV9EY1o3TDFhX3kwZmZJbWhDWk85b2RoX2hQbzVrSUhyZ3IzbkxsVkRYWjZVWXR6SFlDd2R4SVZ3dzJtQkpDUi1BRFlhZ0pmc2NmWUduREk3MTg1QmZJLTNkWDVLUzJmM0Rpbm9aSkozLUhLei1EMGh3U1EzcXBlSQ?oc=5",
-          "summary": "India announce white-ball squads for Sri Lanka series &nbsp;&nbsp; ICC",
+          "summary": "The Sri Lanka series will begin in Visakhapatnam on December 13.",
+          "summaryFrom": "standfirst",
           "feedImage": null,
           "sources": [
             {
@@ -599,7 +584,7 @@
           "tier": "notable",
           "score": 9.85,
           "photo": {
-            "path": "work/photos/india/photo-india-4.jpg",
+            "path": "work/photos/india/photo-india-3.jpg",
             "credit": "Photo: Times of India",
             "license": "publisher",
             "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/sanju-samson-dropped-kl-rahul-named-vice-captain-as-india-announce-squads-for-sri-lanka-series/articleshow/136456069.cms",
@@ -615,45 +600,187 @@
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India announce white-ball squads for Sri Lanka series”. Behind the text is a library photograph. It is not a photograph of this event."
         },
         {
-          "headline": "India rejects allegations by Bangladesh government functionaries",
-          "display": "India rejects allegations by Bangladesh government functionaries",
-          "original": "India rejects allegations by Bangladesh government functionaries",
+          "headline": "India central bank hikes policy rate to 6.00% on inflation risks",
+          "display": "India central bank hikes policy rate to 6.00% on inflation risks",
+          "original": "India central bank hikes policy rate to 6.00% on inflation risks",
           "truncated": false,
           "usable": true,
           "category": "INDIA",
-          "source": "The Hindu · Times of India",
+          "source": "ICIS · WSJ · Reuters",
           "sourceNames": [
-            "The Hindu",
-            "Times of India"
+            "ICIS",
+            "WSJ",
+            "Reuters"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "News Corp",
+            "Thomson Reuters (Trust Principles)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "GB"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZUtIY19EMVFyNDhZcDRrVy1XaVpSc282aUdocVpUcE1vSlEzd0NfNHp6OFRtM3BuWGRNOVZ5UEdFRHptMFZfeHUtX09KR2E4amU1LXFWWW9sZnpNWVRNdDFZNlowc0w2elBGeV9uclp2Q0FIeXpvemp2RkJsYWRYdnh5TWZnN1JjeUJsMFlnMG5pVWRIUWcwR2gxNTRDcC1YY0d6RlRQM3dnRUI0SFZ1dU9DRmJhaHpLRkZSS3ppalF2V2kyR3c?oc=5",
+          "summary": "VIEW India raises policy rate by a surprise 50 bps as inflation risks grow",
+          "summaryFrom": "headline",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZUtIY19EMVFyNDhZcDRrVy1XaVpSc282aUdocVpUcE1vSlEzd0NfNHp6OFRtM3BuWGRNOVZ5UEdFRHptMFZfeHUtX09KR2E4amU1LXFWWW9sZnpNWVRNdDFZNlowc0w2elBGeV9uclp2Q0FIeXpvemp2RkJsYWRYdnh5TWZnN1JjeUJsMFlnMG5pVWRIUWcwR2gxNTRDcC1YY0d6RlRQM3dnRUI0SFZ1dU9DRmJhaHpLRkZSS3ppalF2V2kyR3c?oc=5",
+              "source": "ICIS",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNU2NkM1JYaHpQRjJXbF9qLWxEaFJTSDM3a2N5Qng5SU5EUk1Xc3B0RnFmZXFGN1d0MEo1NVpHX3pxbEtZT2NPRXhUWlM5MXZqVE5XWTlPdHBzVGNZODNyNkRlQXd6QWxYN2tyOThMMUthMFhHSXA1NUdpbk53Sjc2RWRxRVMwS3lmTHpqWDRCZ3M3ZjRVbDE5WXlEVGJHQzBhZWs2N2Y3MjFiZw?oc=5",
+              "source": "WSJ",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOeFBHT2w1Z1J1SVlLdUxLemlyMUR6ZDZmNF9YQXdiTEVYN01GSFVXVnM3UEdwYzBnLUNtYTRhUFNGSGtMeHZwc2Vjem5LWm91R2JnQW1SNG5WUTZsMm9XU0VMZGU2cWlqbEYxNGYwRnpoa1dSZEsyMGExT1RLc1ZvcWUzLVIzRlZhTWR4XzViX1g3TXFlRUhucTM4bUZTR0RNZVNBZ2gxM0kyT0J0Z0FQTjFGNTB2ejhP?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-04T14:15:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.7,
+          "articlePhotoError": "ICIS: the article declares no picture; WSJ: the article declares no picture; Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "File photo: Vyacheslav Argenberg / CC BY 4.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Hampi,_India,_Stone_ornaments_at_Vijaya_Vitthala_Temple.jpg",
+            "query": "India",
+            "relevance": 0.2,
+            "title": "Hampi, India, Stone ornaments at Vijaya Vitthala Temple",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Hampi%2C_India%2C_Stone_ornaments_at_Vijaya_Vitthala_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1280",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India central bank hikes policy rate to 6.00% on inflation risks”. Behind the text is a library photograph captioned “Hampi, India, Stone ornaments at Vijaya Vitthala Temple”, credited to Vyacheslav Argenberg / CC BY 4.0. It is not a photograph of this event."
+        },
+        {
+          "headline": "Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%",
+          "display": "Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%",
+          "original": "Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "NDTV · The Hindu",
+          "sourceNames": [
+            "NDTV",
+            "The Hindu"
           ],
           "corroboration": 2,
           "republishers": [],
           "owners": [
-            "The Hindu Group (family-held)",
-            "Bennett, Coleman & Co"
+            "Adani Group",
+            "The Hindu Group (family-held)"
           ],
           "ownerCount": 2,
           "countries": [
             "IN"
           ],
           "fundings": [
-            "commercial",
-            "conglomerate"
+            "conglomerate",
+            "commercial"
           ],
           "unknownOwners": 0,
           "concentration": [],
           "shareReasons": [
             "it happened where the readers are"
           ],
-          "link": "https://www.thehindu.com/news/national/india-rejects-allegations-by-bangladesh-government-functionaries/article71777835.ece",
-          "summary": "‘Unrest’ in Bangladesh is linked to developments that are “internal” to that country, says MEA spokesperson Randhir Jaiswal",
-          "feedImage": "https://th-i.thgim.com/public/incoming/5tponf/article71778016.ece/alternates/LANDSCAPE_1200/20261204182L.jpg",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWDJod2NmZzR1RWZlU0tjcjdlQUUzSVdCQVA2QXBpMno5RVFNTlF1bHY5TFZmd0FFeG9yUm5XRVVfR2dWNVB2Y3dkdkdVMGRQZW4tNTROWEl4NGEzQkdpV0RzaV9OQTRfVXMzQUY5aFVoRTNGWnpXVUEyUU1BbFNYZlp1MkRnQm96ek5NcFE5YnJhZG9RNko4NGlfNmpxME9fbGpiY3kxX0ZUWHlpSFHSAbQBQVVfeXFMTTk2N1p2MDc5ZEkya2Q4blV0T0JFbjZrT3ozM0dBbWI4ZVE5Uno3dXJmbDhCZVRLSEUwb3NXRlRRdjFnOEpZZFhwMExIcDlFZXgzRjVpbGoxQTB",
+          "summary": "RBI MPC Meeting: RBI had raised the repo rate by 25 bps to 5.50% in October and shifted its neutral stance to \"calibrated tightening\".",
+          "summaryFrom": "standfirst",
+          "feedImage": null,
           "sources": [
             {
-              "link": "https://www.thehindu.com/news/national/india-rejects-allegations-by-bangladesh-government-functionaries/article71777835.ece",
-              "source": "The Hindu",
-              "feedImage": "https://th-i.thgim.com/public/incoming/5tponf/article71778016.ece/alternates/LANDSCAPE_1200/20261204182L.jpg"
+              "link": "https://www.ndtv.com/business-news/rbi-mpc-meeting-live-updates-repo-rate-decision-today-governor-sanjay-malhotra-announcement-12415016#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/xlkvs44xk_rpi-mpc-live_625x300_04_December_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720"
             },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWDJod2NmZzR1RWZlU0tjcjdlQUUzSVdCQVA2QXBpMno5RVFNTlF1bHY5TFZmd0FFeG9yUm5XRVVfR2dWNVB2Y3dkdkdVMGRQZW4tNTROWEl4NGEzQkdpV0RzaV9OQTRfVXMzQUY5aFVoRTNGWnpXVUEyUU1BbFNYZlp1MkRnQm96ek5NcFE5YnJhZG9RNko4NGlfNmpxME9fbGpiY3kxX0ZUWHlpSFHSAbQBQVVfeXFMTTk2N1p2MDc5ZEkya2Q4blV0T0JFbjZrT3ozM0dBbWI4ZVE5Uno3dXJmbDhCZVRLSEUwb3NXRlRRdjFnOEpZZFhwMExIcDlFZXgzRjVpbGoxQTB",
+              "source": "The Hindu",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-04T14:37:44.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/business-news/rbi-mpc-meeting-live-updates-repo-rate-decision-today-governor-sanjay-malhotra-announcement-12415016#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/xlkvs44xk_rpi-mpc-live_625x300_04_December_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%”. Behind the text is a library photograph. It is not a photograph of this event."
+        },
+        {
+          "headline": "India rejects allegations by Bangladesh government functionaries",
+          "display": "India rejects allegations by Bangladesh government functionaries",
+          "original": "India rejects allegations by Bangladesh government functionaries",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "Times of India · The Hindu",
+          "sourceNames": [
+            "Times of India",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxON2lpZlF6a2tJeVkzdF95MlFUSXJCYWF3eFlLQUcyR1ZBZXkxSVJsLWNSaHlKaVpURm8xa2JldndFUHhpVXhtMjhCdzNyRnV6cm1Sa2I4cW9ObTdjbGRENnpYRUUxa3kyWXJpYmVwbmNQckJYVlEtdTQ3M29yUE5TTjBLU1k0eGNJMU05TnJ4SGdwTnh2RENSSTR1dE9hVlJUTVlteDBIVmEwY29qdUF2VHpvY2JldjNDN0x3dUVkc0HSAccBQVVfeXFMT3FKaU5Od0JZUTIyUFhIWWRxRXQtNVNZODBUd1BjR0M5V3B6bkZuRTJScG9iRDRSS2ZFcTNUSUVsMkRGTC1WQWw",
+          "summary": "‘Unrest rooted in internal situation’: India rejects Bangladesh's interference claims",
+          "summaryFrom": "headline",
+          "feedImage": null,
+          "sources": [
             {
               "link": "https://timesofindia.indiatimes.com/india/unrest-is-rooted-in-internal-developments-india-rejects-bangladeshs-interference-claims/articleshow/136457575.cms",
               "source": "Times of India",
@@ -665,82 +792,18 @@
               "feedImage": null
             }
           ],
-          "published": "2026-12-04T15:09:14.000Z",
+          "published": "2026-12-04T15:01:05.000Z",
           "topic": "india",
           "section": "india",
           "tier": "notable",
-          "score": 9.1,
-          "photo": {
-            "path": "work/photos/india/photo-india-5.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/national/india-rejects-allegations-by-bangladesh-government-functionaries/article71777835.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/5tponf/article71778016.ece/alternates/LANDSCAPE_1200/20261204182L.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
-          "layout": "breaking",
-          "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India rejects allegations by Bangladesh government functionaries”. Behind the text is a library photograph. It is not a photograph of this event."
-        },
-        {
-          "headline": "Plastic notes from April next year? What RBI governor Malhotra said",
-          "display": "Plastic notes from April next year? What RBI governor Malhotra said",
-          "original": "Plastic notes from April next year? What RBI governor Malhotra said",
-          "truncated": false,
-          "usable": true,
-          "category": "INDIA MARKETS",
-          "source": "Times of India · NDTV",
-          "sourceNames": [
-            "Times of India",
-            "NDTV"
-          ],
-          "corroboration": 2,
-          "republishers": [],
-          "owners": [
-            "Bennett, Coleman & Co",
-            "Adani Group"
-          ],
-          "ownerCount": 2,
-          "countries": [
-            "IN"
-          ],
-          "fundings": [
-            "conglomerate"
-          ],
-          "unknownOwners": 0,
-          "concentration": [],
-          "shareReasons": [],
-          "link": "https://timesofindia.indiatimes.com/business/india-business/plastic-notes-from-next-fiscal-year-rbi-targets-april-launch-says-governor-malhotra/articleshow/136450056.cms",
-          "summary": "The Reserve Bank of India has set its sights on rolling out polymer currency notes within the upcoming fiscal year. Governor Sanjay Malhotra revealed that significant progress is being made in this endeavor. The practical implementation will include two billion polymer notes in Rs 10 and Rs 20 denominations, which will coexist with the current paper currency, rather than replacing it.",
-          "feedImage": "https://static.toiimg.com/photo/msid-136450504,imgsize-108690.cms",
-          "sources": [
-            {
-              "link": "https://timesofindia.indiatimes.com/business/india-business/plastic-notes-from-next-fiscal-year-rbi-targets-april-launch-says-governor-malhotra/articleshow/136450056.cms",
-              "source": "Times of India",
-              "feedImage": "https://static.toiimg.com/photo/msid-136450504,imgsize-108690.cms"
-            },
-            {
-              "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPb2RUTGxqbldGdmZ0eFdod040S1FaN0E2UUJMM2E1WnMxNk1JOTRISTh1OGFzQ2xlOEZrZTlIdEtWaUlpMW5idEQ4MG9SNG5XUXVRM3JQZk0yMmFKN2k3OVdaQzZzLVhYSU54V2Z3MS1PTnpDT3JJVEgwMkxNX0hyU3NkVGVUMWhQMC1KVi1OejdnSGQ3Q1ZhRzY0N0Q3U01xbFc5dkpucWhTMFJUcTJYNWxhWXptdUdrVnZn0gHDAUFVX3lxTFBNMWs3VHR3aHMtS3dlSFBJMEtiRVpiNzRfTnZ0b0Z4azNNdWtsZDE2QTZDWFRncEJ2aS0zTGFyX1VKRjBBXzJTcEJqbkc",
-              "source": "NDTV",
-              "feedImage": null
-            }
-          ],
-          "published": "2026-12-04T10:52:54.000Z",
-          "topic": "india",
-          "section": "india",
-          "tier": "notable",
-          "score": 7.65,
+          "score": 8.35,
           "photo": {
             "path": "work/photos/india/photo-india-6.jpg",
             "credit": "Photo: Times of India",
             "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/business/india-business/plastic-notes-from-next-fiscal-year-rbi-targets-april-launch-says-governor-malhotra/articleshow/136450056.cms",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/unrest-is-rooted-in-internal-developments-india-rejects-bangladeshs-interference-claims/articleshow/136457575.cms",
             "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-136450504,imgsize-108690.cms",
+            "url": "https://static.toiimg.com/photo/msid-136458001,imgsize-78946.cms",
             "size": "1280×720",
             "edge": 1280,
             "from": "article"
@@ -748,18 +811,17 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “Plastic notes from April next year? What RBI governor Malhotra said”. Behind the text is a library photograph. It is not a photograph of this event."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India rejects allegations by Bangladesh government functionaries”. Behind the text is a library photograph. It is not a photograph of this event."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "Rajnath Singh invites global defence leaders to Aero India 2027, calls for stronger",
+          "story": "Rajnath Singh invites global defence leaders to Aero India 2027, calls for stronger international partnerships",
           "files": [
             "data/editions/2026-12-04/india/1/slide-1.jpg",
-            "data/editions/2026-12-04/india/1/slide-2.jpg",
-            "data/editions/2026-12-04/india/1/slide-3.jpg"
+            "data/editions/2026-12-04/india/1/slide-2.jpg"
           ],
           "cover": "data/editions/2026-12-04/india/1/slide-1.jpg",
           "alts": "data/editions/2026-12-04/india/1/alt.json",
@@ -770,7 +832,7 @@
         {
           "kind": "carousel",
           "id": "india-2",
-          "story": "Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%",
+          "story": "India announce white-ball squads for Sri Lanka series",
           "files": [
             "data/editions/2026-12-04/india/2/slide-1.jpg",
             "data/editions/2026-12-04/india/2/slide-2.jpg",
@@ -785,7 +847,7 @@
         {
           "kind": "carousel",
           "id": "india-3",
-          "story": "India announce white-ball squads for Sri Lanka series",
+          "story": "India central bank hikes policy rate to 6.00% on inflation risks",
           "files": [
             "data/editions/2026-12-04/india/3/slide-1.jpg",
             "data/editions/2026-12-04/india/3/slide-2.jpg",
@@ -800,7 +862,7 @@
         {
           "kind": "carousel",
           "id": "india-4",
-          "story": "India rejects allegations by Bangladesh government functionaries",
+          "story": "Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%",
           "files": [
             "data/editions/2026-12-04/india/4/slide-1.jpg",
             "data/editions/2026-12-04/india/4/slide-2.jpg",
@@ -815,7 +877,7 @@
         {
           "kind": "carousel",
           "id": "india-5",
-          "story": "Plastic notes from April next year? What RBI governor Malhotra said",
+          "story": "India rejects allegations by Bangladesh government functionaries",
           "files": [
             "data/editions/2026-12-04/india/5/slide-1.jpg",
             "data/editions/2026-12-04/india/5/slide-2.jpg",
@@ -833,6 +895,206 @@
       "id": "world",
       "label": "WORLD",
       "stories": [
+        {
+          "headline": "Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects",
+          "display": "Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects",
+          "original": "Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.theguardian.com/world/2026/dec/04/canada-2030-emissions-target-ditched-mark-carney-canadian-politics",
+          "summary": "Carney says previous climate goals don't meet current challenges facing Canada, while Bill C-39, which speeds major projects approvals, clears a key House of Commons vote.",
+          "summaryFrom": "standfirst",
+          "feedImage": "https://i.guim.co.uk/img/media/4c88d1add099c6c3b3ded55639b8edc0d08fe00e/488_0_5807_4648/master/5807.jpg?width=140&quality=85&auto=format&fit=max&s=6a367353f78b6f4d6d6f1c95863c4e81",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/28e8/live/0562ea60-ef65-11f1-8d3a-df41663ad6e4.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/04/canada-2030-emissions-target-ditched-mark-carney-canadian-politics",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/4c88d1add099c6c3b3ded55639b8edc0d08fe00e/488_0_5807_4648/master/5807.jpg?width=140&quality=85&auto=format&fit=max&s=6a367353f78b6f4d6d6f1c95863c4e81"
+            }
+          ],
+          "published": "2026-12-04T05:24:32.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 11.1,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/28e8/live/0562ea60-ef65-11f1-8d3a-df41663ad6e4.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects”. Behind the text is a library photograph. It is not a photograph of this event."
+        },
+        {
+          "headline": "Venezuela opposition figure Edmundo González returns from exile after escaping Maduro crackdown",
+          "display": "Venezuela opposition figure Edmundo González returns from exile after escaping Maduro crackdown",
+          "original": "Venezuela opposition figure Edmundo González returns from exile after escaping Maduro crackdown",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.theguardian.com/world/2026/dec/04/edmundo-gonzalez-returns-exile-venezuela",
+          "summary": "He is seen by many as the rightful winner of disputed 2024 elections, which were claimed by Nicolás Maduro.",
+          "summaryFrom": "standfirst",
+          "feedImage": "https://i.guim.co.uk/img/media/0b338470eff279d20abe4d5ce47c2a38769747c1/559_0_5160_4128/master/5160.jpg?width=140&quality=85&auto=format&fit=max&s=0c08937ba595818c6f7e43dcd9656a78",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c3702117kdj5o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3b65/live/158f41d0-ef9d-11f1-9475-63e4841fc6c1.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/04/edmundo-gonzalez-returns-exile-venezuela",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/0b338470eff279d20abe4d5ce47c2a38769747c1/559_0_5160_4128/master/5160.jpg?width=140&quality=85&auto=format&fit=max&s=0c08937ba595818c6f7e43dcd9656a78"
+            }
+          ],
+          "published": "2026-12-04T14:14:50.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.85,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c3702117kdj5o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/3b65/live/158f41d0-ef9d-11f1-9475-63e4841fc6c1.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Venezuela opposition figure Edmundo González returns from exile after escaping Maduro crackdown”. Behind the text is a library photograph. It is not a photograph of this event."
+        },
+        {
+          "headline": "Hong Kong court finds ex-husband and in-laws guilty of influencer Abby Choi’s murder",
+          "display": "Hong Kong court finds ex-husband and in-laws guilty of influencer Abby Choi’s murder",
+          "original": "Hong Kong court finds ex-husband and in-laws guilty of influencer Abby Choi’s murder",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account"
+          ],
+          "link": "https://www.theguardian.com/world/2026/dec/04/hong-kong-court-finds-ex-husband-and-in-laws-guilty-of-influencer-abby-chois",
+          "summary": "The case sent shockwaves through Hong Kong due to Choi's prominence and the violent nature of her death.",
+          "summaryFrom": "standfirst",
+          "feedImage": "https://i.guim.co.uk/img/media/962d506f4d063080e6b467704b3ebd5f23760cd7/0_29_816_653/master/816.jpg?width=140&quality=85&auto=format&fit=max&s=2163f929b0b9b782aac381b617ac7dc2",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/ckm2my74gn6ro?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c48f/live/251f4960-eefd-11f1-a5b4-fff2d6983830.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/04/hong-kong-court-finds-ex-husband-and-in-laws-guilty-of-influencer-abby-chois",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/962d506f4d063080e6b467704b3ebd5f23760cd7/0_29_816_653/master/816.jpg?width=140&quality=85&auto=format&fit=max&s=2163f929b0b9b782aac381b617ac7dc2"
+            }
+          ],
+          "published": "2026-12-04T05:24:48.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.6,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/ckm2my74gn6ro?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/c48f/live/251f4960-eefd-11f1-a5b4-fff2d6983830.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Hong Kong court finds ex-husband and in-laws guilty of influencer Abby Choi’s murder”. Behind the text is a library photograph. It is not a photograph of this event."
+        },
         {
           "headline": "UK, France ambassadors summoned by Russia after ‘fake’ call",
           "display": "UK, France ambassadors summoned by Russia after ‘fake’ call",
@@ -863,7 +1125,8 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.aljazeera.com/video/newsfeed/2026/12/4/uk-france-ambassadors-summoned-by-russia-after-fake-call?traffic_source=rss",
-          "summary": "Russia summons UK and French ambassadors over an alleged plot to seize Russian territory that both countries call fake.",
+          "summary": "The UK and France dismissed it as fake, but the Kremlin reacts angrily to a transcript, purporting to be a conversation between UK Prime Minister Andy Burnham and French President Emmanuel Macron.",
+          "summaryFrom": "standfirst",
           "feedImage": null,
           "sources": [
             {
@@ -881,9 +1144,9 @@
           "topic": "world",
           "section": "world",
           "tier": "notable",
-          "score": 8.85,
+          "score": 8.55,
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/photo-world-5.jpg",
             "credit": "Photo: BBC News",
             "license": "publisher",
             "pageUrl": "https://www.bbc.co.uk/news/articles/c6kgvyl8405jo?at_medium=RSS&at_campaign=rss",
@@ -897,13 +1160,71 @@
           "stat": null,
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UK, France ambassadors summoned by Russia after ‘fake’ call”. Behind the text is a library photograph. It is not a photograph of this event."
+        },
+        {
+          "headline": "Ex-NASA Contractor Admits Stealing Lunar Rover Wheel, Tried Selling It Online",
+          "display": "Ex-NASA Contractor Admits Stealing Lunar Rover Wheel, Tried Selling It Online",
+          "original": "Ex-NASA Contractor Admits Stealing Lunar Rover Wheel, Tried Selling It Online",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "NDTV · The Guardian",
+          "sourceNames": [
+            "NDTV",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "GB"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPdFpkenBGTTUyVmVLZ0gxMXdsbmtBNUZnUmlfU0xTZUYwMXRxcmc3UzFuVjg5MEY0QVhZcVZLcHJjWEw4UHFGTG5hR1MyaHAtbTVGcUlNelozZE5GeVo0Y3k2UDQ5LWJIMkJKUEQ1Qk1qcnQwWFlPYmJadmRZcllpRGs0dnlLREY5bC1ZczFESmM2aHJDQ1kyTWVrZ25NTUNzUXQtcWVfUEVobEJjeUh0REh5SW9xTmls0gHAAUFVX3lxTFBtNlhlSjFwcHlBTVR2eUZTb0xpeEh1Q0lrVFBQS1JwOVVoMU1uUVJXaGhCY2tPS2htZ256dVJOXzA2bFRQUHpfazRVUTN0NjB",
+          "summary": "Nasa contractor admits to listing stolen $40,000 lunar rover wheel on Facebook",
+          "summaryFrom": "headline",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPdFpkenBGTTUyVmVLZ0gxMXdsbmtBNUZnUmlfU0xTZUYwMXRxcmc3UzFuVjg5MEY0QVhZcVZLcHJjWEw4UHFGTG5hR1MyaHAtbTVGcUlNelozZE5GeVo0Y3k2UDQ5LWJIMkJKUEQ1Qk1qcnQwWFlPYmJadmRZcllpRGs0dnlLREY5bC1ZczFESmM2aHJDQ1kyTWVrZ25NTUNzUXQtcWVfUEVobEJjeUh0REh5SW9xTmls0gHAAUFVX3lxTFBtNlhlSjFwcHlBTVR2eUZTb0xpeEh1Q0lrVFBQS1JwOVVoMU1uUVJXaGhCY2tPS2htZ256dVJOXzA2bFRQUHpfazRVUTN0NjB",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/us-news/2026/dec/03/nasa-contractor-stolen-lunar-wheel",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/193f67e09587fb36613a463388bfb47651039286/3676_350_1702_1363/master/1702.jpg?width=140&quality=85&auto=format&fit=max&s=35da75e5e0d80a8efd5930b40f0f1347"
+            }
+          ],
+          "published": "2026-12-04T13:56:27.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "photoError": "every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ex-NASA Contractor Admits Stealing Lunar Rover Wheel, Tried Selling It Online”. Behind the text is a brand graphic of concentric rings and a halftone pattern."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "UK, France ambassadors summoned by Russia after ‘fake’ call",
+          "story": "Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects",
           "files": [
             "data/editions/2026-12-04/world/1/slide-1.jpg",
             "data/editions/2026-12-04/world/1/slide-2.jpg",
@@ -914,84 +1235,64 @@
           "caption": "data/editions/2026-12-04/caption-world-1.txt",
           "commentOn": "",
           "commentFile": ""
-        }
-      ]
-    },
-    {
-      "id": "science",
-      "label": "SCIENCE",
-      "stories": [
-        {
-          "headline": "What is Russia's Sarov nuclear arms research centre, where five staff were killed?",
-          "display": "What is Russia's Sarov nuclear arms research centre, where five staff were killed?",
-          "original": "What is Russia's Sarov nuclear arms research centre, where five staff were killed?",
-          "truncated": false,
-          "usable": true,
-          "category": "SCIENCE",
-          "source": "Reuters · The Times of India",
-          "sourceNames": [
-            "Reuters",
-            "The Times of India"
-          ],
-          "corroboration": 2,
-          "republishers": [],
-          "owners": [
-            "Thomson Reuters (Trust Principles)",
-            "Bennett, Coleman & Co"
-          ],
-          "ownerCount": 2,
-          "countries": [
-            "GB",
-            "IN"
-          ],
-          "fundings": [
-            "trust",
-            "conglomerate"
-          ],
-          "unknownOwners": 0,
-          "concentration": [],
-          "shareReasons": [],
-          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaXhWVS1ESkVHam02UkpZaV9wTW9GZUVMODJhcWtFN3JPNEdma21MdnNrbEdyZUlLZDlTcmNRb2tKSHV3ZXF2dVR2TTBTcGR3TncwOE9rMWdNZ1ZncXN0M1ZieXQxMmpxNW9tSHlZT2RadmR5UFF4MXhia0FwV1YyU0JmUnVDblAxc3ZUOVJ0dkdPUExNNnVPb19odnlCcktWbVEzdTlwcHFoYU45S0dzNVBfczRicDVtZ3RfUmlB?oc=5",
-          "summary": "What is Russia's Sarov nuclear arms research centre, where five staff were killed? &nbsp;&nbsp; Reuters",
-          "feedImage": null,
-          "sources": [
-            {
-              "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaXhWVS1ESkVHam02UkpZaV9wTW9GZUVMODJhcWtFN3JPNEdma21MdnNrbEdyZUlLZDlTcmNRb2tKSHV3ZXF2dVR2TTBTcGR3TncwOE9rMWdNZ1ZncXN0M1ZieXQxMmpxNW9tSHlZT2RadmR5UFF4MXhia0FwV1YyU0JmUnVDblAxc3ZUOVJ0dkdPUExNNnVPb19odnlCcktWbVEzdTlwcHFoYU45S0dzNVBfczRicDVtZ3RfUmlB?oc=5",
-              "source": "Reuters",
-              "feedImage": null
-            },
-            {
-              "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQRmxPS1kxZmFORzlJM2RWWnVNZXUtYS1MWWhkSVplZV8takRqUTViX0x5aXlHRzlfR3R6WlJwV1J0SnRoelBkcXNHMXdKTGM2VUJsVTFPMjNzX1ZKOWVTOE1yMVl6aHEzVzBDUURWMXBTek1Uc2ZNNlRXYWhKUUR1UlprLWhEdHhTdHJrRWlMQ0U0cmFsTGxWbjNTQlZqa2JxbFM2M0NLNFJOLTlUOUNOaHJPOGV3eERKY0U2dEg2UzJfclJsSzZFQVJ6cDZGYXhpOGlpZXQ2b3FpOHZMa09IZWUxNHPSAeoBQVVfeXFMTnBpNlFoRmlYWlVza19NU2pvc1RlR3R0X0JWa2Z",
-              "source": "The Times of India",
-              "feedImage": null
-            }
-          ],
-          "published": "2026-12-04T11:59:33.000Z",
-          "topic": "science",
-          "section": "science",
-          "tier": "lead",
-          "score": 14.65,
-          "articlePhotoError": "Reuters: HTTP 429; The Times of India: HTTP 429",
-          "photoError": "a library photograph would misrepresent a story about people in harm (searched \"(none)\")",
-          "photo": null,
-          "layout": "breaking",
-          "stat": null,
-          "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “What is Russia's Sarov nuclear arms research centre, where five staff were killed?”. Behind the text is a brand graphic of concentric rings and a halftone pattern."
-        }
-      ],
-      "posts": [
+        },
         {
           "kind": "carousel",
-          "id": "science-1",
-          "story": "What is Russia's Sarov nuclear arms research centre, where five staff were killed?",
+          "id": "world-2",
+          "story": "Venezuela opposition figure Edmundo González returns from exile after escaping Maduro crackdown",
           "files": [
-            "data/editions/2026-12-04/science/1/slide-1.jpg",
-            "data/editions/2026-12-04/science/1/slide-2.jpg"
+            "data/editions/2026-12-04/world/2/slide-1.jpg",
+            "data/editions/2026-12-04/world/2/slide-2.jpg",
+            "data/editions/2026-12-04/world/2/slide-3.jpg"
           ],
-          "cover": "data/editions/2026-12-04/science/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-04/science/1/alt.json",
-          "caption": "data/editions/2026-12-04/caption-science-1.txt",
+          "cover": "data/editions/2026-12-04/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/world/2/alt.json",
+          "caption": "data/editions/2026-12-04/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Hong Kong court finds ex-husband and in-laws guilty of influencer Abby Choi’s murder",
+          "files": [
+            "data/editions/2026-12-04/world/3/slide-1.jpg",
+            "data/editions/2026-12-04/world/3/slide-2.jpg",
+            "data/editions/2026-12-04/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/world/3/alt.json",
+          "caption": "data/editions/2026-12-04/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "UK, France ambassadors summoned by Russia after ‘fake’ call",
+          "files": [
+            "data/editions/2026-12-04/world/4/slide-1.jpg",
+            "data/editions/2026-12-04/world/4/slide-2.jpg",
+            "data/editions/2026-12-04/world/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/world/4/alt.json",
+          "caption": "data/editions/2026-12-04/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "Ex-NASA Contractor Admits Stealing Lunar Rover Wheel, Tried Selling It Online",
+          "files": [
+            "data/editions/2026-12-04/world/5/slide-1.jpg",
+            "data/editions/2026-12-04/world/5/slide-2.jpg",
+            "data/editions/2026-12-04/world/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/world/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/world/5/alt.json",
+          "caption": "data/editions/2026-12-04/caption-world-5.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -999,12 +1300,9 @@
     }
   ],
   "warnings": [
-    "TOP STORIES: no photo — a library photograph would misrepresent a story about people in harm (searched \"(none)\")",
-    "TOP STORIES: \"A weakening labor market The economy lost 6,…\" was shortened to fit the card.",
-    "TOP STORIES: no photo — no image matched the story closely enough (searched \"office towers business district\")",
-    "INDIA: \"Rajnath Singh invites global defence leaders…\" was shortened to fit the card.",
-    "SCIENCE: no photo — a library photograph would misrepresent a story about people in harm (searched \"(none)\")",
-    "Feeds that failed: guardian-world: HTTP 403; indian-express: HTTP 403; guardian-business: HTTP 403",
-    "6 of 10 pictures are the outlets' own photographs, used without a licence and credited to them by name. A rights holder can issue a takedown against these."
+    "TOP STORIES: also carried by TradingView — not counted as corroboration.",
+    "WORLD: no photo — every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
+    "Feeds that failed: indian-express: HTTP 403",
+    "9 of 13 pictures are the outlets' own photographs, used without a licence and credited to them by name. A rights holder can issue a takedown against these."
   ]
 }
