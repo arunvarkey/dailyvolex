@@ -2727,6 +2727,48 @@ ok('the subject cap survives the pass that fills empty slots', (() => {
   })(), 'every post in an edition goes to one account on one morning');
 }
 
+/* "was shortened to fit the card" said that something had been removed and
+   not what — which is the only part that matters to the person approving. */
+ok('a shortened headline says what it lost', (() => {
+  const w = warningsFor({ sections: [{ label: 'TOP', stories: [{
+    display: 'The economy lost 6,000 jobs in November as wage growth continued',
+    original: 'The economy lost 6,000 jobs in November as wage growth continued to slow',
+    truncated: true, corroboration: 2 }] }] });
+  return w.some(x => /it lost “to slow”/.test(x));
+})(), 'two words, and the sentence that was left said the opposite');
+
+/* ── Whose wording goes on the card ───────────────────────────────
+ *
+ * It was whichever outlet published last. On 2026-12-04 a card was offered
+ * reading "Plastic notes from April next year? What RBI governor Malhotra
+ * said" — a link on the outlet's page, and on a card a question put to
+ * somebody who cannot ask it back.
+ */
+{
+  const { isTeaser, bestWording } = await import('./lib/select.mjs');
+  ok('a headline that asks instead of telling is a teaser',
+    isTeaser('Plastic notes from April next year? What RBI governor Malhotra said')
+    && isTeaser("What is Russia's Sarov nuclear arms research centre, where five staff were killed?")
+    && isTeaser('Here’s what the new tax rules mean for salaried workers'.replace('’', "'")));
+  ok('a headline that states something is not',
+    !isTeaser('Reserve Bank of India MPC hikes repo rates by 50 basis points to 6%')
+    && !isTeaser('RBI to introduce polymer banknotes from April, governor says'));
+
+  const items = [
+    { title: 'Plastic notes from April next year? What RBI governor Malhotra said', published: 300 },
+    { title: 'RBI to introduce polymer banknotes from April, governor says',          published: 200 },
+    { title: 'RBI plans polymer notes in the next fiscal year',                       published: 100 },
+  ];
+  ok('the statement is printed, not the tease, whichever came last',
+    bestWording(items).title === 'RBI to introduce polymer banknotes from April, governor says',
+    'publishing last is a fact about a clock');
+  ok('and among statements the newest still wins',
+    bestWording(items.slice(1)).published === 200);
+  ok('when every outlet teased, the story still runs',
+    bestWording([items[0]]).title === items[0].title,
+    'this chooses between what was published; it never refuses it');
+}
+
 /* Top never had the subject rule, and Top is the post people see. It went
    out with three cards about one Brazilian election, written three ways by
    three outlets. Clustering cannot catch that: the three share 0.38 to 0.44

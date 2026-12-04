@@ -16,6 +16,25 @@
  * Pure. An edition in, lines out.
  */
 
+/* What a shortened headline lost, in the outlet's own words.
+ *
+ * "was shortened to fit the card" told the owner that something had been
+ * removed and not what, which is the only part that matters. One went into
+ * an approval issue having lost "to slow" from "wage growth continued to
+ * slow" — two words, and the sentence that was left said the opposite. Seeing
+ * the two words is what would have caught it; being told that some words
+ * were missing did not. */
+function shortenedHow(story) {
+  const shown = String(story.display || story.headline || '').trim();
+  const whole = String(story.original || '').replace(/\s+/g, ' ').trim();
+  const at = shown ? whole.indexOf(shown) : -1;
+  if (at < 0) return 'was shortened to fit the card.';
+  const before = whole.slice(0, at).trim(), after = whole.slice(at + shown.length).trim();
+  const lost = [before, after].filter(Boolean).join(' … ').replace(/^[\s,;:–—-]+/, '');
+  if (!lost) return 'was shortened to fit the card.';
+  return `was shortened — it lost “${lost.length > 90 ? lost.slice(0, 88) + '…' : lost}”.`;
+}
+
 /* The rule the whole list exists for: the pipeline's confidence is not
    evidence, and the owner is the one deciding. Nothing here is a blocker —
    every one of these posts can still go out. They are stated so that the
@@ -33,7 +52,7 @@ export function doubtsAbout(edition) {
         out.push(`${tag}also carried by ${story.republishers.join(', ')}`
           + ' — not counted as corroboration.');
       for (const c of (story.concentration || [])) out.push(`${tag}${c}`);
-      if (story.truncated) out.push(`${who} was shortened to fit the card.`);
+      if (story.truncated) out.push(`${who} ${shortenedHow(story)}`);
       if (story.photoError) out.push(`${tag}no photo — ${story.photoError}`);
       // Used anyway, because a small photograph beats none — but said, because
       // it will look soft on the card and the owner is the one approving it.

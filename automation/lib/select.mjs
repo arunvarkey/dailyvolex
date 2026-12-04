@@ -434,13 +434,47 @@ function freshnessScore(ts, now) {
   return 0;
 }
 
+/* A headline that withholds what it knows.
+ *
+ *     "Plastic notes from April next year? What RBI governor Malhotra said"
+ *     "What is Russia's Sarov nuclear arms research centre, where five staff
+ *      were killed?"
+ *
+ * On the outlet's own page that is a link, and the answer is one tap away.
+ * On a card it is a question put to somebody who cannot ask it back: there
+ * is nothing to tap, so the card has told them nothing.
+ */
+export function isTeaser(title) {
+  const t = String(title || '').trim();
+  if (/\?\s*$/.test(t)) return true;                       // ends by asking
+  if (/\?\s+\S/.test(t)) return true;                      // asks, then dangles
+  if (/^(what|why|how|who|when|where|which)\b/i.test(t)) return true;
+  if (/\b(here'?s|here is) (what|why|how)\b/i.test(t)) return true;
+  if (/\bwhat\b.{0,50}\b(said|says|means|to know|we know)\s*$/i.test(t)) return true;
+  return false;
+}
+
+/* Whose wording goes on the card.
+ *
+ * It was whichever outlet published last, which is a fact about a clock. A
+ * cluster is several newsrooms' headlines for one event, and when one of
+ * them states it and another teases it, the statement is the one to print.
+ * Among statements the newest still wins, since it is the likeliest to
+ * carry the latest figure. When every outlet teased, the newest goes out as
+ * before — this chooses between what was published and never refuses it. */
+export function bestWording(items) {
+  const newestFirst = (items || []).slice()
+    .sort((a, b) => (b.published || 0) - (a.published || 0));
+  return newestFirst.find(i => !isTeaser(i.title)) || newestFirst[0];
+}
+
 export function rankClusters(clusters, { now = Date.now(), weights = null } = {}) {
   return clusters.map(c => {
     const newest = Math.max(...c.items.map(i => i.published || 0));
     const outlets = independentSources(c.items.map(i => i.source));
     const sources = outlets.count;
     const weight = Math.max(...c.items.map(i => i.weight || 1));
-    const lead = c.items.slice().sort((a, b) => (b.published || 0) - (a.published || 0))[0];
+    const lead = bestWording(c.items);
 
     // What the story IS now leads the ranking. The old score knew only how
     // well covered a story was, how fresh, and how much its feed was
