@@ -4,9 +4,10 @@
  * Posts nothing. Writes an edition — data/editions/<id>/edition.json — which
  * every stage after this one reads. Safe to run as often as you like.
  *
- *   node automation/shortlist.mjs [--count 3] [--fixtures] [--quiet]
+ *   node automation/shortlist.mjs [--india 7] [--world 5] [--fixtures] [--quiet]
  *                                 [--no-record]  measure without using the day up
  *                                 [--breaking] [--min-sources 3] [--max-age 1.5]
+ *                                 [--sections]   the old shape: Top, then a section each
  *
  * --breaking is the watch mode: it looks only for a story that several
  * independent newsrooms have carried in the last hour or two, and exits
@@ -18,9 +19,10 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { fetchFeed, parseFeed } from './lib/rss.mjs';
-import { selectStories, selectSections, rankEligible } from './lib/select.mjs';
-import { sectionOf } from './lib/sections.mjs';
+import { fetchAll, parseFeed } from './lib/rss.mjs';
+import { selectStories, selectSections, selectDesks, rankEligible } from './lib/select.mjs';
+import { sectionOf, deskOfCluster, kickerSection } from './lib/sections.mjs';
+import { framingOf } from './lib/narrative.mjs';
 import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { standfirstFor } from './lib/voice.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
@@ -79,13 +81,20 @@ async function loadFromFixtures(feeds) {
 }
 
 async function loadFromNetwork(feeds) {
-  const results = await Promise.all(feeds.map(f => fetchFeed(f)));
-  const items = [], errors = [];
+  const results = await fetchAll(feeds);
+  const items = [], errors = [], counts = {};
   for (const r of results) {
     items.push(...r.items);
+    counts[r.feed.id] = r.items.length;
     if (r.error) errors.push(`${r.feed.id}: ${r.error}`);
+    /* Answered, and had nothing in it. A feed address that has moved very
+       often still answers — with the site's front page, or an empty
+       channel — so there is no error to report and the outlet simply
+       stops being read. It is reported exactly like a failure, because to
+       the edition it is one. */
+    else if (!r.items.length) errors.push(`${r.feed.id}: answered, with no stories in it`);
   }
-  return { items, errors };
+  return { items, errors, counts };
 }
 
 async function main() {
@@ -106,7 +115,7 @@ async function main() {
   const { feeds } = await readJson(join(HERE, 'feeds.json'), { feeds: [] });
   if (!feeds.length) throw new Error('no feeds configured');
 
-  const { items, errors } = FLAG('fixtures')
+  const { items, errors, counts = null } = FLAG('fixtures')
     ? await loadFromFixtures(feeds)
     : await loadFromNetwork(feeds);
 
@@ -158,12 +167,28 @@ async function main() {
     : null;
   if (learnedNote) log(`ranking with what ${weightsFile.sample || '?'} measured posts taught it`);
 
-  const sections = sectioned
-    ? selectSections(items, { history, count, perSection, minSources, maxAgeHours,
-                              rejected, weights: learned })
-    : null;
+  /* Two desks, India first, and no mixed front page.
+   *
+   * The daily edition was Top stories drawn from everything, then a section
+   * per subject. On the morning the first post went out, Top was three
+   * foreign stories and India had one. Now every story is on one of two
+   * desks and India's is the larger; what a story is about still goes above
+   * its headline. --sections keeps the old shape for anybody who wants it. */
+  const desked = sectioned && !FLAG('sections');
+  const quota = {
+    india: Math.max(0, Math.min(12, parseInt(arg('india', '7'), 10) || 7)),
+    world: Math.max(0, Math.min(12, parseInt(arg('world', '5'), 10) || 5)),
+  };
+
+  const sections = !sectioned ? null
+    : desked
+      ? selectDesks(items, { history, quota, minSources, maxAgeHours,
+                             rejected, weights: learned })
+      : selectSections(items, { history, count, perSection, minSources, maxAgeHours,
+                                rejected, weights: learned });
   const chosen = sections
-    ? sections.find(s => s.id === 'top').clusters
+    // The lead desk's stories, or Top's in the old shape.
+    ? ((sections.find(s => s.id === 'top') || sections[0])?.clusters || [])
     : (() => {
         rankEligible(items, { now: Date.now(), maxAgeHours, rejected, weights: learned });
         return selectStories(items, { history, count, minSources, maxAgeHours,
@@ -210,16 +235,34 @@ async function main() {
 
   const toStory = c => {
     const h = makeHeadline(c.lead.title);
+    const desk = deskOfCluster(c);
+    const second = secondLine(c, h.display);
     return {
       headline: h.headline,
       display: h.display,
       original: c.lead.title,
       truncated: h.truncated,
+      lostAttribution: !!h.lostAttribution,
       usable: h.usable,
       // The label follows the section the story was sorted into, not only
       // the feed it arrived on — they are decided by different rules and
       // had been allowed to disagree.
-      category: categoryFor(c.lead.topic, c.lead.title, sectionOf(c.lead.topic, c.lead.title)),
+      category: categoryFor(c.lead.topic, c.lead.title,
+        desked ? kickerSection(c.lead.topic, c.lead.title, desk)
+               : sectionOf(c.lead.topic, c.lead.title)),
+      desk,
+      /* How each newsroom told it, and what differs between them.
+       *
+       * The card carries one outlet's sentence. Which one, and what the
+       * others said instead, was thrown away at this line on every story:
+       * the owner approved a wording without ever seeing that another
+       * outlet attributed the same claim, or gave a different toll, or is
+       * owned by the company the story is about. lib/narrative.mjs lays
+       * them side by side. Shown to the owner only — nothing published
+       * names an outlet. */
+      framing: framingOf(c.items || [], c.lead,
+        { headline: h.display, summary: second.summary || '', desk }),
+      conflicts: (c.conflicts || []).map(x => x.why),
       source: sourceLine(c.sourceNames),
       sourceNames: c.sourceNames,
       corroboration: c.sources,
@@ -251,7 +294,7 @@ async function main() {
       // from the item whose wording won the headline. That item is very often
       // the aggregator's, which has no standfirst at all — and a story with
       // no second line gets a second card with nothing on it.
-      ...secondLine(c, h.display),
+      ...second,
       // The picture the feed itself named, carried through so the renderer
       // does not have to fetch a page that may refuse it.
       feedImage: c.lead.feedImage || null,
@@ -266,7 +309,7 @@ async function main() {
         .values()].slice(0, 4),
       published: c.newest ? new Date(c.newest).toISOString() : null,
       topic: c.lead.topic,
-      section: sectionOf(c.lead.topic, c.lead.title),
+      section: desked ? desk : sectionOf(c.lead.topic, c.lead.title),
       // Where this sits in the hierarchy — lead, significant, notable, minor.
       // On the approval issue so the editorial judgement is visible and can
       // be argued with, rather than being a number nobody can see.
@@ -275,7 +318,16 @@ async function main() {
     };
   };
 
-  const stories = chosen.map(toStory);
+  /* Every cluster is turned into a story once, and every story that is
+     offered is in `stories` — on two desks that is both of them. It used to
+     be Top's three only, so the log printed three of fifteen and only those
+     three were remembered as offered. */
+  const built = sections
+    ? sections.map(s => ({ id: s.id, label: s.label, stories: s.clusters.map(toStory) }))
+    : null;
+  const stories = built && desked ? built.flatMap(s => s.stories)
+    : built ? (built.find(s => s.id === 'top') || built[0]).stories
+    : chosen.map(toStory);
 
   /* The rejection log. Counts alone would only say the filters are busy; the
      titles are the point, because that is how a rule that is wrong becomes
@@ -323,8 +375,9 @@ async function main() {
     // What the posts that went out taught the ranking, in one line, so the
     // approval issue can say it rather than leaving it in a file.
     learned: learnedNote,
-    sections: sections
-      ? sections.map(s => ({ id: s.id, label: s.label, stories: s.clusters.map(toStory) }))
+    feeds: counts,
+    sections: built
+      ? built
       // A breaking story is one story, and it still belongs to a section —
       // it is world news or India news like any other.
       : [{ id: stories[0]?.section || 'top',
@@ -363,7 +416,7 @@ async function main() {
 
   log(`\nshortlist (${stories.length}):`);
   for (const s of stories) {
-    log(`  [${s.tier}] [${s.corroboration} source${s.corroboration > 1 ? 's' : ''}] ${s.headline}`);
+    log(`  ${desked ? `{${s.desk}} ` : ''}[${s.tier}] [${s.corroboration} source${s.corroboration > 1 ? 's' : ''}] ${s.headline}`);
     log(`     ${s.source}${s.truncated ? '  (shortened)' : ''}${s.usable ? '' : '  !! too short to use'}`);
     if (s.ownerCount != null) {
       // Say how many outlets have a recorded owner. "2 newsrooms, 1 owner"
@@ -376,6 +429,8 @@ async function main() {
         + `${s.fundings.length ? ' · ' + s.fundings.join(', ') : ''}`);
     }
     for (const w of s.concentration || []) log(`     !! ${w}`);
+    // How it was told: what differs between the outlets' own wordings.
+    for (const w of s.framing?.notes || []) log(`     ?? ${w}`);
   }
   log(`\nrefused ${rejected.length} of ${items.length} by the editorial rules:`);
   for (const [rule, b] of Object.entries(byRule).sort((a, b) => b[1].count - a[1].count)) {

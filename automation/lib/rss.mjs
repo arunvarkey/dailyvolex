@@ -139,6 +139,13 @@ export function parseFeed(xml, feed) {
       feedId: feed.id,
       topic: feed.topic,
       requireTopical: !!feed.requireTopical,
+      /* Which desk the feed itself says its stories belong on.
+         `national` is an outlet's own India section — its editors filed the
+         story as home news and that is taken as decided. `leans` is weaker:
+         an Indian outlet's business page, say, where a headline that names
+         no place is taken to be about here. lib/sections.mjs reads both. */
+      national: !!feed.national,
+      leans: feed.leans || null,
       weight: typeof feed.weight === 'number' ? feed.weight : 1,
     });
   }
@@ -176,4 +183,47 @@ export async function fetchFeed(feed, { timeoutMs = 15000, fetchImpl = fetch } =
   } finally {
     clearTimeout(timer);
   }
+}
+
+/* Read every feed: different sites at once, one site's feeds in turn.
+ *
+ * All of them used to go out in a single burst. Twelve of the feeds are
+ * searches of one aggregator, and twelve requests to one host inside the
+ * same hundred milliseconds is the shape a rate limiter is built to refuse —
+ * an afternoon of repeated runs ended with that host answering 429 and 503
+ * and the edition losing half its stories. So requests are grouped by host:
+ * the hosts run side by side, and within a host each waits for the one
+ * before it, with a pause between. One retry, after a longer pause, for the
+ * two answers that mean "slow down" rather than "no".
+ *
+ * `sleep` and `fetchOne` are injected so this can be tested without a clock
+ * or a network.
+ */
+export async function fetchAll(feeds, {
+  gapMs = 400, retryMs = 4000,
+  fetchOne = fetchFeed,
+  sleep = ms => new Promise(r => setTimeout(r, ms)),
+} = {}) {
+  const hostOf = f => { try { return new URL(f.url).hostname; } catch { return String(f.url); } };
+  const byHost = new Map();
+  for (const f of feeds) {
+    const h = hostOf(f);
+    if (!byHost.has(h)) byHost.set(h, []);
+    byHost.get(h).push(f);
+  }
+
+  const results = new Map();
+  await Promise.all([...byHost.values()].map(async group => {
+    for (const [i, feed] of group.entries()) {
+      if (i) await sleep(gapMs);
+      let r = await fetchOne(feed);
+      if (/^HTTP (429|503)$/.test(r.error || '')) {
+        await sleep(retryMs);
+        r = await fetchOne(feed);
+      }
+      results.set(feed, r);
+    }
+  }));
+  // In the order the feeds are listed, whatever order they answered in.
+  return feeds.map(f => results.get(f));
 }

@@ -121,9 +121,15 @@ async function getFootage(url, out) {
 
 async function main() {
   const edition = await load(ROOT, arg('edition'));
-  const wanted = arg('section', 'top');
-  const section = edition.sections.find(s => s.id === wanted)
-    || (edition.sections.length === 1 ? edition.sections[0] : null);
+  /* The lead section unless one is named. That was "top", and a daily
+     edition no longer has a section called that: it has two desks, and the
+     first of them is the lead. A section that IS named and is not there is
+     still an error — only the default follows the edition. */
+  const named = arg('section', null);
+  const wanted = named && !(named === 'top' && !edition.sections.some(s => s.id === 'top'))
+    ? named : null;
+  const section = wanted ? edition.sections.find(s => s.id === wanted)
+    : edition.sections[0];
   if (!section) throw new Error(
     `no section "${wanted}" in this edition — it has ${edition.sections.map(s => s.id).join(', ')}`);
 

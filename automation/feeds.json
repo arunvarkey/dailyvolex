@@ -1,5 +1,5 @@
 {
-  "comment": "Free, public RSS feeds, no API keys. This is a general news channel, and the mix here decides what the account is about. It used to be five crypto feeds out of nineteen — more than world news — which is why two of three top stories came out crypto. There are no dedicated crypto feeds any more: crypto reaches the account the way any other vertical does, when a general or business desk judges it worth carrying. 'topic' drives the section and the on-screen category. 'aggregator' marks a feed that republishes other outlets — the real publisher is read out of the title so it is not counted as an independent source. 'requireTopical' applies the finance gate, which belongs only on finance feeds, whose tech and lifestyle sections would otherwise leak in.",
+  "comment": "Free, public RSS feeds, no API keys. This is a general news channel, and the mix here decides what the account is about. It used to be five crypto feeds out of nineteen — more than world news — which is why two of three top stories came out crypto. There are no dedicated crypto feeds any more: crypto reaches the account the way any other vertical does, when a general or business desk judges it worth carrying. 'topic' drives the section and the on-screen category. 'aggregator' marks a feed that republishes other outlets — the real publisher is read out of the title so it is not counted as an independent source. 'requireTopical' applies the finance gate, which belongs only on finance feeds, whose tech and lifestyle sections would otherwise leak in. 'national' marks an outlet's own India section: its editors filed the story as home news, so it goes on the India desk whatever places its headline names. 'leans' is weaker — an Indian outlet's business page, where a headline naming no place is taken to be about here. The world feeds are deliberately not all British and American: a story told by outlets in three countries is a different check from one told by three outlets in London, and the approval issue shows who told it.",
   "feeds": [
     {
       "id": "bbc-world",
@@ -47,11 +47,68 @@
       "url": "https://news.google.com/rss/search?q=world+news+when:12h&hl=en-IN&gl=IN&ceid=IN:en"
     },
     {
+      "id": "dw-world",
+      "name": "DW",
+      "topic": "world",
+      "weight": 1.5,
+      "url": "https://rss.dw.com/rdf/rss-en-world"
+    },
+    {
+      "id": "france24",
+      "name": "France 24",
+      "topic": "world",
+      "weight": 1.5,
+      "url": "https://www.france24.com/en/rss"
+    },
+    {
+      "id": "npr-world",
+      "name": "NPR",
+      "topic": "world",
+      "weight": 1.4,
+      "url": "https://feeds.npr.org/1004/rss.xml"
+    },
+    {
+      "id": "cbc-world",
+      "name": "CBC",
+      "topic": "world",
+      "weight": 1.3,
+      "url": "https://www.cbc.ca/webfeed/rss/rss-world"
+    },
+    {
+      "id": "cna-asia",
+      "name": "CNA",
+      "topic": "world",
+      "weight": 1.4,
+      "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511"
+    },
+    {
+      "id": "straitstimes-world",
+      "name": "The Straits Times",
+      "topic": "world",
+      "weight": 1.2,
+      "url": "https://www.straitstimes.com/news/world/rss.xml"
+    },
+    {
+      "id": "scmp",
+      "name": "South China Morning Post",
+      "topic": "world",
+      "weight": 1.2,
+      "url": "https://www.scmp.com/rss/91/feed"
+    },
+    {
+      "id": "dawn",
+      "name": "Dawn",
+      "topic": "world",
+      "weight": 1.1,
+      "url": "https://www.dawn.com/feeds/home"
+    },
+    {
       "id": "thehindu-national",
       "name": "The Hindu",
       "topic": "india",
       "weight": 1.8,
-      "url": "https://www.thehindu.com/news/national/feeder/default.rss"
+      "url": "https://www.thehindu.com/news/national/feeder/default.rss",
+      "national": true
     },
     {
       "id": "ndtv-top",
@@ -65,7 +122,8 @@
       "name": "The Indian Express",
       "topic": "india",
       "weight": 1.6,
-      "url": "https://indianexpress.com/section/india/feed/"
+      "url": "https://news.google.com/rss/search?q=when:12h+allinurl:indianexpress.com&hl=en-IN&gl=IN&ceid=IN:en",
+      "aggregator": true
     },
     {
       "id": "toi-top",
@@ -81,6 +139,80 @@
       "weight": 1.2,
       "aggregator": true,
       "url": "https://news.google.com/rss/search?q=india+when:12h&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "id": "hindustan-times",
+      "name": "Hindustan Times",
+      "topic": "india",
+      "weight": 1.5,
+      "national": true,
+      "url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml"
+    },
+    {
+      "id": "india-today",
+      "name": "India Today",
+      "topic": "india",
+      "weight": 1.4,
+      "national": true,
+      "url": "https://www.indiatoday.in/rss/1206578"
+    },
+    {
+      "id": "news18-india",
+      "name": "News18",
+      "topic": "india",
+      "weight": 1.2,
+      "national": true,
+      "url": "https://www.news18.com/commonfeeds/v1/eng/rss/india.xml"
+    },
+    {
+      "id": "theprint-india",
+      "name": "ThePrint",
+      "topic": "india",
+      "weight": 1.4,
+      "national": true,
+      "url": "https://theprint.in/category/india/feed/"
+    },
+    {
+      "id": "gnews-nation",
+      "name": "Google News",
+      "topic": "india",
+      "weight": 1.3,
+      "aggregator": true,
+      "national": true,
+      "url": "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "id": "pti",
+      "name": "Press Trust of India",
+      "topic": "india",
+      "weight": 1.6,
+      "aggregator": true,
+      "url": "https://news.google.com/rss/search?q=when:12h+allinurl:ptinews.com&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "id": "gnews-india-independent",
+      "name": "Google News",
+      "topic": "india",
+      "weight": 1.4,
+      "aggregator": true,
+      "url": "https://news.google.com/rss/search?q=(site:thewire.in+OR+site:scroll.in+OR+site:thenewsminute.com+OR+site:deccanherald.com+OR+site:tribuneindia.com)+when:12h&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "id": "thehindu-business",
+      "name": "The Hindu",
+      "topic": "business",
+      "weight": 1.3,
+      "leans": "india",
+      "url": "https://www.thehindu.com/business/feeder/default.rss"
+    },
+    {
+      "id": "mint",
+      "name": "Mint",
+      "topic": "business",
+      "weight": 1.1,
+      "leans": "india",
+      "requireTopical": true,
+      "url": "https://www.livemint.com/rss/news"
     },
     {
       "id": "bbc-business",

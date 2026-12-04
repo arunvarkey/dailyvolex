@@ -15,9 +15,12 @@ on:
 
   workflow_dispatch:
     inputs:
-      count:
-        description: 'How many stories to shortlist'
-        default: '3'
+      india:
+        description: 'How many India stories to offer'
+        default: '7'
+      world:
+        description: 'How many international stories to offer'
+        default: '5'
       measure:
         description: 'Measure only — do not use up the day'
         type: boolean
@@ -35,9 +38,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # Sections multiplied the work: one carousel became up to seven, each a
-    # cover plus a card per story, each card its own headless Chrome and its
-    # own image search. Fifteen minutes was sized for a single carousel.
+    # A post per story, on two desks — India, then International — up to a
+    # dozen of them, each card its own headless Chrome and its own image
+    # search. Fifteen minutes was sized for a single carousel.
     timeout-minutes: 30
 
     steps:
@@ -53,7 +56,8 @@ jobs:
       - name: Pick today's stories
         id: pick
         run: |
-          node automation/shortlist.mjs --count "${{ inputs.count || '3' }}" \
+          node automation/shortlist.mjs \
+            --india "${{ inputs.india || '7' }}" --world "${{ inputs.world || '5' }}" \
             ${{ inputs.measure && '--no-record' || '' }}
 
       - name: Draw the cards

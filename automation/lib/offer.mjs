@@ -50,6 +50,61 @@ function storyLine(s) {
     + (s.link ? `\n  ${s.link}` : '');
 }
 
+/* How each newsroom told it — the wordings side by side, with who owns each.
+ *
+ * The card carries one outlet's sentence, and until this block existed the
+ * owner approved it without seeing any of the others. A wording is only
+ * "the" wording until it is next to somebody else's: one says the army
+ * killed twelve, another says the army says it did. Reading down this list
+ * is the check, and it takes about as long as reading the headline twice.
+ *
+ * Open by default when there is something to look at, closed when the
+ * outlets simply agree. */
+const FUNDING = {
+  conglomerate: 'part of a conglomerate', commercial: 'a media company',
+  trust: 'trust-owned', cooperative: 'a newsroom cooperative',
+  state: 'state-funded', reader: 'reader-funded', unknown: 'owner not on record',
+};
+
+function framingBlock(story) {
+  const versions = story.framing?.versions || [];
+  if (versions.length < 2) return '';
+  const notes = story.framing?.notes || [];
+  const owners = new Set(versions.map(v => v.owner).filter(Boolean)).size;
+  const countries = new Set(versions.map(v => v.country).filter(Boolean)).size;
+
+  const row = v => {
+    const who = v.owner
+      ? `${v.owner} · ${FUNDING[v.funding] || v.funding}${v.country ? ` · ${v.country}` : ''}`
+      : v.republisher ? 'carries other outlets’ copy — not counted' : FUNDING.unknown;
+    const flags = [
+      v.used ? '**on the card**' : '',
+      v.claim ? 'attributes it' : '',
+      v.loaded?.length ? `loaded: ${v.loaded.map(w => `“${w}”`).join(', ')}` : '',
+    ].filter(Boolean).join(' · ');
+    return `- **${v.source}** — _${who}_\n  ${v.link ? `[${v.title}](${v.link})` : v.title}`
+      + (flags ? `\n  ${flags}` : '');
+  };
+
+  return [
+    `<details${notes.length ? ' open' : ''}>`,
+    `<summary><b>How it was told</b> — ${versions.length} outlets`
+      + (owners ? `, ${owners} owner${owners === 1 ? '' : 's'}` : '')
+      + (countries ? `, ${countries} countr${countries === 1 ? 'y' : 'ies'}` : '')
+      + (notes.length ? ` · <b>${notes.length} to check</b>` : '')
+      + '</summary>',
+    '',
+    ...notes.map(n => `> ⚠️ ${n}`),
+    notes.length ? '' : null,
+    versions.map(row).join('\n'),
+    '',
+    '</details>',
+    // A blank line each side, kept inside this one string so the joiner
+    // below cannot drop it: without one, GitHub reads the caption that
+    // follows as part of this HTML block and prints its asterisks.
+  ].filter(x => x != null).join('\n').replace(/^/, '\n') + '\n';
+}
+
 function refusedBlock(refusals) {
   const rules = Object.entries(refusals?.byRule || {});
   if (!rules.length) return '';
@@ -89,7 +144,8 @@ function dailyIssue(edition, { raw, read }) {
         st => (st.display || st.headline) === post.story) || {};
 
       return join([
-        `<details${post.id.endsWith('-1') && section.id === 'top' ? ' open' : ''}>`,
+        // The first post offered is open; the rest are a tap away.
+        `<details${section === sections[0] && post.id.endsWith('-1') ? ' open' : ''}>`,
         `<summary><b>${section.label}</b> — ${post.story || '(untitled)'}`
           + ` · ${slides.length} card${slides.length === 1 ? '' : 's'}`
           + ` · post with <code>/approve ${post.id}</code></summary>`,
@@ -113,6 +169,8 @@ function dailyIssue(edition, { raw, read }) {
             + ' cards with it.\n'
           : '',
         storyLine(story),
+        '',
+        framingBlock(story),
         '',
         captionBlock(read(post.caption)),
         '</details>',
@@ -143,13 +201,22 @@ function dailyIssue(edition, { raw, read }) {
       refusedBlock(edition.refusals) ? `\n${refusedBlock(edition.refusals)}` : '',
       '',
       '---',
-      '**To post, comment** `/approve <section>` — for example `/approve top business` —'
-        + ' or name a single post, `/approve top-2`.',
-      '`/approve all` posts everything. A bare `/approve` posts Top stories only.',
-      reels.length
-        ? 'Add `reel` to post the reel as well — `/approve top reel`. A reel never goes out'
-          + ' on its own, because Instagram accepts no description on one.'
-        : '',
+      (() => {
+        const first = sections.find(s => (s.posts || []).some(p => p.kind === 'carousel'));
+        const lead = first && first.posts.find(p => p.kind === 'carousel');
+        const eg = lead ? lead.id : 'india-1';
+        const hasTop = sections.some(s => s.id === 'top');
+        return [
+          `**To post, comment** \`/approve ${eg}\` for one story,`
+            + ` or \`/approve ${first ? first.id : 'india'}\` for everything under ${first ? first.label : 'INDIA'}.`,
+          '`/approve all` posts everything. A bare `/approve` posts '
+            + (hasTop ? 'Top stories only.' : `the first one only (\`${eg}\`).`),
+          reels.length
+            ? `Add \`reel\` to post the reel as well — \`/approve ${first ? first.id : 'india'} reel\`.`
+              + ' A reel never goes out on its own, because Instagram accepts no description on one.'
+            : '',
+        ].filter(Boolean).join('\n');
+      })(),
       'Anything else, or no reply, and nothing is posted. Close this issue to discard it.',
     ]),
   };

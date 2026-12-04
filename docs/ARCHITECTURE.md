@@ -23,7 +23,7 @@ accreted. Two stages could disagree about a field name and nothing would say
 so until something wrong went out under the channel's name.
 
 **Decisions lived in YAML.** Which sections exist, how the approval issue
-reads, what `/approve top business` means, what actually gets posted — all of
+reads, what `/approve india world` means, what actually gets posted — all of
 it inside workflow `script:` blocks. A decision inside a workflow cannot be run
 on a laptop, so it was always first executed in production, and the tests for
 it worked by string-evaluating JavaScript out of a YAML file. Every expensive
@@ -101,18 +101,35 @@ real bug has been, and purity is what makes them checkable.
 | stage | in | out | |
 |---|---|---|---|
 | `ingest` | feeds | `work/pool.json` | network |
-| `editorial` | pool | `edition.json` | **pure** — rank, cluster, corroborate, section, refuse |
+| `editorial` | pool | `edition.json` | **pure** — rank, cluster, corroborate, sort onto two desks, compare the wordings, refuse |
 | `imagery` | edition | `work/photos/*` | network. Originals never leave `work/` |
 | `compose` | edition + photos | card specs | **pure** — layout, stat, backdrop, alt, caption |
 | `render` | card specs | `slide-*.png` | headless Chrome |
 | `reel` | card specs | `reel.mp4` | ffmpeg |
 | `offer` | edition + assets | the approval issue | **pure** — text in, text out |
-| `plan` | edition + the owner's comment | what to post | **pure** — `/approve top reel` → exactly those |
+| `plan` | edition + the owner's comment | what to post | **pure** — `/approve india reel` → exactly those |
 | `publish` | plan + credentials | Instagram, receipts | the only stage that holds the token |
 | `record` | receipts | `data/ledger.json` | |
 
 A workflow may contain checkout, node, one command, and a push. Nothing else.
 If a workflow has to decide something, the decision belongs in a module.
+
+### Two desks, and how a story was told
+
+The daily edition is two desks — **India**, then **International** — and has
+no mixed front page (`lib/sections.mjs`: `deskOf`, `sortIntoDesks`). Every
+story is on exactly one of them; what it is about is still printed above its
+headline. India's quota is the larger.
+
+For every story `lib/narrative.mjs` lays each outlet's own headline for the
+event side by side with who owns the outlet, and says what differs: a loaded
+word, a claim one outlet attributes and another asserts, figures that do not
+agree, one agency sentence under several mastheads, an outlet whose owner is
+the subject, a foreign story told from one country. It is stored on the story
+as `framing` and shown to the owner — the approval issue and the app's Today
+tab — and never published. It refuses nothing. It steers one choice: which
+outlet's wording goes on the card (`plainestWording`), and whether an outlet
+counts toward corroboration when its owner is the story (it does not).
 
 ## Invariants
 
@@ -158,7 +175,7 @@ Each step leaves the channel working.
    downstream could be built against it before the stages upstream produce it.
 3. ✅ **Empty the YAML.** Every decision is a module now:
    `lib/offer.mjs` (all three approval issues — daily, breaking, correction),
-   `lib/plan.mjs` (what `/approve top reel` posts), `lib/ledger.mjs` (the
+   `lib/plan.mjs` (what `/approve india reel` posts), `lib/ledger.mjs` (the
    permanent record). `publish.mjs` takes the plan and publishes it, reels
    included. Four workflows lost 237 lines between them, and
    `test-workflows.mjs` now fails if a decision creeps back in.

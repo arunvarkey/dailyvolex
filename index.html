@@ -316,6 +316,29 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .today-warn{font-size:.64rem;line-height:1.45;color:var(--ui-text);
   background:var(--warn-bg);border-left:2px solid var(--warn);
   border-radius:4px;padding:.3rem .45rem;margin-top:.1rem}
+/* How each newsroom told it: every outlet's own headline for the story,
+   with who owns the outlet. The one on the card is marked. */
+.today-told{border-top:1px solid var(--ui-border);padding-top:.35rem;margin-top:.15rem}
+.today-told>summary{cursor:pointer;font-size:.68rem;font-weight:700;color:var(--ui-strong);
+  display:flex;justify-content:space-between;gap:.5rem;list-style:none}
+.today-told>summary::-webkit-details-marker{display:none}
+.today-told>summary::before{content:'▸';color:var(--ui-muted);margin-right:.3rem}
+.today-told[open]>summary::before{content:'▾'}
+.today-told>summary span{font-weight:500;color:var(--ui-muted);margin-left:auto}
+.today-told>summary span.has{color:var(--warn);font-weight:700}
+.today-version{padding:.4rem 0 .4rem .55rem;border-left:2px solid var(--ui-border);margin-top:.4rem}
+.today-version.used{border-left-color:var(--tp)}
+.today-vwho{font-size:.64rem;color:var(--ui-muted);line-height:1.4}
+.today-vwho b{color:var(--ui-strong);font-weight:700}
+.today-vsaid{font-size:.74rem;line-height:1.4;color:var(--ui-text);margin-top:.12rem}
+.today-vsaid a{color:inherit;text-decoration:underline;text-decoration-color:var(--ui-border);
+  text-underline-offset:.15em}
+.today-vflags{font-size:.6rem;color:var(--ui-muted);margin-top:.15rem}
+.today-vflags .on{color:var(--tp);font-weight:700}
+.today-vflags .ld{color:var(--warn);font-weight:700}
+.today-desk{font-family:var(--font-head);font-size:.95rem;font-weight:600;color:var(--ui-strong);
+  margin:.7rem 0 .1rem;display:flex;align-items:baseline;gap:.5rem}
+.today-desk span{font-family:inherit;font-size:.66rem;font-weight:500;color:var(--ui-muted)}
 /* One collapsible block per section post. */
 .today-post{background:var(--ui-card);border:1px solid var(--ui-border);
   border-radius:11px;padding:.5rem .55rem;display:flex;flex-direction:column;gap:.45rem}
@@ -615,6 +638,14 @@ aside > *, .right-panel > * { flex-shrink:0 }
   .today-tier{font-size:.68rem;padding:.16rem .45rem;vertical-align:.2em}
   .today-warn{font-size:.92rem;line-height:1.5;padding:.6rem .7rem;border-radius:6px}
   .today-use{font-size:.88rem;padding:.5rem .85rem;border-radius:9px}
+  .today-told{padding-top:.6rem;margin-top:.3rem}
+  .today-told>summary{font-size:.95rem;padding:.25rem 0}
+  .today-version{padding:.55rem 0 .55rem .8rem;margin-top:.6rem;border-left-width:3px}
+  .today-vwho{font-size:.82rem}
+  .today-vsaid{font-size:1.02rem;line-height:1.42;margin-top:.2rem}
+  .today-vflags{font-size:.78rem;margin-top:.25rem}
+  .today-desk{font-size:1.45rem;margin:1.2rem 0 .2rem}
+  .today-desk span{font-size:.86rem}
   .today-cap{font-size:.98rem;line-height:1.6;max-height:260px;color:var(--ui-text);
     padding:.8rem .85rem;border-radius:12px}
   .today-btn{font-size:1.08rem;padding:1rem;border-radius:12px}
@@ -5085,11 +5116,19 @@ async function loadToday() {
        href="${approveUrl(what)}">Approve &amp; post${post.reel ? ' (with the reel)' : ''}</a>`;
   };
 
+  // "INDIA" → "India": the label is set in capitals for the cards.
+  const deskName = l => { const t = String(l || ''); return t ? t[0] + t.slice(1).toLowerCase() : ''; };
+
   let flat = -1;
   const blocks = posts.map((post, pi) => {
     const stories = post.stories || [post];
     const slides = post.images || (post.image ? [post.image] : []);
-    const label = post.sectionLabel || (post.kind === 'correction' ? 'CORRECTION' : 'POST');
+    /* What the story is about, which is what the card says above its
+       headline. This used to be the section's name — fine when the sections
+       were subjects, but on two desks every post under India would be
+       labelled INDIA, under a heading that already says India. */
+    const label = (stories[0] && stories[0].category) || post.sectionLabel
+      || (post.kind === 'correction' ? 'CORRECTION' : 'POST');
     const cap = captions[pi];
 
     const storyHtml = stories.map(st => {
@@ -5099,6 +5138,41 @@ async function loadToday() {
         ? `${st.ownerCount} owner${st.ownerCount > 1 ? 's' : ''}`
           + (st.unknownOwners ? ` +${st.unknownOwners} unknown` : '')
         : '';
+      /* How it was told. Every outlet's own headline for this story, who
+         owns the outlet, and what differs between them — computed by
+         lib/narrative.mjs when the story was picked and stored on it, so
+         this screen and the approval issue cannot disagree. Open when there
+         is something to check; a tap away when the outlets simply agree. */
+      const fr = st.framing || {};
+      const versions = Array.isArray(fr.versions) ? fr.versions : [];
+      const notes = Array.isArray(fr.notes) ? fr.notes : [];
+      const FUND = { conglomerate:'part of a conglomerate', commercial:'a media company',
+        trust:'trust-owned', cooperative:'a newsroom cooperative', state:'state-funded',
+        reader:'reader-funded' };
+      const safe = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '';
+      const told = versions.length > 1 ? `<details class="today-told"${notes.length ? ' open' : ''}>
+          <summary>How it was told<span class="${notes.length ? 'has' : ''}">${versions.length} outlets${
+            notes.length ? ` · ${notes.length} to check` : ''}</span></summary>
+          ${notes.map(w => `<div class="today-warn">${esc(w)}</div>`).join('')}
+          ${versions.map(v => {
+            const who = v.owner
+              ? `${v.owner} · ${FUND[v.funding] || v.funding || ''}${v.country ? ' · ' + v.country : ''}`
+              : v.republisher ? 'carries other outlets’ copy — not counted' : 'owner not on record';
+            const flags = [
+              v.used ? '<span class="on">on the card</span>' : '',
+              v.claim ? 'attributes it' : '',
+              (v.loaded || []).length ? `<span class="ld">loaded: ${
+                v.loaded.map(w => '“' + esc(w) + '”').join(', ')}</span>` : '',
+            ].filter(Boolean).join(' · ');
+            return `<div class="today-version${v.used ? ' used' : ''}">
+              <div class="today-vwho"><b>${esc(v.source)}</b> — ${esc(who)}</div>
+              <div class="today-vsaid">${safe(v.link)
+                ? `<a target="_blank" rel="noopener" href="${esc(safe(v.link))}">${esc(v.title)}</a>`
+                : esc(v.title)}</div>
+              ${flags ? `<div class="today-vflags">${flags}</div>` : ''}
+            </div>`;
+          }).join('')}
+        </details>` : '';
       return `<div class="today-story">
         <p>${tierPill(st.tier)}${esc(st.display || st.headline)}</p>
         <div class="today-meta">
@@ -5107,11 +5181,20 @@ async function loadToday() {
           ${esc(st.source || '')}
         </div>
         ${(st.concentration||[]).map(w=>`<div class="today-warn">${esc(w)}</div>`).join('')}
+        ${told}
         <button class="today-use" data-story="${flat}">Edit this one</button>
       </div>`;
     }).join('');
 
-    return `<details class="today-post" ${pi === 0 ? 'open' : ''}>
+    /* A heading where the desk changes: India, then International. The
+       posts are a flat list underneath it, as they always were. */
+    const firstOfDesk = pi === 0 || posts[pi - 1].section !== post.section;
+    const inDesk = posts.filter(p => p.section === post.section).length;
+    const deskHead = firstOfDesk && new Set(posts.map(p => p.section)).size > 1
+      ? `<h3 class="today-desk">${esc(deskName(post.sectionLabel))}<span>${inDesk} post${
+          inDesk === 1 ? '' : 's'}</span></h3>` : '';
+
+    return `${deskHead}<details class="today-post" ${pi === 0 ? 'open' : ''}>
       <summary><b>${esc(label)}</b> ${esc(post.headline || '')}<span class="today-count">${
         slides.length} card${slides.length === 1 ? '' : 's'}${
         post.reel ? ' · reel' : ''}</span></summary>

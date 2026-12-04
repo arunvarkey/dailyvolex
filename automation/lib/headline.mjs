@@ -22,6 +22,7 @@
 const MAX = 140;
 
 import { hasNewsVerb } from './verbs.mjs';
+import { losesAttribution } from './narrative.mjs';
 
 /* Outlet furniture that carries no information. */
 const TRAILING_SOURCE = /\s*[|–—-]\s*(reuters|bloomberg|cnbc|coindesk|cointelegraph|decrypt|the block|economic times|moneycontrol|mint|livemint|business standard|ndtv profit|et now|the hindu|times of india|investing\.com|cryptoticker|yahoo finance|bbc news|al jazeera|ndtv)\s*$/i;
@@ -218,7 +219,14 @@ function trimClause(t, max) {
     for (let i = cuts.length - 1; i >= 0; i--) {
       const head = t.slice(0, cuts[i]).trim();
       if (head.length <= max && head.length >= max * 0.45
-          && head.split(' ').length >= 4 && endsWell(head, { figureOk: true })) return head;
+          && head.split(' ').length >= 4 && endsWell(head, { figureOk: true })
+          /* Never the cut that removes who said it. "Twelve militants were
+             killed in an overnight operation in the border district, the
+             army says" loses four words at its last comma and becomes this
+             channel's own statement that twelve militants were killed. Every
+             word left is still the outlet's, and the sentence is no longer
+             the one it published. */
+          && !losesAttribution(t, head)) return head;
     }
   }
   return t;
@@ -271,6 +279,12 @@ export function makeHeadline(raw, { max = MAX } = {}) {
     display: out,
     original: raw,
     truncated,
+    /* The shortening removed who said it. trimClause refuses such a cut
+       when any other will do; when none will, the hard trim takes the end
+       of the sentence regardless, and the end is where "…, police say"
+       lives. Not refused — the owner may know it to be established — but
+       it is the one shortening that has to be said in so many words. */
+    lostAttribution: truncated && losesAttribution(tidied, out),
     // A headline cut so hard it lost its verb is not worth posting; flag it
     // for review rather than quietly publishing a fragment.
     usable: out.split(' ').length >= 4 && out.length >= 20,

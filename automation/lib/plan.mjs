@@ -8,14 +8,16 @@
  *
  * The vocabulary:
  *
- *   /approve                  the top section's carousel, and nothing else
- *   /approve top business     those two carousels
- *   /approve all              every section's carousel
- *   /approve top reel         the top carousel AND the top reel
- *   /approve all reel         every carousel, and a reel wherever there is one
+ *   /approve                  the first post offered, and nothing else
+ *   /approve india-2          that one story
+ *   /approve india            every post on the India desk
+ *   /approve india world      both desks
+ *   /approve all              every post in the edition
+ *   /approve india reel       those posts AND the reel that goes with them
  *
- * Naming nothing posts Top stories only: the conservative reading of an
- * ambiguous approval, and what the command has always meant.
+ * Naming nothing posts one story: the conservative reading of an ambiguous
+ * approval. (While editions still had a mixed TOP STORIES section, a bare
+ * /approve meant that section; where an edition has one, it still does.)
  *
  * `reel` never posts a reel on its own. Instagram does not accept a
  * description on a reel, so a reel that went out without its carousel would
@@ -72,8 +74,12 @@ export function plan(edition, comment, {
   else if (named.length) chosen = [...new Set(named.flatMap(matches))];
   else                   chosen = carousels.filter(p => p.section === 'top');
 
-  // An edition with no section called "top" — a correction, or a breaking
-  // post — still has to be approvable by a bare /approve.
+  /* An edition with no section called "top" still has to be approvable by a
+     bare /approve — and that is every edition now. The daily one is two
+     desks, India and International, with no mixed front page; a correction
+     and a breaking post never had one. A bare /approve there means the first
+     post offered and nothing else: the most conservative thing the words
+     can mean, which is what an approval that names nothing should get. */
   if (!chosen.length) chosen = [carousels[0]];
 
   if (wantsReel) {

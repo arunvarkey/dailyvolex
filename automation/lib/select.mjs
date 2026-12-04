@@ -7,7 +7,8 @@
  */
 
 import { independentSources, concentrationWarnings } from './outlets.mjs';
-import { sortIntoSections } from './sections.mjs';
+import { sortIntoSections, sortIntoDesks } from './sections.mjs';
+import { plainestWording, conflictsOfInterest } from './narrative.mjs';
 import { tierOf, TIER_POINTS, TIERS } from './importance.mjs';
 import { shareScore, MAX_SHARE_POINTS } from './share.mjs';
 
@@ -312,8 +313,31 @@ export function documentFrequency(titles) {
   // How many headlines that was, so "common" can be a proportion rather
   // than a number that is only right for one size of day.
   df.total = titles.length;
+  /* Words some outlet wrote in lower case, in the middle of a headline.
+   *
+   * "One rare word in common" was written for names — "lula" in three
+   * headlines out of three hundred is a subject. Rarity alone cannot tell a
+   * name from a noun, though, and on a day when "scheme" is in exactly two
+   * headlines, a cabinet's port scheme and a court striking down a bonds
+   * scheme were taken for one story and the second was dropped without a
+   * word. Nobody writes "lula" in lower case; everybody who sets headlines
+   * in sentence case writes "scheme" that way. So a word seen in lower case
+   * anywhere in the day is a common noun, and sharing it is not sharing a
+   * subject — it can still count as one of three, below. */
+  df.plain = new Set();
+  for (const t of titles) {
+    const tokens = String(t || '').split(/\s+/).slice(1);
+    for (const raw of tokens) {
+      const word = raw.replace(/^[^A-Za-z0-9]+/, '');
+      if (/^[a-z]/.test(word)) for (const w of keyWords(word)) df.plain.add(w);
+    }
+  }
   return df;
 }
+
+// Capitalised everywhere and the subject of nothing.
+const CALENDAR = new Set(('monday tuesday wednesday thursday friday saturday sunday january'
+  + ' february march april june july august september october november december').split(' '));
 
 export function subjectsOf(title, df, { min = 2, max = 4 } = {}) {
   const out = new Set();
@@ -325,6 +349,8 @@ export function subjectsOf(title, df, { min = 2, max = 4 } = {}) {
        any two unrelated stories that shared an uncommon verb were taken for
        the same subject, and the second was dropped without a word. */
     if (NEWS_VERBS.has(w)) continue;
+    // A common noun, by the evidence of how the day's headlines wrote it.
+    if (df.plain?.has(w) || CALENDAR.has(w)) continue;
     const n = df.get(w) || 0;
     if (n >= min && n <= max) out.add(w);
   }
@@ -510,18 +536,38 @@ export function isTeaser(title) {
  * carry the latest figure. When every outlet teased, the newest goes out as
  * before — this chooses between what was published and never refuses it. */
 export function bestWording(items) {
-  const newestFirst = (items || []).slice()
-    .sort((a, b) => (b.published || 0) - (a.published || 0));
-  return newestFirst.find(i => !isTeaser(i.title)) || newestFirst[0];
+  const byNewest = (a, b) => (b.published || 0) - (a.published || 0);
+  const newestFirst = (items || []).slice().sort(byNewest);
+  const real = newestFirst.filter(i => !isTeaser(i.title));
+  /* And among the real ones, the plainest — not simply the latest.
+   *
+   * The newest wording won, whatever it said. So when one outlet wrote
+   * "Opposition leader slams government over prices" a minute after another
+   * wrote "Opposition leader criticises government over prices", the card
+   * said "slams": the channel took its verb from whoever published last.
+   * lib/narrative.mjs chooses between them — no loaded word over a loaded
+   * one, an outlet with no stake over one whose owner is the story, a
+   * wording that says who is claiming a thing over one that asserts it —
+   * and the newest only breaks the tie that is left. */
+  return plainestWording(real.length ? real : newestFirst, { prefer: byNewest })
+    || newestFirst[0];
 }
 
 export function rankClusters(clusters, { now = Date.now(), weights = null } = {}) {
   return clusters.map(c => {
     const newest = Math.max(...c.items.map(i => i.published || 0));
     const outlets = independentSources(c.items.map(i => i.source));
-    const sources = outlets.count;
     const weight = Math.max(...c.items.map(i => i.weight || 1));
     const lead = bestWording(c.items);
+    /* An outlet whose owner is the subject is not a second opinion.
+     *
+     * A story about a share sale by Reliance, carried by The Hindu and by
+     * Moneycontrol, counted as two independent newsrooms. Moneycontrol is
+     * Reliance. It carried the story and is named as having carried it; it
+     * does not count toward the number that decides whether the story is
+     * corroborated enough to publish. */
+    const conflicts = conflictsOfInterest(outlets.names, lead.title);
+    const sources = Math.max(0, outlets.count - conflicts.length);
 
     // What the story IS now leads the ranking. The old score knew only how
     // well covered a story was, how fresh, and how much its feed was
@@ -553,7 +599,8 @@ export function rankClusters(clusters, { now = Date.now(), weights = null } = {}
       // How many of those newsrooms this channel can actually name an owner
       // for. Two sites nobody has heard of agreeing with each other is not
       // corroboration.
-      knownSources: outlets.known,
+      knownSources: Math.max(0, outlets.known - conflicts.filter(x => x.owner).length),
+      conflicts,
       // One name per newsroom. Printing both "Times of India" and "The Times
       // of India" on a card does not just look careless, it is the inflated
       // count written out in words.
@@ -774,4 +821,30 @@ export function selectSections(items, { history = [], count = 3, perSection = 3,
     && !isRepeat(c.lead.title, chosenHere.map(x => ({ title: x.lead.title })));
 
   return sortIntoSections(ranked, { top, perSection, eligible, allowRepeatsInSections });
+}
+
+/* The whole day on two desks: India, then International.
+ *
+ * This replaces the mixed front page for the daily edition. One list is
+ * ranked by one set of rules, as before; what changed is that there is no
+ * post drawn from everything, because "everything" meant whoever the wires
+ * were writing about, and a channel for Indian readers opened with three
+ * foreign stories.
+ *
+ * The bar is the one the sections held, and it is not lowered to fill a
+ * desk: two independent newsrooms, at least one of them a newsroom whose
+ * owner is on record, nothing minor, nothing already posted or offered.
+ */
+export function selectDesks(items, { history = [], quota = { india: 7, world: 5 },
+                                     now = Date.now(), minSources = 2,
+                                     maxAgeHours = 24, rejected = null,
+                                     weights = null } = {}) {
+  const ranked = rankEligible(items, { now, maxAgeHours, rejected, weights });
+  const need = Math.max(2, minSources);
+  const eligible = (c, chosenHere, elsewhere) =>
+    c.sources >= need
+    && c.knownSources >= 1
+    && !isRepeat(c.lead.title, history)
+    && !isRepeat(c.lead.title, elsewhere.map(t => ({ title: t })));
+  return sortIntoDesks(ranked, { quota, eligible });
 }

@@ -253,8 +253,14 @@ export function composeFigure(story, opts = {}) {
  * what it returned was the photograph from card one over half a card of
  * blank paper, which looks broken rather than anything else.
  */
-export function composeDetail(story, opts = {}) {
-  const headline = story.display || story.headline || '';
+/* The second thing a post says, or nothing.
+ *
+ * One function, because two places print it — the second card and the
+ * caption — and a line that was refused for the card (it names an outlet,
+ * or only says the headline again) must not turn up under the picture
+ * instead. */
+export function secondLineOf(story) {
+  const headline = story?.display || story?.headline || '';
   /* The outlet's own line — a standfirst as well as a full sentence, since
      that is how a newspaper sets one and refusing it left the stories that
      had a real second line with a blank second card.
@@ -262,14 +268,20 @@ export function composeDetail(story, opts = {}) {
    * Checked once more here for an outlet's name, because this is the last
    * place before it is drawn: the summary may have come from an older
    * edition, or from a correction, that never went through the choosing. */
-  const names = story.sourceNames?.length ? story.sourceNames
-    : String(story.source || '').split('·');
-  let sentence = standfirst(story?.summary);
-  if (sentence && namesAnOutlet(sentence, names)) sentence = '';
-
+  const names = story?.sourceNames?.length ? story.sourceNames
+    : String(story?.source || '').split('·');
+  const sentence = standfirst(story?.summary);
+  if (!sentence || namesAnOutlet(sentence, names)) return '';
   // Not when it only says the headline again. A second card that repeats the
   // first is the swipe not paying.
-  if (sentence && !sameThing(sentence, headline)) {
+  return sameThing(sentence, headline) ? '' : sentence;
+}
+
+export function composeDetail(story, opts = {}) {
+  const headline = story.display || story.headline || '';
+  const sentence = secondLineOf(story);
+
+  if (sentence) {
     return {
       kind: 'detail',
       params: {

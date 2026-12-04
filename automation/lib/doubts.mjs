@@ -53,6 +53,18 @@ export function doubtsAbout(edition) {
           + ' — not counted as corroboration.');
       for (const c of (story.concentration || [])) out.push(`${tag}${c}`);
       if (story.truncated) out.push(`${who} ${shortenedHow(story)}`);
+      /* The one shortening that changes what is asserted. "…, police say"
+         sits at the end of a sentence, which is where a cut for length
+         lands, and without it the card is the channel saying so itself. */
+      if (story.lostAttribution) out.push(
+        `${who} lost the words that said WHO claims this when it was shortened.`
+        + ' As it stands the card states it as fact.');
+      /* How it was told. Each of these is a difference between the outlets'
+         own wordings of this one event — a loaded word, a claim one of them
+         attributes and another asserts, a figure they do not agree on, an
+         outlet whose owner is the subject. lib/narrative.mjs finds them; the
+         story's own block lists every wording so they can be read. */
+      for (const n of (story.framing?.notes || [])) out.push(`${who} — ${n}`);
       if (story.photoError) out.push(`${tag}no photo — ${story.photoError}`);
       // Used anyway, because a small photograph beats none — but said, because
       // it will look soft on the card and the owner is the one approving it.

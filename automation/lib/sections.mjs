@@ -43,8 +43,103 @@ for (const s of SECTIONS) for (const t of s.topics || []) BY_TOPIC.set(t, s.id);
  * Only the india/world boundary is corrected, because that is where the
  * mistake is both common and obvious. Deciding that a business story is
  * "really" technology is an editorial call this has no business making. */
-const FOREIGN = /\b(kenya|kenyan|nigeria|china|chinese|japan|japanese|korea|korean|russia|russian|ukraine|ukrainian|israel|israeli|gaza|palestin\w+|iran|iranian|iraq|syria|afghan\w*|pakistan\w*|bangladesh\w*|sri lanka\w*|nepal\w*|myanmar|france|french|germany|german|britain|british|uk|england|spain|spanish|italy|italian|canada|canadian|australia\w*|brazil\w*|mexico|egypt|turkey|turkish|saudi|qatar|uae|indonesia\w*|vietnam\w*|thailand|philippines|malaysia|singapore|taiwan|hong kong|europe|european union|eu|nato|united nations|un security council|washington|white house|kremlin|beijing|moscow|london|paris|berlin|tokyo|geneva|brussels)\b/i;
-const HOME = /\b(india|indian|delhi|mumbai|bengaluru|bangalore|chennai|kolkata|hyderabad|kerala|punjab|gujarat|maharashtra|tamil nadu|karnataka|bihar|assam|modi|lok sabha|rajya sabha|supreme court of india|rbi|sebi|nse|bse|sensex|nifty)\b/i;
+/* Places and names, as word lists rather than one long expression.
+ *
+ * These decide which of the two desks a story is offered on, and they were
+ * one line each that nobody could read. "Trump" was not in the first, so a
+ * story about an American trade order that arrived on an Indian feed went out
+ * headed INDIA; "crore" was not in the second, so a story counted in crores
+ * that arrived on a world feed went out headed WORLD NEWS.
+ *
+ * Nothing here is a judgement about importance. It is only where the thing
+ * happened, or whose it is. */
+const ABROAD = [
+  // countries and peoples
+  'kenya', 'kenyan', 'nigeria\\w*', 'china', 'chinese', 'japan', 'japanese', 'korea', 'korean',
+  'north korea\\w*', 'south korea\\w*', 'russia', 'russian', 'ukraine', 'ukrainian',
+  'israel', 'israeli', 'gaza', 'palestin\\w+', 'iran', 'iranian', 'iraq\\w*', 'syria\\w*',
+  'afghan\\w*', 'pakistan\\w*', 'bangladesh\\w*', 'sri lanka\\w*', 'nepal\\w*', 'myanmar',
+  'maldiv\\w+', 'bhutan\\w*', 'france', 'french', 'germany', 'german', 'britain', 'british',
+  'uk', 'england', 'scotland', 'scottish', 'wales', 'ireland', 'irish', 'spain', 'spanish',
+  'italy', 'italian', 'portugal', 'portuguese', 'greece', 'greek', 'netherlands', 'dutch',
+  'belgium', 'belgian', 'sweden', 'swedish', 'norway', 'norwegian', 'denmark', 'danish',
+  'finland', 'finnish', 'poland', 'polish', 'switzerland', 'swiss', 'austria\\w*',
+  'hungar\\w+', 'romania\\w*', 'serbia\\w*', 'czech', 'canada', 'canadian', 'australia\\w*',
+  'new zealand', 'brazil\\w*', 'mexico', 'mexican', 'venezuela\\w*', 'colombia\\w*',
+  'argentin\\w+', 'chile\\w*', 'peru\\w*', 'cuba\\w*', 'egypt\\w*', 'turkey', 'turkish',
+  'saudi', 'qatar\\w*', 'uae', 'yemen\\w*', 'oman\\w*', 'kuwait\\w*', 'bahrain\\w*',
+  'leban\\w+', 'libya\\w*', 'tunisia\\w*', 'morocc\\w+', 'algeria\\w*', 'sudan\\w*',
+  'ethiopia\\w*', 'somalia\\w*', 'congo\\w*', 'ghana\\w*', 'uganda\\w*', 'tanzania\\w*',
+  'south africa\\w*', 'indonesia\\w*', 'vietnam\\w*', 'thailand', 'thai', 'philippines',
+  'filipino', 'malaysia\\w*', 'singapore\\w*', 'taiwan\\w*', 'hong kong', 'cambodia\\w*',
+  'mongolia\\w*', 'kazakh\\w+', 'uzbek\\w+',
+  'america', 'american', 'americans', 'united states', 'u\\.s\\.',
+  // blocs and bodies
+  'europe', 'european', 'european union', 'eu', 'nato', 'united nations',
+  'un security council', 'federal reserve',
+  // capitals and cities that stand for a government or a place
+  'washington', 'white house', 'pentagon', 'capitol hill', 'wall street', 'new york',
+  'california', 'texas', 'florida', 'los angeles', 'chicago', 'silicon valley', 'hollywood',
+  'kremlin', 'beijing', 'shanghai', 'moscow', 'kyiv', 'london', 'paris', 'berlin', 'rome',
+  'madrid', 'tokyo', 'seoul', 'pyongyang', 'geneva', 'brussels', 'vatican', 'jerusalem',
+  'tel aviv', 'tehran', 'riyadh', 'dubai', 'abu dhabi', 'doha', 'kabul', 'islamabad',
+  'karachi', 'lahore', 'dhaka', 'colombo', 'kathmandu', 'cairo', 'nairobi', 'lagos',
+  'johannesburg', 'sydney', 'melbourne', 'toronto', 'ottawa', 'bangkok', 'jakarta',
+  'manila', 'hanoi', 'kuala lumpur', 'istanbul', 'ankara',
+  // people and movements a headline names instead of a country
+  'trump', 'biden', 'putin', 'xi jinping', 'zelensky', 'zelenskyy', 'netanyahu',
+  'starmer', 'macron', 'erdogan', 'hamas', 'hezbollah', 'houthi\\w*', 'taliban',
+];
+
+const AT_HOME = [
+  // the country
+  'india', 'indians', 'indian(?! ocean| wells)', 'bharat',
+  // states and territories
+  'kerala', 'punjab', 'gujarat', 'maharashtra', 'tamil nadu', 'karnataka', 'bihar',
+  'assam', 'uttar pradesh', 'madhya pradesh', 'andhra pradesh', 'telangana',
+  'west bengal', 'odisha', 'rajasthan', 'haryana', 'jharkhand', 'chhattisgarh',
+  'uttarakhand', 'himachal', 'manipur', 'meghalaya', 'mizoram', 'nagaland', 'tripura',
+  'sikkim', 'arunachal', 'ladakh', 'kashmir', 'goa', 'puducherry', 'lakshadweep',
+  // cities
+  'delhi', 'mumbai', 'bengaluru', 'bangalore', 'chennai', 'kolkata', 'hyderabad', 'pune',
+  'ahmedabad', 'jaipur', 'lucknow', 'kanpur', 'nagpur', 'indore', 'bhopal', 'patna',
+  'surat', 'kochi', 'thiruvananthapuram', 'kozhikode', 'coimbatore', 'madurai',
+  'visakhapatnam', 'guwahati', 'chandigarh', 'srinagar', 'noida', 'gurugram', 'gurgaon',
+  'varanasi', 'ayodhya', 'amritsar', 'ranchi', 'raipur', 'bhubaneswar', 'dehradun',
+  'shimla', 'mangaluru', 'mysuru', 'nashik', 'prayagraj',
+  // the names its courts still go by
+  'bombay', 'madras', 'calcutta', 'allahabad',
+  // parliament, government, courts
+  'lok sabha', 'rajya sabha', 'vidhan sabha', 'supreme court of india', 'union cabinet',
+  'union budget', 'union minister', 'union government', 'union home', 'niti aayog',
+  'election commission of india', 'modi', 'amit shah', 'rajnath', 'jaishankar',
+  'sitharaman', 'rahul gandhi', 'sonia gandhi', 'priyanka gandhi', 'kharge', 'kejriwal',
+  'mamata', 'adityanath', 'nitish kumar', 'fadnavis', 'siddaramaiah', 'owaisi', 'tharoor',
+  'gadkari', 'bjp', 'aiadmk', 'dmk', 'shiv sena', 'samajwadi', 'trinamool',
+  // institutions and regulators
+  'rbi', 'sebi', 'nse', 'bse', 'sensex', 'nifty', 'isro', 'drdo', 'aiims', 'icmr', 'upsc',
+  'neet', 'cbse', 'aadhaar', 'upi', 'gst', 'irctc', 'indian railways', 'vande bharat',
+  'dgca', 'trai', 'fssai', 'irdai', 'nhai', 'nclt', 'epfo', 'bcci', 'ipl',
+  // money, the way only one country counts it
+  'crore', 'crores', 'lakh', 'lakhs', 'rupee', 'rupees',
+  // companies that are the story when they are named
+  'tata', 'reliance', 'adani', 'ambani', 'infosys', 'tcs', 'wipro', 'hdfc', 'icici',
+  'jio', 'airtel', 'air india', 'indigo', 'spicejet', 'zomato', 'swiggy', 'paytm',
+  'flipkart', 'mahindra', 'maruti', 'bajaj', 'vedanta', 'ongc', 'ntpc', 'coal india',
+];
+
+const words = list => new RegExp(`\\b(?:${list.join('|')})\\b`, 'i');
+const FOREIGN = words(ABROAD);
+const HOME = words(AT_HOME);
+
+/* Abbreviations that are only themselves in capitals. "us" is a pronoun and
+   "US" is a country; "up" is a direction and "UP" is a state of two hundred
+   million people. Matched with the case they are written in. */
+const FOREIGN_CAPS = /\b(?:US|UN|EU|UK|UAE)\b/;
+const HOME_CAPS = /\b(?:HC|CJI|CM|UP|J&K|AAP|TMC|RJD|NIA|IIT|IIM|LoC)\b|\bRs\.?\s?\d|₹/;
+
+const namesAbroad = h => FOREIGN.test(h) || FOREIGN_CAPS.test(h);
+const namesHome = h => HOME.test(h) || HOME_CAPS.test(h);
 
 /* People killed or attacked. Deliberately about people and nothing wider: a
    rocket that explodes on the pad is a science story, and an outbreak is a
@@ -66,12 +161,75 @@ export function sectionOf(topic, headline) {
      word printed above the headline. It arrived on that feed because of
      where it happened. Five people dying is not a development in science. */
   if (SUBJECT_DESKS.has(base) && LIVES.test(h))
-    return HOME.test(h) && !FOREIGN.test(h) ? 'india' : 'world';
+    return namesHome(h) && !namesAbroad(h) ? 'india' : 'world';
   // A story filed under India that names a foreign place and nothing at home.
-  if (base === 'india' && FOREIGN.test(h) && !HOME.test(h)) return 'world';
-  // And the reverse: a world feed carrying an India story.
-  if (base === 'world' && HOME.test(h) && !FOREIGN.test(h)) return 'india';
+  if (base === 'india' && namesAbroad(h) && !namesHome(h)) return 'world';
+  /* And the reverse: a world feed carrying an India story. A headline that
+     names India and somewhere else — "India and China agree to resume
+     flights" — is home news to the people this channel is for, whichever
+     outlet's world page it was read on. */
+  if (base === 'world' && namesHome(h)) return 'india';
   return base;
+}
+
+/* ── The two desks ────────────────────────────────────────────────
+ *
+ * The day used to open with TOP STORIES, drawn from everything, and then run
+ * India, World, Business, Technology, Science, Health. On the morning the
+ * first post went out, Top was three foreign stories and India had one: the
+ * front page was chosen by rank alone, the wires out-rank everybody on
+ * corroboration, and so the best-placed post of an Indian channel had no
+ * India in it.
+ *
+ * So there are two desks now and no mixed front page. Every story is on
+ * exactly one of them, India first. What a story is ABOUT — business,
+ * technology, health — is still printed above its headline; which desk it is
+ * on is only where it happened.
+ *
+ *   national   the outlet filed it in its own India section. That is the
+ *              outlet's editorial call and it is taken as made: "Jaishankar
+ *              meets Rubio in Washington" is India's news.
+ *   otherwise  the headline decides where it can, and where it names nowhere
+ *              the feed it came from does.
+ */
+export const DESKS = [
+  { id: 'india', label: 'INDIA' },
+  { id: 'world', label: 'INTERNATIONAL' },
+];
+
+/* Topics whose feeds are Indian outlets writing for Indian readers, so a
+   headline that names no place at all is taken to be about here. */
+const HOME_TOPICS = new Set(['india', 'markets-india']);
+
+export function deskOf(topic, headline, { national = false, leans = null } = {}) {
+  if (national) return 'india';
+  const h = String(headline || '');
+  if (namesHome(h)) return 'india';
+  if (namesAbroad(h)) return 'world';
+  if (leans === 'india' || leans === 'world') return leans;
+  return HOME_TOPICS.has(topic) ? 'india' : 'world';
+}
+
+/* What is printed above the headline, as a section id.
+ *
+ * Two different rules decide where a story goes and what it is called, and
+ * they have to agree wherever they are talking about the same thing. A
+ * subject — business, technology, health — is the subject whichever desk
+ * the story is on. A place is the desk: a story the India desk carries is
+ * not headed WORLD NEWS because of a word in its headline. */
+export function kickerSection(topic, headline, desk) {
+  const subject = sectionOf(topic, headline);
+  return (subject === 'india' || subject === 'world' || subject === 'top') ? desk : subject;
+}
+
+/* The desk a whole cluster belongs on. One outlet filing it as national
+   news is enough; otherwise the wording that was chosen decides. */
+export function deskOfCluster(c) {
+  const items = c?.items || [];
+  const lean = items.find(i => i.leans)?.leans || null;
+  return deskOf(c?.lead?.topic, c?.lead?.title, {
+    national: items.some(i => i.national), leans: lean,
+  });
 }
 
 export function sectionLabel(id) {
@@ -174,4 +332,64 @@ export function sortIntoSections(ranked, {
   const worthPosting = s => s.clusters.length > 0;
 
   return out.filter(s => s.id === 'top' || worthPosting(s));
+}
+
+/* Split already-ranked clusters onto the two desks.
+ *
+ * `quota` is how many stories each desk may offer. India's is the larger:
+ * the channel is Indian and so are the people reading it.
+ *
+ * The caps are about what a desk reads like, not about any one story. Seven
+ * India posts of which five are the Sensex is a markets channel, so money
+ * stories are held to a share of the desk — a firm one, kept on the second
+ * pass, because a shorter desk is better than a finance feed. Technology,
+ * science and health are each held to two for the same reason.
+ *
+ * Everything that decides whether a story may be published at all —
+ * corroboration, repeats — is `eligible`, supplied by the caller, exactly as
+ * it is for the sections above.
+ */
+const MONEY_TOPICS = new Set(['business', 'markets-india', 'markets-world', 'crypto']);
+const SUBJECT_TOPICS = new Set(['tech', 'science', 'health']);
+
+export function sortIntoDesks(ranked, {
+  quota = { india: 7, world: 5 },
+  eligible = () => true,
+} = {}) {
+  const df = documentFrequency(ranked.map(c => c.lead.title));
+  const taken = new Set();
+  const elsewhere = [];           // every headline already in the edition
+
+  return DESKS.map(desk => {
+    const want = Math.max(0, quota[desk.id] ?? 0);
+    const chosen = [];
+    const perTopic = new Map();
+    const money = () => chosen.filter(c => MONEY_TOPICS.has(c.lead.topic)).length;
+    // A third of the desk, and never fewer than two.
+    const moneyCap = Math.max(2, Math.floor(want / 3));
+
+    const consider = (strict) => {
+      for (const c of ranked) {
+        if (chosen.length >= want) break;
+        if (taken.has(c)) continue;
+        if (deskOfCluster(c) !== desk.id) continue;
+        if (c.tier === 'minor') continue;
+        const t = c.lead.topic;
+        if (MONEY_TOPICS.has(t) && money() >= moneyCap) continue;
+        if (strict && SUBJECT_TOPICS.has(t) && (perTopic.get(t) || 0) >= 2) continue;
+        // One story per subject, across both desks: they go to one account
+        // on one morning, and nobody reads them as desks.
+        if (elsewhere.some(title => sharesSubject(c.lead.title, title, df))) continue;
+        if (!eligible(c, chosen, elsewhere)) continue;
+        chosen.push(c);
+        taken.add(c);
+        elsewhere.push(c.lead.title);
+        perTopic.set(t, (perTopic.get(t) || 0) + 1);
+      }
+    };
+
+    consider(true);
+    consider(false);
+    return { id: desk.id, label: desk.label, clusters: chosen };
+  }).filter(d => d.clusters.length);
 }

@@ -62,11 +62,15 @@ export const dirFor = id => join(EDITIONS, id);
 /* A new edition, holding the editorial decisions and nothing else. The
    stages after this one add posts; none of them rewrites what is here. */
 export function create({ id, kind = 'daily', sections, refusals = null,
-                         feedErrors = [], pool = 0, learned = null }) {
+                         feedErrors = [], pool = 0, learned = null, feeds = null }) {
   return {
     id, kind,
     builtAt: new Date().toISOString(),
     pool, feedErrors, refusals,
+    // How many items each feed returned, by feed id. A feed that answers
+    // with a web page instead of a feed raises no error and returns nothing,
+    // every day, and this is the only place that shows.
+    ...(feeds ? { feeds } : {}),
     // What the posts that already went out taught the ranking, in one line,
     // so the approval issue can say so. Null until enough have been measured,
     // which is the normal state to start in.

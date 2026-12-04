@@ -36,8 +36,16 @@ import { dueForInsights } from './insights.mjs';
 import { similarity, cluster, selectStories, selectSections, isRepeat, isTopical, isAdvice,
          isSpeculation, isJunk, isPressRelease, isUnverified, isOpinion, isTooThin,
          rankClusters, rankEligible, rejectionReason, cluster as clusterBy,
-         attributionOf, documentFrequency, subjectsOf, sharesSubject } from './lib/select.mjs';
-import { sectionOf, sectionLabel, SECTIONS, sortIntoSections } from './lib/sections.mjs';
+         attributionOf, documentFrequency, subjectsOf, sharesSubject,
+         selectDesks, bestWording } from './lib/select.mjs';
+import { sectionOf, sectionLabel, SECTIONS, sortIntoSections,
+         DESKS, deskOf, deskOfCluster, kickerSection, sortIntoDesks } from './lib/sections.mjs';
+import { loadedWords, isClaim, losesAttribution, figuresByKind, conflictsOfInterest,
+         versionsOf, framingNotes, framingOf, plainestWording } from './lib/narrative.mjs';
+import { doubtsAbout } from './lib/doubts.mjs';
+import { fetchAll } from './lib/rss.mjs';
+import { questionFor } from './caption.mjs';
+import { secondLineOf } from './lib/compose.mjs';
 import { makeHeadline, tidy, sourceLine, categoryFor } from './lib/headline.mjs';
 import { canonicalSource, isRepublisher, independentSources,
          ownerOf, concentrationWarnings } from './lib/outlets.mjs';
@@ -3827,6 +3835,549 @@ ok('nothing in the ffmpeg call goes through a shell', (() => {
   const a = ffmpegArgs({ visual: 'f.mp4', overlay: 'c.png', out: 'o.mp4', seconds: 12 });
   return Array.isArray(a) && a.every(x => typeof x === 'string');
 })());
+
+
+/* ══ Two desks: India, then International ═════════════════════════
+ *
+ * The daily edition used to open with TOP STORIES, drawn from everything.
+ * On the morning the first post went out it was three foreign stories, and
+ * India — on an Indian channel — had one. These are the rules that replaced
+ * it, and the ones a mistake in would put a story under the wrong name. */
+ok('there are two desks, and India is first',
+  DESKS.length === 2 && DESKS[0].id === 'india' && DESKS[1].id === 'world'
+  && DESKS[1].label === 'INTERNATIONAL');
+
+ok('a story that names India is India’s, whichever feed carried it',
+  deskOf('world', 'India and China agree to resume direct flights') === 'india'
+  && deskOf('tech', 'ISRO launches navigation satellite') === 'india'
+  && deskOf('health', 'ICMR flags rise in drug-resistant infections') === 'india');
+ok('a story that names only somewhere else is international, even on an Indian feed',
+  deskOf('india', 'Trump signs order easing chip sales to China') === 'world'
+  && deskOf('india', 'Kenyan cult leader convicted of killing 190 children') === 'world');
+ok('a headline that names nowhere goes where its feed is from',
+  deskOf('india', 'Heavy rain shuts schools for a second day') === 'india'
+  && deskOf('markets-india', 'Gold hits record high') === 'india'
+  && deskOf('tech', 'OpenAI launches new model') === 'world'
+  && deskOf('business', 'Oil prices slip as supply fears ease') === 'world');
+ok('money counted in crores is counted here',
+  deskOf('world', 'Cabinet clears Rs 12,000 crore plan for rural roads') === 'india'
+  && deskOf('business', 'Firm raises 500 crore in new funding') === 'india');
+ok('“US” is a country and “us” is not',
+  deskOf('india', 'US tariffs take effect on steel') === 'world'
+  && deskOf('india', 'Minister tells us to wait for the report') === 'india');
+ok('“UP” is a state only in capitals',
+  deskOf('world', 'Heavy rain lashes UP, three dead') === 'india'
+  && deskOf('world', 'Markets end up after rate decision') === 'world');
+ok('the Indian Ocean is not India',
+  deskOf('world', 'Cyclone warning issued across the Indian Ocean') === 'world');
+ok('an outlet’s own India section is taken at its word',
+  deskOf('india', 'Jaishankar meets Rubio in Washington', { national: true }) === 'india'
+  && deskOf('india', 'US tariffs: exporters seek relief package', { national: true }) === 'india');
+ok('a feed can lean one way without deciding it',
+  deskOf('business', 'Exporters seek relief package', { leans: 'india' }) === 'india'
+  && deskOf('business', 'Wall Street slides on rate fears', { leans: 'india' }) === 'world');
+ok('one outlet filing it as national is enough for the whole cluster', (() => {
+  const lead = { title: 'Washington talks end without a deal', topic: 'world' };
+  return deskOfCluster({ lead, items: [lead, { title: 'x', national: true }] }) === 'india'
+    && deskOfCluster({ lead, items: [lead] }) === 'world';
+})());
+
+ok('what is printed above the headline follows the desk for a place, not for a subject',
+  kickerSection('india', 'US tariffs: exporters seek relief package', 'india') === 'india'
+  && kickerSection('world', 'India and China agree to resume flights', 'india') === 'india'
+  && kickerSection('tech', 'ISRO launches navigation satellite', 'india') === 'tech'
+  && kickerSection('markets-india', 'Sensex closes at record high', 'india') === 'business');
+ok('so an India-desk story is never headed WORLD NEWS',
+  categoryFor('india', 'US tariffs: exporters seek relief package',
+    kickerSection('india', 'US tariffs: exporters seek relief package', 'india')) === 'INDIA'
+  && categoryFor('world', 'Delhi court grants bail in land case',
+    kickerSection('world', 'Delhi court grants bail in land case', 'india')) === 'INDIA');
+
+{
+  const t = Date.now();
+  const two = (title, topic, a = 'BBC News', b = 'Reuters', extra = {}) =>
+    [a, b].map(source => ({ title, source, topic, published: t - 600000, weight: 1, ...extra }));
+  const items = [
+    ...two('Earthquake kills 40 in northern Afghanistan', 'world'),
+    ...two('Ceasefire talks resume in Geneva after months of stalemate', 'world'),
+    ...two('Parliament in Brazil passes sweeping pension reform bill', 'world'),
+    ...two('Germany announces snap election after coalition collapses', 'world'),
+    ...two('Japan raises interest rates for the first time in a decade', 'world'),
+    ...two('Australia bans social media for children under sixteen', 'world'),
+    ...two('Cabinet approves a port expansion scheme for the east coast', 'india', 'The Hindu', 'NDTV'),
+    ...two('Supreme Court strikes down electoral bonds scheme', 'india', 'The Hindu', 'NDTV'),
+    ...two('Heavy rain shuts schools across Kerala for a second day', 'india', 'The Hindu', 'NDTV'),
+  ];
+  const desks = selectDesks(items, { quota: { india: 7, world: 5 }, now: t });
+  const india = desks.find(d => d.id === 'india'), world = desks.find(d => d.id === 'world');
+
+  ok('the edition is the two desks and nothing called top',
+    desks.length === 2 && desks[0].id === 'india' && desks[1].id === 'world'
+    && !desks.some(d => d.id === 'top'));
+  ok('India’s stories are offered however many foreign stories out-rank them',
+    india.clusters.length === 3, `got ${india?.clusters.length}`);
+  ok('every story on the India desk is an India story',
+    india.clusters.every(c => deskOfCluster(c) === 'india'));
+  ok('the international desk stops at its quota',
+    world.clusters.length === 5, `got ${world?.clusters.length}`);
+  ok('no story is on both desks', (() => {
+    const all = desks.flatMap(d => d.clusters.map(c => c.lead.title));
+    return new Set(all).size === all.length;
+  })());
+
+  const thin = selectDesks([
+    ...two('Cabinet approves a port expansion scheme for the east coast', 'india', 'The Hindu', 'NDTV'),
+    { title: 'Governor inaugurates new bridge over the Godavari river', source: 'The Hindu',
+      topic: 'india', published: t - 600000, weight: 1 },
+  ], { now: t });
+  ok('one newsroom is not enough to fill a desk',
+    thin.length === 1 && thin[0].clusters.length === 1);
+
+  const quiet = selectDesks(two('Ceasefire talks resume in Geneva after months of stalemate', 'world'),
+    { now: t });
+  ok('a desk with nothing on it is not offered',
+    quiet.length === 1 && quiet[0].id === 'world');
+
+  // Seven India slots and nine market stories: the desk must not become a
+  // markets feed.
+  const money = [];
+  const names = ['Sensex', 'Nifty', 'Rupee', 'Gold', 'Bond yields', 'Bank shares', 'IT stocks',
+                 'Auto stocks', 'Midcaps'];
+  const moves = ['closes at a record high after a late rally', 'slips for a third straight session',
+    'weakens against the dollar on outflows', 'jumps as buyers return before the festival',
+    'climb after the central bank holds rates', 'lead gains as lenders report profits',
+    'tumble on weak guidance from exporters', 'surge on strong monthly sales numbers',
+    'outperform as small investors pile in'];
+  names.forEach((n, i) => money.push(...two(`${n} ${moves[i]}`, 'markets-india',
+    'The Hindu', 'NDTV')));
+  const heavy = selectDesks([...money,
+    ...two('Supreme Court strikes down electoral bonds scheme', 'india', 'The Hindu', 'NDTV')],
+    { now: t });
+  const onIndia = heavy.find(d => d.id === 'india')?.clusters || [];
+  ok('money stories are held to a share of the desk',
+    onIndia.filter(c => c.lead.topic === 'markets-india').length <= 2
+    && onIndia.some(c => c.lead.topic === 'india'),
+    onIndia.map(c => c.lead.topic).join(','));
+}
+
+/* The India desk wants seven stories out of a pool that shares a great deal
+   of ordinary vocabulary — scheme, court, minister, bill. */
+{
+  const titles = [
+    'Cabinet approves a port expansion scheme for the east coast',
+    'Supreme Court strikes down electoral bonds scheme',
+    'Lula wins fourth term as Brazil president after historic upset',
+    'Brazil’s Lula sworn in before a crowd of thousands',
+    'Heavy rain shuts schools across Kerala for a second day',
+    'Ceasefire talks resume in Geneva after months of stalemate',
+    'Governor signs Monday order on water sharing',
+    'Monday deadline set for tax filings',
+  ];
+  const df = documentFrequency(titles);
+  ok('a common noun in two headlines is not a shared subject',
+    !sharesSubject(titles[0], titles[1], df));
+  ok('a name in two headlines still is',
+    sharesSubject(titles[2], titles[3], df));
+  ok('a day of the week is nobody’s subject',
+    !sharesSubject(titles[6], titles[7], df));
+}
+
+/* A bare /approve on an edition with no "top" in it. */
+{
+  const desk = create({ id: '2026-12-05', sections: [
+    { id: 'india', label: 'INDIA', stories: [{ headline: 'a' }, { headline: 'b' }] },
+    { id: 'world', label: 'INTERNATIONAL', stories: [{ headline: 'c' }] },
+  ] });
+  for (const [sec, n, story] of [['india', 1, 'a'], ['india', 2, 'b'], ['world', 1, 'c']])
+    attachPost(desk, sec, { id: `${sec}-${n}`, kind: 'carousel', section: sec, story,
+      files: [`data/editions/2026-12-05/${sec}/${n}/1.png`], caption: `c-${sec}-${n}.txt` });
+
+  const bare = plan(desk, '/approve');
+  ok('a bare /approve posts the first story and nothing else',
+    !bare.error && bare.posts.length === 1 && bare.posts[0].id === 'india-1');
+  ok('naming a desk posts that desk',
+    plan(desk, '/approve india').posts.map(p => p.id).join() === 'india-1,india-2');
+  ok('naming one story posts one story',
+    plan(desk, '/approve india-2').posts.map(p => p.id).join() === 'india-2');
+  ok('both desks can be named, and all still means all',
+    plan(desk, '/approve india world').posts.length === 3
+    && plan(desk, '/approve all').posts.length === 3);
+  ok('“top” is refused on an edition that has none',
+    /no such section or post: top/.test(plan(desk, '/approve top').error || ''));
+}
+
+/* ══ How it was told ══════════════════════════════════════════════
+ *
+ * Everything published here was written by somebody else, and outlets have
+ * owners. Counting newsrooms answers "did it happen"; it does not answer
+ * "is this the way to say it". */
+ok('a quarrel told as a fight is noticed',
+  loadedWords('Kharge slams Modi over Manipur').map(w => w.word).join() === 'slams'
+  && loadedWords('Opposition hits out at government over prices').length === 1
+  && loadedWords('Rahul blasts Centre over fuel prices').length === 1);
+ok('a blast that is an explosion is not a figure of speech',
+  !loadedWords('Twin blasts kill 12 in Kabul').length
+  && !loadedWords('Twin Blasts Kill 12 In Kabul').length
+  && !loadedWords('Blasts rock Kabul as Taliban mark anniversary').length);
+ok('nor is a car that slams into something',
+  !loadedWords('Car slams into crowd in Germany, two dead').length);
+ok('the authorities’ own words are named as theirs', (() => {
+  const w = loadedWords('Three terrorists neutralised in Kashmir encounter');
+  return w.some(x => x.word === 'neutralised') && w.some(x => x.word === 'encounter')
+    && w.some(x => x.word === 'terrorists');
+})());
+ok('a verdict on the event is noticed',
+  loadedWords('Big relief for Kejriwal as court grants bail').length === 1
+  && loadedWords('Supreme Court upholds Section 6A in landmark verdict').length === 1);
+ok('a plain headline has nothing to flag',
+  !loadedWords('Venezuela frees opposition leader after talks').length
+  && !loadedWords('Rupee hits record low against dollar').length
+  && !loadedWords('Schools reopen in Delhi after smog break').length
+  && !loadedWords('Cabinet approves a port expansion scheme for the east coast').length);
+
+ok('a headline that says who is claiming it is a claim',
+  isClaim('Army says 12 militants killed in overnight operation')
+  && isClaim('Minister denies wrongdoing in land deal')
+  && isClaim('Tariffs not targeted at India: Marco Rubio')
+  && isClaim('Three held for alleged role in exam paper leak'));
+ok('a headline that simply states it is not',
+  !isClaim('12 militants killed in overnight operation')
+  && !isClaim('Venezuela frees opposition leader after talks'));
+
+ok('cutting off who said it is recognised',
+  losesAttribution('Twelve militants killed in operation, the army says',
+                   'Twelve militants killed in operation')
+  && !losesAttribution('Army says twelve militants killed, after a standoff',
+                       'Army says twelve militants killed'));
+{
+  const tail = 'Twelve militants were killed in an overnight operation in the border district'
+    + ' after a three-day standoff with security forces in the hills, the army says';
+  const h = makeHeadline(tail);
+  ok('the shortener will not quietly turn a claim into a fact',
+    tail.length > 140 && (isClaim(h.display) || h.lostAttribution === true), h.display);
+  const head = 'Army says twelve militants were killed in an overnight operation in the border'
+    + ' district, after a three-day standoff with security forces in the hills of the region';
+  const k = makeHeadline(head);
+  ok('and it keeps the attribution where a cut allows it',
+    k.truncated && /^Army says/.test(k.display) && k.lostAttribution === false, k.display);
+  ok('a headline that was never shortened has lost nothing',
+    makeHeadline('Army says 12 militants killed').lostAttribution === false);
+  ok('the owner is told when the words that said who are gone',
+    doubtsAbout({ sections: [{ id: 'india', label: 'INDIA', stories: [
+      { display: 'Twelve militants were killed', corroboration: 2, truncated: true,
+        lostAttribution: true, original: 'Twelve militants were killed, the army says' }] }] })
+      .some(w => /lost the words that said WHO claims this/.test(w)));
+}
+
+ok('the figures in a headline are read by what they count', (() => {
+  const a = figuresByKind('Blast kills five at research centre, 20 injured');
+  const b = figuresByKind('Death toll rises to 7 after blast; at least 12 hurt');
+  return a.killed?.[0] === 5 && a.injured?.[0] === 20 && b.killed?.[0] === 7 && b.injured?.[0] === 12;
+})());
+ok('a percentage is not a death toll',
+  figuresByKind('Sensex falls 2.3% in early trade')['per cent']?.[0] === 2.3
+  && !figuresByKind('Sensex falls 2.3% in early trade').killed);
+
+ok('an outlet whose owner is the story is named as that', (() => {
+  const c = conflictsOfInterest(['Moneycontrol', 'The Hindu', 'NDTV'],
+    'Jio IPO priced at Rs 1,200 a share');
+  return c.length === 1 && c[0].source === 'Moneycontrol' && /Reliance Industries/.test(c[0].why);
+})());
+ok('and so is the other conglomerate’s',
+  conflictsOfInterest(['NDTV', 'The Hindu'], 'Adani Ports wins Colombo terminal contract')
+    .map(c => c.source).join() === 'NDTV');
+ok('a story that is not about the owner raises nothing',
+  !conflictsOfInterest(['Moneycontrol', 'NDTV', 'BBC News', 'Al Jazeera'],
+    'Supreme Court strikes down electoral bonds scheme').length);
+ok('a state outlet is flagged on its own government, not on every government',
+  conflictsOfInterest(['DD News'], 'Union Cabinet clears new pension scheme').length === 1
+  && !conflictsOfInterest(['DD News'], 'British government announces spending review').length
+  && !conflictsOfInterest(['DD News'], 'Five killed in blast at research centre').length);
+
+{
+  const t = Date.now();
+  const mk = (title, source, topic = 'india') =>
+    ({ title, source, topic, published: t - 600000, weight: 1 });
+  const jio = 'Jio sets price band for record share sale';
+  const [two] = rankClusters(cluster([mk(jio, 'Moneycontrol'), mk(jio, 'The Hindu')]), { now: t });
+  ok('an outlet owned by the subject does not count toward corroboration',
+    two.sources === 1 && two.conflicts.length === 1 && two.sourceNames.length === 2,
+    `sources ${two.sources}`);
+  ok('so two outlets, one of them the owner’s, is not enough to publish',
+    !selectDesks([mk(jio, 'Moneycontrol'), mk(jio, 'The Hindu')], { now: t }).length);
+  ok('and a third, independent one makes it two',
+    selectDesks([mk(jio, 'Moneycontrol'), mk(jio, 'The Hindu'), mk(jio, 'NDTV')], { now: t })
+      [0]?.clusters[0]?.sources === 2);
+}
+
+{
+  const newest = (a, b) => (b.published || 0) - (a.published || 0);
+  const pick = list => plainestWording(list, { prefer: newest });
+  ok('the plain wording wins over the loaded one, even when the loaded one is newer',
+    pick([
+      { title: 'Opposition leader slams government over fuel prices', source: 'NDTV', published: 9 },
+      { title: 'Opposition leader criticises government over fuel prices', source: 'The Hindu', published: 5 },
+    ]).source === 'The Hindu');
+  ok('where the outlets split, the wording that says who claims it wins',
+    pick([
+      { title: 'Army kills 12 militants in overnight operation', source: 'NDTV', published: 9 },
+      { title: 'Army says 12 militants killed in overnight operation', source: 'The Hindu', published: 5 },
+      { title: 'Twelve militants killed in overnight operation', source: 'BBC News', published: 4 },
+    ]).source === 'The Hindu');
+  ok('an outlet with no stake is preferred to the owner’s own',
+    pick([
+      { title: 'Jio sets price band for record share sale', source: 'Moneycontrol', published: 9 },
+      { title: 'Jio sets price band for record share sale this month', source: 'The Hindu', published: 5 },
+    ]).source === 'The Hindu');
+  ok('when every wording is loaded, the newest still goes out — and is flagged, not dropped',
+    pick([
+      { title: 'Kharge slams Modi over Manipur', source: 'NDTV', published: 9 },
+      { title: 'Kharge hits out at Modi over Manipur', source: 'The Hindu', published: 5 },
+    ]).source === 'NDTV');
+  ok('with nothing to choose between them, the newest wins as it always did',
+    pick([
+      { title: 'Venezuela frees opposition leader after talks', source: 'BBC News', published: 5 },
+      { title: 'Venezuela releases opposition leader following talks', source: 'Reuters', published: 9 },
+    ]).source === 'Reuters');
+  ok('the wording on the card is chosen this way',
+    bestWording([
+      { title: 'Opposition leader slams government over fuel prices', source: 'NDTV', published: 9 },
+      { title: 'Opposition leader criticises government over fuel prices', source: 'The Hindu', published: 5 },
+    ]).source === 'The Hindu');
+}
+
+{
+  const items = [
+    { title: 'Army says 12 militants killed in overnight operation', source: 'The Hindu', published: 5, link: 'https://h/1' },
+    { title: 'Army kills 12 militants in overnight operation', source: 'NDTV', published: 9, link: 'https://n/1' },
+    { title: 'Army says 12 militants killed in overnight operation', source: 'Deccan Herald', published: 4, link: 'https://d/1' },
+    { title: 'Indian army claims 10 killed in Kashmir gunfight', source: 'BBC News', published: 3, link: 'https://b/1' },
+    { title: 'Army says 12 militants killed in overnight operation', source: 'Hindu', published: 2 },
+    { title: 'Army says 12 militants killed in overnight operation', source: 'Yahoo', published: 1 },
+  ];
+  const lead = items[0];
+  const v = versionsOf(items, lead);
+  ok('one row per newsroom, not per spelling',
+    v.filter(x => /hindu/i.test(x.source)).length === 1 && v.length === 5);
+  ok('the wording on the card is marked, and comes first',
+    v[0].used === true && v[0].source === 'The Hindu' && v.filter(x => x.used).length === 1);
+  ok('every row says who owns the outlet',
+    v.find(x => x.source === 'NDTV').owner === 'Adani Group'
+    && v.find(x => x.source === 'BBC News').country === 'GB');
+  ok('a site that only carries other outlets’ copy is marked as that',
+    v.find(x => x.source === 'Yahoo').republisher === true);
+
+  const f = framingOf(items, lead, { headline: lead.title, desk: 'india' });
+  ok('outlets that disagree on the number are set side by side',
+    f.notes.some(n => /12 killed/.test(n) && /BBC News says 10/.test(n)), f.notes.join(' | '));
+  ok('one sentence under two mastheads is called one report',
+    f.notes.some(n => /The Hindu and Deccan Herald carry the same sentence word for word/.test(n)));
+  ok('an outlet that states flat what the card attributes is pointed out',
+    f.notes.some(n => /keeps this as somebody’s account; NDTV states it as fact/.test(n)));
+  ok('nothing is said about one country on the India desk',
+    !f.notes.some(n => /Told only by/.test(n)));
+
+  const flat = framingOf(items, items[1], { headline: items[1].title, desk: 'india' });
+  ok('and the reverse: a card that asserts what another outlet attributes',
+    flat.notes.some(n => /states this as fact; The Hindu reports it as somebody’s claim/.test(n)));
+}
+
+ok('a foreign story told from one capital is said to be', (() => {
+  const items = [
+    { title: 'Regulator fines a major bank over mis-selling', source: 'BBC News', published: 2 },
+    { title: 'Bank fined by regulator over mis-selling of loans', source: 'The Guardian', published: 1 },
+  ];
+  const world = framingOf(items, items[0], { headline: items[0].title, desk: 'world' });
+  const mixed = framingOf([...items,
+    { title: 'Regulator fines bank over mis-selling', source: 'Al Jazeera', published: 0 }],
+    items[0], { headline: items[0].title, desk: 'world' });
+  return world.notes.some(n => /Told only by British outlets/.test(n))
+    && !mixed.notes.some(n => /Told only by/.test(n));
+})());
+ok('a loaded word on the card is quoted, with the outlet that did without it', (() => {
+  const items = [
+    { title: 'Kharge slams Modi over Manipur violence', source: 'NDTV', published: 2 },
+    { title: 'Kharge criticises Modi over Manipur violence', source: 'The Hindu', published: 1 },
+  ];
+  const n = framingNotes(versionsOf(items, items[0]), { headline: items[0].title, desk: 'india' });
+  return n.some(x => /“slams”/.test(x) && /The Hindu tells it without/.test(x));
+})());
+ok('a loaded word on the second card is flagged too',
+  framingNotes(versionsOf([{ title: 'Court grants bail in land case', source: 'NDTV', published: 1 }]),
+    { headline: 'Court grants bail in land case',
+      summary: 'In a massive setback for the agency, the court said the case was thin.' })
+    .some(x => /second card says “massive/.test(x)));
+ok('outlets that simply agree raise nothing', (() => {
+  const items = [
+    { title: 'Venezuela frees opposition leader after talks', source: 'BBC News', published: 2 },
+    { title: 'Venezuela releases opposition leader following talks', source: 'Al Jazeera', published: 1 },
+  ];
+  return framingOf(items, items[0], { headline: items[0].title, desk: 'world' }).notes.length === 0;
+})());
+
+{
+  const story = {
+    display: 'Army says 12 militants killed in overnight operation', corroboration: 3,
+    source: 'The Hindu · NDTV · BBC News', sourceNames: ['The Hindu', 'NDTV', 'BBC News'],
+    tier: 'lead', link: 'https://h/1', category: 'INDIA', desk: 'india',
+    framing: framingOf([
+      { title: 'Army says 12 militants killed in overnight operation', source: 'The Hindu', published: 5, link: 'https://h/1' },
+      { title: 'Army kills 12 militants in overnight operation', source: 'NDTV', published: 9, link: 'https://n/1' },
+      { title: 'Indian army claims 10 killed in Kashmir gunfight', source: 'BBC News', published: 3, link: 'https://b/1' },
+    ], null, { headline: 'Army says 12 militants killed in overnight operation', desk: 'india' }),
+  };
+  story.framing.versions[0].used = true;
+  const ed = create({ id: '2026-12-05', sections: [
+    { id: 'india', label: 'INDIA', stories: [story] },
+    { id: 'world', label: 'INTERNATIONAL', stories: [{ display: 'Ceasefire talks resume', corroboration: 2 }] },
+  ] });
+  attachPost(ed, 'india', { id: 'india-1', kind: 'carousel', section: 'india', story: story.display,
+    files: ['data/editions/2026-12-05/india/1/1.png'], caption: 'c1.txt' });
+  attachPost(ed, 'world', { id: 'world-1', kind: 'carousel', section: 'world',
+    story: 'Ceasefire talks resume', files: ['data/editions/2026-12-05/world/1/1.png'], caption: 'c2.txt' });
+  const issue = approvalIssue(ed, { owner: 'o', repo: 'r', sha: 'a'.repeat(40), read: () => 'caption' });
+
+  ok('the approval issue lays the wordings side by side',
+    /<b>How it was told<\/b> — 3 outlets, 3 owners, 2 countries/.test(issue.body), '');
+  ok('with who owns each outlet',
+    /\*\*NDTV\*\* — _Adani Group · part of a conglomerate · IN_/.test(issue.body)
+    && /\*\*BBC News\*\* — _BBC \(licence fee\) · state-funded · GB_/.test(issue.body));
+  ok('and each outlet’s own headline, linked',
+    issue.body.includes('[Army kills 12 militants in overnight operation](https://n/1)')
+    && issue.body.includes('[Indian army claims 10 killed in Kashmir gunfight](https://b/1)'));
+  ok('the one on the card is marked',
+    /\*\*on the card\*\*/.test(issue.body));
+  ok('it is open when there is something to check',
+    /<details open>\n<summary><b>How it was told<\/b>[^\n]*<b>\d+ to check<\/b>/.test(issue.body));
+  ok('the differences are in the list of things to check as well',
+    doubtsAbout(ed).some(w => /BBC News says 10/.test(w)));
+  ok('the issue tells the owner how to approve one story on a desk',
+    /`\/approve india-1` for one story/.test(issue.body)
+    && /A bare `\/approve` posts the first one only \(`india-1`\)/.test(issue.body)
+    && !/\/approve top/.test(issue.body));
+  ok('the first post offered is the open one, whatever its desk is called',
+    /<details open>\n<summary><b>INDIA<\/b> — Army says/.test(issue.body));
+  ok('a story with one wording has no comparison to show',
+    !/How it was told/.test(approvalIssue(create({ id: '2026-12-05', sections: [
+      { id: 'world', label: 'INTERNATIONAL', stories: [{ display: 'x', corroboration: 2 }] }] }),
+      { owner: 'o', repo: 'r', sha: 'a'.repeat(40) }).body));
+}
+
+/* The register the comparison reads from. */
+ok('The Wire is in the register under the name it arrives with',
+  ownerOf('The Wire').owner === 'Foundation for Independent Journalism'
+  && ownerOf('thewire.in').owner === 'Foundation for Independent Journalism');
+ok('a London paper is not filed under a Kolkata group',
+  ownerOf('The Telegraph').owner === null && ownerOf('Telegraph India').owner === 'ABP Group');
+ok('the agency most mastheads take copy from is listed with who owns it now',
+  ownerOf('IANS').owner === 'Adani Group');
+
+/* ══ The feeds ════════════════════════════════════════════════════ */
+{
+  const { feeds } = JSON.parse(readFileSync(join(TEST_ROOT, 'automation/feeds.json'), 'utf8'));
+  ok('every feed has an id, a name, a topic and an address',
+    feeds.every(f => f.id && f.name && f.topic && /^https:\/\//.test(f.url)));
+  ok('no two feeds share an id',
+    new Set(feeds.map(f => f.id)).size === feeds.length);
+  ok('there are more Indian feeds than there were',
+    feeds.filter(f => f.topic === 'india').length >= 10,
+    String(feeds.filter(f => f.topic === 'india').length));
+  ok('an India section is only ever claimed for an Indian feed',
+    feeds.filter(f => f.national).every(f => f.topic === 'india'));
+  ok('every outlet read directly is one whose owner is on record', (() => {
+    const unknown = feeds.filter(f => !f.aggregator && !ownerOf(f.name).owner).map(f => f.name);
+    return unknown.length === 0 || (console.log('   not in the register:', unknown.join(', ')), false);
+  })());
+  ok('the world is not read only from London and New York', (() => {
+    const countries = new Set(feeds.filter(f => f.topic === 'world' && !f.aggregator)
+      .map(f => ownerOf(f.name).country));
+    return countries.size >= 6;
+  })());
+  ok('the paper that refuses the feed request is read another way',
+    /news\.google\.com/.test(feeds.find(f => f.id === 'indian-express').url)
+    && feeds.find(f => f.id === 'indian-express').aggregator === true);
+  ok('a feed’s desk hints reach its items', (() => {
+    const xml = '<rss><channel><item><title>Exporters seek a relief package</title>'
+      + '<link>https://x/1</link></item></channel></rss>';
+    const a = parseFeed(xml, { id: 'a', name: 'A', topic: 'india', national: true })[0];
+    const b = parseFeed(xml, { id: 'b', name: 'B', topic: 'business', leans: 'india' })[0];
+    const c = parseFeed(xml, { id: 'c', name: 'C', topic: 'world' })[0];
+    return a.national === true && b.leans === 'india' && c.national === false && c.leans === null;
+  })());
+}
+
+/* One host's feeds in turn, different hosts at once. */
+await (async () => {
+  const feeds = [
+    { id: 'g1', url: 'https://news.example/rss/1' }, { id: 'h1', url: 'https://other.example/a' },
+    { id: 'g2', url: 'https://news.example/rss/2' }, { id: 'g3', url: 'https://news.example/rss/3' },
+  ];
+  const log = [];
+  let busy = 0, overlapped = false, tries = 0;
+  const fetchOne = async feed => {
+    if (feed.id.startsWith('g')) { busy++; if (busy > 1) overlapped = true; }
+    log.push(feed.id);
+    await Promise.resolve();
+    if (feed.id.startsWith('g')) busy--;
+    if (feed.id === 'g2' && tries++ === 0) return { feed, items: [], error: 'HTTP 429' };
+    return { feed, items: [{ title: feed.id }], error: null };
+  };
+  const sleeps = [];
+  const out = await fetchAll(feeds, { fetchOne, sleep: async ms => { sleeps.push(ms); } });
+
+  ok('feeds on one host are never asked for at the same moment', !overlapped);
+  ok('and there is a pause between them', sleeps.filter(ms => ms === 400).length === 2);
+  ok('a “slow down” answer is tried once more, after a longer wait',
+    log.filter(id => id === 'g2').length === 2 && sleeps.includes(4000)
+    && out[2].error === null && out[2].items.length === 1);
+  ok('the results come back in the order the feeds are listed',
+    out.map(r => r.feed.id).join() === 'g1,h1,g2,g3');
+  const dead = await fetchAll([{ id: 'x', url: 'https://x.example/f' }],
+    { fetchOne: async feed => ({ feed, items: [], error: 'HTTP 403' }), sleep: async () => {} });
+  ok('a refusal is not retried', dead[0].error === 'HTTP 403');
+})();
+
+/* ══ The caption ══════════════════════════════════════════════════ */
+{
+  const story = {
+    kind: 'story', display: 'Cabinet approves a port expansion scheme for the east coast',
+    summary: 'The scheme will add four deep-water berths over five years and is expected to double cargo capacity.',
+    sourceNames: ['The Hindu', 'NDTV'], topic: 'india', desk: 'india',
+  };
+  const cap = buildCaption(story);
+  ok('the caption carries the second line as well as the headline',
+    cap.startsWith(story.display + '\n\n' + story.summary));
+  ok('the line under the picture is the one on the second card, or none',
+    secondLineOf(story) === story.summary
+    && secondLineOf({ ...story, summary: 'The scheme will add berths, the minister told NDTV on Friday in an interview.' }) === ''
+    && !buildCaption({ ...story, summary: 'The scheme will add berths, the minister told NDTV on Friday in an interview.' }).includes('NDTV'));
+  ok('it asks the reader something', /Tell us in the comments\./.test(cap));
+  ok('the same story is always asked the same question',
+    questionFor(story.display) === questionFor(story.display) && questionFor(story.display) !== '');
+  ok('nothing is asked under a story about people being killed or hurt',
+    questionFor('Earthquake kills 40 in northern Afghanistan, officials say') === ''
+    && questionFor('Five dead after bus falls into gorge in Himachal') === ''
+    && questionFor('Stampede at temple leaves dozens injured') === ''
+    && !/comments/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'world',
+        display: 'Earthquake kills 40 in northern Afghanistan, officials say' })));
+  ok('the hashtags say which desk the story is on',
+    /#india #indianews/.test(cap) && !/#worldnews/.test(cap)
+    && /#worldnews #international/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'world',
+        display: 'Ceasefire talks resume in Geneva' })));
+  ok('an India story read from a world feed is tagged India',
+    /#india #indianews/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'india',
+      display: 'India and China agree to resume direct flights' }))
+    && !/#worldnews/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'india',
+      display: 'India and China agree to resume direct flights' })));
+  ok('and its subject is tagged after its desk',
+    /#india #indianews #sensex #nifty #business$/.test(buildCaption({ kind: 'story',
+      topic: 'markets-india', desk: 'india', display: 'Sensex closes at record high as banks rally' })));
+  ok('nothing is called breaking that is not', !/#breakingnews/.test(cap));
+  ok('a story filed before there were desks is still tagged by where it is',
+    /#india #indianews/.test(buildCaption({ kind: 'story', topic: 'india', display: 'Court grants bail' })));
+  ok('the caption still says nothing about how the channel is made',
+    !/newsroom|outlet|automat|sources?:/i.test(cap));
+}
 
 
 console.log(`\n${passed} passed, ${failed} failed`);

@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 /* Build the Instagram caption from the rendered shortlist.
  *
- * Every claim in the caption comes from the headline the outlet published, and
- * the outlets are always named. Nothing is characterised, predicted or
- * editorialised — an automated account that starts interpreting news is one
- * bad inference away from a correction it cannot issue.
+ * Every claim in the caption is a sentence an outlet published — the
+ * headline, and the line under it when there is one. Nothing is
+ * characterised, predicted or editorialised: an account that starts
+ * interpreting news is one bad inference away from a correction it cannot
+ * issue. What the channel adds in its own voice is only what it asks of the
+ * reader — a question, a share, a follow — and none of it says anything
+ * about the story.
  */
 
 import { fileURLToPath } from 'node:url';
@@ -12,26 +15,76 @@ import { dirname, join } from 'node:path';
 import { correctionCaption } from './correct.mjs';
 import { writeFile } from 'node:fs/promises';
 import { load, save, dirFor, attachPost } from './lib/edition.mjs';
+import { secondLineOf } from './lib/compose.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 
-/* Hashtags follow the story, and they also tell anyone browsing what this
-   account is. A crypto tag set on a general news post advertised a crypto
-   channel; a crypto story that earns its place here is business news and is
-   tagged as such. */
-const TAGS = {
-  crypto:        '#business #finance #markets',
-  'markets-india':'#sensex #nifty #indianstockmarket #business',
-  'markets-world':'#stockmarket #markets #economy #business',
-  business:      '#business #economy #finance #markets',
-  india:         '#india #indianews #bharat',
-  world:         '#worldnews #globalnews #international',
-  tech:          '#tech #technology #ai #innovation',
-  science:       '#science #research #discovery',
-  health:        '#health #medicine #publichealth',
+/* Hashtags say where the story is and what it is about, in that order.
+ *
+ * They used to follow the feed a story arrived on, so an India story read
+ * from a world feed was tagged #worldnews, and every post carried eight of
+ * them led by #breakingnews — on stories that were not breaking. A handful
+ * that are true of the post is what gets it shown to somebody looking for
+ * that subject; a long generic string is what a spam account posts.
+ *
+ * A crypto tag set on a general news post advertised a crypto channel; a
+ * crypto story that earns its place here is business news and is tagged so. */
+const BASE_TAGS = '#dailyvolex #news';
+const DESK_TAGS = {
+  india: '#india #indianews',
+  world: '#worldnews #international',
 };
-const BASE_TAGS = '#dailyvolex #news #dailynews #breakingnews';
+const SUBJECT_TAGS = {
+  crypto:          '#business #markets',
+  'markets-india': '#sensex #nifty #business',
+  'markets-world': '#markets #economy',
+  business:        '#business #economy',
+  tech:            '#technology #ai',
+  science:         '#science #research',
+  health:          '#health #publichealth',
+};
+// A story filed before there were desks: the feed it came from still says
+// which side of the border it is on.
+const DESK_OF_TOPIC = { india: 'india', 'markets-india': 'india', world: 'world' };
+
+function tagsFor(stories) {
+  const desks = new Set(), subjects = new Set();
+  for (const s of stories) {
+    const desk = s.desk || DESK_OF_TOPIC[s.topic];
+    if (DESK_TAGS[desk]) desks.add(DESK_TAGS[desk]);
+    if (SUBJECT_TAGS[s.topic]) subjects.add(SUBJECT_TAGS[s.topic]);
+  }
+  return [BASE_TAGS, ...desks, ...subjects].join(' ');
+}
+
+/* Asking the reader something, where it is decent to.
+ *
+ * A post that is answered is shown to more people, and somebody who has
+ * answered once comes back to see who replied. So the caption asks — one
+ * plain question, the same kind a person would ask across a table, and
+ * never one with the answer already in it. "Thoughts?" under a headline
+ * about a policy invites an argument the question did not take a side in.
+ *
+ * Not under a story about people being killed or hurt. "What do you make
+ * of this?" beneath a death toll is the channel treating a funeral as
+ * content, and no amount of reach is worth reading like that.
+ *
+ * Which question is chosen by the headline itself, so the same story always
+ * gets the same one and a morning's posts do not all end identically. */
+const GRAVE = /\b(kill(s|ed|ing)?|dead|dies|died|deaths?|death toll|wounded|injured|massacre|shooting|gunman|gunmen|airstrikes?|air strikes?|bombing|bombed|hostages?|terror(ist|ists|ism)?|militants?|rape[ds]?|murder(s|ed)?|suicide|crash(es|ed)?|drown(s|ed)?|funeral|mourns?|victims?|quake|earthquake|flood(s|ed|ing)?|cyclone|landslide|stampede|collapse[ds]?|fire|blaze|blast|explosion|abuse[ds]?|assault(s|ed)?|missing|kidnap\w*|abduct\w*)\b/i;
+const QUESTIONS = [
+  'What do you make of this? Tell us in the comments.',
+  'Does this change anything for you? Tell us in the comments.',
+  'Is this being talked about where you are? Tell us in the comments.',
+];
+export function questionFor(headline) {
+  const h = String(headline || '');
+  if (!h || GRAVE.test(h)) return '';
+  let n = 0;
+  for (const ch of h) n = (n * 31 + ch.codePointAt(0)) >>> 0;
+  return QUESTIONS[n % QUESTIONS.length];
+}
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);
@@ -63,7 +116,21 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
   } else {
     // No trailing blank: the share block below opens with one, and the
     // "Sources:" line that used to sit between them is gone.
-    lines.push(entry.display || entry.headline);
+    const headline = entry.display || entry.headline;
+    lines.push(headline);
+    /* The second line, when the post has one.
+     *
+     * The caption was the headline and then straight to "send it to
+     * somebody" — the only thing under the picture was the thing already
+     * printed on it. The line on the second card is a sentence somebody
+     * published about the story, and it belongs here too: it is what a
+     * reader who does not swipe gets, and it is the text the post is found
+     * by. The same function chooses it for both, so the caption never
+     * carries a line the card refused. */
+    const second = secondLineOf(entry);
+    if (second) lines.push('', second);
+    const ask = questionFor(headline);
+    if (ask) lines.push('', ask);
   }
 
   /* No outlet is named here.
@@ -103,11 +170,7 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
     `Follow ${handle} for more stories like this, every morning.`,
     '');
 
-  const topics = new Set(
-    (entry.stories || [entry]).map(s => s.topic).filter(Boolean)
-  );
-  const tags = [...topics].map(t => TAGS[t]).filter(Boolean);
-  lines.push([BASE_TAGS, ...tags].join(' '));
+  lines.push(tagsFor(entry.stories || [entry]));
 
   return lines.join('\n').slice(0, 2200);
 }
