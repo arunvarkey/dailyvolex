@@ -1,0 +1,1085 @@
+{
+  "id": "2026-12-04",
+  "kind": "daily",
+  "builtAt": "2026-12-04T03:27:50.923Z",
+  "pool": 588,
+  "feedErrors": [
+    "indian-express: HTTP 403"
+  ],
+  "refusals": {
+    "read": 588,
+    "published": 10,
+    "refused": 242,
+    "consideredNotChosen": 336,
+    "byRule": {
+      "says nothing happened": {
+        "count": 116,
+        "samples": [
+          {
+            "title": "What we learned from Jensen Huang's tense Senate hearing",
+            "source": "BBC News"
+          },
+          {
+            "title": "How El Niño is impacting global weather",
+            "source": "BBC News"
+          },
+          {
+            "title": "What we know about the Senegal migrant boat tragedy",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Bossy CEOs' and time travel: China cracks down on microdrama tropes as industry booms",
+            "source": "BBC News"
+          },
+          {
+            "title": "UNESCO approval of Algeria’s zellige mosaic art reignites Morocco row",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Nvidia CEO Jensen Huang testifies before US Senate: Key takeaways",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Detention of Nigerian journalists under cyberstalking law prompts outrage",
+            "source": "The Guardian"
+          },
+          {
+            "title": "British charity runner in critical condition after Colombia road incident",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "older than the window": {
+        "count": 87,
+        "samples": [
+          {
+            "title": "Rubio warns Ukraine war risks spreading into other countries",
+            "source": "BBC News"
+          },
+          {
+            "title": "US considering new Arctic strategy that would push allies to ramp up security spending",
+            "source": "BBC News"
+          },
+          {
+            "title": "Chile judge frees French athletes held after posing at off-bounds geoglyph",
+            "source": "BBC News"
+          },
+          {
+            "title": "South Africa police investigate funeral parlour fraud after 122 bodies found in Cape Town",
+            "source": "BBC News"
+          },
+          {
+            "title": "Huang's Nvidia comeback sends troubling message to women, tech leaders say",
+            "source": "BBC News"
+          },
+          {
+            "title": "Malawi motorists spend days in queues as shortages drive up prices",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ibrahim Mahama tops annual art power list for second consecutive year",
+            "source": "The Guardian"
+          },
+          {
+            "title": "UAE exits Sudan alliance as it hopes UK will lift veto on UN secretary general candidate",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "not news": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "Watch: Key moments from Jensen Huang’s first public US Senate hearing",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran war live: Tehran claims more tankers hitting naval mines in Hormuz",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "‘Clear pattern of intensifying Russian malign activity across Europe,’ warns UK foreign secretary – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Trump LIVE | POTUS signs landmark energy permitting bill into law",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "Delimitation Bill Parliament session: Key developments on Day 4",
+            "source": "The Hindu"
+          },
+          {
+            "title": "RBI MPC Meeting LIVE Updates: Markets Expect Repo Rate Hike, But The Big Question Is 'How Much'?",
+            "source": "NDTV"
+          },
+          {
+            "title": "India have a pitch puzzle to fix before Aussie duel as WTC hopes hang in balance",
+            "source": "Telegraph India"
+          },
+          {
+            "title": "Elizabeth Warren says Jensen Huang ‘lied to Congress’ and ‘that is a felony’ after senators grill Nvidia CEO – as it happened",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Reuters World News Summary",
+            "source": "Devdiscourse"
+          },
+          {
+            "title": "World News Quick Take",
+            "source": "Taipei Times"
+          },
+          {
+            "title": "Winter’s golden hour",
+            "source": "Northeastern Global News"
+          },
+          {
+            "title": "India’s Parliament Overhaul",
+            "source": "God's World News"
+          },
+          {
+            "title": "World news in brief",
+            "source": "The Church Times"
+          },
+          {
+            "title": "Iran’s Economy Is Collapsing",
+            "source": "الحرة"
+          },
+          {
+            "title": "U.S. Business Summit 2026.",
+            "source": "USEmbassy.gov"
+          },
+          {
+            "title": "Technology strategy in insurance",
+            "source": "Deloitte"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Assam panel recommends shoot-at-sight orders along Bangladesh border to check infiltration",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Why Is Alibaba Stock Falling Despite Its Booming AI Business?",
+            "source": "Nasdaq"
+          },
+          {
+            "title": "Morgan Stanley raises NSE target price by 20% to Rs 2,785; raises FY27-FY29 EPS estimates",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Why is Bitcoin crashing? 5 factors that sent the crypto giant into a tailspin",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Introducing Technology for Community Good - Institute for Local Self-Reliance",
+            "source": "Google News"
+          },
+          {
+            "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+            "source": "Google Research"
+          },
+          {
+            "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+            "source": "Google Research"
+          },
+          {
+            "title": "Kyoto University Hospital, MSD, and NTT Precision Medicine partner on cancer data research",
+            "source": "Healthcare Asia Magazine"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Lessons From the Front Lines of El Niño",
+            "source": "Bloomberg.com"
+          },
+          {
+            "title": "Opinion | Why Nepal’s economy won’t budge",
+            "source": "The Kathmandu Post"
+          },
+          {
+            "title": "Opinion | Why women need to think about heart health long before menopause",
+            "source": "The Washington Post"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "'Pitches will always be flat': Ex-cricketer's conspiracy theory after NZ tour",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "IEX incorporates wholly-owned subsidiary for mineral trading",
+            "source": "Economic Times"
+          }
+        ]
+      }
+    }
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "top",
+      "label": "TOP STORIES",
+      "stories": [
+        {
+          "headline": "Separatist fighters ambush Bangladesh troops: Soldier killed, six missing",
+          "display": "Separatist fighters ambush Bangladesh troops: Soldier killed, six missing",
+          "original": "Separatist fighters ambush Bangladesh troops: Soldier killed, six missing",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "Times of India · India Today",
+          "sourceNames": [
+            "Times of India",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://timesofindia.indiatimes.com/world/south-asia/separatist-fighters-ambush-bangladesh-troops-soldier-killed-six-missing/articleshow/136438820.cms",
+          "summary": null,
+          "feedImage": "https://static.toiimg.com/photo/msid-136438891,imgsize-2182.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/world/south-asia/separatist-fighters-ambush-bangladesh-troops-soldier-killed-six-missing/articleshow/136438820.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136438891,imgsize-2182.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPcE5obk9FcUVvQ3hfN2dNS1BWUHpEZXdoUmMwTW95ZFMtUTJKNFRsV0RqV283U01sbGtMWC1NM1NSd0wtNWN3RjBKQkdjaS1GWkl0cGtWZEFXZXloVDc3MkdrdE8xZ3lDMVhnSDBTXzJCTlNMVVNiazJlcE8zMVpwNXZ0WkRma0pMYkFNWU9RSE9hMUNudGdEazExai05eURNdGFJbGtjMGxlaHZqS1l2NDdWamY3RjNtdThYczhDV1dCRUZDYi1iaXAxTTA3d9IB0wFBVV95cUxQeEluN0RNWGh3MEF4U2ZNWTRvaGJSUDROcWU0WTVCaUlkT2hsTUcydWlMYllKMjdOQWY",
+              "source": "India Today",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-04T03:19:28.000Z",
+          "topic": "india",
+          "section": "world",
+          "tier": "lead",
+          "score": 15.35,
+          "photoError": "every candidate failed to download (only 4 KB — furniture, not a photograph)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Separatist fighters ambush Bangladesh troops: Soldier killed, six missing”. Reported by Times of India · India Today — 2 independent newsrooms. Behind the text is a brand graphic of concentric rings and a halftone pattern."
+        },
+        {
+          "headline": "Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv",
+          "display": "Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv",
+          "original": "Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · The Guardian · NDTV",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian",
+            "NDTV"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust",
+            "Adani Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss",
+          "summary": "The volume of drones and missiles has overwhelmed air defences and caused bloodshed in Kyiv.",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/635a/live/60a3e8c0-eefc-11f1-a5b4-fff2d6983830.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/635a/live/60a3e8c0-eefc-11f1-a5b4-fff2d6983830.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/03/russia-strikes-shopping-centre-attacks-kyiv-ukraine",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/9c22c7d65ea006718807e991feb077b4d867b80a/0_0_4516_3613/master/4516.jpg?width=140&quality=85&auto=format&fit=max&s=78e83d0f7dfea9051c755b5a848e5b14"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOR3ZrY0ZabnROdDRzZk5PZUtkakcwSk93Q3E1WnctVXJyM0U0Tm5NUGlBdGZ6bUduZ0lKR1BmYnBZZW9mT2JFUmc0Y2RybzRvbVFBQzRuV0owblJRR2pidld4eHlNMjJkM0Y2YW5CenBXX2ozWmlwcTRrLTFTeVo5QlpjeVhaUzdRM1lmYUIzeC1zV2lTNVBXNlBXUW5fY3FxaDFYbkowd3hkUEtGN2t1bFBXTUVqVmfSAb8BQVVfeXFMTjVSMW9wTzhEZThXMWFnQUduX09HclYwTk5FQ0hCNmFXYm1fQy1ienBzOHJOVTFPbEluMTBNQkhKa2ZyTTNfSHJoQUt0RC1nNTU",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-03T22:21:29.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "photo": {
+            "path": "work/photos/top/photo-top-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/635a/live/60a3e8c0-eefc-11f1-a5b4-fff2d6983830.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv”. Reported by BBC News · The Guardian · NDTV — 3 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "Petrol prices fall 16p in November in biggest monthly drop on record",
+          "display": "Petrol prices fall 16p in November in biggest monthly drop on record",
+          "original": "Petrol prices fall 16p in November in biggest monthly drop on record",
+          "truncated": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a first, a record or a largest"
+          ],
+          "link": "https://www.bbc.co.uk/news/articles/c6jrejp0x2pyo?at_medium=RSS&at_campaign=rss",
+          "summary": "Despite the reduction, petrol and diesel prices remain much more expensive than before the US-Israel conflict with Iran.",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4597/live/facb5ae0-eead-11f1-b6e0-4d13b04cbf05.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c6jrejp0x2pyo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4597/live/facb5ae0-eead-11f1-b6e0-4d13b04cbf05.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/money/2026/dec/03/uk-petrol-prices-fall-by-record-16p-a-litre-in-november",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/5e19fded1a13ab414dde4acb0c27ae15dbddbeca/0_0_6830_5464/master/6830.jpg?width=140&quality=85&auto=format&fit=max&s=7b14f2b77327a6ab49fd24e617bad159"
+            }
+          ],
+          "published": "2026-12-03T07:12:58.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 7.875,
+          "photo": {
+            "path": "work/photos/top/photo-top-4.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c6jrejp0x2pyo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/4597/live/facb5ae0-eead-11f1-b6e0-4d13b04cbf05.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Petrol prices fall 16p in November in biggest monthly drop on record”. Reported by BBC News · The Guardian — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "top-1",
+          "story": "Separatist fighters ambush Bangladesh troops: Soldier killed, six missing",
+          "files": [
+            "data/editions/2026-12-04/top/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/top/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/top/1/alt.json",
+          "caption": "data/editions/2026-12-04/caption-top-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-2",
+          "story": "Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv",
+          "files": [
+            "data/editions/2026-12-04/top/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/top/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/top/2/alt.json",
+          "caption": "data/editions/2026-12-04/caption-top-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "top-3",
+          "story": "Petrol prices fall 16p in November in biggest monthly drop on record",
+          "files": [
+            "data/editions/2026-12-04/top/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/top/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/top/3/alt.json",
+          "caption": "data/editions/2026-12-04/caption-top-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "reel",
+          "id": "top-reel",
+          "files": [
+            "data/editions/2026-12-04/top/reel.mp4"
+          ],
+          "cover": "data/editions/2026-12-04/top/1/slide-1.jpg",
+          "caption": "data/editions/2026-12-04/caption-top-1.txt",
+          "alts": "",
+          "noAlts": "Instagram does not accept alt text on a reel; the caption carries the headline.",
+          "seconds": 11.3,
+          "bytes": 1301558,
+          "story": "Separatist fighters ambush Bangladesh troops: Soldier killed, six missing",
+          "footage": "the photograph, pushed in",
+          "spoken": "Daily Volex. Separatist fighters ambush Bangladesh troops: Soldier killed, six missing. Reported by Times of India and India Today."
+        }
+      ]
+    },
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Delimitation Bills: Farooq Abdullah calls MP Engineer Rashid a ‘BJP agent spying",
+          "display": "Delimitation Bills: Farooq Abdullah calls MP Engineer Rashid a ‘BJP agent spying",
+          "original": "Delimitation Bills: Farooq Abdullah calls MP Engineer Rashid a ‘BJP agent spying on Kashmiris’",
+          "truncated": true,
+          "usable": true,
+          "category": "INDIA",
+          "source": "The Hindu · Times of India",
+          "sourceNames": [
+            "The Hindu",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/delimitation-bills-farooq-abdullah-calls-jk-mp-rashid-bjp-spy-in-jail/article71773955.ece",
+          "summary": "AIP criticises National Conference chief for ‘bid to damage public image’ ahead of Rashid’s return to the political arena, rakes up now-CM Omar Abdullah’s defeat in 2024 Baramulla Lok Sabha poll",
+          "feedImage": "https://th-i.thgim.com/public/incoming/8fvnsl/article71774795.ece/alternates/LANDSCAPE_1200/HC-asks-ED-to-rGJ8GQSFQK.3.jpg.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/delimitation-bills-farooq-abdullah-calls-jk-mp-rashid-bjp-spy-in-jail/article71773955.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/8fvnsl/article71774795.ece/alternates/LANDSCAPE_1200/HC-asks-ED-to-rGJ8GQSFQK.3.jpg.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/farooq-abdullah-calls-engineer-rashid-bjps-spy-in-tihar-owaisi-a-non-muslim/articleshow/136433310.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136436859,imgsize-1514306.cms"
+            }
+          ],
+          "published": "2026-12-04T00:26:06.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/jammu-and-kashmir/delimitation-bills-farooq-abdullah-calls-jk-mp-rashid-bjp-spy-in-jail/article71773955.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/8fvnsl/article71774795.ece/alternates/LANDSCAPE_1200/HC-asks-ED-to-rGJ8GQSFQK.3.jpg.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delimitation Bills: Farooq Abdullah calls MP Engineer Rashid a ‘BJP agent spying”. Reported by The Hindu · Times of India — 2 independent newsrooms. Behind the text is a library photograph, Photo: The Hindu. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Delimitation Bills: Farooq Abdullah calls MP Engineer Rashid a ‘BJP agent spying",
+          "files": [
+            "data/editions/2026-12-04/india/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/india/1/alt.json",
+          "caption": "data/editions/2026-12-04/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Woolworths misled Australian shoppers by promoting illusory discounts, federal court finds",
+          "display": "Woolworths misled Australian shoppers by promoting illusory discounts, federal court finds",
+          "original": "Woolworths misled Australian shoppers by promoting illusory discounts, federal court finds",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.theguardian.com/business/2026/dec/04/woolworths-australian-shoppers-prices-dropped-grocery-discounts-federal-court-finding",
+          "summary": "Finding delivers blow to country’s largest supermarket chain after concluding it contravened consumer law Get our breaking news email , free app or daily news podcast Woolworths misled Australian shoppers by promoting illusory “Prices Dropped” discounts on common grocery items, the federal court has ruled in a significant rebuke of the tactics used by the supermarket sector. Justice Michael O’Brya",
+          "feedImage": "https://i.guim.co.uk/img/media/fe8e90921e63cd5b1b1a0c56014f33b0aebdf808/100_0_2801_2242/master/2801.jpg?width=140&quality=85&auto=format&fit=max&s=d895df385eab3472d5ced90f703c5a83",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/ckgj3wdp62glo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/11fe/live/1b067cc0-ef78-11f1-99a1-253766e7ad8b.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/business/2026/dec/04/woolworths-australian-shoppers-prices-dropped-grocery-discounts-federal-court-finding",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/fe8e90921e63cd5b1b1a0c56014f33b0aebdf808/100_0_2801_2242/master/2801.jpg?width=140&quality=85&auto=format&fit=max&s=d895df385eab3472d5ced90f703c5a83"
+            }
+          ],
+          "published": "2026-12-04T03:04:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.85,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/ckgj3wdp62glo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/11fe/live/1b067cc0-ef78-11f1-99a1-253766e7ad8b.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Woolworths misled Australian shoppers by promoting illusory discounts, federal court finds”. Reported by BBC News · The Guardian — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "Norway’s ruling party ousts Nobel peace prize chief in unprecedented move",
+          "display": "Norway’s ruling party ousts Nobel peace prize chief in unprecedented move",
+          "original": "Norway’s ruling party ousts Nobel peace prize chief in unprecedented move",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.theguardian.com/world/2026/dec/03/norway-ousts-nobel-peace-prize-head-jrgen-watne-frydnes-handing-donald-trump-politcal-bias-ammunition",
+          "summary": "Labour politicians decline to nominate Jørgen Watne Frydnes for customary second term, prompting Donald Trump to claim decision ‘proves’ political bias The head of the Nobel peace prize committee has been ousted by politicians from Norway’s governing Labour party in an unprecedented move that was leapt upon by Donald Trump as “proof” that the award was “politically controlled”. The politicians dec",
+          "feedImage": "https://i.guim.co.uk/img/media/3d302f30d3954dc26d70061f3d345355f69e3ce7/224_0_4583_3667/master/4583.jpg?width=140&quality=85&auto=format&fit=max&s=4ba957e08ac0567470f4e64ab310d5d0",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cw987n7qrqnyo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/14fa/live/671f4810-eee9-11f1-99a1-253766e7ad8b.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/03/norway-ousts-nobel-peace-prize-head-jrgen-watne-frydnes-handing-donald-trump-politcal-bias-ammunition",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/3d302f30d3954dc26d70061f3d345355f69e3ce7/224_0_4583_3667/master/4583.jpg?width=140&quality=85&auto=format&fit=max&s=4ba957e08ac0567470f4e64ab310d5d0"
+            }
+          ],
+          "published": "2026-12-03T17:18:12.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cw987n7qrqnyo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/14fa/live/671f4810-eee9-11f1-99a1-253766e7ad8b.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Norway’s ruling party ousts Nobel peace prize chief in unprecedented move”. Reported by BBC News · The Guardian — 2 independent newsrooms. Behind the text is a library photograph, Photo: BBC News. It is not a photograph of this event."
+        },
+        {
+          "headline": "'Bigger than the spy scandal': Nvidia CEO's wider China links under scrutiny",
+          "display": "'Bigger than the spy scandal': Nvidia CEO's wider China links under scrutiny",
+          "original": "'Bigger than the spy scandal': Nvidia CEO's wider China links under scrutiny",
+          "truncated": false,
+          "usable": true,
+          "category": "INDIA",
+          "source": "NDTV · Times of India",
+          "sourceNames": [
+            "NDTV",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://timesofindia.indiatimes.com/world/us/spy-is-the-smallest-part-nvidia-ceos-china-links-go-beyond-alleged-affair-says-us-lawmaker/articleshow/136437058.cms",
+          "summary": null,
+          "feedImage": "https://static.toiimg.com/photo/msid-136437064,imgsize-38508.cms",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOekFDc0hXWUxqWllxVUNVU0RlOHFMeVVOR0dWdTllWUEwNkd3R0dILTFYRjZYQ19CTGdMd0xVRV9QZEpKUnhpeGQySWVyaVA5a0tHYm9tbE43M1cybllYeVJmcUJzLW1Va3NDSVhxaFdpaWF0djI1RWtkVUxnaUp0aWdSOGxMclZ6dkdYLUZmSE1FejdMekhDbEQxV094b29oZllyOFJuZU04QjRpT1JscWhBN1dubW1tTDFyOHhPODVCNzNJUTMyWGJpNEdGd2lx0gHYAUFVX3lxTFBLM2Y4Q1M3V2RaLWw0eVVyOHdSZVpFeXFKYmxWNi15MExzd0Y5RWk2UjM3c1VUdFR",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/us/spy-is-the-smallest-part-nvidia-ceos-china-links-go-beyond-alleged-affair-says-us-lawmaker/articleshow/136437058.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136437064,imgsize-38508.cms"
+            }
+          ],
+          "published": "2026-12-04T00:49:59.000Z",
+          "topic": "india",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.05,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/world/us/spy-is-the-smallest-part-nvidia-ceos-china-links-go-beyond-alleged-affair-says-us-lawmaker/articleshow/136437058.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136437064,imgsize-38508.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Bigger than the spy scandal': Nvidia CEO's wider China links under scrutiny”. Reported by NDTV · Times of India — 2 independent newsrooms. Behind the text is a library photograph, Photo: Times of India. It is not a photograph of this event."
+        },
+        {
+          "headline": "Report finds illicit groups expanding their reach across Brazilian Amazon",
+          "display": "Report finds illicit groups expanding their reach across Brazilian Amazon",
+          "original": "Report finds illicit groups expanding their reach across Brazilian Amazon",
+          "truncated": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "source": "Al Jazeera · The Guardian",
+          "sourceNames": [
+            "Al Jazeera",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/12/3/report-finds-illicit-groups-expanding-their-reach-across-brazilian-amazon?traffic_source=rss",
+          "summary": "Nonprofit states that criminal groups have a presence in 423 of the region's 773 cities, doubling over last three years.",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/3/report-finds-illicit-groups-expanding-their-reach-across-brazilian-amazon?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/03/criminal-drug-groups-strengthening-hold-on-brazilian-amazon-report-finds",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/545e5215e80e4bd7895cf955e5a48f6ee0cec778/190_0_3500_2800/master/3500.jpg?width=140&quality=85&auto=format&fit=max&s=d67ee6de8df1360cd260ea80e681755a"
+            }
+          ],
+          "published": "2026-12-03T21:09:36.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.65,
+          "photoError": "every candidate failed to download (only 5 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Report finds illicit groups expanding their reach across Brazilian Amazon”. Reported by Al Jazeera · The Guardian — 2 independent newsrooms. Behind the text is a brand graphic of concentric rings and a halftone pattern."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Woolworths misled Australian shoppers by promoting illusory discounts, federal court finds",
+          "files": [
+            "data/editions/2026-12-04/world/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/world/1/alt.json",
+          "caption": "data/editions/2026-12-04/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Norway’s ruling party ousts Nobel peace prize chief in unprecedented move",
+          "files": [
+            "data/editions/2026-12-04/world/2/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/world/2/alt.json",
+          "caption": "data/editions/2026-12-04/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "'Bigger than the spy scandal': Nvidia CEO's wider China links under scrutiny",
+          "files": [
+            "data/editions/2026-12-04/world/3/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/world/3/alt.json",
+          "caption": "data/editions/2026-12-04/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Report finds illicit groups expanding their reach across Brazilian Amazon",
+          "files": [
+            "data/editions/2026-12-04/world/4/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/world/4/alt.json",
+          "caption": "data/editions/2026-12-04/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "Should lower interest rates: Trump after Fed Chair Warsh spoke to him about strong U.S",
+          "display": "Should lower interest rates: Trump after Fed Chair Warsh spoke to him about strong U.S",
+          "original": "Should lower interest rates: Trump after Fed Chair Warsh spoke to him about strong U.S. economy",
+          "truncated": true,
+          "usable": true,
+          "category": "BUSINESS",
+          "source": "The Hindu · Bloomberg.com",
+          "sourceNames": [
+            "The Hindu",
+            "Bloomberg.com"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bloomberg LP"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPUFhSVXFOUnphMG5PWDF2aUNoMEI4dzBsOUZzZWJWUVNJRTlEU0dpZ0d2aG9mb0tyOWxVUDg2VDFOTDRfLWJtV0gzQ2VMNEt2VVVLc2drRG1ZVE1vSFN6NEFaQmxOdlpNYlRmdXEyVF95ZTM0Z09sNUZWdnJmSHZyN2VESzBLN0V2dzRSY3lHaWtTU3RRT3hyMWRyVU85OU14YVcxMUZRd2c5eTBKUDBLNTB2VGNvT3RibVV0cnBmbENraXVBanZSbGllaXZSMV9aSkJ3ZVlMVTh0Y0lxZmxpa1ZtZDk4SEcxV3dj0gHyAUFVX3lxTE01cFFhb3JkVjYwb2Z0SnljV29QSG1",
+          "summary": "Should lower interest rates: Trump after Fed Chair Warsh spoke to him about strong U.S. economy &nbsp;&nbsp; The Hindu",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPUFhSVXFOUnphMG5PWDF2aUNoMEI4dzBsOUZzZWJWUVNJRTlEU0dpZ0d2aG9mb0tyOWxVUDg2VDFOTDRfLWJtV0gzQ2VMNEt2VVVLc2drRG1ZVE1vSFN6NEFaQmxOdlpNYlRmdXEyVF95ZTM0Z09sNUZWdnJmSHZyN2VESzBLN0V2dzRSY3lHaWtTU3RRT3hyMWRyVU85OU14YVcxMUZRd2c5eTBKUDBLNTB2VGNvT3RibVV0cnBmbENraXVBanZSbGllaXZSMV9aSkJ3ZVlMVTh0Y0lxZmxpa1ZtZDk4SEcxV3dj0gHyAUFVX3lxTE01cFFhb3JkVjYwb2Z0SnljV29QSG1",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUFgwZGk0V3U0WFhweDVuM0lUaXFWeXMxMGVUcFJaQ0tZU1JHOEVFQnQ1ZF9TSW5kcTltQlBWY1RkaC1NNE9WRUVIYmhWcVRaZDc3ZUM4VUUtTTc3ZXRXS1RhSWdGaVZzaExWeGswNEhzLXNyeVc4cGJwT1JYeVlDeVM3bnotRkJudFh3US1IOGxkWUhTZElESzlQblpGTjMwZEVlbTlvbzRSZw?oc=5",
+              "source": "Bloomberg.com",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-03T23:12:02.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 7.5,
+          "articlePhotoError": "Bloomberg.com: the article declares no picture",
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "File photo: The White House / Public Domain",
+            "license": "pdm",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Donald_Trump_swearing_in_ceremony.jpg",
+            "query": "Trump",
+            "relevance": 0.13,
+            "title": "Donald Trump swearing in ceremony",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Donald_Trump_swearing_in_ceremony.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1600×1066",
+            "edge": 1600,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Should lower interest rates: Trump after Fed Chair Warsh spoke to him about strong U.S”. Reported by The Hindu · Bloomberg.com — 2 independent newsrooms. Behind the text is a library photograph captioned “Donald Trump swearing in ceremony”, credited to The White House / Public Domain. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "Should lower interest rates: Trump after Fed Chair Warsh spoke to him about strong U.S",
+          "files": [
+            "data/editions/2026-12-04/business/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/business/1/alt.json",
+          "caption": "data/editions/2026-12-04/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Technology diffusion and asymmetric innovation pushing world into \"unstable equilibrium\"",
+          "display": "Technology diffusion and asymmetric innovation pushing world into \"unstable equilibrium\"",
+          "original": "Technology diffusion and asymmetric innovation pushing world into \"unstable equilibrium\", Jaishankar",
+          "truncated": true,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "source": "Communications Today · The Hindu",
+          "sourceNames": [
+            "Communications Today",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPTC1VcnN2RVJOdGZQakdpQXNxQ2RoX1V0YUQzT0dDSkRHUFJIbUxINmppMVVienh1dEl5ZWVWelJlbXIxbEVLeFUtQkNjVVkzdThadjdHVjdvVDBnOE1HazlvNGNUcHJ0WTRBWk1QdVN6NWdDWHEwQWtrOUlOVVpOWnZZNFhseUV0bklTd3k3TkxIUkNnd1NjRGJnNUM1VlZjLS03UEhwTHBEcl9SMUlubURFSldoVndKdFhJODE3LTNjcUdXVzZERHI4UXVvOEZ2ZVE?oc=5",
+          "summary": "Technology diffusion and asymmetric innovation pushing world into \"unstable equilibrium\", Jaishankar &nbsp;&nbsp; Communications Today",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPTC1VcnN2RVJOdGZQakdpQXNxQ2RoX1V0YUQzT0dDSkRHUFJIbUxINmppMVVienh1dEl5ZWVWelJlbXIxbEVLeFUtQkNjVVkzdThadjdHVjdvVDBnOE1HazlvNGNUcHJ0WTRBWk1QdVN6NWdDWHEwQWtrOUlOVVpOWnZZNFhseUV0bklTd3k3TkxIUkNnd1NjRGJnNUM1VlZjLS03UEhwTHBEcl9SMUlubURFSldoVndKdFhJODE3LTNjcUdXVzZERHI4UXVvOEZ2ZVE?oc=5",
+              "source": "Communications Today",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNTmJZTjBMWmtjUTkxMVZlX0g2NjVDX3lJaUpFeVNPRmJybjhXMkpTWjBXZURXLUVhYTQ5YVRZMnRzQkhxbXFXYldWMnB0Ui1xUU9PNXVUX2xHWnMxSVVNdUJYcEJKMExSNGtOSjNLM2FoSXIzTGpWYmhiX0EyXzdnNmx3eEtkejRMSldBZVU0ZVppLXZROV9ncFpBMnZGR1ZfNnFUWHhOWGlGZTZ5MF9yblRvNkM3TDY1ZW1FZURyT1RwajBZWmhV0gHHAUFVX3lxTE1OYllOMExaa2NROTExVmVfSDY2NUNfeUlpSkV5U09GYnJuOFcySlNaMFdlRFctRWFhNDlhVFkydHN",
+              "source": "The Hindu",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-04T03:12:05.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "The Hindu: HTTP 400",
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "File photo: Geralt / CC0",
+            "license": "cc0",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Science,_Technology_and_Engineering.jpg",
+            "query": "Technology",
+            "relevance": 0.13,
+            "title": "Science, Technology and Engineering",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Science%2C_Technology_and_Engineering.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1358",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Technology diffusion and asymmetric innovation pushing world into \"unstable equilibrium\"”. Reported by Communications Today · The Hindu — 2 independent newsrooms. Behind the text is a library photograph captioned “Science, Technology and Engineering”, credited to Geralt / CC0. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Technology diffusion and asymmetric innovation pushing world into \"unstable equilibrium\"",
+          "files": [
+            "data/editions/2026-12-04/tech/1/slide-1.jpg"
+          ],
+          "cover": "data/editions/2026-12-04/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-04/tech/1/alt.json",
+          "caption": "data/editions/2026-12-04/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ]
+}
