@@ -1210,9 +1210,16 @@ const altStory = { category: 'WORLD NEWS', display: 'Earthquake kills at least 4
 
 ok('the description leads with the words on the card',
   /It reads: “Earthquake kills at least 40 in northern Afghanistan”/.test(altForStory(altStory)));
-ok('it names the category and who reported it',
-  /headed WORLD NEWS/.test(altForStory(altStory))
-  && /BBC News · Al Jazeera — 2 independent newsrooms/.test(altForStory(altStory)));
+ok('it names the category', /headed WORLD NEWS/.test(altForStory(altStory)));
+
+/* It used to end "Reported by BBC News · Al Jazeera — 2 independent
+   newsrooms", because that line was printed on the card. It is not on the
+   card any more and no newsroom is named on a published post, so describing
+   one here would hand a blind reader something no sighted reader is shown —
+   the mirror of the failure this file exists to prevent. */
+ok('it names no newsroom, because the card names none',
+  !/BBC News|Al Jazeera|Reported by/.test(altForStory(altStory)),
+  altForStory(altStory));
 
 /* It described every card as "a plain brand design", because render.mjs
    never recorded which backdrop it had chosen. */
@@ -1223,12 +1230,25 @@ ok('it describes the backdrop that was actually used',
 ok('a generated chart is declared as generated',
   /not real data/.test(altForStory({ ...altStory, backdrop: 'chart' })),
   'a blind reader must not be told there is data when there is none');
-ok('a library photograph is declared as one', (() => {
+ok('a library photograph is declared as one, and still credited', (() => {
+  // A Commons picture under CC BY. The photographer and the licence are not
+  // a news agency's name, and the licence requires the attribution — so this
+  // is the one credit that survived, and a blind reader gets it too.
   const a = altForStory({ ...altStory, backdrop: null,
-    photo: { credit: 'File photo: Gage Skidmore / CC BY 2.0', title: 'Kabul street scene' } });
+    photo: { from: 'library', credit: 'File photo: Gage Skidmore / CC BY 2.0',
+             title: 'Kabul street scene' } });
   return /library photograph/.test(a) && /not a photograph of this event/.test(a)
     && /Gage Skidmore \/ CC BY 2\.0/.test(a);
 })());
+
+ok('an outlet’s photograph is declared without naming the outlet', (() => {
+  // The same card, with a publisher's picture on it. "credited to Reuters"
+  // was printed along its bottom edge and read aloud here; both are gone.
+  const a = altForStory({ ...altStory, backdrop: null,
+    photo: { from: 'article', credit: 'Photo: Reuters', title: 'Kabul street scene' } });
+  return /library photograph/.test(a) && /not a photograph of this event/.test(a)
+    && !/Reuters|credited to/.test(a);
+})(), 'the one thing that could mislead — that it is a file picture — still has to be said');
 
 ok('a cover lists what is inside it', (() => {
   const a = altForCover({ sectionLabel: 'TOP STORIES', stories: [
@@ -1520,7 +1540,8 @@ const caption = buildCaption({
   sourceNames: ['Reuters', 'CoinDesk'],
 });
 ok(`${kind} caption carries the headlines`, caption.includes('Fed cuts rates by 25 basis points'));
-ok(`${kind} caption names the sources`, /Reuters/.test(caption) && /CoinDesk/.test(caption));
+ok(`${kind} caption names no newsroom`,
+   !/Reuters|CoinDesk|Sources?:/.test(caption), caption);
 ok(`${kind} caption fits Instagram`, caption.length <= 2200, `${caption.length} chars`);
 ok(`${kind} caption is not a bare count`, !/^\d+ stories/.test(caption.trim()), caption.slice(0,24));
 }
@@ -1534,14 +1555,62 @@ ok(`${kind} caption is not a bare count`, !/^\d+ stories/.test(caption.trim()), 
   });
   ok('a one-story caption leads with its headline',
      one.startsWith('Earthquake kills at least 40'), one.slice(0, 40));
-  ok('a one-story caption names every outlet, plurally',
-     /Sources: BBC News, Al Jazeera/.test(one), one);
+  /* The caption used to end "Sources: BBC News, Al Jazeera". The owner
+     decided the channel names no newsroom anywhere a reader can see, and
+     this was the last published place that still did. */
+  ok('a one-story caption names no newsroom',
+     !/BBC News|Al Jazeera|Sources?:/.test(one), one);
+  ok('and does not replace the line with the same claim in other words',
+     !/newsroom/i.test(one.split('Follow')[0]), one);
   ok('a one-story caption does not read the card’s middle dots aloud',
      !one.includes('·'), one);
   ok('a one-story caption carries its topic tag', /#worldnews/.test(one), one);
 
+  /* The whole rule, asked once, of everything a post publishes.
+   *
+   * The outlet's name used to reach a reader by four separate routes: the
+   * attribution line on the card, the credit along the bottom of the
+   * photograph, "Sources:" in the caption, and "Reported by" in the
+   * description a blind reader is given. They came off one at a time, over
+   * weeks, each for its own reason — which is exactly how the fourth gets
+   * missed. So this asks the question of the parameters every card is drawn
+   * from, the description attached to each, and the caption underneath.
+   *
+   * It does NOT ask it of the approval issue or the phone app. Those are the
+   * owner's own screens, they are where the attribution does its work, and
+   * the instruction was about what a reader sees. */
+  {
+    const outlet = 'Reuters';
+    const story = {
+      display: 'Chipmaker halts shipments after a fire at its main plant',
+      headline: 'Chipmaker halts shipments after a fire at its main plant',
+      category: 'BUSINESS', source: outlet, sourceNames: [outlet], corroboration: 2,
+      backdrop: 'editorial', topic: 'business',
+      photo: { path: 'work/photos/x.jpg', credit: `Photo: ${outlet}`, from: 'article' },
+    };
+    const cards = composeStoryPost(story, { theme: 'paper', ratio: '4:5' });
+    const published = [
+      ...cards.flatMap(c => Object.values(c.params || {}).flat().map(String)),
+      ...cards.map(c => c.alt || ''),
+      buildCaption({ kind: 'story', ...story }),
+    ].join('\n');
+
+    ok('no card, description or caption names the outlet',
+       !published.includes(outlet),
+       published.split('\n').find(l => l.includes(outlet)));
+    ok('and no card is handed a photo credit to draw',
+       cards.every(c => !('credit' in (c.params || {}))),
+       JSON.stringify(cards.map(c => c.params?.credit)));
+    // The picture is still used; what is gone is the name on it. The owner is
+    // told that on every run, by the approval issue, in those words.
+    ok('the issue still says the pictures are used without a licence',
+       warningsFor({ sections: [{ label: 'TOP', stories: [story] }] })
+         .some(w => /without a licence/.test(w)));
+  }
+
   const solo = buildCaption({ kind: 'story', display: 'Rupee steadies', source: 'Mint' });
-  ok('one outlet is a source, not sources', /Source: Mint/.test(solo), solo);
+  ok('a single-outlet story names it no more than a corroborated one does',
+     !/Mint|Source/.test(solo), solo);
 
   /* Seven posts out of eight are a single card, so the caption is most of
      the invitation there is. It used to say "follow for the day's news",

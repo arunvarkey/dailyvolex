@@ -60,18 +60,29 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
       ? label[0] + label.slice(1).toLowerCase() + ' today'
       : `Today's top stories`, '');
     for (const s of entry.stories) lines.push(`• ${s.display || s.headline}`);
-    lines.push('', `Sources: ${[...new Set(entry.sourceNames)].join(', ')}`);
   } else {
-    // One story, and the outlets that carried it. Named with commas rather
-    // than the middle dots the card uses: a card has a line to fit, a caption
-    // does not, and "Reuters · AP · BBC News" reads as one odd masthead.
-    const names = [...new Set(
-      (entry.sourceNames?.length ? entry.sourceNames
-        : String(entry.source || '').split('·')).map(s => String(s).trim()).filter(Boolean)
-    )];
-    lines.push(entry.display || entry.headline, '');
-    if (names.length) lines.push(`${names.length > 1 ? 'Sources' : 'Source'}: ${names.join(', ')}`);
+    // No trailing blank: the share block below opens with one, and the
+    // "Sources:" line that used to sit between them is gone.
+    lines.push(entry.display || entry.headline);
   }
+
+  /* No outlet is named here.
+   *
+   * The caption used to end "Sources: BBC News, Al Jazeera" and the cards
+   * used to carry the same line. The owner decided the channel names no
+   * newsroom anywhere a reader can see, and this was the last published
+   * place that still did.
+   *
+   * What goes in its place is nothing, not a substitute. The corroboration
+   * promise is still made — on the third card of every post, where it is a
+   * count rather than a list — and the count names nobody. Writing it here
+   * as well would be making the removed line's argument in different words.
+   *
+   * The outlets are still recorded, and still shown to the one person who
+   * decides: the approval issue and the phone app both name them, with who
+   * owns them and how many are behind the story. That is where the
+   * attribution does its work. Taking it off the published post does not
+   * take it out of the record. */
 
   /* The two things a caption is actually for, after the story itself.
    *
@@ -85,8 +96,11 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
    * "share if you agree", which is the register this channel does not use. */
   lines.push('',
     'Know someone who should see this? Send it to them.',
-    `Follow ${handle} for more stories like this — every morning, with the`
-      + ' outlets named.',
+    // "with the outlets named" was true when this was written and is not any
+    // more. A promise a reader can check and find false is worse than no
+    // promise, so it says the one that is still true.
+    `Follow ${handle} for more stories like this — every morning, two or more`
+      + ' newsrooms behind every story.',
     '');
 
   const topics = new Set(

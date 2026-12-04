@@ -21,6 +21,7 @@
 import { backdropFor } from './imagery.mjs';
 import { statFor, prefersStat } from './statcard.mjs';
 import { altForStory, altForCover, altForClosing } from './alttext.mjs';
+import { creditToShow } from './credit.mjs';
 import { firstSentence, sameThing } from './voice.mjs';
 
 /* What goes behind this card when there is no photograph. */
@@ -81,7 +82,22 @@ export function composeStory(story, opts = {}) {
     params.context = story.display || story.headline;
   }
   if (opts.posy != null) params.posy = String(opts.posy);
-  if (story.photo) { params.img = story.photo.path; params.credit = story.photo.credit; }
+  /* The photograph, credited only where a licence requires it.
+   *
+   * An outlet's own picture used to carry "Photo: Reuters" along its bottom
+   * edge. That is a newsroom's name on a published card and it is gone. A
+   * Commons picture still carries "File photo: Jane Doe / CC BY 2.0",
+   * because that is a photographer and a licence rather than a news agency,
+   * and the licence requires it. lib/credit.mjs holds the rule.
+   *
+   * What the outlet credit was FOR has not gone away with it: those pictures
+   * are used without a licence. The approval issue still says so, in those
+   * words, on every run, before the owner approves anything. */
+  if (story.photo) {
+    params.img = story.photo.path;
+    const credit = creditToShow(story.photo);
+    if (credit) params.credit = credit;
+  }
 
   story.alt = altForStory(story);
   return { kind: 'story', story, params, alt: story.alt };
@@ -111,10 +127,12 @@ export function composeClosing(opts = {}) {
   const params = {
     auto: '1', layout: 'stories', theme: opts.theme, ratio: opts.ratio,
     label: 'HOW THIS IS MADE', date: opts.date, bg: 'editorial',
+    // Each of these has to be checkable by a reader. Two were not: the cards
+    // no longer name the outlets, and the pictures are not openly licensed.
     item: [
       'Every story carried by two or more independent newsrooms',
-      'Outlets named on every card, with who owns them',
-      'Pictures are openly licensed and credited',
+      'Nothing posted without a human reading it',
+      'Headlines shortened, never rewritten',
       'Corrections posted in the open, never deleted',
       `Follow ${opts.handle || '@dailyvolex'}`,
     ],
@@ -179,36 +197,17 @@ export function toQuery(params) {
  * was cut short.
  */
 
-/* The outlets, the ownership, and what this channel promises — for this
-   story rather than in general. It is the same claim the closing card made
-   to a whole carousel, made to the story it is actually about. */
-export function composeProvenance(story, opts = {}) {
-  const names = String(story.source || '').split('·').map(x => x.trim()).filter(Boolean);
-  const n = story.corroboration || names.length || 1;
-
-  const items = [
-    names.length ? `Carried by ${names.join(', ')}` : 'Carried by the outlets named on the card',
-    `${n} independent newsroom${n === 1 ? '' : 's'}`
-      + (story.ownerCount ? `, ${story.ownerCount} owner${story.ownerCount === 1 ? '' : 's'} recorded` : ''),
-  ];
-  // Only what is true of THIS story. A promise about pictures on a card with
-  // no picture is a promise about nothing.
-  if (story.photo?.credit) items.push(story.photo.credit);
-  if (story.concentration?.length) items.push(story.concentration[0]);
-  items.push('Corrections posted in the open, never deleted');
-  items.push(`Follow ${opts.handle || '@dailyvolex'}`);
-
-  return {
-    kind: 'provenance',
-    params: {
-      auto: '1', layout: 'stories', theme: opts.theme, ratio: opts.ratio,
-      label: 'WHO REPORTED THIS', date: opts.date, bg: 'editorial',
-      item: items.slice(0, 6),
-    },
-    alt: `A card from ${opts.handle || '@dailyvolex'} listing who reported the story`
-       + ` — ${items.join('; ')}.`,
-  };
-}
+/* composeProvenance is gone.
+ *
+ * It built a card headed WHO REPORTED THIS: the outlets by name, who owns
+ * them, and the photograph's credit. It was written when naming the
+ * newsrooms was the point of the channel, and nothing has called it since
+ * the post became three cards — the follow card took its place.
+ *
+ * It is deleted rather than left sitting there because it is now the one
+ * function in this file that would put a newsroom's name on a published
+ * card, and an unused function is one import away from being a used one.
+ * The git history has it if the decision is ever reversed. */
 
 /* Is there a figure in this headline worth a card of its own? */
 export function figureIn(story) {
@@ -264,7 +263,8 @@ export function composeDetail(story, opts = {}) {
            sentence on a black screen, which is what a card looks like when
            it has failed to load. The picture is the story's own, so showing
            it twice is not padding — it is the same scene, read twice. */
-        ...(story.photo ? { img: story.photo.path, credit: story.photo.credit } : {}),
+        ...(story.photo ? { img: story.photo.path,
+             ...(creditToShow(story.photo) ? { credit: creditToShow(story.photo) } : {}) } : {}),
       },
       alt: `A card from ${opts.handle || '@dailyvolex'} carrying the opening line`
          + ` of the report: “${sentence}”`,
@@ -288,10 +288,11 @@ export function composeDetail(story, opts = {}) {
         auto: '1', layout: 'detail', theme: opts.theme, ratio: opts.ratio,
         kicker: story.category || opts.label || 'NEWS',
         detail: '',
-        img: story.photo.path, credit: story.photo.credit,
+        img: story.photo.path,
+        ...(creditToShow(story.photo) ? { credit: creditToShow(story.photo) } : {}),
       },
       alt: `A photograph from the story, shown full frame.`
-         + (story.photo.credit ? ` ${story.photo.credit}.` : ''),
+         + (creditToShow(story.photo) ? ` ${creditToShow(story.photo)}.` : ''),
     };
   }
 

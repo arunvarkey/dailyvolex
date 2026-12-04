@@ -15,6 +15,8 @@
  * library picture is not a photograph of the event — but it is not the story.
  */
 
+import { creditToShow } from './credit.mjs';
+
 const MAX = 1000;          // Instagram's limit for alt_text
 
 function clip(s, n) {
@@ -24,11 +26,22 @@ function clip(s, n) {
 
 /* What is behind the headline, in words. */
 function backdropPhrase(story) {
-  if (story?.photo?.credit) {
+  /* A photograph, credited aloud only where it is credited on the card.
+   *
+   * This used to end "credited to Reuters" whatever the picture was, because
+   * it read whatever credit the card carried. An outlet's picture carries no
+   * credit now, so neither does its description; a Commons picture still
+   * carries the photographer and the licence, and a blind reader is told the
+   * same thing a sighted one is shown. lib/credit.mjs decides which.
+   *
+   * What stays either way is the part that could otherwise mislead: that it
+   * is a file picture, not a photograph of the event. */
+  if (story?.photo) {
     const subject = story.photo.title ? clip(story.photo.title, 70) : null;
+    const credit = creditToShow(story.photo);
     return `Behind the text is a library photograph`
       + (subject ? ` captioned “${subject}”` : '')
-      + `, ${story.photo.credit.replace(/^File photo:\s*/i, 'credited to ')}`
+      + (credit ? `, ${credit.replace(/^File photo:\s*/i, 'credited to ')}` : '')
       + `. It is not a photograph of this event.`;
   }
   // What render.mjs actually chose. Saying "a plain brand design" for every
@@ -66,11 +79,14 @@ export function altForStory(story, { handle = '@dailyvolex' } = {}) {
 
   parts.push(`It reads: “${headline}”.`);
 
-  if (story.source) {
-    const n = story.corroboration;
-    parts.push(`Reported by ${clip(story.source, 120)}`
-      + (n ? ` — ${n} independent newsroom${n > 1 ? 's' : ''}.` : '.'));
-  }
+  /* Nothing about who reported it.
+   *
+   * This used to read "Reported by BBC News — 2 independent newsrooms",
+   * which was a description of the attribution line printed on the card.
+   * That line is gone from the card, and the outlets are not named on a
+   * published post at all now. Describing one here would hand a blind
+   * reader something no sighted reader is shown, which is the mirror of
+   * the failure this file exists to prevent. */
 
   parts.push(backdropPhrase(story));
   return clip(parts.join(' '), MAX);
@@ -91,10 +107,15 @@ export function altForCover(entry, { handle = '@dailyvolex' } = {}) {
 
 /* The closing card, which carries no story — it says how the channel works. */
 export function altForClosing({ handle = '@dailyvolex' } = {}) {
+  /* Two of the four claims here were false. The cards do not name the
+     outlets any more, and the pictures are not openly licensed — they are
+     the outlets' own photographs, used without one. Omitting a credit is a
+     decision the owner made; telling a reader the picture is licensed when
+     it is not would be a different thing entirely. */
   return `The closing card of a ${handle} post. It lists how these posts are made:`
-    + ' every story is carried by two or more independent newsrooms; the outlets'
-    + ' are named on every card, with who owns them; pictures are openly licensed'
-    + ' and credited; and corrections are posted in the open rather than deleted.';
+    + ' every story is carried by two or more independent newsrooms; nothing is'
+    + ' posted without a person reading it first; and corrections are posted in'
+    + ' the open rather than deleted.';
 }
 
 /* Alt text for every slide of a rendered entry, in slide order. */
