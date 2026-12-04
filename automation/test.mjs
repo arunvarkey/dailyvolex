@@ -4006,6 +4006,33 @@ ok('so an India-desk story is never headed WORLD NEWS',
     /no such section or post: top/.test(plan(desk, '/approve top').error || ''));
 }
 
+/* The rule that asks a headline to say something happened was built from
+   wire copy, and was refusing a fifth of ordinary Indian headlines. */
+{
+  const indian = [
+    'Kejriwal gets bail in excise policy case',
+    'SC quashes FIR against journalist in sedition case',
+    'HC stays demolition drive in Haldwani',
+    'CBI books three officials in bank fraud case',
+    'PM Modi inaugurates new airport terminal in Guwahati',
+    'RBI keeps repo rate unchanged at 6.5%',
+    'Heatwave: Delhi records 49.9 degrees',
+    'UP: Stampede at religious gathering in Hathras, over 100 dead',
+    'Rain lashes Mumbai, local trains hit',
+    'Govt notifies new labour codes',
+    'BJP retains Gujarat with record majority',
+  ];
+  const refused = indian.filter(t => !looksLikeNews(t));
+  ok('the way Indian courts, ministries and police are written about is news',
+    refused.length === 0, refused.join(' | '));
+  ok('and the same words used as nouns or instructions still are not',
+    !looksLikeNews('How to get a passport in seven days')
+    && !looksLikeNews('Book review: The Covenant of Water')
+    && !looksLikeNews('Record of the year nominees')
+    && !looksLikeNews('Future of Sustainable Aviation Fuel (SAF) Technology')
+    && !looksLikeNews('School assembly news headlines today'));
+}
+
 /* ══ How it was told ══════════════════════════════════════════════
  *
  * Everything published here was written by somebody else, and outlets have
@@ -4182,6 +4209,25 @@ ok('a state outlet is flagged on its own government, not on every government',
     flat.notes.some(n => /states this as fact; The Hindu reports it as somebody’s claim/.test(n)));
 }
 
+ok('when every outlet printed the same sentence, it is called one report', (() => {
+  const t = 'Army says 12 militants killed in overnight operation in Kupwara';
+  const items = [{ title: t, source: 'NDTV', published: 2 }, { title: t, source: 'The Hindu', published: 1 }];
+  return framingOf(items, items[0], { headline: t, desk: 'india' }).notes
+    .some(n => /All 2 outlets carry the same sentence word for word\. That is ONE report/.test(n));
+})());
+ok('a short sentence two desks could each have written is not called a copy', (() => {
+  const t = 'RBI keeps repo rate unchanged';
+  const items = [{ title: t, source: 'NDTV', published: 2 }, { title: t, source: 'The Hindu', published: 1 }];
+  return !framingOf(items, items[0], { headline: t, desk: 'india' }).notes.some(n => /word for word/.test(n));
+})());
+ok('two ways of reporting one speech are not a claim and a fact', (() => {
+  const items = [
+    { title: 'Kharge criticises Modi over Manipur violence', source: 'India Today', published: 2 },
+    { title: 'Kharge slams Modi over Manipur violence, says govt has failed', source: 'Hindustan Times', published: 1 },
+  ];
+  return !framingOf(items, items[0], { headline: items[0].title, desk: 'india' }).notes
+    .some(n => /as fact|somebody’s/.test(n));
+})());
 ok('a foreign story told from one capital is said to be', (() => {
   const items = [
     { title: 'Regulator fines a major bank over mis-selling', source: 'BBC News', published: 2 },
@@ -4261,6 +4307,39 @@ ok('outlets that simply agree raise nothing', (() => {
     !/How it was told/.test(approvalIssue(create({ id: '2026-12-05', sections: [
       { id: 'world', label: 'INTERNATIONAL', stories: [{ display: 'x', corroboration: 2 }] }] }),
       { owner: 'o', repo: 'r', sha: 'a'.repeat(40) }).body));
+}
+
+/* The issue has a size, and a refused issue is a morning with nothing to
+   approve. */
+{
+  const long = 'https://news.example/rss/articles/' + 'x'.repeat(260);
+  const mkStory = n => ({
+    display: `Story number ${n} about a thing that happened today`, corroboration: 6, tier: 'notable',
+    source: 'A · B · C', link: long,
+    framing: { notes: [`Note for story ${n}.`], versions: Array.from({ length: 8 }, (_, i) => ({
+      source: `Outlet ${i}`, title: `Outlet ${i} wording of story ${n}, written at some length for the test [sic]`,
+      link: long + i, owner: `Owner ${i}`, funding: 'commercial', country: 'IN',
+      used: i === 0, republisher: false, loaded: [], claim: false })) },
+  });
+  const build = posts => {
+    const ed = create({ id: '2026-12-05', sections: [
+      { id: 'india', label: 'INDIA', stories: Array.from({ length: posts }, (_, i) => mkStory(i + 1)) }] });
+    for (let i = 1; i <= posts; i++) attachPost(ed, 'india', {
+      id: `india-${i}`, kind: 'carousel', section: 'india', story: mkStory(i).display,
+      files: [1, 2, 3].map(k => `data/editions/2026-12-05/india/${i}/slide-${k}.jpg`), caption: `c${i}.txt` });
+    return approvalIssue(ed, { owner: 'o', repo: 'r', sha: 'a'.repeat(40),
+      read: () => 'A caption of ordinary length.\n\n#dailyvolex #news #india #indianews' });
+  };
+  const small = build(2), big = build(40);
+  ok('on an ordinary day every wording is printed, with its link',
+    small.body.includes('](https://news.example/rss/articles/') && /Outlet 5/.test(small.body));
+  ok('at most six in the issue, and it says where the rest are',
+    !/\*\*Outlet 6\*\*/.test(small.body) && /and 2 more — all of them are in the app/.test(small.body));
+  ok('a heavy day still fits in an issue', big.body.length < 65536, String(big.body.length));
+  ok('and what gives way is the comparison, never the things to check',
+    /Note for story 40\./.test(big.body) && /india-40 card 1/.test(big.body));
+  ok('a bracket in a headline does not break the link',
+    small.body.includes('for the test \\[sic\\]](https://'));
 }
 
 /* The register the comparison reads from. */

@@ -82,6 +82,44 @@ const STEMS = [
   // the refusal log is how the cost stays visible.
   'change', 'deepen', 'surround', 'cost', 'shift', 'turn', 'split',
   'unite', 'divide', 'overhaul', 'revamp', 'scrap', 'abolish', 'merge',
+  /* The vocabulary of an Indian news page, which this list did not have.
+   *
+   * Forty ordinary Indian headlines were put through the rule and eight
+   * were refused as saying nothing happened: "SC quashes FIR against
+   * journalist", "HC stays demolition drive", "PM inaugurates new airport
+   * terminal", "CBI books three officials". Every one of them is the main
+   * verb of a real story, written the way courts, ministries and police are
+   * written about here. The list was built from wire copy, so the channel
+   * was quietly refusing a fifth of the country's news for its accent. */
+  'quash', 'inaugurate', 'demolish', 'raze', 'evict', 'adjourn', 'defer',
+  'convene', 'dissolve', 'notify', 'sanction', 'disburse', 'waive', 'revise',
+  'revoke', 'repeal', 'amend', 'enact', 'reshuffle', 'induct', 'transfer',
+  'promote', 'airlift', 'vacate', 'restrain', 'clinch', 'moot', 'oust',
+  'topple', 'unseat', 'retain', 'trounce', 'lash', 'batter', 'ravage',
+  'inundate', 'submerge', 'cripple', 'disrupt', 'divert', 'reschedule',
+  'conclude', 'commence', 'emerge', 'breach', 'lodge', 'register', 'observe',
+  'celebrate', 'witness',
+];
+
+/* Words that report an event in one form and are something else in another.
+ *
+ * "Kejriwal gets bail" and "Delhi records 49.9 degrees" are news; "how to
+ * get a visa" and "record of the year" are not. So these go in as the forms
+ * a headline uses when something happened — the third person and the past —
+ * and not as stems, which would let the noun and the instruction through
+ * with them. "dead" is here because "over 100 dead" is how a toll is
+ * written, with no verb in it at all. */
+const FORMS = [
+  'gets', 'got', 'keeps', 'kept', 'makes', 'made', 'stays', 'stayed',
+  'books', 'booked', 'records', 'recorded', 'tops', 'topped', 'nears', 'neared',
+  'nets', 'netted', 'bags', 'bagged', 'tables', 'tabled', 'seals', 'sealed',
+  'grounds', 'grounded', 'directs', 'directed', 'completes', 'completed',
+  'remains', 'remained', 'becomes', 'became', 'crosses', 'crossed',
+  'touches', 'touched', 'cracks', 'cracked', 'wraps', 'wrapped',
+  'rolls', 'rolled', 'kicks', 'kicked', 'storms', 'stormed', 'sweeps', 'swept',
+  'snaps', 'snapped', 'sheds', 'tanks', 'tanked', 'zooms', 'zoomed',
+  'skids', 'skidded', 'okays', 'okayed', 'raps', 'rapped', 'junks', 'junked',
+  'swears', 'swore', 'sworn', 'dead',
 ];
 
 /* Irregular forms, which no rule would produce. */
@@ -116,6 +154,7 @@ function inflect(stem) {
 
 export const NEWS_VERBS = new Set();
 for (const stem of STEMS) for (const form of inflect(stem)) NEWS_VERBS.add(form);
+for (const form of FORMS) NEWS_VERBS.add(form);
 
 /* Things that are grammatically verbs but report nothing: somebody sharing a
    link, an article "highlighting" something. "PM Modi shares an article

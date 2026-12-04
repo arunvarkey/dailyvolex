@@ -96,6 +96,14 @@ const SAYS = new RegExp('\\b(?:'
   + '|according to|reportedly|reports? say|sources say|sources said'
   + '|denies|denied|blames?|blamed|vows?|vowed|warns?|warned|insists?|insisted'
   + '|suspected|purported(?:ly)?|rumou?red|tells|told'
+  /* And the verbs that ARE somebody speaking. "Kharge criticises Modi" does
+     not assert that the government failed; it reports that a man said so.
+     Without these the comparison below called it "stated as fact" beside an
+     outlet that had written "…, says govt has failed" — a difference
+     between two ways of reporting one speech, which is no difference. */
+  + '|criticis\\w+|criticiz\\w+|condemns?|condemned|urges?|urged|demands?|demanded'
+  + '|calls? (?:for|on)|called (?:for|on)|appeals? (?:to|for)|questions?|questioned'
+  + '|slams?|slammed|hits out|hit out|lashes out|lashed out|praises?|praised|hails?|hailed'
   + ')\\b', 'i');
 // "…: Rubio", "Police: three held" — a speaker hung on a colon.
 const COLON_SPEAKER = /^[A-Z][\w.'’-]*(?:\s+[A-Z&][\w.'’-]*){0,3}:\s|:\s*[A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,3}\s*$/;
@@ -107,10 +115,29 @@ export function isClaim(title) {
 }
 
 /* Would cutting `whole` down to `head` remove the part that says who is
-   claiming it? The shortener only ever removes words, and this is the one
-   removal that changes what the sentence asserts. */
+ * claiming it? The shortener only ever removes words, and this is the one
+ * removal that changes what the sentence asserts.
+ *
+ * Narrower than isClaim, on purpose. What matters here is a speaker hung on
+ * the END of the sentence — "…, the army says", "…, according to police",
+ * "…: Marco Rubio" — because the end is what a cut for length takes. A
+ * second thing the same person did is not that: "Singh invites forty
+ * countries to Aero India 2027, calls for stronger partnerships" loses a
+ * clause at its comma and still says exactly what he did.
+ */
+const TAIL_SAYS = new RegExp('[,;:–—-]\\s*(?:'
+  + '(?:the\\s+)?[\\w.\'’-]+(?:\\s+[\\w.\'’-]+){0,3}\\s+(?:says?|said|claims?|claimed|alleges?|alleged)'
+  + '|(?:says?|said|claims?|claimed|alleges?|according to)\\s+[\\w.\'’&-]+(?:\\s+[\\w.\'’&-]+){0,4}'
+  + ')\\s*$', 'i');
+const TAIL_SPEAKER = /:\s*[A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,3}\s*$/;
+const STILL_SAYS = /\b(?:says?|said|claims?|claimed|alleges?|alleged|allegedly|according to|reportedly)\b/i;
+const LEADS_WITH_SPEAKER = /^[A-Z][\w.'’-]*(?:\s+[A-Z&][\w.'’-]*){0,3}:\s/;
+
 export function losesAttribution(whole, head) {
-  return isClaim(whole) && !isClaim(head);
+  const w = String(whole || '').trim(), h = String(head || '').trim();
+  if (!h || h.length >= w.length) return false;
+  if (!TAIL_SAYS.test(w) && !TAIL_SPEAKER.test(w)) return false;
+  return !STILL_SAYS.test(h) && !LEADS_WITH_SPEAKER.test(h);
 }
 
 /* ── Figures ──────────────────────────────────────────────────────
@@ -230,10 +257,13 @@ const clip = (s, n) => {
   return t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
 };
 
+/* The same sentence, word for word. Six words or more: two desks can each
+   arrive at "RBI keeps repo rate unchanged" on their own, and nobody arrives
+   at a ten-word sentence twice by accident. */
 const sameWords = (a, b) => {
   const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
   const x = norm(a), y = norm(b);
-  return x.length >= 24 && x === y;
+  return x === y && x.split(' ').length >= 6;
 };
 
 /* One row per newsroom: its own headline for this event, and who it is.
@@ -313,7 +343,14 @@ export function framingNotes(versions = [], { headline = '', summary = '', desk 
 
   // 4. One report under several mastheads.
   const copies = others.filter(v => sameWords(v.title, used.title));
-  if (copies.length) notes.push(
+  if (copies.length && copies.length === others.length)
+    /* Nobody else wrote a word of their own. Whatever the count beside the
+       story says, this is a single report, and the rule that a story needs
+       two newsrooms behind it has been met on paper only. */
+    notes.push(`All ${copies.length + 1} outlets carry the same sentence word for word.`
+      + ' That is ONE report — probably an agency’s — printed'
+      + ` ${copies.length + 1} times, not ${copies.length + 1} newsrooms confirming it.`);
+  else if (copies.length) notes.push(
     `${[used.source, ...copies.map(v => v.source)].join(' and ')} carry the same sentence`
     + ' word for word — probably one agency report, so that is one source, not'
     + ` ${copies.length + 1}.`);

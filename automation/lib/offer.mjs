@@ -66,12 +66,25 @@ const FUNDING = {
   state: 'state-funded', reader: 'reader-funded', unknown: 'owner not on record',
 };
 
-function framingBlock(story) {
-  const versions = story.framing?.versions || [];
-  if (versions.length < 2) return '';
+// A headline is somebody else's text going into a markdown link. Square
+// brackets in it end the link early; a bracket in the address does too.
+const mdText = t => String(t || '').replace(/([\[\]])/g, '\\$1');
+const mdUrl = u => String(u || '').replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/\s/g, '%20');
+
+/* `detail` is how much of it to print, because the issue has a size:
+ *   full     every outlet's wording, linked to its article
+ *   compact  the first few, unlinked — an aggregator's addresses run to
+ *            hundreds of characters each
+ *   notes    only what differs
+ * The app shows all of it either way; the issue is the one with a limit. */
+function framingBlock(story, detail = 'full') {
+  const all = story.framing?.versions || [];
+  if (all.length < 2) return '';
+  const versions = detail === 'full' ? all.slice(0, 6)
+    : detail === 'compact' ? all.slice(0, 4) : [];
   const notes = story.framing?.notes || [];
-  const owners = new Set(versions.map(v => v.owner).filter(Boolean)).size;
-  const countries = new Set(versions.map(v => v.country).filter(Boolean)).size;
+  const owners = new Set(all.map(v => v.owner).filter(Boolean)).size;
+  const countries = new Set(all.map(v => v.country).filter(Boolean)).size;
 
   const row = v => {
     const who = v.owner
@@ -82,13 +95,14 @@ function framingBlock(story) {
       v.claim ? 'attributes it' : '',
       v.loaded?.length ? `loaded: ${v.loaded.map(w => `“${w}”`).join(', ')}` : '',
     ].filter(Boolean).join(' · ');
-    return `- **${v.source}** — _${who}_\n  ${v.link ? `[${v.title}](${v.link})` : v.title}`
-      + (flags ? `\n  ${flags}` : '');
+    const said = detail === 'full' && /^https?:\/\//i.test(v.link || '')
+      ? `[${mdText(v.title)}](${mdUrl(v.link)})` : mdText(v.title);
+    return `- **${v.source}** — _${who}_\n  ${said}` + (flags ? `\n  ${flags}` : '');
   };
 
   return [
     `<details${notes.length ? ' open' : ''}>`,
-    `<summary><b>How it was told</b> — ${versions.length} outlets`
+    `<summary><b>How it was told</b> — ${all.length} outlets`
       + (owners ? `, ${owners} owner${owners === 1 ? '' : 's'}` : '')
       + (countries ? `, ${countries} countr${countries === 1 ? 'y' : 'ies'}` : '')
       + (notes.length ? ` · <b>${notes.length} to check</b>` : '')
@@ -97,6 +111,9 @@ function framingBlock(story) {
     ...notes.map(n => `> ⚠️ ${n}`),
     notes.length ? '' : null,
     versions.map(row).join('\n'),
+    all.length > versions.length
+      ? `\n_${versions.length ? `and ${all.length - versions.length} more` : `${all.length} wordings`}`
+        + ' — all of them are in the app._' : null,
     '',
     '</details>',
     // A blank line each side, kept inside this one string so the joiner
@@ -129,7 +146,22 @@ function refusedBlock(refusals) {
 const join = lines => lines.filter(x => x !== '' && x != null).join('\n');
 
 /* ── The daily post ───────────────────────────────────────────── */
-function dailyIssue(edition, { raw, read }) {
+/* GitHub takes 65,536 characters in an issue body and refuses one more. A
+   dozen posts, each with half a dozen outlets' wordings and their addresses,
+   can pass that on a heavy day — and a refused issue is a morning with
+   nothing to approve. So the comparison is printed at the fullest size that
+   fits, and it is the first thing to give: the cards, the captions and the
+   list of things to check are never what is cut. */
+const BODY_ROOM = 60000;
+
+function dailyIssue(edition, ctx) {
+  for (const detail of ['full', 'compact', 'notes']) {
+    const issue = dailyIssueAt(edition, ctx, detail);
+    if (issue.body.length <= BODY_ROOM || detail === 'notes') return issue;
+  }
+}
+
+function dailyIssueAt(edition, { raw, read }, detail) {
   const sections = edition.sections || [];
   const reels = allPosts(edition).filter(p => p.kind === 'reel');
 
@@ -170,7 +202,7 @@ function dailyIssue(edition, { raw, read }) {
           : '',
         storyLine(story),
         '',
-        framingBlock(story),
+        framingBlock(story, detail),
         '',
         captionBlock(read(post.caption)),
         '</details>',
