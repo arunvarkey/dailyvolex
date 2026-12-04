@@ -2241,14 +2241,26 @@ function drawBreakingLight(theme) {
   const { hasPic: pic }=paperGeom(theme);
   const scale=(pic?HEADLINE.photo:HEADLINE.bare)[S.ratio]
     || (pic?HEADLINE.photo:HEADLINE.bare)['4:5'];
-  const bottom=H-Math.round(H*0.11);
+  const bottom=H-Math.round(H*0.09);
   const weight=d.textCase==='sentence'?700:800;
   const text=d.textCase==='sentence'?d.headline:(d.headline||'').toUpperCase();
-  let sz=scale.size, lines=[];
+
+  /* Grown to fill the band, not set to a number and left there.
+   *
+   * It started at a fixed size and shrank only if it overflowed, so a
+   * three-line headline in a four-hundred-pixel band came out at eighty
+   * pixels with a hundred and fifty of paper under it. A page does the
+   * opposite: the headline is as large as the space allows, which is why a
+   * short one is set bigger than a long one and both fill their column.
+   *
+   * So: start at the cap and come down until it fits. The cap is what stops
+   * a four-word headline becoming a poster. */
+  const band=bottom-(top+52);
+  let sz=pic ? (S.ratio==='9:16'?136:124) : (S.ratio==='9:16'?168:148), lines=[];
   for (; sz>=scale.floor; sz-=2) {
     ctx.font=`${weight} ${sz}px 'Space Grotesk'`;
     lines=wrapLines(text, maxW);
-    if (lines.length*sz*scale.leading <= bottom-(top+52)) break;
+    if (lines.length*sz*scale.leading <= band) break;
   }
   ctx.save();
   ctx.globalAlpha=tH;
@@ -2273,9 +2285,10 @@ function drawDetailLight(theme) {
   ctx.fillText((d.kicker||'').toUpperCase(), pad, top);
   ctx.restore();
 
-  const bottom=H-Math.round(H*0.11);
+  const bottom=H-Math.round(H*0.09);
   const bandH=bottom-(top+56);
-  let sz=S.ratio==='9:16'?64:58, lines=[];
+  // Grown into the band for the same reason the headline is.
+  let sz=S.ratio==='9:16'?96:84, lines=[];
   for (; sz>=28; sz-=2) {
     ctx.font=`400 ${sz}px 'Space Grotesk'`;
     lines=wrapLines(d.text||'', maxW);
@@ -2298,8 +2311,11 @@ function drawFollowLight(theme) {
   beginShift();
   const tH=introT(0,560), tP=introT(240,520), tL=introT(480,600);
 
-  const hSz=fitText(d.handle||'', maxW, S.ratio==='9:16'?124:106, 56, '800', 'Space Grotesk');
-  const hy=H*0.40;
+  /* Spread across the frame rather than clustered in the middle with a third
+     of the card empty under it. The handle sits high, the proof sits low, and
+     the space between them is the composition. */
+  const hSz=fitText(d.handle||'', maxW, S.ratio==='9:16'?150:132, 56, '800', 'Space Grotesk');
+  const hy=H*0.34;
   ctx.save();
   ctx.globalAlpha=tH;
   ctx.font=`800 ${hSz}px 'Space Grotesk'`;
@@ -2327,15 +2343,17 @@ function drawFollowLight(theme) {
   ctx.save();
   ctx.globalAlpha=tL;
   const rows=(d.points||[]).slice(0,3);
-  const base=py+pSz+92;
+  // Anchored to the foot of the card, so the gap above them is deliberate
+  // space rather than whatever was left over.
+  const base=H-Math.round(H*0.14)-(rows.length-1)*62;
   rows.forEach((t,i)=>{
-    const y=base+i*54;
+    const y=base+i*62;
     ctx.fillStyle=theme.p;
-    ctx.fillRect(pad, y+9, 14, 2);
-    ctx.font=`400 25px 'Inter'`;
+    ctx.fillRect(pad, y+10, 18, 2);
+    ctx.font=`400 29px 'Inter'`;
     ctx.fillStyle=softOf(theme,1);
     ctx.textAlign='left'; ctx.textBaseline='middle';
-    ctx.fillText(t, pad+34, y+10);
+    ctx.fillText(t, pad+40, y+11);
   });
   ctx.restore();
   endShift();
