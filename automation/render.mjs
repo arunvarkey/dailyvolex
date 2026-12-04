@@ -152,15 +152,48 @@ function dropDuplicatePhotos(stories) {
  *
  * The openly-licensed library stays as the fallback, so a story whose article
  * declares no picture still has a chance of one. */
-async function findPhoto(story, opts) {
+/* Every outlet that carried the story, not only the one whose wording won. A
+   story carried by Reuters and by Google News can end up led by the Google
+   item, whose link is a redirect to an interstitial with no picture — so the
+   Reuters link, which has one, was never tried. */
+function carriersOf(story) {
+  return story.sources?.length
+    ? story.sources
+    : [{ link: story.link, source: story.source, feedImage: story.feedImage }];
+}
+
+/* The photographs every outlet's own article page declares, best first.
+ *
+ * It used to stop at the first outlet that declared one, and return it with
+ * nothing behind it. That is one dead link away from no picture at all, and
+ * a story has two or more newsrooms behind it by design — if the BBC's URL
+ * 404s, the Al Jazeera one is right there. So every carrier is asked and the
+ * answers are kept in order, with the bigger renditions of each ahead of the
+ * one that was named.
+ *
+ * Fetching costs a request per outlet, so this is not called while a feed
+ * picture is still in play — only when there is none, or when the feed only
+ * offered thumbnails too small for the card. */
+export async function articlePhotos(story, { fetchImpl } = {}) {
+  const out = [];
+  const refused = [];
+  for (const c of carriersOf(story)) {
+    const got = await imageFromArticle(c.link,
+      { source: c.source || story.source, ...(fetchImpl ? { fetchImpl } : {}) });
+    if (!got.image) { refused.push(`${c.source || '?'}: ${got.error}`); continue; }
+    for (const url of [...biggerVariants(got.image.url), got.image.url])
+      out.push({ ...got.image, url });
+  }
+  // Kept whole rather than overwritten: when a story ends up with no picture,
+  // which outlets refused and which declared nothing are different problems
+  // and the log is the only place anyone would see either.
+  if (refused.length) story.articlePhotoError = refused.join('; ');
+  return out;
+}
+
+export async function findPhoto(story, opts) {
   if (!opts.noArticlePhotos) {
-    /* Every outlet that carried the story, not only the one whose wording
-       won. A story carried by Reuters and by Google News can end up led by
-       the Google item, whose link is a redirect to an interstitial with no
-       picture — so the Reuters link, which has one, was never tried. */
-    const carried = story.sources?.length
-      ? story.sources
-      : [{ link: story.link, source: story.source, feedImage: story.feedImage }];
+    const carried = carriersOf(story);
 
     /* The feed's own picture first of all. It costs nothing — the feed was
        already fetched — and it cannot be refused: NDTV answers 403 to a
@@ -187,15 +220,18 @@ async function findPhoto(story, opts) {
                    }),
                  ],
                },
-        query: '(the feed)', error: null,
+        // The article pages have NOT been read at this point. Said in the
+        // result rather than assumed, because what the caller does when every
+        // feed thumbnail turns out too small depends on it.
+        query: '(the feed)', error: null, triedArticles: false,
       };
     }
 
-    for (const c of carried) {
-      const fromArticle = await imageFromArticle(c.link, { source: c.source || story.source });
-      if (fromArticle.image) return { image: fromArticle.image, query: '(the article)', error: null };
-      story.articlePhotoError = `${c.source || '?'}: ${fromArticle.error}`;
-    }
+    const fromArticles = await articlePhotos(story, opts);
+    if (fromArticles.length) return {
+      image: { ...fromArticles[0], alternatives: fromArticles.slice(1) },
+      query: '(the article)', error: null, triedArticles: true,
+    };
   }
 
   // The sensitivity rule applies to the LIBRARY only, and deliberately. It
@@ -206,8 +242,13 @@ async function findPhoto(story, opts) {
   // The topic steers the last-resort query. Without it, every story that named
   // nothing searchable fell back to a markets photo, so a standards conference
   // in Delhi was being illustrated with a trading screen.
-  return findImage(story.display || story.headline,
-                   { exclude: usedPhotos, topic: story.topic });
+  const fromLibrary = await findImage(story.display || story.headline,
+                                      { exclude: usedPhotos, topic: story.topic });
+  /* Reaching the library means the article pages were read and declared
+     nothing — unless they were never going to be. Saying so stops the caller
+     reading all of them a second time to no purpose when the library picture
+     also turns out too small for the card. */
+  return { ...fromLibrary, triedArticles: !opts.noArticlePhotos };
 }
 
 async function imageFor(story, index, opts, dir = '') {
@@ -253,7 +294,8 @@ async function imageFor(story, index, opts, dir = '') {
     held = what;
   };
 
-  for (const cand of candidates) {
+  const tryCandidates = async list => {
+  for (const cand of list) {
     // The 1600-pixel rendition first, the master only if it is missing. Both
     // the search and this download were written knowing a master buys nothing
     // for a canvas 1080 wide — and then asked for the master first anyway, so
@@ -293,6 +335,33 @@ async function imageFor(story, index, opts, dir = '') {
     }
     }
     usedPhotos.add(cand.url);            // do not retry a dead link elsewhere
+  }
+  return null;
+  };
+
+  const got = await tryCandidates(candidates);
+  if (got) return got;
+
+  /* Nothing big enough yet, and the article pages have not been read.
+   *
+   * This is the case the channel was quietly losing. A feed names a 240-pixel
+   * thumbnail, biggerVariants guesses a rendition that does not exist, and
+   * every candidate comes back too small — so the story went out with a
+   * blocky photograph stretched to 1080 and the approval issue said it would
+   * look soft. The outlet's own article page usually declares the full-size
+   * picture of that same story, and nothing had ever asked it, because the
+   * feed branch returned before the article branch could run.
+   *
+   * It runs here rather than up front because it costs a request per outlet,
+   * and on most stories the feed picture is fine. */
+  if (held && !found.triedArticles && !opts.noArticlePhotos) {
+    const more = (await articlePhotos(story, opts)).filter(c => !usedPhotos.has(c.url));
+    if (more.length) {
+      console.log(`  the feed only offered ${held.size} — reading ${more.length}`
+        + ' picture(s) off the article pages');
+      const better = await tryCandidates(more);
+      if (better) return better;
+    }
   }
 
   // Nothing was big enough. The best of the small ones still beats no picture,

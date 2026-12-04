@@ -43,19 +43,70 @@ export function isFurniture(url) {
   return FURNITURE.test(path);
 }
 
+/* The picture named in the page's structured data.
+ *
+ * Checked after the meta tags, not instead of them: og:image is what the
+ * social platforms read, so it is the one outlets keep correct. But a
+ * schema.org NewsArticle block carries an `image` too, and on several of the
+ * Indian outlets in this channel's feeds it is the ONLY place a picture is
+ * declared — the page has no og:image at all, and the story went out over a
+ * gradient while its photograph sat in a script tag.
+ *
+ * schema.org allows image to be a string, an array, an ImageObject, or an
+ * array of those, and the block may be a @graph of several things. So this
+ * walks whatever it parses rather than assuming a shape. A page that will not
+ * parse is skipped: malformed JSON-LD is common and is not worth a throw.
+ */
+const LD = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+
+export function imageUrlsFromLd(html) {
+  const out = [];
+  const walk = node => {
+    if (!node || out.length > 8) return;
+    if (Array.isArray(node)) { for (const n of node) walk(n); return; }
+    if (typeof node !== 'object') return;
+    const img = node.image ?? node.thumbnailUrl ?? node.contentUrl;
+    for (const one of (Array.isArray(img) ? img : [img])) {
+      if (typeof one === 'string') out.push(one);
+      else if (one && typeof one === 'object' && typeof one.url === 'string') out.push(one.url);
+    }
+    // @graph, and nested publisher/author objects that carry logos we skip
+    // later as furniture.
+    for (const key of ['@graph', 'mainEntity', 'mainEntityOfPage', 'itemListElement'])
+      if (node[key]) walk(node[key]);
+  };
+
+  for (const m of String(html || '').matchAll(LD)) {
+    let parsed;
+    try { parsed = JSON.parse(m[1].trim()); } catch { continue; }
+    walk(parsed);
+  }
+  return out;
+}
+
 /* Pull the declared image out of a page, resolved to an absolute URL. */
 export function imageUrlFrom(html, pageUrl) {
   const text = String(html || '');
+  const absolute = raw => {
+    const cleaned = String(raw || '').trim().replace(/&amp;/g, '&');
+    if (!cleaned) return null;
+    let abs;
+    try { abs = new URL(cleaned, pageUrl).toString(); } catch { return null; }
+    if (!/^https?:/i.test(abs)) return null;
+    return isFurniture(abs) ? null : abs;
+  };
+
   for (const re of META) {
     const m = text.match(re);
     if (!m) continue;
-    const raw = m[1].trim().replace(/&amp;/g, '&');
-    if (!raw) continue;
-    let abs;
-    try { abs = new URL(raw, pageUrl).toString(); } catch { continue; }
-    if (!/^https?:/i.test(abs)) continue;
-    if (isFurniture(abs)) continue;
-    return abs;
+    const abs = absolute(m[1]);
+    if (abs) return abs;
+  }
+  // Nothing in the meta tags. The structured data is the last place a page
+  // declares its own picture, and for some outlets it is the only one.
+  for (const raw of imageUrlsFromLd(text)) {
+    const abs = absolute(raw);
+    if (abs) return abs;
   }
   return null;
 }

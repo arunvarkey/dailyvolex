@@ -772,5 +772,37 @@ ok('the workflow reads where the approval came from and carries it', (() => {
     && steps.some(st => /--from "\$\{\{ steps\.pin\.outputs\.from \}\}"/.test(st.run || ''));
 })(), 'reading the event is plumbing; what it means is a decision');
 
+/* ── The second wave of pictures ──────────────────────────────────
+ *
+ * Which photograph goes on a card is decided in imageFor, which downloads
+ * files and measures them, so the decision itself is covered by tests in
+ * test.mjs against articlePhotos and findPhoto. What cannot be reached from
+ * there is the glue: that when every candidate came back too small, the
+ * article pages are read BEFORE the small one is accepted.
+ *
+ * That gap is the whole bug. A feed names a 240-pixel thumbnail, the guessed
+ * larger renditions do not exist, and the story went out blocky with the
+ * approval issue noting it would look soft — while the outlet's own article
+ * page declared the full-size photograph of that same story and nothing had
+ * ever asked. Verified end to end against a local server, on this code and
+ * on the previous commit, which published the thumbnail.
+ *
+ * A source check, so deleting the glue cannot pass quietly. */
+const render = fs.readFileSync(join(ROOT, 'automation/render.mjs'), 'utf8');
+
+ok('a picture too small for the card is not accepted until the articles are read',
+  /if \(held && !found\.triedArticles && !opts\.noArticlePhotos\)/.test(render),
+  'a 240px thumbnail beat the full-size photograph on the outlet’s own page');
+
+ok('and the articles are not read while a feed picture is still in play',
+  /query: '\(the feed\)', error: null, triedArticles: false/.test(render),
+  'an article page costs a request per outlet; the feed cost nothing');
+
+ok('reaching the library reports the articles as read', (() => {
+  // Otherwise every outlet is fetched a second time, to no purpose, whenever
+  // the library picture also turns out too small.
+  return /triedArticles: !opts\.noArticlePhotos/.test(render);
+})());
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -2971,6 +2971,125 @@ ok('an escaped ampersand is unescaped',
 ok('a page declaring nothing yields nothing',
   imageUrlFrom('<html><head><title>A story</title></head></html>', PAGE().base) === null);
 
+/* Structured data, which on several of this channel's outlets is the only
+   place a picture is declared at all. The page has no og:image, so the story
+   went out over a gradient while its photograph sat in a script tag. */
+const LD = obj => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
+
+ok('a picture named only in JSON-LD is found',
+  imageUrlFrom(LD({ '@type': 'NewsArticle', image: 'https://i.ex.com/ld.jpg' }), PAGE().base)
+  === 'https://i.ex.com/ld.jpg');
+ok('schema.org lets image be a list, and the first usable one is taken',
+  imageUrlFrom(LD({ '@type': 'NewsArticle',
+                    image: ['https://i.ex.com/one.jpg', 'https://i.ex.com/two.jpg'] }), PAGE().base)
+  === 'https://i.ex.com/one.jpg');
+ok('and an ImageObject, where the url is a field',
+  imageUrlFrom(LD({ '@type': 'NewsArticle',
+                    image: { '@type': 'ImageObject', url: 'https://i.ex.com/obj.jpg' } }), PAGE().base)
+  === 'https://i.ex.com/obj.jpg');
+ok('a @graph is walked rather than assumed flat',
+  imageUrlFrom(LD({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', name: 'Example' },
+    { '@type': 'NewsArticle', image: ['https://i.ex.com/graph.jpg'] },
+  ] }), PAGE().base) === 'https://i.ex.com/graph.jpg');
+ok('og:image still wins over structured data', (() => {
+  const html = LD({ '@type': 'NewsArticle', image: 'https://i.ex.com/ld.jpg' })
+             + '<meta property="og:image" content="https://i.ex.com/og.jpg">';
+  return imageUrlFrom(html, PAGE().base) === 'https://i.ex.com/og.jpg';
+})(), 'og:image is the one outlets maintain, so it is read first');
+ok('a publisher logo in JSON-LD is still furniture',
+  imageUrlFrom(LD({ '@type': 'NewsArticle',
+                    image: ['https://i.ex.com/logo.png', 'https://i.ex.com/real.jpg'] }), PAGE().base)
+  === 'https://i.ex.com/real.jpg');
+ok('a relative url in JSON-LD is resolved against the article',
+  imageUrlFrom(LD({ '@type': 'NewsArticle', image: '/img/ld.jpg' }),
+               'https://thehindu.com/news/india/story-1234')
+  === 'https://thehindu.com/img/ld.jpg');
+/* Malformed JSON-LD is common enough that a throw here would cost real
+   stories their pictures, and it must not stop the meta tags being read. */
+ok('a script tag that will not parse is skipped, not thrown on',
+  imageUrlFrom('<script type="application/ld+json">{ oops, </script>'
+    + '<meta property="og:image" content="https://i.ex.com/ok.jpg">', PAGE().base)
+  === 'https://i.ex.com/ok.jpg');
+ok('and a page with only broken structured data yields nothing',
+  imageUrlFrom('<script type="application/ld+json">{ oops, </script>', PAGE().base) === null);
+
+/* ── Asking every outlet, and asking them at the right moment ──────
+ *
+ * A story is carried by two or more newsrooms by design. The picture hunt
+ * used to stop at the first one that declared a photograph and return it
+ * with nothing behind it, which is one dead link away from no picture at
+ * all — and the feed branch returned before the article branch could run,
+ * so a 240-pixel feed thumbnail beat the full-size photograph sitting on
+ * the outlet's own article page. The approval issue reported those as
+ * "smaller than the card, so it will look soft", every day, and nothing had
+ * ever asked the article.
+ */
+{
+  const { articlePhotos, findPhoto } = await import('./render.mjs');
+
+  // A page per outlet, one of which refuses and one of which declares
+  // nothing — the ordinary state of a cluster.
+  const pages = {
+    'https://bbc.co.uk/s': '<meta property="og:image" content="https://ichef.bbci.co.uk/news/240/x.jpg">',
+    'https://aljazeera.com/s': '<meta property="og:image" content="https://aj.com/full.jpg">',
+    'https://ndtv.com/s': 403,
+    'https://quiet.com/s': '<html><head><title>no picture here</title></head></html>',
+  };
+  const fetchImpl = async url => {
+    const page = pages[url];
+    if (page === undefined) return { ok: false, status: 404, url };
+    if (typeof page === 'number') return { ok: false, status: page, url };
+    return { ok: true, status: 200, url, text: async () => page };
+  };
+  const cluster = () => ({
+    display: 'Earthquake kills at least 40', source: 'BBC News',
+    sources: [
+      { link: 'https://bbc.co.uk/s', source: 'BBC News' },
+      { link: 'https://ndtv.com/s', source: 'NDTV' },
+      { link: 'https://aljazeera.com/s', source: 'Al Jazeera' },
+      { link: 'https://quiet.com/s', source: 'Quiet Daily' },
+    ],
+  });
+
+  const story = cluster();
+  const got = await articlePhotos(story, { fetchImpl });
+
+  ok('every outlet in the cluster is asked, not just the first',
+     got.some(p => /aj\.com/.test(p.url)),
+     'the BBC answered first, so Al Jazeera was never asked');
+  ok('one outlet refusing does not stop the others',
+     got.length > 0 && /NDTV: HTTP 403/.test(story.articlePhotoError || ''),
+     story.articlePhotoError);
+  ok('and an outlet that declares no picture is recorded too',
+     /Quiet Daily: /.test(story.articlePhotoError || ''), story.articlePhotoError);
+  ok('each picture is credited to the outlet that published it', (() => {
+    const aj = got.find(p => /aj\.com/.test(p.url));
+    return aj && aj.credit === 'Photo: Al Jazeera';
+  })(), JSON.stringify(got.map(p => p.credit)));
+  ok('a bigger rendition is tried before the one the page named', (() => {
+    // biggerVariants rewrites the BBC's /news/240/ to /news/1024/.
+    const bbc = got.filter(p => /ichef/.test(p.url));
+    return bbc.length > 1 && /1024/.test(bbc[0].url) && /240/.test(bbc[bbc.length - 1].url);
+  })(), JSON.stringify(got.filter(p => /ichef/.test(p.url)).map(p => p.url)));
+
+  /* Whether the article pages have been read yet decides what happens when
+     every feed thumbnail turns out too small for the card. */
+  const noFeed = await findPhoto(cluster(), { fetchImpl });
+  ok('reading the articles is reported as having happened',
+     noFeed.triedArticles === true && noFeed.query === '(the article)');
+  ok('and the rest of the cluster is kept as fallbacks behind the first',
+     (noFeed.image.alternatives || []).length > 0,
+     'one dead link should not cost the story its picture');
+
+  const withFeed = cluster();
+  withFeed.sources[0].feedImage = 'https://ichef.bbci.co.uk/news/240/feed.jpg';
+  const fed = await findPhoto(withFeed, { fetchImpl });
+  ok('a feed picture is used without fetching any article',
+     fed.query === '(the feed)' && fed.triedArticles === false,
+     'an article page costs a request per outlet, and the feed cost nothing');
+}
+
 /* Furniture. A card wearing a newspaper's own logo looks like a mistake. */
 ok('a masthead is not a photograph',
   ['https://x.com/logo.png', 'https://x.com/favicon.ico', 'https://x.com/1x1.gif',
