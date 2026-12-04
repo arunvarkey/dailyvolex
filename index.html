@@ -38,7 +38,16 @@
       var portrait = window.innerHeight >= window.innerWidth;
       var full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
       short = full - window.innerHeight;
-      if (!(short > 8 && short < 90)) short = 0;
+      /* Only when the shortfall IS the home bar's height. A page that is
+         short by the height of the status bar instead is one that starts
+         below it and still runs to the bottom of the glass — and that one
+         needs its padding. */
+      var probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';
+      de.appendChild(probe);
+      var inset = parseFloat(getComputedStyle(probe).paddingBottom) || 0;
+      de.removeChild(probe);
+      if (!(inset > 0 && Math.abs(short - inset) <= 6)) short = 0;
     }
     de.style.setProperty('--vp-short', short + 'px');
   }
