@@ -198,6 +198,37 @@ try {
     && await js(`S.breaking.category`) === story.category
     && await js(`document.body.classList.contains('in-editor')`));
 
+  /* ── On a phone with a notch and a home bar ───────────────────
+   *
+   * Installed to the home screen the page runs under the status bar, and
+   * the phone lays a blur over it there that reaches below the clock. The
+   * owner's screenshots showed the editor's first row smeared by it and
+   * the tab bar floating above a dead strip. Chrome can be told to report
+   * the same insets an iPhone does, so the arithmetic at least is checked
+   * here; where this Chrome cannot, the checks are skipped and say so. */
+  await page.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 47, bottom: 34 } });
+  await page.send('Page.navigate', { url: `http://127.0.0.1:${port}/index.html` });
+  await until(`document.querySelectorAll('#todayBody details.today-post[data-id]').length > 0`);
+  const inset = await js(`(() => { const d = document.createElement('div');
+    d.style.cssText = 'position:fixed;padding-top:env(safe-area-inset-top,0px)';
+    document.body.appendChild(d); const v = parseFloat(getComputedStyle(d).paddingTop) || 0; d.remove(); return v; })()`);
+  if (inset >= 40) {
+    ok('the list starts below the status bar’s blur, not under the clock',
+      await js(`document.querySelector('#todayBody .today-head').getBoundingClientRect().top`) >= 47 * 1.6);
+    ok('the tab bar keeps clear of the home bar',
+      await js(`parseFloat(getComputedStyle(document.getElementById('mob-tabs')).paddingBottom)`) === 34
+      && await js(`Math.round(document.getElementById('mob-tabs').getBoundingClientRect().bottom) === innerHeight`));
+    await js(`document.querySelector('.mob-tab[data-panel="editor"]').click()`);
+    await wait(200);
+    ok('the editor’s first row is below the blur too',
+      await js(`document.querySelector('header .brand').getBoundingClientRect().top`) >= 47 * 1.6 - 1);
+    ok('and the card is not drawn under the editor’s drawers',
+      await js(`document.getElementById('cv').getBoundingClientRect().bottom
+        <= document.getElementById('ed-tabs').getBoundingClientRect().top + 1`));
+  } else {
+    console.log('SKIP  notch and home bar: this Chrome does not emulate the insets');
+  }
+
   ok('none of it threw', page.errors.length === 0, page.errors.slice(0, 3).join(' | '));
   page.close();
 } finally {

@@ -37,7 +37,15 @@
     if (navigator.standalone === true && window.screen) {
       var portrait = window.innerHeight >= window.innerWidth;
       var full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-      short = full - window.innerHeight;
+      /* The height things pinned to the bottom are pinned to. Three
+         numbers that should agree and, on the phone this was written for,
+         may not: take the smallest that is known. */
+      var laid = window.innerHeight;
+      var root = de.clientHeight;
+      if (root > 0 && root < laid) laid = root;
+      if (window.visualViewport && visualViewport.height > 0 && visualViewport.scale === 1
+          && visualViewport.height < laid) laid = Math.round(visualViewport.height);
+      short = full - laid;
       /* Only when the shortfall IS the home bar's height. A page that is
          short by the height of the status bar instead is one that starts
          below it and still runs to the bottom of the glass — and that one
@@ -57,6 +65,8 @@
   // Coming back from another app — GitHub, to approve — is when the height
   // is most often stale, and nothing fires a resize for it.
   addEventListener('pageshow', h);
+  addEventListener('load', h);
+  document.addEventListener('DOMContentLoaded', h);
   document.addEventListener('visibilitychange', function(){
     if (!document.hidden) { h(); setTimeout(h, 350); }
   });
@@ -141,6 +151,14 @@
    ear all have to be padded around explicitly or they cover the controls. */
 :root{
   --sa-top:    env(safe-area-inset-top, 0px);
+  /* How far down the first thing on a screen has to start to be read.
+     Installed to the home screen, the phone lays a blur over the page under
+     its status bar, and the blur runs on below the clock: the owner's
+     screenshots show the editor's whole first row — the name, Open, Save —
+     smeared by it, and the top of the list the same. So content starts
+     below the blur, not merely below the clock. Scaled from the inset, so
+     where there is no status bar over the page there is no gap either. */
+  --top-clear: calc(env(safe-area-inset-top, 0px) * 1.6);
   --sa-bottom: max(0px, calc(env(safe-area-inset-bottom, 0px) - var(--vp-short, 0px)));
   --sa-left:   env(safe-area-inset-left, 0px);
   --sa-right:  env(safe-area-inset-right, 0px);
@@ -639,8 +657,8 @@ aside > *, .right-panel > * { flex-shrink:0 }
      edge entirely. Row 1 is brand + Save/Load; the layout picker gets row 2
      to itself as four equal segments, which fits any width by construction. */
   header{
-    min-height:calc(48px + var(--sa-top));height:auto;
-    padding:var(--sa-top) .6rem 5px;gap:.4rem;
+    min-height:calc(48px + var(--top-clear));height:auto;
+    padding:var(--top-clear) .6rem 5px;gap:.4rem;
     flex-wrap:wrap;row-gap:4px;overflow:visible;
   }
   .brand{order:0;min-width:0}
@@ -695,7 +713,7 @@ aside > *, .right-panel > * { flex-shrink:0 }
     /* The panel runs the full height of the screen, under the status bar
        and under the tab bar, so both are padded for. The top one was not:
        installed to the home screen, the heading sat beneath the clock. */
-    padding:calc(1rem + var(--sa-top)) calc(.9rem + var(--sa-right))
+    padding:calc(.8rem + var(--top-clear)) calc(.9rem + var(--sa-right))
             calc(1.4rem + 60px + var(--sa-bottom)) calc(.9rem + var(--sa-left));
     gap:.85rem}
 
