@@ -5,6 +5,7 @@
  * every stage after this one reads. Safe to run as often as you like.
  *
  *   node automation/shortlist.mjs [--india 7] [--world 5] [--fixtures] [--quiet]
+ *                                 [--slot morning|evening]  default: by the clock in India
  *                                 [--no-record]  measure without using the day up
  *                                 [--breaking] [--min-sources 3] [--max-age 1.5]
  *                                 [--sections]   the old shape: Top, then a section each
@@ -26,7 +27,8 @@ import { framingOf } from './lib/narrative.mjs';
 import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { standfirstFor } from './lib/voice.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
-import { create, save, idFor, dirFor } from './lib/edition.mjs';
+import { create, save, idFor, dirFor, slotFor, regularId } from './lib/edition.mjs';
+import { documentFrequency, sharesSubject, isRepeat } from './lib/select.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -110,7 +112,20 @@ async function main() {
   // breaking alert. One used to be enough, and a $7.3bn packaging merger
   // carried by a single trade publication reached Top stories.
   const minSources = Math.max(1, parseInt(arg('min-sources', breaking ? '3' : '2'), 10) || 2);
-  const maxAgeHours = Math.max(0.25, parseFloat(arg('max-age', breaking ? '2' : '24')) || 24);
+  /* Morning or evening. Two regular editions a day: the morning's, and one
+     built for the hours when most people are on their phones. Which this is,
+     is read off the clock in India (lib/edition.mjs) unless it is said —
+     and a slot that is said but is not one of the two is the clock's again,
+     so a workflow can pass an empty input through without deciding anything. */
+  const asked = arg('slot', '');
+  const slot = breaking ? null
+    : (asked === 'morning' || asked === 'evening') ? asked : slotFor().slot;
+  /* The evening's edition is the day's news, not yesterday's. The morning
+     looks back a full day because nothing has been offered since the last
+     one; the evening looks back twelve hours, to about when the morning's
+     was made. What the morning offered is not offered again either way. */
+  const maxAgeHours = Math.max(0.25,
+    parseFloat(arg('max-age', breaking ? '2' : slot === 'evening' ? '12' : '24')) || 24);
 
   const { feeds } = await readJson(join(HERE, 'feeds.json'), { feeds: [] });
   if (!feeds.length) throw new Error('no feeds configured');
@@ -175,10 +190,14 @@ async function main() {
    * desks and India's is the larger; what a story is about still goes above
    * its headline. --sections keeps the old shape for anybody who wants it. */
   const desked = sectioned && !FLAG('sections');
-  const quota = {
-    india: Math.max(0, Math.min(12, parseInt(arg('india', '7'), 10) || 7)),
-    world: Math.max(0, Math.min(12, parseInt(arg('world', '5'), 10) || 5)),
+  // Smaller in the evening: it is half a day's news, and it is a second
+  // sitting for the one person who approves all of it.
+  const usual = slot === 'evening' ? { india: 5, world: 3 } : { india: 7, world: 5 };
+  const howMany = (name) => {
+    const n = parseInt(arg(name, ''), 10);
+    return Number.isFinite(n) ? Math.max(0, Math.min(12, n)) : usual[name];
   };
+  const quota = { india: howMany('india'), world: howMany('world') };
 
   const sections = !sectioned ? null
     : desked
@@ -233,6 +252,27 @@ async function main() {
                   : { summary: null, summaryFrom: null };
   };
 
+  /* Has this already gone out today, under another headline?
+   *
+   * A repeat of a posted headline never gets this far. This is the looser
+   * case, and it is the evening edition's particular hazard: the morning
+   * posted "Five killed in fire at research centre", and by the evening the
+   * same event is "Russia says propellant detonation killed five" — not the
+   * same words, so not a repeat, and very much the same story. It is not
+   * refused, because sometimes it is a real development. It is marked. */
+  const dayAgo = Date.now() - 20 * 3600000;
+  const postedToday = (await loadHistory(HISTORY))
+    .filter(r => r.title && r.posted && Date.parse(r.posted) >= dayAgo);
+  const leads = postedToday.length && sections
+    ? rankEligible(items, { now: Date.now(), maxAgeHours, weights: learned }).map(c => c.lead.title)
+    : [];
+  const dfToday = documentFrequency(leads);
+  const followsUp = title => {
+    const hit = postedToday.find(r =>
+      isRepeat(title, [r], 0.45) || sharesSubject(title, r.title, dfToday));
+    return hit ? hit.title : null;
+  };
+
   const toStory = c => {
     const h = makeHeadline(c.lead.title);
     const desk = deskOfCluster(c);
@@ -263,6 +303,7 @@ async function main() {
       framing: framingOf(c.items || [], c.lead,
         { headline: h.display, summary: second.summary || '', desk }),
       conflicts: (c.conflicts || []).map(x => x.why),
+      followsUp: followsUp(c.lead.title),
       source: sourceLine(c.sourceNames),
       sourceNames: c.sourceNames,
       corroboration: c.sources,
@@ -368,8 +409,11 @@ async function main() {
   }
 
   const edition = create({
-    id: idFor({ kind: breaking ? 'breaking' : 'daily' }),
+    // The morning's edition is the day; the evening's is the day with
+    // "-evening" after it, so the second never lands on the first.
+    id: breaking ? idFor({ kind: 'breaking' }) : regularId({ slot }),
     kind: breaking ? 'breaking' : 'daily',
+    slot,
     pool: items.length,
     feedErrors: errors,
     // What the posts that went out taught the ranking, in one line, so the
@@ -431,6 +475,7 @@ async function main() {
     for (const w of s.concentration || []) log(`     !! ${w}`);
     // How it was told: what differs between the outlets' own wordings.
     for (const w of s.framing?.notes || []) log(`     ?? ${w}`);
+    if (s.followsUp) log(`     ?? already posted today as: ${s.followsUp}`);
   }
   log(`\nrefused ${rejected.length} of ${items.length} by the editorial rules:`);
   for (const [rule, b] of Object.entries(byRule).sort((a, b) => b[1].count - a[1].count)) {
@@ -439,7 +484,7 @@ async function main() {
     // itself rather than only in the file.
     if (b.samples[0]) log(`        e.g. ${b.samples[0].title.slice(0, 72)}`);
   }
-  log(`\nedition ${edition.id} written to ${dir}`);
+  log(`\n${slot ? slot + ' ' : ''}edition ${edition.id} written to ${dir}`);
 }
 
 main().catch(err => { console.error('shortlist failed:', err.message); process.exit(1); });

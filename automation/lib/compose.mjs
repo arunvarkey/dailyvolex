@@ -136,7 +136,7 @@ export function composeClosing(opts = {}) {
     item: [
       'India and the world',
       'Business, technology and science',
-      'The day\u2019s news, every morning',
+      'The day\u2019s news, morning and evening',
       `Follow ${opts.handle || '@dailyvolex'}`,
     ],
   };
@@ -337,7 +337,10 @@ export function composeFollow(opts = {}) {
    * describe its own production anywhere a reader can see. A reader deciding
    * whether to follow is not asking how it is made; they are asking what
    * they will get, and what to do. So that is what the card says. */
-  const promise = 'The day\u2019s news, every morning';
+  // Twice a day now, and the card says so: a promise of "every morning" on a
+  // post that went out at seven in the evening is the channel contradicting
+  // itself on its own closing card.
+  const promise = 'The day\u2019s news, morning and evening';
   const share = 'Know someone who should see this? Send it to them.';
   const beats = 'India · World · Business · Technology · Science';
   return {
@@ -350,7 +353,7 @@ export function composeFollow(opts = {}) {
       bg: 'editorial',
     },
     alt: `A closing card. It reads: For more like this, follow ${handle}`
-       + ` — the day's news, every morning. ${share}`
+       + ` — the day's news, morning and evening. ${share}`
        + ` Along the foot: ${beats.replace(/ · /g, ', ')}.`,
   };
 }

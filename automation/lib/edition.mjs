@@ -59,12 +59,58 @@ export function idFor({ kind = 'daily', at = new Date(), suffix = '' } = {}) {
 
 export const dirFor = id => join(EDITIONS, id);
 
+/* Morning or evening, and which day — by the clock where the readers are.
+ *
+ * There are two regular editions now: one built for the morning and one for
+ * the evening. Which of them a run is building is decided here, from the
+ * time, and not by the workflow that happened to start it: a workflow that
+ * knew would be deciding something, and the same run started by hand at nine
+ * at night should build the evening's edition whoever started it.
+ *
+ * Indian time, because that is whose morning it is. Before three in the
+ * afternoon is the morning's edition, however late it is running; from three
+ * onwards is the evening's. And the day is the Indian day: a run at half
+ * past one at night in India is tomorrow's morning edition, not a second
+ * attempt at yesterday's — which, read off a UTC clock, is exactly what it
+ * was, and it would have written over an edition that had already been
+ * posted from.
+ */
+const IST_MINUTES = 330;
+export const EVENING_FROM_HOUR = 15;
+
+export function slotFor(at = new Date()) {
+  const d = at instanceof Date ? at : new Date(at);
+  const local = new Date(d.getTime() + IST_MINUTES * 60000);   // read with UTC getters
+  const day = `${local.getUTCFullYear()}-${pad(local.getUTCMonth() + 1)}-${pad(local.getUTCDate())}`;
+  return { slot: local.getUTCHours() >= EVENING_FROM_HOUR ? 'evening' : 'morning', day };
+}
+
+/* The id of a regular edition: the day, and "-evening" for the second one.
+   The morning's keeps the bare date it has always had, so nothing that was
+   pinned to an older edition has to be found under a new name. */
+export function regularId({ at = new Date(), slot = null } = {}) {
+  const now = slotFor(at);
+  return (slot || now.slot) === 'evening' ? `${now.day}-evening` : now.day;
+}
+
+/* Which edition of the day an id is. Null for a breaking post or a
+   correction, which are not editions of the day at all. */
+export function slotOfId(id) {
+  const s = String(id || '');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return 'morning';
+  if (/^\d{4}-\d{2}-\d{2}-evening$/.test(s)) return 'evening';
+  return null;
+}
+
 /* A new edition, holding the editorial decisions and nothing else. The
    stages after this one add posts; none of them rewrites what is here. */
 export function create({ id, kind = 'daily', sections, refusals = null,
-                         feedErrors = [], pool = 0, learned = null, feeds = null }) {
+                         feedErrors = [], pool = 0, learned = null, feeds = null,
+                         slot = null }) {
   return {
     id, kind,
+    // Morning or evening, for a regular edition. Null for anything else.
+    ...(slot ? { slot } : {}),
     builtAt: new Date().toISOString(),
     pool, feedErrors, refusals,
     // How many items each feed returned, by feed id. A feed that answers
@@ -165,6 +211,7 @@ export async function save(root, edition) {
   // guess which is newest — the phone's Today tab included.
   await writeJson(join(root, LATEST), {
     id: edition.id, dir: dirFor(edition.id), kind: edition.kind, builtAt: edition.builtAt,
+    ...(edition.slot ? { slot: edition.slot } : {}),
   });
   return dir;
 }

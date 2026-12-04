@@ -1319,7 +1319,7 @@ const S = {
      the actual reason to follow rather than the word "follow" repeated. */
   follow: {
     handle:  '@dailyvolex',
-    promise: 'The day\u2019s news, every morning',
+    promise: 'The day\u2019s news, morning and evening',
     // What a reader gets and what they can do — nothing about how it is made.
     share:   'Know someone who should see this? Send it to them.',
     beats:   'India · World · Business · Technology · Science',
@@ -5008,7 +5008,7 @@ async function loadToday() {
     const offline = !navigator.onLine;
     body.innerHTML = `<div class="today-empty">
         ${offline ? 'No connection, and nothing saved yet.<br>It will be here once you are back online.'
-                  : 'No post yet.<br>The next one is made at 08:00.'}
+                  : 'No post yet.<br>One is made at 08:00 and another at about 18:00.'}
       </div>
       <button class="today-btn ghost" id="refreshToday">Try again</button>
       ${offline ? '' : `<a class="today-btn ghost" target="_blank" rel="noopener"
@@ -5181,6 +5181,8 @@ async function loadToday() {
           ${esc(st.source || '')}
         </div>
         ${(st.concentration||[]).map(w=>`<div class="today-warn">${esc(w)}</div>`).join('')}
+        ${st.followsUp ? `<div class="today-warn">You already posted this story today: “${
+          esc(st.followsUp)}”. This would be a second post about it.</div>` : ''}
         ${told}
         <button class="today-use" data-story="${flat}">Edit this one</button>
       </div>`;
@@ -5248,7 +5250,14 @@ async function loadToday() {
   const left = posts.filter(p => !wentOut(p));
   body.innerHTML = `
     <div class="today-head">
-      <h2>${posts.length === 1 ? "Today's post" : `Today — ${posts.length} posts`}</h2>
+      <h2>${(() => {
+        /* Two editions a day. The heading says which one this is, because
+           "Today — 8 posts" at seven in the evening does not say whether
+           these are the ones from this morning. */
+        const evening = data.slot === 'evening' || /-evening$/.test(String(data.id || ''));
+        const name = evening ? 'This evening' : (data.kind === 'daily' || !data.kind) ? 'This morning' : 'Today';
+        return posts.length === 1 ? `${name}’s post` : `${name} — ${posts.length} posts`;
+      })()}</h2>
       <span class="today-when">${esc(freshness(when))}</span>
     </div>
     ${warnHtml}

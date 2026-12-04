@@ -114,6 +114,22 @@ real bug has been, and purity is what makes them checkable.
 A workflow may contain checkout, node, one command, and a push. Nothing else.
 If a workflow has to decide something, the decision belongs in a module.
 
+### Two editions a day
+
+There is a morning edition and an evening one. `daily.yml` runs twice (02:30
+and 12:00 UTC — 08:00 and 17:30 in India, and GitHub starts both late) and
+does not know which it is building: `lib/edition.mjs` `slotFor` reads the
+clock in India. Before 15:00 there it is the morning's, named for the day
+(`2026-12-05`); from 15:00 it is the evening's (`2026-12-05-evening`), so the
+second never lands on the first. The day is the Indian day.
+
+The evening's looks back twelve hours rather than twenty-four and offers
+fewer stories (5 and 3). What the morning offered is not offered again. A
+story the morning already POSTED, come round under a later headline, is
+marked `followsUp` and said to the owner — not refused, because it may be a
+real development. One regular offer is open at a time: the evening's closes
+that morning's, and the next morning's closes the evening's.
+
 ### Two desks, and how a story was told
 
 The daily edition is two desks — **India**, then **International** — and has

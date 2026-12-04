@@ -221,6 +221,20 @@ ok('an empty day stops the run without failing it', (() => {
   // Everything between picking the stories and opening the issue.
   return pick?.id === 'pick' && gated.length >= 6;
 })());
+/* Two editions a day, and the workflow does not know which it is building.
+   If it did, it would be deciding something: the shortlist reads the clock
+   in India and names the edition itself. */
+ok('the daily workflow runs twice a day', (() => {
+  const crons = (docs['daily.yml']?.on?.schedule || docs['daily.yml']?.true?.schedule || [])
+    .map(x => x.cron);
+  return crons.length === 2 && crons.includes('30 2 * * *') && crons.includes('0 12 * * *');
+})());
+ok('and does not decide which edition a run is', (() => {
+  const steps = docs['daily.yml']?.jobs?.build?.steps || [];
+  const pick = steps.find(st => /shortlist\.mjs/.test(st.run || ''));
+  return pick && !/github\.event\.schedule/.test(JSON.stringify(docs['daily.yml']))
+    && /--slot "\$\{\{ inputs\.slot \}\}"/.test(pick.run);
+})(), 'which edition is built is lib/edition.mjs slotFor, by the clock');
 ok('the reporter still runs on an empty day', (() => {
   const step = (docs['daily.yml']?.jobs?.build?.steps || [])
     .find(st => st.uses === './.github/actions/report-run');

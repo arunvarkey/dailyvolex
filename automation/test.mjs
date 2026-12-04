@@ -20,7 +20,7 @@ import { plainText, firstSentence, sourceLine as spokenSources, scriptFor,
          sameThing, spokenSeconds, speakArgs } from './lib/voice.mjs';
 import { videoUrlFrom, kindOf, videoFromArticle } from './lib/articlevideo.mjs';
 import { create, attachPost, validate, posts, postById, idFor, dirFor,
-         prune, save, load } from './lib/edition.mjs';
+         prune, save, load, slotFor, regularId, slotOfId } from './lib/edition.mjs';
 import { pixelSize, tooSmall } from './lib/pixels.mjs';
 import { composeStory, composeSection, composeStoryPost,
          backdropOf, toQuery } from './lib/compose.mjs';
@@ -1754,7 +1754,7 @@ ok(`${kind} caption is not a bare count`, !/^\d+ stories/.test(caption.trim()), 
          + (published.split('\n').find(l => PROCESS.test(l)) || '').slice(0, 120));
     ok('the closing card offers the stories, and a way to pass one on', (() => {
       const f = cards.at(-1).params;
-      return f.layout === 'follow' && /every morning/.test(f.promise) && /send it/i.test(f.share);
+      return f.layout === 'follow' && /morning and evening/.test(f.promise) && /send it/i.test(f.share);
     })());
     ok('a paper card with no photograph is not said to have a pattern behind it', (() => {
       const bare = composeStoryPost({ ...story, photo: undefined, backdrop: 'editorial' },
@@ -2172,7 +2172,7 @@ ok('the cover lists the headlines it is a cover for', (() => {
   ok('the last card asks for the follow by name',
      follow.handle === '@dailyvolex' && follow.layout === 'follow');
   ok('it says what a reader gets and what they can do',
-     /every morning/.test(follow.promise || '') && /send it/i.test(follow.share || '')
+     /morning and evening/.test(follow.promise || '') && /send it/i.test(follow.share || '')
      && /India/.test(follow.beats || ''),
      [follow.promise, follow.share, follow.beats].join(' | '));
   ok('and it no longer claims the cards name the outlets',
@@ -4457,6 +4457,132 @@ await (async () => {
   ok('the caption still says nothing about how the channel is made',
     !/newsroom|outlet|automat|sources?:/i.test(cap));
 }
+
+
+/* ══ Two editions a day ═══════════════════════════════════════════
+ *
+ * One for the morning and one for the evening. Which of them a run is
+ * building is read off the clock in India, in a module — not decided by
+ * whichever workflow started it. */
+ok('a run at eight in the morning in India builds the morning’s edition', (() => {
+  const s = slotFor(new Date('2026-12-05T02:30:00Z'));
+  return s.slot === 'morning' && s.day === '2026-12-05';
+})());
+ok('a run at half past five in the evening builds the evening’s', (() => {
+  const s = slotFor(new Date('2026-12-05T12:00:00Z'));
+  return s.slot === 'evening' && s.day === '2026-12-05';
+})());
+ok('the line between them is three in the afternoon, Indian time',
+  slotFor(new Date('2026-12-05T09:29:00Z')).slot === 'morning'
+  && slotFor(new Date('2026-12-05T09:30:00Z')).slot === 'evening');
+ok('a morning run that GitHub started hours late is still the morning’s',
+  slotFor(new Date('2026-12-05T07:45:00Z')).slot === 'morning');
+ok('half past one at night in India is tomorrow morning’s edition, not yesterday’s again', (() => {
+  // 20:00 UTC on the 4th is 01:30 on the 5th in India.
+  const s = slotFor(new Date('2026-12-04T20:00:00Z'));
+  return s.slot === 'morning' && s.day === '2026-12-05'
+    && regularId({ at: new Date('2026-12-04T20:00:00Z') }) === '2026-12-05';
+})(), 'read off a UTC clock it wrote over an edition that had been posted from');
+ok('the morning’s edition keeps the bare date it has always had',
+  regularId({ at: new Date('2026-12-05T02:30:00Z') }) === '2026-12-05');
+ok('the evening’s has its own name, so it never lands on the morning’s',
+  regularId({ at: new Date('2026-12-05T12:00:00Z') }) === '2026-12-05-evening');
+ok('a slot that is asked for is the one that is built',
+  regularId({ at: new Date('2026-12-05T02:30:00Z'), slot: 'evening' }) === '2026-12-05-evening'
+  && regularId({ at: new Date('2026-12-05T12:00:00Z'), slot: 'morning' }) === '2026-12-05');
+ok('an id says which edition of the day it is',
+  slotOfId('2026-12-05') === 'morning' && slotOfId('2026-12-05-evening') === 'evening'
+  && slotOfId('2026-12-05-breaking-0915') === null && slotOfId('2026-12-05-correction-1100') === null);
+ok('the edition and the pointer to it both carry the slot', (() => {
+  const e = create({ id: '2026-12-05-evening', slot: 'evening', sections: [] });
+  return e.slot === 'evening' && !('slot' in create({ id: '2026-12-05-breaking-0915', kind: 'breaking', sections: [] }));
+})());
+
+/* One regular offer open at a time. */
+ok('the evening’s edition is the same kind of offer as the morning’s',
+  kindOfEdition('2026-12-05-evening') === 'daily' && kindOfEdition('2026-12-05') === 'daily'
+  && kindOfEdition('2026-12-05-breaking-0915') === 'breaking');
+ok('an evening edition is found in an issue by its picture addresses, and by name',
+  editionIdIn(`![x](https://raw.githubusercontent.com/o/r/${'a'.repeat(40)}/data/editions/2026-12-05-evening/india/1/slide-1.jpg)`)
+    === '2026-12-05-evening'
+  && editionIdIn('edition: 2026-12-05-evening\n\nApproved from the DailyVolex app.') === '2026-12-05-evening');
+{
+  const img = id => `![x](https://raw.githubusercontent.com/o/r/${'a'.repeat(40)}/data/editions/${id}/india/1/slide-1.jpg)`;
+  const open = [
+    { number: 100, body: img('2026-12-05') },
+    { number: 101, body: img('2026-12-05-breaking-0915') },
+    { number: 102, body: img('2026-12-05-evening') },
+  ];
+  const byEvening = superseded({ id: '2026-12-05-evening', kind: 'daily' }, open, { number: 102 });
+  ok('the evening’s offer replaces that morning’s',
+    byEvening.map(x => x.number).join() === '100');
+  ok('and leaves a breaking story alone',
+    !byEvening.some(x => x.number === 101));
+  const byNextMorning = superseded({ id: '2026-12-06', kind: 'daily' },
+    [...open, { number: 103, body: img('2026-12-06') }], { number: 103 });
+  ok('the next morning’s replaces the evening’s, and anything older still open',
+    byNextMorning.map(x => x.number).sort().join() === '100,102');
+  ok('a morning edition rebuilt late does not close the evening’s that followed it',
+    !superseded({ id: '2026-12-05', kind: 'daily' }, open, { number: 104 })
+      .some(x => x.number === 102));
+}
+ok('the issue says which edition it is offering', (() => {
+  const mk = id => {
+    const e = create({ id, sections: [{ id: 'india', label: 'INDIA', stories: [{ display: 'x', corroboration: 2 }] }] });
+    attachPost(e, 'india', { id: 'india-1', kind: 'carousel', section: 'india', story: 'x',
+      files: [`data/editions/${id}/india/1/slide-1.jpg`], caption: 'c.txt' });
+    return approvalIssue(e, { owner: 'o', repo: 'r', sha: 'a'.repeat(40) });
+  };
+  return mk('2026-12-05').title === 'Approve post — 2026-12-05'
+    && mk('2026-12-05-evening').title === 'Approve post — 2026-12-05 · evening'
+    && editionIdIn(mk('2026-12-05-evening').body) === '2026-12-05-evening';
+})());
+ok('what is approved from the evening’s edition is the evening’s files', (() => {
+  const e = create({ id: '2026-12-05-evening', slot: 'evening',
+    sections: [{ id: 'india', label: 'INDIA', stories: [{ headline: 'a' }] }] });
+  attachPost(e, 'india', { id: 'india-1', kind: 'carousel', section: 'india', story: 'a',
+    files: ['data/editions/2026-12-05-evening/india/1/slide-1.jpg'], caption: 'c.txt' });
+  const p = plan(e, '/approve india-1', { owner: 'o', repo: 'r', sha: 'b'.repeat(40) });
+  return !p.error && p.posts[0].urls[0]
+    === `https://raw.githubusercontent.com/o/r/${'b'.repeat(40)}/data/editions/2026-12-05-evening/india/1/slide-1.jpg`;
+})());
+ok('the evening’s edition sorts after its morning and before the next day',
+  ['2026-12-06', '2026-12-05-evening', '2026-12-05'].sort().join()
+    === '2026-12-05,2026-12-05-evening,2026-12-06');
+
+/* A story the morning already posted, come round again under a later
+   headline. Not refused — it may be a real development — but said. */
+ok('a story already posted today is pointed out to the owner', (() => {
+  const w = doubtsAbout({ sections: [{ id: 'world', label: 'INTERNATIONAL', stories: [
+    { display: 'Russia says propellant detonation killed five at research centre',
+      corroboration: 3, followsUp: 'Five killed in fire at Russian nuclear research centre' },
+    { display: 'Ceasefire talks resume in Geneva', corroboration: 2, followsUp: null },
+  ] }] });
+  return w.filter(x => /already posted today/.test(x)).length === 1
+    && w.some(x => /“Five killed in fire at Russian nuclear research centre”/.test(x));
+})());
+ok('and it is said beside the story in the issue', (() => {
+  const e = create({ id: '2026-12-05-evening', sections: [{ id: 'world', label: 'INTERNATIONAL', stories: [
+    { display: 'Russia says detonation killed five', corroboration: 3, source: 'A · B',
+      followsUp: 'Five killed in fire at Russian nuclear research centre' }] }] });
+  attachPost(e, 'world', { id: 'world-1', kind: 'carousel', section: 'world',
+    story: 'Russia says detonation killed five',
+    files: ['data/editions/2026-12-05-evening/world/1/slide-1.jpg'], caption: 'c.txt' });
+  return /You already posted this story today: “Five killed in fire/.test(
+    approvalIssue(e, { owner: 'o', repo: 'r', sha: 'a'.repeat(40) }).body);
+})());
+
+/* A post that goes out at seven in the evening must not promise "every
+   morning" on its own closing card. */
+ok('the caption and the closing card promise both editions', (() => {
+  const cap = buildCaption({ kind: 'story', display: 'Court grants bail in land case', topic: 'india', desk: 'india' });
+  const post = composeStoryPost({ display: 'Court grants bail in land case', headline: 'Court grants bail in land case',
+    category: 'INDIA', corroboration: 2 }, { theme: 'paper', ratio: '4:5' });
+  const follow = post.at(-1);
+  return /morning and evening\.$/m.test(cap) && !/every morning/.test(cap)
+    && /morning and evening/.test(follow.params.promise) && /morning and evening/.test(follow.alt)
+    && /morning and evening/.test(altForClosing());
+})());
 
 
 console.log(`\n${passed} passed, ${failed} failed`);

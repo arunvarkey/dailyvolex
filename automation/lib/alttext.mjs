@@ -128,7 +128,7 @@ export function altForCover(entry, { handle = '@dailyvolex' } = {}) {
 export function altForClosing({ handle = '@dailyvolex' } = {}) {
   // What a reader is offered, and nothing about how it is produced.
   return `The closing card of a ${handle} post. It reads: for more like this, follow`
-    + ` ${handle} — the day's news, every morning.`;
+    + ` ${handle} — the day's news, morning and evening.`;
 }
 
 /* Alt text for every slide of a rendered entry, in slide order. */

@@ -1,11 +1,18 @@
 name: Daily shortlist
 
-# Builds the day's graphic and opens an issue asking for approval.
+# Builds an edition — the morning's or the evening's — and opens an issue
+# asking for approval.
 # Posts NOTHING. Publishing happens only from approve.yml, after a human says so.
 
 on:
+  # Two editions a day. Which one a run is building is NOT decided here: the
+  # shortlist reads the clock in India and names the edition itself, so a run
+  # started by hand at nine at night builds the evening's just the same.
+  # GitHub starts scheduled runs late, often by most of an hour — the second
+  # is set early so the evening's posts are ready by about six.
   schedule:
-    - cron: '30 2 * * *'      # 08:00 IST
+    - cron: '30 2 * * *'      # 08:00 IST — the morning's
+    - cron: '0 12 * * *'      # 17:30 IST — the evening's
 
   # Touch .github/run-now and push to make a post on demand. The Actions
   # "Run workflow" button needs a session that can dispatch workflows; a commit
@@ -16,11 +23,14 @@ on:
   workflow_dispatch:
     inputs:
       india:
-        description: 'How many India stories to offer'
-        default: '7'
+        description: 'How many India stories to offer (blank: 7 in the morning, 5 in the evening)'
+        default: ''
       world:
-        description: 'How many international stories to offer'
-        default: '5'
+        description: 'How many international stories to offer (blank: 5 in the morning, 3 in the evening)'
+        default: ''
+      slot:
+        description: 'morning or evening (blank: by the clock in India)'
+        default: ''
       measure:
         description: 'Measure only — do not use up the day'
         type: boolean
@@ -57,7 +67,8 @@ jobs:
         id: pick
         run: |
           node automation/shortlist.mjs \
-            --india "${{ inputs.india || '7' }}" --world "${{ inputs.world || '5' }}" \
+            --india "${{ inputs.india }}" --world "${{ inputs.world }}" \
+            --slot "${{ inputs.slot }}" \
             ${{ inputs.measure && '--no-record' || '' }}
 
       - name: Draw the cards

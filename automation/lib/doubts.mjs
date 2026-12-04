@@ -65,6 +65,13 @@ export function doubtsAbout(edition) {
          outlet whose owner is the subject. lib/narrative.mjs finds them; the
          story's own block lists every wording so they can be read. */
       for (const n of (story.framing?.notes || [])) out.push(`${who} — ${n}`);
+      /* Two editions a day means the second can come round to something the
+         first already put out, under a later headline. It may be a real
+         development; it may be the same news again. Only the owner can tell,
+         so the owner is told. */
+      if (story.followsUp) out.push(
+        `${who} looks like a story you already posted today (“${story.followsUp}”).`
+        + ' Posting it would be a second post about the same thing.');
       if (story.photoError) out.push(`${tag}no photo — ${story.photoError}`);
       // Used anyway, because a small photograph beats none — but said, because
       // it will look soft on the card and the owner is the one approving it.

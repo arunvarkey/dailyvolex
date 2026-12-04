@@ -47,6 +47,9 @@ function storyLine(s) {
     // Why the ranking put this one first. Stated so the order can be
     // disagreed with: a reason nobody can see is a reason nobody can argue.
     + (s.shareReasons?.length ? `\n  _reach: ${s.shareReasons.join('; ')}_` : '')
+    // The second edition of a day can come round to a story the first one
+    // already posted. Said beside the story, where it is decided.
+    + (s.followsUp ? `\n  ⚠️ _You already posted this story today: “${s.followsUp}”_` : '')
     + (s.link ? `\n  ${s.link}` : '');
 }
 
@@ -218,7 +221,8 @@ function dailyIssueAt(edition, { raw, read }, detail) {
   }).join('\n');
 
   return {
-    title: `Approve post — ${edition.id}`,
+    // "2026-12-05" in the morning, "2026-12-05 · evening" later on.
+    title: `Approve post — ${String(edition.id).replace(/-evening$/, ' · evening')}`,
     labels: ['awaiting-approval'],
     body: join([
       (() => {
@@ -369,6 +373,13 @@ export function editionIdIn(body) {
 export function kindOfEdition(id) {
   const s = String(id || '');
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return 'daily';
+  /* The evening's edition is the same kind of thing as the morning's, and
+     holds the same place: there is one regular offer open at a time. When
+     the evening's is built the morning's is out of date — it is this
+     morning's news, and the phone has moved on to showing the evening —
+     and when tomorrow morning's is built, so is the evening's. The ids sort
+     in that order, which is all the rule below needs. */
+  if (/^\d{4}-\d{2}-\d{2}-evening$/.test(s)) return 'daily';
   const m = s.match(/^\d{4}-\d{2}-\d{2}-([a-z]+)-/i);
   return m ? m[1].toLowerCase() : null;
 }
