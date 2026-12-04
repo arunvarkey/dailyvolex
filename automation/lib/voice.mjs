@@ -89,8 +89,33 @@ export function standfirst(text, { min = 40, max = 240 } = {}) {
  * does not do; another outlet's line without one is preferred to it.
  *
  * The longest wins: of two lines that both pass, the one that says more. */
+/* Does this line name one of these newsrooms?
+ *
+ * A feed calls it "BBC News"; a reporter writes "told the BBC". "The
+ * Guardian" becomes "the Guardian understands". So each name is also tried
+ * without its article and without the word that says what kind of thing it
+ * is — and matched as whole words, or "Mint" would refuse every sentence
+ * about a government minting coins and "Open Magazine" every door that
+ * opened. Where the short form is an ordinary word ("The Hindu" → "Hindu")
+ * this will sometimes pass over a line it need not have. That is the right
+ * way round: the cost is a second card that says a little less. */
+export function namesAnOutlet(line, names = []) {
+  const text = String(line || '');
+  for (const raw of names) {
+    const full = String(raw || '').trim().toLowerCase();
+    if (full.length < 3) continue;
+    const bare = full.replace(/^the\s+/, '');
+    const short = bare.replace(/\s+(news|online|tv|live|digital)$/, '');
+    for (const form of new Set([full, bare, short])) {
+      if (form.length < 3) continue;
+      const re = new RegExp(`(^|[^a-z0-9])${form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`, 'i');
+      if (re.test(text)) return true;
+    }
+  }
+  return false;
+}
+
 export function standfirstFor(candidates, headline, { avoid = [], statements = false } = {}) {
-  const names = avoid.map(n => String(n || '').trim().toLowerCase()).filter(n => n.length > 2);
   let best = '';
   for (const c of candidates || []) {
     const line = standfirst(c);
@@ -98,8 +123,7 @@ export function standfirstFor(candidates, headline, { avoid = [], statements = f
     // A question is a hook, and the second card is where the hook pays off.
     if (statements && /\?\s*$/.test(line)) continue;
     if (sameThing(line, headline)) continue;
-    const low = line.toLowerCase();
-    if (names.some(n => low.includes(n))) continue;
+    if (namesAnOutlet(line, avoid)) continue;
     if (line.length > best.length) best = line;
   }
   return best || null;

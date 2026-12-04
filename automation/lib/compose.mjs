@@ -22,7 +22,7 @@ import { backdropFor } from './imagery.mjs';
 import { statFor, prefersStat } from './statcard.mjs';
 import { altForStory, altForCover, altForClosing } from './alttext.mjs';
 import { creditToShow } from './credit.mjs';
-import { standfirst, sameThing } from './voice.mjs';
+import { standfirst, sameThing, namesAnOutlet } from './voice.mjs';
 
 /* What goes behind this card when there is no photograph. */
 export function backdropOf(story, opts = {}) {
@@ -259,11 +259,10 @@ export function composeDetail(story, opts = {}) {
    * Checked once more here for an outlet's name, because this is the last
    * place before it is drawn: the summary may have come from an older
    * edition, or from a correction, that never went through the choosing. */
-  const names = (story.sourceNames?.length ? story.sourceNames
-    : String(story.source || '').split('·')).map(n => String(n).trim().toLowerCase())
-    .filter(n => n.length > 2);
+  const names = story.sourceNames?.length ? story.sourceNames
+    : String(story.source || '').split('·');
   let sentence = standfirst(story?.summary);
-  if (sentence && names.some(n => sentence.toLowerCase().includes(n))) sentence = '';
+  if (sentence && namesAnOutlet(sentence, names)) sentence = '';
 
   // Not when it only says the headline again. A second card that repeats the
   // first is the swipe not paying.

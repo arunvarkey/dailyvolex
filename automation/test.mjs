@@ -1962,6 +1962,22 @@ ok('the cover lists the headlines it is a cover for', (() => {
     ], 'Munitions blast kills five', { avoid: ['Reuters', 'BBC News'] });
     return got && !/Reuters/.test(got);
   })(), 'no outlet is named on a published card');
+  /* A feed calls it "BBC News"; a reporter writes "told the BBC". */
+  const { namesAnOutlet } = await import('./lib/voice.mjs');
+  ok('an outlet is recognised the way a reporter writes it',
+     namesAnOutlet('The minister told the BBC that talks would resume.', ['BBC News'])
+     && namesAnOutlet('Documents seen by the Guardian show the order was signed.', ['The Guardian'])
+     && namesAnOutlet('Officials confirmed the figure to Reuters.', ['Reuters']));
+  ok('but only as a whole word',
+     !namesAnOutlet('The government is minting a commemorative coin.', ['Mint'])
+     && !namesAnOutlet('The border crossing opened at dawn.', ['Open Magazine']),
+     'or "Mint" refuses every sentence about minting a coin');
+  ok('and a line saying so is kept off the card', (() => {
+    const cards = composeStoryPost({ ...plain(), sourceNames: ['BBC News', 'AP'],
+      summary: 'The minister told the BBC that talks would resume within days.' }, {});
+    return !cards.some(c => /BBC/.test(JSON.stringify(c.params)));
+  })());
+
   ok('and nothing is returned rather than the headline said twice',
      standfirstFor(['Ceasefire talks resume in Geneva — Reuters'], 'Ceasefire talks resume in Geneva') === null);
 
