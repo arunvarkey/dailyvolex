@@ -2692,20 +2692,29 @@ function drawQuoteLight(theme) {
    * the bottom third of the card empty — which is the thing this design was
    * rebuilt to stop doing. */
   const bottom=H-Math.round(H*0.09);
-  let sz=S.ratio==='9:16'?460:420;
-  for (; sz>=120; sz-=4) {
-    ctx.font=`${T.dw} ${sz}px '${T.display}'`;
-    if (ctx.measureText(d.stat||'').width <= maxW) break;
-  }
   const lab=wrapLines(d.label||'', maxW);
 
-  const gapToRule=sz*0.96+26, gapToLab=29, gapToCtx=lab.length*46+30;
-  let cs=S.ratio==='9:16'?58:52, cl=[];
-  const ctxTopFrom=y=>y+gapToRule+gapToLab+gapToCtx;
-  for (; cs>=30; cs-=2) {
-    ctx.font=`${T.hw} ${cs}px '${T.display}'`;
-    cl=wrapLines(d.context||'', maxW);
-    if (ctxTopFrom(top+64)+cl.length*cs*1.14 <= bottom) break;
+  /* The figure gives way to the sentence, never the other way round.
+   *
+   * It was sized to the column's WIDTH alone, and under a photograph — where
+   * the column is short — a figure that fit the width took everything that
+   * was left, and the headline it belongs to was drawn off the bottom of the
+   * card. The card never shows a number without the sentence that explains
+   * it, so the number comes down until the whole block is on the frame. */
+  let sz=S.ratio==='9:16'?460:420, cs=30, cl=[];
+  let gapToRule=0, gapToLab=29, gapToCtx=lab.length*46+30;
+  for (; sz>=96; sz-=4) {
+    ctx.font=`${T.dw} ${sz}px '${T.display}'`;
+    if (ctx.measureText(d.stat||'').width > maxW) continue;
+    gapToRule=sz*0.96+26;
+    const ctxTop=top+64+gapToRule+gapToLab+gapToCtx;
+    let fits=false;
+    for (cs=S.ratio==='9:16'?58:52; cs>=30; cs-=2) {
+      ctx.font=`${T.hw} ${cs}px '${T.display}'`;
+      cl=wrapLines(d.context||'', maxW);
+      if (ctxTop+cl.length*cs*1.14 <= bottom) { fits=true; break; }
+    }
+    if (fits) break;
   }
 
   const blockH=64+gapToRule+gapToLab+gapToCtx+cl.length*cs*1.14;

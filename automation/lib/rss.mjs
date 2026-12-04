@@ -123,7 +123,12 @@ export function parseFeed(xml, feed) {
     out.push({
       title,
       link,
-      summary: tag(block, 'description') || tag(block, 'summary'),
+      /* An aggregator's "description" is not the story's standfirst. It is
+         the headline again as a link, then the outlet's name — or a list of
+         other outlets' headlines on the same event. Nothing in it is a
+         sentence any newsroom wrote about the story, and one of the things
+         in it is a newsroom's name. */
+      summary: feed.aggregator ? '' : (tag(block, 'description') || tag(block, 'summary')),
       // An unparseable date must not read as "right now" — that would let a
       // stale item win the freshness ranking. Treat it as old instead.
       published: Number.isFinite(published) ? published : 0,

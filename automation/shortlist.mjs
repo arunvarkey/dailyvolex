@@ -22,6 +22,7 @@ import { fetchFeed, parseFeed } from './lib/rss.mjs';
 import { selectStories, selectSections, rankEligible } from './lib/select.mjs';
 import { sectionOf } from './lib/sections.mjs';
 import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
+import { standfirstFor } from './lib/voice.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
 import { create, save, idFor, dirFor } from './lib/edition.mjs';
 
@@ -178,6 +179,35 @@ async function main() {
     process.exit(0);
   }
 
+  /* The second thing a post says, after its headline.
+   *
+   * First choice is a standfirst: the line an outlet set under its own
+   * headline. Most clusters have one somewhere, now that every item is asked
+   * and not only the one whose wording won.
+   *
+   * When none of them published one, there is still something real to say,
+   * because a story here is by design several newsrooms' reports of one
+   * event — and each wrote its own headline for it. The others are not
+   * repeats: one says a blast killed five, another says Russia called it a
+   * spontaneous propellant detonation. That is a second published line that
+   * adds a fact, names nobody, and was thrown away on every story until now.
+   *
+   * It is recorded which of the two it was, so the description written for
+   * blind readers does not call a headline "the opening line of the report".
+   * And when there is neither, there is no second line: the post is two
+   * cards, not three with one of them padding. */
+  const secondLine = (c, headline) => {
+    const items = c.items || [];
+    const avoid = [...(c.sourceNames || []), ...items.map(i => i.source)];
+    const own = standfirstFor([c.lead.summary, ...items.map(i => i.summary)], headline, { avoid });
+    if (own) return { summary: own, summaryFrom: 'standfirst' };
+    const theirs = standfirstFor(
+      items.filter(i => i !== c.lead).map(i => makeHeadline(i.title).display),
+      headline, { avoid, statements: true });
+    return theirs ? { summary: theirs, summaryFrom: 'headline' }
+                  : { summary: null, summaryFrom: null };
+  };
+
   const toStory = c => {
     const h = makeHeadline(c.lead.title);
     return {
@@ -213,7 +243,12 @@ async function main() {
       // and it is the only source of words beyond the headline that this
       // channel is allowed to speak — everything said out loud was published
       // by somebody.
-      summary: c.lead.summary || null,
+      //
+      // Taken from whichever outlet in the cluster published a real one, not
+      // from the item whose wording won the headline. That item is very often
+      // the aggregator's, which has no standfirst at all — and a story with
+      // no second line gets a second card with nothing on it.
+      ...secondLine(c, h.display),
       // The picture the feed itself named, carried through so the renderer
       // does not have to fetch a page that may refuse it.
       feedImage: c.lead.feedImage || null,

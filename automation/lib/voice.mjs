@@ -15,6 +15,8 @@
  * checkable in a test, and only the saying needs a binary.
  */
 
+import { endsDangling } from './headline.mjs';
+
 /* Feed summaries arrive as HTML with the outlet's own furniture in them. */
 export function plainText(html) {
   return String(html || '')
@@ -44,6 +46,63 @@ export function firstSentence(text, { min = 40, max = 240 } = {}) {
   // A sentence ending in an ellipsis is a teaser, not a sentence.
   if (/[…]$|\.\.\.$/.test(s)) return '';
   return s;
+}
+
+/* The line a CARD can carry, which is a slightly different thing.
+ *
+ * A newspaper standfirst is a sentence with no full stop:
+ *
+ *     ‘Unrest’ in Bangladesh is linked to developments that are “internal”
+ *     to that country, says MEA spokesperson Randhir Jaiswal
+ *
+ * firstSentence refuses that, rightly for a voice — a line with no ending
+ * read aloud sounds like a fault. On a card it is exactly how the outlet set
+ * it. Refusing it there meant that the stories which DID carry a real
+ * standfirst got a second card with nothing on it but the photograph again.
+ *
+ * What is still refused is a line the feed cut off: one that trails into an
+ * ellipsis, stops on punctuation that promises more, or ends on a word that
+ * cannot end anything. A feed that truncates mid-word with no mark at all
+ * cannot be told apart from here, which is why the unterminated case is held
+ * to a shorter length than a feed's cut-off point tends to be. */
+export function standfirst(text, { min = 40, max = 240 } = {}) {
+  const whole = firstSentence(text, { min, max });
+  if (whole) return whole;
+  const t = plainText(text);
+  if (!t || t.length < min || t.length > Math.min(max, 200)) return '';
+  if (/[.!?…:;,–—-]$/.test(t)) return '';     // a teaser, or cut at a join
+  if (/[.!?]\s/.test(t)) return '';           // more than one thought; not a standfirst
+  if (endsDangling(t)) return '';
+  return t;
+}
+
+/* The best line any outlet in the cluster published about the story.
+ *
+ * A story is several newsrooms' reports of one event, and the summary used
+ * to be taken from whichever item's wording won the headline. That is very
+ * often the aggregator's, whose "description" is the headline again with the
+ * outlet's name after it — so most stories had no second line at all, while
+ * a real standfirst sat two items along in the same cluster.
+ *
+ * `avoid` is the outlets' own names. "…, he told Reuters" is a fine sentence
+ * and would put a newsroom's name on a published card, which this channel
+ * does not do; another outlet's line without one is preferred to it.
+ *
+ * The longest wins: of two lines that both pass, the one that says more. */
+export function standfirstFor(candidates, headline, { avoid = [], statements = false } = {}) {
+  const names = avoid.map(n => String(n || '').trim().toLowerCase()).filter(n => n.length > 2);
+  let best = '';
+  for (const c of candidates || []) {
+    const line = standfirst(c);
+    if (!line) continue;
+    // A question is a hook, and the second card is where the hook pays off.
+    if (statements && /\?\s*$/.test(line)) continue;
+    if (sameThing(line, headline)) continue;
+    const low = line.toLowerCase();
+    if (names.some(n => low.includes(n))) continue;
+    if (line.length > best.length) best = line;
+  }
+  return best || null;
 }
 
 /* Read as a presenter would: the outlets separated by "and" rather than by a

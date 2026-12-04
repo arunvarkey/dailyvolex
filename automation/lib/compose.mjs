@@ -22,7 +22,7 @@ import { backdropFor } from './imagery.mjs';
 import { statFor, prefersStat } from './statcard.mjs';
 import { altForStory, altForCover, altForClosing } from './alttext.mjs';
 import { creditToShow } from './credit.mjs';
-import { firstSentence, sameThing } from './voice.mjs';
+import { standfirst, sameThing } from './voice.mjs';
 
 /* What goes behind this card when there is no photograph. */
 export function backdropOf(story, opts = {}) {
@@ -223,6 +223,9 @@ export function composeFigure(story, opts = {}) {
     params: {
       auto: '1', layout: 'quote', theme: opts.theme, ratio: opts.ratio,
       bg: story.backdrop || opts.bg || 'editorial',
+      // The kicker the lead card carries. Without it this card printed the
+      // app's sample text — BREAKING NEWS — over every figure.
+      category: story.category || opts.label || 'NEWS',
       stat: stat.stat, statlabel: stat.label,
       context: story.display || story.headline,
     },
@@ -237,17 +240,30 @@ export function composeFigure(story, opts = {}) {
  * The first card is a headline over a photograph — it earns the swipe. This
  * is what the swipe is FOR, so it has to pay. In order of what pays best:
  *
- *   1. the outlet's own opening sentence, which is the story in prose and
- *      the only words beyond the headline this channel may print;
- *   2. the figure, when the story is really about a number;
- *   3. who reported it, which is always true and always worth saying.
+ *   1. a line an outlet published about the story — a standfirst, or
+ *      failing that a second newsroom's own headline for the same event,
+ *      which nearly always adds a fact the first one left out;
+ *   2. the figure, when the story is really about a number.
  *
- * Something is always returned. A post that drops to two cards because a
- * feed happened to carry no summary looks broken rather than brief.
+ * And when there is neither, nothing. This used to insist on returning
+ * something, on the grounds that two cards looks broken rather than brief;
+ * what it returned was the photograph from card one over half a card of
+ * blank paper, which looks broken rather than anything else.
  */
 export function composeDetail(story, opts = {}) {
-  const sentence = firstSentence(story?.summary);
   const headline = story.display || story.headline || '';
+  /* The outlet's own line — a standfirst as well as a full sentence, since
+     that is how a newspaper sets one and refusing it left the stories that
+     had a real second line with a blank second card.
+   *
+   * Checked once more here for an outlet's name, because this is the last
+   * place before it is drawn: the summary may have come from an older
+   * edition, or from a correction, that never went through the choosing. */
+  const names = (story.sourceNames?.length ? story.sourceNames
+    : String(story.source || '').split('·')).map(n => String(n).trim().toLowerCase())
+    .filter(n => n.length > 2);
+  let sentence = standfirst(story?.summary);
+  if (sentence && names.some(n => sentence.toLowerCase().includes(n))) sentence = '';
 
   // Not when it only says the headline again. A second card that repeats the
   // first is the swipe not paying.
@@ -266,37 +282,29 @@ export function composeDetail(story, opts = {}) {
         ...(story.photo ? { img: story.photo.path,
              ...(creditToShow(story.photo) ? { credit: creditToShow(story.photo) } : {}) } : {}),
       },
-      alt: `A card from ${opts.handle || '@dailyvolex'} carrying the opening line`
-         + ` of the report: “${sentence}”`,
+      // Said as what it is. A second newsroom's headline is not "the opening
+      // line of the report", and a blind reader is owed the difference.
+      alt: `A card from ${opts.handle || '@dailyvolex'} carrying `
+         + (story.summaryFrom === 'headline'
+            ? 'how a second newsroom reported it'
+            : 'the opening line of the report')
+         + `: “${sentence}”`,
     };
   }
 
   const figure = composeFigure(story, opts);
   if (figure) return figure;
 
-  /* Nothing published to quote and no figure to show.
+  /* Nothing published to quote and no figure to show: no second card.
    *
-   * This used to fall through to the provenance card, which opens "Carried
-   * by BBC News, Al Jazeera" — and the cards no longer name other newsrooms.
-   * So: the photograph, given the whole frame, with only the kicker over it.
-   * It is a real editorial card — here is the scene — and it needs no words
-   * this channel does not have. */
-  if (story.photo) {
-    return {
-      kind: 'scene',
-      params: {
-        auto: '1', layout: 'detail', theme: opts.theme, ratio: opts.ratio,
-        kicker: story.category || opts.label || 'NEWS',
-        detail: '',
-        img: story.photo.path,
-        ...(creditToShow(story.photo) ? { credit: creditToShow(story.photo) } : {}),
-      },
-      alt: `A photograph from the story, shown full frame.`
-         + (creditToShow(story.photo) ? ` ${creditToShow(story.photo)}.` : ''),
-    };
-  }
-
-  // No sentence, no figure, no picture: there is no second card to make.
+   * There was a fallback here — "the photograph, given the whole frame" — and
+   * on the paper cards it was never the whole frame. It was the same picture
+   * in the same band as card one, with the headline taken away and nothing
+   * put in its place: half a card of blank paper, on five of the ten posts in
+   * the live run of 2026-12-04. A swipe that lands on the photograph you have
+   * just looked at, with less on it, is the swipe not paying.
+   *
+   * A post is two cards when there are two things to say. */
   return null;
 }
 

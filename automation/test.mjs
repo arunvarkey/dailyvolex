@@ -1899,6 +1899,79 @@ ok('the cover lists the headlines it is a cover for', (() => {
      composeStoryPost(plain(), {}).at(-1).kind === 'follow'
      && composeStoryPost(numeric(), {}).at(-1).kind === 'follow');
 
+  /* ── The second card has to say a second thing ────────────────
+   *
+   * In the live run of 2026-12-04 the second card of five posts out of ten
+   * was the photograph from the first card over half a frame of blank paper.
+   * Three causes, stacked: the summary was taken from the aggregator's item,
+   * which is the headline again with the outlet's name after it; the other
+   * outlets' real standfirsts in the same cluster were never looked at; and
+   * the one story that did carry a standfirst had it refused for not ending
+   * in a full stop, which a newspaper's standfirst does not. */
+  const { standfirst, standfirstFor } = await import('./lib/voice.mjs');
+  const MEA = '‘Unrest’ in Bangladesh is linked to developments that are “internal” to that country, says MEA spokesperson Randhir Jaiswal';
+
+  ok('a standfirst is a line, with or without a full stop', standfirst(MEA) === MEA);
+  ok('but not one that trails off',
+     standfirst('Officials said the blast happened during a routine test at the facility and that…') === '');
+  ok('nor one the feed cut off on a word that ends nothing',
+     standfirst('Officials said the blast happened during a routine test of a new propellant at the') === '');
+
+  ok('the line is taken from whichever outlet published one', (() => {
+    const got = standfirstFor([
+      'Munitions blast kills five at Russian nuclear research centre',       // the headline again
+      '',
+      'Five people died when munitions detonated during a test at the Sarov facility, the state corporation said.',
+    ], 'Munitions blast kills five at Russian nuclear research centre');
+    return /^Five people died/.test(got || '');
+  })(), 'the aggregator’s item won the headline and has no standfirst at all');
+  ok('a line that names a newsroom is passed over for one that does not', (() => {
+    const got = standfirstFor([
+      'The blast happened during a test, two officials told Reuters on condition of anonymity.',
+      'The blast happened during a test of a new propellant, the state corporation said.',
+    ], 'Munitions blast kills five', { avoid: ['Reuters', 'BBC News'] });
+    return got && !/Reuters/.test(got);
+  })(), 'no outlet is named on a published card');
+  ok('and nothing is returned rather than the headline said twice',
+     standfirstFor(['Ceasefire talks resume in Geneva — Reuters'], 'Ceasefire talks resume in Geneva') === null);
+
+  ok('an aggregator’s description is not a standfirst', (() => {
+    const xml = `<rss><channel><item><title>Blast kills five at research centre - Euronews.com</title>
+      <link>https://news.google.com/x</link>
+      <description>&lt;a href="x"&gt;Blast kills five at research centre&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font&gt;Euronews.com&lt;/font&gt;</description>
+      </item></channel></rss>`;
+    return parseFeed(xml, { id: 'g', name: 'Google News', aggregator: true, topic: 'world' })[0].summary === '';
+  })(), 'it is the headline again, then a newsroom’s name');
+
+  const withLine = () => ({ ...plain(), summary: MEA, summaryFrom: 'standfirst',
+    photo: { path: 'work/photos/x.jpg', from: 'article', credit: 'Photo: Reuters' } });
+  ok('a story with a published line carries it on card two',
+     composeStoryPost(withLine(), {}).map(x => x.kind).join() === 'story,detail,follow'
+     && composeStoryPost(withLine(), {})[1].params.detail === MEA);
+  ok('a photograph alone is not a second thing to say', (() => {
+    // It used to be: the same picture again, with the headline taken away.
+    const cards = composeStoryPost({ ...withLine(), summary: null }, {});
+    return cards.map(x => x.kind).join() === 'story,follow';
+  })(), 'a swipe onto the photograph you have just looked at is the swipe not paying');
+  ok('a second newsroom’s headline is described as what it is', (() => {
+    const cards = composeStoryPost({ ...withLine(), summaryFrom: 'headline',
+      summary: 'Russia says spontaneous propellant detonation killed five at the research centre' }, {});
+    return /how a second newsroom reported it/.test(cards[1].alt)
+      && !/opening line/.test(cards[1].alt);
+  })(), 'a blind reader is owed the difference');
+
+  /* The numeral 5, four hundred pixels high, in the accent colour. */
+  ok('a single digit does not get a card of its own',
+     !prefersStat({ display: 'Russia says spontaneous propellant detonation killed 5 at nuclear research centre' })
+     && prefersStat({ display: 'The economy lost 6,000 jobs in November as wage growth continued to slow' }),
+     'the headline has already said it in full');
+  ok('but a rate does, because the unit is what gives it meaning',
+     prefersStat({ display: 'Central bank raises its benchmark rate to 6% after inflation surprise' }));
+  ok('the figure card carries the story’s own kicker', (() => {
+    const fig = composeStoryPost({ ...numeric(), category: 'WORLD NEWS' }, {}).find(c => c.kind === 'figure');
+    return fig && fig.params.category === 'WORLD NEWS';
+  })(), 'it printed the app’s sample text, BREAKING NEWS, over every figure');
+
   const post = composeStoryPost(numeric(), {});
   ok('a story with a figure shows it on card two',
      post.map(x => x.kind).join(',') === 'story,figure,follow',

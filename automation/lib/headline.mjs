@@ -173,6 +173,13 @@ function endsWell(head, { figureOk = false } = {}) {
   return !!last && !DANGLING.has(last);
 }
 
+/* The same question for any line of an outlet's text, not only a headline:
+   does it stop on a word that cannot be the end of anything? Used to tell a
+   standfirst from one a feed cut off mid-phrase. */
+export function endsDangling(text) {
+  return !endsWell(String(text || '').trim());
+}
+
 /* Drop a trailing clause when that alone gets it under the cap, and only if
    what remains still reads as a complete statement of reasonable length. */
 function trimClause(t, max) {

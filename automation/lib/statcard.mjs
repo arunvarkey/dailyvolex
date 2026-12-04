@@ -96,6 +96,16 @@ export function prefersStat(story) {
   if (!story || story.kind === 'correction') return false;
   const s = statFor(story.display || story.headline);
   if (!s) return false;
+  /* A single digit has no scale to show.
+   *
+   * "…detonation killed 5 at nuclear research centre" got a card of its own:
+   * the numeral 5, four hundred pixels high, in the accent colour. The
+   * headline had already said it in full, and five deaths set as a poster is
+   * a tabloid's gesture. A figure earns the frame when its size IS the story
+   * — 876 points, 6,000 jobs, 50 basis points — or when it carries a unit
+   * that gives a small number its meaning, like a rate. */
+  const bare = /^\d+\+?$/.test(String(s.stat).trim());
+  if (bare && parseFloat(s.stat) < 10) return false;
   // A figure buried at the very end of a long headline is usually a detail,
   // not the story.
   const text = String(story.display || story.headline);
