@@ -1457,7 +1457,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-a'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-b'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5607,6 +5607,61 @@ if (HEADLESS) {
   window.addEventListener('online', () => loadToday());
 }
 
+/* ── A newer version of the app ───────────────────────────────────
+ *
+ * Installed to the home screen, this page stays alive for days. A fix that
+ * is pushed does not reach it until it is loaded again, and nothing made
+ * that happen — the owner went on using a screen that had been replaced.
+ *
+ * So when the app is come back to, it looks at the copy on the server, and
+ * if that one carries a different version it loads it. Not while a card is
+ * being made by hand: a reload there would throw the card away, so it waits
+ * until the editor is left. And not twice for the same version inside a
+ * quarter of an hour, so a server that is slow to catch up cannot set it
+ * spinning.
+ */
+(function watchForANewerApp(){
+  if (HEADLESS) return;
+  const KEY = 'dv-reloaded-for', EVERY = 15 * 60000;
+  let lastLook = 0, ready = null;
+
+  const load = build => {
+    try { localStorage.setItem(KEY, build + '@' + Date.now()); } catch (e) {}
+    // A new address, so nothing between here and the server answers with
+    // the old page.
+    location.replace('./?b=' + encodeURIComponent(build));
+  };
+  const alreadyTried = build => {
+    try {
+      const [b, at] = String(localStorage.getItem(KEY) || '').split('@');
+      return b === build && Date.now() - (+at || 0) < EVERY;
+    } catch (e) { return false; }
+  };
+
+  async function look(){
+    if (document.visibilityState !== 'visible' || !navigator.onLine) return;
+    if (Date.now() - lastLook < EVERY) return;
+    lastLook = Date.now();
+    try {
+      // One fixed address, so the offline cache keeps one copy of this and
+      // not one for every time it was asked.
+      const r = await fetch('index.html?check', { cache: 'no-store' });
+      if (!r.ok) return;
+      const m = (await r.text()).match(/window\.BUILD='([^']+)'/);
+      if (!m || m[1] === window.BUILD || alreadyTried(m[1])) return;
+      if (document.body.classList.contains('in-editor')) {
+        ready = m[1];
+        showToast('A newer version of the app is ready. It loads when you leave the editor.', 6000);
+        return;
+      }
+      load(m[1]);
+    } catch (e) { /* offline, or the server is busy: the next look will do */ }
+  }
+  document.addEventListener('visibilitychange', look);
+  // Leaving the editor is the moment a waiting version can be loaded.
+  window.dvNewerApp = () => { if (ready) load(ready); };
+})();
+
 // Ask the device what it can encode, once, so the Export panel can say which
 // path a clip will take before the user commits to a long export. It polls for
 // the deferred vendor scripts itself: waiting on the 'load' event would never
@@ -5658,6 +5713,7 @@ probeCodecs();
       rightPanel.scrollTop = 0;
     }
     if (place==='posted' && typeof loadPosted==='function') loadPosted();
+    if (place!=='editor' && window.dvNewerApp) window.dvNewerApp();
     setTimeout(scalePreviewer,80);
   }
   window.dvShowPanel = showPanel;

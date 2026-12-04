@@ -12,6 +12,7 @@
  *   node automation/dv.mjs record --issue <n> [--plan work/plan.json]
  *   node automation/dv.mjs prune [--keep 10]
  *   node automation/dv.mjs day                 what today's edition would offer
+ *   node automation/dv.mjs stamp               raise the app's version after editing index.html
  *
  * `offer` and `plan` do the deciding and write JSON; the workflows just hand
  * that JSON to the GitHub API. A workflow may contain checkout, node, one
@@ -199,8 +200,23 @@ async function cmdPrune() {
   console.log(gone.length ? `removed ${gone.length}: ${gone.join(', ')}` : `nothing to remove (keeping ${keep})`);
 }
 
+/* Raise the app's version when the app has changed. Run after editing
+   index.html; a test fails until it has been. */
+async function cmdStamp() {
+  const { stamp } = await import('./lib/appversion.mjs');
+  const page = join(ROOT, 'index.html'), lockFile = join(ROOT, 'automation/app.lock.json');
+  const html = await readFile(page, 'utf8');
+  const lock = await readJson(lockFile, null);
+  const today = new Date().toISOString().slice(0, 10);
+  const out = stamp(html, lock, today);
+  if (!out.changed) { console.log(`the app is unchanged — still ${lock.build}`); return; }
+  await writeFile(page, out.html, 'utf8');
+  await writeFile(lockFile, JSON.stringify(out.lock, null, 2) + '\n', 'utf8');
+  console.log(`the app is now ${out.lock.build}`);
+}
+
 const COMMANDS = { offer: cmdOffer, supersede: cmdSupersede, plan: cmdPlan,
-                   record: cmdRecord, prune: cmdPrune, day: cmdDay };
+                   record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp };
 
 async function main() {
   const name = process.argv[2];

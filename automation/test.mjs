@@ -45,6 +45,7 @@ import { loadedWords, isClaim, losesAttribution, figuresByKind, conflictsOfInter
 import { doubtsAbout } from './lib/doubts.mjs';
 import { fetchAll } from './lib/rss.mjs';
 import { questionFor } from './caption.mjs';
+import { buildOf, fingerprint, nextBuild, isStamped, stamp } from './lib/appversion.mjs';
 import { secondLineOf } from './lib/compose.mjs';
 import { makeHeadline, tidy, sourceLine, categoryFor } from './lib/headline.mjs';
 import { canonicalSource, isRepublisher, independentSources,
@@ -4603,6 +4604,46 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
     && row.cover === 'data/editions/2026-12-05-evening/india/1/slide-1.jpg'
     && row.permalink === 'https://www.instagram.com/p/x/';
 })());
+
+
+/* ══ The app's version ════════════════════════════════════════════
+ *
+ * A phone keeps the app open for days, and reloads it only when the copy on
+ * the server carries a different version. So the version has to change
+ * whenever the app does — which is checked here, not left to memory. */
+{
+  const page = "<html><script>const S={ build: (window.BUILD='2026-12-05-a'), x:1 }</script><p>one</p></html>";
+  ok('the version is read out of the page', buildOf(page) === '2026-12-05-a');
+  ok('raising the version does not change the page’s fingerprint',
+    fingerprint(page) === fingerprint(page.replace('2026-12-05-a', '2026-12-09-c')));
+  ok('changing anything else does',
+    fingerprint(page) !== fingerprint(page.replace('<p>one</p>', '<p>two</p>')));
+  ok('versions go by the day, then a letter',
+    nextBuild('2026-12-05-a', '2026-12-05') === '2026-12-05-b'
+    && nextBuild('2026-12-05-b', '2026-12-06') === '2026-12-06-a'
+    && nextBuild('2026-12-05-z', '2026-12-05') === '2026-12-05-z2'
+    && nextBuild('2026-12-05-z2', '2026-12-05') === '2026-12-05-z3'
+    && nextBuild(null, '2026-12-05') === '2026-12-05-a');
+  ok('and never go backwards',
+    nextBuild('2026-12-05-a', '2026-12-04') === '2026-12-05-b');
+  const lock = { build: '2026-12-05-a', sha256: fingerprint(page) };
+  ok('a page that has not changed is left alone',
+    isStamped(page, lock) && stamp(page, lock, '2026-12-05').changed === false);
+  const edited = page.replace('<p>one</p>', '<p>two</p>');
+  const out = stamp(edited, lock, '2026-12-05');
+  ok('a page that has changed gets a new version and a new lock',
+    !isStamped(edited, lock) && out.changed && buildOf(out.html) === '2026-12-05-b'
+    && isStamped(out.html, out.lock));
+
+  const real = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
+  const realLock = JSON.parse(readFileSync(join(TEST_ROOT, 'automation/app.lock.json'), 'utf8'));
+  ok('the app’s version was raised when the app was last changed',
+    isStamped(real, realLock),
+    'index.html changed without its version: run `node automation/dv.mjs stamp`');
+  ok('the app looks for a newer copy of itself, and not while a card is being made',
+    real.includes("fetch('index.html?check'") && real.includes("location.replace('./?b='")
+    && /classList\.contains\('in-editor'\)/.test(real.slice(real.indexOf('function watchForANewerApp'))));
+}
 
 
 console.log(`\n${passed} passed, ${failed} failed`);
