@@ -67,6 +67,13 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
       link: story.link || null,
       section: p.section || null,
       post: p.id || null,
+      /* What the Posted tab of the app draws a row from: the label printed
+         on the card, the edition it came out of, and the first card, which
+         is the picture of the post. Without them the record could say that
+         something went out and not show what. */
+      category: story.category || null,
+      edition: edition?.id || null,
+      cover: (p.files || [])[0] || null,
       issue: issue == null ? null : Number(issue),
       mediaId: post.mediaId || null,
       permalink: post.permalink || null,

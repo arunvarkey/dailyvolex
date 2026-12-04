@@ -114,6 +114,24 @@ real bug has been, and purity is what makes them checkable.
 A workflow may contain checkout, node, one command, and a push. Nothing else.
 If a workflow has to decide something, the decision belongs in a module.
 
+### The owner's app
+
+`index.html` is two things: the renderer the run draws cards with, and the
+app the owner approves from. On a phone it has three tabs and no others.
+
+- **Today** — the current edition as a list. A row is a post: its first
+  card, what it is about, its headline, and whether it has been posted or
+  sent. Tap a row to see every card, what to check, and the approve button;
+  tick several rows to post them with one trip to GitHub. The list keeps its
+  place when the app is returned to.
+- **Posted** — the record (`data/ledger.json`), newest first, each linked to
+  Instagram, with its reach once that has been measured.
+- **Make a card** — the hand editor, for the four cards the channel posts:
+  headline, text, figure, follow. Three drawers: the words, the look, save.
+
+`automation/test-app.mjs` opens it in Chrome at phone size and uses it.
+The page still holds no credential: approving opens a prefilled GitHub issue.
+
 ### Two editions a day
 
 There is a morning edition and an evening one. `daily.yml` runs twice (02:30

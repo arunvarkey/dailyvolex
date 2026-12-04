@@ -1,0 +1,209 @@
+#!/usr/bin/env node
+/* Does the owner's app work, used the way it is used?
+ *
+ * The app is one page that is two things: the renderer the run draws cards
+ * with, and the screen the owner approves them from. The first is tested by
+ * drawing cards. The second was tested by reading its source for strings —
+ * which is how it came to have a tab bar that was four-fifths a hand editor
+ * nobody had been sent to in weeks, rows that could not say they had been
+ * posted, and a list that went back to the top every time it was returned
+ * to. None of that is a string.
+ *
+ * So this opens it in Chrome at the size of a phone and does what the owner
+ * does: looks down the list, ticks two, sends them, comes back, checks what
+ * went out, and opens a card in the editor.
+ *
+ * Needs a built edition — it runs after the sample build.
+ *
+ *   node automation/test-app.mjs
+ */
+
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { serve } from './render.mjs';
+import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+let passed = 0, failed = 0;
+const ok = (name, cond, detail = '') => {
+  if (cond) { passed++; console.log(`PASS  ${name}`); }
+  else { failed++; console.log(`FAIL  ${name}${detail ? `  [${detail}]` : ''}`); }
+};
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+const latest = JSON.parse(readFileSync(join(ROOT, 'data/latest.json'), 'utf8'));
+const edition = JSON.parse(readFileSync(join(ROOT, latest.dir, 'edition.json'), 'utf8'));
+const ledger = JSON.parse(readFileSync(join(ROOT, 'data/ledger.json'), 'utf8')).posted || [];
+const offered = edition.sections.flatMap(s => (s.posts || []).filter(p => p.kind === 'carousel'));
+
+const { server, port } = await serve(ROOT);
+const chrome = await launchChrome({ port: 9400 });
+try {
+  const page = await openPage(chrome.port, 'about:blank');
+  // A phone: 390 by 844, touch, and the layout the app gives a phone.
+  await page.send('Emulation.setDeviceMetricsOverride',
+    { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+  await page.send('Page.navigate', { url: `http://127.0.0.1:${port}/index.html` });
+
+  const js = (expr, awaitPromise = false) => page.evaluate(expr, awaitPromise);
+  const until = async (expr, ms = 15000) => {
+    for (let t = 0; t < ms; t += 150) {
+      try { if (await js(expr)) return true; } catch { /* not there yet */ }
+      await wait(150);
+    }
+    return false;
+  };
+
+  ok('the app opens on the list of posts',
+    await until(`document.querySelectorAll('#todayBody details.today-post[data-id]').length > 0`));
+
+  /* ── The three things it is for ─────────────────────────────── */
+  ok('there are three tabs: what to post, what was posted, and making a card',
+    await js(`[...document.querySelectorAll('#mob-tabs .mob-tab')].map(t => t.dataset.panel).join()`)
+      === 'today,posted,editor');
+  ok('the tab bar sits on the bottom of the screen',
+    await js(`Math.round(document.getElementById('mob-tabs').getBoundingClientRect().bottom) === innerHeight`));
+
+  /* ── Today ──────────────────────────────────────────────────── */
+  const rows = `[...document.querySelectorAll('#todayBody details.today-post[data-id]')]`;
+  ok('every post offered is a row',
+    await js(`${rows}.length`) === offered.length, `${await js(`${rows}.length`)} of ${offered.length}`);
+  ok('a row shows the card, what it is about, and its headline — without being opened',
+    await js(`${rows}.every(d => d.querySelector('summary .tp-thumb') && d.querySelector('summary .tp-kick').textContent.trim()
+      && d.querySelector('summary .tp-head').textContent.trim().length > 10)`));
+  ok('nothing is open until it is tapped',
+    await js(`${rows}.every(d => !d.open)`));
+  ok('a closed row is as tall as what is in it, and no taller',
+    await js(`${rows}.every(d => d.getBoundingClientRect().height - d.querySelector('summary').getBoundingClientRect().height < 4)`),
+    'closed cards each carried a band of empty space under the headline');
+  ok('a headline has the width of the row, not a column beside a label',
+    await js(`${rows}.every(d => d.querySelector('.tp-head').getBoundingClientRect().width > 200)`));
+  ok('the rows are grouped under India and International',
+    await js(`[...document.querySelectorAll('#todayBody .today-desk')].map(h => h.firstChild.textContent.trim()).join()`)
+      === edition.sections.map(s => s.label[0] + s.label.slice(1).toLowerCase()).join());
+
+  // Opening one shows every card, then the decision, then the detail.
+  await js(`${rows}[0].querySelector('summary .tp-head').click()`);
+  await wait(200);
+  ok('an open post shows every card it would post',
+    await js(`${rows}[0].open && ${rows}[0].querySelectorAll('.today-slides img').length`)
+      === offered[0].files.length);
+  ok('the approve button comes straight after the cards and what to check',
+    await js(`(() => { const b = ${rows}[0].querySelector('.tp-body');
+      const kids = [...b.children].map(c => c.className);
+      const at = kids.findIndex(c => /today-approve/.test(c));
+      return at > 0 && kids.slice(0, at).every(c => /today-slides|today-warn|today-reel/.test(c)); })()`));
+
+  /* ── Posting several with one trip to GitHub ─────────────────── */
+  ok('nothing is offered for posting until something is ticked',
+    await js(`document.getElementById('pickBar').hidden === true`));
+  await js(`${rows}[0].querySelector('.tp-pick').click(); ${rows}[2].querySelector('.tp-pick').click(); 0`);
+  const first = offered[0].id, third = offered[2].id;
+  ok('ticking a row does not open or close it',
+    await js(`${rows}[0].open === true && ${rows}[2].open === false`));
+  ok('two ticked posts are one command',
+    await js(`decodeURIComponent(document.getElementById('pickGo').href)`)
+      .then(h => h.includes(`title=/approve ${first} ${third}`) && h.includes(`edition: ${edition.id}`)),
+    await js(`decodeURIComponent(document.getElementById('pickGo').href)`));
+  ok('and the button says how many',
+    /2 selected/.test(await js(`document.getElementById('pickGo').textContent`)));
+
+  // Send them — without leaving the page, which is what the link would do.
+  await js(`(() => { const a = document.getElementById('pickGo');
+    a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); })()`);
+  ok('after sending, those rows say Sent instead of asking again',
+    await until(`document.querySelectorAll('#todayBody .tp-state.wait').length === 2`));
+  ok('a post that has been sent cannot be ticked a second time',
+    await js(`${rows}.filter(d => d.querySelector('.tp-state.wait')).every(d => !d.querySelector('.tp-pick'))`));
+  ok('and the count at the top is of what is still waiting',
+    new RegExp(`^${offered.length - 2} to post · 2 sent`).test(await js(`document.querySelector('.today-sub').textContent.trim()`)),
+    await js(`document.querySelector('.today-sub').textContent.trim()`));
+  ok('and the row that was open is still open',
+    await js(`${rows}.find(d => d.dataset.id === ${JSON.stringify(first)}).open === true`));
+  ok('the sent post offers to be sent again rather than a second approve button',
+    await js(`(() => { const d = ${rows}.find(d => d.dataset.id === ${JSON.stringify(first)});
+      return !!d.querySelector('.today-sent') && !d.querySelector('a.today-btn.today-approve'); })()`));
+
+  /* ── Coming back from GitHub ─────────────────────────────────── */
+  await js(`document.getElementById('todayPanel').scrollTop = 260; 0`);
+  await js(`loadToday()`, true);
+  await wait(300);
+  ok('the list is where it was left',
+    Math.abs(await js(`document.getElementById('todayPanel').scrollTop`) - 260) < 4,
+    String(await js(`document.getElementById('todayPanel').scrollTop`)));
+  ok('with the same post open',
+    await js(`${rows}.find(d => d.dataset.id === ${JSON.stringify(first)}).open === true
+      && ${rows}.filter(d => d.open).length === 1`));
+  ok('cards are asked for by the edition’s build, so they are not fetched again each time',
+    await js(`${rows}[0].querySelector('.tp-thumb').src.includes('?v=')
+      && !${rows}[0].querySelector('.tp-thumb').src.includes('?t=')`));
+
+  /* ── Posted ─────────────────────────────────────────────────── */
+  await js(`document.querySelector('.mob-tab[data-panel="posted"]').click()`);
+  ok('Posted lists what the record says went out',
+    await until(`document.querySelectorAll('#postedBody .posted-row').length === ${Math.min(ledger.length, 120)}`)
+      || ledger.length === 0);
+  if (ledger.length) ok('each one opens on Instagram',
+    await js(`[...document.querySelectorAll('#postedBody a.posted-row')].every(a => /^https:\\/\\/www\\.instagram\\.com\\//.test(a.href))`));
+  ok('Today is put away while Posted is shown',
+    await js(`!document.getElementById('todayPanel').classList.contains('mob-active')
+      && document.getElementById('postedPanel').classList.contains('mob-active')`));
+
+  /* ── Making a card ──────────────────────────────────────────── */
+  await js(`document.querySelector('.mob-tab[data-panel="editor"]').click()`);
+  await wait(200);
+  ok('the editor offers the four cards the channel posts, and only those',
+    await js(`[...document.querySelectorAll('.lcard')].map(c => c.dataset.layout).join()`)
+      === 'breaking,detail,quote,follow');
+  ok('its colours are the paper ones',
+    await js(`[...document.querySelectorAll('.theme-btn')].map(b => b.dataset.theme).join()`)
+      === 'paper,ivory,slate');
+  ok('it has three drawers, shown only here',
+    await js(`getComputedStyle(document.getElementById('ed-tabs')).display !== 'none'
+      && [...document.querySelectorAll('.ed-tab')].map(t => t.dataset.panel).join() === 'content,style,export'`));
+  await js(`document.querySelector('.ed-tab[data-panel="content"]').click()`);
+  await wait(150);
+  ok('the words drawer holds what is printed on the card and nothing else',
+    await js(`!!document.getElementById('f-headline') && !!document.getElementById('f-category')
+      && !!document.getElementById('f-photo')
+      && !document.getElementById('f-source') && !document.getElementById('f-ticker')
+      && !document.querySelector('.pos-btn') && !document.querySelector('.feed-row')`),
+    'an outlet field, a ticker and a nudge pad were all still there');
+  ok('no label claims what the channel cannot',
+    await js(`![...document.querySelectorAll('.cat-chip')].some(c => /EXCLUSIVE|JUST IN/.test(c.textContent))`));
+  for (const [layout, field] of [['detail', 'f-d-text'], ['quote', 'f-stat'], ['follow', 'f-fl-promise']]) {
+    await js(`document.querySelector('.lcard[data-layout="${layout}"]').click()`);
+    await wait(120);
+    ok(`the ${layout} card can be written`, await js(`!!document.getElementById('${field}') && S.layout === '${layout}'`));
+  }
+  await js(`document.querySelector('.ed-tab[data-panel="export"]').click()`);
+  await wait(150);
+  ok('saving is one button',
+    await js(`(() => { const p = document.getElementById('rightPanel');
+      const shown = [...p.querySelectorAll('.panel-section')].filter(s => getComputedStyle(s).display !== 'none');
+      return shown.length === 1 && !!shown[0].querySelector('#exportPng') && !document.getElementById('exportVid'); })()`));
+  ok('the drawers stay inside the editor',
+    await js(`(() => { document.querySelector('.mob-tab[data-panel="today"]').click();
+      return getComputedStyle(document.getElementById('ed-tabs')).display === 'none'
+        && !document.getElementById('rightPanel').classList.contains('mob-active'); })()`));
+
+  /* ── From a post to the editor ──────────────────────────────── */
+  const story = edition.sections[0].stories[0];
+  await js(`(() => { const d = ${rows}[0]; d.open = true; d.querySelector('.today-use').click(); })()`);
+  await wait(400);
+  ok('“Edit this card” opens the card that was tapped',
+    await js(`S.breaking.headline`) === (story.display || story.headline)
+    && await js(`S.breaking.category`) === story.category
+    && await js(`document.body.classList.contains('in-editor')`));
+
+  ok('none of it threw', page.errors.length === 0, page.errors.slice(0, 3).join(' | '));
+  page.close();
+} finally {
+  await closeChrome(chrome);
+  server.close();
+}
+
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

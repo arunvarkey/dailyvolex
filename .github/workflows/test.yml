@@ -38,6 +38,11 @@ jobs:
           npm run build:sample:strict
           node automation/test-workflows.mjs
 
+      - name: Use the owner's app the way it is used
+        # Opens the page in Chrome at the size of a phone: the list, ticking
+        # two posts and sending them, coming back, Posted, and the editor.
+        run: node automation/test-app.mjs
+
       - name: Check the graphics actually came out
         # Finding none at all is a failure in its own right rather than a
         # quietly empty loop — which is what it was when sections moved the

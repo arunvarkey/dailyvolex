@@ -4585,5 +4585,25 @@ ok('the caption and the closing card promise both editions', (() => {
 })());
 
 
+/* The app's Posted tab draws a row from the record, so the record has to
+   hold what a row needs: the label on the card, the edition, the first card. */
+ok('a posted story is recorded with what the app needs to show it', (() => {
+  const e = create({ id: '2026-12-05-evening', slot: 'evening', sections: [
+    { id: 'india', label: 'INDIA', stories: [{ display: 'Court grants bail in land case',
+      headline: 'Court grants bail in land case', category: 'INDIA', link: 'https://x/1' }] }] });
+  const planned = { posts: [{ id: 'india-1', kind: 'carousel', section: 'india',
+    label: 'Court grants bail in land case',
+    files: ['data/editions/2026-12-05-evening/india/1/slide-1.jpg',
+            'data/editions/2026-12-05-evening/india/1/slide-2.jpg'] }] };
+  const out = record({ posted: [] }, { edition: e, plan: planned,
+    published: [{ post: 'india-1', section: 'india', kind: 'carousel', mediaId: '1',
+                  permalink: 'https://www.instagram.com/p/x/' }] });
+  const row = (out.posted || out)[0];
+  return row.category === 'INDIA' && row.edition === '2026-12-05-evening'
+    && row.cover === 'data/editions/2026-12-05-evening/india/1/slide-1.jpg'
+    && row.permalink === 'https://www.instagram.com/p/x/';
+})());
+
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
