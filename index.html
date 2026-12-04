@@ -2656,7 +2656,103 @@ function drawFacts(theme) {
 /* ═══════════════════════════════════════════════
    LAYOUT: STAT CARD — centered, floating, minimal
    ═══════════════════════════════════════════════ */
+/* The figure card, on paper.
+ *
+ * There was no light version of this layout, so a story with a number in it
+ * drew the dark one onto a cream card: a grey radial smudge where the scrim
+ * should have been, the figure glowing in Space Grotesk rather than the house
+ * face, the label and the headline in WHITE on paper — invisible — and the
+ * bottom ticker bar, taken off every other card weeks ago, back again. Two of
+ * the twelve posts in the live run of 2026-12-04 were this card.
+ *
+ * It is set flush left like the rest of the paper family: kicker, the figure
+ * at display size in the accent, a rule, what the figure counts, then the
+ * headline it came out of. No scrim, no glow, no ticker. */
+function drawQuoteLight(theme) {
+  const d=S.quote, { H,pad,maxW,top }=paperGeom(theme);
+  const T=typeOf();
+  beginShift();
+  const tSt=introT(0,620), tLb=introT(260,520), tCx=introT(380,560);
+
+  // The same kicker the lead card carries, so the two read as one post.
+  ctx.save();
+  ctx.globalAlpha=tLb;
+  ctx.font=`700 23px '${T.mono}'`;
+  ctx.fillStyle=theme.p;
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  ctx.fillText((S.breaking.category||'').toUpperCase(), pad, top);
+  ctx.restore();
+
+  /* Measured first, drawn second.
+   *
+   * The figure is set to the width of the column rather than to a number, the
+   * way the lead card's headline is: a short figure is set bigger than a long
+   * one and both fill their measure. Then the whole block is weighed against
+   * the space it has and nudged down, because laid out from the top it left
+   * the bottom third of the card empty — which is the thing this design was
+   * rebuilt to stop doing. */
+  const bottom=H-Math.round(H*0.09);
+  let sz=S.ratio==='9:16'?460:420;
+  for (; sz>=120; sz-=4) {
+    ctx.font=`${T.dw} ${sz}px '${T.display}'`;
+    if (ctx.measureText(d.stat||'').width <= maxW) break;
+  }
+  const lab=wrapLines(d.label||'', maxW);
+
+  const gapToRule=sz*0.96+26, gapToLab=29, gapToCtx=lab.length*46+30;
+  let cs=S.ratio==='9:16'?58:52, cl=[];
+  const ctxTopFrom=y=>y+gapToRule+gapToLab+gapToCtx;
+  for (; cs>=30; cs-=2) {
+    ctx.font=`${T.hw} ${cs}px '${T.display}'`;
+    cl=wrapLines(d.context||'', maxW);
+    if (ctxTopFrom(top+64)+cl.length*cs*1.14 <= bottom) break;
+  }
+
+  const blockH=64+gapToRule+gapToLab+gapToCtx+cl.length*cs*1.14;
+  // A third of the slack, not half: optical centre sits above true centre.
+  const off=Math.max(0, (bottom-top-blockH)*0.34);
+
+  const statY=top+64+off;
+  ctx.save();
+  ctx.globalAlpha=tSt;
+  ctx.font=`${T.dw} ${sz}px '${T.display}'`;
+  ctx.fillStyle=theme.p;
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  ctx.fillText(d.stat||'', pad, statY+(1-tSt)*14);
+  ctx.restore();
+
+  // A short rule, the gesture the dark card made with a glow.
+  const ruleY=statY+gapToRule;
+  ctx.save();
+  ctx.globalAlpha=tLb; ctx.fillStyle=theme.p;
+  ctx.fillRect(pad, ruleY, 92, 3);
+  ctx.restore();
+
+  // What the figure counts.
+  ctx.save();
+  ctx.globalAlpha=tLb;
+  ctx.font=`500 38px '${T.body}'`;
+  ctx.fillStyle=softOf(theme,1);
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  lab.forEach((l,i)=>ctx.fillText(l, pad, ruleY+26+i*46));
+  ctx.restore();
+
+  /* The headline the number came out of. The card never shows a figure
+     without the sentence that explains it. */
+  ctx.save();
+  ctx.globalAlpha=tCx;
+  ctx.font=`${T.hw} ${cs}px '${T.display}'`;
+  ctx.fillStyle=inkOf(theme,1);
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  const cTop=ruleY+26+lab.length*46+30;
+  cl.forEach((l,i)=>ctx.fillText(l, pad, cTop+i*cs*1.14+(1-tCx)*12));
+  ctx.restore();
+
+  endShift();
+}
+
 function drawQuote(theme) {
+  if (isLight(theme)) { drawQuoteLight(theme); return; }
   const W=cv.width, H=cv.height, d=S.quote;
   const tickerH=d.showTicker?56:0;
   const cx=W/2, cy=H*0.46;

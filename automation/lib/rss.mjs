@@ -8,7 +8,7 @@
  * everything is treated as text, never as markup, and lengths are capped.
  */
 
-import { browserHeaders } from './agent.mjs';
+import { BOT_AGENT } from './agent.mjs';
 
 const MAX_ITEMS_PER_FEED = 40;
 const MAX_FIELD = 400;
@@ -146,13 +146,22 @@ export async function fetchFeed(feed, { timeoutMs = 15000, fetchImpl = fetch } =
   try {
     const res = await fetchImpl(feed.url, {
       signal: ctrl.signal,
-      /* A feed is published for machines, so this asked as one — and the
-         live run of 2026-12-04 reported "indian-express: HTTP 403", which
-         is a whole outlet's stories lost at the first step. The same edge
-         rules that guard their article pages guard their feed. */
-      headers: browserHeaders({
-        accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*',
-      }),
+      /* Identified, and staying that way — this one was measured.
+       *
+       * A run reported "indian-express: HTTP 403" on the feed, so the next
+       * commit sent a browser's headers here too, on the reasoning that the
+       * same edge rules guard the feed as the article pages. The run after
+       * that reported "guardian-world: HTTP 403; indian-express: HTTP 403;
+       * guardian-business: HTTP 403". It did not win back the outlet it was
+       * for, and it cost two feeds that had been working.
+       *
+       * Which makes sense in hindsight: a feed is published for machines, and
+       * a client claiming to be Chrome asking for application/rss+xml is a
+       * stranger shape than a client that says what it is. */
+      headers: {
+        'user-agent': BOT_AGENT,
+        'accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*',
+      },
     });
     if (!res.ok) return { feed, items: [], error: `HTTP ${res.status}` };
     return { feed, items: parseFeed(await res.text(), feed), error: null };

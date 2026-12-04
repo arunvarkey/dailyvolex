@@ -774,6 +774,40 @@ ok('the workflow reads where the approval came from and carries it', (() => {
     && steps.some(st => /--from "\$\{\{ steps\.pin\.outputs\.from \}\}"/.test(st.run || ''));
 })(), 'reading the event is plumbing; what it means is a decision');
 
+/* ── Every layout a post can use has a paper version ──────────────
+ *
+ * The cards are drawn on paper now, and the light layouts were written one
+ * at a time — breaking, detail, follow. `quote`, the card that shows a
+ * figure, never got one, and nothing noticed: drawQuote has no light branch,
+ * so a story with a number in it drew the DARK card onto a cream frame. A
+ * grey radial smudge where the scrim should be, the figure in the old
+ * typeface, the label and the headline in white on paper — invisible — and
+ * the bottom ticker bar, taken off every other card weeks ago, back again.
+ * Two of the twelve posts in the live run of 2026-12-04 were that card.
+ *
+ * So: every layout composeStoryPost can emit must branch to a light one. */
+{
+  const page = fs.readFileSync(join(ROOT, 'index.html'), 'utf8');
+  for (const layout of ['Breaking', 'Quote', 'Detail', 'Follow']) {
+    const fn = page.slice(page.indexOf(`function draw${layout}(theme)`));
+    const body = fn.slice(0, fn.indexOf('\n}'));
+    ok(`the ${layout.toLowerCase()} layout has a paper version`,
+      new RegExp(`isLight\\(theme\\)\\s*\\)\\s*\\{\\s*draw${layout}Light`).test(body)
+      && page.includes(`function draw${layout}Light(theme)`),
+      'without it the dark card is drawn onto a cream frame');
+  }
+  ok('and no paper card draws the ticker bar', (() => {
+    // The thing along the bottom, which the owner asked to be rid of. The
+    // light functions must not call it.
+    return ['BreakingLight', 'QuoteLight', 'DetailLight', 'FollowLight'].every(name => {
+      const at = page.indexOf(`function draw${name}(theme)`);
+      if (at < 0) return false;
+      const body = page.slice(at, at + page.slice(at).indexOf('\n}'));
+      return !/drawTicker/.test(body);
+    });
+  })());
+}
+
 /* ── The commit the offer points at ───────────────────────────────
  *
  * The bug this exists to stop was in every approval issue this channel ever
