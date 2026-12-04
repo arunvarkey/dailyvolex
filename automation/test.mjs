@@ -1737,14 +1737,46 @@ ok('the cover lists the headlines it is a cover for', (() => {
     source: 'BBC News · Al Jazeera', sourceNames: ['BBC News', 'Al Jazeera'],
     corroboration: 2, ownerCount: 2, topic: 'world' });
 
-  ok('a story with no figure in it is one card',
-     composeStoryPost(plain(), {}).map(x => x.kind).join(',') === 'story');
+  /* Three cards, always: the hook, the substance, the ask. It used to be one
+     card, or three when the story had a figure — so a post had no fixed form,
+     and an account whose posts have no form reads as a feed rather than as a
+     publication. */
+  /* Three cards when there is a third thing to show, two when there is not.
+     A card invented to reach a number is padding, and padding is visible. */
+  ok('a post is three cards when it has three things to say',
+     composeStoryPost(numeric(), {}).length === 3);
+  ok('and two when the story has no second thing to show',
+     composeStoryPost(plain(), {}).length === 2,
+     'no published sentence, no figure, no photograph — nothing to put on it');
+
+  ok('the last card is always the ask',
+     composeStoryPost(plain(), {}).at(-1).kind === 'follow'
+     && composeStoryPost(numeric(), {}).at(-1).kind === 'follow');
 
   const post = composeStoryPost(numeric(), {});
-  ok('a story with a figure gets the figure and its provenance',
-     post.map(x => x.kind).join(',') === 'story,figure,provenance', post.map(x => x.kind).join(','));
-  ok('a post is never two cards — that reads as one that was cut short',
-     post.length !== 2);
+  ok('a story with a figure shows it on card two',
+     post.map(x => x.kind).join(',') === 'story,figure,follow',
+     post.map(x => x.kind).join(','));
+
+  ok('a story with a published sentence shows that instead', (() => {
+    const s = { ...numeric(), summary: 'Rescue teams reached the worst-hit valley'
+      + ' at first light and officials said the toll was expected to rise.' };
+    const cards = composeStoryPost(s, {});
+    return cards[1].kind === 'detail'
+      && /Rescue teams reached/.test(cards[1].params.detail);
+  })(), 'the outlet’s own prose beats a number pulled out of the headline');
+
+  ok('card two never just repeats card one', (() => {
+    const s = { ...plain(), summary: 'Ceasefire talks resume in Geneva.' };
+    return composeStoryPost(s, {})[1].kind !== 'detail';
+  })(), 'a second card that restates the first is the swipe not paying');
+
+  ok('card two carries the same photograph as card one', (() => {
+    const s = { ...numeric(), photo: { path: 'work/photos/x.jpg', credit: 'Photo: X' },
+      summary: 'Rescue teams reached the worst-hit valley at first light and'
+        + ' officials said the toll was expected to rise.' };
+    return composeStoryPost(s, {})[1].params.img === 'work/photos/x.jpg';
+  })(), 'without it the card was a sentence on a black screen');
 
   /* The bug this exists to catch: composeStory took the stat layout AND the
      figure got a card of its own, so cards one and two came out byte-for-byte
@@ -1758,14 +1790,24 @@ ok('the cover lists the headlines it is a cover for', (() => {
   ok('every card of a post can be described to a blind reader',
      post.every(x => x.alt && x.alt.length > 20));
 
-  const prov = post[2].params.item.join(' | ');
-  ok('the provenance card names the outlets that carried THIS story',
-     /Carried by BBC News, Al Jazeera/.test(prov), prov);
-  ok('the provenance card counts the newsrooms and the owners',
-     /2 independent newsrooms, 2 owners recorded/.test(prov), prov);
-  ok('a story with no photograph promises nothing about photographs',
-     !/Pictures/.test(prov), prov);
-  ok('the provenance card fits on one card', post[2].params.item.length <= 6);
+  /* The ask. Its three lines are claims a reader can check, so they have to
+     stay true — "the outlets named on every card" was one of them until the
+     cards stopped naming them. */
+  const follow = post[2].params;
+  ok('the last card asks for the follow by name',
+     follow.handle === '@dailyvolex' && follow.layout === 'follow');
+  ok('it gives reasons rather than repeating the word follow',
+     (follow.point || []).length === 3
+     && !follow.point.some(t => /follow/i.test(t)), (follow.point || []).join(' | '));
+  ok('and it no longer claims the cards name the outlets',
+     !(follow.point || []).some(t => /outlets named/i.test(t)),
+     'a promise a reader can check and find false is worse than no promise');
+
+  ok('no card names another newsroom', (() => {
+    const s = { ...numeric(), summary: 'Rescue teams reached the worst-hit valley'
+      + ' at first light and officials said the toll was expected to rise.' };
+    return composeStoryPost(s, {}).every(c => !('source' in c.params));
+  })(), 'the owner’s instruction: other newsrooms are not named on the cards');
 
   ok('a correction is one card and never carries a figure',
      composeStoryPost({ kind: 'correction', headline: 'We said the Sensex fell 900 points',

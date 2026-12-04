@@ -988,7 +988,45 @@ const THEMES = {
   // Terminal: pure black, matrix green — crypto/trading
   terminal: { p:'#00C851', pr:'0,200,81',    a:'#00FF66', bg:['#000000','#00080a','#001208'] },
   custom:   { p:'#a855f7', pr:'168,85,247',  a:'#ec4899', bg:['#0a0514','#130820','#1c0d2e'] },
+
+  /* ── Light editorial ──────────────────────────────────────────
+   * Black-on-red reads as rolling-news television, and on a phone it reads
+   * as the aggregator accounts it is trying not to be. A broadsheet does the
+   * opposite: paper, ink, and one accent used once.
+   *
+   * `light: true` switches the composition, not just the colours — the
+   * photograph takes the top of the frame and the type sits on paper
+   * beneath it, which is how a printed page handles a picture and a headline
+   * and why those pages still look calm at a glance.
+   *
+   * `ink` is the type colour, `paper` the ground, `soft` the second-rank
+   * type. The accent is used for one rule and nothing else. */
+  paper:    { light:true, p:'#B23A14', pr:'178,58,20',
+              ink:'#14110E', soft:'#6A635A', paper:'#F4F1EA',
+              a:'#B23A14', bg:['#F4F1EA','#EFEBE2','#E8E3D8'] },
+  ivory:    { light:true, p:'#1B4D3E', pr:'27,77,62',
+              ink:'#121511', soft:'#5F6B61', paper:'#FBF9F4',
+              a:'#1B4D3E', bg:['#FBF9F4','#F5F2EA','#EDE9DE'] },
+  slate:    { light:true, p:'#1D4ED8', pr:'29,78,216',
+              ink:'#0F172A', soft:'#5A6577', paper:'#F1F3F7',
+              a:'#1D4ED8', bg:['#F1F3F7','#E9EDF3','#E0E6EF'] },
 };
+
+/* Does this theme put dark type on a light ground? */
+function isLight(theme) { return !!(theme && theme.light); }
+/* Type colours that follow the theme instead of assuming white on black. */
+function inkOf(theme, alpha = 1) {
+  if (!isLight(theme)) return `rgba(255,255,255,${alpha})`;
+  const hex = (theme.ink || '#111111').replace('#','');
+  const n = parseInt(hex, 16);
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${alpha})`;
+}
+function softOf(theme, alpha = 1) {
+  if (!isLight(theme)) return `rgba(255,255,255,${alpha})`;
+  const hex = (theme.soft || '#666666').replace('#','');
+  const n = parseInt(hex, 16);
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${alpha})`;
+}
 
 /* ═══════════════════════════════════════════════
    VIDEO LOOK PRESETS
@@ -1093,6 +1131,27 @@ const S = {
     source:  'BBC News · Reuters',
     ticker:  'MARKET DATA  ···  DailyVolex  ···  ',
     showTicker: true,
+  },
+  /* Card 2 of a post: the detail. The outlet's own opening sentence, set as
+     the hero. The first card earns the swipe; this is what the swipe is for,
+     and an empty second card is worse than no second card. */
+  detail: {
+    kicker: 'WORLD NEWS',
+    text:   'Rescue teams reached the worst-hit valley at first light, and officials said the toll was expected to rise.',
+    source: 'BBC News · Reuters',
+    ticker: '', showTicker: true,
+  },
+  /* Card 3: the ask. One focal point — the handle — and three lines that are
+     the actual reason to follow rather than the word "follow" repeated. */
+  follow: {
+    handle:  '@dailyvolex',
+    promise: 'The day\u2019s news, every morning',
+    points: [
+      'Two or more newsrooms on every story',
+      'The outlets named on every card',
+      'Corrections posted in the open',
+    ],
+    ticker: '', showTicker: true,
   },
   video: null,
   customColor: '#a855f7',
@@ -1563,10 +1622,46 @@ function drawEditorialBackdrop(theme, seedText) {
 /* A licensed photograph behind the text. Graded down hard so the headline
    stays the thing you read, and never drawn without its credit — the licences
    that make free reuse possible all require attribution. */
+/* How much of the frame the photograph takes on a light theme. The rest is
+   paper, and the type sits on the paper rather than on the picture. */
+const PHOTO_BAND = { '4:5': 0.56, '9:16': 0.50 };
+
 function drawPhotoBackdrop(theme) {
   const W = cv.width, H = cv.height, img = S.bgImage;
   const iw = img.naturalWidth, ih = img.naturalHeight;
   if (!iw || !ih) return false;
+
+  /* ── Paper ──────────────────────────────────────────────────
+   * The picture at the top, the words underneath, which is what a printed
+   * page does and why a page stays calm with both on it. Drawing type over a
+   * photograph always costs the photograph: it has to be darkened until the
+   * words are safe, and then it is no longer a photograph anybody can read.
+   */
+  if (isLight(theme)) {
+    const band = Math.round(H * (PHOTO_BAND[S.ratio] || PHOTO_BAND['4:5']));
+    ctx.fillStyle = theme.paper || '#F4F1EA';
+    ctx.fillRect(0, 0, W, H);
+
+    const r = iw / ih, br = W / band;
+    let sx, sy, sw, sh;
+    if (r > br) { sh = ih; sw = sh * br; sx = (iw - sw) / 2; sy = 0; }
+    else        { sw = iw; sh = sw / br; sx = 0; sy = (ih - sh) * 0.38; }
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    // Barely graded. On paper the picture is the colour in the design, so
+    // taking its colour away is taking the design away.
+    ctx.filter = 'contrast(104%) saturate(102%)';
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, band);
+    ctx.filter = 'none';
+    ctx.restore();
+
+    // A hairline where the picture meets the paper, so the edge is a decision
+    // rather than wherever the photograph happened to stop.
+    ctx.fillStyle = `rgba(${theme.pr},.9)`;
+    ctx.fillRect(0, band, W, 4);
+    return true;
+  }
 
   const ir = iw / ih, cr = W / H;
   let sx, sy, sw, sh;
@@ -1616,6 +1711,23 @@ function drawPhotoBackdrop(theme) {
 function drawPhotoCredit(theme) {
   if (!S.bgCredit) return;
   const W = cv.width, H = cv.height;
+
+  /* On paper the credit belongs inside the picture, along its bottom edge.
+     Left where it was, it landed on the paper below the photograph in white
+     and was invisible — the credit is the attribution these pictures are
+     used under, so it has to be ON something and readable. */
+  if (isLight(theme) && S.bgImage && !S.videoLoaded) {
+    const band = Math.round(H * (PHOTO_BAND[S.ratio] || PHOTO_BAND['4:5']));
+    ctx.save();
+    ctx.font = `400 19px 'JetBrains Mono'`;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.fillStyle = 'rgba(255,255,255,.88)';
+    ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 10;
+    ctx.fillText(S.bgCredit.slice(0, 90), W - 28, band - 18);
+    ctx.restore();
+    return;
+  }
+
   const tickerH = (S[S.layout] && S[S.layout].showTicker) ? 56 : 0;
   ctx.save();
   ctx.font = `400 20px 'JetBrains Mono'`;
@@ -1661,6 +1773,15 @@ function drawBG(theme) {
     }
 
     applyLookOverlays(theme, look);
+  } else if (isLight(theme)) {
+    /* Paper. No grid, no particles, no halftone, no rings.
+     *
+     * Every one of those exists to stop a black frame looking empty, and on
+     * paper they only make it look busy. A broadsheet's ground is blank and
+     * that is the whole trick. */
+    ctx.fillStyle = theme.paper || '#F4F1EA';
+    ctx.fillRect(0,0,cv.width,cv.height);
+    return;
   } else {
     const g = ctx.createLinearGradient(0,0,0,cv.height);
     g.addColorStop(0,theme.bg[0]); g.addColorStop(.5,theme.bg[1]); g.addColorStop(1,theme.bg[2]);
@@ -1721,10 +1842,15 @@ function drawBranding(theme) {
        vanished into a bright sky, so the channel's own name was missing from
        its own card. Lifted, and given a shadow that holds it against
        anything. */
-    ctx.fillStyle='rgba(255,255,255,.48)';
+    /* On paper the top of the frame is the PHOTOGRAPH, so the mark is white
+       with a shadow there, exactly as on a dark card — and ink only when
+       there is no picture for it to sit on. Set to ink unconditionally it
+       disappeared into every photograph. */
+    const overPhoto = !isLight(theme) || (S.bgImage && !S.videoLoaded);
+    ctx.fillStyle = overPhoto ? 'rgba(255,255,255,.62)' : softOf(theme,.8);
     ctx.font=`600 24px 'JetBrains Mono'`;
     ctx.textAlign='left'; ctx.textBaseline='middle';
-    ctx.shadowColor='rgba(0,0,0,.9)'; ctx.shadowBlur=14;
+    if (overPhoto) { ctx.shadowColor='rgba(0,0,0,.75)'; ctx.shadowBlur=14; }
     ctx.fillText(mark, pad, y);
     ctx.restore();
   }
@@ -1827,6 +1953,10 @@ function drawBreaking(theme) {
   const tickerH=d.showTicker?56:0;
   const pad=HEADLINE.gutter[S.ratio] || HEADLINE.gutter['4:5'];
 
+  /* On paper the type sits below the picture, so there is nothing to scrim:
+     the words are on a blank ground and the photograph is left alone. */
+  if (isLight(theme)) { drawBreakingLight(theme); return; }
+
   // Deep scrim only at bottom half — video breathes above. Drawn BEFORE the
   // content shift: it is part of the frame, and moving it with the text left a
   // bright horizontal seam wherever the block was nudged.
@@ -1861,15 +1991,14 @@ function drawBreaking(theme) {
   // Entrance progress (staggered broadcast-style reveal)
   const tCat=introT(0,450), tLine=introT(150,500), tHl=introT(300,650), tSrc=introT(650,500);
 
-  // Source — smallest, at very bottom, fades in last. At 32% it was a grey
-  // line nobody could read, and it is the attribution: who reported this.
-  ctx.save();
-  ctx.globalAlpha=tSrc;
-  ctx.fillStyle='rgba(255,255,255,.46)'; ctx.font=`400 24px 'JetBrains Mono'`;
-  ctx.textAlign='left'; ctx.textBaseline='bottom';
-  ctx.shadowColor='rgba(0,0,0,.8)'; ctx.shadowBlur=10;
-  ctx.fillText(d.source, pad, baseY);
-  ctx.restore();
+  /* No source line on the card.
+   *
+   * It read "BBC News · Al Jazeera" under every headline. The owner's
+   * instruction is that other newsrooms are not named on the cards, so the
+   * headline now sits on the baseline the attribution used to share with it.
+   * The outlets are still recorded on the story, still counted for
+   * corroboration, and still shown in the approval issue — this removes them
+   * from the published graphic, not from the record. */
 
   // Headline — slides up + fades in, heavy shadow
   const hlW=contentRight(W,pad)-pad;
@@ -2070,6 +2199,321 @@ function drawStories(theme) {
   if(d.showTicker) drawTicker(tickerText(),theme);
 }
 
+
+/* ═══════════════════════════════════════════════
+   The three shipping layouts, set on paper.
+
+   Not recolours. A dark card puts type over a photograph and darkens the
+   photograph until the type is safe; a paper card puts the picture in one
+   part of the frame and the words in another, so neither has to give way.
+   That is the whole difference, and it is why these are separate functions
+   rather than conditionals threaded through the dark ones.
+   ═══════════════════════════════════════════════ */
+function paperGeom(theme) {
+  const W=cv.width, H=cv.height;
+  const pad=HEADLINE.gutter[S.ratio] || HEADLINE.gutter['4:5'];
+  const hasPic=!!(S.bgImage && !S.videoLoaded);
+  const band=hasPic ? Math.round(H*(PHOTO_BAND[S.ratio]||PHOTO_BAND['4:5'])) : 0;
+  return { W, H, pad, hasPic, band, maxW: W-pad*2,
+           top: hasPic ? band+Math.round(H*0.055) : Math.round(H*0.17) };
+}
+
+function drawBreakingLight(theme) {
+  const d=S.breaking, { W,H,pad,maxW,top }=paperGeom(theme);
+  beginShift();
+  const tC=introT(0,420), tH=introT(140,620);
+
+  // Kicker: small, spaced, in the accent. One coloured thing on the card.
+  ctx.save();
+  ctx.globalAlpha=tC;
+  ctx.font=`700 23px 'JetBrains Mono'`;
+  ctx.fillStyle=theme.p;
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  ctx.fillText((d.category||'').toUpperCase(), pad, top);
+  ctx.restore();
+
+  /* Headline, in ink, tight.
+   *
+   * With a picture above it the headline shares the frame, so it takes the
+   * photo scale. With no picture it IS the frame and takes the bare scale —
+   * otherwise a story whose photograph failed to download came out as three
+   * lines at the top of a blank page with two thirds of nothing under them. */
+  const { hasPic: pic }=paperGeom(theme);
+  const scale=(pic?HEADLINE.photo:HEADLINE.bare)[S.ratio]
+    || (pic?HEADLINE.photo:HEADLINE.bare)['4:5'];
+  const bottom=H-Math.round(H*0.11);
+  const weight=d.textCase==='sentence'?700:800;
+  const text=d.textCase==='sentence'?d.headline:(d.headline||'').toUpperCase();
+  let sz=scale.size, lines=[];
+  for (; sz>=scale.floor; sz-=2) {
+    ctx.font=`${weight} ${sz}px 'Space Grotesk'`;
+    lines=wrapLines(text, maxW);
+    if (lines.length*sz*scale.leading <= bottom-(top+52)) break;
+  }
+  ctx.save();
+  ctx.globalAlpha=tH;
+  ctx.font=`${weight} ${sz}px 'Space Grotesk'`;
+  ctx.fillStyle=inkOf(theme,1);
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  lines.forEach((l,i)=>ctx.fillText(l, pad, top+52+i*sz*scale.leading+(1-tH)*18));
+  ctx.restore();
+  endShift();
+}
+
+function drawDetailLight(theme) {
+  const d=S.detail, { W,H,pad,maxW,top }=paperGeom(theme);
+  beginShift();
+  const tK=introT(0,400), tT=introT(160,620);
+
+  ctx.save();
+  ctx.globalAlpha=tK;
+  ctx.font=`700 23px 'JetBrains Mono'`;
+  ctx.fillStyle=theme.p;
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  ctx.fillText((d.kicker||'').toUpperCase(), pad, top);
+  ctx.restore();
+
+  const bottom=H-Math.round(H*0.11);
+  const bandH=bottom-(top+56);
+  let sz=S.ratio==='9:16'?64:58, lines=[];
+  for (; sz>=28; sz-=2) {
+    ctx.font=`400 ${sz}px 'Space Grotesk'`;
+    lines=wrapLines(d.text||'', maxW);
+    if (lines.length*sz*1.34 <= bandH) break;
+  }
+  ctx.save();
+  ctx.globalAlpha=tT;
+  ctx.font=`400 ${sz}px 'Space Grotesk'`;
+  ctx.fillStyle=inkOf(theme,.92);
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  lines.forEach((l,i)=>ctx.fillText(l, pad, top+56+i*sz*1.34+(1-tT)*16));
+  ctx.restore();
+  endShift();
+}
+
+function drawFollowLight(theme) {
+  const d=S.follow, W=cv.width, H=cv.height;
+  const pad=HEADLINE.gutter[S.ratio] || HEADLINE.gutter['4:5'];
+  const maxW=W-pad*2;
+  beginShift();
+  const tH=introT(0,560), tP=introT(240,520), tL=introT(480,600);
+
+  const hSz=fitText(d.handle||'', maxW, S.ratio==='9:16'?124:106, 56, '800', 'Space Grotesk');
+  const hy=H*0.40;
+  ctx.save();
+  ctx.globalAlpha=tH;
+  ctx.font=`800 ${hSz}px 'Space Grotesk'`;
+  ctx.fillStyle=inkOf(theme,1);
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillText(d.handle||'', pad, hy+(1-tH)*16);
+  ctx.restore();
+
+  const ruleY=hy+Math.round(hSz*0.30);
+  ctx.save();
+  ctx.fillStyle=theme.p;
+  ctx.fillRect(pad, ruleY, Math.round(160*tH), 4);
+  ctx.restore();
+
+  const pSz=fitText(d.promise||'', maxW, 38, 22, '400', 'Inter');
+  const py=ruleY+34;
+  ctx.save();
+  ctx.globalAlpha=tP;
+  ctx.font=`400 ${pSz}px 'Inter'`;
+  ctx.fillStyle=softOf(theme,1);
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  ctx.fillText(d.promise||'', pad, py);
+  ctx.restore();
+
+  ctx.save();
+  ctx.globalAlpha=tL;
+  const rows=(d.points||[]).slice(0,3);
+  const base=py+pSz+92;
+  rows.forEach((t,i)=>{
+    const y=base+i*54;
+    ctx.fillStyle=theme.p;
+    ctx.fillRect(pad, y+9, 14, 2);
+    ctx.font=`400 25px 'Inter'`;
+    ctx.fillStyle=softOf(theme,1);
+    ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillText(t, pad+34, y+10);
+  });
+  ctx.restore();
+  endShift();
+}
+
+/* ═══════════════════════════════════════════════
+   LAYOUT: DETAIL — card 2 of a post.
+
+   The first card is a headline over a photograph: it earns the swipe. This
+   is what the swipe is for, so it carries the outlet's own opening sentence
+   at a size you read rather than skim, and nothing else competes with it.
+
+   Set on the same left gutter as the headline card, so swiping between them
+   moves the eye down a column instead of across a new design each time. A
+   carousel that changes its grid every card reads as three posts, not one.
+   ═══════════════════════════════════════════════ */
+function drawDetail(theme) {
+  if (isLight(theme)) { drawDetailLight(theme); return; }
+  const W=cv.width, H=cv.height, d=S.detail;
+  const tickerH=d.showTicker?56:0;
+  const pad=HEADLINE.gutter[S.ratio] || HEADLINE.gutter['4:5'];
+  const maxW=contentRight(W,pad)-pad;
+
+  // A scrim over the whole frame, not just the foot: this card is type on a
+  // picture rather than a picture with a caption, so the picture is backing
+  // here, not subject.
+  const scrim=cachedGrad(`det|${W}x${H}|${tickerH}`, ()=>{
+    const g=ctx.createLinearGradient(0,0,0,H-tickerH);
+    /* Light enough at the top that the picture is still a picture. This card
+       used to sit on a near-black wash and, on a story with no photograph,
+       came out as a black screen with a sentence on it. */
+    g.addColorStop(0,'rgba(0,0,0,.30)');
+    g.addColorStop(.45,'rgba(0,0,0,.62)');
+    g.addColorStop(1,'rgba(0,0,0,.86)');
+    return g;
+  });
+  ctx.fillStyle=scrim; ctx.fillRect(0,0,W,H-tickerH);
+
+  beginShift();
+  const tK=introT(0,420), tT=introT(180,620), tS=introT(620,460);
+
+  // Kicker, with the same rule under it as the headline card's category, so
+  // the two cards are visibly the same object.
+  ctx.save();
+  ctx.globalAlpha=tK;
+  ctx.font=`600 24px 'JetBrains Mono'`;
+  ctx.fillStyle='rgba(255,255,255,.45)';
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  const kick=(d.kicker||'').toUpperCase();
+  ctx.fillText(kick, pad, H*0.17);
+  ctx.fillStyle=theme.p; ctx.shadowColor=theme.p; ctx.shadowBlur=10;
+  ctx.fillRect(pad, H*0.17+40, 56, 3);
+  ctx.restore();
+
+  /* The sentence, sized to the band and then centred in it.
+   *
+   * Two things a fixed size gets wrong. A 45-word sentence overflows, and a
+   * 9-word one sits at the top of the card with six hundred pixels of nothing
+   * under it — which is what the first version did, and it read as a card
+   * that had failed to load rather than as a short sentence.
+   *
+   * So: grow to fill the width, then centre the block optically in the space
+   * between the kicker and the attribution. A short line lands large and
+   * middle; a long one lands smaller and fills. Both look deliberate. */
+  const top=H*0.17+96, bottom=H-tickerH-H*0.155;
+  const band=bottom-top;
+  let sz=S.ratio==='9:16'?104:92, lines=[];
+  for (; sz>=34; sz-=2) {
+    ctx.font=`500 ${sz}px 'Space Grotesk'`;
+    lines=wrapLines(d.text||'', maxW);
+    if (lines.length*sz*1.28 <= band) break;
+  }
+  const lineH=sz*1.28;
+  const blockH=lines.length*lineH;
+  // Optically centred, which sits a little above true centre: type reads as
+  // low when it is mathematically middle.
+  const y0=top+Math.max(0,(band-blockH)/2)*0.86;
+
+  ctx.save();
+  ctx.globalAlpha=tT;
+  ctx.font=`500 ${sz}px 'Space Grotesk'`;
+  ctx.fillStyle='rgba(255,255,255,.96)';
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  ctx.shadowColor='rgba(0,0,0,.9)'; ctx.shadowBlur=20;
+  lines.forEach((l,i)=>ctx.fillText(l, pad, y0+i*lineH+(1-tT)*24));
+  ctx.restore();
+
+  // No attribution line. The owner's instruction: other newsrooms are not
+  // named on the cards. The photograph still carries its credit, which is a
+  // different thing — see the note in automation/lib/compose.mjs.
+
+  endShift();
+  if(d.showTicker) drawTicker(tickerText(),theme);
+}
+
+/* ═══════════════════════════════════════════════
+   LAYOUT: FOLLOW — the last card of every post.
+
+   A post that stops dead on its last fact wastes the one moment somebody
+   has given it their whole attention. This is the ask, and it is built the
+   way an ask should be: ONE thing to look at — the handle, at the size of
+   the frame — and under it the reason, which is what the channel does
+   rather than the word "follow" said louder.
+
+   Deliberately the quietest card in the set. No photograph, one accent
+   rule, and more empty space than anything else this app draws. A loud
+   call to action reads as an advert; a confident one reads as a masthead.
+   ═══════════════════════════════════════════════ */
+function drawFollow(theme) {
+  if (isLight(theme)) { drawFollowLight(theme); return; }
+  const W=cv.width, H=cv.height, d=S.follow;
+  const tickerH=d.showTicker?56:0;
+  const pad=HEADLINE.gutter[S.ratio] || HEADLINE.gutter['4:5'];
+  const maxW=contentRight(W,pad)-pad;
+
+  beginShift();
+  const tH=introT(0,560), tP=introT(260,520), tL=introT(520,600);
+
+  /* The handle, as big as it will go on one line. This is the only thing on
+     the card anybody needs to read, so nothing else is allowed near its
+     size. */
+  const hSz=fitText(d.handle||'', maxW, S.ratio==='9:16'?132:112, 56, '800', 'Space Grotesk');
+  const hy=H*0.42;
+  ctx.save();
+  ctx.globalAlpha=tH;
+  ctx.font=`800 ${hSz}px 'Space Grotesk'`;
+  ctx.fillStyle='#ffffff';
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.shadowColor='rgba(0,0,0,.85)'; ctx.shadowBlur=26;
+  ctx.fillText(d.handle||'', pad, hy+(1-tH)*18);
+  ctx.restore();
+
+  /* One accent rule, under the handle. Clear of the descenders: at +26 it cut
+     straight through the tail of the 'y' in @dailyvolex, which read as a
+     rendering fault rather than as a rule. */
+  const ruleY=hy+Math.round(hSz*0.30);
+  ctx.save();
+  ctx.fillStyle=theme.p; ctx.shadowColor=theme.p; ctx.shadowBlur=14;
+  ctx.fillRect(pad, ruleY, Math.round(160*tH), 4);
+  ctx.restore();
+
+  // The promise: why following is worth anything.
+  const pSz=fitText(d.promise||'', maxW, 40, 24, '400', 'Inter');
+  const promiseY=ruleY+34;
+  ctx.save();
+  ctx.globalAlpha=tP;
+  ctx.font=`400 ${pSz}px 'Inter'`;
+  ctx.fillStyle='rgba(255,255,255,.72)';
+  ctx.textAlign='left'; ctx.textBaseline='top';
+  ctx.fillText(d.promise||'', pad, promiseY);
+  ctx.restore();
+
+  /* The proof. Small, quiet, and the actual argument — these three lines are
+     what the channel does differently, which is the only honest reason to
+     ask anyone to follow it.
+     Held to the promise rather than pinned to the foot of the card: pinned,
+     they left a band of nothing through the middle and the card read as two
+     unrelated halves. */
+  ctx.save();
+  ctx.globalAlpha=tL;
+  const rows=(d.points||[]).slice(0,3);
+  const base=promiseY+pSz+92;
+  rows.forEach((t,i)=>{
+    const y=base+i*54;
+    ctx.fillStyle=theme.p; ctx.globalAlpha=tL*0.9;
+    ctx.fillRect(pad, y+9, 14, 2);
+    ctx.globalAlpha=tL;
+    ctx.font=`400 26px 'Inter'`;
+    ctx.fillStyle='rgba(255,255,255,.60)';
+    ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillText(t, pad+34, y+10);
+  });
+  ctx.restore();
+
+  endShift();
+  if(d.showTicker) drawTicker(tickerText(),theme);
+}
+
 /* ═══════════════════════════════════════════════
    LAYOUT: KEY FACTS — label above, answer below, stacked.
    Reads far better on a phone than a cramped two-column table.
@@ -2200,12 +2644,7 @@ function drawQuote(theme) {
   cl.forEach((l,i)=>ctx.fillText(l,cx,cy+sz/2+66+i*38));
   ctx.restore();
 
-  // Source — tiny, just text, no pill
-  ctx.save();
-  ctx.fillStyle='rgba(255,255,255,.22)'; ctx.font=`400 22px 'JetBrains Mono'`;
-  ctx.textAlign='center'; ctx.textBaseline='top';
-  ctx.fillText(d.source, cx, cy+sz/2+66+cl.length*38+28);
-  ctx.restore();
+  // No source line: other newsrooms are not named on the cards.
 
   // Thin accent line below stat number
   ctx.save();
@@ -2282,6 +2721,8 @@ function drawScene(theme, withGuides) {
     case 'stories':  drawStories(theme);  break;
     case 'facts':    drawFacts(theme);    break;
     case 'quote':    drawQuote(theme);    break;
+    case 'detail':   drawDetail(theme);   break;
+    case 'follow':   drawFollow(theme);   break;
   }
   /* Last, over everything.
    *
@@ -3683,6 +4124,8 @@ function drawExportFrame(theme, frame) {
     case 'stories':  drawStories(theme);  break;
     case 'facts':    drawFacts(theme);    break;
     case 'quote':    drawQuote(theme);    break;
+    case 'detail':   drawDetail(theme);   break;
+    case 'follow':   drawFollow(theme);   break;
   }
 }
 
@@ -4017,7 +4460,14 @@ function applyUrlStory() {
 
   set('theme',  v => { if (THEMES[v]) S.theme = v; });
   set('ratio',  v => { if (['9:16','4:5','1:1'].includes(v)) S.ratio = v; });
-  set('layout', v => { if (['breaking','stories','facts','quote'].includes(v)) S.layout = v; });
+  /* The allowlist is deliberate — this is a URL parameter — but it used to
+     fall back to 'breaking' in silence, so two new layouts rendered as the
+     headline card and the only clue was that card 2 looked like card 1.
+     An unknown layout now says so in the console. */
+  set('layout', v => {
+    if (['breaking','stories','facts','quote','detail','follow'].includes(v)) S.layout = v;
+    else console.warn(`unknown layout "${v}" — drawing ${S.layout} instead`);
+  });
   set('handle', v => S.brand.handle = v.slice(0,40));
   set('bg', v => { if (['particles','chart','editorial'].includes(v)) S.backdrop = v; });
   // Draw the card with nothing behind it, so ffmpeg can lay it over footage.
@@ -4062,6 +4512,14 @@ function applyUrlStory() {
   if (rows.length) S.facts.rows = rows;
   set('title', v => S.facts.title = v.slice(0,60).toUpperCase());
 
+  // Card 2 and card 3 of a post.
+  set('kicker',  v => S.detail.kicker  = v.slice(0,40));
+  set('detail',  v => S.detail.text    = v.slice(0,320));
+  set('handle',  v => S.follow.handle  = v.slice(0,40));
+  set('promise', v => S.follow.promise = v.slice(0,80));
+  const points = q.getAll('point').filter(Boolean).slice(0,3).map(v => v.slice(0,70));
+  if (points.length) S.follow.points = points;
+
   set('stat',    v => S.quote.stat    = v.slice(0,20));
   set('statlabel', v => S.quote.label = v.slice(0,60));
   set('context', v => S.quote.context = v.slice(0,200));
@@ -4070,7 +4528,7 @@ function applyUrlStory() {
   // ticker string, so setting that alone left the sample prices on screen.
   const ticker = str('ticker', 300);
   if (ticker != null) {
-    for (const key of ['breaking','stories','facts','quote']) {
+    for (const key of ['breaking','stories','facts','quote','detail','follow']) {
       S[key].ticker = ticker;
       S[key].showTicker = ticker.length > 0;
     }

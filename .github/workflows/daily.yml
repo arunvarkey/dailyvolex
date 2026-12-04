@@ -87,8 +87,13 @@ jobs:
           path: ~/.cache/piper
           key: piper-en_GB-alba-medium-v1
 
+      # Reels are off. The owner's judgement on the one that was built: it
+      # "looks like AI" — a still photograph with a slow zoom and a synthetic
+      # voice over it, which is what it is. Turning it off costs nothing (a
+      # reel was always opt-in at approval time) and saves several minutes a
+      # run. Flip this back to the `empty` condition to build them again.
       - name: Build a reel of the lead story
-        if: steps.pick.outputs.empty != 'yes'
+        if: false
         continue-on-error: true
         run: |
           set -e

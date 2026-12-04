@@ -315,16 +315,17 @@ async function main() {
   const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
   const opts = {
     layout: arg('layout', 'breaking'),
-    theme:  arg('theme', 'bbc'),
+    theme:  arg('theme', 'paper'),
     ratio:  arg('ratio', '4:5'),       // 4:5 is the largest Instagram feed size
-    /* The strip along the foot of every card.
+    /* No strip along the foot.
      *
-     * It used to read "DAILYVOLEX ··· TODAY'S NEWS ···", which is the card
-     * telling you what you are already looking at. It is the one piece of
-     * furniture on every single card, and 7 posts out of 8 are a single card
-     * with no other invitation to follow anywhere on the image. So it says
-     * the one useful thing instead. */
-    ticker: arg('ticker', 'FOLLOW @DAILYVOLEX FOR MORE STORIES LIKE THIS  ···  '),
+     * It was a fake scrolling ticker — broadcast furniture on a still image,
+     * which is decoration pretending to be a live feed. The owner's call,
+     * and the right one: it was the least honest thing on the card. The
+     * follow it carried has its own card now.
+     *
+     * Pass --ticker "text" to put one back. */
+    ticker: arg('ticker', ''),
     date:   arg('date', today),
     // Lifts the headline block off the bottom edge. Without it the card is
     // weighted right at the base of an otherwise empty frame.

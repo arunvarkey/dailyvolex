@@ -599,17 +599,22 @@ ok('the insights run reports itself like every other', (() => {
   return steps.some(st => /report-run/.test(st.uses || ''));
 })());
 
-/* The strip along the foot of every card used to say "DAILYVOLEX ··· TODAY'S
-   NEWS", which tells you what you are already looking at. It is the only
-   furniture on every card, and most posts are a single card with no other
-   invitation to follow anywhere on the image. */
-ok('every card carries the invitation to follow', (() => {
+/* The strip along the foot of every card is gone.
+   It was a fake scrolling ticker on a still image — broadcast furniture
+   pretending to be a live feed, and the least honest thing on the card. The
+   follow it carried has a card of its own now, which is a better place to
+   ask than a strip nobody reads. */
+ok('no card carries a fake ticker', (() => {
   const r = fs.readFileSync(join(ROOT, 'automation/render.mjs'), 'utf8');
-  const reel = fs.readFileSync(join(ROOT, 'automation/reel.mjs'), 'utf8');
-  const wants = /FOLLOW @DAILYVOLEX/;
-  return wants.test(r) && wants.test(reel)
-    && !/TODAY’S NEWS/.test(r) && !/TODAY’S NEWS/.test(reel);
-})(), 'the one place on the image that is always free was saying nothing');
+  const c = fs.readFileSync(join(ROOT, 'automation/lib/compose.mjs'), 'utf8');
+  return /ticker: arg\('ticker', ''\)/.test(r) && !/ticker:/.test(c);
+})());
+
+ok('the ask has a card of its own instead', (() => {
+  const c = fs.readFileSync(join(ROOT, 'automation/lib/compose.mjs'), 'utf8');
+  return /export function composeFollow/.test(c)
+    && /composeFollow\(opts\)/.test(c);
+})());
 
 ok('the photo credit is drawn over the layout, not under its scrim', (() => {
   const html = fs.readFileSync(join(ROOT, 'index.html'), 'utf8');

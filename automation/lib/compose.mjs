@@ -21,6 +21,7 @@
 import { backdropFor } from './imagery.mjs';
 import { statFor, prefersStat } from './statcard.mjs';
 import { altForStory, altForCover, altForClosing } from './alttext.mjs';
+import { firstSentence, sameThing } from './voice.mjs';
 
 /* What goes behind this card when there is no photograph. */
 export function backdropOf(story, opts = {}) {
@@ -65,8 +66,11 @@ export function composeStory(story, opts = {}) {
     category: story.category,
     // The outlet's own capitalisation. The card decides whether to shout it.
     headline: story.display || story.headline,
-    source: story.source,
-    ticker: opts.ticker,
+    /* No `source`. Other newsrooms are not named on the cards — the owner's
+       instruction. They are still on the story, still counted for
+       corroboration, and still in the approval issue; this is about the
+       published graphic, not the record. */
+   
     bg: story.backdrop || opts.bg,
   };
   if (stat) {
@@ -89,7 +93,7 @@ export function composeStory(story, opts = {}) {
 export function composeCover(stories, opts = {}) {
   const params = {
     auto: '1', layout: 'stories', theme: opts.theme, ratio: opts.ratio,
-    label: opts.label, date: opts.date, ticker: opts.ticker, bg: opts.bg,
+    label: opts.label, date: opts.date, bg: opts.bg,
     // The outlet's own capitalisation, untouched.
     item: stories.map(s => s.display || s.headline),
   };
@@ -106,7 +110,7 @@ export function composeCover(stories, opts = {}) {
 export function composeClosing(opts = {}) {
   const params = {
     auto: '1', layout: 'stories', theme: opts.theme, ratio: opts.ratio,
-    label: 'HOW THIS IS MADE', date: opts.date, ticker: opts.ticker, bg: 'editorial',
+    label: 'HOW THIS IS MADE', date: opts.date, bg: 'editorial',
     item: [
       'Every story carried by two or more independent newsrooms',
       'Outlets named on every card, with who owns them',
@@ -198,7 +202,7 @@ export function composeProvenance(story, opts = {}) {
     kind: 'provenance',
     params: {
       auto: '1', layout: 'stories', theme: opts.theme, ratio: opts.ratio,
-      label: 'WHO REPORTED THIS', date: opts.date, ticker: opts.ticker, bg: 'editorial',
+      label: 'WHO REPORTED THIS', date: opts.date, bg: 'editorial',
       item: items.slice(0, 6),
     },
     alt: `A card from ${opts.handle || '@dailyvolex'} listing who reported the story`
@@ -219,8 +223,7 @@ export function composeFigure(story, opts = {}) {
     kind: 'figure',
     params: {
       auto: '1', layout: 'quote', theme: opts.theme, ratio: opts.ratio,
-      ticker: opts.ticker, bg: story.backdrop || opts.bg || 'editorial',
-      source: story.source,
+      bg: story.backdrop || opts.bg || 'editorial',
       stat: stat.stat, statlabel: stat.label,
       context: story.display || story.headline,
     },
@@ -230,15 +233,128 @@ export function composeFigure(story, opts = {}) {
   };
 }
 
-/* The whole post for one story: one card, or three. */
+/* Card 2: the detail.
+ *
+ * The first card is a headline over a photograph — it earns the swipe. This
+ * is what the swipe is FOR, so it has to pay. In order of what pays best:
+ *
+ *   1. the outlet's own opening sentence, which is the story in prose and
+ *      the only words beyond the headline this channel may print;
+ *   2. the figure, when the story is really about a number;
+ *   3. who reported it, which is always true and always worth saying.
+ *
+ * Something is always returned. A post that drops to two cards because a
+ * feed happened to carry no summary looks broken rather than brief.
+ */
+export function composeDetail(story, opts = {}) {
+  const sentence = firstSentence(story?.summary);
+  const headline = story.display || story.headline || '';
+
+  // Not when it only says the headline again. A second card that repeats the
+  // first is the swipe not paying.
+  if (sentence && !sameThing(sentence, headline)) {
+    return {
+      kind: 'detail',
+      params: {
+        auto: '1', layout: 'detail', theme: opts.theme, ratio: opts.ratio,
+        kicker: story.category || opts.label || 'NEWS',
+        detail: sentence,
+        bg: story.backdrop || opts.bg || 'editorial',
+        /* The same photograph as card one. Without it this card was a
+           sentence on a black screen, which is what a card looks like when
+           it has failed to load. The picture is the story's own, so showing
+           it twice is not padding — it is the same scene, read twice. */
+        ...(story.photo ? { img: story.photo.path, credit: story.photo.credit } : {}),
+      },
+      alt: `A card from ${opts.handle || '@dailyvolex'} carrying the opening line`
+         + ` of the report: “${sentence}”`,
+    };
+  }
+
+  const figure = composeFigure(story, opts);
+  if (figure) return figure;
+
+  /* Nothing published to quote and no figure to show.
+   *
+   * This used to fall through to the provenance card, which opens "Carried
+   * by BBC News, Al Jazeera" — and the cards no longer name other newsrooms.
+   * So: the photograph, given the whole frame, with only the kicker over it.
+   * It is a real editorial card — here is the scene — and it needs no words
+   * this channel does not have. */
+  if (story.photo) {
+    return {
+      kind: 'scene',
+      params: {
+        auto: '1', layout: 'detail', theme: opts.theme, ratio: opts.ratio,
+        kicker: story.category || opts.label || 'NEWS',
+        detail: '',
+        img: story.photo.path, credit: story.photo.credit,
+      },
+      alt: `A photograph from the story, shown full frame.`
+         + (story.photo.credit ? ` ${story.photo.credit}.` : ''),
+    };
+  }
+
+  // No sentence, no figure, no picture: there is no second card to make.
+  return null;
+}
+
+/* Card 3: the ask.
+ *
+ * A post that stops dead on its last fact wastes the one moment somebody has
+ * given it their whole attention. The three lines are the channel's actual
+ * difference rather than the word "follow" said louder — somebody deciding
+ * whether to follow a news account is deciding whether to believe it.
+ */
+export function composeFollow(opts = {}) {
+  const handle = opts.handle || '@dailyvolex';
+  /* These have to stay true. "The outlets named on every card" was one of
+     them, and the cards no longer name them — a promise a reader can check
+     and find false is worse than no promise. */
+  const points = [
+    'Two or more newsrooms on every story',
+    'Nothing posted without a human reading it',
+    'Corrections posted in the open',
+  ];
+  return {
+    kind: 'follow',
+    params: {
+      auto: '1', layout: 'follow', theme: opts.theme, ratio: opts.ratio,
+      handle,
+      promise: 'The day\u2019s news, every morning',
+      point: points,
+      bg: 'editorial',
+    },
+    alt: `A closing card from ${handle} inviting a follow. It reads:`
+       + ` ${handle}, the day's news every morning — ${points.join('; ')}.`,
+  };
+}
+
+/* The whole post for one story: three cards, always.
+ *
+ * It used to be one card, or three when the story had a figure in it. One
+ * card gives a reader nothing to do and gives the account nowhere to ask for
+ * anything; three is the shape the owner asked for and the shape a carousel
+ * is good at — the hook, the substance, the ask.
+ *
+ * Always three, never a variable number: a post that is sometimes one card
+ * and sometimes three has no form, and an account whose posts have no form
+ * reads as a feed rather than as a publication.
+ */
 export function composeStoryPost(story, opts = {}) {
-  // Decided before the lead is composed, because the lead has to know. The
-  // first version let composeStory take the stat layout AND gave the figure
-  // its own card after it, so cards one and two came out pixel-identical and
-  // the post read as a glitch. The lead is the headline over the picture; the
-  // figure follows it, at the size of the frame.
-  const hasFigure = Boolean(figureIn(story));
-  const lead = composeStory(story, { ...opts, noStat: hasFigure });
-  if (!hasFigure) return [lead];
-  return [lead, composeFigure(story, opts), composeProvenance(story, opts)];
+  /* A correction is one card and stays one card. Appending "follow us for
+     more" to an apology is the single tackiest thing this channel could do,
+     and a correction has no second card to offer: the whole content is that
+     we got something wrong. */
+  if (story.kind === 'correction') return [composeStory(story, opts)];
+
+  // Composed first because it records the backdrop and the layout on the
+  // story, which cards 2 and 3 read. It also takes `noStat` because the
+  // figure, when there is one, belongs on card 2 at the size of the frame —
+  // not shrunk onto the card that is carrying the photograph.
+  const lead = composeStory(story, { ...opts, noStat: Boolean(figureIn(story)) });
+  const detail = composeDetail(story, opts);
+  // Two cards when the story genuinely has no second thing to show. A card
+  // invented to reach three would be padding, and padding is visible.
+  return detail ? [lead, detail, composeFollow(opts)] : [lead, composeFollow(opts)];
 }
