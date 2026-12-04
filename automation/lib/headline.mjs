@@ -7,7 +7,21 @@
  * an automated news account ends up asserting something nobody reported.
  */
 
-const MAX = 90;        // comfortable for three lines in the Breaking layout
+/* How long a headline may be before anything is taken out of it.
+ *
+ * This was 90, "comfortable for three lines in the Breaking layout" — the dark
+ * one, which set type at a fixed size. The paper cards size the headline to
+ * the space it has, and a 142-character headline was rendered on both forms
+ * of the card and fits with room to spare. So for months this was removing
+ * words that never needed removing, and removal is not free: "wage growth
+ * continued to slow" lost its last two words to this number and went into an
+ * approval issue saying wage growth continued.
+ *
+ * The right amount of shortening is none. This is the length past which the
+ * card genuinely cannot hold it. */
+const MAX = 140;
+
+import { hasNewsVerb } from './verbs.mjs';
 
 /* Outlet furniture that carries no information. */
 const TRAILING_SOURCE = /\s*[|–—-]\s*(reuters|bloomberg|cnbc|coindesk|cointelegraph|decrypt|the block|economic times|moneycontrol|mint|livemint|business standard|ndtv profit|et now|the hindu|times of india|investing\.com|cryptoticker|yahoo finance|bbc news|al jazeera|ndtv)\s*$/i;
@@ -80,6 +94,42 @@ function stripLeadingSection(t) {
   return looksLikeLabel ? rest : t;
 }
 
+/* A kicker the outlet's page set ABOVE its headline, run into it.
+ *
+ *     "A weakening labor market The economy lost 6,000 jobs in November…"
+ *
+ * On their page those were two lines in two sizes. Their feed joined them
+ * with a space, and it went onto a card as one sentence that is not one.
+ *
+ * The seam is findable because sentence case gives it away: a lowercase word,
+ * then "The" or "A" with a capital, then another lowercase word. Inside a
+ * sentence that capital has no business being there — unless it opens a
+ * name, and a name's next word is capitalised too ("sues The New York
+ * Times", "court in The Hague"), which is what the third condition rules
+ * out. A Title Case Headline never matches at all, since it has no
+ * lowercase word before the article.
+ *
+ * Which half is the headline is not guessed from position: it is the half
+ * that reports something. If both do, or neither, nothing is removed — two
+ * sentences run together is the outlet's own headline, and cutting one of
+ * them would be this file deciding which claim they meant. */
+function stripRunInKicker(t) {
+  const m = t.match(/^(.{8,60}?\b[a-z][a-z'’-]*) ((?:The|A|An) [a-z].*)$/);
+  if (!m) return t;
+  const [, kicker, rest] = m;
+  if (rest.length < 24) return t;
+  // A label is a few words and much shorter than the story under it.
+  if (kicker.split(/\s+/).length > 6 || rest.length < kicker.length * 1.5) return t;
+  /* "A weakening labor market" contains a word off the verb list, and reports
+     nothing: after an article an -ing form is describing, not happening. So
+     the label is judged on its finite verbs alone. Getting this wrong in the
+     other direction would be worse than leaving the kicker on — "Trump fires
+     the chief The decision came after…" has a real sentence in front, and
+     that one must never be the half that is thrown away. */
+  const finite = x => hasNewsVerb(x.split(/\s+/).filter(w => !/ing$/i.test(w)).join(' '));
+  return !finite(kicker) && hasNewsVerb(rest) ? rest : t;
+}
+
 /* Phrases that can go without changing what is being claimed. */
 const FILLER = [
   /\b(according to (a )?(new )?(report|reports|sources|data)|sources say|report says|reports say)\b[,:]?\s*/gi,
@@ -93,6 +143,7 @@ export function tidy(raw) {
   t = t.replace(TRAILING_BYLINE, '');
   t = stripLeadingSection(t);
   t = stripLeadingDesk(t);
+  t = stripRunInKicker(t);
   for (const p of PREFIXES) t = t.replace(p, '');
   for (const f of FILLER) t = t.replace(f, ' ');
   return t.replace(/\s+/g, ' ').replace(/\s+([,.;:])/g, '$1').trim();
@@ -105,8 +156,20 @@ const DANGLING = new Set(('a an the and or but of for to in on at by with from a
   + 'be been has have had will would could should may might can could its his her their our your '
   + 'this that these those into onto over under after before between about than then').split(' '));
 
-function endsWell(head) {
-  const last = head.split(' ').pop().toLowerCase().replace(/[^a-z']/g, '');
+/* `figureOk` is for a cut made at the outlet's own punctuation.
+ *
+ * Stripping everything but letters turned "…to Aero India 2027" into an
+ * empty last word, which read as "does not end well" — so the clean cut at
+ * that headline's comma was refused, and it fell through to a blind cut that
+ * left it hanging on "calls for stronger". A clause the outlet closed with a
+ * figure is closed.
+ *
+ * A blind cut is different, and stays strict: "…hikes repo rates by 50" ends
+ * on a figure too, and is half a claim. */
+function endsWell(head, { figureOk = false } = {}) {
+  const word = head.split(' ').pop();
+  if (figureOk && /\d/.test(word)) return true;
+  const last = word.toLowerCase().replace(/[^a-z']/g, '');
   return !!last && !DANGLING.has(last);
 }
 
@@ -118,18 +181,37 @@ function trimClause(t, max) {
   // A colon, semicolon or full stop closes a thought; a comma is as likely to
   // be sitting in the middle of a list. Strong boundaries are tried first, so
   // the Dussehra headline loses its whole question rather than half of it.
-  const strong = [], weak = [];
+  const strong = [], weak = [], loose = [];
+  const digit = c => c >= '0' && c <= '9';
   for (let i = 0; i < t.length; i++) {
     const c = t[i];
     if (c === ':' || c === ';' || c === '?' || c === '!' || (c === '.' && t[i+1] === ' ')) strong.push(i);
+    // Not the comma in "6,000": that is the middle of a number, and cutting
+    // there offers "…the economy lost 6" as a candidate.
+    else if (c === ',' && digit(t[i-1] || '') && digit(t[i+1] || '')) continue;
     else if (c === ',' || c === '—' || c === '–' || (c === '-' && t[i-1] === ' ')) weak.push(i);
   }
 
-  for (const cuts of [strong, weak]) {
+  /* Last, where the outlet hung context on the claim: "…as wage growth
+     slows", "…after talks collapse". Dropping that loses the circumstance and
+     leaves the claim exactly as they made it.
+   *
+   * "but", "despite" and "although" are deliberately absent. What follows
+   * those does not add context, it QUALIFIES — "Vaccine works in trial but
+   * safety concerns halt rollout" is a different story with its second half
+   * removed, and every word left would still be theirs. */
+  const HANGS = /\s(as|after|amid|while|because|following|since|until|before|when)\s/g;
+  for (let m; (m = HANGS.exec(t)); ) {
+    // "twice as fast as rivals" is a comparison, not a clause.
+    if (m[1] === 'as' && /\bas\s+\S+$/.test(t.slice(0, m.index))) continue;
+    loose.push(m.index);
+  }
+
+  for (const cuts of [strong, weak, loose]) {
     for (let i = cuts.length - 1; i >= 0; i--) {
       const head = t.slice(0, cuts[i]).trim();
       if (head.length <= max && head.length >= max * 0.45
-          && head.split(' ').length >= 4 && endsWell(head)) return head;
+          && head.split(' ').length >= 4 && endsWell(head, { figureOk: true })) return head;
     }
   }
   return t;

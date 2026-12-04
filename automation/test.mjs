@@ -271,9 +271,64 @@ ok('drops the trailing outlet name',
 ok('drops a BREAKING prefix',
   tidy('BREAKING: Fed cuts rates') === 'Fed cuts rates');
 
-const long = makeHeadline('Federal Reserve cuts interest rates by 25 basis points, citing cooling inflation and a weakening labour market across most sectors');
-ok('a long headline is shortened', long.headline.length <= 90, `${long.headline.length} chars`);
-ok('shortening does not cut mid-word', !/\s\S{1,2}$/.test(long.headline), long.headline);
+/* The cap was 90, sized for a layout that set type at one size. The paper
+   cards size the headline to its space, and 142 characters were rendered on
+   both forms of the card and fit. So for months this removed words that did
+   not need removing — and removal is never free. */
+const FED = 'Federal Reserve cuts interest rates by 25 basis points, citing cooling inflation and a weakening labour market across most sectors';
+const long = makeHeadline(FED);
+ok('a headline the card can hold is left exactly as the outlet wrote it',
+  long.headline === FED && long.truncated === false, `${long.headline.length} chars`);
+
+const tooLong = makeHeadline(FED + ', with officials signalling two further reductions before the end of the year if hiring keeps slowing');
+ok('one it cannot hold is shortened', tooLong.headline.length <= 140 && tooLong.truncated,
+  `${tooLong.headline.length} chars`);
+ok('shortening does not cut mid-word', !/\s\S{1,2}$/.test(tooLong.headline), tooLong.headline);
+
+/* The one that went into an approval issue. The outlet wrote that wage growth
+   "continued to slow"; the old cap removed the last two words, and what was
+   left — every word of it theirs — said the opposite. */
+ok('a headline is never cut into saying something else', (() => {
+  const h = 'The economy lost 6,000 jobs in November as wage growth continued to slow';
+  return makeHeadline(h).display === h;
+})());
+
+/* Their page set a kicker above the headline; their feed joined the two with
+   a space, and it went onto a card as one sentence that is not one. */
+ok('a kicker run into its headline is taken off', (() => {
+  const r = makeHeadline('A weakening labor market The economy lost 6,000 jobs in November as wage growth continued to slow');
+  return r.display === 'The economy lost 6,000 jobs in November as wage growth continued to slow';
+})());
+ok('but a real sentence in front is never the half thrown away',
+  makeHeadline('Trump fires the chief The decision came after a week of public disagreement').display
+    === 'Trump fires the chief The decision came after a week of public disagreement',
+  'two sentences run together is the outlet’s own headline');
+ok('and a capital that opens a name is not a seam',
+  makeHeadline('Paper sues The New York Times over an article about the mayor').display
+    === 'Paper sues The New York Times over an article about the mayor'
+  && makeHeadline('Court in The Hague rules against the appeal').display
+    === 'Court in The Hague rules against the appeal');
+
+/* "…to Aero India 2027, calls for stronger" — the clean cut at the comma was
+   refused because the clause ended in a number, which read as an empty word,
+   and the blind cut that followed left it hanging on an adjective. */
+ok('a clause the outlet closed with a figure is closed', (() => {
+  const r = makeHeadline('Rajnath Singh invites global defence leaders and aerospace manufacturers from forty countries to Aero India 2027, '
+    + 'calls for stronger international partnerships across the whole of the supply chain');
+  return /Aero India 2027$/.test(r.display);
+})());
+ok('the comma inside a number is not a place to cut', (() => {
+  const r = makeHeadline('The economy lost 6,000 jobs in November according to the first full survey of employers published since the '
+    + 'shutdown ended and the statistics office reopened its doors');
+  return !/lost 6$/.test(r.display) && /6,000/.test(r.display);
+})());
+/* What follows "but" does not add context, it qualifies. Dropping it leaves a
+   different story in which every remaining word is still the outlet's. */
+ok('a qualification is never dropped as if it were context', (() => {
+  const r = makeHeadline('Regulators say the vaccine performed well across every age group in the largest trial so far '
+    + 'but safety concerns in two countries have halted the rollout there');
+  return / but /.test(r.display);
+})());
 
 const short = makeHeadline('Bitcoin up');
 ok('a fragment is flagged unusable', short.usable === false);
@@ -282,9 +337,10 @@ ok('a fragment is flagged unusable', short.usable === false);
    — the cut landed inside the question, and the shortlist reported it as
    untouched. */
 const dussehra = makeHeadline('Stock market holiday tomorrow on Dussehra: Are BSE, NSE open or '
-  + 'closed for trading on Tuesday 20 Oct? Check calendar');
-ok('a colon is preferred to a comma inside a list',
-  dussehra.display === 'Stock market holiday tomorrow on Dussehra', dussehra.display);
+  + 'closed for trading on Tuesday 20 Oct? Check the full calendar of market holidays for the rest of the year');
+ok('a cut lands where a thought closes, not at a comma inside a list',
+  dussehra.display === 'Stock market holiday tomorrow on Dussehra: Are BSE, NSE open or closed for trading on Tuesday 20 Oct',
+  dussehra.display);
 ok('shortening at a clause is reported as shortened', dussehra.truncated === true);
 ok('an untouched headline is not reported as shortened',
   makeHeadline('Ceasefire talks resume in Geneva').truncated === false);
