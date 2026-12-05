@@ -569,11 +569,41 @@ export function sharesMoreThanAnInstitution(a, b) {
   return false;
 }
 
+/* Two headlines that each name an Indian state, and not the same one.
+ *
+ * The same thing happens in several states on the same day — an Assembly
+ * sits, a river floods, a result is declared — and the headlines for them
+ * are the same words with a different name in them: "Bihar to ratify
+ * delimitation, women's quota bills in special session on Dec 7" and
+ * "Manipur Assembly to meet on Dec 7 to ratify women's quota-linked
+ * delimitation Bill" were put together as one story, and the second was
+ * about to be the line under the first. They share a great deal and are
+ * two stories.
+ *
+ * States only, and by their full names. Not Delhi, which is as often the
+ * government as the city; not Punjab, which is also a province of
+ * Pakistan; not the two-letter forms, of which MP is a member of
+ * Parliament. A headline that names two states is a story about both, and
+ * matches a report that names either.
+ */
+const STATES = ['andhra pradesh', 'arunachal pradesh', 'assam', 'bihar', 'chhattisgarh', 'goa', 'gujarat', 'haryana',
+  'himachal pradesh', 'jharkhand', 'karnataka', 'kerala', 'madhya pradesh', 'maharashtra', 'manipur', 'meghalaya',
+  'mizoram', 'nagaland', 'odisha', 'rajasthan', 'sikkim', 'tamil nadu', 'telangana', 'tripura', 'uttar pradesh',
+  'uttarakhand', 'bengal', 'kashmir', 'ladakh', 'puducherry'];
+const statesIn = title => {
+  const t = ` ${String(title || '').toLowerCase().replace(/[^a-z]+/g, ' ')} `;
+  return STATES.filter(st => t.includes(` ${st} `));
+};
+export function differentStates(a, b) {
+  const A = statesIn(a), B = statesIn(b);
+  return A.length > 0 && B.length > 0 && !A.some(st => B.includes(st));
+}
+
 /* Are these two reports of the same thing? What clustering asks of an item
    and a cluster's lead, and what the second card asks of a line's own
    headline and the one it would sit under. */
 export function sameStory(a, b, threshold = 0.5) {
-  return similarity(a, b) >= threshold && sharesMoreThanAnInstitution(a, b);
+  return similarity(a, b) >= threshold && sharesMoreThanAnInstitution(a, b) && !differentStates(a, b);
 }
 
 export function cluster(items, threshold = 0.5, { quotedThreshold = 0.2 } = {}) {

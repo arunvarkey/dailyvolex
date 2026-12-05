@@ -32,7 +32,7 @@
 import { sameStory } from './select.mjs';
 import { makeHeadline } from './headline.mjs';
 import { standfirstFor, plainText, citesANewsroom } from './voice.mjs';
-import { detailsFor, fromTheArticle, withoutDateline } from './detail.mjs';
+import { detailsFor, fromTheArticle, withoutDateline, isFurniture } from './detail.mjs';
 
 /* The reports a story's second card may draw on.
  *
@@ -93,8 +93,9 @@ export function secondCardFor(c, headline) {
   /* A line that cites a newsroom by name is refused where the card is drawn
      (lib/compose.mjs), and the whole second card went with it. It is
      refused here instead, so that the next thing — another line, or the
-     article — gets its turn. */
-  const fit = line => (line && !citesANewsroom(line) ? line : null);
+     article — gets its turn. So is one that is a pointer to somewhere
+     else: a page's description ended "Read more at straitstimes.com". */
+  const fit = line => (line && !citesANewsroom(line) && !isFurniture(line) ? line : null);
   const own = fit(standfirstFor(texts, headline, { avoid }))
     /* The line the page sets under its own headline: a standfirst too, and
        for a story whose feed carried none it is the first one found. Held

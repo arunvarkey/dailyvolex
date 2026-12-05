@@ -62,7 +62,7 @@ console.log(`${clusters.length} stories carried by two newsrooms or more in the 
 
 const t0 = Date.now();
 const results = await readStories(clusters.map((c, i) => ({ key: i, tries: whoToRead(c) })),
-  FIXTURES ? { fetchImpl: await pagesFromFixtures(join(HERE, 'fixtures', 'pages')) } : {});
+  { trace: true, ...(FIXTURES ? { fetchImpl: await pagesFromFixtures(join(HERE, 'fixtures', 'pages')) } : {}) });
 const seconds = ((Date.now() - t0) / 1000).toFixed(1);
 
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return '?'; } };
@@ -103,6 +103,10 @@ clusters.forEach((c, i) => {
       + `${marksFor(withIt.details).length ? `, picked out: ${marksFor(withIt.details).join(' | ')}` : ''}`);
     for (const l of withIt.details) console.log(`      + ${l}`);
   }
+  // Where nothing but layout said which paragraphs were the article: what
+  // each one was inside, so that a caption that got through can be named.
+  for (const t of r?.article?.trace || [])
+    console.log(`      ${t.furniture ? '✗' : ' '} ${t.headed ? '§ ' : ''}[${t.path}] ${t.text}`);
   console.log('');
 });
 

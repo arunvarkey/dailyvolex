@@ -31,7 +31,7 @@ const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } 
  *   tried    [{ source, link, why }] — every one that gave nothing, and why
  */
 export async function readStory(tries, { fetchImpl, cacheDir = null, timeoutMs = 8000, most = MOST_TRIES,
-                                         busy = new Map() } = {}) {
+                                         busy = new Map(), trace = false } = {}) {
   const tried = [];
   const asked = new Set();
   for (const t of tries || []) {
@@ -53,7 +53,7 @@ export async function readStory(tries, { fetchImpl, cacheDir = null, timeoutMs =
     finally { done(); }
     if (!page.ok) { tried.push({ source: t.source, link: t.link, why: page.error || 'not read' }); continue; }
     if (isRoundabout(page.url)) { tried.push({ source: t.source, link: t.link, why: 'sent on to a page that is not the article' }); continue; }
-    const got = articleFrom(page.html, { title: t.title, url: page.url });
+    const got = articleFrom(page.html, { title: t.title, url: page.url, trace });
     if (!got.paragraphs.length) { tried.push({ source: t.source, link: t.link, why: got.why || 'no article found' }); continue; }
     return { article: { ...got, link: t.link, source: t.source || null }, tried };
   }
@@ -64,7 +64,7 @@ export async function readStory(tries, { fetchImpl, cacheDir = null, timeoutMs =
    what readStory returned. A story not reached before the clock ran out is
    in the Map with `late: true` and no article. */
 export async function readStories(jobs, { fetchImpl, cacheDir = null, timeoutMs = 8000, concurrency = 6,
-                                          budgetMs = 90_000, now = () => Date.now() } = {}) {
+                                          budgetMs = 90_000, now = () => Date.now(), trace = false } = {}) {
   const out = new Map();
   const queue = [...(jobs || [])];
   const until = now() + budgetMs;
@@ -72,7 +72,7 @@ export async function readStories(jobs, { fetchImpl, cacheDir = null, timeoutMs 
   const worker = async () => {
     for (let job = queue.shift(); job; job = queue.shift()) {
       if (now() >= until) { out.set(job.key, { article: null, tried: [], late: true }); continue; }
-      try { out.set(job.key, await readStory(job.tries, { fetchImpl, cacheDir, timeoutMs, busy })); }
+      try { out.set(job.key, await readStory(job.tries, { fetchImpl, cacheDir, timeoutMs, busy, trace })); }
       catch (err) { out.set(job.key, { article: null, tried: [{ why: String(err?.message || err) }] }); }
     }
   };

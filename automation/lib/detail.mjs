@@ -94,7 +94,21 @@ const NOT_THE_STORY = new RegExp('(?:' + [
   'share this', 'comments? below',
   'this (?:article|story|report|copy|piece|page|newspaper|correspondent|reporter|website|channel|publication|portal)', "editor['’]s note", 'live updates',
   'top stories', 'trending', 'you may also', 'recommended', 'sponsored', 'in pics', 'explained\\s*:',
+  // The newsroom on its own asking: who it rang, and who did not ring back.
+  'for comment', 'did not (?:immediately )?(?:respond|reply)', 'could not (?:immediately |be )?(?:be )?reached',
+  'declined to comment', 'when contacted', 'reached out to', 'independently (?:verify|confirm)',
 ].join('|') + ')', 'i');
+/* An address: "straitstimes.com", "bbc.co.uk/news". */
+const AN_ADDRESS = /(?:^|[^a-z0-9@])[a-z0-9-]{3,}\.(?:com|in|org|net|news|tv|co\.[a-z]{2})(?![a-z])/i;
+
+/* What a page — or a feed — puts round a story that is not the story: a
+   pointer to somewhere else, an address, a mark that is furniture. Asked of
+   every line, the first included, because a page's description can end
+   "Read more at …" and a feed's summary can too. */
+export const isFurniture = line => {
+  const t = String(line || '');
+  return /[|»›•→←©\\]|https?:|www\.|\S@\S|(?:^|\s)[@#]\w/.test(t) || AN_ADDRESS.test(t) || NOT_THE_STORY.test(t);
+};
 
 function balanced(s) {
   const count = re => (s.match(re) || []).length;
@@ -109,8 +123,9 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   if (!/^["“‘'(]?[A-Z0-9₹$£€]/.test(t)) return false;                              // starts like a sentence
   if (t.split(/\s+/).length < 7) return false;
   if (!balanced(t)) return false;                       // half of a quotation
-  if (/[|»›•→←©\\]|https?:|www\.|\S@\S|(?:^|\s)[@#]\w/.test(t)) return false;        // furniture, links, handles
-  if (NOT_THE_STORY.test(t)) return false;
+  if (isFurniture(t)) return false;                     // furniture, links, handles, pointers elsewhere
+  // A whole sentence in quotation marks and nobody saying it: a pull-quote.
+  if (/^["“][^"“”]*["”]$/.test(t)) return false;
   const letters = t.replace(/[^A-Za-z]/g, '');
   if (letters && t.replace(/[^A-Z]/g, '').length / letters.length > 0.4) return false;   // set in capitals
   // The newsroom speaking for itself — "we asked", "our reporter" — outside
@@ -144,7 +159,7 @@ const leansOnAPerson = s => /^["“‘'(]?(?:He|She|They|His|Her|Hers|Their|Them
 const ENDS = /[.!?]["”’')\]]*$/;
 /* How far down an article the card reads. The top of a report is the news;
    further down is background, and then other people's reactions. */
-const LOOK = 8;
+const LOOK = 6;
 /* Where an article's text came as one run of words with no paragraph ends
    (lib/articletext.mjs says so), only its opening is certain to be free of
    a cross-head run into a sentence. */
@@ -154,7 +169,7 @@ const LOOK_UNCUT = 3;
    has to be on the story's own thread: it shares a word that matters with
    the headline, with the article's opening, or with a line already on the
    card. A teaser for another story at the foot of a page shares none. */
-const LOOK_UNSURE = 6;
+const LOOK_UNSURE = 5;
 /* A newspaper's sentence runs longer than a feed's line. */
 const BODY_MAX = 300;
 
@@ -165,6 +180,13 @@ const SMALL = new Set(('that this with from have been were will said would could
 const threadWords = text => new Set(String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ')
   .filter(w => w.length > 3 && !SMALL.has(w)).map(w => w.replace(/(?:es|s|ed|ing)$/, '')));
 
+/* The place an article's paragraph opens on: "NEW DELHI: ", "QUETTA,
+   Pakistan: ". In a headline, capitals and a colon may be the subject
+   ("RBI: rates held") and are left alone; at the head of a paragraph of an
+   article they are where it was filed from. */
+const withoutBodyDateline = text => String(text || '')
+  .replace(/^[A-Z][A-Z .'’-]{2,30}(?:,\s+[A-Z][A-Za-z .]{2,24})?\s*:\s+(?=["“'‘(]?[A-Z0-9])/, '');
+
 /* An article's sentences, top first, with a null wherever the run is
    broken: a paragraph that is not prose — a cross-head, a caption. */
 function sentencesOfBody(body) {
@@ -172,7 +194,7 @@ function sentencesOfBody(body) {
   const look = body?.whole === false ? LOOK_UNCUT : body?.sure === false ? LOOK_UNSURE : LOOK;
   for (const paragraph of body?.paragraphs || []) {
     if (out.filter(Boolean).length >= look) break;
-    const text = withoutDateline(String(paragraph || '').trim());
+    const text = withoutBodyDateline(withoutDateline(String(paragraph || '').trim()));
     if (!ENDS.test(text)) { out.push(null); continue; }
     for (const s of splitSentences(text)) out.push(s);
   }
@@ -196,7 +218,12 @@ function threadOf(body, headline) {
 function taking({ chosen, headline, avoid, most, room }) {
   const used = () => chosen.reduce((n, c) => n + c.length, 0);
   const same = (c, s) => c === s || overlap(c, s) > 0.6 || norm(c).includes(norm(s)) || norm(s).includes(norm(c));
-  return (sentences, { limit = Infinity, max = 240, firstMax = max, thread = null } = {}) => {
+  /* `again`: how much of a sentence can be on the card already before it is
+     the card saying itself twice. An article's opening very often is its
+     own standfirst in more words, and the headline in more words again —
+     so for an article the bar is lower than for a feed's next sentence. */
+  return (sentences, { limit = Infinity, max = 240, firstMax = max, thread = null,
+                       again = 2, againHeadline = 2 } = {}) => {
     /* What the sentence before this one is to the card:
          PRINTED  it is the line just above where this one would go;
          SAID     the card says it already — the headline does, or a line;
@@ -215,9 +242,9 @@ function taking({ chosen, headline, avoid, most, room }) {
         if (![...threadWords(s)].some(w => on.has(w))) { before = 0; continue; }
       }
       // Said already — by a line that is on the card, or by the headline.
-      const twin = chosen.findIndex(c => same(c, s));
+      const twin = chosen.findIndex(c => same(c, s) || overlap(c, s) >= again);
       if (twin >= 0) { before = twin === chosen.length - 1 ? PRINTED : SAID; continue; }
-      if (sameThing(s, headline)) { before = SAID; continue; }
+      if (sameThing(s, headline) || overlap(s, headline) >= againHeadline) { before = SAID; continue; }
       if (!standsOnACard(s, { max: chosen.length ? max : Math.min(max, firstMax) })
           || namesAnOutlet(s, avoid) || citesANewsroom(s)
           || disagrees(s, [headline, ...chosen])) { before = 0; continue; }
@@ -264,7 +291,7 @@ export function detailsFor(texts, headline, { first = '', avoid = [], most = MOS
   const sentences = t => splitSentences(withoutDateline(plainText(t)));
 
   for (const text of summaries.filter(itsOwn)) take(sentences(text));
-  const fromArticle = body ? take(sentencesOfBody(body), { max: BODY_MAX, thread: threadOf(body, headline) }) : 0;
+  const fromArticle = body ? take(sentencesOfBody(body), { max: BODY_MAX, thread: threadOf(body, headline), again: 0.5, againHeadline: 0.6 }) : 0;
   if (!fromArticle) {
     let borrowed = 0;
     for (const text of summaries.filter(t => !itsOwn(t)).sort((a, b) => b.length - a.length)) {
@@ -283,7 +310,7 @@ export function fromTheArticle(body, headline, { avoid = [], most = MOST_LINES, 
   const chosen = [];
   if (!body?.paragraphs?.length) return chosen;
   taking({ chosen, headline, avoid, most, room })(sentencesOfBody(body),
-    { max: BODY_MAX, firstMax: 240, thread: threadOf(body, headline) });
+    { max: BODY_MAX, firstMax: 240, thread: threadOf(body, headline), again: 0.5, againHeadline: 0.6 });
   return chosen;
 }
 const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();

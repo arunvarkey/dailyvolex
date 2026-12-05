@@ -30,6 +30,10 @@ export function plainText(html) {
     // mark, and a card printed it: warned of \"some difficult times ahead\".
     // A backslash before a quotation mark is never the newsroom's.
     .replace(/\\+(["'“”‘’])/g, '$1')
+    // Characters with no width, which an agency scatters through its text to
+    // mark it. Nobody typed them and no reader sees them; a card's line
+    // breaks did.
+    .replace(/[\u00ad\u200b-\u200f\u2060-\u2064\ufeff]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -160,7 +164,9 @@ export function namesAnOutlet(line, names = []) {
     if (full.length < 3) continue;
     const bare = full.replace(/^the\s+/, '');
     const short = bare.replace(/\s+(news|online|tv|live|digital)$/, '');
-    for (const form of new Set([full, bare, short])) {
+    // …and run together, as it is in the outlet's address: "straitstimes".
+    const joined = bare.replace(/[^a-z0-9]+/g, '');
+    for (const form of new Set([full, bare, short, ...(joined.length >= 6 ? [joined] : [])])) {
       if (form.length < 3) continue;
       const re = new RegExp(`(^|[^a-z0-9])${form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`, 'i');
       if (re.test(text)) return true;

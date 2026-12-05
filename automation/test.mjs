@@ -6172,7 +6172,9 @@ ok('and the word above the headline follows the desk',
  */
 {
   const { decodeEntities, textOf, paragraphsOf, declared, articleFrom, aboutTheHeadline, isLive } = await import('./lib/articletext.mjs');
-  const { detailsFor, fromTheArticle, standsOnACard, leansOnTheLast, marksFor, ROOM, MOST_LINES } = await import('./lib/detail.mjs');
+  const { detailsFor, fromTheArticle, standsOnACard, leansOnTheLast, isFurniture, marksFor, ROOM, MOST_LINES } = await import('./lib/detail.mjs');
+  const { differentStates, sameStory } = await import('./lib/select.mjs');
+  const { namesAnOutlet } = await import('./lib/voice.mjs');
   const { readStory, readStories, readingReport, pagesFromFixtures, MOST_TRIES } = await import('./lib/reading.mjs');
   const { fetchPage, isRoundabout } = await import('./lib/pages.mjs');
   const { whoToRead, secondCardFor } = await import('./lib/secondcard.mjs');
@@ -6310,6 +6312,86 @@ ok('and the word above the headline follows the desk',
     'We asked the ministry for a response and had not received one by the time of publication.',
     'INDIA NEWS | PORTS | CABINET DECISIONS | EAST COAST | SHIPPING AND TRADE DESK LATEST',
   ].every(t => !standsOnACard(t)));
+  // What the first reading of real pages turned up, 2026-12-05 — each of
+  // these was on its way to a card.
+  ok('a caption, a credit or a pull-quote is known by what its page calls it', (() => {
+    const html = '<meta property="og:type" content="article"><article>'
+      + '<p>More than 600,000 Russian troops have been killed in Ukraine since the invasion, the head of the agency said on Saturday.</p>'
+      + '<div class="image-wrapper"><img src="a.jpg"><div class="image-caption"><p>People clearing rubble from a house destroyed in a Russian missile strike in Kyiv, Ukraine, on Dec 5.</p></div></div>'
+      + '<p>The agency chief told a security forum that Russia had captured very little Ukrainian territory in the past year.</p>'
+      + '<div class="pull-quote"><p>“Russia is destroying its economy in service of the war, and it is not working.”</p></div>'
+      + '<p>Ukraine has not published its own casualty figures since the spring, and Russia has never confirmed any of its losses.</p>'
+      + '<p>Western officials have said for months that the pace of Russian losses has risen sharply since the autumn offensive.</p></article>';
+    const a = articleFrom(html, { title: 'Over 600,000 Russian troops killed in Ukraine since Moscow invaded, says spy agency chief', trace: true });
+    return a.from === 'page' && a.paragraphs.length === 6 && a.paragraphs[1] === '' && a.paragraphs[3] === ''
+      && !a.paragraphs.some(p => /clearing rubble|destroying its economy/.test(p))
+      && a.trace.filter(t => t.furniture).length === 2 && /image-caption/.test(a.trace[1].path);
+  })());
+  ok('a label on what holds the whole article is not a label on its paragraphs', (() => {
+    const p = 'The regulator fined a major bank on Friday over the mis-selling of insurance products to customers. ';
+    const html = `<meta property="og:type" content="article"><div class="related-content-enabled"><div class="page"><div class="col"><article><div class="body"><p>${p}</p><p>${p}One.</p><p>${p}Two.</p><p>${p}Three.</p></div></article></div></div></div>`;
+    return articleFrom(html, { title: 'Regulator fines a major bank over mis-selling' }).paragraphs.filter(Boolean).length === 4;
+  })());
+  ok('a whole sentence in quotation marks with nobody saying it is not a line',
+    !standsOnACard('“Russia is destroying its economy in service of the war.”')
+    && standsOnACard('“Russia is destroying its economy in service of the war,” the agency chief said.'));
+  ok('a pointer to somewhere else is not a line, first or later', isFurniture('World Bank seeks $100 billion for poorest countries Read more at straitstimes.com.')
+    && isFurniture('The full list is at bbc.co.uk/news for those who want it.') && !isFurniture('The bank said 4.5 per cent of its U.S. customers were affected.')
+    && (() => {
+      const lead = { title: 'World Bank aims to match record $100 billion funding round for poorest nations', source: 'The Straits Times', link: 'https://st.example/1', summary: '' };
+      const c = secondCardFor({ lead, items: [lead], sourceNames: ['The Straits Times'], article: { whole: true, sure: true, source: 'The Straits Times',
+        description: 'World Bank seeks $100 billion for poorest countries Read more at straitstimes.com.',
+        paragraphs: ['The World Bank is aiming to match its record $100 billion funding round for the poorest nations.',
+          'The previous funding round secured $23.7 billion in donor contributions, which helped generate a record $100 billion financing package.'] } }, lead.title);
+      return c.summaryFrom === 'article' && !c.details.some(l => /Read more|straitstimes/.test(l)) && c.details[0].startsWith('The previous funding round');
+    })());
+  ok('an outlet’s name is its name run together too', namesAnOutlet('Read more at straitstimes.com today', ['The Straits Times'])
+    && namesAnOutlet('as hindustantimes reported', ['Hindustan Times']) && !namesAnOutlet('The times were hard in Hindustan.', ['Hindustan Times']));
+  ok('where an article’s paragraph was filed from is taken off it', (() => {
+    const body = { whole: true, sure: true, paragraphs: ['Five people were killed and foreign hostages seized in a militant attack on a mine in Pakistan.',
+      'QUETTA, Pakistan: The provincial government said on Saturday that troops had surrounded the camp where the hostages are held.',
+      'NEW DELHI: India rejected the suggestion that it had any part in the attack, calling it baseless.'] };
+    const lines = fromTheArticle(body, 'Five killed and foreign hostages seized in militant attack on Pakistan mine', {});
+    return lines[0].startsWith('The provincial government said') && lines[1].startsWith('India rejected');
+  })());
+  ok('characters with no width are not carried onto a card', (() => {
+    const zw = String.fromCharCode(0x200b), wj = String.fromCharCode(0x2060), nj = String.fromCharCode(0x200c);
+    return plainText(`a US F-16 fighter ${zw}jet ${nj}that crashed ${wj}near the Strait`) === 'a US F-16 fighter jet that crashed near the Strait';
+  })());
+  ok('the newsroom’s own asking is not the story', !standsOnACard('CENTCOM did not immediately respond to an email request for comment.')
+    && !standsOnACard('The company declined to comment on the reports when it was asked on Friday evening.')
+    && !standsOnACard('The ministry could not be reached on Saturday, a public holiday in the capital.'));
+  ok('an article’s opening that is its standfirst in more words is not printed after it', (() => {
+    const first = 'Nirmala Sitharaman backed the RBI\'s 50 bps rate hike, saying it was justified by inflation concerns and would not derail growth.';
+    const body = { whole: true, sure: true, paragraphs: [
+      'Finance Minister Nirmala Sitharaman has backed the Reserve Bank of India’s decision to raise interest rates by 50 basis points, saying the central bank was acting within its judgement to address concerns over inflation.',
+      'She also said the move was unlikely to affect India’s growth momentum negatively.',
+      'The repo rate now stands at 6.75 per cent, its highest since the summer of 2024.'] };
+    const lines = detailsFor([first], '‘RBI Well Within Its Judgement’: FM Sitharaman On 50 BPS Hike In Repo Rate', { first, body });
+    // …and "She also said" follows the line that names her, which is on the card.
+    return lines.length === 3 && !lines.some(l => l.startsWith('Finance Minister Nirmala Sitharaman has backed'))
+      && lines[1].startsWith('She also said') && lines[2].startsWith('The repo rate now stands');
+  })());
+  ok('nor one that is the headline in more words', (() => {
+    const head = '62-year-old uses Bishnoi gang name to extort Rs 5 crore from Dehradun businessman';
+    const body = { whole: true, sure: true, paragraphs: [
+      'Dehradun police on Friday arrested a 62-year-old man for allegedly making an extortion call to a businessman in the name of the Lawrence Bishnoi gang and demanding ₹5 crore.',
+      'The two accused first met in Muzaffarnagar jail in 2011 and remained in touch after their release.'] };
+    const lines = fromTheArticle(body, head, {});
+    return lines.length === 1 && lines[0].startsWith('The two accused first met');
+  })());
+  ok('two reports that name different states are two stories', (() => {
+    const bihar = 'Bihar to ratify delimitation, women\'s quota bills in special session on Dec 7, says CM Samrat Choudhary';
+    const manipur = 'Manipur Assembly to meet on Dec 7 to ratify women’s quota-linked delimitation Bill';
+    const lead = { title: bihar, source: 'Hindustan Times', link: 'https://a.example/1', summary: '' };
+    const other = { title: manipur, source: 'The Hindu', link: 'https://b.example/2', summary: '' };
+    return differentStates(bihar, manipur) && !sameStory(bihar, manipur, 0.2)
+      && secondCardFor({ lead, items: [lead, other], sourceNames: ['Hindustan Times', 'The Hindu'] }, bihar).summary === null
+      && !whoToRead({ lead, items: [lead, other] }).some(t => t.source === 'The Hindu')
+      && !differentStates('Heavy rain shuts schools across Kerala', 'Kerala, Tamil Nadu brace for more rain')
+      && !differentStates('Cabinet approves port scheme', 'Odisha port scheme cleared by Cabinet')
+      && sameStory('Heavy rain shuts schools across Kerala for a second day', 'Schools shut across Kerala as heavy rain continues');
+  })());
   ok('a quotation mark escaped once too often is a quotation mark', (() => {
     const b = String.fromCharCode(92);
     return plainText(`warned on Saturday of ${b}"some difficult times ahead${b}", saying Russia`) === 'warned on Saturday of "some difficult times ahead", saying Russia'

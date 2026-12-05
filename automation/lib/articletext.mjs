@@ -217,49 +217,106 @@ function articleSpans(page) {
   return spans;
 }
 
+/* What an element's own labels say it is, when they say it is not the
+   article: a caption, a credit, a byline, a pull-quote, a pointer to
+   another story, a box asking for a subscription. Read from the words a
+   site's own developers gave it — class, id and the like — a word at a
+   time, so that "caption" and "image-caption" are found and "recaptioned"
+   is not. */
+const LABELS = /\b(?:class|id|data-testid|data-component|data-type|itemprop|role|aria-label)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+const NOT_PROSE = new RegExp('^(?:' + [
+  'fig', 'figure', 'figcaption', 'caption', 'captions', 'credit', 'credits', 'byline', 'author', 'authors', 'timestamp',
+  'dateline', 'promo', 'promos', 'related', 'recommended', 'recommendation', 'recommendations', 'teaser', 'teasers',
+  'newsletter', 'subscribe', 'subscription', 'disclaimer', 'copyright', 'breadcrumb', 'breadcrumbs', 'advert',
+  'advertisement', 'ad', 'ads', 'sponsor', 'sponsored', 'pullquote', 'quote', 'blockquote', 'trending', 'mostread',
+  'alsoread', 'readmore', 'paywall', 'cookie', 'cookies', 'consent', 'image', 'images', 'img', 'photo', 'photos',
+  'picture', 'gallery', 'video', 'embed', 'tweet', 'twitter', 'instagram', 'facebook', 'youtube',
+].join('|') + ')$');
+function saysNotProse(attributes) {
+  for (const m of String(attributes || '').matchAll(LABELS)) {
+    const words = (m[1] ?? m[2] ?? '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    // "most-read", "also_read", "read-more", "pull-quote": two words that are one.
+    const pairs = words.slice(1).map((w, i) => words[i] + w);
+    if ([...words, ...pairs].some(w => NOT_PROSE.test(w))) return true;
+  }
+  return false;
+}
+const VOID = new Set(['br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'area', 'base', 'col', 'embed', 'track', 'param']);
+/* How near an element has to be for its label to be about this paragraph:
+   itself, its parent, or the two outside that. A label further out is on
+   something that holds the whole article. */
+const NEAR = 3;
+
 /* Every <p> of the page that could be part of an article, in order:
- *   text    the words a reader sees
- *   links   how much of it is link text, 0 to 1 — all of it, when the whole
- *           paragraph sits inside a link (a teaser card)
- *   headed  a heading came between the paragraph before and this one
- *   within  which outermost <article> it is in, or -1
+ *   text       the words a reader sees
+ *   links      how much of it is link text, 0 to 1 — all of it, when the
+ *              whole paragraph sits inside a link (a teaser card)
+ *   headed     a heading came between the paragraph before and this one
+ *   within     which outermost <article> it is in, or -1
+ *   furniture  it, or something close round it, is labelled as not prose
+ *   path       those labels, for whoever is finding out why
  */
 export function paragraphsOf(html) {
   let page = String(html || '').replace(/<!--[\s\S]*?-->/g, ' ');
   for (const tag of NOT_ARTICLE)
     page = page.replace(new RegExp(`<${tag}\\b[\\s\\S]*?<\\/${tag}\\s*>`, 'gi'), ' ');
-  const lower = page.toLowerCase();
   const spans = articleSpans(page);
   const out = [];
-  const re = /<p\b[^>]*>([\s\S]*?)<\/p\s*>/gi;
-  let m, last = 0;
-  while ((m = re.exec(page))) {
-    const inner = m[1];
-    const headed = /<h[1-6]\b/i.test(page.slice(last, m.index));
-    last = re.lastIndex;
+  /* One pass over the page's tags, keeping what is open. It does not have
+     to be a parser: it has to know, at each <p>, what that <p> is inside. */
+  const open = [];
+  const tags = /<(\/?)([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>/g;
+  let m, headed = false;
+  while ((m = tags.exec(page))) {
+    const name = m[2].toLowerCase();
+    if (m[1]) {                                   // a closing tag
+      const i = open.map(o => o.name).lastIndexOf(name);
+      if (i >= 0) open.length = i;
+      continue;
+    }
+    if (/^h[1-6]$/.test(name)) headed = true;
+    if (name !== 'p') {
+      if (!VOID.has(name) && !/\/\s*$/.test(m[3])) open.push({ name, not: saysNotProse(m[3]), label: labelOf(name, m[3]) });
+      continue;
+    }
+    // A paragraph: everything up to where it closes.
+    const closes = /<\/p\s*>/gi;
+    closes.lastIndex = tags.lastIndex;
+    const end = closes.exec(page);
+    if (!end) break;
+    const inner = page.slice(tags.lastIndex, end.index);
+    const at = m.index, stop = closes.lastIndex;
+    tags.lastIndex = stop;
+    const wasHeaded = headed;
+    headed = false;
     // A <p> with a block inside it is a wrapper, not a paragraph.
     if (/<(?:div|section|article|p)\b/i.test(inner)) continue;
+    const near = open.slice(-NEAR);
+    const furniture = saysNotProse(m[3]) || near.some(o => o.not);
+    const path = [...near.map(o => o.label), labelOf('p', m[3])].join(' > ');
     const text = textOf(inner);
     // Text that cannot be read faithfully is still a place the run breaks.
-    if (text === null) { out.push({ text: '', at: m.index, end: re.lastIndex, links: 0, headed, within: -1 }); continue; }
+    if (text === null) { out.push({ text: '', at, end: stop, links: 0, headed: wasHeaded, within: -1, furniture: true, path }); continue; }
     if (!text) continue;
     let linked = 0;
     for (const a of inner.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a\s*>/gi)) linked += (textOf(a[1]) || '').length;
-    const opened = Math.max(lower.lastIndexOf('<a ', m.index), lower.lastIndexOf('<a>', m.index));
-    const insideLink = opened > lower.lastIndexOf('</a', m.index);
     out.push({
-      text, at: m.index, end: re.lastIndex, headed,
-      links: insideLink ? 1 : text.length ? linked / text.length : 0,
-      within: spans.findIndex(([a, b]) => m.index >= a && m.index < b),
+      text, at, end: stop, headed: wasHeaded, furniture, path,
+      links: open.some(o => o.name === 'a') ? 1 : text.length ? linked / text.length : 0,
+      within: spans.findIndex(([a, b]) => at >= a && at < b),
     });
   }
   return out;
+}
+function labelOf(name, attributes) {
+  const said = [...String(attributes || '').matchAll(LABELS)].map(x => (x[1] ?? x[2] ?? '').trim()).filter(Boolean);
+  return said.length ? `${name}.${said.join(' ').replace(/\s+/g, '.').slice(0, 60)}` : name;
 }
 
 /* A paragraph of prose: long enough to be one, ended like one, and not a
    link dressed as a sentence. */
 const ENDED = /[.!?]["”’')\]]*$/;
-const prose = p => p.text.length >= 80 && ENDED.test(p.text) && p.links < 0.5;
+const prose = p => p.text.length >= 80 && ENDED.test(p.text) && p.links < 0.5 && !p.furniture;
 
 /* The densest run of prose among these paragraphs. Paragraphs belong to one
    run while there is not much else between them: an advertisement or a
@@ -316,7 +373,7 @@ export const isLive = (url, title = '') =>
  *                paragraphs are the article — the newsroom declared no text
  *   why          when there are none, the reason — for the log
  */
-export function articleFrom(html, { title = '', url = '' } = {}) {
+export function articleFrom(html, { title = '', url = '', trace = false } = {}) {
   const page = String(html || '');
   const none = why => ({ paragraphs: [], description: null, from: null, why });
   if (!page) return none('no page');
@@ -325,7 +382,7 @@ export function articleFrom(html, { title = '', url = '' } = {}) {
 
   const description = metaOf(page, ['og:description', 'description', 'twitter:description']);
   const paras = paragraphsOf(page);
-  let paragraphs = [], from = null, whole = true;
+  let paragraphs = [], from = null, whole = true, traced = null;
 
   if (ld.body) {
     const said = declaredParagraphs(ld.body);
@@ -380,12 +437,15 @@ export function articleFrom(html, { title = '', url = '' } = {}) {
       if (i > first && pool[i].headed) break;
       stretch.push(pool[i]);
     }
-    // A paragraph that is mostly a link is not the article's: a break.
-    paragraphs = stretch.map(p => (p.links < 0.5 ? p.text : ''));
+    // A paragraph that is mostly a link, or is labelled a caption or the
+    // like, is not the article's: a break.
+    paragraphs = stretch.map(p => (p.links < 0.5 && !p.furniture ? p.text : ''));
     from = 'page';
+    if (trace) traced = pool.slice(Math.max(0, first - 2), end + 3)
+      .map(p => ({ text: p.text.slice(0, 70), path: p.path, furniture: p.furniture, headed: p.headed, links: +p.links.toFixed(2) }));
   }
 
   if (!aboutTheHeadline(title, [description || '', ...paragraphs].join(' ')))
     return none('the page is not about this headline');
-  return { paragraphs, description, from, whole, sure: from !== 'page', why: null };
+  return { paragraphs, description, from, whole, sure: from !== 'page', why: null, ...(traced ? { trace: traced } : {}) };
 }
