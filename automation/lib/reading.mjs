@@ -1,0 +1,120 @@
+/* Reading the articles of the stories that were chosen.
+ *
+ * lib/pages.mjs fetches a page and lib/articletext.mjs finds the article in
+ * it. This is the part between: for each story, whose article to open, what
+ * to do when that newsroom will not be read, and how to do it for forty
+ * stories without it becoming the slowest thing in the run — or the reason
+ * a run has no edition.
+ *
+ * A story has several newsrooms' reports behind it by design, so there is
+ * usually somebody else to ask. Two are asked at most. Six pages are open at
+ * once, across different sites; one site is never asked for two at once.
+ * And there is a clock on the whole of it: what has not been read by then
+ * goes out as it would have yesterday, with the line its feed gave it.
+ *
+ * Never throws. Reading is an addition to a card — its failure is a card
+ * with less on it, not a failure.
+ */
+
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fetchPage, isRoundabout } from './pages.mjs';
+import { articleFrom } from './articletext.mjs';
+
+export const MOST_TRIES = 2;
+
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+
+/* One story. `tries` is who to ask, best first: { link, title, source }.
+ * Returns { article, tried }:
+ *   article  { paragraphs, description, whole, from, link, source } or null
+ *   tried    [{ source, link, why }] — every one that gave nothing, and why
+ */
+export async function readStory(tries, { fetchImpl, cacheDir = null, timeoutMs = 8000, most = MOST_TRIES,
+                                         busy = new Map() } = {}) {
+  const tried = [];
+  const asked = new Set();
+  for (const t of tries || []) {
+    if (asked.size >= most) break;
+    if (!t?.link || asked.has(t.link)) continue;
+    // An aggregator's link is to a page that sends a browser on to the
+    // article. There is no article on it to read.
+    if (isRoundabout(t.link)) { tried.push({ source: t.source, link: t.link, why: 'an aggregator’s link, not the article' }); continue; }
+    asked.add(t.link);
+    // One page at a time from any one site.
+    const host = hostOf(t.link);
+    const before = busy.get(host) || Promise.resolve();
+    let done;
+    busy.set(host, new Promise(r => { done = r; }));
+    await before;
+    let page;
+    try { page = await fetchPage(t.link, { ...(fetchImpl ? { fetchImpl } : {}), cacheDir, timeoutMs }); }
+    catch (err) { page = { ok: false, html: '', url: t.link, error: String(err?.message || err) }; }
+    finally { done(); }
+    if (!page.ok) { tried.push({ source: t.source, link: t.link, why: page.error || 'not read' }); continue; }
+    if (isRoundabout(page.url)) { tried.push({ source: t.source, link: t.link, why: 'sent on to a page that is not the article' }); continue; }
+    const got = articleFrom(page.html, { title: t.title, url: page.url });
+    if (!got.paragraphs.length) { tried.push({ source: t.source, link: t.link, why: got.why || 'no article found' }); continue; }
+    return { article: { ...got, link: t.link, source: t.source || null }, tried };
+  }
+  return { article: null, tried };
+}
+
+/* Every story. `jobs` is [{ key, tries }]; the answer is a Map from key to
+   what readStory returned. A story not reached before the clock ran out is
+   in the Map with `late: true` and no article. */
+export async function readStories(jobs, { fetchImpl, cacheDir = null, timeoutMs = 8000, concurrency = 6,
+                                          budgetMs = 90_000, now = () => Date.now() } = {}) {
+  const out = new Map();
+  const queue = [...(jobs || [])];
+  const until = now() + budgetMs;
+  const busy = new Map();
+  const worker = async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) {
+      if (now() >= until) { out.set(job.key, { article: null, tried: [], late: true }); continue; }
+      try { out.set(job.key, await readStory(job.tries, { fetchImpl, cacheDir, timeoutMs, busy })); }
+      catch (err) { out.set(job.key, { article: null, tried: [{ why: String(err?.message || err) }] }); }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(concurrency, queue.length)) }, worker));
+  return out;
+}
+
+/* What the run says about it afterwards: one line, and the reasons. */
+export function readingReport(results) {
+  const all = [...(results?.values?.() || [])];
+  const read = all.filter(r => r.article).length;
+  const why = {};
+  for (const r of all) {
+    if (r.article) continue;
+    const reasons = r.late ? ['ran out of time'] : r.tried.length ? r.tried.map(t => t.why) : ['nobody to ask'];
+    for (const w of new Set(reasons)) why[w] = (why[w] || 0) + 1;
+  }
+  return { stories: all.length, read,
+           reasons: Object.entries(why).sort((a, b) => b[1] - a[1]).map(([w, n]) => `${n} × ${w}`) };
+}
+
+/* Pages from a folder, for a build with no network.
+ *
+ * The sample build and the tests run where no newsroom can be reached, and
+ * have to come out the same every time. `dir`/index.json says what each
+ * address answers: a file in the folder, or a refusal —
+ *
+ *     { "https://example.org/a": "a.html", "https://example.org/b": { "status": 403 } }
+ *
+ * — and an address that is not in it answers 404. What is returned stands in
+ * for fetch.
+ */
+export async function pagesFromFixtures(dir) {
+  let index = {};
+  try { index = JSON.parse(await readFile(join(dir, 'index.json'), 'utf8')); } catch { index = {}; }
+  return async link => {
+    const entry = index[String(link)];
+    const answer = (status, body = '', url = String(link)) =>
+      ({ ok: status >= 200 && status < 300, status, url, text: async () => body });
+    if (!entry) return answer(404);
+    if (typeof entry === 'object') return answer(entry.status || 404, '', entry.url || String(link));
+    try { return answer(200, await readFile(join(dir, entry), 'utf8')); }
+    catch { return answer(404); }
+  };
+}

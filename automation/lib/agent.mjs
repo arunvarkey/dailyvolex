@@ -37,6 +37,12 @@
  * are the outlets' own and used without a licence.
  *
  * It is one constant in one file so that reversing the decision is one line.
+ *
+ * The same request now reads what the article says as well as the picture
+ * it declares (lib/pages.mjs, lib/articletext.mjs) — the page is opened
+ * once and both are read from it. Nothing about the request changed, and
+ * the limits above are the same ones: a page that serves a teaser and a
+ * wall gives the teaser, and a page that refuses is not read.
  */
 
 /* Said plainly, for the APIs that ask to be told. No contact details beyond

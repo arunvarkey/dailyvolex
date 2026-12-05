@@ -25,17 +25,16 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
 import { fetchAll, parseFeed } from './lib/rss.mjs';
-import { selectStories, selectSections, selectDesks, rankEligible, sameStory } from './lib/select.mjs';
+import { selectStories, selectSections, selectDesks, rankEligible } from './lib/select.mjs';
 import { sectionOf, deskOfCluster, kickerSection, DESKS } from './lib/sections.mjs';
 import { framingOf } from './lib/narrative.mjs';
 import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
-import { standfirstFor } from './lib/voice.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
 import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
 import { documentFrequency, sharesSubject, isRepeat, keyWords } from './lib/select.mjs';
-import { plainText } from './lib/voice.mjs';
-import { detailsFor, withoutDateline } from './lib/detail.mjs';
+import { whoToRead, secondCardFor } from './lib/secondcard.mjs';
+import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -350,49 +349,10 @@ async function main() {
     process.exit(0);
   }
 
-  /* The second thing a post says, after its headline.
-   *
-   * First choice is a standfirst: the line an outlet set under its own
-   * headline. Most clusters have one somewhere, now that every item is asked
-   * and not only the one whose wording won.
-   *
-   * When none of them published one, there is still something real to say,
-   * because a story here is by design several newsrooms' reports of one
-   * event — and each wrote its own headline for it. The others are not
-   * repeats: one says a blast killed five, another says Russia called it a
-   * spontaneous propellant detonation. That is a second published line that
-   * adds a fact, names nobody, and was thrown away on every story until now.
-   *
-   * It is recorded which of the two it was, so the description written for
-   * blind readers does not call a headline "the opening line of the report".
-   * And when there is neither, there is no second line: the post is two
-   * cards, not three with one of them padding. */
-  const secondLine = (c, headline) => {
-    /* Only from a report of the same thing as the headline it will sit
-       under. A cluster is built round its first item, and the headline that
-       is shown may be another's wording: an item can be near enough to the
-       first to be in the cluster and still be about something the shown
-       headline is not. Its line under that headline is a sentence about
-       another story — which is exactly what went out on 2026-12-05, when
-       clustering was looser than it is now. Checked here as well, because
-       this is the last place before the line is on a card. */
-    const items = (c.items || []).filter(i => i === c.lead || sameStory(i.title, c.lead.title, 0.2));
-    const avoid = [...(c.sourceNames || []), ...(c.items || []).map(i => i.source)];
-    // A wire's dateline at the head of a summary is taken off before
-    // anything is chosen from it: "BANJUL, Dec 5 -" went onto a card.
-    const texts = [c.lead.summary, ...items.map(i => i.summary)].map(t => withoutDateline(plainText(t)));
-    /* And then what more there is to say. The card carried one sentence;
-       it carries up to three now, all of them published — lib/detail.mjs.
-       The first is the one it always was. */
-    const more = first => detailsFor(texts, headline, { first, avoid });
-    const own = standfirstFor(texts, headline, { avoid });
-    if (own) return { summary: own, summaryFrom: 'standfirst', details: more(own) };
-    const theirs = standfirstFor(
-      items.filter(i => i !== c.lead).map(i => makeHeadline(i.title).display),
-      headline, { avoid, statements: true });
-    return theirs ? { summary: theirs, summaryFrom: 'headline', details: more(theirs) }
-                  : { summary: null, summaryFrom: null, details: [] };
-  };
+  /* The second thing a post says, after its headline: lib/secondcard.mjs.
+     It was a closure here until it had to be asked two things — whose
+     article to open, and what to make of it — and tested for both. */
+  const secondLine = secondCardFor;
 
   /* Has this already gone out today, under another headline?
    *
@@ -507,6 +467,30 @@ async function main() {
     };
   };
 
+  /* Read the articles — of the stories that were chosen, and only those.
+   *
+   * Before any story is made, because what the article says is what its
+   * second card is made from (lib/secondcard.mjs). A build from fixtures
+   * reads fixture pages: it has no network and must come out the same every
+   * time. --no-read turns it off, and then every card is what its feed
+   * alone gives it. */
+  const toRead = sections ? sections.flatMap(s => s.clusters) : chosen;
+  let readNote = null;
+  if (!FLAG('no-read') && toRead.length) {
+    const results = await readStories(
+      toRead.map((c, i) => ({ key: i, tries: whoToRead(c) })),
+      FLAG('fixtures')
+        ? { fetchImpl: await pagesFromFixtures(join(HERE, 'fixtures', 'pages')) }
+        // Kept for the run: the photograph is on the same page (lib/pages.mjs).
+        : { cacheDir: join(ROOT, 'work', 'pages') });
+    toRead.forEach((c, i) => { c.article = results.get(i)?.article || null; });
+    const report = readingReport(results);
+    log(`\nread the article for ${report.read} of ${report.stories} stories`);
+    for (const r of report.reasons) log(`  ! not read: ${r}`);
+    readNote = `the article was read for ${report.read} of ${report.stories} stories`
+      + (report.reasons.length ? ` (not read: ${report.reasons.slice(0, 4).join('; ')})` : '');
+  }
+
   /* Every cluster is turned into a story once, and every story that is
      offered is in `stories` — on two desks that is both of them. It used to
      be Top's three only, so the log printed three of fifteen and only those
@@ -517,6 +501,13 @@ async function main() {
   const stories = built && desked ? built.flatMap(s => s.stories)
     : built ? (built.find(s => s.id === 'top') || built[0]).stories
     : chosen.map(toStory);
+  /* Said where the run's summary is read, because it is the one number that
+     says whether reading the articles is doing anything. */
+  if (readNote) {
+    const said = stories.filter(st => st.summary).length;
+    const more = stories.filter(st => (st.details || []).length > 1).length;
+    console.log(`::notice::${readNote}; ${said} of ${stories.length} have a second card, ${more} with more than one line on it`);
+  }
 
   /* The rejection log. Counts alone would only say the filters are busy; the
      titles are the point, because that is how a rule that is wrong becomes

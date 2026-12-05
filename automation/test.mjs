@@ -6025,9 +6025,18 @@ ok('and the word above the headline follows the desk',
     && !sharesMoreThanAnInstitution('Supreme Court rules on bail plea', 'High Court rules for the government'));
   ok('the same office quoted twice is not the same story either',
     cluster([it('\'Bail is the rule\': Supreme Court Judge', 'NDTV'), it(judge, 'News18')]).length === 2);
-  ok('a second line is taken only from a report of what the headline is about', (() => {
-    const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'shortlist.mjs'), 'utf8');
-    return /\(c\.items \|\| \[\]\)\.filter\(i => i === c\.lead \|\| sameStory\(i\.title, c\.lead\.title, 0\.2\)\)/.test(src);
+  ok('a second line is taken only from a report of what the headline is about', await (async () => {
+    // Asked of the thing itself now (lib/secondcard.mjs), not of its source.
+    const { secondCardFor } = await import('./lib/secondcard.mjs');
+    const bench = 'Five-judge Supreme Court Bench to hear on December 8 pleas challenging 2023 law on CEC, EC appointments';
+    const lead = { title: bench, source: 'The Hindu', link: 'https://a.example/1', summary: '' };
+    const other = { title: judge, source: 'NDTV', link: 'https://b.example/2',
+      summary: 'The judge said encounter killings could have no place in a society that is governed by the rule of law.' };
+    const about = { title: 'Supreme Court Constitution Bench to hear CEC, EC appointments law pleas on December 8', source: 'News18', link: 'https://c.example/3',
+      summary: 'The matter was referred to a larger Bench after two judges differed on it in September.' };
+    const wrong = secondCardFor({ lead, items: [lead, other], sourceNames: ['The Hindu', 'NDTV'] }, bench);
+    const right = secondCardFor({ lead, items: [lead, other, about], sourceNames: ['The Hindu', 'NDTV', 'News18'] }, bench);
+    return wrong.summary === null && right.summary === about.summary && !right.details.some(l => /encounter/.test(l));
   })(), 'a cluster is built round its first item; the headline shown may be another’s');
 }
 
@@ -6153,6 +6162,292 @@ ok('and the word above the headline follows the desk',
   ok('a post is still three cards', composeStoryPost({ ...story }, { theme: 'paper', ratio: '4:5' }).length === 3);
 }
 
+
+/* ── Reading the article ──────────────────────────────────────────
+ *
+ * The second card is made from what the article says as well as from what
+ * the feed carries. Everything that could put a sentence on a card that the
+ * story's newsroom did not publish about that story is checked here, on
+ * pages kept in automation/fixtures/pages — no network.
+ */
+{
+  const { decodeEntities, textOf, paragraphsOf, declared, articleFrom, aboutTheHeadline, isLive } = await import('./lib/articletext.mjs');
+  const { detailsFor, fromTheArticle, standsOnACard, leansOnTheLast, marksFor, ROOM, MOST_LINES } = await import('./lib/detail.mjs');
+  const { readStory, readStories, readingReport, pagesFromFixtures, MOST_TRIES } = await import('./lib/reading.mjs');
+  const { fetchPage, isRoundabout } = await import('./lib/pages.mjs');
+  const { whoToRead, secondCardFor } = await import('./lib/secondcard.mjs');
+  const { citesANewsroom } = await import('./lib/voice.mjs');
+  const { mkdtempSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { composeDetail } = await import('./lib/compose.mjs');
+  const PAGES = join(TEST_ROOT, 'automation', 'fixtures', 'pages');
+  const page = name => readFileSync(join(PAGES, name), 'utf8');
+
+  // Reading the article — text out of a page
+  ok('a character reference is the character', decodeEntities('India&rsquo;s &#8377;5 &#x20B9;6 &amp;lt;') === 'India’s ₹5 ₹6 &lt;');
+  ok('one it does not know is not guessed at', decodeEntities('a &bogus; b') === null && textOf('<b>a &bogus; b</b>') === null);
+  ok('markup and odd spaces are taken off', textOf('The <a href="#">SC</a>&nbsp;website,<br>today​.') === 'The SC website, today.');
+
+  // Reading the article — which paragraphs are the article
+  const PORT = 'Cabinet approves a port expansion scheme for the east coast';
+  const port = articleFrom(page('port-scheme.html'), { title: PORT, url: 'https://thehindu.com/1' });
+  ok('a page that declares its text gives its own paragraphs', port.from === 'page+declared' && port.sure === true && port.whole === true);
+  ok('and only the article’s: not the menu, the caption, the footer, “also read” or “most read”',
+    !port.paragraphs.some(p => /Subscribe|Sport\.|container terminal|All rights reserved|Also read|Most read|Published -/.test(p)));
+  ok('in the order they were written', port.paragraphs.filter(Boolean)[0].startsWith('The Union Cabinet on Thursday')
+    && port.paragraphs.filter(Boolean)[1].startsWith('Ports Minister R. Anand'));
+  ok('a cross-head is a break in them, not a paragraph', port.paragraphs.includes('')
+    && port.paragraphs.indexOf('') === port.paragraphs.findIndex(p => p.startsWith('He said')) + 1
+    && !port.paragraphs.some(p => /What it means/.test(p)));
+  ok('the page’s own line under its headline is read too', port.description === 'The Union Cabinet has cleared a scheme to expand ports on the east coast.');
+
+  const BANK = 'Regulator fines a major bank over mis-selling';
+  const bank = articleFrom(page('bank-fine.html'), { title: BANK, url: 'https://bbc.co.uk/business/1' });
+  ok('a page that declares none: the run of prose inside its <article>', bank.from === 'page' && bank.sure === false
+    && bank.paragraphs[0].startsWith('A major bank has been fined'));
+  ok('short paragraphs of it are kept, in their place', bank.paragraphs.includes('The £47m penalty is the largest the regulator has imposed this year.'));
+  ok('the cookie notice and the next story’s teaser are not it', !bank.paragraphs.some(p => /cookies|supermarket/.test(p)));
+  ok('with only layout to go on, it stops at the first heading', articleFrom(
+    `<meta property="og:type" content="article"><article>${'<p>The regulator fined a major bank on Friday over the mis-selling of insurance products to customers.</p>'.repeat(1)}`
+    + '<p>The bank has been told to repay every one of the customers who were sold a policy they could not use.</p>'
+    + '<p>It is the largest penalty the regulator has imposed on a bank for mis-selling in more than a decade.</p>'
+    + '<p>The bank said that it accepted the findings of the regulator and would not be appealing against them.</p>'
+    + '<h2>More on this story</h2><p>A rival bank was fined last year for the mis-selling of mortgages to first-time buyers across the north.</p></article>',
+    { title: BANK }).paragraphs.every(p => !/rival bank/.test(p)));
+
+  const FLOOD = 'Flooding forces thousands from their homes in southern Spain';
+  const flood = articleFrom(page('spain-floods.html'), { title: FLOOD, url: 'https://bbc.co.uk/news/3' });
+  ok('a page drawn by script: the declared text, cut where the newsroom cut it', flood.from === 'declared' && flood.whole === true
+    && flood.paragraphs.length === 4 && flood.paragraphs[1].includes('Málaga province'));
+  ok('declared text with no paragraph ends in it is marked as such', (() => {
+    const a = articleFrom(`<script type="application/ld+json">${JSON.stringify({ '@type': 'NewsArticle',
+      articleBody: 'Thousands have been forced from their homes by flooding in southern Spain. ' + 'More was said about it here. '.repeat(10) })}</script>`,
+      { title: FLOOD });
+    return a.from === 'declared' && a.whole === false && a.paragraphs.length === 1;
+  })());
+  ok('text escaped twice is read once it is unescaped twice', articleFrom(
+    `<script type="application/ld+json">${JSON.stringify({ '@type': 'NewsArticle', articleBody:
+      'Flooding has forced thousands from their homes in southern Spain.\nSpain&amp;rsquo;s weather agency kept its warning in place. ' + 'x '.repeat(80) })}</script>`,
+    { title: FLOOD }).paragraphs[1].startsWith('Spain’s weather agency'));
+
+  // Reading the article — and that it is the right one
+  const consent = articleFrom(page('consent.html'), { title: 'US tariffs: Exporters seek relief package from finance ministry' });
+  ok('a consent page is not the story', consent.paragraphs.length === 0 && consent.why === 'the page is not about this headline');
+  ok('nor is the right page for another headline', articleFrom(page('bank-fine.html'), { title: PORT }).paragraphs.length === 0);
+  ok('most of the headline’s words have to be there', aboutTheHeadline(BANK, bank.paragraphs.join(' '))
+    && !aboutTheHeadline(BANK, 'The bank holiday weekend was the wettest on record, forecasters said on Monday.'));
+  ok('a live page is not an article', isLive('https://x.example/news/live/2026/dec/05/storm')
+    && isLive('', 'Parliament LIVE: Winter Session begins') && !isLive('https://x.example/news/delivery-firm', 'A lively debate')
+    && articleFrom(page('port-scheme.html').replace('"NewsArticle"', '"LiveBlogPosting"'), { title: PORT }).why === 'a live page, not an article');
+  ok('a page that does not say it is an article is not read as one',
+    articleFrom('<p>' + 'Cabinet approves a port expansion scheme for the east coast, it was said today. '.repeat(8) + '</p>'.repeat(1)
+      + '<p>The port expansion scheme for the east coast was approved by the Cabinet on Thursday afternoon.</p>', { title: PORT }).why
+      === 'the page does not say it is an article');
+  ok('structured data with a line end typed inside it is still read', declared(page('spain-floods.html')).body.includes('Schools in 14 towns'));
+
+  // Reading the article — what goes on the card
+  const HINDU = 'Five-judge Supreme Court Bench to hear pleas challenging CEC appointment law on December 8';
+  const hinduBody = { whole: true, sure: true, paragraphs: [
+    'A five-judge Constitution Bench of the Supreme Court will on December 8 hear petitions challenging the law on the appointment of Election Commissioners.',
+    'On September 23, a two-judge Bench of the SC gave split opinions on whether the petitions challenging the constitutional validity of the provisions of the Chief Election Commissioner and Other Election Commissioners (Appointment, Conditions of Service and Term of Office) Act, 2023, should be referred to a larger Constitution Bench.',
+    'The SC has now constituted a five-judge Constitution Bench comprising Justices M.M. Sundresh, Manoj Misra, Prasanna B. Varale, Vijay Bishnoi and Devendra Kumar Upadhyaya to hear the matter. As per the cause list uploaded on the SC website, the matter would come up for hearing on December 8.',
+  ] };
+  const hinduFirst = 'A two-judge Bench had on September 23 delivered a split verdict on the question.';
+  const hindu = detailsFor([hinduFirst], HINDU, { first: hinduFirst, avoid: ['The Hindu'], body: hinduBody });
+  ok('the first line is the one it always was, and the article goes on from it', hindu[0] === hinduFirst && hindu.length === 3
+    && hindu[1].startsWith('The SC has now constituted') && hindu[2].endsWith('hearing on December 8.'));
+  ok('the sentence that says the headline again is passed over', !hindu.some(l => l.startsWith('A five-judge Constitution Bench of the Supreme Court will')));
+  ok('nothing is said twice', !hindu.some(l => l.startsWith('On September 23, a two-judge Bench')));
+  ok('the card is not filled past what can be read', hindu.join(' ').length <= ROOM && hindu.length <= MOST_LINES);
+  ok('its dates are picked out', marksFor(hindu).join('|') === 'September 23|December 8');
+
+  const portCard = fromTheArticle(port, PORT, { avoid: ['The Hindu', 'NDTV'] });
+  ok('a story no feed gave a line to gets the article’s opening', portCard.length === 3 && portCard[0].startsWith('Ports Minister R. Anand said')
+    && portCard[0].length <= 240);
+  ok('a sentence that leans on the one before it goes with it', portCard[1] === 'He said the work would be done in two phases, the first of them to be put out to tender in March.');
+  ok('and is not printed without it', (() => {
+    const lone = { ...port, paragraphs: port.paragraphs.filter(p => !p.startsWith('Ports Minister')) };
+    return !fromTheArticle(lone, PORT, {}).some(l => l.startsWith('He said'));
+  })());
+  ok('nor across a cross-head', (() => {
+    const body = { whole: true, sure: true, paragraphs: ['The Union Cabinet on Thursday approved a port expansion scheme for the east coast.', '',
+      'It will be paid for from the maritime development fund over the next four years, officials said.',
+      'The first berths are to open at Paradip, where work on the breakwater began in October.'] };
+    const lines = fromTheArticle(body, PORT, {});
+    return lines.length === 1 && lines[0].startsWith('The first berths');
+  })());
+  ok('a sentence that cites a news agency is not printed', !portCard.some(l => /PTI/.test(l))
+    && citesANewsroom('Officials told PTI that the scheme had been under discussion for two years.')
+    && citesANewsroom('The minister told news agency ANI that talks would resume.') && citesANewsroom('The toll rose to 12, PTI reported.')
+    && !citesANewsroom('PTI chief Imran Khan was moved to another jail on Friday.') && !citesANewsroom('Heavy rain lashed coastal AP on Friday.'));
+  ok('what leans on the last: a word that points back, or a speaker called only “he”',
+    leansOnTheLast('He was 87.') && leansOnTheLast('However, the court declined to stay the order.')
+    && leansOnTheLast('The move comes days after the ruling.') && leansOnTheLast('“The law is clear,” she said.')
+    && !leansOnTheLast('The court declined to stay the order.') && !leansOnTheLast('Mr. Rao said the law was clear.'));
+
+  const bankCard = fromTheArticle(bank, BANK, { avoid: ['BBC News', 'The Guardian'] });
+  ok('from a page that declares no text: the article’s own sentences', bankCard.length === 3
+    && bankCard[0].startsWith('The Financial Conduct Authority said') && bankCard[1].startsWith('The £47m penalty'));
+  ok('never the next story’s', !bankCard.some(l => /supermarket/.test(l)) && (() => {
+    // Even if a page puts one among the article's paragraphs with no heading.
+    const mixed = { ...bank, paragraphs: [bank.paragraphs[0],
+      'A supermarket chain has been told to refund shoppers who were charged twice at its self-service tills over the summer.',
+      ...bank.paragraphs.slice(1)] };
+    return !fromTheArticle(mixed, BANK, {}).some(l => /supermarket/.test(l));
+  })());
+  ok('half of a quotation is not a sentence', !bankCard.some(l => /sorry|spring/.test(l))
+    && !standsOnACard('“We are sorry, and we are putting it right.') && standsOnACard('“We are sorry, and we are putting it right,” the bank said.'));
+  ok('a figure in pounds and millions is picked out', marksFor(bankCard).includes('£47m') && marksFor(bankCard).includes('240,000'));
+
+  ok('what a page puts between paragraphs is never a line', [
+    'Also read: Why the east coast’s ports are running out of room for the larger container ships.',
+    'Published - December 05, 2026 08:15 pm IST and updated shortly afterwards by the desk.',
+    'Follow us on WhatsApp for the latest updates from the national desk every single morning.',
+    'This story has been updated to include the response of the Ministry of Ports and Shipping.',
+    'Sources told this newspaper that the scheme had been under discussion for nearly two years.',
+    'A view of the container terminal at Paradip port. File photo used for representation only.',
+    'Read the full order at https://example.org/order and the dissent that was filed alongside it.',
+    'We asked the ministry for a response and had not received one by the time of publication.',
+    'INDIA NEWS | PORTS | CABINET DECISIONS | EAST COAST | SHIPPING AND TRADE DESK LATEST',
+  ].every(t => !standsOnACard(t)));
+  ok('and a plain sentence of news is', standsOnACard('The first berths are to open at Paradip, where work on the breakwater began in October.')
+    && standsOnACard('More than 3,000 residents of Málaga province were moved to sports halls overnight.'));
+
+  ok('a figure the headline contradicts is not set beside it', (() => {
+    const body = { whole: true, sure: true, paragraphs: ['An earthquake has killed 40 people in northern Afghanistan, officials say.',
+      'At least 42 people were killed when houses collapsed in two districts, a provincial spokesman said later.',
+      'Rescue teams from Kabul reached the worst-hit valley on Saturday afternoon after the road was cleared.'] };
+    const lines = fromTheArticle(body, 'Earthquake kills 40 in northern Afghanistan, officials say', {});
+    return lines.length === 1 && lines[0].startsWith('Rescue teams');
+  })());
+  ok('with an article read, no third newsroom is drawn on', (() => {
+    const lines = detailsFor([hinduFirst, 'The Election Commission had asked for the hearing to be put off until after the Assembly polls.'],
+      HINDU, { first: hinduFirst, body: { ...hinduBody, paragraphs: hinduBody.paragraphs.slice(0, 2).concat('The SC has now constituted a five-judge Constitution Bench to hear the matter.') } });
+    return lines.length === 2 && !lines.some(l => l.startsWith('The Election Commission had asked'));
+  })());
+  ok('text that came as one run is read only at its opening', (() => {
+    const run = { whole: false, sure: true, paragraphs: [hinduBody.paragraphs.join(' ') + ' What the law says The Act was passed by Parliament in the winter of that year after a walkout.'] };
+    return !fromTheArticle(run, HINDU, {}).some(l => /What the law says/.test(l));
+  })());
+  ok('an article that only says the headline again adds nothing', fromTheArticle({ whole: true, sure: true,
+    paragraphs: ['The Union Cabinet on Thursday approved a port expansion scheme for the east coast.'] }, PORT, {}).length === 0);
+
+  // Reading the article — whose, and what happens when it will not be read
+  const pages = await pagesFromFixtures(PAGES);
+  const asked = [];
+  const counting = async link => { asked.push(link); return pages(link); };
+  const floodTries = [{ link: 'https://example.org/france24/2', title: FLOOD, source: 'France 24' },
+    { link: 'https://bbc.co.uk/news/3', title: FLOOD, source: 'BBC News' },
+    { link: 'https://aljazeera.com/3', title: 'Flooding drives thousands from their homes in southern Spain', source: 'Al Jazeera' }];
+  const second = await readStory(floodTries, { fetchImpl: counting });
+  ok('a newsroom that refuses is passed over for the next', second.article?.source === 'BBC News'
+    && second.tried.length === 1 && second.tried[0].why === 'HTTP 403' && second.tried[0].source === 'France 24');
+  ok('two are asked at most', MOST_TRIES === 2 && asked.length === 2 && (await (async () => {
+    asked.length = 0;
+    const r = await readStory([{ link: 'https://x.example/1', title: FLOOD }, { link: 'https://x.example/2', title: FLOOD },
+      ...floodTries.slice(1)], { fetchImpl: counting });
+    return r.article === null && asked.length === 2;
+  })()));
+  ok('an aggregator’s link is not opened at all', isRoundabout('https://news.google.com/rss/articles/CBMi') && (await (async () => {
+    asked.length = 0;
+    const r = await readStory([{ link: 'https://news.google.com/rss/articles/CBMi', title: FLOOD, source: 'Google News' }, floodTries[1]],
+      { fetchImpl: counting });
+    return r.article?.source === 'BBC News' && asked.length === 1 && /aggregator/.test(r.tried[0].why);
+  })()));
+  ok('a page that is the wrong story is passed over too', (await readStory(
+    [{ link: 'https://example.org/hindustan-times/6', title: 'US tariffs: Exporters seek relief package from finance ministry', source: 'Hindustan Times' }],
+    { fetchImpl: pages })).tried[0].why === 'the page is not about this headline');
+  ok('a fetch that throws is a story with no article, not a failed run', (await readStory(
+    [floodTries[1]], { fetchImpl: async () => { throw new Error('socket hang up'); } })).tried[0].why === 'socket hang up');
+
+  const jobs = [{ key: 'flood', tries: floodTries }, { key: 'bank', tries: [{ link: 'https://bbc.co.uk/business/1', title: BANK, source: 'BBC News' }] },
+    { key: 'port', tries: [{ link: 'https://thehindu.com/1', title: PORT, source: 'The Hindu' }] }, { key: 'none', tries: [] }];
+  let open = 0, most = 0; const perHost = {}; let twice = false;
+  const slow = async link => {
+    const host = new URL(link).hostname;
+    perHost[host] = (perHost[host] || 0) + 1; if (perHost[host] > 1) twice = true;
+    open++; most = Math.max(most, open);
+    await new Promise(r => setTimeout(r, 15));
+    open--; perHost[host]--;
+    return pages(link);
+  };
+  const all = await readStories(jobs, { fetchImpl: slow });
+  ok('every story is answered', all.size === 4 && !!all.get('flood').article && !!all.get('bank').article && !!all.get('port').article && all.get('none').article === null);
+  ok('several pages are open at once, but never two from one site', most > 1 && !twice);
+  const report = readingReport(all);
+  ok('the run says how many were read, and why the rest were not', report.stories === 4 && report.read === 3 && report.reasons.join() === '1 × nobody to ask');
+  ok('there is a clock on the whole of it', (await (async () => {
+    let t = 0;
+    const late = await readStories(jobs.slice(0, 3), { fetchImpl: pages, concurrency: 1, budgetMs: 10, now: () => (t += 6) });
+    const r = readingReport(late);
+    return r.read >= 1 && r.read < 3 && r.reasons.some(x => /ran out of time/.test(x));
+  })()));
+
+  // Reading the article — a page is fetched once
+  const kept = mkdtempSync(join(tmpdir(), 'dv-pages-'));
+  try {
+    let fetched = 0;
+    const once = async link => { fetched++; return pages(link); };
+    const a = await fetchPage('https://thehindu.com/1', { fetchImpl: once, cacheDir: kept });
+    const b = await fetchPage('https://thehindu.com/1', { fetchImpl: once, cacheDir: kept });
+    ok('the second asking is answered from the run’s own copy', a.ok && b.ok && b.kept === true && fetched === 1 && a.html === b.html);
+    const img = await imageFromArticle('https://thehindu.com/1', { source: 'The Hindu', cacheDir: kept,
+      fetchImpl: async () => { fetched++; return { ok: true, status: 200, url: 'https://thehindu.com/1', text: async () => '' }; } });
+    ok('and the photograph is looked for in that copy', fetched === 1 && img.error === 'the article declares no picture');
+    const no1 = await fetchPage('https://example.org/france24/2', { fetchImpl: once, cacheDir: kept });
+    const no2 = await fetchPage('https://example.org/france24/2', { fetchImpl: once, cacheDir: kept });
+    ok('a refusal is kept too: it is not asked for twice', !no1.ok && no2.kept === true && no2.error === 'HTTP 403' && fetched === 2);
+    let tries = 0;
+    const flaky = async () => { tries++; throw Object.assign(new Error('aborted'), { name: 'AbortError' }); };
+    await fetchPage('https://slow.example/a', { fetchImpl: flaky, cacheDir: kept });
+    const again = await fetchPage('https://slow.example/a', { fetchImpl: flaky, cacheDir: kept });
+    ok('a page that was only slow is asked again', tries === 2 && again.error === 'timed out' && !again.kept);
+    ok('with nowhere to keep it, it is simply fetched', (await fetchPage('https://thehindu.com/1', { fetchImpl: pages })).ok
+      && !(await fetchPage('', { fetchImpl: pages })).ok);
+  } finally { rmSync(kept, { recursive: true, force: true }); }
+
+  // Reading the article — from the feeds to the card
+  const item = (source, title, link, summary = '') => ({ source, title, link, summary });
+  const hinduItem = item('The Hindu', PORT, 'https://thehindu.com/1', 'The scheme was cleared on Thursday.');
+  const ndtvItem = item('NDTV', 'Cabinet approves port expansion scheme for the east coast', 'https://ndtv.com/1', 'Ministers cleared the proposal.');
+  const portCluster = { lead: hinduItem, items: [hinduItem, ndtvItem], sourceNames: ['The Hindu', 'NDTV'] };
+  ok('the article asked for first is the one whose headline is shown', whoToRead(portCluster).map(t => t.source).join() === 'The Hindu,NDTV'
+    && whoToRead(portCluster)[0].title === PORT);
+  ok('or the one whose line the card already carries', (() => {
+    const withLine = item('NDTV', ndtvItem.title, ndtvItem.link, 'The scheme will add four deep-water berths at two ports on the Bay of Bengal by the end of the decade.');
+    return whoToRead({ ...portCluster, items: [hinduItem, withLine] })[0].source === 'NDTV';
+  })());
+  ok('never a report about something else that is in the cluster', (() => {
+    const other = item('Mint', 'Cabinet reshuffle expected before the Budget session', 'https://mint.example/9');
+    return !whoToRead({ ...portCluster, items: [hinduItem, other] }).some(t => t.source === 'Mint');
+  })());
+  ok('before it is read, this story has no second card', secondCardFor(portCluster, PORT).summary === null);
+  const readPort = (await readStory(whoToRead(portCluster), { fetchImpl: pages })).article;
+  const card = secondCardFor({ ...portCluster, article: readPort }, PORT);
+  ok('once it is read, it has one — three lines of the article’s own', card.summaryFrom === 'article' && card.readFrom === 'The Hindu'
+    && card.details.length === 3 && card.summary === card.details[0] && card.summary.startsWith('Ports Minister R. Anand'));
+  ok('the page’s description is not used when it is the headline again', !card.details.some(l => l.startsWith('The Union Cabinet has cleared')));
+  ok('and it is drawn: a paragraph a line, the figure picked out', (() => {
+    const story = { display: PORT, headline: PORT, category: 'INDIA', source: 'The Hindu · NDTV', sourceNames: ['The Hindu', 'NDTV'], ...card };
+    const drawn = composeDetail(story, { theme: 'paper', ratio: '4:5' });
+    return drawn.kind === 'detail' && drawn.params.detail.split('\n').length === 3 && (drawn.params.mark || []).includes('₹18,400 crore');
+  })());
+  ok('a story whose feed gave it a line keeps that line first', (() => {
+    const lead = item('The Hindu', HINDU, 'https://thehindu.com/sc', hinduFirst);
+    const c = secondCardFor({ lead, items: [lead], sourceNames: ['The Hindu'], article: { ...hinduBody, source: 'The Hindu' } }, HINDU);
+    return c.summaryFrom === 'standfirst' && c.summary === hinduFirst && c.details.length === 3;
+  })());
+  ok('a line that cites a newsroom no longer costs the story its card', (() => {
+    const lead = item('The Hindu', HINDU, 'https://thehindu.com/sc', 'The Bench will take up the matter on December 8, the registry told Reuters on Friday.');
+    const c = secondCardFor({ lead, items: [lead], sourceNames: ['The Hindu'], article: { ...hinduBody, source: 'The Hindu' } }, HINDU);
+    return c.summaryFrom === 'article' && !c.details.some(l => /Reuters/.test(l)) && c.details.length >= 2;
+  })());
+  ok('with no article, the card is what it was', (() => {
+    const lead = item('The Hindu', HINDU, 'https://thehindu.com/sc', hinduFirst);
+    const c = secondCardFor({ lead, items: [lead], sourceNames: ['The Hindu'], article: null }, HINDU);
+    return c.summary === hinduFirst && c.details.length === 1 && !('readFrom' in c);
+  })());
+}
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

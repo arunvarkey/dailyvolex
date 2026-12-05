@@ -259,8 +259,9 @@ the rest of the summary the first line came from, and what the story's other
 newsrooms said.
 
 - The first line is the one it always was (`standfirstFor`). Then the next
-  sentences of that same summary, and at most one from another newsroom's:
-  more than that is the channel assembling an account nobody wrote.
+  sentences of that same summary; then the article's own opening (below);
+  and, only where no article was read, at most one from another newsroom's
+  summary: more than that is the channel assembling an account nobody wrote.
 - Every line is a whole sentence (`splitSentences` knows a sentence does not
   end at "M.M." or "Dr."), is not the headline or another line again, names
   no outlet, and does not give a different figure for something another line
@@ -275,6 +276,61 @@ newsrooms said.
   of an institution (`sameStory` in `lib/select.mjs`). On 2026-12-05 a
   headline about a Supreme Court bench went out over a line about a
   different Supreme Court story; that is the rule that was missing.
+
+### Reading the article — where the rest of a second card comes from
+
+A feed gives a story a headline and, with luck, one sentence. On the day the
+second card was widened to three lines, thirteen of the evening's
+thirty-eight stories had no second line at all and none had more than one —
+the lines were not in the feeds to be had. They are on the page each story
+was published on, which the build already opens for the photograph. So the
+article of every chosen story is read, and its opening is what the second
+card is made from.
+
+- **Whose article** (`whoToRead` in `lib/secondcard.mjs`): the newsroom whose
+  line the card already carries, then the one whose headline is shown, then
+  the cluster's others — only reports about the same thing as the headline.
+  Two are asked at most; six pages are open at once, never two from one
+  site; and the whole of it has ninety seconds (`lib/reading.mjs`). A story
+  that is not read goes out as it did before, with what its feed gave it.
+- **A page is fetched once a run** (`lib/pages.mjs`, kept under `work/`): the
+  photograph is on the same page, and asking twice is twice the reason to be
+  refused. The request is what it was — a browser's headers, one try,
+  nothing that goes round a wall (`lib/agent.mjs`).
+- **Which paragraphs are the article** (`lib/articletext.mjs`). A paragraph
+  is the article's when it is a `<p>` on the page *and* its words are in the
+  text the newsroom declares in the page's structured data (`articleBody`).
+  Where a page declares none, the article is the densest run of prose inside
+  its `<article>`, no further than the first heading, and every sentence
+  taken from it must share a word that matters with the headline or the
+  opening paragraph (`sure: false`). Where a page has no paragraphs, the
+  declared text is used, cut only where the newsroom cut it — and if it came
+  as one run, only its first three sentences are looked at, because a
+  cross-head may be lying in the rest.
+- **And that it is the right article**: most of the headline's own words
+  must be in it. A consent page, a "not found", a live blog and an
+  aggregator's redirect are not read as articles.
+- **Which sentences** (`lib/detail.mjs`): from the top, in the order they
+  were written, eight sentences down at most. The one that says the headline
+  again is passed over. A sentence that leans on the one before it ("He
+  said…", "However…") is printed only with it, and never across a
+  cross-head. Nothing a page puts between paragraphs is a sentence ("also
+  read", a dateline, a caption, "this newspaper", the newsroom's own "we");
+  half a quotation is not one; nor is one that names or cites a newsroom —
+  "told PTI" included. Then the rules every line already had: not said
+  twice, no second figure for the same thing, 520 characters a card.
+- **How many newsrooms on a card**: two at most — the first line's, and the
+  article's — and what is taken from an article is taken in the order it
+  was written. With an article read, no third newsroom's summary is drawn on.
+- A story records whose article was read (`readFrom`) and where its first
+  line came from (`summaryFrom`: `standfirst`, `headline` or `article`). The
+  build says in its summary how many articles were read and why the others
+  were not, which is how a newsroom that has started refusing is noticed.
+- The sample build and the tests read pages kept in
+  `automation/fixtures/pages` (`pagesFromFixtures`), so none of this needs a
+  network to be checked — and the first run of those fixtures is what caught
+  a sentence citing an agency, and a teaser for another story at the foot of
+  a page being read as part of the article.
 
 ### The evening round-up — the day's headlines, as Stories
 
@@ -455,6 +511,12 @@ is built, tested when it is, and written up here when it lands.
    is drawn.
 5. **The round-up's closing frame can point at the page** once the link is
    in the bio, and a story the owner adds by hand can carry a link sticker.
+6. **Watch what the article reading reads.** Each build says how many
+   articles were read and why the rest were not. After a few days of that:
+   which newsrooms refuse, which pages declare no text, and whether any
+   line on a card should not have been there — and tighten from what is
+   found, not from guesses. The owner's approval screen could also say
+   whose article a second card was read from (`readFrom` is recorded).
 
 ## What still grows
 

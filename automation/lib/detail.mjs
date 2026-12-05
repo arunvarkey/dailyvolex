@@ -36,7 +36,7 @@ import { figuresByKind } from './narrative.mjs';
 export const MOST_LINES = 3;
 /* How much a card will hold and still be read rather than looked at. About
    seventy words: what the newspaper's own card ran to. */
-export const ROOM = 430;
+export const ROOM = 520;
 
 /* A wire's dateline — "BANJUL, Dec 5 -", "NEW DELHI (Reuters) –" — is
    addressed to a sub-editor, and one went onto a card at the head of a
@@ -76,6 +76,161 @@ export function disagrees(line, others = []) {
   return false;
 }
 
+/* ── A sentence that can stand on a card ──────────────────────────
+ *
+ * The sentences now come from the article as well as from the feed, and an
+ * article's page has things between its paragraphs that are not the story.
+ * lib/articletext.mjs keeps to the article's own paragraphs; this is the
+ * second look, a sentence at a time, at what is about to be printed.
+ */
+const NOT_THE_STORY = new RegExp('(?:' + [
+  'also read', 'read more', 'read also', 'read\\s*[:|]', 'watch\\s*[:|]', 'see also', 'click here', 'tap here',
+  'click to', 'subscribe', 'newsletter', 'sign up', 'sign in', 'log in', 'follow us', 'follow our', 'whatsapp',
+  'telegram', 'download (?:the|our)', 'our app', 'google news', 'published(?: on)?\\s*[-:–]', 'updated(?: on)?\\s*[-:–]',
+  'first published', 'last updated', 'with inputs from', 'agency inputs', 'inputs from agenc', 'not been edited',
+  'syndicated feed', 'auto-?generated', 'file photo', 'photo credit', 'image credit', 'photo\\s*:', 'image\\s*:',
+  'representative image', 'representational', 'getty images', 'advertisement', 'story continues', 'continue reading',
+  'catch all the', 'stay tuned', 'disclaimer', 'all rights reserved', 'terms of use', 'privacy policy', 'cookies',
+  'share this', 'comments? below',
+  'this (?:article|story|report|copy|piece|page|newspaper|correspondent|reporter|website|channel|publication|portal)', "editor['’]s note", 'live updates',
+  'top stories', 'trending', 'you may also', 'recommended', 'sponsored', 'in pics', 'explained\\s*:',
+].join('|') + ')', 'i');
+
+function balanced(s) {
+  const count = re => (s.match(re) || []).length;
+  return count(/“/g) === count(/”/g) && count(/"/g) % 2 === 0 && count(/\(/g) === count(/\)/g);
+}
+
+/* Whole, plain, and the story's own. */
+export function standsOnACard(s, { min = 40, max = 240 } = {}) {
+  const t = String(s || '');
+  if (t.length < min || t.length > max) return false;
+  if (/(…|\.\.\.)["”’')\]]*$/.test(t) || /\?["”’')\]]*$/.test(t)) return false;   // a teaser; a hook
+  if (!/^["“‘'(]?[A-Z0-9₹$£€]/.test(t)) return false;                              // starts like a sentence
+  if (t.split(/\s+/).length < 7) return false;
+  if (!balanced(t)) return false;                       // half of a quotation
+  if (/[|»›•→←©]|https?:|www\.|\S@\S|(?:^|\s)[@#]\w/.test(t)) return false;        // furniture, links, handles
+  if (NOT_THE_STORY.test(t)) return false;
+  const letters = t.replace(/[^A-Za-z]/g, '');
+  if (letters && t.replace(/[^A-Z]/g, '').length / letters.length > 0.4) return false;   // set in capitals
+  // The newsroom speaking for itself — "we asked", "our reporter" — outside
+  // anybody's quotation. On this channel's card that "we" would be this channel.
+  if (!/["“”]/.test(t) && /\b(?:I|We|we|Our|our|us|My|my)\b/.test(t)) return false;
+  return true;
+}
+
+/* A sentence that leans on the one before it: it opens on a word that
+   points back, or it quotes somebody it calls only "he". Printed without
+   that sentence it is about nobody. */
+const POINTS_BACK = new RegExp('^["“‘\'(]?(?:' + [
+  'He', 'She', 'They', 'It', 'Its', 'His', 'Her', 'Hers', 'Their', 'Them', 'This', 'That', 'These', 'Those', 'Such',
+  'Both', 'Neither', 'Either', 'Another', 'Others?',
+  'The (?:former|latter|same|move|decision|statement|remarks?|comments?|announcement|development|incident|duo|trio|pair|two|three|four|five)',
+  'However', 'But', 'And', 'Or', 'Nor', 'So', 'Yet', 'Still', 'Also', 'Then', 'Thus', 'Hence', 'Therefore',
+  'Meanwhile', 'Moreover', 'Furthermore', 'Further', 'Additionally', 'Besides', 'Instead', 'Otherwise',
+  'Afterwards?', 'Thereafter', 'Subsequently', 'Similarly', 'Likewise', 'Nevertheless', 'Nonetheless',
+  'Accordingly', 'Consequently', 'In addition', 'In response', 'In turn', 'In contrast', 'In fact', 'Indeed',
+  'As a result', 'As such', 'At the same time', 'On the other hand', 'For (?:this|that|his|her|their)',
+  'With (?:this|that)', 'After (?:this|that|which)', 'Following (?:this|that|which)', 'Of (?:these|them|those)',
+  'Among (?:them|these|those)', 'According to (?:him|her|them|it)', 'Since then', 'By then', 'Until then',
+  'Even so', 'Even then', 'That said', 'To this', 'On (?:this|his|her|their)',
+].join('|') + ')\\b');
+const SPEAKER_UNNAMED = /\b(?:he|she|they)\s+(?:also\s+)?(?:said|added|told|noted|stated|claimed|alleged|wrote|posted|tweeted|argued|warned|asked|explained|recalled|maintained|remarked|observed|stressed|says|adds)\b/i;
+export const leansOnTheLast = s => POINTS_BACK.test(String(s || '')) || SPEAKER_UNNAMED.test(String(s || ''));
+/* …and on a person in it, whom this sentence does not name. */
+const leansOnAPerson = s => /^["“‘'(]?(?:He|She|They|His|Her|Hers|Their|Them)\b/.test(String(s || ''))
+  || SPEAKER_UNNAMED.test(String(s || ''));
+
+const ENDS = /[.!?]["”’')\]]*$/;
+/* How far down an article the card reads. The top of a report is the news;
+   further down is background, and then other people's reactions. */
+const LOOK = 8;
+/* Where an article's text came as one run of words with no paragraph ends
+   (lib/articletext.mjs says so), only its opening is certain to be free of
+   a cross-head run into a sentence. */
+const LOOK_UNCUT = 3;
+/* And where nothing but the page's layout says the paragraphs are the
+   article (the newsroom declared no text), not as far — and each sentence
+   has to be on the story's own thread: it shares a word that matters with
+   the headline, with the article's opening, or with a line already on the
+   card. A teaser for another story at the foot of a page shares none. */
+const LOOK_UNSURE = 6;
+/* A newspaper's sentence runs longer than a feed's line. */
+const BODY_MAX = 300;
+
+const SMALL = new Set(('that this with from have been were will said would could should their there after before'
+  + ' about which where when over into than they them also more most year years people last first what while'
+  + ' against between because during under other some such only just very much many each every being does did'
+  + ' told says made make take took week month today monday tuesday wednesday thursday friday saturday sunday').split(' '));
+const threadWords = text => new Set(String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ')
+  .filter(w => w.length > 3 && !SMALL.has(w)).map(w => w.replace(/(?:es|s|ed|ing)$/, '')));
+
+/* An article's sentences, top first, with a null wherever the run is
+   broken: a paragraph that is not prose — a cross-head, a caption. */
+function sentencesOfBody(body) {
+  const out = [];
+  const look = body?.whole === false ? LOOK_UNCUT : body?.sure === false ? LOOK_UNSURE : LOOK;
+  for (const paragraph of body?.paragraphs || []) {
+    if (out.filter(Boolean).length >= look) break;
+    const text = withoutDateline(String(paragraph || '').trim());
+    if (!ENDS.test(text)) { out.push(null); continue; }
+    for (const s of splitSentences(text)) out.push(s);
+  }
+  let n = 0;
+  return out.filter(s => s === null || ++n <= look);
+}
+
+/* What an unsure article's sentences have to share a word with: the
+   headline and the article's own opening paragraph. Null when the newsroom declared
+   the text itself — then it is the article, and is not asked to prove it. */
+function threadOf(body, headline) {
+  if (body?.sure !== false) return null;
+  const opening = (body.paragraphs || []).find(Boolean) || '';
+  return threadWords(`${headline} ${opening}`);
+}
+
+/* The one loop every source goes through. Reads sentences in the order they
+   were written and puts on the card the ones that add to it — keeping track
+   of whether the sentence before is on the card (or says what the card
+   already says), because some sentences cannot be printed without it. */
+function taking({ chosen, headline, avoid, most, room }) {
+  const used = () => chosen.reduce((n, c) => n + c.length, 0);
+  const same = (c, s) => c === s || overlap(c, s) > 0.6 || norm(c).includes(norm(s)) || norm(s).includes(norm(c));
+  return (sentences, { limit = Infinity, max = 240, firstMax = max, thread = null } = {}) => {
+    /* What the sentence before this one is to the card:
+         PRINTED  it is the line just above where this one would go;
+         SAID     the card says it already — the headline does, or a line;
+         nothing  it is not on the card.
+       A sentence that points back at a thing ("It also…", "The move…",
+       "However…") can follow either. One that points back at a person
+       ("He said…", "…, she added.") needs that person printed on the line
+       above: a headline says what happened, and often not who said so. */
+    const PRINTED = 2, SAID = 1;
+    let before = 0, got = 0;
+    for (const s of sentences) {
+      if (chosen.length >= most || got >= limit) break;
+      if (s === null) { before = 0; continue; }
+      if (thread) {
+        const on = new Set([...thread, ...chosen.flatMap(c => [...threadWords(c)])]);
+        if (![...threadWords(s)].some(w => on.has(w))) { before = 0; continue; }
+      }
+      // Said already — by a line that is on the card, or by the headline.
+      const twin = chosen.findIndex(c => same(c, s));
+      if (twin >= 0) { before = twin === chosen.length - 1 ? PRINTED : SAID; continue; }
+      if (sameThing(s, headline)) { before = SAID; continue; }
+      if (!standsOnACard(s, { max: chosen.length ? max : Math.min(max, firstMax) })
+          || namesAnOutlet(s, avoid) || citesANewsroom(s)
+          || disagrees(s, [headline, ...chosen])) { before = 0; continue; }
+      if (leansOnAPerson(s) ? before < PRINTED : leansOnTheLast(s) && before < SAID) { before = 0; continue; }
+      if (used() + s.length > room) { before = 0; continue; }
+      chosen.push(s);
+      got++;
+      before = PRINTED;
+    }
+    return got;
+  };
+}
+
 /* The lines of the second card.
  *
  *   texts     every summary the story's newsrooms published — raw, as the
@@ -83,39 +238,52 @@ export function disagrees(line, others = []) {
  *   headline  the one on the first card
  *   first     the line the card already carries (lib/voice.mjs chose it)
  *   avoid     the newsrooms' names
+ *   body      the article, read: { paragraphs, whole } (lib/articletext.mjs)
  *
  * Returns `first` and then up to two more. Always `first` first, unchanged:
  * this adds to the card and does not re-decide it.
+ *
+ * Where the rest come from, in order:
+ *   1. the summary `first` came from — its next sentence follows it;
+ *   2. the article, from the top, in the order it was written;
+ *   3. failing an article, one sentence from another newsroom's summary.
+ *
+ * So a card carries at most two newsrooms' words, and whatever it takes from
+ * one of them it takes in the order that newsroom wrote it. More than that
+ * is the channel assembling an account of its own out of other people's
+ * sentences, with nobody having written it in that order.
  */
 export function detailsFor(texts, headline, { first = '', avoid = [], most = MOST_LINES, room = ROOM,
-                                                 fromOthers = 1 } = {}) {
+                                                 fromOthers = 1, body = null } = {}) {
   const chosen = first ? [first] : [];
   if (!first) return chosen;
-  let used = first.length, borrowed = 0;
-  // The summary the first line came from, first: its next sentence follows.
+  const take = taking({ chosen, headline, avoid, most, room });
   const head = norm(first).slice(0, 40);
   const itsOwn = t => norm(withoutDateline(plainText(t))).includes(head);
-  const ordered = [...new Set((texts || []).map(t => String(t || '')).filter(Boolean))]
-    .sort((a, b) => (itsOwn(b) ? 1 : 0) - (itsOwn(a) ? 1 : 0) || b.length - a.length);
-  for (const text of ordered) {
-    /* Sentences one newsroom wrote one after another belong together. One
-       from somebody else's report adds what the first left out; two is the
-       channel assembling an account of its own out of other people's
-       sentences, with nobody having written it in that order. */
-    const other = !itsOwn(text);
-    for (const s of sentencesOf(text)) {
-      if (chosen.length >= most) return chosen;
-      if (other && borrowed >= fromOthers) break;
-      if (used + s.length > room) continue;
-      if (chosen.some(c => c === s || overlap(c, s) > 0.6 || norm(c).includes(norm(s)) || norm(s).includes(norm(c)))) continue;
-      if (sameThing(s, headline)) continue;
-      if (namesAnOutlet(s, avoid) || citesANewsroom(s)) continue;
-      if (disagrees(s, [headline, ...chosen])) continue;
-      chosen.push(s);
-      used += s.length;
-      if (other) borrowed++;
+  const summaries = [...new Set((texts || []).map(t => String(t || '')).filter(Boolean))];
+  const sentences = t => splitSentences(withoutDateline(plainText(t)));
+
+  for (const text of summaries.filter(itsOwn)) take(sentences(text));
+  const fromArticle = body ? take(sentencesOfBody(body), { max: BODY_MAX, thread: threadOf(body, headline) }) : 0;
+  if (!fromArticle) {
+    let borrowed = 0;
+    for (const text of summaries.filter(t => !itsOwn(t)).sort((a, b) => b.length - a.length)) {
+      if (borrowed >= fromOthers) break;
+      borrowed += take(sentences(text), { limit: fromOthers - borrowed });
     }
   }
+  return chosen;
+}
+
+/* A second card for a story whose feeds gave it none: the article's own
+   opening, past the sentence that only says the headline again. The first
+   of these is held to what a first line always was — short enough to be
+   read as one. Returns [] when the article has nothing to add. */
+export function fromTheArticle(body, headline, { avoid = [], most = MOST_LINES, room = ROOM } = {}) {
+  const chosen = [];
+  if (!body?.paragraphs?.length) return chosen;
+  taking({ chosen, headline, avoid, most, room })(sentencesOfBody(body),
+    { max: BODY_MAX, firstMax: 240, thread: threadOf(body, headline) });
   return chosen;
 }
 const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -133,7 +301,7 @@ const MONTH = '(?:January|February|March|April|May|June|July|August|September|Oc
 const DAY = '\\d{1,2}(?:st|nd|rd|th)?';
 const DATE = new RegExp(`\\b(?:${DAY}\\s+${MONTH}|${MONTH}\\s+${DAY})(?:,?\\s+\\d{4})?(?![\\w-])`, 'g');
 // A comma is part of a figure only between its digits: "4,490", not "30,".
-const FIGURE = /(?:₹\s?|Rs\.?\s?|US\$\s?|\$\s?|£\s?|€\s?)?(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?(?:\s?%|\s(?:per cent|percent|crore|lakh|million|billion|trillion|bps|basis points)\b)?/g;
+const FIGURE = /(?:₹\s?|Rs\.?\s?|US\$\s?|\$\s?|£\s?|€\s?)?(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?(?:\s?%|(?:m|bn|tn|k)\b|\s(?:per cent|percent|crore|lakh|million|billion|trillion|bps|basis points)\b)?/g;
 
 export function marksFor(lines, { most = 5 } = {}) {
   const out = [];

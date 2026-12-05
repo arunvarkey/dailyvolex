@@ -33,6 +33,8 @@ const ROOT = join(HERE, '..');
    no business in a commit — see docs/ARCHITECTURE.md. Everything under work/
    is git-ignored, which is the whole point of it. */
 const WORK_PHOTOS = join(ROOT, 'work', 'photos');
+/* Pages kept from earlier in the run — lib/pages.mjs. */
+const WORK_PAGES = join(ROOT, 'work', 'pages');
 
 /* JPEG, not PNG. A card is a photograph or a gradient behind type, which is
    what JPEG is for: the same slides came to 10.5 MB as PNG and 1.6 MB at
@@ -182,12 +184,14 @@ function carriersOf(story) {
  * Fetching costs a request per outlet, so this is not called while a feed
  * picture is still in play — only when there is none, or when the feed only
  * offered thumbnails too small for the card. */
-export async function articlePhotos(story, { fetchImpl } = {}) {
+export async function articlePhotos(story, { fetchImpl, pages = null } = {}) {
   const out = [];
   const refused = [];
   for (const c of carriersOf(story)) {
     const got = await imageFromArticle(c.link,
-      { source: c.source || story.source, ...(fetchImpl ? { fetchImpl } : {}) });
+      { source: c.source || story.source, ...(fetchImpl ? { fetchImpl } : {}),
+        // The page as it was read a moment ago for its text, if it was.
+        ...(pages ? { cacheDir: pages } : {}) });
     if (!got.image) { refused.push(`${c.source || '?'}: ${got.error}`); continue; }
     for (const url of [...biggerVariants(got.image.url), got.image.url])
       out.push({ ...got.image, url });
@@ -420,6 +424,7 @@ async function main() {
     noPhotos: process.argv.includes('--no-photos'),
     // Library only, for comparing coverage with and without.
     noArticlePhotos: process.argv.includes('--no-article-photos'),
+    pages: WORK_PAGES,
   };
 
   const edition = await load(ROOT, arg('edition'));

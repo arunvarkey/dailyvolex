@@ -25,6 +25,7 @@
 /* Where a page declares its own illustration, best first. og:image is what
    every social platform reads, so it is the one outlets actually maintain. */
 import { browserHeaders } from './agent.mjs';
+import { fetchPage } from './pages.mjs';
 
 const META = [
   /<meta[^>]+property=["']og:image(?::url)?["'][^>]+content=["']([^"']+)["']/i,
@@ -122,15 +123,46 @@ export function creditFor(source, pageUrl) {
   catch { return null; }
 }
 
+/* The picture a page that has been read declares, as a result. */
+function fromPage(html, pageUrl, link, source) {
+  const url = imageUrlFrom(html, pageUrl);
+  if (!url) return { image: null, error: 'the article declares no picture' };
+
+  const credit = creditFor(source, link);
+  if (!credit) return { image: null, error: 'no outlet to credit the picture to' };
+
+  return {
+    image: {
+      url,
+      credit,
+      // Said plainly in the data: this is the outlet's own photograph, used
+      // without a licence, and the approval issue shows it as such.
+      licence: 'publisher',
+      pageUrl: link,
+      source: String(source || '').split('·')[0].trim() || null,
+    },
+    error: null,
+  };
+}
+
 /* Fetch the article and read the picture it declares.
  *
  * Never throws: a story with no picture is a story over a backdrop, and a
  * run that dies because one newspaper was slow is a run with no post. */
 export async function imageFromArticle(link, {
-  source = '', fetchImpl = fetch, timeoutMs = 8000,
+  source = '', fetchImpl = fetch, timeoutMs = 8000, cacheDir = null,
 } = {}) {
   if (!link || !/^https?:/i.test(link))
     return { image: null, error: 'the story carries no link to read' };
+
+  /* The page may have been opened already in this run, to read what the
+     article says (lib/reading.mjs). Then it is not asked for again: the
+     copy that was kept is read — lib/pages.mjs says why that matters. */
+  if (cacheDir) {
+    const page = await fetchPage(link, { fetchImpl, timeoutMs, cacheDir });
+    if (!page.ok) return { image: null, error: page.error || 'not read' };
+    return fromPage(page.html.slice(0, 200_000), page.url || link, link, source);
+  }
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -150,24 +182,7 @@ export async function imageFromArticle(link, {
     // Only the head is needed — og:image lives in it — and some front pages
     // are megabytes of markup.
     const html = (await res.text()).slice(0, 200_000);
-    const url = imageUrlFrom(html, res.url || link);
-    if (!url) return { image: null, error: 'the article declares no picture' };
-
-    const credit = creditFor(source, link);
-    if (!credit) return { image: null, error: 'no outlet to credit the picture to' };
-
-    return {
-      image: {
-        url,
-        credit,
-        // Said plainly in the data: this is the outlet's own photograph, used
-        // without a licence, and the approval issue shows it as such.
-        licence: 'publisher',
-        pageUrl: link,
-        source: String(source || '').split('·')[0].trim() || null,
-      },
-      error: null,
-    };
+    return fromPage(html, res.url || link, link, source);
   } catch (err) {
     return { image: null,
              error: err?.name === 'AbortError' ? 'timed out' : String(err?.message || err) };

@@ -187,8 +187,19 @@ const CITED = ['Xinhua', 'Reuters', 'AFP', 'Agence France-Presse', 'Associated P
   'Hindustan Times', 'Times of India', 'India Today', 'Politico', 'Axios', 'Geo News'];
 const CITED_RE = new RegExp(`(^|[^A-Za-z0-9])(${CITED
   .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})([^A-Za-z0-9]|$)`);
+/* The agencies whose names are also something else — PTI is a party in
+   Pakistan, AP a state in India — are refused only where the sentence uses
+   one as a source: "told PTI", "PTI reported", "news agency PTI", "(AP)".
+   An article quotes its wire in the second paragraph more often than not,
+   and until articles were read there was no second paragraph to quote it. */
+const ALSO_A_WORD = '(?:PTI|AP|UNI)';
+const CITED_AS_A_SOURCE = new RegExp(
+  `\\b(?:told|tells|informed|quoted by|cited by|reported by|according to|news agency|wire service)\\s+(?:the\\s+)?(?:news agency\\s+)?${ALSO_A_WORD}\\b`
+  + `|\\b${ALSO_A_WORD}\\s+(?:reported|reports|quoted|said|says|news|videos?|photo|file)\\b`
+  + `|\\(${ALSO_A_WORD}\\)`);
 export function citesANewsroom(line) {
-  return CITED_RE.test(String(line || ''));
+  const text = String(line || '');
+  return CITED_RE.test(text) || CITED_AS_A_SOURCE.test(text);
 }
 
 export function standfirstFor(candidates, headline, { avoid = [], statements = false } = {}) {
