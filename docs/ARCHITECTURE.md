@@ -145,15 +145,25 @@ builder, and none of the three posts anything.
 
 ### When a post goes out
 
-The channel posts **one an hour**, from 07:00 to 22:30 in India. Approving is
+The channel posts **one every half hour, in the hours India is on its
+phone**: 07:00–10:00, 12:00–15:00 and 17:00–23:00, Indian time. Approving is
 "post this at its time", not "post this second", and `lib/timing.mjs` is the
-whole rule: posts approved together go out an hour apart, the first at once
-if nothing has gone out in the last hour; at night they wait for seven; when
-the day has not room for an hour each they are closer (never under twenty
-minutes) and what still does not fit is the morning's; a second batch goes in
-between the first, on the half hours, rather than queue behind older news.
-`now` on the end of an approval, a breaking story and a correction never
-wait. The app loads that same file to say the time under the button.
+whole rule: posts approved together go out half an hour apart, the first at
+once if nothing has gone out in the last half hour; outside the hours they
+wait for the next stretch — two hours at most by day, overnight for seven;
+when what is left of the day's hours has not room for half an hour each they
+are closer (never under fifteen minutes), but a stretch that is ending is
+not a reason to hurry, and what does not fit in it goes out in the next; a
+second batch goes in between the first, on the quarter hours, rather than
+queue behind older news. `now` on the end of an approval, a breaking story
+and a correction never wait. The app loads that same file to say the time
+under the button.
+
+It was one stretch, 07:00 to 22:30, flat. The owner asked for posts to go
+out when people are active. The three stretches are a judgement from other
+people's numbers — the published studies agree on the Indian evening and on
+little else — and they are three lines in `WINDOWS`. What should move them
+is the channel's own numbers (see "What is next").
 
 The waiting is done **by the run the approval started**. `approve.yml` is
 `decide` → `wait` → `wait-more` → `publish`, and it still has no trigger but
@@ -249,6 +259,37 @@ as `framing` and shown to the owner — the approval issue and the app's Today
 tab — and never published. It refuses nothing. It steers one choice: which
 outlet's wording goes on the card (`plainestWording`), and whether an outlet
 counts toward corroboration when its owner is the story (it does not).
+
+### India first, and the channel's beat
+
+The owner's instruction, a day into thirty posts a day: the channel is for
+India and the world, and it has a point of view — it is for young people in
+India, and it leads with what they come for.
+
+- **India and the world have about seven places in ten** of every edition
+  (`USUAL` in `shortlist.mjs`: 14 and 8 of the morning's 31). Each subject
+  desk keeps a desk, with its best story or two, rather than a share. The
+  evening round-up is five from India, three from abroad, and one from any
+  other desk if those are short.
+- **The beat** (`automation/beat.json`, `lib/beat.mjs`) is a list of
+  subjects in plain words — jobs, exams, students, the cost of living,
+  rights, protest, the vote, air and climate, and those in power being
+  questioned — and a share of the India desk (four places in ten, never
+  more than half) kept for stories on them, best first by the same ranking
+  as everything else. The front of the desk, a third of it at the least, is
+  still the day's news by importance.
+- **What the beat does not do.** It does not lower the bar: two independent
+  newsrooms, and the rest, for every story. It does not write, reword or
+  shorten anything — what is printed is what was published, and that has no
+  exception for a story the channel cares about. It does not keep a story
+  off the desk. And it is not hidden from the one person who approves:
+  every story on the beat says so, with the subject, in the app and on the
+  approval issue (`beat`, `beatPick`) — and nowhere a reader sees.
+- A point of view is in what a newsroom chooses to cover. It is never in
+  changing what was said, and nothing in this repository can do that.
+- This repository is public (Meta fetches the cards from it), so the list
+  of subjects is too. It says what the channel covers first; it is written
+  to be readable by anyone.
 
 ### The second card — what more was published
 
@@ -548,7 +589,17 @@ is built, tested when it is, and written up here when it lands.
    is drawn.
 5. **The round-up's closing frame can point at the page** once the link is
    in the bio, and a story the owner adds by hand can carry a link sticker.
-6. **Keep reading what the article reading reads.** It was done three
+6. **Let the channel's own numbers set its hours.** The posting hours are
+   three stretches chosen from published studies. Once the insights stage
+   has a few weeks of posts with their reach, the hour a post went out is
+   in the record beside it: which stretches earn their places, and whether
+   the two lulls are lulls for this audience, should be read from that —
+   and from Instagram's own "when your followers are online", which the
+   owner can see today.
+7. **The beat, watched.** After a week: how many places a day it gave, to
+   which subjects, and how those posts did against the rest. The list is
+   the owner's to change; the share is one number.
+8. **Keep reading what the article reading reads.** It was done three
    times on the day it was built, and each time found something. Run the
    probe again after a few days of real editions, and whenever a card looks
    wrong: which newsrooms refuse (NDTV, France 24 and the South China

@@ -6,23 +6,32 @@
  * India, to an audience that was asleep, seventeen minutes apart.
  *
  * So an approval is "post this at its time", and this file is what its time
- * is. The channel posts ONE EVERY HALF HOUR, through the day in India —
- * thirty-two places a day, for the thirty posts a day the owner asked the
- * channel to be: a channel that always has something new, not six things at
- * seven and nothing till evening. (It was one an hour for a morning.)
+ * is. The channel posts ONE EVERY HALF HOUR, in the hours India is on its
+ * phone:
  *
- *   The day.   07:00 to 22:30, Indian time. An approval outside it waits
- *              for seven in the morning.
+ *   The hours. 07:00–10:00, 12:00–15:00 and 17:00–23:00, Indian time: the
+ *              morning before work and college, the middle of the day, and
+ *              the evening — the longest of the three, because it is the
+ *              one every study of when Indians use Instagram agrees on. It
+ *              was one stretch, seven to half past ten, with a post every
+ *              half hour through all of it; the owner asked for the posts
+ *              to go out when people are active, and in the two lulls they
+ *              are not. An approval outside the hours waits for the next
+ *              of them: two hours at most by day, and overnight for seven.
  *
  *   Half an    Posts approved together go out half an hour apart, the first
  *   hour.      at once if nothing has gone out in the last half hour. If
- *              there is not room left in the day for half an hour each,
- *              they are closer — 20, never under 15 minutes.
+ *              what is left of the day's hours has not room for half an
+ *              hour each, they are closer — 20, never under 15 minutes.
  *
  *   Between.   A second batch does not queue behind the first: the news in
  *              it is newer. If half an hour clear of everything already
  *              lined up would make it wait more than half an hour, it goes
  *              in between, on the quarter hours.
+ *
+ * The hours are a judgement from other people's numbers. The channel's own —
+ * which of its posts were seen, and at what hour — are what should move
+ * them, once there are enough (docs/ARCHITECTURE.md, "What is next").
  *
  * `now` in an approval overrides all of it, and a breaking story or a
  * correction never waits: one is only worth anything fresh, and the other is
@@ -33,12 +42,16 @@
  * so the screen and the publisher cannot come to different answers.
  */
 
-/* Indian time, as minutes after midnight. Where the readers are. One
-   stretch now — the day — but still a list: the rest of this file, and the
-   app, ask "is this instant inside one" and need not know how many. */
+/* Indian time, as minutes after midnight. Where the readers are, and when.
+   The rest of this file, and the app, ask "is this instant inside one" and
+   need not know how many there are. */
 export const WINDOWS = [
-  { name: 'day', from: 7 * 60, to: 22 * 60 + 30 },             // 07:00 – 22:30
+  { name: 'morning', from: 7 * 60,  to: 10 * 60 },             // 07:00 – 10:00
+  { name: 'midday',  from: 12 * 60, to: 15 * 60 },             // 12:00 – 15:00
+  { name: 'evening', from: 17 * 60, to: 23 * 60 },             // 17:00 – 23:00
 ];
+/* In words, for the screen and the issue. */
+export const HOURS = '7 to 10 in the morning, 12 to 3 in the afternoon and 5 to 11 at night, India time';
 /* Half an hour between posts. */
 export const GAP_MINUTES = 30;
 /* How near a new batch may come to what is already lined up: half an hour
@@ -49,7 +62,7 @@ export const STEPS = [30, 20, 15];
 /* A new batch's first post does not wait longer than this for a wide berth. */
 export const PATIENCE_MINUTES = 30;
 /* How many posts a day that is, if every place is filled. */
-export const PLACES_A_DAY = Math.floor((WINDOWS[0].to - WINDOWS[0].from) / GAP_MINUTES) + 1;
+export const PLACES_A_DAY = WINDOWS.reduce((n, w) => n + Math.floor((w.to - w.from) / GAP_MINUTES) + 1, 0);
 /* In words, for the screen and the issue. */
 export const EVERY = GAP_MINUTES === 60 ? 'one an hour' : GAP_MINUTES === 30 ? 'one every half hour'
   : `one every ${GAP_MINUTES} minutes`;
@@ -123,25 +136,33 @@ export function slots(count, { now = Date.now(), taken = [], gapMinutes = GAP_MI
     if (t - wanted <= PATIENCE_MINUTES * MIN) { berth = b * MIN; start = t; break; }
   }
 
-  // How far apart its own: an hour, or as near an hour as the day has room for.
+  // How far apart its own: half an hour, or as near it as what is left of
+  // today's hours has room for. A stretch that is ending is not a reason to
+  // hurry: the rest go out in the next one.
   const w = windowAt(start);
-  const left = w ? w.to - india(start).minutes : Infinity;
+  const from = india(start).minutes;
+  const room = s => WINDOWS.reduce((n, x) => {
+    const begin = Math.max(x.from, from);
+    return x.to >= begin ? n + Math.floor((x.to - begin) / s) + 1 : n;
+  }, 0);
   const steps = STEPS.filter(s => s <= gapMinutes);
-  const fits = steps.find(s => (count - 1) * s <= left);
+  const fits = w ? steps.find(s => room(s) >= count) : steps[0];
   let step = (fits ?? steps[steps.length - 1] ?? gapMinutes) * MIN;
-  // The instant this day ends. A post may go out on the stroke of it.
+  // The instant this stretch ends. A post may go out on the stroke of it.
   const endOf = at => { const d = windowAt(at); return d ? at + (d.to - india(at).minutes) * MIN : at; };
   let end = endOf(start);
+  const day = india(start).midnight;
 
   const out = [];
   let t = start;
   for (let i = 0; i < count; i++) {
     t = clear(t, Math.min(berth, step));
     if (t > end) {
-      // More than the day had room for, even close together. The rest are
-      // the morning's, an hour apart — not one in the morning's small hours.
+      // Past the end of this stretch: the next one. And if that is
+      // tomorrow's, there is a whole day for them — half an hour apart
+      // again, not as close as today's last hour made them.
       t = firstClear(t, Math.min(berth, step));
-      step = (steps[0] ?? gapMinutes) * MIN;
+      if (india(t).midnight !== day) step = (steps[0] ?? gapMinutes) * MIN;
       end = endOf(t);
     }
     out.push(new Date(t));

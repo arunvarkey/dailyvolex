@@ -47,7 +47,7 @@ import { doubtsAbout } from './lib/doubts.mjs';
 import { fetchAll } from './lib/rss.mjs';
 import { questionFor } from './caption.mjs';
 import { buildOf, fingerprint, nextBuild, isStamped, stamp } from './lib/appversion.mjs';
-import { WINDOWS, GAP_MINUTES, MIN_GAP_MINUTES, windowAt, nextGoodTime, slots, decide,
+import { WINDOWS, HOURS, GAP_MINUTES, MIN_GAP_MINUTES, windowAt, nextGoodTime, slots, decide,
          indiaClock, fromNow, sayWhen, waits, PLACES_A_DAY, EVERY } from './lib/timing.mjs';
 import { entryFor, takenTimes, indexOf, isStale, next, claim, settled, alreadyPosted, lastDue } from './lib/held.mjs';
 import { nextTick, awake as isAwake, plan as clockPlan, TICK_MINUTES } from './lib/clock.mjs';
@@ -4692,10 +4692,24 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
     !!windowAt(at('2026-12-05T01:30:00Z')) && !!windowAt(at('2026-12-05T07:30:00Z'))
     && !!windowAt(at('2026-12-05T16:30:00Z')));
   ok('the minute the day closes is outside it',
-    windowAt(at('2026-12-05T17:00:00Z')) === null && !!windowAt(at('2026-12-05T16:59:00Z')));
-  ok('inside the day, the next time to post is now',
+    windowAt(at('2026-12-05T17:30:00Z')) === null && !!windowAt(at('2026-12-05T17:29:00Z')));     // 11:00 pm
+  ok('inside the hours, the next time to post is now',
     nextGoodTime(at('2026-12-05T02:40:00Z')).toISOString() === '2026-12-05T02:40:00.000Z'
-    && nextGoodTime(at('2026-12-05T05:30:00Z')).toISOString() === '2026-12-05T05:30:00.000Z');
+    && nextGoodTime(at('2026-12-05T07:30:00Z')).toISOString() === '2026-12-05T07:30:00.000Z');
+  /* The hours India is on its phone: the morning, the middle of the day and
+     the evening. The owner asked for posts to go out when people are active;
+     between those, they wait — two hours at the most. */
+  ok('the hours are three stretches of the day in India', WINDOWS.map(w => w.name).join() === 'morning,midday,evening'
+    && WINDOWS.map(w => `${w.from / 60}-${w.to / 60}`).join() === '7-10,12-15,17-23' && /5 to 11 at night, India time/.test(HOURS));
+  ok('late morning and late afternoon are not among them',
+    windowAt(at('2026-12-05T05:30:00Z')) === null && windowAt(at('2026-12-05T10:30:00Z')) === null);     // 11:00 am, 4:00 pm
+  ok('an approval in a lull waits for the next stretch, and never more than two hours by day',
+    nextGoodTime(at('2026-12-05T04:31:00Z')).toISOString() === '2026-12-05T06:30:00.000Z'     // 10:01 am → noon
+    && nextGoodTime(at('2026-12-05T09:31:00Z')).toISOString() === '2026-12-05T11:30:00.000Z'  // 3:01 pm → 5:00 pm
+    && [...Array(24 * 4)].every((_, i) => { const t = at('2026-12-05T01:30:00Z').getTime() + i * 15 * 60000;
+      const wait = nextGoodTime(t).getTime() - t;
+      const m = (new Date(t).getUTCHours() * 60 + new Date(t).getUTCMinutes() + 330) % 1440;     // minutes into India's day
+      return wait <= (m >= 7 * 60 && m < 23 * 60 ? 2 : 8) * 3600000; }));
   ok('at night, it is seven the next morning in India',
     nextGoodTime(at('2026-12-04T20:06:00Z')).toISOString() === '2026-12-05T01:30:00.000Z');
   ok('late in the evening, it is tomorrow morning',
@@ -4710,38 +4724,42 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
   })(), 'the waiting jobs are sized for this');
 
   const clocks = (n, now, opts = {}) => slots(n, { now: at(now), ...opts }).map(indiaClock).join(', ');
-  ok('one post every half hour: thirty-two places in a day, for thirty posts',
-    GAP_MINUTES === 30 && PLACES_A_DAY === 32 && EVERY === 'one every half hour');
+  ok('one post every half hour in those hours: twenty-seven places in a day',
+    GAP_MINUTES === 30 && PLACES_A_DAY === 27 && EVERY === 'one every half hour');
   ok('three approved in the night go out from seven, half an hour apart',
     clocks(3, '2026-12-04T20:06:00Z') === '7:00 am, 7:30 am, 8:00 am');
   ok('three approved in the morning: the first now, the rest every half hour after it',
     clocks(3, '2026-12-05T02:40:00Z') === '8:10 am, 8:40 am, 9:10 am');
-  ok('ten approved before seven fill the morning to half past eleven',
-    clocks(10, '2026-12-05T01:15:00Z').endsWith('11:00 am, 11:30 am')
-    && clocks(10, '2026-12-05T01:15:00Z').startsWith('7:00 am, 7:30 am'));
-  ok('thirty-two is a whole day, one every half hour, the last at half past ten at night',
-    (() => { const t = slots(32, { now: at('2026-12-05T01:30:00Z') });
-      return t.slice(1).every((x, i) => (x - t[i]) / 60000 === 30) && indiaClock(t.at(-1)) === '10:30 pm'; })());
-  ok('when the day has not room for half an hour each, they are closer — and still inside it',
-    clocks(8, '2026-12-05T15:00:00Z') === '8:30 pm, 8:45 pm, 9:00 pm, 9:15 pm, 9:30 pm, 9:45 pm, 10:00 pm, 10:15 pm');
+  ok('ten approved before seven fill the morning, and the rest go out from noon',
+    clocks(10, '2026-12-05T01:15:00Z') === '7:00 am, 7:30 am, 8:00 am, 8:30 am, 9:00 am, 9:30 am, 10:00 am, 12:00 pm, 12:30 pm, 1:00 pm');
+  ok('a stretch that is ending is no reason to hurry: the rest wait for the next',
+    clocks(4, '2026-12-05T03:50:00Z') === '9:20 am, 9:50 am, 12:00 pm, 12:30 pm'
+    && clocks(6, '2026-12-05T08:30:00Z') === '2:00 pm, 2:30 pm, 3:00 pm, 5:00 pm, 5:30 pm, 6:00 pm');
+  ok('twenty-seven is a whole day, one every half hour in its hours, the last at eleven at night',
+    (() => { const t = slots(27, { now: at('2026-12-05T01:30:00Z') });
+      return t.slice(1).every((x, i) => (x - t[i]) / 60000 === 30 || (x - t[i]) / 60000 === 120)
+        && indiaClock(t[0]) === '7:00 am' && indiaClock(t.at(-1)) === '11:00 pm'
+        && t.filter(x => { const h = (new Date(x).getUTCHours() * 60 + new Date(x).getUTCMinutes() + 330) % 1440; return h >= 17 * 60; }).length === 13; })());
+  ok('when what is left of the day has not room for half an hour each, they are closer — and still inside it',
+    clocks(8, '2026-12-05T15:00:00Z') === '8:30 pm, 8:50 pm, 9:10 pm, 9:30 pm, 9:50 pm, 10:10 pm, 10:30 pm, 10:50 pm');
   ok('but never closer than fifteen minutes',
     (() => { const t = slots(80, { now: at('2026-12-05T01:30:00Z') });
       return MIN_GAP_MINUTES === 15 && t.slice(1).every((x, i) => (x - t[i]) / 60000 >= MIN_GAP_MINUTES); })());
   ok('what the day cannot hold goes out in the morning, not in the small hours',
     (() => { const t = slots(12, { now: at('2026-12-05T16:00:00Z') }).map(indiaClock);     // 21:30 in India
-      return t.slice(0, 5).join() === '9:30 pm,9:45 pm,10:00 pm,10:15 pm,10:30 pm'
-        && t.slice(5, 8).join() === '7:00 am,7:30 am,8:00 am'
-        && slots(12, { now: at('2026-12-05T16:00:00Z') }).every(x => !!windowAt(x) || indiaClock(x) === '10:30 pm'); })());
+      return t.slice(0, 7).join() === '9:30 pm,9:45 pm,10:00 pm,10:15 pm,10:30 pm,10:45 pm,11:00 pm'
+        && t.slice(7, 10).join() === '7:00 am,7:30 am,8:00 am'
+        && slots(12, { now: at('2026-12-05T16:00:00Z') }).every(x => !!windowAt(x) || indiaClock(x) === '11:00 pm'); })());
   ok('a time already given out is kept half an hour clear of',
     clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z', '2026-12-05T02:00:00Z'] }) === '7:15 am'
     && clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z'] }) === '7:30 am');
   ok('and so is a post that went out a few minutes ago',
     clocks(2, '2026-12-05T02:40:00Z', { taken: ['2026-12-05T02:35:00Z'] }) === '8:35 am, 9:05 am');
-  /* The morning's ten are lined up to half past eleven. A later batch's news
+  /* The morning's ten are lined up to ten, and on from noon. A later batch's news
      is newer than what is waiting: it does not queue behind it. */
   const morning = slots(10, { now: at('2026-12-05T01:15:00Z') }).map(d => d.toISOString());
   ok('a second batch goes in between the first, on the quarter hours — it does not queue behind it',
-    clocks(5, '2026-12-05T03:35:00Z', { taken: morning }) === '9:15 am, 9:45 am, 10:15 am, 10:45 am, 11:15 am');
+    clocks(5, '2026-12-05T03:35:00Z', { taken: morning }) === '9:15 am, 9:45 am, 12:15 pm, 12:45 pm, 1:15 pm');
   ok('and nothing is ever given a time within fifteen minutes of another',
     (() => { const second = slots(5, { now: at('2026-12-05T03:35:00Z'), taken: morning }).map(d => d.toISOString());
       const third = slots(4, { now: at('2026-12-05T03:40:00Z'), taken: [...morning, ...second] }).map(d => d.toISOString());
@@ -5630,10 +5648,15 @@ ok('and the word above the headline follows the desk',
     return got.stories.length === 8 && got.pool === 14
       && got.stories.every((s, i, a) => i === 0 || a[i - 1].score >= s.score);
   })());
-  ok('no desk takes it over: four from India, three from abroad, two from any other', (() => {
+  ok('India first, then the world: five from India, three from abroad, one from any other', (() => {
     const by = {};
     for (const s of R.pick({ editions: [morning] }).stories) by[s.desk] = (by[s.desk] || 0) + 1;
-    return by.india === 4 && by.world === 3 && by.sports === 1;
+    // Eight places: India's five and the world's three fill them, most
+    // important first — the cup is in only if one of those is short.
+    const few = R.pick({ editions: [ed(day, { india: india(4), world, sports: [st('A team won the cup', 'sports', 5)] })] }).stories;
+    return R.DESK_MOST.india === 5 && R.DESK_MOST.world === 3 && R.OTHER_DESK_MOST === 1
+      && by.india === 5 && by.world === 3 && !by.sports
+      && few.filter(x => x.desk === 'sports').length === 1;
   })());
   ok('unless the day was all one desk’s',
     R.pick({ editions: [ed(day, { india: india(9) })] }).stories.length === 8);
@@ -5644,7 +5667,7 @@ ok('and the word above the headline follows the desk',
     const got = R.pick({ editions: [morning], ledgerRows: rows });
     const heads = got.stories.map(s => s.headline);
     return got.posted === 3 && rows.every(r => heads.includes(r.title))
-      && got.stories.filter(s => s.desk === 'india').length === 4;
+      && got.stories.filter(s => s.desk === 'india').length === 5;
   })());
   ok('fewer than five stories is not a round-up',
     R.pick({ editions: [ed(day, { india: india(4) })] }).stories.length === 0
@@ -6602,6 +6625,112 @@ ok('and the word above the headline follows the desk',
     const lead = item('The Hindu', HINDU, 'https://thehindu.com/sc', hinduFirst);
     const c = secondCardFor({ lead, items: [lead], sourceNames: ['The Hindu'], article: null }, HINDU);
     return c.summary === hinduFirst && c.details.length === 1 && !('readFrom' in c);
+  })());
+}
+
+/* ── The channel's beat ───────────────────────────────────────────
+ *
+ * The owner said who the channel is for and what it leads with. That is a
+ * list of subjects (automation/beat.json) and a share of the India desk
+ * kept for them. What these check is as much what the beat does NOT do as
+ * what it does: it does not lower the bar, change a word, keep a story
+ * out, or reach a reader.
+ */
+{
+  const { readBeat, onBeat, placesFor, beatLine } = await import('./lib/beat.mjs');
+  const { sortIntoDesks } = await import('./lib/sections.mjs');
+  const real = readBeat(JSON.parse(readFileSync(join(TEST_ROOT, 'automation', 'beat.json'), 'utf8')));
+  ok('the beat is a list of subjects, each with a name', real.subjects.length >= 6 && real.subjects.every(x => x.name)
+    && real.desks.has('india') && !real.desks.has('world') && real.share > 0 && real.share <= 0.5);
+  ok('a headline says which subjects it is on',
+    onBeat('NEET paper leak: Supreme Court orders re-exam for 1,500 students', real).join() === 'exams,students'
+    && onBeat('Opposition slams Centre over rising unemployment', real).join() === 'jobs,those in power, questioned'
+    && onBeat('Election Commission begins revision of voter rolls in 12 states', real).join() === 'the vote');
+  ok('most headlines are on none', onBeat('Cabinet approves a port expansion scheme for the east coast', real).length === 0
+    && onBeat('Sensex ends 300 points higher as banks gain', real).length === 0
+    && onBeat('PM Modi inaugurates new airport terminal in Pune', real).length === 0);
+  ok('a word on the list is a whole word', onBeat('Parents and teachers meet the minister', real).length === 0     // not "rent"
+    && onBeat('Rent control law is cleared by the Assembly', real).join() === 'cost of living');
+  ok('one written in capitals is matched as written', onBeat('Supreme Court pulls up ED over delay in trial', real).length === 1
+    && onBeat('He pulled up the bed and stayed', real).length === 0);
+  ok('power and a question: it takes both', onBeat('Centre announces new rail corridor', real).length === 0
+    && onBeat('Court raps the builder over delay', real).length === 0
+    && onBeat('High Court raps Centre over delay in appointing judges', real).join() === 'those in power, questioned');
+  ok('a rescue centre is not the Centre', onBeat('Tiger escapes rescue centre near Chennai, probe ordered', real).length === 0);
+
+  const small = readBeat({ share: 0.9, subjects: [{ name: 'exams', any: ['exam', 'NEET'] }, { name: '' , any: ['x'] }, { name: 'empty' }] });
+  ok('never more than half a desk, and a subject with nothing in it is not one', small.share === 0.5 && small.subjects.length === 1);
+  ok('a beat that is missing is no beat', readBeat(null).subjects.length === 0 && onBeat('NEET exam', readBeat(null)).length === 0
+    && placesFor('india', 12, null) === 0);
+  ok('places are kept on the India desk only, and not on a desk of two', placesFor('india', 14, real) === 5
+    && placesFor('world', 8, real) === 0 && placesFor('india', 2, real) === 0);
+  ok('it is said to the owner in a line', beatLine(['jobs', 'exams']) === 'on our beat: jobs · exams' && beatLine([]) === '');
+
+  // A desk of six, ranked: five stories of the day and, last, one on the beat.
+  const c = (title, tier = 'significant', extra = {}) => ({ lead: { title, topic: 'india' }, items: [], tier, sources: 2, knownSources: 2,
+    share: 0, shareReasons: [], sourceNames: ['A', 'B'], nationalFeeds: 1, ...extra });
+  const day = ['Parliament passes the insurance amendment after a late sitting', 'Cabinet clears a rail corridor through the hills',
+    'Navy commissions its third aircraft carrier at Kochi', 'Monsoon withdraws from the northwest a week early',
+    'Census dates announced for the first phase in March', 'Tunnel under the strait opens to traffic after nine years',
+    'Metro extends its airport line to the new terminal'].map(t => c(t));
+  const leak = c('NEET paper leak: re-exam ordered for 1,500 students in Patna');
+  const jobs = c('Unemployment among graduates rises for a third year, survey finds');
+  const ranked = [...day, leak, jobs];
+  const titles = out => out.find(d => d.id === 'india').clusters.map(x => x.lead.title);
+  const without = sortIntoDesks(ranked, { quota: { india: 6 } });
+  const withBeat = sortIntoDesks(ranked, { quota: { india: 6 }, beat: real });
+  ok('without a beat the desk is the day by importance, as it was',
+    titles(without).join('|') === day.slice(0, 6).map(x => x.lead.title).join('|')
+    && without[0].clusters.every(x => !('beat' in x) && !('beatPick' in x)));
+  ok('with one, stories on it are given the places kept for them', (() => {
+    const got = withBeat.find(d => d.id === 'india').clusters;
+    return got.length === 6 && got.some(x => x.lead.title === leak.lead.title && x.beatPick && x.beat.join() === 'exams,students')
+      && got.some(x => x.lead.title === jobs.lead.title && x.beatPick);
+  })());
+  ok('the front of the desk is still the day’s news, by importance — a third of it at the least', (() => {
+    const got = titles(withBeat);
+    // Six places: two at the front, two for the beat, and the rest by rank.
+    return got.slice(0, 2).join('|') === day.slice(0, 2).map(x => x.lead.title).join('|')
+      && got.slice(4).join('|') === day.slice(2, 4).map(x => x.lead.title).join('|');
+  })());
+  ok('a story on the beat that was chosen anyway is marked, and takes no kept place', (() => {
+    const top = [leak, ...day];
+    const got = sortIntoDesks(top, { quota: { india: 6 }, beat: real }).find(d => d.id === 'india').clusters;
+    return got[0].lead.title === leak.lead.title && got[0].beat.length === 2 && !got[0].beatPick && got.length === 6;
+  })());
+  ok('the beat does not lower the bar', (() => {
+    const refuse = cl => cl.lead.title !== leak.lead.title;         // say it has one newsroom, or was told already
+    const got = sortIntoDesks(ranked, { quota: { india: 6 }, beat: real, eligible: refuse }).find(d => d.id === 'india').clusters;
+    return !got.some(x => x.lead.title === leak.lead.title) && got.length === 6;
+  })());
+  ok('nor take a place when nothing is on it', (() => {
+    const got = sortIntoDesks(day, { quota: { india: 6 }, beat: real }).find(d => d.id === 'india').clusters;
+    return got.length === 6 && got.every(x => !x.beatPick);
+  })());
+  ok('it is for the India desk: the world’s is as it was', (() => {
+    const w = t => c(t, 'significant', { lead: { title: t, topic: 'world' }, nationalFeeds: 0 });
+    const abroad = [w('Earthquake kills 40 in northern Afghanistan, officials say'), w('Students protest fee hike at universities across Chile'),
+      w('Ceasefire talks resume in Geneva after months of stalemate')];
+    const a = sortIntoDesks(abroad, { quota: { world: 3 } }), b = sortIntoDesks(abroad, { quota: { world: 3 }, beat: real });
+    const world = d => d.find(x => x.id === 'world')?.clusters || [];
+    return world(a).length === world(b).length && world(b).length > 0
+      && world(b).map(x => x.lead.title).join('|') === world(a).map(x => x.lead.title).join('|')
+      && world(b).every(x => !('beat' in x) && !x.beatPick);
+  })());
+  ok('the owner is told, on the approval issue, and only there', (() => {
+    const { approvalIssue: issueOf } = { approvalIssue };
+    const story = { headline: 'NEET paper leak: re-exam ordered', display: 'NEET paper leak: re-exam ordered', category: 'INDIA',
+      source: 'A · B', sourceNames: ['A', 'B'], corroboration: 2, tier: 'significant', beat: ['exams', 'students'], beatPick: true,
+      summary: 'The agency said the re-exam would be held within a month.', link: 'https://x.example/1' };
+    const edition = { id: '2026-12-06', kind: 'daily', slot: 'morning', sections: [{ id: 'india', label: 'INDIA', stories: [story],
+      posts: [{ kind: 'carousel', id: 'india-1', story: story.display, files: ['data/editions/2026-12-06/india/1/slide-1.jpg'], caption: 'c', alts: 'a' }] }] };
+    const issue = issueOf(edition, { owner: 'o', repo: 'r', sha: 'abc', read: () => 'caption' });
+    return /given a place because it is on our beat: exams · students/.test(issue.body)
+      // Not in the caption, and not in anything a card is drawn from or
+      // described by.
+      && !/our beat|exams · students/i.test(buildCaption({ ...story, stories: [story] }))
+      && composeStoryPost(story, { theme: 'paper', ratio: '4:5', label: 'INDIA' })
+        .every(card => !/our beat|exams · students|beatPick/i.test(JSON.stringify([card.params, card.alt])));
   })());
 }
 

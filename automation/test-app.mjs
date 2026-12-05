@@ -176,6 +176,18 @@ try {
     await js(`[...document.querySelectorAll('#todayBody .today-desk')].map(h => h.firstChild.textContent.trim()).join()`)
       === ['Breaking', ...edition.sections.map(s => s.label[0] + s.label.slice(1).toLowerCase())].join());
 
+  /* The channel's beat (lib/beat.mjs): a story on it says so to the owner,
+     on its row. The sample edition has some — the fixtures were not written
+     for it, which is the point: it is found in ordinary news. */
+  const onBeat = edition.sections.filter(s => s.id === 'india').flatMap(s => s.stories).filter(st => (st.beat || []).length);
+  ok('the sample edition has stories on the channel’s beat, on the India desk only',
+    onBeat.length > 0 && edition.sections.filter(s => s.id !== 'india').every(s => s.stories.every(st => !st.beat)),
+    `${onBeat.length} on the beat`);
+  ok('a story on the beat says so on its row, with the subject',
+    await js(`[...document.querySelectorAll('#todayBody .tp-meta')].some(m => /our beat: /.test(m.textContent))`));
+  ok('the hours the channel posts in are the publisher’s own, in India’s time',
+    await js(`!!window.__dvTiming && /India time/.test(window.__dvTiming.HOURS || '') && window.__dvTiming.WINDOWS.length === 3`));
+
   // Opening one shows every card, then the decision, then the detail.
   await js(`${rows}[0].querySelector('summary .tp-head').click()`);
   await wait(200);

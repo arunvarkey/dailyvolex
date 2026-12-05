@@ -1561,7 +1561,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-s'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-u'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5926,7 +5926,7 @@ async function loadToday() {
     const go = wouldGo([post.id]);
     const when = !go ? ''
       : go.held ? `Goes out at <b>${esc(bothClocks(go.first.due))}</b>, ${esc(T.fromNow(go.first.due))} —
-          ${esc((T && T.EVERY) || 'one at a time')}, through the day in India.`
+          ${esc((T && T.EVERY) || 'one at a time')}, ${esc((T && T.HOURS) ? 'in the hours India is on its phone: ' + T.HOURS : 'through the day in India')}.`
       : 'Goes out straight away.';
     return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
        href="${approveUrl(what)}">Approve &amp; post${post.reel ? ' (with the reel)' : ''}</a>
@@ -6002,6 +6002,8 @@ async function loadToday() {
         ${(st.passOn || st.sharePick) && (st.shareReasons || []).length ? `<p class="today-why">${st.sharePick
             ? 'In this edition because people pass on a story like it'
             : 'Likely to be passed on'}: ${esc(st.shareReasons.join('; '))}.</p>` : ''}
+        ${(st.beat || []).length ? `<p class="today-why">${st.beatPick
+            ? 'Given a place because it is on our beat' : 'On our beat'}: ${esc(st.beat.join(' · '))}.</p>` : ''}
         ${told}
       </div>`;
     }).join('');
@@ -6027,6 +6029,7 @@ async function loadToday() {
           <span class="tp-meta">${slides.length} card${slides.length === 1 ? '' : 's'} · ${
             n > 1 ? n + ' newsrooms' : '1 source'}${
             (st0.passOn || st0.sharePick) && !done ? ' · <b class="tp-share">people pass this on</b>' : ''}${
+            (st0.beat || []).length && !done ? ` · <b class="tp-share">our beat: ${esc(st0.beat[0])}</b>` : ''}${
             notes.length && !done && !held ? ` · <em>${notes.length} to check</em>` : ''}${
             post.reel ? ' · reel' : ''}</span>
         </span>

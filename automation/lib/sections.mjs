@@ -13,6 +13,7 @@
  */
 
 import { passedOn as hasReason } from './share.mjs';
+import { onBeat, placesFor } from './beat.mjs';
 import { documentFrequency, sharesSubject } from './select.mjs';
 
 /* Ordered by prominence, the way a front page is: Top first, then home news,
@@ -434,6 +435,9 @@ export function sortIntoDesks(ranked, {
   eligible = () => true,
   sharePlaces = SHARE_PLACES,
   already = [],
+  // What the channel leads with (lib/beat.mjs), or null for a desk filled
+  // by importance alone, as it was.
+  beat = null,
 } = {}) {
   const df = documentFrequency([...ranked.map(c => c.lead.title), ...already]);
   const taken = new Set();
@@ -443,6 +447,15 @@ export function sortIntoDesks(ranked, {
   // Being about India is not such a reason — on this desk everything is.
   const passedOn = ranked.filter(c => (c.share || 0) > 0 && hasReason(c.shareReasons))
     .sort((a, b) => b.share - a.share);
+
+  /* The stories on the channel's beat, in rank order — and each one told
+     which subjects it is on, so that the reason goes with it to the owner. */
+  const beatOf = new Map();
+  if (beat) for (const c of ranked) {
+    const names = onBeat(c.lead.title, beat);
+    if (names.length) beatOf.set(c, names);
+  }
+  const onTheBeat = ranked.filter(c => beatOf.has(c));
 
   return DESKS.map(desk => {
     const want = Math.max(0, quota[desk.id] ?? 0);
@@ -455,6 +468,11 @@ export function sortIntoDesks(ranked, {
     // How many places are kept for what people pass on. None on a desk of
     // one or two: its only places are its lead's.
     const kept = want >= 3 ? Math.floor(want * Math.max(0, Math.min(1, sharePlaces))) : 0;
+    /* And how many for the channel's beat. Never so many that, with the
+       places above, the front of the desk — the day's news by importance —
+       is left with fewer than a third of it. */
+    const front = Math.max(1, Math.ceil(want / 3));
+    const keptBeat = Math.max(0, Math.min(placesFor(desk.id, want, beat), want - kept - front));
 
     const consider = (strict, from = ranked, upTo = want, why = null) => {
       for (const c of from) {
@@ -477,15 +495,24 @@ export function sortIntoDesks(ranked, {
         if (!eligible(c, chosen, elsewhere, desk.id)) continue;
         // Said on the story, so the owner can see which places were given
         // for this and disagree: a reason nobody can see cannot be argued.
-        chosen.push(why ? { ...c, sharePick: true } : c);
+        const names = beat?.desks?.has(desk.id) ? beatOf.get(c) : null;
+        chosen.push({
+          ...c,
+          ...(why === 'share' ? { sharePick: true } : {}),
+          // On the beat, whichever way it got here; and whether it was
+          // given one of the places kept for that.
+          ...(names ? { beat: names } : {}),
+          ...(why === 'beat' ? { beatPick: true } : {}),
+        });
         taken.add(c);
         elsewhere.push(c.lead.title);
         perTopic.set(t, (perTopic.get(t) || 0) + 1);
       }
     };
 
-    consider(true, ranked, want - kept);          // the front: what matters most
-    consider(true, passedOn, want, 'share');      // then what people pass on
+    consider(true, ranked, want - kept - keptBeat);        // the front: what matters most
+    if (keptBeat) consider(true, onTheBeat, want - kept, 'beat');   // then the channel's beat
+    consider(true, passedOn, want, 'share');               // then what people pass on
     consider(true);                               // then whatever is left, by rank
     consider(false);
     return { id: desk.id, label: desk.label, clusters: chosen };

@@ -52,8 +52,8 @@ export const ROUNDUP = {
   fps: 30,
 };
 /* How many one desk may have before the others have had their turn. */
-export const DESK_MOST = { india: 4, world: 3 };
-export const OTHER_DESK_MOST = 2;
+export const DESK_MOST = { india: 5, world: 3 };
+export const OTHER_DESK_MOST = 1;
 export const RETRY_MINUTES = 45;
 
 export const SECTION = 'roundup';

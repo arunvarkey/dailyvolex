@@ -35,6 +35,7 @@ import { passedOn } from './lib/share.mjs';
 import { documentFrequency, sharesSubject, isRepeat, keyWords } from './lib/select.mjs';
 import { whoToRead, secondCardFor } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
+import { readBeat } from './lib/beat.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -118,17 +119,22 @@ const LOOK_BACK_HOURS = { morning: '24', midday: '10', evening: '12' };
 /* Thirty posts a day is what the channel is to be — one every half hour.
    So an edition offers more than a third of that, and the day about twice
    it, because the owner chooses and not everything offered is posted. */
+/* India first, then the world. The subject desks were given a third of
+   every edition when they were made, and the owner's word on seeing a day
+   of it was that the channel is for India and the world: so those two have
+   about seven places in ten now, and each subject keeps a desk — its best
+   story or two — rather than a share. */
 const USUAL = {
-  morning: { india: 10, world: 6, business: 4, tech: 3, sports: 4, entertainment: 3, science: 3 },
-  midday:  { india: 8,  world: 5, business: 3, tech: 2, sports: 3, entertainment: 2, science: 2 },
-  evening: { india: 8,  world: 5, business: 3, tech: 2, sports: 4, entertainment: 3, science: 2 },
+  morning: { india: 14, world: 8, business: 2, tech: 2, sports: 2, entertainment: 1, science: 2 },
+  midday:  { india: 11, world: 7, business: 2, tech: 1, sports: 2, entertainment: 1, science: 1 },
+  evening: { india: 12, world: 7, business: 2, tech: 1, sports: 2, entertainment: 1, science: 1 },
 };
 /* What an hourly top-up adds, at most: the hour's news, not another edition.
    It looks back six hours because a story needs time to be carried by a
    second newsroom — what was already offered is not offered again. A desk
    the edition does not have at all yet is not topped up but filled: it gets
    what it would have had if the edition were made now. */
-const TOP_UP = { india: 4, world: 2, business: 1, tech: 1, sports: 2, entertainment: 1, science: 1,
+const TOP_UP = { india: 5, world: 3, business: 1, tech: 1, sports: 1, entertainment: 1, science: 1,
                  lookBackHours: '6' };
 
 /* The headline, from the last day's record, that this one is the same story
@@ -303,14 +309,22 @@ async function main() {
       : Math.max(TOP_UP[d.id] ?? 0, (whole[d.id] ?? 0) - there(d.id))]));
   const howMany = (name) => {
     const n = parseInt(arg(name, ''), 10);
-    return Number.isFinite(n) ? Math.max(0, Math.min(12, n)) : usual[name];
+    return Number.isFinite(n) ? Math.max(0, Math.min(20, n)) : usual[name];
   };
   const quota = Object.fromEntries(DESKS.map(d => [d.id, howMany(d.id)]));
+
+  /* The channel's beat — the subjects it leads its India desk with. Read
+     from a file the owner can change; a file that is missing or will not
+     read is no beat, and the desk is filled by importance as it was. */
+  const beat = FLAG('no-beat') ? null
+    : readBeat(await readJson(join(HERE, 'beat.json'), null));
 
   const sections = !sectioned ? null
     : desked
       ? selectDesks(items, { history, quota, minSources, maxAgeHours,
                              rejected, weights: learned,
+                             // What the channel leads with: lib/beat.mjs.
+                             beat,
                              // One story per subject across the whole edition.
                              already: adding ? adding.sections.flatMap(s => s.stories || [])
                                .map(st => st.original || st.headline || st.display).filter(Boolean) : [] })
@@ -430,6 +444,10 @@ async function main() {
       // Given one of the desk's places for what people pass on, rather than
       // on rank alone. Said to the owner beside the story.
       ...(c.sharePick ? { sharePick: true } : {}),
+      // On the channel's beat, and whether that is what gave it its place.
+      // For the owner's screens only: nothing published says so.
+      ...(c.beat?.length ? { beat: c.beat } : {}),
+      ...(c.beatPick ? { beatPick: true } : {}),
       // Has a reason to be forwarded besides being about India, which on
       // the India desk everything is. What the app marks.
       ...(passedOn(c.shareReasons) ? { passOn: true } : {}),

@@ -18,7 +18,7 @@
  * evidence and the owner is the one deciding.
  */
 
-import { EVERY } from './timing.mjs';
+import { EVERY, HOURS } from './timing.mjs';
 import { posts as allPosts } from './edition.mjs';
 import { doubtsAbout } from './doubts.mjs';
 import { dateWords, dayOfRoundup } from './roundup.mjs';
@@ -53,6 +53,9 @@ function storyLine(s) {
     // Why the ranking put this one first. Stated so the order can be
     // disagreed with: a reason nobody can see is a reason nobody can argue.
     + (s.shareReasons?.length ? `\n  _${s.sharePick ? 'chosen because people pass this on' : 'reach'}: ${s.shareReasons.join('; ')}_` : '')
+    // And which of the channel's own subjects it is on (lib/beat.mjs) — said
+    // here, to the owner, and nowhere a reader sees.
+    + (s.beat?.length ? `\n  _${s.beatPick ? 'given a place because it is ' : ''}on our beat: ${s.beat.join(' · ')}_` : '')
     // The second edition of a day can come round to a story the first one
     // already posted. Said beside the story, where it is decided.
     + (s.followsUp ? `\n  ⚠️ _You already posted this story today: “${s.followsUp}”_` : '')
@@ -266,7 +269,7 @@ function dailyIssueAt(edition, { raw, read }, detail) {
           /* When, which is no longer "that second". Said here because this
              is where the words are typed, and a post that does not appear
              the moment it is approved otherwise looks like one that failed. */
-          `The channel posts **${EVERY}**, from seven in the morning to half past ten at night in India:`
+          `The channel posts **${EVERY}**, in the hours India is on its phone — ${HOURS}:`
             + ' approve several and they go out one after another at that pace, the first straight away if nothing has just gone out.'
             + ` Put \`now\` on the end to post this minute: \`/approve ${eg} now\`.`,
           reels.length

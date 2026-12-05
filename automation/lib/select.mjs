@@ -1052,7 +1052,7 @@ const NOT_ON_ONE_SAY_SO = new RegExp([
 export function selectDesks(items, { history = [], quota = { india: 7, world: 5 },
                                      now = Date.now(), minSources = 2,
                                      maxAgeHours = 24, rejected = null,
-                                     weights = null, already = [] } = {}) {
+                                     weights = null, already = [], beat = null } = {}) {
   const ranked = rankEligible(items, { now, maxAgeHours, rejected, weights });
   const need = Math.max(2, minSources);
   /* Two independent newsrooms, for anything on the India, International,
@@ -1077,5 +1077,5 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
   // subject holds across the whole edition, not only across what this run
   // adds: the first time stories were added, a tunnel fire in China went in
   // beside the tunnel fire in China that was already there.
-  return sortIntoDesks(ranked, { quota, eligible, already });
+  return sortIntoDesks(ranked, { quota, eligible, already, beat });
 }
