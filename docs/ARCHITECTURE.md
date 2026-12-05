@@ -114,6 +114,27 @@ real bug has been, and purity is what makes them checkable.
 A workflow may contain checkout, node, one command, and a push. Nothing else.
 If a workflow has to decide something, the decision belongs in a module.
 
+### When an edition is built
+
+GitHub's schedule is not a clock. Over ten days the builder (`daily.yml`) was
+started between one and twenty-two hours late and on some days not at all;
+the watch, which asks for every fifteen minutes, was started about three
+times a day. So no run trusts the hour it was asked for. `due()` in
+`lib/edition.mjs` says whether an edition's time has come and gone unbuilt —
+the morning's from 08:00 until 15:00 in India, the evening's from 17:30 until
+22:30, or from 15:00 if the day has had none — and:
+
+- a run of the builder that GitHub started builds that edition, or nothing
+  (it used to build whichever the clock named, and a morning run delivered at
+  one the next morning rebuilt an edition already posted from);
+- the builder asks to be started several times for each edition, since the
+  first that is honoured builds it and the rest find it done;
+- the watch, whenever it wakes, starts the builder if an edition is overdue
+  and no build has just been tried.
+
+The builder is the only workflow anything starts, and it posts nothing. A run
+the owner starts by hand builds as before.
+
 ### When a post goes out
 
 Approving is "post this at the next good time for the people reading", not

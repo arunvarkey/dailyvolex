@@ -13,6 +13,7 @@
  *   node automation/dv.mjs prune [--keep 10]
  *   node automation/dv.mjs day                 what today's edition would offer
  *   node automation/dv.mjs stamp               raise the app's version after editing index.html
+ *   node automation/dv.mjs catchup --have <listing> --runs <json>   is an edition overdue?
  *
  * `offer` and `plan` do the deciding and write JSON; the workflows just hand
  * that JSON to the GitHub API. A workflow may contain checkout, node, one
@@ -28,7 +29,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readJson } from './lib/store.mjs';
-import { load, validate, posts, prune, KEEP_EDITIONS } from './lib/edition.mjs';
+import { load, validate, posts, prune, KEEP_EDITIONS, catchUp, idsIn } from './lib/edition.mjs';
 import { approvalIssue, warningsFor, superseded } from './lib/offer.mjs';
 import { plan } from './lib/plan.mjs';
 import { record } from './lib/ledger.mjs';
@@ -351,6 +352,19 @@ async function cmdSettle() {
   await writeHeldIndex();
 }
 
+/* Is an edition overdue, and should whatever has just woken start the
+   builder? Decided by lib/edition.mjs; this reads the two lists it needs —
+   the editions that exist, and the builder's recent runs — and says. */
+async function cmdCatchup() {
+  const have = idsIn(read(arg('have', 'work/editions.txt')));
+  let runs = [];
+  try { runs = JSON.parse(read(arg('runs', 'work/daily-runs.json')) || '[]'); } catch { runs = []; }
+  const now = arg('now') ? new Date(arg('now')) : new Date();
+  const out = catchUp({ at: now, have, runs });
+  console.log(out.why);
+  await output({ start: out.start ? 'yes' : 'no', slot: out.slot || '' });
+}
+
 /* Raise the app's version when the app has changed. Run after editing
    index.html; a test fails until it has been. */
 async function cmdStamp() {
@@ -369,7 +383,7 @@ async function cmdStamp() {
 const COMMANDS = { offer: cmdOffer, supersede: cmdSupersede, plan: cmdPlan,
                    record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
                    hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
-                   release: cmdRelease };
+                   release: cmdRelease, catchup: cmdCatchup };
 
 async function main() {
   const name = process.argv[2];

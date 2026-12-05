@@ -322,10 +322,56 @@ ok('an empty day stops the run without failing it', (() => {
 /* Two editions a day, and the workflow does not know which it is building.
    If it did, it would be deciding something: the shortlist reads the clock
    in India and names the edition itself. */
-ok('the daily workflow runs twice a day', (() => {
+ok('the daily workflow asks to be started for the morning and for the evening', (() => {
   const crons = (docs['daily.yml']?.on?.schedule || docs['daily.yml']?.true?.schedule || [])
     .map(x => x.cron);
-  return crons.length === 2 && crons.includes('30 2 * * *') && crons.includes('0 12 * * *');
+  return crons.includes('30 2 * * *') && crons.includes('0 12 * * *');
+})());
+/* GitHub's schedule is not a clock — hours late, and some days not at all.
+   A run GitHub starts must not build whatever the clock names when it
+   happens to arrive: it builds an edition that is overdue, or nothing. */
+ok('a run GitHub started builds only an edition that is overdue', (() => {
+  const steps = docs['daily.yml']?.jobs?.build?.steps || [];
+  const pick = steps.find(st => /shortlist\.mjs/.test(st.run || ''));
+  return /github\.event_name == 'schedule'/.test(String(pick?.env?.ONLY_IF_DUE || ''))
+    && /inputs\.only_if_due/.test(String(pick?.env?.ONLY_IF_DUE || ''))
+    && /--only-if-due/.test(pick.run)
+    && /git ls-tree -d --name-only origin\/main data\/editions\//.test(pick.run);
+})(), 'a morning run delivered at one the next morning rebuilt an edition already posted from');
+ok('it asks more than once for each edition, because the first asking is often ignored', (() => {
+  const crons = (docs['daily.yml']?.on?.schedule || []).map(x => x.cron);
+  return crons.length >= 4 && new Set(crons).size === crons.length;
+})());
+ok('the builder works from main as it is when it starts, not as it was when asked for',
+  (docs['daily.yml']?.jobs?.build?.steps || [])
+    .some(st => /actions\/checkout/.test(st.uses || '') && st.with?.ref === 'main'));
+ok('the watch starts the builder when an edition is overdue, and lib/edition.mjs decides', (() => {
+  const steps = docs['watch.yml']?.jobs?.watch?.steps || [];
+  const asks = steps.find(st => /dv\.mjs catchup/.test(st.run || ''));
+  const starts = steps.find(st => /createWorkflowDispatch/.test(st.with?.script || ''));
+  return asks?.id === 'overdue'
+    && /steps\.overdue\.outputs\.start == 'yes'/.test(starts?.if || '')
+    && /workflow_id: 'daily\.yml'/.test(starts.with.script)
+    && /only_if_due: 'true'/.test(starts.with.script)
+    && steps.indexOf(starts) > steps.findIndex(st => /push-data\.sh/.test(st.run || ''))
+    && docs['watch.yml']?.permissions?.actions === 'write';
+})());
+ok('a failure to start the builder cannot fail the watch', (() => {
+  const steps = docs['watch.yml']?.jobs?.watch?.steps || [];
+  return steps.filter(st => /catchup|createWorkflowDispatch|listWorkflowRuns/.test((st.run || '') + (st.with?.script || '')))
+    .every(st => st['continue-on-error'] === true);
+})());
+/* The one thing any workflow may start is the builder, which posts nothing.
+   The publisher has no trigger a machine can pull — tested above — and
+   nothing anywhere tries. */
+ok('nothing starts any workflow but the builder', (() => {
+  const dir = join(ROOT, '.github/workflows');
+  return fs.readdirSync(dir).filter(f => /\.ya?ml$/.test(f)).every(f => {
+    const text = fs.readFileSync(join(dir, f), 'utf8');
+    const starts = text.match(/createWorkflowDispatch[\s\S]{0,200}|actions\/workflows\/[^\s'"]+\/dispatches|gh workflow run[^\n]*|repository_dispatch|createDispatchEvent/g) || [];
+    return starts.every(m => /daily\.yml/.test(m) && !/approve|correct/.test(m))
+      && !(f !== 'watch.yml' && starts.length);
+  });
 })());
 ok('and does not decide which edition a run is', (() => {
   const steps = docs['daily.yml']?.jobs?.build?.steps || [];
@@ -383,8 +429,9 @@ ok('the report runs even when the job failed', REPORTED.every(f => {
   return /always\(\)/.test(step?.if || '');
 }), 'if: failure() alone would never close a recovered issue');
 
+// `write` includes reading. Only the watch has it: it starts the builder.
 ok('reporting can name the step that failed', REPORTED.every(f =>
-  (docs[f]?.permissions || {})['actions'] === 'read'),
+  (docs[f]?.permissions || {})['actions'] === (f === 'watch.yml' ? 'write' : 'read')),
   'an explicit permissions block denies everything it does not list');
 
 const reporter = fs.readFileSync(join(ROOT, '.github/actions/report-run/action.yml'), 'utf8');

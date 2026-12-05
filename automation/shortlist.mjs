@@ -6,6 +6,8 @@
  *
  *   node automation/shortlist.mjs [--india 7] [--world 5] [--fixtures] [--quiet]
  *                                 [--slot morning|evening]  default: by the clock in India
+ *                                 [--only-if-due <listing>] build only an edition whose time has
+ *                                                passed unbuilt; the listing is the editions that exist
  *                                 [--no-record]  measure without using the day up
  *                                 [--breaking] [--min-sources 3] [--max-age 1.5]
  *                                 [--sections]   the old shape: Top, then a section each
@@ -27,7 +29,7 @@ import { framingOf } from './lib/narrative.mjs';
 import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { standfirstFor } from './lib/voice.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
-import { create, save, idFor, dirFor, slotFor, regularId } from './lib/edition.mjs';
+import { create, save, idFor, dirFor, slotFor, regularId, due, idsIn } from './lib/edition.mjs';
 import { documentFrequency, sharesSubject, isRepeat } from './lib/select.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -118,7 +120,26 @@ async function main() {
      and a slot that is said but is not one of the two is the clock's again,
      so a workflow can pass an empty input through without deciding anything. */
   const asked = arg('slot', '');
+  /* A run nobody started by hand does not trust the hour it was asked for:
+     GitHub starts scheduled runs hours late, or not at all. It builds the
+     edition that is overdue, if one is, and otherwise nothing — it is given
+     the editions that exist and lib/edition.mjs decides. Before the feeds
+     are read, so a run with nothing to do costs them nothing. */
+  let overdue = null;
+  if (!breaking && process.argv.includes('--only-if-due')) {
+    const listing = await readFile(arg('only-if-due', ''), 'utf8').catch(() => '');
+    overdue = due(new Date(), idsIn(listing));
+    if (!overdue) {
+      console.log('::notice::no edition is due — nothing built');
+      if (process.env.GITHUB_OUTPUT)
+        await (await import('node:fs/promises'))
+          .appendFile(process.env.GITHUB_OUTPUT, 'empty=yes\n');
+      return;
+    }
+    log(`the ${overdue.slot} edition (${overdue.id}) is due and has not been built`);
+  }
   const slot = breaking ? null
+    : overdue ? overdue.slot
     : (asked === 'morning' || asked === 'evening') ? asked : slotFor().slot;
   /* The evening's edition is the day's news, not yesterday's. The morning
      looks back a full day because nothing has been offered since the last

@@ -20,7 +20,8 @@ import { plainText, firstSentence, sourceLine as spokenSources, scriptFor,
          sameThing, spokenSeconds, speakArgs } from './lib/voice.mjs';
 import { videoUrlFrom, kindOf, videoFromArticle } from './lib/articlevideo.mjs';
 import { create, attachPost, validate, posts, postById, idFor, dirFor,
-         prune, save, load, slotFor, regularId, slotOfId } from './lib/edition.mjs';
+         prune, save, load, slotFor, regularId, slotOfId,
+         due, dueSlot, idsIn, catchUp } from './lib/edition.mjs';
 import { pixelSize, tooSmall } from './lib/pixels.mjs';
 import { composeStory, composeSection, composeStoryPost,
          backdropOf, toQuery } from './lib/compose.mjs';
@@ -4843,6 +4844,71 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
   return n === 1 && ledger.posted[1].insights.reach === 900 && !ledger.posted[0].insights
     && !ledger.posted[2].insights && ledger.posted.length === 4;
 })());
+
+
+/* ══ An edition that is overdue ═══════════════════════════════════
+ *
+ * GitHub's schedule is not a clock. Over ten days the builder was started
+ * between one and twenty-two hours late and on some days not at all; on the
+ * first morning of two editions a day neither had been started by one in the
+ * afternoon. So nothing trusts the hour it was asked for: whatever wakes
+ * asks whether an edition's time has passed unbuilt, and builds that. */
+{
+  const at = t => new Date(t);                       // 02:30 UTC is 08:00 in India
+  const yesterday = ['2026-12-03', '2026-12-04', '2026-12-04-evening'];
+  ok('before eight in the morning in India nothing is due',
+    dueSlot(at('2026-12-05T02:29:00Z'), yesterday) === null
+    && dueSlot(at('2026-12-04T20:00:00Z'), yesterday) === null);
+  ok('from eight the morning’s edition is due until it exists',
+    dueSlot(at('2026-12-05T02:30:00Z'), yesterday) === 'morning'
+    && dueSlot(at('2026-12-05T08:00:00Z'), yesterday) === 'morning'
+    && dueSlot(at('2026-12-05T08:00:00Z'), [...yesterday, '2026-12-05']) === null);
+  ok('a morning run delivered at one the next morning builds nothing', (() => {
+    // 19:44 UTC is 01:14 the next day in India — when one was in fact started.
+    return due(at('2026-12-05T19:44:00Z'), [...yesterday, '2026-12-05', '2026-12-05-evening']) === null
+      && due(at('2026-12-05T19:44:00Z'), yesterday) === null;
+  })(), 'it used to build the next day’s edition at one at night, and the real run built it again');
+  ok('the evening’s is due from half past five, not from three',
+    dueSlot(at('2026-12-05T09:30:00Z'), [...yesterday, '2026-12-05']) === null
+    && dueSlot(at('2026-12-05T11:59:00Z'), [...yesterday, '2026-12-05']) === null
+    && dueSlot(at('2026-12-05T12:00:00Z'), [...yesterday, '2026-12-05']) === 'evening');
+  ok('unless the day has had no edition at all — then at three, at once', (() => {
+    const d = due(at('2026-12-05T09:40:00Z'), yesterday);
+    return d?.slot === 'evening' && d.id === '2026-12-05-evening'
+      && d.since.toISOString() === '2026-12-05T09:30:00.000Z';
+  })());
+  ok('an evening edition that exists is not due, and none is after half past ten at night',
+    dueSlot(at('2026-12-05T13:00:00Z'), [...yesterday, '2026-12-05', '2026-12-05-evening']) === null
+    && dueSlot(at('2026-12-05T16:59:00Z'), yesterday) === 'evening'
+    && dueSlot(at('2026-12-05T17:00:00Z'), yesterday) === null);
+  ok('what is due is named by the Indian day', (() => {
+    const d = due(at('2026-12-05T02:45:00Z'), yesterday);
+    return d.id === '2026-12-05' && d.since.toISOString() === '2026-12-05T02:30:00.000Z';
+  })());
+  ok('the editions that exist are read from a listing of the directory',
+    idsIn('data/editions/2026-12-04\ndata/editions/2026-12-04-evening/\n\n2026-12-05\r\n').join(',')
+      === '2026-12-04,2026-12-04-evening,2026-12-05' && idsIn('').length === 0);
+
+  const overdue = { at: at('2026-12-05T04:00:00Z'), have: yesterday };
+  ok('the watch starts the builder when an edition is overdue', (() => {
+    const c = catchUp({ ...overdue, runs: [] });
+    return c.start === true && c.slot === 'morning';
+  })());
+  ok('and not when none is',
+    catchUp({ at: at('2026-12-05T04:00:00Z'), have: [...yesterday, '2026-12-05'], runs: [] }).start === false);
+  ok('not while a build is waiting or running',
+    catchUp({ ...overdue, runs: [{ created: '2026-12-05T03:58:00Z', status: 'queued', conclusion: null }] }).start === false
+    && catchUp({ ...overdue, runs: [{ created: '2026-12-05T03:58:00Z', status: 'in_progress', conclusion: null }] }).start === false);
+  ok('not again within the hour of a build that failed or found nothing',
+    catchUp({ ...overdue, runs: [{ created: '2026-12-05T03:20:00Z', status: 'completed', conclusion: 'failure' }] }).start === false
+    && catchUp({ ...overdue, runs: [{ created: '2026-12-05T03:20:00Z', status: 'completed', conclusion: 'success' }] }).start === false
+    && catchUp({ ...overdue, runs: [{ created: '2026-12-05T02:55:00Z', status: 'completed', conclusion: 'failure' }] }).start === true);
+  ok('a run from before the edition fell due was not an attempt at it',
+    catchUp({ ...overdue, at: at('2026-12-05T02:40:00Z'),
+              runs: [{ created: '2026-12-05T02:10:00Z', status: 'completed', conclusion: 'success' }] }).start === true);
+  ok('a build that was cancelled before it began does not count as tried',
+    catchUp({ ...overdue, runs: [{ created: '2026-12-05T03:50:00Z', status: 'completed', conclusion: 'cancelled' }] }).start === true);
+}
 
 
 console.log(`\n${passed} passed, ${failed} failed`);

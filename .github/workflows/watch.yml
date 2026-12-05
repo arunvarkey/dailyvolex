@@ -29,7 +29,8 @@ on:
 permissions:
   contents: write
   issues: write
-  actions: read             # name the step that failed, in the report
+  actions: write            # start the builder when an edition is overdue;
+                            # and name the step that failed, in the report
 
 # Never let two watches, or a watch and the daily run, write data/ at once.
 concurrency:
@@ -118,6 +119,51 @@ jobs:
           script: |
             const issue = require(`${process.env.GITHUB_WORKSPACE}/work/issue.json`);
             await github.rest.issues.create({ ...context.repo, ...issue });
+
+      # ── An edition that is overdue ───────────────────────────────
+      # GitHub's schedule is not a clock: the builder has been started hours
+      # late and on some days not at all, and this watch is started far more
+      # often than the builder is. So whenever it wakes, it checks whether an
+      # edition's time has come and gone unbuilt, and if so starts the
+      # builder — which checks again for itself and builds only that.
+      #
+      # It starts the BUILDER: an edition and an issue asking for approval.
+      # Nothing here can post; approve.yml cannot be started this way at all.
+      # Last, after this run's own commits, and whatever happened above.
+      - name: See what the builder has been doing
+        if: always()
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              ...context.repo, workflow_id: 'daily.yml', per_page: 10 });
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/daily-runs.json', JSON.stringify(
+              data.workflow_runs.map(r => ({
+                created: r.created_at, status: r.status, conclusion: r.conclusion }))), 'utf8');
+
+      - name: Is an edition overdue?
+        id: overdue
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p work
+          git fetch -q origin main
+          git ls-tree -d --name-only origin/main data/editions/ > work/editions.txt
+          node automation/dv.mjs catchup --have work/editions.txt --runs work/daily-runs.json
+
+      - name: Start the builder if one is
+        if: always() && steps.overdue.outputs.start == 'yes'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              ...context.repo, workflow_id: 'daily.yml', ref: 'main',
+              inputs: { only_if_due: 'true' } });
+            core.notice('the ${{ steps.overdue.outputs.slot }} edition was overdue — started the builder');
 
       # Unattended automation that fails quietly is not automation. Runs on
       # success too, so the issue closes itself when things recover.

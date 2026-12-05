@@ -102,6 +102,92 @@ export function slotOfId(id) {
   return null;
 }
 
+/* ── Which edition is overdue ─────────────────────────────────────
+ *
+ * GitHub's schedule is not a clock. The workflow that builds an edition asks
+ * to be started at 08:00 and 17:30 in India; over ten days it was started
+ * between one and twenty-two hours late, some days not at all, and the watch
+ * that asks for every fifteen minutes was started about three times a day.
+ * On the first morning of two editions a day, neither had been started by
+ * one in the afternoon.
+ *
+ * So no run trusts the hour it was asked for. Every time anything wakes —
+ * a late run of the builder, or the watch — it asks this: has an edition's
+ * time come and gone without it being built? If so that is the one to build,
+ * now. And a run that wakes when nothing is due builds nothing, where it
+ * used to build whichever edition the clock named — a morning run delivered
+ * at one the next morning rebuilt an edition that had already been posted
+ * from.
+ *
+ * An edition is due from its own hour until it would be too late to be any
+ * use: the morning's until the evening's turn begins, the evening's until
+ * the hours people are on their phones are over. One more case: if the day
+ * has had no edition at all by the time the evening's turn begins, the
+ * evening's is due at once and does not wait for half past five.
+ *
+ * `have` is the ids of the editions that exist. Pure.
+ */
+export const DUE = {
+  morning: { from: 8 * 60,       until: EVENING_FROM_HOUR * 60 },   // 08:00 – 15:00 IST
+  evening: { from: 17 * 60 + 30, until: 22 * 60 + 30 },             // 17:30 – 22:30 IST
+};
+
+export function due(at = new Date(), have = []) {
+  const d = at instanceof Date ? at : new Date(at);
+  const { slot, day } = slotFor(d);
+  const local = new Date(d.getTime() + IST_MINUTES * 60000);
+  const minutes = local.getUTCHours() * 60 + local.getUTCMinutes();
+  // The instant, today in India, that is `m` minutes after midnight there.
+  const instant = m => new Date(Date.parse(`${day}T00:00:00Z`) + (m - IST_MINUTES) * 60000);
+  const has = id => have.includes(id);
+
+  if (slot === 'morning') {
+    if (minutes < DUE.morning.from || has(day)) return null;
+    return { slot, id: day, since: instant(DUE.morning.from) };
+  }
+  if (minutes >= DUE.evening.until || has(`${day}-evening`)) return null;
+  if (minutes >= DUE.evening.from)
+    return { slot, id: `${day}-evening`, since: instant(DUE.evening.from) };
+  // Its hour has not come — but the day has had nothing at all.
+  return has(day) ? null
+    : { slot, id: `${day}-evening`, since: instant(EVENING_FROM_HOUR * 60) };
+}
+
+export const dueSlot = (at, have) => due(at, have)?.slot || null;
+
+/* The ids in a listing of data/editions — one path or name a line, as
+   `git ls-tree --name-only` prints it. */
+export function idsIn(listing) {
+  return String(listing || '').split(/\r?\n/)
+    .map(l => l.trim().replace(/\/+$/, '').split('/').pop())
+    .filter(Boolean);
+}
+
+/* Should whatever has just woken start the builder?
+ *
+ * Only when an edition is overdue, nothing is already building it, and it
+ * has not just been tried: a build that fails, or finds nothing fit to
+ * offer, leaves the edition still due, and the watch must not start another
+ * every time it wakes. `runs` is the builder's recent runs — when each was
+ * created, its status, and how it ended. A run from before this edition
+ * fell due was not an attempt at it.
+ */
+export const RETRY_MINUTES = 60;
+
+export function catchUp({ at = new Date(), have = [], runs = [] } = {}) {
+  const now = (at instanceof Date ? at : new Date(at)).getTime();
+  const d = due(now, have);
+  if (!d) return { start: false, slot: null, why: 'no edition is overdue' };
+  const mine = runs.filter(r => Date.parse(r.created) >= d.since.getTime());
+  if (mine.some(r => r.status && r.status !== 'completed'))
+    return { start: false, slot: d.slot, why: `the ${d.slot} edition is overdue, and a build is already under way` };
+  const tried = mine.some(r => r.conclusion !== 'cancelled' && r.conclusion !== 'skipped'
+    && now - Date.parse(r.created) < RETRY_MINUTES * 60000);
+  if (tried)
+    return { start: false, slot: d.slot, why: `the ${d.slot} edition is overdue, but a build was tried within the hour` };
+  return { start: true, slot: d.slot, why: `the ${d.slot} edition is overdue` };
+}
+
 /* A new edition, holding the editorial decisions and nothing else. The
    stages after this one add posts; none of them rewrites what is here. */
 export function create({ id, kind = 'daily', sections, refusals = null,

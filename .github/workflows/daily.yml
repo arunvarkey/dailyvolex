@@ -8,11 +8,21 @@ on:
   # Two editions a day. Which one a run is building is NOT decided here: the
   # shortlist reads the clock in India and names the edition itself, so a run
   # started by hand at nine at night builds the evening's just the same.
-  # GitHub starts scheduled runs late, often by most of an hour — the second
-  # is set early so the evening's posts are ready by about six.
+  #
+  # GitHub's schedule is not a clock. Over ten days this was started between
+  # one and twenty-two hours late, and on some days not at all. So a run that
+  # GitHub starts builds only an edition that is overdue (lib/edition.mjs:
+  # its hour has passed and it does not exist), and otherwise nothing — and
+  # there are several times here for each edition, because whichever of them
+  # GitHub honours first builds it and the rest find it done. The watch
+  # starts this workflow too, when it wakes and finds an edition overdue.
   schedule:
     - cron: '30 2 * * *'      # 08:00 IST — the morning's
+    - cron: '30 4 * * *'      # 10:00 IST   again, in case
+    - cron: '30 6 * * *'      # 12:00 IST   and again
     - cron: '0 12 * * *'      # 17:30 IST — the evening's
+    - cron: '0 14 * * *'      # 19:30 IST   again, in case
+    - cron: '30 15 * * *'     # 21:00 IST   and again
 
   # Touch .github/run-now and push to make a post on demand. The Actions
   # "Run workflow" button needs a session that can dispatch workflows; a commit
@@ -35,6 +45,10 @@ on:
         description: 'Measure only — do not use up the day'
         type: boolean
         default: false
+      only_if_due:
+        description: 'Build only if an edition is overdue (what the watch asks for)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write           # commit the shortlist and the rendered graphic
@@ -55,20 +69,38 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # main as it is when this run starts, not as it was when the run
+          # was asked for. A run can wait behind the watch, which commits.
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      # `empty=yes` means the editorial rules refused everything the feeds
-      # carried. That is the filters working, not a fault, so the rest of the
-      # run is skipped and nothing is reported as broken.
+      # `empty=yes` means there is nothing to offer: the editorial rules
+      # refused everything the feeds carried, or — for a run nobody started
+      # by hand — no edition is overdue. Neither is a fault, so the rest of
+      # the run is skipped and nothing is reported as broken.
+      #
+      # A run GitHub started, or the watch did, is told which editions exist
+      # (on main this second, not in a checkout that may be minutes old) and
+      # builds only one that is overdue. A run the owner started builds.
       - name: Pick today's stories
         id: pick
+        env:
+          ONLY_IF_DUE: ${{ github.event_name == 'schedule' || inputs.only_if_due == true }}
         run: |
+          DUE=()
+          if [ "$ONLY_IF_DUE" = "true" ]; then
+            git fetch -q origin main
+            git ls-tree -d --name-only origin/main data/editions/ > "$RUNNER_TEMP/editions.txt"
+            DUE=(--only-if-due "$RUNNER_TEMP/editions.txt")
+          fi
           node automation/shortlist.mjs \
             --india "${{ inputs.india }}" --world "${{ inputs.world }}" \
             --slot "${{ inputs.slot }}" \
+            "${DUE[@]}" \
             ${{ inputs.measure && '--no-record' || '' }}
 
       - name: Draw the cards
