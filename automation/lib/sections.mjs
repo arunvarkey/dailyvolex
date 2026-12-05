@@ -154,11 +154,22 @@ const LIVES = /\b(kill(s|ed|ing)?|dead|dies|died|deaths?|death toll|wounded|inju
    here: deaths are what a great deal of health reporting is about. */
 const SUBJECT_DESKS = new Set(['tech', 'science']);
 
+/* Technology or science, when the feed is both. Several outlets run one
+   "sci-tech" feed: filed as science it put a chip-maker's missed filing on
+   the Science desk, and filed as technology it put a shipping-emissions
+   treaty on the Technology desk an hour later. Where a headline has the
+   words of one and none of the other's, that is its subject, whichever of
+   the two the feed was called. Nothing else is re-filed this way. */
+const TECH_WORDS = /\b(ai|artificial intelligence|chatbots?|chips?|semiconductors?|software|apps?|smartphones?|iphone|android|google|apple|microsoft|meta|amazon|openai|nvidia|samsung|startups?|cyber\w*|hack(s|ed|ers?|ing)?|data breach|5g|6g|broadband|internet|social media|whatsapp|instagram|tesla|electric vehicles?|robots?|robotics|drones?|quantum comput\w+|cloud computing|streaming|data centres?|data centers?)\b/i;
+const SCIENCE_WORDS = /\b(emissions?|climate|carbon|species|fossils?|researchers?|scientists?|study|spacecraft|space station|telescope|asteroids?|comets?|planets?|moon|mars|genome|dna|physics|chemistry|biology|oceans?|glaciers?|wildlife|biodiversity|eclipse|volcano\w*|vaccines?|virus(es)?|pollution|ozone|monsoon)\b/i;
+
 export function sectionOf(topic, headline) {
-  const base = BY_TOPIC.get(topic) || 'top';
+  let base = BY_TOPIC.get(topic) || 'top';
   if (!headline) return base;
 
   const h = String(headline);
+  if (base === 'tech' && SCIENCE_WORDS.test(h) && !TECH_WORDS.test(h)) base = 'science';
+  else if (base === 'science' && TECH_WORDS.test(h) && !SCIENCE_WORDS.test(h)) base = 'tech';
   /* A science feed carried "Munitions blast kills five at Russian nuclear
      research centre", so it was filed under SCIENCE and went out with that
      word printed above the headline. It arrived on that feed because of

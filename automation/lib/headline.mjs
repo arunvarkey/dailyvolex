@@ -319,6 +319,10 @@ export function categoryFor(topic, headline, section = null) {
   if (headline) for (const [re, label] of BY_CONTENT) if (re.test(headline)) return label;
   if (section === 'world' && topic !== 'world') return 'WORLD NEWS';
   if (section === 'india' && topic !== 'india') return 'INDIA';
+  // Re-filed between technology and science by what it is about: the word
+  // above the headline follows the desk, not the feed.
+  if (section === 'science' && topic === 'tech') return 'SCIENCE';
+  if (section === 'tech' && topic === 'science') return 'TECHNOLOGY';
   return categoryForTopic(topic);
 }
 

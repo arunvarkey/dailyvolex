@@ -5478,5 +5478,19 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
 }
 
 
+/* A feed that is both technology and science. */
+ok('a story is filed as technology or science by what it is about, when the feed is both',
+  sectionOf('tech', 'Countries again delay decision on global fee for shipping emissions') === 'science'
+  && sectionOf('science', 'Nvidia misses an SEC deadline for a quarterly report') === 'tech'
+  && sectionOf('tech', 'Apple opens a third store in Bengaluru') === 'tech'
+  && sectionOf('science', 'ISRO tests a reusable launch vehicle') === 'science'
+  && sectionOf('tech', 'ISRO launches navigation satellite') === 'tech'
+  && sectionOf('tech', 'Researchers train an AI model to read ancient scrolls') === 'tech');
+ok('and the word above the headline follows the desk',
+  categoryFor('tech', 'Countries again delay decision on global fee for shipping emissions', 'science') === 'SCIENCE'
+  && categoryFor('science', 'Nvidia misses an SEC deadline for a quarterly report', 'tech') === 'TECHNOLOGY'
+  && categoryFor('health', 'Health ministry adds a new vaccine to the schedule', 'science') === 'HEALTH');
+
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
