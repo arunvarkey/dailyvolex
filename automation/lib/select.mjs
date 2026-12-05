@@ -360,12 +360,22 @@ export function subjectsOf(title, df, { min = 2, max = 4 } = {}) {
 /* The words a headline is about rather than what happened in it: not a
    number, not a verb, and not so common across the day that sharing it says
    nothing. "india" is in a quarter of the headlines; "nuclear" is in eight. */
+/* What happened, when it is a thing as well as a verb. "attack" and "fire"
+   are verbs to the list above, and that is why "attack at Pakistan mine" and
+   "militants hold 30 hostage in attack on mine" shared only two words and
+   were offered as two stories — as "tunnel fire" and "catches fire in
+   tunnel" were. Two headlines that name the same kind of event are that
+   much more likely to be about the same one, so these count. */
+const EVENTS = new Set(('attack attacks fire fires blast blasts explosion explosions crash crashes quake'
+  + ' earthquake flood floods collapse shooting strike strikes raid raids stampede derailment cyclone'
+  + ' landslide riot riots coup verdict election elections hostage hostages siege ambush hijack').split(' '));
+
 function topicWords(title, df) {
   const ceiling = Math.max(6, Math.round((df.total || 0) * 0.08));
   const out = new Set();
   for (const w of keyWords(title)) {
     if (/\d/.test(w)) continue;
-    if (NEWS_VERBS.has(w)) continue;
+    if (NEWS_VERBS.has(w) && !EVENTS.has(w)) continue;
     if ((df.get(w) || 0) > ceiling) continue;
     // "rate" and "rates" are one word for this purpose. Nothing cleverer than
     // a plural: this is counting what two headlines have in common, and a

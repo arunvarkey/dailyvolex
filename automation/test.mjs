@@ -5405,5 +5405,25 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
 }
 
 
+/* The second time stories were added: one attack, two posts. */
+{
+  const a = 'Pakistan: Militants hold 30, including foreign citizens, hostage in attack on mine';
+  const b = 'Five people killed, 14 wounded in attack at Pakistan mine';
+  const day = [a, b];
+  for (let i = 0; i < 300; i++) day.push(`Unrelated headline about subject${i} and thing${i}`);
+  for (let i = 0; i < 12; i++) day.push(`Pakistan and neighbour${i} discuss border trade${i}`);
+  const df = documentFrequency(day);
+  ok('two headlines that name the same event in the same place are one story',
+    sharesSubject(a, b, df), 'the attack on the mine was offered twice');
+  ok('the same place and the same thing, with nothing happening in common, are still two', (() => {
+    const x = 'Kerala temple board to increase online booking slots';
+    const y = 'Kerala temple elephant parade draws record crowd';
+    // On a real day a state is in a dozen headlines; it is not a rare name.
+    const kerala = Array.from({ length: 10 }, (_, i) => `Kerala minister${i} opens a bridge${i} in district${i}`);
+    return !sharesSubject(x, y, documentFrequency([x, y, ...kerala, ...day.slice(2)]));
+  })());
+}
+
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
