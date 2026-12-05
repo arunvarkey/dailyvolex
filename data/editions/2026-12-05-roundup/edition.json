@@ -2,8 +2,8 @@
   "id": "2026-12-05-roundup",
   "kind": "roundup",
   "day": "2026-12-05",
-  "builtAt": "2026-12-05T12:58:06.117Z",
-  "pool": 50,
+  "builtAt": "2026-12-05T13:02:33.278Z",
+  "pool": 60,
   "from": [
     "2026-12-05-breaking-0930",
     "2026-12-05-breaking-1000",
@@ -101,26 +101,27 @@
           }
         },
         {
-          "headline": "26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People",
-          "display": "26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People",
-          "original": "26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People",
+          "headline": "Over 600,000 Russian troops killed in Ukraine since Moscow invaded, says British spy agency chief",
+          "display": "Over 600,000 Russian troops killed in Ukraine since Moscow invaded, says British spy agency chief",
+          "original": "Over 600,000 Russian troops killed in Ukraine since Moscow invaded, says British spy agency chief",
           "category": "WORLD NEWS",
           "desk": "world",
-          "score": 17.4,
-          "link": "https://www.ndtv.com/world-news/china-jikeng-tunnel-fire-22-killed-after-truck-catches-fire-in-tunnel-in-chinas-shenyang-haikou-expressway-12420078#publisher=newsstand",
-          "source": "South China Morning Post · NDTV · The Indian Express",
+          "score": 18.55,
+          "link": "https://www.straitstimes.com/world/europe/over-600000-russian-troops-killed-in-ukraine-since-moscow-invaded-says-british-spy-agency-chief",
+          "source": "AP News · The Straits Times · South China Morning Post",
           "sourceNames": [
+            "AP News",
+            "The Straits Times",
             "South China Morning Post",
-            "NDTV",
-            "The Indian Express"
+            "Times of India"
           ],
-          "corroboration": 3,
-          "published": "2026-12-05T05:51:45.000Z",
-          "line": "",
+          "corroboration": 4,
+          "published": "2026-12-05T12:55:00.000Z",
+          "line": "More than 600,000 Russian troops have been killed in Ukraine since Moscow launched its full-scale invasion nearly five years ago, the head of the UK’s foreign intelligence agency said Saturday.",
           "posted": false,
           "from": {
-            "edition": "2026-12-05-midday",
-            "post": "world-3"
+            "edition": "2026-12-05-evening",
+            "post": "world-6"
           }
         },
         {
@@ -237,6 +238,34 @@
           "poster": "data/editions/2026-12-05-roundup/roundup/slide-1.jpg",
           "alts": "data/editions/2026-12-05-roundup/roundup/alt.json",
           "caption": "data/editions/2026-12-05-roundup/caption-roundup-stories.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "video",
+          "as": "story",
+          "id": "roundup-video",
+          "story": "Today in 30 seconds — Saturday 5 December",
+          "digest": true,
+          "files": [
+            "data/editions/2026-12-05-roundup/roundup/video.mp4"
+          ],
+          "cover": "data/editions/2026-12-05-roundup/roundup/video-cover.jpg",
+          "poster": "data/editions/2026-12-05-roundup/roundup/video-cover.jpg",
+          "alts": "",
+          "noAlts": "Instagram takes no description on a story.",
+          "caption": "data/editions/2026-12-05-roundup/caption-roundup-video.txt",
+          "seconds": 30,
+          "bytes": 1844393,
+          "count": 5,
+          "cuts": [
+            1.8,
+            6.8,
+            11.4,
+            16.5,
+            22,
+            26.6
+          ],
           "commentOn": "",
           "commentFile": ""
         }
