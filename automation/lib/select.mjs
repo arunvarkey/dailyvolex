@@ -529,6 +529,53 @@ export function attributionOf(title) {
  * out as two separate cards in the same section — they share almost no words,
  * so the overlap score could never have merged them, but they are one press
  * conference. When the speaker matches, far less wording has to. */
+/* Words that say WHERE a kind of thing happens, or who by office, and not
+ * what happened.
+ *
+ * Two headlines were one story when half the words of the shorter were in
+ * the longer. On 2026-12-05 that made one story of these:
+ *
+ *     "Five-judge Supreme Court Bench to hear on December 8 pleas
+ *      challenging 2023 law on CEC, EC appointments"
+ *     "'Encounter Philosophy Is Criminal Philosophy': Supreme Court Judge"
+ *
+ * The second is six words long and three of them are "supreme", "court" and
+ * "judge". The post went out with the first as its headline and, on its
+ * second card, a judge's remarks about police killings — a line about
+ * another story, under a headline about the Election Commission — and with
+ * each of two unrelated reports counted as the other's corroboration.
+ *
+ * An institution is in the news every day for a dozen unrelated things. So
+ * sharing its name, however much of a short headline that name is, is not
+ * sharing a story: there has to be something else in common as well — a
+ * person, a place, a figure, the thing that happened. */
+const INSTITUTIONS = new Set(('supreme court courts high judge judges bench justice justices cji tribunal'
+  + ' police cops cbi ed nia government govt centre central state states cabinet ministry minister ministers'
+  + ' parliament lok sabha rajya assembly house senate congress president prime chief cm pm mp mps mla mlas'
+  + ' governor party leader leaders official officials india indian us uk china world bank company firm'
+  + ' report reports news').split(' '));
+
+/* Do two headlines have anything in common that says what happened? A word
+   that is not an institution's name and not just a verb — or a figure of
+   two digits or more, which two reports of one event are both handed. */
+export function sharesMoreThanAnInstitution(a, b) {
+  const A = keyWords(a);
+  for (const w of keyWords(b)) {
+    if (!A.has(w) || INSTITUTIONS.has(w)) continue;
+    if (/^\d+$/.test(w)) { if (w.length >= 2) return true; continue; }
+    if (NEWS_VERBS.has(w) && !EVENTS.has(w)) continue;
+    return true;
+  }
+  return false;
+}
+
+/* Are these two reports of the same thing? What clustering asks of an item
+   and a cluster's lead, and what the second card asks of a line's own
+   headline and the one it would sit under. */
+export function sameStory(a, b, threshold = 0.5) {
+  return similarity(a, b) >= threshold && sharesMoreThanAnInstitution(a, b);
+}
+
 export function cluster(items, threshold = 0.5, { quotedThreshold = 0.2 } = {}) {
   const clusters = [];
   for (const item of items) {
@@ -537,7 +584,7 @@ export function cluster(items, threshold = 0.5, { quotedThreshold = 0.2 } = {}) 
     for (const c of clusters) {
       const lead = c.items[0].title;
       const same = who && who === attributionOf(lead);
-      if (similarity(item.title, lead) >= (same ? quotedThreshold : threshold)) {
+      if (sameStory(item.title, lead, same ? quotedThreshold : threshold)) {
         c.items.push(item);
         placed = true;
         break;

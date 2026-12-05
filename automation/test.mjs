@@ -5992,6 +5992,45 @@ ok('and the word above the headline follows the desk',
   })());
 }
 
+/* ── An institution is not a story ─────────────────────────────────
+ *
+ * On 2026-12-05 a post went out whose headline was about a Supreme Court
+ * bench and the Election Commission, and whose second card was a Supreme
+ * Court judge on police killings: two reports made one story because half
+ * the words of the shorter headline were "supreme", "court" and "judge".
+ */
+{
+  const { sameStory, sharesMoreThanAnInstitution } = await import('./lib/select.mjs');
+  const bench = 'Five-judge Supreme Court Bench to hear on December 8 pleas challenging 2023 law on CEC, EC appointments';
+  const judge = '\'Encounter Philosophy Is Criminal Philosophy\': Supreme Court Judge';
+  const at = Date.parse('2026-12-05T12:00:00Z');
+  const it = (title, source) => ({ title, source, topic: 'india', published: at - 600000, weight: 1 });
+
+  ok('two reports that share only an institution’s name are two stories',
+    similarity(bench, judge) >= 0.5 && !sharesMoreThanAnInstitution(bench, judge) && !sameStory(bench, judge));
+  ok('and are not clustered as one',
+    cluster([it(bench, 'The Hindu'), it(judge, 'NDTV')]).length === 2);
+  ok('nor is each counted as the other’s second newsroom', (() => {
+    const desks = selectDesks([it(bench, 'The Hindu'), it(judge, 'NDTV')], { now: at, quota: { india: 5, world: 5 } });
+    return desks.flatMap(d => d.clusters).every(c => (c.items || []).length === 1);
+  })());
+  ok('two reports of one thing are still one story',
+    sameStory('Parliament Winter Session from December 21 to 30; Christmas holiday to be taken care of: Rijiju',
+              'Parliament Winter Session to be held from December 21 to 30')
+    && sameStory('Supreme Court stays High Court order on OBC quota in Bengal', 'SC stays Calcutta HC order scrapping OBC quota')
+    && sameStory('Tanker carrying 33 Indian seafarers targeted in attack at Fujairah Anchorage in UAE',
+                 'India-flagged oil tanker targeted in projectile attack near UAE\'s Fujairah'));
+  ok('a figure both were handed counts; a verb they both chose does not',
+    sharesMoreThanAnInstitution('Court fines firm 250 crore', 'Firm told to pay 250 crore by court')
+    && !sharesMoreThanAnInstitution('Supreme Court rules on bail plea', 'High Court rules for the government'));
+  ok('the same office quoted twice is not the same story either',
+    cluster([it('\'Bail is the rule\': Supreme Court Judge', 'NDTV'), it(judge, 'News18')]).length === 2);
+  ok('a second line is taken only from a report of what the headline is about', (() => {
+    const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'shortlist.mjs'), 'utf8');
+    return /\(c\.items \|\| \[\]\)\.filter\(i => i === c\.lead \|\| sameStory\(i\.title, c\.lead\.title, 0\.4\)\)/.test(src);
+  })(), 'a cluster is built round its first item; the headline shown may be another’s');
+}
+
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

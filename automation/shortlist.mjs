@@ -25,7 +25,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
 import { fetchAll, parseFeed } from './lib/rss.mjs';
-import { selectStories, selectSections, selectDesks, rankEligible } from './lib/select.mjs';
+import { selectStories, selectSections, selectDesks, rankEligible, sameStory } from './lib/select.mjs';
 import { sectionOf, deskOfCluster, kickerSection, DESKS } from './lib/sections.mjs';
 import { framingOf } from './lib/narrative.mjs';
 import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
@@ -366,8 +366,16 @@ async function main() {
    * And when there is neither, there is no second line: the post is two
    * cards, not three with one of them padding. */
   const secondLine = (c, headline) => {
-    const items = c.items || [];
-    const avoid = [...(c.sourceNames || []), ...items.map(i => i.source)];
+    /* Only from a report of the same thing as the headline it will sit
+       under. A cluster is built round its first item, and the headline that
+       is shown may be another's wording: an item can be near enough to the
+       first to be in the cluster and still be about something the shown
+       headline is not. Its line under that headline is a sentence about
+       another story — which is exactly what went out on 2026-12-05, when
+       clustering was looser than it is now. Checked here as well, because
+       this is the last place before the line is on a card. */
+    const items = (c.items || []).filter(i => i === c.lead || sameStory(i.title, c.lead.title, 0.4));
+    const avoid = [...(c.sourceNames || []), ...(c.items || []).map(i => i.source)];
     const own = standfirstFor([c.lead.summary, ...items.map(i => i.summary)], headline, { avoid });
     if (own) return { summary: own, summaryFrom: 'standfirst' };
     const theirs = standfirstFor(
