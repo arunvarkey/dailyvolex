@@ -2,24 +2,19 @@
   "id": "2026-12-05-midday",
   "kind": "daily",
   "slot": "midday",
-  "builtAt": "2026-12-05T08:49:31.032Z",
-  "pool": 1004,
+  "builtAt": "2026-12-05T08:56:00.880Z",
+  "pool": 1202,
   "feedErrors": [
-    "reuters-world: answered, with no stories in it",
-    "ap-world: answered, with no stories in it",
-    "cbc-world: timed out",
-    "dawn: HTTP 403",
-    "indian-express: answered, with no stories in it",
-    "pti: answered, with no stories in it"
+    "moneycontrol: answered, with no stories in it"
   ],
   "refusals": {
-    "read": 1004,
+    "read": 1202,
     "published": 8,
-    "refused": 589,
-    "consideredNotChosen": 407,
+    "refused": 662,
+    "consideredNotChosen": 532,
     "byRule": {
       "older than the window": {
-        "count": 431,
+        "count": 453,
         "samples": [
           {
             "title": "She spent millions on her ex-husband and his family - then they brutally killed her",
@@ -56,7 +51,7 @@
         ]
       },
       "says nothing happened": {
-        "count": 113,
+        "count": 146,
         "samples": [
           {
             "title": "The biggest revelations of Jensen Huang's week in Washington",
@@ -67,82 +62,82 @@
             "source": "BBC News"
           },
           {
-            "title": "The peril of affordability politics",
-            "source": "Al Jazeera"
+            "title": "US Army prepares to execute Fort Hood shooter Nidal Hasan",
+            "source": "Reuters"
           },
           {
-            "title": "Trump mocks California county, renames forest after John Wayne",
-            "source": "Al Jazeera"
+            "title": "Takeaways from Nvidia CEO Huang's US House testimony",
+            "source": "Reuters"
           },
           {
-            "title": "Canadian pilot angers Cuba by dropping ‘freedom’ leaflets over Havana",
-            "source": "The Guardian"
+            "title": "Nvidia's Huang to appear before US House intelligence panel on December 10",
+            "source": "Reuters"
           },
           {
-            "title": "Children’s smartwatches with calorie counters spark eating disorder fears",
-            "source": "The Guardian"
+            "title": "Trump touts US industrial revival at defense forum",
+            "source": "Reuters"
           },
           {
-            "title": "Rivalries, rifts and an electoral rout: the chaotic demise of Podemos",
-            "source": "The Guardian"
+            "title": "Trump highlights jobs tied to AI boom in Arizona after a week of bruising Nvidia headlines",
+            "source": "AP News"
           },
           {
-            "title": "Chancellor unlocks £1.2bn miners’ pension pot after decades of campaigning",
-            "source": "The Guardian"
+            "title": "Trump renames California national forest after John Wayne days after airport removal",
+            "source": "AP News"
           }
         ]
       },
       "too thin to be a headline": {
-        "count": 16,
+        "count": 30,
         "samples": [
           {
-            "title": "India’s MAHASAGAR Vision",
-            "source": "Drishti IAS"
+            "title": "NHL Scores, News & Stats",
+            "source": "AP News"
           },
           {
-            "title": "Poverty Reduction in India",
-            "source": "Drishti IAS"
+            "title": "World AIDS Day 2026",
+            "source": "European AIDS Treatment Group"
           },
           {
-            "title": "Samuel Bashfield",
-            "source": "TheWire.in"
+            "title": "Warm waters",
+            "source": "Dawn"
           },
           {
-            "title": "- Scroll.in",
-            "source": "Google News"
+            "title": "Beyond ‘honour’",
+            "source": "Dawn"
           },
           {
-            "title": "Natarang review",
-            "source": "Scroll.in"
+            "title": "Eternal political instability",
+            "source": "Dawn"
           },
           {
-            "title": "- Scroll.in",
-            "source": "Google News"
+            "title": "AI fears hit crypto markets",
+            "source": "Dawn"
           },
           {
-            "title": "- Scroll.in",
-            "source": "Google News"
+            "title": "Shoaib makes semi-finals",
+            "source": "Dawn"
           },
           {
-            "title": "- Scroll.in",
-            "source": "Google News"
+            "title": "Plea seeks ban on TV drama",
+            "source": "Dawn"
           }
         ]
       },
       "not news": {
-        "count": 14,
+        "count": 16,
         "samples": [
           {
             "title": "Iran war live: Tehran claims another US F-16 downed US jet near Hormuz",
             "source": "Al Jazeera"
           },
           {
-            "title": "Video. Latest news bulletin | December 5th, 2026 – Morning",
-            "source": "Euronews"
-          },
-          {
             "title": "Video: Dexter-Obsessed Killer Smirks In Viral Clip As Court Jails Him For Life",
             "source": "NDTV"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews"
           },
           {
             "title": "News in Pics | December 5, 2026: Best photos from around the world",
@@ -157,12 +152,12 @@
             "source": "CNA"
           },
           {
-            "title": "Telangana SAFE raids Suryapet distributor over sale of Tramadol injections, abortion kits",
-            "source": "The Hindu"
+            "title": "Quiz: Hibernation",
+            "source": "Dawn"
           },
           {
-            "title": "Video: Bihar Wedding Turns Into Fighting Ring As Guests, Locals Clash Over Dance",
-            "source": "NDTV"
+            "title": "Telangana SAFE raids Suryapet distributor over sale of Tramadol injections, abortion kits",
+            "source": "The Hindu"
           }
         ]
       },
@@ -199,6 +194,31 @@
           }
         ]
       },
+      "comment, not reporting": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | Vijay And The Art Of Fence-Sitting: Why His Silence On Delimitation Is So Loud",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion: Opinion | How America Is Using Trade To Put India's Economic Ambitions On Trial",
+            "source": "NDTV"
+          },
+          {
+            "title": "Column | Evolving mergers and acquisitions landscape: What businesses can expect in 2027",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Opinion | Why A New US Report Should Make India Think About A Lot Of Things - At Once",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion | How America Is Using Trade To Put India's Economic Ambitions On Trial",
+            "source": "NDTV"
+          }
+        ]
+      },
       "marketing, not reporting": {
         "count": 4,
         "samples": [
@@ -220,24 +240,12 @@
           }
         ]
       },
-      "comment, not reporting": {
-        "count": 4,
+      "unverified or rumour": {
+        "count": 1,
         "samples": [
           {
-            "title": "Opinion: Opinion | Vijay And The Art Of Fence-Sitting: Why His Silence On Delimitation Is So Loud",
-            "source": "NDTV"
-          },
-          {
-            "title": "Opinion: Opinion | How America Is Using Trade To Put India's Economic Ambitions On Trial",
-            "source": "NDTV"
-          },
-          {
-            "title": "Opinion | Why A New US Report Should Make India Think About A Lot Of Things - At Once",
-            "source": "NDTV"
-          },
-          {
-            "title": "Opinion | How America Is Using Trade To Put India's Economic Ambitions On Trial",
-            "source": "NDTV"
+            "title": "Who are the foreign hostages taken at Pakistan’s Reko Diq mine? Videos go viral. What we know so far",
+            "source": "The Indian Express"
           }
         ]
       }
@@ -245,22 +253,22 @@
   },
   "feeds": {
     "bbc-world": 32,
-    "reuters-world": 0,
-    "ap-world": 0,
+    "reuters-world": 40,
+    "ap-world": 40,
     "aljazeera": 25,
     "guardian-world": 40,
     "gnews-world": 40,
     "dw-world": 13,
     "france24": 24,
     "npr-world": 10,
-    "cbc-world": 0,
+    "cbc-world": 2,
     "cna-asia": 20,
     "straitstimes-world": 40,
     "scmp": 40,
-    "dawn": 0,
+    "dawn": 40,
     "thehindu-national": 40,
     "ndtv-top": 20,
-    "indian-express": 0,
+    "indian-express": 40,
     "toi-top": 40,
     "gnews-india": 40,
     "hindustan-times": 40,
@@ -268,7 +276,7 @@
     "news18-india": 40,
     "theprint-india": 20,
     "gnews-nation": 40,
-    "pti": 0,
+    "pti": 40,
     "gnews-india-independent": 40,
     "thehindu-business": 40,
     "mint": 35,
@@ -280,7 +288,7 @@
     "gnews-science": 40,
     "gnews-health": 40,
     "et-markets": 40,
-    "moneycontrol": 4
+    "moneycontrol": 0
   },
   "learned": null,
   "sections": [
@@ -456,128 +464,6 @@
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Third-year IIT-Madras student found dead in campus hostel”. The card carries the photograph published with the report."
         },
         {
-          "headline": "5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News",
-          "display": "5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News",
-          "original": "5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News",
-          "truncated": false,
-          "lostAttribution": false,
-          "usable": true,
-          "category": "INDIA",
-          "desk": "india",
-          "framing": {
-            "versions": [
-              {
-                "source": "Hindustan Times",
-                "title": "5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News",
-                "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNTzlPcVBRQlpzYnRkYkNzQnh4aHJid1M0VGoweXIyaFRYOTIyTFZ5cTJyWmowUy1MMUt2UFl1WkUxVnhaNEVhNVIyMWFRcWs1ZFREd3hqZ21XSjlzNVRuaHBLUzRPZURIY012eTVFNHpfQXZNcTV0NTB4cGxOMnczU0ZtSFBaTkF3RVdxLW5adUJTTnE5cGQ4RVNzVTdCRm5tMW9xSUdMdjBrSDhscGlzZ1d6SDJXenFEbHNVZFlCWDN6U2RlOHVqTjFTd3lnaGhwYUFiVUJxeExSNFlpelZpOUhoeGY2OVBOSjI3aVhNZ0RFaVdBdnlIcEJVWUdRR0J1WkhjNlVLaVpwVzI",
-                "owner": "HT Media / KK Birla family",
-                "funding": "conglomerate",
-                "country": "IN",
-                "used": true,
-                "republisher": false,
-                "loaded": [],
-                "claim": false
-              },
-              {
-                "source": "Business Standard",
-                "title": "Militants attack Pakistan's Reko Diq project, take foreigners hostage",
-                "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQQnRja0FqWTBSZG5WanVXX1BVQXdBeVF3LTJ4TkM2Mm5pNXBNNjhNSWRRQVhzWXdTdWw2aHVaN3liRHVoYk12VFI1dVNpcTlMM2xfSmJOa1ZtbG9INml5S3RLRGlQOXcyOGhDNTBqRmpZRzlfc05GcTFJVkZmS1A4dXZMQ3lvR2VUT3dQSUxCN09BZkhFemVWOTVGdko5eEpMVTk2cUNSM0x3TGE3eE9VUmNFR0NrNXFCOWhtS0FaU1FoekRuQktJUi1yYlhnQdIB0wFBVV95cUxONUxtUWJHUHpBMjM3a1M1NnYwa3lnYm85VWNnSGI2OVozbUxkOE5HS3pSdU5xdjM4RFl",
-                "owner": "Business Standard Pvt Ltd",
-                "funding": "commercial",
-                "country": "IN",
-                "used": false,
-                "republisher": false,
-                "loaded": [],
-                "claim": false
-              },
-              {
-                "source": "News18",
-                "title": "Pakistan’s Reko Diq Project Under Attack, Hostage Rescue Operation Underway | Balochistan | News18",
-                "link": "https://www.news18.com/videos/breaking-news/pakistan-s-reko-diq-project-under-attack-hostage-rescue-operation-underway-balochistan-news18-10453714.html",
-                "owner": "Reliance Industries",
-                "funding": "conglomerate",
-                "country": "IN",
-                "used": false,
-                "republisher": false,
-                "loaded": [],
-                "claim": false
-              }
-            ],
-            "notes": []
-          },
-          "conflicts": [],
-          "followsUp": null,
-          "source": "Business Standard · Hindustan Times · News18",
-          "sourceNames": [
-            "Business Standard",
-            "Hindustan Times",
-            "News18"
-          ],
-          "corroboration": 3,
-          "republishers": [],
-          "owners": [
-            "Business Standard Pvt Ltd",
-            "HT Media / KK Birla family",
-            "Reliance Industries"
-          ],
-          "ownerCount": 3,
-          "countries": [
-            "IN"
-          ],
-          "fundings": [
-            "commercial",
-            "conglomerate"
-          ],
-          "unknownOwners": 0,
-          "concentration": [],
-          "shareReasons": [
-            "carries a figure people can repeat",
-            "a rescue, a release or a recovery"
-          ],
-          "passOn": true,
-          "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNTzlPcVBRQlpzYnRkYkNzQnh4aHJid1M0VGoweXIyaFRYOTIyTFZ5cTJyWmowUy1MMUt2UFl1WkUxVnhaNEVhNVIyMWFRcWs1ZFREd3hqZ21XSjlzNVRuaHBLUzRPZURIY012eTVFNHpfQXZNcTV0NTB4cGxOMnczU0ZtSFBaTkF3RVdxLW5adUJTTnE5cGQ4RVNzVTdCRm5tMW9xSUdMdjBrSDhscGlzZ1d6SDJXenFEbHNVZFlCWDN6U2RlOHVqTjFTd3lnaGhwYUFiVUJxeExSNFlpelZpOUhoeGY2OVBOSjI3aVhNZ0RFaVdBdnlIcEJVWUdRR0J1WkhjNlVLaVpwVzI",
-          "summary": "A major security crisis has unfolded at Pakistan’s Reko Diq copper-gold mining project in Balochistan after militants attacked a camp and took several people hostage, including foreign nationals.",
-          "summaryFrom": "standfirst",
-          "feedImage": null,
-          "sources": [
-            {
-              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQQnRja0FqWTBSZG5WanVXX1BVQXdBeVF3LTJ4TkM2Mm5pNXBNNjhNSWRRQVhzWXdTdWw2aHVaN3liRHVoYk12VFI1dVNpcTlMM2xfSmJOa1ZtbG9INml5S3RLRGlQOXcyOGhDNTBqRmpZRzlfc05GcTFJVkZmS1A4dXZMQ3lvR2VUT3dQSUxCN09BZkhFemVWOTVGdko5eEpMVTk2cUNSM0x3TGE3eE9VUmNFR0NrNXFCOWhtS0FaU1FoekRuQktJUi1yYlhnQdIB0wFBVV95cUxONUxtUWJHUHpBMjM3a1M1NnYwa3lnYm85VWNnSGI2OVozbUxkOE5HS3pSdU5xdjM4RFl",
-              "source": "Business Standard",
-              "feedImage": null
-            },
-            {
-              "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNTzlPcVBRQlpzYnRkYkNzQnh4aHJid1M0VGoweXIyaFRYOTIyTFZ5cTJyWmowUy1MMUt2UFl1WkUxVnhaNEVhNVIyMWFRcWs1ZFREd3hqZ21XSjlzNVRuaHBLUzRPZURIY012eTVFNHpfQXZNcTV0NTB4cGxOMnczU0ZtSFBaTkF3RVdxLW5adUJTTnE5cGQ4RVNzVTdCRm5tMW9xSUdMdjBrSDhscGlzZ1d6SDJXenFEbHNVZFlCWDN6U2RlOHVqTjFTd3lnaGhwYUFiVUJxeExSNFlpelZpOUhoeGY2OVBOSjI3aVhNZ0RFaVdBdnlIcEJVWUdRR0J1WkhjNlVLaVpwVzI",
-              "source": "Hindustan Times",
-              "feedImage": null
-            },
-            {
-              "link": "https://www.news18.com/videos/breaking-news/pakistan-s-reko-diq-project-under-attack-hostage-rescue-operation-underway-balochistan-news18-10453714.html",
-              "source": "News18",
-              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1796440632_8551cd71-f4e4-4c1d-9c1c-20c74efd35c7-1200x720.jpeg"
-            }
-          ],
-          "published": "2026-12-05T07:59:30.000Z",
-          "topic": "world",
-          "section": "india",
-          "tier": "lead",
-          "score": 17.6,
-          "photo": {
-            "path": "work/photos/india/photo-india-3.jpg",
-            "credit": "Photo: News18",
-            "license": "publisher",
-            "pageUrl": "https://www.news18.com/videos/breaking-news/pakistan-s-reko-diq-project-under-attack-hostage-rescue-operation-underway-balochistan-news18-10453714.html",
-            "query": "(the feed)",
-            "url": "https://images.news18.com/ibnlive/uploads/2026/12/1796440632_8551cd71-f4e4-4c1d-9c1c-20c74efd35c7-1200x720.jpeg",
-            "size": "1200×720",
-            "edge": 1200,
-            "from": "article"
-          },
-          "layout": "breaking",
-          "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News”. The card carries the photograph published with the report."
-        },
-        {
           "headline": "Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor",
           "display": "Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor",
           "original": "Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor",
@@ -667,7 +553,7 @@
           "tier": "lead",
           "score": 17.05,
           "photo": {
-            "path": "work/photos/india/photo-india-4.jpg",
+            "path": "work/photos/india/photo-india-3.jpg",
             "credit": "Photo: News18",
             "license": "publisher",
             "pageUrl": "https://www.news18.com/cities/bhubaneswar/odisha-hooch-tragedy-37-dead-as-police-intensify-raids-seize-thousands-of-litres-of-illicit-liquor-ws-l-10454075.html",
@@ -683,9 +569,9 @@
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor”. The card carries the photograph published with the report."
         },
         {
-          "headline": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18",
-          "display": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18",
-          "original": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18",
+          "headline": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed",
+          "display": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed",
+          "original": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -695,7 +581,7 @@
             "versions": [
               {
                 "source": "News18",
-                "title": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18",
+                "title": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed",
                 "link": "https://www.news18.com/videos/breaking-news/guruvayur-apartment-blast-gas-leak-suspected-3-siblings-killed-kerala-explosion-news18-10454124.html",
                 "owner": "Reliance Industries",
                 "funding": "conglomerate",
@@ -766,7 +652,7 @@
           "tier": "lead",
           "score": 15.1,
           "photo": {
-            "path": "work/photos/india/photo-india-5.jpg",
+            "path": "work/photos/india/photo-india-4.jpg",
             "credit": "Photo: India Today",
             "license": "publisher",
             "pageUrl": "https://www.indiatoday.in/india/kerala/story/guruvayur-flat-explosion-piped-natural-gas-suspected-three-siblings-killed-ptag-3054418-2026-12-05?utm_source=rss",
@@ -779,7 +665,147 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Sabarimala temple board to increase online, spot booking slots to ease rush",
+          "display": "Sabarimala temple board to increase online, spot booking slots to ease rush",
+          "original": "Sabarimala temple board to increase online, spot booking slots to ease rush",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Sabarimala temple board to increase online, spot booking slots to ease rush",
+                "link": "https://www.indiatoday.in/india/kerala/story/sabarimala-10000-additional-daily-online-spot-booking-slots-ptag-3054482-2026-12-05?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "TDB to increase Sabarimala online, spot booking slots to ease rush",
+                "link": "https://www.thehindu.com/news/national/kerala/tdb-to-increase-sabarimala-online-spot-booking-slots-to-ease-rush/article71780180.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "TDB to increase Sabarimala online, spot booking slots to ease rush",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWUZKNDJBdmozcEhCbzBtcTc5VjQ1TVZNeWtlV3Rad0xaekVaQWpaazdMZ0pyQWMxQ2xiVUIxZ2o5cThOcXBUbVMtM0Rpdl9ZRDNDdnc4V2VtOG0xd0Foam5PWFhxQ0o1RGw0Z1JtdGE5ZlFuMFNtQjlQN293TTlXSHdPcTRpSnFqblc0eXgtVmVWWjNMcGFvdmhGWGJtZnRUTDBEZnF2cDhuRUg1YlhjTmRPdnB2b1dh?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "TDB to increase Sabarimala online, spot booking slots to ease rush",
+                "link": "https://www.hindustantimes.com/india-news/tdb-to-increase-sabarimala-online-spot-booking-slots-to-ease-rush-101796450683945.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times · India Today",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times",
+            "India Today",
+            "Press Trust of India"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family",
+            "Living Media",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.indiatoday.in/india/kerala/story/sabarimala-10000-additional-daily-online-spot-booking-slots-ptag-3054482-2026-12-05?utm_source=rss",
+          "summary": null,
+          "summaryFrom": null,
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/sabarimala-252728633-16x9.jpg?VersionId=3TY.Vj9OjUBsPXAWADTxzdOuE6e_6..n",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/kerala/tdb-to-increase-sabarimala-online-spot-booking-slots-to-ease-rush/article71780180.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/isqi6o/article71780183.ece/alternates/LANDSCAPE_1200/PTI12_04_2026_000375A.jpg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/tdb-to-increase-sabarimala-online-spot-booking-slots-to-ease-rush-101796450683945.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2025/06/30/1600x900/logo/ht-generic_india3_1751287297962_1751287304722.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/kerala/story/sabarimala-10000-additional-daily-online-spot-booking-slots-ptag-3054482-2026-12-05?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/sabarimala-252728633-16x9.jpg?VersionId=3TY.Vj9OjUBsPXAWADTxzdOuE6e_6..n"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWUZKNDJBdmozcEhCbzBtcTc5VjQ1TVZNeWtlV3Rad0xaekVaQWpaazdMZ0pyQWMxQ2xiVUIxZ2o5cThOcXBUbVMtM0Rpdl9ZRDNDdnc4V2VtOG0xd0Foam5PWFhxQ0o1RGw0Z1JtdGE5ZlFuMFNtQjlQN293TTlXSHdPcTRpSnFqblc0eXgtVmVWWjNMcGFvdmhGWGJtZnRUTDBEZnF2cDhuRUg1YlhjTmRPdnB2b1dh?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-05T08:45:58.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 12.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/kerala/tdb-to-increase-sabarimala-online-spot-booking-slots-to-ease-rush/article71780180.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/isqi6o/article71780183.ece/alternates/LANDSCAPE_1200/PTI12_04_2026_000375A.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sabarimala temple board to increase online, spot booking slots to ease rush”. The card carries the photograph published with the report."
         },
         {
           "headline": "Parliament Winter Session from December 21 to 30; Christmas holiday to be taken care of: Rijiju",
@@ -907,7 +933,7 @@
         {
           "kind": "carousel",
           "id": "india-2",
-          "story": "5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News",
+          "story": "Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor",
           "files": [
             "data/editions/2026-12-05-midday/india/2/slide-1.jpg",
             "data/editions/2026-12-05-midday/india/2/slide-2.jpg",
@@ -922,7 +948,7 @@
         {
           "kind": "carousel",
           "id": "india-3",
-          "story": "Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor",
+          "story": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed",
           "files": [
             "data/editions/2026-12-05-midday/india/3/slide-1.jpg",
             "data/editions/2026-12-05-midday/india/3/slide-2.jpg",
@@ -937,11 +963,10 @@
         {
           "kind": "carousel",
           "id": "india-4",
-          "story": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18",
+          "story": "Sabarimala temple board to increase online, spot booking slots to ease rush",
           "files": [
             "data/editions/2026-12-05-midday/india/4/slide-1.jpg",
-            "data/editions/2026-12-05-midday/india/4/slide-2.jpg",
-            "data/editions/2026-12-05-midday/india/4/slide-3.jpg"
+            "data/editions/2026-12-05-midday/india/4/slide-2.jpg"
           ],
           "cover": "data/editions/2026-12-05-midday/india/4/slide-1.jpg",
           "alts": "data/editions/2026-12-05-midday/india/4/alt.json",
@@ -1006,6 +1031,18 @@
                 "claim": true
               },
               {
+                "source": "AP News",
+                "title": "Trump picks UN Ambassador Mike Waltz, who added a journalist to a Signal chat, as press secretary",
+                "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaXJ2blZWamxoZVA0Qy14VF9ERTB2Q3l1ekdzRG5LZlpPUldrTGtRYXNQRWpEbUNBRkJOMHJScmt0SzFCMlJiVzZxdWtHZ3RtekpjT0R0Nk53TEpoajdzUmJPeXVua00tRzVtaHoyWVBjaFhYM3RMWW5wQ0JfLVFoOVFwYV8xSDZVR1ZpdVNSbFVwdGk4eTlkUlNGSQ?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
                 "source": "France 24",
                 "title": "Trump appoints UN Ambassador Mike Waltz as White House press secretary",
                 "link": "https://www.france24.com/en/americas/20261205-trump-appoints-un-ambassador-mike-waltz-as-white-house-press-secretary",
@@ -1030,6 +1067,18 @@
                 "claim": false
               },
               {
+                "source": "Reuters",
+                "title": "Trump appoints Michael Waltz as White House press secretary",
+                "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPampjQmRXWk5ScnphblpmNGgzNURzRm1aR09MZVRmUTQtakFBNFRXblRROTdjZjUwdktjNFlBSG9zRXdfTkR0dkVhaE5MNkV2ellwQU5kOTAxbTlUd01WUVJRNEpLSU5CNlMwV19mQkI2VUhNY0ZWUXRsWnBZd0dfUlE1aGQxeGF2QUFmU000RWViWXh2ZlVldXVoYnlBbDNKV0NN?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
                 "source": "South China Morning Post",
                 "title": "Trump picks UN envoy Mike Waltz as his new White House press secretary",
                 "link": "https://www.scmp.com/news/world/united-states-canada/article/3376961/trump-picks-un-envoy-mike-waltz-his-new-white-house-press-secretary",
@@ -1042,35 +1091,11 @@
                 "claim": false
               },
               {
-                "source": "The Straits Times",
-                "title": "Trump picks UN Ambassador Mike Waltz, who added a journalist to a Signal chat, as press secretary",
-                "link": "https://www.straitstimes.com/world/united-states/trump-picks-un-ambassador-mike-waltz-who-added-a-journalist-to-a-signal-chat-as-press-secretary",
-                "owner": "SPH Media Trust (government-funded)",
-                "funding": "state",
-                "country": "SG",
-                "used": false,
-                "republisher": false,
-                "loaded": [],
-                "claim": false
-              },
-              {
-                "source": "Business Standard",
-                "title": "Trump picks UN Ambassador Mike Waltz as White House press secretary",
-                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPdy15VlcxZUNMbFQzNk9EeXNTa1c5cHUwYjRPZUtvRGRzQzZuM25TOUR5TVNNTVVsZzlMMjdMOFJrS2lYMi1oQnktYnNuMkM1MUpRYnBMY182NVpOZTJRTEMxSDlUeks1N0VURmJLcmJ5Q3ZFYzN5dDVXbnN3RzhseGg2bjFfYVFJU0VYMnhVdEVQLWRZNTZOakNJeVFBMV80WEQ4UDdLaXZscEhCNGdIZmVseFRKbE82ZXhjaThwTzlVUXVTaEZpdER2Qi3SAdIBQVVfeXFMTmtHXzNJb2dBNGozbDBIVExRei1oWi1FellPRGVpZGR4UTM0TkwyYS1sOGdWdV81b1NfQzF",
-                "owner": "Business Standard Pvt Ltd",
-                "funding": "commercial",
-                "country": "IN",
-                "used": false,
-                "republisher": false,
-                "loaded": [],
-                "claim": false
-              },
-              {
-                "source": "The Indian Express",
-                "title": "Trump names Michael Waltz as new White House Press Secretary",
-                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZmlWTi1MaktvajZUTTV4NW9EUGFRNTJUb18tNHI0NVJQXzhEdlg1WTg3TWZDN0pDUmVxUnlnVFYtV3dhY1NTbzc3Q1BJeUhFbng4anM5VnBzQ2w2bkRPX0Rla2prSHUzckxINU9zWjBIQW1keThYUi1WS2dzQjRVUUF5TlVZXzJoSFJHbE9LZjBEd04zQ1VGWUcydExGZEl1dUFMNTBxOEswemdkSEFvajFYUHhVUG5h?oc=5",
-                "owner": "Indian Express Group",
-                "funding": "commercial",
+                "source": "Hindustan Times",
+                "title": "Mike Waltz, who added journalist to private Signal chat on Houthi strikes, named new White House press secretary",
+                "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQbjdDSUQ0RUM4b042MUF0OG8xWnI2TDNvdEpYSkI1d0hIWDJTRVlBUkQwVkxfcEUzNFViV1dBSUhOMUZ6Yi1hYUFxU01rV1JRQm4yYnhRYUc1ZnVWT3l5aFNpcW84cnljUHhSalM5SnZNS0o3c0NYUWE4YjJCT3Z3WUM5ZlhQNFVfUDZWa0Zpd2FiX2JZcUVWN1F5VU1IcVNLZ1pTRmJpZGQtSnpHdDE1aU5EVDRQVDVuTXVMXzRub2wxd2dfRHNDTjNvUmktbExRQW1iMG16UlNCWF94ZTE5WkFZanEtUlJtUFpDeHJveEMxckE4RG1iNlJhb2c2YmJESEhZcTd0cWpRRHV",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
                 "country": "IN",
                 "used": false,
                 "republisher": false,
@@ -1083,39 +1108,44 @@
             ]
           },
           "conflicts": [],
-          "followsUp": "Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects",
-          "source": "BBC News · Al Jazeera · The Indian Express",
+          "followsUp": null,
+          "source": "BBC News · Reuters · AP News",
           "sourceNames": [
             "BBC News",
+            "Reuters",
+            "AP News",
             "Al Jazeera",
             "The Indian Express",
             "NDTV",
             "Business Standard",
-            "The Economic Times",
             "Hindustan Times",
+            "The Economic Times",
             "DW",
             "France 24",
             "The Straits Times",
             "South China Morning Post"
           ],
-          "corroboration": 11,
+          "corroboration": 13,
           "republishers": [],
           "owners": [
             "BBC (licence fee)",
+            "Thomson Reuters (Trust Principles)",
+            "AP (member cooperative)",
             "Government of Qatar",
             "Indian Express Group",
             "Adani Group",
             "Business Standard Pvt Ltd",
-            "Bennett, Coleman & Co",
             "HT Media / KK Birla family",
+            "Bennett, Coleman & Co",
             "Government of Germany",
             "Government of France (France Médias Monde)",
             "SPH Media Trust (government-funded)",
             "Alibaba Group"
           ],
-          "ownerCount": 11,
+          "ownerCount": 13,
           "countries": [
             "GB",
+            "US",
             "QA",
             "IN",
             "DE",
@@ -1125,6 +1155,8 @@
           ],
           "fundings": [
             "state",
+            "trust",
+            "cooperative",
             "commercial",
             "conglomerate"
           ],
@@ -1142,18 +1174,18 @@
               "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bf78/live/23adfa40-f06a-11f1-99a1-253766e7ad8b.jpg"
             },
             {
+              "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPampjQmRXWk5ScnphblpmNGgzNURzRm1aR09MZVRmUTQtakFBNFRXblRROTdjZjUwdktjNFlBSG9zRXdfTkR0dkVhaE5MNkV2ellwQU5kOTAxbTlUd01WUVJRNEpLSU5CNlMwV19mQkI2VUhNY0ZWUXRsWnBZd0dfUlE1aGQxeGF2QUFmU000RWViWXh2ZlVldXVoYnlBbDNKV0NN?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaXJ2blZWamxoZVA0Qy14VF9ERTB2Q3l1ekdzRG5LZlpPUldrTGtRYXNQRWpEbUNBRkJOMHJScmt0SzFCMlJiVzZxdWtHZ3RtekpjT0R0Nk53TEpoajdzUmJPeXVua00tRzVtaHoyWVBjaFhYM3RMWW5wQ0JfLVFoOVFwYV8xSDZVR1ZpdVNSbFVwdGk4eTlkUlNGSQ?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
               "link": "https://www.aljazeera.com/news/2026/12/5/trump-names-un-ambassador-mike-waltz-as-white-house-press-secretary?traffic_source=rss",
               "source": "Al Jazeera",
-              "feedImage": null
-            },
-            {
-              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZmlWTi1MaktvajZUTTV4NW9EUGFRNTJUb18tNHI0NVJQXzhEdlg1WTg3TWZDN0pDUmVxUnlnVFYtV3dhY1NTbzc3Q1BJeUhFbng4anM5VnBzQ2w2bkRPX0Rla2prSHUzckxINU9zWjBIQW1keThYUi1WS2dzQjRVUUF5TlVZXzJoSFJHbE9LZjBEd04zQ1VGWUcydExGZEl1dUFMNTBxOEswemdkSEFvajFYUHhVUG5h?oc=5",
-              "source": "The Indian Express",
-              "feedImage": null
-            },
-            {
-              "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxQQmNXaVo1Z1BaVC16OUNwOTlaTkJkWGExY0pfY001MnRfWU1ZeFlKaU1JMF8wYzdyd2h2TU5HN3ZkUGxJUVEtSWRsTVRVVmJIZWxMQnEySUd6Wk03TTZRWVQzcFMzQnk1d3NMS29YaUxnMjRlaFc5Tk91VjFBWnlHZFBpVGMwbEF1VUd5NG5rR3ZkdldZeThOY0s1WDJkUmhQaFZSdk1rQVVGVjhtTWZNVUVlWEFPV3dOWVdreTlOUThVbjhXOWdHQ1V6ZkRobzluRjVMaWc4MEpMV0ltSmt0dzAtcmhzTkwyS2M3cUFaSFJmaFE1bkppU2xlLXkwNWRTdXJTQVVKbTdaX3p",
-              "source": "NDTV",
               "feedImage": null
             }
           ],
@@ -1161,7 +1193,7 @@
           "topic": "world",
           "section": "world",
           "tier": "notable",
-          "score": 22.35,
+          "score": 25.35,
           "photo": {
             "path": "work/photos/world/photo-world-2.jpg",
             "credit": "Photo: BBC News",
@@ -1179,9 +1211,9 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump names UN envoy Mike Waltz as White House press secretary”. The card carries the photograph published with the report."
         },
         {
-          "headline": "China tunnel fire kills 26, world's deadliest in years | Hindustan Times",
-          "display": "China tunnel fire kills 26, world's deadliest in years | Hindustan Times",
-          "original": "China tunnel fire kills 26, world's deadliest in years | Hindustan Times",
+          "headline": "Pakistan: Militants hold 30, including foreign citizens, hostage in attack on mine",
+          "display": "Pakistan: Militants hold 30, including foreign citizens, hostage in attack on mine",
+          "original": "Pakistan: Militants hold 30, including foreign citizens, hostage in attack on mine",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -1190,33 +1222,57 @@
           "framing": {
             "versions": [
               {
-                "source": "Hindustan Times",
-                "title": "China tunnel fire kills 26, world's deadliest in years | Hindustan Times",
-                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVGlrbDNiZzBjQmJGVXhjazBRRUl2Wm41T1o0bFpScFIwTHdQdE52MXRIOHpTTGhLRjBpRE1nWDJaUjlKcWI2NGd4bUNOM0c2a1V5RlRZVnZuVlZTa3lmVXJ6Z0xaNmZhVzVXcTFILUdFZWFsVVRTTzI0QzFKRE81NldmYmZZYkxuX0dCNGhfTmxTTUxUd2hGVUxMMUZ0V1ZUdVB2eUwtZG9UREpWMmI0ajEtNnM0WndkU29sRHFJZkpxd9IBxwFBVV95cUxNM3hUVkJpcXVna2pERjJvWXdqb3dva2gwYjdaRDBWOTNuQVJVTWg4TVMtSnZHV0FKaWduX1JQZjVXOTF0TGl",
-                "owner": "HT Media / KK Birla family",
-                "funding": "conglomerate",
+                "source": "Scroll.in",
+                "title": "Pakistan: Militants hold 30, including foreign citizens, hostage in attack on mine",
+                "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaHNGZjJ5S0N1YzBURFpMdHp1alRYbGxidjc3WjZJbzBzV1Rad1JXRWJ0cWY2a3dxU0VBbUJhOW1wN256Vk9ZeG5udVljb2ItdkRYYVkybXloR1VnamlXNmFyZ3JlX2ZfaDhfZldYdUJOd1V2N3VHc1Q4RjR6Ym8yT09XOVpyQWdqbWdfb2FEYmpCbVJ0WFFLVktCSlFTN0xSNGNhXzY4X19OSlBMdjJkb3lB0gG3AUFVX3lxTFB4VGMzVGFNWEd1UjhFVDBaeUx3aEZQTW9EbUh2Qy1EdGpqSlh6cXB3V2tlUkVhZTJ3V0J3X1ZVeFdKVjZCUl9kamlnWTlfYlNzLXdLRjN",
+                "owner": "Scroll Media",
+                "funding": "reader",
                 "country": "IN",
                 "used": true,
                 "republisher": false,
                 "loaded": [],
-                "claim": false
+                "claim": true
               },
               {
-                "source": "BBC News",
-                "title": "Highway tunnel fire in China kills 26, state media reports",
-                "link": "https://www.bbc.co.uk/news/articles/cmg46g5657e6o?at_medium=RSS&at_campaign=rss",
-                "owner": "BBC (licence fee)",
-                "funding": "state",
-                "country": "GB",
+                "source": "Hindustan Times",
+                "title": "Militants take 30 hostages in Pakistan’s Reko Diq mine attack, PM Sharif says rescue ‘top priority’",
+                "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNUjQwaXU0THdZR1paMnFrMWtveVZMTFJWTi1NLVpiODRKY1B6bVNINjZkZnQwdXl1UHd3YzBZUDFIeDFydEtkNnJmZmxNNVpXVzlZLWlKRkk0Mk9ZMEliWkNvLVhvcXNtczByd0RFUEVhb0tJMFJ5ZXZuTGZHVHlCLXMxWkRRTUdqTnRRc2E2SlVUYjB3MGFRNlMxTHE3MUVxckRzUUI3RWI3aW5NakN3dWE0RHpFOTBma0pjT1JIbjJ1NHJRZmVyTDh1cWNBWXA2dm5IblFUSnZtTmd1ekhtVW8ySnBoUdIB6wFBVV95cUxNZnN1VkwyVzNSUkFyVHkxTWdjam5EclBaUXB",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "AP News",
+                "title": "Gunmen attack copper and gold mine in Pakistan and take foreign hostages",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNT3MydXBWdmlKUDhHYVl4bXZoUmdxYnc5YU94eWw2RUFMd1p4aTIwRjRMZjZXREludHBhWC04ODRuZ3JCbFhlenF0OHJVdzJVTzZteC1aMWFBV19kZmVMdUFPVGRaYXRxU255VVUxZlctWjF2YmtNenZUVUJEdmxmZnc0b0VRMS1qUGdSVzNud1NfZnFZam4xRno0eVN1OVpVS2MyZTJsckVDTmNCR2c?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
                 "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
               },
               {
+                "source": "DW",
+                "title": "Pakistan: Militants storm mining project and take foreign hostages",
+                "link": "https://www.dw.com/en/pakistan-militants-storm-mining-project-and-take-foreign-hostages/a-80147501?maca=en-rss-en-world-4025-rdf",
+                "owner": "Government of Germany",
+                "funding": "state",
+                "country": "DE",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
                 "source": "Al Jazeera",
-                "title": "Truck driver arrested in China after traffic tunnel fire kills 26 people",
-                "link": "https://www.aljazeera.com/news/2026/12/5/fire-breaks-out-in-chinese-traffic-tunnel-kills-26?traffic_source=rss",
+                "title": "Armed fighters take foreign hostages at Pakistan’s Barrick copper-gold mine",
+                "link": "https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine?traffic_source=rss",
                 "owner": "Government of Qatar",
                 "funding": "state",
                 "country": "QA",
@@ -1224,82 +1280,110 @@
                 "republisher": false,
                 "loaded": [],
                 "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Militants attack Barrick gold mine in Pakistan, take foreign hostages",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWhiWXlnV1RSUGppTkFRSDEteUdMeGJhWkhSaHlqWUwwSE5pdGtFeUdlM3E5X0tnVkE4alpGMTBCWG1qZEFfRW9sMGxHUlZqU2E2Ty1pdW1NdFNVbnc3elc3NE53cTNoQzdDM29sdndfMy1OcEV3QnZJUXJXeVVRWDl6Mlk3YVplM1BXbkFVWkFHZVRvZEJwdEtQWlNSRWlyYjBXS25IRHl0dW1WVmdoWHZ6SUZJbW5Vd3I2WQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
               }
             ],
-            "notes": []
+            "notes": [
+              "The headline keeps this as somebody’s account; AP News states it as fact: “Gunmen attack copper and gold mine in Pakistan and take foreign hostages”."
+            ]
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "BBC News · Al Jazeera · Hindustan Times",
+          "source": "Reuters · AP News · Al Jazeera",
           "sourceNames": [
-            "BBC News",
+            "Reuters",
+            "AP News",
             "Al Jazeera",
-            "Hindustan Times"
+            "Hindustan Times",
+            "DW",
+            "Scroll.in"
           ],
-          "corroboration": 3,
+          "corroboration": 6,
           "republishers": [],
           "owners": [
-            "BBC (licence fee)",
+            "Thomson Reuters (Trust Principles)",
+            "AP (member cooperative)",
             "Government of Qatar",
-            "HT Media / KK Birla family"
+            "HT Media / KK Birla family",
+            "Government of Germany",
+            "Scroll Media"
           ],
-          "ownerCount": 3,
+          "ownerCount": 6,
           "countries": [
             "GB",
+            "US",
             "QA",
-            "IN"
+            "IN",
+            "DE"
           ],
           "fundings": [
+            "trust",
+            "cooperative",
             "state",
-            "conglomerate"
+            "conglomerate",
+            "reader"
           ],
           "unknownOwners": 0,
           "concentration": [],
-          "shareReasons": [
-            "a first, a record or a largest"
-          ],
-          "passOn": true,
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVGlrbDNiZzBjQmJGVXhjazBRRUl2Wm41T1o0bFpScFIwTHdQdE52MXRIOHpTTGhLRjBpRE1nWDJaUjlKcWI2NGd4bUNOM0c2a1V5RlRZVnZuVlZTa3lmVXJ6Z0xaNmZhVzVXcTFILUdFZWFsVVRTTzI0QzFKRE81NldmYmZZYkxuX0dCNGhfTmxTTUxUd2hGVUxMMUZ0V1ZUdVB2eUwtZG9UREpWMmI0ajEtNnM0WndkU29sRHFJZkpxd9IBxwFBVV95cUxNM3hUVkJpcXVna2pERjJvWXdqb3dva2gwYjdaRDBWOTNuQVJVTWg4TVMtSnZHV0FKaWduX1JQZjVXOTF0TGl",
-          "summary": "A lorry caught fire inside a highway tunnel in a southern province of China, according to state media.",
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaHNGZjJ5S0N1YzBURFpMdHp1alRYbGxidjc3WjZJbzBzV1Rad1JXRWJ0cWY2a3dxU0VBbUJhOW1wN256Vk9ZeG5udVljb2ItdkRYYVkybXloR1VnamlXNmFyZ3JlX2ZfaDhfZldYdUJOd1V2N3VHc1Q4RjR6Ym8yT09XOVpyQWdqbWdfb2FEYmpCbVJ0WFFLVktCSlFTN0xSNGNhXzY4X19OSlBMdjJkb3lB0gG3AUFVX3lxTFB4VGMzVGFNWEd1UjhFVDBaeUx3aEZQTW9EbUh2Qy1EdGpqSlh6cXB3V2tlUkVhZTJ3V0J3X1ZVeFdKVjZCUl9kamlnWTlfYlNzLXdLRjN",
+          "summary": "At least two Australians are among the hostages seized at a mining project in Pakistan, while two other captives appear to be South African.",
           "summaryFrom": "standfirst",
           "feedImage": null,
           "sources": [
             {
-              "link": "https://www.bbc.co.uk/news/articles/cmg46g5657e6o?at_medium=RSS&at_campaign=rss",
-              "source": "BBC News",
-              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b9ca/live/5e135f40-f06f-11f1-b723-01dcedbb92b1.jpg"
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVWhiWXlnV1RSUGppTkFRSDEteUdMeGJhWkhSaHlqWUwwSE5pdGtFeUdlM3E5X0tnVkE4alpGMTBCWG1qZEFfRW9sMGxHUlZqU2E2Ty1pdW1NdFNVbnc3elc3NE53cTNoQzdDM29sdndfMy1OcEV3QnZJUXJXeVVRWDl6Mlk3YVplM1BXbkFVWkFHZVRvZEJwdEtQWlNSRWlyYjBXS25IRHl0dW1WVmdoWHZ6SUZJbW5Vd3I2WQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
             },
             {
-              "link": "https://www.aljazeera.com/news/2026/12/5/fire-breaks-out-in-chinese-traffic-tunnel-kills-26?traffic_source=rss",
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNT3MydXBWdmlKUDhHYVl4bXZoUmdxYnc5YU94eWw2RUFMd1p4aTIwRjRMZjZXREludHBhWC04ODRuZ3JCbFhlenF0OHJVdzJVTzZteC1aMWFBV19kZmVMdUFPVGRaYXRxU255VVUxZlctWjF2YmtNenZUVUJEdmxmZnc0b0VRMS1qUGdSVzNud1NfZnFZam4xRno0eVN1OVpVS2MyZTJsckVDTmNCR2c?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine?traffic_source=rss",
               "source": "Al Jazeera",
               "feedImage": null
             },
             {
-              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVGlrbDNiZzBjQmJGVXhjazBRRUl2Wm41T1o0bFpScFIwTHdQdE52MXRIOHpTTGhLRjBpRE1nWDJaUjlKcWI2NGd4bUNOM0c2a1V5RlRZVnZuVlZTa3lmVXJ6Z0xaNmZhVzVXcTFILUdFZWFsVVRTTzI0QzFKRE81NldmYmZZYkxuX0dCNGhfTmxTTUxUd2hGVUxMMUZ0V1ZUdVB2eUwtZG9UREpWMmI0ajEtNnM0WndkU29sRHFJZkpxd9IBxwFBVV95cUxNM3hUVkJpcXVna2pERjJvWXdqb3dva2gwYjdaRDBWOTNuQVJVTWg4TVMtSnZHV0FKaWduX1JQZjVXOTF0TGl",
+              "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNUjQwaXU0THdZR1paMnFrMWtveVZMTFJWTi1NLVpiODRKY1B6bVNINjZkZnQwdXl1UHd3YzBZUDFIeDFydEtkNnJmZmxNNVpXVzlZLWlKRkk0Mk9ZMEliWkNvLVhvcXNtczByd0RFUEVhb0tJMFJ5ZXZuTGZHVHlCLXMxWkRRTUdqTnRRc2E2SlVUYjB3MGFRNlMxTHE3MUVxckRzUUI3RWI3aW5NakN3dWE0RHpFOTBma0pjT1JIbjJ1NHJRZmVyTDh1cWNBWXA2dm5IblFUSnZtTmd1ekhtVW8ySnBoUdIB6wFBVV95cUxNZnN1VkwyVzNSUkFyVHkxTWdjam5EclBaUXB",
               "source": "Hindustan Times",
               "feedImage": null
             }
           ],
-          "published": "2026-12-05T07:30:34.000Z",
-          "topic": "world",
+          "published": "2026-12-05T07:23:00.000Z",
+          "topic": "india",
           "section": "world",
           "tier": "lead",
-          "score": 17.95,
+          "score": 21.55,
+          "articlePhotoError": "Reuters: the article declares no picture; AP News: the article declares no picture; Hindustan Times: HTTP 400",
           "photo": {
             "path": "work/photos/world/photo-world-3.jpg",
-            "credit": "Photo: BBC News",
+            "credit": "Photo: Al Jazeera",
             "license": "publisher",
-            "pageUrl": "https://www.bbc.co.uk/news/articles/cmg46g5657e6o?at_medium=RSS&at_campaign=rss",
-            "query": "(the feed)",
-            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/b9ca/live/5e135f40-f06f-11f1-b723-01dcedbb92b1.jpg",
-            "size": "1024×575",
-            "edge": 1024,
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/5/armed-fighters-take-foreign-hostages-at-pakistans-barrick-copper-gold-mine?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/04/ap_69ef8889cb5a1-1777305737.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
             "from": "article"
           },
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China tunnel fire kills 26, world's deadliest in years | Hindustan Times”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Pakistan: Militants hold 30, including foreign citizens, hostage in attack on mine”. The card carries the photograph published with the report."
         },
         {
           "headline": "26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People",
@@ -1325,6 +1409,18 @@
                 "claim": false
               },
               {
+                "source": "The Indian Express",
+                "title": "26 killed, 4 injured after truck catches fire in China tunnel",
+                "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQmhLRmZHU1ZoRkpqbUhxbFpDUU04cmJNUjBjUHkwYlJhdFNWNFB6NGJ5REgwV0c1alhnOGJraUUzMVppNzZnRU4yTFVmRXZQSHhYQTl3dVNBTDVDNzBkaGYyM3lmcndoeW9ScDdoNXc1ZDRWN0lPaTFJTW1tN0ZOY3dya3hCQkdfV2FYX25mUmRUWmRpUEpwV293MHpPcnZXNVhWTlpjR2gyZ0NVdVVxS0NJcXc2UGdwd3dTVUhiV2UxUkNnN05CVmpOVG9uSFdUOGfSAdgBQVVfeXFMT1dibDJtbGxTZ0tPVHF2SXc2UzlFa3J0SVVPVG5QTjRKWWw1dElNWS1WV0I4cDJ",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
                 "source": "South China Morning Post",
                 "title": "26 killed in smoke-filled tunnel after truck catches fire in China’s Fujian province",
                 "link": "https://www.scmp.com/news/china/politics/article/3376946/22-dead-4-injured-after-truck-catches-fire-inside-tunnel-chinas-fujian-province",
@@ -1341,30 +1437,32 @@
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "South China Morning Post · NDTV",
+          "source": "South China Morning Post · NDTV · The Indian Express",
           "sourceNames": [
             "South China Morning Post",
-            "NDTV"
+            "NDTV",
+            "The Indian Express"
           ],
-          "corroboration": 2,
+          "corroboration": 3,
           "republishers": [],
           "owners": [
             "Alibaba Group",
-            "Adani Group"
+            "Adani Group",
+            "Indian Express Group"
           ],
-          "ownerCount": 2,
+          "ownerCount": 3,
           "countries": [
             "HK",
             "IN"
           ],
           "fundings": [
-            "conglomerate"
+            "conglomerate",
+            "commercial"
           ],
           "unknownOwners": 0,
           "concentration": [],
           "shareReasons": [
-            "carries a figure people can repeat",
-            "it happened where the readers are"
+            "carries a figure people can repeat"
           ],
           "sharePick": true,
           "passOn": true,
@@ -1382,13 +1480,18 @@
               "link": "https://www.ndtv.com/world-news/china-jikeng-tunnel-fire-22-killed-after-truck-catches-fire-in-tunnel-in-chinas-shenyang-haikou-expressway-12420078#publisher=newsstand",
               "source": "NDTV",
               "feedImage": "https://c.ndtvimg.com/2024-01/65ce303_china-police-generic_625x300_23_January_24.jpeg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQmhLRmZHU1ZoRkpqbUhxbFpDUU04cmJNUjBjUHkwYlJhdFNWNFB6NGJ5REgwV0c1alhnOGJraUUzMVppNzZnRU4yTFVmRXZQSHhYQTl3dVNBTDVDNzBkaGYyM3lmcndoeW9ScDdoNXc1ZDRWN0lPaTFJTW1tN0ZOY3dya3hCQkdfV2FYX25mUmRUWmRpUEpwV293MHpPcnZXNVhWTlpjR2gyZ0NVdVVxS0NJcXc2UGdwd3dTVUhiV2UxUkNnN05CVmpOVG9uSFdUOGfSAdgBQVVfeXFMT1dibDJtbGxTZ0tPVHF2SXc2UzlFa3J0SVVPVG5QTjRKWWw1dElNWS1WV0I4cDJ",
+              "source": "The Indian Express",
+              "feedImage": null
             }
           ],
           "published": "2026-12-05T05:51:45.000Z",
           "topic": "india",
           "section": "world",
           "tier": "lead",
-          "score": 16.3,
+          "score": 17.4,
           "photo": {
             "path": "work/photos/world/photo-world-4.jpg",
             "credit": "Photo: South China Morning Post",
@@ -1425,7 +1528,7 @@
         {
           "kind": "carousel",
           "id": "world-2",
-          "story": "China tunnel fire kills 26, world's deadliest in years | Hindustan Times",
+          "story": "Pakistan: Militants hold 30, including foreign citizens, hostage in attack on mine",
           "files": [
             "data/editions/2026-12-05-midday/world/2/slide-1.jpg",
             "data/editions/2026-12-05-midday/world/2/slide-2.jpg",
@@ -1459,8 +1562,8 @@
     "INDIA: \"Odisha Hooch Tragedy: 37 Dead As Police Inte…\" — The headline says 37 killed; Hindustan Times says 32. Figures like this move — check which is latest.",
     "INDIA: \"Parliament Winter Session from December 21 t…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Parliament Winter Session to be held from December 21 to 30”.",
     "INTERNATIONAL: \"Trump names UN envoy Mike Waltz as White Hou…\" — The headline states this as fact; DW reports it as somebody’s claim: “US: Trump appoints UN ambassador Mike Waltz as press secretary”.",
-    "INTERNATIONAL: \"Trump names UN envoy Mike Waltz as White Hou…\" looks like a story you already posted today (“Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects”). Posting it would be a second post about the same thing.",
-    "Feeds that failed: reuters-world: answered, with no stories in it; ap-world: answered, with no stories in it; cbc-world: timed out; dawn: HTTP 403; indian-express: answered, with no stories in it; pti: answered, with no stories in it",
+    "INTERNATIONAL: \"Pakistan: Militants hold 30, including forei…\" — The headline keeps this as somebody’s account; AP News states it as fact: “Gunmen attack copper and gold mine in Pakistan and take foreign hostages”.",
+    "Feeds that failed: moneycontrol: answered, with no stories in it",
     "8 of 8 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ]
 }
