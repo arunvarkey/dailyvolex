@@ -1,6 +1,6 @@
 name: Breaking news watch
 
-# The daily runs are two editions, morning and evening. This is the other half: a check every
+# The daily runs are three editions — morning, midday, evening. This is the other half: a check every
 # fifteen minutes for a story that has just broken and is already carried by
 # several independent newsrooms.
 #
@@ -50,16 +50,23 @@ jobs:
           node-version: '22'
 
       # Stop before doing anything expensive if the owner has not dealt with
-      # the last one. A queue of unanswered approval issues is not a feed, and
-      # opening more of them does not make the news more likely to be read.
-      - name: Stop if something is already waiting for approval
+      # the last BREAKING story. A queue of unanswered alerts is not a feed,
+      # and opening more of them does not make the news more likely to be
+      # read.
+      #
+      # Only a breaking one. This used to stop for any open offer, and with
+      # three editions a day there is nearly always one: the day's edition
+      # stays open while the owner posts from it hour by hour, and the watch
+      # would never have looked at all. (Both labels: GitHub reads a list of
+      # labels as "all of these".)
+      - name: Stop if a breaking story is already waiting for approval
         id: pending
         uses: actions/github-script@v7
         with:
           script: |
             const { data } = await github.rest.issues.listForRepo({
               owner: context.repo.owner, repo: context.repo.repo,
-              state: 'open', labels: 'awaiting-approval', per_page: 1,
+              state: 'open', labels: 'awaiting-approval,breaking', per_page: 1,
             });
             core.setOutput('busy', data.length ? 'yes' : 'no');
             if (data.length) core.notice(`#${data[0].number} is still open — not looking for more`);

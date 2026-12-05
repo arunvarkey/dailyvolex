@@ -15,6 +15,17 @@
  * that publishes them. A file here that nobody approved has no run behind
  * it, and nothing reads it but the clock on a screen.
  *
+ * Posts go out an hour apart now, so one approval can take all day, and the
+ * run that holds it posts ONE POST A TURN: each turn takes the next post
+ * still lined up, waits for its time, says it is taking it, posts it, and
+ * writes down how that went. So a post in here has a state:
+ *
+ *   (none)    lined up
+ *   started   a turn has taken it. Whatever happens next, no other turn
+ *             will: a post that may have gone out is never sent again.
+ *   posted    Instagram gave a receipt
+ *   failed    it was started, and no receipt came back
+ *
  * Pure. Entries in, entries out.
  */
 
@@ -28,7 +39,8 @@ export function entryFor({ run, runUrl = null, issue = null, from = 'offer', edi
     run: String(run), runUrl, issue: issue == null ? null : Number(issue), from,
     edition, sha, words: String(words).trim().slice(0, 300),
     heldAt: new Date(now).toISOString(),
-    posts: posts.map(p => ({ id: p.id, label: p.label || p.id, due: p.due })),
+    posts: posts.map(p => ({ id: p.id, label: p.label || p.id, due: p.due,
+      ...(p.state ? { state: p.state, by: p.by || null, at: p.at || null } : {}) })),
   };
 }
 
@@ -59,10 +71,16 @@ export function indexOf(entries = [], now = Date.now()) {
   // written would differ every time it was rebuilt, and every approval would
   // push a commit to say that nothing had changed.
   return {
+    // What has gone out is the record's to show, not this list's. What was
+    // started and did not go out stays, marked, so the screen can say so.
     held: entries.filter(e => e && !isStale(e, now))
-      .sort((a, b) => lastDue(a) - lastDue(b))
       .map(e => ({ run: e.run, runUrl: e.runUrl, issue: e.issue, edition: e.edition,
-                   heldAt: e.heldAt, posts: e.posts })),
+                   heldAt: e.heldAt,
+                   posts: (e.posts || []).filter(p => p.state !== 'posted')
+                     .map(p => ({ id: p.id, label: p.label, due: p.due,
+                                  ...(p.state === 'failed' ? { failed: true } : {}) })) }))
+      .filter(e => e.posts.length)
+      .sort((a, b) => lastDue(a) - lastDue(b)),
   };
 }
 
@@ -75,34 +93,77 @@ export function alreadyPosted(post, edition, ledgerRows = []) {
     || (!r.edition && r.title && post.label && r.title === post.label));
 }
 
-/* What the run that held an approval should do when it wakes.
+/* ── One post a turn ──────────────────────────────────────────── */
+
+const byDue = (a, b) => ms(a.due) - ms(b.due);
+const stillOpen = (entry, edition, ledgerRows) => (entry?.posts || [])
+  .filter(p => !p.state && !alreadyPosted(p, edition, ledgerRows));
+
+/* What this turn should post: the next post still lined up.
  *
- *   plan     what the owner's words mean, worked out again just now
- *   entry    this run's own file, as it stands on main — null if it is gone
- *   wasHeld  whether this run held anything at all
+ *   plan   what the owner's words mean, worked out again just now
+ *   entry  this run's own file, as it stands on main — null if it is gone
  *
- * A held approval whose file is gone was called off, and posts nothing. A
- * post that went out meanwhile — approved again with `now` — is not posted a
- * second time.
+ * No file means there is nothing for this turn to do: the approval was
+ * called off, or the turns before this one finished it. A post that went out
+ * another way meanwhile — approved again with `now` — is passed over. Only a
+ * post the owner's words still name is ever taken: the file says when, and
+ * cannot add a post.
  */
-export function wake({ plan, entry = null, wasHeld = false, edition, ledgerRows = [], now = Date.now() }) {
-  const posts = plan?.posts || [];
-  if (wasHeld && !entry)
-    return { go: false, reason: 'called off', posts: [], schedule: [] };
+export function next({ plan, entry = null, edition, ledgerRows = [] }) {
+  if (!entry) return { go: false, reason: 'nothing left', posts: [], schedule: [] };
+  const planned = plan?.posts || [];
+  const open = stillOpen(entry, edition, ledgerRows)
+    .filter(p => planned.some(x => x.id === p.id && x.kind !== 'reel'))
+    .sort(byDue);
+  if (!open.length) return { go: false, reason: 'nothing left', posts: [], schedule: [] };
 
-  const dueOf = new Map((entry?.posts || []).map(p => [p.id, p.due]));
-  const remaining = posts.filter(p => !alreadyPosted(p, edition, ledgerRows));
-  if (!remaining.length)
-    return { go: false, reason: 'already posted', posts: [], schedule: [] };
-
-  const at = new Date(now).toISOString();
+  const first = open[0];
+  const i = planned.findIndex(x => x.id === first.id);
   // A reel has no time of its own: it goes with the post it was made from,
   // which is the one before it in the plan.
-  let last = at;
-  const schedule = remaining.map(p => {
-    const due = dueOf.get(p.id) || (p.kind === 'reel' ? last : at);
-    last = due;
-    return { id: p.id, due };
-  });
-  return { go: true, reason: '', posts: remaining, schedule };
+  const posts = [planned[i]];
+  if (planned[i + 1]?.kind === 'reel' && planned[i + 1].section === planned[i].section)
+    posts.push(planned[i + 1]);
+  return { go: true, reason: '', post: first.id, label: first.label, due: first.due,
+           posts, schedule: posts.map(p => ({ id: p.id, due: first.due })), left: open.length - 1 };
+}
+
+/* Take a post, the moment before it is sent.
+ *
+ * Checked against main as it is this second, and pushed before the secrets
+ * are read. After this no other turn will take the post, whatever happens to
+ * this one — which is the point: if the sending fails half-way, nobody can
+ * know whether Instagram has it, and the one thing a publisher must never do
+ * is send it again to find out. `by` names the turn, so the same turn asking
+ * twice (a push that had to be retried) is told yes both times.
+ */
+export function claim(entry, postId, { by, edition = entry?.edition, ledgerRows = [], now = Date.now() } = {}) {
+  if (!entry) return { ok: false, why: 'called off' };
+  const p = (entry.posts || []).find(x => x.id === postId);
+  if (!p) return { ok: false, why: 'not part of this approval' };
+  if (alreadyPosted(p, edition, ledgerRows)) return { ok: false, why: 'already posted' };
+  if (p.state === 'started' && by && p.by === by) return { ok: true, entry };
+  if (p.state) return { ok: false, why: `already ${p.state}` };
+  return { ok: true, entry: { ...entry, posts: entry.posts.map(x => x.id !== postId ? x
+    : { ...x, state: 'started', by: by || null, at: new Date(now).toISOString() }) } };
+}
+
+/* Write down how a turn went, and whether the approval is finished.
+ *
+ * `receipt` is whether Instagram gave one. Finished means nothing is still
+ * lined up — and then the file has done its job and is removed.
+ */
+export function settled(entry, postId, { receipt = false, edition = entry?.edition,
+                                         ledgerRows = [], now = Date.now() } = {}) {
+  if (!entry) return { entry: null, done: true, posted: [], failed: [] };
+  const posts = (entry.posts || []).map(x => x.id !== postId ? x
+    : { ...x, state: receipt ? 'posted' : 'failed', at: new Date(now).toISOString() });
+  const after = { ...entry, posts };
+  return {
+    entry: after,
+    done: stillOpen(after, edition, ledgerRows).length === 0,
+    posted: posts.filter(p => p.state === 'posted').map(p => p.label || p.id),
+    failed: posts.filter(p => p.state === 'failed').map(p => p.label || p.id),
+  };
 }

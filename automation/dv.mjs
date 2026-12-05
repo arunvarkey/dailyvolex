@@ -34,7 +34,7 @@ import { approvalIssue, warningsFor, superseded } from './lib/offer.mjs';
 import { plan } from './lib/plan.mjs';
 import { record } from './lib/ledger.mjs';
 import { decide, sayWhen, indiaClock, GAP_MINUTES } from './lib/timing.mjs';
-import { entryFor, takenTimes, indexOf, isStale, wake } from './lib/held.mjs';
+import { entryFor, takenTimes, indexOf, isStale, next, claim, settled } from './lib/held.mjs';
 import { sleepUntil } from './lib/wait.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -207,14 +207,17 @@ async function cmdPrune() {
 
 /* ── Holding an approval until its time ───────────────────────────
  *
- * An approval is "post this at the next good time for the people reading",
- * unless it says `now`. lib/timing.mjs decides the time; these four commands
- * are how the run that the owner's approval started carries it out:
+ * An approval is "post this at its time" — one post an hour, through the
+ * day in India — unless it says `now`. lib/timing.mjs decides the times;
+ * these commands are how the run that the owner's approval started carries
+ * them out, one post a turn:
  *
- *   hold    work out the times; if any is later than now, write them down
- *   due     on waking: is it still wanted, and what is left to post
- *   until   sleep to the first of them
- *   settle  afterwards: record what went out, and stop holding it
+ *   hold    work out the times and write them down
+ *   due     this turn's post: the next one still lined up
+ *   until   sleep to its time
+ *   claim   say this turn is taking it, the moment before it is sent
+ *   settle  afterwards: record what went out, and how the turn went
+ *   release the run was cancelled: stop holding what is left
  *
  * The times are kept in data/held/. The posts are not: they are worked out
  * again from the owner's words by the job that publishes.
@@ -274,17 +277,16 @@ async function cmdHold() {
   const first = Math.min(...posts.map(p => Date.parse(p.due)));
   const finalDue = Math.max(...posts.map(p => Date.parse(p.due)));
 
+  // Written for every approval, not only one that waits. The turns that
+  // post take one post each and have to agree on which: this file is where
+  // each says what it has taken, and it is gone when the last is done.
   const file = join(ROOT, HELD_DIR, `${run}.json`);
-  if (held) {
-    await mkdir(join(ROOT, HELD_DIR), { recursive: true });
-    await writeFile(file, JSON.stringify(entryFor({
-      run, runUrl: arg('run-url', null), issue: arg('issue', null), from: arg('from', 'offer'),
-      edition: edition.id, sha: arg('sha', null), words: decided.asked?.join(' ') || '',
-      now, posts,
-    }), null, 2) + '\n', 'utf8');
-  } else {
-    await rm(file, { force: true });
-  }
+  await mkdir(join(ROOT, HELD_DIR), { recursive: true });
+  await writeFile(file, JSON.stringify(entryFor({
+    run, runUrl: arg('run-url', null), issue: arg('issue', null), from: arg('from', 'offer'),
+    edition: edition.id, sha: arg('sha', null), words: decided.asked?.join(' ') || '',
+    now, posts: posts.filter(p => stories.some(st => st.id === p.id)),
+  }), null, 2) + '\n', 'utf8');
   await writeHeldIndex(now);
 
   // How long the waiting jobs sleep. The last stretch — under a minute and a
@@ -297,7 +299,9 @@ async function cmdHold() {
   const say = !held ? 'now'
     : sayWhen(new Date(first), now) + (several ? `, the last at ${indiaClock(new Date(finalDue))}` : '');
   await write(arg('out', 'work/when.json'), { held, posts, first: new Date(first).toISOString(), say });
-  await output({ go: held ? 'held' : 'now', wait1, wait2, say });
+  // One turn a story. A list, because that is what a workflow can count.
+  const turns = JSON.stringify(stories.map((_, i) => i + 1));
+  await output({ go: held ? 'held' : 'now', wait1, wait2, say, turns });
   console.log(held ? `held: goes out at ${say}` : 'not held: goes out now');
 }
 
@@ -311,22 +315,40 @@ async function cmdDue() {
   const entry = await readJson(join(ROOT, arg('held-file', 'work/held-now.json')), null);
   const ledger = await readJson(join(ROOT, arg('ledger', 'work/ledger-now.json')), { posted: [] });
 
-  const w = wake({
+  const n = next({
     plan: decided, entry: entry && String(entry.run) === String(run) ? entry : null,
-    wasHeld: arg('go', 'now') === 'held', edition: edition.id,
-    ledgerRows: ledger.posted || [],
+    edition: edition.id, ledgerRows: ledger.posted || [],
   });
-  if (w.go) {
-    // The plan the publisher reads is what is still to go out, and nothing
-    // that went out while this was waiting.
-    await writeFile(planFile, JSON.stringify({ ...decided, posts: w.posts,
-      labels: w.posts.map(p => p.label).join(', ') }, null, 2) + '\n', 'utf8');
-    await write(arg('out', 'work/schedule.json'), { posts: w.schedule });
+  if (n.go) {
+    // The plan the publisher reads is this turn's post and nothing else.
+    // What the whole approval was is kept beside it, for the issue.
+    await writeFile(planFile, JSON.stringify({ ...decided, posts: n.posts,
+      labels: n.posts.filter(p => p.kind !== 'reel').map(p => p.label).join(', '),
+      approved: decided.approved || decided.labels }, null, 2) + '\n', 'utf8');
+    await write(arg('out', 'work/schedule.json'), { posts: n.schedule });
   }
-  await output({ go: w.go ? 'yes' : 'no', reason: w.reason,
-                 labels: w.posts.map(p => p.label).join(', ') });
-  console.log(w.go ? `${w.posts.length} to post: ${w.schedule.map(x => `${x.id} at ${indiaClock(x.due)} IST`).join(', ')}`
-                   : `nothing to post — ${w.reason}`);
+  await output({ go: n.go ? 'yes' : 'no', reason: n.reason, post: n.post || '',
+                 label: n.label || '', left: n.left ?? 0 });
+  console.log(n.go ? `this turn: ${n.post} at ${indiaClock(n.due)} IST — ${n.left} more after it`
+                   : `nothing for this turn — ${n.reason}`);
+}
+
+/* Take the post, the moment before it is sent. Run through push-shared.sh,
+   so it is decided against main as it is this second and is on main before
+   the secrets are read. Says go=no, and changes nothing, when the post is no
+   longer this turn's to send. */
+async function cmdClaim() {
+  const run = arg('run', process.env.GITHUB_RUN_ID || 'local');
+  const file = join(ROOT, HELD_DIR, `${run}.json`);
+  const entry = await readJson(file, null);
+  const ledger = await readJson(join(ROOT, 'data/ledger.json'), { posted: [] });
+  const c = claim(entry, arg('post'), { by: arg('by', null), ledgerRows: ledger.posted || [] });
+  if (c.ok) {
+    await writeFile(file, JSON.stringify(c.entry, null, 2) + '\n', 'utf8');
+    await writeHeldIndex();
+  }
+  await output({ go: c.ok ? 'yes' : 'no', why: c.why || '' });
+  console.log(c.ok ? `taken: ${arg('post')}` : `not sending ${arg('post')} — ${c.why}`);
 }
 
 async function cmdUntil() {
@@ -344,12 +366,27 @@ async function cmdRelease() {
 }
 
 async function cmdSettle() {
-  // What went out is recorded — only what went out, so a run that failed
-  // part-way through leaves the rest free to be approved again.
+  // What went out is recorded — only what went out, so a post that failed
+  // is left free to be approved again.
   await cmdRecord({ strict: true });
   const run = arg('run', process.env.GITHUB_RUN_ID || 'local');
-  await rm(join(ROOT, HELD_DIR, `${run}.json`), { force: true });
+  const post = arg('post', null);
+  const file = join(ROOT, HELD_DIR, `${run}.json`);
+  const entry = await readJson(file, null);
+  const receipts = await readJson(join(ROOT, arg('published', 'work/published.json')), []);
+  const ledger = await readJson(join(ROOT, 'data/ledger.json'), { posted: [] });
+  const out = settled(entry, post, {
+    receipt: Array.isArray(receipts) && receipts.some(r => r.post === post && r.mediaId),
+    ledgerRows: ledger.posted || [],
+  });
+  // Finished: the file has done its job. Otherwise it says what is left.
+  if (out.done || !out.entry) await rm(file, { force: true });
+  else await writeFile(file, JSON.stringify(out.entry, null, 2) + '\n', 'utf8');
   await writeHeldIndex();
+  await output({ done: out.done ? 'yes' : 'no',
+                 posted: out.posted.join(', '), failed: out.failed.join(', ') });
+  console.log(out.done ? `finished: ${out.posted.length} posted, ${out.failed.length} did not go out`
+                       : 'recorded; more to go out');
 }
 
 /* Is an edition overdue, and should whatever has just woken start the
@@ -383,7 +420,7 @@ async function cmdStamp() {
 const COMMANDS = { offer: cmdOffer, supersede: cmdSupersede, plan: cmdPlan,
                    record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
                    hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
-                   release: cmdRelease, catchup: cmdCatchup };
+                   release: cmdRelease, catchup: cmdCatchup, claim: cmdClaim };
 
 async function main() {
   const name = process.argv[2];

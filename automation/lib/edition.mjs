@@ -37,7 +37,7 @@ export const POST_KINDS = ['carousel', 'reel'];
    commit regardless — Instagram has to be able to fetch an approved post from
    the commit it was pinned to — but there is no reason for a fresh checkout
    to carry three months of slides. */
-export const KEEP_EDITIONS = 10;
+export const KEEP_EDITIONS = 15;       // three a day now: five days, as ten was
 
 const pad = n => String(n).padStart(2, '0');
 
@@ -59,98 +59,100 @@ export function idFor({ kind = 'daily', at = new Date(), suffix = '' } = {}) {
 
 export const dirFor = id => join(EDITIONS, id);
 
-/* Morning or evening, and which day — by the clock where the readers are.
+/* Morning, midday or evening, and which day — by the clock where the
+ * readers are.
  *
- * There are two regular editions now: one built for the morning and one for
- * the evening. Which of them a run is building is decided here, from the
- * time, and not by the workflow that happened to start it: a workflow that
- * knew would be deciding something, and the same run started by hand at nine
- * at night should build the evening's edition whoever started it.
+ * There are three regular editions a day: the channel posts one an hour, and
+ * an hour's post should be that part of the day's news, not this morning's
+ * at nine at night. Which of them a run is building is decided here, from
+ * the time, and not by the workflow that happened to start it: a workflow
+ * that knew would be deciding something, and the same run started by hand at
+ * nine at night should build the evening's edition whoever started it.
  *
- * Indian time, because that is whose morning it is. Before three in the
- * afternoon is the morning's edition, however late it is running; from three
- * onwards is the evening's. And the day is the Indian day: a run at half
- * past one at night in India is tomorrow's morning edition, not a second
- * attempt at yesterday's — which, read off a UTC clock, is exactly what it
- * was, and it would have written over an edition that had already been
- * posted from.
+ * Indian time, because that is whose day it is. Before half past twelve is
+ * the morning's edition, however late it is running; from then the midday's;
+ * from half past five the evening's. And the day is the Indian day: a run at
+ * half past one at night in India is tomorrow's morning edition, not a
+ * second attempt at yesterday's — which, read off a UTC clock, is exactly
+ * what it was, and it would have written over an edition that had already
+ * been posted from.
+ *
+ * `from` is when an edition's turn begins; `build` is when it is made — the
+ * same, except that the morning's turn begins at midnight and nobody wants
+ * it made at one. `until` is when it would be too late to be any use.
  */
 const IST_MINUTES = 330;
-export const EVENING_FROM_HOUR = 15;
+export const SLOTS = [
+  { slot: 'morning', suffix: '',         from: 0,            build: 8 * 60,       until: 12 * 60 + 30 },
+  { slot: 'midday',  suffix: '-midday',  from: 12 * 60 + 30, build: 12 * 60 + 30, until: 17 * 60 + 30 },
+  { slot: 'evening', suffix: '-evening', from: 17 * 60 + 30, build: 17 * 60 + 30, until: 22 * 60 + 30 },
+];
+export const SLOT_NAMES = SLOTS.map(x => x.slot);
+const slotNamed = name => SLOTS.find(x => x.slot === name) || null;
 
-export function slotFor(at = new Date()) {
+// The day and the minutes after midnight, in India.
+function indiaDay(at) {
   const d = at instanceof Date ? at : new Date(at);
   const local = new Date(d.getTime() + IST_MINUTES * 60000);   // read with UTC getters
-  const day = `${local.getUTCFullYear()}-${pad(local.getUTCMonth() + 1)}-${pad(local.getUTCDate())}`;
-  return { slot: local.getUTCHours() >= EVENING_FROM_HOUR ? 'evening' : 'morning', day };
+  return {
+    day: `${local.getUTCFullYear()}-${pad(local.getUTCMonth() + 1)}-${pad(local.getUTCDate())}`,
+    minutes: local.getUTCHours() * 60 + local.getUTCMinutes(),
+  };
 }
 
-/* The id of a regular edition: the day, and "-evening" for the second one.
-   The morning's keeps the bare date it has always had, so nothing that was
-   pinned to an older edition has to be found under a new name. */
+export function slotFor(at = new Date()) {
+  const { day, minutes } = indiaDay(at);
+  const now = [...SLOTS].reverse().find(x => minutes >= x.from) || SLOTS[0];
+  return { slot: now.slot, day };
+}
+
+/* The id of a regular edition: the day, and "-midday" or "-evening" for the
+   later ones. The morning's keeps the bare date it has always had, so nothing
+   that was pinned to an older edition has to be found under a new name. */
 export function regularId({ at = new Date(), slot = null } = {}) {
   const now = slotFor(at);
-  return (slot || now.slot) === 'evening' ? `${now.day}-evening` : now.day;
+  return now.day + (slotNamed(slot) || slotNamed(now.slot)).suffix;
 }
 
 /* Which edition of the day an id is. Null for a breaking post or a
    correction, which are not editions of the day at all. */
 export function slotOfId(id) {
-  const s = String(id || '');
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return 'morning';
-  if (/^\d{4}-\d{2}-\d{2}-evening$/.test(s)) return 'evening';
-  return null;
+  const m = String(id || '').match(/^\d{4}-\d{2}-\d{2}(-[a-z]+)?$/);
+  return m ? (SLOTS.find(x => x.suffix === (m[1] || ''))?.slot || null) : null;
 }
 
 /* ── Which edition is overdue ─────────────────────────────────────
  *
  * GitHub's schedule is not a clock. The workflow that builds an edition asks
- * to be started at 08:00 and 17:30 in India; over ten days it was started
- * between one and twenty-two hours late, some days not at all, and the watch
- * that asks for every fifteen minutes was started about three times a day.
- * On the first morning of two editions a day, neither had been started by
- * one in the afternoon.
+ * to be started at set times; over ten days it was started between one and
+ * twenty-two hours late, some days not at all, and the watch that asks for
+ * every fifteen minutes was started about three times a day. On the first
+ * morning of more than one edition a day, the morning's had not been started
+ * by one in the afternoon.
  *
  * So no run trusts the hour it was asked for. Every time anything wakes —
  * a late run of the builder, or the watch — it asks this: has an edition's
- * time come and gone without it being built? If so that is the one to build,
- * now. And a run that wakes when nothing is due builds nothing, where it
- * used to build whichever edition the clock named — a morning run delivered
- * at one the next morning rebuilt an edition that had already been posted
- * from.
+ * time come without it being built? If so that is the one to build, now.
+ * And a run that wakes when nothing is due builds nothing, where it used to
+ * build whichever edition the clock named — a morning run delivered at one
+ * the next morning rebuilt an edition that had already been posted from.
  *
- * An edition is due from its own hour until it would be too late to be any
- * use: the morning's until the evening's turn begins, the evening's until
- * the hours people are on their phones are over. One more case: if the day
- * has had no edition at all by the time the evening's turn begins, the
- * evening's is due at once and does not wait for half past five.
+ * An edition is due from the time it is made until its turn ends: the
+ * morning's from eight until the midday's turn begins, the midday's until
+ * the evening's, the evening's until the hours people are on their phones
+ * are over. An edition whose turn passed unbuilt is not built late — the one
+ * whose turn it now is covers the same news, fresher.
  *
  * `have` is the ids of the editions that exist. Pure.
  */
-export const DUE = {
-  morning: { from: 8 * 60,       until: EVENING_FROM_HOUR * 60 },   // 08:00 – 15:00 IST
-  evening: { from: 17 * 60 + 30, until: 22 * 60 + 30 },             // 17:30 – 22:30 IST
-};
-
 export function due(at = new Date(), have = []) {
-  const d = at instanceof Date ? at : new Date(at);
-  const { slot, day } = slotFor(d);
-  const local = new Date(d.getTime() + IST_MINUTES * 60000);
-  const minutes = local.getUTCHours() * 60 + local.getUTCMinutes();
-  // The instant, today in India, that is `m` minutes after midnight there.
-  const instant = m => new Date(Date.parse(`${day}T00:00:00Z`) + (m - IST_MINUTES) * 60000);
-  const has = id => have.includes(id);
-
-  if (slot === 'morning') {
-    if (minutes < DUE.morning.from || has(day)) return null;
-    return { slot, id: day, since: instant(DUE.morning.from) };
-  }
-  if (minutes >= DUE.evening.until || has(`${day}-evening`)) return null;
-  if (minutes >= DUE.evening.from)
-    return { slot, id: `${day}-evening`, since: instant(DUE.evening.from) };
-  // Its hour has not come — but the day has had nothing at all.
-  return has(day) ? null
-    : { slot, id: `${day}-evening`, since: instant(EVENING_FROM_HOUR * 60) };
+  const { day, minutes } = indiaDay(at);
+  const now = slotNamed(slotFor(at).slot);
+  const id = day + now.suffix;
+  if (minutes < now.build || minutes >= now.until || have.includes(id)) return null;
+  // The instant, today in India, that it fell due.
+  const since = new Date(Date.parse(`${day}T00:00:00Z`) + (now.build - IST_MINUTES) * 60000);
+  return { slot: now.slot, id, since };
 }
 
 export const dueSlot = (at, have) => due(at, have)?.slot || null;

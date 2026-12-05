@@ -10,19 +10,22 @@ name: Publish on approval
 #     and GitHub will prefill a new issue from a link. Two taps, no typing,
 #     and the gate is the same one.
 #
-# An approval means "post this at the next good time for the people reading",
-# unless it says `now`. The owner approves when it suits them; the first
-# three posts this channel made went out at half past one in the morning in
-# India. So the run the approval started does not post at once: it works out
-# the time (automation/lib/timing.mjs), WAITS, and then posts. Nothing else
-# was added that can publish — no schedule, no queue that a second workflow
-# drains. What goes out is still worked out from the owner's own words, by
-# the run those words started.
+# An approval means "post this at its time", unless it says `now`. The owner
+# approves when it suits them; the first three posts this channel made went
+# out at half past one in the morning in India. And the channel posts one an
+# hour through the day: ten approved at seven go out at seven, eight, nine …
+# So the run the approval started does not post at once: it works out the
+# times (automation/lib/timing.mjs), WAITS, and posts each at its own.
+# Nothing else was added that can publish — no schedule, no queue that a
+# second workflow drains. What goes out is still worked out from the owner's
+# own words, by the run those words started.
 #
-#   decide      what was approved, and when it should go out
-#   wait        sleep until then (and wait-more, because a job may only run
-#               six hours and the night is longer than that)
-#   publish     the one job that is given the Instagram secrets
+#   decide      what was approved, and when each post should go out
+#   wait        sleep until the first (and wait-more, because a job may only
+#               run six hours and the night is longer than that)
+#   publish     the one job that is given the Instagram secrets. It runs once
+#               for each post, one after another — a TURN — because an hour
+#               apart, a day's posts are longer than any one job may run.
 #   called-off  if the owner cancels the run while it waits
 
 on:
@@ -73,6 +76,7 @@ jobs:
       go:    ${{ steps.hold.outputs.go }}
       wait1: ${{ steps.hold.outputs.wait1 }}
       wait2: ${{ steps.hold.outputs.wait2 }}
+      turns: ${{ steps.hold.outputs.turns }}
 
     steps:
       - uses: actions/checkout@v4
@@ -170,20 +174,21 @@ jobs:
             console.log('labels=' + p.labels);
           " >> "$GITHUB_OUTPUT"
 
-      # When. Decided by automation/lib/timing.mjs: inside one of the hours
-      # people in India are on their phones it goes now; outside them it
-      # waits for the next; several approved together go out minutes apart;
-      # `now`, a breaking story and a correction never wait.
+      # When. Decided by automation/lib/timing.mjs: one post an hour, through
+      # the day in India; at night it waits for seven; a second batch goes in
+      # between the first; `now`, a breaking story and a correction never
+      # wait.
       #
-      # If it waits, the time is written to data/held/ so the app can say so
-      # and the next approval keeps clear of it. That is pushed by the helper
-      # that starts again from main when main has moved, and the times are
-      # worked out afresh on each attempt — two approvals a few seconds apart
-      # do not get given the same minute.
+      # The times are written to data/held/ so the app can say them, the next
+      # approval keeps clear of them, and the turns that post can each say
+      # which post they have taken. That is pushed by the helper that starts
+      # again from main when main has moved, and the times are worked out
+      # afresh on each attempt — two approvals a few seconds apart do not get
+      # given the same minute.
       - name: Work out when it should go out, and hold it until then
         id: hold
         run: |
-          automation/push-shared.sh "Held for a better hour" -- \
+          automation/push-shared.sh "Lined up to post" -- \
             node automation/dv.mjs hold \
               --plan work/plan.json \
               --edition "${{ steps.pin.outputs.edition }}" \
@@ -194,9 +199,14 @@ jobs:
               --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
               --out work/when.json
 
+      # A headline is somebody else's words. It reaches the script through
+      # the environment, never pasted into it: a headline with a backtick in
+      # it would otherwise be code.
       - name: Say when it will go out
         if: always()
         uses: actions/github-script@v7
+        env:
+          LABELS: ${{ steps.plan.outputs.labels }}
         with:
           script: |
             const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
@@ -211,7 +221,7 @@ jobs:
             try { when = require(`${process.env.GITHUB_WORKSPACE}/work/when.json`); } catch (e) {}
             // Going out now: the publishing job says so in a moment.
             if (!when.held) return;
-            const what = `${{ steps.plan.outputs.labels }}` || 'the post';
+            const what = process.env.LABELS || 'the post';
             await say(`🕖 Approved: **${what}**.\n\nGoes out at **${when.say}**.`
               + `\n\nTo stop it, cancel [this run](${run}). To post it this minute instead,`
               + ` approve it again with \`now\` on the end.`);
@@ -254,6 +264,10 @@ jobs:
           done
 
   # ── Posting ─────────────────────────────────────────────────────
+  # One turn a post, one turn at a time. Each takes the next post still lined
+  # up, waits for its hour, posts it and writes down how it went — so the
+  # record is right to the minute, a post that fails does not stop the ones
+  # after it, and no job is asked to run all day.
   publish:
     needs: [decide, wait, wait-more]
     # The same gate as `decide`, written out again rather than inherited: this
@@ -279,10 +293,18 @@ jobs:
          github.event.issue.user.login == github.repository_owner)
       )
 
+    strategy:
+      # Never two at once: a turn decides what to post from what the turns
+      # before it wrote down. And one that fails does not stop the rest.
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        turn: ${{ fromJSON(needs.decide.outputs.turns || '[1]') }}
+
     runs-on: ubuntu-latest
-    # Up to three hours of waiting left over from the jobs above, then the
-    # posts themselves, minutes apart. A reel container is transcoded by Meta
-    # before it can be published, which takes minutes rather than seconds.
+    # A turn waits for its post's hour — an hour, usually; more only when
+    # something before it went wrong — and a reel container is transcoded by
+    # Meta before it can be published, which takes minutes.
     timeout-minutes: 345
 
     steps:
@@ -381,11 +403,11 @@ jobs:
             console.log('labels=' + p.labels);
           " >> "$GITHUB_OUTPUT"
 
-      # Hours may have passed. Is it still wanted? The time this run was
-      # given is read from main as it stands now, and so is the record: a
-      # held approval whose file is gone was called off, and a post that went
-      # out meanwhile — approved again with `now` — is not posted twice.
-      - name: See what is still to go out
+      # Which post is this turn's? The next one still lined up, read from
+      # main as it stands now, and so is the record: an approval whose file
+      # is gone was called off or is finished, and a post that went out
+      # meanwhile — approved again with `now` — is passed over.
+      - name: See what is next to go out
         id: due
         run: |
           git fetch -q origin main
@@ -397,18 +419,32 @@ jobs:
             --plan work/plan.json \
             --edition "${{ steps.pin.outputs.edition }}" \
             --run "${{ github.run_id }}" \
-            --go "${{ needs.decide.outputs.go }}" \
             --held-file work/held-now.json \
             --ledger work/ledger-now.json \
             --out work/schedule.json
 
-      # The last of the waiting, to the minute, before the secrets are read.
       - name: Wait for the time it was given
         if: steps.due.outputs.go == 'yes'
         run: node automation/dv.mjs until --schedule work/schedule.json
 
-      - name: Post to Instagram
+      # The moment before it is sent, on main, before the secrets are read:
+      # this turn has taken this post. Decided against main as it is this
+      # second — it may have been called off, or posted another way, in the
+      # hour this turn waited. After this no other turn will take it,
+      # whatever happens to this one: a post that may have gone out is never
+      # sent again to find out.
+      - name: Take the post, so it can never go out twice
+        id: claim
         if: steps.due.outputs.go == 'yes'
+        run: |
+          automation/push-shared.sh "Going out" -- \
+            node automation/dv.mjs claim \
+              --run "${{ github.run_id }}" \
+              --post "${{ steps.due.outputs.post }}" \
+              --by "${{ github.run_attempt }}.${{ matrix.turn }}"
+
+      - name: Post to Instagram
+        if: steps.due.outputs.go == 'yes' && steps.claim.outputs.go == 'yes'
         env:
           IG_USER_ID:      ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -420,68 +456,93 @@ jobs:
       # is pure and tested.
       #
       # Runs even when the posting step failed, and records only what
-      # Instagram gave a receipt for: posts go out minutes apart now, so a
-      # run can fail with three out and two not, and the three are posted
-      # whether or not anything wrote it down. data/ledger.json and the held
-      # file are pushed by the helper that takes them from main afresh.
+      # Instagram gave a receipt for; a post that was taken and got none is
+      # marked as not having gone out. data/ledger.json and the held file
+      # are pushed by the helper that takes them from main afresh.
       - name: Remember what was posted, so it never comes round again
-        if: always() && steps.due.outputs.go == 'yes'
+        id: settle
+        if: always() && steps.claim.outcome == 'success' && steps.claim.outputs.go == 'yes'
         run: |
           automation/push-shared.sh "Posted $(date -u +%Y-%m-%d)" -- \
             node automation/dv.mjs settle \
               --issue "${{ github.event.issue.number }}" \
               --edition "${{ steps.pin.outputs.edition }}" \
-              --run "${{ github.run_id }}"
+              --run "${{ github.run_id }}" \
+              --post "${{ steps.due.outputs.post }}"
 
-      # Closed only when there is nothing left to offer.
+      # One comment when the approval is finished, not one an hour: every
+      # comment is an email. A post that fails says so at once. A turn with
+      # nothing to do — the ones before it finished the job — says nothing.
       #
-      # A section used to be one post, so an approval was always the whole
-      # issue and closing it afterwards was right. With a post per story it
-      # was not: approving one story closed the issue, and because a comment
-      # can only approve an issue that is still open, the other six posts
-      # became unreachable. What is left is worked out by lib/plan.mjs — this
-      # step reads the answer.
+      # Closed only when there is nothing left to offer. Approving one story
+      # used to close the issue, and because a comment can only approve an
+      # issue that is still open, the other six posts became unreachable.
+      # What is left is worked out by lib/plan.mjs — this step reads the
+      # answer.
       - name: Say so on the issue
         if: always()
         uses: actions/github-script@v7
+        # Headlines are somebody else's words: through the environment,
+        # never pasted into the script.
+        env:
+          POSTED: ${{ steps.settle.outputs.posted }}
+          FAILED: ${{ steps.settle.outputs.failed }}
+          LABEL:  ${{ steps.due.outputs.label }}
+          WHY:    ${{ steps.due.outputs.reason || steps.claim.outputs.why }}
         with:
           script: |
             const ok = '${{ job.status }}' === 'success';
-            const what = `${{ steps.due.outputs.labels }}` || `${{ steps.plan.outputs.labels }}` || 'the post';
-            // Woke to find there was nothing to do: called off, or it went
-            // out another way while this was waiting.
-            if (ok && '${{ steps.due.outputs.go }}' === 'no') {
-              const why = `${{ steps.due.outputs.reason }}`;
-              await github.rest.issues.createComment({
-                owner: context.repo.owner, repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body: why === 'already posted'
-                  ? 'ℹ️ Nothing to do — that had already been posted by the time this was due.'
-                  : 'ℹ️ Not posted — it was called off before its time.',
-              });
+            const took = '${{ steps.claim.outputs.go }}' === 'yes';
+            const done = '${{ steps.settle.outputs.done }}' === 'yes';
+            const posted = process.env.POSTED || '';
+            const failed = process.env.FAILED || '';
+            const label = process.env.LABEL || 'the post';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const say = body => github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, body });
+
+            if ('${{ job.status }}' === 'cancelled') return;      // called-off says it
+            if (ok && !took) {
+              core.notice(`nothing for this turn — ${process.env.WHY || 'nothing left'}`);
               return;
             }
+            if (!ok && !took) {
+              // It failed before it had taken anything, so nothing was sent
+              // and the post is still lined up for the turn after this one.
+              await say(`❌ A turn of this approval failed before sending anything — see [the run](${run}).`
+                + ` What is lined up still goes out; the last of it may be left over, and the app will say so.`);
+              return;
+            }
+            if (!ok && !done) {
+              // More are lined up behind this one, and they still go.
+              await say(`❌ **${label}** did not go out — see [the run](${run}).`
+                + ` It will not be tried again by itself; approve it again if you want it.`
+                + ` The rest of what you approved still goes out at its time.`);
+              return;
+            }
+            if (!done) {
+              core.notice(`posted ${label} — more to go out`);
+              return;
+            }
+
             let left = { remaining: [], remainingNote: '' };
             try { left = require(`${process.env.GITHUB_WORKSPACE}/work/plan.json`); } catch (e) {}
-            const more = ok && left.remainingNote ? `\n\n${left.remainingNote}` : '';
-            await github.rest.issues.createComment({
-              owner: context.repo.owner, repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: ok
-                ? `✅ Posted to Instagram: **${what}**.${more}`
-                : `❌ Publishing failed — see [the run](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}).`
-                  + ` Anything already posted before the failure stayed posted; the rest did not go out.`,
-            });
+            const more = !failed && left.remainingNote ? `\n\n${left.remainingNote}` : '';
+            await say((posted ? `✅ Posted to Instagram: **${posted}**.` : 'Nothing was posted.')
+              + (failed ? `\n\n❌ Did not go out: **${failed}** — see [the run](${run}).`
+                  + ` Approve it again if you want it.` : '')
+              + more);
             // Whether to close is the planner's answer, not this file's: an
             // offer stays open while it still offers something, and an issue
             // the app opened is a command that closes when it is done.
-            if (ok && left.closeAfter) {
+            if (!failed && left.closeAfter) {
               await github.rest.issues.update({
                 owner: context.repo.owner, repo: context.repo.repo,
                 issue_number: context.issue.number, state: 'closed',
               });
               core.notice('nothing left to offer here — issue closed');
-            } else if (ok) {
+            } else {
               core.notice(`${(left.remaining || []).length} post(s) still offered — issue left open`);
             }
 
@@ -490,7 +551,7 @@ jobs:
   # what was being held is let go, so the app stops saying it will go out.
   called-off:
     needs: [decide, wait, wait-more, publish]
-    if: cancelled() && needs.decide.outputs.go == 'held'
+    if: cancelled() && needs.decide.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

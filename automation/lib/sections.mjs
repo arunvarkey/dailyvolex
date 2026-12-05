@@ -12,6 +12,7 @@
  * means something to somebody already inside the subject.
  */
 
+import { passedOn as hasReason } from './share.mjs';
 import { documentFrequency, sharesSubject } from './select.mjs';
 
 /* Ordered by prominence, the way a front page is: Top first, then home news,
@@ -348,17 +349,35 @@ export function sortIntoSections(ranked, {
  * Everything that decides whether a story may be published at all —
  * corroboration, repeats — is `eligible`, supplied by the caller, exactly as
  * it is for the sections above.
+ *
+ * The last third of a desk goes to stories people pass on. The owner asked
+ * for more of them, and there are two ways to give it: let a shareable story
+ * out-rank one that matters more, or keep the front of the desk for what
+ * matters and hand the places AFTER it to the stories with a reason to be
+ * forwarded (lib/share.mjs) — a figure, a first, somebody held to account, a
+ * rescue, a price or a rule that changes something for the reader. This does
+ * the second. A share place is still only given to a story that cleared
+ * every bar the others did — the same newsrooms behind it, never a minor
+ * one, never one written as outrage or a guess, which lib/share.mjs gives
+ * no reason at all. When there are none, the places go by rank as before.
  */
+export const SHARE_PLACES = 1 / 3;
 const MONEY_TOPICS = new Set(['business', 'markets-india', 'markets-world', 'crypto']);
 const SUBJECT_TOPICS = new Set(['tech', 'science', 'health']);
 
 export function sortIntoDesks(ranked, {
   quota = { india: 7, world: 5 },
   eligible = () => true,
+  sharePlaces = SHARE_PLACES,
 } = {}) {
   const df = documentFrequency(ranked.map(c => c.lead.title));
   const taken = new Set();
   const elsewhere = [];           // every headline already in the edition
+  // The ones with a reason to be passed on, most reasons first; rank decides
+  // between equals, because the sort is stable and `ranked` is in rank order.
+  // Being about India is not such a reason — on this desk everything is.
+  const passedOn = ranked.filter(c => (c.share || 0) > 0 && hasReason(c.shareReasons))
+    .sort((a, b) => b.share - a.share);
 
   return DESKS.map(desk => {
     const want = Math.max(0, quota[desk.id] ?? 0);
@@ -368,9 +387,13 @@ export function sortIntoDesks(ranked, {
     // A third of the desk, and never fewer than two.
     const moneyCap = Math.max(2, Math.floor(want / 3));
 
-    const consider = (strict) => {
-      for (const c of ranked) {
-        if (chosen.length >= want) break;
+    // How many places are kept for what people pass on. None on a desk of
+    // one or two: its only places are its lead's.
+    const kept = want >= 3 ? Math.floor(want * Math.max(0, Math.min(1, sharePlaces))) : 0;
+
+    const consider = (strict, from = ranked, upTo = want, why = null) => {
+      for (const c of from) {
+        if (chosen.length >= upTo) break;
         if (taken.has(c)) continue;
         if (deskOfCluster(c) !== desk.id) continue;
         if (c.tier === 'minor') continue;
@@ -381,14 +404,18 @@ export function sortIntoDesks(ranked, {
         // on one morning, and nobody reads them as desks.
         if (elsewhere.some(title => sharesSubject(c.lead.title, title, df))) continue;
         if (!eligible(c, chosen, elsewhere)) continue;
-        chosen.push(c);
+        // Said on the story, so the owner can see which places were given
+        // for this and disagree: a reason nobody can see cannot be argued.
+        chosen.push(why ? { ...c, sharePick: true } : c);
         taken.add(c);
         elsewhere.push(c.lead.title);
         perTopic.set(t, (perTopic.get(t) || 0) + 1);
       }
     };
 
-    consider(true);
+    consider(true, ranked, want - kept);          // the front: what matters most
+    consider(true, passedOn, want, 'share');      // then what people pass on
+    consider(true);                               // then whatever is left, by rank
     consider(false);
     return { id: desk.id, label: desk.label, clusters: chosen };
   }).filter(d => d.clusters.length);

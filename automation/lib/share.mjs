@@ -25,6 +25,16 @@
  *   relief          a rescue, a release, a recovery. Good news travels and
  *                   this channel refuses almost all of it by default.
  *   proximity       it happened here, to this audience.
+ *   use             it changes something for the reader: a price, a rule, a
+ *                   deadline, a warning. The thing a family group is sent.
+ *   a win           a medal, a title, a launch that worked. People pass on
+ *                   what they are glad of.
+ *
+ * Since the owner asked for more of this (December 2026) it does one thing
+ * more, and it does it in lib/sections.mjs, not here: the LAST THIRD of each
+ * desk goes to the stories with a reason on this list, from among the ones
+ * that cleared every bar the others did. The front of a desk is still what
+ * matters most. What changed is who gets the places after it.
  *
  * And what it refuses to reward, explicitly, because every one of them is
  * how a news account turns into a content account:
@@ -42,6 +52,12 @@
    across one. */
 export const MAX_SHARE_POINTS = 2.5;
 
+/* Being about India is a reason to go first among equals, and it is not a
+   reason to be given a place: on the India desk every story has it. A story
+   is one "people pass on" when it has a reason besides where it happened. */
+export const PROXIMITY = 'it happened where the readers are';
+export const passedOn = reasons => (reasons || []).some(r => r !== PROXIMITY);
+
 const SIGNALS = [
   { why: 'carries a figure people can repeat', points: 0.8,
     // A number with a unit or a currency: "$25bn", "40 killed", "1,000
@@ -56,12 +72,20 @@ const SIGNALS = [
     test: h => /\b(first (ever|time|woman|man|country|state)|record|biggest|largest|highest|worst|deadliest|fastest|youngest|oldest)\b/i.test(h) },
 
   { why: 'somebody is held to account', points: 0.5,
-    test: h => /\b(convicted|sentenced|jailed|fined|resigns?|resigned|steps down|ordered to pay|struck down|overturn\w+|impeach\w+|arrested|charged|guilty)\b/i.test(h) },
+    test: h => /\b(convicted|sentenced|jailed|fined|resigns?|resigned|steps down|ordered to pay|struck down|strikes down|overturn\w+|impeach\w+|arrested|charged|guilty)\b/i.test(h) },
 
   { why: 'a rescue, a release or a recovery', points: 0.5,
     test: h => /\b(rescued?|freed|released|survivors?|reunited|cured|recovers?|saved|evacuat\w+|cleared of|acquitted)\b/i.test(h) },
 
-  { why: 'it happened where the readers are', points: 0.4,
+  { why: 'it changes something for the reader', points: 0.7,
+    // A price, a rule, a deadline or a warning — said as something that has
+    // happened or been decided, not as something that might.
+    test: h => /\b(prices? (cut|hiked?|raised|slashed|reduced|rise|rises|fall|falls|drop|drops)|(cuts?|hikes?|raises?|slash(es)?|reduces?) (the )?(repo rate|interest rates?|fuel prices?|petrol|diesel|lpg|fares?|tolls?|tax(es)?|gst|fees?|tariffs?)|(petrol|diesel|lpg|gold|onion|tomato|fuel|ticket|fare|toll|tariff|gst|tax|emi|loan|power|electricity|water|milk)\b[^.]{0,30}\b(cheaper|costlier|dearer|cut|hiked?|raised|slashed|waived|scrapped|capped|free)|deadline (extended|ends|set)|last date|new rules?|rule changes?|comes? into (force|effect)|from (january|february|march|april|may|june|july|august|september|october|november|december|today|tomorrow|monday|next (week|month))|made (mandatory|compulsory|free)|bans?|banned|recalled|holiday declared|schools? (shut|closed|to (remain )?close)|(red|orange|yellow) alert|cyclone (warning|alert)|heat ?wave (warning|alert)|advisory issued|results? (declared|announced|out)|exam (dates?|schedule) (announced|out|released)|flights? (cancelled|suspended)|trains? (cancelled|diverted))\b/i.test(h) },
+
+  { why: 'a win people are glad of', points: 0.5,
+    test: h => /\b(wins? (gold|silver|bronze|the|a|an|first|maiden|\d)|won (gold|silver|bronze|the)|clinch(es|ed)?|gold medal|silver medal|bronze medal|lifts? the (trophy|cup|title)|crowned|champions?\b(?! league)|world cup (win|title)|qualif(y|ies|ied) for|maiden (title|century|win)|launch(es|ed)? successfully|successfully (launches|launched|lands|landed|docks|docked|tests|tested)|lands? on the (moon|mars)|nobel|booker prize|oscar for|unesco (tag|status|list))\b/i.test(h) },
+
+  { why: PROXIMITY, points: 0.4,
     test: (h, story) => /\b(india|indian|delhi|mumbai|bengaluru|chennai|kolkata|kerala|punjab|gujarat|maharashtra|tamil nadu)\b/i.test(h)
                      || story?.topic === 'india' || /india/i.test(String(story?.countries || '')) },
 ];

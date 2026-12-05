@@ -167,7 +167,7 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
     // named" and then "two or more newsrooms behind every story"; the owner's
     // instruction is that the channel does not describe its own production,
     // and what a reader is being offered is the stories.
-    `Follow ${handle} for more stories like this, morning and evening.`,
+    `Follow ${handle} for more stories like this, hour by hour.`,
     '');
 
   lines.push(tagsFor(entry.stories || [entry]));

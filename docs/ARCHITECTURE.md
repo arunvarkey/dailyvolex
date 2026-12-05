@@ -73,7 +73,7 @@ Slides are JPEG at quality 0.95. A card is type over a gradient or a
 photograph, which is what JPEG is for: the same fifteen slides came to 10.5 MB
 as PNG and 1.6 MB as JPEG, with no visible difference in the headline, and
 Instagram re-encodes to JPEG whatever arrives. `dv.mjs prune` keeps the last
-ten editions in the working tree; the history keeps them all, because an
+fifteen editions in the working tree; the history keeps them all, because an
 approved post has to stay fetchable from the commit it was pinned to.
 
 ## The edition
@@ -120,9 +120,9 @@ GitHub's schedule is not a clock. Over ten days the builder (`daily.yml`) was
 started between one and twenty-two hours late and on some days not at all;
 the watch, which asks for every fifteen minutes, was started about three
 times a day. So no run trusts the hour it was asked for. `due()` in
-`lib/edition.mjs` says whether an edition's time has come and gone unbuilt —
-the morning's from 08:00 until 15:00 in India, the evening's from 17:30 until
-22:30, or from 15:00 if the day has had none — and:
+`lib/edition.mjs` says whether an edition's time has come without it being
+built — the morning's from 08:00 until 12:30 in India, the midday's from
+12:30 until 17:30, the evening's from 17:30 until 22:30 — and:
 
 - a run of the builder that GitHub started builds that edition, or nothing
   (it used to build whichever the clock named, and a morning run delivered at
@@ -137,21 +137,38 @@ the owner starts by hand builds as before.
 
 ### When a post goes out
 
-Approving is "post this at the next good time for the people reading", not
-"post this second". `lib/timing.mjs` is the whole rule: inside the morning,
-the lunch hour or the evening **in India** it goes at once; outside them it
-waits for the next; several approved together go out minutes apart; `now` on
-the end of an approval, a breaking story and a correction never wait. The app
-loads that same file to say the time under the button.
+The channel posts **one an hour**, from 07:00 to 22:30 in India. Approving is
+"post this at its time", not "post this second", and `lib/timing.mjs` is the
+whole rule: posts approved together go out an hour apart, the first at once
+if nothing has gone out in the last hour; at night they wait for seven; when
+the day has not room for an hour each they are closer (never under twenty
+minutes) and what still does not fit is the morning's; a second batch goes in
+between the first, on the half hours, rather than queue behind older news.
+`now` on the end of an approval, a breaking story and a correction never
+wait. The app loads that same file to say the time under the button.
 
 The waiting is done **by the run the approval started**. `approve.yml` is
-`decide` → `wait` → `wait-more` → `publish` (a job may run six hours and the
-night is eight and a half), and it still has no trigger but the owner's
-comment or issue: no schedule, no queue for a second workflow to drain. What
-is posted is worked out again from the owner's words by the job that posts.
-`data/held/<run>.json` records only *when* — for the app, and so the next
-approval keeps clear of times already given out. Cancelling the run calls a
-held post off.
+`decide` → `wait` → `wait-more` → `publish`, and it still has no trigger but
+the owner's comment or issue: no schedule, no queue for a second workflow to
+drain. An hour apart, a day's posts are longer than any one job may run, so
+`publish` runs once for each post — a *turn* (a matrix, one at a time) — and
+the step that is given the secrets is still written once. A turn:
+
+1. works out again, from the owner's words, what was approved;
+2. takes the next post still lined up (`dv.mjs due`) and waits for its time;
+3. **claims it on main before the secrets are read** (`dv.mjs claim`): from
+   then on no other turn will take that post, whatever happens to this one —
+   a post that may have gone out is never sent again to find out;
+4. posts it, and writes down how that went (`dv.mjs settle`): the record gets
+   a row only for a receipt, and a post that got none is marked as not having
+   gone out. One that fails does not stop the ones after it.
+
+`data/held/<run>.json` is where the turns agree: each post's time and state
+(lined up, started, posted, failed). It decides *when* and never *what* — a
+post the owner's words do not name is never taken from it. It is written for
+every approval and removed when the last post is settled; cancelling the run
+removes it and calls off what is left. One comment is made on the issue when
+the approval is finished, not one an hour.
 
 Two files are written by every approval and no longer one at a time: the
 record (`data/ledger.json`) and the held list. They are pushed only by
@@ -177,21 +194,23 @@ app the owner approves from. On a phone it has three tabs and no others.
 `automation/test-app.mjs` opens it in Chrome at phone size and uses it.
 The page still holds no credential: approving opens a prefilled GitHub issue.
 
-### Two editions a day
+### Three editions a day
 
-There is a morning edition and an evening one. `daily.yml` runs twice (02:30
-and 12:00 UTC — 08:00 and 17:30 in India, and GitHub starts both late) and
+A morning edition, a midday one and an evening one: the channel posts one an
+hour, and an hour's post should be that part of the day's news. `daily.yml`
 does not know which it is building: `lib/edition.mjs` `slotFor` reads the
-clock in India. Before 15:00 there it is the morning's, named for the day
-(`2026-12-05`); from 15:00 it is the evening's (`2026-12-05-evening`), so the
-second never lands on the first. The day is the Indian day.
+clock in India. Before 12:30 there it is the morning's, named for the day
+(`2026-12-05`); from 12:30 the midday's (`2026-12-05-midday`); from 17:30 the
+evening's (`2026-12-05-evening`), so none lands on another. The day is the
+Indian day.
 
-The evening's looks back twelve hours rather than twenty-four and offers
-fewer stories (5 and 3). What the morning offered is not offered again. A
-story the morning already POSTED, come round under a later headline, is
-marked `followsUp` and said to the owner — not refused, because it may be a
-real development. One regular offer is open at a time: the evening's closes
-that morning's, and the next morning's closes the evening's.
+The morning's looks back a day and offers up to 7 India and 5 international
+stories; the midday's ten hours, 5 and 3; the evening's twelve, 6 and 4 —
+thirty on offer for sixteen hours of posting, so the owner chooses. What an
+earlier edition offered is not offered again. A story already POSTED, come
+round under a later headline, is marked `followsUp` and said to the owner —
+not refused, because it may be a real development. One regular offer is open
+at a time: each edition closes the one before it.
 
 ### Two desks, and how a story was told
 

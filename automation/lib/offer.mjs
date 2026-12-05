@@ -46,7 +46,7 @@ function storyLine(s) {
     + (s.truncated ? ' · shortened to fit' : '')
     // Why the ranking put this one first. Stated so the order can be
     // disagreed with: a reason nobody can see is a reason nobody can argue.
-    + (s.shareReasons?.length ? `\n  _reach: ${s.shareReasons.join('; ')}_` : '')
+    + (s.shareReasons?.length ? `\n  _${s.sharePick ? 'chosen because people pass this on' : 'reach'}: ${s.shareReasons.join('; ')}_` : '')
     // The second edition of a day can come round to a story the first one
     // already posted. Said beside the story, where it is decided.
     + (s.followsUp ? `\n  ⚠️ _You already posted this story today: “${s.followsUp}”_` : '')
@@ -221,8 +221,8 @@ function dailyIssueAt(edition, { raw, read }, detail) {
   }).join('\n');
 
   return {
-    // "2026-12-05" in the morning, "2026-12-05 · evening" later on.
-    title: `Approve post — ${String(edition.id).replace(/-evening$/, ' · evening')}`,
+    // "2026-12-05" in the morning, "2026-12-05 · midday" and "· evening" later on.
+    title: `Approve post — ${String(edition.id).replace(/-(midday|evening)$/, ' · $1')}`,
     labels: ['awaiting-approval'],
     body: join([
       (() => {
@@ -250,8 +250,8 @@ function dailyIssueAt(edition, { raw, read }, detail) {
           /* When, which is no longer "that second". Said here because this
              is where the words are typed, and a post that does not appear
              the moment it is approved otherwise looks like one that failed. */
-          'An approved post goes out at the **next good time for readers in India** — the morning,'
-            + ' the lunch hour or the evening there — and several go out a few minutes apart.'
+          'The channel posts **one an hour**, from seven in the morning to half past ten at night in India:'
+            + ' approve several and they go out an hour apart, the first straight away if nothing has gone out in the last hour.'
             + ` Put \`now\` on the end to post this minute: \`/approve ${eg} now\`.`,
           reels.length
             ? `Add \`reel\` to post the reel as well — \`/approve ${first ? first.id : 'india'} reel\`.`
@@ -385,11 +385,22 @@ export function kindOfEdition(id) {
      holds the same place: there is one regular offer open at a time. When
      the evening's is built the morning's is out of date — it is this
      morning's news, and the phone has moved on to showing the evening —
-     and when tomorrow morning's is built, so is the evening's. The ids sort
-     in that order, which is all the rule below needs. */
-  if (/^\d{4}-\d{2}-\d{2}-evening$/.test(s)) return 'daily';
+     and when tomorrow morning's is built, so is the evening's. */
+  if (/^\d{4}-\d{2}-\d{2}-(midday|evening)$/.test(s)) return 'daily';
   const m = s.match(/^\d{4}-\d{2}-\d{2}-([a-z]+)-/i);
   return m ? m[1].toLowerCase() : null;
+}
+
+/* The order editions were made in, as something that sorts.
+ *
+ * The ids did sort that way by themselves while there were two a day — the
+ * bare date, then "-evening". With a midday edition they do not: "-evening"
+ * comes before "-midday" in the alphabet, and compared as text the evening's
+ * offer would have left the midday's open beside it. */
+const SLOT_ORDER = { '': 0, '-midday': 1, '-evening': 2 };
+export function editionOrder(id) {
+  const m = String(id || '').match(/^(\d{4}-\d{2}-\d{2})(-midday|-evening)?$/);
+  return m ? `${m[1]}~${SLOT_ORDER[m[2] || '']}` : String(id || '');
 }
 
 /* Which of the open approval issues this edition's offer replaces.
@@ -414,7 +425,7 @@ export function superseded(edition, open = [], { number = null } = {}) {
        withdrawn — and this runs unattended, every morning. */
     const id = editionIdIn(issue.body);
     if (!id) continue;
-    if (id > String(edition.id)) continue;
+    if (editionOrder(id) > editionOrder(edition.id)) continue;
 
     if (mine === 'daily'    && kindOfEdition(id) !== 'daily') continue;
     if (mine === 'breaking' && id !== String(edition.id)) continue;

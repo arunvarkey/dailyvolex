@@ -1,11 +1,11 @@
 name: Daily shortlist
 
-# Builds an edition — the morning's or the evening's — and opens an issue
+# Builds an edition — the morning's, the midday's or the evening's — and opens an issue
 # asking for approval.
 # Posts NOTHING. Publishing happens only from approve.yml, after a human says so.
 
 on:
-  # Two editions a day. Which one a run is building is NOT decided here: the
+  # Three editions a day. Which one a run is building is NOT decided here: the
   # shortlist reads the clock in India and names the edition itself, so a run
   # started by hand at nine at night builds the evening's just the same.
   #
@@ -20,6 +20,9 @@ on:
     - cron: '30 2 * * *'      # 08:00 IST — the morning's
     - cron: '30 4 * * *'      # 10:00 IST   again, in case
     - cron: '30 6 * * *'      # 12:00 IST   and again
+    - cron: '0 7 * * *'       # 12:30 IST — the midday's
+    - cron: '30 8 * * *'      # 14:00 IST   again, in case
+    - cron: '0 10 * * *'      # 15:30 IST   and again
     - cron: '0 12 * * *'      # 17:30 IST — the evening's
     - cron: '0 14 * * *'      # 19:30 IST   again, in case
     - cron: '30 15 * * *'     # 21:00 IST   and again
@@ -33,13 +36,13 @@ on:
   workflow_dispatch:
     inputs:
       india:
-        description: 'How many India stories to offer (blank: 7 in the morning, 5 in the evening)'
+        description: 'How many India stories to offer (blank: 7 in the morning, 5 at midday, 6 in the evening)'
         default: ''
       world:
-        description: 'How many international stories to offer (blank: 5 in the morning, 3 in the evening)'
+        description: 'How many international stories to offer (blank: 5 in the morning, 3 at midday, 4 in the evening)'
         default: ''
       slot:
-        description: 'morning or evening (blank: by the clock in India)'
+        description: 'morning, midday or evening (blank: by the clock in India)'
         default: ''
       measure:
         description: 'Measure only — do not use up the day'
@@ -114,7 +117,7 @@ jobs:
       # The history keeps every edition regardless — an approved post has to
       # stay fetchable from the commit it was pinned to — but a fresh
       # checkout has no use for three months of slides.
-      - name: Keep the working tree to the last ten editions
+      - name: Keep the working tree to the last fifteen editions
         if: steps.pick.outputs.empty != 'yes'
         run: node automation/dv.mjs prune
 

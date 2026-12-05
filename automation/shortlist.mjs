@@ -5,7 +5,7 @@
  * every stage after this one reads. Safe to run as often as you like.
  *
  *   node automation/shortlist.mjs [--india 7] [--world 5] [--fixtures] [--quiet]
- *                                 [--slot morning|evening]  default: by the clock in India
+ *                                 [--slot morning|midday|evening]  default: by the clock in India
  *                                 [--only-if-due <listing>] build only an edition whose time has
  *                                                passed unbuilt; the listing is the editions that exist
  *                                 [--no-record]  measure without using the day up
@@ -29,7 +29,8 @@ import { framingOf } from './lib/narrative.mjs';
 import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { standfirstFor } from './lib/voice.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
-import { create, save, idFor, dirFor, slotFor, regularId, due, idsIn } from './lib/edition.mjs';
+import { create, save, idFor, dirFor, slotFor, regularId, due, idsIn, SLOT_NAMES } from './lib/edition.mjs';
+import { passedOn } from './lib/share.mjs';
 import { documentFrequency, sharesSubject, isRepeat } from './lib/select.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -101,6 +102,19 @@ async function loadFromNetwork(feeds) {
   return { items, errors, counts };
 }
 
+/* How far back each edition looks, and how many stories it offers on each
+   desk. The morning's looks back a day, because nothing has been offered
+   since the evening before. The later ones look back to about when the
+   morning's was made — further than the edition before them, on purpose: an
+   edition GitHub never started must not leave a hole in the day, and what
+   was already offered is not offered again whatever the window. */
+const LOOK_BACK_HOURS = { morning: '24', midday: '10', evening: '12' };
+const USUAL = {
+  morning: { india: 7, world: 5 },
+  midday:  { india: 5, world: 3 },
+  evening: { india: 6, world: 4 },
+};
+
 async function main() {
   const quiet = FLAG('quiet');
   const log = (...a) => { if (!quiet) console.log(...a); };
@@ -114,7 +128,9 @@ async function main() {
   // breaking alert. One used to be enough, and a $7.3bn packaging merger
   // carried by a single trade publication reached Top stories.
   const minSources = Math.max(1, parseInt(arg('min-sources', breaking ? '3' : '2'), 10) || 2);
-  /* Morning or evening. Two regular editions a day: the morning's, and one
+  /* Morning, midday or evening. Three regular editions a day now — the
+     channel posts one an hour, and the hour's post should be that part of
+     the day's news. It was: the morning's, and one
      built for the hours when most people are on their phones. Which this is,
      is read off the clock in India (lib/edition.mjs) unless it is said —
      and a slot that is said but is not one of the two is the clock's again,
@@ -140,13 +156,13 @@ async function main() {
   }
   const slot = breaking ? null
     : overdue ? overdue.slot
-    : (asked === 'morning' || asked === 'evening') ? asked : slotFor().slot;
+    : SLOT_NAMES.includes(asked) ? asked : slotFor().slot;
   /* The evening's edition is the day's news, not yesterday's. The morning
      looks back a full day because nothing has been offered since the last
      one; the evening looks back twelve hours, to about when the morning's
      was made. What the morning offered is not offered again either way. */
   const maxAgeHours = Math.max(0.25,
-    parseFloat(arg('max-age', breaking ? '2' : slot === 'evening' ? '12' : '24')) || 24);
+    parseFloat(arg('max-age', breaking ? '2' : LOOK_BACK_HOURS[slot] || '24')) || 24);
 
   const { feeds } = await readJson(join(HERE, 'feeds.json'), { feeds: [] });
   if (!feeds.length) throw new Error('no feeds configured');
@@ -213,7 +229,10 @@ async function main() {
   const desked = sectioned && !FLAG('sections');
   // Smaller in the evening: it is half a day's news, and it is a second
   // sitting for the one person who approves all of it.
-  const usual = slot === 'evening' ? { india: 5, world: 3 } : { india: 7, world: 5 };
+  // The midday's is the smallest — it is half a morning's news. The evening's
+  // is for the hours most people are on their phones. Thirty a day on offer,
+  // for a channel that posts one an hour for sixteen: the owner chooses.
+  const usual = USUAL[slot] || USUAL.morning;
   const howMany = (name) => {
     const n = parseInt(arg(name, ''), 10);
     return Number.isFinite(n) ? Math.max(0, Math.min(12, n)) : usual[name];
@@ -346,6 +365,12 @@ async function main() {
       // inside the tier, never across one — recorded so the order a post went
       // out in can be argued with rather than only trusted.
       shareReasons: c.shareReasons || [],
+      // Given one of the desk's places for what people pass on, rather than
+      // on rank alone. Said to the owner beside the story.
+      ...(c.sharePick ? { sharePick: true } : {}),
+      // Has a reason to be forwarded besides being about India, which on
+      // the India desk everything is. What the app marks.
+      ...(passedOn(c.shareReasons) ? { passOn: true } : {}),
       link: c.lead.link,
       // The outlet's own opening sentence. The reel's voiceover reads it,
       // and it is the only source of words beyond the headline that this

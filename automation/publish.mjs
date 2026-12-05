@@ -331,8 +331,8 @@ async function main() {
 
   /* The time each post was given, when it was given one.
    *
-   * An approval is "post at the next good time", and several approved
-   * together go out some minutes apart rather than in the same one. The
+   * An approval is "post at its time" — one an hour — and the run posts
+   * one post a turn. The
    * times are decided elsewhere (lib/timing.mjs) and handed in; all this
    * does is not post a thing before its time. On a dry run nothing waits. */
   const scheduleFile = arg('schedule');

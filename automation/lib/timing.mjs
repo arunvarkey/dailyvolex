@@ -5,34 +5,49 @@
  * posts this channel made went out between 1:36 and 1:53 in the morning in
  * India, to an audience that was asleep, seventeen minutes apart.
  *
- * So an approval is now "post this at the next good time", and this file is
- * what a good time is. Two rules.
+ * So an approval is "post this at its time", and this file is what its time
+ * is. The channel posts ONE AN HOUR, through the day in India — that is what
+ * the owner asked for: a channel that has something new every hour, not six
+ * things at seven and nothing till evening.
  *
- *   When.   Inside one of the stretches of the day when people in India are
- *           on their phones: the morning, the lunch hour, the evening. An
- *           approval inside one goes out at once; outside, it waits for the
- *           next to open.
+ *   The day.  07:00 to 22:30, Indian time. An approval outside it waits for
+ *             seven in the morning.
  *
- *   Apart.  Never two posts within twenty minutes of each other. Seven posts
- *           approved overnight would otherwise all go out in the same minute
- *           at seven in the morning, which is a channel shouting — and the
- *           one that mattered is under six others by the time anyone looks.
+ *   An hour.  Posts approved together go out an hour apart, the first at
+ *             once if nothing has gone out in the last hour. Ten approved at
+ *             seven fill the day to four in the afternoon. If there is not
+ *             room left in the day for an hour each, they are closer — 45,
+ *             30, never under 20 minutes.
  *
- * `now` in an approval overrides both, and a breaking story or a correction
- * never waits: one is only worth anything fresh, and the other is owed.
+ *   Between.  A second batch does not queue behind the first: the news in
+ *             it is newer. If an hour clear of everything already lined up
+ *             would make it wait more than an hour, it goes in between, on
+ *             the half hours.
+ *
+ * `now` in an approval overrides all of it, and a breaking story or a
+ * correction never waits: one is only worth anything fresh, and the other is
+ * owed.
  *
  * Pure, and with nothing in it that is not also in a browser: the app loads
- * this same file to say "goes out at 7:00 am" before the button is pressed,
+ * this same file to say "goes out at 9:00 am" before the button is pressed,
  * so the screen and the publisher cannot come to different answers.
  */
 
-/* Indian time, as minutes after midnight. Where the readers are. */
+/* Indian time, as minutes after midnight. Where the readers are. One
+   stretch now — the day — but still a list: the rest of this file, and the
+   app, ask "is this instant inside one" and need not know how many. */
 export const WINDOWS = [
-  { name: 'morning', from: 7 * 60,       to: 10 * 60 },        // 07:00 – 10:00
-  { name: 'lunch',   from: 12 * 60 + 30, to: 14 * 60 },        // 12:30 – 14:00
-  { name: 'evening', from: 18 * 60 + 30, to: 22 * 60 + 30 },   // 18:30 – 22:30
+  { name: 'day', from: 7 * 60, to: 22 * 60 + 30 },             // 07:00 – 22:30
 ];
-export const GAP_MINUTES = 20;
+/* An hour between posts. */
+export const GAP_MINUTES = 60;
+/* How near a new batch may come to what is already lined up: an hour clear
+   if that does not make it wait, else in between. Widest first. */
+export const BERTHS = [60, 30, 20];
+/* How far apart a batch's own posts are: an hour if the day has room. */
+export const STEPS = [60, 45, 30, 20];
+/* A new batch's first post does not wait longer than this for a wide berth. */
+export const PATIENCE_MINUTES = 60;
 
 const IST_OFFSET_MIN = 330;
 const MIN = 60000, DAY = 24 * 60;
@@ -65,51 +80,68 @@ export function nextGoodTime(at) {
 
 /* A time for each of `count` posts.
  *
- * The first is the earliest good time; the rest follow it, a gap apart. They
- * are not each sent looking for a window of their own: nine posts approved
- * together are one sitting, and splitting them between the morning and the
- * lunch hour would leave the run that is holding them waiting half a day.
- * So the gap gives instead — twenty minutes when there is room in the
- * window for that, less when there is not, never under eight — and a post
- * or two may land a little after the window closes.
- *
- * `taken` is every time already spoken for: posts being held, and posts that
- * went out a moment ago. No new time is within the gap of any of them.
+ * `taken` is every time already spoken for: posts lined up, and posts that
+ * went out in the last hour. See the top of the file for the three rules.
  */
-export const MIN_GAP_MINUTES = 8;
+export const MIN_GAP_MINUTES = STEPS[STEPS.length - 1];
 
 export function slots(count, { now = Date.now(), taken = [], gapMinutes = GAP_MINUTES } = {}) {
   if (count <= 0) return [];
   const busy = taken.map(ms).filter(Number.isFinite);
-  const clear = (t, gap) => {
+  // The first instant at or after `t` with nothing within `berth` of it.
+  const clear = (t, berth) => {
     for (let guard = 0; guard < 500; guard++) {
-      const clash = busy.find(b => Math.abs(b - t) < gap);
+      const clash = busy.find(b => Math.abs(b - t) < berth);
       if (clash === undefined) return t;
-      t = clash + gap;
+      t = clash + berth;
+    }
+    return t;
+  };
+  // …that is also inside the day.
+  const firstClear = (from, berth) => {
+    let t = nextGoodTime(from).getTime();
+    for (let guard = 0; guard < 50; guard++) {
+      const moved = clear(t, berth);
+      if (moved === t) break;
+      t = nextGoodTime(moved).getTime();
     }
     return t;
   };
 
-  // Where the sitting starts: a good time, with nothing else too close.
-  let start = nextGoodTime(now).getTime();
-  for (let guard = 0; guard < 50; guard++) {
-    const moved = clear(start, gapMinutes * MIN);
-    if (moved === start) break;
-    start = nextGoodTime(moved).getTime();
+  // How wide a berth: the widest that does not keep the first one waiting.
+  const wanted = nextGoodTime(now).getTime();
+  const berths = BERTHS.filter(b => b <= gapMinutes).concat(BERTHS.includes(gapMinutes) ? [] : [gapMinutes])
+    .sort((a, b) => b - a);
+  let berth = berths[berths.length - 1] * MIN, start = firstClear(wanted, berth);
+  for (const b of berths) {
+    const t = firstClear(wanted, b * MIN);
+    if (t - wanted <= PATIENCE_MINUTES * MIN) { berth = b * MIN; start = t; break; }
   }
 
-  // How far apart, given how much of the window is left.
+  // How far apart its own: an hour, or as near an hour as the day has room for.
   const w = windowAt(start);
-  const left = w ? w.to - india(start).minutes : gapMinutes * count;
-  const gap = Math.max(MIN_GAP_MINUTES, Math.min(gapMinutes, Math.floor(left / count))) * MIN;
+  const left = w ? w.to - india(start).minutes : Infinity;
+  const steps = STEPS.filter(s => s <= gapMinutes);
+  const fits = steps.find(s => (count - 1) * s <= left);
+  let step = (fits ?? steps[steps.length - 1] ?? gapMinutes) * MIN;
+  // The instant this day ends. A post may go out on the stroke of it.
+  const endOf = at => { const d = windowAt(at); return d ? at + (d.to - india(at).minutes) * MIN : at; };
+  let end = endOf(start);
 
   const out = [];
   let t = start;
   for (let i = 0; i < count; i++) {
-    t = clear(t, gap);
+    t = clear(t, Math.min(berth, step));
+    if (t > end) {
+      // More than the day had room for, even close together. The rest are
+      // the morning's, an hour apart — not one in the morning's small hours.
+      t = firstClear(t, Math.min(berth, step));
+      step = (steps[0] ?? gapMinutes) * MIN;
+      end = endOf(t);
+    }
     out.push(new Date(t));
     busy.push(t);
-    t += gap;
+    t += step;
   }
   return out;
 }

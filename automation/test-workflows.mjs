@@ -137,17 +137,57 @@ ok('what went out is recorded even when posting failed part-way', (() => {
   const st = (a?.jobs?.publish?.steps || []).find(x => /dv\.mjs settle/.test(x.run || ''));
   return st && /always\(\)/.test(st.if || '') && /push-shared\.sh/.test(st.run);
 })(), 'posts go out minutes apart; three out and two not is a real outcome');
+/* One post an hour. A day's posts are longer than any one job may run, so
+   the job that posts runs once for each post — a turn — one after another.
+   The step with the secrets is still written once. */
+ok('posting is one post a turn, and never two turns at once', (() => {
+  const st = a?.jobs?.publish?.strategy || {};
+  return st['max-parallel'] === 1 && st['fail-fast'] === false
+    && /fromJSON\(needs\.decide\.outputs\.turns/.test(String(st.matrix?.turn || ''))
+    && /steps\.hold\.outputs\.turns/.test(String(a?.jobs?.decide?.outputs?.turns || ''));
+})(), 'a turn decides what to post from what the turns before it wrote down');
+ok('a turn takes its post on main before the secrets are read', (() => {
+  const steps = a?.jobs?.publish?.steps || [];
+  const until = steps.findIndex(st => /dv\.mjs until/.test(st.run || ''));
+  const claim = steps.findIndex(st => /dv\.mjs claim/.test(st.run || ''));
+  const post = steps.findIndex(st => JSON.stringify(st.env || {}).includes('IG_'));
+  return claim > until && post === claim + 1 && steps[claim].id === 'claim'
+    && /push-shared\.sh/.test(steps[claim].run) && /--by /.test(steps[claim].run)
+    && /steps\.claim\.outputs\.go == 'yes'/.test(steps[post].if || '')
+    && !/always\(\)|failure\(\)/.test(steps[post].if || '');
+})(), 'a post that may have gone out must never be sent again to find out');
+ok('how a turn went is written down only if it took a post, and even if the sending failed', (() => {
+  const st = (a?.jobs?.publish?.steps || []).find(x => /dv\.mjs settle/.test(x.run || ''));
+  return /always\(\)/.test(st?.if || '') && /steps\.claim\.outcome == 'success'/.test(st.if)
+    && /steps\.claim\.outputs\.go == 'yes'/.test(st.if) && /--post /.test(st.run);
+})());
+ok('a turn posts exactly what it took', (() => {
+  const steps = a?.jobs?.publish?.steps || [];
+  const post = steps.find(st => JSON.stringify(st.env || {}).includes('IG_'));
+  return /^node automation\/publish\.mjs --plan work\/plan\.json --schedule work\/schedule\.json$/.test((post?.run || '').trim());
+})());
+/* A headline is somebody else's words. Pasted into a script it is code. */
+ok('no headline is ever pasted into a script', (() => {
+  const dir = join(ROOT, '.github/workflows');
+  return fs.readdirSync(dir).filter(f => /\.ya?ml$/.test(f)).every(f => {
+    const doc = yaml.load(fs.readFileSync(join(dir, f), 'utf8'));
+    return Object.values(doc?.jobs || {}).flatMap(j => j.steps || [])
+      .every(st => !/\$\{\{[^}]*outputs\.(labels?|posted|failed|title|headline)/.test(st.with?.script || ''));
+  });
+})(), 'they reach the script through the environment');
 ok('there is no lock a waiting run could hold against the next approval',
   a?.concurrency === undefined && jobsOfApprove.every(([, j]) => j.concurrency === undefined),
   'GitHub keeps one run waiting behind a lock and cancels the rest');
 ok('the record and the held list are only pushed by the helper that starts again from main', (() => {
   const runs = jobsOfApprove.flatMap(([, j]) => (j.steps || []).map(st => st.run || ''));
-  return runs.filter(r => /dv\.mjs (hold|settle|release)/.test(r)).every(r => /push-shared\.sh/.test(r))
+  return runs.filter(r => /dv\.mjs (hold|settle|release|claim)/.test(r)).every(r => /push-shared\.sh/.test(r))
+    && runs.filter(r => /dv\.mjs (hold|settle|release|claim)/.test(r)).length === 4
     && !runs.some(r => /push-data\.sh/.test(r));
 })(), 'push-data.sh lets this run’s copy win, which is wrong for a file every approval writes');
 ok('cancelling a waiting run lets go of what it held, and says so', (() => {
   const j = a?.jobs?.['called-off'];
-  return /^cancelled\(\)/.test(oneLine(j?.if)) && (j?.steps || []).some(st => /dv\.mjs release/.test(st.run || ''))
+  return /^cancelled\(\) && needs\.decide\.result == 'success'$/.test(oneLine(j?.if))
+    && (j?.steps || []).some(st => /dv\.mjs release/.test(st.run || ''))
     && !JSON.stringify(j).includes('IG_') && !JSON.stringify(j).includes('publish.mjs');
 })());
 ok('the helper for shared files never force-pushes and never carries a copy across', (() => {
@@ -175,10 +215,11 @@ ok('the breaking watch is never given the Instagram secrets',
   !JSON.stringify(docs['watch.yml']).includes('IG_'));
 ok('the breaking watch only renders and opens an issue',
   !JSON.stringify(docs['watch.yml']).includes('publish.mjs'));
-ok('the breaking watch backs off while an approval is open',
-  JSON.stringify(docs['watch.yml']).includes('awaiting-approval')
+ok('the breaking watch backs off while a breaking story is waiting — and only then',
+  /labels: 'awaiting-approval,breaking'/.test(JSON.stringify(docs['watch.yml']).replace(/\\/g, ''))
   && (docs['watch.yml']?.jobs?.watch?.steps || [])
-       .some(st => /busy == 'no'/.test(st.if || '')));
+       .some(st => /busy == 'no'/.test(st.if || '')),
+  'the day’s edition is open all day now; stopping for it would stop the watch for good');
 ok('the watch and the daily run cannot write data at the same time',
   docs['watch.yml']?.concurrency?.group === docs['daily.yml']?.concurrency?.group,
   `${docs['watch.yml']?.concurrency?.group} vs ${docs['daily.yml']?.concurrency?.group}`);

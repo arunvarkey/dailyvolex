@@ -131,6 +131,14 @@ try {
     await js(`(() => { const d = ${rows}[0]; const n = d.querySelector('.today-whennote');
       return !!n && (/India time/.test(n.textContent) || /straight away/.test(n.textContent)); })()`),
     'the timing rules are the same file the publisher uses, loaded by the page');
+  /* One post an hour. The first thing the screen answers is how far ahead
+     the channel is covered — every edition's posts, not only this one's. */
+  ok('the screen says what is lined up to go out, and when',
+    await js(`(() => { const n = document.querySelector('.today-lineup');
+      const t = n ? n.textContent.split(/[ \\n\\t]+/).join(' ') : '';
+      return /Lined up: 1 post, the next at [0-9]{1,2}:[0-9]{2} (am|pm) India time/.test(t)
+        && /one an hour/.test(t); })()`),
+    await js(`document.querySelector('.today-lineup')?.textContent`));
   ok('where it would wait, there is a way to post it this minute',
     await js(`(() => { const n = ${rows}[0].querySelector('.today-whennote');
       if (!n) return false;

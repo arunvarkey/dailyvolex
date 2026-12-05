@@ -27,7 +27,7 @@ import { composeStory, composeSection, composeStoryPost,
          backdropOf, toQuery } from './lib/compose.mjs';
 import { plan } from './lib/plan.mjs';
 import { approvalIssue, warningsFor, superseded,
-         editionIdIn, kindOfEdition } from './lib/offer.mjs';
+         editionIdIn, kindOfEdition, editionOrder } from './lib/offer.mjs';
 import { record } from './lib/ledger.mjs';
 import { tierOf, isCryptoVertical, TIER_POINTS } from './lib/importance.mjs';
 import { shareScore, sharePoints, MAX_SHARE_POINTS } from './lib/share.mjs';
@@ -49,7 +49,7 @@ import { questionFor } from './caption.mjs';
 import { buildOf, fingerprint, nextBuild, isStamped, stamp } from './lib/appversion.mjs';
 import { WINDOWS, GAP_MINUTES, MIN_GAP_MINUTES, windowAt, nextGoodTime, slots, decide,
          indiaClock, fromNow, sayWhen, waits } from './lib/timing.mjs';
-import { entryFor, takenTimes, indexOf, isStale, wake, alreadyPosted, lastDue } from './lib/held.mjs';
+import { entryFor, takenTimes, indexOf, isStale, next, claim, settled, alreadyPosted, lastDue } from './lib/held.mjs';
 import { sleepUntil } from './lib/wait.mjs';
 import { secondLineOf } from './lib/compose.mjs';
 import { makeHeadline, tidy, sourceLine, categoryFor } from './lib/headline.mjs';
@@ -1760,7 +1760,7 @@ ok(`${kind} caption is not a bare count`, !/^\d+ stories/.test(caption.trim()), 
          + (published.split('\n').find(l => PROCESS.test(l)) || '').slice(0, 120));
     ok('the closing card offers the stories, and a way to pass one on', (() => {
       const f = cards.at(-1).params;
-      return f.layout === 'follow' && /morning and evening/.test(f.promise) && /send it/i.test(f.share);
+      return f.layout === 'follow' && /hour by hour/.test(f.promise) && /send it/i.test(f.share);
     })());
     ok('a paper card with no photograph is not said to have a pattern behind it', (() => {
       const bare = composeStoryPost({ ...story, photo: undefined, backdrop: 'editorial' },
@@ -2178,7 +2178,7 @@ ok('the cover lists the headlines it is a cover for', (() => {
   ok('the last card asks for the follow by name',
      follow.handle === '@dailyvolex' && follow.layout === 'follow');
   ok('it says what a reader gets and what they can do',
-     /morning and evening/.test(follow.promise || '') && /send it/i.test(follow.share || '')
+     /hour by hour/.test(follow.promise || '') && /send it/i.test(follow.share || '')
      && /India/.test(follow.beats || ''),
      [follow.promise, follow.share, follow.beats].join(' | '));
   ok('and it no longer claims the cards name the outlets',
@@ -4478,11 +4478,22 @@ ok('a run at half past five in the evening builds the evening’s', (() => {
   const s = slotFor(new Date('2026-12-05T12:00:00Z'));
   return s.slot === 'evening' && s.day === '2026-12-05';
 })());
-ok('the line between them is three in the afternoon, Indian time',
-  slotFor(new Date('2026-12-05T09:29:00Z')).slot === 'morning'
-  && slotFor(new Date('2026-12-05T09:30:00Z')).slot === 'evening');
+ok('there are three: the lines are half past twelve and half past five, Indian time',
+  slotFor(new Date('2026-12-05T06:59:00Z')).slot === 'morning'
+  && slotFor(new Date('2026-12-05T07:00:00Z')).slot === 'midday'
+  && slotFor(new Date('2026-12-05T11:59:00Z')).slot === 'midday'
+  && slotFor(new Date('2026-12-05T12:00:00Z')).slot === 'evening');
 ok('a morning run that GitHub started hours late is still the morning’s',
-  slotFor(new Date('2026-12-05T07:45:00Z')).slot === 'morning');
+  slotFor(new Date('2026-12-05T06:45:00Z')).slot === 'morning');
+ok('each has its own name, and the morning’s keeps the bare date', (() => {
+  const day = new Date('2026-12-05T08:00:00Z');
+  return regularId({ at: day, slot: 'morning' }) === '2026-12-05'
+    && regularId({ at: day, slot: 'midday' }) === '2026-12-05-midday'
+    && regularId({ at: day }) === '2026-12-05-midday'
+    && regularId({ at: day, slot: 'evening' }) === '2026-12-05-evening'
+    && slotOfId('2026-12-05-midday') === 'midday' && slotOfId('2026-12-05') === 'morning'
+    && slotOfId('2026-12-05-evening') === 'evening' && slotOfId('2026-12-05-breaking-0412') === null;
+})());
 ok('half past one at night in India is tomorrow morning’s edition, not yesterday’s again', (() => {
   // 20:00 UTC on the 4th is 01:30 on the 5th in India.
   const s = slotFor(new Date('2026-12-04T20:00:00Z'));
@@ -4578,16 +4589,16 @@ ok('and it is said beside the story in the issue', (() => {
     approvalIssue(e, { owner: 'o', repo: 'r', sha: 'a'.repeat(40) }).body);
 })());
 
-/* A post that goes out at seven in the evening must not promise "every
-   morning" on its own closing card. */
-ok('the caption and the closing card promise both editions', (() => {
+/* A post that goes out at one in the afternoon must not promise "morning
+   and evening" on its own closing card. The channel posts one an hour. */
+ok('the caption and the closing card promise what the channel does: an hour at a time', (() => {
   const cap = buildCaption({ kind: 'story', display: 'Court grants bail in land case', topic: 'india', desk: 'india' });
   const post = composeStoryPost({ display: 'Court grants bail in land case', headline: 'Court grants bail in land case',
     category: 'INDIA', corroboration: 2 }, { theme: 'paper', ratio: '4:5' });
   const follow = post.at(-1);
-  return /morning and evening\.$/m.test(cap) && !/every morning/.test(cap)
-    && /morning and evening/.test(follow.params.promise) && /morning and evening/.test(follow.alt)
-    && /morning and evening/.test(altForClosing());
+  return /hour by hour\.$/m.test(cap) && !/every morning|morning and evening/.test(cap)
+    && /hour by hour/.test(follow.params.promise) && /hour by hour/.test(follow.alt)
+    && /hour by hour/.test(altForClosing());
 })());
 
 
@@ -4655,25 +4666,23 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
  *
  * Approving used to mean posting that second. The first three posts went
  * out between 1:36 and 1:53 in the morning in India. An approval is now
- * "the next good time for the people reading", unless it says `now`. */
+ * "at its time", unless it says `now` — and its time is one post an hour,
+ * through the day in India, which is what the owner asked for. */
 {
   const at = iso => new Date(iso);
   // India is five and a half hours ahead of UTC: 01:30 UTC is 07:00 there.
-  ok('half past one at night in India is not a good time',
+  ok('half past one at night in India is not a time to post',
     windowAt(at('2026-12-04T20:06:00Z')) === null);
-  ok('eight in the morning is, and so are lunch and the evening',
-    windowAt(at('2026-12-05T02:30:00Z'))?.name === 'morning'
-    && windowAt(at('2026-12-05T07:30:00Z'))?.name === 'lunch'
-    && windowAt(at('2026-12-05T14:00:00Z'))?.name === 'evening');
-  ok('the minute a window closes is outside it',
-    windowAt(at('2026-12-05T04:30:00Z')) === null && windowAt(at('2026-12-05T04:29:00Z'))?.name === 'morning');
-  ok('inside a good time, the next good time is now',
-    nextGoodTime(at('2026-12-05T02:40:00Z')).toISOString() === '2026-12-05T02:40:00.000Z');
+  ok('seven in the morning is, and lunch, and ten at night',
+    !!windowAt(at('2026-12-05T01:30:00Z')) && !!windowAt(at('2026-12-05T07:30:00Z'))
+    && !!windowAt(at('2026-12-05T16:30:00Z')));
+  ok('the minute the day closes is outside it',
+    windowAt(at('2026-12-05T17:00:00Z')) === null && !!windowAt(at('2026-12-05T16:59:00Z')));
+  ok('inside the day, the next time to post is now',
+    nextGoodTime(at('2026-12-05T02:40:00Z')).toISOString() === '2026-12-05T02:40:00.000Z'
+    && nextGoodTime(at('2026-12-05T05:30:00Z')).toISOString() === '2026-12-05T05:30:00.000Z');
   ok('at night, it is seven the next morning in India',
     nextGoodTime(at('2026-12-04T20:06:00Z')).toISOString() === '2026-12-05T01:30:00.000Z');
-  ok('after the morning, it is the lunch hour; after lunch, the evening',
-    nextGoodTime(at('2026-12-05T05:30:00Z')).toISOString() === '2026-12-05T07:00:00.000Z'
-    && nextGoodTime(at('2026-12-05T09:00:00Z')).toISOString() === '2026-12-05T13:00:00.000Z');
   ok('late in the evening, it is tomorrow morning',
     nextGoodTime(at('2026-12-05T17:30:00Z')).toISOString() === '2026-12-06T01:30:00.000Z');
   ok('nobody ever waits more than a night', (() => {
@@ -4686,21 +4695,42 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
   })(), 'the waiting jobs are sized for this');
 
   const clocks = (n, now, opts = {}) => slots(n, { now: at(now), ...opts }).map(indiaClock).join(', ');
-  ok('three approved in the night go out from seven, twenty minutes apart',
-    clocks(3, '2026-12-04T20:06:00Z') === '7:00 am, 7:20 am, 7:40 am');
-  ok('three approved in the morning: the first now, the rest after it',
-    clocks(3, '2026-12-05T02:40:00Z') === '8:10 am, 8:30 am, 8:50 am');
-  ok('twelve at once stay in one sitting, closer together',
-    (() => { const t = slots(12, { now: at('2026-12-04T20:06:00Z') });
-      const gaps = t.slice(1).map((x, i) => (x - t[i]) / 60000);
-      return gaps.every(g => g === 15) && indiaClock(t.at(-1)) === '9:45 am'; })());
-  ok('but never closer than eight minutes',
-    (() => { const t = slots(12, { now: at('2026-12-05T06:30:00Z') });       // lunch is ninety minutes
-      return t.slice(1).every((x, i) => (x - t[i]) / 60000 >= MIN_GAP_MINUTES); })());
-  ok('a time already given out is kept clear of',
-    clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z', '2026-12-05T01:50:00Z'] }) === '7:40 am');
+  ok('one post an hour', GAP_MINUTES === 60);
+  ok('three approved in the night go out from seven, an hour apart',
+    clocks(3, '2026-12-04T20:06:00Z') === '7:00 am, 8:00 am, 9:00 am');
+  ok('three approved in the morning: the first now, the rest on the hour after it',
+    clocks(3, '2026-12-05T02:40:00Z') === '8:10 am, 9:10 am, 10:10 am');
+  ok('ten approved before seven fill the day to four in the afternoon',
+    clocks(10, '2026-12-05T01:15:00Z').endsWith('3:00 pm, 4:00 pm')
+    && clocks(10, '2026-12-05T01:15:00Z').startsWith('7:00 am, 8:00 am'));
+  ok('sixteen is a whole day, one an hour, the last at ten at night',
+    (() => { const t = slots(16, { now: at('2026-12-05T01:30:00Z') });
+      return t.slice(1).every((x, i) => (x - t[i]) / 60000 === 60) && indiaClock(t.at(-1)) === '10:00 pm'; })());
+  ok('when the day has not room for an hour each, they are closer — and still inside it',
+    clocks(8, '2026-12-05T12:30:00Z') === '6:00 pm, 6:30 pm, 7:00 pm, 7:30 pm, 8:00 pm, 8:30 pm, 9:00 pm, 9:30 pm');
+  ok('but never closer than twenty minutes',
+    (() => { const t = slots(40, { now: at('2026-12-05T01:30:00Z') });
+      return MIN_GAP_MINUTES === 20 && t.slice(1).every((x, i) => (x - t[i]) / 60000 >= MIN_GAP_MINUTES); })());
+  ok('what the day cannot hold goes out in the morning, not in the small hours',
+    (() => { const t = slots(12, { now: at('2026-12-05T16:00:00Z') }).map(indiaClock);     // 21:30 in India
+      return t.slice(0, 4).join() === '9:30 pm,9:50 pm,10:10 pm,10:30 pm'
+        && t.slice(4, 7).join() === '7:00 am,8:00 am,9:00 am'
+        && slots(12, { now: at('2026-12-05T16:00:00Z') }).every(x => !!windowAt(x) || indiaClock(x) === '10:30 pm'); })());
+  ok('a time already given out is kept an hour clear of',
+    clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z', '2026-12-05T02:30:00Z'] }) === '7:30 am'
+    && clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z'] }) === '8:00 am');
   ok('and so is a post that went out a few minutes ago',
-    clocks(2, '2026-12-05T02:40:00Z', { taken: ['2026-12-05T02:35:00Z'] }) === '8:25 am, 8:45 am');
+    clocks(2, '2026-12-05T02:40:00Z', { taken: ['2026-12-05T02:20:00Z'] }) === '8:50 am, 9:50 am');
+  /* The morning's ten are lined up to four. The midday edition's news is
+     newer than what is waiting: it does not queue behind it. */
+  const morning = slots(10, { now: at('2026-12-05T01:15:00Z') }).map(d => d.toISOString());
+  ok('a second batch goes in between the first, on the half hours — it does not queue behind it',
+    clocks(5, '2026-12-05T07:35:00Z', { taken: morning }) === '1:30 pm, 2:30 pm, 3:30 pm, 4:30 pm, 5:30 pm');
+  ok('and nothing is ever given a time within twenty minutes of another',
+    (() => { const second = slots(5, { now: at('2026-12-05T07:35:00Z'), taken: morning }).map(d => d.toISOString());
+      const third = slots(4, { now: at('2026-12-05T07:40:00Z'), taken: [...morning, ...second] }).map(d => d.toISOString());
+      const all = [...morning, ...second, ...third].map(Date.parse).sort((x, y) => x - y);
+      return all.slice(1).every((x, i) => (x - all[i]) / 60000 >= 20); })());
   ok('no two times in one sitting are the same',
     new Set(slots(9, { now: at('2026-12-04T20:06:00Z') }).map(Number)).size === 9);
 
@@ -4778,29 +4808,65 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
     { id: 'india-1', kind: 'carousel', label: 'One' },
     { id: 'india-1-reel', kind: 'reel', label: 'One (reel)' },
     { id: 'india-2', kind: 'carousel', label: 'Two' }] };
-  const w = wake({ plan: thePlan, entry: mine, wasHeld: true, edition: '2026-12-04-evening', now });
-  ok('waking, a run posts what it held, at the times it was given',
-    w.go && w.schedule.map(x => `${x.id}@${x.due.slice(11, 16)}`).join()
-      === 'india-1@01:30,india-1-reel@01:30,india-2@01:50');
-  ok('a reel goes with the post it was made from', w.schedule[1].due === w.schedule[0].due);
-  ok('a held approval whose file is gone was called off, and posts nothing',
-    (() => { const x = wake({ plan: thePlan, entry: null, wasHeld: true, edition: 'e', now });
-      return x.go === false && x.reason === 'called off' && x.posts.length === 0; })());
-  ok('a post that went out meanwhile is not posted twice',
-    (() => { const x = wake({ plan: thePlan, entry: mine, wasHeld: true, edition: '2026-12-04-evening', now,
-        ledgerRows: [{ edition: '2026-12-04-evening', post: 'india-2', title: 'whatever' }] });
-      return x.go && !x.posts.some(p => p.id === 'india-2') && x.posts.length === 2; })());
+  /* One post a turn. An hour apart, a day's posts are longer than any one
+     job may run — so the run posts one post per turn, and the file is where
+     the turns agree on which. */
+  const ed = '2026-12-04-evening';
+  const n1 = next({ plan: thePlan, entry: mine, edition: ed });
+  ok('a turn takes the next post still lined up, at the time it was given',
+    n1.go && n1.post === 'india-1' && n1.due === '2026-12-05T01:30:00.000Z' && n1.left === 1);
+  ok('a reel goes with the post it was made from, in the same turn',
+    n1.posts.map(p => p.id).join() === 'india-1,india-1-reel'
+    && n1.schedule.every(x => x.due === '2026-12-05T01:30:00.000Z'));
+  ok('with no file there is nothing for a turn to do: called off, or finished',
+    (() => { const x = next({ plan: thePlan, entry: null, edition: ed });
+      return x.go === false && x.posts.length === 0; })());
+  ok('a post that went out another way meanwhile is passed over',
+    next({ plan: thePlan, entry: mine, edition: ed,
+           ledgerRows: [{ edition: ed, post: 'india-1' }] }).post === 'india-2');
   ok('and when all of it did, there is nothing to do',
-    (() => { const x = wake({ plan: { posts: [thePlan.posts[2]] }, entry: mine, wasHeld: true,
-        edition: '2026-12-04-evening', now,
-        ledgerRows: [{ edition: '2026-12-04-evening', post: 'india-2' }] });
-      return x.go === false && x.reason === 'already posted'; })());
+    next({ plan: thePlan, entry: mine, edition: ed,
+           ledgerRows: [{ edition: ed, post: 'india-1' }, { edition: ed, post: 'india-2' }] }).go === false);
+  ok('the file says when and cannot add a post: only what the owner’s words name is taken',
+    (() => { const forged = { ...mine, posts: [{ id: 'world-9', label: 'Not approved', due: '2026-12-05T01:00:00.000Z' }, ...mine.posts] };
+      return next({ plan: thePlan, entry: forged, edition: ed }).post === 'india-1'; })());
   ok('the same post id in another edition is another post',
     !alreadyPosted({ id: 'india-2', label: 'Two' }, '2026-12-05', [{ edition: '2026-12-04-evening', post: 'india-2' }])
     && alreadyPosted({ id: 'india-2', label: 'Two' }, '2026-12-05', [{ title: 'Two' }]));
-  ok('an approval that was never held posts everything now',
-    (() => { const x = wake({ plan: thePlan, entry: null, wasHeld: false, edition: 'e', now });
-      return x.go && x.schedule.every(s => s.due === new Date(now).toISOString()); })());
+
+  const c1 = claim(mine, 'india-1', { by: '1.1', now });
+  ok('a turn says it is taking a post before it sends it',
+    c1.ok && c1.entry.posts[0].state === 'started' && c1.entry.posts[0].by === '1.1' && !c1.entry.posts[1].state);
+  ok('once taken, no other turn takes it — whatever happened to the first',
+    claim(c1.entry, 'india-1', { by: '1.2' }).ok === false
+    && next({ plan: thePlan, entry: c1.entry, edition: ed }).post === 'india-2');
+  ok('the same turn asking twice, after a push that had to be retried, is told yes both times',
+    (() => { const again = claim(c1.entry, 'india-1', { by: '1.1' });
+      return again.ok && again.entry === c1.entry; })());
+  ok('a post that was called off, or went out another way in the hour it waited, is not taken',
+    claim(null, 'india-1', { by: '1.1' }).ok === false
+    && claim(mine, 'india-1', { by: '1.1', ledgerRows: [{ edition: ed, post: 'india-1' }] }).why === 'already posted'
+    && claim(mine, 'world-9', { by: '1.1' }).ok === false);
+
+  const s1 = settled(c1.entry, 'india-1', { receipt: true, now });
+  ok('a post Instagram gave a receipt for is marked posted, and the approval is not finished',
+    s1.entry.posts[0].state === 'posted' && s1.done === false && s1.posted.join() === 'One');
+  const c2 = claim(s1.entry, 'india-2', { by: '1.2', now });
+  const s2 = settled(c2.entry, 'india-2', { receipt: false, now });
+  ok('one that got none is marked as not having gone out, and is never taken again',
+    s2.entry.posts[1].state === 'failed' && s2.failed.join() === 'Two' && s2.posted.join() === 'One'
+    && next({ plan: thePlan, entry: s2.entry, edition: ed }).go === false);
+  ok('when nothing is still lined up the approval is finished',
+    s2.done === true && settled(c1.entry, 'india-1', { receipt: true,
+      ledgerRows: [{ edition: ed, post: 'india-2' }] }).done === true);
+  ok('the app is shown what is still to go out and what did not, never what went',
+    (() => { const idx = indexOf([s2.entry], now).held;
+      return idx.length === 1 && idx[0].posts.length === 1 && idx[0].posts[0].id === 'india-2'
+        && idx[0].posts[0].failed === true
+        && indexOf([s1.entry], now).held[0].posts.map(p => p.id).join() === 'india-2'
+        && indexOf([{ ...s1.entry, posts: [s1.entry.posts[0]] }], now).held.length === 0; })());
+  ok('a time stays spoken for whatever became of the post',
+    takenTimes([s2.entry], [], { now }).length === 2);
 }
 
 /* Posts go out minutes apart, so a run can fail with some out and some not. */
@@ -4861,21 +4927,25 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
     && dueSlot(at('2026-12-04T20:00:00Z'), yesterday) === null);
   ok('from eight the morning’s edition is due until it exists',
     dueSlot(at('2026-12-05T02:30:00Z'), yesterday) === 'morning'
-    && dueSlot(at('2026-12-05T08:00:00Z'), yesterday) === 'morning'
-    && dueSlot(at('2026-12-05T08:00:00Z'), [...yesterday, '2026-12-05']) === null);
+    && dueSlot(at('2026-12-05T06:45:00Z'), yesterday) === 'morning'
+    && dueSlot(at('2026-12-05T06:45:00Z'), [...yesterday, '2026-12-05']) === null);
   ok('a morning run delivered at one the next morning builds nothing', (() => {
     // 19:44 UTC is 01:14 the next day in India — when one was in fact started.
     return due(at('2026-12-05T19:44:00Z'), [...yesterday, '2026-12-05', '2026-12-05-evening']) === null
       && due(at('2026-12-05T19:44:00Z'), yesterday) === null;
   })(), 'it used to build the next day’s edition at one at night, and the real run built it again');
-  ok('the evening’s is due from half past five, not from three',
-    dueSlot(at('2026-12-05T09:30:00Z'), [...yesterday, '2026-12-05']) === null
-    && dueSlot(at('2026-12-05T11:59:00Z'), [...yesterday, '2026-12-05']) === null
-    && dueSlot(at('2026-12-05T12:00:00Z'), [...yesterday, '2026-12-05']) === 'evening');
-  ok('unless the day has had no edition at all — then at three, at once', (() => {
+  ok('the midday’s is due from half past twelve, the evening’s from half past five', (() => {
+    const m = due(at('2026-12-05T07:00:00Z'), [...yesterday, '2026-12-05']);
+    const e = due(at('2026-12-05T12:00:00Z'), [...yesterday, '2026-12-05', '2026-12-05-midday']);
+    return m?.slot === 'midday' && m.id === '2026-12-05-midday' && m.since.toISOString() === '2026-12-05T07:00:00.000Z'
+      && due(at('2026-12-05T11:59:00Z'), [...yesterday, '2026-12-05', '2026-12-05-midday']) === null
+      && e?.slot === 'evening' && e.id === '2026-12-05-evening' && e.since.toISOString() === '2026-12-05T12:00:00.000Z';
+  })());
+  ok('an edition whose turn passed unbuilt is not built late: the one whose turn it is covers it', (() => {
+    // 09:40 UTC is ten past three in India. The morning's was never made.
     const d = due(at('2026-12-05T09:40:00Z'), yesterday);
-    return d?.slot === 'evening' && d.id === '2026-12-05-evening'
-      && d.since.toISOString() === '2026-12-05T09:30:00.000Z';
+    return d?.slot === 'midday' && d.id === '2026-12-05-midday'
+      && due(at('2026-12-05T09:40:00Z'), [...yesterday, '2026-12-05-midday']) === null;
   })());
   ok('an evening edition that exists is not due, and none is after half past ten at night',
     dueSlot(at('2026-12-05T13:00:00Z'), [...yesterday, '2026-12-05', '2026-12-05-evening']) === null
@@ -4908,6 +4978,115 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
               runs: [{ created: '2026-12-05T02:10:00Z', status: 'completed', conclusion: 'success' }] }).start === true);
   ok('a build that was cancelled before it began does not count as tried',
     catchUp({ ...overdue, runs: [{ created: '2026-12-05T03:50:00Z', status: 'completed', conclusion: 'cancelled' }] }).start === true);
+}
+
+
+/* ══ More of what people pass on ══════════════════════════════════
+ *
+ * The owner asked for more shareable news. There are two ways to give it:
+ * let a shareable story out-rank one that matters more, or keep the front of
+ * each desk for what matters and give the places after it to the stories
+ * with a reason to be forwarded. This channel does the second. */
+{
+  const why = h => shareScore(h, {}).reasons;
+  ok('a price, a rule, a deadline or a warning is something a reader passes on',
+    ['Petrol and diesel prices cut by Rs 2 a litre', 'RBI cuts repo rate by 25 basis points',
+     'Aadhaar-PAN linking deadline extended to March 31', 'CBSE Class 12 results declared',
+     'New rules for UPI payments come into force from January 1',
+     'IMD issues red alert for Chennai as cyclone nears', 'Australia bans social media for under-16s']
+      .every(h => why(h).includes('it changes something for the reader')));
+  ok('and so is a win',
+    ['India wins gold in men’s hockey at Asian Games', 'ISRO successfully launches navigation satellite']
+      .every(h => why(h).includes('a win people are glad of')));
+  ok('an ordinary story is given no reason it does not have',
+    ['Cabinet approves a port expansion scheme for the east coast', 'Sensex ends 300 points higher',
+     'Manchester City beat Arsenal in Champions League'].every(h => why(h).length === 0));
+  ok('a guess, a quarrel or a question still gets nothing, whatever it is about',
+    ['Minister says fuel prices could fall next month', 'Opposition slams government over fuel prices',
+     'Will petrol prices be cut before the election?'].every(h => shareScore(h, {}).points === 0));
+  ok('and no number of reasons carries a story out of its tier',
+    shareScore('India wins gold as petrol prices cut by Rs 2: record 40 crore people freed, minister fined', {}).points
+      <= MAX_SHARE_POINTS && MAX_SHARE_POINTS < (TIER_POINTS.significant - TIER_POINTS.notable));
+
+  // Nine India stories in rank order. Two of the last four have a reason.
+  const c = (title, extra = {}) => ({ lead: { title, topic: 'india', national: true }, tier: 'notable',
+    share: 0, shareReasons: [], ...extra });
+  const ranked = [
+    c('Parliament passes the data protection bill after a long debate', { tier: 'lead' }),
+    c('Supreme Court upholds reservation in local body polls', { tier: 'significant' }),
+    c('Monsoon session of the assembly adjourned over farm protests', { tier: 'significant' }),
+    c('Kerala announces a new coastal highway alignment'),
+    c('Railway board reshuffles zonal managers across divisions'),
+    c('Governor returns the university amendment to the legislature'),
+    c('Census enumerators begin the house listing in Ladakh'),
+    c('Petrol and diesel prices cut by Rs 2 a litre', { share: 0.7, shareReasons: ['it changes something for the reader'] }),
+    c('India wins gold in hockey at the Asian Games', { share: 0.9, shareReasons: ['a win people are glad of'] }),
+  ];
+  const desk = (opts = {}) => sortIntoDesks(ranked, { quota: { india: 6, world: 0 }, ...opts })[0].clusters;
+  const titles = list => list.map(x => x.lead.title.split(' ').slice(0, 2).join(' '));
+  ok('the front of a desk is still what matters most',
+    titles(desk()).slice(0, 4).join() === 'Parliament passes,Supreme Court,Monsoon session,Kerala announces');
+  ok('the last third goes to what people pass on, the likeliest first',
+    titles(desk()).slice(4).join() === 'India wins,Petrol and' && desk().length === 6);
+  ok('and each of those is marked, so the owner can see why it is there',
+    desk().slice(4).every(x => x.sharePick === true) && desk().slice(0, 4).every(x => !x.sharePick));
+  ok('with no places kept, the desk is the first six by rank',
+    titles(desk({ sharePlaces: 0 })).join() === titles(ranked.slice(0, 6)).join());
+  ok('a share place is never given to a story the bar refused', (() => {
+    const out = sortIntoDesks(ranked, { quota: { india: 6, world: 0 },
+      eligible: x => !/Petrol/.test(x.lead.title) });
+    return !titles(out[0].clusters).includes('Petrol and') && out[0].clusters.length === 6;
+  })());
+  ok('nor to a minor one', (() => {
+    const minor = ranked.map(x => /wins gold/.test(x.lead.title) ? { ...x, tier: 'minor' } : x);
+    return !sortIntoDesks(minor, { quota: { india: 6, world: 0 } })[0].clusters.some(x => /wins gold/.test(x.lead.title));
+  })());
+  ok('when nothing has a reason, the places go by rank as before', (() => {
+    const plain = ranked.map(x => ({ ...x, share: 0, shareReasons: [] }));
+    const out = sortIntoDesks(plain, { quota: { india: 6, world: 0 } })[0].clusters;
+    return titles(out).join() === titles(plain.slice(0, 6)).join() && out.every(x => !x.sharePick);
+  })());
+  ok('being about India is not a reason to be given a place: on that desk everything is', (() => {
+    const local = ranked.map(x => x.share ? { ...x, share: 0.4, shareReasons: ['it happened where the readers are'] } : x);
+    const out = sortIntoDesks(local, { quota: { india: 6, world: 0 } })[0].clusters;
+    return titles(out).join() === titles(local.slice(0, 6)).join() && out.every(x => !x.sharePick);
+  })());
+  ok('a desk of one or two keeps its places for its leads',
+    titles(sortIntoDesks(ranked, { quota: { india: 2, world: 0 } })[0].clusters).join() === 'Parliament passes,Supreme Court');
+  ok('the owner is told which stories were chosen for it', (() => {
+    const e = create({ id: '2026-12-05', sections: [{ id: 'india', label: 'INDIA', stories: [
+      { headline: 'Petrol and diesel prices cut by Rs 2 a litre', display: 'Petrol and diesel prices cut by Rs 2 a litre',
+        source: 'x', corroboration: 2, shareReasons: ['it changes something for the reader'], sharePick: true }] }] });
+    attachPost(e, 'india', { id: 'india-1', kind: 'carousel', section: 'india',
+      story: 'Petrol and diesel prices cut by Rs 2 a litre',
+      files: ['data/editions/2026-12-05/india/1/1.png'], caption: 'c.txt' });
+    return /chosen because people pass this on: it changes something for the reader/
+      .test(approvalIssue(e, { owner: 'o', repo: 'r', sha: 'a'.repeat(40) }).body);
+  })());
+}
+
+
+/* Three editions a day, and each closes the one before it. The ids do not
+   sort in the order they are made — "-evening" is before "-midday" in the
+   alphabet — so the order is worked out, not read off the text. */
+{
+  const body = id => `![x](https://raw.githubusercontent.com/o/r/${'a'.repeat(40)}/data/editions/${id}/india/1/1.png)`;
+  const ed = id => ({ id, kind: 'daily' });
+  ok('the midday’s offer closes the morning’s',
+    superseded(ed('2026-12-05-midday'), [{ number: 41, body: body('2026-12-05') }], { number: 42 })
+      .map(c => c.number).join() === '41');
+  ok('the evening’s closes the midday’s, though its name comes first in the alphabet',
+    superseded(ed('2026-12-05-evening'), [{ number: 42, body: body('2026-12-05-midday') }], { number: 43 })
+      .map(c => c.number).join() === '42',
+    'compared as text, the evening’s left the midday’s open beside it');
+  ok('and the next morning’s closes the evening’s',
+    superseded(ed('2026-12-06'), [{ number: 43, body: body('2026-12-05-evening') }], { number: 44 })
+      .map(c => c.number).join() === '43');
+  ok('a midday edition rebuilt late does not close the evening’s that replaced it',
+    superseded(ed('2026-12-05-midday'), [{ number: 43, body: body('2026-12-05-evening') }]).length === 0);
+  ok('editions are put in the order they were made',
+    ['2026-12-05-evening', '2026-12-06', '2026-12-05', '2026-12-05-midday'].sort((a, b) =>
+      editionOrder(a) < editionOrder(b) ? -1 : 1).join() === '2026-12-05,2026-12-05-midday,2026-12-05-evening,2026-12-06');
 }
 
 

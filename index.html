@@ -440,6 +440,10 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 /* When it would go out, under the button that sends it. */
 .today-whennote{font-size:.66rem;line-height:1.5;color:var(--ui-muted);margin-top:-.15rem}
 .today-whennote b{color:var(--ui-strong);font-weight:700}
+.today-lineup{font-size:.72rem;line-height:1.5;color:var(--ui-muted);margin:-.35rem 0 .7rem}
+.today-lineup b{color:var(--ui-strong);font-weight:700}
+.tp-share{font-weight:700;color:var(--tp)}
+.today-why{font-size:.68rem;line-height:1.5;color:var(--ui-muted);margin:.35rem 0 0}
 .today-whennote a{color:var(--tp);font-weight:600;white-space:nowrap}
 /* Shown only while something is ticked. */
 .today-bar{position:sticky;bottom:0;display:flex;flex-direction:column;gap:.3rem;padding:.4rem;
@@ -1423,7 +1427,7 @@ const S = {
      the actual reason to follow rather than the word "follow" repeated. */
   follow: {
     handle:  '@dailyvolex',
-    promise: 'The day\u2019s news, morning and evening',
+    promise: 'The day\u2019s news, hour by hour',
     // What a reader gets and what they can do — nothing about how it is made.
     share:   'Know someone who should see this? Send it to them.',
     beats:   'India · World · Business · Technology · Science',
@@ -1466,7 +1470,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-d'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-h'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5149,19 +5153,24 @@ async function loadToday() {
     const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
     try { T = window.__dvTiming = await import(url); } finally { URL.revokeObjectURL(url); }
   } catch (e) { /* no preview, then */ }
-  const heldPosts = new Map();        // post id -> { due, runUrl }, this edition's
+  const heldPosts = new Map();        // post id -> { due, runUrl, failed }, this edition's
   const spokenFor = [];               // every time already given out, any edition
+  const linedUp = [];                 // the times still to come, any edition
   let heldTotal = 0;                  // how many posts are being held in all
   try {
     const r = await fetch('data/held.json' + bust, { cache: 'no-store' });
     if (r.ok) for (const e of ((await r.json()).held || [])) for (const p of (e.posts || [])) {
       heldTotal++;
       spokenFor.push(p.due);
-      if (e.edition === data.id) heldPosts.set(p.id, { due: p.due, runUrl: e.runUrl || '' });
+      if (!p.failed && Date.parse(p.due) > Date.now()) linedUp.push(p.due);
+      if (e.edition === data.id) heldPosts.set(p.id, { due: p.due, runUrl: e.runUrl || '', failed: !!p.failed });
     }
   } catch (e) { /* nothing held is where this starts */ }
+  linedUp.sort();
+  // A post that went out within the hour is spoken for too: one an hour.
+  const anHour = ((T && T.GAP_MINUTES) || 60) * 60000;
   for (const row of new Set(posted.values()))
-    if (row.posted && Date.now() - Date.parse(row.posted) < 30 * 60000) spokenFor.push(row.posted);
+    if (row.posted && Date.now() - Date.parse(row.posted) < anHour) spokenFor.push(row.posted);
 
   // "7:00 am India time", and what that is on this phone if it is elsewhere.
   const here = iso => new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
@@ -5228,7 +5237,7 @@ async function loadToday() {
      own memory of a tap. Twenty minutes past its time and still not posted,
      it has not gone out, and says so rather than going on promising. */
   const heldAt = post => heldPosts.get(post.id) || null;
-  const lapsed = h => h && Date.now() - Date.parse(h.due) > 20 * 60000;
+  const lapsed = h => h && (h.failed || Date.now() - Date.parse(h.due) > 20 * 60000);
   const sentAt = post => {
     if (heldAt(post)) return 0;
     const t = sentMap[post.id];
@@ -5256,8 +5265,8 @@ async function loadToday() {
     const nowLink = label => `<a data-approve="${esc(post.id)}" target="_blank" rel="noopener"
         href="${approveUrl(what + ' now')}">${label}</a>`;
     const held = heldAt(post);
-    if (held && lapsed(held)) return `<div class="today-sent"><b>Was due at ${esc(bothClocks(held.due))}
-        and has not gone out.</b> ${held.runUrl ? `<a target="_blank" rel="noopener"
+    if (held && lapsed(held)) return `<div class="today-sent"><b>${held.failed ? 'Did not go out' : 'Was due'} at ${esc(bothClocks(held.due))}${
+        held.failed ? '.' : ' and has not gone out.'}</b> ${held.runUrl ? `<a target="_blank" rel="noopener"
         href="${esc(held.runUrl)}">See what happened</a> · ` : ''}${nowLink('Post it now')}</div>`;
     if (held) return `<div class="today-sent"><b>Goes out at ${esc(bothClocks(held.due))}</b>${
         T ? ' — ' + esc(T.fromNow(held.due)) : ''}. Approved; nothing more to do.
@@ -5269,8 +5278,8 @@ async function loadToday() {
     const go = wouldGo([post.id]);
     const when = !go ? ''
       : go.held ? `Goes out at <b>${esc(bothClocks(go.first.due))}</b>, ${esc(T.fromNow(go.first.due))} —
-          the next good time for readers in India.`
-      : 'Goes out straight away — it is a good time in India now.';
+          one post an hour, through the day in India.`
+      : 'Goes out straight away.';
     return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
        href="${approveUrl(what)}">Approve &amp; post${post.reel ? ' (with the reel)' : ''}</a>
       ${when ? `<p class="today-whennote">${when}${go.held ? ` ${nowLink('Post it this minute instead')}` : ''}</p>` : ''}`;
@@ -5338,6 +5347,9 @@ async function loadToday() {
           ${owners ? `<span class="today-pill">${esc(owners)}</span>` : ''}
           ${esc(st.source || '')}
         </div>
+        ${(st.passOn || st.sharePick) && (st.shareReasons || []).length ? `<p class="today-why">${st.sharePick
+            ? 'In this edition because people pass on a story like it'
+            : 'Likely to be passed on'}: ${esc(st.shareReasons.join('; '))}.</p>` : ''}
         ${told}
       </div>`;
     }).join('');
@@ -5358,6 +5370,7 @@ async function loadToday() {
           <span class="tp-head">${esc(post.headline || '')}</span>
           <span class="tp-meta">${slides.length} card${slides.length === 1 ? '' : 's'} · ${
             n > 1 ? n + ' newsrooms' : '1 source'}${
+            (st0.passOn || st0.sharePick) && !done ? ' · <b class="tp-share">people pass this on</b>' : ''}${
             notes.length && !done && !held ? ` · <em>${notes.length} to check</em>` : ''}${
             post.reel ? ' · reel' : ''}</span>
         </span>
@@ -5450,12 +5463,13 @@ async function loadToday() {
        <div class="tp-body">${checks.map(c => `<div class="today-warn">${esc(c)}</div>`).join('')}</div></details>`
     : '';
 
-  /* Two editions a day. The heading says which one this is, because "Today"
+  /* Three editions a day. The heading says which one this is, because "Today"
      at seven in the evening does not say whether these are the ones from
      this morning — and under it, the one number that matters: how many are
      still waiting for a decision. */
   const evening = data.slot === 'evening' || /-evening$/.test(String(data.id || ''));
-  const editionName = evening ? 'This evening'
+  const midday = data.slot === 'midday' || /-midday$/.test(String(data.id || ''));
+  const editionName = evening ? 'This evening' : midday ? 'This afternoon'
     : (data.kind === 'daily' || !data.kind) ? 'This morning'
     : data.kind === 'breaking' ? 'Breaking' : data.kind === 'correction' ? 'Correction' : 'Today';
   const counts = [
@@ -5465,6 +5479,21 @@ async function loadToday() {
     gone.length && todo.length ? `${gone.length} posted` : '',
   ].filter(Boolean).join(' · ');
 
+  /* The line-up. The channel posts one an hour, so the question on opening
+     this is "how far ahead is it covered" — and when the answer is "not at
+     all", that is the thing to do next. Every edition's, not only this one's:
+     a post from this morning's still waiting is still an hour taken. */
+  const clockOf = iso => T ? T.indiaClock(iso) : here(iso);
+  const lineupHtml = !T ? ''
+    : linedUp.length
+      ? `<p class="today-lineup"><b>Lined up:</b> ${linedUp.length} post${linedUp.length > 1 ? 's' : ''}, the next at
+         <b>${esc(clockOf(linedUp[0]))}</b>${linedUp.length > 1
+           ? `, the last at <b>${esc(clockOf(linedUp[linedUp.length - 1]))}</b>` : ''} India time.${
+         waiting.length ? ' Approve more and they follow, one an hour.' : ''}</p>`
+      : waiting.length
+        ? `<p class="today-lineup"><b>Nothing is lined up.</b> Approve a few and they go out one an hour.</p>`
+        : '';
+
   body.innerHTML = `
     <div class="today-head">
       <h2>${esc(editionName)}</h2>
@@ -5472,8 +5501,9 @@ async function loadToday() {
     </div>
     <p class="today-sub">${esc(counts)}${waiting.length > 1
       ? ' — tick the ones you want and post them together, or open one to look first.' : ''}</p>
+    ${lineupHtml}
     ${todo.length ? '' : `<div class="today-empty">Everything in this edition has gone out.<br>
-      The next one is made at ${evening ? '08:00 tomorrow' : 'about 18:00'}.</div>`}
+      The next one is made at ${evening ? '8:00 tomorrow morning' : midday ? 'about 5:30 this evening' : 'about 12:30'}, India time.</div>`}
     ${warnHtml}
     ${blocks}
     <button type="button" class="today-btn ghost" id="refreshToday">Check for a newer edition</button>
@@ -5516,7 +5546,7 @@ async function loadToday() {
       if (note) {
         note.innerHTML = !w ? ''
           : (w.held || ids.length > 1
-              ? `${w.held ? 'From' : 'Now, then to'} <b>${esc(w.held ? bothClocks(w.first.due) : T.indiaClock(w.last.due) + ' India time')}</b>${
+              ? `${ids.length > 1 ? 'One an hour: ' : ''}${w.held ? 'from' : 'now, then to'} <b>${esc(w.held ? bothClocks(w.first.due) : T.indiaClock(w.last.due) + ' India time')}</b>${
                   w.held && ids.length > 1 ? `, the last at ${esc(T.indiaClock(w.last.due))}` : ''}.`
               : 'Goes out straight away.')
             + (w.held ? ` <a data-approve="${esc(ids.join(' '))}" target="_blank" rel="noopener"
