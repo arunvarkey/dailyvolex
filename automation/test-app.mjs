@@ -131,6 +131,16 @@ try {
     await js(`(() => { const d = ${rows}[0]; const n = d.querySelector('.today-whennote');
       return !!n && (/India time/.test(n.textContent) || /straight away/.test(n.textContent)); })()`),
     'the timing rules are the same file the publisher uses, loaded by the page');
+  /* "My screen has not refreshed and I cannot refresh." The way to refresh
+     was a button under the last story. It is at the top now, with when this
+     edition was made and when the next one is. */
+  ok('there is a way to refresh at the top of the screen, and it says when the next edition is made',
+    await js(`(() => { const b = document.getElementById('refreshTop'), m = document.querySelector('.today-made');
+      const head = document.querySelector('.today-head');
+      return !!b && head.contains(b) && /Refresh/.test(b.textContent)
+        && !!m && /Made /.test(m.textContent) && /is made/.test(m.textContent) && /India time/.test(m.textContent); })()`));
+  ok('pulling the list down refreshes it too',
+    await js(`!!document.getElementById('todayPull') && document.getElementById('todayPanel').contains(document.getElementById('todayPull'))`));
   /* One post an hour. The first thing the screen answers is how far ahead
      the channel is covered — every edition's posts, not only this one's. */
   ok('the screen says what is lined up to go out, and when',

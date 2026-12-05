@@ -342,6 +342,14 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .today-head{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem}
 .today-head h2{font-size:.95rem;margin:0;letter-spacing:-.01em}
 .today-when{font-size:.66rem;color:var(--ui-muted)}
+.today-refresh{flex:none;font:inherit;font-size:.7rem;font-weight:700;color:var(--tp);background:none;
+  border:1px solid var(--ui-line,rgba(128,128,128,.35));border-radius:999px;padding:.32rem .8rem;cursor:pointer}
+.today-refresh:disabled{opacity:.6}
+.today-made{font-size:.66rem;line-height:1.5;color:var(--ui-muted);margin:.15rem 0 .5rem}
+.today-made b{color:var(--ui-strong);font-weight:700}
+.today-made.old{color:var(--ui-strong)}
+.today-pull{height:0;overflow:hidden;text-align:center;font-size:.7rem;color:var(--ui-muted);transition:height .15s}
+.today-pull.on{height:2.2rem;line-height:2.2rem}
 .today-slides{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.2rem;
   scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .today-slides img{width:138px;flex:0 0 auto;border-radius:8px;scroll-snap-align:start;
@@ -1152,6 +1160,7 @@ body.headless main{padding:0!important}
 <!-- Today: what the automation made this morning. The first thing the app
      shows, so opening it answers "is there a post?" before anything else. -->
 <div class="today-panel" id="todayPanel">
+  <div class="today-pull" id="todayPull" aria-hidden="true">Pull down to refresh</div>
   <div id="todayBody"><div class="today-empty">Loading today's post…</div></div>
 </div>
 <!-- Posted: the record of what went out, newest first, with how far each
@@ -1470,7 +1479,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-h'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-i'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5469,9 +5478,26 @@ async function loadToday() {
      still waiting for a decision. */
   const evening = data.slot === 'evening' || /-evening$/.test(String(data.id || ''));
   const midday = data.slot === 'midday' || /-midday$/.test(String(data.id || ''));
-  const editionName = evening ? 'This evening' : midday ? 'This afternoon'
-    : (data.kind === 'daily' || !data.kind) ? 'This morning'
-    : data.kind === 'breaking' ? 'Breaking' : data.kind === 'correction' ? 'Correction' : 'Today';
+  /* And which DAY. An edition made yesterday evening was headed "This
+     evening" at noon the next day, on the one morning no new edition was
+     built — which is exactly when the screen most needed to say it was old.
+     By the day in India, where the editions are named. */
+  const indiaDay = t => new Date(new Date(t).getTime() + 330 * 60000).toISOString().slice(0, 10);
+  const isToday = !when || indiaDay(when) === indiaDay(Date.now());
+  const part = evening ? 'evening' : midday ? 'afternoon' : 'morning';
+  const editionName = data.kind === 'breaking' ? 'Breaking' : data.kind === 'correction' ? 'Correction'
+    : isToday ? `This ${part}`
+    : indiaDay(when) === indiaDay(Date.now() - 86400000) ? `Yesterday ${part}`
+    : `From ${new Date(when).toLocaleDateString([], { day: 'numeric', month: 'short' })}`;
+  /* When the next one is made, by India's clock now — said always, not only
+     when this one is used up: "is there more coming, and when" is the first
+     thing anyone opening this wants to know. */
+  const nowMin = (() => { const d = new Date(Date.now() + 330 * 60000); return d.getUTCHours() * 60 + d.getUTCMinutes(); })();
+  const nextMade = nowMin < 8 * 60 ? 'at 8:00 this morning'
+    : nowMin < 12 * 60 + 30 ? (isToday && !midday && !evening ? 'at about 12:30' : 'any minute now')
+    : nowMin < 17 * 60 + 30 ? (isToday && (midday || evening) ? 'at about 5:30 this evening' : 'any minute now')
+    : nowMin < 22 * 60 + 30 ? (isToday && evening ? 'at 8:00 tomorrow morning' : 'any minute now')
+    : 'at 8:00 tomorrow morning';
   const counts = [
     waiting.length ? `${waiting.length} to post` : (todo.length ? '' : 'all posted'),
     holding.length ? `${holding.length} waiting for ${holding.length === 1 ? 'its' : 'their'} time` : '',
@@ -5497,13 +5523,15 @@ async function loadToday() {
   body.innerHTML = `
     <div class="today-head">
       <h2>${esc(editionName)}</h2>
-      <span class="today-when">made ${esc(freshness(when))}</span>
+      <button type="button" class="today-refresh" id="refreshTop" aria-label="Check for newer news">Refresh</button>
     </div>
+    <p class="today-made${isToday ? '' : ' old'}">Made ${esc(freshness(when))} · checked just now.
+      ${isToday ? 'The next edition is made' : '<b>Nothing newer has been made yet.</b> The next is made'} ${esc(nextMade)}, India time.</p>
     <p class="today-sub">${esc(counts)}${waiting.length > 1
       ? ' — tick the ones you want and post them together, or open one to look first.' : ''}</p>
     ${lineupHtml}
     ${todo.length ? '' : `<div class="today-empty">Everything in this edition has gone out.<br>
-      The next one is made at ${evening ? '8:00 tomorrow morning' : midday ? 'about 5:30 this evening' : 'about 12:30'}, India time.</div>`}
+      The next one is made ${esc(nextMade)}, India time.</div>`}
     ${warnHtml}
     ${blocks}
     <button type="button" class="today-btn ghost" id="refreshToday">Check for a newer edition</button>
@@ -5643,6 +5671,12 @@ async function loadToday() {
     } catch (e) { showToast('Could not copy — select it by hand', 4000); }
   }));
 
+  const refreshTop = document.getElementById('refreshTop');
+  if (refreshTop) refreshTop.addEventListener('click', () => {
+    refreshTop.textContent = 'Checking…';
+    refreshTop.disabled = true;
+    loadToday();
+  });
   const refreshBtn = document.getElementById('refreshToday');
   if (refreshBtn) refreshBtn.addEventListener('click', () => {
     refreshBtn.textContent = 'Checking…';
@@ -5747,6 +5781,45 @@ if (HEADLESS) {
     else if (at === 'posted') loadPosted();
   });
   window.addEventListener('online', () => loadToday());
+
+  /* News arrives through the day, and the screen has to keep up with it
+     without being asked. It used to check only when the app came back to
+     the front, so an app left open showed the morning's edition all day.
+     Every few minutes now, while it is on screen and nobody is half-way
+     through choosing posts. And a pull down, which is the gesture a phone
+     has taught everybody means "refresh". */
+  setInterval(() => {
+    if (document.visibilityState !== 'visible' || !navigator.onLine) return;
+    if (document.body.classList.contains('in-editor') || document.body.classList.contains('has-picked')) return;
+    const at = document.querySelector('.mob-tab.active')?.dataset.panel;
+    if (at === 'today') loadToday();
+  }, 4 * 60000);
+
+  (() => {
+    const panel = document.getElementById('todayPanel'), hint = document.getElementById('todayPull');
+    if (!panel || !hint) return;
+    let startY = null, armed = false;
+    panel.addEventListener('touchstart', e => {
+      startY = panel.scrollTop <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null;
+      armed = false;
+    }, { passive: true });
+    panel.addEventListener('touchmove', e => {
+      if (startY == null) return;
+      const dy = e.touches[0].clientY - startY;
+      if (dy > 12 && panel.scrollTop <= 0) {
+        hint.classList.add('on');
+        armed = dy > 90;
+        hint.textContent = armed ? 'Let go to refresh' : 'Pull down to refresh';
+      } else { hint.classList.remove('on'); armed = false; }
+    }, { passive: true });
+    const done = () => {
+      if (armed) { hint.textContent = 'Checking…'; loadToday().finally(() => hint.classList.remove('on')); }
+      else hint.classList.remove('on');
+      startY = null; armed = false;
+    };
+    panel.addEventListener('touchend', done, { passive: true });
+    panel.addEventListener('touchcancel', done, { passive: true });
+  })();
 }
 
 /* ── A newer version of the app ───────────────────────────────────
