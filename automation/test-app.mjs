@@ -51,6 +51,21 @@ writeFileSync(HELD_FILE, JSON.stringify({ held: [{ run: '111', runUrl: RUN_URL, 
   edition: edition.id, heldAt: new Date().toISOString(),
   posts: [{ id: heldPost.id, label: heldPost.story, due: heldDue }] }] }, null, 2) + '\n');
 
+/* What the phone is pointed at, for the length of this test: the edition
+   under test, and — first — a breaking story beside it. The real pointer
+   lists whatever the watch has found today, and the first time it listed a
+   breaking story this test ticked that instead of the first row and fell
+   over. A breaking story is one more thing to check, not a thing to trip
+   on: it is put there on purpose, from this edition's own first post. Put
+   back afterwards. */
+const TODAY_FILE = join(ROOT, 'data/today.json');
+let todayBefore = null;
+try { todayBefore = readFileSync(TODAY_FILE, 'utf8'); } catch { /* none yet */ }
+const ptr = { id: edition.id, dir: latest.dir, kind: edition.kind, builtAt: edition.builtAt,
+  ...(edition.slot ? { slot: edition.slot } : {}) };
+writeFileSync(TODAY_FILE, JSON.stringify({ regular: ptr,
+  breaking: [{ ...ptr, kind: 'breaking', builtAt: new Date(Date.now() - 5 * 60000).toISOString() }] }, null, 2) + '\n');
+
 const { server, port } = await serve(ROOT);
 const chrome = await launchChrome({ port: 9400 });
 try {
@@ -80,7 +95,15 @@ try {
     await js(`Math.round(document.getElementById('mob-tabs').getBoundingClientRect().bottom) === innerHeight`));
 
   /* ── Today ──────────────────────────────────────────────────── */
-  const rows = `[...document.querySelectorAll('#todayBody details.today-post[data-id]')]`;
+  // The day's rows. A breaking story has a block of its own above them.
+  const rows = `[...document.querySelectorAll('#todayBody details.today-post[data-id]:not(.today-breaking)')]`;
+  ok('a breaking story is shown beside the day’s edition, not instead of it',
+    await js(`(() => { const b = document.querySelector('#todayBody details.today-breaking');
+      const all = document.querySelectorAll('#todayBody details.today-post[data-id]:not(.today-breaking)').length;
+      return !!b && /BREAKING/.test(b.querySelector('.tp-kick').textContent) && all === ${offered.length}
+        && !b.querySelector('.tp-pick')
+        && decodeURIComponent(b.querySelector('a.today-approve').href).includes('edition: ${edition.id}'); })()`),
+    'the first breaking story the watch found took the place of the day’s eight');
   ok('every post offered is a row',
     await js(`${rows}.length`) === offered.length, `${await js(`${rows}.length`)} of ${offered.length}`);
   ok('a row shows the card, what it is about, and its headline — without being opened',
@@ -95,7 +118,7 @@ try {
     await js(`${rows}.every(d => d.querySelector('.tp-head').getBoundingClientRect().width > 200)`));
   ok('the rows are grouped under India and International',
     await js(`[...document.querySelectorAll('#todayBody .today-desk')].map(h => h.firstChild.textContent.trim()).join()`)
-      === edition.sections.map(s => s.label[0] + s.label.slice(1).toLowerCase()).join());
+      === ['Breaking', ...edition.sections.map(s => s.label[0] + s.label.slice(1).toLowerCase())].join());
 
   // Opening one shows every card, then the decision, then the detail.
   await js(`${rows}[0].querySelector('summary .tp-head').click()`);
@@ -321,6 +344,7 @@ try {
   await closeChrome(chrome);
   server.close();
   if (heldBefore != null) writeFileSync(HELD_FILE, heldBefore);
+  if (todayBefore != null) writeFileSync(TODAY_FILE, todayBefore);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
