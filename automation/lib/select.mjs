@@ -884,7 +884,7 @@ export function selectSections(items, { history = [], count = 3, perSection = 3,
 export function selectDesks(items, { history = [], quota = { india: 7, world: 5 },
                                      now = Date.now(), minSources = 2,
                                      maxAgeHours = 24, rejected = null,
-                                     weights = null } = {}) {
+                                     weights = null, already = [] } = {}) {
   const ranked = rankEligible(items, { now, maxAgeHours, rejected, weights });
   const need = Math.max(2, minSources);
   const eligible = (c, chosenHere, elsewhere) =>
@@ -892,5 +892,9 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
     && c.knownSources >= 1
     && !isRepeat(c.lead.title, history)
     && !isRepeat(c.lead.title, elsewhere.map(t => ({ title: t })));
-  return sortIntoDesks(ranked, { quota, eligible });
+  // `already` is the headlines of an edition being added to. One story per
+  // subject holds across the whole edition, not only across what this run
+  // adds: the first time stories were added, a tunnel fire in China went in
+  // beside the tunnel fire in China that was already there.
+  return sortIntoDesks(ranked, { quota, eligible, already });
 }

@@ -59,17 +59,41 @@ jobs:
       # stays open while the owner posts from it hour by hour, and the watch
       # would never have looked at all. (Both labels: GitHub reads a list of
       # labels as "all of these".)
-      - name: Stop if a breaking story is already waiting for approval
-        id: pending
+      - name: See which breaking stories are still on offer
         uses: actions/github-script@v7
         with:
           script: |
+            const fs = require('fs');
             const { data } = await github.rest.issues.listForRepo({
               owner: context.repo.owner, repo: context.repo.repo,
-              state: 'open', labels: 'awaiting-approval,breaking', per_page: 1,
+              state: 'open', labels: 'awaiting-approval,breaking', per_page: 20,
             });
-            core.setOutput('busy', data.length ? 'yes' : 'no');
-            if (data.length) core.notice(`#${data[0].number} is still open — not looking for more`);
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/open-breaking.json', JSON.stringify(
+              data.map(i => ({ number: i.number, body: i.body, createdAt: i.created_at }))), 'utf8');
+
+      # An offer answered from the app is answered on another issue, and this
+      # one used to stay open behind it — which stopped the watch for good.
+      # One that was posted, or is three hours old, is finished with:
+      # lib/offer.mjs says which, and whether anything is still waiting.
+      - name: Stop if a breaking story is already waiting for approval
+        id: pending
+        run: |
+          git fetch -q origin main
+          git checkout -q origin/main -- data/ledger.json 2>/dev/null || true
+          node automation/dv.mjs breaking --open work/open-breaking.json --out work/breaking.json
+
+      - name: Close the breaking offers that are finished with
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { close } = require(`${process.env.GITHUB_WORKSPACE}/work/breaking.json`);
+            for (const old of close) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: old.number, body: old.comment });
+              await github.rest.issues.update({ ...context.repo, issue_number: old.number, state: 'closed' });
+              core.notice(`closed #${old.number}`);
+            }
 
       - name: Look for a breaking story
         id: look

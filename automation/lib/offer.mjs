@@ -376,6 +376,38 @@ export function editionIdIn(body) {
   return named ? named[1] : null;
 }
 
+/* The breaking offers still open, and which of them are finished with.
+ *
+ * The watch does not look for a breaking story while one is still waiting
+ * for an answer. But an offer answered from the app is answered on another
+ * issue — the app opens its own — and this one stayed open: the first
+ * breaking story ever approved that way left its offer open behind it, and
+ * the watch would never have looked again. So before it decides it is busy:
+ *
+ *   posted      the record shows this edition went out — close the offer
+ *   too old     three hours on, it is not breaking — close it, unposted
+ *   otherwise   it is still waiting, and the watch waits with it
+ *
+ * `open` is [{ number, body, createdAt }]. Pure.
+ */
+export const BREAKING_OFFER_HOURS = 3;
+
+export function breakingOffers(open = [], ledgerRows = [], now = Date.now()) {
+  const close = [];
+  let busy = false;
+  for (const issue of open || []) {
+    if (!issue || issue.number == null) continue;
+    const id = editionIdIn(issue.body);
+    if (id && (ledgerRows || []).some(r => r.edition === id)) {
+      close.push({ number: issue.number, comment: 'Posted. Closing this offer.' });
+    } else if (now - Date.parse(issue.createdAt || '') > BREAKING_OFFER_HOURS * 3600000) {
+      close.push({ number: issue.number, comment: `${BREAKING_OFFER_HOURS} hours on, this is no longer breaking.`
+        + ' Closing the offer. Nothing was posted from it.' });
+    } else busy = true;
+  }
+  return { busy, close };
+}
+
 /* The open offer for this very edition, if there is one.
  *
  * An edition is added to through the day. More stories in the same edition

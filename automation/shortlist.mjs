@@ -188,7 +188,12 @@ async function main() {
      one; the evening looks back twelve hours, to about when the morning's
      was made. What the morning offered is not offered again either way. */
   const maxAgeHours = Math.max(0.25,
-    parseFloat(arg('max-age', breaking ? '2' : adding ? TOP_UP.lookBackHours : LOOK_BACK_HOURS[slot] || '24')) || 24);
+    parseFloat(arg('max-age', breaking ? '2'
+      // Adding the hour's news looks back six hours. Filling a desk the
+      // edition does not have yet looks back as far as the edition did.
+      : adding && DESKS.every(d => adding.sections.some(s => s.id === d.id && (s.stories || []).length)
+                                   || !(USUAL[slot] || USUAL.morning)[d.id])
+        ? TOP_UP.lookBackHours : LOOK_BACK_HOURS[slot] || '24')) || 24);
 
   const { feeds } = await readJson(join(HERE, 'feeds.json'), { feeds: [] });
   if (!feeds.length) throw new Error('no feeds configured');
@@ -275,7 +280,10 @@ async function main() {
   const sections = !sectioned ? null
     : desked
       ? selectDesks(items, { history, quota, minSources, maxAgeHours,
-                             rejected, weights: learned })
+                             rejected, weights: learned,
+                             // One story per subject across the whole edition.
+                             already: adding ? adding.sections.flatMap(s => s.stories || [])
+                               .map(st => st.original || st.headline || st.display).filter(Boolean) : [] })
       : selectSections(items, { history, count, perSection, minSources, maxAgeHours,
                                 rejected, weights: learned });
   const chosen = sections

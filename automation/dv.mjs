@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readJson } from './lib/store.mjs';
 import { load, validate, posts, prune, KEEP_EDITIONS, catchUp, idsIn, regularId } from './lib/edition.mjs';
-import { approvalIssue, warningsFor, superseded, openOfferFor } from './lib/offer.mjs';
+import { approvalIssue, warningsFor, superseded, openOfferFor, breakingOffers } from './lib/offer.mjs';
 import { plan } from './lib/plan.mjs';
 import { record } from './lib/ledger.mjs';
 import { decide, sayWhen, indiaClock, GAP_MINUTES } from './lib/timing.mjs';
@@ -397,6 +397,18 @@ async function cmdSettle() {
                        : 'recorded; more to go out');
 }
 
+/* Is the watch busy — is a breaking story still waiting for an answer — and
+   which open breaking offers are finished with. lib/offer.mjs decides. */
+async function cmdBreaking() {
+  const open = await readJson(join(ROOT, arg('open', 'work/open-breaking.json')), []);
+  const ledger = await readJson(join(ROOT, 'data/ledger.json'), { posted: [] });
+  const out = breakingOffers(Array.isArray(open) ? open : [], ledger.posted || []);
+  await write(arg('out', 'work/breaking.json'), out);
+  await output({ busy: out.busy ? 'yes' : 'no' });
+  console.log(out.busy ? 'a breaking story is still waiting for an answer'
+    : `nothing breaking is waiting${out.close.length ? ` — closing ${out.close.map(c => '#' + c.number).join(', ')}` : ''}`);
+}
+
 /* Is an edition overdue, and should whatever has just woken start the
    builder? Decided by lib/edition.mjs; this reads the two lists it needs —
    the editions that exist, and the builder's recent runs — and says. */
@@ -440,7 +452,8 @@ async function cmdStamp() {
 const COMMANDS = { offer: cmdOffer, supersede: cmdSupersede, plan: cmdPlan,
                    record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
                    hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
-                   release: cmdRelease, catchup: cmdCatchup, claim: cmdClaim };
+                   release: cmdRelease, catchup: cmdCatchup, claim: cmdClaim,
+                   breaking: cmdBreaking };
 
 async function main() {
   const name = process.argv[2];

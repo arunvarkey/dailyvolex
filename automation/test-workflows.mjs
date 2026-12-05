@@ -220,6 +220,13 @@ ok('the breaking watch backs off while a breaking story is waiting — and only 
   && (docs['watch.yml']?.jobs?.watch?.steps || [])
        .some(st => /busy == 'no'/.test(st.if || '')),
   'the day’s edition is open all day now; stopping for it would stop the watch for good');
+ok('whether one is still waiting is decided by lib/offer.mjs, which also says which are finished with', (() => {
+  const steps = docs['watch.yml']?.jobs?.watch?.steps || [];
+  const decide = steps.find(st => st.id === 'pending');
+  const close = steps.find(st => /work\/breaking\.json/.test(st.with?.script || ''));
+  return /dv\.mjs breaking/.test(decide?.run || '') && close?.['continue-on-error'] === true
+    && /state: 'closed'/.test(close.with.script);
+})(), 'an offer answered from the app stayed open, and the watch would never have looked again');
 ok('the watch and the daily run cannot write data at the same time',
   docs['watch.yml']?.concurrency?.group === docs['daily.yml']?.concurrency?.group,
   `${docs['watch.yml']?.concurrency?.group} vs ${docs['daily.yml']?.concurrency?.group}`);

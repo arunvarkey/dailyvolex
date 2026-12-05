@@ -27,7 +27,7 @@ import { composeStory, composeSection, composeStoryPost,
          backdropOf, toQuery } from './lib/compose.mjs';
 import { plan } from './lib/plan.mjs';
 import { approvalIssue, warningsFor, superseded,
-         editionIdIn, kindOfEdition, editionOrder, openOfferFor } from './lib/offer.mjs';
+         editionIdIn, kindOfEdition, editionOrder, openOfferFor, breakingOffers } from './lib/offer.mjs';
 import { record } from './lib/ledger.mjs';
 import { tierOf, isCryptoVertical, TIER_POINTS } from './lib/importance.mjs';
 import { shareScore, sharePoints, MAX_SHARE_POINTS } from './lib/share.mjs';
@@ -5355,6 +5355,53 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
     const at = page.indexOf("fetch('data/today.json'"), old = page.indexOf("fetch('data/latest.json'");
     return at > 0 && old > at && /today\.regular/.test(page) && /today-breaking/.test(page);
   })());
+}
+
+
+/* ══ What the first hour of categories showed ═════════════════════ */
+{
+  const cl = (title, topic, extra = {}) => ({ lead: { title, topic }, items: [{ title, topic }],
+    tier: 'notable', sources: 2, share: 0, shareReasons: [], ...extra });
+  // Added to an edition that already had the fire: it went in again.
+  const fire = 'China tunnel fire kills 26, world’s deadliest in years';
+  const there = ['26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People',
+                 'Trump names UN envoy Mike Waltz as White House press secretary'];
+  const ranked = [cl(fire, 'world'), cl('Ceasefire talks resume in Geneva after months of stalemate', 'world')];
+  ok('a story already in the edition is not added to it under another headline',
+    sortIntoDesks(ranked, { quota: { world: 2 }, already: there })[0].clusters.map(c => c.lead.title).join()
+      === 'Ceasefire talks resume in Geneva after months of stalemate');
+  ok('with nothing there already, it is offered',
+    sortIntoDesks(ranked, { quota: { world: 2 } })[0].clusters.length === 2);
+
+  const launch = cl('Apple launches iPhone 18 with satellite messaging', 'tech', { tier: 'minor', sources: 3 });
+  ok('on its own desk a subject’s routine news is news, when three newsrooms carried it',
+    sortIntoDesks([launch], { quota: { tech: 2 } })[0]?.clusters.length === 1
+    && sortIntoDesks([{ ...launch, sources: 2 }], { quota: { tech: 2 } }).length === 0);
+  ok('it is still not news on the India or International desk, and crypto is on no desk',
+    sortIntoDesks([cl('Minister elected to the academy of sciences in Delhi', 'india', { tier: 'minor', sources: 5 })],
+      { quota: { india: 2 } }).length === 0
+    && sortIntoDesks([cl('Bitcoin slips below $60,000 as traders take profit', 'crypto', { tier: 'minor', sources: 6 })],
+      { quota: { business: 2 } }).length === 0);
+  ok('entertainment needs three newsrooms for anything',
+    sortIntoDesks([cl('Actor sends sixty dishes to a co-star', 'entertainment', { sources: 2 })],
+      { quota: { entertainment: 2 } }).length === 0
+    && sortIntoDesks([cl('Censor board clears the film after cuts', 'entertainment', { sources: 3 })],
+      { quota: { entertainment: 2 } })[0].clusters.length === 1);
+
+  /* A breaking offer answered from the app stayed open, and the watch does
+     not look while one is open. */
+  const now = Date.parse('2026-12-05T10:00:00Z');
+  const body = id => `![x](https://raw.githubusercontent.com/o/r/${'a'.repeat(40)}/data/editions/${id}/india/1/1.png)`;
+  const posted = breakingOffers([{ number: 98, body: body('2026-12-05-breaking-0930'), createdAt: '2026-12-05T09:30:53Z' }],
+    [{ edition: '2026-12-05-breaking-0930', post: 'india-1' }], now);
+  ok('a breaking offer whose story went out is closed, and the watch is free to look',
+    posted.busy === false && posted.close.map(c => c.number).join() === '98' && /Posted/.test(posted.close[0].comment));
+  ok('one still waiting keeps the watch waiting',
+    (() => { const w = breakingOffers([{ number: 98, body: body('2026-12-05-breaking-0930'), createdAt: '2026-12-05T09:30:53Z' }], [], now);
+      return w.busy === true && w.close.length === 0; })());
+  ok('three hours on it is not breaking: closed unposted, and said so',
+    (() => { const w = breakingOffers([{ number: 98, body: body('2026-12-05-breaking-0930'), createdAt: '2026-12-05T06:30:00Z' }], [], now);
+      return w.busy === false && /Nothing was posted/.test(w.close[0].comment); })());
 }
 
 

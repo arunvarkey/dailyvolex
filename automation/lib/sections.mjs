@@ -398,14 +398,27 @@ export const SHARE_PLACES = 1 / 3;
 const MONEY_TOPICS = new Set(['business', 'markets-india', 'markets-world', 'crypto']);
 const SUBJECT_TOPICS = new Set(['tech', 'science', 'health']);
 
+/* On a subject's own desk, its routine news is news. A phone launch, a
+   quarter's results and a share that fell are "minor" on a front page — one
+   company's own business — and are exactly what a technology or a business
+   desk is for. They are let on to their own desk, and only there, when
+   THREE newsrooms carried them: a higher bar than the two a story needs
+   anywhere else, because one company's announcement repeated by one more
+   outlet is still an announcement. Crypto stays off: it is not a beat this
+   channel covers. And entertainment needs three for everything — two film
+   sites agreeing about what an actor ate is not a story. */
+export const SUBJECT_MINOR_SOURCES = 3;
+export const ENTERTAINMENT_SOURCES = 3;
+
 export function sortIntoDesks(ranked, {
   quota = { india: 7, world: 5 },
   eligible = () => true,
   sharePlaces = SHARE_PLACES,
+  already = [],
 } = {}) {
-  const df = documentFrequency(ranked.map(c => c.lead.title));
+  const df = documentFrequency([...ranked.map(c => c.lead.title), ...already]);
   const taken = new Set();
-  const elsewhere = [];           // every headline already in the edition
+  const elsewhere = [...already];  // every headline already in the edition
   // The ones with a reason to be passed on, most reasons first; rank decides
   // between equals, because the sort is stable and `ranked` is in rank order.
   // Being about India is not such a reason — on this desk everything is.
@@ -429,8 +442,10 @@ export function sortIntoDesks(ranked, {
         if (chosen.length >= upTo) break;
         if (taken.has(c)) continue;
         if (deskOfCluster(c) !== desk.id) continue;
-        if (c.tier === 'minor') continue;
         const t = c.lead.topic;
+        if (c.tier === 'minor' && !(!PLACE_DESKS.has(desk.id) && t !== 'crypto'
+                                    && (c.sources || 0) >= SUBJECT_MINOR_SOURCES)) continue;
+        if (desk.id === 'entertainment' && (c.sources || 0) < ENTERTAINMENT_SOURCES) continue;
         // The caps are for the desks named after places. A subject's own
         // desk is all that subject, which is the point of it.
         if (PLACE_DESKS.has(desk.id)) {
