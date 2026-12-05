@@ -6174,7 +6174,7 @@ ok('and the word above the headline follows the desk',
 {
   const { decodeEntities, textOf, paragraphsOf, declared, articleFrom, aboutTheHeadline, isLive } = await import('./lib/articletext.mjs');
   const { detailsFor, fromTheArticle, standsOnACard, leansOnTheLast, isFurniture, marksFor, ROOM, MOST_LINES } = await import('./lib/detail.mjs');
-  const { differentStates, sameStory } = await import('./lib/select.mjs');
+  const { differentStates, sameStory, sharesASubject } = await import('./lib/select.mjs');
   const { namesAnOutlet } = await import('./lib/voice.mjs');
   const { withoutDateline } = await import('./lib/detail.mjs');
   const { readStory, readStories, readingReport, pagesFromFixtures, MOST_TRIES } = await import('./lib/reading.mjs');
@@ -6412,6 +6412,45 @@ ok('and the word above the headline follows the desk',
       && !differentStates('Cabinet approves port scheme', 'Odisha port scheme cleared by Cabinet')
       && sameStory('Heavy rain shuts schools across Kerala for a second day', 'Schools shut across Kerala as heavy rain continues');
   })());
+  // The first hourly update that read articles, 16:00 UTC on 2026-12-05:
+  // one of its nine cards opened on a different accident.
+  ok('another crash, in another city, with another toll, is another story', (() => {
+    const hooghly = 'Three killed as trailer rams into bikes on Second Hooghly Bridge; two accidents reported within hours';
+    const patna = 'Two women killed as bus rams into e-rickshaw in Patna';
+    const lead = { title: hooghly, source: 'The Hindu', link: 'https://a.example/1', summary: '' };
+    const other = { title: patna, source: 'PTI News', link: 'https://b.example/2',
+      summary: 'The bus driver fled after the collision near the Gandhi Maidan, police in the Bihar capital said on Saturday.' };
+    const c = { lead, items: [lead, other], sourceNames: ['The Hindu', 'PTI News'] };
+    const card = secondCardFor(c, hooghly);
+    return differentStates(hooghly, patna) && card.summary === null && card.details.length === 0
+      && whoToRead(c).length === 1 && whoToRead(c)[0].source === 'The Hindu';
+  })());
+  ok('a report whose headline gives another toll lends the card nothing', (() => {
+    const a = 'Seven dead after bus falls into gorge in Himachal Pradesh';
+    const lead = { title: a, source: 'India Today', link: 'https://a.example/1', summary: '' };
+    const other = { title: 'Nine killed as bus falls into gorge in Himachal Pradesh', source: 'HT', link: 'https://b.example/2',
+      summary: 'The bus was carrying 31 passengers from Shimla to Rampur when it left the road near Narkanda, police said.' };
+    const same = { title: 'Bus falls into gorge in Himachal Pradesh, seven dead', source: 'NDTV', link: 'https://c.example/3',
+      summary: 'Rescue teams reached the site at first light and the injured were taken to hospital in Shimla.' };
+    return secondCardFor({ lead, items: [lead, other], sourceNames: ['India Today', 'HT'] }, a).summary === null
+      && secondCardFor({ lead, items: [lead, other, same], sourceNames: ['India Today', 'HT', 'NDTV'] }, a).summary === same.summary;
+  })());
+  ok('another newsroom’s headline is a line only when it names what the shown one names', (() => {
+    const a = 'Ex-US Army major Nidal Hasan, who killed 13, set to be executed by firing squad today';
+    const lead = { title: a, source: 'A', link: 'https://a.example/1', summary: '' };
+    const court = { title: 'Top US court declines to halt firing squad execution of military base shooter', source: 'B', link: 'https://b.example/2', summary: '' };
+    // The same kind of event, and nothing named in common.
+    const crash = 'Three killed as trailer rams into bikes on the bridge; two accidents reported within hours';
+    const leadCrash = { title: crash, source: 'A', link: 'https://a.example/3', summary: '' };
+    const otherCrash = { title: 'Three killed as bus rams into autorickshaw near the bypass', source: 'B', link: 'https://b.example/4', summary: '' };
+    return sharesASubject(a, court.title) && !sharesASubject(crash, otherCrash.title)
+      && secondCardFor({ lead, items: [lead, court], sourceNames: ['A', 'B'] }, a).summary === court.title
+      && secondCardFor({ lead: leadCrash, items: [leadCrash, otherCrash], sourceNames: ['A', 'B'] }, crash).summary === null;
+  })());
+  ok('a city says which state it is in', differentStates('Schools shut in Patna after heavy rain', 'Schools shut in Kolkata after heavy rain')
+    && !differentStates('Kerala rains: schools shut for a second day', 'Schools shut in Kochi as rain continues')
+    && !differentStates('Delhi court grants bail', 'Mumbai court grants bail to activist in Delhi riots case')
+    && !differentStates('Heavy rain in Mumbai', 'Pune and Mumbai lashed by rain'));
   ok('a quotation mark escaped once too often is a quotation mark', (() => {
     const b = String.fromCharCode(92);
     return plainText(`warned on Saturday of ${b}"some difficult times ahead${b}", saying Russia`) === 'warned on Saturday of "some difficult times ahead", saying Russia'

@@ -358,6 +358,16 @@ card is made from.
   - and, in the cards before any article was read, a Bihar headline with a
     Manipur headline as its second line: two reports that each name an
     Indian state, and not the same one, are two stories (`differentStates`).
+- **The first hourly update that used it** (16:00 UTC, 2026-12-05) read 5 of
+  9 articles; six of its nine stories had more than one line on the second
+  card, where the update an hour earlier had one in ten. One of the nine was
+  wrong, and not through the article: a Kolkata bridge crash had as its
+  first line another outlet's headline about a crash in Patna. It was
+  redrawn before it was posted. What follows from it: a report whose own
+  headline gives a different toll lends a card nothing; a city says which
+  state it is in; and another newsroom's headline is printed as a line only
+  when it names something the shown headline names — a person, a place, the
+  thing itself — and not merely the same kind of event (`sharesASubject`).
 
 ### The evening round-up — the day's headlines, as Stories
 

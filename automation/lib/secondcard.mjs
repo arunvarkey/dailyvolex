@@ -29,10 +29,10 @@
  * Pure. A cluster in; who to read, or what the card says, out.
  */
 
-import { sameStory } from './select.mjs';
+import { sameStory, sharesASubject } from './select.mjs';
 import { makeHeadline } from './headline.mjs';
 import { standfirstFor, plainText, citesANewsroom } from './voice.mjs';
-import { detailsFor, fromTheArticle, withoutDateline, isFurniture } from './detail.mjs';
+import { detailsFor, fromTheArticle, withoutDateline, isFurniture, disagrees } from './detail.mjs';
 
 /* The reports a story's second card may draw on.
  *
@@ -45,7 +45,14 @@ import { detailsFor, fromTheArticle, withoutDateline, isFurniture } from './deta
  * is now. Checked here as well, because this is the last place before the
  * line is on a card. */
 function reportsOf(c) {
-  const items = (c.items || []).filter(i => i === c.lead || sameStory(i.title, c.lead.title, 0.2));
+  /* …and not one whose own headline counts the same thing differently.
+     "Two women killed as bus rams into e-rickshaw in Patna" was in a
+     cluster led by "Three killed as trailer rams into bikes on Second
+     Hooghly Bridge", and was printed under it: two crashes, and the tolls
+     said so. Two reports of one event can differ on a toll as well — and
+     then the card does not set them side by side either. */
+  const items = (c.items || []).filter(i => i === c.lead
+    || (sameStory(i.title, c.lead.title, 0.2) && !disagrees(i.title, [c.lead.title]) && !disagrees(c.lead.title, [i.title])));
   const avoid = [...(c.sourceNames || []), ...(c.items || []).map(i => i.source)];
   // A wire's dateline at the head of a summary is taken off before
   // anything is chosen from it: "BANJUL, Dec 5 -" went onto a card.
@@ -104,8 +111,15 @@ export function secondCardFor(c, headline) {
     || fit(article?.description
         ? standfirstFor([withoutDateline(article.description)], headline, { avoid, statements: true }) : null);
   if (own) return { summary: own, summaryFrom: 'standfirst', details: more(own), ...read };
+  /* Another newsroom's headline as the line. Held to more than a summary
+     is: a summary sits under its own headline and can be checked against
+     it, and a headline is all there is of the report it came from. So only
+     one that names something the shown headline names — a person, a place,
+     the thing itself — and not merely the same kind of event
+     (`sharesASubject`). It cannot be asked to be mostly the same words:
+     one that is, is the first card again, and is refused for that. */
   const theirs = fit(standfirstFor(
-    items.filter(i => i !== c.lead).map(i => makeHeadline(i.title).display),
+    items.filter(i => i !== c.lead && sharesASubject(i.title, c.lead.title)).map(i => makeHeadline(i.title).display),
     headline, { avoid, statements: true }));
   if (theirs) return { summary: theirs, summaryFrom: 'headline', details: more(theirs), ...read };
   // Neither: the article's own opening, past the sentence that says the

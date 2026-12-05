@@ -569,6 +569,35 @@ export function sharesMoreThanAnInstitution(a, b) {
   return false;
 }
 
+/* Do two headlines name the same thing — not only the same kind of thing
+ * happening?
+ *
+ * "Killed", "rams" and "two" are in every report of a road crash, and a
+ * second crash on the same day shares all three with the first. A person, a
+ * place, a company, the thing itself — "firing squad", "United", "soil" —
+ * is in the reports of one story and not the other's. What is asked before
+ * one newsroom's headline is printed as the line under another's: there
+ * the headline is all there is of the report it came from, and nothing
+ * else to check it against.
+ */
+const NOT_A_SUBJECT = new Set(('one two three four five six seven eight nine ten dozen hundred thousand lakh crore'
+  + ' several many few people persons man men woman women child children others'
+  + ' rams ram rammed hit hits collides collided overturns overturned plunges plunged mows mowed'
+  + ' killed dead dies died death deaths injured hurt critical arrested held booked'
+  + ' day days week hours hour today tonight morning evening night'
+  // …and the small words a headline is held together with.
+  + ' into onto near within amid against among across around between through without about while when where'
+  + ' what which who more most also just still again first last next top big major key latest live update'
+  + ' updates reported amid ahead back away along least over nearly almost another other').split(' '));
+export function sharesASubject(a, b) {
+  const A = keyWords(a);
+  for (const w of keyWords(b)) {
+    if (!A.has(w) || INSTITUTIONS.has(w) || NOT_A_SUBJECT.has(w) || NEWS_VERBS.has(w) || /^\d+$/.test(w)) continue;
+    return true;
+  }
+  return false;
+}
+
 /* Two headlines that each name an Indian state, and not the same one.
  *
  * The same thing happens in several states on the same day — an Assembly
@@ -580,19 +609,44 @@ export function sharesMoreThanAnInstitution(a, b) {
  * about to be the line under the first. They share a great deal and are
  * two stories.
  *
- * States only, and by their full names. Not Delhi, which is as often the
- * government as the city; not Punjab, which is also a province of
- * Pakistan; not the two-letter forms, of which MP is a member of
- * Parliament. A headline that names two states is a story about both, and
- * matches a report that names either.
+ * States by their full names, and the larger cities as the state they are
+ * in. Not Delhi, which is as often the government as the city; not Punjab,
+ * which is also a province of Pakistan; not the two-letter forms, of which
+ * MP is a member of Parliament. A headline that names two states is a story
+ * about both, and matches a report that names either.
  */
 const STATES = ['andhra pradesh', 'arunachal pradesh', 'assam', 'bihar', 'chhattisgarh', 'goa', 'gujarat', 'haryana',
   'himachal pradesh', 'jharkhand', 'karnataka', 'kerala', 'madhya pradesh', 'maharashtra', 'manipur', 'meghalaya',
   'mizoram', 'nagaland', 'odisha', 'rajasthan', 'sikkim', 'tamil nadu', 'telangana', 'tripura', 'uttar pradesh',
   'uttarakhand', 'bengal', 'kashmir', 'ladakh', 'puducherry'];
+/* A city is in a state, and says which: a crash "in Patna" and one "on the
+   Second Hooghly Bridge" are in Bihar and in Bengal. They went out to the
+   owner as one story on 2026-12-05 — "Three killed as trailer rams into
+   bikes on Second Hooghly Bridge" over "Two women killed as bus rams into
+   e-rickshaw in Patna". Not Delhi, for the reason above. */
+const CITIES = {
+  patna: 'bihar', gaya: 'bihar', kolkata: 'bengal', howrah: 'bengal', hooghly: 'bengal', siliguri: 'bengal',
+  darjeeling: 'bengal', mumbai: 'maharashtra', pune: 'maharashtra', nagpur: 'maharashtra', thane: 'maharashtra',
+  nashik: 'maharashtra', chennai: 'tamil nadu', madurai: 'tamil nadu', coimbatore: 'tamil nadu',
+  bengaluru: 'karnataka', bangalore: 'karnataka', mysuru: 'karnataka', mangaluru: 'karnataka',
+  hyderabad: 'telangana', visakhapatnam: 'andhra pradesh', vijayawada: 'andhra pradesh', tirupati: 'andhra pradesh',
+  amaravati: 'andhra pradesh', ahmedabad: 'gujarat', surat: 'gujarat', vadodara: 'gujarat', rajkot: 'gujarat',
+  jaipur: 'rajasthan', jodhpur: 'rajasthan', udaipur: 'rajasthan', kota: 'rajasthan', lucknow: 'uttar pradesh',
+  kanpur: 'uttar pradesh', varanasi: 'uttar pradesh', noida: 'uttar pradesh', agra: 'uttar pradesh',
+  prayagraj: 'uttar pradesh', ayodhya: 'uttar pradesh', ghaziabad: 'uttar pradesh', meerut: 'uttar pradesh',
+  bhopal: 'madhya pradesh', indore: 'madhya pradesh', gwalior: 'madhya pradesh', jabalpur: 'madhya pradesh',
+  kochi: 'kerala', thiruvananthapuram: 'kerala', kozhikode: 'kerala', thrissur: 'kerala', guwahati: 'assam',
+  ranchi: 'jharkhand', jamshedpur: 'jharkhand', raipur: 'chhattisgarh', bhubaneswar: 'odisha', cuttack: 'odisha',
+  puri: 'odisha', dehradun: 'uttarakhand', haridwar: 'uttarakhand', shimla: 'himachal pradesh',
+  manali: 'himachal pradesh', srinagar: 'kashmir', jammu: 'kashmir', imphal: 'manipur', shillong: 'meghalaya',
+  aizawl: 'mizoram', kohima: 'nagaland', agartala: 'tripura', gangtok: 'sikkim', panaji: 'goa', leh: 'ladakh',
+  gurugram: 'haryana', gurgaon: 'haryana', faridabad: 'haryana',
+};
 const statesIn = title => {
   const t = ` ${String(title || '').toLowerCase().replace(/[^a-z]+/g, ' ')} `;
-  return STATES.filter(st => t.includes(` ${st} `));
+  const named = STATES.filter(st => t.includes(` ${st} `));
+  for (const word of t.split(' ')) if (CITIES[word] && !named.includes(CITIES[word])) named.push(CITIES[word]);
+  return named;
 };
 export function differentStates(a, b) {
   const A = statesIn(a), B = statesIn(b);
