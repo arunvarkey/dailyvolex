@@ -231,6 +231,9 @@ const NOT_PROSE = new RegExp('^(?:' + [
   'advertisement', 'ad', 'ads', 'sponsor', 'sponsored', 'pullquote', 'quote', 'blockquote', 'trending', 'mostread',
   'alsoread', 'readmore', 'paywall', 'cookie', 'cookies', 'consent', 'image', 'images', 'img', 'photo', 'photos',
   'picture', 'gallery', 'video', 'embed', 'tweet', 'twitter', 'instagram', 'facebook', 'youtube',
+  // A summary a machine wrote, set above the article and labelled as one.
+  // It is on the newsroom's page and it is not the newsroom's reporting.
+  'aisummary', 'aibadge', 'keypoints', 'takeaways', 'keytakeaways', 'highlights', 'gist', 'tldr',
 ].join('|') + ')$');
 function saysNotProse(attributes) {
   for (const m of String(attributes || '').matchAll(LABELS)) {

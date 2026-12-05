@@ -311,7 +311,8 @@ card is made from.
   must be in it. A consent page, a "not found", a live blog and an
   aggregator's redirect are not read as articles.
 - **Which sentences** (`lib/detail.mjs`): from the top, in the order they
-  were written, eight sentences down at most. The one that says the headline
+  were written, five sentences down at most (four where the page declared
+  no text). The one that says the headline
   again is passed over. A sentence that leans on the one before it ("He
   said…", "However…") is printed only with it, and never across a
   cross-head. Nothing a page puts between paragraphs is a sentence ("also
@@ -331,6 +332,32 @@ card is made from.
   network to be checked — and the first run of those fixtures is what caught
   a sentence citing an agency, and a teaser for another story at the foot of
   a page being read as part of the article.
+- **What real pages taught it, the same afternoon.** No newsroom's real page
+  is among the fixtures, so there is a probe
+  (`automation/probe-reading.mjs`, started by touching
+  `.github/probe-reading-now`): it reads the day's feeds and the articles of
+  the forty stories most newsrooms are carrying, and prints every second
+  card without the article and with it, the totals, who would not be read,
+  and — for a page that declares no text — what each paragraph was inside.
+  It writes and offers nothing. Its first run read 33 of 40 articles in
+  three seconds and took second cards with more than one line from 17 to
+  31; reading all forty by hand then found what the fixtures could not:
+  - a photograph's caption, a byline, a timestamp and a pull-quote, on pages
+    with no declared text. A paragraph is now known by what its own page
+    calls it: the labels on it and on the three elements round it
+    (`saysNotProse`), read a word at a time — and a summary labelled as
+    written by a machine is not the article either;
+  - a page's description ending "Read more at …": every line, the first
+    included, is asked whether it is a pointer elsewhere (`isFurniture`);
+  - "QUETTA, Pakistan: " and "Dec 5 - " at the head of a line;
+  - characters with no width scattered through an agency's feed text;
+  - the newsroom on its own asking and its own scoop ("did not respond to a
+    request for comment", "in an exclusive interview with…");
+  - an article's opening that is its standfirst, or the headline, in more
+    words: the bar for "said already" is lower for an article's sentences;
+  - and, in the cards before any article was read, a Bihar headline with a
+    Manipur headline as its second line: two reports that each name an
+    Indian state, and not the same one, are two stories (`differentStates`).
 
 ### The evening round-up — the day's headlines, as Stories
 
@@ -511,12 +538,16 @@ is built, tested when it is, and written up here when it lands.
    is drawn.
 5. **The round-up's closing frame can point at the page** once the link is
    in the bio, and a story the owner adds by hand can carry a link sticker.
-6. **Watch what the article reading reads.** Each build says how many
-   articles were read and why the rest were not. After a few days of that:
-   which newsrooms refuse, which pages declare no text, and whether any
-   line on a card should not have been there — and tighten from what is
-   found, not from guesses. The owner's approval screen could also say
-   whose article a second card was read from (`readFrom` is recorded).
+6. **Keep reading what the article reading reads.** It was done three
+   times on the day it was built, and each time found something. Run the
+   probe again after a few days of real editions, and whenever a card looks
+   wrong: which newsrooms refuse (NDTV, France 24 and the South China
+   Morning Post did), which pages declare no text, and whether any line
+   should not have been there — and tighten from what is found, not from
+   guesses. The owner's approval screen could also say whose article a
+   second card was read from (`readFrom` is recorded). And a story led by
+   an aggregator's link is not read at all (20 of 40 tries): resolving
+   those links to the article would read more.
 
 ## What still grows
 

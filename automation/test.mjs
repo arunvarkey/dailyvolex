@@ -2042,6 +2042,7 @@ ok('the cover lists the headlines it is a cover for', (() => {
   })(), 'no outlet is named on a published card');
   /* A feed calls it "BBC News"; a reporter writes "told the BBC". */
   const { namesAnOutlet } = await import('./lib/voice.mjs');
+  const { withoutDateline } = await import('./lib/detail.mjs');
   ok('an outlet is recognised the way a reporter writes it',
      namesAnOutlet('The minister told the BBC that talks would resume.', ['BBC News'])
      && namesAnOutlet('Documents seen by the Guardian show the order was signed.', ['The Guardian'])
@@ -6175,6 +6176,7 @@ ok('and the word above the headline follows the desk',
   const { detailsFor, fromTheArticle, standsOnACard, leansOnTheLast, isFurniture, marksFor, ROOM, MOST_LINES } = await import('./lib/detail.mjs');
   const { differentStates, sameStory } = await import('./lib/select.mjs');
   const { namesAnOutlet } = await import('./lib/voice.mjs');
+  const { withoutDateline } = await import('./lib/detail.mjs');
   const { readStory, readStories, readingReport, pagesFromFixtures, MOST_TRIES } = await import('./lib/reading.mjs');
   const { fetchPage, isRoundabout } = await import('./lib/pages.mjs');
   const { whoToRead, secondCardFor } = await import('./lib/secondcard.mjs');
@@ -6353,6 +6355,20 @@ ok('and the word above the headline follows the desk',
       'NEW DELHI: India rejected the suggestion that it had any part in the attack, calling it baseless.'] };
     const lines = fromTheArticle(body, 'Five killed and foreign hostages seized in militant attack on Pakistan mine', {});
     return lines[0].startsWith('The provincial government said') && lines[1].startsWith('India rejected');
+  })());
+  ok('a date by itself at the head of a line is a dateline too', withoutDateline('Dec 5 - Iran’s military headquarters said on Saturday that the jet was shot down.') === 'Iran’s military headquarters said on Saturday that the jet was shot down.'
+    && withoutDateline('Dec 5 (Reuters) - The head of the agency warned of hard times.') === 'The head of the agency warned of hard times.'
+    && withoutDateline('December 5 was the day the session opened, and nothing was passed.') === 'December 5 was the day the session opened, and nothing was passed.');
+  ok('the newsroom on its own scoop is not the story', !standsOnACard('In an exclusive interview with Rahul Joshi, Group Editor-in-Chief, Network18, Sitharaman said the RBI was justified.')
+    && citesANewsroom('Sitharaman told Network18 that the RBI was justified in acting on inflation.')
+    && !standsOnACard('There was no immediate comment from the army, which has been battling insurgencies in the border regions.')
+    && standsOnACard('There was no immediate claim of responsibility for the attack on the mining camp.'));
+  ok('a summary a machine wrote, labelled as one, is not the article', (() => {
+    const p = 'At least 30 people were killed and dozens of houses burned in attacks in the Plateau state of Nigeria. ';
+    const html = `<meta property="og:type" content="article"><article><div class="ai-summary"><p>${p}This is the summary.</p></div>`
+      + `<p>${p}</p><p>${p}One.</p><p>${p}Two.</p><p>${p}Three.</p></article>`;
+    const a = articleFrom(html, { title: 'At least 30 killed in attacks in Nigeria’s Plateau state', trace: true });
+    return !a.paragraphs.some(x => /This is the summary/.test(x)) && a.paragraphs.filter(Boolean).length === 4;
   })());
   ok('characters with no width are not carried onto a card', (() => {
     const zw = String.fromCharCode(0x200b), wj = String.fromCharCode(0x2060), nj = String.fromCharCode(0x200c);

@@ -50,7 +50,10 @@ export function withoutDateline(text) {
   const agency = '(?:\\s*\\((?:Reuters|AP|AFP|PTI|ANI|IANS|Xinhua|Bloomberg)\\))';
   const dashed = new RegExp(`^${place}${date}?${agency}?\\s+[-–—]\\s+(?=["“'‘(]?[A-Z0-9])`);
   const coloned = new RegExp(`^${place}(?:${date}${agency}?|${agency})\\s*:\\s+(?=["“'‘(]?[A-Z0-9])`);
-  return t.replace(dashed, '').replace(coloned, '');
+  // And the date by itself, where the place has been taken off already or
+  // was never there: "Dec 5 - ", "Dec 5 (Reuters) - ".
+  const dated = new RegExp(`^(?:[A-Z][a-z]{2,8}\\.?\\s+\\d{1,2}|\\d{1,2}\\s+[A-Z][a-z]{2,8}\\.?)(?:,?\\s+\\d{4})?${agency}?\\s+[-–—]\\s+(?=["“'‘(]?[A-Z0-9])`);
+  return t.replace(dashed, '').replace(coloned, '').replace(dated, '');
 }
 
 /* Every whole sentence of a summary, each one fit to stand by itself: long
@@ -97,6 +100,9 @@ const NOT_THE_STORY = new RegExp('(?:' + [
   // The newsroom on its own asking: who it rang, and who did not ring back.
   'for comment', 'did not (?:immediately )?(?:respond|reply)', 'could not (?:immediately |be )?(?:be )?reached',
   'declined to comment', 'when contacted', 'reached out to', 'independently (?:verify|confirm)',
+  'no immediate (?:comment|response|reaction|reply)',
+  // …and on its own scoop: "in an exclusive interview with our Group Editor".
+  'exclusiv', 'editor-in-chief', 'in an interview (?:with|to)', 'in conversation with',
 ].join('|') + ')', 'i');
 /* An address: "straitstimes.com", "bbc.co.uk/news". */
 const AN_ADDRESS = /(?:^|[^a-z0-9@])[a-z0-9-]{3,}\.(?:com|in|org|net|news|tv|co\.[a-z]{2})(?![a-z])/i;
@@ -159,7 +165,7 @@ const leansOnAPerson = s => /^["“‘'(]?(?:He|She|They|His|Her|Hers|Their|Them
 const ENDS = /[.!?]["”’')\]]*$/;
 /* How far down an article the card reads. The top of a report is the news;
    further down is background, and then other people's reactions. */
-const LOOK = 6;
+const LOOK = 5;
 /* Where an article's text came as one run of words with no paragraph ends
    (lib/articletext.mjs says so), only its opening is certain to be free of
    a cross-head run into a sentence. */
@@ -169,7 +175,7 @@ const LOOK_UNCUT = 3;
    has to be on the story's own thread: it shares a word that matters with
    the headline, with the article's opening, or with a line already on the
    card. A teaser for another story at the foot of a page shares none. */
-const LOOK_UNSURE = 5;
+const LOOK_UNSURE = 4;
 /* A newspaper's sentence runs longer than a feed's line. */
 const BODY_MAX = 300;
 

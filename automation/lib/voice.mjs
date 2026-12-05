@@ -194,7 +194,17 @@ const CITED = ['Xinhua', 'Reuters', 'AFP', 'Agence France-Presse', 'Associated P
   'TASS', 'Kyodo', 'Yonhap', 'CGTN', 'Global Times', 'Anadolu', 'Deutsche Welle', 'NPR',
   'NBC News', 'ABC News', 'CBS News', 'Fox News', 'Sky News', 'New York Times', 'Washington Post',
   'Wall Street Journal', 'Financial Times', 'The Guardian', 'The Hindu', 'Indian Express',
-  'Hindustan Times', 'Times of India', 'India Today', 'Politico', 'Axios', 'Geo News'];
+  'Hindustan Times', 'Times of India', 'India Today', 'Politico', 'Axios', 'Geo News',
+  // Named in the second and third paragraphs of articles, which nothing read
+  // until 2026-12-05: a paper's own group ("Network18"), and whoever it
+  // took the story from.
+  'Network18', 'News18', 'CNBC-TV18', 'Moneycontrol', 'Firstpost', 'Times Now', 'Aaj Tak', 'Zee News', 'WION',
+  'ThePrint', 'Deccan Herald', 'Economic Times', 'Business Standard', 'Livemint', 'Republic TV',
+  'Straits Times', 'Channel NewsAsia', 'South China Morning Post', 'SCMP', 'France 24', 'NHK', 'Nikkei',
+  'Haaretz', 'Times of Israel', 'Jerusalem Post', 'Kyiv Independent', 'Interfax', 'RIA Novosti', 'IRNA',
+  'Tasnim', 'Press TV', 'Al Arabiya', 'Arab News', 'Gulf News', 'Khaleej Times', 'The Telegraph',
+  'The Independent', 'Daily Mail', 'MSNBC', 'USA Today', 'Los Angeles Times', 'The Economist', 'Der Spiegel',
+  'Le Monde', 'Semafor', 'The Atlantic', 'ProPublica'];
 const CITED_RE = new RegExp(`(^|[^A-Za-z0-9])(${CITED
   .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})([^A-Za-z0-9]|$)`);
 /* The agencies whose names are also something else — PTI is a party in
