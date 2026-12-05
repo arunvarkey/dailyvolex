@@ -1501,7 +1501,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-m'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-n'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5303,6 +5303,8 @@ async function loadToday() {
      record says Posted, and stops saying it after a quarter of an hour, in
      case the tap never became a Submit. */
   const SENT_KEY = 'dv-sent', SENT_FOR = 15 * 60000;
+  // An approval that was really sent shows up here in about two minutes.
+  const SENT_SLOW = 4 * 60000;
   const readSent = () => {
     try { return (JSON.parse(localStorage.getItem(SENT_KEY) || '{}')[data.id]) || {}; }
     catch (e) { return {}; }
@@ -5356,9 +5358,20 @@ async function loadToday() {
         T ? ' — ' + esc(T.fromNow(held.due)) : ''}. Approved; nothing more to do.
         ${held.runUrl ? `<a target="_blank" rel="noopener" href="${esc(held.runUrl)}">Stop it</a> · ` : ''}${
         nowLink('Post it now instead')}</div>`;
-    if (sent) return `<div class="today-sent"><b>Sent.</b> If you tapped Submit on GitHub,
-        this will say when it goes out in a minute or two.
-        <a data-approve="${esc(post.id)}" target="_blank" rel="noopener" href="${approveUrl(what)}">Send it again</a></div>`;
+    /* Tapping Post opens GitHub with the approval written out; it is sent
+       only when the green button THERE is pressed. This screen cannot see
+       that second tap — it can only see whether the approval has arrived.
+       So it says what the second tap is, and once enough time has passed
+       for an approval to have arrived, and none has, it stops saying "Sent"
+       and says that: the owner approved six posts this way, was shown
+       "Sent" for a quarter of an hour, and nothing had reached GitHub. */
+    if (sent && Date.now() - sent > SENT_SLOW) return `<div class="today-sent"><b>GitHub has not received this.</b>
+        Tapping Post only opens GitHub with the approval filled in — it is sent when you press the green
+        <b>Create</b> button on that page.
+        <a data-approve="${esc(post.id)}" target="_blank" rel="noopener" href="${approveUrl(what)}">Open it again</a></div>`;
+    if (sent) return `<div class="today-sent"><b>Opened on GitHub.</b> Press the green <b>Create</b> button there
+        if you have not — that is what sends it. This will say when it goes out a minute or two after.
+        <a data-approve="${esc(post.id)}" target="_blank" rel="noopener" href="${approveUrl(what)}">Open it again</a></div>`;
     const go = wouldGo([post.id]);
     const when = !go ? ''
       : go.held ? `Goes out at <b>${esc(bothClocks(go.first.due))}</b>, ${esc(T.fromNow(go.first.due))} —
@@ -5448,7 +5461,7 @@ async function loadToday() {
     const state = done ? '<i class="tp-state ok">Posted</i>'
       : held ? `<i class="tp-state wait">${lapsed(held) ? 'Did not go out'
           : esc(T ? T.indiaClock(held.due) + ' IST' : here(held.due))}</i>`
-      : sent ? '<i class="tp-state wait">Sent</i>'
+      : sent ? `<i class="tp-state wait">${Date.now() - sent > SENT_SLOW ? 'Not received' : 'Sent'}</i>`
       : fresh ? `<i class="tp-state new">New · ${esc(T ? T.indiaClock(st0.addedAt) : here(st0.addedAt))}</i>` : '';
     const edit = stories.length ? `<button type="button" class="today-btn ghost today-use"
         data-story="${storyIndex.get(stories[0])}">Edit this card</button>` : '';
@@ -5946,8 +5959,13 @@ if (HEADLESS) {
     } catch (e) { return false; }
   };
 
+  // Half-way through making a card, or with posts ticked and not yet sent:
+  // a reload there throws the work away.
+  const busy = () => document.body.classList.contains('in-editor')
+    || document.body.classList.contains('has-picked');
   async function look(){
     if (document.visibilityState !== 'visible' || !navigator.onLine) return;
+    if (ready && !busy()) return load(ready);
     if (Date.now() - lastLook < EVERY) return;
     lastLook = Date.now();
     try {
@@ -5957,9 +5975,10 @@ if (HEADLESS) {
       if (!r.ok) return;
       const m = (await r.text()).match(/window\.BUILD='([^']+)'/);
       if (!m || m[1] === window.BUILD || alreadyTried(m[1])) return;
-      if (document.body.classList.contains('in-editor')) {
+      if (busy()) {
         ready = m[1];
-        showToast('A newer version of the app is ready. It loads when you leave the editor.', 6000);
+        if (document.body.classList.contains('in-editor'))
+          showToast('A newer version of the app is ready. It loads when you leave the editor.', 6000);
         return;
       }
       load(m[1]);

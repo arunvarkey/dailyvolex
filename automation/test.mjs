@@ -4668,7 +4668,11 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
     'index.html changed without its version: run `node automation/dv.mjs stamp`');
   ok('the app looks for a newer copy of itself, and not while a card is being made',
     real.includes("fetch('index.html?check'") && real.includes("location.replace('./?b='")
-    && /classList\.contains\('in-editor'\)/.test(real.slice(real.indexOf('function watchForANewerApp'))));
+    && /classList\.contains\('in-editor'\)/.test(real.slice(real.indexOf('function watchForANewerApp')))
+    && /classList\.contains\('has-picked'\)/.test(real.slice(real.indexOf('function watchForANewerApp'))));
+  ok('an approval that never reached GitHub stops being called “Sent”, and says what the second tap is',
+    /GitHub has not received this/.test(real) && /SENT_SLOW = 4 \* 60000/.test(real)
+    && /Press the green <b>Create<\/b> button there/.test(real) && /'Not received' : 'Sent'/.test(real));
 }
 
 
