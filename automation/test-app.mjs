@@ -138,21 +138,21 @@ try {
     await js(`!!window.__dvTiming && typeof window.__dvTiming.decide === 'function'`),
     'without them it cannot say when anything will go out');
   ok('a post that is waiting for its time says the time, on the row',
-    /^\d{1,2}:\d{2} (am|pm) IST$/.test(await js(`${heldRow}.querySelector('summary .tp-state.wait').textContent.trim()`)),
+    /^Goes out \d{1,2}:\d{2} ?(am|pm)$/.test(await js(`${heldRow}.querySelector('summary .tp-state.wait').textContent.trim()`)),
     await js(`${heldRow}.querySelector('summary .tp-state')?.textContent`));
   ok('and cannot be ticked: it is already approved',
     await js(`!${heldRow}.querySelector('.tp-pick')`));
-  ok('opened, it says when — in India’s time — and how to stop it or post it now', (() => true)()
+  ok('opened, it says it has NOT been posted yet, when it will be, and how to stop it or post it now', (() => true)()
     && await js(`(() => { const d = ${heldRow}; d.open = true; const box = d.querySelector('.today-sent');
       const links = [...box.querySelectorAll('a')];
-      return /Goes out at [0-9]{1,2}:[0-9]{2} (am|pm) India time/.test(box.textContent)
+      return /Not posted yet — goes out at [0-9]{1,2}:[0-9]{2} ?(am|pm)/.test(box.textContent)
         && links.some(a => a.href === ${JSON.stringify(RUN_URL)} && /Stop it/.test(a.textContent))
         && links.some(a => decodeURIComponent(a.href).includes('title=/approve ${heldPost.id} now'))
         && !d.querySelector('a.today-btn.today-approve'); })()`));
   await js(`${heldRow}.open = false; 0`);
   ok('the button says when the post would go out, before it is pressed',
     await js(`(() => { const d = ${rows}[0]; const n = d.querySelector('.today-whennote');
-      return !!n && (/India time/.test(n.textContent) || /straight away/.test(n.textContent)); })()`),
+      return !!n && (/Goes out at/i.test(n.textContent) || /straight away/.test(n.textContent)); })()`),
     'the timing rules are the same file the publisher uses, loaded by the page');
   /* "My screen has not refreshed and I cannot refresh." The way to refresh
      was a button under the last story. It is at the top now, with when this
@@ -161,7 +161,7 @@ try {
     await js(`(() => { const b = document.getElementById('refreshTop'), m = document.querySelector('.today-made');
       const head = document.querySelector('.today-head');
       return !!b && head.contains(b) && /Refresh/.test(b.textContent)
-        && !!m && /Made /.test(m.textContent) && /is made/.test(m.textContent) && /India time/.test(m.textContent); })()`));
+        && !!m && /Made /.test(m.textContent) && /is made/.test(m.textContent); })()`));
   ok('pulling the list down refreshes it too',
     await js(`!!document.getElementById('todayPull') && document.getElementById('todayPanel').contains(document.getElementById('todayPull'))`));
   /* One post an hour. The first thing the screen answers is how far ahead
@@ -169,8 +169,8 @@ try {
   ok('the screen says what is lined up to go out, and when',
     await js(`(() => { const n = document.querySelector('.today-lineup');
       const t = n ? n.textContent.split(/[ \\n\\t]+/).join(' ') : '';
-      return /Lined up: 1 post, the next at [0-9]{1,2}:[0-9]{2} (am|pm) India time/.test(t)
-        && /one every half hour/.test(t); })()`),
+      return /Lined up: 1 post, the next at [0-9]{1,2}:[0-9]{2} ?(am|pm)/.test(t)
+        && /None of these has been posted yet/.test(t) && /one every half hour/.test(t); })()`),
     await js(`document.querySelector('.today-lineup')?.textContent`));
   ok('where it would wait, there is a way to post it this minute',
     await js(`(() => { const n = ${rows}[0].querySelector('.today-whennote');

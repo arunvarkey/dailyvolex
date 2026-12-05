@@ -1501,7 +1501,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-n'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-o'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5256,14 +5256,18 @@ async function loadToday() {
   for (const row of new Set(posted.values()))
     if (row.posted && Date.now() - Date.parse(row.posted) < anHour) spokenFor.push(row.posted);
 
-  // "7:00 am India time", and what that is on this phone if it is elsewhere.
+  /* A time, by the clock on this phone — and what that is in India, if the
+     phone is somewhere else. It used to be India's time first, and on a row
+     only India's: "4:06 pm IST" on a phone whose clock said 10:21. The owner
+     read the rows that carried a time as rows that had been posted, went to
+     look for them on Instagram, and they were not there. The clock in the
+     owner's hand is the one a time is read against. */
   const here = iso => new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
     .toLowerCase().replace(/\s+/g, ' ');
+  const abroad = !!T && here(Date.now()) !== T.indiaClock(Date.now());
   const bothClocks = iso => {
-    if (!T) return here(iso);
-    const india = T.indiaClock(iso);
-    const mine = here(iso);
-    return mine === india ? `${india} India time` : `${india} India time (${here(iso)} for you)`;
+    if (!T || !abroad) return here(iso);
+    return `${here(iso)} (${T.indiaClock(iso)} in India)`;
   };
   // When these would go out if approved this second.
   const wouldGo = ids => {
@@ -5354,8 +5358,8 @@ async function loadToday() {
     if (held && lapsed(held)) return `<div class="today-sent"><b>${held.failed ? 'Did not go out' : 'Was due'} at ${esc(bothClocks(held.due))}${
         held.failed ? '.' : ' and has not gone out.'}</b> ${held.runUrl ? `<a target="_blank" rel="noopener"
         href="${esc(held.runUrl)}">See what happened</a> · ` : ''}${nowLink('Post it now')}</div>`;
-    if (held) return `<div class="today-sent"><b>Goes out at ${esc(bothClocks(held.due))}</b>${
-        T ? ' — ' + esc(T.fromNow(held.due)) : ''}. Approved; nothing more to do.
+    if (held) return `<div class="today-sent"><b>Not posted yet — goes out at ${esc(bothClocks(held.due))}</b>${
+        T ? ', ' + esc(T.fromNow(held.due)) : ''}. Approved; nothing more to do.
         ${held.runUrl ? `<a target="_blank" rel="noopener" href="${esc(held.runUrl)}">Stop it</a> · ` : ''}${
         nowLink('Post it now instead')}</div>`;
     /* Tapping Post opens GitHub with the approval written out; it is sent
@@ -5460,9 +5464,9 @@ async function loadToday() {
     const fresh = addedLately(st0);
     const state = done ? '<i class="tp-state ok">Posted</i>'
       : held ? `<i class="tp-state wait">${lapsed(held) ? 'Did not go out'
-          : esc(T ? T.indiaClock(held.due) + ' IST' : here(held.due))}</i>`
+          : 'Goes out ' + esc(here(held.due))}</i>`
       : sent ? `<i class="tp-state wait">${Date.now() - sent > SENT_SLOW ? 'Not received' : 'Sent'}</i>`
-      : fresh ? `<i class="tp-state new">New · ${esc(T ? T.indiaClock(st0.addedAt) : here(st0.addedAt))}</i>` : '';
+      : fresh ? `<i class="tp-state new">New · ${esc(here(st0.addedAt))}</i>` : '';
     const edit = stories.length ? `<button type="button" class="today-btn ghost today-use"
         data-story="${storyIndex.get(stories[0])}">Edit this card</button>` : '';
 
@@ -5594,11 +5598,14 @@ async function loadToday() {
      when this one is used up: "is there more coming, and when" is the first
      thing anyone opening this wants to know. */
   const nowMin = (() => { const d = new Date(Date.now() + 330 * 60000); return d.getUTCHours() * 60 + d.getUTCMinutes(); })();
-  const nextMade = nowMin < 8 * 60 ? 'at 8:00 this morning'
-    : nowMin < 12 * 60 + 30 ? (isToday && !midday && !evening ? 'at about 12:30' : 'any minute now')
-    : nowMin < 17 * 60 + 30 ? (isToday && (midday || evening) ? 'at about 5:30 this evening' : 'any minute now')
-    : nowMin < 22 * 60 + 30 ? (isToday && evening ? 'at 8:00 tomorrow morning' : 'any minute now')
-    : 'at 8:00 tomorrow morning';
+  // The instant today, in India, that is `m` minutes after midnight there.
+  const istToday = m => new Date(Date.parse(indiaDay(Date.now()) + 'T00:00:00Z') + (m - 330) * 60000);
+  const atAbout = d => `at about ${bothClocks(d)}`;
+  const nextMade = nowMin < 8 * 60 ? atAbout(istToday(8 * 60))
+    : nowMin < 12 * 60 + 30 ? (isToday && !midday && !evening ? atAbout(istToday(12 * 60 + 30)) : 'any minute now')
+    : nowMin < 17 * 60 + 30 ? (isToday && (midday || evening) ? atAbout(istToday(17 * 60 + 30)) : 'any minute now')
+    : nowMin < 22 * 60 + 30 ? (isToday && evening ? atAbout(istToday(24 * 60 + 8 * 60)) + ' tomorrow' : 'any minute now')
+    : atAbout(istToday(24 * 60 + 8 * 60)) + ' tomorrow';
   const counts = [
     waiting.length ? `${waiting.length} to post` : (todo.length ? '' : 'all posted'),
     holding.length ? `${holding.length} waiting for ${holding.length === 1 ? 'its' : 'their'} time` : '',
@@ -5610,14 +5617,16 @@ async function loadToday() {
      this is "how far ahead is it covered" — and when the answer is "not at
      all", that is the thing to do next. Every edition's, not only this one's:
      a post from this morning's still waiting is still an hour taken. */
-  const clockOf = iso => T ? T.indiaClock(iso) : here(iso);
+  const clockOf = iso => here(iso);
   // "one every half hour" — the publisher's own word for its pace.
   const pace = (T && T.EVERY) || 'one after another';
   const lineupHtml = !T ? ''
     : linedUp.length
       ? `<p class="today-lineup"><b>Lined up:</b> ${linedUp.length} post${linedUp.length > 1 ? 's' : ''}, the next at
          <b>${esc(clockOf(linedUp[0]))}</b>${linedUp.length > 1
-           ? `, the last at <b>${esc(clockOf(linedUp[linedUp.length - 1]))}</b>` : ''} India time.${
+           ? `, the last at <b>${esc(clockOf(linedUp[linedUp.length - 1]))}</b>` : ''}${
+           abroad ? ` by your phone’s clock (${esc(T.indiaClock(linedUp[0]))}${linedUp.length > 1
+             ? '–' + esc(T.indiaClock(linedUp[linedUp.length - 1])) : ''} in India)` : ''}. None of these has been posted yet.${
          waiting.length ? ` Approve more and they follow, ${esc(pace)}.` : ''}</p>`
       : waiting.length
         ? `<p class="today-lineup"><b>Nothing is lined up.</b> Approve a few and they go out ${esc(pace)}.</p>`
@@ -5631,12 +5640,12 @@ async function loadToday() {
     <p class="today-made${isToday ? '' : ' old'}">Made ${esc(freshness(when))}${
       data.toppedAt ? ` · <b>more added ${esc(freshness(data.toppedAt))}</b>` : ''} · checked just now.
       ${isToday ? 'More is added about every hour; the next full edition is made'
-                : '<b>Nothing newer has been made yet.</b> The next is made'} ${esc(nextMade)}, India time.</p>
+                : '<b>Nothing newer has been made yet.</b> The next is made'} ${esc(nextMade)}.</p>
     <p class="today-sub">${esc(counts)}${waiting.length > 1
       ? ' — tick the ones you want and post them together, or open one to look first.' : ''}</p>
     ${lineupHtml}
     ${todo.length ? '' : `<div class="today-empty">Everything in this edition has gone out.<br>
-      The next one is made ${esc(nextMade)}, India time.</div>`}
+      The next one is made ${esc(nextMade)}.</div>`}
     ${breakingHtml ? `<h3 class="today-desk">Breaking<span>beside today’s edition</span></h3>${breakingHtml}` : ''}
     ${warnHtml}
     ${blocks}
@@ -5680,8 +5689,8 @@ async function loadToday() {
       if (note) {
         note.innerHTML = !w ? ''
           : (w.held || ids.length > 1
-              ? `${ids.length > 1 ? ((T && T.EVERY) ? T.EVERY[0].toUpperCase() + T.EVERY.slice(1) + ': ' : '') : ''}${w.held ? 'from' : 'now, then to'} <b>${esc(w.held ? bothClocks(w.first.due) : T.indiaClock(w.last.due) + ' India time')}</b>${
-                  w.held && ids.length > 1 ? `, the last at ${esc(T.indiaClock(w.last.due))}` : ''}.`
+              ? `${ids.length > 1 ? ((T && T.EVERY) ? T.EVERY[0].toUpperCase() + T.EVERY.slice(1) + ': ' : '') : ''}${w.held ? 'from' : 'now, then to'} <b>${esc(w.held ? bothClocks(w.first.due) : here(w.last.due))}</b>${
+                  w.held && ids.length > 1 ? `, the last at ${esc(here(w.last.due))}` : ''}.`
               : 'Goes out straight away.')
             + (w.held ? ` <a data-approve="${esc(ids.join(' '))}" target="_blank" rel="noopener"
                  href="${approveUrl(ids.join(' ') + ' now')}">Post now instead</a>` : '');
