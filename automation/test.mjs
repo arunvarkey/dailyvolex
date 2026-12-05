@@ -6310,6 +6310,12 @@ ok('and the word above the headline follows the desk',
     'We asked the ministry for a response and had not received one by the time of publication.',
     'INDIA NEWS | PORTS | CABINET DECISIONS | EAST COAST | SHIPPING AND TRADE DESK LATEST',
   ].every(t => !standsOnACard(t)));
+  ok('a quotation mark escaped once too often is a quotation mark', (() => {
+    const b = String.fromCharCode(92);
+    return plainText(`warned on Saturday of ${b}"some difficult times ahead${b}", saying Russia`) === 'warned on Saturday of "some difficult times ahead", saying Russia'
+      && textOf(`<p>warned of ${b}${b}"hard times${b}${b}"</p>`) === 'warned of "hard times"'
+      && !standsOnACard(`The head of the agency warned on Saturday of some ${b} difficult times ahead for Europe.`);
+  })());
   ok('and a plain sentence of news is', standsOnACard('The first berths are to open at Paradip, where work on the breakwater began in October.')
     && standsOnACard('More than 3,000 residents of Málaga province were moved to sports halls overnight.'));
 

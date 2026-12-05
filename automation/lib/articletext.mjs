@@ -85,6 +85,7 @@ export function textOf(fragment) {
   const text = decodeEntities(bare);
   if (text === null) return null;
   return text
+    .replace(/\\+(["'“”‘’])/g, '$1')              // a quotation mark escaped once too often
     .replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, '')     // soft hyphens, zero-widths
     .replace(/[\s\u00a0\u2000-\u200a\u202f\u3000]+/g, ' ')
     .trim();

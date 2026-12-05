@@ -109,7 +109,7 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   if (!/^["“‘'(]?[A-Z0-9₹$£€]/.test(t)) return false;                              // starts like a sentence
   if (t.split(/\s+/).length < 7) return false;
   if (!balanced(t)) return false;                       // half of a quotation
-  if (/[|»›•→←©]|https?:|www\.|\S@\S|(?:^|\s)[@#]\w/.test(t)) return false;        // furniture, links, handles
+  if (/[|»›•→←©\\]|https?:|www\.|\S@\S|(?:^|\s)[@#]\w/.test(t)) return false;        // furniture, links, handles
   if (NOT_THE_STORY.test(t)) return false;
   const letters = t.replace(/[^A-Za-z]/g, '');
   if (letters && t.replace(/[^A-Z]/g, '').length / letters.length > 0.4) return false;   // set in capitals

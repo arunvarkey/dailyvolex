@@ -26,6 +26,10 @@ export function plainText(html) {
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;|&#x27;/gi, "'")
     .replace(/&hellip;/g, '…').replace(/&[a-z]+;/gi, ' ')
+    // A feed that escaped its text twice hands over \" for a quotation
+    // mark, and a card printed it: warned of \"some difficult times ahead\".
+    // A backslash before a quotation mark is never the newsroom's.
+    .replace(/\\+(["'“”‘’])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }
