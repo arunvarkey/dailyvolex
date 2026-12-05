@@ -1,0 +1,1466 @@
+{
+  "id": "2026-12-05-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-05T08:49:31.032Z",
+  "pool": 1004,
+  "feedErrors": [
+    "reuters-world: answered, with no stories in it",
+    "ap-world: answered, with no stories in it",
+    "cbc-world: timed out",
+    "dawn: HTTP 403",
+    "indian-express: answered, with no stories in it",
+    "pti: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1004,
+    "published": 8,
+    "refused": 589,
+    "consideredNotChosen": 407,
+    "byRule": {
+      "older than the window": {
+        "count": 431,
+        "samples": [
+          {
+            "title": "She spent millions on her ex-husband and his family - then they brutally killed her",
+            "source": "BBC News"
+          },
+          {
+            "title": "Russia's claims of Burnham-Macron call 'a new low', say UK and France",
+            "source": "BBC News"
+          },
+          {
+            "title": "Five killed in explosion at Russian nuclear centre, officials say",
+            "source": "BBC News"
+          },
+          {
+            "title": "Chris Hemsworth charged at by man at Avengers event",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba condemns plane dropping leaflets for 'violation' of its airspace",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump posthumously pardons jazz legend Billie Holiday",
+            "source": "BBC News"
+          },
+          {
+            "title": "What we know about deadly accident at Russian nuclear centre",
+            "source": "BBC News"
+          },
+          {
+            "title": "How deadly riots in Indonesia's Papua region unfolded",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 113,
+        "samples": [
+          {
+            "title": "The biggest revelations of Jensen Huang's week in Washington",
+            "source": "BBC News"
+          },
+          {
+            "title": "Why are Cubans scavenging for goods on a beach?",
+            "source": "BBC News"
+          },
+          {
+            "title": "The peril of affordability politics",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Trump mocks California county, renames forest after John Wayne",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Canadian pilot angers Cuba by dropping ‘freedom’ leaflets over Havana",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Children’s smartwatches with calorie counters spark eating disorder fears",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Rivalries, rifts and an electoral rout: the chaotic demise of Podemos",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Chancellor unlocks £1.2bn miners’ pension pot after decades of campaigning",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "India’s MAHASAGAR Vision",
+            "source": "Drishti IAS"
+          },
+          {
+            "title": "Poverty Reduction in India",
+            "source": "Drishti IAS"
+          },
+          {
+            "title": "Samuel Bashfield",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "- Scroll.in",
+            "source": "Google News"
+          },
+          {
+            "title": "Natarang review",
+            "source": "Scroll.in"
+          },
+          {
+            "title": "- Scroll.in",
+            "source": "Google News"
+          },
+          {
+            "title": "- Scroll.in",
+            "source": "Google News"
+          },
+          {
+            "title": "- Scroll.in",
+            "source": "Google News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "Iran war live: Tehran claims another US F-16 downed US jet near Hormuz",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Video. Latest news bulletin | December 5th, 2026 – Morning",
+            "source": "Euronews"
+          },
+          {
+            "title": "Video: Dexter-Obsessed Killer Smirks In Viral Clip As Court Jails Him For Life",
+            "source": "NDTV"
+          },
+          {
+            "title": "News in Pics | December 5, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Live: US fighter jet downed over the Strait of Hormuz",
+            "source": "France 24"
+          },
+          {
+            "title": "Watch: Singapore PM Wong and Malaysia PM Anwar hold joint press conference in Ipoh",
+            "source": "CNA"
+          },
+          {
+            "title": "Telangana SAFE raids Suryapet distributor over sale of Tramadol injections, abortion kits",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Video: Bihar Wedding Turns Into Fighting Ring As Guests, Locals Clash Over Dance",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "What is gerrymandering? Senior advocate Harish Salve explains the case when delimitation can be cancelled by SC",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Vasantham Karthikeyan? DMK MLA arrested over alleged threat to woman official, triggering protests",
+            "source": "Mint"
+          },
+          {
+            "title": "Dhruv Rathee vs Vikas Sankrityayan: Why has Delhi court issued a fresh non-bailable warrant against YouTuber?",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Michael Waltz? Meet Army veteran, former Green Beret now appointed as Trump’s new White House press secretary",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi AQI today: Air quality turns hazardous at 478; India’s capital among the most-polluted cities in the world",
+            "source": "Mint"
+          },
+          {
+            "title": "Telcos eye gains as WhatsApp to get tied to SIMs to curb cyber fraud",
+            "source": "Mint"
+          },
+          {
+            "title": "Sebi's new CAS rules kick in December 7: Here's what F&O traders should know",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Meet the face behind a viral AI chatbot",
+            "source": "BBC News"
+          },
+          {
+            "title": "Meet the face behind a viral AI chatbot",
+            "source": "BBC News"
+          },
+          {
+            "title": "The 20th Convocation of Malaviya National Institute of Technology (MNIT) Jaipur was held on Friday",
+            "source": "India Education Diary"
+          },
+          {
+            "title": "Gates Foundation opens Seoul office to partner on health initiatives",
+            "source": "Korea JoongAng Daily"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | Vijay And The Art Of Fence-Sitting: Why His Silence On Delimitation Is So Loud",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion: Opinion | How America Is Using Trade To Put India's Economic Ambitions On Trial",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion | Why A New US Report Should Make India Think About A Lot Of Things - At Once",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion | How America Is Using Trade To Put India's Economic Ambitions On Trial",
+            "source": "NDTV"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 32,
+    "reuters-world": 0,
+    "ap-world": 0,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 0,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 0,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 0,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 0,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Third-year IIT-Madras student found dead in campus hostel",
+          "display": "Third-year IIT-Madras student found dead in campus hostel",
+          "original": "Third-year IIT-Madras student found dead in campus hostel",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The News Minute",
+                "title": "Third-year IIT-Madras student found dead in campus hostel",
+                "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZEpwRUFtdnZGTXBPUElUa0d0SlpBcndNUEphUmw4MTlWaERhbVA5UlZ2aEV1MzBjMURPdVBPYnd2NUhtS3hSQ3ZxSjJKMzR5Tkk3eW8wU05nRmtmbjFyejdwdFBjU25DXzl4Y1djYkVXemprcHRDTmw3N2pLdTEyVlUyT1NvNlhWdFBsN1JPQm0yUUh5WDZaajJuNDd5SGM?oc=5",
+                "owner": "Spunklane Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "IIT Madras third-year BTech student found dead on campus, probe underway",
+                "link": "https://www.indiatoday.in/india/tamil-nadu/story/iit-madras-third-year-btech-student-found-dead-campus-police-probe-3054493-2026-12-05?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "3rd-Year IIT Madras BTech Student Found Dead At Campus",
+                "link": "https://www.ndtv.com/india-news/3rd-year-iit-madras-btech-student-found-dead-at-campus-12420334#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "IIT Madras student found dead on campus; probe underway",
+                "link": "https://www.hindustantimes.com/india-news/iit-madras-student-found-dead-on-campus-probe-underway-101796449995412.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "B.Tech student ends life in IIT Madras",
+                "link": "https://www.thehindu.com/news/national/tamil-nadu/btech-student-ends-his-life-in-iit-madras/article71779987.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Times of India",
+                "title": "IIT-Madras BTech student dies by suicide, first such case on campus in 3 years",
+                "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNZW54V0Vpbm1YUWZ0VVBteDdaOEhBeWRQSW5CWXJaZU80OE1Jd1h0Z1hTWXlFcEJXNmxua200aVJ5VWN6dTMwaVJTZkZLekdOQ3pCcGg4OW16VDh4dWd2RHJoN1FxSnZKMFlpNktJU2dFQnlFZ19fNjdDcjRyRGVpTk1GVG9nOFNiZW9sMkloamgyTDNndll4ZGUycnFQa2hXREtqT3FlTi02ejE3UnNoNXZxNy10Y2RSV3hYN0ZSSUpxUFF2TnlrakRwODMtN1h4NUxLOFBaYVNMQkd2Smhuanh0ZllVOW_SAewBQVVfeXFMTzZqU2pWa0Jsa2FnT3k2Z19FbGJoM1NxZHF",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · NDTV · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "NDTV",
+            "Hindustan Times",
+            "India Today",
+            "The Times of India",
+            "The News Minute"
+          ],
+          "corroboration": 6,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group",
+            "HT Media / KK Birla family",
+            "Living Media",
+            "Bennett, Coleman & Co",
+            "Spunklane Media"
+          ],
+          "ownerCount": 6,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZEpwRUFtdnZGTXBPUElUa0d0SlpBcndNUEphUmw4MTlWaERhbVA5UlZ2aEV1MzBjMURPdVBPYnd2NUhtS3hSQ3ZxSjJKMzR5Tkk3eW8wU05nRmtmbjFyejdwdFBjU25DXzl4Y1djYkVXemprcHRDTmw3N2pLdTEyVlUyT1NvNlhWdFBsN1JPQm0yUUh5WDZaajJuNDd5SGM?oc=5",
+          "summary": "According to IIT Madras, the student belongs to Tamil Nadu, and he was a bright and diligent student with a strong academic record.",
+          "summaryFrom": "standfirst",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/tamil-nadu/btech-student-ends-his-life-in-iit-madras/article71779987.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/htk6w7/article71780065.ece/alternates/LANDSCAPE_1200/IMG_Indian_Institute_of__2_1_7PDET4M9.jpg"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/3rd-year-iit-madras-btech-student-found-dead-at-campus-12420334#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-07/cihhkk5c_as_625x300_01_July_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/iit-madras-student-found-dead-on-campus-probe-underway-101796449995412.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/05/1600x900/logo/iit-madras_91282ea6-9e41-11e5-98be-8e4b0fa67469_1796450065319_lWV9_4ad0e271-dd04-4e9c-887a-11deed3f6276_KIHK.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/tamil-nadu/story/iit-madras-third-year-btech-student-found-dead-campus-police-probe-3054493-2026-12-05?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/a-third-year-btech-student-was-found-dead-on-the-iit-madras-campus-early-saturday-052653671-16x9_0.jpg?VersionId=EUaQ3TySLjWzocnAx8FT26OUEJOggaEC"
+            }
+          ],
+          "published": "2026-12-05T06:37:21.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 21.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/tamil-nadu/btech-student-ends-his-life-in-iit-madras/article71779987.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/htk6w7/article71780065.ece/alternates/LANDSCAPE_1200/IMG_Indian_Institute_of__2_1_7PDET4M9.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Third-year IIT-Madras student found dead in campus hostel”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News",
+          "display": "5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News",
+          "original": "5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News",
+                "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNTzlPcVBRQlpzYnRkYkNzQnh4aHJid1M0VGoweXIyaFRYOTIyTFZ5cTJyWmowUy1MMUt2UFl1WkUxVnhaNEVhNVIyMWFRcWs1ZFREd3hqZ21XSjlzNVRuaHBLUzRPZURIY012eTVFNHpfQXZNcTV0NTB4cGxOMnczU0ZtSFBaTkF3RVdxLW5adUJTTnE5cGQ4RVNzVTdCRm5tMW9xSUdMdjBrSDhscGlzZ1d6SDJXenFEbHNVZFlCWDN6U2RlOHVqTjFTd3lnaGhwYUFiVUJxeExSNFlpelZpOUhoeGY2OVBOSjI3aVhNZ0RFaVdBdnlIcEJVWUdRR0J1WkhjNlVLaVpwVzI",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Business Standard",
+                "title": "Militants attack Pakistan's Reko Diq project, take foreigners hostage",
+                "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQQnRja0FqWTBSZG5WanVXX1BVQXdBeVF3LTJ4TkM2Mm5pNXBNNjhNSWRRQVhzWXdTdWw2aHVaN3liRHVoYk12VFI1dVNpcTlMM2xfSmJOa1ZtbG9INml5S3RLRGlQOXcyOGhDNTBqRmpZRzlfc05GcTFJVkZmS1A4dXZMQ3lvR2VUT3dQSUxCN09BZkhFemVWOTVGdko5eEpMVTk2cUNSM0x3TGE3eE9VUmNFR0NrNXFCOWhtS0FaU1FoekRuQktJUi1yYlhnQdIB0wFBVV95cUxONUxtUWJHUHpBMjM3a1M1NnYwa3lnYm85VWNnSGI2OVozbUxkOE5HS3pSdU5xdjM4RFl",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "Pakistan’s Reko Diq Project Under Attack, Hostage Rescue Operation Underway | Balochistan | News18",
+                "link": "https://www.news18.com/videos/breaking-news/pakistan-s-reko-diq-project-under-attack-hostage-rescue-operation-underway-balochistan-news18-10453714.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Business Standard · Hindustan Times · News18",
+          "sourceNames": [
+            "Business Standard",
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Business Standard Pvt Ltd",
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "a rescue, a release or a recovery"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNTzlPcVBRQlpzYnRkYkNzQnh4aHJid1M0VGoweXIyaFRYOTIyTFZ5cTJyWmowUy1MMUt2UFl1WkUxVnhaNEVhNVIyMWFRcWs1ZFREd3hqZ21XSjlzNVRuaHBLUzRPZURIY012eTVFNHpfQXZNcTV0NTB4cGxOMnczU0ZtSFBaTkF3RVdxLW5adUJTTnE5cGQ4RVNzVTdCRm5tMW9xSUdMdjBrSDhscGlzZ1d6SDJXenFEbHNVZFlCWDN6U2RlOHVqTjFTd3lnaGhwYUFiVUJxeExSNFlpelZpOUhoeGY2OVBOSjI3aVhNZ0RFaVdBdnlIcEJVWUdRR0J1WkhjNlVLaVpwVzI",
+          "summary": "A major security crisis has unfolded at Pakistan’s Reko Diq copper-gold mining project in Balochistan after militants attacked a camp and took several people hostage, including foreign nationals.",
+          "summaryFrom": "standfirst",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQQnRja0FqWTBSZG5WanVXX1BVQXdBeVF3LTJ4TkM2Mm5pNXBNNjhNSWRRQVhzWXdTdWw2aHVaN3liRHVoYk12VFI1dVNpcTlMM2xfSmJOa1ZtbG9INml5S3RLRGlQOXcyOGhDNTBqRmpZRzlfc05GcTFJVkZmS1A4dXZMQ3lvR2VUT3dQSUxCN09BZkhFemVWOTVGdko5eEpMVTk2cUNSM0x3TGE3eE9VUmNFR0NrNXFCOWhtS0FaU1FoekRuQktJUi1yYlhnQdIB0wFBVV95cUxONUxtUWJHUHpBMjM3a1M1NnYwa3lnYm85VWNnSGI2OVozbUxkOE5HS3pSdU5xdjM4RFl",
+              "source": "Business Standard",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNTzlPcVBRQlpzYnRkYkNzQnh4aHJid1M0VGoweXIyaFRYOTIyTFZ5cTJyWmowUy1MMUt2UFl1WkUxVnhaNEVhNVIyMWFRcWs1ZFREd3hqZ21XSjlzNVRuaHBLUzRPZURIY012eTVFNHpfQXZNcTV0NTB4cGxOMnczU0ZtSFBaTkF3RVdxLW5adUJTTnE5cGQ4RVNzVTdCRm5tMW9xSUdMdjBrSDhscGlzZ1d6SDJXenFEbHNVZFlCWDN6U2RlOHVqTjFTd3lnaGhwYUFiVUJxeExSNFlpelZpOUhoeGY2OVBOSjI3aVhNZ0RFaVdBdnlIcEJVWUdRR0J1WkhjNlVLaVpwVzI",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.news18.com/videos/breaking-news/pakistan-s-reko-diq-project-under-attack-hostage-rescue-operation-underway-balochistan-news18-10453714.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1796440632_8551cd71-f4e4-4c1d-9c1c-20c74efd35c7-1200x720.jpeg"
+            }
+          ],
+          "published": "2026-12-05T07:59:30.000Z",
+          "topic": "world",
+          "section": "india",
+          "tier": "lead",
+          "score": 17.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/videos/breaking-news/pakistan-s-reko-diq-project-under-attack-hostage-rescue-operation-underway-balochistan-news18-10453714.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/1796440632_8551cd71-f4e4-4c1d-9c1c-20c74efd35c7-1200x720.jpeg",
+            "size": "1200×720",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor",
+          "display": "Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor",
+          "original": "Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor",
+                "link": "https://www.news18.com/cities/bhubaneswar/odisha-hooch-tragedy-37-dead-as-police-intensify-raids-seize-thousands-of-litres-of-illicit-liquor-ws-l-10454075.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Father of accused among 32 dead in Odisha hooch tragedy",
+                "link": "https://www.hindustantimes.com/india-news/father-of-accused-among-32-dead-in-odisha-hooch-tragedy-101796440491859.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline says 37 killed; Hindustan Times says 32. Figures like this move — check which is latest."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · News18",
+          "sourceNames": [
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "says how many people it happened to",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.news18.com/cities/bhubaneswar/odisha-hooch-tragedy-37-dead-as-police-intensify-raids-seize-thousands-of-litres-of-illicit-liquor-ws-l-10454075.html",
+          "summary": "The Crime Branch has been directed to complete its investigation within two months, while the state government has ordered a separate inquiry into the incident.",
+          "summaryFrom": "standfirst",
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/odisha-hooch-tragedy-raid-in-Salia-Sahi-area-seize-illegally-manufactured-country-liquor-2026-12-344ac33cbb2e7dc3b2622f499bdde5da-1200x800.png",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/father-of-accused-among-32-dead-in-odisha-hooch-tragedy-101796440491859.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/05/1600x900/logo/ANI-20261204188-0_1796441100840_UZNu_1796441113989_6PqS_52fdee1f-c739-4ff9-badc-0c258c2d2cdc_yktk.jpg"
+            },
+            {
+              "link": "https://www.news18.com/cities/bhubaneswar/odisha-hooch-tragedy-37-dead-as-police-intensify-raids-seize-thousands-of-litres-of-illicit-liquor-ws-l-10454075.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/odisha-hooch-tragedy-raid-in-Salia-Sahi-area-seize-illegally-manufactured-country-liquor-2026-12-344ac33cbb2e7dc3b2622f499bdde5da-1200x800.png"
+            }
+          ],
+          "published": "2026-12-05T08:25:06.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 17.05,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/cities/bhubaneswar/odisha-hooch-tragedy-37-dead-as-police-intensify-raids-seize-thousands-of-litres-of-illicit-liquor-ws-l-10454075.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/odisha-hooch-tragedy-raid-in-Salia-Sahi-area-seize-illegally-manufactured-country-liquor-2026-12-344ac33cbb2e7dc3b2622f499bdde5da-1200x800.png",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18",
+          "display": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18",
+          "original": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18",
+                "link": "https://www.news18.com/videos/breaking-news/guruvayur-apartment-blast-gas-leak-suspected-3-siblings-killed-kerala-explosion-news18-10454124.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "3 siblings killed, 2 injured in Thrissur flat blast in Kerala, gas leak suspected",
+                "link": "https://www.indiatoday.in/india/kerala/story/guruvayur-flat-explosion-piped-natural-gas-suspected-three-siblings-killed-ptag-3054418-2026-12-05?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.news18.com/videos/breaking-news/guruvayur-apartment-blast-gas-leak-suspected-3-siblings-killed-kerala-explosion-news18-10454124.html",
+          "summary": "A powerful explosion at an apartment complex in Guruvayur, Kerala, has claimed the lives of three siblings and left two others injured.",
+          "summaryFrom": "standfirst",
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1796458646_4679a72b-6462-4181-b60f-8a1ebdddd0ce-1200x720.jpeg",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/kerala/story/guruvayur-flat-explosion-piped-natural-gas-suspected-three-siblings-killed-ptag-3054418-2026-12-05?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/the-blast-happened-at-a-private-apartment-complex-near-the-north-gate-of-the-guruvayur-sree-krishna-043504864-16x9_1.png?VersionId=pYRToT8AqAxIz3TpO5XNyLxuuBfXVaNE"
+            },
+            {
+              "link": "https://www.news18.com/videos/breaking-news/guruvayur-apartment-blast-gas-leak-suspected-3-siblings-killed-kerala-explosion-news18-10454124.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1796458646_4679a72b-6462-4181-b60f-8a1ebdddd0ce-1200x720.jpeg"
+            }
+          ],
+          "published": "2026-12-05T08:09:13.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 15.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/kerala/story/guruvayur-flat-explosion-piped-natural-gas-suspected-three-siblings-killed-ptag-3054418-2026-12-05?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/the-blast-happened-at-a-private-apartment-complex-near-the-north-gate-of-the-guruvayur-sree-krishna-043504864-16x9_1.png?VersionId=pYRToT8AqAxIz3TpO5XNyLxuuBfXVaNE",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Parliament Winter Session from December 21 to 30; Christmas holiday to be taken care of: Rijiju",
+          "display": "Parliament Winter Session from December 21 to 30; Christmas holiday to be taken care of: Rijiju",
+          "original": "Parliament Winter Session from December 21 to 30; Christmas holiday to be taken care of: Rijiju",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Parliament Winter Session from December 21 to 30; Christmas holiday to be taken care of: Rijiju",
+                "link": "https://www.thehindu.com/news/national/parliament-winter-session-from-december-21-to-30-christmas-holiday-to-be-taken-care-of-rijiju/article71780084.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Parliament Winter Session to be held from December 21 to 30",
+                "link": "https://timesofindia.indiatimes.com/india/parliaments-winter-session-to-be-held-from-december-21-to-30/articleshow/136471283.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “Parliament Winter Session to be held from December 21 to 30”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Times of India",
+          "sourceNames": [
+            "The Hindu",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it changes something for the reader",
+            "it happened where the readers are"
+          ],
+          "sharePick": true,
+          "passOn": true,
+          "link": "https://www.thehindu.com/news/national/parliament-winter-session-from-december-21-to-30-christmas-holiday-to-be-taken-care-of-rijiju/article71780084.ece",
+          "summary": "\"The Session will commence on 21 December, 2026 and continue till 30 December, 2026, for constructive debate, discussion and decisions on issues of national importance,” says Kiren Rijiju",
+          "summaryFrom": "standfirst",
+          "feedImage": "https://th-i.thgim.com/public/incoming/h8mntj/article71780109.ece/alternates/LANDSCAPE_1200/20261203060L.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/parliament-winter-session-from-december-21-to-30-christmas-holiday-to-be-taken-care-of-rijiju/article71780084.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/h8mntj/article71780109.ece/alternates/LANDSCAPE_1200/20261203060L.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/parliaments-winter-session-to-be-held-from-december-21-to-30/articleshow/136471283.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136471328,imgsize-243424.cms"
+            }
+          ],
+          "published": "2026-12-05T06:21:17.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/parliament-winter-session-from-december-21-to-30-christmas-holiday-to-be-taken-care-of-rijiju/article71780084.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/h8mntj/article71780109.ece/alternates/LANDSCAPE_1200/20261203060L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Parliament Winter Session from December 21 to 30; Christmas holiday to be taken care of: Rijiju”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Third-year IIT-Madras student found dead in campus hostel",
+          "files": [
+            "data/editions/2026-12-05-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-05-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-05-midday/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-05-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-05-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-05-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News",
+          "files": [
+            "data/editions/2026-12-05-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-05-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-05-midday/india/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-05-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-05-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-05-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Odisha Hooch Tragedy: 37 Dead As Police Intensify Raids, Seize Thousands Of Litres Of Illicit Liquor",
+          "files": [
+            "data/editions/2026-12-05-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-05-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-05-midday/india/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-05-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-05-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-05-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18",
+          "files": [
+            "data/editions/2026-12-05-midday/india/4/slide-1.jpg",
+            "data/editions/2026-12-05-midday/india/4/slide-2.jpg",
+            "data/editions/2026-12-05-midday/india/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-05-midday/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-05-midday/india/4/alt.json",
+          "caption": "data/editions/2026-12-05-midday/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Parliament Winter Session from December 21 to 30; Christmas holiday to be taken care of: Rijiju",
+          "files": [
+            "data/editions/2026-12-05-midday/india/5/slide-1.jpg",
+            "data/editions/2026-12-05-midday/india/5/slide-2.jpg",
+            "data/editions/2026-12-05-midday/india/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-05-midday/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-05-midday/india/5/alt.json",
+          "caption": "data/editions/2026-12-05-midday/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Trump names UN envoy Mike Waltz as White House press secretary",
+          "display": "Trump names UN envoy Mike Waltz as White House press secretary",
+          "original": "Trump names UN envoy Mike Waltz as White House press secretary",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Trump names UN envoy Mike Waltz as White House press secretary",
+                "link": "https://www.aljazeera.com/news/2026/12/5/trump-names-un-ambassador-mike-waltz-as-white-house-press-secretary?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "DW",
+                "title": "US: Trump appoints UN ambassador Mike Waltz as press secretary",
+                "link": "https://www.dw.com/en/us-trump-appoints-un-ambassador-mike-waltz-as-press-secretary/a-80147589?maca=en-rss-en-world-4025-rdf",
+                "owner": "Government of Germany",
+                "funding": "state",
+                "country": "DE",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "France 24",
+                "title": "Trump appoints UN Ambassador Mike Waltz as White House press secretary",
+                "link": "https://www.france24.com/en/americas/20261205-trump-appoints-un-ambassador-mike-waltz-as-white-house-press-secretary",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC News",
+                "title": "US Ambassador to UN Mike Waltz named as new White House press secretary",
+                "link": "https://www.bbc.co.uk/news/articles/c6894k714nelo?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Trump picks UN envoy Mike Waltz as his new White House press secretary",
+                "link": "https://www.scmp.com/news/world/united-states-canada/article/3376961/trump-picks-un-envoy-mike-waltz-his-new-white-house-press-secretary",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Trump picks UN Ambassador Mike Waltz, who added a journalist to a Signal chat, as press secretary",
+                "link": "https://www.straitstimes.com/world/united-states/trump-picks-un-ambassador-mike-waltz-who-added-a-journalist-to-a-signal-chat-as-press-secretary",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Business Standard",
+                "title": "Trump picks UN Ambassador Mike Waltz as White House press secretary",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPdy15VlcxZUNMbFQzNk9EeXNTa1c5cHUwYjRPZUtvRGRzQzZuM25TOUR5TVNNTVVsZzlMMjdMOFJrS2lYMi1oQnktYnNuMkM1MUpRYnBMY182NVpOZTJRTEMxSDlUeks1N0VURmJLcmJ5Q3ZFYzN5dDVXbnN3RzhseGg2bjFfYVFJU0VYMnhVdEVQLWRZNTZOakNJeVFBMV80WEQ4UDdLaXZscEhCNGdIZmVseFRKbE82ZXhjaThwTzlVUXVTaEZpdER2Qi3SAdIBQVVfeXFMTmtHXzNJb2dBNGozbDBIVExRei1oWi1FellPRGVpZGR4UTM0TkwyYS1sOGdWdV81b1NfQzF",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Trump names Michael Waltz as new White House Press Secretary",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZmlWTi1MaktvajZUTTV4NW9EUGFRNTJUb18tNHI0NVJQXzhEdlg1WTg3TWZDN0pDUmVxUnlnVFYtV3dhY1NTbzc3Q1BJeUhFbng4anM5VnBzQ2w2bkRPX0Rla2prSHUzckxINU9zWjBIQW1keThYUi1WS2dzQjRVUUF5TlVZXzJoSFJHbE9LZjBEd04zQ1VGWUcydExGZEl1dUFMNTBxOEswemdkSEFvajFYUHhVUG5h?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; DW reports it as somebody’s claim: “US: Trump appoints UN ambassador Mike Waltz as press secretary”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects",
+          "source": "BBC News · Al Jazeera · The Indian Express",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera",
+            "The Indian Express",
+            "NDTV",
+            "Business Standard",
+            "The Economic Times",
+            "Hindustan Times",
+            "DW",
+            "France 24",
+            "The Straits Times",
+            "South China Morning Post"
+          ],
+          "corroboration": 11,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar",
+            "Indian Express Group",
+            "Adani Group",
+            "Business Standard Pvt Ltd",
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family",
+            "Government of Germany",
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 11,
+          "countries": [
+            "GB",
+            "QA",
+            "IN",
+            "DE",
+            "FR",
+            "SG",
+            "HK"
+          ],
+          "fundings": [
+            "state",
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/12/5/trump-names-un-ambassador-mike-waltz-as-white-house-press-secretary?traffic_source=rss",
+          "summary": "US President Donald Trump has named UN Ambassador Mike Waltz as his next press secretary, returning the former national security adviser to the administration’s inner circle despite the security scandal that forced him from the role.",
+          "summaryFrom": "standfirst",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c6894k714nelo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/bf78/live/23adfa40-f06a-11f1-99a1-253766e7ad8b.jpg"
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/5/trump-names-un-ambassador-mike-waltz-as-white-house-press-secretary?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZmlWTi1MaktvajZUTTV4NW9EUGFRNTJUb18tNHI0NVJQXzhEdlg1WTg3TWZDN0pDUmVxUnlnVFYtV3dhY1NTbzc3Q1BJeUhFbng4anM5VnBzQ2w2bkRPX0Rla2prSHUzckxINU9zWjBIQW1keThYUi1WS2dzQjRVUUF5TlVZXzJoSFJHbE9LZjBEd04zQ1VGWUcydExGZEl1dUFMNTBxOEswemdkSEFvajFYUHhVUG5h?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAJBVV95cUxQQmNXaVo1Z1BaVC16OUNwOTlaTkJkWGExY0pfY001MnRfWU1ZeFlKaU1JMF8wYzdyd2h2TU5HN3ZkUGxJUVEtSWRsTVRVVmJIZWxMQnEySUd6Wk03TTZRWVQzcFMzQnk1d3NMS29YaUxnMjRlaFc5Tk91VjFBWnlHZFBpVGMwbEF1VUd5NG5rR3ZkdldZeThOY0s1WDJkUmhQaFZSdk1rQVVGVjhtTWZNVUVlWEFPV3dOWVdreTlOUThVbjhXOWdHQ1V6ZkRobzluRjVMaWc4MEpMV0ltSmt0dzAtcmhzTkwyS2M3cUFaSFJmaFE1bkppU2xlLXkwNWRTdXJTQVVKbTdaX3p",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-05T06:59:57.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 22.35,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c6894k714nelo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/bf78/live/23adfa40-f06a-11f1-99a1-253766e7ad8b.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump names UN envoy Mike Waltz as White House press secretary”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "China tunnel fire kills 26, world's deadliest in years | Hindustan Times",
+          "display": "China tunnel fire kills 26, world's deadliest in years | Hindustan Times",
+          "original": "China tunnel fire kills 26, world's deadliest in years | Hindustan Times",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "China tunnel fire kills 26, world's deadliest in years | Hindustan Times",
+                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVGlrbDNiZzBjQmJGVXhjazBRRUl2Wm41T1o0bFpScFIwTHdQdE52MXRIOHpTTGhLRjBpRE1nWDJaUjlKcWI2NGd4bUNOM0c2a1V5RlRZVnZuVlZTa3lmVXJ6Z0xaNmZhVzVXcTFILUdFZWFsVVRTTzI0QzFKRE81NldmYmZZYkxuX0dCNGhfTmxTTUxUd2hGVUxMMUZ0V1ZUdVB2eUwtZG9UREpWMmI0ajEtNnM0WndkU29sRHFJZkpxd9IBxwFBVV95cUxNM3hUVkJpcXVna2pERjJvWXdqb3dva2gwYjdaRDBWOTNuQVJVTWg4TVMtSnZHV0FKaWduX1JQZjVXOTF0TGl",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC News",
+                "title": "Highway tunnel fire in China kills 26, state media reports",
+                "link": "https://www.bbc.co.uk/news/articles/cmg46g5657e6o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Truck driver arrested in China after traffic tunnel fire kills 26 people",
+                "link": "https://www.aljazeera.com/news/2026/12/5/fire-breaks-out-in-chinese-traffic-tunnel-kills-26?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · Al Jazeera · Hindustan Times",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera",
+            "Hindustan Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a first, a record or a largest"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVGlrbDNiZzBjQmJGVXhjazBRRUl2Wm41T1o0bFpScFIwTHdQdE52MXRIOHpTTGhLRjBpRE1nWDJaUjlKcWI2NGd4bUNOM0c2a1V5RlRZVnZuVlZTa3lmVXJ6Z0xaNmZhVzVXcTFILUdFZWFsVVRTTzI0QzFKRE81NldmYmZZYkxuX0dCNGhfTmxTTUxUd2hGVUxMMUZ0V1ZUdVB2eUwtZG9UREpWMmI0ajEtNnM0WndkU29sRHFJZkpxd9IBxwFBVV95cUxNM3hUVkJpcXVna2pERjJvWXdqb3dva2gwYjdaRDBWOTNuQVJVTWg4TVMtSnZHV0FKaWduX1JQZjVXOTF0TGl",
+          "summary": "A lorry caught fire inside a highway tunnel in a southern province of China, according to state media.",
+          "summaryFrom": "standfirst",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cmg46g5657e6o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b9ca/live/5e135f40-f06f-11f1-b723-01dcedbb92b1.jpg"
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/5/fire-breaks-out-in-chinese-traffic-tunnel-kills-26?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVGlrbDNiZzBjQmJGVXhjazBRRUl2Wm41T1o0bFpScFIwTHdQdE52MXRIOHpTTGhLRjBpRE1nWDJaUjlKcWI2NGd4bUNOM0c2a1V5RlRZVnZuVlZTa3lmVXJ6Z0xaNmZhVzVXcTFILUdFZWFsVVRTTzI0QzFKRE81NldmYmZZYkxuX0dCNGhfTmxTTUxUd2hGVUxMMUZ0V1ZUdVB2eUwtZG9UREpWMmI0ajEtNnM0WndkU29sRHFJZkpxd9IBxwFBVV95cUxNM3hUVkJpcXVna2pERjJvWXdqb3dva2gwYjdaRDBWOTNuQVJVTWg4TVMtSnZHV0FKaWduX1JQZjVXOTF0TGl",
+              "source": "Hindustan Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-05T07:30:34.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 17.95,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cmg46g5657e6o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/b9ca/live/5e135f40-f06f-11f1-b723-01dcedbb92b1.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China tunnel fire kills 26, world's deadliest in years | Hindustan Times”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People",
+          "display": "26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People",
+          "original": "26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People",
+                "link": "https://www.ndtv.com/world-news/china-jikeng-tunnel-fire-22-killed-after-truck-catches-fire-in-tunnel-in-chinas-shenyang-haikou-expressway-12420078#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "26 killed in smoke-filled tunnel after truck catches fire in China’s Fujian province",
+                "link": "https://www.scmp.com/news/china/politics/article/3376946/22-dead-4-injured-after-truck-catches-fire-inside-tunnel-chinas-fujian-province",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "South China Morning Post · NDTV",
+          "sourceNames": [
+            "South China Morning Post",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Alibaba Group",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "HK",
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "it happened where the readers are"
+          ],
+          "sharePick": true,
+          "passOn": true,
+          "link": "https://www.ndtv.com/world-news/china-jikeng-tunnel-fire-22-killed-after-truck-catches-fire-in-tunnel-in-chinas-shenyang-haikou-expressway-12420078#publisher=newsstand",
+          "summary": "The fire happened in a tunnel in the city of Ningde in Fujian province around midnight and produced heavy smoke, trapping 26 people at the scene, China's official news agency Xinhua reported citing local authorities.",
+          "summaryFrom": "standfirst",
+          "feedImage": "https://c.ndtvimg.com/2024-01/65ce303_china-police-generic_625x300_23_January_24.jpeg",
+          "sources": [
+            {
+              "link": "https://www.scmp.com/news/china/politics/article/3376946/22-dead-4-injured-after-truck-catches-fire-inside-tunnel-chinas-fujian-province",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/05/5d92afd4-918e-4d1c-9931-798325b60620_55ea5c1b.jpg?itok=PtUugFNr&v=1796453000"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/china-jikeng-tunnel-fire-22-killed-after-truck-catches-fire-in-tunnel-in-chinas-shenyang-haikou-expressway-12420078#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2024-01/65ce303_china-police-generic_625x300_23_January_24.jpeg"
+            }
+          ],
+          "published": "2026-12-05T05:51:45.000Z",
+          "topic": "india",
+          "section": "world",
+          "tier": "lead",
+          "score": 16.3,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/china/politics/article/3376946/22-dead-4-injured-after-truck-catches-fire-inside-tunnel-chinas-fujian-province",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/05/5d92afd4-918e-4d1c-9931-798325b60620_55ea5c1b.jpg?itok=PtUugFNr&v=1796453000",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Trump names UN envoy Mike Waltz as White House press secretary",
+          "files": [
+            "data/editions/2026-12-05-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-05-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-05-midday/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-05-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-05-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-05-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "China tunnel fire kills 26, world's deadliest in years | Hindustan Times",
+          "files": [
+            "data/editions/2026-12-05-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-05-midday/world/2/slide-2.jpg",
+            "data/editions/2026-12-05-midday/world/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-05-midday/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-05-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-05-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People",
+          "files": [
+            "data/editions/2026-12-05-midday/world/3/slide-1.jpg",
+            "data/editions/2026-12-05-midday/world/3/slide-2.jpg",
+            "data/editions/2026-12-05-midday/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-05-midday/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-05-midday/world/3/alt.json",
+          "caption": "data/editions/2026-12-05-midday/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Odisha Hooch Tragedy: 37 Dead As Police Inte…\" — The headline says 37 killed; Hindustan Times says 32. Figures like this move — check which is latest.",
+    "INDIA: \"Parliament Winter Session from December 21 t…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Parliament Winter Session to be held from December 21 to 30”.",
+    "INTERNATIONAL: \"Trump names UN envoy Mike Waltz as White Hou…\" — The headline states this as fact; DW reports it as somebody’s claim: “US: Trump appoints UN ambassador Mike Waltz as press secretary”.",
+    "INTERNATIONAL: \"Trump names UN envoy Mike Waltz as White Hou…\" looks like a story you already posted today (“Carney ditches Canada’s 2030 emissions target as House passes bill to fast-track infrastructure projects”). Posting it would be a second post about the same thing.",
+    "Feeds that failed: reuters-world: answered, with no stories in it; ap-world: answered, with no stories in it; cbc-world: timed out; dawn: HTTP 403; indian-express: answered, with no stories in it; pti: answered, with no stories in it",
+    "8 of 8 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
