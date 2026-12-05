@@ -6359,6 +6359,10 @@ ok('and the word above the headline follows the desk',
   ok('a date by itself at the head of a line is a dateline too', withoutDateline('Dec 5 - Iran’s military headquarters said on Saturday that the jet was shot down.') === 'Iran’s military headquarters said on Saturday that the jet was shot down.'
     && withoutDateline('Dec 5 (Reuters) - The head of the agency warned of hard times.') === 'The head of the agency warned of hard times.'
     && withoutDateline('December 5 was the day the session opened, and nothing was passed.') === 'December 5 was the day the session opened, and nothing was passed.');
+  ok('a news agency in a sentence is a newsroom on the card, named or not',
+    !standsOnACard('Iran’s semi-official Mehr news agency withdrew its earlier report that the aircraft had been downed by air defences.')
+    && standsOnACard('The aircraft had been downed by Iranian air defences, the earlier report had said, wrongly.'));
+  ok('a time of day is not two figures', marksFor(['The match was scheduled to kick off at 15:00 GMT, before 61,000 people.']).join('|') === '61,000');
   ok('the newsroom on its own scoop is not the story', !standsOnACard('In an exclusive interview with Rahul Joshi, Group Editor-in-Chief, Network18, Sitharaman said the RBI was justified.')
     && citesANewsroom('Sitharaman told Network18 that the RBI was justified in acting on inflation.')
     && !standsOnACard('There was no immediate comment from the army, which has been battling insurgencies in the border regions.')

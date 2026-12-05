@@ -101,6 +101,9 @@ const NOT_THE_STORY = new RegExp('(?:' + [
   'for comment', 'did not (?:immediately )?(?:respond|reply)', 'could not (?:immediately |be )?(?:be )?reached',
   'declined to comment', 'when contacted', 'reached out to', 'independently (?:verify|confirm)',
   'no immediate (?:comment|response|reaction|reply)',
+  // A news agency, named or not: "Iran's semi-official Mehr news agency
+  // withdrew its report" is a newsroom's name on the card all the same.
+  'news agenc', 'wire service', 'newswire',
   // …and on its own scoop: "in an exclusive interview with our Group Editor".
   'exclusiv', 'editor-in-chief', 'in an interview (?:with|to)', 'in conversation with',
 ].join('|') + ')', 'i');
@@ -352,6 +355,8 @@ export function marksFor(lines, { most = 5 } = {}) {
       const bare = raw.replace(/,/g, '');
       if (/^\d$/.test(bare)) continue;                                   // a lone digit
       if (/^(19|20)\d{2}$/.test(bare)) continue;                         // a year
+      // Half of a time of day: "15:00" is not a 15 and a 00.
+      if (/^:\d/.test(text.slice(at + f[0].length)) || /\d:$/.test(text.slice(0, at))) continue;
       add(raw);
     }
   }
