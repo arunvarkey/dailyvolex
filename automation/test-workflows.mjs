@@ -402,18 +402,60 @@ ok('a failure to start the builder cannot fail the watch', (() => {
   return steps.filter(st => /catchup|createWorkflowDispatch|listWorkflowRuns/.test((st.run || '') + (st.with?.script || '')))
     .every(st => st['continue-on-error'] === true);
 })());
-/* The one thing any workflow may start is the builder, which posts nothing.
-   The publisher has no trigger a machine can pull — tested above — and
-   nothing anywhere tries. */
-ok('nothing starts any workflow but the builder', (() => {
+/* What may start what. The watch starts the builder; the clock starts the
+   watch and its own successor. None of the three posts anything. The
+   publisher has no trigger a machine can pull — tested above — and nothing
+   anywhere tries. */
+ok('nothing starts any workflow but the builder, the watch and the clock', (() => {
   const dir = join(ROOT, '.github/workflows');
-  return fs.readdirSync(dir).filter(f => /\.ya?ml$/.test(f)).every(f => {
+  const allowed = { 'watch.yml': ['daily.yml'], 'clock.yml': [] };
+  const filesOk = fs.readdirSync(dir).filter(f => /\.ya?ml$/.test(f)).every(f => {
     const text = fs.readFileSync(join(dir, f), 'utf8');
-    const starts = text.match(/createWorkflowDispatch[\s\S]{0,200}|actions\/workflows\/[^\s'"]+\/dispatches|gh workflow run[^\n]*|repository_dispatch|createDispatchEvent/g) || [];
-    return starts.every(m => /daily\.yml/.test(m) && !/approve|correct/.test(m))
-      && !(f !== 'watch.yml' && starts.length);
+    const starts = text.match(/createWorkflowDispatch[\s\S]{0,200}|actions\/workflows\/[^\s'"]+\/dispatches|gh workflow run[^\n]*|createDispatchEvent/g) || [];
+    if (!(f in allowed)) return starts.length === 0;
+    return starts.every(m => allowed[f].some(w => m.includes(w)) && !/approve|correct|insights|token/.test(m));
   });
+  // The clock's starting is in its script, which names what it may start.
+  const clock = fs.readFileSync(join(ROOT, 'automation/clock.mjs'), 'utf8');
+  const may = (clock.match(/MAY_START = new Set\(\[([^\]]*)\]\)/) || [])[1] || '';
+  const named = (fs.readFileSync(join(dir, 'clock.yml'), 'utf8').match(/--start (\S+)/g) || []).map(x => x.slice(8));
+  return filesOk && may.replace(/\s/g, '') === "'watch.yml','clock.yml'"
+    && /if \(!MAY_START\.has\(workflow\)\) throw/.test(clock)
+    && named.join() === 'clock.yml' && /start\('watch\.yml'\)/.test(clock);
 })());
+
+/* ── The clock ──────────────────────────────────────────────────
+ *
+ * GitHub's schedule is not a clock, so the repository keeps its own time:
+ * one job that sleeps, starts the watch on the half hours, and starts its
+ * successor before a job's six hours are up. */
+try { docs['clock.yml'] = load('clock.yml'); ok('clock.yml parses', true); }
+catch (e) { ok('clock.yml parses', false, e.message); }
+ok('the clock is given nothing but leave to start a workflow', (() => {
+  const c = docs['clock.yml'];
+  const text = JSON.stringify(c);
+  return JSON.stringify(c?.permissions) === JSON.stringify({ actions: 'write', contents: 'read' })
+    && !text.includes('IG_') && !/secrets\./.test(text) && !text.includes('publish.mjs')
+    && !/git push|push-data|push-shared/.test(text);
+})());
+ok('there is one clock: a second waits its turn and is never cut short', (() => {
+  const c = docs['clock.yml']?.concurrency;
+  return c?.group === 'dailyvolex-clock' && c['cancel-in-progress'] === false;
+})());
+ok('it hands over before a job’s six hours are up, even if keeping time failed', (() => {
+  const j = docs['clock.yml']?.jobs?.['keep-time'];
+  const keep = (j?.steps || []).find(st => /clock\.mjs --for (\d+)/.test(st.run || ''));
+  const mins = Number((keep?.run.match(/--for (\d+)/) || [])[1]);
+  const hand = (j?.steps || []).find(st => /clock\.mjs --start clock\.yml/.test(st.run || ''));
+  return mins > 0 && mins + 15 < j['timeout-minutes'] && j['timeout-minutes'] < 360
+    && /always\(\)/.test(hand?.if || '') && /!cancelled\(\)/.test(hand.if);
+})(), 'cancelling the run is how the clock is stopped');
+ok('GitHub’s schedule is still asked — to restart the clock if it ever stops', (() => {
+  const o = on(docs['clock.yml']) || {};
+  return (o.schedule || []).length >= 1 && 'workflow_dispatch' in o && !!o.push?.paths?.includes('.github/clock-start');
+})());
+ok('the watch can be started by the clock', 'workflow_dispatch' in (on(docs['watch.yml']) || {}));
+
 ok('and does not decide which edition a run is', (() => {
   const steps = docs['daily.yml']?.jobs?.build?.steps || [];
   const pick = steps.find(st => /shortlist\.mjs/.test(st.run || ''));

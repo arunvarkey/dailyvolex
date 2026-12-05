@@ -50,6 +50,7 @@ import { buildOf, fingerprint, nextBuild, isStamped, stamp } from './lib/appvers
 import { WINDOWS, GAP_MINUTES, MIN_GAP_MINUTES, windowAt, nextGoodTime, slots, decide,
          indiaClock, fromNow, sayWhen, waits } from './lib/timing.mjs';
 import { entryFor, takenTimes, indexOf, isStale, next, claim, settled, alreadyPosted, lastDue } from './lib/held.mjs';
+import { nextTick, awake as isAwake, plan as clockPlan, TICK_MINUTES } from './lib/clock.mjs';
 import { sleepUntil } from './lib/wait.mjs';
 import { secondLineOf } from './lib/compose.mjs';
 import { makeHeadline, tidy, sourceLine, categoryFor } from './lib/headline.mjs';
@@ -5151,6 +5152,31 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
     !shareScore(b, { topic: 'india', desk: 'world' }).reasons.includes('it happened where the readers are')
     && shareScore('Seven dead after bus falls into gorge', { topic: 'india', desk: 'india' }).reasons
          .includes('it happened where the readers are'));
+}
+
+
+/* ══ Keeping time ═════════════════════════════════════════════════
+ *
+ * GitHub's schedule started the watch about three times a day when it was
+ * asked for ninety-six. The repository keeps its own time now. */
+{
+  ok('the clock ticks on the hour and the half hour',
+    nextTick('2026-12-05T09:07:10Z').toISOString() === '2026-12-05T09:30:00.000Z'
+    && nextTick('2026-12-05T09:30:00Z').toISOString() === '2026-12-05T10:00:00.000Z'
+    && TICK_MINUTES === 30);
+  ok('it starts the watch from half past six in the morning to eleven at night, in India',
+    isAwake('2026-12-05T01:00:00Z') && !isAwake('2026-12-05T00:59:00Z')
+    && isAwake('2026-12-05T17:29:00Z') && !isAwake('2026-12-05T17:30:00Z'));
+  ok('through a night it ticks and starts nothing', (() => {
+    const night = clockPlan('2026-12-05T17:30:00Z', '2026-12-06T01:00:00Z');
+    return night.length === 15 && night.slice(0, -1).every(t => !t.start) && night.at(-1).start === true;
+  })());
+  ok('in a day it starts the watch thirty-three times, in time for every edition', (() => {
+    const day = clockPlan('2026-12-05T00:00:00Z', '2026-12-05T23:59:00Z').filter(t => t.start).map(t => t.at.slice(11, 16));
+    return day.length === 33 && day.includes('02:30') && day.includes('07:00') && day.includes('12:00');
+  })(), '08:00, 12:30 and 17:30 in India are 02:30, 07:00 and 12:00 UTC');
+  ok('the clock’s rule is pure: nothing in it is Node’s',
+    !/from 'node:|require\(|process\./.test(readFileSync(join(TEST_ROOT, 'automation/lib/clock.mjs'), 'utf8')));
 }
 
 

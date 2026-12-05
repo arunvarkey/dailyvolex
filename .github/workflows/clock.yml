@@ -1,0 +1,61 @@
+name: Clock
+
+# GitHub's schedule is not a clock: the watch asks for every fifteen minutes
+# and was started about three times a day, and on some days the builder was
+# not started at all. So the repository keeps its own time.
+#
+# One job that sleeps. On every half hour of the day in India it starts the
+# watch — which looks for a breaking story and starts the builder if an
+# edition is due (automation/lib/clock.mjs decides when; lib/edition.mjs
+# decides what is due). A job may run six hours, so before this one ends it
+# starts the next.
+#
+# It starts the watch and itself, and nothing else. Neither posts anything:
+# approve.yml cannot be started this way at all.
+
+on:
+  workflow_dispatch:
+  # Only to restart the clock if it has ever stopped. Whenever GitHub does
+  # honour one of these, the run waits behind the clock that is running and
+  # is replaced by that clock's own successor — or, if no clock is running,
+  # becomes it.
+  schedule:
+    - cron: '11 * * * *'
+    - cron: '41 * * * *'
+  # And a way to start it for someone who can push but cannot press the
+  # "Run workflow" button.
+  push:
+    paths: ['.github/clock-start']
+
+permissions:
+  actions: write            # start the watch, and the next turn of the clock
+  contents: read
+
+# One clock. A second waits its turn; a third takes the second's place.
+concurrency:
+  group: dailyvolex-clock
+  cancel-in-progress: false
+
+jobs:
+  keep-time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Keep time
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node automation/clock.mjs --for 320
+
+      # Before the six hours are up. If this fails the clock stops, and the
+      # schedule above restarts it the next time GitHub honours it.
+      - name: Hand over to the next
+        if: always() && !cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node automation/clock.mjs --start clock.yml

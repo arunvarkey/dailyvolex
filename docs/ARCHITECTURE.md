@@ -132,8 +132,16 @@ built — the morning's from 08:00 until 12:30 in India, the midday's from
 - the watch, whenever it wakes, starts the builder if an edition is overdue
   and no build has just been tried.
 
-The builder is the only workflow anything starts, and it posts nothing. A run
-the owner starts by hand builds as before.
+A run the owner starts by hand builds as before.
+
+**The clock.** Doing what is due whenever something wakes is only half of it:
+something has to wake. `clock.yml` is one job that sleeps and, on every half
+hour from 06:30 to 23:00 in India, starts the watch (`lib/clock.mjs` decides
+when; `clock.mjs` does the asking). A job may run six hours, so before it
+ends it starts its successor. GitHub's schedule is still asked, but only to
+restart the clock if it has ever stopped; pushing `.github/clock-start` does
+the same. The clock starts the watch and itself, the watch starts the
+builder, and none of the three posts anything.
 
 ### When a post goes out
 
