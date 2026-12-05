@@ -23,7 +23,7 @@
 
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, basename } from 'node:path';
 import { fetchAll, parseFeed } from './lib/rss.mjs';
 import { selectStories, selectSections, selectDesks, rankEligible } from './lib/select.mjs';
 import { sectionOf, deskOfCluster, kickerSection, DESKS } from './lib/sections.mjs';
@@ -33,7 +33,7 @@ import { standfirstFor } from './lib/voice.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
 import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
-import { documentFrequency, sharesSubject, isRepeat } from './lib/select.mjs';
+import { documentFrequency, sharesSubject, isRepeat, keyWords } from './lib/select.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -129,6 +129,27 @@ const USUAL = {
    what it would have had if the edition were made now. */
 const TOP_UP = { india: 4, world: 2, business: 1, tech: 1, sports: 2, entertainment: 1, science: 1,
                  lookBackHours: '6' };
+
+/* The headline, from the last day's record, that this one is the same story
+   as — or null. Exported for the tests. */
+export function alreadyTold(title, history, dayTitles = [], now = Date.now()) {
+  const recent = (history || []).filter(h => {
+    const at = Date.parse(h.posted || h.offeredAt || '');
+    return h.title && (!Number.isFinite(at) || now - at < 24 * 3600000);
+  }).map(h => h.title);
+  const df = documentFrequency([...dayTitles, ...recent, title]);
+  /* Looser than the rule that keeps one story per subject in an edition, on
+     purpose. There, calling two stories one drops the second without a word,
+     so it wants a name or a figure in common. Here the worst a wrong "yes"
+     does is leave a story for the day's edition instead of raising it as
+     breaking — and a wrong "no" is the same event posted twice in an hour.
+     Three words in common, of the ones the day's headlines do not all use,
+     is enough: "tiger escapes … rescue centre" said twice. */
+  const ceiling = Math.max(6, Math.round((df.total || 0) * 0.08));
+  const mine = new Set([...keyWords(title)].filter(w => !/^\d+$/.test(w) && (df.get(w) || 0) <= ceiling));
+  return recent.find(t => sharesSubject(title, t, df)
+    || [...keyWords(t)].filter(w => mine.has(w)).length >= 3) || null;
+}
 
 async function main() {
   const quiet = FLAG('quiet');
@@ -294,7 +315,7 @@ async function main() {
                                .map(st => st.original || st.headline || st.display).filter(Boolean) : [] })
       : selectSections(items, { history, count, perSection, minSources, maxAgeHours,
                                 rejected, weights: learned });
-  const chosen = sections
+  let chosen = sections
     // The lead desk's stories, or Top's in the old shape.
     ? ((sections.find(s => s.id === 'top') || sections[0])?.clusters || [])
     : (() => {
@@ -302,6 +323,21 @@ async function main() {
         return selectStories(items, { history, count, minSources, maxAgeHours,
                                       weights: learned });
       })();
+
+  /* Breaking, and not already told. Half an hour after "Injured tiger
+     escapes from rescue centre near Chennai" was posted, the watch offered
+     "Man-eating tiger escapes from rescue centre at Vandalur zoo" as
+     breaking: the headline was different enough not to be a repeat, and it
+     was the same tiger. A story about what this channel posted or offered
+     in the last day is a development, and may be worth a post — but it is
+     not breaking, and the day's edition is where it is weighed. */
+  if (breaking && chosen.length) {
+    chosen = chosen.filter(c => {
+      const again = alreadyTold(c.lead.title, history, items.map(i => i.title));
+      if (again) log(`not breaking — already told as “${again}”`);
+      return !again;
+    });
+  }
 
   if (breaking && !chosen.length) {
     // The ordinary result. Say so plainly and leave the shortlist alone, so
@@ -599,4 +635,6 @@ async function main() {
   log(`\n${slot ? slot + ' ' : ''}edition ${edition.id} written to ${dir}`);
 }
 
-main().catch(err => { console.error('shortlist failed:', err.message); process.exit(1); });
+// Only when run as a stage: the tests import alreadyTold from here.
+if (process.argv[1] && basename(process.argv[1]) === 'shortlist.mjs')
+  main().catch(err => { console.error('shortlist failed:', err.message); process.exit(1); });

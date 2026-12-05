@@ -5492,5 +5492,22 @@ ok('and the word above the headline follows the desk',
   && categoryFor('health', 'Health ministry adds a new vaccine to the schedule', 'science') === 'HEALTH');
 
 
+/* The same tiger, offered as breaking twice. */
+{
+  const { alreadyTold } = await import('./shortlist.mjs');
+  const now = Date.parse('2026-12-05T10:00:00Z');
+  const day = [];
+  for (let i = 0; i < 300; i++) day.push(`Unrelated headline about subject${i} and thing${i}`);
+  const told = [{ title: 'Injured Tiger Escapes From Rescue Centre Near Chennai, Drone Search Underway', posted: '2026-12-05T09:36:03Z' }];
+  ok('a story this channel posted an hour ago is not breaking under another headline',
+    alreadyTold('Man-eating tiger escapes from rescue centre at Vandalur zoo', told, day, now)
+      === told[0].title);
+  ok('something else is', alreadyTold('Earthquake of magnitude 6.1 strikes off Sumatra', told, day, now) === null);
+  ok('and what was told more than a day ago does not stop it',
+    alreadyTold('Man-eating tiger escapes from rescue centre at Vandalur zoo',
+      [{ ...told[0], posted: '2026-12-03T09:36:03Z' }], day, now) === null);
+}
+
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
