@@ -6448,6 +6448,15 @@ ok('and the word above the headline follows the desk',
     const c = secondCardFor({ lead, items: [lead], sourceNames: ['The Hindu'], article: { ...hinduBody, source: 'The Hindu' } }, HINDU);
     return c.summaryFrom === 'article' && !c.details.some(l => /Reuters/.test(l)) && c.details.length >= 2;
   })());
+  ok('the probe that measures all this on the day runs, and adds up', await (async () => {
+    const { execFileSync } = await import('node:child_process');
+    const out = execFileSync(process.execPath, [join(TEST_ROOT, 'automation', 'probe-reading.mjs'), '--fixtures'],
+      { encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' } });
+    const read = /articles read: (\d+) of (\d+) stories/.exec(out);
+    const more = /more than one line: (\d+) before, (\d+) after/.exec(out);
+    return !!read && +read[1] >= 3 && +read[2] >= +read[1] && !!more && +more[2] > +more[1]
+      && /Ports Minister R\. Anand/.test(out) && /── passed over ──/.test(out) && !/supermarket|told PTI/.test(out);
+  })());
   ok('with no article, the card is what it was', (() => {
     const lead = item('The Hindu', HINDU, 'https://thehindu.com/sc', hinduFirst);
     const c = secondCardFor({ lead, items: [lead], sourceNames: ['The Hindu'], article: null }, HINDU);

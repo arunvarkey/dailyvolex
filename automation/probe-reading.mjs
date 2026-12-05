@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+/* What does reading the articles actually get, today, from here?
+ *
+ * The reader (lib/reading.mjs, lib/articletext.mjs) is tested on pages kept
+ * in the repository, and no newsroom's real page is one of them: the place
+ * these run from cannot reach a news site. Whether a given outlet lets its
+ * article be read, declares its text, and yields sentences fit for a card
+ * is only known on the day, from a machine that can ask.
+ *
+ * This asks. It reads the feeds as a build does, takes the stories most
+ * newsrooms are carrying, reads their articles, and prints each second card
+ * as it would be without the article and with it — and then the totals, and
+ * which newsrooms could not be read and why.
+ *
+ * It writes nothing and offers nothing: no edition, no record of what was
+ * offered, no card. Touch .github/probe-reading-now and push.
+ *
+ *   node automation/probe-reading.mjs [--most 40] [--hours 12] [--fixtures]
+ */
+
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { fetchAll, parseFeed } from './lib/rss.mjs';
+import { rankEligible } from './lib/select.mjs';
+import { makeHeadline } from './lib/headline.mjs';
+import { whoToRead, secondCardFor } from './lib/secondcard.mjs';
+import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
+import { marksFor } from './lib/detail.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const arg = (name, fallback) => {
+  const i = process.argv.indexOf(`--${name}`);
+  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
+};
+const MOST = Math.max(1, parseInt(arg('most', '40'), 10) || 40);
+const HOURS = Math.max(1, parseFloat(arg('hours', '12')) || 12);
+
+const { feeds } = JSON.parse(await readFile(join(HERE, 'feeds.json'), 'utf8'));
+/* --fixtures: the saved feeds and the saved pages, so that this script is
+   itself checked where there is no network (automation/test.mjs runs it). */
+const FIXTURES = process.argv.includes('--fixtures');
+const items = [];
+if (FIXTURES) {
+  for (const feed of feeds) {
+    try { items.push(...parseFeed(await readFile(join(HERE, 'fixtures', `${feed.id}.xml`), 'utf8'), feed)); }
+    catch { /* a feed with no fixture */ }
+  }
+  // Saved with the dates they were written on: made recent, as a build does.
+  const shift = Date.now() - Math.max(...items.map(i => i.published || 0)) - 30 * 60000;
+  for (const i of items) if (i.published) i.published += shift;
+} else {
+  items.push(...(await fetchAll(feeds)).flatMap(r => r.items));
+}
+console.log(`read ${items.length} items from ${feeds.length} feeds`);
+
+// The stories a build would be choosing among: carried by two newsrooms or
+// more, most important first.
+const clusters = rankEligible(items, { now: Date.now(), maxAgeHours: HOURS })
+  .filter(c => (c.sources || 0) >= 2 && c.lead?.title).slice(0, MOST);
+console.log(`${clusters.length} stories carried by two newsrooms or more in the last ${HOURS} hours\n`);
+
+const t0 = Date.now();
+const results = await readStories(clusters.map((c, i) => ({ key: i, tries: whoToRead(c) })),
+  FIXTURES ? { fetchImpl: await pagesFromFixtures(join(HERE, 'fixtures', 'pages')) } : {});
+const seconds = ((Date.now() - t0) / 1000).toFixed(1);
+
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return '?'; } };
+let before1 = 0, beforeMore = 0, after1 = 0, afterMore = 0, changed = 0;
+const refused = {}, readBy = {}, how = {};
+
+clusters.forEach((c, i) => {
+  const headline = makeHeadline(c.lead.title).display;
+  const r = results.get(i);
+  const without = secondCardFor({ ...c, article: null }, headline);
+  const withIt = secondCardFor({ ...c, article: r?.article || null }, headline);
+  if (without.summary) before1++;
+  if (without.details.length > 1) beforeMore++;
+  if (withIt.summary) after1++;
+  if (withIt.details.length > 1) afterMore++;
+  const differs = withIt.details.join('\n') !== without.details.join('\n');
+  if (differs) changed++;
+  if (r?.article) {
+    readBy[hostOf(r.article.link)] = (readBy[hostOf(r.article.link)] || 0) + 1;
+    how[r.article.from] = (how[r.article.from] || 0) + 1;
+  }
+  for (const t of r?.tried || []) {
+    const key = `${hostOf(t.link)} — ${t.why}`;
+    refused[key] = (refused[key] || 0) + 1;
+  }
+
+  console.log(`${String(i + 1).padStart(2)}. ${headline}`);
+  console.log(`    ${c.sources} newsrooms · article: ${r?.article ? `${hostOf(r.article.link)} (${r.article.from})` : 'not read'}`
+    + `${(r?.tried || []).length ? ` · passed over: ${r.tried.map(t => `${hostOf(t.link)}: ${t.why}`).join('; ')}` : ''}`);
+  if (!differs) {
+    console.log(`    unchanged — ${without.details.length} line(s)`);
+    for (const l of without.details) console.log(`      · ${l}`);
+  } else {
+    console.log(`    before — ${without.details.length} line(s)${without.details.length ? '' : ': no second card'}`);
+    for (const l of without.details) console.log(`      · ${l}`);
+    console.log(`    after — ${withIt.details.length} line(s), first from the ${withIt.summaryFrom}`
+      + `, ${withIt.details.join(' ').length} characters`
+      + `${marksFor(withIt.details).length ? `, picked out: ${marksFor(withIt.details).join(' | ')}` : ''}`);
+    for (const l of withIt.details) console.log(`      + ${l}`);
+  }
+  console.log('');
+});
+
+const report = readingReport(results);
+const n = clusters.length;
+const lines = [
+  `articles read: ${report.read} of ${n} stories, in ${seconds}s`,
+  `stories with a second card: ${before1} before, ${after1} after`,
+  `second cards with more than one line: ${beforeMore} before, ${afterMore} after`,
+  `second cards changed by reading: ${changed}`,
+  `how the article was found: ${Object.entries(how).map(([k, v]) => `${v} × ${k}`).join(', ') || 'none'}`,
+];
+console.log('── totals ──');
+for (const l of lines) console.log(l);
+console.log('\n── read from ──');
+for (const [h, v] of Object.entries(readBy).sort((a, b) => b[1] - a[1])) console.log(`${String(v).padStart(3)}  ${h}`);
+console.log('\n── passed over ──');
+for (const [k, v] of Object.entries(refused).sort((a, b) => b[1] - a[1])) console.log(`${String(v).padStart(3)}  ${k}`);
+
+// Where it can be read without opening the log.
+for (const l of lines.slice(0, 3)) console.log(`::notice::${l}`);
+if (process.env.GITHUB_STEP_SUMMARY) {
+  const { appendFile } = await import('node:fs/promises');
+  await appendFile(process.env.GITHUB_STEP_SUMMARY, lines.map(l => `- ${l}`).join('\n') + '\n');
+}

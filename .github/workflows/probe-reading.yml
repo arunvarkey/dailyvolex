@@ -1,0 +1,30 @@
+name: Probe the article reading
+
+# The reader is tested on pages kept in the repository; what a newsroom's
+# real page gives it is only known on the day, from a machine that can ask.
+# This asks: it reads the feeds, reads the articles of the stories most
+# newsrooms are carrying, and prints every second card without the article
+# and with it, the totals, and who could not be read and why.
+#
+# It writes nothing and offers nothing.
+#
+# Touch .github/probe-reading-now and push.
+
+on:
+  push:
+    paths: ['.github/probe-reading-now']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node automation/probe-reading.mjs
