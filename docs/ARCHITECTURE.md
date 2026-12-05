@@ -250,6 +250,52 @@ tab — and never published. It refuses nothing. It steers one choice: which
 outlet's wording goes on the card (`plainestWording`), and whether an outlet
 counts toward corroboration when its owner is the story (it does not).
 
+### The evening round-up — the day's headlines, as Stories
+
+Once a day, at half past seven in the evening in India, the day is said
+again, whole (`lib/roundup.mjs`, `automation/roundup.mjs`,
+`.github/workflows/roundup.yml`): a cover, eight frames with a headline
+each, and a frame that asks for it to be sent on — and the same headlines as
+a thirty-second video of type that moves. It goes to **Instagram Stories**.
+
+Not the feed, and not a Reel. It was built first as a post and a Reel, and
+the owner's objection was the right one: a Reel is shown to strangers for
+weeks, and one that says "today" is still saying it then. A story is gone in
+a day, which is how long a day's headlines are worth.
+
+- **What is in it** is decided by `pick()`: what the owner posted today
+  first, most important first; filled from what was offered only if that is
+  fewer than eight; no desk more than its share. Fewer than five stories and
+  there is no round-up.
+- **What is on it** is the published headline and, where there is one, the
+  line an outlet published under it. No photograph on any frame, no outlet's
+  name — a line that cites an agency by name is refused (`citesANewsroom`,
+  which the second card of every ordinary post now obeys too) — and nothing
+  written for it.
+- **It is an edition of its own** — `data/editions/<day>-roundup`, kind
+  `roundup` — so offering, approving and recording it are the code that
+  already does those. Two posts: `roundup-stories` (the frames) and
+  `roundup-video`. Each is `as: 'story'`, and that mark travels from the
+  edition through `plan()` to `publish.mjs`, which is the only thing that
+  can send a story and sends one only for a post so marked: every frame made
+  ready first, then published in order. The video is a post in its own
+  right (kind `video`), unlike a `reel`, which is the moving version of one
+  story's cards and never goes out alone.
+- **It does not wait**, and takes nobody's place: a story is not in the
+  feed, so `waits('roundup')` is false and `takenTimes()` leaves it out of
+  the half-hour line. `plan()` refuses it on any day but its own.
+- **It is recorded as itself** (`digest`): one row, titled for the round-up,
+  with no link — recorded as its first story it would mark that story as
+  posted again.
+- **It keeps out of the way.** Its builder has its own lock and writes only
+  its own directory and `data/specials.json`, the pointer the app's Specials
+  page reads. It never writes `latest.json` or `today.json`. The watch
+  starts it when it is due (`roundupCatchUp`), as it starts the builder.
+
+Instagram takes no caption and no description on a story. The text of the
+round-up is kept beside the frames all the same; and every story in it was
+offered through the day as a post that does carry descriptions.
+
 ## Invariants
 
 These are the reasons the channel is worth running. Any change that weakens
@@ -272,6 +318,8 @@ one is a change that should not land.
 6. **A blind reader gets the news.** Every slide carries a description.
    Instagram does not accept alt text on a reel, so a reel is never the only
    form a story is published in, and its caption carries every headline.
+   A story takes no description either, so the evening round-up is never
+   the only place a story appears: it is made of what was offered as posts.
 7. **A run that fails says so.** Unattended automation that fails quietly is
    not automation.
 

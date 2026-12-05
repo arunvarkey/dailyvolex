@@ -57,10 +57,14 @@ export function isStale(entry, now = Date.now(), afterHours = 6) {
    the last little while. The next approval keeps clear of all of them. */
 export function takenTimes(entries = [], ledgerRows = [], { now = Date.now(), gapMinutes = 20, except = null } = {}) {
   const from = ms(now) - gapMinutes * MIN;
+  /* Not the round-up's. It goes to Stories, and a story is not in the feed:
+     a post approved the minute the round-up went out would otherwise be
+     made to wait half an hour for something that is not beside it. */
+  const inTheLine = e => !/-roundup$/.test(String(e.edition || ''));
   const held = entries
-    .filter(e => e && String(e.run) !== String(except))
+    .filter(e => e && String(e.run) !== String(except) && inTheLine(e))
     .flatMap(e => (e.posts || []).map(p => ms(p.due)));
-  const posted = (ledgerRows || []).map(r => ms(r.posted));
+  const posted = (ledgerRows || []).filter(r => r && r.as !== 'story').map(r => ms(r.posted));
   return [...held, ...posted].filter(t => Number.isFinite(t) && t >= from)
     .map(t => new Date(t).toISOString());
 }

@@ -40,7 +40,16 @@ export const LATEST   = join('data', 'latest.json');
    few hours. */
 export const TODAY    = join('data', 'today.json');
 export const BREAKING_SHOWN_HOURS = 12;
-export const POST_KINDS = ['carousel', 'reel'];
+/* A carousel is a post. A reel is the moving version of ONE story's post and
+   goes out with it, never alone. A video is a post in its own right — the
+   round-up's — approved, timed and recorded by itself. */
+export const POST_KINDS = ['carousel', 'reel', 'video'];
+/* What the phone's Specials page shows: the evening round-up. Its own file,
+   written by the round-up's builder and by nothing else — TODAY is rewritten
+   by every edition and every top-up, from a copy that may be half an hour
+   old, and a pointer kept in there would be put back to nothing by the next
+   one to finish. */
+export const SPECIALS = join('data', 'specials.json');
 
 /* How many editions to keep in the working tree. The history keeps every
    commit regardless — Instagram has to be able to fetch an approved post from
@@ -325,7 +334,7 @@ export function validate(edition) {
         // which is the one accessibility promise this channel makes.
         if (!p.alts) push(pat, 'has no descriptions');
       }
-      if (p?.kind === 'reel' && (p.files || []).length !== 1)
+      if ((p?.kind === 'reel' || p?.kind === 'video') && (p.files || []).length !== 1)
         push(pat, 'is not exactly one video');
     }
   }
@@ -367,6 +376,26 @@ export async function save(root, edition) {
   });
   await writeJson(join(root, TODAY),
     pointTo(await readJson(join(root, TODAY), null), edition));
+  return dir;
+}
+
+/* Save an edition that is not one of the day's — the round-up.
+ *
+ * The same edition.json, in its own directory, and that is all. It does not
+ * touch LATEST, which is the edition a run is in the middle of building, or
+ * TODAY, which is the day's edition on the phone: a round-up is neither, and
+ * the first breaking story ever built showed what happens when something
+ * that is not the day's edition is allowed to say it is. What it writes
+ * instead is SPECIALS, which is its alone.
+ */
+export async function saveSpecial(root, edition) {
+  const dir = join(root, dirFor(edition.id));
+  await mkdir(dir, { recursive: true });
+  await writeJson(join(dir, 'edition.json'), { ...edition, warnings: doubtsAbout(edition) });
+  await writeJson(join(root, SPECIALS), {
+    roundup: { id: edition.id, dir: dirFor(edition.id), kind: edition.kind,
+               day: edition.day || null, builtAt: edition.builtAt },
+  });
   return dir;
 }
 

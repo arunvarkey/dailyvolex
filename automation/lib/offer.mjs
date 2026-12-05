@@ -21,6 +21,7 @@
 import { EVERY } from './timing.mjs';
 import { posts as allPosts } from './edition.mjs';
 import { doubtsAbout } from './doubts.mjs';
+import { dateWords, dayOfRoundup } from './roundup.mjs';
 
 const MB = n => `${((n || 0) / 1048576).toFixed(1)} MB`;
 
@@ -351,6 +352,73 @@ function correctionIssue(edition, { raw, read, requestedBy }) {
   };
 }
 
+/* ── The evening round-up ──────────────────────────────────────────
+ *
+ * The day's headlines, to go out as Instagram Stories: the frames, tapped
+ * through, or the same headlines as a video. Each approved by its own name.
+ * The owner reads and posts these from the Specials page of the app; this
+ * issue is the note that says they are ready, and the place a comment can
+ * approve them from. Every frame is shown, as on every other offer — the
+ * owner is approving what they can see.
+ */
+function roundupIssue(edition, { raw, read }) {
+  const section = edition.sections[0];
+  const frames = section.posts.find(p => p.kind === 'carousel');
+  const video = section.posts.find(p => p.kind === 'video');
+  const stories = section.stories || [];
+  const day = dateWords(edition.day || dayOfRoundup(edition.id));
+  const posted = stories.filter(s => s.posted).length;
+
+  return {
+    title: `Tonight’s stories — ${day}`,
+    labels: ['awaiting-approval'],
+    body: join([
+      `**Tonight’s round-up is ready** — ${day}, in ${stories.length} headlines, to go out as`
+        + ' **Instagram Stories**. Nothing goes out unless you name it.',
+      '',
+      `### The frames · post with \`/approve ${frames.id}\``,
+      '',
+      `${frames.files.length} story frames, tapped through one after another.`,
+      '',
+      `<img src="${raw(frames.files[0])}" width="300" alt="frame 1">`,
+      '',
+      `<details><summary>the other ${frames.files.length - 1} frames</summary>`,
+      '',
+      frames.files.slice(1).map((p, i) => `<img src="${raw(p)}" width="300" alt="frame ${i + 2}">`).join('\n'),
+      '',
+      '</details>',
+      video ? [
+        '',
+        `### The video · post with \`/approve ${video.id}\``,
+        '',
+        video.poster ? `<img src="${raw(video.poster)}" width="300" alt="the first frame of the video">` : '',
+        '',
+        `One story, ${Math.round(video.seconds || 30)} seconds${video.bytes ? `, ${MB(video.bytes)}` : ''}:`
+          + ` the first ${video.count || 5} headlines as moving type. No photograph and no voice.`
+          + ` Watch it in the app, under **Specials**, or [download it](${raw(video.files[0])}).`,
+        '',
+        'The frames and the video carry the same headlines. Post one or the other; both is the day twice.',
+      ].join('\n') : '\n_No video was made this time; the frames are the whole of it._',
+      '',
+      '### What is in it',
+      stories.map((s, i) => `${i + 1}. ${s.posted ? '✓ ' : ''}**${s.headline}** · ${s.category}`).join('\n'),
+      '',
+      posted === stories.length ? '_Every one of these you posted today._'
+        : posted ? `_✓ marks the ${posted} you posted today. The rest were offered today and not posted;`
+            + ' they are here because the day had more in it than went out._'
+        : '_None of these has been posted today: the round-up is made from what was offered._',
+      checkBlock(doubtsAbout(edition), 12),
+      '',
+      '---',
+      `**To post, comment** \`/approve ${frames.id}\`${video ? ` or \`/approve ${video.id}\`` : ''}.`,
+      'It goes to Stories the moment it is approved — a story is not in the feed, so it does not wait for a place'
+        + ' in the line — and Instagram takes it down a day later. It carries no caption: a story has none.',
+      'A round-up is of today. It is not put out after midnight in India, and a new one is made tomorrow evening.',
+      'Anything else, or no reply, and nothing is posted. Close this issue to discard it.',
+    ]),
+  };
+}
+
 export function approvalIssue(edition, {
   owner, repo, sha, read = () => '', requestedBy = null,
 } = {}) {
@@ -360,6 +428,7 @@ export function approvalIssue(edition, {
   };
   if (edition.kind === 'correction') return correctionIssue(edition, ctx);
   if (edition.kind === 'breaking')   return breakingIssue(edition, ctx);
+  if (edition.kind === 'roundup')    return roundupIssue(edition, ctx);
   return dailyIssue(edition, ctx);
 }
 
@@ -448,6 +517,8 @@ export function kindOfEdition(id) {
      morning's news, and the phone has moved on to showing the evening —
      and when tomorrow morning's is built, so is the evening's. */
   if (/^\d{4}-\d{2}-\d{2}-(midday|evening)$/.test(s)) return 'daily';
+  // The evening round-up: one a day, and not one of the day's editions.
+  if (/^\d{4}-\d{2}-\d{2}-roundup$/.test(s)) return 'roundup';
   const m = s.match(/^\d{4}-\d{2}-\d{2}-([a-z]+)-/i);
   return m ? m[1].toLowerCase() : null;
 }
@@ -471,7 +542,7 @@ export function editionOrder(id) {
  */
 export function superseded(edition, open = [], { number = null } = {}) {
   const mine = kindOfEdition(edition?.id) || edition?.kind || null;
-  if (mine !== 'daily' && mine !== 'breaking') return [];
+  if (mine !== 'daily' && mine !== 'breaking' && mine !== 'roundup') return [];
 
   const out = [];
   for (const issue of open || []) {
@@ -489,6 +560,9 @@ export function superseded(edition, open = [], { number = null } = {}) {
     if (editionOrder(id) > editionOrder(edition.id)) continue;
 
     if (mine === 'daily'    && kindOfEdition(id) !== 'daily') continue;
+    // Tonight's round-up replaces last night's, if that was left open, and
+    // nothing else: it is not an edition of the day and closes none of them.
+    if (mine === 'roundup'  && kindOfEdition(id) !== 'roundup') continue;
     if (mine === 'breaking' && id !== String(edition.id)) continue;
 
     out.push({

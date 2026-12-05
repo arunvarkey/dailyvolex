@@ -61,8 +61,14 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
     if (onlyPublished && !byPost.has(p.id)) continue;
     const section = sectionsById.get(p.section) || {};
     // The post was named with its story's headline; that is the link back.
-    const story = (section.stories || []).find(s => (s.display || s.headline) === p.label)
-      || (section.stories || [])[0] || {};
+    /* A round-up is a post of many stories, and it is recorded as itself.
+       Recorded as its first story — which is what "the first story of the
+       section" would make it — the record would say that story had gone out
+       again, the app would mark it Posted, and the next edition would count
+       it covered, on the strength of one line on a card. */
+    const story = p.digest ? {}
+      : (section.stories || []).find(s => (s.display || s.headline) === p.label)
+        || (section.stories || [])[0] || {};
     const post = receipt(p);
     // plan.mjs emits a section's reel directly after the post it was made
     // from, so that pairing is the one to record.
@@ -78,9 +84,10 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
          on the card, the edition it came out of, and the first card, which
          is the picture of the post. Without them the record could say that
          something went out and not show what. */
-      category: story.category || null,
+      category: story.category || (p.digest ? 'ROUND-UP' : null),
       edition: edition?.id || null,
-      cover: (p.files || [])[0] || null,
+      // The still that stands for it: a video's first file is not a picture.
+      cover: p.poster || (p.files || [])[0] || null,
       issue: issue == null ? null : Number(issue),
       mediaId: post.mediaId || null,
       permalink: post.permalink || null,
@@ -89,6 +96,9 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
       ...(reel ? { reelMediaId: reel.mediaId || null,
                    reelPermalink: reel.permalink || null } : {}),
       kind: story.kind || p.kind || null,
+      // Where it went, when that was not the feed. A story is gone in a
+      // day, and the screens that show this row need to know that it is.
+      ...(p.as ? { as: p.as } : {}),
       /* Why the ranking expected this one to be passed on.
        *
        * Recorded beside the media id so that what was predicted and what

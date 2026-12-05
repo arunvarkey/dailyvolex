@@ -66,6 +66,29 @@ posted stays posted.
 
 ---
 
+## In the evening: the day's headlines, as Stories
+
+At about half past seven in the evening in India the day's biggest stories
+are made into **Instagram Stories**: ten frames to tap through, and the same
+headlines as a 30-second video. They are on the **Specials** tab of the app,
+and an issue called "Tonight's stories" says they are ready.
+
+| Tap, or comment | What goes to your Stories |
+|---|---|
+| **Approve & post to Stories** · `/approve roundup-stories` | the ten frames, in order |
+| **Approve & post the video to Stories** · `/approve roundup-video` | the video, as one story |
+
+Post one or the other — they carry the same headlines. It goes out the
+moment you approve it and Instagram takes it down a day later. It is only
+ever put out on its own day: after midnight in India it is refused, and a
+new one is made the next evening.
+
+A story put out this way carries no sticker and no music. For those, use
+**Save** on the Specials tab and add the frames or the video to your story
+by hand.
+
+---
+
 ## Posting right now, not at 08:00
 
 Two ways, both from a phone.

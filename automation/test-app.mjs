@@ -20,7 +20,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 
@@ -66,6 +66,41 @@ const ptr = { id: edition.id, dir: latest.dir, kind: edition.kind, builtAt: edit
 writeFileSync(TODAY_FILE, JSON.stringify({ regular: ptr,
   breaking: [{ ...ptr, kind: 'breaking', builtAt: new Date(Date.now() - 5 * 60000).toISOString() }] }, null, 2) + '\n');
 
+/* Tonight's round-up, for the Specials page: an edition of its own, made
+   here out of this edition's first stories and its own cards standing in
+   for the frames. The video has gone out — the record says so — and the
+   frames have not, so the page has both states to show. Its pointer, the
+   round-up's directory and the row in the record are all put back. */
+const indiaToday = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+const RU_ID = `${indiaToday}-roundup`, RU_DIR = `data/editions/${RU_ID}`;
+const SPECIALS_FILE = join(ROOT, 'data/specials.json'), LEDGER_FILE = join(ROOT, 'data/ledger.json');
+let specialsBefore = null, ledgerBefore = null;
+try { specialsBefore = readFileSync(SPECIALS_FILE, 'utf8'); } catch { /* none yet */ }
+try { ledgerBefore = readFileSync(LEDGER_FILE, 'utf8'); } catch { /* none yet */ }
+const ruDirExisted = existsSync(join(ROOT, RU_DIR));
+const ruFrames = offered.slice(0, 4).map(p => p.files[0]);
+const ruStories = edition.sections.flatMap(s => s.stories).slice(0, 6).map((st, i) => ({
+  headline: st.display || st.headline, category: st.category || 'NEWS', desk: st.desk || 'india',
+  source: st.source, corroboration: 2, posted: i < 2 }));
+const roundup = { id: RU_ID, kind: 'roundup', day: indiaToday, builtAt: new Date(Date.now() - 6 * 60000).toISOString(),
+  warnings: [],
+  sections: [{ id: 'roundup', label: 'ROUND-UP', stories: ruStories, posts: [
+    { kind: 'carousel', as: 'story', id: 'roundup-stories', story: 'Today in 6 stories — a test', digest: true,
+      files: ruFrames, cover: ruFrames[0], poster: ruFrames[0], alts: '', caption: `${RU_DIR}/caption-roundup-stories.txt` },
+    { kind: 'video', as: 'story', id: 'roundup-video', story: 'Today in 30 seconds — a test', digest: true,
+      files: [`${RU_DIR}/roundup/video.mp4`], poster: ruFrames[0], alts: '', seconds: 30, count: 5,
+      caption: `${RU_DIR}/caption-roundup-video.txt` }] }] };
+mkdirSync(join(ROOT, RU_DIR), { recursive: true });
+writeFileSync(join(ROOT, RU_DIR, 'edition.json'), JSON.stringify(roundup, null, 2) + '\n');
+writeFileSync(join(ROOT, RU_DIR, 'caption-roundup-stories.txt'), 'Today in 6 stories.\n\n1. One\n2. Two\n');
+writeFileSync(join(ROOT, RU_DIR, 'caption-roundup-video.txt'), 'Today in 30 seconds.\n\n1. One\n');
+writeFileSync(SPECIALS_FILE, JSON.stringify({ roundup: { id: RU_ID, dir: RU_DIR, kind: 'roundup',
+  day: indiaToday, builtAt: roundup.builtAt } }, null, 2) + '\n');
+ledger.unshift({ title: 'Today in 30 seconds — a test', link: null, section: 'roundup', post: 'roundup-video',
+  category: 'ROUND-UP', edition: RU_ID, cover: ruFrames[0], mediaId: '111', kind: 'video', as: 'story',
+  permalink: 'https://www.instagram.com/stories/dailyvolex/111/', posted: new Date(Date.now() - 5 * 60000).toISOString() });
+writeFileSync(LEDGER_FILE, JSON.stringify({ posted: ledger }, null, 2) + '\n');
+
 const { server, port } = await serve(ROOT);
 const chrome = await launchChrome({ port: 9400 });
 try {
@@ -88,9 +123,11 @@ try {
     await until(`document.querySelectorAll('#todayBody details.today-post[data-id]').length > 0`));
 
   /* ── The three things it is for ─────────────────────────────── */
-  ok('there are three tabs: what to post, what was posted, and making a card',
+  ok('there are four tabs: what to post, the evening round-up, what was posted, and making a card',
     await js(`[...document.querySelectorAll('#mob-tabs .mob-tab')].map(t => t.dataset.panel).join()`)
-      === 'today,posted,editor');
+      === 'today,specials,posted,editor');
+  ok('the Specials tab is marked while tonight’s round-up has not been looked at',
+    await until(`document.querySelector('.mob-tab[data-panel="specials"]').classList.contains('has-new')`));
   ok('the tab bar sits on the bottom of the screen',
     await js(`Math.round(document.getElementById('mob-tabs').getBoundingClientRect().bottom) === innerHeight`));
 
@@ -237,6 +274,68 @@ try {
     await js(`!document.getElementById('todayPanel').classList.contains('mob-active')
       && document.getElementById('postedPanel').classList.contains('mob-active')`));
 
+  ok('a story in the record says it was a story',
+    await js(`[...document.querySelectorAll('#postedBody .posted-row .tp-kick')].some(k => /ROUND-UP · STORY/.test(k.textContent))`));
+
+  /* ── Specials: the day's headlines, as Stories ───────────────── */
+  await js(`document.querySelector('.mob-tab[data-panel="specials"]').click()`);
+  const sp = id => `document.querySelector('#specialsBody .sp-post[data-id="${id}"]')`;
+  ok('Specials shows tonight’s round-up: the frames, and the video',
+    await until(`document.querySelectorAll('#specialsBody .sp-post').length === 2`)
+    && await js(`!!${sp('roundup-stories')} && !!${sp('roundup-video')}`));
+  ok('the other pages are put away while it is shown',
+    await js(`document.getElementById('specialsPanel').classList.contains('mob-active')
+      && !document.getElementById('todayPanel').classList.contains('mob-active')
+      && !document.getElementById('postedPanel').classList.contains('mob-active')`));
+  ok('looking at it clears the mark on its tab',
+    await js(`!document.querySelector('.mob-tab[data-panel="specials"]').classList.contains('has-new')`));
+  ok('every frame it would put out is shown',
+    await js(`${sp('roundup-stories')}.querySelectorAll('.today-slides img').length`) === ruFrames.length);
+  ok('the frames are sent to Stories with one tap and no typing', (() => {
+    return js(`decodeURIComponent(${sp('roundup-stories')}.querySelector('a.today-approve').href)`)
+      .then(h => h.includes('title=/approve roundup-stories') && h.includes(`edition: ${RU_ID}`));
+  })());
+  ok('and the button says where they go',
+    /Stories/.test(await js(`${sp('roundup-stories')}.querySelector('a.today-approve').textContent`)));
+  ok('it says they go at once, and come down after a day',
+    await js(`/straight away/.test(${sp('roundup-stories')}.querySelector('.today-whennote').textContent)
+      && /a day later/.test(${sp('roundup-stories')}.querySelector('.today-whennote').textContent)`));
+  ok('what is in it is listed, with what was posted today marked',
+    await js(`${sp('roundup-stories')}.querySelectorAll('.sp-list li').length`) === ruStories.length
+    && await js(`${sp('roundup-stories')}.querySelectorAll('.sp-list li i').length`) === 2);
+  ok('the video can be watched before it is approved',
+    await js(`(() => { const v = ${sp('roundup-video')}.querySelector('video');
+      return !!v && v.controls && v.hasAttribute('playsinline') && /video\.mp4/.test(v.src); })()`));
+  ok('the one that has gone out says so, and is not offered again',
+    await js(`(() => { const v = ${sp('roundup-video')};
+      return /On your Stories/.test(v.querySelector('.today-done').textContent) && !v.querySelector('a.today-approve')
+        && /On Stories/.test(v.querySelector('.tp-state').textContent); })()`));
+  ok('and the other is told it carries the same headlines',
+    await js(`/already on your Stories/.test(${sp('roundup-stories')}.textContent)`));
+  ok('both can be saved, to be put out by hand',
+    await js(`!!document.querySelector('#specialsBody .sp-save-cards') && !!document.querySelector('#specialsBody .sp-save-video')`));
+  // Send the frames — without leaving the page, which is what the link would do.
+  await js(`(() => { const a = ${sp('roundup-stories')}.querySelector('a.today-approve');
+    a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); })()`);
+  ok('after the tap it says what the second tap is',
+    await until(`/Opened on GitHub/.test(${sp('roundup-stories')}?.textContent || '')`)
+    && await js(`/Sent/.test(${sp('roundup-stories')}.querySelector('.tp-state').textContent)`));
+  ok('a tap on Specials does not mark anything on Today as sent',
+    await js(`!Object.keys((JSON.parse(localStorage.getItem('dv-sent') || '{}')['${edition.id}']) || {}).includes('roundup-stories')`));
+
+  // The next day. The same round-up is still what the pointer names.
+  {
+    const yesterday = new Date(Date.now() + 330 * 60000 - 86400000).toISOString().slice(0, 10);
+    writeFileSync(join(ROOT, RU_DIR, 'edition.json'), JSON.stringify({ ...roundup, day: yesterday }, null, 2) + '\n');
+    await js(`document.getElementById('refreshSpecials').click()`);
+    ok('a round-up of another day is shown, and not offered',
+      await until(`/Last time/.test(document.getElementById('specialsBody').textContent)`)
+      && await js(`!document.querySelector('#specialsBody a.today-approve') && !document.querySelector('#specialsBody a[data-approve]')
+        && /only ever goes out on its own day/.test(${sp('roundup-stories')}.textContent)`));
+    ok('and the page says when tonight’s is made',
+      await js(`/is made|being made|was made today/.test(document.querySelector('#specialsBody .today-empty')?.textContent || '')`));
+  }
+
   /* ── Making a card ──────────────────────────────────────────── */
   await js(`document.querySelector('.mob-tab[data-panel="editor"]').click()`);
   await wait(200);
@@ -347,6 +446,10 @@ try {
   server.close();
   if (heldBefore != null) writeFileSync(HELD_FILE, heldBefore);
   if (todayBefore != null) writeFileSync(TODAY_FILE, todayBefore);
+  if (ledgerBefore != null) writeFileSync(LEDGER_FILE, ledgerBefore);
+  if (specialsBefore != null) writeFileSync(SPECIALS_FILE, specialsBefore);
+  else rmSync(SPECIALS_FILE, { force: true });
+  if (!ruDirExisted) rmSync(join(ROOT, RU_DIR), { recursive: true, force: true });
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

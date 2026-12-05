@@ -462,6 +462,26 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
   border-radius:8px;padding:.5rem .6rem}
 .today-sent a{color:var(--tp);font-weight:700;white-space:nowrap}
 .today-link{display:block;text-align:center;font-size:.66rem;color:var(--ui-muted);padding:.4rem}
+/* Specials: the round-up. Two posts, shown open — there is nothing to pick
+   between, so nothing is folded away but the caption and the list. */
+#specialsBody{display:flex;flex-direction:column;gap:.5rem}
+.sp-head{padding:.6rem .55rem .45rem;display:flex;flex-direction:column;gap:.2rem}
+.sp-title{font-family:var(--font-head);font-size:1rem;font-weight:600;line-height:1.25;
+  letter-spacing:-.005em;color:var(--ui-strong);margin:0}
+.sp-note{font-size:.66rem;line-height:1.5;color:var(--ui-muted);margin:0}
+.sp-list{margin:.4rem 0 .5rem;padding:0 0 0 1.3rem;font-size:.72rem;line-height:1.45;color:var(--ui-text);
+  display:flex;flex-direction:column;gap:.3rem}
+.sp-list i{font-style:normal;font-size:.6rem;font-weight:700;color:var(--ok);margin-left:.35rem;white-space:nowrap}
+.sp-video{width:100%;max-width:300px;display:block;margin:0 auto;border-radius:12px;
+  background:var(--ui-card2);border:1px solid var(--ui-border)}
+/* A story's frame is tall: shown at the width a card is, it would be
+   taller than the screen it is being proofread on. */
+.today-slides.sp-frames img{width:112px}
+.sp-note b{color:var(--ui-strong);font-weight:700}
+/* Something is ready and has not been looked at. */
+.mob-tab{position:relative}
+.mob-tab.has-new::after{content:'';position:absolute;top:9px;left:calc(50% + 9px);width:8px;height:8px;
+  border-radius:50%;background:var(--tp);box-shadow:0 0 0 2px var(--ui-surface)}
 /* Posted: the same row, as a link out to the post. */
 #postedBody{display:flex;flex-direction:column;gap:.5rem}
 .posted-row{display:flex;align-items:flex-start;gap:.55rem;padding:.55rem;text-decoration:none;color:inherit}
@@ -769,7 +789,14 @@ aside > *, .right-panel > * { flex-shrink:0 }
   .today-head h2{font-family:var(--font-head);font-size:1.7rem;font-weight:600;
     letter-spacing:-.015em;color:var(--ui-strong)}
   .today-when{font-size:.86rem}
-  #todayBody,#postedBody{gap:.7rem}
+  #todayBody,#postedBody,#specialsBody{gap:.7rem}
+  .sp-head{padding:.85rem .8rem .6rem;gap:.3rem}
+  .sp-title{font-size:1.45rem;line-height:1.2}
+  .sp-note{font-size:.88rem}
+  .sp-list{font-size:.98rem;gap:.45rem;padding-left:1.5rem}
+  .sp-list i{font-size:.76rem}
+  .sp-video{max-width:min(62vw,270px)}
+  .today-slides.sp-frames img{width:min(62vw,270px)}
   .posted-row{padding:.8rem;gap:.8rem}
   .posted-go{font-size:1.1rem}
   .tp-when{font-size:.74rem}
@@ -1186,6 +1213,10 @@ body.headless main{padding:0!important}
   <div class="today-pull" id="todayPull" aria-hidden="true">Pull down to refresh</div>
   <div id="todayBody"><div class="today-empty">Loading today's post…</div></div>
 </div>
+<!-- Specials: the evening round-up — the day in ten cards, and as a video. -->
+<div class="today-panel" id="specialsPanel">
+  <div id="specialsBody"><div class="today-empty">Loading tonight’s round-up…</div></div>
+</div>
 <!-- Posted: the record of what went out, newest first, with how far each
      one reached once Instagram has had a day to count. -->
 <div class="today-panel" id="postedPanel">
@@ -1206,13 +1237,17 @@ body.headless main{padding:0!important}
   <button class="ed-tab" data-panel="export">Save</button>
 </div>
 
-<!-- Mobile bottom tab bar: the three things the app is for. Approving what
-     was made, seeing what went out, and making a card by hand. It used to be
-     five tabs of which four were the hand editor. -->
+<!-- Mobile bottom tab bar: the four things the app is for. Approving what
+     was made, the evening round-up, seeing what went out, and making a card
+     by hand. It used to be five tabs of which four were the hand editor. -->
 <nav id="mob-tabs">
   <button class="mob-tab active" data-panel="today">
     <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
     Today
+  </button>
+  <button class="mob-tab" data-panel="specials">
+    <svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>
+    Specials
   </button>
   <button class="mob-tab" data-panel="posted">
     <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
@@ -1469,6 +1504,23 @@ const S = {
     ],
     ticker: '', showTicker: true,
   },
+  /* The evening round-up: a cover, a card a story, a card that asks, and
+     the same day as a video. Filled from the URL by the builder; the sample
+     here is only ever seen if one of these is asked for with nothing in it. */
+  roundup: {
+    date: 'Saturday 5 December', count: 8,
+    items: ['Earthquake kills at least 40 in northern Afghanistan',
+            'Cabinet approves a port expansion scheme for the east coast',
+            'Ceasefire talks resume in Geneva after months of stalemate'],
+    n: 1, page: '2/10', category: 'WORLD',
+    headline: 'Earthquake kills at least 40 in northern Afghanistan',
+    detail: '',
+    save: 'That was today.', send: 'Send it on.', kicker: '', hint: '', story: false,
+    share: 'Know someone who missed the news today? Send them this.',
+    promise: 'The day\u2019s news, hour by hour',
+    // The video: the second being drawn, where each story starts, and them.
+    t: 0, seconds: 30, cuts: [], reel: [],
+  },
   type: 'broadsheet',
   video: null,
   customColor: '#a855f7',
@@ -1502,7 +1554,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-p'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-q'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -2154,7 +2206,8 @@ function drawBranding(theme) {
   const mark = (S.brand.handle || S.brand.name || '').trim();
   // Not on the closing card, where the handle is the headline: it was printed
   // twice, once small in the corner and once across the middle.
-  if (mark && S.layout !== 'follow') {
+  // …and not on the round-up's video, whose own head carries it.
+  if (mark && S.layout !== 'follow' && S.layout !== 'rureel') {
     ctx.save();
     /* Quiet, but present. At 34% over the old heavily-darkened photograph it
        read; over a photograph that is now allowed to keep its light it
@@ -2750,6 +2803,375 @@ function drawFollowLight(theme) {
 }
 
 /* ═══════════════════════════════════════════════
+   THE ROUND-UP — the day, once more, as one post.
+
+   A cover, a card a story, and a card that asks; and the same day as a
+   video, thirty seconds of type that moves. automation/lib/roundup.mjs
+   decides what is in it and how long each story is held. This draws it.
+
+   Paper only, and no photograph anywhere on it: every other post carries an
+   outlet's picture on its first card, and this one is the channel's own
+   page from the first card to the last. Set on the same gutter, in the same
+   three faces, with the one accent, so it reads as the same publication.
+   ═══════════════════════════════════════════════ */
+function ruGeom() {
+  const W=cv.width, H=cv.height;
+  const pad=HEADLINE.gutter[S.ratio] || HEADLINE.gutter['4:5'];
+  /* A story is not a page with a margin round it. Instagram puts the
+     account's name and the row of progress bars over the top of a story and
+     the box for a reply over the bottom, and what is under either cannot be
+     read — so on the tall frame everything sits between the two. */
+  const tall=S.ratio==='9:16';
+  return { W, H, pad, tall, maxW:W-pad*2,
+           top: tall ? 330 : Math.round(H*0.17),
+           numTop: tall ? 300 : Math.round(H*0.125),
+           foot: tall ? H-370 : H-Math.round(H*0.085) };
+}
+/* The largest size at which `text` fits `maxW` wide and `maxH` deep. */
+function ruFit(text, maxW, maxH, cap, floor, weight, family, lead) {
+  let sz=cap, lines=[];
+  for (; sz>=floor; sz-=2) {
+    ctx.font=`${weight} ${sz}px '${family}'`;
+    lines=wrapLines(text, maxW);
+    if (lines.length*sz*lead <= maxH) break;
+  }
+  return { sz:Math.max(sz, floor), lines };
+}
+
+function drawRuCover(theme) {
+  const d=S.roundup, T=typeOf(), { W,H,pad,maxW,top,foot,tall }=ruGeom();
+  ctx.save();
+  ctx.textAlign='left'; ctx.textBaseline='top';
+
+  // The day, where every other card says what desk it is from.
+  ctx.font=`700 23px '${T.mono}'`;
+  ctx.fillStyle=theme.p;
+  ctx.fillText((d.date||'').toUpperCase(), pad, top);
+
+  // The title. One word at the size of the page, and what it is under it.
+  const big=fitText('Today', maxW, 264, 160, String(T.hw), T.display);
+  ctx.font=`${T.hw} ${big}px '${T.display}'`;
+  ctx.fillStyle=inkOf(theme,1);
+  ctx.fillText('Today', pad-Math.round(big*0.03), top+42);
+  const sub=`in ${d.count} stor${String(d.count)==='1'?'y':'ies'}`;
+  const subSz=fitText(sub, maxW, 108, 60, String(T.dw), T.display);
+  // Far enough down that the tail of the y clears whatever is under it.
+  const subY=top+42+Math.round(big*0.97);
+  ctx.font=`${T.dw} ${subSz}px '${T.display}'`;
+  ctx.fillStyle=theme.p;
+  ctx.fillText(sub, pad, subY);
+
+  const ruleY=subY+Math.round(subSz*1.22)+18;
+  ctx.fillStyle=theme.p;
+  ctx.fillRect(pad, ruleY, 160, 4);
+
+  // The foot: how much more there is, and which way.
+  ctx.fillStyle=inkOf(theme,.16);
+  ctx.fillRect(pad, foot-46, maxW, 2);
+  ctx.textBaseline='alphabetic';
+  const more=(+d.count||0)-d.items.length;
+  ctx.font=`600 23px '${T.mono}'`;
+  ctx.fillStyle=softOf(theme,1);
+  if (more>0) ctx.fillText(`AND ${more} MORE`, pad, foot);
+  ctx.textAlign='right';
+  ctx.font=`700 23px '${T.mono}'`;
+  ctx.fillStyle=theme.p;
+  // Which way more is: a post is swiped, a story is tapped.
+  if (d.hint) ctx.fillText(d.hint, W-pad, foot);
+  ctx.textAlign='left'; ctx.textBaseline='top';
+
+  /* What is inside: the first stories, whole. A headline is not cut short
+     to fit a contents list — if three do not fit at a size worth reading,
+     two are shown. */
+  const listTop=ruleY+44, listH=(foot-46-36)-listTop, indent=58, lead=1.2, gap=.62;
+  const cap=tall ? 54 : 44;
+  let items=d.items.slice(0,3), sz=cap, laid=[];
+  for (;;) {
+    for (sz=cap; sz>=30; sz-=2) {
+      ctx.font=`${T.dw} ${sz}px '${T.display}'`;
+      laid=items.map(t=>wrapLines(t, maxW-indent));
+      const h=laid.reduce((a,l)=>a+l.length*sz*lead,0)+(laid.length-1)*sz*gap;
+      if (h<=listH) break;
+    }
+    if (sz>=30 || items.length<=1) break;
+    items=items.slice(0,-1);
+  }
+  sz=Math.max(sz,30);
+  let y=listTop;
+  laid.forEach((lines,i)=>{
+    ctx.font=`700 ${Math.round(sz*.6)}px '${T.mono}'`;
+    ctx.fillStyle=theme.p;
+    ctx.fillText(String(i+1), pad, y+Math.round(sz*.2));
+    ctx.font=`${T.dw} ${sz}px '${T.display}'`;
+    ctx.fillStyle=inkOf(theme,.94);
+    lines.forEach((l,k)=>ctx.fillText(l, pad+indent, y+k*sz*lead));
+    y+=lines.length*sz*lead+sz*gap;
+  });
+  ctx.restore();
+}
+
+function drawRuStory(theme) {
+  const d=S.roundup, T=typeOf(), { W,H,pad,maxW,foot,numTop,tall }=ruGeom();
+  ctx.save();
+  ctx.textBaseline='middle';
+
+  // Where this card is in the run, level with the handle.
+  if (d.page) {
+    ctx.font=`600 24px '${T.mono}'`;
+    ctx.fillStyle=softOf(theme,.8);
+    ctx.textAlign='right';
+    ctx.fillText(d.page.replace('/',' / '), W-pad, H*IG_SAFE.feed.top+22);
+  }
+  ctx.textAlign='left'; ctx.textBaseline='top';
+
+  // Its number, as large as a drop capital, and the desk beside the rule.
+  const numSz=tall ? 200 : 176;
+  ctx.font=`${T.hw} ${numSz}px '${T.display}'`;
+  ctx.fillStyle=theme.p;
+  ctx.fillText(String(d.n||''), pad-Math.round(numSz*0.03), numTop);
+  const kickY=numTop+Math.round(numSz*0.98)+6;
+  ctx.font=`700 23px '${T.mono}'`;
+  ctx.fillStyle=theme.p;
+  ctx.fillText((d.category||'').toUpperCase(), pad, kickY);
+
+  /* The line an outlet published about it, at the foot — the same place the
+     text page of a post keeps its running foot, so the two pages share a
+     grid. Without one the headline has the page. */
+  let bottom=foot+10;
+  if (d.detail) {
+    const fs=tall ? 36 : 31, flh=tall ? 50 : 44;
+    ctx.font=`500 ${fs}px '${T.body}'`;
+    const fl=wrapLines(d.detail, maxW).slice(0,5);
+    const fh=fl.length*flh, ft=bottom-fh;
+    ctx.fillStyle=`rgba(${theme.pr},.9)`;
+    ctx.fillRect(pad, ft-32, 56, 3);
+    ctx.fillStyle=softOf(theme,1);
+    fl.forEach((l,i)=>ctx.fillText(l, pad, ft+i*flh));
+    bottom=ft-32-Math.round(H*0.04);
+  }
+
+  const first=kickY+50;
+  const { sz, lines }=ruFit(d.headline||'', maxW, bottom-first, tall ? 128 : 118, 46, T.hw, T.display, 1.05);
+  ctx.font=`${T.hw} ${sz}px '${T.display}'`;
+  ctx.fillStyle=inkOf(theme,1);
+  lines.forEach((l,i)=>ctx.fillText(l, pad, first+i*sz*1.05));
+  ctx.restore();
+}
+
+function drawRuClose(theme) {
+  const d=S.roundup, T=typeOf(), { H,pad,maxW,top,foot }=ruGeom();
+  const handle=S.brand.handle || '@dailyvolex';
+  ctx.save();
+  ctx.textAlign='left'; ctx.textBaseline='top';
+
+  ctx.font=`700 23px '${T.mono}'`;
+  ctx.fillStyle=theme.p;
+  ctx.fillText((d.kicker||'THAT WAS TODAY').toUpperCase(), pad, top);
+
+  // The two things a round-up is for, said as plainly as a headline.
+  const sz=Math.min(fitText(d.save||'', maxW, 156, 70, String(T.hw), T.display),
+                    fitText(d.send||'', maxW, 156, 70, String(T.hw), T.display));
+  const y1=top+58;
+  ctx.font=`${T.hw} ${sz}px '${T.display}'`;
+  ctx.fillStyle=inkOf(theme,1);
+  ctx.fillText(d.save||'', pad-Math.round(sz*0.02), y1);
+  ctx.fillStyle=theme.p;
+  ctx.fillText(d.send||'', pad-Math.round(sz*0.02), y1+sz*1.02);
+
+  const ruleY=y1+sz*2.04+34;
+  ctx.fillStyle=theme.p;
+  ctx.fillRect(pad, ruleY, 160, 4);
+
+  ctx.font=`${T.dw} 52px '${T.display}'`;
+  ctx.fillStyle=inkOf(theme,.92);
+  wrapLines(d.share||'', maxW).slice(0,4).forEach((l,i)=>ctx.fillText(l, pad, ruleY+44+i*62));
+
+  // The foot: what they do.
+  ctx.fillStyle=inkOf(theme,.16);
+  ctx.fillRect(pad, foot-46, maxW, 2);
+  const line=(d.promise||'').toUpperCase();
+  const fSz=fitText(line, maxW, 23, 14, '600', T.mono);
+  ctx.font=`600 ${fSz}px '${T.mono}'`;
+  ctx.fillStyle=softOf(theme,1);
+  ctx.textBaseline='alphabetic';
+  ctx.fillText(line, pad, foot);
+  // And above it, as a second, quieter headline: follow, and whom.
+  const fw=fitText(`Follow ${handle}`, maxW, 70, 40, String(T.hw), T.display);
+  ctx.font=`${T.hw} ${fw}px '${T.display}'`;
+  ctx.fillStyle=inkOf(theme,1);
+  ctx.fillText('Follow ', pad, foot-46-40);
+  const fx=pad+ctx.measureText('Follow ').width;
+  ctx.fillStyle=theme.p;
+  ctx.fillText(handle, fx, foot-46-40);
+  ctx.restore();
+}
+
+/* ── The video ────────────────────────────────────────────────────
+ *
+ * One function of time. `S.roundup.t` is the second being drawn; the
+ * builder steps it a frame at a time and takes each frame, so the film is
+ * exactly what this draws and the same every time it is made.
+ *
+ * Everything sits inside what Instagram leaves uncovered on a Reel — its
+ * own buttons run down the right and its caption along the bottom — and the
+ * title sits in the middle 4:5 of the frame, because that is the part of
+ * the first frame a profile grid shows.
+ *
+ * Type that arrives, is read, and leaves. Nothing zooms, nothing spins, no
+ * photograph moves and nobody speaks: the first video this channel made was
+ * a still with a slow push on it and a synthetic voice over the top, and it
+ * looked like what it was.
+ */
+const ruEaseOut=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const ruEaseIn=x=>Math.pow(Math.min(Math.max(x,0),1),3);
+const _ruLaid=new Map();
+
+function drawRuReel(theme) {
+  const d=S.roundup, T=typeOf(), W=cv.width, H=cv.height;
+  const z=IG_SAFE['9:16'], pad=HEADLINE.gutter['9:16'];
+  /* As a story it is covered differently from a Reel: nothing runs down
+     the right, and the account's name and Instagram's own progress bars
+     take more of the top. */
+  const right=d.story ? W-pad : Math.round(W*(1-z.right)), maxW=right-pad;
+  const safeTop=d.story ? 250 : Math.round(H*z.top), safeBottom=Math.round(H*(1-z.bottom));
+  const t=Math.max(0, +d.t||0), cuts=d.cuts||[], n=Math.max(0, cuts.length-1);
+  const total=+d.seconds||30, intro=cuts[0] ?? total, outroAt=cuts[n] ?? total;
+  const handle=S.brand.handle || '@dailyvolex';
+  ctx.save();
+  ctx.textAlign='left'; ctx.textBaseline='top';
+
+  /* The head of every frame: how far through it is, a segment a story, and
+     whose it is. A viewer who can see the end coming stays for it. */
+  const barY=safeTop+30, gap=10, segW=n ? (maxW-gap*(n-1))/n : maxW;
+  for (let i=0;i<Math.max(n,1);i++) {
+    const x=pad+i*(segW+gap);
+    ctx.fillStyle=inkOf(theme,.14);
+    ctx.fillRect(x, barY, segW, 6);
+    const a=n ? cuts[i] : 0, b=n ? cuts[i+1] : total;
+    const p=t>=outroAt ? 1 : Math.min(Math.max((t-a)/(b-a),0),1);
+    if (p>0) { ctx.fillStyle=theme.p; ctx.fillRect(x, barY, segW*p, 6); }
+  }
+  ctx.font=`600 24px '${T.mono}'`;
+  ctx.fillStyle=softOf(theme,.85);
+  ctx.fillText(handle, pad, barY+28);
+  ctx.textAlign='right';
+  ctx.fillText((d.date||'').toUpperCase(), right, barY+28);
+  ctx.textAlign='left';
+
+  const bandTop=safeTop+150, bandBottom=safeBottom-40;
+
+  if (t<intro) {
+    /* The title. Whole on the very first frame — that frame is the cover —
+       and gone a third of a second before the first story. */
+    const out=ruEaseIn((t-(intro-0.32))/0.32);
+    const big=fitText('Today', maxW, 300, 160, String(T.hw), T.display);
+    const sub=`in ${Math.round(total)} seconds`;
+    const subSz=fitText(sub, maxW, 124, 60, String(T.dw), T.display);
+    const blockH=40+big*1.02+subSz*1.22+18+4+56+30;
+    const y0=Math.round(H/2-blockH/2)-out*40;
+    ctx.globalAlpha=1-out;
+    ctx.font=`700 26px '${T.mono}'`;
+    ctx.fillStyle=theme.p;
+    ctx.fillText((d.date||'').toUpperCase(), pad, y0);
+    ctx.font=`${T.hw} ${big}px '${T.display}'`;
+    ctx.fillStyle=inkOf(theme,1);
+    ctx.fillText('Today', pad-Math.round(big*0.03), y0+40);
+    // Far enough down that the tail of the y clears the line under it.
+    const subY=y0+40+Math.round(big*1.02);
+    ctx.font=`${T.dw} ${subSz}px '${T.display}'`;
+    ctx.fillStyle=theme.p;
+    ctx.fillText(sub, pad, subY);
+    const ruleY=subY+Math.round(subSz*1.22)+18;
+    // The rule runs out across the frame while the title is up.
+    ctx.fillRect(pad, ruleY, 160+(maxW-160)*ruEaseOut(t/Math.max(intro-0.4,0.4)), 4);
+    ctx.font=`600 28px '${T.mono}'`;
+    ctx.fillStyle=softOf(theme,1);
+    ctx.fillText(`${n} STOR${n===1?'Y':'IES'}`, pad, ruleY+34);
+  } else if (t<outroAt) {
+    let i=0;
+    while (i<n-1 && t>=cuts[i+1]) i++;
+    const item=d.reel[i] || { category:'', headline:'' };
+    const u=t-cuts[i], left=cuts[i+1]-t;
+    const out=ruEaseIn((0.26-left)/0.26);
+
+    const numSz=230, kickGap=14, kickSz=26, headGap=40, lead=1.06;
+    const headMax=(bandBottom-bandTop)-(numSz*0.98+kickGap+kickSz+headGap);
+    let laid=_ruLaid.get(i+'|'+item.headline);
+    if (!laid) {
+      laid=ruFit(item.headline||'', maxW, headMax, 108, 52, T.hw, T.display, lead);
+      _ruLaid.set(i+'|'+item.headline, laid);
+    }
+    const blockH=numSz*0.98+kickGap+kickSz+headGap+laid.lines.length*laid.sz*lead;
+    // A little above the middle, where the eye puts the middle.
+    const y0=Math.round(bandTop+((bandBottom-bandTop)-blockH)*0.4)-out*34;
+
+    const aN=ruEaseOut(u/0.4)*(1-out);
+    ctx.globalAlpha=aN;
+    ctx.font=`${T.hw} ${numSz}px '${T.display}'`;
+    ctx.fillStyle=theme.p;
+    ctx.fillText(String(i+1), pad-Math.round(numSz*0.03), y0+(1-ruEaseOut(u/0.4))*26);
+
+    const aK=ruEaseOut((u-0.08)/0.4)*(1-out);
+    const kickY=y0+numSz*0.98+kickGap;
+    ctx.globalAlpha=aK;
+    ctx.font=`700 ${kickSz}px '${T.mono}'`;
+    ctx.fillStyle=theme.p;
+    ctx.fillText((item.category||'').toUpperCase(), pad, kickY);
+
+    // The headline, a line at a time, each a beat behind the one above.
+    const headY=kickY+kickSz+headGap;
+    ctx.font=`${T.hw} ${laid.sz}px '${T.display}'`;
+    ctx.fillStyle=inkOf(theme,1);
+    laid.lines.forEach((l,k)=>{
+      const e=ruEaseOut((u-0.16-k*0.075)/0.46);
+      ctx.globalAlpha=e*(1-out);
+      ctx.fillText(l, pad, headY+k*laid.sz*lead+(1-e)*24);
+    });
+  } else {
+    /* The ask. It arrives in three beats and then holds: the last frame is
+       what is on the screen while somebody decides whether to send it. */
+    const u=t-outroAt;
+    const e1=ruEaseOut(u/0.45), e2=ruEaseOut((u-0.18)/0.5), e3=ruEaseOut((u-0.5)/0.6);
+    const hSz=fitText(handle, maxW, 150, 56, String(T.hw), T.display);
+    ctx.font=`${T.dw} 58px '${T.display}'`;
+    const sl=wrapLines(d.share||'', maxW).slice(0,4);
+    const blockH=26+36+hSz*2.04+34+4+40+44+70+sl.length*68;
+    const y0=Math.round(bandTop+((bandBottom-bandTop)-blockH)*0.4);
+
+    ctx.globalAlpha=e1;
+    ctx.font=`700 26px '${T.mono}'`;
+    ctx.fillStyle=theme.p;
+    ctx.fillText('FOR MORE LIKE THIS', pad, y0);
+
+    const y1=y0+26+36;
+    ctx.globalAlpha=e2;
+    ctx.font=`${T.hw} ${hSz}px '${T.display}'`;
+    ctx.fillStyle=inkOf(theme,1);
+    ctx.fillText('Follow', pad-Math.round(hSz*0.02), y1+(1-e2)*22);
+    ctx.fillStyle=theme.p;
+    ctx.fillText(handle, pad-Math.round(hSz*0.02), y1+hSz*1.02+(1-e2)*22);
+    const ruleY=y1+hSz*2.04+34;
+    ctx.fillRect(pad, ruleY, Math.round(160*e2), 4);
+    ctx.font=`400 44px '${T.body}'`;
+    ctx.fillStyle=softOf(theme,1);
+    ctx.fillText(d.promise||'', pad, ruleY+40);
+
+    ctx.globalAlpha=e3;
+    ctx.font=`${T.dw} 58px '${T.display}'`;
+    ctx.fillStyle=inkOf(theme,.94);
+    sl.forEach((l,k)=>ctx.fillText(l, pad, ruleY+40+44+70+k*68+(1-e3)*18));
+  }
+  ctx.restore();
+}
+/* One frame of the video, for the builder: the second to draw, and the
+   picture of it. */
+window.dvFrame=(t, quality=0.92)=>{
+  S.roundup.t=+t||0;
+  drawScene(THEMES[S.theme], false);
+  return cv.toDataURL('image/jpeg', quality);
+};
+
+/* ═══════════════════════════════════════════════
    LAYOUT: DETAIL — card 2 of a post.
 
    The first card is a headline over a photograph: it earns the swipe. This
@@ -3236,6 +3658,10 @@ function drawScene(theme, withGuides) {
     case 'quote':    drawQuote(theme);    break;
     case 'detail':   drawDetail(theme);   break;
     case 'follow':   drawFollow(theme);   break;
+    case 'rucover':  drawRuCover(theme);  break;
+    case 'rustory':  drawRuStory(theme);  break;
+    case 'ruclose':  drawRuClose(theme);  break;
+    case 'rureel':   drawRuReel(theme);   break;
   }
   /* Last, over everything.
    *
@@ -4521,6 +4947,10 @@ function drawExportFrame(theme, frame) {
     case 'quote':    drawQuote(theme);    break;
     case 'detail':   drawDetail(theme);   break;
     case 'follow':   drawFollow(theme);   break;
+    case 'rucover':  drawRuCover(theme);  break;
+    case 'rustory':  drawRuStory(theme);  break;
+    case 'ruclose':  drawRuClose(theme);  break;
+    case 'rureel':   drawRuReel(theme);   break;
   }
 }
 
@@ -4801,7 +5231,8 @@ function applyUrlStory() {
      headline card and the only clue was that card 2 looked like card 1.
      An unknown layout now says so in the console. */
   set('layout', v => {
-    if (['breaking','stories','facts','quote','detail','follow'].includes(v)) S.layout = v;
+    if (['breaking','stories','facts','quote','detail','follow',
+         'rucover','rustory','ruclose','rureel'].includes(v)) S.layout = v;
     else console.warn(`unknown layout "${v}" — drawing ${S.layout} instead`);
   });
   set('handle', v => S.brand.handle = v.slice(0,40));
@@ -4882,6 +5313,37 @@ function applyUrlStory() {
   set('stat',    v => S.quote.stat    = v.slice(0,20));
   set('statlabel', v => S.quote.label = v.slice(0,60));
   set('context', v => S.quote.context = v.slice(0,200));
+
+  /* The round-up. Its own fields, so nothing here can leak into a story
+     card or be left over from one: the sample text is cleared first, as it
+     is for the text page above. */
+  if (S.layout.startsWith('ru')) {
+    const R = S.roundup;
+    R.items = []; R.detail = ''; R.reel = []; R.cuts = []; R.page = ''; R.hint = ''; R.kicker = '';
+    set('date',     v => R.date = v.slice(0,40));
+    set('count',    v => R.count = Math.max(1, Math.min(20, parseInt(v, 10) || 1)));
+    set('n',        v => R.n = Math.max(1, Math.min(20, parseInt(v, 10) || 1)));
+    set('page',     v => R.page = /^\d{1,2}\/\d{1,2}$/.test(v) ? v : '');
+    set('category', v => R.category = v.slice(0,40));
+    set('headline', v => R.headline = v.slice(0,240));
+    set('detail',   v => R.detail = v.slice(0,320));
+    set('kicker',   v => R.kicker = v.slice(0,40));
+    set('hint',     v => R.hint = v.slice(0,24));
+    set('as',       v => R.story = v === 'story');
+    set('save',     v => R.save = v.slice(0,40));
+    set('send',     v => R.send = v.slice(0,40));
+    set('share',    v => R.share = v.slice(0,120));
+    set('promise',  v => R.promise = v.slice(0,80));
+    const ru = q.getAll('ruitem').filter(Boolean).slice(0,8).map(v => v.slice(0,280));
+    if (S.layout === 'rureel') {
+      // "LABEL<unit separator>headline" — a character no headline carries.
+      R.reel = ru.map(v => { const i = v.indexOf('\u001f');
+        return i < 0 ? { category:'', headline:v } : { category:v.slice(0,i).slice(0,40), headline:v.slice(i+1) }; });
+      set('seconds', v => R.seconds = Math.max(5, Math.min(90, parseFloat(v) || 30)));
+      set('cuts', v => R.cuts = v.split(',').map(Number).filter(Number.isFinite).slice(0,12));
+      R.t = 0;
+    } else R.items = ru;
+  }
 
   // The ticker bar is assembled from the feed rows, not from the per-layout
   // ticker string, so setting that alone left the sample prices on screen.
@@ -4989,6 +5451,10 @@ async function loadPosted() {
   const num = n => Number(n).toLocaleString('en-IN');
   const reach = x => {
     const i = x.insights;
+    // A story is up for a day and then it is gone; it is not counted the
+    // way a post is.
+    if (!i && x.as === 'story') return Date.now() - Date.parse(x.posted || 0) < 24 * 3600000
+      ? 'On your Stories for 24 hours' : 'A story — taken down after a day';
     if (!i) return Date.now() - Date.parse(x.posted || 0) < 30 * 3600000
       ? 'Numbers arrive about a day after posting' : '';
     return [
@@ -5013,7 +5479,11 @@ async function loadPosted() {
     const head = day !== lastDay
       ? `<h3 class="today-desk">${esc(day)}<span>${rows.filter(y => dayName(y.posted) === day).length} posted</span></h3>` : '';
     lastDay = day;
-    const kick = x.kind === 'correction' ? 'CORRECTION' : (x.category || LABEL[x.section] || 'POST');
+    const story = x.as === 'story';
+    const kick = x.kind === 'correction' ? 'CORRECTION'
+      : (x.category || LABEL[x.section] || 'POST') + (story ? ' · STORY' : '');
+    // A story is taken down after a day, and the way to it goes with it.
+    const link = x.permalink && !(story && Date.now() - Date.parse(x.posted || 0) > 24 * 3600000) ? x.permalink : '';
     const numbers = reach(x);
     const inner = `
         ${x.cover ? `<img class="tp-thumb" src="${esc(x.cover)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
@@ -5022,9 +5492,9 @@ async function loadPosted() {
           <span class="tp-head">${esc(x.title)}</span>
           ${numbers ? `<span class="tp-meta">${esc(numbers)}</span>` : ''}
         </span>
-        ${x.permalink ? '<span class="posted-go" aria-hidden="true">↗</span>' : ''}`;
-    return head + (x.permalink
-      ? `<a class="today-post posted-row" target="_blank" rel="noopener" href="${esc(x.permalink)}">${inner}</a>`
+        ${link ? '<span class="posted-go" aria-hidden="true">↗</span>' : ''}`;
+    return head + (link
+      ? `<a class="today-post posted-row" target="_blank" rel="noopener" href="${esc(link)}">${inner}</a>`
       : `<div class="today-post posted-row">${inner}</div>`);
   }).join('');
 
@@ -5245,6 +5715,8 @@ async function loadToday() {
   try {
     const r = await fetch('data/held.json' + bust, { cache: 'no-store' });
     if (r.ok) for (const e of ((await r.json()).held || [])) for (const p of (e.posts || [])) {
+      // Not the round-up's: it goes to Stories, which is not this line.
+      if (/-roundup$/.test(String(e.edition || ''))) continue;
       heldTotal++;
       spokenFor.push(p.due);
       if (!p.failed && Date.parse(p.due) > Date.now()) linedUp.push(p.due);
@@ -5255,7 +5727,7 @@ async function loadToday() {
   // A post that went out within the hour is spoken for too: one an hour.
   const anHour = ((T && T.GAP_MINUTES) || 60) * 60000;
   for (const row of new Set(posted.values()))
-    if (row.posted && Date.now() - Date.parse(row.posted) < anHour) spokenFor.push(row.posted);
+    if (row.posted && row.as !== 'story' && Date.now() - Date.parse(row.posted) < anHour) spokenFor.push(row.posted);
 
   /* A time, by the clock on this phone — and what that is in India, if the
      phone is somewhere else. It used to be India's time first, and on a row
@@ -5906,7 +6378,10 @@ if (HEADLESS) {
     const at = document.querySelector('.mob-tab.active')?.dataset.panel;
     if (at === 'today') loadToday();
     else if (at === 'posted') loadPosted();
+    else if (at === 'specials') loadSpecials();
+    markSpecialsTab();
   });
+  markSpecialsTab();
   window.addEventListener('online', () => loadToday());
 
   /* News arrives through the day, and the screen has to keep up with it
@@ -5920,6 +6395,8 @@ if (HEADLESS) {
     if (document.body.classList.contains('in-editor') || document.body.classList.contains('has-picked')) return;
     const at = document.querySelector('.mob-tab.active')?.dataset.panel;
     if (at === 'today') loadToday();
+    // The round-up arrives in the evening while the app is open on Today.
+    markSpecialsTab();
   }, 4 * 60000);
 
   (() => {
@@ -6017,6 +6494,351 @@ if (HEADLESS) {
 probeCodecs();
 
 /* ═══════════════════════════════════════════════
+   SPECIALS
+   What is not one story's post: the evening round-up — the day's headlines,
+   to go out as Instagram Stories. Ten frames to tap through, and the same
+   headlines as a thirty-second video. Made once a day, at about half past
+   seven in the evening in India, by automation/roundup.mjs.
+
+   Stories, not the feed and not a Reel: a Reel that says "today" is still
+   being shown to strangers next week, and a story is gone in a day, which
+   is how long a day's headlines are worth.
+
+   Its own page, because it is a different decision from the one Today asks
+   for. Today is a list to pick from, all day. This is one thing, once, in
+   the evening: look at it, and put it out or do not.
+
+   Nothing here can post. As everywhere in this app, the button opens GitHub
+   with the approval written out, and it is sent by the owner there.
+   ═══════════════════════════════════════════════ */
+async function loadSpecials() {
+  const body = document.getElementById('specialsBody');
+  if (!body || HEADLESS) return;
+  const REPO = 'arunvarkey/dailyvolex';
+  const bust = '?t=' + Date.now();
+  const esc = v => String(v==null?'':v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  // The day, and the time of day, in India — where the round-up's day is.
+  const indiaDay = t => new Date(new Date(t).getTime() + 330 * 60000).toISOString().slice(0, 10);
+  const nowMin = (() => { const d = new Date(Date.now() + 330 * 60000); return d.getUTCHours() * 60 + d.getUTCMinutes(); })();
+  const istToday = m => new Date(Date.parse(indiaDay(Date.now()) + 'T00:00:00Z') + (m - 330) * 60000);
+  // When it is made, and the last it would be: automation/lib/roundup.mjs.
+  const BUILD = 19 * 60 + 30, UNTIL = 21 * 60 + 45;
+
+  /* The publisher's own rules for when a post goes out, loaded as the Today
+     page loads them, so this page cannot come to a different answer. */
+  let T = window.__dvTiming || null;
+  if (!T) try {
+    const src = await (await fetch('automation/lib/timing.mjs?v=' + encodeURIComponent(window.BUILD || ''))).text();
+    const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    try { T = window.__dvTiming = await import(url); } finally { URL.revokeObjectURL(url); }
+  } catch (e) { /* the buttons still work; they just do not say when */ }
+  const here = iso => new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+    .toLowerCase().replace(/\s+/g, ' ');
+  const abroad = !!T && here(Date.now()) !== T.indiaClock(Date.now());
+  const bothClocks = iso => (!T || !abroad) ? here(iso) : `${here(iso)} (${T.indiaClock(iso)} in India)`;
+
+  let data = null;
+  try {
+    const r = await fetch('data/specials.json' + bust, { cache: 'no-store' });
+    const ptr = r.ok ? ((await r.json()).roundup || null) : null;
+    if (ptr && ptr.dir) {
+      const e = await fetch(ptr.dir + '/edition.json' + bust, { cache: 'no-store' });
+      if (e.ok) data = await e.json();
+    }
+  } catch (e) { /* none yet is where this starts */ }
+
+  const today = indiaDay(Date.now());
+  const tonight = !!data && data.day === today;
+  const dayWords = d => { const x = new Date(d + 'T12:00:00Z');
+    return isNaN(x) ? '' : x.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); };
+
+  const made = `at about ${bothClocks(istToday(BUILD))}`;
+  const waitingHtml = tonight ? ''
+    : nowMin < BUILD
+      ? `<div class="today-empty">Tonight’s round-up is made <b>${esc(made)}</b>.<br>
+           It will be here, ready to go out as Stories.</div>`
+    : nowMin < UNTIL
+      ? `<div class="today-empty">Tonight’s round-up is being made — any minute now.<br>
+           It needs at least five stories in the day to make one.</div>`
+      : `<div class="today-empty">No round-up was made today.<br>
+           The next is made tomorrow ${esc(made)}.</div>`;
+
+  const frame = inner => {
+    body.innerHTML = `
+      <div class="today-head">
+        <h2>Specials</h2>
+        <button type="button" class="today-refresh" id="refreshSpecials" aria-label="Check for tonight’s round-up">Refresh</button>
+      </div>
+      <p class="today-sub">The day’s headlines as Instagram Stories, made every evening. Our own pages of
+        type, no photographs — and gone after a day, so nobody is shown “today” next week.</p>
+      ${inner}`;
+    const again = document.getElementById('refreshSpecials');
+    if (again) again.addEventListener('click', () => { again.textContent = 'Checking…'; again.disabled = true; loadSpecials(); });
+  };
+
+  // Seen: the dot on the tab is for a round-up that has not been looked at.
+  try { if (tonight) localStorage.setItem('dv-specials-seen', data.id); } catch (e) {}
+  const tab = document.querySelector('.mob-tab[data-panel="specials"]');
+  if (tab) tab.classList.remove('has-new');
+
+  if (!data) { frame(waitingHtml); return; }
+
+  const sec = (data.sections || [])[0] || {};
+  const cards = (sec.posts || []).find(p => p.kind === 'carousel') || null;
+  const video = (sec.posts || []).find(p => p.kind === 'video') || null;
+  const stories = sec.stories || [];
+  const v = '?v=' + encodeURIComponent(data.builtAt || data.id || '');
+
+  const textOf = async p => { if (!p || !p.caption) return '';
+    try { const r = await fetch(p.caption + v); return r.ok ? (await r.text()).trim() : ''; } catch (e) { return ''; } };
+  const [capCards, capVideo] = await Promise.all([textOf(cards), textOf(video)]);
+
+  /* What has gone out, and what is lined up — the record and the list of
+     held posts, read as the Today page reads them. A round-up is recorded
+     as itself, by its edition and its post. */
+  const posted = new Map(), heldPosts = new Map(), spokenFor = [];
+  try {
+    const r = await fetch('data/ledger.json' + bust, { cache: 'no-store' });
+    if (r.ok) for (const row of ((await r.json()).posted || [])) {
+      if (row.edition === data.id && row.post) posted.set(row.post, row);
+      if (row.posted && T && Date.now() - Date.parse(row.posted) < T.GAP_MINUTES * 60000) spokenFor.push(row.posted);
+    }
+  } catch (e) { /* nothing posted yet */ }
+  try {
+    const r = await fetch('data/held.json' + bust, { cache: 'no-store' });
+    if (r.ok) for (const e of ((await r.json()).held || [])) for (const p of (e.posts || [])) {
+      spokenFor.push(p.due);
+      if (e.edition === data.id) heldPosts.set(p.id, { due: p.due, runUrl: e.runUrl || '', failed: !!p.failed });
+    }
+  } catch (e) { /* nothing held */ }
+
+  /* "Sent": the phone's own memory of a tap, until the record of it arrives.
+     Kept apart from the Today page's, which holds one edition's taps and
+     would be written over by this one's. */
+  const SENT_KEY = 'dv-sent-specials', SENT_FOR = 15 * 60000, SENT_SLOW = 4 * 60000;
+  const readSent = () => { try { return (JSON.parse(localStorage.getItem(SENT_KEY) || '{}')[data.id]) || {}; } catch (e) { return {}; } };
+  const markSent = ids => { try { const mine = readSent(); for (const id of ids) mine[id] = Date.now();
+    localStorage.setItem(SENT_KEY, JSON.stringify({ [data.id]: mine })); } catch (e) {} };
+  const sentMap = readSent();
+  const lapsed = h => h && (h.failed || Date.now() - Date.parse(h.due) > 20 * 60000);
+  const sentAt = p => { if (heldPosts.get(p.id)) return 0; const t = sentMap[p.id]; return t && Date.now() - t < SENT_FOR ? t : 0; };
+
+  const approveUrl = words =>
+    `https://github.com/${REPO}/issues/new`
+    + `?title=${encodeURIComponent('/approve ' + words)}`
+    + `&body=${encodeURIComponent(`edition: ${data.id}\n\nApproved from the DailyVolex app.`)}`;
+  const wouldGo = id => { if (!T) return null;
+    try { return T.decide([id], { now: Date.now(), kind: 'roundup', taken: spokenFor })[0]; } catch (e) { return null; } };
+
+  const actionHtml = (post, what) => {
+    const done = posted.get(post.id);
+    if (done) return `<div class="today-done">✓ On your Stories${done.posted
+        ? ' since ' + esc(here(done.posted)) : ''}${done.permalink && Date.now() - Date.parse(done.posted || 0) < 24 * 3600000
+        ? ` <a target="_blank" rel="noopener" href="${esc(done.permalink)}">see it on Instagram</a>` : ''}</div>`;
+    // A round-up says "today" on its first card. The publisher refuses it on
+    // any other day, so this does not offer it.
+    if (!tonight) return `<div class="today-sent"><b>This was ${esc(dayWords(data.day))}’s, and it did not go out.</b>
+        A round-up only ever goes out on its own day. Tonight’s is made ${esc(made)}.</div>`;
+    const nowLink = label => `<a data-approve="${esc(post.id)}" target="_blank" rel="noopener"
+        href="${approveUrl(post.id + ' now')}">${label}</a>`;
+    const held = heldPosts.get(post.id);
+    if (held && lapsed(held)) return `<div class="today-sent"><b>${held.failed ? 'Did not go out' : 'Was due'} at ${esc(bothClocks(held.due))}${
+        held.failed ? '.' : ' and has not gone out.'}</b> ${held.runUrl ? `<a target="_blank" rel="noopener"
+        href="${esc(held.runUrl)}">See what happened</a> · ` : ''}${nowLink('Post it now')}</div>`;
+    if (held) return `<div class="today-sent"><b>Not posted yet — goes out at ${esc(bothClocks(held.due))}</b>${
+        T ? ', ' + esc(T.fromNow(held.due)) : ''}. Approved; nothing more to do.
+        ${held.runUrl ? `<a target="_blank" rel="noopener" href="${esc(held.runUrl)}">Stop it</a>` : ''}</div>
+      <a class="today-btn ghost today-now" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
+         href="${approveUrl(post.id + ' now')}">Post ${what} now</a>`;
+    const sent = sentAt(post);
+    if (sent && Date.now() - sent > SENT_SLOW) return `<div class="today-sent"><b>GitHub has not received this.</b>
+        Tapping Post only opens GitHub with the approval filled in — it is sent when you press the green
+        <b>Create</b> button on that page.
+        <a data-approve="${esc(post.id)}" target="_blank" rel="noopener" href="${approveUrl(post.id)}">Open it again</a></div>`;
+    if (sent) return `<div class="today-sent"><b>Opened on GitHub.</b> Press the green <b>Create</b> button there
+        if you have not — that is what sends it. This will say when it goes out a minute or two after.
+        <a data-approve="${esc(post.id)}" target="_blank" rel="noopener" href="${approveUrl(post.id)}">Open it again</a></div>`;
+    const go = wouldGo(post.id);
+    /* A story is not in the feed, so it does not take a place in the line
+       of posts: it goes when it is approved. The publisher's own rule is
+       asked all the same, so that if it ever changes this says so. */
+    const when = go && go.held
+      ? `Goes to Stories at <b>${esc(bothClocks(go.due))}</b>, ${esc(T.fromNow(go.due))}.`
+      : 'Goes to Stories straight away, and Instagram takes it down a day later.';
+    return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
+       href="${approveUrl(post.id)}">Approve &amp; post ${what}</a>
+      <p class="today-whennote">${when}${go && go.held ? ` ${nowLink('Post it this minute instead')}` : ''}</p>`;
+  };
+  const stateOf = post => posted.get(post.id) ? '<i class="tp-state ok">On Stories</i>'
+    : !tonight ? ''
+    : heldPosts.get(post.id) ? `<i class="tp-state wait">${lapsed(heldPosts.get(post.id)) ? 'Did not go out'
+        : 'Goes out ' + esc(here(heldPosts.get(post.id).due))}</i>`
+    : sentAt(post) ? `<i class="tp-state wait">${Date.now() - sentAt(post) > SENT_SLOW ? 'Not received' : 'Sent'}</i>`
+    : '<i class="tp-state new">Ready</i>';
+
+  const nPosted = stories.filter(s => s.posted).length;
+  const listHtml = `<details class="tp-cap"><summary>What is in it</summary>
+      <ol class="sp-list">${stories.map(s => `<li>${esc(s.headline)}${s.posted ? '<i>✓ posted today</i>' : ''}</li>`).join('')}</ol>
+      <p class="sp-note">${nPosted === stories.length ? 'Every one of these you posted today.'
+        : nPosted ? `What you posted today comes first in the choosing. The other ${stories.length - nPosted}
+            were offered today and not posted; they are in because the day had more in it than went out.`
+        : 'None of these has been posted today: it is made from what was offered.'}</p></details>`;
+  const checks = (Array.isArray(data.warnings) ? data.warnings : []);
+
+  // Whichever went out, the other is the same headlines again.
+  const oneIsOut = [cards, video].filter(Boolean).some(p => posted.get(p.id));
+  const twice = p => oneIsOut && !posted.get(p.id) && tonight
+    ? `<p class="sp-note"><b>The other one is already on your Stories.</b> This carries the same headlines —
+         posting it too is the day twice.</p>` : '';
+
+  const cardsHtml = !cards ? '' : `<section class="today-post sp-post" data-id="${esc(cards.id)}">
+      <div class="sp-head">
+        <span class="tp-kick">Stories · ${cards.files.length} frames${stateOf(cards)}</span>
+        <h3 class="sp-title">${esc(cards.story || 'Today')}</h3>
+      </div>
+      <div class="tp-body">
+        <div class="today-slides sp-frames">${cards.files.map((f, i) =>
+          `<img src="${esc(f)}${v}" alt="Story frame ${i + 1}" loading="lazy">`).join('')}</div>
+        <p class="sp-note">A cover, a frame a headline, and a frame that asks people to send it on —
+          tapped through one after another, at the reader’s own pace.</p>
+        ${posted.get(cards.id) || !tonight ? '' : checks.map(c => `<div class="today-warn">${esc(c)}</div>`).join('')}
+        ${twice(cards)}
+        ${actionHtml(cards, 'to Stories')}
+        ${listHtml}
+        <div class="tp-row">
+          <button type="button" class="today-btn ghost sp-save-cards">Save ${cards.files.length} frames</button>
+          ${capCards ? '<button type="button" class="today-btn ghost sp-copy" data-which="cards">Copy the headlines</button>' : ''}
+        </div>
+      </div>
+    </section>`;
+
+  const videoHtml = !video ? (cards ? `<p class="sp-note">No video was made this time. The frames are the whole of it.</p>` : '')
+    : `<section class="today-post sp-post" data-id="${esc(video.id)}">
+      <div class="sp-head">
+        <span class="tp-kick">Or as a video story · ${Math.round(video.seconds || 30)} seconds${stateOf(video)}</span>
+        <h3 class="sp-title">${esc(video.story || 'Today in 30 seconds')}</h3>
+      </div>
+      <div class="tp-body">
+        <video class="sp-video" src="${esc(video.files[0])}${v}" controls playsinline muted
+               preload="metadata" poster="${esc(video.poster || video.cover || '')}${v}"></video>
+        <p class="sp-note">The first ${video.count || 5} headlines as moving type, as one story. It carries the
+          same headlines as the frames: post one or the other. It has no sound — to put music under it, save it
+          and add it to your story by hand in Instagram.</p>
+        ${twice(video)}
+        ${actionHtml(video, 'the video to Stories')}
+        <div class="tp-row">
+          <button type="button" class="today-btn ghost sp-save-video">Save the video</button>
+        </div>
+      </div>
+    </section>`;
+
+  const scroller = body.closest('.today-panel');
+  const scrollTop = window.__specialsEdition === data.id && scroller ? scroller.scrollTop : 0;
+  const openCaps = window.__specialsEdition === data.id
+    ? [...body.querySelectorAll('details.tp-cap')].map(d => d.open) : [];
+  window.__specialsEdition = data.id;
+
+  frame(`
+    ${tonight ? `<p class="today-made">Made ${esc(freshness(data.builtAt))} for <b>${esc(dayWords(data.day))}</b> · checked just now.
+        Nothing goes out unless you approve it.</p>`
+      : `${waitingHtml}<h3 class="today-desk">Last time<span>${esc(dayWords(data.day))}</span></h3>`}
+    ${cardsHtml}
+    ${videoHtml}
+    <a class="today-link" target="_blank" rel="noopener"
+       href="https://github.com/${REPO}/issues?q=is%3Aopen+label%3Aawaiting-approval">Open the approval issue on GitHub</a>`);
+
+  body.querySelectorAll('details.tp-cap').forEach((d, i) => { if (openCaps[i]) d.open = true; });
+  if (scroller) scroller.scrollTop = scrollTop;
+
+  // Remember the tap, so the page can say Sent when the app is come back to.
+  body.querySelectorAll('[data-approve]').forEach(a => a.addEventListener('click', () => {
+    markSent((a.dataset.approve || '').split(/\s+/).filter(Boolean));
+    setTimeout(loadSpecials, 600);
+  }));
+
+  body.querySelectorAll('.sp-copy').forEach(btn => btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.which === 'video' ? capVideo : capCards);
+      btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = 'Copy the headlines'; }, 2500);
+    } catch (e) { showToast('Could not copy — select it by hand', 4000); }
+  }));
+
+  /* The route that needs nobody's permission: save them, open Instagram,
+     add them to your story. For the video it is also the only way to put
+     music under it. */
+  const saveCards = body.querySelector('.sp-save-cards');
+  if (saveCards) saveCards.addEventListener('click', async () => {
+    const original = saveCards.textContent;
+    saveCards.disabled = true; saveCards.textContent = 'Preparing…';
+    try {
+      const files = [];
+      for (const [i, f] of cards.files.entries()) {
+        const r = await fetch(f + v);
+        if (!r.ok) throw new Error('could not read card ' + (i + 1));
+        files.push(new File([await r.blob()], `dailyvolex-roundup-${String(i + 1).padStart(2, '0')}.jpg`, { type: 'image/jpeg' }));
+      }
+      if (navigator.canShare && navigator.canShare({ files })) {
+        await navigator.share({ files, title: 'DailyVolex' });
+        showToast('Saved. Open Instagram and add them to your story in order.', 5000);
+      } else {
+        for (const f of files) {
+          const url = URL.createObjectURL(f), a = document.createElement('a');
+          a.href = url; a.download = f.name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+        }
+        showToast('Downloaded ' + files.length + ' images.', 4000);
+      }
+    } catch (e) {
+      if (!e || e.name !== 'AbortError') showToast('Could not save: ' + (e && e.message), 6000);
+    } finally { saveCards.disabled = false; saveCards.textContent = original; }
+  });
+  const saveVideo = body.querySelector('.sp-save-video');
+  if (saveVideo) saveVideo.addEventListener('click', async () => {
+    const original = saveVideo.textContent;
+    saveVideo.disabled = true; saveVideo.textContent = 'Preparing…';
+    try {
+      const r = await fetch(video.files[0] + v);
+      if (!r.ok) throw new Error('could not read the video');
+      await deliverFile(await r.blob(), `dailyvolex-today-${data.day}.mp4`, 'video/mp4',
+        'Save it, then add it to your story in Instagram', 'Downloaded the video.');
+    } catch (e) {
+      if (!e || e.name !== 'AbortError') showToast('Could not save: ' + (e && e.message), 6000);
+    } finally { saveVideo.disabled = false; saveVideo.textContent = original; }
+  });
+
+  /* While something has been sent or is about to go, look again — but not
+     under a video that is playing: redrawing the page would stop it. */
+  clearTimeout(window.__specialsPoll);
+  const moving = [cards, video].filter(Boolean).some(p => !posted.get(p.id)
+    && (sentAt(p) || (heldPosts.get(p.id) && Date.parse(heldPosts.get(p.id).due) - Date.now() < 10 * 60000 && !lapsed(heldPosts.get(p.id)))));
+  if (tonight && moving) window.__specialsPoll = setTimeout(() => {
+    const at = document.querySelector('.mob-tab.active')?.dataset.panel;
+    const playing = [...body.querySelectorAll('video')].some(x => !x.paused && !x.ended);
+    if (document.visibilityState === 'visible' && at === 'specials' && !playing) loadSpecials();
+  }, 20000);
+}
+
+/* A dot on the Specials tab while tonight's round-up is there and has not
+   been looked at. The page has no way to send a notification; this is the
+   whole of how it says "something is ready". */
+async function markSpecialsTab() {
+  if (HEADLESS) return;
+  const tab = document.querySelector('.mob-tab[data-panel="specials"]');
+  if (!tab) return;
+  try {
+    const r = await fetch('data/specials.json?t=' + Date.now(), { cache: 'no-store' });
+    const ptr = r.ok ? ((await r.json()).roundup || null) : null;
+    const today = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+    let seen = ''; try { seen = localStorage.getItem('dv-specials-seen') || ''; } catch (e) {}
+    tab.classList.toggle('has-new', !!ptr && ptr.day === today && seen !== ptr.id && !tab.classList.contains('active'));
+  } catch (e) { /* offline: no dot */ }
+}
+
+/* ═══════════════════════════════════════════════
    MOBILE TAB NAVIGATION
    ═══════════════════════════════════════════════ */
 (function initMobileTabs(){
@@ -6051,6 +6873,8 @@ probeCodecs();
     today.classList.toggle('mob-active', place==='today');
     today.classList.toggle('on', place==='today');
     if (posted) posted.classList.toggle('mob-active', place==='posted');
+    const specials = document.getElementById('specialsPanel');
+    if (specials) specials.classList.toggle('mob-active', place==='specials');
 
     if(panel==='style') aside.classList.add('mob-active');
     else if(panel==='content'||panel==='export') {
@@ -6061,6 +6885,9 @@ probeCodecs();
       rightPanel.scrollTop = 0;
     }
     if (place==='posted' && typeof loadPosted==='function') loadPosted();
+    if (place==='specials' && typeof loadSpecials==='function') loadSpecials();
+    // Leaving a video playing behind another page is a sound with no picture.
+    if (place!=='specials') document.querySelectorAll('#specialsBody video').forEach(x => { try { x.pause(); } catch (e) {} });
     if (place!=='editor' && window.dvNewerApp) window.dvNewerApp();
     setTimeout(scalePreviewer,80);
   }
@@ -6093,6 +6920,8 @@ probeCodecs();
     if(!isMobile()){
       document.getElementById('todayPanel').classList.remove('mob-active');
       if (posted) posted.classList.remove('mob-active');
+      const specials = document.getElementById('specialsPanel');
+      if (specials) specials.classList.remove('mob-active');
       aside.classList.remove('mob-active');
       rightPanel.classList.remove('mob-active');
     }

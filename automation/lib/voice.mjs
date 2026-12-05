@@ -125,6 +125,32 @@ export function namesAnOutlet(line, names = []) {
   return false;
 }
 
+/* Does this line cite a newsroom by name — "…, Xinhua reported", "according
+ * to Reuters"?
+ *
+ * namesAnOutlet above is asked about the outlets that carried THIS story.
+ * A sentence can name one that did not: a paper quoting a wire agency names
+ * the agency, and that is still another newsroom's name on a published card,
+ * which is the thing the owner asked not to see. So this is a list — the
+ * agencies and the broadcasters that get quoted — matched as written, capital
+ * letters and all, and as whole words: "Dawn" the paper is not on it, because
+ * a day also has one, and nor is anything else that is an ordinary word.
+ *
+ * A line that is refused costs a card its second sentence. That is the right
+ * way round. */
+const CITED = ['Xinhua', 'Reuters', 'AFP', 'Agence France-Presse', 'Associated Press',
+  // Not "PTI": it is also a party in Pakistan, and in the news more often.
+  'Press Trust of India', 'ANI', 'IANS', 'Bloomberg', 'BBC', 'CNN', 'CNBC', 'NDTV', 'Al Jazeera',
+  'TASS', 'Kyodo', 'Yonhap', 'CGTN', 'Global Times', 'Anadolu', 'Deutsche Welle', 'NPR',
+  'NBC News', 'ABC News', 'CBS News', 'Fox News', 'Sky News', 'New York Times', 'Washington Post',
+  'Wall Street Journal', 'Financial Times', 'The Guardian', 'The Hindu', 'Indian Express',
+  'Hindustan Times', 'Times of India', 'India Today', 'Politico', 'Axios', 'Geo News'];
+const CITED_RE = new RegExp(`(^|[^A-Za-z0-9])(${CITED
+  .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})([^A-Za-z0-9]|$)`);
+export function citesANewsroom(line) {
+  return CITED_RE.test(String(line || ''));
+}
+
 export function standfirstFor(candidates, headline, { avoid = [], statements = false } = {}) {
   let best = '';
   for (const c of candidates || []) {

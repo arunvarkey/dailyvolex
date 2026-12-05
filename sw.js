@@ -9,7 +9,7 @@
  * again" is not a workflow.
  */
 
-const VERSION = 'dv-5';
+const VERSION = 'dv-6';
 const SHELL = `shell-${VERSION}`;
 const DATA  = `data-${VERSION}`;
 
@@ -63,6 +63,10 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;   // never touch Google Fonts etc.
+
+  // A video is asked for a piece at a time, and a piece cannot be kept in
+  // this cache. Left to the browser, which knows how to play one.
+  if (url.pathname.endsWith('.mp4')) return;
 
   // Today's post and its images: fresh when there is a connection, last
   // known good when there is not.

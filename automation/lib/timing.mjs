@@ -181,7 +181,11 @@ export function sayWhen(at, now = Date.now()) {
 
 /* Does this kind of edition wait at all? */
 export function waits(editionKind) {
-  return editionKind !== 'breaking' && editionKind !== 'correction';
+  /* Nor does the evening round-up. It goes to Stories, which is not the
+     line: the half hour between posts is there so the feed is not six
+     things at once, and a story is not in the feed. It also says "today",
+     so the one thing it must never do is wait for tomorrow morning. */
+  return editionKind !== 'breaking' && editionKind !== 'correction' && editionKind !== 'roundup';
 }
 
 /* The whole decision for one approval.

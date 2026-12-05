@@ -37,7 +37,7 @@ const ok = (name, cond, detail = '') => {
 const load = f => yaml.load(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'));
 const docs = {};
 for (const f of ['daily.yml', 'approve.yml', 'token-check.yml', 'watch.yml',
-                 'correct.yml', 'insights.yml']) {
+                 'correct.yml', 'insights.yml', 'roundup.yml']) {
   try { docs[f] = load(f); ok(`${f} parses`, true); }
   catch (e) { ok(`${f} parses`, false, e.message); }
 }
@@ -409,13 +409,13 @@ ok('a failure to start the builder cannot fail the watch', (() => {
   return steps.filter(st => /catchup|createWorkflowDispatch|listWorkflowRuns/.test((st.run || '') + (st.with?.script || '')))
     .every(st => st['continue-on-error'] === true);
 })());
-/* What may start what. The watch starts the builder; the clock starts the
-   watch and its own successor. None of the three posts anything. The
-   publisher has no trigger a machine can pull — tested above — and nothing
-   anywhere tries. */
-ok('nothing starts any workflow but the builder, the watch and the clock', (() => {
+/* What may start what. The watch starts the two builders — the day's
+   editions, and the evening round-up; the clock starts the watch and its
+   own successor. None of them posts anything. The publisher has no trigger
+   a machine can pull — tested above — and nothing anywhere tries. */
+ok('nothing starts any workflow but the builders, the watch and the clock', (() => {
   const dir = join(ROOT, '.github/workflows');
-  const allowed = { 'watch.yml': ['daily.yml'], 'clock.yml': [] };
+  const allowed = { 'watch.yml': ['daily.yml', 'roundup.yml'], 'clock.yml': [] };
   const filesOk = fs.readdirSync(dir).filter(f => /\.ya?ml$/.test(f)).every(f => {
     const text = fs.readFileSync(join(dir, f), 'utf8');
     const starts = text.match(/createWorkflowDispatch[\s\S]{0,200}|actions\/workflows\/[^\s'"]+\/dispatches|gh workflow run[^\n]*|createDispatchEvent/g) || [];
@@ -507,7 +507,7 @@ ok('the ledger is what gets committed, not the receipts', (() => {
 /* ── Failure notification ─────────────────────────────────────── */
 /* The 09:03 run died at its last step and nothing said so. Unattended
    automation that fails quietly is not automation. */
-const REPORTED = ['daily.yml', 'watch.yml', 'correct.yml'];
+const REPORTED = ['daily.yml', 'watch.yml', 'correct.yml', 'roundup.yml'];
 ok('every unattended workflow reports how its run went', REPORTED.every(f => {
   const steps = Object.values(docs[f]?.jobs || {}).flatMap(j => j.steps || []);
   return steps.some(st => st.uses === './.github/actions/report-run');
@@ -1110,7 +1110,8 @@ ok('the workflow reads where the approval came from and carries it', (() => {
  * that script knows it — when main has moved under a long run it re-parents
  * the staged tree onto the new tip. So it reports the sha and the workflow
  * carries it to the offer, which is plumbing, not a decision. */
-for (const [file, job] of [['daily.yml', 'build'], ['watch.yml', null], ['correct.yml', null]]) {
+for (const [file, job] of [['daily.yml', 'build'], ['watch.yml', null], ['correct.yml', null],
+                           ['roundup.yml', 'build']]) {
   const jobs = docs[file]?.jobs || {};
   const steps = Object.values(job ? { j: jobs[job] } : jobs).flatMap(j => j?.steps || []);
   const offer = steps.find(st => /dv\.mjs offer/.test(st.run || ''));
@@ -1169,6 +1170,116 @@ ok('reaching the library reports the articles as read', (() => {
   // the library picture also turns out too small.
   return /triedArticles: !opts\.noArticlePhotos/.test(render);
 })());
+
+/* ── The evening round-up ──────────────────────────────────────────
+ *
+ * A third builder: the day's headlines, as Instagram Stories. It is held to
+ * what the other two are — it makes something and asks; it holds no secret;
+ * what it decides is decided in a module — and to one thing of its own: it
+ * goes to Stories, which is the publisher's doing and nobody else's. */
+{
+  const r = docs['roundup.yml'];
+  const steps = r?.jobs?.build?.steps || [];
+  const text = fs.readFileSync(join(ROOT, '.github/workflows/roundup.yml'), 'utf8');
+  ok('the round-up’s builder is never given the Instagram secrets',
+    !JSON.stringify(r).includes('IG_') && !/secrets\.(?!GITHUB_TOKEN)/.test(text));
+  ok('it only draws and opens an issue',
+    !JSON.stringify(r).includes('publish.mjs') && !/media_publish|graph\.facebook/.test(text));
+  ok('a run nobody started by hand makes one only if one is due', (() => {
+    const make = steps.find(st => st.id === 'make');
+    return /github\.event_name == 'schedule' \|\| inputs\.only_if_due == true/.test(make?.env?.ONLY_IF_DUE || '')
+      && /--only-if-due "\$RUNNER_TEMP\/editions\.txt"/.test(make.run)
+      && /git ls-tree -d --name-only origin\/main data\/editions\//.test(make.run)
+      && /^\s*node automation\/roundup\.mjs "\$\{DUE\[@\]\}"$/m.test(make.run);
+  })(), 'a run delivered at one in the morning would make a round-up of a day that had not happened');
+  ok('a day with nothing to round up is not a failure',
+    steps.filter(st => /push-data|dv\.mjs (offer|supersede)|issues\.create/.test((st.run || '') + (st.with?.script || '')))
+      .every(st => /steps\.make\.outputs\.empty != 'yes'/.test(st.if || '')));
+  ok('it can be made on demand by a push, as an edition can',
+    (on(r)?.push?.paths || []).join() === '.github/roundup-now' && 'workflow_dispatch' in (on(r) || {}));
+  ok('it is asked for more than once, because the schedule is not a clock',
+    (on(r)?.schedule || []).length >= 3);
+  ok('it starts from main as it is, not as it was when the run was asked for',
+    steps.some(st => /actions\/checkout/.test(st.uses || '') && st.with?.ref === 'main'));
+  ok('it does not wait in the builder’s queue, where a waiting run is dropped',
+    r?.concurrency?.group && r.concurrency.group !== docs['daily.yml']?.concurrency?.group
+    && r.concurrency['cancel-in-progress'] === false,
+    'GitHub keeps one run waiting behind a lock and cancels the rest');
+  ok('a machine with nothing to encode a video with still makes the frames', (() => {
+    const ff = steps.find(st => /ffmpeg/.test(st.run || '') && !/roundup\.mjs/.test(st.run || ''));
+    return ff?.['continue-on-error'] === true && steps.indexOf(ff) < steps.findIndex(st => st.id === 'make');
+  })());
+  ok('made again the same evening, it rewrites the offer that is open', (() => {
+    const offer = steps.find(st => /dv\.mjs offer/.test(st.run || ''));
+    const ask = steps.find(st => st.id === 'ask');
+    return /--add-to work\/open-issues\.json/.test(offer?.run || '')
+      && /--edition "\$\{\{ steps\.make\.outputs\.edition \}\}"/.test(offer.run)
+      && /issues\.update/.test(ask?.with?.script || '') && /issues\.create/.test(ask.with.script);
+  })());
+  ok('the watch starts it when it is due, and lib/roundup.mjs decides', (() => {
+    const w = docs['watch.yml']?.jobs?.watch?.steps || [];
+    const asks = w.find(st => /dv\.mjs roundupdue/.test(st.run || ''));
+    const starts = w.find(st => /workflow_id: 'roundup\.yml'[\s\S]*only_if_due: 'true'/.test(st.with?.script || '')
+      && /createWorkflowDispatch/.test(st.with.script));
+    return asks?.id === 'roundup' && asks['continue-on-error'] === true
+      && /steps\.roundup\.outputs\.start == 'yes'/.test(starts?.if || '') && starts['continue-on-error'] === true
+      && /roundupCatchUp/.test(fs.readFileSync(join(ROOT, 'automation/dv.mjs'), 'utf8'));
+  })());
+
+  /* Where it goes. The publisher is the only thing that can send a story,
+     and it sends one only for a post the plan marks as one. */
+  const pub = fs.readFileSync(join(ROOT, 'automation/publish.mjs'), 'utf8');
+  ok('a story is sent only for a post that was approved as one',
+    /const asStory = spec\.as === 'story';/.test(pub)
+    && /if \(asStory\) return publishStory\(/.test(pub)
+    && (pub.match(/media_type: 'STORIES'/g) || []).length === 2);
+  ok('every frame is made ready before any is published', (() => {
+    const fn = pub.slice(pub.indexOf('async function publishStory('));
+    const body = fn.slice(0, fn.indexOf('\n}\n'));
+    return body.indexOf('waitForContainer(frame.id') > 0
+      && body.indexOf('waitForContainer(frame.id') < body.indexOf('media_publish');
+  })(), 'half a round-up on the account is worse than none');
+  ok('what did go out is written down even when the rest did not', (() => {
+    const fn = pub.slice(pub.indexOf('async function publishStory('));
+    const body = fn.slice(0, fn.indexOf('\n}\n'));
+    return body.indexOf('await recordPublished(') > 0
+      && body.indexOf('await recordPublished(') < body.indexOf('if (failure) throw');
+  })(), 'or the next approval sends the first frames a second time');
+  ok('a story is sent no caption and no description',
+    (() => { const fn = pub.slice(pub.indexOf('async function publishStory('));
+      const body = fn.slice(0, fn.indexOf('\n}\n'));
+      return !/alt_text/.test(body) && !/caption:\s*(spec|caption)/.test(body); })());
+  ok('a video is fetched from the site only when it is the approved file, byte for byte',
+    /pinned\.hash !== onSite\.hash\) return null/.test(pub) && /createHash\('sha256'\)/.test(pub));
+
+  /* The owner's page for it. */
+  const sp = app.slice(app.indexOf('async function loadSpecials()'), app.indexOf('async function markSpecialsTab()'));
+  ok('the round-up has a page of its own in the app',
+    /data-panel="specials"/.test(app) && /id="specialsPanel"/.test(app) && sp.length > 2000);
+  ok('it is approved the way everything is: the owner opens the issue', (() => {
+    return /issues\/new`/.test(sp) && /encodeURIComponent\('\/approve ' \+ words\)/.test(sp)
+      && /encodeURIComponent\(`edition: \$\{data\.id\}/.test(sp);
+  })());
+  ok('it reads its own pointer, not the one every edition rewrites',
+    /data\/specials\.json/.test(sp) && !/data\/today\.json|data\/latest\.json/.test(sp));
+  ok('it does not offer a round-up on any day but its own',
+    /const tonight = !!data && data\.day === today;/.test(sp) && /if \(!tonight\) return/.test(sp));
+  ok('it asks the publisher’s own rule when it would go out',
+    /T\.decide\(\[id\], \{ now: Date\.now\(\), kind: 'roundup'/.test(sp));
+  ok('the offline cache leaves a video to the browser',
+    /url\.pathname\.endsWith\('\.mp4'\)\) return;/.test(fs.readFileSync(join(ROOT, 'sw.js'), 'utf8')));
+  ok('the page can draw every frame the round-up is made of',
+    ['rucover', 'rustory', 'ruclose', 'rureel'].every(l => app.includes(`case '${l}':`))
+    && /'rucover','rustory','ruclose','rureel'\]\.includes\(v\)/.test(app));
+  ok('and no frame of it draws the ticker bar or a photograph', (() => {
+    return ['RuCover', 'RuStory', 'RuClose', 'RuReel'].every(name => {
+      const at = app.indexOf(`function draw${name}(theme)`);
+      if (at < 0) return false;
+      const body = app.slice(at, at + app.slice(at).indexOf('\n}'));
+      return !/drawTicker|drawPhoto|bgImage|drawImage/.test(body);
+    });
+  })());
+}
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -13,6 +13,10 @@
  *                               [--comment-on <media id> --comment <text>]
  *   node automation/publish.mjs --video <public url> --caption-file <path> [--cover <url>]
  *
+ * A plan can also name a post that goes to STORIES rather than the feed —
+ * the evening round-up: its frames one after another, or its video. A story
+ * takes no caption and no description.
+ *
  * A reel takes no descriptions: Instagram accepts `alt_text` when an image
  * container is created and a reel is not one, so passing it would be a silent
  * no-op that looked like accessibility. The headlines go in the caption, and
@@ -92,29 +96,134 @@ async function reachable(url) {
  * carousel that carries the descriptions.
  */
 async function publishReel(userId, token, { video, cover, caption }) {
-  const type = await reachable(video);
-  if (type === null) throw new Error(`this video is not publicly reachable: ${video}`);
-  if (!/^video\//.test(type))
-    console.warn(`NOTE: ${video}\n  is served as "${type || 'no type'}" rather than video/mp4.`
-      + ' GitHub serves raw files as application/octet-stream and Meta usually accepts it;'
-      + ' if the container errors below, that is the first thing to suspect.');
-
-  console.log('creating the reel container…');
-  const container = await graph(`${userId}/media`, {
+  return videoContainer(userId, token, video, {
     media_type: 'REELS',
-    video_url: video,
     caption,
     // Also on the profile grid, not only in the Reels tab. A news channel's
     // profile reading as empty because everything went to a separate tab
     // helps nobody.
     share_to_feed: 'true',
     ...(cover ? { cover_url: cover } : {}),
-    access_token: token,
   });
-  // Meta transcodes the video, which takes minutes rather than seconds.
-  console.log(`container ${container.id} — Meta is transcoding; this takes a few minutes…`);
-  await waitForContainer(container.id, token, { tries: 60, gap: 5000 });
-  return container;
+}
+
+/* A container for a video — a Reel's, or a story's — made, and waited for.
+ *
+ * The same file, from the address that serves it as a video.
+ *
+ * What was approved is pinned to a commit, and a commit's files are served
+ * as "application/octet-stream" — a download, not a video. Meta fetches the
+ * file itself and may refuse one that does not say what it is. The site
+ * serves the very same file as video/mp4, but from whatever is newest rather
+ * than from the commit. So the site's copy is used only if it is the pinned
+ * file, byte for byte; then both are tried, the one that is labelled a video
+ * first. Nothing here can post a different film from the one that was
+ * approved, and nothing is posted twice: a container that fails was never
+ * published, which is a separate call made once, by the caller. */
+async function videoContainer(userId, token, video, fields) {
+  const type = await reachable(video);
+  if (type === null) throw new Error(`this video is not publicly reachable: ${video}`);
+
+  const twin = /^video\//.test(type) ? null : await sameFileOnTheSite(video);
+  const sources = twin ? [twin, video] : [video];
+  if (!twin && !/^video\//.test(type))
+    console.warn(`NOTE: ${video}\n  is served as "${type || 'no type'}" rather than video/mp4,`
+      + ' and the site does not have the same file to offer instead.'
+      + ' If the container errors below, that is the first thing to suspect.');
+
+  let last;
+  for (const [i, url] of sources.entries()) {
+    try {
+      console.log(`creating the video container${sources.length > 1 ? ` (${i + 1}/${sources.length})` : ''}…`);
+      const container = await graph(`${userId}/media`, { ...fields, video_url: url, access_token: token });
+      // Meta transcodes the video, which takes minutes rather than seconds.
+      console.log(`container ${container.id} — Meta is transcoding; this takes a few minutes…`);
+      await waitForContainer(container.id, token, { tries: 60, gap: 5000 });
+      return container;
+    } catch (e) {
+      last = e;
+      if (i < sources.length - 1) console.warn(`that did not take (${e.message}) — trying the other address`);
+    }
+  }
+  throw last;
+}
+
+/* Stories.
+ *
+ * The evening round-up goes here and not to the feed: a frame at a time, in
+ * order, or its video as one. A story takes no caption and no description —
+ * Instagram has nowhere to put either — so neither is sent.
+ *
+ * Every frame is made ready before any is published. What can go wrong goes
+ * wrong while a container is being made — a file that cannot be fetched, a
+ * shape that is refused — and found then it costs nothing: nothing is out.
+ * Found half-way through publishing it would leave half a round-up on the
+ * account. If one does fail to publish after all, what went out is still
+ * written down, so that it is never sent a second time to finish the job.
+ */
+async function publishStory(spec, { userId, token, video, images }) {
+  const ready = [];
+  if (video) ready.push((await videoContainer(userId, token, video, { media_type: 'STORIES' })).id);
+  if (images.length) console.log(`making ${images.length} story frame${images.length === 1 ? '' : 's'} ready…`);
+  for (const [i, url] of images.entries()) {
+    const frame = await graph(`${userId}/media`, {
+      media_type: 'STORIES', image_url: url, access_token: token });
+    await waitForContainer(frame.id, token);
+    console.log(`  frame ${i + 1}/${images.length} ready`);
+    ready.push(frame.id);
+  }
+
+  console.log(`publishing ${ready.length === 1 ? 'the story' : `${ready.length} stories, in order`}…`);
+  const out = [];
+  let failure = null;
+  for (const [i, creation] of ready.entries()) {
+    try {
+      const published = await graph(`${userId}/media_publish`, { creation_id: creation, access_token: token });
+      out.push(published.id);
+      console.log(`  ${i + 1}/${ready.length} is out — media id ${published.id}`);
+      // A moment between them, so that they are in the order they were sent.
+      if (i < ready.length - 1) await wait(1500);
+    } catch (e) { failure = e; break; }
+  }
+  if (!out.length) throw failure;
+
+  let permalink = null;
+  try {
+    const meta = await graph(out[0], { fields: 'permalink', access_token: token }, 'GET');
+    permalink = meta.permalink || null;
+    if (permalink) console.log(permalink);
+  } catch (e) { console.warn(`could not read the permalink: ${e.message}`); }
+
+  await recordPublished({
+    mediaId: out[0], permalink, caption: '', images: spec.urls, kind: spec.kind,
+    as: 'story', frames: out.length, of: ready.length, mediaIds: out,
+    post: spec.id || null, section: spec.section || null, corrects: null,
+    postedAt: new Date().toISOString(),
+  });
+  if (failure) throw new Error(`${out.length} of ${ready.length} frames are on Instagram and the rest are not`
+    + ` — they are recorded as out, so they are not sent twice: ${failure.message}`);
+  return { mediaId: out[0], permalink };
+}
+
+/* The site's copy of a file pinned to a commit — its address, if it is the
+   same file, and null if it is not there, is different, or cannot be told. */
+async function sameFileOnTheSite(rawUrl) {
+  const m = String(rawUrl).match(
+    /^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/[0-9a-f]{40}\/(.+)$/i);
+  if (!m) return null;
+  const site = `https://${m[1].toLowerCase()}.github.io/${m[2]}/${m[3]}`;
+  try {
+    const { createHash } = await import('node:crypto');
+    const sum = async url => {
+      const r = await fetch(url);
+      if (!r.ok) return null;
+      return { type: r.headers.get('content-type') || '',
+               hash: createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex') };
+    };
+    const [pinned, onSite] = await Promise.all([sum(rawUrl), sum(site)]);
+    if (!pinned || !onSite || pinned.hash !== onSite.hash) return null;
+    return /^video\//.test(onSite.type) ? site : null;
+  } catch { return null; }
 }
 
 /* Descriptions for blind readers, one per image in slide order. Read from a
@@ -144,13 +253,24 @@ async function loadCaption(file, fallback = '') {
 /* Publish exactly one post: a carousel, a single image, or a reel. */
 async function publishOne(spec, { userId, token, dryRun }) {
   const { id, kind, urls, caption, alts = [], commentOn, commentText, section, cover } = spec;
-  const video = kind === 'reel' ? urls[0] : null;
-  const images = kind === 'reel' ? [] : urls;
+  const asStory = spec.as === 'story';
+  // A story's reel, or the round-up's video: both are one file, and a Reel
+  // to Instagram.
+  const moving = kind === 'reel' || kind === 'video';
+  const video = moving ? urls[0] : null;
+  const images = moving ? [] : urls;
 
+  if (dryRun && asStory) {
+    console.log('DRY RUN — nothing will be posted');
+    console.log(video ? `a story, one video: ${video}` : `${images.length} story frames, in order:`);
+    for (const i of images) console.log('  ' + i);
+    console.log('  no caption and no description — Instagram takes neither on a story');
+    return null;
+  }
   if (dryRun) {
     console.log('DRY RUN — nothing will be posted');
     if (video) {
-      console.log(`reel: ${video}`);
+      console.log(`${kind === 'video' ? 'video' : 'reel'}: ${video}`);
       console.log('  no description — Instagram accepts none on a reel;'
         + ' the headlines are in the caption below');
     }
@@ -168,6 +288,8 @@ async function publishOne(spec, { userId, token, dryRun }) {
   for (const url of images)
     if (await reachable(url) === null)
       throw new Error(`this image is not publicly reachable: ${url}`);
+
+  if (asStory) return publishStory(spec, { userId, token, video, images });
 
   let container;
   if (video) {
@@ -305,12 +427,14 @@ async function specsFromPlan(file) {
       id: p.id, label: p.label, kind: p.kind, urls: p.urls, section: p.section,
       caption: await loadCaption(p.caption),
       // A reel gets none, and must not look as though it did.
-      alts: p.kind === 'reel' ? [] : await loadAlts(p.alts, p.urls.length),
+      alts: (p.kind === 'reel' || p.kind === 'video') ? [] : await loadAlts(p.alts, p.urls.length),
       commentOn: p.commentOn || '',
       // The correction text travels with the plan, not as a flag on the
       // command line: it is written by a person in a GitHub comment.
       commentText: p.commentFile ? (await readFile(p.commentFile, 'utf8')).trim() : '',
       cover: p.cover || '',
+      // Where it goes, when that is not the feed.
+      as: p.as || '',
     });
   }
   return out;

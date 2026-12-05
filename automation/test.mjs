@@ -5568,5 +5568,318 @@ ok('and the word above the headline follows the desk',
 }
 
 
+/* ── The evening round-up: the day's headlines, as Stories ────────
+ *
+ * Built first as a post and a Reel. The owner's objection was that a Reel
+ * goes on being shown for weeks, and one that says "today" is still saying
+ * it then. So it goes to Stories, which last a day — and these are the
+ * checks that it goes there, on its own day, as itself, and nowhere else.
+ */
+{
+  const R = await import('./lib/roundup.mjs');
+  const { citesANewsroom } = await import('./lib/voice.mjs');
+  const { saveSpecial, SPECIALS, POST_KINDS } = await import('./lib/edition.mjs');
+
+  const st = (headline, desk, score, more = {}) => ({
+    headline, display: headline, original: headline, usable: true,
+    category: desk.toUpperCase(), desk, score, source: 'A · B', sourceNames: ['A', 'B'],
+    corroboration: 2, link: `https://example.org/${encodeURIComponent(headline)}`,
+    summary: `${headline} — and this is the line an outlet published underneath it, in full.`, ...more });
+  const ed = (id, sections, kind = 'daily') => ({ id, kind, builtAt: '2026-12-05T06:00:00Z',
+    sections: Object.entries(sections).map(([desk, stories]) => ({ id: desk, label: desk.toUpperCase(), stories,
+      posts: stories.map((s, i) => ({ kind: 'carousel', id: `${desk}-${i + 1}`, story: s.headline, files: ['x.jpg'] })) })) });
+  const india = n => Array.from({ length: n }, (_, i) => st(`India story number ${i + 1} happened today`, 'india', 30 - i));
+  const day = '2026-12-05';
+  const at = iso => new Date(iso);
+
+  /* When. 19:30 in India is 14:00 UTC. */
+  ok('the round-up is due from half past seven in the evening in India',
+    R.roundupDue(at('2026-12-05T14:00:00Z'), [day])?.id === '2026-12-05-roundup'
+    && R.roundupDue(at('2026-12-05T13:59:00Z'), [day]) === null);
+  ok('and not once it could no longer be out in good time',
+    R.roundupDue(at('2026-12-05T16:14:00Z'), [])?.id === '2026-12-05-roundup'
+    && R.roundupDue(at('2026-12-05T16:15:00Z'), []) === null);
+  ok('one that exists is not due again',
+    R.roundupDue(at('2026-12-05T14:30:00Z'), [day, '2026-12-05-roundup']) === null);
+  ok('it is named for the day in India, not the day in London',
+    R.indiaDay(at('2026-12-05T19:00:00Z')).day === '2026-12-06'
+    && R.dayOfRoundup('2026-12-05-roundup') === day && R.dayOfRoundup('2026-12-05-evening') === null);
+  ok('the builder is started when it is due, and not twice', (() => {
+    const now = at('2026-12-05T14:35:00Z');
+    return R.roundupCatchUp({ at: now, have: [day], runs: [] }).start === true
+      && R.roundupCatchUp({ at: now, have: [day], runs: [{ created: '2026-12-05T14:31:00Z', status: 'in_progress' }] }).start === false
+      && R.roundupCatchUp({ at: now, have: [day], runs: [{ created: '2026-12-05T14:05:00Z', status: 'completed', conclusion: 'success' }] }).start === false
+      // A run from before it fell due was not an attempt at it.
+      && R.roundupCatchUp({ at: now, have: [day], runs: [{ created: '2026-12-05T13:00:00Z', status: 'completed', conclusion: 'success' }] }).start === true;
+  })());
+  ok('a day with too little in it is tried again later the same evening', (() => {
+    const tried = [{ created: '2026-12-05T14:02:00Z', status: 'completed', conclusion: 'success' }];
+    return R.roundupCatchUp({ at: at('2026-12-05T14:30:00Z'), have: [day], runs: tried }).start === false
+      && R.roundupCatchUp({ at: at('2026-12-05T14:50:00Z'), have: [day], runs: tried }).start === true;
+  })());
+
+  /* What is in it. */
+  const world = [st('World story one happened', 'world', 50), st('World story two happened', 'world', 40),
+                 st('World story three happened', 'world', 35), st('World story four happened', 'world', 34)];
+  const morning = ed(day, { india: india(9), world, sports: [st('A team won the cup', 'sports', 5)] });
+  const posted = hs => hs.map(h => ({ title: h, link: `https://example.org/${encodeURIComponent(h)}`, posted: '2026-12-05T08:00:00Z' }));
+
+  ok('a round-up is eight stories, most important first', (() => {
+    const got = R.pick({ editions: [morning] });
+    return got.stories.length === 8 && got.pool === 14
+      && got.stories.every((s, i, a) => i === 0 || a[i - 1].score >= s.score);
+  })());
+  ok('no desk takes it over: four from India, three from abroad, two from any other', (() => {
+    const by = {};
+    for (const s of R.pick({ editions: [morning] }).stories) by[s.desk] = (by[s.desk] || 0) + 1;
+    return by.india === 4 && by.world === 3 && by.sports === 1;
+  })());
+  ok('unless the day was all one desk’s',
+    R.pick({ editions: [ed(day, { india: india(9) })] }).stories.length === 8);
+  ok('what the owner posted today comes first in the choosing', (() => {
+    // The three weakest India stories were the ones posted.
+    const rows = posted(['India story number 7 happened today', 'India story number 8 happened today',
+                         'India story number 9 happened today']);
+    const got = R.pick({ editions: [morning], ledgerRows: rows });
+    const heads = got.stories.map(s => s.headline);
+    return got.posted === 3 && rows.every(r => heads.includes(r.title))
+      && got.stories.filter(s => s.desk === 'india').length === 4;
+  })());
+  ok('fewer than five stories is not a round-up',
+    R.pick({ editions: [ed(day, { india: india(4) })] }).stories.length === 0
+    && R.pick({ editions: [ed(day, { india: india(5) })] }).stories.length === 5);
+  ok('a story in two editions is in it once', (() => {
+    const again = ed(`${day}-midday`, { india: india(3) });
+    return R.pick({ editions: [ed(day, { india: india(6) }), again] }).pool === 6;
+  })());
+  ok('a second post about something already told is the same story again', (() => {
+    const e = ed(day, { india: [...india(6), st('India story number 1: what happened next', 'india', 99,
+      { followsUp: 'India story number 1 happened today' })] });
+    const got = R.pick({ editions: [e] });
+    return got.pool === 6 && !got.stories.some(s => /what happened next/.test(s.headline));
+  })());
+  ok('a correction and a round-up are not the day’s news', (() => {
+    const corr = ed('2026-12-05-correction-0900', { top: india(6) }, 'correction');
+    const ru = ed('2026-12-05-roundup', { roundup: india(6) }, 'roundup');
+    return R.pick({ editions: [corr, ru] }).pool === 0;
+  })());
+  ok('nothing an unusable story says reaches it',
+    R.pick({ editions: [ed(day, { india: [...india(5), st('A headline that was refused', 'india', 99, { usable: false })] })] })
+      .stories.every(s => s.headline !== 'A headline that was refused'));
+
+  /* What is on it. */
+  const chosen = R.pick({ editions: [morning] }).stories;
+  const specs = R.cardSpecs(chosen, { day });
+  ok('ten frames: a cover, a frame a story, and a frame that asks',
+    specs.length === 10 && specs[0].kind === 'cover' && specs[9].kind === 'closing'
+    && specs.slice(1, 9).every(x => x.kind === 'story'));
+  ok('every frame is the shape of a story, and on paper',
+    specs.every(x => x.params.ratio === '9:16' && x.params.theme === 'paper' && x.params.auto === '1'));
+  ok('the cover says the day, how many, and which way more is',
+    specs[0].params.date === 'Saturday 5 December' && specs[0].params.count === '8'
+    && specs[0].params.ruitem.length === 3 && /^TAP/.test(specs[0].params.hint));
+  ok('a story frame carries the published headline whole, and its number',
+    specs.slice(1, 9).every((x, i) => x.params.headline === chosen[i].headline && x.params.n === String(i + 1)));
+  ok('and no page number: a story has Instagram’s own bars for that',
+    specs.slice(1, 9).every(x => x.params.page === undefined)
+    && R.cardSpecs(chosen, { day, ratio: '4:5' })[1].params.page === '2/10');
+  ok('no frame names an outlet, and none carries a photograph',
+    specs.every(x => !x.params.img && !x.params.source && !x.params.credit
+      && !/\b(A · B|Reuters|BBC)\b/.test(JSON.stringify(x.params))));
+  ok('nothing on a frame says how the channel is made',
+    !/automat|generated|\bAI\b|algorithm|bot\b/i.test(JSON.stringify(specs)));
+  ok('the closing frame asks for what a story can be asked for',
+    /Send it on/.test(specs[9].params.send) && /Send them this/.test(specs[9].params.share)
+    // Nobody can save a story, so it does not ask them to.
+    && !/save/i.test(Object.values(specs[9].params).join(' ')));
+  ok('every frame has its words written down beside it',
+    specs.every(x => typeof x.alt === 'string' && x.alt.length > 20));
+  ok('the date on it is written out, not left to a machine’s locale',
+    R.dateWords('2026-12-05') === 'Saturday 5 December' && R.dateWords('2027-01-01') === 'Friday 1 January');
+
+  /* A line that names a newsroom is not put on a frame — or on a card. */
+  ok('a line that cites a news agency by name is known for one',
+    citesANewsroom('The fire trapped 26 people, China’s official news agency Xinhua reported.')
+    && citesANewsroom('He told Reuters the talks had failed.')
+    && !citesANewsroom('Dawn broke over the valley as rescuers arrived.')
+    && !citesANewsroom('PTI leader Imran Khan was moved to another prison.')
+    && !citesANewsroom('The court will hear it next week.'));
+  ok('and is not the second line of anything',
+    secondLineOf({ headline: 'Truck fire in tunnel kills 26', source: 'NDTV', sourceNames: ['NDTV'],
+      summary: 'The fire happened around midnight and trapped 26 people, the official news agency Xinhua reported.' }) === ''
+    && secondLineOf({ headline: 'Truck fire in tunnel kills 26', source: 'NDTV', sourceNames: ['NDTV'],
+      summary: 'The fire happened around midnight and produced heavy smoke, trapping 26 people at the scene.' }) !== '');
+
+  /* The video. */
+  const video = R.videoSpec(chosen, { day });
+  ok('the video is the first five, in thirty seconds',
+    video.stories.length === 5 && video.timeline.seconds === 30 && video.params.ruitem.length === 5);
+  ok('its timeline starts after the title and ends before the ask', (() => {
+    const c = video.timeline.cuts;
+    return c.length === 6 && c[0] === 1.8 && c[5] === 26.6 && c.every((x, i) => i === 0 || x > c[i - 1]);
+  })());
+  ok('every headline is held long enough to be read', (() => {
+    const long = [st('Short one', 'india', 9), st(Array(30).fill('word').join(' '), 'india', 8),
+                  st('Another short one here', 'india', 7), st('A fourth', 'india', 6), st('And a fifth one', 'india', 5)];
+    const c = R.timeline(long).cuts;
+    const each = c.slice(1).map((x, i) => x - c[i]);
+    return each.every(d => d >= 3.4) && each[1] === Math.max(...each);
+  })());
+  ok('the video is drawn as a story, not as a Reel',
+    video.params.as === 'story' && video.params.layout === 'rureel' && video.params.ratio === '9:16');
+  ok('a headline with a bar or a comma in it survives the trip to the page',
+    R.videoSpec([st('A | B, C: “D”', 'india', 9), ...chosen], { day }).params.ruitem[0] === 'INDIA\u001fA | B, C: “D”');
+
+  /* An edition of its own. */
+  const D = 'data/editions/2026-12-05-roundup';
+  const frames = { kind: 'carousel', as: 'story', id: R.FRAMES, story: 'Today in 8 stories — Saturday 5 December',
+    digest: true, files: Array.from({ length: 10 }, (_, i) => `${D}/roundup/slide-${i + 1}.jpg`),
+    cover: `${D}/roundup/slide-1.jpg`, poster: `${D}/roundup/slide-1.jpg`, alts: `${D}/roundup/alt.json`, caption: `${D}/caption.txt` };
+  const film = { kind: 'video', as: 'story', id: R.VIDEO, story: 'Today in 30 seconds — Saturday 5 December',
+    digest: true, files: [`${D}/roundup/video.mp4`], poster: `${D}/roundup/video-cover.jpg`, alts: '', caption: `${D}/caption-v.txt`,
+    seconds: 30, count: 5 };
+  const ru = { id: '2026-12-05-roundup', kind: 'roundup', day, builtAt: '2026-12-05T14:01:00Z',
+    sections: [{ id: 'roundup', label: 'ROUND-UP', stories: chosen, posts: [frames, film] }] };
+  const evening = Date.parse('2026-12-05T15:00:00Z');
+
+  ok('a video that is a post in its own right is a kind of post',
+    POST_KINDS.includes('video') && validate(ru).length === 0
+    && validate({ ...ru, sections: [{ ...ru.sections[0], posts: [{ ...film, files: [] }] }] })
+      .some(w => /not exactly one video/.test(w)));
+  ok('the frames can be approved by name, and so can the video', (() => {
+    const a = plan(ru, '/approve roundup-stories', { now: evening });
+    const b = plan(ru, '/approve roundup-video', { now: evening });
+    return a.posts.length === 1 && a.posts[0].id === R.FRAMES && a.posts[0].kind === 'carousel'
+      && b.posts.length === 1 && b.posts[0].id === R.VIDEO && b.posts[0].kind === 'video';
+  })());
+  ok('both are marked for Stories all the way to the publisher',
+    plan(ru, '/approve all', { now: evening }).posts.every(p => p.as === 'story' && p.digest === true && p.poster));
+  ok('an ordinary post is not marked for anywhere', (() => {
+    const p = plan(morning, '/approve india-1').posts[0];
+    return p.as === undefined && p.digest === undefined;
+  })());
+  ok('a bare approval is the frames, the more conservative of the two',
+    plan(ru, '/approve', { now: evening }).posts.map(p => p.id).join() === R.FRAMES);
+  ok('a round-up is refused on any day but its own', (() => {
+    const late = plan(ru, '/approve roundup-stories', { now: Date.parse('2026-12-05T18:31:00Z') });   // 00:01 IST, the 6th
+    const just = plan(ru, '/approve roundup-stories', { now: Date.parse('2026-12-05T18:29:00Z') });   // 23:59 IST
+    return /that day is over in India/.test(late.error || '') && !just.error;
+  })());
+  ok('an edition of the day is not held to a day',
+    !plan(morning, '/approve india-1', { now: Date.parse('2026-12-09T10:00:00Z') }).error);
+  ok('`reel` on a round-up is refused, not guessed at',
+    /no reel/.test(plan(ru, '/approve all reel', { now: evening }).error || ''));
+  ok('an offer that still has the other one in it stays open',
+    plan(ru, '/approve roundup-stories', { now: evening }).closeAfter === false
+    && plan(ru, '/approve all', { now: evening }).closeAfter === true);
+
+  /* When it goes: at once, and in nobody's way. */
+  ok('a round-up does not wait for a place in the line', (() => {
+    const now = Date.parse('2026-12-05T15:00:00Z');
+    const d = decide([R.FRAMES, R.VIDEO], { now, kind: 'roundup', taken: [new Date(now - 60000).toISOString()] });
+    return !waits('roundup') && d.every(x => !x.held && Date.parse(x.due) === now);
+  })());
+  ok('and never until morning, however late it is approved', (() => {
+    const now = Date.parse('2026-12-05T18:00:00Z');      // 23:30 in India
+    return decide([R.FRAMES], { now, kind: 'roundup' })[0].held === false
+      && decide(['india-1'], { now, kind: 'daily' })[0].held === true;
+  })());
+  ok('a story takes nobody’s place in the line of posts', (() => {
+    const now = Date.parse('2026-12-05T15:00:00Z'), due = new Date(now + 60000).toISOString();
+    const story = entryFor({ run: 1, edition: '2026-12-05-roundup', now, posts: [{ id: R.FRAMES, due }] });
+    const post = entryFor({ run: 2, edition: '2026-12-05-evening', now, posts: [{ id: 'india-1', due }] });
+    const rows = [{ posted: new Date(now - 60000).toISOString(), as: 'story' }, { posted: new Date(now - 120000).toISOString() }];
+    const t = takenTimes([story, post], rows, { now, gapMinutes: 30 });
+    return t.length === 2 && t.includes(due) && t.includes(rows[1].posted) && !t.includes(rows[0].posted);
+  })());
+
+  /* The record. */
+  const went = receipts => record({ posted: [] }, { edition: ru,
+    plan: plan(ru, '/approve all', { now: evening }), published: receipts, issue: 120, onlyPublished: true,
+    now: '2026-12-05T15:01:00Z' });
+  ok('a round-up is recorded as itself, not as its first story', (() => {
+    const row = went([{ post: R.FRAMES, kind: 'carousel', section: 'roundup', mediaId: '111', permalink: 'https://www.instagram.com/stories/x/111/' }]).posted;
+    return row.length === 1 && row[0].title === 'Today in 8 stories — Saturday 5 December'
+      && row[0].link === null && row[0].category === 'ROUND-UP' && row[0].as === 'story'
+      && row[0].edition === '2026-12-05-roundup' && row[0].post === R.FRAMES && row[0].mediaId === '111';
+  })());
+  ok('so no story in it is taken to have gone out again', (() => {
+    const rows = went([{ post: R.FRAMES, kind: 'carousel', section: 'roundup', mediaId: '111' }]).posted;
+    return !rows.some(r => chosen.some(s => r.link === s.link || r.title === s.headline));
+  })());
+  ok('the video is recorded by its still, which a list can show', (() => {
+    const row = went([{ post: R.VIDEO, kind: 'video', section: 'roundup', mediaId: '222' }]).posted;
+    return row.length === 1 && row[0].post === R.VIDEO && row[0].cover === `${D}/roundup/video-cover.jpg`
+      && row[0].kind === 'video' && row[0].as === 'story';
+  })());
+  ok('only what Instagram gave a receipt for is written down',
+    went([]).posted.length === 0);
+  ok('once out, it is not sent again', (() => {
+    const rows = went([{ post: R.FRAMES, kind: 'carousel', section: 'roundup', mediaId: '111' }]).posted;
+    return alreadyPosted({ id: R.FRAMES }, '2026-12-05-roundup', rows)
+      && !alreadyPosted({ id: R.VIDEO }, '2026-12-05-roundup', rows);
+  })());
+  ok('each of the two is a turn of its own for the publisher', (() => {
+    const p = plan(ru, '/approve all', { now: evening });
+    const entry = entryFor({ run: 9, edition: ru.id, now: evening,
+      posts: p.posts.map(x => ({ id: x.id, label: x.label, due: new Date(evening).toISOString() })) });
+    const first = next({ plan: p, entry, edition: ru.id, ledgerRows: [] });
+    return first.go && first.posts.length === 1 && first.left === 1;
+  })());
+
+  /* The offer. */
+  const issue = approvalIssue(ru, { owner: 'o', repo: 'r', sha: 'a'.repeat(40), read: () => 'the text' });
+  ok('the offer shows every frame it would put out',
+    (issue.body.match(/<img src="https:\/\/raw\.githubusercontent\.com\/o\/r\/a{40}\/data\/editions\/2026-12-05-roundup\/roundup\/slide-\d+\.jpg"/g) || []).length === 10);
+  ok('and says where it goes, and that it goes at once',
+    /Instagram Stories/.test(issue.body) && /the moment it is approved/.test(issue.body)
+    && /`\/approve roundup-stories`/.test(issue.body) && /`\/approve roundup-video`/.test(issue.body)
+    && issue.labels.join() === 'awaiting-approval' && /^Tonight’s stories — Saturday 5 December$/.test(issue.title));
+  ok('the offer names its edition where the publisher will look for it',
+    editionIdIn(issue.body) === '2026-12-05-roundup');
+  ok('it names no outlet, and nothing about how it is made',
+    !/A · B/.test(issue.body) && !/automat|\bAI\b|generated/i.test(issue.body));
+  ok('a round-up without a video still offers the frames', (() => {
+    const only = approvalIssue({ ...ru, sections: [{ ...ru.sections[0], posts: [frames] }] },
+      { owner: 'o', repo: 'r', sha: 'a'.repeat(40) });
+    return /No video was made/.test(only.body) && !/roundup-video/.test(only.body);
+  })());
+  ok('a round-up is its own kind of edition',
+    kindOfEdition('2026-12-05-roundup') === 'roundup' && slotOfId('2026-12-05-roundup') === null);
+  ok('tonight’s replaces last night’s, and nothing else', (() => {
+    const body = id => `<img src="https://raw.githubusercontent.com/o/r/${'a'.repeat(40)}/data/editions/${id}/roundup/slide-1.jpg">`;
+    const open = [{ number: 1, body: body('2026-12-04-roundup') }, { number: 2, body: body('2026-12-05-evening') },
+                  { number: 3, body: body('2026-12-05-breaking-0930') }];
+    return superseded(ru, open, { number: 4 }).map(x => x.number).join() === '1';
+  })());
+  ok('and an edition of the day does not close the round-up’s offer', (() => {
+    const body = id => `<img src="https://raw.githubusercontent.com/o/r/${'a'.repeat(40)}/data/editions/${id}/india/1/slide-1.jpg">`;
+    const open = [{ number: 1, body: body('2026-12-05-roundup') }, { number: 2, body: body('2026-12-05-midday') }];
+    return superseded({ id: '2026-12-05-evening', kind: 'daily' }, open, { number: 3 }).map(x => x.number).join() === '2';
+  })());
+  ok('made again the same evening, it goes into the offer that is open',
+    openOfferFor(ru, [{ number: 7, body: issue.body }, { number: 5, body: 'edition: 2026-12-05-evening' }]) === 7);
+
+  /* On disk: its own directory and its own pointer, and nobody else's. */
+  {
+    const { mkdtempSync, existsSync, readFileSync: rf, rmSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const root = mkdtempSync(join(tmpdir(), 'dv-roundup-'));
+    try {
+      await saveSpecial(root, ru);
+      const ptr = JSON.parse(rf(join(root, SPECIALS), 'utf8'));
+      const saved = JSON.parse(rf(join(root, 'data/editions/2026-12-05-roundup/edition.json'), 'utf8'));
+      ok('the round-up is saved as an edition, with what to check about it',
+        saved.id === ru.id && Array.isArray(saved.warnings));
+      ok('it has a pointer of its own for the phone',
+        ptr.roundup.id === ru.id && ptr.roundup.day === day && ptr.roundup.dir === 'data/editions/2026-12-05-roundup');
+      ok('and does not say it is the day’s edition, or the one being built',
+        !existsSync(join(root, 'data/latest.json')) && !existsSync(join(root, 'data/today.json')));
+    } finally { rmSync(root, { recursive: true, force: true }); }
+  }
+  ok('nor is it kept in the pointer every edition rewrites',
+    !('roundup' in pointTo({ regular: null, breaking: [] }, ru)) && pointTo(null, ru).regular === null);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -197,6 +197,46 @@ jobs:
               inputs: { only_if_due: 'true' } });
             core.notice('the ${{ steps.overdue.outputs.slot }} edition was due — started the builder');
 
+      # ── The evening round-up ─────────────────────────────────────
+      # The same again for the day's round-up, which has a builder of its
+      # own: when its time has come and today's has not been made, start it.
+      # It makes ten cards, a video and an issue asking for approval, and
+      # like the builder above it cannot post.
+      - name: See what the round-up's builder has been doing
+        if: always()
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              ...context.repo, workflow_id: 'roundup.yml', per_page: 10 });
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/roundup-runs.json', JSON.stringify(
+              data.workflow_runs.map(r => ({
+                created: r.created_at, status: r.status, conclusion: r.conclusion }))), 'utf8');
+
+      - name: Is the round-up due?
+        id: roundup
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p work
+          git fetch -q origin main
+          git ls-tree -d --name-only origin/main data/editions/ > work/editions.txt
+          node automation/dv.mjs roundupdue --have work/editions.txt --runs work/roundup-runs.json
+
+      - name: Start the round-up if it is
+        if: always() && steps.roundup.outputs.start == 'yes'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              ...context.repo, workflow_id: 'roundup.yml', ref: 'main',
+              inputs: { only_if_due: 'true' } });
+            core.notice('the round-up was due — started its builder');
+
       # Unattended automation that fails quietly is not automation. Runs on
       # success too, so the issue closes itself when things recover.
       - name: Report the run

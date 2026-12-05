@@ -31,6 +31,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { serve, cardUrl, renderUrl } from './render.mjs';
 import { composeStoryPost } from './lib/compose.mjs';
+import { cardSpecs, videoSpec } from './lib/roundup.mjs';
+import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = 'automation/fixtures/photo.jpg';
@@ -109,6 +111,64 @@ try {
      commons[0].params.credit);
   ok('and it draws too',
      (await draw(commons[0], 3)).imageReady === true);
+
+  /* ── The round-up's frames, drawn ───────────────────────────────
+   *
+   * Its layouts exist nowhere but in the page, and the only thing that
+   * calls them is a run at half past seven in the evening. A layout the
+   * page did not know by name used to be drawn as the headline card in
+   * silence; one that threw would cost the evening its round-up. So each
+   * is drawn here, by the real renderer, at the shape of a story. */
+  const day = '2026-12-05';
+  const stories = Array.from({ length: 8 }, (_, i) => ({
+    headline: i === 3
+      ? 'A much longer headline that runs to a good many more words than the others do, to see that it still fits the frame it is given'
+      : `Story number ${i + 1} is a thing that happened today`,
+    category: i % 2 ? 'INDIA' : 'WORLD NEWS',
+    line: i === 0 ? 'The line an outlet published about it, which sits at the foot of the frame under a short rule.' : '' }));
+  const frames = cardSpecs(stories, { day });
+  const drawn = [];
+  for (const [i, spec] of frames.entries()) {
+    const r = await renderUrl(cardUrl(port, spec), 4 + i);
+    drawn.push({ kind: spec.kind, w: r.dims.w, h: r.dims.h, bytes: r.bytes.length, errors: r.jsErrors, image: r.imageReady });
+  }
+  ok('every frame of the round-up draws at the shape of a story',
+     drawn.length === 10 && drawn.every(d => d.w === 1080 && d.h === 1920),
+     drawn.map(d => `${d.w}x${d.h}`).join(' '));
+  ok('and none of them throws', drawn.every(d => !d.errors.length),
+     drawn.flatMap(d => d.errors).slice(0, 3).join(' | '));
+  ok('none of them asks for a photograph', drawn.every(d => d.image === null));
+  ok('the three kinds of frame are three different pages', (() => {
+    const [cover, story, close] = [drawn[0], drawn[2], drawn[9]];
+    return new Set([cover.bytes, story.bytes, close.bytes]).size === 3 && Math.min(cover.bytes, story.bytes, close.bytes) > 40_000;
+  })(), drawn.map(d => `${d.kind} ${(d.bytes / 1024).toFixed(0)} KB`).join(', '));
+  ok('a frame with a line under its headline carries more than one without',
+     drawn[1].bytes > drawn[2].bytes, `${drawn[1].bytes} against ${drawn[2].bytes}`);
+
+  /* The video is one page that is a function of time. Three seconds of it
+     are asked for: the title, a headline, and the ask. */
+  const film = videoSpec(stories, { day });
+  const chrome = await launchChrome({ port: 9390 });
+  try {
+    const page = await openPage(chrome.port, cardUrl(port, film));
+    let ready = false;
+    for (let i = 0; i < 150 && !ready; i++) {
+      try { ready = await page.evaluate('window.dvReady === true'); } catch { /* not yet */ }
+      if (!ready) await new Promise(r => setTimeout(r, 200));
+    }
+    const at = async t => (await page.evaluate(`window.dvFrame(${t}, 0.9)`)) || '';
+    const [title, again, headline, ask] = [await at(0), await at(0), await at(4), await at(29.9)];
+    const dims = JSON.parse(await page.evaluate('JSON.stringify({w:cv.width,h:cv.height})'));
+    ok('the video is drawn a frame at a time, at 1080 by 1920',
+       ready && dims.w === 1080 && dims.h === 1920 && title.startsWith('data:image/jpeg'));
+    ok('the same second is the same picture every time it is asked for', title === again);
+    ok('the title, a headline and the ask are three different pictures',
+       new Set([title, headline, ask]).size === 3 && Math.min(title.length, headline.length, ask.length) > 30_000);
+    ok('and drawing it throws nothing', page.errors.length === 0, page.errors.slice(0, 3).join(' | '));
+    page.close();
+  } finally {
+    await closeChrome(chrome);
+  }
 } finally {
   server.close();
 }

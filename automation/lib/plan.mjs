@@ -32,6 +32,7 @@
  */
 
 import { posts as allPosts } from './edition.mjs';
+import { dayOfRoundup, indiaDay, dateWords } from './roundup.mjs';
 
 const WORDS = { ALL: 'all', REEL: 'reel', NOW: 'now' };
 
@@ -42,10 +43,26 @@ const WORDS = { ALL: 'all', REEL: 'reel', NOW: 'now' };
  */
 export function plan(edition, comment, {
   owner = null, repo = null, sha = null, exists = () => true, fromOffer = true,
+  now = Date.now(),
 } = {}) {
   const available = allPosts(edition);
-  const carousels = available.filter(p => p.kind === 'carousel');
+  /* The posts that stand on their own: a story's cards, the round-up's
+     frames, and the round-up's video. A `reel` is not one — it is the moving
+     version of one story's cards and goes out with them or not at all. The
+     round-up's video is a different thing: it is not OF a post, and it goes
+     to Stories by itself. So it is named, approved and recorded like any
+     other post. (The name `carousels` is older than it.) */
+  const carousels = available.filter(p => p.kind === 'carousel' || p.kind === 'video');
   if (!carousels.length) return { error: 'this edition has nothing to post' };
+
+  /* A round-up says "today" on its first frame, and is of one day. Approved
+     the next morning — the app was left open, or the issue was — it would
+     put yesterday's news out under that word. Refused, by the day in India. */
+  const roundupDay = edition?.kind === 'roundup' ? (edition.day || dayOfRoundup(edition.id)) : null;
+  if (roundupDay && indiaDay(now).day !== roundupDay) return {
+    error: `this round-up is of ${dateWords(roundupDay)}, and that day is over in India —`
+      + ' a story that says "today" is not put out on another day',
+  };
 
   const asked = String(comment || '')
     .replace(/^\s*\/approve/i, '').trim().toLowerCase()
@@ -124,6 +141,14 @@ export function plan(edition, comment, {
       commentOn: p.commentOn || '',
       commentFile: p.commentFile || '',
       files: p.files,
+      /* A post of many stories — the round-up — and the still that stands
+         for it. The record keeps one row for a post, and for this one the
+         row is the post itself, not whichever story happens to be first in
+         it; and a video's first file is not a picture a list can show. */
+      ...(p.digest ? { digest: true } : {}),
+      ...(p.poster ? { poster: p.poster } : {}),
+      // Where it goes, when that is not the feed: the round-up is Stories.
+      ...(p.as ? { as: p.as } : {}),
       // Pinned to the approved commit. What posts has to be what the issue
       // showed: the breaking watch rewrites the working files every fifteen
       // minutes, so approving an hour-old issue used to publish a different

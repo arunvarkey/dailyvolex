@@ -14,6 +14,7 @@
  *   node automation/dv.mjs day                 what today's edition would offer
  *   node automation/dv.mjs stamp               raise the app's version after editing index.html
  *   node automation/dv.mjs catchup --have <listing> --runs <json>   is an edition overdue?
+ *   node automation/dv.mjs roundupdue --have <listing> --runs <json>  is the evening round-up due?
  *
  * `offer` and `plan` do the deciding and write JSON; the workflows just hand
  * that JSON to the GitHub API. A workflow may contain checkout, node, one
@@ -37,6 +38,7 @@ import { record } from './lib/ledger.mjs';
 import { decide, sayWhen, indiaClock, GAP_MINUTES } from './lib/timing.mjs';
 import { entryFor, takenTimes, indexOf, isStale, next, claim, settled } from './lib/held.mjs';
 import { sleepUntil } from './lib/wait.mjs';
+import { roundupCatchUp } from './lib/roundup.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -160,7 +162,7 @@ async function cmdDay() {
         + `${st.stat ? ` · stat ${st.stat.stat}` : ''}`);
     for (const p of s.posts)
       console.log(`  → ${p.kind.padEnd(8)} ${p.files.length} file(s)`
-        + `${p.kind === 'reel' ? ` · ${p.seconds}s` : ''}`
+        + `${p.kind === 'reel' || p.kind === 'video' ? ` · ${p.seconds}s` : ''}`
         + `${p.alts ? ' · described' : ' · NO DESCRIPTIONS'}`);
     console.log('');
   }
@@ -437,6 +439,19 @@ async function cmdCatchup() {
   await output({ start: out.start ? 'yes' : 'no', slot: out.slot || '' });
 }
 
+/* Is the evening round-up due, and should whatever has just woken start its
+   builder? Decided by lib/roundup.mjs; this reads the two lists it needs —
+   the editions that exist, and that builder's recent runs — and says. */
+async function cmdRoundupDue() {
+  const have = idsIn(read(arg('have', 'work/editions.txt')));
+  let runs = [];
+  try { runs = JSON.parse(read(arg('runs', 'work/roundup-runs.json')) || '[]'); } catch { runs = []; }
+  const now = arg('now') ? new Date(arg('now')) : new Date();
+  const out = roundupCatchUp({ at: now, have, runs });
+  console.log(out.why);
+  await output({ start: out.start ? 'yes' : 'no' });
+}
+
 /* Raise the app's version when the app has changed. Run after editing
    index.html; a test fails until it has been. */
 async function cmdStamp() {
@@ -456,7 +471,7 @@ const COMMANDS = { offer: cmdOffer, supersede: cmdSupersede, plan: cmdPlan,
                    record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
                    hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
                    release: cmdRelease, catchup: cmdCatchup, claim: cmdClaim,
-                   breaking: cmdBreaking };
+                   breaking: cmdBreaking, roundupdue: cmdRoundupDue };
 
 async function main() {
   const name = process.argv[2];

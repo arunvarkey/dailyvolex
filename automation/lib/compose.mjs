@@ -24,7 +24,7 @@ import { altForStory, altForCover, altForClosing } from './alttext.mjs';
 import { creditToShow } from './credit.mjs';
 
 const PAPER_THEMES = new Set(['paper', 'ivory', 'slate']);
-import { standfirst, sameThing, namesAnOutlet } from './voice.mjs';
+import { standfirst, sameThing, namesAnOutlet, citesANewsroom } from './voice.mjs';
 
 /* What goes behind this card when there is no photograph. */
 export function backdropOf(story, opts = {}) {
@@ -272,6 +272,9 @@ export function secondLineOf(story) {
     : String(story?.source || '').split('·');
   const sentence = standfirst(story?.summary);
   if (!sentence || namesAnOutlet(sentence, names)) return '';
+  // Nor one that names a newsroom that did not carry it: "…, Xinhua
+  // reported" is an agency's name on the card all the same.
+  if (citesANewsroom(sentence)) return '';
   // Not when it only says the headline again. A second card that repeats the
   // first is the swipe not paying.
   return sameThing(sentence, headline) ? '' : sentence;

@@ -1,0 +1,174 @@
+name: Evening round-up
+
+# Makes the day's round-up — the day in ten cards, and the same day as a
+# thirty-second video — and opens an issue asking for approval.
+# Posts NOTHING. Publishing happens only from approve.yml, after a human says so.
+
+on:
+  # Half past seven in the evening in India, when most of the day's news is
+  # in and the hours people are on their phones are ahead.
+  #
+  # GitHub's schedule is not a clock, here as everywhere in this repository:
+  # a run it starts makes a round-up only if one is due (lib/roundup.mjs —
+  # its time has come, it is not too late, and today's does not exist), and
+  # there are three times here because whichever is honoured first makes it
+  # and the others find it made. The watch starts this workflow too, when it
+  # wakes and finds the round-up due.
+  schedule:
+    - cron: '0 14 * * *'      # 19:30 IST
+    - cron: '30 14 * * *'     # 20:00 IST   again, in case
+    - cron: '15 15 * * *'     # 20:45 IST   and again
+
+  # Touch .github/roundup-now and push to make one on demand, whatever the
+  # hour — the same route as .github/run-now, for the same reason.
+  push:
+    paths: ['.github/roundup-now']
+
+  workflow_dispatch:
+    inputs:
+      only_if_due:
+        description: 'Make it only if one is due (what the watch asks for)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write           # commit the cards and the video
+  issues: write             # open the approval issue
+  actions: read             # name the step that failed, in the report
+
+# Its own lock, not the builder's. GitHub keeps only one run waiting behind a
+# lock, and the watch joins the builder's queue every quarter of an hour: a
+# round-up waiting there would be the run that is dropped. It needs no lock
+# against them — what it writes is its own directory and its own pointer, and
+# the push starts again from main if main has moved.
+concurrency:
+  group: dailyvolex-roundup
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # main as it is when this run starts: the round-up is made of the
+          # day's editions and of the record of what went out.
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # The video needs ffmpeg. Never required: with none, the round-up is
+      # the cards, which are the post of record, and it says so.
+      - name: Have something to encode a video with
+        continue-on-error: true
+        run: |
+          if ! ffmpeg -version >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | head -1
+
+      # `empty=yes` means there is nothing to offer: no round-up is due, or
+      # the day has too little in it to make one. Neither is a fault.
+      - name: Make the round-up
+        id: make
+        env:
+          ONLY_IF_DUE: ${{ github.event_name == 'schedule' || inputs.only_if_due == true }}
+        run: |
+          DUE=()
+          if [ "$ONLY_IF_DUE" = "true" ]; then
+            git fetch -q origin main
+            git ls-tree -d --name-only origin/main data/editions/ > "$RUNNER_TEMP/editions.txt"
+            DUE=(--only-if-due "$RUNNER_TEMP/editions.txt")
+          fi
+          node automation/roundup.mjs "${DUE[@]}"
+
+      - name: Publish it so Instagram can fetch it
+        if: steps.make.outputs.empty != 'yes'
+        id: published
+        # id so the approval issue can pin the commit that actually carries
+        # the cards: the one this step makes, not the one that started the run.
+        run: automation/push-data.sh "Round-up for $(date -u +%Y-%m-%d)"
+
+      # The offers already open, read BEFORE this one joins them.
+      - name: See which offers are open
+        if: steps.make.outputs.empty != 'yes'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { data: open } = await github.rest.issues.listForRepo({
+              ...context.repo, state: 'open', labels: 'awaiting-approval', per_page: 100,
+            });
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/open-issues.json',
+              JSON.stringify(open.map(i => ({ number: i.number, body: i.body }))), 'utf8');
+
+      # The issue is written by automation/lib/offer.mjs. A round-up made
+      # again the same evening goes INTO the offer that is open for it.
+      - name: Write the approval issue
+        if: steps.make.outputs.empty != 'yes'
+        run: |
+          node automation/dv.mjs offer \
+            --edition "${{ steps.make.outputs.edition }}" \
+            --sha "${{ steps.published.outputs.sha }}" \
+            --out work/issue.json --add-to work/open-issues.json
+
+      - name: Ask for approval
+        id: ask
+        if: steps.make.outputs.empty != 'yes'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { update, ...issue } = require(`${process.env.GITHUB_WORKSPACE}/work/issue.json`);
+            if (update) {
+              await github.rest.issues.update({
+                ...context.repo, issue_number: update, title: issue.title, body: issue.body });
+              core.setOutput('number', update);
+              core.notice(`made again — #${update} rewritten`);
+              return;
+            }
+            const { data: made } = await github.rest.issues.create({ ...context.repo, ...issue });
+            core.setOutput('number', made.number);
+            core.notice(`opened #${made.number}`);
+
+      # Last night's round-up, if its offer was left open: it is of a day
+      # that is over. lib/offer.mjs says which; this carries the answer out.
+      - name: Work out which older offers this one replaces
+        if: steps.make.outputs.empty != 'yes'
+        run: |
+          node automation/dv.mjs supersede \
+            --edition "${{ steps.make.outputs.edition }}" \
+            --open work/open-issues.json \
+            --number "${{ steps.ask.outputs.number }}" \
+            --out work/supersede.json
+
+      - name: Withdraw them
+        if: steps.make.outputs.empty != 'yes'
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { close } = require(`${process.env.GITHUB_WORKSPACE}/work/supersede.json`);
+            for (const old of close) {
+              await github.rest.issues.createComment({
+                ...context.repo, issue_number: old.number, body: old.comment });
+              await github.rest.issues.update({
+                ...context.repo, issue_number: old.number,
+                state: 'closed', state_reason: 'not_planned' });
+              core.notice(`closed #${old.number} — superseded`);
+            }
+
+      - name: Report the run
+        if: always()
+        # The reporter must not be able to fail the run it is reporting on.
+        continue-on-error: true
+        uses: ./.github/actions/report-run
+        with:
+          status: ${{ job.status }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          note: 'No round-up was offered this evening.'
