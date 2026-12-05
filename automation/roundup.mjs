@@ -74,6 +74,7 @@ const probe = file => {
     const v = (j.streams || []).find(s => s.codec_type === 'video');
     const a = (j.streams || []).find(s => s.codec_type === 'audio');
     return { width: v?.width, height: v?.height, vcodec: v?.codec_name, pix: v?.pix_fmt,
+             range: v?.color_range || null,
              acodec: a?.codec_name || null,
              seconds: Math.round(Number(j.format?.duration || v?.duration || 0) * 10) / 10 };
   } catch { return null; }
@@ -100,6 +101,15 @@ async function makeVideo(port, spec, outFile, posterFile) {
     '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', 'pipe:0',
     '-f', 'lavfi', '-t', String(seconds), '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100',
     '-map', '0:v', '-map', '1:a',
+    /* The frames arrive as JPEGs, and a JPEG's colours run the full range,
+       0 to 255. Video's run 16 to 235, and that is what a phone and
+       Instagram expect of an H.264 file. Asking only for the pixel format
+       left the range as it came: on the runner's ffmpeg the file was tagged
+       full-range (yuvj420p) and the check below — rightly — refused it, and
+       the first round-up ever built on GitHub went out without its video.
+       So the range and the matrix are converted here, and said. */
+    '-vf', 'scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p',
+    '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
     // Type on a flat ground: sharp edges matter more than anything else in
     // the frame, and it compresses to very little whatever the setting.
     '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.1', '-preset', 'slow', '-crf', '20',
@@ -155,6 +165,7 @@ async function makeVideo(port, spec, outFile, posterFile) {
     if (made.width !== 1080 || made.height !== 1920) wrong.push(`${made.width}x${made.height}`);
     if (made.vcodec !== 'h264') wrong.push(`video is ${made.vcodec}`);
     if (made.pix !== 'yuv420p') wrong.push(`pixel format is ${made.pix}`);
+    if (made.range && made.range !== 'tv') wrong.push(`colour range is ${made.range}`);
     if (!made.acodec) wrong.push('no audio track');
     if (Math.abs(made.seconds - seconds) > 0.3) wrong.push(`it runs ${made.seconds}s, not ${seconds}s`);
   }
