@@ -29,6 +29,8 @@ export const SECTIONS = [
   { id: 'tech',     label: 'TECHNOLOGY',  topics: ['tech'] },
   { id: 'science',  label: 'SCIENCE',     topics: ['science'] },
   { id: 'health',   label: 'HEALTH',      topics: ['health'] },
+  { id: 'sports',   label: 'SPORTS',      topics: ['sports'] },
+  { id: 'entertainment', label: 'ENTERTAINMENT', topics: ['entertainment'] },
 ];
 
 const BY_TOPIC = new Map();
@@ -196,7 +198,30 @@ export function sectionOf(topic, headline) {
 export const DESKS = [
   { id: 'india', label: 'INDIA' },
   { id: 'world', label: 'INTERNATIONAL' },
+  /* And a desk for each subject. The owner asked for more news and for
+     categories, and two desks could only ever offer so much: business was
+     held to a third of a desk and technology to two stories, so that India
+     did not read like a markets feed. With desks of their own they need no
+     holding back, and India and International are what their names say.
+     A story is still on exactly one desk: a subject's, if it has one, and
+     otherwise where it happened. */
+  { id: 'business',      label: 'BUSINESS' },
+  { id: 'tech',          label: 'TECHNOLOGY' },
+  { id: 'sports',        label: 'SPORTS' },
+  { id: 'entertainment', label: 'ENTERTAINMENT' },
+  { id: 'science',       label: 'SCIENCE & HEALTH' },
 ];
+export const PLACE_DESKS = new Set(['india', 'world']);
+
+/* The subject desk a story belongs on, or null if it is news of a place.
+   sectionOf() already knows what a story is about and when that is beside
+   the point — five people killed at a research centre is not science. Health
+   shares a desk with science. */
+export function subjectDeskOf(topic, headline) {
+  const s = sectionOf(topic, headline);
+  if (s === 'health') return 'science';
+  return (s === 'business' || s === 'tech' || s === 'science' || s === 'sports' || s === 'entertainment') ? s : null;
+}
 
 /* Topics whose feeds are Indian outlets writing for Indian readers, so a
    headline that names no place at all is taken to be about here. */
@@ -236,7 +261,9 @@ export function deskOfCluster(c) {
      in that feed. */
   const filed = items.filter(i => i.national).length;
   const national = filed > 0 && (!!c?.lead?.national || filed * 2 >= items.length);
-  return deskOf(c?.lead?.topic, c?.lead?.title, { national, leans: lean });
+  // A subject's desk first, unless an outlet filed it as national news.
+  const subject = national ? null : subjectDeskOf(c?.lead?.topic, c?.lead?.title);
+  return subject || deskOf(c?.lead?.topic, c?.lead?.title, { national, leans: lean });
 }
 
 export function sectionLabel(id) {
@@ -404,8 +431,12 @@ export function sortIntoDesks(ranked, {
         if (deskOfCluster(c) !== desk.id) continue;
         if (c.tier === 'minor') continue;
         const t = c.lead.topic;
-        if (MONEY_TOPICS.has(t) && money() >= moneyCap) continue;
-        if (strict && SUBJECT_TOPICS.has(t) && (perTopic.get(t) || 0) >= 2) continue;
+        // The caps are for the desks named after places. A subject's own
+        // desk is all that subject, which is the point of it.
+        if (PLACE_DESKS.has(desk.id)) {
+          if (MONEY_TOPICS.has(t) && money() >= moneyCap) continue;
+          if (strict && SUBJECT_TOPICS.has(t) && (perTopic.get(t) || 0) >= 2) continue;
+        }
         // One story per subject, across both desks: they go to one account
         // on one morning, and nobody reads them as desks.
         if (elsewhere.some(title => sharesSubject(c.lead.title, title, df))) continue;

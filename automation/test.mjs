@@ -21,7 +21,7 @@ import { plainText, firstSentence, sourceLine as spokenSources, scriptFor,
 import { videoUrlFrom, kindOf, videoFromArticle } from './lib/articlevideo.mjs';
 import { create, attachPost, validate, posts, postById, idFor, dirFor,
          prune, save, load, slotFor, regularId, slotOfId,
-         due, dueSlot, idsIn, catchUp, topUp } from './lib/edition.mjs';
+         due, dueSlot, idsIn, catchUp, topUp, pointTo } from './lib/edition.mjs';
 import { pixelSize, tooSmall } from './lib/pixels.mjs';
 import { composeStory, composeSection, composeStoryPost,
          backdropOf, toQuery } from './lib/compose.mjs';
@@ -3850,9 +3850,9 @@ ok('nothing in the ffmpeg call goes through a shell', (() => {
  * On the morning the first post went out it was three foreign stories, and
  * India — on an Indian channel — had one. These are the rules that replaced
  * it, and the ones a mistake in would put a story under the wrong name. */
-ok('there are two desks, and India is first',
-  DESKS.length === 2 && DESKS[0].id === 'india' && DESKS[1].id === 'world'
-  && DESKS[1].label === 'INTERNATIONAL');
+ok('India is first, then International, then a desk for each subject',
+  DESKS[0].id === 'india' && DESKS[1].id === 'world' && DESKS[1].label === 'INTERNATIONAL'
+  && DESKS.slice(2).map(d => d.id).join() === 'business,tech,sports,entertainment,science');
 
 ok('a story that names India is India’s, whichever feed carried it',
   deskOf('world', 'India and China agree to resume direct flights') === 'india'
@@ -5259,6 +5259,102 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
   ok('and when that offer has closed, it is a new one',
     openOfferFor({ id: '2026-12-05-midday' }, [{ number: 90, body: body('2026-12-05') }]) === null
     && openOfferFor({ id: '2026-12-05-midday' }, []) === null);
+}
+
+
+/* ══ A desk for each subject ══════════════════════════════════════
+ *
+ * "I need more news … make yourself categories." Two desks could only offer
+ * so much, with business held to a third of one and technology to two
+ * stories. Each subject has its own now; India and International are still
+ * where a story happened, and a story is still on exactly one desk. */
+{
+  const cl = (title, topic, extra = {}) => ({ lead: { title, topic, ...extra }, items: [{ title, topic, ...extra }],
+    tier: 'notable', share: 0, shareReasons: [] });
+  ok('a story goes to its subject’s desk',
+    deskOfCluster(cl('RBI holds the repo rate at 6.5%', 'business')) === 'business'
+    && deskOfCluster(cl('Sensex ends 300 points higher', 'markets-india')) === 'business'
+    && deskOfCluster(cl('Apple opens a third store in Bengaluru', 'tech')) === 'tech'
+    && deskOfCluster(cl('India beat Australia by five wickets in Perth', 'sports')) === 'sports'
+    && deskOfCluster(cl('Payal Kapadia’s film wins the Grand Prix at Cannes', 'entertainment')) === 'entertainment'
+    && deskOfCluster(cl('ISRO tests a reusable launch vehicle', 'science')) === 'science');
+  ok('health shares a desk with science',
+    deskOfCluster(cl('Health ministry adds a new vaccine to the schedule', 'health')) === 'science'
+    && DESKS.find(d => d.id === 'science').label === 'SCIENCE & HEALTH');
+  ok('news of a place stays where it happened',
+    deskOfCluster(cl('Parliament passes the data protection bill', 'india')) === 'india'
+    && deskOfCluster(cl('Ceasefire talks resume in Geneva', 'world')) === 'world');
+  ok('people killed is not a development in science, whatever feed carried it',
+    deskOfCluster(cl('Munitions blast kills five at Russian nuclear research centre', 'science')) === 'world');
+  ok('what an outlet filed as national news is India’s',
+    deskOfCluster(cl('Cabinet clears the semiconductor mission', 'tech', { national: true })) === 'india');
+
+  const ranked = [
+    cl('Parliament passes the data protection bill', 'india'),
+    cl('RBI holds the repo rate at 6.5% for a fifth meeting', 'business'),
+    cl('Rupee touches a new low against the dollar', 'markets-india'),
+    cl('Steel makers seek a safeguard duty on imports', 'business'),
+    cl('Auto sales fall for a third month in a row', 'business'),
+    cl('India beat Australia by five wickets in Perth', 'sports'),
+    cl('Ceasefire talks resume in Geneva', 'world'),
+  ];
+  const out = sortIntoDesks(ranked, { quota: { india: 3, world: 2, business: 4, sports: 2 } });
+  ok('each desk is offered up to its own number, India first',
+    out.map(d => `${d.id}:${d.clusters.length}`).join() === 'india:1,world:1,business:4,sports:1');
+  ok('business is not held back on its own desk',
+    out.find(d => d.id === 'business').clusters.length === 4);
+  ok('a desk with nothing asked of it offers nothing',
+    !sortIntoDesks(ranked, { quota: { india: 3, world: 2 } }).some(d => d.id === 'business' || d.id === 'sports'));
+  ok('on the sports desk a medal is the news, not a personal honour',
+    tierOf('India wins gold medal in men’s hockey', { topic: 'sports' }) !== 'minor'
+    && tierOf('Payal Kapadia wins best director award', { topic: 'entertainment' }) !== 'minor'
+    && tierOf('WSU professor wins medal for research', { topic: 'science' }) === 'minor');
+  ok('a fixture or a live page is still not a story', (() => {
+    const rejected = [];
+    const t = Date.parse('2026-12-05T09:00:00Z');
+    const mk = (title, source) => ({ title, source, topic: 'sports', published: t - 600000, weight: 1 });
+    rankEligible([mk('India Women vs Zimbabwe Women 2026 - 3rd T20I', 'ESPNcricinfo'),
+                  mk('India vs Australia live score: day 2', 'NDTV')], { now: t, maxAgeHours: 6, rejected });
+    return rejected.length === 2;
+  })());
+  ok('what is printed above a sports or entertainment story is its subject',
+    categoryFor('sports', 'India beat Australia by five wickets', 'sports') === 'SPORTS'
+    && categoryFor('entertainment', 'A film wins the Grand Prix at Cannes', 'entertainment') === 'ENTERTAINMENT');
+}
+
+
+/* ══ What the phone shows ═════════════════════════════════════════
+ *
+ * "There is only one news." The watch found a breaking story; the phone
+ * showed whichever edition was built last; one story took the place of the
+ * day's eight. The phone reads its own pointer now: the day's edition, and
+ * breaking stories beside it. */
+{
+  const now = Date.parse('2026-12-05T09:31:00Z');
+  const day = { id: '2026-12-05-midday', kind: 'daily', slot: 'midday', builtAt: '2026-12-05T08:56:00.000Z' };
+  const brk = { id: '2026-12-05-breaking-0930', kind: 'breaking', builtAt: '2026-12-05T09:30:30.000Z' };
+  const t0 = pointTo(null, day, now);
+  const t1 = pointTo(t0, brk, now);
+  ok('the day’s edition is what the phone is pointed at',
+    t0.regular.id === '2026-12-05-midday' && t0.regular.dir === 'data/editions/2026-12-05-midday'
+    && t0.breaking.length === 0);
+  ok('a breaking story is listed beside it, and does not take its place',
+    t1.regular.id === '2026-12-05-midday' && t1.breaking.map(b => b.id).join() === '2026-12-05-breaking-0930');
+  ok('the next edition of the day replaces the last; the breaking story stays beside it',
+    (() => { const t2 = pointTo(t1, { id: '2026-12-05-evening', kind: 'daily', slot: 'evening', builtAt: '2026-12-05T12:01:00.000Z' }, now);
+      return t2.regular.id === '2026-12-05-evening' && t2.breaking.length === 1; })());
+  ok('adding to an edition moves its time on, and nothing else',
+    (() => { const t2 = pointTo(t1, { ...day, toppedAt: '2026-12-05T10:02:00.000Z' }, now);
+      return t2.regular.toppedAt === '2026-12-05T10:02:00.000Z' && t2.regular.id === day.id && t2.breaking.length === 1; })());
+  ok('a breaking story half a day old is no longer listed, and a correction never is',
+    pointTo(t1, day, now + 13 * 3600000).breaking.length === 0
+    && pointTo(t0, { id: '2026-12-05-correction-1100', kind: 'correction', builtAt: '2026-12-05T09:31:00.000Z' }, now).breaking.length === 0
+    && pointTo(t0, { id: '2026-12-05-correction-1100', kind: 'correction', builtAt: '2026-12-05T09:31:00.000Z' }, now).regular.id === day.id);
+  ok('the phone reads that pointer, and still finds the edition if it is not there', (() => {
+    const page = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
+    const at = page.indexOf("fetch('data/today.json'"), old = page.indexOf("fetch('data/latest.json'");
+    return at > 0 && old > at && /today\.regular/.test(page) && /today-breaking/.test(page);
+  })());
 }
 
 

@@ -102,6 +102,11 @@ jobs:
             git ls-tree -d --name-only origin/main data/editions/ > "$RUNNER_TEMP/editions.txt"
             DUE=(--only-if-due "$RUNNER_TEMP/editions.txt")
           fi
+          # A push to .github/run-now whose last line says [add] adds to the
+          # edition that exists instead of making it again.
+          if [ "${{ github.event_name }}" = "push" ] && tail -n 1 .github/run-now | grep -qF '[add]'; then
+            DUE=(--top-up)
+          fi
           node automation/shortlist.mjs \
             --india "${{ inputs.india }}" --world "${{ inputs.world }}" \
             --slot "${{ inputs.slot }}" \

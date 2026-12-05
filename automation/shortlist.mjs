@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { fetchAll, parseFeed } from './lib/rss.mjs';
 import { selectStories, selectSections, selectDesks, rankEligible } from './lib/select.mjs';
-import { sectionOf, deskOfCluster, kickerSection } from './lib/sections.mjs';
+import { sectionOf, deskOfCluster, kickerSection, DESKS } from './lib/sections.mjs';
 import { framingOf } from './lib/narrative.mjs';
 import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { standfirstFor } from './lib/voice.mjs';
@@ -111,15 +111,21 @@ async function loadFromNetwork(feeds) {
    edition GitHub never started must not leave a hole in the day, and what
    was already offered is not offered again whatever the window. */
 const LOOK_BACK_HOURS = { morning: '24', midday: '10', evening: '12' };
+/* A desk for each place and each subject (lib/sections.mjs). These are the
+   most each may offer; the bar every story has to clear — two independent
+   newsrooms, and the rest — is what decides how many there really are. */
 const USUAL = {
-  morning: { india: 7, world: 5 },
-  midday:  { india: 5, world: 3 },
-  evening: { india: 6, world: 4 },
+  morning: { india: 6, world: 4, business: 3, tech: 2, sports: 3, entertainment: 2, science: 2 },
+  midday:  { india: 5, world: 3, business: 2, tech: 1, sports: 2, entertainment: 1, science: 1 },
+  evening: { india: 5, world: 4, business: 2, tech: 2, sports: 3, entertainment: 2, science: 1 },
 };
 /* What an hourly top-up adds, at most: the hour's news, not another edition.
    It looks back six hours because a story needs time to be carried by a
-   second newsroom — what was already offered is not offered again. */
-const TOP_UP = { india: 2, world: 1, lookBackHours: '6' };
+   second newsroom — what was already offered is not offered again. A desk
+   the edition does not have at all yet is not topped up but filled: it gets
+   what it would have had if the edition were made now. */
+const TOP_UP = { india: 2, world: 1, business: 1, tech: 1, sports: 1, entertainment: 1, science: 1,
+                 lookBackHours: '6' };
 
 async function main() {
   const quiet = FLAG('quiet');
@@ -256,12 +262,15 @@ async function main() {
   // The midday's is the smallest — it is half a morning's news. The evening's
   // is for the hours most people are on their phones. Thirty a day on offer,
   // for a channel that posts one an hour for sixteen: the owner chooses.
-  const usual = adding ? TOP_UP : (USUAL[slot] || USUAL.morning);
+  const whole = USUAL[slot] || USUAL.morning;
+  const has = id => !!adding?.sections?.some(s => s.id === id && (s.stories || []).length);
+  const usual = Object.fromEntries(DESKS.map(d =>
+    [d.id, !adding ? (whole[d.id] ?? 0) : has(d.id) ? (TOP_UP[d.id] ?? 0) : (whole[d.id] ?? 0)]));
   const howMany = (name) => {
     const n = parseInt(arg(name, ''), 10);
     return Number.isFinite(n) ? Math.max(0, Math.min(12, n)) : usual[name];
   };
-  const quota = { india: howMany('india'), world: howMany('world') };
+  const quota = Object.fromEntries(DESKS.map(d => [d.id, howMany(d.id)]));
 
   const sections = !sectioned ? null
     : desked

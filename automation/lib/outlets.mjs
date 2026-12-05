@@ -35,7 +35,8 @@ const ALIASES = {
   'dd india': 'prasar bharati', 'dd': 'prasar bharati',
   'all india radio': 'prasar bharati', 'air': 'prasar bharati',
   // The rest, spelling only
-  'bbc': 'bbc', 'ndtv': 'ndtv', 'ndtv profit': 'ndtv',
+  'bbc': 'bbc', 'bbc sport': 'bbc', 'ndtv': 'ndtv', 'ndtv profit': 'ndtv', 'ndtv sports': 'ndtv',
+  'espn cricinfo': 'espncricinfo', 'cricinfo': 'espncricinfo', 'espn': 'espncricinfo',
   'hindu': 'the hindu', 'thehindu': 'the hindu',
   'indian express': 'indian express', 'financial express': 'indian express',
   'wsj': 'wall street journal', 'ft': 'financial times',
@@ -151,6 +152,7 @@ export const OWNERS = {
   'associated press': { owner: 'AP (member cooperative)',    funding: 'cooperative',  country: 'US' },
   'agence france presse': { owner: 'AFP',                    funding: 'cooperative',  country: 'FR' },
   'bbc':              { owner: 'BBC (licence fee)',          funding: 'state',        country: 'GB' },
+  'espncricinfo':     { owner: 'The Walt Disney Company (ESPN)', funding: 'conglomerate', country: 'US' },
   'al jazeera':       { owner: 'Government of Qatar',        funding: 'state',        country: 'QA' },
   'deutsche welle':   { owner: 'Government of Germany',      funding: 'state',        country: 'DE' },
   'guardian':         { owner: 'Scott Trust',                funding: 'trust',        country: 'GB' },

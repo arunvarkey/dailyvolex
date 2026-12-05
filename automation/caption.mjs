@@ -43,6 +43,8 @@ const SUBJECT_TAGS = {
   tech:            '#technology #ai',
   science:         '#science #research',
   health:          '#health #publichealth',
+  sports:          '#sports #cricket',
+  entertainment:   '#entertainment #cinema',
 };
 // A story filed before there were desks: the feed it came from still says
 // which side of the border it is on.

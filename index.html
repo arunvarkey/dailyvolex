@@ -1480,7 +1480,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-j'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-k'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5023,13 +5023,28 @@ async function loadToday() {
   const esc = v => String(v==null?'':v)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-  let data;
+  let data, breakingNow = [];
   try {
-    // data/latest.json points at the current edition's directory, so the
-    // phone never has to guess which of data/editions/ is today's.
-    const ptr = await fetch('data/latest.json' + bust, { cache:'no-store' });
-    if (!ptr.ok) throw new Error('HTTP ' + ptr.status);
-    const latest = await ptr.json();
+    /* data/today.json points at the DAY's edition, and lists beside it the
+       breaking stories of the last few hours. It used to be latest.json —
+       whichever edition was built last — and the first breaking story the
+       watch found took the place of the day's eight. latest.json is still
+       read if today.json is not there yet. */
+    let latest = null;
+    try {
+      const t = await fetch('data/today.json' + bust, { cache:'no-store' });
+      if (t.ok) {
+        const today = await t.json();
+        latest = today.regular || null;
+        breakingNow = (today.breaking || []).filter(b => b && b.dir
+          && Date.now() - Date.parse(b.builtAt) < 6 * 3600000);
+      }
+    } catch (e) { /* the old pointer, then */ }
+    if (!latest) {
+      const ptr = await fetch('data/latest.json' + bust, { cache:'no-store' });
+      if (!ptr.ok) throw new Error('HTTP ' + ptr.status);
+      latest = await ptr.json();
+    }
     const res = await fetch(latest.dir + '/edition.json' + bust, { cache:'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     data = await res.json();
@@ -5141,6 +5156,44 @@ async function loadToday() {
     const st = (post.stories || [])[0];
     return st ? (posted.get(st.link) || posted.get(st.original) || null) : null;
   };
+
+  /* Breaking stories, beside the day's edition and never instead of it. Each
+     is an edition of one story with its own approval; it is shown until it
+     has gone out or is six hours old. */
+  const breakingHtml = (await Promise.all(breakingNow.map(async b => {
+    try {
+      const r = await fetch(b.dir + '/edition.json' + bust, { cache: 'no-store' });
+      if (!r.ok) return '';
+      const ed = await r.json();
+      const sec = (ed.sections || [])[0] || {};
+      const post = (sec.posts || []).find(p => p.kind === 'carousel');
+      const st = (sec.stories || [])[0] || {};
+      if (!post || !(post.files || []).length) return '';
+      if (posted.get(st.link) || posted.get(st.original)) return '';
+      const bv = '?v=' + encodeURIComponent(ed.builtAt || ed.id);
+      const url = `https://github.com/${REPO}/issues/new`
+        + `?title=${encodeURIComponent('/approve ' + post.id)}`
+        + `&body=${encodeURIComponent(`edition: ${ed.id}\n\nApproved from the DailyVolex app.`)}`;
+      const k = st.corroboration || 1;
+      return `<details class="today-post today-breaking" data-id="${esc(ed.id)}">
+        <summary>
+          <img class="tp-thumb" src="${esc(post.files[0])}${bv}" alt="" loading="lazy">
+          <span class="tp-main">
+            <span class="tp-kick">BREAKING<i class="tp-state new">${esc(freshness(ed.builtAt))}</i></span>
+            <span class="tp-head">${esc(post.story || st.display || '')}</span>
+            <span class="tp-meta">${post.files.length} card${post.files.length === 1 ? '' : 's'} · ${
+              k > 1 ? k + ' newsrooms' : '1 source'} · goes out at once</span>
+          </span>
+        </summary>
+        <div class="tp-body">
+          <div class="today-slides">${post.files.map((f, i) =>
+            `<img src="${esc(f)}${bv}" alt="Breaking slide ${i + 1}" loading="lazy">`).join('')}</div>
+          <a class="today-btn today-approve" target="_blank" rel="noopener" href="${url}">Approve &amp; post now</a>
+          <p class="today-whennote">A breaking story does not wait for its hour. Once it is out it moves to Posted.</p>
+        </div>
+      </details>`;
+    } catch (e) { return ''; }
+  }))).filter(Boolean).join('');
 
   /* When a post goes out.
    *
@@ -5547,6 +5600,7 @@ async function loadToday() {
     ${lineupHtml}
     ${todo.length ? '' : `<div class="today-empty">Everything in this edition has gone out.<br>
       The next one is made ${esc(nextMade)}, India time.</div>`}
+    ${breakingHtml ? `<h3 class="today-desk">Breaking<span>beside today’s edition</span></h3>${breakingHtml}` : ''}
     ${warnHtml}
     ${blocks}
     <button type="button" class="today-btn ghost" id="refreshToday">Check for a newer edition</button>

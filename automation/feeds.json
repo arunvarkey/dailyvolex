@@ -284,6 +284,135 @@
       "weight": 0.7,
       "url": "https://www.moneycontrol.com/rss/marketreports.xml",
       "requireTopical": true
+    },
+    {
+      "id": "gnews-sports",
+      "name": "Google News",
+      "topic": "sports",
+      "weight": 1.2,
+      "aggregator": true,
+      "url": "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "id": "espncricinfo",
+      "name": "ESPNcricinfo",
+      "topic": "sports",
+      "weight": 1.4,
+      "url": "https://www.espncricinfo.com/rss/content/story/feeds/0.xml"
+    },
+    {
+      "id": "thehindu-sport",
+      "name": "The Hindu",
+      "topic": "sports",
+      "weight": 1.4,
+      "url": "https://www.thehindu.com/sport/feeder/default.rss"
+    },
+    {
+      "id": "toi-sports",
+      "name": "Times of India",
+      "topic": "sports",
+      "weight": 1.2,
+      "url": "https://timesofindia.indiatimes.com/rssfeeds/4719148.cms"
+    },
+    {
+      "id": "ht-sports",
+      "name": "Hindustan Times",
+      "topic": "sports",
+      "weight": 1.2,
+      "url": "https://www.hindustantimes.com/feeds/rss/sports/rssfeed.xml"
+    },
+    {
+      "id": "bbc-sport",
+      "name": "BBC Sport",
+      "topic": "sports",
+      "weight": 1.3,
+      "url": "https://feeds.bbci.co.uk/sport/rss.xml"
+    },
+    {
+      "id": "gnews-cricket",
+      "name": "Google News",
+      "topic": "sports",
+      "weight": 1.1,
+      "aggregator": true,
+      "url": "https://news.google.com/rss/search?q=cricket+when:12h&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "id": "gnews-entertainment",
+      "name": "Google News",
+      "topic": "entertainment",
+      "weight": 1.1,
+      "aggregator": true,
+      "url": "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "id": "thehindu-entertainment",
+      "name": "The Hindu",
+      "topic": "entertainment",
+      "weight": 1.3,
+      "url": "https://www.thehindu.com/entertainment/feeder/default.rss"
+    },
+    {
+      "id": "ht-entertainment",
+      "name": "Hindustan Times",
+      "topic": "entertainment",
+      "weight": 1.1,
+      "url": "https://www.hindustantimes.com/feeds/rss/entertainment/rssfeed.xml"
+    },
+    {
+      "id": "toi-entertainment",
+      "name": "Times of India",
+      "topic": "entertainment",
+      "weight": 1.1,
+      "url": "https://timesofindia.indiatimes.com/rssfeeds/1081479906.cms"
+    },
+    {
+      "id": "bbc-entertainment",
+      "name": "BBC News",
+      "topic": "entertainment",
+      "weight": 1.2,
+      "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"
+    },
+    {
+      "id": "thehindu-scitech",
+      "name": "The Hindu",
+      "topic": "science",
+      "weight": 1.3,
+      "url": "https://www.thehindu.com/sci-tech/feeder/default.rss"
+    },
+    {
+      "id": "toi-tech",
+      "name": "Times of India",
+      "topic": "tech",
+      "weight": 1.1,
+      "url": "https://timesofindia.indiatimes.com/rssfeeds/66949542.cms"
+    },
+    {
+      "id": "ht-tech",
+      "name": "Hindustan Times",
+      "topic": "tech",
+      "weight": 1.1,
+      "url": "https://www.hindustantimes.com/feeds/rss/technology/rssfeed.xml"
+    },
+    {
+      "id": "bbc-science",
+      "name": "BBC News",
+      "topic": "science",
+      "weight": 1.3,
+      "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
+    },
+    {
+      "id": "bbc-health",
+      "name": "BBC News",
+      "topic": "health",
+      "weight": 1.3,
+      "url": "https://feeds.bbci.co.uk/news/health/rss.xml"
+    },
+    {
+      "id": "thehindu-health",
+      "name": "The Hindu",
+      "topic": "health",
+      "weight": 1.3,
+      "url": "https://www.thehindu.com/sci-tech/health/feeder/default.rss"
     }
   ]
 }

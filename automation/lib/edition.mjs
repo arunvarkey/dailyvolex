@@ -31,6 +31,15 @@ import { doubtsAbout } from './doubts.mjs';
 
 export const EDITIONS = join('data', 'editions');
 export const LATEST   = join('data', 'latest.json');
+/* What the phone shows. LATEST is whichever edition was built last, which is
+   what the stages of a run need: the one they are building. It is not what a
+   reader of the screen needs. The first time the watch found a breaking
+   story, that one story was "the latest edition" and took the place of the
+   eight in the day's. So the phone reads this instead: the day's edition,
+   and beside it — never instead of it — the breaking stories of the last
+   few hours. */
+export const TODAY    = join('data', 'today.json');
+export const BREAKING_SHOWN_HOURS = 12;
 export const POST_KINDS = ['carousel', 'reel'];
 
 /* How many editions to keep in the working tree. The history keeps every
@@ -356,7 +365,26 @@ export async function save(root, edition) {
     // as the id: more news in the same edition is still more news.
     ...(edition.toppedAt ? { toppedAt: edition.toppedAt } : {}),
   });
+  await writeJson(join(root, TODAY),
+    pointTo(await readJson(join(root, TODAY), null), edition));
   return dir;
+}
+
+/* The pointer the phone reads, after `edition` has been saved. Pure. */
+export function pointTo(today, edition, now = Date.now()) {
+  const ptr = {
+    id: edition.id, dir: dirFor(edition.id), kind: edition.kind, builtAt: edition.builtAt,
+    ...(edition.slot ? { slot: edition.slot } : {}),
+    ...(edition.toppedAt ? { toppedAt: edition.toppedAt } : {}),
+  };
+  const out = { regular: today?.regular || null, breaking: [...(today?.breaking || [])] };
+  if (slotOfId(edition.id)) out.regular = ptr;
+  else if (edition.kind === 'breaking')
+    out.breaking = [ptr, ...out.breaking.filter(b => b.id !== ptr.id)];
+  // A correction is neither: it has its own issue and is not offered here.
+  out.breaking = out.breaking
+    .filter(b => now - Date.parse(b.builtAt) < BREAKING_SHOWN_HOURS * 3600000).slice(0, 5);
+  return out;
 }
 
 export async function load(root, id = null) {

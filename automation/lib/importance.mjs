@@ -159,7 +159,12 @@ export function tierOf(headline, { topic } = {}) {
 
   if (LEAD.some(re => re.test(h))) return TIERS.LEAD;
   if (SIGNIFICANT.some(re => re.test(h))) return TIERS.SIGNIFICANT;
-  if (MINOR.some(re => re.test(h))) return TIERS.MINOR;
+  /* On the sports and entertainment desks a medal, a title or an award is
+     the news, not a personal honour: "India wins gold" was being put with
+     "professor elected to academy" and never offered. The first two rules of
+     MINOR are the honours rules; the rest apply everywhere. */
+  const minor = (topic === 'sports' || topic === 'entertainment') ? MINOR.slice(2) : MINOR;
+  if (minor.some(re => re.test(h))) return TIERS.MINOR;
 
   // Ordinary news, lifted a step when it plainly affects a lot of people.
   if (BIG_SCALE.some(re => re.test(h))) return TIERS.SIGNIFICANT;

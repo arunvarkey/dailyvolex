@@ -333,6 +333,8 @@ function categoryForTopic(topic) {
     case 'tech':          return 'TECHNOLOGY';
     case 'science':       return 'SCIENCE';
     case 'health':        return 'HEALTH';
+    case 'sports':        return 'SPORTS';
+    case 'entertainment': return 'ENTERTAINMENT';
     default:              return 'BREAKING NEWS';
   }
 }
