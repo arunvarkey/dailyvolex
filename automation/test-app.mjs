@@ -286,6 +286,31 @@ try {
     ok('and the card is not drawn under the editor’s drawers',
       await js(`document.getElementById('cv').getBoundingClientRect().bottom
         <= document.getElementById('ed-tabs').getBoundingClientRect().top + 1`));
+    /* The owner's phone, measured off a screenshot: installed to the home
+       screen, the page starts at the top of the glass and is laid out only
+       as tall as the glass LESS the status bar — so the tabs sat on a dead
+       strip that high. Told the same numbers, the page is made that much
+       taller and the tab bar is on the bottom of the glass. */
+    await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+      Object.defineProperty(navigator, 'standalone', { get: () => true });
+      Object.defineProperty(screen, 'height', { get: () => innerHeight + 47 });
+      Object.defineProperty(screen, 'width', { get: () => innerWidth });` });
+    await page.send('Page.navigate', { url: `http://127.0.0.1:${port}/index.html?short` });
+    await until(`document.querySelectorAll('#todayBody details.today-post[data-id]').length > 0`);
+    const grown = await js(`(() => { const cs = getComputedStyle(document.documentElement);
+      const bar = document.getElementById('mob-tabs').getBoundingClientRect();
+      return { grow: cs.getPropertyValue('--vp-grow').trim(), appH: parseFloat(cs.getPropertyValue('--app-h')),
+               barBottom: Math.round(bar.bottom), inner: innerHeight,
+               pad: parseFloat(getComputedStyle(document.getElementById('mob-tabs')).paddingBottom) }; })()`);
+    ok('a page laid out short by the status bar is made as tall as the glass',
+      grown.grow === '47px' && grown.appH === grown.inner + 47, JSON.stringify(grown));
+    ok('and the tab bar is on the bottom of the glass, still clear of the home bar',
+      grown.barBottom === grown.inner + 47 && grown.pad === 34, JSON.stringify(grown));
+    ok('what floats above the tab bar moves down with it', await js(`(() => {
+      const t = document.getElementById('toast'); if (!t) return true;
+      const bar = document.getElementById('mob-tabs').getBoundingClientRect();
+      const b = parseFloat(getComputedStyle(t).bottom);           // from the laid-out bottom
+      return Math.abs((innerHeight - b) - (bar.top - 12)) <= 2; })()`));
   } else {
     console.log('SKIP  notch and home bar: this Chrome does not emulate the insets');
   }

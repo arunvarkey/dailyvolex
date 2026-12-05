@@ -26,14 +26,13 @@
 (function(){
   function h(){
     var de = document.documentElement;
-    de.style.setProperty('--app-h', window.innerHeight + 'px');
     /* Installed to an iPhone's home screen, the page is meant to run the
        full height of the glass, and the tab bar pads itself for the home
        bar. On the owner's phone it was laid out short of the bottom by the
        height of that bar AND still padded for it — so the tabs floated with
        a dead strip beneath them. When the page is shorter than the screen
        it is installed on, by about that much, the padding is taken back. */
-    var short = 0;
+    var short = 0, grow = 0;
     if (navigator.standalone === true && window.screen) {
       var portrait = window.innerHeight >= window.innerWidth;
       var full = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
@@ -46,17 +45,35 @@
       if (window.visualViewport && visualViewport.height > 0 && visualViewport.scale === 1
           && visualViewport.height < laid) laid = Math.round(visualViewport.height);
       short = full - laid;
-      /* Only when the shortfall IS the home bar's height. A page that is
-         short by the height of the status bar instead is one that starts
-         below it and still runs to the bottom of the glass — and that one
-         needs its padding. */
       var probe = document.createElement('div');
-      probe.style.cssText = 'position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';
+      probe.style.cssText = 'position:fixed;visibility:hidden;'
+        + 'padding-bottom:env(safe-area-inset-bottom,0px);padding-top:env(safe-area-inset-top,0px)';
       de.appendChild(probe);
-      var inset = parseFloat(getComputedStyle(probe).paddingBottom) || 0;
+      var cs = getComputedStyle(probe);
+      var inset = parseFloat(cs.paddingBottom) || 0, insetTop = parseFloat(cs.paddingTop) || 0;
       de.removeChild(probe);
-      if (!(inset > 0 && Math.abs(short - inset) <= 6)) short = 0;
+      /* Which shortfall it is decides what to do about it.
+       *
+       * Short by the HOME BAR's height: the page stops above the home bar
+       * and the tab bar must not pad for it a second time.
+       *
+       * Short by the STATUS BAR's height — and this is what the owner's
+       * phone does, measured off a screenshot: the page starts at the very
+       * top of the glass, under the clock, but is laid out only as tall as
+       * the glass LESS the status bar. So everything pinned to "the bottom"
+       * was pinned that far above it, and the tabs sat on a dead strip the
+       * height of the status bar. The glass is there and is painted; the
+       * page is simply told it is shorter than it is. So the page is made
+       * that much taller and what is pinned to the bottom is moved down
+       * by the same. Only when the top inset is real — a page that starts
+       * BELOW the status bar has none, and already reaches the bottom. */
+      if (inset > 0 && Math.abs(short - inset) <= 6) { /* the home bar's */ }
+      else if (insetTop > 0 && Math.abs(short - insetTop) <= 6) { grow = short; short = 0; }
+      else if (insetTop > 0 && inset > 0 && Math.abs(short - insetTop - inset) <= 8) { grow = insetTop; short = inset; }
+      else short = 0;
     }
+    de.style.setProperty('--app-h', (window.innerHeight + grow) + 'px');
+    de.style.setProperty('--vp-grow', grow + 'px');
     de.style.setProperty('--vp-short', short + 'px');
   }
   h();
@@ -160,6 +177,10 @@
      where there is no status bar over the page there is no gap either. */
   --top-clear: calc(env(safe-area-inset-top, 0px) * 1.6);
   --sa-bottom: max(0px, calc(env(safe-area-inset-bottom, 0px) - var(--vp-short, 0px)));
+  /* For things PINNED above the bottom: the same, less however far the
+     glass runs on below where the page was told it ends (--vp-grow, set by
+     the script at the top). Can be negative, and is meant to be. */
+  --sa-lift:   calc(var(--sa-bottom) - var(--vp-grow, 0px));
   --sa-left:   env(safe-area-inset-left, 0px);
   --sa-right:  env(safe-area-inset-right, 0px);
 }
@@ -669,7 +690,7 @@ aside > *, .right-panel > * { flex-shrink:0 }
   html,body{overflow:hidden;height:var(--app-h,100dvh);position:fixed;width:100%}
 
   /* Toast clears the tab bar */
-  #toast{bottom:calc(72px + var(--sa-bottom));
+  #toast{bottom:calc(72px + var(--sa-lift));
     right:calc(.75rem + var(--sa-right));left:calc(.75rem + var(--sa-left));max-width:none}
 
   /* Header wraps onto two rows instead of scrolling sideways. Everything on
@@ -774,7 +795,7 @@ aside > *, .right-panel > * { flex-shrink:0 }
   .today-checks>summary b{font-size:.92rem}
   .today-count{font-size:.8rem;white-space:nowrap}
   /* Above the tab bar, whatever the list is scrolled to. */
-  .today-bar{position:fixed;left:.7rem;right:.7rem;bottom:calc(60px + var(--sa-bottom) + .6rem);
+  .today-bar{position:fixed;left:.7rem;right:.7rem;bottom:calc(60px + var(--sa-lift) + .6rem);
     padding:.5rem;border-radius:16px;z-index:90}
   .today-bar-x{font-size:.92rem;padding:.8rem .7rem}
   .today-whennote{font-size:.9rem;margin-top:-.3rem}
@@ -809,7 +830,7 @@ aside > *, .right-panel > * { flex-shrink:0 }
     display:flex;
     position:fixed;
     left:0;right:0;
-    bottom:calc(60px + var(--sa-bottom));
+    bottom:calc(60px + var(--sa-lift));
     height:calc(var(--app-h,100dvh) * .58);
     overflow-y:auto;
     z-index:50;
@@ -859,7 +880,7 @@ aside > *, .right-panel > * { flex-shrink:0 }
   /* The editor's three drawers: a row of its own above the tab bar, there
      only on the Make-a-card tab. The drawers open above it. */
   body.in-editor #ed-tabs{
-    display:flex;position:fixed;left:0;right:0;bottom:calc(60px + var(--sa-bottom));
+    display:flex;position:fixed;left:0;right:0;bottom:calc(60px + var(--sa-lift));
     height:48px;padding:6px calc(.6rem + var(--sa-right)) 6px calc(.6rem + var(--sa-left));gap:6px;
     background:var(--ui-surface);border-top:1px solid var(--ui-border);z-index:99;
   }
@@ -869,14 +890,14 @@ aside > *, .right-panel > * { flex-shrink:0 }
   .ed-tab.active{border-color:var(--tp);color:var(--tp)}
   body.in-editor #app{padding-bottom:calc(108px + var(--sa-bottom))}
   body.in-editor aside.mob-active,
-  body.in-editor .right-panel.mob-active{bottom:calc(108px + var(--sa-bottom))}
+  body.in-editor .right-panel.mob-active{bottom:calc(108px + var(--sa-lift))}
   /* One panel, two drawers: the words, or saving. */
   .right-panel[data-show="words"] [data-part="save"],
   .right-panel[data-show="save"]  [data-part="words"]{display:none}
 
   /* Bottom tab bar with iPhone home-bar safe area */
   #mob-tabs{
-    position:fixed;bottom:0;left:0;right:0;
+    position:fixed;bottom:calc(0px - var(--vp-grow, 0px));left:0;right:0;
     height:calc(60px + var(--sa-bottom));
     padding-bottom:var(--sa-bottom);
     padding-left:var(--sa-left);
@@ -950,7 +971,7 @@ aside > *, .right-panel > * { flex-shrink:0 }
 /* ── Finished-file offer (iOS, where a scripted download does nothing) ── */
 #fileOffer{
   position:fixed;z-index:130;left:.6rem;right:.6rem;
-  bottom:calc(68px + var(--sa-bottom));
+  bottom:calc(68px + var(--sa-lift));
   background:var(--ui-card);border:1px solid var(--tp);border-radius:14px;
   padding:.85rem .9rem;box-shadow:0 12px 34px rgba(20,17,14,.2)
 }
@@ -979,7 +1000,7 @@ aside > *, .right-panel > * { flex-shrink:0 }
 #installHint{
   display:none;position:fixed;z-index:120;
   left:calc(.6rem + var(--sa-left));right:calc(.6rem + var(--sa-right));
-  bottom:calc(68px + var(--sa-bottom));
+  bottom:calc(68px + var(--sa-lift));
   background:var(--ui-card);border:1px solid var(--ui-border2);
   border-radius:14px;padding:.7rem .8rem;
   align-items:center;gap:.65rem;
@@ -1480,7 +1501,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-k'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-l'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5594,7 +5615,8 @@ async function loadToday() {
     </div>
     <p class="today-made${isToday ? '' : ' old'}">Made ${esc(freshness(when))}${
       data.toppedAt ? ` · <b>more added ${esc(freshness(data.toppedAt))}</b>` : ''} · checked just now.
-      ${isToday ? 'The next edition is made' : '<b>Nothing newer has been made yet.</b> The next is made'} ${esc(nextMade)}, India time.</p>
+      ${isToday ? 'More is added about every hour; the next full edition is made'
+                : '<b>Nothing newer has been made yet.</b> The next is made'} ${esc(nextMade)}, India time.</p>
     <p class="today-sub">${esc(counts)}${waiting.length > 1
       ? ' — tick the ones you want and post them together, or open one to look first.' : ''}</p>
     ${lineupHtml}
