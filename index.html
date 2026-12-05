@@ -472,6 +472,7 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .today-whennote b{color:var(--ui-strong);font-weight:700}
 .today-lineup{font-size:.72rem;line-height:1.5;color:var(--ui-muted);margin:-.35rem 0 .7rem}
 .today-lineup b{color:var(--ui-strong);font-weight:700}
+.today-now{margin:.1rem 0 .7rem}
 .tp-share{font-weight:700;color:var(--tp)}
 .today-why{font-size:.68rem;line-height:1.5;color:var(--ui-muted);margin:.35rem 0 0}
 .today-whennote a{color:var(--tp);font-weight:600;white-space:nowrap}
@@ -1501,7 +1502,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-o'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-p'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5358,10 +5359,14 @@ async function loadToday() {
     if (held && lapsed(held)) return `<div class="today-sent"><b>${held.failed ? 'Did not go out' : 'Was due'} at ${esc(bothClocks(held.due))}${
         held.failed ? '.' : ' and has not gone out.'}</b> ${held.runUrl ? `<a target="_blank" rel="noopener"
         href="${esc(held.runUrl)}">See what happened</a> · ` : ''}${nowLink('Post it now')}</div>`;
+    /* A button, not a link in a sentence. The owner approved nine posts,
+       saw them lined up instead of out, and could find no way to post them:
+       the only way was three words at the end of this line. */
     if (held) return `<div class="today-sent"><b>Not posted yet — goes out at ${esc(bothClocks(held.due))}</b>${
         T ? ', ' + esc(T.fromNow(held.due)) : ''}. Approved; nothing more to do.
-        ${held.runUrl ? `<a target="_blank" rel="noopener" href="${esc(held.runUrl)}">Stop it</a> · ` : ''}${
-        nowLink('Post it now instead')}</div>`;
+        ${held.runUrl ? `<a target="_blank" rel="noopener" href="${esc(held.runUrl)}">Stop it</a>` : ''}</div>
+      <a class="today-btn ghost today-now" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
+         href="${approveUrl(what + ' now')}">Post this one now</a>`;
     /* Tapping Post opens GitHub with the approval written out; it is sent
        only when the green button THERE is pressed. This screen cannot see
        that second tap — it can only see whether the approval has arrived.
@@ -5620,6 +5625,13 @@ async function loadToday() {
   const clockOf = iso => here(iso);
   // "one every half hour" — the publisher's own word for its pace.
   const pace = (T && T.EVERY) || 'one after another';
+  // The ones of this edition that are lined up, in the order they would go.
+  const linedHere = [...heldPosts.entries()].filter(([, h]) => !lapsed(h))
+    .sort((a, b) => Date.parse(a[1].due) - Date.parse(b[1].due)).map(([id]) => id);
+  const allNowHtml = linedHere.length > 1
+    ? `<a class="today-btn ghost today-now" data-approve="${esc(linedHere.join(' '))}" target="_blank" rel="noopener"
+         href="${approveUrl(linedHere.join(' ') + ' now')}">Post all ${linedHere.length} now, one after another</a>`
+    : '';
   const lineupHtml = !T ? ''
     : linedUp.length
       ? `<p class="today-lineup"><b>Lined up:</b> ${linedUp.length} post${linedUp.length > 1 ? 's' : ''}, the next at
@@ -5627,7 +5639,7 @@ async function loadToday() {
            ? `, the last at <b>${esc(clockOf(linedUp[linedUp.length - 1]))}</b>` : ''}${
            abroad ? ` by your phone’s clock (${esc(T.indiaClock(linedUp[0]))}${linedUp.length > 1
              ? '–' + esc(T.indiaClock(linedUp[linedUp.length - 1])) : ''} in India)` : ''}. None of these has been posted yet.${
-         waiting.length ? ` Approve more and they follow, ${esc(pace)}.` : ''}</p>`
+         waiting.length ? ` Approve more and they follow, ${esc(pace)}.` : ''}</p>${allNowHtml}`
       : waiting.length
         ? `<p class="today-lineup"><b>Nothing is lined up.</b> Approve a few and they go out ${esc(pace)}.</p>`
         : '';

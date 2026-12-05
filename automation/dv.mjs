@@ -350,7 +350,10 @@ async function cmdClaim() {
   const file = join(ROOT, HELD_DIR, `${run}.json`);
   const entry = await readJson(file, null);
   const ledger = await readJson(join(ROOT, 'data/ledger.json'), { posted: [] });
-  const c = claim(entry, arg('post'), { by: arg('by', null), ledgerRows: ledger.posted || [] });
+  // Every approval in flight, as main has them this second: the same post
+  // may be lined up in another, and must not be sent by both.
+  const c = claim(entry, arg('post'), { by: arg('by', null), ledgerRows: ledger.posted || [],
+                                        others: await heldEntries() });
   if (c.ok) {
     await writeFile(file, JSON.stringify(c.entry, null, 2) + '\n', 'utf8');
     await writeHeldIndex();

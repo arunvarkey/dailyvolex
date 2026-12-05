@@ -138,11 +138,30 @@ export function next({ plan, entry = null, edition, ledgerRows = [] }) {
  * is send it again to find out. `by` names the turn, so the same turn asking
  * twice (a push that had to be retried) is told yes both times.
  */
-export function claim(entry, postId, { by, edition = entry?.edition, ledgerRows = [], now = Date.now() } = {}) {
+/* A post another approval is about to send: due within three minutes, or
+   up to five minutes ago and not yet settled. */
+const IMMINENT_BEFORE = 3 * MIN, IMMINENT_AFTER = 5 * MIN;
+
+export function claim(entry, postId, { by, edition = entry?.edition, ledgerRows = [], now = Date.now(),
+                                       others = [] } = {}) {
   if (!entry) return { ok: false, why: 'called off' };
   const p = (entry.posts || []).find(x => x.id === postId);
   if (!p) return { ok: false, why: 'not part of this approval' };
   if (alreadyPosted(p, edition, ledgerRows)) return { ok: false, why: 'already posted' };
+  /* The same post, approved twice — lined up for its time, and then sent
+     "now" because it had not gone out. Each approval has its own file, and
+     the record only shows a post once it is OUT: for the minute between one
+     run taking a post and writing it down, the other could take it too, and
+     the story would go out twice. So before taking a post, look at every
+     other approval of this edition: if one has taken it, or is about to —
+     it is due within minutes — leave it to that one. */
+  const theirs = (others || [])
+    .filter(o => o && String(o.run) !== String(entry.run) && o.edition === edition)
+    .flatMap(o => (o.posts || []).filter(x => x.id === postId));
+  if (theirs.some(x => x.state === 'started' || x.state === 'posted'))
+    return { ok: false, why: 'another approval is sending it' };
+  if (theirs.some(x => !x.state && ms(x.due) - ms(now) <= IMMINENT_BEFORE && ms(now) - ms(x.due) <= IMMINENT_AFTER))
+    return { ok: false, why: 'another approval is about to send it' };
   if (p.state === 'started' && by && p.by === by) return { ok: true, entry };
   if (p.state) return { ok: false, why: `already ${p.state}` };
   return { ok: true, entry: { ...entry, posts: entry.posts.map(x => x.id !== postId ? x

@@ -147,8 +147,10 @@ try {
       const links = [...box.querySelectorAll('a')];
       return /Not posted yet — goes out at [0-9]{1,2}:[0-9]{2} ?(am|pm)/.test(box.textContent)
         && links.some(a => a.href === ${JSON.stringify(RUN_URL)} && /Stop it/.test(a.textContent))
-        && links.some(a => decodeURIComponent(a.href).includes('title=/approve ${heldPost.id} now'))
-        && !d.querySelector('a.today-btn.today-approve'); })()`));
+        && [...d.querySelectorAll('a.today-btn.today-now')].some(a => /Post this one now/.test(a.textContent)
+             && decodeURIComponent(a.href).includes('title=/approve ${heldPost.id} now'))
+        && !d.querySelector('a.today-btn.today-approve'); })()`),
+    'a lined-up story had no button to send it — only three words at the end of a line');
   await js(`${heldRow}.open = false; 0`);
   ok('the button says when the post would go out, before it is pressed',
     await js(`(() => { const d = ${rows}[0]; const n = d.querySelector('.today-whennote');

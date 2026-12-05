@@ -5513,5 +5513,31 @@ ok('and the word above the headline follows the desk',
 }
 
 
+/* The same post approved twice: lined up for its time, then sent "now"
+   because it had not gone out. It must not go out twice. */
+{
+  const now = Date.parse('2026-12-05T10:35:00Z');
+  const lined = entryFor({ run: 100, edition: '2026-12-05-midday', now,
+    posts: [{ id: 'india-8', label: 'A', due: '2026-12-05T10:36:03.000Z' },
+            { id: 'india-9', label: 'B', due: '2026-12-05T11:06:03.000Z' }] });
+  const again = entryFor({ run: 200, edition: '2026-12-05-midday', now,
+    posts: [{ id: 'india-8', label: 'A', due: '2026-12-05T10:35:00.000Z' },
+            { id: 'india-9', label: 'B', due: '2026-12-05T10:35:00.000Z' }] });
+  ok('a post another approval is about to send is left to it',
+    claim(again, 'india-8', { by: '1.1', now, others: [lined, again] }).why === 'another approval is about to send it');
+  ok('one it has lined up for later is sent now',
+    claim(again, 'india-9', { by: '1.2', now, others: [lined, again] }).ok === true);
+  ok('one another approval has already taken is not taken again', (() => {
+    const taken = claim(lined, 'india-8', { by: '1.1', now }).entry;
+    return claim(again, 'india-8', { by: '1.1', now, others: [taken, again] }).why === 'another approval is sending it';
+  })());
+  ok('an approval is not stopped by its own line-up, or by another edition’s',
+    claim(lined, 'india-8', { by: '1.1', now: Date.parse('2026-12-05T10:36:03Z'), others: [lined] }).ok === true
+    && claim(again, 'india-8', { by: '1.1', now, others: [{ ...lined, edition: '2026-12-05-evening' }, again] }).ok === true);
+  ok('a post that was due long ago in another approval, and never went, does not block it for good',
+    claim(again, 'india-8', { by: '1.1', now: now + 3600000, others: [lined, again] }).ok === true);
+}
+
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
