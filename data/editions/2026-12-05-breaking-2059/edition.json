@@ -1,0 +1,449 @@
+{
+  "id": "2026-12-05-breaking-2059",
+  "kind": "breaking",
+  "builtAt": "2026-12-05T20:59:18.867Z",
+  "pool": 1804,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1804,
+    "published": 1,
+    "refused": 1722,
+    "consideredNotChosen": 81,
+    "byRule": {
+      "older than the window": {
+        "count": 1685,
+        "samples": [
+          {
+            "title": "From 'Signalgate' to White House press secretary: Who is Trump's new spokesman Mike Waltz?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Hezbollah says it is launching political movement to defend its existence",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump renames California forest after film star John Wayne",
+            "source": "BBC News"
+          },
+          {
+            "title": "Highway tunnel fire in China kills 26, state media reports",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba condemns plane dropping leaflets over 'violation' of its airspace",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ex-Trump adviser John Bolton jailed for mishandling classified material",
+            "source": "BBC News"
+          },
+          {
+            "title": "Huang said 'I do not recall' and 'I don't know' more than 250 times in closed-door testimony",
+            "source": "BBC News"
+          },
+          {
+            "title": "Meet the face behind a viral AI chatbot",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 24,
+        "samples": [
+          {
+            "title": "Corgis in Christmas sweaters bring holiday cheer to London, in photos",
+            "source": "AP News"
+          },
+          {
+            "title": "Doha Forum 2026: Can global trust be rebuilt?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Daily life around the world, in photos",
+            "source": "AP News"
+          },
+          {
+            "title": "Food fighters & the French feast police",
+            "source": "France 24"
+          },
+          {
+            "title": "News Archives for Celebrity - 2026-12-05",
+            "source": "Dawn"
+          },
+          {
+            "title": "News Archives for Culture - 2026-12-05",
+            "source": "Dawn"
+          },
+          {
+            "title": "Gordon Banks' 1966 World Cup gold medal fetches £160,000 at London auction",
+            "source": "Times of India"
+          },
+          {
+            "title": "India's space sector in a privatisation flux",
+            "source": "The New Indian Express"
+          }
+        ]
+      },
+      "not news": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "CKT vs ASR, 41st Match, Group C, Indian Softball Cricket League 2026 - Squads",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "NEP vs UGA, 5th Match, ICC Cricket World Cup Qualifier Play-off 2026 - Squads",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "PAKU19 vs INDU19, Final, ACC Men's U19 Asia Cup 2026 - Commentary",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "Cricket match squads | ADKR vs GG, 17th Match, International League T20 2026",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "Cricket match squads - London Giants vs Eldoret Tigers, 4th Match, Super 90 League 2026, Super 90 League 2026",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "Cricket match squads - Nairobi Lions vs London Giants, 2nd Match, Super 90 League 2026, Super 90 League 2026",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "Cricket match squads | BRD vs VID, 10th Match, Super League, Group A, Syed Mushtaq Ali Trophy Elite 2026",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "Cricket match squads | RSAA vs ENGA, 2nd Unofficial ODI, England Lions tour of South Africa, 2026",
+            "source": "Cricbuzz"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "AP News Search",
+            "source": "AP News"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "SIR: What Counts",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Global Cybersecurity Preparedness & IT Resilience: Lessons from Major Technology Outages",
+            "source": "Beinsure"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 24,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 7,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 35,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 18,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "US military executes Fort Hood attacker by firing squad",
+          "display": "US military executes Fort Hood attacker by firing squad",
+          "original": "US military executes Fort Hood attacker by firing squad",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC News",
+                "title": "US military executes Fort Hood attacker by firing squad",
+                "link": "https://www.bbc.co.uk/news/articles/cv8e0507432jo?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Firing squad executes former Army Maj. Nidal Hasan at Fort Hood, where he killed 13 people",
+                "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZXpLN2MybzllU3B0ejRramQ1VVBfRUJpWC0yZEtXc1phQWxTYUdqdVZ0eHg1WDd3NnJJMzN4MDlQaVludWVPb2t1ODdfRU9YV3haQk5IV2VaRDdINUd5Vms1TlVGN0RHNzQ0V0U4YnJOMHM4aDIwTE4zanBQc0tnbDV2SDJpMGNWd21XZDk5SHpSVk5sWmtiQjNYWEs3QW5USEZTRTV1WQ?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "US Army executes Nidal Hasan by firing squad at Fort Hood",
+                "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/us-army-executes-nidal-hasan-by-firing-squad-at-fort-hood?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "CBC",
+                "title": "U.S. army executes Fort Hood shooter by firing squad at same base where he killed 13",
+                "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE51MmNvc3pTV1pFMmlfcGZPcllrbDBZMEtHMzI0dHdoeC1VMkJVZUZsZTJHOXpnQmNjOE1FcDZyYVV0MzVDWXNkWDZ3T3FrMUlBNHhJUzM5WGxSdUhpaEV0Vy0xRFVROFdscmFsU1BwUy1TbTB4RkE?oc=5",
+                "owner": "Government of Canada (Crown corporation)",
+                "funding": "state",
+                "country": "CA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "US firing squad executes Nidal Hasan at Fort Hood, where he killed 13 people",
+                "link": "https://www.scmp.com/news/world/united-states-canada/article/3376993/us-firing-squad-executes-nidal-hasan-fort-hood-where-he-killed-13-people",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Fort Hood shooter executed by firing squad in first US military execution since 1961",
+                "link": "https://timesofindia.indiatimes.com/world/us/nidal-hasan-executed-by-firing-squad-at-fort-hood-first-us-military-execution-since-1961/articleshow/136489071.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "US Army executes Fort Hood shooter Nidal Hasan by firing squad",
+                "link": "https://www.straitstimes.com/world/united-states/us-army-executes-fort-hood-shooter-nidal-hasan-by-firing-squad",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "France 24",
+                "title": "🔴 US military puts Fort Hood shooter to death by firing squad, first time since 1961",
+                "link": "https://www.france24.com/en/americas/20261205-us-army-firing-squad-set-to-execute-fort-hood-shooter-nidal-hasan",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · AP News · Al Jazeera",
+          "sourceNames": [
+            "BBC News",
+            "AP News",
+            "Al Jazeera",
+            "France 24",
+            "CBC",
+            "The Straits Times",
+            "South China Morning Post",
+            "Dawn",
+            "Times of India"
+          ],
+          "corroboration": 9,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "AP (member cooperative)",
+            "Government of Qatar",
+            "Government of France (France Médias Monde)",
+            "Government of Canada (Crown corporation)",
+            "SPH Media Trust (government-funded)",
+            "Alibaba Group",
+            "Pakistan Herald Publications",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 9,
+          "countries": [
+            "GB",
+            "US",
+            "QA",
+            "FR",
+            "CA",
+            "SG",
+            "HK",
+            "PK",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "cooperative",
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/cv8e0507432jo?at_medium=RSS&at_campaign=rss",
+          "summary": "The execution, the first carried out by the US military since 1961, had been the subject of a years-long legal battle.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The execution, the first carried out by the US military since 1961, had been the subject of a years-long legal battle.",
+            "Hasan, a former army psychiatrist who also injured more than 30 others in the attack, is the first person to be executed by the US military since 1961.",
+            "The Trump administration said earlier this year that it would livestream the execution, but President Donald Trump cancelled the plan following widespread criticism."
+          ],
+          "readFrom": "BBC News",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/02a6/live/12b78e20-f008-11f1-8975-399a36592ce4.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cv8e0507432jo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/02a6/live/12b78e20-f008-11f1-8975-399a36592ce4.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZXpLN2MybzllU3B0ejRramQ1VVBfRUJpWC0yZEtXc1phQWxTYUdqdVZ0eHg1WDd3NnJJMzN4MDlQaVludWVPb2t1ODdfRU9YV3haQk5IV2VaRDdINUd5Vms1TlVGN0RHNzQ0V0U4YnJOMHM4aDIwTE4zanBQc0tnbDV2SDJpMGNWd21XZDk5SHpSVk5sWmtiQjNYWEs3QW5USEZTRTV1WQ?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/5/us-army-executes-nidal-hasan-by-firing-squad-at-fort-hood?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/5/us-executes-fort-hood-gunman-nidal-hasan-by-firing-squad?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-05T20:56:05.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 19.35,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cv8e0507432jo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/02a6/live/12b78e20-f008-11f1-8975-399a36592ce4.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US military executes Fort Hood attacker by firing squad”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "US military executes Fort Hood attacker by firing squad",
+          "files": [
+            "data/editions/2026-12-05-breaking-2059/world/1/slide-1.jpg",
+            "data/editions/2026-12-05-breaking-2059/world/1/slide-2.jpg",
+            "data/editions/2026-12-05-breaking-2059/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-05-breaking-2059/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-05-breaking-2059/world/1/alt.json",
+          "caption": "data/editions/2026-12-05-breaking-2059/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
