@@ -482,6 +482,10 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .mob-tab{position:relative}
 .mob-tab.has-new::after{content:'';position:absolute;top:9px;left:calc(50% + 9px);width:8px;height:8px;
   border-radius:50%;background:var(--tp);box-shadow:0 0 0 2px var(--ui-surface)}
+/* The public page, from the owner's side: open it, or take its address. */
+.posted-public{font-size:.68rem;line-height:1.5;color:var(--ui-muted);background:var(--ui-card);
+  border:1px solid var(--ui-border);border-radius:11px;padding:.55rem .6rem;display:flex;flex-direction:column;gap:.5rem}
+.posted-public b{color:var(--ui-strong);font-weight:700}
 /* Posted: the same row, as a link out to the post. */
 #postedBody{display:flex;flex-direction:column;gap:.5rem}
 .posted-row{display:flex;align-items:flex-start;gap:.55rem;padding:.55rem;text-decoration:none;color:inherit}
@@ -796,6 +800,7 @@ aside > *, .right-panel > * { flex-shrink:0 }
   .sp-list{font-size:.98rem;gap:.45rem;padding-left:1.5rem}
   .sp-list i{font-size:.76rem}
   .sp-video{max-width:min(62vw,270px)}
+  .posted-public{font-size:.9rem;padding:.8rem .85rem;border-radius:14px;gap:.65rem}
   .today-slides.sp-frames img{width:min(62vw,270px)}
   .posted-row{padding:.8rem;gap:.8rem}
   .posted-go{font-size:1.1rem}
@@ -1554,7 +1559,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-q'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-r'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5504,7 +5509,27 @@ async function loadPosted() {
       <span class="today-when">${rows.length} in all</span>
     </div>
     <p class="today-sub">${week} in the last seven days. Tap one to open it on Instagram.</p>
+    <div class="posted-public">
+      <b>Your public page</b> — where a reader goes for the full story. It lists what is here, and nothing
+      you have not posted.
+      <div class="tp-row">
+        <a class="today-btn ghost" target="_blank" rel="noopener" href="read/">Open it</a>
+        <button type="button" class="today-btn ghost" id="copyRead">Copy its link for your bio</button>
+      </div>
+    </div>
     ${list}`;
+
+  /* The page's address, to go in the Instagram bio. Worked out from where
+     this app is being served, so it is right whatever the site is called. */
+  const copyRead = document.getElementById('copyRead');
+  if (copyRead) copyRead.addEventListener('click', async () => {
+    const url = new URL('read/', location.href.split(/[?#]/)[0]).href;
+    try {
+      await navigator.clipboard.writeText(url);
+      copyRead.textContent = 'Link copied';
+      setTimeout(() => { copyRead.textContent = 'Copy its link for your bio'; }, 2500);
+    } catch (e) { showToast(url, 8000); }
+  });
 }
 
 async function loadToday() {

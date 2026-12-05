@@ -151,6 +151,21 @@ jobs:
             const issue = require(`${process.env.GITHUB_WORKSPACE}/work/issue.json`);
             await github.rest.issues.create({ ...context.repo, ...issue });
 
+      # ── The public page ──────────────────────────────────────────
+      # The page readers are sent to is made from the record of what went
+      # out, by the step that writes the record. This makes it again, every
+      # time the watch wakes, so that it is right whatever happened in
+      # between: a post recorded by a run that began before the page
+      # existed, a week-old story that should have dropped off on a day
+      # nothing was posted. It reads the record and writes the feed — and
+      # gives an older row the line and the link its edition still holds —
+      # through the helper that takes both from main afresh. Nothing new
+      # can reach the page this way: it is still only what is in the record.
+      - name: Keep the public page in step with the record
+        if: always()
+        continue-on-error: true
+        run: automation/push-shared.sh "The public page" -- node automation/dv.mjs readfeed --fill
+
       # ── An edition that is overdue ───────────────────────────────
       # GitHub's schedule is not a clock: the builder has been started hours
       # late and on some days not at all, and this watch is started far more

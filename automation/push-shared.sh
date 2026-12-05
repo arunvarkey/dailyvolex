@@ -26,7 +26,9 @@ shift
 # Everything approvals share. Nothing else is staged from here, whatever else
 # is different in the working tree — a publishing job has all of data/ pinned
 # to the commit that was approved, and must not push that back.
-SHARED=(data/ledger.json data/weights.json data/held.json data/held)
+# data/read.json is the public page's feed. It is made from the record by
+# the command that writes the record, so it travels with it.
+SHARED=(data/ledger.json data/weights.json data/held.json data/held data/read.json)
 
 git config user.name  "dailyvolex-bot"
 git config user.email "noreply@github.com"

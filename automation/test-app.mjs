@@ -101,6 +101,25 @@ ledger.unshift({ title: 'Today in 30 seconds — a test', link: null, section: '
   permalink: 'https://www.instagram.com/stories/dailyvolex/111/', posted: new Date(Date.now() - 5 * 60000).toISOString() });
 writeFileSync(LEDGER_FILE, JSON.stringify({ posted: ledger }, null, 2) + '\n');
 
+/* The public page's feed, for the length of this test: four stories on two
+   subjects, one of them corrected, one with nowhere to read on. Put back. */
+const READ_FILE = join(ROOT, 'data/read.json');
+let readBefore = null;
+try { readBefore = readFileSync(READ_FILE, 'utf8'); } catch { /* none yet */ }
+const hoursAgo = h => new Date(Date.now() - h * 3600000).toISOString();
+const readFixture = { updated: hoursAgo(1), desks: [{ id: 'india', name: 'India' }, { id: 'world', name: 'World' }],
+  stories: [
+    { id: 'a-india-1', headline: 'A thing happened in <b>Delhi</b> & elsewhere', label: 'INDIA', desk: 'india',
+      line: 'The line under it, with a "quote" in it.', url: 'https://paper.example/delhi',
+      post: 'https://www.instagram.com/p/AAA/', at: hoursAgo(1) },
+    { id: 'a-world-1', headline: 'A thing happened abroad', label: 'WORLD NEWS', desk: 'world',
+      url: 'https://paper.example/abroad', at: hoursAgo(2) },
+    { id: 'a-india-2', headline: 'A story we later corrected', label: 'INDIA', desk: 'india', corrected: true,
+      url: 'https://paper.example/corrected', post: 'https://www.instagram.com/p/BBB/', at: hoursAgo(30) },
+    { id: 'a-corr-1', headline: 'We got a figure wrong', label: 'CORRECTION', desk: null, correction: true,
+      post: 'https://www.instagram.com/p/CCC/', at: hoursAgo(31) }] };
+writeFileSync(READ_FILE, JSON.stringify(readFixture, null, 2) + '\n');
+
 const { server, port } = await serve(ROOT);
 const chrome = await launchChrome({ port: 9400 });
 try {
@@ -336,6 +355,10 @@ try {
       await js(`/is made|being made|was made today/.test(document.querySelector('#specialsBody .today-empty')?.textContent || '')`));
   }
 
+  ok('Posted has the way to the public page, and its address for the bio',
+    await js(`(() => { document.querySelector('.mob-tab[data-panel="posted"]').click(); return true; })()`)
+    && await until(`!!document.querySelector('#postedBody .posted-public a[href="read/"]') && !!document.getElementById('copyRead')`));
+
   /* ── Making a card ──────────────────────────────────────────── */
   await js(`document.querySelector('.mob-tab[data-panel="editor"]').click()`);
   await wait(200);
@@ -440,6 +463,52 @@ try {
   }
 
   ok('none of it threw', page.errors.length === 0, page.errors.slice(0, 3).join(' | '));
+
+  /* ── The public page, as a reader finds it ───────────────────── */
+  {
+    const seen = page.errors.length;
+    await page.send('Page.navigate', { url: `http://127.0.0.1:${port}/read/index.html#a-india-2` });
+    ok('the public page lists the stories that went out',
+      await until(`document.querySelectorAll('main .story').length === ${readFixture.stories.length}`));
+    ok('newest first, under the day they went out',
+      await js(`[...document.querySelectorAll('main .story h3')].map(h => h.textContent).join('|')`)
+        === readFixture.stories.map(x => x.headline).join('|')
+      && await js(`[...document.querySelectorAll('main .day')].map(d => d.firstChild.textContent.trim()).join()`)
+        .then(d => /^Today,(Yesterday|[A-Z][a-z]+ \\d)/.test(d) || /^(Yesterday|[A-Z])/.test(d)));
+    ok('a headline is shown as text, whatever is in it',
+      await js(`document.querySelector('#a-india-1 h3').textContent`) === readFixture.stories[0].headline
+      && await js(`document.querySelector('#a-india-1 h3').children.length`) === 0);
+    ok('each story goes on to the article, in one tap',
+      await js(`[...document.querySelectorAll('main .story a.go')].map(a => a.href).join()`)
+        === readFixture.stories.filter(x => x.url).map(x => x.url).join()
+      && await js(`[...document.querySelectorAll('main .story a.go')].every(a => /Read the full story/.test(a.textContent) && a.target === '_blank')`));
+    ok('and to the post it was, where there is one',
+      await js(`document.querySelector('#a-india-1 .acts a:not(.go)').href`) === 'https://www.instagram.com/p/AAA/'
+      && await js(`document.querySelector('#a-world-1 .acts a:not(.go)') === null`));
+    ok('a correction has nothing to read on to, and is still there',
+      await js(`document.querySelector('#a-corr-1 a.go') === null && /CORRECTION/.test(document.querySelector('#a-corr-1 .kick').textContent)`));
+    ok('a story that was corrected says so',
+      await js(`/correction/i.test(document.querySelector('#a-india-2 .note')?.textContent || '') && !document.querySelector('#a-india-1 .note')`));
+    ok('a link to one story lands on that story',
+      await js(`document.getElementById('a-india-2').classList.contains('here')
+        && document.querySelectorAll('.story.here').length === 1`));
+    ok('the subjects can be chosen between',
+      await js(`[...document.querySelectorAll('#desks .desk')].map(b => b.textContent).join()`) === 'All,India,World');
+    await js(`document.querySelector('#desks .desk[data-desk="world"]').click()`);
+    ok('choosing one shows only that one',
+      await js(`[...document.querySelectorAll('main .story')].map(a => a.id).join()`) === 'a-world-1'
+      && await js(`document.querySelector('#desks .desk[data-desk="world"]').getAttribute('aria-pressed')`) === 'true');
+    await js(`document.querySelector('#desks .desk[data-desk=""]').click()`);
+    ok('every story can be sent on',
+      await js(`document.querySelectorAll('main .story [data-send]').length`) === readFixture.stories.length);
+    ok('it names no outlet and shows no photograph',
+      await js(`!/paper\\.example|Reuters|BBC|NDTV/.test(document.body.innerText) && document.images.length === 0`));
+    ok('it is a page for a phone',
+      await js(`document.documentElement.scrollWidth <= innerWidth + 1`));
+    ok('and it leads nowhere else on this site',
+      await js(`[...document.querySelectorAll('a[href]')].every(a => !a.href.startsWith(location.origin))`));
+    ok('the public page threw nothing', page.errors.length === seen, page.errors.slice(seen, seen + 3).join(' | '));
+  }
   page.close();
 } finally {
   await closeChrome(chrome);
@@ -447,6 +516,8 @@ try {
   if (heldBefore != null) writeFileSync(HELD_FILE, heldBefore);
   if (todayBefore != null) writeFileSync(TODAY_FILE, todayBefore);
   if (ledgerBefore != null) writeFileSync(LEDGER_FILE, ledgerBefore);
+  if (readBefore != null) writeFileSync(READ_FILE, readBefore);
+  else rmSync(READ_FILE, { force: true });
   if (specialsBefore != null) writeFileSync(SPECIALS_FILE, specialsBefore);
   else rmSync(SPECIALS_FILE, { force: true });
   if (!ruDirExisted) rmSync(join(ROOT, RU_DIR), { recursive: true, force: true });

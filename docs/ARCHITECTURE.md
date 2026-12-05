@@ -296,6 +296,34 @@ Instagram takes no caption and no description on a story. The text of the
 round-up is kept beside the frames all the same; and every story in it was
 offered through the day as a post that does carry descriptions.
 
+### The public page — where a reader goes for the rest
+
+A post is a headline and a line, and a reader who wanted more had nowhere to
+go. `read/index.html` is where: every story posted in the last week, newest
+first, each with the way on to the article and to the post. Its address goes
+in the account's bio.
+
+- **Only what went out.** It is made from the record (`lib/readmore.mjs`:
+  `readFeed`) and from nothing else, so nothing is on it that the owner did
+  not approve, and it needs no approval of its own. The evening round-up is
+  left off: it has nowhere to send anybody.
+- **Only what a reader is shown.** The page reads `data/read.json`, not the
+  record: headline, label, the second card's line, when, and the two links.
+  What Instagram calls a post, which issue approved it and how far it reached
+  are not in the file a visitor's browser is handed.
+- **It is written with the record.** `dv.mjs record` — the step that writes
+  `data/ledger.json` — writes the feed from it in the same breath, and
+  `push-shared.sh` carries the two together. A post is on the page within the
+  minute it goes out. A row is recorded with its `line` and with `more`, the
+  direct address of the article (`bestLink`), because the edition they come
+  from is pruned within the week.
+- **The owner's rules for anything published hold.** No outlet's name is
+  printed and no photograph is shown; where a link leads is the reader's to
+  see when they follow it, which the owner agreed to. Nothing on it says how
+  the channel is made, and it links to nothing else on this site.
+- **A caption points at it only when it can be found.** `IN_BIO` in
+  `lib/readmore.mjs` is false until the owner says the link is in the bio.
+
 ## Invariants
 
 These are the reasons the channel is worth running. Any change that weakens
@@ -378,6 +406,29 @@ Each step leaves the channel working.
    The seven open approval issues were closed with it. They pinned
    `data/pending/` paths the approval workflow no longer accepts and commits
    that no longer exist, so none of them could have been published anyway.
+
+## What is next
+
+The plan, in the order it should be done. Each of these is decided before it
+is built, tested when it is, and written up here when it lands.
+
+1. **Switch on "the link is in our bio".** One constant (`IN_BIO`), the
+   moment the owner has put the page's address in the Instagram bio.
+2. **Slim the repository.** It passed 530 MB on 2026-12-05 and grows by
+   tens of megabytes a day now that the channel offers thirty posts and a
+   round-up. See "What still grows" below: the answer is to stop keeping
+   every card in the history of `main`, and it should be chosen and done
+   before the size is a problem rather than after.
+3. **A proper address.** The site is served from a personal GitHub address,
+   which is in every link the public page is shared by, and the owner's app
+   is the page next door to it. A domain of the channel's own, with the
+   public page at its root and the app moved off it, fixes both.
+4. **Reels that are still true next week.** The day's headlines are Stories
+   because a Reel outlives the day. What a Reel is FOR — one story, dated,
+   that does not go stale — is to be decided with the owner before anything
+   is drawn.
+5. **The round-up's closing frame can point at the page** once the link is
+   in the bio, and a story the owner adds by hand can carry a link sticker.
 
 ## What still grows
 

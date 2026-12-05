@@ -10,6 +10,7 @@
  * about the story.
  */
 
+import { IN_BIO, IN_BIO_LINE } from './lib/readmore.mjs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { correctionCaption } from './correct.mjs';
@@ -165,6 +166,9 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
    * "share if you agree", which is the register this channel does not use. */
   lines.push('',
     'Know someone who should see this? Send it to them.',
+    // Where the rest of the story is — said only once the page's address
+    // really is in the bio (lib/readmore.mjs).
+    ...(IN_BIO ? [IN_BIO_LINE] : []),
     // Nothing about how it is made. This line has ended "with the outlets
     // named" and then "two or more newsrooms behind every story"; the owner's
     // instruction is that the channel does not describe its own production,

@@ -5880,6 +5880,118 @@ ok('and the word above the headline follows the desk',
   ok('nor is it kept in the pointer every edition rewrites',
     !('roundup' in pointTo({ regular: null, breaking: [] }, ru)) && pointTo(null, ru).regular === null);
 }
+/* ── The public page: where a reader goes for the rest ─────────────
+ *
+ * It is made from the record of what went out and from nothing else, which
+ * is what lets it be public without an approval of its own. These are the
+ * checks that it stays that way, and that what a visitor is handed is only
+ * what a reader is shown.
+ */
+{
+  const { readFeed, bestLink, idOf, fillIn, READ_DAYS, IN_BIO, IN_BIO_LINE } = await import('./lib/readmore.mjs');
+  const now = Date.parse('2026-12-05T14:00:00Z');
+  const ago = h => new Date(now - h * 3600000).toISOString();
+  const row = (title, more = {}) => ({ title, link: `https://example.org/${encodeURIComponent(title)}`,
+    section: 'india', post: 'india-1', category: 'INDIA', edition: '2026-12-05-midday', kind: 'carousel',
+    issue: 97, mediaId: '17900000000000001', permalink: 'https://www.instagram.com/p/ABC123/',
+    cover: 'data/editions/2026-12-05-midday/india/1/slide-1.jpg', shareReasons: ['x'],
+    insights: { reach: 1234, shares: 5 }, posted: ago(1), ...more });
+
+  const feed = readFeed([
+    row('A thing happened in Delhi', { line: 'The line under it.', more: 'https://paper.example/delhi' }),
+    row('A thing happened abroad', { post: 'world-2', section: 'world', category: 'WORLD NEWS', posted: ago(3) }),
+    row('Today in 8 stories — Saturday 5 December', { as: 'story', link: null, post: 'roundup-stories',
+      edition: '2026-12-05-roundup', section: 'roundup', category: 'ROUND-UP', posted: ago(0.5) }),
+    row('Posted with nowhere to read it', { link: null, post: 'india-5', posted: ago(2) }),
+    row('An old one', { post: 'india-9', posted: ago(24 * READ_DAYS + 1) }),
+    row('We got a figure wrong', { kind: 'correction', link: null, post: 'top-1', section: 'top',
+      edition: '2026-12-05-correction-1100', category: null, posted: ago(4) }),
+    row('A story we later corrected', { post: 'india-3', corrected: ago(4), posted: ago(6) }),
+  ], { now });
+  const heads = feed.stories.map(s => s.headline);
+
+  ok('the public page lists what went out, newest first',
+    heads.join('|') === 'A thing happened in Delhi|A thing happened abroad|We got a figure wrong|A story we later corrected');
+  ok('the evening round-up is not on it: it has nowhere to send anybody',
+    !heads.some(h => /Today in 8 stories/.test(h)));
+  ok('nor is a story with nowhere to read the rest of it',
+    !heads.includes('Posted with nowhere to read it'));
+  ok('nor anything older than a week', !heads.includes('An old one'));
+  ok('a correction is, whether or not there is more to read',
+    feed.stories[2].correction === true && feed.stories[2].label === 'CORRECTION' && feed.stories[2].url === undefined);
+  ok('and a story that was corrected says so', feed.stories[3].corrected === true);
+  ok('a story carries its headline, its label, its line, the article and the post',
+    JSON.stringify(feed.stories[0]) === JSON.stringify({ id: '2026-12-05-midday-india-1',
+      headline: 'A thing happened in Delhi', label: 'INDIA', desk: 'india', line: 'The line under it.',
+      url: 'https://paper.example/delhi', post: 'https://www.instagram.com/p/ABC123/', at: ago(1) }));
+  ok('and nothing that is the owner’s business and not a reader’s', (() => {
+    const text = JSON.stringify(feed);
+    return !/insights|reach|mediaId|17900000000000001|issue|shareReasons|cover|slide-1/.test(text);
+  })(), 'the page reads this file so that it is not handed the record');
+  ok('the direct address is used where the record has one',
+    feed.stories[0].url === 'https://paper.example/delhi'
+    && feed.stories[1].url === 'https://example.org/A%20thing%20happened%20abroad');
+  ok('only a web address is ever a link, and only Instagram is ever "our post"', (() => {
+    const f = readFeed([row('x', { link: 'javascript:alert(1)', more: 'data:text/html,hi', permalink: 'https://evil.example/p/1' }),
+                        row('y', { post: 'india-2', permalink: 'javascript:alert(1)' })], { now });
+    return f.stories.length === 1 && f.stories[0].headline === 'y' && f.stories[0].post === undefined;
+  })());
+  ok('the subjects offered are the ones that have a story',
+    feed.desks.map(d => d.id).join() === 'india,world' && feed.desks[0].name === 'India');
+  ok('made again from the same record it is the same file',
+    JSON.stringify(readFeed([row('a'), row('b', { post: 'india-2', posted: ago(2) })], { now }))
+      === JSON.stringify(readFeed([row('b', { post: 'india-2', posted: ago(2) }), row('a')], { now: now + 60000 }))
+    && feed.updated === ago(1));
+  ok('one post is one story on the page, however many times it is in the record',
+    readFeed([row('a'), row('a')], { now }).stories.length === 1);
+  ok('an empty record is an empty page, not an error',
+    readFeed([], { now }).stories.length === 0 && readFeed(null, { now }).updated === null);
+
+  ok('a story on the page can be linked to',
+    idOf({ edition: '2026-12-05-midday', post: 'india-2' }) === '2026-12-05-midday-india-2'
+    && /^[a-z0-9-]+$/.test(idOf({ title: 'A “quoted” headline, with: punctuation!' })));
+  ok('"read the full story" goes to the article, not to an aggregator’s page about it',
+    bestLink({ link: 'https://news.google.com/rss/articles/CBMi?oc=5',
+      sources: [{ link: 'https://news.google.com/rss/articles/XYZ' }, { link: 'https://www.thehindu.com/news/a.ece' }] })
+      === 'https://www.thehindu.com/news/a.ece'
+    && bestLink({ link: 'https://news.google.com/rss/articles/CBMi?oc=5' }) === 'https://news.google.com/rss/articles/CBMi?oc=5'
+    && bestLink({ link: 'ftp://x', sources: [] }) === null);
+
+  /* The record keeps what the page needs, from the day a post goes out. */
+  {
+    const story = { headline: 'Court orders a fresh count in the ward', display: 'Court orders a fresh count in the ward',
+      original: 'Court orders a fresh count in the ward', category: 'INDIA', source: 'A · B', sourceNames: ['A', 'B'],
+      link: 'https://news.google.com/rss/articles/AAA', sources: [{ link: 'https://paper.example/count' }],
+      summary: 'The bench said the first tally could not be relied on and gave the commission ten days.' };
+    const edition = { id: '2026-12-05-midday', sections: [{ id: 'india', label: 'INDIA', stories: [story],
+      posts: [{ kind: 'carousel', id: 'india-1', story: story.display, files: ['a.jpg'], caption: 'c', alts: 'a' }] }] };
+    const rows = record({ posted: [] }, { edition, plan: plan(edition, '/approve india-1'),
+      published: [{ post: 'india-1', kind: 'carousel', section: 'india', mediaId: '1' }], onlyPublished: true }).posted;
+    ok('a post is recorded with its line and with where the article is',
+      rows[0].line === 'The bench said the first tally could not be relied on and gave the commission ten days.'
+      && rows[0].more === 'https://paper.example/count' && rows[0].link === 'https://news.google.com/rss/articles/AAA');
+    ok('so it is on the page the minute it is in the record',
+      readFeed(rows).stories[0]?.url === 'https://paper.example/count');
+
+    const old = [{ title: story.original, link: story.link, section: 'india', post: 'india-1',
+      edition: edition.id, kind: 'carousel', posted: ago(2) },
+      { title: 'One whose edition is gone', link: 'https://x.example/y', section: 'india', post: 'india-4',
+        edition: '2026-11-01', kind: 'carousel', posted: ago(3) }];
+    const n = fillIn(old, new Map([[edition.id, edition]]), { secondLine: secondLineOf });
+    ok('a row from before the record kept them is given them from its edition',
+      n === 1 && old[0].more === 'https://paper.example/count' && /first tally/.test(old[0].line)
+      && old[1].line === undefined);
+    ok('and is not asked twice', fillIn(old, new Map([[edition.id, edition]]), { secondLine: secondLineOf }) === 0);
+  }
+
+  /* The caption sends nobody to a link that is not there. */
+  ok('a caption points at the bio only once the link is in it', (() => {
+    const text = buildCaption({ stories: [{ headline: 'A thing happened', display: 'A thing happened', source: 'A · B',
+      category: 'INDIA', desk: 'india' }] });
+    return IN_BIO ? text.includes(IN_BIO_LINE) : !/link is in our bio|link in bio/i.test(text);
+  })());
+}
+
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -1281,5 +1281,66 @@ ok('reaching the library reports the articles as read', (() => {
   })());
 }
 
+/* ── The public page ───────────────────────────────────────────────
+ *
+ * read/index.html is the one page of this site a stranger is sent to. It
+ * shows what was posted and sends the reader on to the article. It is held
+ * to the owner's rules for everything published, and to one of its own: it
+ * is made from the record, so nothing reaches it that was not approved. */
+{
+  const page = fs.readFileSync(join(ROOT, 'read/index.html'), 'utf8');
+  const shared = fs.readFileSync(join(ROOT, 'automation/push-shared.sh'), 'utf8');
+  const dv = fs.readFileSync(join(ROOT, 'automation/dv.mjs'), 'utf8');
+  const lib = fs.readFileSync(join(ROOT, 'automation/lib/readmore.mjs'), 'utf8');
+
+  ok('the public page reads the feed made for it, and not the record',
+    /const FEED = '\.\.\/data\/read\.json';/.test(page)
+    && !/ledger\.json|held\.json|today\.json|latest\.json|specials\.json|edition\.json/.test(page),
+    'the record carries what Instagram calls a post and how far it reached');
+  ok('the feed is made from the record alone, by the step that writes the record', (() => {
+    const fn = dv.slice(dv.indexOf('async function cmdRecord('), dv.indexOf('async function cmdPrune('));
+    return /readFeed\(after\.posted\)/.test(fn) && /join\(ROOT, FEED\)/.test(fn)
+      && fn.indexOf('readFeed(after.posted)') > fn.indexOf('writeFile(path, JSON.stringify(after');
+  })(), 'nothing is on the page that is not in the record');
+  ok('and it travels with the record when the record is pushed',
+    /SHARED=\(data\/ledger\.json [^)]*data\/read\.json\)/.test(shared));
+  ok('the watch makes the feed again from the record, so the page cannot drift from it', (() => {
+    const steps = docs['watch.yml']?.jobs?.watch?.steps || [];
+    const st = steps.find(x => /dv\.mjs readfeed/.test(x.run || ''));
+    return /^automation\/push-shared\.sh "[^"]+" -- node automation\/dv\.mjs readfeed --fill$/.test((st?.run || '').trim())
+      && st['continue-on-error'] === true && /always\(\)/.test(st.if || '');
+  })(), 'the record is a file every approval writes: it is changed only through the helper');
+  ok('making the feed again decides nothing: it reads the record and the editions, and no feed of news', (() => {
+    const fn = dv.slice(dv.indexOf('async function cmdReadFeed('), dv.indexOf('/* Raise the app'));
+    return /readFeed\(ledger\.posted/.test(fn) && !/fetch\(|shortlist|select/.test(fn);
+  })());
+  ok('the page prints no outlet’s name and no photograph', (() => {
+    const names = ['Reuters', 'BBC', 'NDTV', 'The Hindu', 'Times of India', 'Hindustan Times', 'Indian Express',
+      'PTI', 'ANI', 'AFP', 'Al Jazeera', 'Guardian', 'Bloomberg', 'CNN', 'News18', 'India Today'];
+    return names.every(n => !new RegExp(`\\b${n}\\b`).test(page)) && !/<img\b/i.test(page)
+      && !/s\.source|\.sourceNames|\.owner\b/.test(page);
+  })());
+  ok('it says nothing about how the channel is made',
+    !/automat|\bAI\b|\bbot\b|generated|algorithm|pipeline|GitHub|workflow|approv/i.test(
+      page.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')));
+  ok('it leads nowhere else on this site', (() => {
+    const hrefs = [...page.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    return hrefs.every(h => /^https:\/\/(www\.instagram\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)/.test(h)
+      || /^\.\.\/icon-\d+\.png$/.test(h) || /^\$\{esc\((url|post)\)\}$/.test(h));
+  })(), 'the owner’s app is next door, and is not a reader’s business');
+  ok('whatever it is handed is written out as text, never as markup',
+    /const esc = v => String/.test(page) && !/innerHTML\s*=\s*[^`'"]*s\.(headline|line|label)\b(?!\))/.test(page)
+    && (page.match(/\$\{esc\(s\.(headline|line|label|id|at)\)\}/g) || []).length >= 5);
+  ok('only a web address is made into a link',
+    /const web = u => \/\^https\?:/.test(page) && /const insta = u => \/\^https:\\\/\\\/\(www\\\.\)\?instagram\\\.com/.test(page));
+  ok('the page holds no credential',
+    !/ghp_|github_pat_|IG_ACCESS_TOKEN|access_token=/.test(page));
+  ok('a caption sends nobody to the bio until the owner says the link is there',
+    /export const IN_BIO = (true|false);/.test(lib)
+    && /\.\.\.\(IN_BIO \? \[IN_BIO_LINE\] : \[\]\)/.test(fs.readFileSync(join(ROOT, 'automation/caption.mjs'), 'utf8')));
+  ok('the owner’s app has the way to the page, and its address for the bio',
+    /href="read\/"/.test(app) && /new URL\('read\/', location\.href/.test(app) && /id="copyRead"/.test(app));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

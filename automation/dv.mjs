@@ -15,6 +15,7 @@
  *   node automation/dv.mjs stamp               raise the app's version after editing index.html
  *   node automation/dv.mjs catchup --have <listing> --runs <json>   is an edition overdue?
  *   node automation/dv.mjs roundupdue --have <listing> --runs <json>  is the evening round-up due?
+ *   node automation/dv.mjs readfeed [--fill]   make the public page's feed again from the record
  *
  * `offer` and `plan` do the deciding and write JSON; the workflows just hand
  * that JSON to the GitHub API. A workflow may contain checkout, node, one
@@ -39,6 +40,8 @@ import { decide, sayWhen, indiaClock, GAP_MINUTES } from './lib/timing.mjs';
 import { entryFor, takenTimes, indexOf, isStale, next, claim, settled } from './lib/held.mjs';
 import { sleepUntil } from './lib/wait.mjs';
 import { roundupCatchUp } from './lib/roundup.mjs';
+import { readFeed, fillIn, FEED } from './lib/readmore.mjs';
+import { secondLineOf } from './lib/compose.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -201,6 +204,10 @@ async function cmdRecord({ strict = false } = {}) {
     onlyPublished: strict,
   });
   await writeFile(path, JSON.stringify(after, null, 2) + '\n', 'utf8');
+  /* And the public page's feed, made from the record that was just written:
+     a post is on the page within the minute it goes out, and nothing is
+     ever on the page that is not in the record. */
+  await writeFile(join(ROOT, FEED), JSON.stringify(readFeed(after.posted), null, 2) + '\n', 'utf8');
   const added = after.posted.length - (before.posted?.length || 0);
   console.log(`recorded ${added} stor${added === 1 ? 'y' : 'ies'} in ${arg('ledger', 'data/ledger.json')}`);
 }
@@ -452,6 +459,30 @@ async function cmdRoundupDue() {
   await output({ start: out.start ? 'yes' : 'no' });
 }
 
+/* Make the public page's feed again from the record — and, with --fill,
+   give the rows written before the record kept a line and a link the ones
+   their editions still hold. The record is the only thing it reads that
+   decides what is on the page. */
+async function cmdReadFeed() {
+  const path = join(ROOT, arg('ledger', 'data/ledger.json'));
+  const ledger = await readJson(path, { posted: [] });
+  if (process.argv.includes('--fill')) {
+    const byId = new Map();
+    let names = [];
+    try { names = await readdir(join(ROOT, 'data/editions')); } catch { /* none */ }
+    for (const n of names) {
+      const ed = await readJson(join(ROOT, 'data/editions', n, 'edition.json'), null);
+      if (ed?.id) byId.set(ed.id, ed);
+    }
+    const filled = fillIn(ledger.posted || [], byId, { secondLine: secondLineOf });
+    if (filled) await writeFile(path, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
+    console.log(`${filled} row(s) given a line and a link from their editions`);
+  }
+  const feed = readFeed(ledger.posted || []);
+  await writeFile(join(ROOT, FEED), JSON.stringify(feed, null, 2) + '\n', 'utf8');
+  console.log(`${feed.stories.length} stor${feed.stories.length === 1 ? 'y' : 'ies'} on the public page`);
+}
+
 /* Raise the app's version when the app has changed. Run after editing
    index.html; a test fails until it has been. */
 async function cmdStamp() {
@@ -471,7 +502,7 @@ const COMMANDS = { offer: cmdOffer, supersede: cmdSupersede, plan: cmdPlan,
                    record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
                    hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
                    release: cmdRelease, catchup: cmdCatchup, claim: cmdClaim,
-                   breaking: cmdBreaking, roundupdue: cmdRoundupDue };
+                   breaking: cmdBreaking, roundupdue: cmdRoundupDue, readfeed: cmdReadFeed };
 
 async function main() {
   const name = process.argv[2];

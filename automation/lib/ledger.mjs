@@ -13,6 +13,9 @@
  * Pure. The caller reads and writes the files.
  */
 
+import { secondLineOf } from './compose.mjs';
+import { bestLink } from './readmore.mjs';
+
 const KEEP = 400;        // plenty to catch repeats, small enough to stay quick
 
 /* Add what an approval actually published to the record.
@@ -99,6 +102,12 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
       // Where it went, when that was not the feed. A story is gone in a
       // day, and the screens that show this row need to know that it is.
       ...(p.as ? { as: p.as } : {}),
+      /* What the public page shows of it: the line the post's second card
+         carried, and where the article itself is — the direct address at
+         one of the newsrooms that carried it, where the link above may be
+         an aggregator's. Kept here because the page is made from the record
+         alone, and the edition these came from is pruned within the week. */
+      ...(p.digest ? {} : { line: secondLineOf(story) || '', more: bestLink(story) || '' }),
       /* Why the ranking expected this one to be passed on.
        *
        * Recorded beside the media id so that what was predicted and what

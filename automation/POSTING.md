@@ -66,6 +66,23 @@ posted stays posted.
 
 ---
 
+## Where readers go for the full story
+
+There is a public page that lists every story you have posted in the last
+week, each with a **Read the full story** button to the original article and
+a link to your post. Nothing is on it that you have not posted, and it
+updates by itself within a minute of each post.
+
+**Put its link in your Instagram bio** (Edit profile → Links). The quickest
+way to get the link: open the app → **Posted** → **Copy its link for your
+bio**.
+
+Once the link is in the bio, say so, and every caption will end with "Want
+the full story? The link is in our bio." It is left out until then, so that
+no caption sends anybody to a link that is not there.
+
+---
+
 ## In the evening: the day's headlines, as Stories
 
 At about half past seven in the evening in India the day's biggest stories

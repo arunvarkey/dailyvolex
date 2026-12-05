@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DailyVolex — read the full story</title>
+<meta name="description" content="Every story DailyVolex has posted this week, each with a link to read it in full.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DailyVolex">
+<meta property="og:title" content="DailyVolex — read the full story">
+<meta property="og:description" content="Every story we have posted this week, each with a link to read it in full.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15130F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="../icon-32.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap">
+<!--
+  The public page: where somebody who wants the rest of a story goes.
+
+  It shows what the channel has posted — only that — and sends the reader on
+  to the article. What is on it is decided by automation/lib/readmore.mjs and
+  handed over as data/read.json; this page draws that and decides nothing.
+
+  It is a reader's page and nobody else's. It names no outlet, carries no
+  photograph, and says nothing about how the channel is made. It does not
+  link to anything else on this site.
+-->
+<style>
+:root{
+  --bg:#F4F1EA; --card:#FBF9F5; --ink:#14110E; --text:#2B2620; --soft:#6A635A;
+  --line:rgba(20,17,14,.11); --line2:rgba(20,17,14,.2); --accent:#B23A14; --on-accent:#FFF8F2;
+  --warn:#7A5A14; --warn-bg:#F6EEDA;
+  --head:'Newsreader',Georgia,'Times New Roman',serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15130F; --card:#1D1A15; --ink:#F5F0E6; --text:#DDD6C8; --soft:#9A9183;
+    --line:rgba(242,237,226,.09); --line2:rgba(242,237,226,.2); --accent:#D8653A; --on-accent:#15130F;
+    --warn:#D9B868; --warn-bg:#2A2416;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;
+  padding:calc(1.1rem + env(safe-area-inset-top)) calc(1.15rem + env(safe-area-inset-right))
+          calc(2.5rem + env(safe-area-inset-bottom)) calc(1.15rem + env(safe-area-inset-left))}
+
+/* Whose page this is, and the one thing to do about it. */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.handle{font-family:var(--mono);font-weight:600;font-size:.86rem;color:var(--soft);letter-spacing:.01em;text-decoration:none}
+.follow{font-weight:700;font-size:.84rem;text-decoration:none;color:var(--accent);
+  border:1.5px solid var(--accent);border-radius:999px;padding:.42rem .95rem;white-space:nowrap}
+h1{font-family:var(--head);font-weight:600;font-size:clamp(2.4rem,11vw,3.6rem);line-height:1;
+  letter-spacing:-.02em;color:var(--ink);margin:2.2rem 0 .7rem}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:1.02rem;color:var(--soft);margin:0 0 1.4rem;max-width:34rem}
+.rule{width:5.5rem;height:4px;background:var(--accent);border:0;margin:0 0 1.5rem}
+
+/* Which desk. It stays in reach as the list is read. */
+.desks{position:sticky;top:0;z-index:5;display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;
+  margin:0 -1.15rem;padding:.6rem 1.15rem;background:var(--bg);border-bottom:1px solid var(--line)}
+.desks::-webkit-scrollbar{display:none}
+.desks:empty{display:none}
+.desk{flex:0 0 auto;font:inherit;font-size:.86rem;font-weight:600;color:var(--soft);background:transparent;
+  border:1px solid var(--line2);border-radius:999px;padding:.4rem .9rem;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.desk[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+.day{font-family:var(--head);font-weight:600;font-size:1.25rem;color:var(--ink);margin:1.9rem 0 .2rem;
+  display:flex;align-items:baseline;gap:.6rem}
+.day span{font-family:var(--body);font-weight:500;font-size:.84rem;color:var(--soft)}
+
+.story{padding:1.25rem 0 1.35rem;border-bottom:1px solid var(--line);scroll-margin-top:4.2rem}
+.kick{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-family:var(--mono);font-weight:600;
+  font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.kick time{font-family:var(--body);font-weight:500;letter-spacing:0;text-transform:none;font-size:.82rem;color:var(--soft)}
+.story h3{font-family:var(--head);font-weight:600;font-size:1.5rem;line-height:1.2;letter-spacing:-.008em;
+  color:var(--ink);margin:.45rem 0 .5rem}
+.line{margin:0 0 .95rem;color:var(--text);font-size:1rem;line-height:1.55}
+.note{margin:0 0 .95rem;font-size:.88rem;color:var(--text);background:var(--warn-bg);
+  border-left:3px solid var(--warn);border-radius:4px;padding:.45rem .7rem}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn{font:inherit;font-size:.92rem;font-weight:700;text-decoration:none;cursor:pointer;border-radius:10px;
+  padding:.72rem 1rem;border:1px solid var(--line2);background:transparent;color:var(--ink);
+  -webkit-tap-highlight-color:transparent}
+/* The way on to the article has the row to itself; the two quieter things
+   to do share the one under it. */
+.acts .btn{flex:1 1 0;text-align:center}
+.btn.go{background:var(--accent);border-color:var(--accent);color:var(--on-accent);flex:1 1 100%}
+.btn:focus-visible,.desk:focus-visible,.follow:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* The story somebody was sent a link to. */
+.story.here{background:linear-gradient(90deg,transparent,rgba(178,58,20,.07),transparent)}
+.story.here h3{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:.22em}
+
+.state{text-align:center;color:var(--soft);padding:3.2rem .5rem;font-size:1rem;line-height:1.6}
+.state .btn{display:inline-block;margin-top:1rem}
+
+footer{margin-top:2.4rem;color:var(--soft);font-size:.86rem;line-height:1.6}
+footer b{color:var(--ink);font-family:var(--head);font-weight:600;font-size:1.15rem}
+footer a{color:var(--accent);font-weight:700;text-decoration:none}
+
+#said{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom));transform:translate(-50%,1rem);
+  background:var(--ink);color:var(--bg);font-size:.9rem;font-weight:600;border-radius:999px;padding:.6rem 1.1rem;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10}
+#said.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){ #said{transition:none} html{scroll-behavior:auto} }
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <a class="handle" href="https://www.instagram.com/dailyvolex/" target="_blank" rel="noopener">@dailyvolex</a>
+      <a class="follow" href="https://www.instagram.com/dailyvolex/" target="_blank" rel="noopener">Follow on Instagram</a>
+    </div>
+    <h1>Read the <em>full story</em></h1>
+    <p class="lede">Every story we have posted this week. Pick one to read it in full, where it was reported.</p>
+    <hr class="rule">
+  </header>
+
+  <nav class="desks" id="desks" aria-label="Choose a subject"></nav>
+  <main id="list" aria-live="polite"><p class="state">Loading the stories…</p></main>
+
+  <footer>
+    <b>DailyVolex</b><br>
+    The day’s news, hour by hour. Headlines are as they were published, and each one links to the original report.<br>
+    <a href="https://www.instagram.com/dailyvolex/" target="_blank" rel="noopener">Follow @dailyvolex on Instagram</a>
+  </footer>
+</div>
+<div id="said" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+(() => {
+  const FEED = '../data/read.json';
+  const list = document.getElementById('list'), desks = document.getElementById('desks'), said = document.getElementById('said');
+  const esc = v => String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // Only ever a web address, and for a post only ever Instagram's.
+  const web = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '';
+  const insta = u => /^https:\/\/(www\.)?instagram\.com\//i.test(String(u || '')) ? String(u) : '';
+
+  let feed = null, desk = '';
+
+  const say = text => { said.textContent = text; said.classList.add('on');
+    clearTimeout(say.t); say.t = setTimeout(() => said.classList.remove('on'), 2600); };
+
+  const dayKey = d => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  const dayName = iso => {
+    const d = new Date(iso), now = new Date(), y = new Date(Date.now() - 86400000);
+    if (dayKey(d) === dayKey(now)) return 'Today';
+    if (dayKey(d) === dayKey(y)) return 'Yesterday';
+    return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  };
+  const when = iso => {
+    const d = new Date(iso), mins = Math.round((Date.now() - d.getTime()) / 60000);
+    if (mins < 2) return 'just now';
+    if (mins < 60) return `${mins} min ago`;
+    if (mins < 6 * 60) { const h = Math.round(mins / 60); return `${h} hour${h === 1 ? '' : 's'} ago`; }
+    return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+  };
+
+  function draw() {
+    const all = (feed && feed.stories) || [];
+    const shown = desk ? all.filter(s => s.desk === desk) : all;
+
+    const names = (feed && feed.desks) || [];
+    desks.innerHTML = names.length < 2 ? ''
+      : [{ id: '', name: 'All' }, ...names].map(d =>
+          `<button type="button" class="desk" data-desk="${esc(d.id)}" aria-pressed="${d.id === desk}">${esc(d.name)}</button>`).join('');
+
+    if (!shown.length) {
+      list.innerHTML = `<p class="state">Nothing has been posted ${desk ? 'on this subject ' : ''}in the last week.<br>
+        The newest stories are on <a href="https://www.instagram.com/dailyvolex/" target="_blank" rel="noopener">Instagram</a>.</p>`;
+      return;
+    }
+    let last = null;
+    list.innerHTML = shown.map(s => {
+      const day = dayName(s.at);
+      const head = day !== last
+        ? `<h2 class="day">${esc(day)}<span>${shown.filter(x => dayName(x.at) === day).length} ${
+            shown.filter(x => dayName(x.at) === day).length === 1 ? 'story' : 'stories'}</span></h2>` : '';
+      last = day;
+      const url = web(s.url), post = insta(s.post);
+      return head + `<article class="story" id="${esc(s.id)}">
+        <div class="kick">${esc(s.label)}<time datetime="${esc(s.at)}">${esc(when(s.at))}</time></div>
+        <h3>${esc(s.headline)}</h3>
+        ${s.line ? `<p class="line">${esc(s.line)}</p>` : ''}
+        ${s.corrected ? '<p class="note">We posted a correction to this story. It is on the post itself.</p>' : ''}
+        <div class="acts">
+          ${url ? `<a class="btn go" href="${esc(url)}" target="_blank" rel="noopener">Read the full story ↗</a>` : ''}
+          ${post ? `<a class="btn" href="${esc(post)}" target="_blank" rel="noopener">Our post</a>` : ''}
+          <button type="button" class="btn" data-send="${esc(s.id)}">Send</button>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  /* Somebody sent a link to one story: bring it to the top and mark it. */
+  function arrive() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const at = id && document.getElementById(id);
+    if (!at) return;
+    document.querySelectorAll('.story.here').forEach(x => x.classList.remove('here'));
+    at.classList.add('here');
+    at.scrollIntoView({ block: 'start' });
+  }
+
+  async function load(first) {
+    try {
+      const r = await fetch(FEED + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const next = await r.json();
+      // Drawn again only when there is something new: a list that redraws
+      // under a thumb that is reading it is worse than one a minute late.
+      if (!first && feed && next.updated === feed.updated
+          && (next.stories || []).length === (feed.stories || []).length) return;
+      feed = next;
+      draw();
+      if (first) arrive();
+    } catch (e) {
+      if (feed) return;                 // what is on screen is better than an error
+      list.innerHTML = `<p class="state">${navigator.onLine === false
+        ? 'No connection just now.' : 'The stories could not be loaded just now.'}<br>
+        <button type="button" class="btn" id="again">Try again</button></p>`;
+      document.getElementById('again').addEventListener('click', () => {
+        list.innerHTML = '<p class="state">Loading the stories…</p>'; load(true); });
+    }
+  }
+
+  desks.addEventListener('click', e => {
+    const b = e.target.closest('.desk');
+    if (!b) return;
+    desk = b.dataset.desk || '';
+    draw();
+    window.scrollTo({ top: Math.max(0, desks.offsetTop - 1) });
+  });
+
+  /* Send one story on: the page's own address, at that story. */
+  list.addEventListener('click', async e => {
+    const b = e.target.closest('[data-send]');
+    if (!b) return;
+    const s = ((feed && feed.stories) || []).find(x => x.id === b.dataset.send);
+    if (!s) return;
+    const url = location.origin + location.pathname + '#' + encodeURIComponent(s.id);
+    try {
+      if (navigator.share) await navigator.share({ title: s.headline, text: s.headline, url });
+      else { await navigator.clipboard.writeText(url); say('Link copied'); }
+    } catch (err) {
+      // Closing the share sheet is not a fault.
+      if (err && err.name === 'AbortError') return;
+      try { await navigator.clipboard.writeText(url); say('Link copied'); }
+      catch (e2) { say('Could not share that'); }
+    }
+  });
+
+  window.addEventListener('hashchange', arrive);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(false); });
+  load(true);
+})();
+</script>
+</body>
+</html>
