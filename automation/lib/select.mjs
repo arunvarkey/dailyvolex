@@ -121,6 +121,9 @@ const JUNK = [
   /\bhoroscope|astrology|zodiac|rashifal\b/i,
   /\brecipe|how to (cook|make)\b/i,
   /\b(deals?|offers?|discount|sale) (on|of|live|today)\b/i,
+  // A shopping guide is not news. "We tested five power banks to see which
+  // charges fastest" was offered on the Technology desk.
+  /\b(we (tested|tried|reviewed|compared|ranked)|hands[- ]on|buying guide|buyer'?s guide|worth (buying|it)\b|should you buy|best .{0,30} to buy|\breview:|\btop \d+ \w+ (to|for|under)\b)/i,
   /\bbest \d+ (phones?|laptops?|gadgets?|gifts?)\b/i,
   /\b(photos?|pics?|images?|in pictures)\s*[:|]/i,
   /\bviral video|watch:|caught on camera\b/i,
@@ -898,6 +901,23 @@ export function selectSections(items, { history = [], count = 3, perSection = 3,
 /* The desks where one newsroom on record is enough. See selectDesks. */
 export const SOLO_DESKS = new Set(['sports', 'tech', 'science']);
 
+/* What one newsroom is NOT enough for, even there: something that has not
+   happened. A result, a launch, a finding stands on one report. What a
+   manager is "confident" of, what a bank's research says "may" happen, a
+   quotation set as a headline — those are one person's view carried by one
+   outlet, which is the thing the second newsroom exists to check. The first
+   hour of the rule let in "O'Neill 'confident' NI will qualify for Euro
+   2028" and "risks may push RBI to deliver two more rate hikes: Bank of
+   Baroda Research". */
+const NOT_ON_ONE_SAY_SO = new RegExp([
+  '\\b(could|might|may|will|would|should|set to|expected to|likely to|poised to|on track to)\\b',
+  '\\b(hopes?|confident|optimistic|believes?|thinks?|wants?|vows?|warns?|urges?|predicts?|forecasts?|expects?)\\b',
+  '\\b(says?|said|claims?|tells?|according to)\\b',
+  '[\u2018\u201c"\'][^\u2019\u201d"\']{2,40}[\u2019\u201d"\']',     // a quotation
+  ':\\s*[A-Z][\\w.&\'-]*(\\s+[A-Z][\\w.&\'-]*){0,4}\\s*$',            // "…: Bank of Baroda Research"
+  '\\?\\s*$',
+].join('|'), 'i');
+
 export function selectDesks(items, { history = [], quota = { india: 7, world: 5 },
                                      now = Date.now(), minSources = 2,
                                      maxAgeHours = 24, rejected = null,
@@ -915,6 +935,7 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
      such story). The corroborated ones still rank first. */
   const eligible = (c, chosenHere, elsewhere, desk = null) => {
     const solo = SOLO_DESKS.has(desk) && c.sources === 1 && c.knownSources >= 1
+      && !NOT_ON_ONE_SAY_SO.test(c.lead.title)
       && chosenHere.filter(x => (x.sources || 0) < 2).length < Math.max(1, Math.floor((quota[desk] || 0) / 2));
     return (c.sources >= need || solo)
       && c.knownSources >= 1

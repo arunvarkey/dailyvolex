@@ -5485,14 +5485,14 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
 /* A feed that is both technology and science. */
 ok('a story is filed as technology or science by what it is about, when the feed is both',
   sectionOf('tech', 'Countries again delay decision on global fee for shipping emissions') === 'science'
-  && sectionOf('science', 'Nvidia misses an SEC deadline for a quarterly report') === 'tech'
+  && sectionOf('science', 'Nvidia unveils a chip for robots at its developer conference') === 'tech'
   && sectionOf('tech', 'Apple opens a third store in Bengaluru') === 'tech'
   && sectionOf('science', 'ISRO tests a reusable launch vehicle') === 'science'
   && sectionOf('tech', 'ISRO launches navigation satellite') === 'tech'
   && sectionOf('tech', 'Researchers train an AI model to read ancient scrolls') === 'tech');
 ok('and the word above the headline follows the desk',
   categoryFor('tech', 'Countries again delay decision on global fee for shipping emissions', 'science') === 'SCIENCE'
-  && categoryFor('science', 'Nvidia misses an SEC deadline for a quarterly report', 'tech') === 'TECHNOLOGY'
+  && categoryFor('science', 'Nvidia unveils a chip for robots at its developer conference', 'tech') === 'TECHNOLOGY'
   && categoryFor('health', 'Health ministry adds a new vaccine to the schedule', 'science') === 'HEALTH');
 
 
@@ -5536,6 +5536,35 @@ ok('and the word above the headline follows the desk',
     && claim(again, 'india-8', { by: '1.1', now, others: [{ ...lined, edition: '2026-12-05-evening' }, again] }).ok === true);
   ok('a post that was due long ago in another approval, and never went, does not block it for good',
     claim(again, 'india-8', { by: '1.1', now: now + 3600000, others: [lined, again] }).ok === true);
+}
+
+
+/* The first hour of "one newsroom is enough" on three desks. */
+{
+  const t = Date.parse('2026-12-05T11:00:00Z');
+  const mk = (title, source, topic) => ({ title, source, topic, published: t - 600000, weight: 1 });
+  const pick = (items, quota) => selectDesks(items, { now: t, quota })
+    .flatMap(d => d.clusters.map(c => `${d.id}:${c.lead.title.split(' ').slice(0, 3).join(' ')}`));
+  ok('one newsroom is enough for something that happened',
+    pick([mk('India beat Australia by five wickets in Perth to level the series', 'ESPNcricinfo', 'sports')],
+      { sports: 4 }).join() === 'sports:India beat Australia');
+  ok('and not for what somebody hopes, expects or says',
+    pick([mk('O’Neill ‘confident’ NI will qualify for Euro 2028', 'BBC Sport', 'sports'),
+          mk('Rohit expects the pitch to turn from day one', 'The Hindu', 'sports'),
+          mk('New telescope could find a hundred Earth-like planets', 'BBC News', 'science'),
+          mk('Coach says the squad is the fittest it has been', 'The Hindu', 'sports')],
+      { sports: 6, science: 4 }).length === 0);
+  ok('a shopping guide is not news on any desk', (() => {
+    const rejected = [];
+    rankEligible([mk('We tested five power banks to see which charges fastest', 'Hindustan Times', 'tech'),
+                  mk('Best phones to buy under Rs 20,000 this month', 'Times of India', 'tech')],
+      { now: t, maxAgeHours: 6, rejected });
+    return rejected.length === 2;
+  })());
+  ok('interest rates are not science because El Niño is in the sentence',
+    sectionOf('science', 'El Niño, global inflation risks may push RBI to deliver two more rate hikes') === 'business'
+    && sectionOf('science', 'El Niño conditions are developing in the Pacific, scientists find') === 'science'
+    && sectionOf('tech', 'Nvidia misses an SEC deadline for a quarterly report') === 'business');
 }
 
 

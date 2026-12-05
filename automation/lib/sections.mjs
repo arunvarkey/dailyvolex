@@ -163,6 +163,8 @@ const SUBJECT_DESKS = new Set(['tech', 'science']);
 const TECH_WORDS = /\b(ai|artificial intelligence|chatbots?|chips?|semiconductors?|software|apps?|smartphones?|iphone|android|google|apple|microsoft|meta|amazon|openai|nvidia|samsung|startups?|cyber\w*|hack(s|ed|ers?|ing)?|data breach|5g|6g|broadband|internet|social media|whatsapp|instagram|tesla|electric vehicles?|robots?|robotics|drones?|quantum comput\w+|cloud computing|streaming|data centres?|data centers?)\b/i;
 const SCIENCE_WORDS = /\b(emissions?|climate|carbon|species|fossils?|researchers?|scientists?|study|spacecraft|space station|telescope|asteroids?|comets?|planets?|moon|mars|genome|dna|physics|chemistry|biology|oceans?|glaciers?|wildlife|biodiversity|eclipse|volcano\w*|vaccines?|virus(es)?|pollution|ozone|monsoon)\b/i;
 
+const MONEY_WORDS = /\b(rbi|reserve bank|repo rate|rate (hikes?|cuts?)|interest rates?|inflation|sensex|nifty|rupee|gdp|bond yields?|federal reserve|the fed|ipo|quarterly (results|report|earnings)|sec (deadline|filing))\b/i;
+
 export function sectionOf(topic, headline) {
   let base = BY_TOPIC.get(topic) || 'top';
   if (!headline) return base;
@@ -170,6 +172,12 @@ export function sectionOf(topic, headline) {
   const h = String(headline);
   if (base === 'tech' && SCIENCE_WORDS.test(h) && !TECH_WORDS.test(h)) base = 'science';
   else if (base === 'science' && TECH_WORDS.test(h) && !SCIENCE_WORDS.test(h)) base = 'tech';
+  /* And interest rates are not science because El Niño is in the sentence.
+     "El Niño, global inflation risks may push RBI to deliver two more rate
+     hikes" came through a science feed and was offered on the Science desk
+     under the label INDIA MARKETS. A headline about what a central bank or
+     a market does is business, whichever of these feeds carried it. */
+  if ((base === 'science' || base === 'health' || base === 'tech') && MONEY_WORDS.test(h)) base = 'business';
   /* A science feed carried "Munitions blast kills five at Russian nuclear
      research centre", so it was filed under SCIENCE and went out with that
      word printed above the headline. It arrived on that feed because of
