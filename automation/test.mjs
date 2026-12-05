@@ -6027,8 +6027,130 @@ ok('and the word above the headline follows the desk',
     cluster([it('\'Bail is the rule\': Supreme Court Judge', 'NDTV'), it(judge, 'News18')]).length === 2);
   ok('a second line is taken only from a report of what the headline is about', (() => {
     const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'shortlist.mjs'), 'utf8');
-    return /\(c\.items \|\| \[\]\)\.filter\(i => i === c\.lead \|\| sameStory\(i\.title, c\.lead\.title, 0\.4\)\)/.test(src);
+    return /\(c\.items \|\| \[\]\)\.filter\(i => i === c\.lead \|\| sameStory\(i\.title, c\.lead\.title, 0\.2\)\)/.test(src);
   })(), 'a cluster is built round its first item; the headline shown may be another’s');
+}
+
+/* ── The second card, with more on it ──────────────────────────────
+ *
+ * It carried one sentence. The owner, with a newspaper's card for the same
+ * story beside ours, asked for more — and more had been published all
+ * along: the rest of the summary, and what the other newsrooms said. These
+ * are the checks that what is added is whole, published, about the story,
+ * and does not contradict what is already on the card.
+ */
+{
+  const { splitSentences } = await import('./lib/voice.mjs');
+  const { sentencesOf, withoutDateline, detailsFor, disagrees, marksFor, MOST_LINES, ROOM } = await import('./lib/detail.mjs');
+  const { detailLinesOf, composeDetail } = await import('./lib/compose.mjs');
+
+  const bench = 'The SC has now constituted a five-judge Constitution Bench comprising Justices M.M. Sundresh, Manoj Misra, '
+    + 'Prasanna B. Varale, Vijay Bishnoi and Devendra Kumar Upadhyaya to hear the matter.';
+  const date = 'As per the cause list uploaded on the SC website, the matter would come up for hearing on December 8.';
+
+  ok('a sentence does not end at an initial',
+    splitSentences(`${bench} ${date}`).join('|') === `${bench}|${date}`);
+  ok('nor at a title, nor at "U.S." or "a.m."',
+    splitSentences('Dr. Rao met the U.S. envoy at 4 a.m. local time on Friday. The talks resume next week.').length === 2);
+  ok('the line a card carries is the whole of its first sentence',
+    firstSentence(`${bench} ${date}`, { max: 300 }) === bench
+    && firstSentence('External Affairs Minister S. Jaishankar said the talks had gone well and would resume next week. More follows.')
+      === 'External Affairs Minister S. Jaishankar said the talks had gone well and would resume next week.',
+    'it read "…comprising Justices M.M." and stopped');
+  ok('what a feed cut off is not a sentence',
+    splitSentences('The first one is whole. The second was cut off by the fe').join('|') === 'The first one is whole.');
+  ok('a few words are not set alone: the next sentence comes with them',
+    firstSentence('He is out. India lost the match by five runs after a late collapse in Perth.')
+      === 'He is out. India lost the match by five runs after a late collapse in Perth.');
+
+  ok('a wire’s dateline is taken off the head of a summary',
+    withoutDateline('BANJUL, Dec 5 - Gambians were voting in a presidential election on Saturday.')
+      === 'Gambians were voting in a presidential election on Saturday.'
+    && withoutDateline('NEW DELHI (Reuters) - The court said so on Friday.') === 'The court said so on Friday.');
+  ok('and nothing that only looks like one',
+    withoutDateline('RBI: Repo rate held at 6%') === 'RBI: Repo rate held at 6%'
+    && withoutDateline('Pakistan: Militants hold 30 hostage') === 'Pakistan: Militants hold 30 hostage'
+    && withoutDateline('US-China talks resume in Geneva') === 'US-China talks resume in Geneva');
+  ok('only a whole statement is a line: no teaser, no question, nothing too short to say anything',
+    sentencesOf('Why did it happen? Nobody will say… It was over quickly. The bridge had been declared unsafe twice since March, officials said.')
+      .join('|') === 'The bridge had been declared unsafe twice since March, officials said.');
+
+  const headline = 'Tanker carrying 33 Indian seafarers targeted in attack at Fujairah Anchorage in UAE';
+  const first = 'The minister confirmed that all 33 Indian crew members are safe and accounted for, with no injuries reported.';
+  const own = `${first} The tanker was struck at about 4 a.m. local time while at anchor off Fujairah. It was carrying crude oil loaded at Basra.`;
+  const other = 'A projectile hit the vessel on its port side, and the fire was put out within the hour. The navy has sent a destroyer to the area.';
+
+  ok('the line the card always carried is still first, and unchanged',
+    detailsFor([other, own], headline, { first })[0] === first);
+  ok('what follows it in the same summary comes next',
+    detailsFor([other, own], headline, { first })[1] === 'The tanker was struck at about 4 a.m. local time while at anchor off Fujairah.');
+  ok('three lines at most', detailsFor([own, other, other + ' More still was said by somebody about it today.'], headline, { first }).length === MOST_LINES);
+  ok('at most one of them from another newsroom’s summary', (() => {
+    const lines = detailsFor([first, other], headline, { first });
+    return lines.length === 2 && lines[1] === 'A projectile hit the vessel on its port side, and the fire was put out within the hour.';
+  })(), 'two is the channel assembling an account nobody wrote in that order');
+  ok('nothing is said twice',
+    detailsFor([own, own, first], headline, { first }).filter(l => l === first).length === 1
+    && detailsFor([`${first} All 33 Indian crew members are safe and accounted for, the minister confirmed, with no injuries.`], headline, { first }).length === 1);
+  ok('the headline is not said again as a line',
+    detailsFor([`${first} A tanker carrying 33 Indian seafarers was targeted in an attack at Fujairah anchorage in the UAE.`], headline, { first }).length === 1);
+  ok('a line that names a newsroom is left out',
+    detailsFor([`${first} The owners told Reuters the ship would sail on to Mumbai once it had been inspected.`], headline, { first }).length === 1
+    && detailsFor([`${first} A spokesman told Gulf Daily the ship would sail on to Mumbai after an inspection.`], headline, { first, avoid: ['Gulf Daily'] }).length === 1);
+  ok('two figures for one thing are not set side by side',
+    disagrees('At least 32 people were killed in the blast.', ['37 killed in Odisha hooch tragedy'])
+    && !disagrees('Police have arrested 5 people.', ['37 killed in Odisha hooch tragedy'])
+    && detailsFor(['The toll stands at 37. At least 32 people were killed, the district collector said on Saturday.'],
+      'Odisha hooch tragedy: 37 dead as police intensify raids', { first: 'Police have arrested 5 people and seized 4,000 litres.' }).length === 1);
+  ok('the card is not filled past what can be read',
+    detailsFor([`${first} ${'This sentence is here to take up room on the card and it does. '.repeat(1).trim()} ${'x'.repeat(10)} ${other}`,
+      'A'.repeat(1) + ' second report said a great deal more at length about the ship, its cargo, its owners, its flag, its crew, its route and its insurers, all of it true.'],
+      headline, { first }).join('').length <= ROOM);
+  ok('with no first line there are no lines', detailsFor([own], headline, { first: '' }).length === 0);
+
+  ok('dates and figures are picked out, as they are written',
+    marksFor(['The Session will commence on 21 December, 2026 and run till December 30.', 'It cost ₹4,490 crore; rates rose 50 bps to 6%.'])
+      .join('|') === '21 December, 2026|December 30|₹4,490 crore|50 bps|6%');
+  ok('a year, a lone digit and a number inside a word are not',
+    marksFor(['In 2023 the law changed 3 things; Covid-19 and the G20 were not among them.']).length === 0);
+  ok('a figure does not take the comma after it with it',
+    marksFor(['The session runs from December 21 to 30, the minister said.']).join('|') === 'December 21|30');
+  ok('no more than five on a card', marksFor(['10, 11, 12, 13, 14, 15 and 16 were all there.']).length === 5);
+
+  /* On the card, under the post, and in the record. */
+  const story = { headline: 'Five-judge Supreme Court Bench to hear on December 8 pleas challenging 2023 law on CEC, EC appointments',
+    display: 'Five-judge Supreme Court Bench to hear on December 8 pleas challenging 2023 law on CEC, EC appointments',
+    category: 'INDIA', desk: 'india', topic: 'india', source: 'A · B', sourceNames: ['A', 'B'],
+    summary: bench, details: [bench, date] };
+  ok('a story’s lines are its first line and then what was chosen to follow it',
+    detailLinesOf(story).join('|') === `${bench}|${date}`);
+  ok('a story from before there were more has the one it always had',
+    detailLinesOf({ ...story, details: undefined }).join('|') === bench
+    && detailLinesOf({ ...story, summary: '', details: [date] }).length === 0);
+  ok('each is checked again where it is drawn', (() => {
+    const lines = detailLinesOf({ ...story, source: 'Gulf Daily · B', sourceNames: ['Gulf Daily', 'B'],
+      details: [bench, 'The hearing was first reported by Reuters on Friday evening, citing the registry.',
+        bench, 'Gulf Daily said the matter would be heard on December 8, the registry confirmed.'] });
+    return lines.join('|') === bench;
+  })());
+  const card = composeDetail({ ...story }, { theme: 'paper', ratio: '4:5' });
+  ok('the second card carries every line, a paragraph each',
+    card.kind === 'detail' && card.params.detail === `${bench}\n${date}` && card.params.foot === story.display);
+  ok('and is told what to pick out', (card.params.mark || []).join('|') === 'December 8');
+  ok('its description says all of it', card.alt.includes(bench) && card.alt.includes(date));
+  ok('a card with one line and nothing to pick out is as it was',
+    (() => { const c = composeDetail({ ...story, details: [bench] }, { theme: 'paper', ratio: '4:5' });
+      return c.params.detail === bench && !('mark' in c.params); })());
+  ok('the caption says what the card says',
+    buildCaption({ ...story, stories: [{ ...story }] }).includes(`${bench} ${date}`));
+  ok('and so does the record, for the public page', (() => {
+    const edition = { id: '2026-12-05-evening', sections: [{ id: 'india', label: 'INDIA', stories: [{ ...story, link: 'https://x.example/a' }],
+      posts: [{ kind: 'carousel', id: 'india-1', story: story.display, files: ['a.jpg'], caption: 'c', alts: 'a' }] }] };
+    const rows = record({ posted: [] }, { edition, plan: plan(edition, '/approve india-1'),
+      published: [{ post: 'india-1', kind: 'carousel', section: 'india', mediaId: '1' }], onlyPublished: true }).posted;
+    return rows[0].line === `${bench} ${date}`;
+  })());
+  ok('a post is still three cards', composeStoryPost({ ...story }, { theme: 'paper', ratio: '4:5' }).length === 3);
 }
 
 

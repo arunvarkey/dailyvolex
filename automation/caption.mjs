@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path';
 import { correctionCaption } from './correct.mjs';
 import { writeFile } from 'node:fs/promises';
 import { load, save, dirFor, attachPost } from './lib/edition.mjs';
-import { secondLineOf } from './lib/compose.mjs';
+import { secondLineOf, detailLinesOf } from './lib/compose.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -130,7 +130,9 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
      * reader who does not swipe gets, and it is the text the post is found
      * by. The same function chooses it for both, so the caption never
      * carries a line the card refused. */
-    const second = secondLineOf(entry);
+    // Every line the second card carries, as one paragraph: the card's
+    // own function chooses them, so the caption says what the card says.
+    const second = detailLinesOf(entry).join(' ');
     if (second) lines.push('', second);
     const ask = questionFor(headline);
     if (ask) lines.push('', ask);

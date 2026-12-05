@@ -25,6 +25,7 @@ import { creditToShow } from './credit.mjs';
 
 const PAPER_THEMES = new Set(['paper', 'ivory', 'slate']);
 import { standfirst, sameThing, namesAnOutlet, citesANewsroom } from './voice.mjs';
+import { marksFor, MOST_LINES } from './detail.mjs';
 
 /* What goes behind this card when there is no photograph. */
 export function backdropOf(story, opts = {}) {
@@ -280,17 +281,48 @@ export function secondLineOf(story) {
   return sameThing(sentence, headline) ? '' : sentence;
 }
 
+/* Every line the second card carries: the one above, and then what the
+ * story's newsrooms published that adds to it (lib/detail.mjs chose them
+ * when the story was picked, and they are stored on it).
+ *
+ * Checked again here, each of them, for the same reason the first is: this
+ * is the last place before a line is drawn, and a story may have come from
+ * an edition made before a rule existed. The first line is never dropped
+ * for the sake of the others; the others are dropped one by one.
+ */
+export function detailLinesOf(story) {
+  const first = secondLineOf(story);
+  if (!first) return [];
+  const headline = story?.display || story?.headline || '';
+  const names = story?.sourceNames?.length ? story.sourceNames
+    : String(story?.source || '').split('·');
+  const out = [first];
+  for (const raw of (Array.isArray(story?.details) ? story.details.slice(1) : [])) {
+    const line = String(raw || '').trim();
+    if (!line || out.length >= MOST_LINES) continue;
+    if (namesAnOutlet(line, names) || citesANewsroom(line)) continue;
+    if (sameThing(line, headline) || out.some(l => l === line || sameThing(l, line))) continue;
+    out.push(line);
+  }
+  return out;
+}
+
 export function composeDetail(story, opts = {}) {
   const headline = story.display || story.headline || '';
-  const sentence = secondLineOf(story);
+  const lines = detailLinesOf(story);
+  const sentence = lines.join(' ');
 
   if (sentence) {
+    const marks = marksFor(lines);
     return {
       kind: 'detail',
       params: {
         auto: '1', layout: 'detail', theme: opts.theme, ratio: opts.ratio,
         kicker: story.category || opts.label || 'NEWS',
-        detail: sentence,
+        // A paragraph a line: each is a sentence somebody published whole.
+        detail: lines.join('\n'),
+        // The dates and figures in them, to be picked out in the accent.
+        ...(marks.length ? { mark: marks } : {}),
         bg: story.backdrop || opts.bg || 'editorial',
         /* No photograph. It carried the same one as card one — "the same
            scene, read twice" — and the owner's answer to that was that it is

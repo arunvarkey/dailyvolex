@@ -250,6 +250,32 @@ tab — and never published. It refuses nothing. It steers one choice: which
 outlet's wording goes on the card (`plainestWording`), and whether an outlet
 counts toward corroboration when its owner is the story (it does not).
 
+### The second card — what more was published
+
+A post's second card carried one sentence. It carries up to three now
+(`lib/detail.mjs`), because the owner, with a newspaper's card for the same
+story beside ours, asked for more — and more had been published all along:
+the rest of the summary the first line came from, and what the story's other
+newsrooms said.
+
+- The first line is the one it always was (`standfirstFor`). Then the next
+  sentences of that same summary, and at most one from another newsroom's:
+  more than that is the channel assembling an account nobody wrote.
+- Every line is a whole sentence (`splitSentences` knows a sentence does not
+  end at "M.M." or "Dr."), is not the headline or another line again, names
+  no outlet, and does not give a different figure for something another line
+  counts (`disagrees`). A wire's dateline is taken off; nothing else is.
+- Dates and figures are picked out in the accent (`marksFor`) — only those,
+  because which words matter is an opinion and a date is a date.
+- The lines are stored on the story as `details`, checked again where they
+  are drawn (`detailLinesOf`), and are what the caption and the public page
+  say too.
+- A line is taken only from a report that is about what the headline is
+  about, and two reports are one story only if they share more than the name
+  of an institution (`sameStory` in `lib/select.mjs`). On 2026-12-05 a
+  headline about a Supreme Court bench went out over a line about a
+  different Supreme Court story; that is the rule that was missing.
+
 ### The evening round-up — the day's headlines, as Stories
 
 Once a day, at half past seven in the evening in India, the day is said

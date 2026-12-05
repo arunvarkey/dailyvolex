@@ -13,7 +13,7 @@
  * Pure. The caller reads and writes the files.
  */
 
-import { secondLineOf } from './compose.mjs';
+import { detailLinesOf } from './compose.mjs';
 import { bestLink } from './readmore.mjs';
 
 const KEEP = 400;        // plenty to catch repeats, small enough to stay quick
@@ -107,7 +107,7 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
          one of the newsrooms that carried it, where the link above may be
          an aggregator's. Kept here because the page is made from the record
          alone, and the edition these came from is pruned within the week. */
-      ...(p.digest ? {} : { line: secondLineOf(story) || '', more: bestLink(story) || '' }),
+      ...(p.digest ? {} : { line: detailLinesOf(story).join(' '), more: bestLink(story) || '' }),
       /* Why the ranking expected this one to be passed on.
        *
        * Recorded beside the media id so that what was predicted and what

@@ -34,6 +34,8 @@ import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs'
 import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
 import { documentFrequency, sharesSubject, isRepeat, keyWords } from './lib/select.mjs';
+import { plainText } from './lib/voice.mjs';
+import { detailsFor, withoutDateline } from './lib/detail.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -374,15 +376,22 @@ async function main() {
        another story — which is exactly what went out on 2026-12-05, when
        clustering was looser than it is now. Checked here as well, because
        this is the last place before the line is on a card. */
-    const items = (c.items || []).filter(i => i === c.lead || sameStory(i.title, c.lead.title, 0.4));
+    const items = (c.items || []).filter(i => i === c.lead || sameStory(i.title, c.lead.title, 0.2));
     const avoid = [...(c.sourceNames || []), ...(c.items || []).map(i => i.source)];
-    const own = standfirstFor([c.lead.summary, ...items.map(i => i.summary)], headline, { avoid });
-    if (own) return { summary: own, summaryFrom: 'standfirst' };
+    // A wire's dateline at the head of a summary is taken off before
+    // anything is chosen from it: "BANJUL, Dec 5 -" went onto a card.
+    const texts = [c.lead.summary, ...items.map(i => i.summary)].map(t => withoutDateline(plainText(t)));
+    /* And then what more there is to say. The card carried one sentence;
+       it carries up to three now, all of them published — lib/detail.mjs.
+       The first is the one it always was. */
+    const more = first => detailsFor(texts, headline, { first, avoid });
+    const own = standfirstFor(texts, headline, { avoid });
+    if (own) return { summary: own, summaryFrom: 'standfirst', details: more(own) };
     const theirs = standfirstFor(
       items.filter(i => i !== c.lead).map(i => makeHeadline(i.title).display),
       headline, { avoid, statements: true });
-    return theirs ? { summary: theirs, summaryFrom: 'headline' }
-                  : { summary: null, summaryFrom: null };
+    return theirs ? { summary: theirs, summaryFrom: 'headline', details: more(theirs) }
+                  : { summary: null, summaryFrom: null, details: [] };
   };
 
   /* Has this already gone out today, under another headline?

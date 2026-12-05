@@ -102,6 +102,27 @@ try {
        `${(r.bytes / 1024).toFixed(0)} KB against ${(bare.bytes / 1024).toFixed(0)} KB for a full headline card`);
   }
 
+  /* More than one line now, a paragraph each, with the dates and figures
+     in them picked out. Drawn word by word, which is new: so it is drawn
+     here, and has to come out a fuller page than one line does. */
+  {
+    const story = { ...storyWith(null),
+      summary: 'The Winter Session of Parliament will be held from December 21 to 30, the minister said on Saturday.',
+      details: ['The Winter Session of Parliament will be held from December 21 to 30, the minister said on Saturday.',
+                'The session will have 8 sittings, and 14 Bills are listed for consideration.',
+                'The government has called an all-party meeting on December 20.'] };
+    const full = composeStoryPost(story, { theme: 'paper', ratio: '4:5', label: 'INDIA' })[1];
+    const one = composeStoryPost({ ...story, details: undefined }, { theme: 'paper', ratio: '4:5', label: 'INDIA' })[1];
+    ok('a second card with three lines is asked to draw all three',
+       full?.kind === 'detail' && full.params.detail.split('\n').length === 3 && (full.params.mark || []).length >= 3,
+       JSON.stringify(full?.params));
+    const a = await renderUrl(cardUrl(port, full), 20), b = await renderUrl(cardUrl(port, one), 21);
+    ok('and draws them, without throwing',
+       a.dims.w === 1080 && a.dims.h === 1350 && !a.jsErrors.length, a.jsErrors.join(' | '));
+    ok('as a fuller page than the one line was', a.bytes.length > b.bytes.length * 1.1,
+       `${(a.bytes.length / 1024).toFixed(0)} KB against ${(b.bytes.length / 1024).toFixed(0)} KB`);
+  }
+
   /* A Commons picture still carries its credit, and must still draw. */
   const commons = composeStoryPost(storyWith({
     path: FIXTURE, credit: 'File photo: Jane Doe / CC BY 4.0', from: 'library',

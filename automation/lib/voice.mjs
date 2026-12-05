@@ -36,12 +36,52 @@ export function plainText(html) {
  * the standfirst, or the headline again. A half sentence read aloud sounds
  * like a fault, so anything that does not end in a full stop is left out
  * rather than tidied into sounding finished. */
+/* Words a full stop follows without ending anything. */
+const ABBREVIATIONS = new Set(('mr mrs ms dr prof sen rep gen col lt capt sgt st rs no nos vs jr sr inc ltd co corp'
+  + ' govt dept hon shri smt adv retd maj cmdr justice u.s u.k u.n e.g i.e a.m p.m').split(' '));
+
+/* The whole sentences of a piece of plain text, in order.
+ *
+ * A sentence ends at a full stop that is followed by a space and a capital
+ * — unless the word before the stop is an initial ("M.M. Sundresh",
+ * "S. Jaishankar") or a title ("Dr. Rao"). The first version of this cut at
+ * the first full stop with a space after it, and the line it put on a card
+ * for a report about a court read "…comprising Justices M.M." and stopped.
+ *
+ * What is left at the end with no full stop on it is not a sentence — it is
+ * where a feed cut the text off — and is not returned.
+ */
+export function splitSentences(text) {
+  const t = String(text || '').trim();
+  if (!t) return [];
+  const out = [];
+  let from = 0;
+  const boundary = /([.!?])(["”’')\]]*)\s+(?=["“‘'(]?[A-Z0-9])/g;
+  let m;
+  while ((m = boundary.exec(t))) {
+    const before = t.slice(from, m.index).split(/\s+/).pop() || '';
+    const word = before.replace(/^[("“‘']+/, '').toLowerCase();
+    // An initial, a run of them, or a title: the sentence goes on.
+    if (m[1] === '.' && (/^[a-z]$/.test(word) || /^(?:[a-z]\.)+[a-z]$/.test(word) || ABBREVIATIONS.has(word))) continue;
+    out.push(t.slice(from, m.index + 1 + m[2].length).trim());
+    from = boundary.lastIndex;
+  }
+  const rest = t.slice(from).trim();
+  if (/[.!?]["”’')\]]*$/.test(rest)) out.push(rest);
+  return out;
+}
+
 export function firstSentence(text, { min = 40, max = 240 } = {}) {
   const t = plainText(text);
   if (!t) return '';
-  const m = t.match(/^(.{20,}?[.!?])(\s|$)/);
-  if (!m) return '';
-  const s = m[1].trim();
+  // The first sentence — with the next one too if it is only a few words:
+  // "He is out." is not something to set on a card by itself.
+  let s = '';
+  for (const part of splitSentences(t)) {
+    s = s ? `${s} ${part}` : part;
+    if (s.length >= 20) break;
+  }
+  if (!s || s.length < 20) return '';
   if (s.length < min || s.length > max) return '';
   // A sentence ending in an ellipsis is a teaser, not a sentence.
   if (/[…]$|\.\.\.$/.test(s)) return '';
