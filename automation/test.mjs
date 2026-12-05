@@ -21,13 +21,13 @@ import { plainText, firstSentence, sourceLine as spokenSources, scriptFor,
 import { videoUrlFrom, kindOf, videoFromArticle } from './lib/articlevideo.mjs';
 import { create, attachPost, validate, posts, postById, idFor, dirFor,
          prune, save, load, slotFor, regularId, slotOfId,
-         due, dueSlot, idsIn, catchUp } from './lib/edition.mjs';
+         due, dueSlot, idsIn, catchUp, topUp } from './lib/edition.mjs';
 import { pixelSize, tooSmall } from './lib/pixels.mjs';
 import { composeStory, composeSection, composeStoryPost,
          backdropOf, toQuery } from './lib/compose.mjs';
 import { plan } from './lib/plan.mjs';
 import { approvalIssue, warningsFor, superseded,
-         editionIdIn, kindOfEdition, editionOrder } from './lib/offer.mjs';
+         editionIdIn, kindOfEdition, editionOrder, openOfferFor } from './lib/offer.mjs';
 import { record } from './lib/ledger.mjs';
 import { tierOf, isCryptoVertical, TIER_POINTS } from './lib/importance.mjs';
 import { shareScore, sharePoints, MAX_SHARE_POINTS } from './lib/share.mjs';
@@ -5177,6 +5177,88 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
   })(), '08:00, 12:30 and 17:30 in India are 02:30, 07:00 and 12:00 UTC');
   ok('the clock’s rule is pure: nothing in it is Node’s',
     !/from 'node:|require\(|process\./.test(readFileSync(join(TEST_ROOT, 'automation/lib/clock.mjs'), 'utf8')));
+}
+
+
+/* ══ News through the day ═════════════════════════════════════════
+ *
+ * "There should be news coming every hour." Three editions are three
+ * arrivals. So an edition that exists is added to, about once an hour, with
+ * the newest stories that have cleared the bar since. */
+{
+  const at = t => new Date(t);
+  const have = ['2026-12-04-evening', '2026-12-05', '2026-12-05-midday'];
+  // The midday's was made at 12:32 in India — 07:02 UTC.
+  const made = { id: '2026-12-05-midday', builtAt: '2026-12-05T07:02:00.000Z' };
+  ok('an edition just made is not due for anything',
+    due(at('2026-12-05T07:30:00Z'), have, made) === null);
+  ok('about an hour after it was made, more is due for it', (() => {
+    const d = due(at('2026-12-05T08:00:00Z'), have, made);
+    return d?.topUp === true && d.slot === 'midday' && d.id === '2026-12-05-midday'
+      && d.since.toISOString() === '2026-12-05T07:57:00.000Z';
+  })());
+  ok('and an hour after that was added, more again',
+    due(at('2026-12-05T08:30:00Z'), have, { ...made, toppedAt: '2026-12-05T08:02:00.000Z' }) === null
+    && due(at('2026-12-05T09:00:00Z'), have, { ...made, toppedAt: '2026-12-05T08:02:00.000Z' })?.topUp === true);
+  ok('not just before the next edition is made',
+    due(at('2026-12-05T11:45:00Z'), have, made) === null          // 17:15 in India
+    && due(at('2026-12-05T11:30:00Z'), have, made)?.topUp === true);
+  ok('an edition that does not exist is built, not added to',
+    due(at('2026-12-05T12:00:00Z'), have, made)?.topUp === false
+    && due(at('2026-12-05T12:00:00Z'), have, made).id === '2026-12-05-evening');
+  ok('nothing is added to an edition nothing is known about, or to another slot’s',
+    due(at('2026-12-05T08:00:00Z'), have, null) === null
+    && due(at('2026-12-05T08:00:00Z'), have, { id: '2026-12-05', builtAt: '2026-12-05T02:32:00.000Z' }) === null);
+  ok('through a day that is news about every hour', (() => {
+    // A clock that ticks on the half hours; every build takes two minutes.
+    const built = [], ids = ['2026-12-04-evening'];
+    let cur = null;
+    for (let t = Date.parse('2026-12-05T00:30:00Z'); t <= Date.parse('2026-12-05T18:00:00Z'); t += 30 * 60000) {
+      const d = due(new Date(t), ids, cur);
+      if (!d) continue;
+      const stamp = new Date(t + 120000).toISOString();
+      if (d.topUp) cur = { ...cur, toppedAt: stamp };
+      else { ids.push(d.id); cur = { id: d.id, builtAt: stamp }; }
+      built.push(indiaClock(t) + (d.topUp ? '+' : ''));
+    }
+    return built.join(' ') === '8:00 am 9:00 am+ 10:00 am+ 11:00 am+ 12:00 pm+ 12:30 pm 1:30 pm+ 2:30 pm+ 3:30 pm+ 4:30 pm+ 5:30 pm 6:30 pm+ 7:30 pm+ 8:30 pm+ 9:30 pm+';
+  })(), 'fifteen arrivals between eight in the morning and half past nine at night');
+
+  const e = { id: '2026-12-05-midday', builtAt: made.builtAt, sections: [
+    { id: 'india', label: 'INDIA', stories: [{ headline: 'a' }, { headline: 'b' }], posts: [{ id: 'india-1' }, { id: 'india-2' }] }] };
+  const t1 = topUp(e, [{ id: 'world', label: 'INTERNATIONAL', stories: [{ headline: 'x' }] },
+                       { id: 'india', label: 'INDIA', stories: [{ headline: 'c' }] }], { now: at('2026-12-05T08:02:00Z') });
+  ok('what is added goes on the end of its desk, so no post already there is renamed',
+    t1.added === 2 && t1.edition.sections[0].stories.map(s => s.headline).join() === 'a,b,c'
+    && t1.edition.sections[0].posts.map(p => p.id).join() === 'india-1,india-2');
+  ok('each added story says when, and the edition says when it was last added to',
+    t1.edition.sections[0].stories[2].addedAt === '2026-12-05T08:02:00.000Z'
+    && !t1.edition.sections[0].stories[0].addedAt && t1.edition.toppedAt === '2026-12-05T08:02:00.000Z');
+  ok('a desk that was not there before comes after India, with no posts yet',
+    t1.edition.sections.map(s => s.id).join() === 'india,world' && t1.edition.sections[1].posts.length === 0);
+  ok('the edition it was given is left as it was',
+    e.sections[0].stories.length === 2 && e.sections.length === 1 && !e.toppedAt);
+  ok('adding nothing changes nothing, and it is due again',
+    topUp(e, [{ id: 'india', label: 'INDIA', stories: [] }]).added === 0
+    && !topUp(e, []).edition.toppedAt);
+
+  ok('the watch starts the builder when more is due, and says which it is', (() => {
+    const c = catchUp({ at: at('2026-12-05T08:00:00Z'), have, runs: [], current: made });
+    return c.start === true && c.topUp === true && /more for the midday edition/.test(c.why);
+  })());
+  ok('not again within the hour of a look that found nothing',
+    catchUp({ at: at('2026-12-05T08:30:00Z'), have, current: made,
+      runs: [{ created: '2026-12-05T08:00:30Z', status: 'completed', conclusion: 'success' }] }).start === false
+    && catchUp({ at: at('2026-12-05T09:01:00Z'), have, current: made,
+      runs: [{ created: '2026-12-05T08:00:30Z', status: 'completed', conclusion: 'success' }] }).start === true);
+
+  const body = id => `![x](https://raw.githubusercontent.com/o/r/${'a'.repeat(40)}/data/editions/${id}/india/1/1.png)`;
+  ok('more for an edition goes into the offer already open for it — the newest, if there are two',
+    openOfferFor({ id: '2026-12-05-midday' }, [{ number: 96, body: body('2026-12-05-midday') },
+      { number: 97, body: body('2026-12-05-midday') }, { number: 90, body: body('2026-12-05') }]) === 97);
+  ok('and when that offer has closed, it is a new one',
+    openOfferFor({ id: '2026-12-05-midday' }, [{ number: 90, body: body('2026-12-05') }]) === null
+    && openOfferFor({ id: '2026-12-05-midday' }, []) === null);
 }
 
 

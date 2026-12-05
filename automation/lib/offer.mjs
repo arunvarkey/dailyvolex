@@ -376,6 +376,20 @@ export function editionIdIn(body) {
   return named ? named[1] : null;
 }
 
+/* The open offer for this very edition, if there is one.
+ *
+ * An edition is added to through the day. More stories in the same edition
+ * are not a new offer: the issue that is open for it is rewritten — the same
+ * issue, the same number, nothing closed and nobody notified that something
+ * was withdrawn. The newest, if a rebuild has left more than one. Null when
+ * there is none: everything in it was posted and it closed, and what was
+ * added needs an issue of its own.
+ */
+export function openOfferFor(edition, open = []) {
+  const mine = (open || []).filter(i => i && i.number != null && editionIdIn(i.body) === String(edition?.id));
+  return mine.length ? Math.max(...mine.map(i => Number(i.number))) : null;
+}
+
 /* Editions are named for what they are: 2026-10-21, 2026-10-21-breaking-0915,
    2026-10-21-correction-1100. */
 export function kindOfEdition(id) {

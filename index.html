@@ -413,6 +413,7 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
   font-weight:700;padding:.06rem .42rem;border-radius:999px}
 .tp-state.ok{background:var(--ok-bg);color:var(--ok)}
 .tp-state.wait{background:var(--warn-bg);color:var(--warn)}
+.tp-state.new{background:var(--tp);color:#fff}
 .tp-head{font-size:.78rem;font-weight:600;line-height:1.35;color:var(--ui-strong)}
 .tp-meta{font-size:.62rem;color:var(--ui-muted)}
 .tp-meta em{font-style:normal;font-weight:700;color:var(--warn)}
@@ -1479,7 +1480,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-i'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-j'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5294,6 +5295,10 @@ async function loadToday() {
       ${when ? `<p class="today-whennote">${when}${go.held ? ` ${nowLink('Post it this minute instead')}` : ''}</p>` : ''}`;
   };
 
+  // Added in the last two hours: after that it is not new, it is there.
+  const addedLately = st => (st && st.addedAt && Date.now() - Date.parse(st.addedAt) < 2 * 3600000)
+    ? Date.parse(st.addedAt) : 0;
+
   const postHtml = (post, pi) => {
     const stories = post.stories || [post];
     const slides = post.images || (post.image ? [post.image] : []);
@@ -5363,10 +5368,14 @@ async function loadToday() {
       </div>`;
     }).join('');
 
+    /* Added since the edition was made. News comes through the day now, and
+       what arrived this hour has to be findable among what was already there. */
+    const fresh = addedLately(st0);
     const state = done ? '<i class="tp-state ok">Posted</i>'
       : held ? `<i class="tp-state wait">${lapsed(held) ? 'Did not go out'
           : esc(T ? T.indiaClock(held.due) + ' IST' : here(held.due))}</i>`
-      : sent ? '<i class="tp-state wait">Sent</i>' : '';
+      : sent ? '<i class="tp-state wait">Sent</i>'
+      : fresh ? `<i class="tp-state new">New · ${esc(T ? T.indiaClock(st0.addedAt) : here(st0.addedAt))}</i>` : '';
     const edit = stories.length ? `<button type="button" class="today-btn ghost today-use"
         data-story="${storyIndex.get(stories[0])}">Edit this card</button>` : '';
 
@@ -5418,7 +5427,12 @@ async function loadToday() {
    * sign was inside it. Now a row says Posted without being opened, and the
    * posted ones are out of the way of the ones still waiting. */
   const indexed = posts.map((p, i) => ({ p, i }));
-  const todo = indexed.filter(x => !wentOut(x.p));
+  // Desk by desk as offered — and within a desk, what has just arrived first.
+  const deskOrder = [...new Set(indexed.map(x => x.p.section))];
+  const newness = x => addedLately((x.p.stories || [])[0]);
+  const todo = indexed.filter(x => !wentOut(x.p)).sort((a, b) =>
+    deskOrder.indexOf(a.p.section) - deskOrder.indexOf(b.p.section)
+    || newness(b) - newness(a) || a.i - b.i);
   const gone = indexed.filter(x => wentOut(x.p));
   // A post that has been sent is not one still waiting for a decision.
   const waiting = todo.filter(x => !sentAt(x.p) && !heldAt(x.p));
@@ -5525,7 +5539,8 @@ async function loadToday() {
       <h2>${esc(editionName)}</h2>
       <button type="button" class="today-refresh" id="refreshTop" aria-label="Check for newer news">Refresh</button>
     </div>
-    <p class="today-made${isToday ? '' : ' old'}">Made ${esc(freshness(when))} · checked just now.
+    <p class="today-made${isToday ? '' : ' old'}">Made ${esc(freshness(when))}${
+      data.toppedAt ? ` · <b>more added ${esc(freshness(data.toppedAt))}</b>` : ''} · checked just now.
       ${isToday ? 'The next edition is made' : '<b>Nothing newer has been made yet.</b> The next is made'} ${esc(nextMade)}, India time.</p>
     <p class="today-sub">${esc(counts)}${waiting.length > 1
       ? ' — tick the ones you want and post them together, or open one to look first.' : ''}</p>

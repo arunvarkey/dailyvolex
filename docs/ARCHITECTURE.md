@@ -220,6 +220,19 @@ round under a later headline, is marked `followsUp` and said to the owner —
 not refused, because it may be a real development. One regular offer is open
 at a time: each edition closes the one before it.
 
+**News through the day.** Three editions are three arrivals, and the owner
+asked for news every hour. So an edition that exists is *added to*: about an
+hour after it was made, and each hour after that until its turn is nearly
+over, `due()` says more is due (`topUp: true`), and the builder adds the
+newest stories that have cleared the bar since — at most two for India and
+one international. They go on the END of each desk (`topUp()` in
+`lib/edition.mjs`), which is the whole design: a post is named for its place
+on its desk, so nothing already there is renamed or moved, the renderer
+draws only what is new, and an approval waiting for its hour still means
+what it meant. The edition keeps its id and its issue — the open offer is
+rewritten, not replaced (`openOfferFor()` in `lib/offer.mjs`) — and each
+added story carries `addedAt`, which the app shows as "New".
+
 ### Two desks, and how a story was told
 
 The daily edition is two desks — **India**, then **International** — and has

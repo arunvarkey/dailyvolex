@@ -26,11 +26,12 @@
 
 import { readFile, writeFile, mkdir, readdir, rm, appendFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readJson } from './lib/store.mjs';
-import { load, validate, posts, prune, KEEP_EDITIONS, catchUp, idsIn } from './lib/edition.mjs';
-import { approvalIssue, warningsFor, superseded } from './lib/offer.mjs';
+import { load, validate, posts, prune, KEEP_EDITIONS, catchUp, idsIn, regularId } from './lib/edition.mjs';
+import { approvalIssue, warningsFor, superseded, openOfferFor } from './lib/offer.mjs';
 import { plan } from './lib/plan.mjs';
 import { record } from './lib/ledger.mjs';
 import { decide, sayWhen, indiaClock, GAP_MINUTES } from './lib/timing.mjs';
@@ -99,7 +100,14 @@ async function cmdOffer() {
   });
   if (issue.body.length >= 65536)
     throw new Error(`the issue body is ${issue.body.length} characters; GitHub takes 65536`);
-  await write(arg('out'), issue);
+  /* Stories added to an edition that already has an open offer go into that
+     offer. `--add-to` is the list of open issues; the answer is the number
+     of the one to rewrite, or nothing — and then this is a new issue. */
+  const addTo = arg('add-to', null);
+  const open = addTo ? await readJson(join(ROOT, addTo), []) : null;
+  const update = open ? openOfferFor(edition, Array.isArray(open) ? open : []) : null;
+  if (update) console.log(`more for an offer that is already open — #${update} is rewritten`);
+  await write(arg('out'), update ? { ...issue, update } : issue);
 }
 
 /* Which older offers this one replaces. The workflow lists the open issues
@@ -397,7 +405,19 @@ async function cmdCatchup() {
   let runs = [];
   try { runs = JSON.parse(read(arg('runs', 'work/daily-runs.json')) || '[]'); } catch { runs = []; }
   const now = arg('now') ? new Date(arg('now')) : new Date();
-  const out = catchUp({ at: now, have, runs });
+  /* The edition whose turn it is, as it stands on main: when it was made
+     and when it was last added to. Read from main rather than from this
+     checkout, which is the commit the run was started at. */
+  const id = regularId({ at: now });
+  let current = null;
+  const given = arg('current', null);
+  try {
+    current = JSON.parse(given ? read(given) : execFileSync('git',
+      ['show', `origin/main:data/editions/${id}/edition.json`],
+      { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 }));
+  } catch { try { current = JSON.parse(read(`data/editions/${id}/edition.json`)); } catch { current = null; } }
+  const out = catchUp({ at: now, have, runs,
+    current: current ? { id: current.id, builtAt: current.builtAt, toppedAt: current.toppedAt } : null });
   console.log(out.why);
   await output({ start: out.start ? 'yes' : 'no', slot: out.slot || '' });
 }

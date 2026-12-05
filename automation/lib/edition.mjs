@@ -143,16 +143,67 @@ export function slotOfId(id) {
  * are over. An edition whose turn passed unbuilt is not built late — the one
  * whose turn it now is covers the same news, fresher.
  *
- * `have` is the ids of the editions that exist. Pure.
+ * MORE THROUGH THE DAY. Three editions are three arrivals of news, and the
+ * owner asked for it every hour. So an edition that exists is not finished:
+ * about an hour after it was made, and each hour after that until its turn
+ * is nearly over, it is due to be TOPPED UP — the newest stories that have
+ * cleared the bar since are added to it, on the end, where they change
+ * nothing about the posts already there. `topUp: true` says that is what is
+ * due. A top-up that finds nothing new leaves the edition as it was, and is
+ * due again.
+ *
+ * `have` is the ids of the editions that exist. `current` is what is known
+ * of the edition whose turn it is — { id, builtAt, toppedAt } — or null.
+ * Pure.
  */
-export function due(at = new Date(), have = []) {
+export const TOP_UP_MINUTES = 55;        // an hour, less the slack of a clock that ticks on the half hour
+export const TOP_UP_QUIET_MINUTES = 20;  // not just before the next edition is made
+
+export function due(at = new Date(), have = [], current = null) {
+  const t = (at instanceof Date ? at : new Date(at)).getTime();
   const { day, minutes } = indiaDay(at);
   const now = slotNamed(slotFor(at).slot);
   const id = day + now.suffix;
-  if (minutes < now.build || minutes >= now.until || have.includes(id)) return null;
-  // The instant, today in India, that it fell due.
-  const since = new Date(Date.parse(`${day}T00:00:00Z`) + (now.build - IST_MINUTES) * 60000);
-  return { slot: now.slot, id, since };
+  if (minutes < now.build || minutes >= now.until) return null;
+  if (!have.includes(id)) {
+    // The instant, today in India, that it fell due.
+    const since = new Date(Date.parse(`${day}T00:00:00Z`) + (now.build - IST_MINUTES) * 60000);
+    return { slot: now.slot, id, since, topUp: false };
+  }
+  if (!current || current.id !== id) return null;
+  const last = Date.parse(current.toppedAt || current.builtAt || '');
+  if (!Number.isFinite(last)) return null;
+  const next = last + TOP_UP_MINUTES * 60000;
+  if (t < next || minutes >= now.until - TOP_UP_QUIET_MINUTES) return null;
+  return { slot: now.slot, id, since: new Date(next), topUp: true };
+}
+
+/* Add stories to an edition that exists.
+ *
+ * On the END of each desk, and that is the whole point of it: a post is
+ * named for its place on its desk (india-3), so nothing already there is
+ * renamed, redrawn or moved, and an approval that is waiting for its hour
+ * still means what it meant. Each added story is marked with when, so the
+ * screen can say what is new. Pure.
+ */
+export function topUp(edition, sections, { now = new Date() } = {}) {
+  const at = (now instanceof Date ? now : new Date(now)).toISOString();
+  const out = { ...edition, sections: (edition.sections || []).map(s => ({
+    ...s, stories: [...(s.stories || [])], posts: [...(s.posts || [])] })) };
+  let added = 0;
+  for (const s of sections || []) {
+    const fresh = (s.stories || []).map(st => ({ ...st, addedAt: at }));
+    if (!fresh.length) continue;
+    const into = out.sections.find(x => x.id === s.id);
+    if (into) into.stories.push(...fresh);
+    else out.sections.push({ id: s.id, label: s.label, stories: fresh, posts: [] });
+    added += fresh.length;
+  }
+  // India first, if a desk has only now appeared.
+  const order = id => (id === 'india' ? 0 : id === 'world' ? 1 : 2);
+  out.sections.sort((a, b) => order(a.id) - order(b.id));
+  if (added) out.toppedAt = at;
+  return { edition: out, added };
 }
 
 export const dueSlot = (at, have) => due(at, have)?.slot || null;
@@ -176,18 +227,19 @@ export function idsIn(listing) {
  */
 export const RETRY_MINUTES = 60;
 
-export function catchUp({ at = new Date(), have = [], runs = [] } = {}) {
+export function catchUp({ at = new Date(), have = [], runs = [], current = null } = {}) {
   const now = (at instanceof Date ? at : new Date(at)).getTime();
-  const d = due(now, have);
-  if (!d) return { start: false, slot: null, why: 'no edition is overdue' };
+  const d = due(now, have, current);
+  if (!d) return { start: false, slot: null, why: 'nothing is due' };
+  const what = d.topUp ? `more for the ${d.slot} edition is due` : `the ${d.slot} edition is overdue`;
   const mine = runs.filter(r => Date.parse(r.created) >= d.since.getTime());
   if (mine.some(r => r.status && r.status !== 'completed'))
-    return { start: false, slot: d.slot, why: `the ${d.slot} edition is overdue, and a build is already under way` };
+    return { start: false, slot: d.slot, why: `${what}, and a build is already under way` };
   const tried = mine.some(r => r.conclusion !== 'cancelled' && r.conclusion !== 'skipped'
     && now - Date.parse(r.created) < RETRY_MINUTES * 60000);
   if (tried)
-    return { start: false, slot: d.slot, why: `the ${d.slot} edition is overdue, but a build was tried within the hour` };
-  return { start: true, slot: d.slot, why: `the ${d.slot} edition is overdue` };
+    return { start: false, slot: d.slot, why: `${what}, but a build was tried within the hour` };
+  return { start: true, slot: d.slot, topUp: !!d.topUp, why: what };
 }
 
 /* A new edition, holding the editorial decisions and nothing else. The
@@ -300,6 +352,9 @@ export async function save(root, edition) {
   await writeJson(join(root, LATEST), {
     id: edition.id, dir: dirFor(edition.id), kind: edition.kind, builtAt: edition.builtAt,
     ...(edition.slot ? { slot: edition.slot } : {}),
+    // When stories were last added to it. The phone watches this as well
+    // as the id: more news in the same edition is still more news.
+    ...(edition.toppedAt ? { toppedAt: edition.toppedAt } : {}),
   });
   return dir;
 }

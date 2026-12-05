@@ -151,6 +151,7 @@ jobs:
               data.workflow_runs.map(r => ({
                 created: r.created_at, status: r.status, conclusion: r.conclusion }))), 'utf8');
 
+      # Overdue — or an hour old, and due to have the hour's news added.
       - name: Is an edition overdue?
         id: overdue
         if: always()
@@ -170,7 +171,7 @@ jobs:
             await github.rest.actions.createWorkflowDispatch({
               ...context.repo, workflow_id: 'daily.yml', ref: 'main',
               inputs: { only_if_due: 'true' } });
-            core.notice('the ${{ steps.overdue.outputs.slot }} edition was overdue — started the builder');
+            core.notice('the ${{ steps.overdue.outputs.slot }} edition was due — started the builder');
 
       # Unattended automation that fails quietly is not automation. Runs on
       # success too, so the issue closes itself when things recover.

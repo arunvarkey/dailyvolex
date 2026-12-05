@@ -14,7 +14,7 @@
 
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { readFileSync, renameSync } from 'node:fs';
+import { readFileSync, renameSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, extname, normalize, basename } from 'node:path';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
@@ -439,7 +439,19 @@ async function main() {
          cutting it from twenty seconds to ten took the picture rate from
          most cards to one in thirteen. These are independent network calls.
          Done three at a time they cost about what one did. */
+      /* Not the ones already drawn. An edition is added to through the day,
+         and a post that is already there — perhaps approved, and waiting for
+         its hour — is not looked up, redrawn or touched: only what is new is
+         made. A post is "there" when the edition says so, for this story,
+         and every one of its files is on disk. */
+      const drawn = (story, i) => {
+        const p = (section.posts || []).find(x => x.id === `${section.id}-${i + 1}`);
+        return !!p && p.story === (story.display || story.headline)
+          && (p.files || []).length > 0 && p.files.every(f => existsSync(join(ROOT, f)));
+      };
+      const kept = new Set(stories.filter(drawn));
       await mapWithLimit(stories, 3, async (story, i) => {
+        if (kept.has(story)) return;
         story.photo = await imageFor(story, `${section.id}-${i + 2}`, opts, section.id);
       });
       dropDuplicatePhotos(stories);
@@ -453,6 +465,7 @@ async function main() {
       for (const [i, story] of stories.entries()) {
         const n = i + 1;
         const dir = `${section.id}/${n}`;
+        if (kept.has(story)) { console.log(`kept ${dir} — already drawn`); continue; }
         // Every decision about every card, made in one pure call before a
         // single pixel is drawn.
         const specs = composeStoryPost(story, { ...opts, label: section.label });

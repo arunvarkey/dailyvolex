@@ -635,11 +635,21 @@ ok('tidying up yesterday cannot fail today', (() => {
 
 ok('the open offers are read before the new one joins them', (() => {
   const steps = docs['daily.yml']?.jobs?.build?.steps || [];
-  const ask = steps.find(st => /issue\.json/.test(st.with?.script || ''));
-  const body = ask?.with?.script || '';
-  return body.indexOf('listForRepo') > 0
-    && body.indexOf('listForRepo') < body.indexOf('issues.create');
+  const list = steps.findIndex(st => /listForRepo/.test(st.with?.script || ''));
+  const ask = steps.findIndex(st => /issues\.create/.test(st.with?.script || ''));
+  return list > 0 && ask > list && !/listForRepo/.test(steps[ask].with.script);
 })(), 'listing afterwards finds the new issue and closes it immediately');
+/* An edition is added to through the day. More stories for an edition whose
+   offer is still open are not a new issue every hour. */
+ok('stories added to an edition go into its open offer, and lib/offer.mjs says which', (() => {
+  const steps = docs['daily.yml']?.jobs?.build?.steps || [];
+  const write = steps.find(st => /dv\.mjs offer/.test(st.run || ''));
+  const ask = steps.find(st => /issues\.create/.test(st.with?.script || ''));
+  return /steps\.pick\.outputs\.topup == 'yes' && '--add-to work\/open-issues\.json'/.test(write?.run || '')
+    && /const \{ update, \.\.\.issue \}/.test(ask?.with?.script || '')
+    && /issues\.update/.test(ask.with.script)
+    && ask.with.script.indexOf('issues.update') < ask.with.script.indexOf('issues.create');
+})());
 
 /* A section used to be one post, so an approval was the whole issue. With a
    post per story, closing it on a partial approval made the rest

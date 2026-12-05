@@ -15,7 +15,9 @@ on:
   # its hour has passed and it does not exist), and otherwise nothing — and
   # there are several times here for each edition, because whichever of them
   # GitHub honours first builds it and the rest find it done. The watch
-  # starts this workflow too, when it wakes and finds an edition overdue.
+  # starts this workflow too, when it wakes and finds an edition overdue —
+  # or finds the one that exists an hour old, and then this ADDS to it: the
+  # newest stories, on the end, with nothing already there redrawn.
   schedule:
     - cron: '30 2 * * *'      # 08:00 IST — the morning's
     - cron: '30 4 * * *'      # 10:00 IST   again, in case
@@ -195,9 +197,28 @@ jobs:
       # and tested. This step only hands the result to the API: a workflow
       # that decides something is a decision nobody can run on a laptop, and
       # every expensive bug in this repo's history was in that layer.
+      # The offers already open, read BEFORE this one joins them.
+      - name: See which offers are open
+        if: steps.pick.outputs.empty != 'yes'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { data: open } = await github.rest.issues.listForRepo({
+              ...context.repo, state: 'open', labels: 'awaiting-approval', per_page: 100,
+            });
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/open-issues.json',
+              JSON.stringify(open.map(i => ({ number: i.number, body: i.body }))), 'utf8');
+
+      # An edition is added to through the day. More stories for an edition
+      # whose offer is still open go INTO that offer — lib/offer.mjs says
+      # which issue, if any — rather than opening a new one every hour.
       - name: Write the approval issue
         if: steps.pick.outputs.empty != 'yes'
-        run: node automation/dv.mjs offer --sha "${{ steps.published.outputs.sha }}" --out work/issue.json
+        run: |
+          node automation/dv.mjs offer --sha "${{ steps.published.outputs.sha }}" --out work/issue.json \
+            ${{ steps.pick.outputs.topup == 'yes' && '--add-to work/open-issues.json' || '' }}
 
       - name: Ask for approval
         id: ask
@@ -205,15 +226,15 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('fs');
-            const issue = require(`${process.env.GITHUB_WORKSPACE}/work/issue.json`);
-            // The offers already open, read BEFORE this one joins them.
-            const { data: open } = await github.rest.issues.listForRepo({
-              ...context.repo, state: 'open', labels: 'awaiting-approval', per_page: 100,
-            });
+            const { update, ...issue } = require(`${process.env.GITHUB_WORKSPACE}/work/issue.json`);
+            if (update) {
+              await github.rest.issues.update({
+                ...context.repo, issue_number: update, title: issue.title, body: issue.body });
+              core.setOutput('number', update);
+              core.notice(`more added to #${update}`);
+              return;
+            }
             const { data: made } = await github.rest.issues.create({ ...context.repo, ...issue });
-            fs.writeFileSync('work/open-issues.json',
-              JSON.stringify(open.map(i => ({ number: i.number, body: i.body }))), 'utf8');
             core.setOutput('number', made.number);
             core.notice(`opened #${made.number}`);
 

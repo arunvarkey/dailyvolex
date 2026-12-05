@@ -7,7 +7,9 @@
  *   node automation/shortlist.mjs [--india 7] [--world 5] [--fixtures] [--quiet]
  *                                 [--slot morning|midday|evening]  default: by the clock in India
  *                                 [--only-if-due <listing>] build only an edition whose time has
- *                                                passed unbuilt; the listing is the editions that exist
+ *                                                passed unbuilt — or add to the one that exists, if it
+ *                                                is an hour old; the listing is the editions that exist
+ *                                 [--top-up]     add the newest stories to the current edition
  *                                 [--no-record]  measure without using the day up
  *                                 [--breaking] [--min-sources 3] [--max-age 1.5]
  *                                 [--sections]   the old shape: Top, then a section each
@@ -29,7 +31,7 @@ import { framingOf } from './lib/narrative.mjs';
 import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { standfirstFor } from './lib/voice.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
-import { create, save, idFor, dirFor, slotFor, regularId, due, idsIn, SLOT_NAMES } from './lib/edition.mjs';
+import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
 import { documentFrequency, sharesSubject, isRepeat } from './lib/select.mjs';
 
@@ -114,6 +116,10 @@ const USUAL = {
   midday:  { india: 5, world: 3 },
   evening: { india: 6, world: 4 },
 };
+/* What an hourly top-up adds, at most: the hour's news, not another edition.
+   It looks back six hours because a story needs time to be carried by a
+   second newsroom — what was already offered is not offered again. */
+const TOP_UP = { india: 2, world: 1, lookBackHours: '6' };
 
 async function main() {
   const quiet = FLAG('quiet');
@@ -144,25 +150,39 @@ async function main() {
   let overdue = null;
   if (!breaking && process.argv.includes('--only-if-due')) {
     const listing = await readFile(arg('only-if-due', ''), 'utf8').catch(() => '');
-    overdue = due(new Date(), idsIn(listing));
+    // The edition whose turn it is, if it exists: when it was made, and when
+    // it was last added to. This checkout is main as it stands.
+    const current = await load(ROOT, regularId()).catch(() => null);
+    overdue = due(new Date(), idsIn(listing), current);
     if (!overdue) {
-      console.log('::notice::no edition is due — nothing built');
+      console.log('::notice::nothing is due — nothing built');
       if (process.env.GITHUB_OUTPUT)
         await (await import('node:fs/promises'))
           .appendFile(process.env.GITHUB_OUTPUT, 'empty=yes\n');
       return;
     }
-    log(`the ${overdue.slot} edition (${overdue.id}) is due and has not been built`);
+    log(overdue.topUp
+      ? `the ${overdue.slot} edition (${overdue.id}) is an hour old — looking for more to add to it`
+      : `the ${overdue.slot} edition (${overdue.id}) is due and has not been built`);
   }
   const slot = breaking ? null
     : overdue ? overdue.slot
     : SLOT_NAMES.includes(asked) ? asked : slotFor().slot;
+  /* More through the day. An edition that exists is added to, about once an
+     hour, with the newest stories that have cleared the bar since — on the
+     end of each desk, so nothing already there is renamed or redrawn. The
+     edition being added to; null for an ordinary build. */
+  const adding = breaking ? null
+    : (overdue?.topUp || FLAG('top-up'))
+      ? await load(ROOT, overdue?.id || regularId({ slot })).catch(() => null)
+      : null;
+  if (FLAG('top-up') && !adding) throw new Error('there is no edition to add to — build one first');
   /* The evening's edition is the day's news, not yesterday's. The morning
      looks back a full day because nothing has been offered since the last
      one; the evening looks back twelve hours, to about when the morning's
      was made. What the morning offered is not offered again either way. */
   const maxAgeHours = Math.max(0.25,
-    parseFloat(arg('max-age', breaking ? '2' : LOOK_BACK_HOURS[slot] || '24')) || 24);
+    parseFloat(arg('max-age', breaking ? '2' : adding ? TOP_UP.lookBackHours : LOOK_BACK_HOURS[slot] || '24')) || 24);
 
   const { feeds } = await readJson(join(HERE, 'feeds.json'), { feeds: [] });
   if (!feeds.length) throw new Error('no feeds configured');
@@ -184,7 +204,11 @@ async function main() {
   const cutoff = Date.now() - OFFER_TTL_HOURS * 3600000;
   const offered = (await loadHistory(OFFERED))
     .filter(o => !o.offeredAt || Date.parse(o.offeredAt) >= cutoff);
-  const history = [...await loadHistory(HISTORY), ...offered];
+  const history = [...await loadHistory(HISTORY), ...offered,
+    // And everything already in the edition being added to — whatever the
+    // record of what was offered says, a story is not put in it twice.
+    ...(adding ? adding.sections.flatMap(s => s.stories || [])
+        .flatMap(st => [st.original, st.headline, st.display].filter(Boolean).map(title => ({ title }))) : [])];
 
   // Sections are the default shape now: Top stories, then India, World,
   // Business, Technology. Watch mode stays a single story — a breaking alert
@@ -232,7 +256,7 @@ async function main() {
   // The midday's is the smallest — it is half a morning's news. The evening's
   // is for the hours most people are on their phones. Thirty a day on offer,
   // for a channel that posts one an hour for sixteen: the owner chooses.
-  const usual = USUAL[slot] || USUAL.morning;
+  const usual = adding ? TOP_UP : (USUAL[slot] || USUAL.morning);
   const howMany = (name) => {
     const n = parseInt(arg(name, ''), 10);
     return Number.isFinite(n) ? Math.max(0, Math.min(12, n)) : usual[name];
@@ -451,6 +475,23 @@ async function main() {
     if (process.env.GITHUB_OUTPUT)
       await (await import('node:fs/promises'))
         .appendFile(process.env.GITHUB_OUTPUT, 'empty=yes\n');
+    return;
+  }
+
+  if (adding) {
+    // Added on the end; the edition keeps its id, its issue and every post
+    // it already had. lib/edition.mjs does the adding.
+    const out = topUp(adding, built || []);
+    await save(ROOT, out.edition);
+    if (!FLAG('fixtures') && !FLAG('no-record')) {
+      await recordPosted(OFFERED, stories.map(s => ({
+        title: s.display || s.headline, offeredAt: new Date().toISOString(),
+      })));
+    }
+    if (process.env.GITHUB_OUTPUT)
+      await (await import('node:fs/promises')).appendFile(process.env.GITHUB_OUTPUT, 'topup=yes\n');
+    log(`\nadded ${out.added} to ${out.edition.id}:`);
+    for (const s of stories) log(`  {${s.desk || s.section}} [${s.tier}] [${s.corroboration}] ${s.headline}`);
     return;
   }
 
