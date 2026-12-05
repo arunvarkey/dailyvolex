@@ -228,9 +228,15 @@ export function kickerSection(topic, headline, desk) {
 export function deskOfCluster(c) {
   const items = c?.items || [];
   const lean = items.find(i => i.leans)?.leans || null;
-  return deskOf(c?.lead?.topic, c?.lead?.title, {
-    national: items.some(i => i.national), leans: lean,
-  });
+  /* One outlet filing it under India is enough — when that outlet is the
+     lead, or at least half of those that carried it did the same. Not when
+     it is one among several: an "India" feed is not always only India's
+     news, and the first two-desk edition put a militant attack on a mine in
+     Pakistan on the India desk because one outlet of three ran its video
+     in that feed. */
+  const filed = items.filter(i => i.national).length;
+  const national = filed > 0 && (!!c?.lead?.national || filed * 2 >= items.length);
+  return deskOf(c?.lead?.topic, c?.lead?.title, { national, leans: lean });
 }
 
 export function sectionLabel(id) {

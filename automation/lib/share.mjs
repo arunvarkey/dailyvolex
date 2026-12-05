@@ -86,8 +86,11 @@ const SIGNALS = [
     test: h => /\b(wins? (gold|silver|bronze|the|a|an|first|maiden|\d)|won (gold|silver|bronze|the)|clinch(es|ed)?|gold medal|silver medal|bronze medal|lifts? the (trophy|cup|title)|crowned|champions?\b(?! league)|world cup (win|title)|qualif(y|ies|ied) for|maiden (title|century|win)|launch(es|ed)? successfully|successfully (launches|launched|lands|landed|docks|docked|tests|tested)|lands? on the (moon|mars)|nobel|booker prize|oscar for|unesco (tag|status|list))\b/i.test(h) },
 
   { why: PROXIMITY, points: 0.4,
+    // By the desk it is on when that is known, not by which feed carried
+    // it: an Indian outlet's report of a fire in China did not happen here.
     test: (h, story) => /\b(india|indian|delhi|mumbai|bengaluru|chennai|kolkata|kerala|punjab|gujarat|maharashtra|tamil nadu)\b/i.test(h)
-                     || story?.topic === 'india' || /india/i.test(String(story?.countries || '')) },
+                     || (story?.desk ? story.desk === 'india'
+                         : (story?.topic === 'india' || /india/i.test(String(story?.countries || '')))) },
 ];
 
 /* The things this will not pay for, whatever else the headline does.

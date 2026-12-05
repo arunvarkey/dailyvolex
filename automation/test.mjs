@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { parseFeed, imageIn } from './lib/rss.mjs';
+import { parseFeed, imageIn, stripTail } from './lib/rss.mjs';
 import * as imageryNs from './lib/imagery.mjs';
 import { licenceFrom, toResult as commonsResult } from './lib/commons.mjs';
 import { altForStory, altForCover, altForEntry, altForClosing } from './lib/alttext.mjs';
@@ -3887,6 +3887,15 @@ ok('one outlet filing it as national is enough for the whole cluster', (() => {
   return deskOfCluster({ lead, items: [lead, { title: 'x', national: true }] }) === 'india'
     && deskOfCluster({ lead, items: [lead] }) === 'world';
 })());
+ok('but not when it is one outlet among several and the lead filed it as world', (() => {
+  // The first two-desk edition: an attack on a mine in Pakistan, on the India
+  // desk, because one outlet of three ran its video in an "India" feed.
+  const lead = { title: '5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine', topic: 'world' };
+  const items = [lead, { title: 'Militants attack Pakistan’s Reko Diq project', topic: 'business' },
+                 { title: 'Pakistan’s Reko Diq Project Under Attack', topic: 'india', national: true }];
+  return deskOfCluster({ lead, items }) === 'world'
+    && deskOfCluster({ lead: items[2], items }) === 'india';
+})());
 
 ok('what is printed above the headline follows the desk for a place, not for a subject',
   kickerSection('india', 'US tariffs: exporters seek relief package', 'india') === 'india'
@@ -5087,6 +5096,61 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
   ok('editions are put in the order they were made',
     ['2026-12-05-evening', '2026-12-06', '2026-12-05', '2026-12-05-midday'].sort((a, b) =>
       editionOrder(a) < editionOrder(b) ? -1 : 1).join() === '2026-12-05,2026-12-05-midday,2026-12-05-evening,2026-12-06');
+}
+
+
+/* ══ What the first two-desk edition got wrong ════════════════════
+ *
+ * Built on 5 December. Two cards carried an outlet's name in the headline,
+ * one a section's; one event was offered as two stories; and a fire in China
+ * was said to have happened where the readers are. */
+{
+  ok('what an outlet adds to a headline for a search engine is cut',
+    stripTail('5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage | World News', 'Hindustan Times')
+      === '5 killed, 950 rescued after militants attack Pakistan’s Reko Diq mine; two dozen held hostage'
+    && stripTail('Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed | Kerala Explosion | News18', 'News18')
+      === 'Guruvayur Apartment Blast: Gas Leak Suspected, 3 Siblings Killed'
+    && stripTail('China tunnel fire kills 26, world’s deadliest in years | Hindustan Times', 'Hindustan Times')
+      === 'China tunnel fire kills 26, world’s deadliest in years');
+  ok('and so is the outlet’s own name after a dash',
+    stripTail('Court grants bail in land case - Hindustan Times', 'Hindustan Times') === 'Court grants bail in land case'
+    && stripTail('Court grants bail in land case – The Hindu', 'The Hindu') === 'Court grants bail in land case');
+  ok('a headline is not cut down to nothing, and one without a tail is left alone',
+    stripTail('LIVE | India v Australia second Test', 'x') === 'LIVE | India v Australia second Test'
+    && stripTail('Trump names UN envoy Mike Waltz as White House press secretary', 'BBC News')
+      === 'Trump names UN envoy Mike Waltz as White House press secretary'
+    && stripTail('Rupee falls - and keeps falling', 'Mint') === 'Rupee falls - and keeps falling');
+  ok('no headline read from a feed keeps its outlet’s tail', (() => {
+    const xml = `<rss><channel><item><title>China tunnel fire kills 26, world's deadliest in years | Hindustan Times</title>
+      <link>https://x/1</link><pubDate>Sat, 05 Dec 2026 08:00:00 GMT</pubDate></item></channel></rss>`;
+    const [item] = parseFeed(xml, { id: 'ht', name: 'Hindustan Times', topic: 'world' });
+    return item.title === "China tunnel fire kills 26, world's deadliest in years";
+  })());
+
+  // A day's headlines, so that "china" is common and "tunnel" is rare.
+  const a = 'China tunnel fire kills 26, world’s deadliest in years';
+  const b = '26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People';
+  const day = [a, b];
+  for (let i = 0; i < 40; i++) day.push(`China and trade partner${i} argue over tariff round${i}`);
+  for (let i = 0; i < 300; i++) day.push(`Unrelated headline about subject${i} and thing${i}`);
+  const df = documentFrequency(day);
+  ok('one event told twice with the same count is one story',
+    sharesSubject(a, b, df), 'both were offered, as two posts');
+  ok('a rare word in common is still not enough without the number',
+    !sharesSubject('Cabinet approves a tunnel under the strait', 'Tunnel collapse inquiry opens', documentFrequency(
+      ['Cabinet approves a tunnel under the strait', 'Tunnel collapse inquiry opens', ...day.slice(2)])));
+  ok('a date is not a count, and nor is a piece of a longer figure', (() => {
+    const x = 'Delhi schools to reopen on December 21 after the winter break';
+    const y = 'A winter storm shuts 21 schools in the hills';
+    const z = 'Delhi shuts 1,210 schools for the winter break';
+    return !sharesSubject(x, y, documentFrequency([x, y, ...day.slice(2)]))
+      && !sharesSubject(y, z, documentFrequency([y, z, ...day.slice(2)]));
+  })());
+
+  ok('a fire in China did not happen where the readers are, whoever reported it',
+    !shareScore(b, { topic: 'india', desk: 'world' }).reasons.includes('it happened where the readers are')
+    && shareScore('Seven dead after bus falls into gorge', { topic: 'india', desk: 'india' }).reasons
+         .includes('it happened where the readers are'));
 }
 
 

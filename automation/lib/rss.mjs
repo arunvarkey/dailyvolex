@@ -73,6 +73,30 @@ function splitPublisher(title) {
   return { title: title.slice(0, m.index).trim(), publisher };
 }
 
+/* What an outlet adds to a headline for a search engine, and a reader never
+ * asked for: "… | World News", "… | Kerala Explosion | News18",
+ * "… | Hindustan Times". The first edition built on two desks printed all
+ * three on cards — a section name, a search phrase and, twice, the name of
+ * an outlet, which is the one thing the owner said must never be on one.
+ *
+ * A headline does not have a bar in it; what follows the first one is the
+ * outlet talking about itself. It is cut — when what is left is a headline
+ * (four words or more), so "LIVE | India v Australia" is left alone. The
+ * same for a dash and the feed's own name: "… - Hindustan Times".
+ */
+export function stripTail(title, ownName = '') {
+  let t = String(title || '').trim();
+  const bar = t.search(/\s+[|\u2502\uFF5C]\s+/);
+  if (bar > 0 && t.slice(0, bar).trim().split(/\s+/).length >= 4) t = t.slice(0, bar).trim();
+  const name = String(ownName || '').trim();
+  if (name) {
+    const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const cut = t.replace(new RegExp(`\\s+[-\u2013\u2014:]\\s+(?:the\\s+)?${esc}\\s*$`, 'i'), '').trim();
+    if (cut.split(/\s+/).length >= 4) t = cut;
+  }
+  return t;
+}
+
 /* The picture the feed itself carries.
  *
  * Most news feeds name the story's photograph inline — <media:content>,
@@ -114,6 +138,7 @@ export function parseFeed(xml, feed) {
       const split = splitPublisher(title);
       if (split.publisher) { title = split.title; source = split.publisher; }
     }
+    title = stripTail(title, source);
 
     const link = tag(block, 'link') || atomLink(block);
     const dateStr = tag(block, 'pubDate') || tag(block, 'published')

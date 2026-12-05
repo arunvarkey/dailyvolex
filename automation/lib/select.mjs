@@ -7,7 +7,7 @@
  */
 
 import { independentSources, concentrationWarnings } from './outlets.mjs';
-import { sortIntoSections, sortIntoDesks } from './sections.mjs';
+import { sortIntoSections, sortIntoDesks, deskOfCluster } from './sections.mjs';
 import { plainestWording, conflictsOfInterest } from './narrative.mjs';
 import { tierOf, TIER_POINTS, TIERS } from './importance.mjs';
 import { shareScore, MAX_SHARE_POINTS } from './share.mjs';
@@ -439,10 +439,56 @@ export function sharesSubject(a, b, df, opts) {
   let words = 0;
   for (const w of topicWords(b, df)) if (TA.has(w)) words++;
   if (words >= 3) return true;
-  if (words < 2) return false;
-  const FA = figuresIn(a);
-  for (const f of figuresIn(b)) if (FA.has(f)) return true;
+  /* And a number. "China tunnel fire kills 26" and "26 Dead After Truck
+     Catches Fire In Tunnel In China" were offered as two stories. "fire"
+     reads as a verb and "china" is in too many headlines to count, which
+     leaves one word in common — "tunnel", a rare word but a common noun, so
+     not a subject by itself (that rule is what stops a port scheme and a
+     bonds scheme being one story). A rare word AND the same number is
+     another matter: two words in common and the same figure always was. */
+  const sameNumber = () => {
+    const FA = figuresIn(a), CA = countsIn(a);
+    for (const f of figuresIn(b)) if (FA.has(f)) return true;
+    for (const f of countsIn(b)) if (CA.has(f)) return true;
+    return false;
+  };
+  if (words >= 2) return sameNumber();
+  const RA = rareWords(a, df);
+  for (const w of rareWords(b, df)) if (RA.has(w)) return sameNumber();
   return false;
+}
+
+/* The words of a headline that few of the day's headlines use — names and
+   common nouns alike, which is the difference from subjectsOf. */
+function rareWords(title, df, { min = 2, max = 4 } = {}) {
+  const out = new Set();
+  for (const w of keyWords(title)) {
+    if (/\d/.test(w) || NEWS_VERBS.has(w) || CALENDAR.has(w)) continue;
+    const n = df.get(w) || 0;
+    if (n >= min && n <= max) out.add(w);
+  }
+  return out;
+}
+
+/* The small whole numbers a headline counts with — "26 dead", "3 siblings".
+   Not part of a date ("December 21"), an age or a name ("26-year-old",
+   "G-20", "Class 12"), and not one, which every headline has. Only ever
+   used beside two words in common. */
+const MONTH = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*';
+function countsIn(title) {
+  const out = new Set();
+  const t = String(title || '');
+  // Not a piece of a longer figure ("1,260", "2.6"), and not glued to a word.
+  for (const m of t.matchAll(/(?<![\w-]|\d[.,])(\d{1,2})(?![\w-]|[.,]\d|\s*(?:%|percent|per cent|am\b|pm\b))/gi)) {
+    const n = Number(m[1]);
+    if (n < 2) continue;
+    const before = t.slice(Math.max(0, m.index - 12), m.index);
+    const after = t.slice(m.index + m[1].length, m.index + m[1].length + 12);
+    if (new RegExp(`${MONTH}\\.?\\s*$`, 'i').test(before) || new RegExp(`^\\s*${MONTH}\\b`, 'i').test(after)) continue;
+    if (/\b(?:class|section|article|day|week|round|phase|no\.?|u|g)\s*$/i.test(before)) continue;
+    out.add(String(n));
+  }
+  return out;
 }
 
 /* Who a headline is quoting, when it says so in the usual places: a trailing
@@ -582,7 +628,7 @@ export function rankClusters(clusters, { now = Date.now(), weights = null } = {}
      * shareable minor story still cannot out-rank a lead. It decides which of
      * two stories that matter equally goes first, and nothing else. The
      * reasons are kept so the ordering can be argued with. */
-    const share = shareScore(lead.title, lead, { weights });
+    const share = shareScore(lead.title, { ...lead, desk: deskOfCluster({ ...c, lead }) }, { weights });
     const score = TIER_POINTS[tier]
       + share.points
       + (sources * 1.5)
