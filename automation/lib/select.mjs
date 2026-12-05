@@ -125,6 +125,10 @@ const JUNK = [
   /\b(photos?|pics?|images?|in pictures)\s*[:|]/i,
   /\bviral video|watch:|caught on camera\b/i,
   /\b(wedding|birthday|dating|girlfriend|boyfriend|divorce) (photos?|pics?|rumou?rs?)\b/i,
+  // What a famous person ate, wore, posted or was seen doing. The first
+  // entertainment story ever offered was an actor sending a co-star sixty
+  // dishes; this is the rule that should have been there.
+  /\b(airport look|gym look|spotted (at|in|with)|was seen|steps out|turns heads|net worth|diet|workout|vacation|holiday(ing)? (pics?|photos?)|birthday (wish|bash|post)|wishes|trolled|trolls|fans (react|go|can'?t)|reacts? to|breaks? (the )?silence|opens? up (on|about)|shares? (a |an )?(pic|photo|video|post|glimpse|selfie)|glimpse|unseen (pics?|photos?)|throwback|ootd|outfit|lehenga|saree look|baby bump|dating rumou?rs?)\b/i,
   /\bquiz|crossword|puzzle\b/i,
   /\bdaily (digest|briefing) for\b/i,
   // An episode listing is not a story. "PODCAST: Ukraine intelligence
@@ -891,17 +895,32 @@ export function selectSections(items, { history = [], count = 3, perSection = 3,
  * desk: two independent newsrooms, at least one of them a newsroom whose
  * owner is on record, nothing minor, nothing already posted or offered.
  */
+/* The desks where one newsroom on record is enough. See selectDesks. */
+export const SOLO_DESKS = new Set(['sports', 'tech', 'science']);
+
 export function selectDesks(items, { history = [], quota = { india: 7, world: 5 },
                                      now = Date.now(), minSources = 2,
                                      maxAgeHours = 24, rejected = null,
                                      weights = null, already = [] } = {}) {
   const ranked = rankEligible(items, { now, maxAgeHours, rejected, weights });
   const need = Math.max(2, minSources);
-  const eligible = (c, chosenHere, elsewhere) =>
-    c.sources >= need
-    && c.knownSources >= 1
-    && !isRepeat(c.lead.title, history)
-    && !isRepeat(c.lead.title, elsewhere.map(t => ({ title: t })));
+  /* Two independent newsrooms, for anything on the India, International,
+     Business or Entertainment desks: that is where what a story is made to
+     mean is decided by who tells it, and the second newsroom is the check.
+     A cricket score, a product, a paper in a journal are not like that — and
+     requiring a second outlet to have written a similar enough headline
+     within hours left those three desks all but empty. There, one newsroom
+     is enough when it is one whose owner is on record, for at most half the
+     desk, and the owner is told it is one (lib/doubts.mjs says so on every
+     such story). The corroborated ones still rank first. */
+  const eligible = (c, chosenHere, elsewhere, desk = null) => {
+    const solo = SOLO_DESKS.has(desk) && c.sources === 1 && c.knownSources >= 1
+      && chosenHere.filter(x => (x.sources || 0) < 2).length < Math.max(1, Math.floor((quota[desk] || 0) / 2));
+    return (c.sources >= need || solo)
+      && c.knownSources >= 1
+      && !isRepeat(c.lead.title, history)
+      && !isRepeat(c.lead.title, elsewhere.map(t => ({ title: t })));
+  };
   // `already` is the headlines of an edition being added to. One story per
   // subject holds across the whole edition, not only across what this run
   // adds: the first time stories were added, a tunnel fire in China went in

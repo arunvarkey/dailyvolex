@@ -114,17 +114,20 @@ const LOOK_BACK_HOURS = { morning: '24', midday: '10', evening: '12' };
 /* A desk for each place and each subject (lib/sections.mjs). These are the
    most each may offer; the bar every story has to clear — two independent
    newsrooms, and the rest — is what decides how many there really are. */
+/* Thirty posts a day is what the channel is to be — one every half hour.
+   So an edition offers more than a third of that, and the day about twice
+   it, because the owner chooses and not everything offered is posted. */
 const USUAL = {
-  morning: { india: 6, world: 4, business: 3, tech: 2, sports: 3, entertainment: 2, science: 2 },
-  midday:  { india: 5, world: 3, business: 2, tech: 1, sports: 2, entertainment: 1, science: 1 },
-  evening: { india: 5, world: 4, business: 2, tech: 2, sports: 3, entertainment: 2, science: 1 },
+  morning: { india: 10, world: 6, business: 4, tech: 3, sports: 4, entertainment: 3, science: 3 },
+  midday:  { india: 8,  world: 5, business: 3, tech: 2, sports: 3, entertainment: 2, science: 2 },
+  evening: { india: 8,  world: 5, business: 3, tech: 2, sports: 4, entertainment: 3, science: 2 },
 };
 /* What an hourly top-up adds, at most: the hour's news, not another edition.
    It looks back six hours because a story needs time to be carried by a
    second newsroom — what was already offered is not offered again. A desk
    the edition does not have at all yet is not topped up but filled: it gets
    what it would have had if the edition were made now. */
-const TOP_UP = { india: 2, world: 1, business: 1, tech: 1, sports: 1, entertainment: 1, science: 1,
+const TOP_UP = { india: 4, world: 2, business: 1, tech: 1, sports: 2, entertainment: 1, science: 1,
                  lookBackHours: '6' };
 
 async function main() {
@@ -191,8 +194,8 @@ async function main() {
     parseFloat(arg('max-age', breaking ? '2'
       // Adding the hour's news looks back six hours. Filling a desk the
       // edition does not have yet looks back as far as the edition did.
-      : adding && DESKS.every(d => adding.sections.some(s => s.id === d.id && (s.stories || []).length)
-                                   || !(USUAL[slot] || USUAL.morning)[d.id])
+      : adding && DESKS.every(d =>
+          (adding.sections.find(s => s.id === d.id)?.stories || []).length >= ((USUAL[slot] || USUAL.morning)[d.id] || 0))
         ? TOP_UP.lookBackHours : LOOK_BACK_HOURS[slot] || '24')) || 24);
 
   const { feeds } = await readJson(join(HERE, 'feeds.json'), { feeds: [] });
@@ -268,9 +271,14 @@ async function main() {
   // is for the hours most people are on their phones. Thirty a day on offer,
   // for a channel that posts one an hour for sixteen: the owner chooses.
   const whole = USUAL[slot] || USUAL.morning;
-  const has = id => !!adding?.sections?.some(s => s.id === id && (s.stories || []).length);
+  /* Adding to an edition: the hour's news for each desk — or, where a desk
+     has fewer than an edition made now would give it, enough to make that
+     up. So an edition made when there were two desks, or before the numbers
+     were raised, is brought up to what it would be. */
+  const there = id => (adding?.sections?.find(s => s.id === id)?.stories || []).length;
   const usual = Object.fromEntries(DESKS.map(d =>
-    [d.id, !adding ? (whole[d.id] ?? 0) : has(d.id) ? (TOP_UP[d.id] ?? 0) : (whole[d.id] ?? 0)]));
+    [d.id, !adding ? (whole[d.id] ?? 0)
+      : Math.max(TOP_UP[d.id] ?? 0, (whole[d.id] ?? 0) - there(d.id))]));
   const howMany = (name) => {
     const n = parseInt(arg(name, ''), 10);
     return Number.isFinite(n) ? Math.max(0, Math.min(12, n)) : usual[name];

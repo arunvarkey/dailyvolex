@@ -48,7 +48,7 @@ import { fetchAll } from './lib/rss.mjs';
 import { questionFor } from './caption.mjs';
 import { buildOf, fingerprint, nextBuild, isStamped, stamp } from './lib/appversion.mjs';
 import { WINDOWS, GAP_MINUTES, MIN_GAP_MINUTES, windowAt, nextGoodTime, slots, decide,
-         indiaClock, fromNow, sayWhen, waits } from './lib/timing.mjs';
+         indiaClock, fromNow, sayWhen, waits, PLACES_A_DAY, EVERY } from './lib/timing.mjs';
 import { entryFor, takenTimes, indexOf, isStale, next, claim, settled, alreadyPosted, lastDue } from './lib/held.mjs';
 import { nextTick, awake as isAwake, plan as clockPlan, TICK_MINUTES } from './lib/clock.mjs';
 import { sleepUntil } from './lib/wait.mjs';
@@ -4705,42 +4705,43 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
   })(), 'the waiting jobs are sized for this');
 
   const clocks = (n, now, opts = {}) => slots(n, { now: at(now), ...opts }).map(indiaClock).join(', ');
-  ok('one post an hour', GAP_MINUTES === 60);
-  ok('three approved in the night go out from seven, an hour apart',
-    clocks(3, '2026-12-04T20:06:00Z') === '7:00 am, 8:00 am, 9:00 am');
-  ok('three approved in the morning: the first now, the rest on the hour after it',
-    clocks(3, '2026-12-05T02:40:00Z') === '8:10 am, 9:10 am, 10:10 am');
-  ok('ten approved before seven fill the day to four in the afternoon',
-    clocks(10, '2026-12-05T01:15:00Z').endsWith('3:00 pm, 4:00 pm')
-    && clocks(10, '2026-12-05T01:15:00Z').startsWith('7:00 am, 8:00 am'));
-  ok('sixteen is a whole day, one an hour, the last at ten at night',
-    (() => { const t = slots(16, { now: at('2026-12-05T01:30:00Z') });
-      return t.slice(1).every((x, i) => (x - t[i]) / 60000 === 60) && indiaClock(t.at(-1)) === '10:00 pm'; })());
-  ok('when the day has not room for an hour each, they are closer — and still inside it',
-    clocks(8, '2026-12-05T12:30:00Z') === '6:00 pm, 6:30 pm, 7:00 pm, 7:30 pm, 8:00 pm, 8:30 pm, 9:00 pm, 9:30 pm');
-  ok('but never closer than twenty minutes',
-    (() => { const t = slots(40, { now: at('2026-12-05T01:30:00Z') });
-      return MIN_GAP_MINUTES === 20 && t.slice(1).every((x, i) => (x - t[i]) / 60000 >= MIN_GAP_MINUTES); })());
+  ok('one post every half hour: thirty-two places in a day, for thirty posts',
+    GAP_MINUTES === 30 && PLACES_A_DAY === 32 && EVERY === 'one every half hour');
+  ok('three approved in the night go out from seven, half an hour apart',
+    clocks(3, '2026-12-04T20:06:00Z') === '7:00 am, 7:30 am, 8:00 am');
+  ok('three approved in the morning: the first now, the rest every half hour after it',
+    clocks(3, '2026-12-05T02:40:00Z') === '8:10 am, 8:40 am, 9:10 am');
+  ok('ten approved before seven fill the morning to half past eleven',
+    clocks(10, '2026-12-05T01:15:00Z').endsWith('11:00 am, 11:30 am')
+    && clocks(10, '2026-12-05T01:15:00Z').startsWith('7:00 am, 7:30 am'));
+  ok('thirty-two is a whole day, one every half hour, the last at half past ten at night',
+    (() => { const t = slots(32, { now: at('2026-12-05T01:30:00Z') });
+      return t.slice(1).every((x, i) => (x - t[i]) / 60000 === 30) && indiaClock(t.at(-1)) === '10:30 pm'; })());
+  ok('when the day has not room for half an hour each, they are closer — and still inside it',
+    clocks(8, '2026-12-05T15:00:00Z') === '8:30 pm, 8:45 pm, 9:00 pm, 9:15 pm, 9:30 pm, 9:45 pm, 10:00 pm, 10:15 pm');
+  ok('but never closer than fifteen minutes',
+    (() => { const t = slots(80, { now: at('2026-12-05T01:30:00Z') });
+      return MIN_GAP_MINUTES === 15 && t.slice(1).every((x, i) => (x - t[i]) / 60000 >= MIN_GAP_MINUTES); })());
   ok('what the day cannot hold goes out in the morning, not in the small hours',
     (() => { const t = slots(12, { now: at('2026-12-05T16:00:00Z') }).map(indiaClock);     // 21:30 in India
-      return t.slice(0, 4).join() === '9:30 pm,9:50 pm,10:10 pm,10:30 pm'
-        && t.slice(4, 7).join() === '7:00 am,8:00 am,9:00 am'
+      return t.slice(0, 5).join() === '9:30 pm,9:45 pm,10:00 pm,10:15 pm,10:30 pm'
+        && t.slice(5, 8).join() === '7:00 am,7:30 am,8:00 am'
         && slots(12, { now: at('2026-12-05T16:00:00Z') }).every(x => !!windowAt(x) || indiaClock(x) === '10:30 pm'); })());
-  ok('a time already given out is kept an hour clear of',
-    clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z', '2026-12-05T02:30:00Z'] }) === '7:30 am'
-    && clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z'] }) === '8:00 am');
+  ok('a time already given out is kept half an hour clear of',
+    clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z', '2026-12-05T02:00:00Z'] }) === '7:15 am'
+    && clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z'] }) === '7:30 am');
   ok('and so is a post that went out a few minutes ago',
-    clocks(2, '2026-12-05T02:40:00Z', { taken: ['2026-12-05T02:20:00Z'] }) === '8:50 am, 9:50 am');
-  /* The morning's ten are lined up to four. The midday edition's news is
-     newer than what is waiting: it does not queue behind it. */
+    clocks(2, '2026-12-05T02:40:00Z', { taken: ['2026-12-05T02:35:00Z'] }) === '8:35 am, 9:05 am');
+  /* The morning's ten are lined up to half past eleven. A later batch's news
+     is newer than what is waiting: it does not queue behind it. */
   const morning = slots(10, { now: at('2026-12-05T01:15:00Z') }).map(d => d.toISOString());
-  ok('a second batch goes in between the first, on the half hours — it does not queue behind it',
-    clocks(5, '2026-12-05T07:35:00Z', { taken: morning }) === '1:30 pm, 2:30 pm, 3:30 pm, 4:30 pm, 5:30 pm');
-  ok('and nothing is ever given a time within twenty minutes of another',
-    (() => { const second = slots(5, { now: at('2026-12-05T07:35:00Z'), taken: morning }).map(d => d.toISOString());
-      const third = slots(4, { now: at('2026-12-05T07:40:00Z'), taken: [...morning, ...second] }).map(d => d.toISOString());
+  ok('a second batch goes in between the first, on the quarter hours — it does not queue behind it',
+    clocks(5, '2026-12-05T03:35:00Z', { taken: morning }) === '9:15 am, 9:45 am, 10:15 am, 10:45 am, 11:15 am');
+  ok('and nothing is ever given a time within fifteen minutes of another',
+    (() => { const second = slots(5, { now: at('2026-12-05T03:35:00Z'), taken: morning }).map(d => d.toISOString());
+      const third = slots(4, { now: at('2026-12-05T03:40:00Z'), taken: [...morning, ...second] }).map(d => d.toISOString());
       const all = [...morning, ...second, ...third].map(Date.parse).sort((x, y) => x - y);
-      return all.slice(1).every((x, i) => (x - all[i]) / 60000 >= 20); })());
+      return all.slice(1).every((x, i) => (x - all[i]) / 60000 >= 15); })());
   ok('no two times in one sitting are the same',
     new Set(slots(9, { now: at('2026-12-04T20:06:00Z') }).map(Number)).size === 9);
 
@@ -5382,11 +5383,40 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
       { quota: { india: 2 } }).length === 0
     && sortIntoDesks([cl('Bitcoin slips below $60,000 as traders take profit', 'crypto', { tier: 'minor', sources: 6 })],
       { quota: { business: 2 } }).length === 0);
-  ok('entertainment needs three newsrooms for anything',
-    sortIntoDesks([cl('Actor sends sixty dishes to a co-star', 'entertainment', { sources: 2 })],
+  ok('what a star ate, wore or posted is refused before it reaches a desk', (() => {
+    const t = Date.parse('2026-12-05T09:00:00Z'), rejected = [];
+    const mk = (title, source) => ({ title, source, topic: 'entertainment', published: t - 600000, weight: 1 });
+    rankEligible([mk('Actor shares a glimpse of his diet after sending sixty dishes to a co-star', 'Hindustan Times'),
+                  mk('Star turns heads with her airport look', 'Times of India'),
+                  mk('Actor reacts to trolls over his new film', 'NDTV')], { now: t, maxAgeHours: 6, rejected });
+    return rejected.length === 3;
+  })());
+  ok('an entertainment story that is one needs two newsrooms, like any other',
+    sortIntoDesks([cl('Censor board clears the film after cuts', 'entertainment', { sources: 1 })],
       { quota: { entertainment: 2 } }).length === 0
-    && sortIntoDesks([cl('Censor board clears the film after cuts', 'entertainment', { sources: 3 })],
+    && sortIntoDesks([cl('Censor board clears the film after cuts', 'entertainment', { sources: 2 })],
       { quota: { entertainment: 2 } })[0].clusters.length === 1);
+  /* Sport, technology and science: one newsroom on record is enough, for at
+     most half the desk. Everywhere else it is two. */
+  {
+    const t = Date.parse('2026-12-05T09:00:00Z');
+    const mk = (title, source, topic) => ({ title, source, topic, published: t - 600000, weight: 1 });
+    const solo = [
+      mk('India beat Australia by five wickets in Perth to level the series', 'ESPNcricinfo', 'sports'),
+      mk('Gukesh draws game nine of the world chess championship', 'The Hindu', 'sports'),
+      mk('Sindhu reaches the final of the Syed Modi International', 'The Hindu', 'sports'),
+      mk('Mohun Bagan sign a defender on loan until May', 'The Hindu', 'sports'),
+      mk('Supreme Court refers the electoral rolls petition to a larger bench', 'The Hindu', 'india'),
+      mk('Reserve Bank proposes new rules for gold loans', 'The Hindu', 'business'),
+    ];
+    const desks = selectDesks(solo, { now: t, quota: { india: 4, business: 4, sports: 4 } });
+    const count = id => desks.find(d => d.id === id)?.clusters.length || 0;
+    ok('on the sports desk one newsroom on record is enough — for half the desk, no more',
+      count('sports') === 2, `${count('sports')} of 4 places`);
+    ok('on India, International and Business it is still two', count('india') === 0 && count('business') === 0);
+    ok('and the owner is told a story stands on one newsroom',
+      desks.find(d => d.id === 'sports').clusters.every(c => c.sources === 1));
+  }
 
   /* A breaking offer answered from the app stayed open, and the watch does
      not look while one is open. */
@@ -5422,6 +5452,29 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
     const kerala = Array.from({ length: 10 }, (_, i) => `Kerala minister${i} opens a bridge${i} in district${i}`);
     return !sharesSubject(x, y, documentFrequency([x, y, ...kerala, ...day.slice(2)]));
   })());
+}
+
+
+/* An edition is thirty stories and is added to every hour. The issue GitHub
+   will take is 65,536 characters; at nineteen stories it was 51,827. */
+{
+  const long = 'A headline of about the length a real one is, with a place and a figure in it';
+  const stories = Array.from({ length: 70 }, (_, i) => ({ headline: `${long} ${i}`, display: `${long} ${i}`,
+    source: 'The Hindu · NDTV · Hindustan Times', corroboration: 3, tier: 'notable',
+    framing: { versions: Array.from({ length: 6 }, (_, k) => ({ source: `Outlet ${k}`, title: `${long} as outlet ${k} put it`,
+      link: `https://example.org/a-long-address-for-the-story/${i}/${k}`, owner: 'An owner', funding: 'commercial' })), notes: ['A note about how it was told.'] } }));
+  const e = create({ id: '2026-12-05', sections: [{ id: 'india', label: 'INDIA', stories }] });
+  for (const [i, st] of stories.entries())
+    attachPost(e, 'india', { id: `india-${i + 1}`, kind: 'carousel', section: 'india', story: st.display,
+      files: [1, 2, 3].map(n => `data/editions/2026-12-05/india/${i + 1}/slide-${n}.jpg`), caption: `c${i}.txt` });
+  const issue = approvalIssue(e, { owner: 'arunvarkey', repo: 'dailyvolex', sha: 'a'.repeat(40),
+    read: () => 'A caption of ordinary length.\n\nKnow someone who should see this? Send it to them.\n#dailyvolex #news' });
+  ok('an edition of seventy stories still makes an issue GitHub will take',
+    issue.body.length < 65536, `${issue.body.length} characters`);
+  ok('it says less, and says where the rest is',
+    /too long to print in full here/.test(issue.body) && /\/approve india-70/.test(issue.body)
+    && /india-70 card 1/.test(issue.body) && !/india-70 card 2/.test(issue.body));
+  ok('and it says the pace the channel posts at', /one every half hour/.test(issue.body));
 }
 
 

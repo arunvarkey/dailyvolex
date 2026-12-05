@@ -147,7 +147,7 @@ try {
     await js(`(() => { const n = document.querySelector('.today-lineup');
       const t = n ? n.textContent.split(/[ \\n\\t]+/).join(' ') : '';
       return /Lined up: 1 post, the next at [0-9]{1,2}:[0-9]{2} (am|pm) India time/.test(t)
-        && /one an hour/.test(t); })()`),
+        && /one every half hour/.test(t); })()`),
     await js(`document.querySelector('.today-lineup')?.textContent`));
   ok('where it would wait, there is a way to post it this minute',
     await js(`(() => { const n = ${rows}[0].querySelector('.today-whennote');

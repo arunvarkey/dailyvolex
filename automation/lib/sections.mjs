@@ -405,10 +405,10 @@ const SUBJECT_TOPICS = new Set(['tech', 'science', 'health']);
    THREE newsrooms carried them: a higher bar than the two a story needs
    anywhere else, because one company's announcement repeated by one more
    outlet is still an announcement. Crypto stays off: it is not a beat this
-   channel covers. And entertainment needs three for everything — two film
-   sites agreeing about what an actor ate is not a story. */
+   channel covers. Entertainment needs two newsrooms like anything else, and
+   what a star ate, wore or posted is refused before it gets here. */
 export const SUBJECT_MINOR_SOURCES = 3;
-export const ENTERTAINMENT_SOURCES = 3;
+export const ENTERTAINMENT_SOURCES = 2;   // two, now that what a star ate or wore is refused outright
 
 export function sortIntoDesks(ranked, {
   quota = { india: 7, world: 5 },
@@ -455,7 +455,7 @@ export function sortIntoDesks(ranked, {
         // One story per subject, across both desks: they go to one account
         // on one morning, and nobody reads them as desks.
         if (elsewhere.some(title => sharesSubject(c.lead.title, title, df))) continue;
-        if (!eligible(c, chosen, elsewhere)) continue;
+        if (!eligible(c, chosen, elsewhere, desk.id)) continue;
         // Said on the story, so the owner can see which places were given
         // for this and disagree: a reason nobody can see cannot be argued.
         chosen.push(why ? { ...c, sharePick: true } : c);

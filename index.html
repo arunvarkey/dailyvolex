@@ -1501,7 +1501,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-l'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-05-m'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5362,7 +5362,7 @@ async function loadToday() {
     const go = wouldGo([post.id]);
     const when = !go ? ''
       : go.held ? `Goes out at <b>${esc(bothClocks(go.first.due))}</b>, ${esc(T.fromNow(go.first.due))} —
-          one post an hour, through the day in India.`
+          ${esc((T && T.EVERY) || 'one at a time')}, through the day in India.`
       : 'Goes out straight away.';
     return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
        href="${approveUrl(what)}">Approve &amp; post${post.reel ? ' (with the reel)' : ''}</a>
@@ -5598,14 +5598,16 @@ async function loadToday() {
      all", that is the thing to do next. Every edition's, not only this one's:
      a post from this morning's still waiting is still an hour taken. */
   const clockOf = iso => T ? T.indiaClock(iso) : here(iso);
+  // "one every half hour" — the publisher's own word for its pace.
+  const pace = (T && T.EVERY) || 'one after another';
   const lineupHtml = !T ? ''
     : linedUp.length
       ? `<p class="today-lineup"><b>Lined up:</b> ${linedUp.length} post${linedUp.length > 1 ? 's' : ''}, the next at
          <b>${esc(clockOf(linedUp[0]))}</b>${linedUp.length > 1
            ? `, the last at <b>${esc(clockOf(linedUp[linedUp.length - 1]))}</b>` : ''} India time.${
-         waiting.length ? ' Approve more and they follow, one an hour.' : ''}</p>`
+         waiting.length ? ` Approve more and they follow, ${esc(pace)}.` : ''}</p>`
       : waiting.length
-        ? `<p class="today-lineup"><b>Nothing is lined up.</b> Approve a few and they go out one an hour.</p>`
+        ? `<p class="today-lineup"><b>Nothing is lined up.</b> Approve a few and they go out ${esc(pace)}.</p>`
         : '';
 
   body.innerHTML = `
@@ -5665,7 +5667,7 @@ async function loadToday() {
       if (note) {
         note.innerHTML = !w ? ''
           : (w.held || ids.length > 1
-              ? `${ids.length > 1 ? 'One an hour: ' : ''}${w.held ? 'from' : 'now, then to'} <b>${esc(w.held ? bothClocks(w.first.due) : T.indiaClock(w.last.due) + ' India time')}</b>${
+              ? `${ids.length > 1 ? ((T && T.EVERY) ? T.EVERY[0].toUpperCase() + T.EVERY.slice(1) + ': ' : '') : ''}${w.held ? 'from' : 'now, then to'} <b>${esc(w.held ? bothClocks(w.first.due) : T.indiaClock(w.last.due) + ' India time')}</b>${
                   w.held && ids.length > 1 ? `, the last at ${esc(T.indiaClock(w.last.due))}` : ''}.`
               : 'Goes out straight away.')
             + (w.held ? ` <a data-approve="${esc(ids.join(' '))}" target="_blank" rel="noopener"

@@ -6,23 +6,23 @@
  * India, to an audience that was asleep, seventeen minutes apart.
  *
  * So an approval is "post this at its time", and this file is what its time
- * is. The channel posts ONE AN HOUR, through the day in India — that is what
- * the owner asked for: a channel that has something new every hour, not six
- * things at seven and nothing till evening.
+ * is. The channel posts ONE EVERY HALF HOUR, through the day in India —
+ * thirty-two places a day, for the thirty posts a day the owner asked the
+ * channel to be: a channel that always has something new, not six things at
+ * seven and nothing till evening. (It was one an hour for a morning.)
  *
- *   The day.  07:00 to 22:30, Indian time. An approval outside it waits for
- *             seven in the morning.
+ *   The day.   07:00 to 22:30, Indian time. An approval outside it waits
+ *              for seven in the morning.
  *
- *   An hour.  Posts approved together go out an hour apart, the first at
- *             once if nothing has gone out in the last hour. Ten approved at
- *             seven fill the day to four in the afternoon. If there is not
- *             room left in the day for an hour each, they are closer — 45,
- *             30, never under 20 minutes.
+ *   Half an    Posts approved together go out half an hour apart, the first
+ *   hour.      at once if nothing has gone out in the last half hour. If
+ *              there is not room left in the day for half an hour each,
+ *              they are closer — 20, never under 15 minutes.
  *
- *   Between.  A second batch does not queue behind the first: the news in
- *             it is newer. If an hour clear of everything already lined up
- *             would make it wait more than an hour, it goes in between, on
- *             the half hours.
+ *   Between.   A second batch does not queue behind the first: the news in
+ *              it is newer. If half an hour clear of everything already
+ *              lined up would make it wait more than half an hour, it goes
+ *              in between, on the quarter hours.
  *
  * `now` in an approval overrides all of it, and a breaking story or a
  * correction never waits: one is only worth anything fresh, and the other is
@@ -39,15 +39,20 @@
 export const WINDOWS = [
   { name: 'day', from: 7 * 60, to: 22 * 60 + 30 },             // 07:00 – 22:30
 ];
-/* An hour between posts. */
-export const GAP_MINUTES = 60;
-/* How near a new batch may come to what is already lined up: an hour clear
-   if that does not make it wait, else in between. Widest first. */
-export const BERTHS = [60, 30, 20];
-/* How far apart a batch's own posts are: an hour if the day has room. */
-export const STEPS = [60, 45, 30, 20];
+/* Half an hour between posts. */
+export const GAP_MINUTES = 30;
+/* How near a new batch may come to what is already lined up: half an hour
+   clear if that does not make it wait, else in between. Widest first. */
+export const BERTHS = [30, 15];
+/* How far apart a batch's own posts are: half an hour if the day has room. */
+export const STEPS = [30, 20, 15];
 /* A new batch's first post does not wait longer than this for a wide berth. */
-export const PATIENCE_MINUTES = 60;
+export const PATIENCE_MINUTES = 30;
+/* How many posts a day that is, if every place is filled. */
+export const PLACES_A_DAY = Math.floor((WINDOWS[0].to - WINDOWS[0].from) / GAP_MINUTES) + 1;
+/* In words, for the screen and the issue. */
+export const EVERY = GAP_MINUTES === 60 ? 'one an hour' : GAP_MINUTES === 30 ? 'one every half hour'
+  : `one every ${GAP_MINUTES} minutes`;
 
 const IST_OFFSET_MIN = 330;
 const MIN = 60000, DAY = 24 * 60;

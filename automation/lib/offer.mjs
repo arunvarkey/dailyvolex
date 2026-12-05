@@ -18,6 +18,7 @@
  * evidence and the owner is the one deciding.
  */
 
+import { EVERY } from './timing.mjs';
 import { posts as allPosts } from './edition.mjs';
 import { doubtsAbout } from './doubts.mjs';
 
@@ -29,8 +30,12 @@ const MB = n => `${((n || 0) / 1048576).toFixed(1)} MB`;
    Re-exported under the name the issue has always called it. */
 export { doubtsAbout as warningsFor } from './doubts.mjs';
 
-function checkBlock(warnings) {
-  return warnings.length ? `\n### ⚠️ Check\n${warnings.map(w => `- ${w}`).join('\n')}` : '';
+function checkBlock(warnings, most = Infinity) {
+  if (!warnings.length) return '';
+  const shown = warnings.slice(0, most);
+  return `\n### ⚠️ Check\n${shown.map(w => `- ${w}`).join('\n')}`
+    + (warnings.length > shown.length
+      ? `\n- …and ${warnings.length - shown.length} more. The app lists every one, beside the story it is about.` : '');
 }
 
 function captionBlock(text, heading = '**Caption**') {
@@ -157,14 +162,22 @@ const join = lines => lines.filter(x => x !== '' && x != null).join('\n');
    list of things to check are never what is cut. */
 const BODY_ROOM = 60000;
 
+/* And past that — an edition is thirty stories now, and is added to every
+   hour — a BRIEF issue: for each post its first card, its headline, who
+   carried it and the command to post it. The other cards, the captions, the
+   outlets' wordings and the full list of things to check are in the app,
+   which is where an edition this size is read. An issue that says less is
+   better than no issue: a refused one is an edition nobody can approve by
+   comment, and a run marked as failed when it was not. */
 function dailyIssue(edition, ctx) {
-  for (const detail of ['full', 'compact', 'notes']) {
+  for (const detail of ['full', 'compact', 'notes', 'brief']) {
     const issue = dailyIssueAt(edition, ctx, detail);
-    if (issue.body.length <= BODY_ROOM || detail === 'notes') return issue;
+    if (issue.body.length <= BODY_ROOM || detail === 'brief') return issue;
   }
 }
 
 function dailyIssueAt(edition, { raw, read }, detail) {
+  const brief = detail === 'brief';
   const sections = edition.sections || [];
   const reels = allPosts(edition).filter(p => p.kind === 'reel');
 
@@ -186,7 +199,7 @@ function dailyIssueAt(edition, { raw, read }, detail) {
           + ` · post with <code>/approve ${post.id}</code></summary>`,
         '',
         slides.length ? `![${post.id} card 1](${raw(slides[0])})` : '',
-        slides.length > 1 ? [
+        slides.length > 1 && !brief ? [
           '',
           `<details><summary>the other ${slides.length - 1} card${slides.length > 2 ? 's' : ''}</summary>`,
           '',
@@ -205,9 +218,9 @@ function dailyIssueAt(edition, { raw, read }, detail) {
           : '',
         storyLine(story),
         '',
-        framingBlock(story, detail),
+        brief ? '' : framingBlock(story, detail),
         '',
-        captionBlock(read(post.caption)),
+        brief ? '' : captionBlock(read(post.caption)),
         '</details>',
       ]);
     }));
@@ -232,8 +245,10 @@ function dailyIssueAt(edition, { raw, read }, detail) {
       })(),
       '', menu, '',
       '---', '',
+      brief ? '_This edition is too long to print in full here. The other cards of each post, the captions,'
+        + ' how each outlet told each story and everything to check are in the app._\n' : '',
       blocks.join('\n\n'),
-      checkBlock(doubtsAbout(edition)),
+      checkBlock(doubtsAbout(edition), brief ? 25 : Infinity),
       refusedBlock(edition.refusals) ? `\n${refusedBlock(edition.refusals)}` : '',
       '',
       '---',
@@ -250,8 +265,8 @@ function dailyIssueAt(edition, { raw, read }, detail) {
           /* When, which is no longer "that second". Said here because this
              is where the words are typed, and a post that does not appear
              the moment it is approved otherwise looks like one that failed. */
-          'The channel posts **one an hour**, from seven in the morning to half past ten at night in India:'
-            + ' approve several and they go out an hour apart, the first straight away if nothing has gone out in the last hour.'
+          `The channel posts **${EVERY}**, from seven in the morning to half past ten at night in India:`
+            + ' approve several and they go out one after another at that pace, the first straight away if nothing has just gone out.'
             + ` Put \`now\` on the end to post this minute: \`/approve ${eg} now\`.`,
           reels.length
             ? `Add \`reel\` to post the reel as well — \`/approve ${first ? first.id : 'india'} reel\`.`
