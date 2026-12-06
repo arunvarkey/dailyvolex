@@ -1,0 +1,1921 @@
+{
+  "id": "2026-12-06-evening",
+  "kind": "daily",
+  "slot": "evening",
+  "builtAt": "2026-12-06T12:01:29.211Z",
+  "pool": 1712,
+  "feedErrors": [
+    "dawn: answered, with no stories in it",
+    "gnews-india-independent: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1712,
+    "published": 13,
+    "refused": 998,
+    "consideredNotChosen": 701,
+    "byRule": {
+      "older than the window": {
+        "count": 705,
+        "samples": [
+          {
+            "title": "US military executes Fort Hood attacker by firing squad",
+            "source": "BBC News"
+          },
+          {
+            "title": "Luigi Mangione's lawyers ask for 25-year maximum prison sentence",
+            "source": "BBC News"
+          },
+          {
+            "title": "From 'Signalgate' to White House press secretary: Who is Trump's new spokesman Mike Waltz?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+            "source": "BBC News"
+          },
+          {
+            "title": "Hezbollah says it is launching political campaign to defend its existence",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump renames California forest after film star John Wayne",
+            "source": "BBC News"
+          },
+          {
+            "title": "Greece tax site temporarily taken offline over cyber-attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "Highway tunnel fire in China kills 26, state media reports",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 214,
+        "samples": [
+          {
+            "title": "Jensen Huang's Senate grilling may be just a preview for what big tech has coming",
+            "source": "BBC News"
+          },
+          {
+            "title": "The execution of Nidal Hasan: a Reuters eyewitness account",
+            "source": "Reuters"
+          },
+          {
+            "title": "New Zealand acting Prime Minister Luxon to be acting finance minister",
+            "source": "Reuters"
+          },
+          {
+            "title": "As crisis bites, Cuba’s endangered sea turtles fend for themselves",
+            "source": "Reuters"
+          },
+          {
+            "title": "Watera SA (ALWTR.PA) | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "One World Products Inc (OWPC.PK)",
+            "source": "Reuters"
+          },
+          {
+            "title": "KRIat.TXEA - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "Raspberry Pi Holdings PLC (0IK.F)",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "not news": {
+        "count": 43,
+        "samples": [
+          {
+            "title": "Russia-Ukraine | Breaking News & Live Updates",
+            "source": "AP News"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "Latest news bulletin | December 6th, 2026 – Midday",
+            "source": "Yahoo"
+          },
+          {
+            "title": "The week in pictures: Sanchez defeated, Nvidia boss in Congress, Léon Marchand on another level",
+            "source": "France 24"
+          },
+          {
+            "title": "Middle East live: Israel kills head of Hamas military wing in Gaza strike",
+            "source": "France 24"
+          },
+          {
+            "title": "PM in Madurai LIVE: PM Modi begins Madurai visit",
+            "source": "The Hindu"
+          },
+          {
+            "title": "‘O.M’ movie review: Dhanush, Sai Pallavi score in an otherwise bloated, convenient action thriller",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Rat spotted at Mumbai’s Leopold Cafe, FDA suspends its licence over hygiene violations",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 20,
+        "samples": [
+          {
+            "title": "Urban One Inc (UONE.OQ)",
+            "source": "Reuters"
+          },
+          {
+            "title": "ALBHF.PK",
+            "source": "Reuters"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "Ohio",
+            "source": "AP News"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Ayushman Bharat crosses 50 crore cards milestone, women account for 49%: What govt data reveal",
+            "source": "Mint"
+          },
+          {
+            "title": "Why has US launched audit of H-1B visa, PERM programmes? What Indian job seekers, green-card aspirants should know",
+            "source": "Mint"
+          },
+          {
+            "title": "Tukaram Mundhe-led Maharashtra FDA crackdown on Blinkit, Zepto, other e-commerce establishments: What's behind action?",
+            "source": "Mint"
+          },
+          {
+            "title": "China's new space weapon can intercept missiles: How does it work and why is the US concerned?",
+            "source": "Mint"
+          },
+          {
+            "title": "Nidal Hasan: Firing squad executes former Army Major who killed 13, injured 30 at Fort Hood in 2009; Trump reacts",
+            "source": "Mint"
+          },
+          {
+            "title": "US-Iran war: How has Qatar lost ‘billions and billions’ due to Strait of Hormuz disruption? Minister Al Kaabi explains",
+            "source": "Mint"
+          },
+          {
+            "title": "Wall Street's 23-hour trading shift: Opportunity or a risky bet?",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Hail and tornadoes could hit Texas, and heavy snow is expected in Colorado as storms march east",
+            "source": "AP News"
+          },
+          {
+            "title": "Huge new tungsten belt could double China’s reserves vital to AI chips and weapons",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Assembly panel recommends 45% seat reservation for Keralam-domiciled students in private universities",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India recommends anti-dumping duties on two Chinese industrial products",
+            "source": "Business Standard"
+          },
+          {
+            "title": "India recommends anti-dumping duties on two Chinese industrial products",
+            "source": "Business Standard"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Opinion | The family doctor knew your whole story. Who does now?",
+            "source": "Times of India"
+          },
+          {
+            "title": "Opinion | A.I. Companies Are Doing Science Experiments. Regulate Them That Way.",
+            "source": "The New York Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Meet Lilly Swigert, the American eighth-grader who tested a neurological research compound on fruit flies",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Meet the goats soft-launching Scottish-grown cashmere",
+            "source": "BBC News"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 25,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 9,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 0,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 36,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 21,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "French teen allegedly raped by hotel worker in Goa; zero FIR registered in Mangaluru",
+          "display": "French teen allegedly raped by hotel worker in Goa; zero FIR registered in Mangaluru",
+          "original": "French teen allegedly raped by hotel worker in Goa; zero FIR registered in Mangaluru",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "French teen allegedly raped by hotel worker in Goa; zero FIR registered in Mangaluru",
+                "link": "https://www.thehindu.com/news/national/goa/french-teen-allegedly-raped-by-hotel-worker-in-goa-zero-fir-registered-in-mangaluru/article71783367.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "French teen allegedly raped by hotel worker in Goa; zero FIR registered in Mangaluru",
+                "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNWXJWZWcyQWs5ZGRsY0JFcDdGWlZtM0FPTDEwQUUzbzdiMzI3azR2LUpmMnY0X3lXM2VBZ0xLemZkdGlXQnZaWXJ2N19UOWlPZkJGTkd1ek5CRzJLcnFiQmdScl9ybnUtUThvNFhSYjZmMmwxR3Q4MXBra0l0TjhQUzhhTW5zOFp2Z1RPWnpka2dNMTZ3QVFEaWZ5dk8tUm00Yk1hY2plQlJ2ZktOZkpTMFNBZVFVQ3BQV2ZJWE9ia0h1ZnVOVnB4MlVn?oc=5",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Bengaluru FIR: BJP MLA CK Ramamurthy Accused Of Harassing Woman Doctor",
+          "source": "The Hindu · Deccan Herald",
+          "sourceNames": [
+            "The Hindu",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/goa/french-teen-allegedly-raped-by-hotel-worker-in-goa-zero-fir-registered-in-mangaluru/article71783367.ece",
+          "summary": "On November 30, while the family was staying at a hotel near Palolem beach, a kitchen worker who introduced himself as Rajeev Kapoor allegedly approached the girl and obtained her social media details",
+          "summaryFrom": "standfirst",
+          "details": [
+            "On November 30, while the family was staying at a hotel near Palolem beach, a kitchen worker who introduced himself as Rajeev Kapoor allegedly approached the girl and obtained her social media details",
+            "The victim’s family, who are on a tour around India, lodged the complaint on Saturday (December 5, 2026) at the Bunder police station on the way to Kerala from Goa.",
+            "They had arrived in Mumbai on November 28 and travelled by train to Goa the next day."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/goa/french-teen-allegedly-raped-by-hotel-worker-in-goa-zero-fir-registered-in-mangaluru/article71783367.ece",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNWXJWZWcyQWs5ZGRsY0JFcDdGWlZtM0FPTDEwQUUzbzdiMzI3azR2LUpmMnY0X3lXM2VBZ0xLemZkdGlXQnZaWXJ2N19UOWlPZkJGTkd1ek5CRzJLcnFiQmdScl9ybnUtUThvNFhSYjZmMmwxR3Q4MXBra0l0TjhQUzhhTW5zOFp2Z1RPWnpka2dNMTZ3QVFEaWZ5dk8tUm00Yk1hY2plQlJ2ZktOZkpTMFNBZVFVQ3BQV2ZJWE9ia0h1ZnVOVnB4MlVn?oc=5",
+              "source": "Deccan Herald",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T09:29:14.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "articlePhotoError": "Deccan Herald: the article declares no picture",
+          "photoSmall": "600×600",
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/goa/french-teen-allegedly-raped-by-hotel-worker-in-goa-zero-fir-registered-in-mangaluru/article71783367.ece",
+            "query": "(the article)",
+            "url": "https://www.thehindu.com/theme/images/og-image.png",
+            "size": "600×600",
+            "edge": 600,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “French teen allegedly raped by hotel worker in Goa; zero FIR registered in Mangaluru”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth, women empowerment, clean energy",
+          "display": "PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth, women empowerment, clean energy",
+          "original": "PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth, women empowerment, clean energy",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth, women empowerment, clean energy",
+                "link": "https://www.hindustantimes.com/india-news/pm-modis-2026-wrapped-features-7-9-gdp-growth-women-empowerment-clean-energy-101796551140772.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "ThePrint",
+                "title": "Modi’s 2026 Wrapped: 7.9% GDP growth, poverty removal, India-EU trade deal",
+                "link": "https://theprint.in/india/modis-2026-wrapped-7-9-gdp-growth-poverty-removal-india-eu-trade-deal/3119128/",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; ThePrint states it as fact: “Modi’s 2026 Wrapped: 7.9% GDP growth, poverty removal, India-EU trade deal”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ThePrint · Hindustan Times",
+          "sourceNames": [
+            "ThePrint",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Printline Media",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/pm-modis-2026-wrapped-features-7-9-gdp-growth-women-empowerment-clean-energy-101796551140772.html",
+          "summary": "Modi’s 2026 Wrapped: 7.9% GDP growth, poverty removal, India-EU trade deal",
+          "summaryFrom": "headline",
+          "details": [
+            "Modi’s 2026 Wrapped: 7.9% GDP growth, poverty removal, India-EU trade deal",
+            "Prime Minister Narendra Modi has joined the year-end ‘Spotify Wrapped’ trend, sharing a social media recap of what he described as India's major achievements in 2026.",
+            "Titled ‘India 2026 Wrapped’, the series of Instagram slides uses the music-streaming platform's familiar year-end format to showcase the government's claims on economic growth, national security, infrastructure, technology, energy and sports."
+          ],
+          "readFrom": "Hindustan Times",
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/06/1600x900/logo/MixCollage-06-Dec-2026-03-52-PM-9545_1796553015147_GPfc_1796553031317_PuKd_5841ba80-d1ff-42b5-b6e6-7b09571aa8d5_BUfS.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUk4xTjI3cmhjRktxdklFaFZnUWJSRHh5UHgyeDhDVkt6QVFWRjVoNXNyVFFWZFMzTlppekhYSVFfeUhLWGVPQVVsLVVkZ280YkFyWE5pX3BlVUlJMDBheEM5MGJIT0psVURJWExWOGc3TGdEUHFibWFjNDNvZzF6Q0ZQUktFT1RSTkh1eXM2NjNpdXJrVWg0YVhlS0ZOcjBfNTlJeC12NNIBrAFBVV95cUxPTG1OdHRNcUt4LTFnTzh1c0g0dmttVGw1QXBpclYtZWhXdXNQa3M1ZkpIV2pFMGxERTAtVkFUeHkyUHlXU0I2UDNVamlHNUNiWktWMmFRbDRSN0xIUFNPV0t",
+              "source": "ThePrint",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/pm-modis-2026-wrapped-features-7-9-gdp-growth-women-empowerment-clean-energy-101796551140772.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/06/1600x900/logo/MixCollage-06-Dec-2026-03-52-PM-9545_1796553015147_GPfc_1796553031317_PuKd_5841ba80-d1ff-42b5-b6e6-7b09571aa8d5_BUfS.jpg"
+            },
+            {
+              "link": "https://theprint.in/india/modis-2026-wrapped-7-9-gdp-growth-poverty-removal-india-eu-trade-deal/3119128/",
+              "source": "ThePrint",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T11:15:03.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "articlePhotoError": "ThePrint: HTTP 400; Hindustan Times: the article declares no picture",
+          "photoSmall": "400×400",
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: ThePrint",
+            "license": "publisher",
+            "pageUrl": "https://theprint.in/india/modis-2026-wrapped-7-9-gdp-growth-poverty-removal-india-eu-trade-deal/3119128/",
+            "query": "(the article)",
+            "url": "https://staticprintenglish.theprint.in/wp-content/uploads/2025/07/PTI.jpg",
+            "size": "400×400",
+            "edge": 400,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth, women empowerment, clean energy”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "False propaganda against CPI(M) leaders aimed at publicly belittling party: Pinarayi Vijayan",
+          "display": "False propaganda against CPI(M) leaders aimed at publicly belittling party: Pinarayi Vijayan",
+          "original": "False propaganda against CPI(M) leaders aimed at publicly belittling party: Pinarayi Vijayan",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "ThePrint",
+                "title": "False propaganda against CPI(M) leaders aimed at publicly belittling party: Pinarayi Vijayan",
+                "link": "https://theprint.in/india/false-propaganda-against-cpim-leaders-aimed-at-publicly-belittling-party-pinarayi-vijayan/3119135/",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "False propaganda against CPI(M) leaders aimed at publicly belittling party: Pinarayi Vijayan",
+                "link": "https://www.hindustantimes.com/india-news/false-propaganda-against-cpi-m-leaders-aimed-at-publicly-belittling-party-pinarayi-vijayan-101796555715007.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · ThePrint",
+          "sourceNames": [
+            "Hindustan Times",
+            "ThePrint"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Printline Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://theprint.in/india/false-propaganda-against-cpim-leaders-aimed-at-publicly-belittling-party-pinarayi-vijayan/3119135/",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/false-propaganda-against-cpi-m-leaders-aimed-at-publicly-belittling-party-pinarayi-vijayan-101796555715007.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2025/08/06/1600x900/logo/Untitled_design_1754465014585_1754465103581.png"
+            },
+            {
+              "link": "https://theprint.in/india/false-propaganda-against-cpim-leaders-aimed-at-publicly-belittling-party-pinarayi-vijayan/3119135/",
+              "source": "ThePrint",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T11:16:24.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photoSmall": "400×400",
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: ThePrint",
+            "license": "publisher",
+            "pageUrl": "https://theprint.in/india/false-propaganda-against-cpim-leaders-aimed-at-publicly-belittling-party-pinarayi-vijayan/3119135/",
+            "query": "(the article)",
+            "url": "https://staticprintenglish.theprint.in/wp-content/uploads/2025/07/PTI.jpg",
+            "size": "400×400",
+            "edge": 400,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “False propaganda against CPI(M) leaders aimed at publicly belittling party: Pinarayi Vijayan”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "MCD health trade licence to become invalid after ownership change; fresh application mandatory",
+          "display": "MCD health trade licence to become invalid after ownership change; fresh application mandatory",
+          "original": "MCD health trade licence to become invalid after ownership change; fresh application mandatory",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "HEALTH",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "MCD health trade licence to become invalid after ownership change; fresh application mandatory",
+                "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNRTZSei1UX1ZwM3NwcHlUR0oyV085SVl1QmNCbWpEUmJvUjVaRFBGblR3MGRJSlAyY1RwUWJ1YjNPdlpQR1NTbjd4ZUNjWXFaT3RKLW1YeEYzeElPeEVhOHAwalNyMGh5RUJJN2JpbklGUTM3SmYxQm5QQUYwbFRPd0RiVU1uU3VMQ0Z1SDk4TUdqV3pLNTZEUEFoUWpTdXBGeVpqUEEyX0ZoN01GSmlOSmRJY0hsZVV5VHlkLXUteDdfTjhzM3M2Q1pTdm5iY25aNFZFZHhyZU9YeEQ3dmUwNFBsOWZwU3N5YWJ3OdIB8wFBVV95cUxNb3ZJWWdoYkNQTTFFci1IUGZuNlB",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ThePrint",
+                "title": "MCD health trade licence to become invalid after ownership change; fresh application mandatory",
+                "link": "https://theprint.in/india/mcd-health-trade-licence-to-become-invalid-after-ownership-change-fresh-application-mandatory/3119096/",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ThePrint · The Hindu",
+          "sourceNames": [
+            "ThePrint",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Printline Media",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNRTZSei1UX1ZwM3NwcHlUR0oyV085SVl1QmNCbWpEUmJvUjVaRFBGblR3MGRJSlAyY1RwUWJ1YjNPdlpQR1NTbjd4ZUNjWXFaT3RKLW1YeEYzeElPeEVhOHAwalNyMGh5RUJJN2JpbklGUTM3SmYxQm5QQUYwbFRPd0RiVU1uU3VMQ0Z1SDk4TUdqV3pLNTZEUEFoUWpTdXBGeVpqUEEyX0ZoN01GSmlOSmRJY0hsZVV5VHlkLXUteDdfTjhzM3M2Q1pTdm5iY25aNFZFZHhyZU9YeEQ3dmUwNFBsOWZwU3N5YWJ3OdIB8wFBVV95cUxNb3ZJWWdoYkNQTTFFci1IUGZuNlB",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://theprint.in/india/mcd-health-trade-licence-to-become-invalid-after-ownership-change-fresh-application-mandatory/3119096/",
+              "source": "ThePrint",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNRTZSei1UX1ZwM3NwcHlUR0oyV085SVl1QmNCbWpEUmJvUjVaRFBGblR3MGRJSlAyY1RwUWJ1YjNPdlpQR1NTbjd4ZUNjWXFaT3RKLW1YeEYzeElPeEVhOHAwalNyMGh5RUJJN2JpbklGUTM3SmYxQm5QQUYwbFRPd0RiVU1uU3VMQ0Z1SDk4TUdqV3pLNTZEUEFoUWpTdXBGeVpqUEEyX0ZoN01GSmlOSmRJY0hsZVV5VHlkLXUteDdfTjhzM3M2Q1pTdm5iY25aNFZFZHhyZU9YeEQ3dmUwNFBsOWZwU3N5YWJ3OdIB8wFBVV95cUxNb3ZJWWdoYkNQTTFFci1IUGZuNlB",
+              "source": "The Hindu",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T11:07:43.000Z",
+          "topic": "health",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "articlePhotoError": "The Hindu: HTTP 429",
+          "photoSmall": "400×400",
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: ThePrint",
+            "license": "publisher",
+            "pageUrl": "https://theprint.in/india/mcd-health-trade-licence-to-become-invalid-after-ownership-change-fresh-application-mandatory/3119096/",
+            "query": "(the article)",
+            "url": "https://staticprintenglish.theprint.in/wp-content/uploads/2025/07/PTI.jpg",
+            "size": "400×400",
+            "edge": 400,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “MCD health trade licence to become invalid after ownership change; fresh application mandatory”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "French teen allegedly raped by hotel worker in Goa; zero FIR registered in Mangaluru",
+          "files": [
+            "data/editions/2026-12-06-evening/india/1/slide-1.jpg",
+            "data/editions/2026-12-06-evening/india/1/slide-2.jpg",
+            "data/editions/2026-12-06-evening/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/india/1/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth, women empowerment, clean energy",
+          "files": [
+            "data/editions/2026-12-06-evening/india/2/slide-1.jpg",
+            "data/editions/2026-12-06-evening/india/2/slide-2.jpg",
+            "data/editions/2026-12-06-evening/india/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/india/2/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "False propaganda against CPI(M) leaders aimed at publicly belittling party: Pinarayi Vijayan",
+          "files": [
+            "data/editions/2026-12-06-evening/india/3/slide-1.jpg",
+            "data/editions/2026-12-06-evening/india/3/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/india/3/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "MCD health trade licence to become invalid after ownership change; fresh application mandatory",
+          "files": [
+            "data/editions/2026-12-06-evening/india/4/slide-1.jpg",
+            "data/editions/2026-12-06-evening/india/4/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/india/4/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "‘You do not stand alone’: Albanese addresses crowd gathered at Sydney’s Bondi beach to honour terror attack victims",
+          "display": "‘You do not stand alone’: Albanese addresses crowd gathered at Sydney’s Bondi beach to honour terror attack victims",
+          "original": "‘You do not stand alone’: Albanese addresses crowd gathered at Sydney’s Bondi beach to honour terror attack victims",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Guardian",
+                "title": "‘You do not stand alone’: Albanese addresses crowd gathered at Sydney’s Bondi beach to honour terror attack victims",
+                "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdVNETGpIZ3dLZjlnNDB0eDE1R3ZKTWNQYUJ5cFZ3eDZNN3dyNGlvaXhhNTVTNVlaM0I5akk2cFRhampFdXE1bE5MVWVjamhsS0JHOTY2NHgzejZkdXBqSTB4dmJFV0J6bVpYTWIxYjZMUS02ZUtMbUJrbFRKYlZkY1E3eGdmeUVRWDlfZ3hkWjIyOUZjYmhxdzg5cXB5dWlBNzE5ako0Z3hxMHJFb2t3OC1mcDZNV2c?oc=5",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Sky News",
+                "title": "Bondi Beach attack victims remembered one year on",
+                "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMUdaMzJXR0dVSml3ajBBVHJmdVNUa1hlNzduZGx5d3B3MFJZOTBRUWJadFFNMXhHMWVXMG5ETjYxc2hsQzEza3ltU2p3c2dDYmRDNmdObHFxXzRYTlZtS1E3UmFuNzIxQ28yS2EtQjNzUzV1SV9jWjZkZlJxZXpXLWFWdHZTSW5JcDhz?oc=5",
+                "owner": "Comcast (Sky Group)",
+                "funding": "conglomerate",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Sky News states it as fact: “Bondi Beach attack victims remembered one year on”.",
+              "Told only by British outlets (The Guardian, Sky News) — no outlet from any other country is among the sources."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Sky News · The Guardian",
+          "sourceNames": [
+            "Sky News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Comcast (Sky Group)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdVNETGpIZ3dLZjlnNDB0eDE1R3ZKTWNQYUJ5cFZ3eDZNN3dyNGlvaXhhNTVTNVlaM0I5akk2cFRhampFdXE1bE5MVWVjamhsS0JHOTY2NHgzejZkdXBqSTB4dmJFV0J6bVpYTWIxYjZMUS02ZUtMbUJrbFRKYlZkY1E3eGdmeUVRWDlfZ3hkWjIyOUZjYmhxdzg5cXB5dWlBNzE5ako0Z3hxMHJFb2t3OC1mcDZNV2c?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMUdaMzJXR0dVSml3ajBBVHJmdVNUa1hlNzduZGx5d3B3MFJZOTBRUWJadFFNMXhHMWVXMG5ETjYxc2hsQzEza3ltU2p3c2dDYmRDNmdObHFxXzRYTlZtS1E3UmFuNzIxQ28yS2EtQjNzUzV1SV9jWjZkZlJxZXpXLWFWdHZTSW5JcDhz?oc=5",
+              "source": "Sky News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdVNETGpIZ3dLZjlnNDB0eDE1R3ZKTWNQYUJ5cFZ3eDZNN3dyNGlvaXhhNTVTNVlaM0I5akk2cFRhampFdXE1bE5MVWVjamhsS0JHOTY2NHgzejZkdXBqSTB4dmJFV0J6bVpYTWIxYjZMUS02ZUtMbUJrbFRKYlZkY1E3eGdmeUVRWDlfZ3hkWjIyOUZjYmhxdzg5cXB5dWlBNzE5ako0Z3hxMHJFb2t3OC1mcDZNV2c?oc=5",
+              "source": "The Guardian",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T11:37:44.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 14.8,
+          "articlePhotoError": "Sky News: the article declares no picture; The Guardian: HTTP 429",
+          "photoError": "a library photograph would misrepresent a story about people in harm (searched \"(none)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “‘You do not stand alone’: Albanese addresses crowd gathered at Sydney’s Bondi beach to honour terror attack victims”."
+        },
+        {
+          "headline": "US Senate Democratic leader Chuck Schumer to retire in 2028 after surviving leadership challenge",
+          "display": "US Senate Democratic leader Chuck Schumer to retire in 2028 after surviving leadership challenge",
+          "original": "US Senate Democratic leader Chuck Schumer to retire in 2028 after surviving leadership challenge",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "US Senate Democratic leader Chuck Schumer to retire in 2028 after surviving leadership challenge",
+                "link": "https://www.straitstimes.com/world/united-states/us-senate-democratic-leader-chuck-schumer-to-retire-in-2028-after-surviving-leadership-challenge",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Chuck Schumer will not seek reelection in 2028 after bid to oust him as Senate Democratic leader",
+                "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPVFhvaXhBd3BJTURkUlZ5cE4zOE1IbmVBWmFINzNsV2JMb1V2UGFQbk9CNms1YVVPY2hzWF85M2MteTF4TEhnX2ZqOHg3V0g4ZnQ4eWNMY3UzcTN6Z3NGU2gwZkNoaGVfUC1WUW84VWJ2YmtuQ0Fpajd4NFN5N3o5Vl9kUEZDU2t3eUE?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · The Straits Times",
+          "sourceNames": [
+            "AP News",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "SG"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/united-states/us-senate-democratic-leader-chuck-schumer-to-retire-in-2028-after-surviving-leadership-challenge",
+          "summary": "His departure opens races for his New York Senate seat and the leadership of the Senate’s Democrats.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "His departure opens races for his New York Senate seat and the leadership of the Senate’s Democrats.",
+            "Democrats elected Schumer as Senate majority leader for the next Congress, after rejecting an insurgent challenge from Maryland Senator Chris Van Hollen that was fuelled by calls for change after the party’s massive wins in November’s election.",
+            "The 76-year-old lawmaker first won election to public office in 1974 and is currently in his fifth Senate term, which runs through Jan 3, 2029."
+          ],
+          "readFrom": "The Straits Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPVFhvaXhBd3BJTURkUlZ5cE4zOE1IbmVBWmFINzNsV2JMb1V2UGFQbk9CNms1YVVPY2hzWF85M2MteTF4TEhnX2ZqOHg3V0g4ZnQ4eWNMY3UzcTN6Z3NGU2gwZkNoaGVfUC1WUW84VWJ2YmtuQ0Fpajd4NFN5N3o5Vl9kUEZDU2t3eUE?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/us-senate-democratic-leader-chuck-schumer-to-retire-in-2028-after-surviving-leadership-challenge",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T11:40:34.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/us-senate-democratic-leader-chuck-schumer-to-retire-in-2028-after-surviving-leadership-challenge",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/df5a1471c470d231d82e2e91a52f7a4d4be022370076cbc71f7df88ea19c2b6e?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US Senate Democratic leader Chuck Schumer to retire in 2028 after surviving leadership challenge”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "France’s Le Pen to meet Italy’s Meloni with eyes on European alliance",
+          "display": "France’s Le Pen to meet Italy’s Meloni with eyes on European alliance",
+          "original": "France’s Le Pen to meet Italy’s Meloni with eyes on European alliance",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "France’s Le Pen to meet Italy’s Meloni with eyes on European alliance",
+                "link": "https://www.aljazeera.com/news/2026/12/6/frances-le-pen-to-meet-italys-meloni-with-eyes-on-european-alliance?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "France 24",
+                "title": "France's Le Pen meets Meloni with eye on new European alliances",
+                "link": "https://www.france24.com/en/france-s-le-pen-meets-meloni-with-eye-on-new-european-alliances",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · France 24",
+          "sourceNames": [
+            "Al Jazeera",
+            "France 24"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Government of France (France Médias Monde)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "FR"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/12/6/frances-le-pen-to-meet-italys-meloni-with-eyes-on-european-alliance?traffic_source=rss",
+          "summary": "French presidential election frontrunner Marine Le Pen meets Italian Prime Minister Giorgia Meloni on Sunday as she looks to build key alliances in Europe in case of victory.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "French presidential election frontrunner Marine Le Pen meets Italian Prime Minister Giorgia Meloni on Sunday as she looks to build key alliances in Europe in case of victory.",
+            "French far-right leader Marine Le Pen and Italian Prime Minister Giorgia Meloni are expected to meet in Rome after years of strained relations, as they look ahead to elections next year in the two countries that could reshape Europe’s political balance.",
+            "The meeting on Sunday marks a thaw in relations between the two leaders."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/6/frances-le-pen-to-meet-italys-meloni-with-eyes-on-european-alliance?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.france24.com/en/france-s-le-pen-meets-meloni-with-eye-on-new-european-alliances",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/cc99be5c-f15d-11f1-90d7-dbc46eed09f8/w:1024/p:16x9/2026-11-17T111614Z-1653632237-RC2NPOAADBWG-RTRMADP-3-FRANCE-POLITICS-LEPEN.jpg"
+            },
+            {
+              "link": "https://www.france24.com/en/europe/20261206-france-s-le-pen-to-meet-meloni-in-rome-with-eye-on-new-european-alliances",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/fe857582-f13f-11f1-ab99-7347ce762d59/w:1024/p:16x9/AP26339676481481.jpg"
+            }
+          ],
+          "published": "2026-12-06T10:52:20.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.4,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/france-s-le-pen-meets-meloni-with-eye-on-new-european-alliances",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/cc99be5c-f15d-11f1-90d7-dbc46eed09f8/w:1024/p:16x9/2026-11-17T111614Z-1653632237-RC2NPOAADBWG-RTRMADP-3-FRANCE-POLITICS-LEPEN.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “France’s Le Pen to meet Italy’s Meloni with eyes on European alliance”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Fire breaks out in Chinese traffic tunnel, killing 26",
+          "display": "Fire breaks out in Chinese traffic tunnel, killing 26",
+          "original": "Fire breaks out in Chinese traffic tunnel, killing 26",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NPR",
+                "title": "Fire breaks out in Chinese traffic tunnel, killing 26",
+                "link": "https://www.npr.org/2026/12/06/g-s1-157722/fire-breaks-out-in-chinese-traffic-tunnel-killing-26",
+                "owner": "NPR (non-profit, member stations)",
+                "funding": "reader",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Fire breaks out in Chinese traffic tunnel, killing 26",
+                "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdWp1X3dZR2otQ0xNcXJMQnRIeUtKMFg1bEVRZElPOVhzR3poclF3c21YNWI3VWRUNU16OW4ybVlCeWJCNzU0di1pSlFDa25Wa1A5UW5fY2RBV19zZGh0UG81dWRCWmZDMmxQSE5GcS1GNHAyOUV4azlRR2I4ekoxbU13N1c0UHF0MFN3Ug?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+              "Told only by American outlets (NPR, AP News) — no outlet from any other country is among the sources."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · NPR",
+          "sourceNames": [
+            "AP News",
+            "NPR"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "NPR (non-profit, member stations)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US"
+          ],
+          "fundings": [
+            "cooperative",
+            "reader"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.npr.org/2026/12/06/g-s1-157722/fire-breaks-out-in-chinese-traffic-tunnel-killing-26",
+          "summary": "Chinese state media reports a truck caught fire in a tunnel in southeastern China, trapping other vehicles and killing 26 passengers on a long distance bus",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Chinese state media reports a truck caught fire in a tunnel in southeastern China, trapping other vehicles and killing 26 passengers on a long distance bus"
+          ],
+          "readFrom": "NPR",
+          "feedImage": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3444x2296+0+0/resize/3444x2296!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fe6%2Fe8%2Fb447aa4548c781eb79e51c77af74%2Fap26339326546461.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdWp1X3dZR2otQ0xNcXJMQnRIeUtKMFg1bEVRZElPOVhzR3poclF3c21YNWI3VWRUNU16OW4ybVlCeWJCNzU0di1pSlFDa25Wa1A5UW5fY2RBV19zZGh0UG81dWRCWmZDMmxQSE5GcS1GNHAyOUV4azlRR2I4ekoxbU13N1c0UHF0MFN3Ug?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.npr.org/2026/12/06/g-s1-157722/fire-breaks-out-in-chinese-traffic-tunnel-killing-26",
+              "source": "NPR",
+              "feedImage": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3444x2296+0+0/resize/3444x2296!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fe6%2Fe8%2Fb447aa4548c781eb79e51c77af74%2Fap26339326546461.jpg"
+            }
+          ],
+          "published": "2026-12-06T09:20:25.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: NPR",
+            "license": "publisher",
+            "pageUrl": "https://www.npr.org/2026/12/06/g-s1-157722/fire-breaks-out-in-chinese-traffic-tunnel-killing-26",
+            "query": "(the feed)",
+            "url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3444x2296+0+0/resize/3444x2296!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fe6%2Fe8%2Fb447aa4548c781eb79e51c77af74%2Fap26339326546461.jpg",
+            "size": "3444×2296",
+            "edge": 3444,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fire breaks out in Chinese traffic tunnel, killing 26”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "‘You do not stand alone’: Albanese addresses crowd gathered at Sydney’s Bondi beach to honour terror attack victims",
+          "files": [
+            "data/editions/2026-12-06-evening/world/1/slide-1.jpg",
+            "data/editions/2026-12-06-evening/world/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/world/1/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "US Senate Democratic leader Chuck Schumer to retire in 2028 after surviving leadership challenge",
+          "files": [
+            "data/editions/2026-12-06-evening/world/2/slide-1.jpg",
+            "data/editions/2026-12-06-evening/world/2/slide-2.jpg",
+            "data/editions/2026-12-06-evening/world/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/world/2/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "France’s Le Pen to meet Italy’s Meloni with eyes on European alliance",
+          "files": [
+            "data/editions/2026-12-06-evening/world/3/slide-1.jpg",
+            "data/editions/2026-12-06-evening/world/3/slide-2.jpg",
+            "data/editions/2026-12-06-evening/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/world/3/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Fire breaks out in Chinese traffic tunnel, killing 26",
+          "files": [
+            "data/editions/2026-12-06-evening/world/4/slide-1.jpg",
+            "data/editions/2026-12-06-evening/world/4/slide-2.jpg",
+            "data/editions/2026-12-06-evening/world/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/world/4/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Keralam’s orchids endure from highway trees to salt-sprayed shores",
+          "display": "Keralam’s orchids endure from highway trees to salt-sprayed shores",
+          "original": "Keralam’s orchids endure from highway trees to salt-sprayed shores",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Keralam’s orchids endure from highway trees to salt-sprayed shores",
+                "link": "https://www.thehindu.com/sci-tech/science/keralams-orchids-endure-from-highway-trees-to-salt-sprayed-shores/article71704813.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu",
+          "sourceNames": [
+            "The Hindu"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.thehindu.com/sci-tech/science/keralams-orchids-endure-from-highway-trees-to-salt-sprayed-shores/article71704813.ece",
+          "summary": "Rescuing and relocating Kerala’s endangered orchids in road projects reveals a cost-effective, scalable conservation model amid habitat loss.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Rescuing and relocating Kerala’s endangered orchids in road projects reveals a cost-effective, scalable conservation model amid habitat loss.",
+            "With their dazzling colours and ambrosial aromas, orchids are one of earth’s most distinctive flowering plant families.",
+            "They are found on every continent except Antarctica and count over 29,500 native species worldwide."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": "https://th-i.thgim.com/public/incoming/c9larm/article71704809.ece/alternates/LANDSCAPE_1200/diversity-17-00184-g010.png",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/sci-tech/science/keralams-orchids-endure-from-highway-trees-to-salt-sprayed-shores/article71704813.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/c9larm/article71704809.ece/alternates/LANDSCAPE_1200/diversity-17-00184-g010.png"
+            }
+          ],
+          "published": "2026-12-06T06:59:36.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 6.15,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sci-tech/science/keralams-orchids-endure-from-highway-trees-to-salt-sprayed-shores/article71704813.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/c9larm/article71704809.ece/alternates/LANDSCAPE_1200/diversity-17-00184-g010.png",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Keralam’s orchids endure from highway trees to salt-sprayed shores”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Keralam’s orchids endure from highway trees to salt-sprayed shores",
+          "files": [
+            "data/editions/2026-12-06-evening/tech/1/slide-1.jpg",
+            "data/editions/2026-12-06-evening/tech/1/slide-2.jpg",
+            "data/editions/2026-12-06-evening/tech/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/tech/1/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Canada women crowned CONCACAF champions with 3-1 win over Jamaica",
+          "display": "Canada women crowned CONCACAF champions with 3-1 win over Jamaica",
+          "original": "Canada women crowned CONCACAF champions with 3-1 win over Jamaica",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Canada women crowned CONCACAF champions with 3-1 win over Jamaica",
+                "link": "https://www.aljazeera.com/sports/2026/12/6/canada-women-crowned-concacaf-champions-with-3-1-win-over-jamaica?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "CONCACAF women championship: Canada wins third title with 3-1 defeat of Jamaica",
+                "link": "https://www.thehindu.com/sport/football/concacaf-women-championship-canada-wins-third-title-with-3-1-defeat-of-jamaica/article71783009.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · The Hindu",
+          "sourceNames": [
+            "Al Jazeera",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a win people are glad of"
+          ],
+          "passOn": true,
+          "link": "https://www.aljazeera.com/sports/2026/12/6/canada-women-crowned-concacaf-champions-with-3-1-win-over-jamaica?traffic_source=rss",
+          "summary": "Canada — who won the tournament in 1998 and 2010, but lost each of its previous two CONCACAF W Championship finals to the United States — held firm for the win",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Canada — who won the tournament in 1998 and 2010, but lost each of its previous two CONCACAF W Championship finals to the United States — held firm for the win",
+            "Canada beat Jamaica 3-1 to claim its third CONCACAF W Championship title on Saturday (December 5, 2026) with goals from DB Pridham, Olivia Smith and Evelyne Viens.",
+            "The sides exchanged late goals just 68 seconds apart, from Viens and Khadija “Bunny” Shaw."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/sports/2026/12/6/canada-women-crowned-concacaf-champions-with-3-1-win-over-jamaica?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/sport/football/concacaf-women-championship-canada-wins-third-title-with-3-1-defeat-of-jamaica/article71783009.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/4b6x4p/article71783013.ece/alternates/LANDSCAPE_1200/Jamaica_Canada_Soccer_1_295.jpg"
+            }
+          ],
+          "published": "2026-12-06T09:23:33.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.6,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sport/football/concacaf-women-championship-canada-wins-third-title-with-3-1-defeat-of-jamaica/article71783009.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/4b6x4p/article71783013.ece/alternates/LANDSCAPE_1200/Jamaica_Canada_Soccer_1_295.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Canada women crowned CONCACAF champions with 3-1 win over Jamaica”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "New Zealand Cricket rejects prospect of NZ-based franchise in BBL",
+          "display": "New Zealand Cricket rejects prospect of NZ-based franchise in BBL",
+          "original": "New Zealand Cricket rejects prospect of NZ-based franchise in BBL",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Inshorts",
+                "title": "New Zealand Cricket rejects prospect of NZ-based franchise in BBL",
+                "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbHpQQjdzWWhCVURWTmxxNlJsbHpGT2dTd0Y5Tk12bTdiRW1sN0RLSkk3TGt6dkhjd3dWbmlFWDZuRXZtcUk2RzJDcm5fVEtLTXNZWFpDMXJyVk04OFY2LS1ld2k5ajdyUzZnelZjd0h2blpRd3V2NjczUW8zNVFZNlYzNHpSajVuYl9VbTA5ZmdQaXJPOEExR1VCNFFlYVd3N3ZkOWd2LTFqWmdP?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Times of India",
+                "title": "'It's NZ20': Geoff Allott rules out New Zealand-based BBL franchise, stands firm on T20 plans",
+                "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPNGR4bTFIeDIySHJ0dnJNYmVOYmtMRUJ5M2NCZ1MzV0hEZTUxVUh4QWVYX0JkMEtYdXlDM05mMjhDcUQ2OFprSThzTnNhZ0laOG5LWlpTVk9iWU5VZkVWeEViczhMWkdkQkstWVJNR0dCdktxLVNhUThjcFVqOS1zLUlVWGZ1aU9sSEdKS2FaalVFcTJlbEhEaTlVdzNDSG16dGlrRzJXZ2VyZF9yS0tOWE5QbjgwRVFiaVlKVko2Uy1VRWI5OF9lNHZVRlI4VDJVc3NKMG16MEh3RFJDb01vc1NUVHA3eTE2ZEw4N29KX0JuSHA5a09qa2RTNlJfdkHSAYQCQVVfeXFMTXJ",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Inshorts · The Times of India",
+          "sourceNames": [
+            "Inshorts",
+            "The Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbHpQQjdzWWhCVURWTmxxNlJsbHpGT2dTd0Y5Tk12bTdiRW1sN0RLSkk3TGt6dkhjd3dWbmlFWDZuRXZtcUk2RzJDcm5fVEtLTXNZWFpDMXJyVk04OFY2LS1ld2k5ajdyUzZnelZjd0h2blpRd3V2NjczUW8zNVFZNlYzNHpSajVuYl9VbTA5ZmdQaXJPOEExR1VCNFFlYVd3N3ZkOWd2LTFqWmdP?oc=5",
+          "summary": "'It's NZ20': Geoff Allott rules out New Zealand-based BBL franchise, stands firm on T20 plans",
+          "summaryFrom": "headline",
+          "details": [
+            "'It's NZ20': Geoff Allott rules out New Zealand-based BBL franchise, stands firm on T20 plans"
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbHpQQjdzWWhCVURWTmxxNlJsbHpGT2dTd0Y5Tk12bTdiRW1sN0RLSkk3TGt6dkhjd3dWbmlFWDZuRXZtcUk2RzJDcm5fVEtLTXNZWFpDMXJyVk04OFY2LS1ld2k5ajdyUzZnelZjd0h2blpRd3V2NjczUW8zNVFZNlYzNHpSajVuYl9VbTA5ZmdQaXJPOEExR1VCNFFlYVd3N3ZkOWd2LTFqWmdP?oc=5",
+              "source": "Inshorts",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPNGR4bTFIeDIySHJ0dnJNYmVOYmtMRUJ5M2NCZ1MzV0hEZTUxVUh4QWVYX0JkMEtYdXlDM05mMjhDcUQ2OFprSThzTnNhZ0laOG5LWlpTVk9iWU5VZkVWeEViczhMWkdkQkstWVJNR0dCdktxLVNhUThjcFVqOS1zLUlVWGZ1aU9sSEdKS2FaalVFcTJlbEhEaTlVdzNDSG16dGlrRzJXZ2VyZF9yS0tOWE5QbjgwRVFiaVlKVko2Uy1VRWI5OF9lNHZVRlI4VDJVc3NKMG16MEh3RFJDb01vc1NUVHA3eTE2ZEw4N29KX0JuSHA5a09qa2RTNlJfdkHSAYQCQVVfeXFMTXJ",
+              "source": "The Times of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T11:22:07.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 7.65,
+          "articlePhotoError": "Inshorts: the article declares no picture; The Times of India: HTTP 400",
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "File photo: Rae Allen / CC BY 2.0",
+            "license": "by",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Australia_v_New_Zealand_Test_at_the_Gabba.jpg",
+            "query": "Zealand Cricket",
+            "relevance": 0.33,
+            "title": "Australia v New Zealand Test at the Gabba",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Australia_v_New_Zealand_Test_at_the_Gabba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1142",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “New Zealand Cricket rejects prospect of NZ-based franchise in BBL”. The card carries a library photograph captioned “Australia v New Zealand Test at the Gabba”, credited to Rae Allen / CC BY 2.0. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Canada women crowned CONCACAF champions with 3-1 win over Jamaica",
+          "files": [
+            "data/editions/2026-12-06-evening/sports/1/slide-1.jpg",
+            "data/editions/2026-12-06-evening/sports/1/slide-2.jpg",
+            "data/editions/2026-12-06-evening/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/sports/1/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "New Zealand Cricket rejects prospect of NZ-based franchise in BBL",
+          "files": [
+            "data/editions/2026-12-06-evening/sports/2/slide-1.jpg",
+            "data/editions/2026-12-06-evening/sports/2/slide-2.jpg",
+            "data/editions/2026-12-06-evening/sports/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/sports/2/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "Javed Akhtar asks Gautam Gambhir to ‘apologise or resign’ over remarks on Sunil Gavaskar, compares insult to national flag disrespect",
+          "display": "Javed Akhtar asks Gautam Gambhir to ‘apologise or resign’ over remarks on Sunil Gavaskar, compares insult to national flag disrespect",
+          "original": "Javed Akhtar asks Gautam Gambhir to ‘apologise or resign’ over remarks on Sunil Gavaskar, compares insult to national flag disrespect",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Javed Akhtar asks Gautam Gambhir to ‘apologise or resign’ over remarks on Sunil Gavaskar, compares insult to national flag disrespect",
+                "link": "https://www.hindustantimes.com/entertainment/bollywood/javed-akhtar-asks-gautam-gambhir-to-apologise-or-resign-over-sunil-gavaskar-remarks-compares-insult-to-national-flag-disrespect-101796534571323.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Javed Akhtar calls Gavaskar ‘national icon’, slams Gambhir",
+                "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/javed-akhtar-calls-sunil-gavaskar-national-icon-says-gautam-gambhir-should-apologise-or-resign-over-remarks-on-ex-cricketers/articleshow/136495698.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "slams"
+                ],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Hindustan Times",
+          "sourceNames": [
+            "Times of India",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account"
+          ],
+          "passOn": true,
+          "link": "https://www.hindustantimes.com/entertainment/bollywood/javed-akhtar-asks-gautam-gambhir-to-apologise-or-resign-over-sunil-gavaskar-remarks-compares-insult-to-national-flag-disrespect-101796534571323.html",
+          "summary": "After using cricketer Rinku Singh's wedding to take a dig at Gautam Gambhir, renowned lyricist and screenwriter Javed Akhtar has once again criticised the India head coach.",
+          "summaryFrom": "article",
+          "details": [
+            "After using cricketer Rinku Singh's wedding to take a dig at Gautam Gambhir, renowned lyricist and screenwriter Javed Akhtar has once again criticised the India head coach.",
+            "This time, Javed named Gambhir directly in a social media post and asked him directly to either apologise or resign over his remarks, which he said were directed at Sunil Gavaskar.",
+            "In his latest post on X (formerly Twitter), Javed compared insulting Sunil Gavaskar to insulting India's national flag."
+          ],
+          "readFrom": "Hindustan Times",
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/06/1600x900/logo/Javed_1796535113547_ntll_1796535113966_qWIX_02824fe0-2aff-4119-b40d-32dce141da36_tUoA.png",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/apologise-or-resign-javed-akhtars-blunt-message-to-gautam-gambhir-over-sunil-gavaskar-row/articleshow/136493364.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136493393,imgsize-61404.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/bollywood/javed-akhtar-asks-gautam-gambhir-to-apologise-or-resign-over-sunil-gavaskar-remarks-compares-insult-to-national-flag-disrespect-101796534571323.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/06/1600x900/logo/Javed_1796535113547_ntll_1796535113966_qWIX_02824fe0-2aff-4119-b40d-32dce141da36_tUoA.png"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/javed-akhtar-calls-sunil-gavaskar-national-icon-says-gautam-gambhir-should-apologise-or-resign-over-remarks-on-ex-cricketers/articleshow/136495698.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136495765,imgsize-92142.cms"
+            }
+          ],
+          "published": "2026-12-06T07:50:29.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 8,
+          "photo": {
+            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/apologise-or-resign-javed-akhtars-blunt-message-to-gautam-gambhir-over-sunil-gavaskar-row/articleshow/136493364.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136493393,imgsize-61404.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Javed Akhtar asks Gautam Gambhir to ‘apologise or resign’ over remarks on Sunil Gavaskar, compares insult to national flag disrespect”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "Javed Akhtar asks Gautam Gambhir to ‘apologise or resign’ over remarks on Sunil Gavaskar, compares insult to national flag disrespect",
+          "files": [
+            "data/editions/2026-12-06-evening/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-06-evening/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-06-evening/entertainment/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "From high school science fairs to governing US science: Indian-origin Harvard physician Vamsi Mootha join",
+          "display": "From high school science fairs to governing US science: Indian-origin Harvard physician Vamsi Mootha join",
+          "original": "From high school science fairs to governing US science: Indian-origin Harvard physician Vamsi Mootha join",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Times of India",
+                "title": "From high school science fairs to governing US science: Indian-origin Harvard physician Vamsi Mootha join",
+                "link": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNcFlyaU5ZTXctOVcwV29nVFFrV054WmtmTWVXeUp1NlVUMXpVbk5RZk4ya2thdDY0NXpONzN3MVhtMkxEakFUeG1qbDIzclNpbGFTMWpDcnVGa0NMY2NDWC11OVZLVnpLYVljNUgwQWZrYVpFeTNyLUNhSXZGYThTRDRlYWVuZ0dHRmNpN0FhN00wUjU3QzJCQ0VuOGxwWGZreVZxWHFGaWV4VFVRcFIxd2l6MXN0VGdPNUhjVUZwa25XTy16QVNVR2FrenBhUjIzOUt4TVc3aDZyLUlZSW5LWWtoWUx3WFRRSEdmbGRZTXU5bjNzcHBvSTh1ZEdROUk5eDlTd0JOQ2RQRzd",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Times of India",
+          "sourceNames": [
+            "The Times of India"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNcFlyaU5ZTXctOVcwV29nVFFrV054WmtmTWVXeUp1NlVUMXpVbk5RZk4ya2thdDY0NXpONzN3MVhtMkxEakFUeG1qbDIzclNpbGFTMWpDcnVGa0NMY2NDWC11OVZLVnpLYVljNUgwQWZrYVpFeTNyLUNhSXZGYThTRDRlYWVuZ0dHRmNpN0FhN00wUjU3QzJCQ0VuOGxwWGZreVZxWHFGaWV4VFVRcFIxd2l6MXN0VGdPNUhjVUZwa25XTy16QVNVR2FrenBhUjIzOUt4TVc3aDZyLUlZSW5LWWtoWUx3WFRRSEdmbGRZTXU5bjNzcHBvSTh1ZEdROUk5eDlTd0JOQ2RQRzd",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgJBVV95cUxNcFlyaU5ZTXctOVcwV29nVFFrV054WmtmTWVXeUp1NlVUMXpVbk5RZk4ya2thdDY0NXpONzN3MVhtMkxEakFUeG1qbDIzclNpbGFTMWpDcnVGa0NMY2NDWC11OVZLVnpLYVljNUgwQWZrYVpFeTNyLUNhSXZGYThTRDRlYWVuZ0dHRmNpN0FhN00wUjU3QzJCQ0VuOGxwWGZreVZxWHFGaWV4VFVRcFIxd2l6MXN0VGdPNUhjVUZwa25XTy16QVNVR2FrenBhUjIzOUt4TVc3aDZyLUlZSW5LWWtoWUx3WFRRSEdmbGRZTXU5bjNzcHBvSTh1ZEdROUk5eDlTd0JOQ2RQRzd",
+              "source": "The Times of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T11:03:00.000Z",
+          "topic": "science",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.85,
+          "articlePhotoError": "The Times of India: HTTP 400",
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "File photo: Harold Robert Shurtleff, 1883-1938 / Public Domain",
+            "license": "pdm",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Indian_College_at_Harvard_College_conjectural_image_drawn_by_Harold_Robert_Shurtleff.png",
+            "query": "Indian-origin Harvard",
+            "relevance": 0.18,
+            "title": "Indian College at Harvard College conjectural image drawn by Harold Robert Shurtleff",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Indian_College_at_Harvard_College_conjectural_image_drawn_by_Harold_Robert_Shurtleff.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1376×1034",
+            "edge": 1376,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “From high school science fairs to governing US science: Indian-origin Harvard physician Vamsi Mootha join”. The card carries a library photograph captioned “Indian College at Harvard College conjectural image drawn by Harold…”, credited to Harold Robert Shurtleff, 1883-1938 / Public Domain. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "From high school science fairs to governing US science: Indian-origin Harvard physician Vamsi Mootha join",
+          "files": [
+            "data/editions/2026-12-06-evening/science/1/slide-1.jpg",
+            "data/editions/2026-12-06-evening/science/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-evening/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-evening/science/1/alt.json",
+          "caption": "data/editions/2026-12-06-evening/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"French teen allegedly raped by hotel worker …\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INDIA: \"French teen allegedly raped by hotel worker …\" looks like a story you already posted today (“Bengaluru FIR: BJP MLA CK Ramamurthy Accused Of Harassing Woman Doctor”). Posting it would be a second post about the same thing.",
+    "INDIA: the only picture any outlet offered is 600×600 — smaller than the card, so it will look soft.",
+    "INDIA: \"PM Modi’s ‘2026 Wrapped’ features 7.9% GDP g…\" — The headline keeps this as somebody’s account; ThePrint states it as fact: “Modi’s 2026 Wrapped: 7.9% GDP growth, poverty removal, India-EU trade deal”.",
+    "INDIA: the only picture any outlet offered is 400×400 — smaller than the card, so it will look soft.",
+    "INDIA: \"False propaganda against CPI(M) leaders aime…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INDIA: the only picture any outlet offered is 400×400 — smaller than the card, so it will look soft.",
+    "INDIA: \"MCD health trade licence to become invalid a…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INDIA: the only picture any outlet offered is 400×400 — smaller than the card, so it will look soft.",
+    "INTERNATIONAL: \"‘You do not stand alone’: Albanese addresses…\" — The headline keeps this as somebody’s account; Sky News states it as fact: “Bondi Beach attack victims remembered one year on”.",
+    "INTERNATIONAL: \"‘You do not stand alone’: Albanese addresses…\" — Told only by British outlets (The Guardian, Sky News) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: no photo — a library photograph would misrepresent a story about people in harm (searched \"(none)\")",
+    "INTERNATIONAL: \"Fire breaks out in Chinese traffic tunnel, k…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INTERNATIONAL: \"Fire breaks out in Chinese traffic tunnel, k…\" — Told only by American outlets (NPR, AP News) — no outlet from any other country is among the sources.",
+    "TECHNOLOGY: \"Keralam’s orchids endure from highway trees …\" has only ONE newsroom behind it.",
+    "SCIENCE & HEALTH: \"From high school science fairs to governing …\" has only ONE newsroom behind it.",
+    "Feeds that failed: dawn: answered, with no stories in it; gnews-india-independent: answered, with no stories in it",
+    "10 of 13 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
