@@ -6905,5 +6905,45 @@ ok('and the word above the headline follows the desk',
     && onBeat('Ex-SHO held for illegal detentions', beat).join() === 'rights');
 }
 
+/* ── The midday edition, read (2026-12-06) ────────────────────────
+ * Three stories on offer twice, a headline cut off in the middle of a word,
+ * and second-card lines that leaned on sentences that were not there. */
+{
+  const { isCutOff, selectDesks: desksOf } = await import('./lib/select.mjs');
+  const { leansOnTheLast, standsOnACard } = await import('./lib/detail.mjs');
+  const { offeredTitles } = await import('./shortlist.mjs');
+  const t = Date.now();
+  const it = (title, source, extra = {}) => ({ title, source, topic: 'world', published: t - 30 * 60000, weight: 1, link: `https://x.example/${encodeURIComponent(source)}`, ...extra });
+  const morningLead = 'Britain has its work cut out to deal with Russian misinformation, UK spy chief says';
+  const noonLead = 'UK spy chief warns of AI-amplified Russian misinformation threat in 2027';
+  const items = [it(noonLead, 'BBC News'), it(morningLead, 'Reuters'), it(morningLead, 'The Guardian')];
+  ok('a story is not offered twice because another newsroom’s headline leads it the second time', (() => {
+    const fresh = desksOf(items, { now: t, quota: { world: 3 } });
+    const again = desksOf(items, { now: t, quota: { world: 3 }, history: [{ title: morningLead }] });
+    return fresh.some(d => d.clusters.length === 1) && again.every(d => d.clusters.length === 0);
+  })());
+  ok('what was offered is remembered under every newsroom’s wording', (() => {
+    const got = offeredTitles([{ display: 'A shown', original: 'A shown, in full', framing: { versions: [{ title: 'A, as B told it' }, { title: 'A shown, in full' }] } },
+      { headline: 'C' }]);
+    return got.join('|') === 'A shown|A shown, in full|A, as B told it|C';
+  })());
+  ok('a headline that opens a quotation and never closes it was cut off by its feed',
+    isCutOff('Days after New York banned Al chatbot toys, Amazon starts removing them for saying ‘inappropriate, or dan')
+    && isCutOff('Court says “no fresh inquiry can be') && !isCutOff('‘Hit below the belt’: Kapil Dev questions Gambhir’s comments on cricket greats')
+    && !isCutOff('UK MI6 spy chief warns of AI peril, says conflict with Russia not \'inexorable\'')
+    && !isCutOff('Farmers\' protest enters third week as talks fail') && !isCutOff('Omar Abdullah says Rashid’s vote, Ruhullah’s exit helped BJP'));
+  ok('a headline does not end on the mark its feed left there',
+    tidy('Sri Lanka parliament passes law to pave way for new cricket administration after corruption allegations;')
+      === 'Sri Lanka parliament passes law to pave way for new cricket administration after corruption allegations'
+    && tidy('Jio sets price band for record share sale') === 'Jio sets price band for record share sale');
+  ok('a time counted from something the card does not say leans on it',
+    leansOnTheLast('Three months later, President Donald Trump’s administration deported her to Sierra Leone.')
+    && leansOnTheLast('Despite that country’s assurances, she was sent to Ghana just nine days later.')
+    && leansOnTheLast('The next day, the court stayed the order.')
+    && !leansOnTheLast('Three months of talks ended on Friday without agreement.'));
+  ok('two sentences run together by the page are not one', !standsOnACard('He has continued his club career with Bengaluru FC, remaining an active presence in Indian football.The ceremony was held in Dehradun.')
+    && standsOnACard('The U.S. and India signed the pact on Friday after two years of talks in Washington.'));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

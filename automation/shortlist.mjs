@@ -137,6 +137,18 @@ const USUAL = {
 const TOP_UP = { india: 5, world: 3, business: 1, tech: 1, sports: 1, entertainment: 1, science: 1,
                  lookBackHours: '6' };
 
+/* What is remembered as offered: a story under every newsroom's headline
+   for it, not only the one that was shown. The next sitting may be led by
+   another of them. */
+export function offeredTitles(stories) {
+  const out = new Set();
+  for (const s of stories || []) {
+    for (const t of [s.display || s.headline, s.original, ...(s.framing?.versions || []).map(v => v.title)])
+      if (t && String(t).trim()) out.add(String(t).trim());
+  }
+  return [...out];
+}
+
 /* The headline, from the last day's record, that this one is the same story
    as — or null. Exported for the tests. */
 export function alreadyTold(title, history, dayTitles = [], now = Date.now()) {
@@ -571,8 +583,8 @@ async function main() {
     const out = topUp(adding, built || []);
     await save(ROOT, out.edition);
     if (!FLAG('fixtures') && !FLAG('no-record')) {
-      await recordPosted(OFFERED, stories.map(s => ({
-        title: s.display || s.headline, offeredAt: new Date().toISOString(),
+      await recordPosted(OFFERED, offeredTitles(stories).map(title => ({
+        title, offeredAt: new Date().toISOString(),
       })));
     }
     if (process.env.GITHUB_OUTPUT)
@@ -627,8 +639,8 @@ async function main() {
    * suppressed twenty-nine stories doing it, until a run found nothing left
    * and the day looked empty when it was only used up. */
   if (!FLAG('fixtures') && !FLAG('no-record')) {
-    await recordPosted(OFFERED, stories.map(s => ({
-      title: s.display || s.headline, offeredAt: new Date().toISOString(),
+    await recordPosted(OFFERED, offeredTitles(stories).map(title => ({
+      title, offeredAt: new Date().toISOString(),
     })));
   }
 

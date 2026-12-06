@@ -280,6 +280,19 @@ export function isTooThin(title) {
   return t.split(/\s+/).filter(Boolean).length < 5;
 }
 
+/* A headline its feed cut off: one that opens a quotation and never closes
+   it. "…Amazon starts removing them for saying ‘inappropriate, or dan" was
+   offered on the Technology desk, stopped in the middle of a word. */
+export function isCutOff(title) {
+  const t = String(title || '').trim();
+  const count = re => (t.match(re) || []).length;
+  if (count(/“/g) > count(/”/g) || count(/"/g) % 2 === 1) return true;
+  // A single mark that opens — after a space, before a letter — with none
+  // after it that could close it. An apostrophe is not one.
+  const at = t.search(/(?:^|\s)[‘'](?=[A-Za-z])/);
+  return at >= 0 && !/[’'](?![A-Za-z])|[’'](?:s|t|d|re|ve|ll|m)?(?:[\s,.;:!?]|$)/.test(t.slice(at + 2));
+}
+
 export function isJunk(title) {
   return JUNK.some(re => re.test(String(title))) || isPressRelease(title);
 }
@@ -963,6 +976,7 @@ export function rejectionReason(item, { now = Date.now(), maxAgeHours = 24 } = {
   if (isUnverified(title)) return 'unverified or rumour';
   if (isOpinion(title))    return 'comment, not reporting';
   if (isTooThin(title))    return 'too thin to be a headline';
+  if (isCutOff(title))     return 'cut off by its feed';
   /* Last, and the only rule that works the other way round.
    *
    * Everything above says no to something specific, and three live runs
@@ -1163,7 +1177,12 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
       && chosenHere.filter(x => (x.sources || 0) < 2).length < Math.max(1, Math.floor((quota[desk] || 0) / 2));
     return (c.sources >= need || solo)
       && c.knownSources >= 1
-      && !isRepeat(c.lead.title, history)
+      /* Not told already — under ANY of its newsrooms' headlines. The check
+         was on the wording that was chosen, and the wording chosen at noon
+         is another newsroom's than the morning's: on 2026-12-06 three
+         stories were on offer twice, the second time with the very report
+         that had led the first sitting inside it. */
+      && !(c.items?.length ? c.items : [c.lead]).some(i => isRepeat(i.title, history))
       && !isRepeat(c.lead.title, elsewhere.map(t => ({ title: t })));
   };
   // `already` is the headlines of an edition being added to. One story per

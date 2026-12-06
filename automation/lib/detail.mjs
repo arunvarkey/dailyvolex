@@ -136,6 +136,9 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   if (t.split(/\s+/).length < 7) return false;
   if (!balanced(t)) return false;                       // half of a quotation
   if (isFurniture(t)) return false;                     // furniture, links, handles, pointers elsewhere
+  // Two sentences run together by the page: "…in Indian football.The ceremony
+  // was held in…". Not one sentence, and not as anybody wrote it.
+  if (/[a-z]{2}[.!?][A-Z][a-z]/.test(t)) return false;
   // A whole sentence in quotation marks and nobody saying it: a pull-quote.
   if (/^["“][^"“”]*["”]$/.test(t)) return false;
   const letters = t.replace(/[^A-Za-z]/g, '');
@@ -165,6 +168,12 @@ const POINTS_BACK = new RegExp('^["“‘\'(]?(?:' + [
   'With (?:this|that)', 'After (?:this|that|which)', 'Following (?:this|that|which)', 'Of (?:these|them|those)',
   'Among (?:them|these|those)', 'According to (?:him|her|them|it)', 'Since then', 'By then', 'Until then',
   'Even so', 'Even then', 'That said', 'To this', 'On (?:this|his|her|their)',
+  // A time counted from something the card does not say: "Three months
+  // later, the administration deported her…" was a first line.
+  '(?:A|An|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Several|Some|Many|\\d+) (?:minutes?|hours?|days?|weeks?|months?|years?) (?:later|earlier|after|before|on)',
+  '(?:Hours|Days|Weeks|Months|Years|Moments|Minutes) (?:later|earlier|after|before)',
+  'The (?:next|following|previous|same) (?:day|night|week|month|year|morning|evening)', 'That (?:day|night|week|month|year|morning|evening)',
+  'At (?:the|that) time', 'Later that', 'Despite (?:this|that|these|those)', 'By (?:this|that) time',
 ].join('|') + ')\\b');
 const SPEAKER_UNNAMED = /\b(?:he|she|they)\s+(?:also\s+)?(?:said|added|told|noted|stated|claimed|alleged|wrote|posted|tweeted|argued|warned|asked|explained|recalled|maintained|remarked|observed|stressed|says|adds)\b/i;
 export const leansOnTheLast = s => POINTS_BACK.test(String(s || '')) || SPEAKER_UNNAMED.test(String(s || ''));

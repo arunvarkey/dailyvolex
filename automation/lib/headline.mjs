@@ -147,7 +147,9 @@ export function tidy(raw) {
   t = stripRunInKicker(t);
   for (const p of PREFIXES) t = t.replace(p, '');
   for (const f of FILLER) t = t.replace(f, ' ');
-  return t.replace(/\s+/g, ' ').replace(/\s+([,.;:])/g, '$1').trim();
+  // …and a mark at the very end that a headline does not end on: "…after
+  // corruption allegations;" went onto a card as its feed had cut it.
+  return t.replace(/\s+/g, ' ').replace(/\s+([,.;:])/g, '$1').trim().replace(/[;,:–—-]+$/, '').trim();
 }
 
 /* Words a headline must not end on. "Stock market holiday tomorrow on
