@@ -176,7 +176,12 @@ const POINTS_BACK = new RegExp('^["“‘\'(]?(?:' + [
   'At (?:the|that) time', 'Later that', 'Despite (?:this|that|these|those)', 'By (?:this|that) time',
 ].join('|') + ')\\b');
 const SPEAKER_UNNAMED = /\b(?:he|she|they)\s+(?:also\s+)?(?:said|added|told|noted|stated|claimed|alleged|wrote|posted|tweeted|argued|warned|asked|explained|recalled|maintained|remarked|observed|stressed|says|adds)\b/i;
-export const leansOnTheLast = s => POINTS_BACK.test(String(s || '')) || SPEAKER_UNNAMED.test(String(s || ''));
+/* …or points back from its middle: "Zelenskiy said that because of that
+   shift, Washington should abandon “soft steps”…" opened a card on which
+   nothing had shifted. */
+const POINTS_BACK_INSIDE = /\b(?:because of|due to|after|following|despite|given|in light of|in view of|as a result of) (?:that|this|these|those) (?!year|week|month|season|time|morning|evening|weekend)[a-z]+/i;
+export const leansOnTheLast = s => POINTS_BACK.test(String(s || '')) || SPEAKER_UNNAMED.test(String(s || ''))
+  || POINTS_BACK_INSIDE.test(String(s || ''));
 /* …and on a person in it, whom this sentence does not name. */
 const leansOnAPerson = s => /^["“‘'(]?(?:He|She|They|His|Her|Hers|Their|Them)\b/.test(String(s || ''))
   || SPEAKER_UNNAMED.test(String(s || ''));
@@ -186,11 +191,30 @@ const leansOnAPerson = s => /^["“‘'(]?(?:He|She|They|His|Her|Hers|Their|Them
    not said who Tagore is. That is a second mention, and the first — where
    the report gave the name in full and said who he is — is not on the card
    unless the headline or a line above has the name in it. */
-const SAYS = '(?:said|added|told|noted|stated|claimed|alleged|wrote|posted|tweeted|argued|warned|asked|explained|recalled|maintained|remarked|observed|stressed|says|adds)';
+const SAYS = '(?:said|added|told|noted|stated|claimed|alleged|wrote|posted|tweeted|argued|warned|asked|explained|recalled|maintained|remarked|observed|stressed|says|adds'
+  + '|reiterated|clarified|asserted|insisted|emphasised|emphasized|indicated|announced|confirmed|denied|admitted|acknowledged)';
 const BY_ONE_NAME = new RegExp('(?:[,?!.]["”’\']|["”’\'],)\\s+(?:(?:Mr|Ms|Mrs|Dr|Prof)\\.?\\s+)?([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\\s+(?:also\\s+)?' + SAYS + '\\b');
+/* The same at the head of a sentence: "Mandal reiterated that the RJD
+   supported women's reservation…" was the third line of a card that had
+   named no Mandal. Not everything capitalised there is a person — "Police
+   said", "Officials said" are nobody's second mention. */
+const OPENS_BY_ONE_NAME = new RegExp('^([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\\s+(?:also\\s+|further\\s+|later\\s+|then\\s+)?' + SAYS + '\\b');
+const NOBODY_IN_PARTICULAR = new RegExp('^(?:' + [
+  'He', 'She', 'They', 'It', 'We', 'I', 'Police', 'Officials', 'Authorities', 'Investigators', 'Prosecutors', 'Doctors',
+  'Witnesses', 'Residents', 'Sources', 'Rescuers', 'Analysts', 'Experts', 'Scientists', 'Researchers', 'Organisers',
+  'Organizers', 'Protesters', 'Protestors', 'Activists', 'Critics', 'Villagers', 'Locals', 'Relatives', 'Students',
+  'Teachers', 'Farmers', 'Workers', 'Firefighters', 'Survivors', 'Soldiers', 'Rebels', 'Militants', 'Diplomats',
+  'Economists', 'Traders', 'Investors', 'Lawyers', 'Parents', 'Families', 'Neighbours', 'Neighbors', 'Passengers',
+  'Many', 'Some', 'Several', 'Most', 'Others', 'Both', 'Nobody', 'Everyone', 'Reports', 'Opposition', 'Government',
+  // Nor is a country, or the capital that speaks for it.
+  'India', 'Pakistan', 'China', 'Russia', 'Ukraine', 'Israel', 'Iran', 'Britain', 'France', 'Germany', 'Japan',
+  'Bangladesh', 'Nepal', 'Canada', 'Australia', 'Washington', 'Moscow', 'Beijing', 'Delhi', 'Islamabad', 'Tehran',
+  'Kyiv', 'London', 'Dhaka', 'Hamas', 'Hezbollah', 'Congress', 'Parliament',
+].join('|') + ')$');
 export function speakerByOneName(s) {
-  const who = BY_ONE_NAME.exec(String(s || ''))?.[1] || null;
-  return who && !/^(?:He|She|They|It|We|I)$/.test(who) ? who : null;
+  const t = String(s || '');
+  const who = BY_ONE_NAME.exec(t)?.[1] || OPENS_BY_ONE_NAME.exec(t)?.[1] || null;
+  return who && !NOBODY_IN_PARTICULAR.test(who) ? who : null;
 }
 const namedOn = (who, texts) => texts.some(t => new RegExp('(^|[^A-Za-z])' + who + '([^a-z]|$)').test(String(t || '')));
 

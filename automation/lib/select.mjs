@@ -1204,6 +1204,26 @@ const NOT_ON_ONE_SAY_SO = new RegExp([
   '\\?\\s*$',
 ].join('|'), 'i');
 
+/* Nor for what a government did or said, or what somebody is calling for.
+   The desks where one newsroom is enough are the ones whose news is a
+   result, a product, a finding — and their feeds carry a great deal that is
+   none of those. Offered on them in two days, each from one newsroom:
+   "Keralam govt sanctions additional ₹44.16 crore…" as TECHNOLOGY, "Govt to
+   launch 1,000 soil health entrepreneurs…" as HEALTH from the government's
+   own broadcaster, "Jamie Dimon calls for new ranking for schools and
+   colleges in America" as TECHNOLOGY. Who governs, and who wants what, is
+   the news a second newsroom is there to check. */
+const WHO_GOVERNS = new RegExp('\\b(?:Govt|Government|Minister|Ministry|CM|Chief Minister|PM|Prime Minister|President|Centre|Cabinet|NITI Aayog|Parliament|MPs?|MLAs?|Lok Sabha|Rajya Sabha|Assembly)\\b'
+  + '|\\b(?:govt|government|minister|ministry|lawmakers?|scheme|yojana|court|police|tribunal)\\b');
+const WHO_WANTS_WHAT = /\b(?:calls? for|demands?|flags|slams?|accuses?|alleges?|sacked|suspended|arrested|booked|deaths?|killed|dies)\b/i;
+/* …and never the government's own broadcaster on its own. */
+const ITS_OWN_VOICE = new Set(['Government of India']);
+export function standsOnOneNewsroom(title, sources = []) {
+  const t = String(title || '');
+  if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t)) return false;
+  return !(sources || []).some(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner));
+}
+
 export function selectDesks(items, { history = [], quota = { india: 7, world: 5 },
                                      now = Date.now(), minSources = 2,
                                      maxAgeHours = 24, rejected = null,
@@ -1221,7 +1241,7 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
      such story). The corroborated ones still rank first. */
   const eligible = (c, chosenHere, elsewhere, desk = null) => {
     const solo = SOLO_DESKS.has(desk) && c.sources === 1 && c.knownSources >= 1
-      && !NOT_ON_ONE_SAY_SO.test(c.lead.title)
+      && standsOnOneNewsroom(c.lead.title, c.sourceNames || (c.items || []).map(i => i.source))
       && chosenHere.filter(x => (x.sources || 0) < 2).length < Math.max(1, Math.floor((quota[desk] || 0) / 2));
     return (c.sources >= need || solo)
       && c.knownSources >= 1

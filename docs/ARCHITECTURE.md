@@ -682,6 +682,16 @@ is built, tested when it is, and written up here when it lands.
    withdrawn, with the reason), a count that was already posted makes the
    new one a follow-up, and a desk story is not offered beside a breaking
    one of the same event. Until then it is caught by reading.
+12. **One story in other words.** "WHO warns violence in DRC making it
+   'nearly impossible' to contain Ebola" and "WHO's Tedros says two workers
+   killed carrying Congo relief supplies" were one statement, offered twice
+   two hours apart: DRC and Congo, a warning and a killing. No rule on
+   shared words finds that. A headline is now also asked against the *line
+   under* each story in the edition it would join (five pairs on record,
+   all five the same story) — which would not have found this one either.
+   What would: asking it against every line of the card, and against the
+   opening of the article that was read for it; and knowing that two names
+   are one place. Until then it is caught by reading.
 
 ## What still grows
 

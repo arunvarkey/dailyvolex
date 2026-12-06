@@ -7136,5 +7136,68 @@ ok('and the word above the headline follows the desk',
     'Tagore asks poll body to act on PM’s temple visit', {}).some(l => /Tagore said/.test(l)));
 }
 
+/* ── And the update an hour later (2026-12-06, 21:30 in India) ────
+ * Three more withdrawn, two cards put right.
+ */
+{
+  const { standsOnOneNewsroom, toldAlready } = await import('./lib/select.mjs');
+  const { fromTheArticle, speakerByOneName, leansOnTheLast } = await import('./lib/detail.mjs');
+
+  ok('what a government did is not news on one newsroom’s word',
+    !standsOnOneNewsroom('Keralam govt sanctions additional ₹44.16 crore for cancer patients’ enhanced monthly aid', ['The Hindu'])
+    && !standsOnOneNewsroom('Tamil Nadu: CM launches cashless health insurance scheme for senior citizens', ['The Hindu'])
+    && !standsOnOneNewsroom('Ayushman Bharat PM-JAY crosses 50 crore Ayushman Cards', ['The Hindu'])
+    && !standsOnOneNewsroom('The global top 100 eludes India: NITI Aayog member flags education overhaul', ['India Today']));
+  ok('nor is what somebody is calling for',
+    !standsOnOneNewsroom('Jamie Dimon calls for new ranking for schools and colleges in America', ['Times of India'])
+    && !standsOnOneNewsroom('Heart surgeon linked to seven patient deaths sacked', ['BBC News']));
+  ok('nor anything at all from the government’s own broadcaster alone',
+    !standsOnOneNewsroom('Soil testing reaches 1,000 more villages', ['News On AIR'])
+    && !standsOnOneNewsroom('Soil testing reaches 1,000 more villages', ['DD News'])
+    && standsOnOneNewsroom('Soil testing reaches 1,000 more villages', ['The Hindu']));
+  ok('a result, a product, a finding still stand on one',
+    standsOnOneNewsroom('Stubbs breaks Miller’s record with historic 136 against Bangladesh in 2nd ODI', ['Times of India'])
+    && standsOnOneNewsroom('Oregon blackbirds strike gopher snake model 80+ times, rattlesnake just once', ['Times of India'])
+    && standsOnOneNewsroom('Cochin Shipyard to invest Rs 14.47 crore in 3 startups', ['The New Indian Express'])
+    && standsOnOneNewsroom('It is 5 pm in Kochi and the Blasters lead 2-0', ['The Hindu'])
+    // …and what was not enough before is not enough now.
+    && !standsOnOneNewsroom('O’Neill ‘confident’ NI will qualify for Euro 2028', ['BBC Sport']));
+
+  const LALU = 'Lalu Prasad writes to Om Birla seeking clarity on RJD MPs’ votes on delimitation bills';
+  const lalu = { whole: true, sure: true, paragraphs: [
+    'The party has been under fire from its allies after three of its MPs, including Prasad’s daughter Misha Bharti, voted in favour of the bill in the Lok Sabha.',
+    'Mandal reiterated that the RJD supported women’s reservation but opposed linking its implementation to delimitation, which he described as unnecessary.',
+    'Prasad reiterated that the letter was sent on Sunday and that a reply was expected before the session ends.'] };
+  ok('somebody named once only at the head of a sentence is somebody the card has named', (() => {
+    const lines = fromTheArticle(lalu, LALU, {});
+    return !lines.some(l => /^Mandal/.test(l)) && lines.some(l => /^Prasad reiterated/.test(l))
+      && speakerByOneName(lalu.paragraphs[1]) === 'Mandal'
+      && speakerByOneName('Police said two men were held near the bridge.') === null
+      && speakerByOneName('India said it would respond in the coming week.') === null
+      && speakerByOneName('Lalu Prasad has sought clarification from the Speaker.') === null;
+  })());
+
+  ok('a sentence that points back from its middle leans on the one before it',
+    leansOnTheLast('Zelenskiy said that because of that shift, Washington should abandon “soft steps”.')
+    && leansOnTheLast('Despite this setback, the team will go on to Chennai.')
+    && !leansOnTheLast('Prices rose after this year’s monsoon failed in the north.')
+    && !leansOnTheLast('The court ruled in March following a petition by residents.'));
+  ok('and is not the line a card opens on', (() => {
+    const body = { whole: true, sure: true, paragraphs: [
+      'Zelenskiy said that because of that shift, Washington should abandon “soft steps” and force Moscow to the negotiating table.',
+      'Zelenskiy reiterated his plea for more air defence supplies and weapons for Ukraine especially during the critical winter months.'] };
+    const lines = fromTheArticle(body, 'Ukraine’s Zelenskiy urges US to change tactics on Russia', {});
+    return lines.length === 1 && lines[0].startsWith('Zelenskiy reiterated');
+  })());
+
+  ok('a headline is told already by the line under another story’s headline',
+    toldAlready('Bangladesh emerging as new epicentre of terrorism, says West Bengal CM',
+      [{ title: 'West Bengal Chief Minister Suvendu Adhikari warns of Bangladesh as a new terror centre and stresses tribal unity.' }])
+    && toldAlready('Pilot rescued after US fighter jet downed in Strait of Hormuz',
+      [{ title: 'Iran’s military headquarters said on Saturday that a US F-16 fighter jet that crashed near the Strait of Hormuz on Friday was mistakenly shot down by another US F-16.' }])
+    && !toldAlready('Kerala clears ferry link between Kochi and Lakshadweep',
+      [{ title: 'West Bengal Chief Minister Suvendu Adhikari warns of Bangladesh as a new terror centre and stresses tribal unity.' }]));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

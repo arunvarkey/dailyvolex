@@ -262,7 +262,13 @@ async function main() {
     // And everything already in the edition being added to — whatever the
     // record of what was offered says, a story is not put in it twice.
     ...(adding ? adding.sections.flatMap(s => s.stories || [])
-        .flatMap(st => [st.original, st.headline, st.display].filter(Boolean).map(title => ({ title }))) : [])];
+        /* …under its headline or as the line beneath one: "Bangladesh
+           emerging as new epicentre of terrorism, says West Bengal CM" was
+           offered beside a story whose card already said exactly that under
+           another headline. Measured on the record: five headlines were
+           told already by another story's first line, all five the same
+           story. */
+        .flatMap(st => [st.original, st.headline, st.display, st.summary].filter(Boolean).map(title => ({ title }))) : [])];
 
   // Sections are the default shape now: Top stories, then India, World,
   // Business, Technology. Watch mode stays a single story — a breaking alert
