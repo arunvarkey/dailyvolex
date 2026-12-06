@@ -2933,7 +2933,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Growth is up, but so is India’s cost of living”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Growth is up, but so is India’s cost of living”.",
+          "withdrawn": "its second card was another story's headline (a company's quarterly results), and that report was its only second newsroom"
         },
         {
           "headline": "‘Gave Kidney, Got Abuse’: Lalu's Daughter Rohini Acharya's Emotional Post Amid RJD Feud",
@@ -3576,21 +3577,6 @@
           "cover": "data/editions/2026-12-06/india/22/slide-1.jpg",
           "alts": "data/editions/2026-12-06/india/22/alt.json",
           "caption": "data/editions/2026-12-06/caption-india-22.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-23",
-          "story": "Growth is up, but so is India’s cost of living",
-          "files": [
-            "data/editions/2026-12-06/india/23/slide-1.jpg",
-            "data/editions/2026-12-06/india/23/slide-2.jpg",
-            "data/editions/2026-12-06/india/23/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06/india/23/slide-1.jpg",
-          "alts": "data/editions/2026-12-06/india/23/alt.json",
-          "caption": "data/editions/2026-12-06/caption-india-23.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -6466,7 +6452,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “World in Brief: OpenAI and Anthropic restrict encryption research; US Army completes execution by firing squad”. The card carries a library photograph captioned “Flickr The U.S. Army Jump over Mt. Rainier”, credited to The U.S. Army / Public Domain. It is not a photograph of this event."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “World in Brief: OpenAI and Anthropic restrict encryption research; US Army completes execution by firing squad”. The card carries a library photograph captioned “Flickr The U.S. Army Jump over Mt. Rainier”, credited to The U.S. Army / Public Domain. It is not a photograph of this event.",
+          "withdrawn": "the headline is a digest of two unrelated stories (World in Brief), and its second card was a third story's headline"
         },
         {
           "headline": "Cochin Shipyard to invest Rs 14.47 crore in 3 startups",
@@ -6573,21 +6560,6 @@
           "cover": "data/editions/2026-12-06/tech/2/slide-1.jpg",
           "alts": "data/editions/2026-12-06/tech/2/alt.json",
           "caption": "data/editions/2026-12-06/caption-tech-2.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "tech-3",
-          "story": "World in Brief: OpenAI and Anthropic restrict encryption research; US Army completes execution by firing squad",
-          "files": [
-            "data/editions/2026-12-06/tech/3/slide-1.jpg",
-            "data/editions/2026-12-06/tech/3/slide-2.jpg",
-            "data/editions/2026-12-06/tech/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06/tech/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-06/tech/3/alt.json",
-          "caption": "data/editions/2026-12-06/caption-tech-3.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -7879,7 +7851,6 @@
     "INDIA: \"Prime Minister Modi to visit Tirupparankundr…\" — The headline states this as fact; NDTV reports it as somebody’s claim: “PM Modi To Visit Madurai Temple Today, Opposition Questions Timing”.",
     "INDIA: \"Iconic 1971 Pak Troops Surrender Painting Re…\" — The headline states this as fact; India Today reports it as somebody’s claim: “Iconic painting of Pakistan's 1971 surrender returns to Army Chief's office”.",
     "INDIA: \"Woman jailed, Bengaluru cop's suspension rev…\" — The headline says “viral” — written to be clicked. Every outlet carrying it uses wording like this.",
-    "INDIA: no photo — no image matched the story closely enough (searched \"India\")",
     "INDIA: \"‘Gave Kidney, Got Abuse’: Lalu's Daughter Ro…\" looks like a story you already posted today (“RJD MP seeks expulsion of Misa Bharti, 2 others over cross-voting on Delimitation Bill”). Posting it would be a second post about the same thing.",
     "INDIA: \"Escaped tiger spotted within Vandalur zoo’s …\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
     "INDIA: \"Escaped tiger spotted within Vandalur zoo’s …\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Man-eater tiger that escaped zoo near Chennai spotted inside rescue centre campus: Forest minister”.",
@@ -7916,7 +7887,7 @@
     "SCIENCE & HEALTH: \"T.N. to implement nutrition support programm…\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: the only picture any outlet offered is 600×600 — smaller than the card, so it will look soft.",
     "Feeds that failed: gnews-entertainment: HTTP 429",
-    "38 of 57 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "38 of 55 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-06T05:31:03.934Z"
 }
