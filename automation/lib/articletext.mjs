@@ -39,6 +39,7 @@
  */
 
 import { keyWords } from './select.mjs';
+import { splitSentences } from './voice.mjs';
 
 /* ── Text out of markup ──────────────────────────────────────────── */
 
@@ -403,12 +404,22 @@ export function articleFrom(html, { title = '', url = '', trace = false } = {}) 
          puts between them that is NOT in the declared text ("also read",
          an advertisement) is not the article and breaks nothing. */
       let cursor = 0;
+      const whole = said.join(' ');
       for (const p of both) {
         const words = norm(p.text);
         const at = all.indexOf(words, cursor);
         const skipped = at < 0 ? 99 : at - cursor;
         if (paragraphs.length && (p.headed || skipped > 2)) paragraphs.push('');
-        paragraphs.push(p.text);
+        /* A paragraph the page stops in the middle of a sentence. The
+           newspaper's page read "…cross-voting by three MPs had left the
+           party." and its declared text went on: "with egg on its face."
+           Half of that sentence says something the whole does not. Where
+           the declared text carries on in lower case from where the
+           paragraph stopped, the paragraph's last sentence is not all
+           there, and is left out. */
+        const exact = whole.indexOf(p.text);
+        const runsOn = exact >= 0 && /^\s*[a-z]/.test(whole.slice(exact + p.text.length));
+        paragraphs.push(runsOn ? splitSentences(p.text).slice(0, -1).join(' ') : p.text);
         if (at >= 0) cursor = at + words.length;
       }
       from = 'page+declared';

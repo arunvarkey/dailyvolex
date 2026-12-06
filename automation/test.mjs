@@ -6912,6 +6912,7 @@ ok('and the word above the headline follows the desk',
   const { isCutOff, selectDesks: desksOf } = await import('./lib/select.mjs');
   const { leansOnTheLast, standsOnACard } = await import('./lib/detail.mjs');
   const { offeredTitles } = await import('./shortlist.mjs');
+  const articleNs = await import('./lib/articletext.mjs');
   const t = Date.now();
   const it = (title, source, extra = {}) => ({ title, source, topic: 'world', published: t - 30 * 60000, weight: 1, link: `https://x.example/${encodeURIComponent(source)}`, ...extra });
   const morningLead = 'Britain has its work cut out to deal with Russian misinformation, UK spy chief says';
@@ -6941,6 +6942,18 @@ ok('and the word above the headline follows the desk',
     && leansOnTheLast('Despite that country’s assurances, she was sent to Ghana just nine days later.')
     && leansOnTheLast('The next day, the court stayed the order.')
     && !leansOnTheLast('Three months of talks ended on Friday without agreement.'));
+  ok('a paragraph its page stops in the middle of a sentence loses that sentence', (() => {
+    const { articleFrom } = articleNs;
+    const title = 'RJD MLAs to meet at Tejashwi\'s house before special Assembly session on 132nd amendment ratification';
+    const one = 'Rashtriya Janata Dal (RJD) legislators in Bihar will meet in Patna on Sunday to discuss the special Assembly session on the 132nd amendment. The cross-voting by three Lok Sabha MPs had left the party';
+    const two = 'The meeting of RJD legislators will be held at 1, Polo Road, the official residence of Tejashwi Prasad Yadav, at six in the evening.';
+    const three = 'The special session of the Bihar Assembly to ratify the 132nd amendment is to be held on Monday morning.';
+    const html = `<script type="application/ld+json">${JSON.stringify({ '@type': 'NewsArticle',
+      articleBody: `${one}. with egg on its face. ${two} ${three}` })}</script><article><p>${one}.</p><p>${two}</p><p>${three}</p></article>`;
+    const a = articleFrom(html, { title });
+    return a.from === 'page+declared' && !a.paragraphs.some(x => /had left the party/.test(x))
+      && a.paragraphs[0].endsWith('132nd amendment.') && a.paragraphs.includes(two);
+  })());
   ok('two sentences run together by the page are not one', !standsOnACard('He has continued his club career with Bengaluru FC, remaining an active presence in Indian football.The ceremony was held in Dehradun.')
     && standsOnACard('The U.S. and India signed the pact on Friday after two years of talks in Washington.'));
 }
