@@ -1,0 +1,1906 @@
+{
+  "id": "2026-12-06-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-06T07:01:07.350Z",
+  "pool": 1788,
+  "feedErrors": [
+    "cbc-world: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1788,
+    "published": 12,
+    "refused": 1203,
+    "consideredNotChosen": 573,
+    "byRule": {
+      "older than the window": {
+        "count": 935,
+        "samples": [
+          {
+            "title": "From 'Signalgate' to White House press secretary: Who is Trump's new spokesman Mike Waltz?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Luigi Mangione's lawyers ask for 25-year maximum prison sentence",
+            "source": "BBC News"
+          },
+          {
+            "title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+            "source": "BBC News"
+          },
+          {
+            "title": "Hezbollah says it is launching political campaign to defend its existence",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump renames California forest after film star John Wayne",
+            "source": "BBC News"
+          },
+          {
+            "title": "Greece tax site temporarily taken offline over cyber-attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "Highway tunnel fire in China kills 26, state media reports",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba condemns plane dropping leaflets over 'violation' of its airspace",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 193,
+        "samples": [
+          {
+            "title": "The execution of Nidal Hasan: a Reuters eyewitness account",
+            "source": "Reuters"
+          },
+          {
+            "title": "As crisis bites, Cuba’s endangered sea turtles fend for themselves",
+            "source": "Reuters"
+          },
+          {
+            "title": "Arkansas pulls away late to top Oral Roberts",
+            "source": "Reuters"
+          },
+          {
+            "title": "Counterpoint Quantitative International Equity ETF (CPQI.N)",
+            "source": "Reuters"
+          },
+          {
+            "title": "Beloved Fiona the hippo remembered at memorial for the joy she brought to millions",
+            "source": "AP News"
+          },
+          {
+            "title": "One last championship Saturday for conference title games before they fade away",
+            "source": "AP News"
+          },
+          {
+            "title": "Miami’s fake field goal backfires in ACC title game loss to Wake Forest",
+            "source": "AP News"
+          },
+          {
+            "title": "Israeli ultra-Orthodox leaders discuss Eisenkot’s coalition proposal",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 35,
+        "samples": [
+          {
+            "title": "Watch: What we know about attack on Pakistan mine",
+            "source": "BBC News"
+          },
+          {
+            "title": "People gather outside Fort Hood as witnesses react to Hasan execution, in photos",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: Saudi, Iran, Qatar, Turkiye, Pakistan, Egypt urge diplomacy",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "News in Pics | December 6, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Fort Hood victims' families react to Hasan's execution with anguish, relief",
+            "source": "Business Standard"
+          },
+          {
+            "title": "Middle East live: Israel says it killed Hamas military chief in Gaza strike",
+            "source": "France 24"
+          },
+          {
+            "title": "Rat spotted at Mumbai’s Leopold Cafe, FDA suspends its licence over hygiene violations",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 29,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Jensen Huang",
+            "source": "AP News"
+          },
+          {
+            "title": "NHL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "OVERHEARD",
+            "source": "Dawn"
+          },
+          {
+            "title": "Tehran ECO summit",
+            "source": "Dawn"
+          },
+          {
+            "title": "Just govern us",
+            "source": "Dawn"
+          },
+          {
+            "title": "THE GRAPEVINE",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Tukaram Mundhe-led Maharashtra FDA crackdown on Blinkit, Zepto, other e-commerce establishments: What's behind action?",
+            "source": "Mint"
+          },
+          {
+            "title": "'This is awful': Congress MP Shashi Tharoor on soaring airfares; here's what he said on switching to trains",
+            "source": "Mint"
+          },
+          {
+            "title": "China's new space weapon can intercept missiles: How does it work and why is the US concerned?",
+            "source": "Mint"
+          },
+          {
+            "title": "Nidal Hasan: Firing squad executes former Army Major who killed 13, injured 30 at Fort Hood in 2009; Trump reacts",
+            "source": "Mint"
+          },
+          {
+            "title": "US-Iran war: How has Qatar lost ‘billions and billions’ due to Strait of Hormuz disruption? Minister Al Kaabi explains",
+            "source": "Mint"
+          },
+          {
+            "title": "Wall Street's 23-hour trading shift: Opportunity or a risky bet?",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Analysis: Policy missteps, import delays fuel wheat crisis",
+            "source": "Dawn"
+          },
+          {
+            "title": "'Looking forward to divine experience': Why PM Modi's Madurai temple visit matters",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Meet Lilly Swigert, the American eighth-grader who tested a neurological research compound on fruit flies",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Meet the goats soft-launching Scottish-grown cashmere",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Hail and tornadoes could hit Texas, and heavy snow is expected in Colorado as storms march east",
+            "source": "AP News"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 24,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 0,
+    "cna-asia": 11,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 38,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 35,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 19,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 9,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "DMK expels ex-minister Mano Thangaraj following criticism of party leadership over support for Delimitation Bill",
+          "display": "DMK expels ex-minister Mano Thangaraj following criticism of party leadership over support for Delimitation Bill",
+          "original": "DMK expels ex-minister Mano Thangaraj following criticism of party leadership over support for Delimitation Bill",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "DMK expels ex-minister Mano Thangaraj following criticism of party leadership over support for Delimitation Bill",
+                "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWXJ5THpDb0djSWo5SDd3bmJIa1AyanNsSnljMkhkNUxKeTlLTnozUXluQkZKUF9HSVdZb0Q2UVRhUjZnUnpmVEQ4T09zendPcTlUSHE3eUhkRWZNcnZva3hvdTNvdHAwazEzQmN6aTQzTzI3eVh2QXVocndxQVZ1S0dMQTltNWI5aVBpdTlidXdQRjZLYmdLOW9GSVhIS0FRcnpuZk9aTVF5MzZRazhUcU5OWnFjQ0RlTnJRRTZVNmpBQ2ZKTEJWRDdXWQ?oc=5",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "DMK expels former Minister Mano Thangaraj, who spoke against party’s support for Delimitation Bill",
+                "link": "https://www.thehindu.com/news/national/tamil-nadu/dmk-expels-former-minister-mano-thangaraj-who-spoke-against-partys-support-for-delimitation-bill/article71783168.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "DMK expels ex-minister Mano Thangaraj following criticism of party leadership",
+                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNaGRzWi1wbEtRR1V1Z3J5OF9tdlZfX1I0VDBYM2hkdTdJbS1GeElaMHVmQU9GemNkY0V1MV9kZkU2ZmZZMUVJenJ4bGdqZmV2MTUxOF90LWg4NkZGQUR0cjQwQUlGRmZpUTFaOFBvQ2J3akFad3diUWJpOHp3SVpjc1V0T1VZZmR6S0FnTnBBSURZNEd0cU56YmtSNlhOQ3NFZlJncEZyam5CSU1Ua3BMcFVGSUxCTWFJaEtlMFBUR3E1dw?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "DMK expels ex-minister Mano Thangaraj following criticism of party leadership",
+                "link": "https://www.hindustantimes.com/india-news/dmk-expels-ex-minister-mano-thangaraj-following-criticism-of-party-leadership-101796535451111.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Ex-DMK minister expelled from party after questioning Delimitation Bill backing",
+                "link": "https://www.indiatoday.in/india/tamil-nadu/story/mano-thangaraj-expelled-dmk-delimitation-bill-criticism-3055020-2026-12-06?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "DMK Expels Mano Thangaraj! Delimitation Row Triggers Party Action",
+                "link": "https://www.news18.com/videos/breaking-news/dmk-expels-mano-thangaraj-delimitation-row-triggers-party-action-tamil-nadu-politics-news18-10454816.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “DMK expels former Minister Mano Thangaraj, who spoke against party’s support for Delimitation Bill”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times · India Today",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times",
+            "India Today",
+            "News18",
+            "Press Trust of India",
+            "Deccan Herald"
+          ],
+          "corroboration": 6,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family",
+            "Living Media",
+            "Reliance Industries",
+            "PTI (newspaper cooperative)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 6,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "the vote"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWXJ5THpDb0djSWo5SDd3bmJIa1AyanNsSnljMkhkNUxKeTlLTnozUXluQkZKUF9HSVdZb0Q2UVRhUjZnUnpmVEQ4T09zendPcTlUSHE3eUhkRWZNcnZva3hvdTNvdHAwazEzQmN6aTQzTzI3eVh2QXVocndxQVZ1S0dMQTltNWI5aVBpdTlidXdQRjZLYmdLOW9GSVhIS0FRcnpuZk9aTVF5MzZRazhUcU5OWnFjQ0RlTnJRRTZVNmpBQ2ZKTEJWRDdXWQ?oc=5",
+          "summary": "A political controversy has erupted in Tamil Nadu after former state minister Mano Thangaraj was permanently expelled from the Dravida Munnetra Kazhagam (DMK).",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A political controversy has erupted in Tamil Nadu after former state minister Mano Thangaraj was permanently expelled from the Dravida Munnetra Kazhagam (DMK).",
+            "Former DMK Minister and Kanniyakumari (East) district secretary Mano Thangaraj has been dismissed from the party and relieved of all party posts, party general secretary Duraimurugan said.",
+            "In a press release, Mr. Duraimurugan said Mr. Thangaraj had violated party discipline and brought disrepute to the party."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/tamil-nadu/dmk-expels-former-minister-mano-thangaraj-who-spoke-against-partys-support-for-delimitation-bill/article71783168.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/f6di6t/article71783167.ece/alternates/LANDSCAPE_1200/BVR_1533.JPG"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/dmk-expels-ex-minister-mano-thangaraj-following-criticism-of-party-leadership-101796535451111.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2025/06/30/1600x900/logo/ht-generic_india1_1751287243850_1751287256749.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/tamil-nadu/story/mano-thangaraj-expelled-dmk-delimitation-bill-criticism-3055020-2026-12-06?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/ex-dmk-minister-mano-thangaraj-064638977-16x9_0.jpg?VersionId=5xWjA55CMBByk6ilWeqeKFQp8F_fZ720"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/video/dmk-expels-former-minister-mano-thangaraj-over-delimitation-bill-dispute-ytvd-3055011-2026-12-06?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/dmkexpelsmanothangaraj-s0-original-sixteen-to-nine.jpg?VersionId=bVnZprY2lfZ2ifbrht8ipyND9sA_D1SU"
+            }
+          ],
+          "published": "2026-12-06T06:10:50.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 18.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/tamil-nadu/dmk-expels-former-minister-mano-thangaraj-who-spoke-against-partys-support-for-delimitation-bill/article71783168.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/f6di6t/article71783167.ece/alternates/LANDSCAPE_1200/BVR_1533.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “DMK expels ex-minister Mano Thangaraj following criticism of party leadership over support for Delimitation Bill”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "President Murmu leads nation in paying tributes to Ambedkar on death anniversary",
+          "display": "President Murmu leads nation in paying tributes to Ambedkar on death anniversary",
+          "original": "President Murmu leads nation in paying tributes to Ambedkar on death anniversary",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Press Trust of India",
+                "title": "President Murmu leads nation in paying tributes to Ambedkar on death anniversary",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUnF1a3Q3NUI3eHRhWXZidWhoRFRsbGs1Sks0cGQtSTJnMUZmczFveVZPQkNwX1M5YjV2NTFENnhRbVlxLUdBYnd0YkcwVUpfMFhPQ3ItTk5NWElGWTV5NVlrSVFaUWhtZ1BnTUNIU29jMkVhYnVwN3RWam1CLTc0RDdCa3ktbFpHZUMtZlhzTng0d3hOXzlJc0VUY2RMQ21fODlTQlNkeVNFV2JuZ3F0VExVUkd2VWdpTW1pTGo0YVFvY3ZUUmc?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "President Murmu leads nation in paying tributes to Ambedkar on death anniversary",
+                "link": "https://www.thehindu.com/news/national/mahaparinirvan-diwas-br-ambedkar-death-anniversary-december-6-2026/article71783029.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Press Trust of India",
+          "sourceNames": [
+            "The Hindu",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUnF1a3Q3NUI3eHRhWXZidWhoRFRsbGs1Sks0cGQtSTJnMUZmczFveVZPQkNwX1M5YjV2NTFENnhRbVlxLUdBYnd0YkcwVUpfMFhPQ3ItTk5NWElGWTV5NVlrSVFaUWhtZ1BnTUNIU29jMkVhYnVwN3RWam1CLTc0RDdCa3ktbFpHZUMtZlhzTng0d3hOXzlJc0VUY2RMQ21fODlTQlNkeVNFV2JuZ3F0VExVUkd2VWdpTW1pTGo0YVFvY3ZUUmc?oc=5",
+          "summary": "Prime Minister Modi pays tribute to Ambedkar on his 70th death anniversary, reaffirming his ideals of social justice, equality, and dignity guiding a developed India.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Prime Minister Modi pays tribute to Ambedkar on his 70th death anniversary, reaffirming his ideals of social justice, equality, and dignity guiding a developed India.",
+            "Vice President C.P. Radhakrishnan, Lok Sabha Speaker Om Birla and Leader of Opposition in the Lok Sabha Rahul Gandhi were among those who paid floral tributes at Ambedkar’s statue in the Parliament House complex.",
+            "As Mr. Birla and Mr. Gandhi awaited the Vice-President’s arrival, they were seen engaged in conversation."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/mahaparinirvan-diwas-br-ambedkar-death-anniversary-december-6-2026/article71783029.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/hwe2uc/article71783047.ece/alternates/LANDSCAPE_1200/20GNRAO-AMBEDKAR%20STATUE-01%204.JPG"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUnF1a3Q3NUI3eHRhWXZidWhoRFRsbGs1Sks0cGQtSTJnMUZmczFveVZPQkNwX1M5YjV2NTFENnhRbVlxLUdBYnd0YkcwVUpfMFhPQ3ItTk5NWElGWTV5NVlrSVFaUWhtZ1BnTUNIU29jMkVhYnVwN3RWam1CLTc0RDdCa3ktbFpHZUMtZlhzTng0d3hOXzlJc0VUY2RMQ21fODlTQlNkeVNFV2JuZ3F0VExVUkd2VWdpTW1pTGo0YVFvY3ZUUmc?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T04:41:42.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 15.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/mahaparinirvan-diwas-br-ambedkar-death-anniversary-december-6-2026/article71783029.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/hwe2uc/article71783047.ece/alternates/LANDSCAPE_1200/20GNRAO-AMBEDKAR%20STATUE-01%204.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “President Murmu leads nation in paying tributes to Ambedkar on death anniversary”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "RJD MLAs to meet at Tejashwi's house before special Assembly session on 132nd amendment ratification",
+          "display": "RJD MLAs to meet at Tejashwi's house before special Assembly session on 132nd amendment ratification",
+          "original": "RJD MLAs to meet at Tejashwi's house before special Assembly session on 132nd amendment ratification",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "RJD MLAs to meet at Tejashwi's house before special Assembly session on 132nd amendment ratification",
+                "link": "https://www.thehindu.com/news/national/bihar/rjd-mlas-meeting-at-tejashwis-house-special-assembly-session-on-132nd-amendment-ratification/article71783110.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "RJD MLAs to meet at Tejashwi's house before special assembly session on 132nd amendment ratification",
+                "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNV1J4WHRhZjVfMUFKWEdveXR0SEhfd3VTSGhzLWFEdnE1MW0zMWV3eklBUVNmaThZQzV6LWpTS0UxM1hHV2NWenVKbjZ2ZUdMRXVUaVAyckU4OG54eDJqUEtHalZtTVdiTXBTX3BHUlAtZHVOYkh2eUQtc0prTk5DVnpGYUZiQnplSk9vVFBvdVdqd0JzNzBuY1N2bUJaSTM2UnFrbWJMOUdyOWhvWG0tMWxaUGhjSjZzWWFOYnd6V0pQMGE2c1NDdFc5N1N2ZVhHcWJ4LUIzUzRtSG5KcUE5Sw?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "RJD MP seeks expulsion of Misa Bharti, 2 others over cross-voting on Delimitation Bill",
+          "source": "The Hindu · Press Trust of India",
+          "sourceNames": [
+            "The Hindu",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/bihar/rjd-mlas-meeting-at-tejashwis-house-special-assembly-session-on-132nd-amendment-ratification/article71783110.ece",
+          "summary": "The meeting, scheduled for the evening, comes less than 24 hours before the Assembly holds the session to ratify the Constitutional Amendment paving the way for fresh delimitation of constituencies",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The meeting, scheduled for the evening, comes less than 24 hours before the Assembly holds the session to ratify the Constitutional Amendment paving the way for fresh delimitation of constituencies",
+            "Rashtriya Janata Dal (RJD) legislators in Bihar will meet in Patna on Sunday (December 6, 2026) to hold discussions on the special session convened to ratify the 132nd Constitutional Amendment, cross-voting for which by three Lok Sabha MPs had left the party."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": "https://th-i.thgim.com/public/incoming/gltljj/article71783129.ece/alternates/LANDSCAPE_1200/20261202562L.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/bihar/rjd-mlas-meeting-at-tejashwis-house-special-assembly-session-on-132nd-amendment-ratification/article71783110.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/gltljj/article71783129.ece/alternates/LANDSCAPE_1200/20261202562L.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNV1J4WHRhZjVfMUFKWEdveXR0SEhfd3VTSGhzLWFEdnE1MW0zMWV3eklBUVNmaThZQzV6LWpTS0UxM1hHV2NWenVKbjZ2ZUdMRXVUaVAyckU4OG54eDJqUEtHalZtTVdiTXBTX3BHUlAtZHVOYkh2eUQtc0prTk5DVnpGYUZiQnplSk9vVFBvdVdqd0JzNzBuY1N2bUJaSTM2UnFrbWJMOUdyOWhvWG0tMWxaUGhjSjZzWWFOYnd6V0pQMGE2c1NDdFc5N1N2ZVhHcWJ4LUIzUzRtSG5KcUE5Sw?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T06:35:25.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/bihar/rjd-mlas-meeting-at-tejashwis-house-special-assembly-session-on-132nd-amendment-ratification/article71783110.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/gltljj/article71783129.ece/alternates/LANDSCAPE_1200/20261202562L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “RJD MLAs to meet at Tejashwi's house before special Assembly session on 132nd amendment ratification”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "DMK expels ex-minister Mano Thangaraj following criticism of party leadership over support for Delimitation Bill",
+          "files": [
+            "data/editions/2026-12-06-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-06-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-06-midday/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "President Murmu leads nation in paying tributes to Ambedkar on death anniversary",
+          "files": [
+            "data/editions/2026-12-06-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-06-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-06-midday/india/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "RJD MLAs to meet at Tejashwi's house before special Assembly session on 132nd amendment ratification",
+          "files": [
+            "data/editions/2026-12-06-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-06-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-06-midday/india/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "UK spy chief warns of AI-amplified Russian misinformation threat in 2027",
+          "display": "UK spy chief warns of AI-amplified Russian misinformation threat in 2027",
+          "original": "UK spy chief warns of AI-amplified Russian misinformation threat in 2027",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Business Standard",
+                "title": "UK spy chief warns of AI-amplified Russian misinformation threat in 2027",
+                "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQTmtmV3p3c1M4S2NHRzA0NDVTdXVqczV3bDU0bFZqRnNFX2lXd0piVlg3MklwNEwxMUpreEhGT2NibEJYbnJqcVZmcWtNWFlQTFRHSGZPc1ZTajl6alZxTWd4bV9BaGM4d3Z2VGxZRDZRd21MenYxN2VzdUVaRnNlczk5R3g3eEhEZXRSMmhnRDVJZzJVWHN6ZHcxTjd1dDhaVExranRLSDVpZUFKQkg1VTgzVVc1QVo1NExrdUd3Wmx0aWF4Tm9QNE5XWWdmSmFRQTU00gHYAUFVX3lxTE5Qdm82dk1lQ2xuQWFYcWRRU3VuUHNRZERpYWtKeWtHT0V5VlYydkVTQlZibTV",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Britain has its work cut out to deal with Russian misinformation, UK spy chief says",
+                "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOeWozNjAtYVBqd1c4b1NjTDk5VlpRbHlmcWNRdW1wX2NRRUhqeUtTcHRFRWo0TWNlV3NxVExHa0htdnkyWGFnOF9raFJYak1CdGVhNWlqTHJoTmd4QTNIM2JrSXhCSDZKallmOUhLY0k1djZOVEhNZHBvc2swNGJJS1V4Yk5CdFNHU1NMdjFGRkx0T01RclJfNXp4dVQybllfSHcydER2a3A0NDRhV3RXYzBycXFCVjVTb2hydUlHSVdjNHhlVHJkaEVsVjRnN2ZtdlE3azBn?oc=5",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Britain has its work cut out to deal with Russian misinformation, UK spy chief says",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNb0JxUVdfRjRsUlhSVlZYOF9VR0lQMExyb3dyYXVqNXhLZF9GaGZxVjM5UkIyVC1Yem1OTGhmRm44RVNMZG5rWlgwRHptYkxTMTl2eTY1eW5LRGU4dmJvZjFnXzBCMXc5dUJablo5WEphLW82d2NocmZJbWNxWjItemRrOEZ5bkgya2wwVkJaUTROblVBMjhzaHg2N0dqbkVPTkFGNzAxSGtJU3prbktuZDRVVXJ0TVB1X2hvS3NDZk9wUkFBZTFxV0lTbXBnR3JzX01GTg?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Britain has its work cut out to deal with Russian misinformation, spy chief says",
+                "link": "https://www.straitstimes.com/world/europe/britain-has-its-work-cut-out-to-deal-with-russian-misinformation-uk-spy-chief-says",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Business Standard · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "Business Standard",
+            "The Straits Times",
+            "Deccan Herald"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Business Standard Pvt Ltd",
+            "SPH Media Trust (government-funded)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "GB",
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "commercial",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQTmtmV3p3c1M4S2NHRzA0NDVTdXVqczV3bDU0bFZqRnNFX2lXd0piVlg3MklwNEwxMUpreEhGT2NibEJYbnJqcVZmcWtNWFlQTFRHSGZPc1ZTajl6alZxTWd4bV9BaGM4d3Z2VGxZRDZRd21MenYxN2VzdUVaRnNlczk5R3g3eEhEZXRSMmhnRDVJZzJVWHN6ZHcxTjd1dDhaVExranRLSDVpZUFKQkg1VTgzVVc1QVo1NExrdUd3Wmx0aWF4Tm9QNE5XWWdmSmFRQTU00gHYAUFVX3lxTE5Qdm82dk1lQ2xuQWFYcWRRU3VuUHNRZERpYWtKeWtHT0V5VlYydkVTQlZibTV",
+          "summary": "The West should expect “increased cognitive warfare” with misinformation amplified by AI.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The West should expect “increased cognitive warfare” with misinformation amplified by AI.",
+            "Moscow has repeatedly rejected accusations that it spreads misinformation or has meddled in any political activities in Britain or elsewhere, calling them anti-Russian hysteria.",
+            "Blaise Metreweli, head of Britain’s Secret Intelligence Service, said in Doha on Dec 5 that Moscow had dramatically escalated its misinformation budget and that Russian media had spread one “completely fake” story in the last week."
+          ],
+          "readFrom": "The Straits Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNb0JxUVdfRjRsUlhSVlZYOF9VR0lQMExyb3dyYXVqNXhLZF9GaGZxVjM5UkIyVC1Yem1OTGhmRm44RVNMZG5rWlgwRHptYkxTMTl2eTY1eW5LRGU4dmJvZjFnXzBCMXc5dUJablo5WEphLW82d2NocmZJbWNxWjItemRrOEZ5bkgya2wwVkJaUTROblVBMjhzaHg2N0dqbkVPTkFGNzAxSGtJU3prbktuZDRVVXJ0TVB1X2hvS3NDZk9wUkFBZTFxV0lTbXBnR3JzX01GTg?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQTmtmV3p3c1M4S2NHRzA0NDVTdXVqczV3bDU0bFZqRnNFX2lXd0piVlg3MklwNEwxMUpreEhGT2NibEJYbnJqcVZmcWtNWFlQTFRHSGZPc1ZTajl6alZxTWd4bV9BaGM4d3Z2VGxZRDZRd21MenYxN2VzdUVaRnNlczk5R3g3eEhEZXRSMmhnRDVJZzJVWHN6ZHcxTjd1dDhaVExranRLSDVpZUFKQkg1VTgzVVc1QVo1NExrdUd3Wmx0aWF4Tm9QNE5XWWdmSmFRQTU00gHYAUFVX3lxTE5Qdm82dk1lQ2xuQWFYcWRRU3VuUHNRZERpYWtKeWtHT0V5VlYydkVTQlZibTV",
+              "source": "Business Standard",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/britain-has-its-work-cut-out-to-deal-with-russian-misinformation-uk-spy-chief-says",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOeWozNjAtYVBqd1c4b1NjTDk5VlpRbHlmcWNRdW1wX2NRRUhqeUtTcHRFRWo0TWNlV3NxVExHa0htdnkyWGFnOF9raFJYak1CdGVhNWlqTHJoTmd4QTNIM2JrSXhCSDZKallmOUhLY0k1djZOVEhNZHBvc2swNGJJS1V4Yk5CdFNHU1NMdjFGRkx0T01RclJfNXp4dVQybllfSHcydER2a3A0NDRhV3RXYzBycXFCVjVTb2hydUlHSVdjNHhlVHJkaEVsVjRnN2ZtdlE3azBn?oc=5",
+              "source": "Deccan Herald",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T04:21:33.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 11.25,
+          "articlePhotoError": "Reuters: the article declares no picture; Business Standard: HTTP 400; Deccan Herald: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/europe/britain-has-its-work-cut-out-to-deal-with-russian-misinformation-uk-spy-chief-says",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/d9804e9f181685e1b8f9762e75ee4c40b0f12591f30388e7ce2c3246643962e4?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UK spy chief warns of AI-amplified Russian misinformation threat in 2027”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Meta says Australia social media ban hit 1.5 million teen accounts in first year",
+          "display": "Meta says Australia social media ban hit 1.5 million teen accounts in first year",
+          "original": "Meta says Australia social media ban hit 1.5 million teen accounts in first year",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Meta says Australia social media ban hit 1.5 million teen accounts in first year",
+                "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc095NnlLdjFMSUJUN09ULVdlWTZkUUFpQVYyMW1VYXpONVNVNmV4TjY5UllTVUxrOGoxSi1GWHRONy1TTnNQcVh1cTNQbG5ULTlaTEcyUzRCNmc3UWxoaWVjNmxSelQta3RXeDhDU29tNmVDYlhhWXlYRWtmcHV5am4tR1lxZThDUmdlREtqQllzVGpoMXg3OWJLZU54bTNJYzh4aXJ1aTJkWVdTdjZzR0JUTmEtSnY0Rzl2LTEyZTFzZVNoQ2F4MA?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Guardian",
+                "title": "More than 1.5m Meta accounts removed in first year of Australia’s under-16s social media ban, company says",
+                "link": "https://www.theguardian.com/australia-news/2026/dec/06/more-than-15m-meta-accounts-removed-in-first-year-of-under-16s-social-media-ban-company-says",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "Told only by British outlets (Reuters, The Guardian) — no outlet from any other country is among the sources."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Guardian",
+          "sourceNames": [
+            "Reuters",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "it changes something for the reader"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc095NnlLdjFMSUJUN09ULVdlWTZkUUFpQVYyMW1VYXpONVNVNmV4TjY5UllTVUxrOGoxSi1GWHRONy1TTnNQcVh1cTNQbG5ULTlaTEcyUzRCNmc3UWxoaWVjNmxSelQta3RXeDhDU29tNmVDYlhhWXlYRWtmcHV5am4tR1lxZThDUmdlREtqQllzVGpoMXg3OWJLZU54bTNJYzh4aXJ1aTJkWVdTdjZzR0JUTmEtSnY0Rzl2LTEyZTFzZVNoQ2F4MA?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc095NnlLdjFMSUJUN09ULVdlWTZkUUFpQVYyMW1VYXpONVNVNmV4TjY5UllTVUxrOGoxSi1GWHRONy1TTnNQcVh1cTNQbG5ULTlaTEcyUzRCNmc3UWxoaWVjNmxSelQta3RXeDhDU29tNmVDYlhhWXlYRWtmcHV5am4tR1lxZThDUmdlREtqQllzVGpoMXg3OWJLZU54bTNJYzh4aXJ1aTJkWVdTdjZzR0JUTmEtSnY0Rzl2LTEyZTFzZVNoQ2F4MA?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/australia-news/2026/dec/06/more-than-15m-meta-accounts-removed-in-first-year-of-under-16s-social-media-ban-company-says",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/ec5ab098a009cfc494078bde569d8390feed7a99/453_0_4343_3475/master/4343.jpg?width=140&quality=85&auto=format&fit=max&s=df4c3f74d71f233638141e435c805486"
+            }
+          ],
+          "published": "2026-12-06T06:09:43.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "photoError": "every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Meta says Australia social media ban hit 1.5 million teen accounts in first year”."
+        },
+        {
+          "headline": "Nobel Peace Laureate Maria Machado's Convoy Attacked With Stones, Bottles",
+          "display": "Nobel Peace Laureate Maria Machado's Convoy Attacked With Stones, Bottles",
+          "original": "Nobel Peace Laureate Maria Machado's Convoy Attacked With Stones, Bottles",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Nobel Peace Laureate Maria Machado's Convoy Attacked With Stones, Bottles",
+                "link": "https://www.ndtv.com/world-news/nobel-peace-laureate-maria-machados-convoy-attacked-with-stones-bottles-12423691#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Convoy of Venezuelan opposition leader Machado targeted with stones, bottles",
+                "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNdXFxLUNvcG5SNnFIM1dwekRNVDVKajc0OExkamQwdk9PR1hSZFRvMG41T2tULTVDbUdGb2tHd090LURUc1pJNm5ReGNyc1ZSdVJXLTNfcTFsSlFpM3FtcHdtdngwaHBDbGd5c1BTODlyVVNqdTdyWnpFSjBUcXRlaWVnb0dtc1BiVkY5REtOaDE0NzA5ZWlERmotN1BXZGI4YW0yRlJLczNDSmVDWjhPMlNHSmtoZ3RxNFBwTGdxdWRBbmpoMGlMcFp5dw?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · NDTV",
+          "sourceNames": [
+            "Reuters",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a win people are glad of"
+          ],
+          "passOn": true,
+          "link": "https://www.ndtv.com/world-news/nobel-peace-laureate-maria-machados-convoy-attacked-with-stones-bottles-12423691#publisher=newsstand",
+          "summary": "Machado was blocked from running in the July 2024 presidential election and appointed Gonzalez Urrutia, then a little-known former ambassador, to stand in her place.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Machado was blocked from running in the July 2024 presidential election and appointed Gonzalez Urrutia, then a little-known former ambassador, to stand in her place."
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-12/o1ps8m7eq_maria-machado-afp_625x300_06_December_26.jpeg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNdXFxLUNvcG5SNnFIM1dwekRNVDVKajc0OExkamQwdk9PR1hSZFRvMG41T2tULTVDbUdGb2tHd090LURUc1pJNm5ReGNyc1ZSdVJXLTNfcTFsSlFpM3FtcHdtdngwaHBDbGd5c1BTODlyVVNqdTdyWnpFSjBUcXRlaWVnb0dtc1BiVkY5REtOaDE0NzA5ZWlERmotN1BXZGI4YW0yRlJLczNDSmVDWjhPMlNHSmtoZ3RxNFBwTGdxdWRBbmpoMGlMcFp5dw?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/nobel-peace-laureate-maria-machados-convoy-attacked-with-stones-bottles-12423691#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/o1ps8m7eq_maria-machado-afp_625x300_06_December_26.jpeg"
+            }
+          ],
+          "published": "2026-12-06T04:22:17.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.75,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/world-news/nobel-peace-laureate-maria-machados-convoy-attacked-with-stones-bottles-12423691#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/o1ps8m7eq_maria-machado-afp_625x300_06_December_26.jpeg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nobel Peace Laureate Maria Machado's Convoy Attacked With Stones, Bottles”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Iran to lose all oil revenue by year-end, says CIA chief John Ratcliffe",
+          "display": "Iran to lose all oil revenue by year-end, says CIA chief John Ratcliffe",
+          "original": "Iran to lose all oil revenue by year-end, says CIA chief John Ratcliffe",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Business Standard",
+                "title": "Iran to lose all oil revenue by year-end, says CIA chief John Ratcliffe",
+                "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxON3RqS2FpOF8wVDBPMm5EX0NJN19zT18wU1RfalQ0WDRQS1Q4TXktSm41TFIxaU1fcFRkSktoVS01Y29pUzZlRENDWnM2RFk4dXpHOWMxeUVzRE1CS0ZZTlQzcmU5blNGR0l4SVVlZ3lYUFRaeTFDMHZRa01PVXBOUFpnNW1HOFFvQTJtT2kydHhQbmdWNjZ5X2plYWRPdnllSW1fRnJHZDgyQ2hSaVlMODVQUHlBMUwwbVlscEpyWkYyWk1vNkdXQWxGTVB1VWtN0gHWAUFVX3lxTE5zNjhPNDJuWkQwM3RlVTU2a1NZNllpcjZiLWxBNC1nUWtMeXMyVDR0MUZ0UWhjeE5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Iran to lose all oil revenue by end of year, CIA chief says",
+                "link": "https://www.straitstimes.com/world/middle-east/iran-to-lose-all-oil-revenue-by-end-of-year-cia-chief-says",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Business Standard · The Straits Times",
+          "sourceNames": [
+            "Business Standard",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Business Standard Pvt Ltd",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "commercial",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxON3RqS2FpOF8wVDBPMm5EX0NJN19zT18wU1RfalQ0WDRQS1Q4TXktSm41TFIxaU1fcFRkSktoVS01Y29pUzZlRENDWnM2RFk4dXpHOWMxeUVzRE1CS0ZZTlQzcmU5blNGR0l4SVVlZ3lYUFRaeTFDMHZRa01PVXBOUFpnNW1HOFFvQTJtT2kydHhQbmdWNjZ5X2plYWRPdnllSW1fRnJHZDgyQ2hSaVlMODVQUHlBMUwwbVlscEpyWkYyWk1vNkdXQWxGTVB1VWtN0gHWAUFVX3lxTE5zNjhPNDJuWkQwM3RlVTU2a1NZNllpcjZiLWxBNC1nUWtMeXMyVDR0MUZ0UWhjeE5",
+          "summary": "Trump this week said that the US was no longer looking for an agreement with Iran “in any way, shape, or form”.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Trump this week said that the US was no longer looking for an agreement with Iran “in any way, shape, or form”."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxON3RqS2FpOF8wVDBPMm5EX0NJN19zT18wU1RfalQ0WDRQS1Q4TXktSm41TFIxaU1fcFRkSktoVS01Y29pUzZlRENDWnM2RFk4dXpHOWMxeUVzRE1CS0ZZTlQzcmU5blNGR0l4SVVlZ3lYUFRaeTFDMHZRa01PVXBOUFpnNW1HOFFvQTJtT2kydHhQbmdWNjZ5X2plYWRPdnllSW1fRnJHZDgyQ2hSaVlMODVQUHlBMUwwbVlscEpyWkYyWk1vNkdXQWxGTVB1VWtN0gHWAUFVX3lxTE5zNjhPNDJuWkQwM3RlVTU2a1NZNllpcjZiLWxBNC1nUWtMeXMyVDR0MUZ0UWhjeE5",
+              "source": "Business Standard",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/iran-to-lose-all-oil-revenue-by-end-of-year-cia-chief-says",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T03:49:24.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.5,
+          "articlePhotoError": "Business Standard: HTTP 429",
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/middle-east/iran-to-lose-all-oil-revenue-by-end-of-year-cia-chief-says",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/0c14c5c406ad9e9810712feb99df8cf59143745d621ad41eb45f593a4b1a1579?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Iran to lose all oil revenue by year-end, says CIA chief John Ratcliffe”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "UK spy chief warns of AI-amplified Russian misinformation threat in 2027",
+          "files": [
+            "data/editions/2026-12-06-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-06-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-06-midday/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Meta says Australia social media ban hit 1.5 million teen accounts in first year",
+          "files": [
+            "data/editions/2026-12-06-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-06-midday/world/2/slide-2.jpg",
+            "data/editions/2026-12-06-midday/world/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Nobel Peace Laureate Maria Machado's Convoy Attacked With Stones, Bottles",
+          "files": [
+            "data/editions/2026-12-06-midday/world/3/slide-1.jpg",
+            "data/editions/2026-12-06-midday/world/3/slide-2.jpg",
+            "data/editions/2026-12-06-midday/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/world/3/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Iran to lose all oil revenue by year-end, says CIA chief John Ratcliffe",
+          "files": [
+            "data/editions/2026-12-06-midday/world/4/slide-1.jpg",
+            "data/editions/2026-12-06-midday/world/4/slide-2.jpg",
+            "data/editions/2026-12-06-midday/world/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/world/4/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Days after New York banned Al chatbot toys, Amazon starts removing them for saying ‘inappropriate, or dan",
+          "display": "Days after New York banned Al chatbot toys, Amazon starts removing them for saying ‘inappropriate, or dan",
+          "original": "Days after New York banned Al chatbot toys, Amazon starts removing them for saying ‘inappropriate, or dan",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Times of India",
+                "title": "Days after New York banned Al chatbot toys, Amazon starts removing them for saying ‘inappropriate, or dan",
+                "link": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxOVlBmY1RxMGxyTE5kQXlSRkJNQ3hpOHBocVhuNU9FSnNrV012d0FjWGxrTl9ZcnRjYnY5WmRoY3dJOHdLUngxSjBhZmxLM0l0OXQtMTNYWERrYkJmLVBxOGkyemdfSXRURlRmSjM0eV9aUW5NSDRUWjg1SkFoV0NJbWlZWm94N3ZaSnVyV2oyNE9LeWJuTTJYNk4zNG9GQ2tQRHNYQXdablpzS21qN0RkdFBxakhhd3lIdTdKUmxnbFN0WGNXMW8xc3dSQUF3LV8tOTNCOC1qN0hTSE5hRVFuSk1Gd2JWbFdNcW4zREYxX1lXdTR4VnpsMjZRdmNVSThQdm5LRHYwWXY3bzV",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Times of India",
+          "sourceNames": [
+            "The Times of India"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it changes something for the reader"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxOVlBmY1RxMGxyTE5kQXlSRkJNQ3hpOHBocVhuNU9FSnNrV012d0FjWGxrTl9ZcnRjYnY5WmRoY3dJOHdLUngxSjBhZmxLM0l0OXQtMTNYWERrYkJmLVBxOGkyemdfSXRURlRmSjM0eV9aUW5NSDRUWjg1SkFoV0NJbWlZWm94N3ZaSnVyV2oyNE9LeWJuTTJYNk4zNG9GQ2tQRHNYQXdablpzS21qN0RkdFBxakhhd3lIdTdKUmxnbFN0WGNXMW8xc3dSQUF3LV8tOTNCOC1qN0hTSE5hRVFuSk1Gd2JWbFdNcW4zREYxX1lXdTR4VnpsMjZRdmNVSThQdm5LRHYwWXY3bzV",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxOVlBmY1RxMGxyTE5kQXlSRkJNQ3hpOHBocVhuNU9FSnNrV012d0FjWGxrTl9ZcnRjYnY5WmRoY3dJOHdLUngxSjBhZmxLM0l0OXQtMTNYWERrYkJmLVBxOGkyemdfSXRURlRmSjM0eV9aUW5NSDRUWjg1SkFoV0NJbWlZWm94N3ZaSnVyV2oyNE9LeWJuTTJYNk4zNG9GQ2tQRHNYQXdablpzS21qN0RkdFBxakhhd3lIdTdKUmxnbFN0WGNXMW8xc3dSQUF3LV8tOTNCOC1qN0hTSE5hRVFuSk1Gd2JWbFdNcW4zREYxX1lXdTR4VnpsMjZRdmNVSThQdm5LRHYwWXY3bzV",
+              "source": "The Times of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T03:42:00.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 6.7,
+          "articlePhotoError": "The Times of India: HTTP 429",
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "File photo: WrS.tm.pl / Public Domain",
+            "license": "pdm",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:2022.07.04_Coach_carrying_Amazon_employees,_Tomaszow_Mazowiecki,_Poland.jpg",
+            "query": "Amazon",
+            "relevance": 0.09,
+            "title": "2022.07.04 Coach carrying Amazon employees, Tomaszow Mazowiecki, Poland",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/2022.07.04_Coach_carrying_Amazon_employees%2C_Tomaszow_Mazowiecki%2C_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1152",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Days after New York banned Al chatbot toys, Amazon starts removing them for saying ‘inappropriate, or dan”. The card carries a library photograph captioned “2022.07.04 Coach carrying Amazon employees, Tomaszow Mazowiecki,…”, credited to WrS.tm.pl / Public Domain. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Days after New York banned Al chatbot toys, Amazon starts removing them for saying ‘inappropriate, or dan",
+          "files": [
+            "data/editions/2026-12-06-midday/tech/1/slide-1.jpg",
+            "data/editions/2026-12-06-midday/tech/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/tech/1/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Javed Akhtar demands apology or resignation from Gautam Gambhir over remarks on former cricketers",
+          "display": "Javed Akhtar demands apology or resignation from Gautam Gambhir over remarks on former cricketers",
+          "original": "Javed Akhtar demands apology or resignation from Gautam Gambhir over remarks on former cricketers",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Telangana Today",
+                "title": "Javed Akhtar demands apology or resignation from Gautam Gambhir over remarks on former cricketers",
+                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQbGNCYmxRSUJRU1J0NG9OclN2dGs0TzREYTkweTdyLW4yWFBRanBNR3NjLUR6WE0xaG56YmlXNTZfZ0hySGlxOWM0cUsyUnZqZVJ5RjNNTXRYRVBKZDdsdDdubkZFYTVTSzdjbm9jdGgtZEJBbzFSeEFPSjZIb3QxYl9BeV9XVGNmLURUX0ZfY1BGRUxobU9yYjBSTUdTcjQyZ0wyYjZhQ1NQeTliZzFZRmZFSDFwelJNY0pPcWREMGNmQQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Yahoo Sports",
+                "title": "'Insulting him is like insulting our national flag' - Gautam Gambhir asked to apologise or resign for comments on Sunil Gavaskar",
+                "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNRC1LQ3ZyMmZBUVZCZFVDTWo2LUNfQUctR0hrRU1LOWczNFBIcVllRW1aeVJSbUxpN1FjZXJpVVVLZ3lrTHBJdnlZbUxkNFVRSTJFZGxqMjdYWmpHZ3UyYlVONE9tbDl4aXNySzZHZGN5aDEyUGUxVGNjcGhkZGFxTUtXZnJUZU5DT3BKQTd6N3dYWkdiTUt6eUFR?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Avenue Mail",
+                "title": "Javed Akhtar demands Gautam Gambhir apologise or resign",
+                "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSFN5T1RYQ2JybWRudkswN3BPWks4Qk5Yc2tSd1RvNnpjQk40ckxjSHNBdUhSTkpYaFhsRjg1QjN4ekNEc3lXWDJGWVY4VmoyYVo2Y2lyZ0liLWZ5WTFjX1YwWVFpWjN1ZXc4RUNOVmlXYTVVX3g1bzVVNndONGc5RVRIOGd0ZkV2YUd2bXFoeEVXT3g2?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Javed Akhtar asks Gautam Gambhir to ‘apologise or resign’ over remarks on Sunil Gavaskar, compares insult to national flag disrespect",
+                "link": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxOYUJHX0FGMWQ0cFBXUEVzZDN4SWZxdW52aDd6TW5SOG9jVHZGaUVUdTh4eGx4bWlCS1dyRG16aTJleng0VnJPdnVFTlpoTHlOcVBnWlNQUEVSRFROUE1fMVFZNklWSlRTalpxLTNhWUdvN2Y5TmJmSUdIZnRDN2FIWjFUQi1NaHpsR1BNeHFORnBPMFNtSE5pdW9mQVhrSTlFamluTldIaU5nQ0hzNFFXbXpYXzM4THNSTFkyY29pN21HRGVJRW5jSDgySHlTUzd0Zmg5cXpURjlpZExVajhNQWRJQXpHNXVNWkh5SmVGZ3dHamdMWnM3cGtaOEtVMEFXMmx6MVNkNllFbzY",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "'Apologise or resign': Javed Akhtar's blunt message to Gambhir over Gavaskar row",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/apologise-or-resign-javed-akhtars-blunt-message-to-gautam-gambhir-over-sunil-gavaskar-row/articleshow/136493364.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Times of India · Telangana Today",
+          "sourceNames": [
+            "Hindustan Times",
+            "Times of India",
+            "Telangana Today",
+            "Yahoo Sports",
+            "The Avenue Mail"
+          ],
+          "corroboration": 5,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 3,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQbGNCYmxRSUJRU1J0NG9OclN2dGs0TzREYTkweTdyLW4yWFBRanBNR3NjLUR6WE0xaG56YmlXNTZfZ0hySGlxOWM0cUsyUnZqZVJ5RjNNTXRYRVBKZDdsdDdubkZFYTVTSzdjbm9jdGgtZEJBbzFSeEFPSjZIb3QxYl9BeV9XVGNmLURUX0ZfY1BGRUxobU9yYjBSTUdTcjQyZ0wyYjZhQ1NQeTliZzFZRmZFSDFwelJNY0pPcWREMGNmQQ?oc=5",
+          "summary": "Javed Akhtar condemned Gautam Gambhir’s remarks, comparing an insult to Sunil Gavaskar with an insult to India’s national flag.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Javed Akhtar condemned Gautam Gambhir’s remarks, comparing an insult to Sunil Gavaskar with an insult to India’s national flag.",
+            "After using cricketer Rinku Singh's wedding to take a dig at Gautam Gambhir, renowned lyricist and screenwriter Javed Akhtar has once again criticised the India head coach.",
+            "This time, Javed named Gambhir directly in a social media post and asked him directly to either apologise or resign over his remarks, which he said were directed at Sunil Gavaskar."
+          ],
+          "readFrom": "Hindustan Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxOYUJHX0FGMWQ0cFBXUEVzZDN4SWZxdW52aDd6TW5SOG9jVHZGaUVUdTh4eGx4bWlCS1dyRG16aTJleng0VnJPdnVFTlpoTHlOcVBnWlNQUEVSRFROUE1fMVFZNklWSlRTalpxLTNhWUdvN2Y5TmJmSUdIZnRDN2FIWjFUQi1NaHpsR1BNeHFORnBPMFNtSE5pdW9mQVhrSTlFamluTldIaU5nQ0hzNFFXbXpYXzM4THNSTFkyY29pN21HRGVJRW5jSDgySHlTUzd0Zmg5cXpURjlpZExVajhNQWRJQXpHNXVNWkh5SmVGZ3dHamdMWnM3cGtaOEtVMEFXMmx6MVNkNllFbzY",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/apologise-or-resign-javed-akhtars-blunt-message-to-gautam-gambhir-over-sunil-gavaskar-row/articleshow/136493364.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136493393,imgsize-61404.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQbGNCYmxRSUJRU1J0NG9OclN2dGs0TzREYTkweTdyLW4yWFBRanBNR3NjLUR6WE0xaG56YmlXNTZfZ0hySGlxOWM0cUsyUnZqZVJ5RjNNTXRYRVBKZDdsdDdubkZFYTVTSzdjbm9jdGgtZEJBbzFSeEFPSjZIb3QxYl9BeV9XVGNmLURUX0ZfY1BGRUxobU9yYjBSTUdTcjQyZ0wyYjZhQ1NQeTliZzFZRmZFSDFwelJNY0pPcWREMGNmQQ?oc=5",
+              "source": "Telangana Today",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNRC1LQ3ZyMmZBUVZCZFVDTWo2LUNfQUctR0hrRU1LOWczNFBIcVllRW1aeVJSbUxpN1FjZXJpVVVLZ3lrTHBJdnlZbUxkNFVRSTJFZGxqMjdYWmpHZ3UyYlVONE9tbDl4aXNySzZHZGN5aDEyUGUxVGNjcGhkZGFxTUtXZnJUZU5DT3BKQTd6N3dYWkdiTUt6eUFR?oc=5",
+              "source": "Yahoo Sports",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T06:45:20.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 12.3,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/apologise-or-resign-javed-akhtars-blunt-message-to-gautam-gambhir-over-sunil-gavaskar-row/articleshow/136493364.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136493393,imgsize-61404.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Javed Akhtar demands apology or resignation from Gautam Gambhir over remarks on former cricketers”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Sri Lanka parliament passes law to pave way for new cricket administration after corruption allegations;",
+          "display": "Sri Lanka parliament passes law to pave way for new cricket administration after corruption allegations;",
+          "original": "Sri Lanka parliament passes law to pave way for new cricket administration after corruption allegations;",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Times of India",
+                "title": "Sri Lanka parliament passes law to pave way for new cricket administration after corruption allegations;",
+                "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNbUNYVWtlT0RMeTMxQllSTUt5bnBqcEZ5Z1ZDaU9VNDBiNW9WX3RfZWFQSzR5OEpqMXh1elJCQ3dmRXdjcFpWWmY1YjVvWEdYLTZFcWd0VkZZVVh4cmx0eGpodjZYVWtLczNCZlBhZ2JBVGpBZE82cFdvM1FUbGJnQ1dZekdySHV2dWJYYlh6UmlsTDlicEp2MDk1NHA1MkpTNW9oNUpHSkh5T1VTcTh3YWtvSlVhcWg0MkE3bGNsTnBwZ3Z6M21raVRGTDVjRVVZNWpCYXRObFRHcVltbFlPQlhOLV9uQWZzSUE3TWlmWVk0ZE9NVEkwa2hOeThob0RRVTRZekc4UGdXLS1",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Sri Lanka passes law to revamp crisis-hit cricket board",
+                "link": "https://www.thehindu.com/sport/cricket/sri-lanka-passes-law-to-revamp-crisis-hit-cricket-board/article71783102.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · The Times of India",
+          "sourceNames": [
+            "The Hindu",
+            "The Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNbUNYVWtlT0RMeTMxQllSTUt5bnBqcEZ5Z1ZDaU9VNDBiNW9WX3RfZWFQSzR5OEpqMXh1elJCQ3dmRXdjcFpWWmY1YjVvWEdYLTZFcWd0VkZZVVh4cmx0eGpodjZYVWtLczNCZlBhZ2JBVGpBZE82cFdvM1FUbGJnQ1dZekdySHV2dWJYYlh6UmlsTDlicEp2MDk1NHA1MkpTNW9oNUpHSkh5T1VTcTh3YWtvSlVhcWg0MkE3bGNsTnBwZ3Z6M21raVRGTDVjRVVZNWpCYXRObFRHcVltbFlPQlhOLV9uQWZzSUE3TWlmWVk0ZE9NVEkwa2hOeThob0RRVTRZekc4UGdXLS1",
+          "summary": "The new law establishes a 14-member governing board with professionals from outside the game and at least two women, after corruption and mismanagement allegations at Sri Lanka Cricket",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The new law establishes a 14-member governing board with professionals from outside the game and at least two women, after corruption and mismanagement allegations at Sri Lanka Cricket",
+            "“The primary objective... is to reform the administrative structure of Sri Lanka Cricket and establish a more independent, transparent and accountable governance system,” it said."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/sport/cricket/sri-lanka-passes-law-to-revamp-crisis-hit-cricket-board/article71783102.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/as27gg/article71783136.ece/alternates/LANDSCAPE_1200/Logo_of_Sri_Lanka_Cricket-300x300-1.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMm0zNjZZSDRseDdlVDRLbXhRZDBQUG5aWGJJaU5PZmNaYzNpX21xZE5ZV2QtQUs5THhkVzRXRzBXYW1kcDF2Y0hmQVEybGtlczc2ZC1vak5obHdmRy03WWtvbG4zeWdNOThTajlnbUlTZlczcUxPNW1LUWhqZ2xmRl95aUl1c3hfcXVFM1RrNkplaVpqcU1SOWFnbmE0N3lfWUE5UEVzQkp6ZnNweVh0SHNGT0nSAbsBQVVfeXFMT001RnNiNF9mSzFhaDR4VTYyRl8zZ3M4aWtWeXB1dkgtak5ncFhzM0hKaHpoQ0RCNGc2LXF6Skh3WVBJNG1yNGtLdkN2a2NsZGZIZmF",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNbUNYVWtlT0RMeTMxQllSTUt5bnBqcEZ5Z1ZDaU9VNDBiNW9WX3RfZWFQSzR5OEpqMXh1elJCQ3dmRXdjcFpWWmY1YjVvWEdYLTZFcWd0VkZZVVh4cmx0eGpodjZYVWtLczNCZlBhZ2JBVGpBZE82cFdvM1FUbGJnQ1dZekdySHV2dWJYYlh6UmlsTDlicEp2MDk1NHA1MkpTNW9oNUpHSkh5T1VTcTh3YWtvSlVhcWg0MkE3bGNsTnBwZ3Z6M21raVRGTDVjRVVZNWpCYXRObFRHcVltbFlPQlhOLV9uQWZzSUE3TWlmWVk0ZE9NVEkwa2hOeThob0RRVTRZekc4UGdXLS1",
+              "source": "The Times of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T06:43:00.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "significant",
+          "score": 11.1,
+          "articlePhotoError": "The Hindu: the article declares no picture; The Hindu: HTTP 400; The Times of India: HTTP 429",
+          "photoError": "no image matched the story closely enough (searched \"Sri Lanka\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Sri Lanka parliament passes law to pave way for new cricket administration after corruption allegations;”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Javed Akhtar demands apology or resignation from Gautam Gambhir over remarks on former cricketers",
+          "files": [
+            "data/editions/2026-12-06-midday/sports/1/slide-1.jpg",
+            "data/editions/2026-12-06-midday/sports/1/slide-2.jpg",
+            "data/editions/2026-12-06-midday/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/sports/1/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Sri Lanka parliament passes law to pave way for new cricket administration after corruption allegations;",
+          "files": [
+            "data/editions/2026-12-06-midday/sports/2/slide-1.jpg",
+            "data/editions/2026-12-06-midday/sports/2/slide-2.jpg",
+            "data/editions/2026-12-06-midday/sports/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/sports/2/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "'Eetha' Writer Kshitij Patwardhan praises Shraddha Kapoor's dedication",
+          "display": "'Eetha' Writer Kshitij Patwardhan praises Shraddha Kapoor's dedication",
+          "original": "'Eetha' Writer Kshitij Patwardhan praises Shraddha Kapoor's dedication",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "'Eetha' Writer Kshitij Patwardhan praises Shraddha Kapoor's dedication",
+                "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/eetha-writer-kshitij-patwardhan-praises-shraddha-kapoors-dedication-says-she-showed-great-respect-for-the-script/articleshow/136493207.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Eetha writer Kshitij Patwardhan says Shraddha Kapoor gave lot of respect to the script, showed ‘insane dedication and immersion’ into the character",
+                "link": "https://www.hindustantimes.com/entertainment/bollywood/eetha-writer-kshitij-patwardhan-says-shraddha-kapoor-gave-lot-of-respect-to-the-script-showed-insane-dedication-and-immersion-into-the-character-101796487756295.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Times of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/eetha-writer-kshitij-patwardhan-praises-shraddha-kapoors-dedication-says-she-showed-great-respect-for-the-script/articleshow/136493207.cms",
+          "summary": "Eetha is a musical drama that chronicles the life of legendary Tamasha and Lavani folk artist Vithabai Bhau Mang Narayangaonkar.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Eetha is a musical drama that chronicles the life of legendary Tamasha and Lavani folk artist Vithabai Bhau Mang Narayangaonkar.",
+            "Shraddha Kapoor is earning rave reviews for her performance in Eetha.",
+            "Shraddha plays the lead role in the film, directed by Laxman Utekar."
+          ],
+          "readFrom": "Hindustan Times",
+          "feedImage": "https://static.toiimg.com/photo/msid-136493259,imgsize-198741.cms",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/entertainment/bollywood/eetha-writer-kshitij-patwardhan-says-shraddha-kapoor-gave-lot-of-respect-to-the-script-showed-insane-dedication-and-immersion-into-the-character-101796487756295.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/05/1600x900/logo/Shraddha_1796487927143_Z3hn_1796487927363_0BwY_23c666be-9674-4e67-98c7-70c2bab62f4c_flJb.png"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/eetha-writer-kshitij-patwardhan-praises-shraddha-kapoors-dedication-says-she-showed-great-respect-for-the-script/articleshow/136493207.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136493259,imgsize-198741.cms"
+            }
+          ],
+          "published": "2026-12-06T04:33:02.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 7.35,
+          "photo": {
+            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/eetha-writer-kshitij-patwardhan-praises-shraddha-kapoors-dedication-says-she-showed-great-respect-for-the-script/articleshow/136493207.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136493259,imgsize-198741.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “'Eetha' Writer Kshitij Patwardhan praises Shraddha Kapoor's dedication”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "'Eetha' Writer Kshitij Patwardhan praises Shraddha Kapoor's dedication",
+          "files": [
+            "data/editions/2026-12-06-midday/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-06-midday/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-06-midday/entertainment/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "NASA Astronaut Anil Menon Runs Full Marathon 250 Miles Above Earth In Space",
+          "display": "NASA Astronaut Anil Menon Runs Full Marathon 250 Miles Above Earth In Space",
+          "original": "NASA Astronaut Anil Menon Runs Full Marathon 250 Miles Above Earth In Space",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "NASA Astronaut Anil Menon Runs Full Marathon 250 Miles Above Earth In Space",
+                "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOX1FwaUgyMC1EU0s3NVl5bU14c2pRT3piblNiV3VGS05nWUtyZnJ0MVhRTDRPMmlEWGRGbVdPUGEzUlV5cEdZaWNROUxXWWdEelV1NWtpemhQRmxNNUltTjVHcTZLWmoxNVIxOXNxLTQzNF83SWw2d2JVX19rN29jaEdtNzg1Qzc3VDBqU1ZlUllvNGdBZWQzMzI5S0hPSFh4N1ZZamlsRl9ha2tQYW9BMlB1TdIBuwFBVV95cUxQUjZkd0lBOWZtM1YzNDZKTkxndi1sYlh4ekRMUVMtejZfSUo0T3hDZm9pV0x0ZkpMZWI0bndka3J5WGQwWGl1N21VRHpCbENOTnVOYjR",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV",
+          "sourceNames": [
+            "NDTV"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Adani Group"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOX1FwaUgyMC1EU0s3NVl5bU14c2pRT3piblNiV3VGS05nWUtyZnJ0MVhRTDRPMmlEWGRGbVdPUGEzUlV5cEdZaWNROUxXWWdEelV1NWtpemhQRmxNNUltTjVHcTZLWmoxNVIxOXNxLTQzNF83SWw2d2JVX19rN29jaEdtNzg1Qzc3VDBqU1ZlUllvNGdBZWQzMzI5S0hPSFh4N1ZZamlsRl9ha2tQYW9BMlB1TdIBuwFBVV95cUxQUjZkd0lBOWZtM1YzNDZKTkxndi1sYlh4ekRMUVMtejZfSUo0T3hDZm9pV0x0ZkpMZWI0bndka3J5WGQwWGl1N21VRHpCbENOTnVOYjR",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOX1FwaUgyMC1EU0s3NVl5bU14c2pRT3piblNiV3VGS05nWUtyZnJ0MVhRTDRPMmlEWGRGbVdPUGEzUlV5cEdZaWNROUxXWWdEelV1NWtpemhQRmxNNUltTjVHcTZLWmoxNVIxOXNxLTQzNF83SWw2d2JVX19rN29jaEdtNzg1Qzc3VDBqU1ZlUllvNGdBZWQzMzI5S0hPSFh4N1ZZamlsRl9ha2tQYW9BMlB1TdIBuwFBVV95cUxQUjZkd0lBOWZtM1YzNDZKTkxndi1sYlh4ekRMUVMtejZfSUo0T3hDZm9pV0x0ZkpMZWI0bndka3J5WGQwWGl1N21VRHpCbENOTnVOYjR",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-06T02:33:28.000Z",
+          "topic": "science",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.15,
+          "articlePhotoError": "NDTV: HTTP 400",
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "File photo: NASA Johnson Space Center / Public Domain",
+            "license": "pdm",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:NASA_astronaut_Anil_Menon_conducts_a_spacewalk_(iss075e0011109).jpg",
+            "query": "NASA Astronaut Anil",
+            "relevance": 0.5,
+            "title": "NASA astronaut Anil Menon conducts a spacewalk (iss075e0011109)",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/NASA_astronaut_Anil_Menon_conducts_a_spacewalk_%28iss075e0011109%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1280",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “NASA Astronaut Anil Menon Runs Full Marathon 250 Miles Above Earth In Space”. The card carries a library photograph captioned “NASA astronaut Anil Menon conducts a spacewalk (iss075e0011109)”, credited to NASA Johnson Space Center / Public Domain. It is not a photograph of this event."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "NASA Astronaut Anil Menon Runs Full Marathon 250 Miles Above Earth In Space",
+          "files": [
+            "data/editions/2026-12-06-midday/science/1/slide-1.jpg",
+            "data/editions/2026-12-06-midday/science/1/slide-2.jpg",
+            "data/editions/2026-12-06-midday/science/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-06-midday/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-06-midday/science/1/alt.json",
+          "caption": "data/editions/2026-12-06-midday/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"DMK expels ex-minister Mano Thangaraj follow…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “DMK expels former Minister Mano Thangaraj, who spoke against party’s support for Delimitation Bill”.",
+    "INDIA: \"President Murmu leads nation in paying tribu…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INDIA: \"RJD MLAs to meet at Tejashwi's house before …\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INDIA: \"RJD MLAs to meet at Tejashwi's house before …\" looks like a story you already posted today (“RJD MP seeks expulsion of Misa Bharti, 2 others over cross-voting on Delimitation Bill”). Posting it would be a second post about the same thing.",
+    "INTERNATIONAL: \"Meta says Australia social media ban hit 1.5…\" — Told only by British outlets (Reuters, The Guardian) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
+    "TECHNOLOGY: \"Days after New York banned Al chatbot toys, …\" has only ONE newsroom behind it.",
+    "SPORTS: no photo — no image matched the story closely enough (searched \"Sri Lanka\")",
+    "SCIENCE & HEALTH: \"NASA Astronaut Anil Menon Runs Full Marathon…\" has only ONE newsroom behind it.",
+    "Feeds that failed: cbc-world: answered, with no stories in it",
+    "8 of 12 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
