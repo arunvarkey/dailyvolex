@@ -32,7 +32,7 @@
 import { sameStory, sharesASubject } from './select.mjs';
 import { makeHeadline } from './headline.mjs';
 import { standfirstFor, plainText, citesANewsroom } from './voice.mjs';
-import { detailsFor, fromTheArticle, withoutDateline, isFurniture, disagrees } from './detail.mjs';
+import { detailsFor, fromTheArticle, withoutDateline, isFurniture, disagrees, balanced } from './detail.mjs';
 
 /* The reports a story's second card may draw on.
  *
@@ -102,7 +102,9 @@ export function secondCardFor(c, headline) {
      refused here instead, so that the next thing — another line, or the
      article — gets its turn. So is one that is a pointer to somewhere
      else: a page's description ended "Read more at straitstimes.com". */
-  const fit = line => (line && !citesANewsroom(line) && !isFurniture(line) ? line : null);
+  // …and so is half of a quotation: a first line is the first sentence of
+  // a summary, and a summary can open on somebody's words that run on.
+  const fit = line => (line && !citesANewsroom(line) && !isFurniture(line) && balanced(line) ? line : null);
   const own = fit(standfirstFor(texts, headline, { avoid }))
     /* The line the page sets under its own headline: a standfirst too, and
        for a story whose feed carried none it is the first one found. Held

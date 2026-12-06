@@ -410,6 +410,42 @@ card is made from.
   when it names something the shown headline names — a person, a place, the
   thing itself — and not merely the same kind of event (`sharesASubject`).
 
+### The first full edition, read (2026-12-06)
+
+The morning edition was the first built with the article reader, the wider
+India desk and the beat: 28 stories, 22 of them India's and the world's;
+the article read for 17; 18 second cards with more than one line, where a
+day earlier there had been none. It was read by hand within the hour, and
+five of its cards were wrong. None had been posted. What each was, and the
+rule that is there now because of it:
+
+- **Two reports that were not one story.** "Ex-SHO held for illegal
+  detentions", from a Pakistani paper, and a Delhi report about illegal
+  parking fees shared "illegal" and "held" — and so were two newsrooms on
+  one story, on the India desk. A word that describes and names nothing is
+  not what a story is (`sharesMoreThanAnInstitution`). And five tankers on
+  fire in the Strait of Hormuz had the F-16 that crashed there as their
+  second card: two headlines that name different kinds of thing that move
+  are two stories (`differentThings`).
+- **Where the outlet filed it.** A "top stories" feed's one subject was a
+  guess, and a New York court filing was labelled INDIA. The story's own
+  address says where its editors put it (`filedUnder` in `lib/rss.mjs`).
+- **Somebody's words as the channel's own.** A quotation four sentences
+  long has its marks only at the ends; cut into sentences, the middle ones
+  had none and one was printed as fact. The marks are followed through the
+  paragraph, and a sentence that begins inside a quotation or leaves one
+  open is a break, not a line (`outsideSpeech`).
+- **Sentences that are not whole or not the story's:** one of a list
+  ("First, urged him to…"), and the writer speaking to the reader.
+- **Taking a story off offer** did not exist. `withdraw()` in
+  `lib/edition.mjs` (and `dv.mjs withdraw`) removes the post — which is what
+  makes it un-approvable — and leaves the story where it stands, saying
+  why, so that nothing after it is renumbered and nothing draws it again.
+
+The lesson is the same as the day before: each rule was only found by
+reading real cards. An edition is offered the moment it is built, so the
+reading has to happen before the owner's morning — see "What is next".
+
 ### The evening round-up — the day's headlines, as Stories
 
 Once a day, at half past seven in the evening in India, the day is said
@@ -599,7 +635,15 @@ is built, tested when it is, and written up here when it lands.
 7. **The beat, watched.** After a week: how many places a day it gave, to
    which subjects, and how those posts did against the rest. The list is
    the owner's to change; the share is one number.
-8. **Keep reading what the article reading reads.** It was done three
+8. **Read each edition before it is offered, not after.** Twice now an
+   edition has gone on offer with cards that had to be redrawn or withdrawn
+   within the hour. The rules that are added each time make the next one
+   better; they do not make it certain. Two things would: the build itself
+   re-checking every line it is about to offer against the rules as they
+   stand (`scan` — the check that was run by hand on 2026-12-06 — as a
+   stage, refusing to offer a card that fails), and a way for two reports
+   to be judged the same story that knows more than their shared words.
+9. **Keep reading what the article reading reads.** It was done three
    times on the day it was built, and each time found something. Run the
    probe again after a few days of real editions, and whenever a card looks
    wrong: which newsrooms refuse (NDTV, France 24 and the South China

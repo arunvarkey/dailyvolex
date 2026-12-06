@@ -119,9 +119,12 @@ export const isFurniture = line => {
   return /[|»›•→←©\\]|https?:|www\.|\S@\S|(?:^|\s)[@#]\w/.test(t) || AN_ADDRESS.test(t) || NOT_THE_STORY.test(t);
 };
 
-function balanced(s) {
-  const count = re => (s.match(re) || []).length;
-  return count(/“/g) === count(/”/g) && count(/"/g) % 2 === 0 && count(/\(/g) === count(/\)/g);
+export function balanced(s) {
+  const count = re => (String(s).match(re) || []).length;
+  // Every quotation mark that opens has one that closes — whichever shape
+  // each was typed in: a newsroom closed “risky proposition" with a straight
+  // one, and that is a whole quotation.
+  return count(/[“”"]/g) % 2 === 0 && count(/“/g) <= count(/[”"]/g) && count(/\(/g) === count(/\)/g);
 }
 
 /* Whole, plain, and the story's own. */
@@ -200,6 +203,37 @@ const threadWords = text => new Set(String(text || '').toLowerCase().replace(/[^
 const withoutBodyDateline = text => String(text || '')
   .replace(/^[A-Z][A-Z .'’-]{2,30}(?:,\s+[A-Z][A-Za-z .]{2,24})?\s*:\s+(?=["“'‘(]?[A-Z0-9])/, '');
 
+/* The sentences of one paragraph that are not inside somebody's words.
+ *
+ * A quotation runs on for several sentences and its marks are only at the
+ * two ends: “Bangladesh is now becoming a new centre. Pakistan’s back has
+ * been broken, and Bangladesh has emerged as the new epicentre of terrorism
+ * in this region. We will eliminate this centre soon,” the Chief Minister
+ * told reporters. Cut into sentences, the first and last are visibly half a
+ * quotation and were always refused. The one in the middle has no mark on
+ * it at all — and on 2026-12-06 it was on a card, as a plain statement, in
+ * the channel's own voice. It is a claim; it was somebody's; and nothing on
+ * the card said so.
+ *
+ * So the marks are followed through the paragraph, and a sentence that
+ * begins inside a quotation, or leaves one open, is not a sentence that can
+ * be printed by itself: it is a break in the run, like a cross-head. A
+ * sentence that opens and closes its own quotation is whole, and stays.
+ */
+export function outsideSpeech(sentences) {
+  let open = false;
+  return (sentences || []).map(s => {
+    if (s === null) { open = false; return null; }
+    const began = open;
+    for (const ch of String(s)) {
+      if (ch === '“') open = true;
+      else if (ch === '”') open = false;
+      else if (ch === '"') open = !open;
+    }
+    return began || open ? null : s;
+  });
+}
+
 /* An article's sentences, top first, with a null wherever the run is
    broken: a paragraph that is not prose — a cross-head, a caption. */
 function sentencesOfBody(body) {
@@ -209,7 +243,7 @@ function sentencesOfBody(body) {
     if (out.filter(Boolean).length >= look) break;
     const text = withoutBodyDateline(withoutDateline(String(paragraph || '').trim()));
     if (!ENDS.test(text)) { out.push(null); continue; }
-    for (const s of splitSentences(text)) out.push(s);
+    for (const s of outsideSpeech(splitSentences(text))) out.push(s);
   }
   let n = 0;
   return out.filter(s => s === null || ++n <= look);
@@ -301,7 +335,8 @@ export function detailsFor(texts, headline, { first = '', avoid = [], most = MOS
   const head = norm(first).slice(0, 40);
   const itsOwn = t => norm(withoutDateline(plainText(t))).includes(head);
   const summaries = [...new Set((texts || []).map(t => String(t || '')).filter(Boolean))];
-  const sentences = t => splitSentences(withoutDateline(plainText(t)));
+  // A feed's summary is a paragraph too, and a quotation in it is as long.
+  const sentences = t => outsideSpeech(splitSentences(withoutDateline(plainText(t))));
 
   for (const text of summaries.filter(itsOwn)) take(sentences(text));
   const fromArticle = body ? take(sentencesOfBody(body), { max: BODY_MAX, thread: threadOf(body, headline), again: 0.5, againHeadline: 0.6 }) : 0;

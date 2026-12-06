@@ -6734,5 +6734,139 @@ ok('and the word above the headline follows the desk',
   })());
 }
 
+/* ── The first full edition, read ─────────────────────────────────
+ *
+ * The morning edition of 2026-12-06 was the first built with the article
+ * reader, the wider India desk and the beat. It was read by hand an hour
+ * after it was made. Five of its twenty-eight cards were wrong; none had
+ * been posted. Each of these is one of them.
+ */
+{
+  const { sameStory, differentThings, cluster: clusterOf } = await import('./lib/select.mjs');
+  const { filedUnder, parseFeed: parse } = await import('./lib/rss.mjs');
+  const { standsOnACard } = await import('./lib/detail.mjs');
+  const detailNs = await import('./lib/detail.mjs');
+  const { splitSentences: splitSentencesOf } = await import('./lib/voice.mjs');
+  const { secondCardFor: secondCardOf } = await import('./lib/secondcard.mjs');
+  const { textOf } = await import('./lib/articletext.mjs');
+  const { withdraw, validate: valid, posts: postsOf } = await import('./lib/edition.mjs');
+  const { doubtsAbout: doubts } = await import('./lib/doubts.mjs');
+  const R = await import('./lib/roundup.mjs');
+
+  const sho = 'Ex-SHO held for illegal detentions';
+  const parking = 'Delhi Police lodges 3rd case in 12 days over illegal parking fee collection in Chandni Chowk; 1 held';
+  ok('two reports are not one story for sharing “illegal” and “held”', !sameStory(sho, parking)
+    && (() => { const at = Date.now(); const it = (title, source) => ({ title, source, topic: 'india', published: at - 600000, weight: 1 });
+      return clusterOf([it(sho, 'Dawn'), it(parking, 'ThePrint')]).length === 2; })());
+  ok('but two reports of one arrest still are', sameStory('Ex-SHO held for illegal detentions in Karachi', 'Former SHO arrested over illegal detentions in Karachi'));
+
+  const tankers = 'Five oil tankers catch fire in Strait of Hormuz, Iran says';
+  const jet = 'Iran\'s military blames friendly fire for US F-16 crash in the Strait of Hormuz';
+  ok('a ship is not an aircraft: the same water and the same word are not the same story',
+    differentThings(tankers, jet) && !sameStory(tankers, jet)
+    && sameStory(tankers, 'Iran claims five oil tankers explode and catch fire in Hormuz as tensions flare'));
+  ok('a headline that names both is about both', !differentThings('US warship rescues pilot of crashed F-16', 'F-16 pilot rescued after crash, US says')
+    && !differentThings('Bus rams into truck on highway', 'Truck driver held after bus crash')
+    && !differentThings('Court grants bail to activist', 'Train services hit by fog'));
+
+  const general = { topic: 'india' };
+  ok('a story is where its outlet filed it, by its own address',
+    filedUnder('https://timesofindia.indiatimes.com/world/us/i-am-certainly-not-a-hero/articleshow/1.cms', general).topic === 'world'
+    && filedUnder('https://timesofindia.indiatimes.com/sports/cricket/news/tough-to-let-him-go/articleshow/2.cms', general).topic === 'sports'
+    && filedUnder('https://www.thehindu.com/news/international/x/article8.ece', general).topic === 'world'
+    && filedUnder('https://www.thehindu.com/news/national/west-bengal/x/article7.ece', general).national === true
+    && filedUnder('https://www.hindustantimes.com/india-news/x-101.html', general).national === true);
+  ok('an aggregator’s address says nothing, and a feed that is all one subject is not second-guessed',
+    Object.keys(filedUnder('https://news.google.com/rss/articles/CBMi', general)).length === 0
+    && Object.keys(filedUnder('https://timesofindia.indiatimes.com/world/us/x', { topic: 'india', aggregator: true })).length === 0
+    && Object.keys(filedUnder('https://timesofindia.indiatimes.com/sports/cricket/x', { topic: 'sports' })).length === 0
+    && Object.keys(filedUnder('not an address', general)).length === 0);
+  ok('and that is what the feed’s items carry', (() => {
+    const xml = `<rss><channel><title>Times of India</title>
+      <item><title>Mangione says he is not a hero in a letter to the judge</title><link>https://timesofindia.indiatimes.com/world/us/a/articleshow/1.cms</link><pubDate>Sun, 06 Dec 2026 01:00:00 GMT</pubDate></item>
+      <item><title>RJD yet to decide action against three MPs who cross-voted</title><link>https://timesofindia.indiatimes.com/india/b/articleshow/2.cms</link><pubDate>Sun, 06 Dec 2026 01:00:00 GMT</pubDate></item>
+      </channel></rss>`;
+    const [abroad, home] = parse(xml, { id: 'toi-top', name: 'Times of India', topic: 'india' });
+    return abroad.topic === 'world' && abroad.national === false && home.topic === 'india' && home.national === true
+      && deskOfCluster({ lead: abroad, items: [abroad] }) === 'world' && deskOfCluster({ lead: home, items: [home] }) === 'india';
+  })());
+
+  ok('one of a list is not a sentence by itself', !standsOnACard('First, urged him to prevent the introduction of the FCRA Bill, since the JPC is yet to hold consultations.')
+    && !standsOnACard('Secondly, the committee should not be allowed to submit its final report this session.')
+    && standsOnACard('First responders reached the village within an hour of the landslide, officials said.'));
+  ok('nor is one that speaks to the reader', !standsOnACard('Fun is perhaps not the word you’d expect to hear from a world champion trailing in the match.')
+    && standsOnACard('“You cannot expect fun from a champion who is trailing,” the coach said on Friday.'));
+  ok('a sentence inside somebody’s words is not printed as the channel’s own', (() => {
+    const { outsideSpeech, fromTheArticle } = detailNs;
+    const head = 'Bangladesh emerging as new epicentre of terrorism, says West Bengal CM';
+    const quote = '“Bangladesh is now becoming a new centre [of terrorism]. Pakistan’s back has been broken after Operation Sindoor, and Bangladesh has emerged as the new epicentre of terrorism and subversive activities in this region. We will be able to eliminate this centre soon. There is a strong Prime Minister in our country,” Mr. Adhikari told media persons in Purulia.';
+    const body = { whole: true, sure: true, paragraphs: [
+      'West Bengal Chief Minister Suvendu Adhikari on Saturday called Bangladesh the new epicentre of terrorism in the region.',
+      'Mr. Adhikari made the remarks days after a threat was allegedly issued to him through an email. Preliminary investigation has indicated that the source of the mail could be from Bangladesh.',
+      quote,
+      'The Opposition said the remarks were meant to distract from the State’s finances, which it called precarious.'] };
+    const lines = fromTheArticle(body, head, {});
+    const cut = outsideSpeech(splitSentencesOf(quote));
+    return cut.length === 4 && cut.every(x => x === null)
+      && !lines.some(l => /back has been broken|eliminate this centre|strong Prime Minister/.test(l))
+      && lines[0].startsWith('Mr. Adhikari made the remarks') && lines.length >= 2;
+  })());
+  ok('a sentence that opens and closes its own quotation is whole', (() => {
+    const { outsideSpeech } = detailNs;
+    const out = outsideSpeech(['He called it “a blatant act of political vendetta”, and said the case was fabricated.', 'The police denied it.',
+      '"It is not working," she told the forum.', '“We will fight this.', 'It will not stand,” he said.', 'The hearing is on Monday.']);
+    return out[0] !== null && out[1] !== null && out[2] !== null && out[3] === null && out[4] === null && out[5] !== null;
+  })());
+  ok('and half of one is not a first line either', (() => {
+    const head = 'Bangladesh emerging as new epicentre of terrorism, says West Bengal CM';
+    const lead = { title: head, source: 'The Hindu', link: 'https://a.example/1',
+      summary: '“Bangladesh is now becoming a new centre of terrorism in this whole region. We will eliminate it,” the Chief Minister said.' };
+    return secondCardOf({ lead, items: [lead], sourceNames: ['The Hindu'] }, head).summary === null;
+  })());
+  ok('a quotation drawn with <q> keeps its marks', textOf('He said <q>Pakistan’s back has been broken</q> after the operation.')
+    === 'He said “Pakistan’s back has been broken” after the operation.');
+
+  // Taking a story off offer.
+  const story = (h, extra = {}) => ({ headline: h, display: h, source: 'A · B', sourceNames: ['A', 'B'], corroboration: 2, tier: 'notable', ...extra });
+  const post = (id, h) => ({ kind: 'carousel', id, story: h, files: [`data/editions/x/india/${id.split('-')[1]}/slide-1.jpg`], caption: `data/editions/x/caption-${id}.txt`, alts: 'a' });
+  const heads = ['Parliament passes the insurance amendment', 'Ex-SHO held for illegal detentions', 'RP Singh is the new Hockey India chief'];
+  const make = () => ({ id: 'x', kind: 'daily', sections: [{ id: 'india', label: 'INDIA', stories: heads.map(h => story(h)),
+    posts: heads.map((h, i) => post(`india-${i + 1}`, h)) }] });
+  ok('a story is withdrawn where it stands: its post goes, and nothing after it moves', (() => {
+    const e = make();
+    const did = withdraw(e, 'india-2', 'a Pakistani report on the India desk');
+    const sec = e.sections[0];
+    return did === true && sec.stories.length === 3 && sec.stories[1].withdrawn === 'a Pakistani report on the India desk'
+      && sec.posts.map(p => p.id).join() === 'india-1,india-3' && sec.posts[1].story === heads[2]
+      && postsOf(e).every(p => p.id !== 'india-2') && valid(e).length === 0;
+  })());
+  ok('it cannot be approved: the owner’s words can only name a post that exists', (() => {
+    const e = make(); withdraw(e, 'india-2', 'wrong desk');
+    return /no such section or post: india-2/.test(plan(e, '/approve india-2').error || '')
+      && plan(e, '/approve india-3').posts.length === 1;
+  })());
+  ok('not without saying why, and not a post that is not there', (() => {
+    let threw = false; try { withdraw(make(), 'india-2', ' '); } catch { threw = true; }
+    return threw && withdraw(make(), 'india-9', 'because') === false;
+  })());
+  ok('nothing is said to be unsure about it any more, and it is not in the evening’s round-up', (() => {
+    const e = make(); e.sections[0].stories[1].corroboration = 1;
+    const before = doubts(e).some(d => /Ex-SHO/.test(d));
+    withdraw(e, 'india-2', 'wrong desk');
+    const pool = R.pick({ editions: [{ ...e, id: '2026-12-06', sections: [{ ...e.sections[0],
+      stories: [...e.sections[0].stories, ...['A', 'B', 'C', 'D'].map(x => story(`Story ${x} happened in the capital today`, { score: 5, desk: 'india' }))] }] }], least: 1 });
+    return before && !doubts(e).some(d => /Ex-SHO/.test(d)) && !pool.stories.some(st => /Ex-SHO/.test(st.headline));
+  })());
+  ok('a desk whose every story was withdrawn offers nothing, rightly', (() => {
+    const e = { id: 'x', kind: 'daily', sections: [{ id: 'india', label: 'INDIA', stories: [story(heads[1])], posts: [post('india-1', heads[1])] }] };
+    withdraw(e, 'india-1', 'wrong desk');
+    return valid(e).length === 0;
+  })());
+  ok('the drawing stage passes over it', (() => {
+    const src = readFileSync(join(TEST_ROOT, 'automation', 'render.mjs'), 'utf8');
+    return /st\.withdrawn \|\| drawn\(st, i\)/.test(src) && /if \(story\.withdrawn\) \{ console\.log\(`passed over/.test(src);
+  })());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
