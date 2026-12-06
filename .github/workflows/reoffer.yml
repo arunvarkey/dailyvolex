@@ -1,0 +1,72 @@
+name: Keep the offer true
+
+# An approval issue shows an edition at one commit, and an approval by
+# comment posts from that commit. When the edition is changed by hand after
+# it was offered — a story withdrawn, a card put right — the issue went on
+# showing, and offering, what had been taken back, until the next build
+# happened to rewrite it. Overnight that is many hours.
+#
+# So a change to any edition on main, pushed by a person, rewrites the
+# offers that are out of date (automation/lib/offer.mjs decides which). A
+# push made by a workflow does not start this — GitHub does not let one
+# workflow's push start another — and does not need to: the builds and
+# "Change a post on offer" rewrite the offer themselves.
+#
+# It reads main and edits issues. It pushes nothing and cannot post.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/editions/**/edition.json'
+      - '.github/reoffer-now'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# Its own line: it writes nothing to the repository, so it need not wait
+# for a build — and a newer run of it knows everything an older one did.
+concurrency:
+  group: dailyvolex-reoffer
+  cancel-in-progress: false
+
+jobs:
+  reoffer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: List the open offers
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { data: open } = await github.rest.issues.listForRepo({
+              ...context.repo, state: 'open', labels: 'awaiting-approval', per_page: 100,
+            });
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/open-issues.json',
+              JSON.stringify(open.map(i => ({ number: i.number, body: i.body }))), 'utf8');
+
+      - name: Work out which offers no longer show what is on main
+        run: node automation/dv.mjs reoffer --open work/open-issues.json --out work/reoffer.json
+
+      - name: Rewrite them
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { update } = require(`${process.env.GITHUB_WORKSPACE}/work/reoffer.json`);
+            for (const u of update) {
+              await github.rest.issues.update({ ...context.repo, issue_number: u.number, title: u.title, body: u.body });
+              core.notice(`#${u.number} now shows ${u.edition} as it is`);
+            }

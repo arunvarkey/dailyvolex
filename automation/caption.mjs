@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { correctionCaption } from './correct.mjs';
 import { writeFile } from 'node:fs/promises';
-import { load, save, dirFor, attachPost } from './lib/edition.mjs';
+import { load, save, dirFor, attachPost, saveInPlace } from './lib/edition.mjs';
 import { secondLineOf, detailLinesOf } from './lib/compose.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -228,7 +228,9 @@ async function main() {
     }
   }
 
-  await save(ROOT, edition);
+  // `--in-place` for an edition that is being changed, not made: the phone
+  // is not pointed at it (lib/edition.mjs, saveInPlace).
+  await (FLAG('in-place') ? saveInPlace : save)(ROOT, edition);
 }
 
 if (process.argv[1] && process.argv[1].endsWith('caption.mjs')) {

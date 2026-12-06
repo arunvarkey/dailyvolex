@@ -307,6 +307,60 @@ export function detailLinesOf(story) {
   return out;
 }
 
+/* The cards after the second, when the owner asked for more of a story
+ * (lib/revise.mjs; the lines are chosen by lib/detail.mjs and stored on the
+ * story as `more`, a list of cards, each a list of lines).
+ *
+ * Checked here once more, line by line, like the second card's: nothing
+ * that names an outlet, nothing a card before it already says. A card left
+ * with no line is not drawn. Two at most — a post is a story, not the
+ * article.
+ */
+export const MOST_MORE = 2;
+export function moreLinesOf(story) {
+  const second = detailLinesOf(story);
+  if (!second.length) return [];
+  const headline = story?.display || story?.headline || '';
+  const names = story?.sourceNames?.length ? story.sourceNames
+    : String(story?.source || '').split('·');
+  const said = [...second];
+  const cards = [];
+  for (const card of (Array.isArray(story?.more) ? story.more : [])) {
+    if (cards.length >= MOST_MORE) break;
+    const out = [];
+    for (const raw of (Array.isArray(card) ? card : [])) {
+      const line = String(raw || '').trim();
+      if (!line || out.length >= MOST_LINES) continue;
+      if (namesAnOutlet(line, names) || citesANewsroom(line)) continue;
+      if (sameThing(line, headline) || said.some(l => l === line || sameThing(l, line))) continue;
+      out.push(line);
+      said.push(line);
+    }
+    if (out.length) cards.push(out);
+  }
+  return cards;
+}
+
+export function composeMore(story, opts = {}) {
+  const headline = story.display || story.headline || '';
+  return moreLinesOf(story).map(lines => {
+    const marks = marksFor(lines);
+    return {
+      kind: 'more',
+      params: {
+        auto: '1', layout: 'detail', theme: opts.theme, ratio: opts.ratio,
+        kicker: story.category || opts.label || 'NEWS',
+        detail: lines.join('\n'),
+        ...(marks.length ? { mark: marks } : {}),
+        bg: story.backdrop || opts.bg || 'editorial',
+        foot: headline,
+      },
+      alt: `A text card from ${opts.handle || '@dailyvolex'}. It reads: “${lines.join(' ')}”`
+         + ` Underneath, in small type, the headline: “${headline}”.`,
+    };
+  });
+}
+
 export function composeDetail(story, opts = {}) {
   const headline = story.display || story.headline || '';
   const lines = detailLinesOf(story);
@@ -419,5 +473,6 @@ export function composeStoryPost(story, opts = {}) {
   const detail = composeDetail(story, opts);
   // Two cards when the story genuinely has no second thing to show. A card
   // invented to reach three would be padding, and padding is visible.
-  return detail ? [lead, detail, composeFollow(opts)] : [lead, composeFollow(opts)];
+  // And one or two more after the second, only where the owner asked.
+  return detail ? [lead, detail, ...composeMore(story, opts), composeFollow(opts)] : [lead, composeFollow(opts)];
 }

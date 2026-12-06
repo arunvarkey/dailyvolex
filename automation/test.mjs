@@ -7199,5 +7199,262 @@ ok('and the word above the headline follows the desk',
       [{ title: 'West Bengal Chief Minister Suvendu Adhikari warns of Bangladesh as a new terror centre and stresses tribal unity.' }]));
 }
 
+/* ── Changing one post at the owner's word ───────────────────────
+ *
+ * "Need an option if we need more news in a post where I can click … and
+ * if the picture does not have any significance with the news." Three
+ * requests, each of one post, answered by a workflow that cannot publish
+ * (lib/revise.mjs). And what was found while building them: four cards on
+ * offer wore a newsroom's logo as their photograph, and an approval
+ * written against an out-of-date list could have posted a story that had
+ * been withdrawn.
+ */
+{
+  const RV = await import('./lib/revise.mjs');
+  const { moreFromTheArticle, fromTheArticle, MOST_LINES: LINES, ROOM: ROOMY } = await import('./lib/detail.mjs');
+  const { composeStoryPost, moreLinesOf, detailLinesOf, MOST_MORE } = await import('./lib/compose.mjs');
+  const { plan } = await import('./lib/plan.mjs');
+  const { pinIn, outOfDate, approvalIssue } = await import('./lib/offer.mjs');
+  const { create, withdraw, saveInPlace, load: loadEd, LATEST, TODAY } = await import('./lib/edition.mjs');
+  const { findPhoto } = await import('./render.mjs');
+  const { isFurniture: furniture } = await import('./lib/articleimage.mjs');
+
+  /* What can be asked. */
+  ok('the three requests are read as an approval is: the word, then the post',
+    RV.asked('/more india-3').what === 'more' && RV.asked('/more india-3').post === 'india-3'
+    && RV.asked('/Picture World-12').what === 'picture' && RV.asked('/Picture World-12').post === 'world-12'
+    && RV.asked('/nopicture tech-2').what === 'nopicture' && RV.asked('/no-picture tech-2').what === 'nopicture'
+    && RV.asked(' /more india-3 please').post === 'india-3');
+  ok('anything else is not a request, and a request names its post',
+    !!RV.asked('/approve india-3').error && !!RV.asked('more india-3').error
+    && /which post/.test(RV.asked('/more').error) && !!RV.asked('/moreover india-3').error);
+  ok('the edition is the one the app wrote under the words',
+    RV.editionAsked('edition: 2026-12-06-evening\n\nAsked from the DailyVolex app.') === '2026-12-06-evening'
+    && RV.editionAsked('nothing here') === null);
+
+  const PORT_H = 'Cabinet clears port expansion scheme for the east coast';
+  const article = () => ({ whole: true, sure: true, source: 'The Hindu', paragraphs: [
+    'The Union Cabinet on Thursday approved a port expansion scheme for the east coast.',
+    'Ports Minister R. Anand said the scheme would add four deep-water berths at Paradip and Visakhapatnam by 2029.',
+    'He said the work would be done in two phases, the first of them to be put out to tender in March.',
+    'Exporters’ bodies have asked for the eastern ports to be dredged for larger vessels since 2021.',
+    'The Odisha government has offered 400 acres near Paradip for a rail yard to serve the new berths.',
+    'It has also asked for the rail link to be built at the same time as the berths.',
+    'Fishing unions in Paradip said they had not been consulted about the dredging.',
+    '“We were told nothing,” Das said.',
+    'The ministry said a public hearing would be held in January before any dredging begins.'] });
+  const storyOf = (more = {}) => ({ headline: PORT_H, display: PORT_H, original: PORT_H, usable: true, category: 'INDIA',
+    desk: 'india', topic: 'india', source: 'The Hindu · NDTV', sourceNames: ['The Hindu', 'NDTV'], corroboration: 2,
+    link: 'https://thehindu.com/1', summary: '', details: [],
+    framing: { versions: [{ source: 'NDTV', title: PORT_H, link: 'https://ndtv.com/1' },
+                          { source: 'The Hindu', title: PORT_H, link: 'https://thehindu.com/1' }] }, ...more });
+  const second = fromTheArticle(article(), PORT_H, {});
+  const withSecond = () => storyOf({ summary: second[0], summaryFrom: 'article', details: [...second], readFrom: 'The Hindu' });
+
+  /* More of a story. */
+  const more1 = moreFromTheArticle(article(), PORT_H, { printed: second });
+  ok('more of a story is the next sentences of its article, past what the second card carries',
+    second.length === 3 && more1.length === 3 && more1[0].startsWith('The Odisha government')
+    && !more1.some(l => second.includes(l)), JSON.stringify(more1));
+  ok('a new card is read alone: its first line leans on nothing', (() => {
+    // After "He said…" was printed, "Exporters’…" printed; the next card must
+    // not open on "It has also asked…" with nothing above it.
+    const body = { whole: true, sure: true, paragraphs: [second[0], second[1], second[2],
+      'It has also asked for the rail link to be built at the same time as the berths.',
+      'The ministry said a public hearing would be held in January before any dredging begins.'] };
+    const lines = moreFromTheArticle(body, PORT_H, { printed: second });
+    return lines.length === 1 && lines[0].startsWith('The ministry said');
+  })());
+  ok('and it is held to every rule a line is held to',
+    !more1.some(l => /Das said/.test(l))
+    && more1.join(' ').length <= ROOMY && more1.length <= LINES);
+  ok('nothing further down a page that does not say which of its text is the article',
+    moreFromTheArticle({ ...article(), sure: false }, PORT_H, { printed: second }).length === 0
+    && moreFromTheArticle({ ...article(), whole: false }, PORT_H, { printed: second }).length === 0);
+
+  ok('asked once, a post gets one more card; asked again, another; and then no more', (() => {
+    const st = withSecond();
+    const a = RV.addMore(st, article());
+    const cards1 = composeStoryPost(st, { theme: 'paper', ratio: '4:5' }).map(x => x.kind).join();
+    const b = RV.addMore(st, article());
+    const cards2 = composeStoryPost(st, { theme: 'paper', ratio: '4:5' }).map(x => x.kind).join();
+    const c = RV.addMore(st, article());
+    return a.changed && cards1 === 'story,detail,more,follow'
+      && b.changed && cards2 === 'story,detail,more,more,follow' && st.more.length === MOST_MORE
+      && !c.changed && /most a post carries/.test(c.said)
+      && !st.more.flat().some(l => second.includes(l)) && new Set(st.more.flat()).size === st.more.flat().length;
+  })());
+  ok('a story with no second card is given one — that is the more there is', (() => {
+    const st = storyOf();
+    const r = RV.addMore(st, article());
+    return r.changed && /second card/.test(r.said) && detailLinesOf(st).length === 3 && st.summaryFrom === 'article'
+      && st.readFrom === 'The Hindu' && !st.more;
+  })());
+  ok('when the article has no more, or was not read, nothing changes and it says so', (() => {
+    const short = { whole: true, sure: true, paragraphs: article().paragraphs.slice(0, 4) };
+    const a = withSecond(), b = withSecond(), c = withSecond();
+    const r1 = RV.addMore(a, short), r2 = RV.addMore(b, null), r3 = RV.addMore(c, { ...article(), sure: false });
+    return !r1.changed && /nothing more/.test(r1.said) && !a.more
+      && !r2.changed && /could not be read/.test(r2.said)
+      && !r3.changed && /does not say which/.test(r3.said) && !c.more;
+  })());
+  ok('a line the drawing would refuse is not drawn on the extra card either', (() => {
+    const st = withSecond();
+    st.more = [['Officials told PTI that the scheme had been under discussion for two years.',
+                'The Odisha government has offered 400 acres near Paradip for a rail yard to serve the new berths.'],
+               [second[1]]];
+    const cards = moreLinesOf(st);
+    return cards.length === 1 && cards[0].length === 1 && cards[0][0].startsWith('The Odisha government');
+  })());
+  ok('the article opened first is the one the second card was read from',
+    RV.whoToRead(withSecond())[0].source === 'The Hindu' && RV.whoToRead(storyOf())[0].source === 'NDTV'
+    && RV.whoToRead(withSecond()).length === 2);
+
+  /* The picture. */
+  const photo = { path: 'work/photos/india/photo-2.jpg', url: 'https://img.example/a.jpg', pageUrl: 'https://thehindu.com/1', from: 'article' };
+  ok('a picture that does not fit is not used again for that story', (() => {
+    const st = storyOf({ photo });
+    const r = RV.passPicture(st);
+    return r.changed && st.photoPassed.join() === 'https://thehindu.com/1' && !st.noPhoto;
+  })());
+  ok('no picture is no picture, and asking twice changes nothing', (() => {
+    const st = storyOf({ photo });
+    const a = RV.noPicture(st); st.photo = null;
+    const b = RV.noPicture(st), c = RV.passPicture(st);
+    return a.changed && st.noPhoto === true && !b.changed && !c.changed;
+  })());
+  {
+    const pages = {
+      'https://thehindu.com/1': '<meta property="og:image" content="https://th.example/full.jpg">',
+      'https://ndtv.com/1': '<meta property="og:image" content="https://ndtv.example/full.jpg">',
+    };
+    const fetchImpl = async url => (pages[url] ? { ok: true, status: 200, url, text: async () => pages[url] } : { ok: false, status: 404, url });
+    const st = () => storyOf({ sources: [{ link: 'https://thehindu.com/1', source: 'The Hindu' }, { link: 'https://ndtv.com/1', source: 'NDTV' }] });
+    const first = await findPhoto(st(), { fetchImpl });
+    const next = await findPhoto({ ...st(), photoPassed: ['https://thehindu.com/1'] }, { fetchImpl });
+    const none = await findPhoto({ ...st(), photoPassed: ['https://thehindu.com/1', 'https://ndtv.com/1'] }, { fetchImpl });
+    ok('the next picture is another newsroom’s photograph of the same story',
+      /th\.example/.test(first.image?.url || '') && /ndtv\.example/.test(next.image?.url || '')
+      && ![next.image, ...(next.image?.alternatives || [])].some(c => /th\.example/.test(c.url)));
+    ok('and when no other newsroom has one it is none — never one from the library',
+      none.image === null && /no other newsroom/.test(none.error));
+  }
+
+  /* What may not be changed. */
+  // `create` starts an edition with no posts; the stages attach them.
+  const edOf = (stories, id = '2026-12-06-evening') => {
+    const ed = create({ id, kind: 'daily', sections: [{ id: 'india', label: 'INDIA', stories }] });
+    ed.sections[0].posts = stories.map((st, i) => ({ kind: 'carousel', id: `india-${i + 1}`, story: st.display,
+      files: ['a.jpg', 'b.jpg'], caption: 'c.txt', alts: 'alt.json' }));
+    return ed;
+  };
+  // A new one each time: a story withdrawn in one test is not withdrawn in the next.
+  const other = () => storyOf({ headline: 'Kerala clears ferry link', display: 'Kerala clears ferry link', original: 'Kerala clears ferry link',
+    link: 'https://thehindu.com/2' });
+  ok('a post that went out, or is lined up to, is not changed', (() => {
+    const ed = edOf([withSecond(), other()]);
+    return RV.whyNot(ed, 'india-1', {}) === null
+      && /already gone out/.test(RV.whyNot(ed, 'india-1', { posted: [{ link: 'https://thehindu.com/1', posted: '2026-12-06T08:00:00Z' }] }))
+      && /lined up/.test(RV.whyNot(ed, 'india-2', { held: [{ edition: ed.id, posts: [{ id: 'india-2', due: '2026-12-06T12:00:00Z' }] }] }))
+      && RV.whyNot(ed, 'india-2', { held: [{ edition: 'another', posts: [{ id: 'india-2' }] }] }) === null
+      && /no post india-9/.test(RV.whyNot(ed, 'india-9', {}));
+  })());
+  ok('nor a correction, nor the round-up, nor a story that was withdrawn', (() => {
+    const ed = edOf([withSecond(), other()]);
+    withdraw(ed, 'india-2', 'wrong desk');
+    return /no post india-2/.test(RV.whyNot(ed, 'india-2', {}))
+      && /correction/.test(RV.whyNot({ ...edOf([withSecond()]), kind: 'correction' }, 'india-1', {}))
+      && /round-up/.test(RV.whyNot({ ...edOf([withSecond()]), kind: 'roundup' }, 'india-1', {}));
+  })());
+  ok('a post is found by its place on the desk, which its folder is named for', (() => {
+    const ed = edOf([withSecond(), other()]);
+    const at = RV.find(ed, 'india-2');
+    return at.n === 2 && at.story === ed.sections[0].stories[1] && at.section.id === 'india' && RV.find(ed, 'world-1') === null;
+  })());
+  ok('a change is marked on the story and on the edition', (() => {
+    const ed = edOf([withSecond()]);
+    const st = ed.sections[0].stories[0];
+    return RV.stamp(ed, st, Date.parse('2026-12-06T20:00:00Z')) === 1 && RV.stamp(ed, st, Date.parse('2026-12-06T21:00:00Z')) === 2
+      && st.revised === 2 && ed.revisedAt === '2026-12-06T21:00:00.000Z';
+  })());
+
+  /* An approval against a list that is out of date. */
+  ok('an approval does not post a story withdrawn since the list was made', (() => {
+    const offered = edOf([withSecond(), other()]), now = edOf([withSecond(), other()]);
+    withdraw(now, 'india-2', 'the same visit as india-1');
+    const both = plan(offered, '/approve india-1 india-2', { current: now });
+    const only = plan(offered, '/approve india-2', { current: now });
+    return both.posts.map(p => p.id).join() === 'india-1' && both.heldBack[0].id === 'india-2'
+      && /Not posted: `india-2` — withdrawn since this was offered — the same visit/.test(both.remainingNote)
+      && /nothing to post: india-2 was withdrawn/.test(only.error || '');
+  })());
+  ok('nor a post that was changed since — it is approved as it is now', (() => {
+    const offered = edOf([withSecond(), other()]), now = edOf([withSecond(), other()]);
+    RV.stamp(now, now.sections[0].stories[0]);
+    const got = plan(offered, '/approve all', { current: now });
+    const fresh = plan(now, '/approve all', { current: now });
+    return got.posts.map(p => p.id).join() === 'india-2' && /changed since this was offered/.test(got.heldBack[0].why)
+      && fresh.posts.length === 2 && !fresh.heldBack;
+  })());
+  ok('an edition rebuilt under the same names is still left to the pin, and no list at all changes nothing', (() => {
+    const offered = edOf([withSecond(), other()]);
+    const rebuilt = edOf([storyOf({ headline: 'Another story entirely', display: 'Another story entirely' }), other()]);
+    return plan(offered, '/approve india-1', { current: rebuilt }).posts.length === 1
+      && plan(offered, '/approve india-1', {}).posts.length === 1
+      && plan(offered, '/approve india-1', { current: { ...rebuilt, id: 'some-other-edition' } }).posts.length === 1;
+  })());
+
+  /* The offer, kept true. */
+  const SHA1 = 'a'.repeat(40), SHA2 = 'b'.repeat(40);
+  const bodyAt = (sha, id) => `![x](https://raw.githubusercontent.com/o/r/${sha}/data/editions/${id}/india/1/slide-1.jpg)`;
+  ok('an offer names the commit and the edition it shows',
+    pinIn(bodyAt(SHA1, '2026-12-06-evening')).sha === SHA1 && pinIn(bodyAt(SHA1, '2026-12-06-evening')).edition === '2026-12-06-evening'
+    && pinIn('edition: 2026-12-06-evening') === null);
+  ok('an offer is out of date when its edition has changed since', (() => {
+    const open = [{ number: 114, body: bodyAt(SHA1, '2026-12-06-evening') }, { number: 116, body: bodyAt(SHA1, '2026-12-06-roundup') },
+                  { number: 35, body: 'edition: 2026-10-21' }];
+    const last = id => (id === '2026-12-06-evening' ? SHA2 : SHA1);
+    const stale = outOfDate(open, last);
+    return stale.length === 1 && stale[0].number === 114 && stale[0].sha === SHA2
+      && outOfDate(open, () => null).length === 0 && outOfDate(open, () => 'abc123').length === 0;
+  })());
+  ok('the offer says how one post is changed first', (() => {
+    const ed = edOf([withSecond(), other()]);
+    const issue = approvalIssue(ed, { owner: 'o', repo: 'r', sha: SHA1 });
+    return /To change one first/.test(issue.body) && /`\/more india-1`/.test(issue.body)
+      && /`\/picture india-1`/.test(issue.body) && /`\/nopicture india-1`/.test(issue.body) && /nothing is posted by that/.test(issue.body);
+  })());
+
+  /* A change to an edition that is not today's does not put it back on the phone. */
+  {
+    const { mkdtemp, mkdir: mk, writeFile: wf, readFile: rf, rm: del } = await import('node:fs/promises');
+    const { tmpdir } = await import('node:os');
+    const root = await mkdtemp(join(tmpdir(), 'dv-inplace-'));
+    try {
+      await mk(join(root, 'data/editions/2026-12-06-evening'), { recursive: true });
+      const pointer = JSON.stringify({ id: '2026-12-07', dir: 'data/editions/2026-12-07' });
+      await wf(join(root, LATEST), pointer); await wf(join(root, TODAY), pointer);
+      const ed = edOf([withSecond(), other()]);
+      withdraw(ed, 'india-2', 'wrong desk');
+      await saveInPlace(root, ed);
+      const back = await loadEd(root, '2026-12-06-evening');
+      ok('withdrawing from yesterday’s edition leaves the phone on today’s',
+        (await rf(join(root, LATEST), 'utf8')) === pointer && (await rf(join(root, TODAY), 'utf8')) === pointer
+        && back.sections[0].stories[1].withdrawn === 'wrong desk' && back.sections[0].posts.length === 1);
+    } finally { await del(root, { recursive: true, force: true }); }
+  }
+
+  /* The picture a site gives a story that has none. */
+  ok('a site’s stand-in picture is not a photograph',
+    ['https://www.thehindu.com/theme/images/og-image.png', 'https://staticprintenglish.theprint.in/wp-content/uploads/2025/07/PTI.jpg',
+     'https://x.com/images/no-image.png', 'https://x.com/uploads/fallback.jpg', 'https://x.com/uploads/2026/AP.jpg',
+     'https://x.com/static/images/share.png'].every(furniture));
+  ok('and a photograph filed under an agency’s name, or on a host called static, still is one',
+    !['https://x.com/wp-content/uploads/2026/12/pti-photo-of-flood.jpg', 'https://static.toiimg.com/photo/msid-136502267,imgsize-854444.cms',
+      'https://c.ndtvimg.com/2026-12/ozpr5cis1_manipur_625x300_06_December_26.png', 'https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/06/9.jpg',
+      'https://th-i.thgim.com/public/incoming/4b6x4p/article71783013.ece/alternates/LANDSCAPE_1200/Jamaica.jpg',
+      'http://p.imgci.com/db/PICTURES/CMS/329100/329193.jpg', 'https://x.com/photos/2026/apple-store-opens.jpg'].some(furniture));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

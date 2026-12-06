@@ -152,6 +152,15 @@ jobs:
             [ -n "$SHA" ] || { echo "no commit has ever carried edition $EDITION"; exit 1; }
             echo "edition $EDITION was offered at $SHA"
           fi
+          # The same edition as it stands on main this minute, kept aside
+          # before data/ is taken back to the approved commit. A story
+          # withdrawn, or a post the owner had changed, since the offer was
+          # made is not posted by words written against the offer — the
+          # planner decides that (automation/lib/plan.mjs), from this file.
+          mkdir -p work
+          git fetch -q origin main 2>/dev/null || true
+          git show "origin/main:data/editions/$EDITION/edition.json" > work/edition-now.json 2>/dev/null \
+            || rm -f work/edition-now.json
           git checkout "$SHA" -- data/
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
@@ -168,6 +177,7 @@ jobs:
             --edition "${{ steps.pin.outputs.edition }}" \
             --sha "${{ steps.at.outputs.sha }}" \
             --from "${{ steps.pin.outputs.from }}" \
+            --current work/edition-now.json \
             --out work/plan.json
           node -e "
             const p = require('./work/plan.json');
@@ -214,15 +224,28 @@ jobs:
               owner: context.repo.owner, repo: context.repo.repo,
               issue_number: context.issue.number, body });
             if ('${{ job.status }}' !== 'success') {
-              await say(`❌ That approval could not be acted on — see [the run](${run}). Nothing was posted.`);
+              // Why, when the planner said why: read from the file it wrote,
+              // never pasted into this script.
+              let why = '';
+              try { why = require('fs').readFileSync(`${process.env.GITHUB_WORKSPACE}/work/plan-error.txt`, 'utf8').trim(); } catch (e) {}
+              await say(`❌ That approval could not be acted on — see [the run](${run}). Nothing was posted.`
+                + (why ? `\n\n${why}` : ''));
               return;
             }
             let when = {};
             try { when = require(`${process.env.GITHUB_WORKSPACE}/work/when.json`); } catch (e) {}
+            // A post that was withdrawn or changed after the offer was made
+            // is not among them, and the owner is told which.
+            let back = '';
+            try {
+              const p = require(`${process.env.GITHUB_WORKSPACE}/work/plan.json`);
+              if ((p.heldBack || []).length)
+                back = `Not posted: ${p.heldBack.map(h => `\`${h.id}\` — ${h.why}`).join('; ')}.`;
+            } catch (e) {}
             // Going out now: the publishing job says so in a moment.
-            if (!when.held) return;
+            if (!when.held) { if (back) await say(back); return; }
             const what = process.env.LABELS || 'the post';
-            await say(`🕖 Approved: **${what}**.\n\nGoes out at **${when.say}**.`
+            await say(`🕖 Approved: **${what}**.\n\nGoes out at **${when.say}**.` + (back ? `\n\n${back}` : '')
               + `\n\nTo stop it, cancel [this run](${run}). To post it this minute instead,`
               + ` approve it again with \`now\` on the end.`);
 
@@ -381,6 +404,15 @@ jobs:
             [ -n "$SHA" ] || { echo "no commit has ever carried edition $EDITION"; exit 1; }
             echo "edition $EDITION was offered at $SHA"
           fi
+          # The same edition as it stands on main this minute, kept aside
+          # before data/ is taken back to the approved commit. A story
+          # withdrawn, or a post the owner had changed, since the offer was
+          # made is not posted by words written against the offer — the
+          # planner decides that (automation/lib/plan.mjs), from this file.
+          mkdir -p work
+          git fetch -q origin main 2>/dev/null || true
+          git show "origin/main:data/editions/$EDITION/edition.json" > work/edition-now.json 2>/dev/null \
+            || rm -f work/edition-now.json
           git checkout "$SHA" -- data/
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
@@ -397,6 +429,7 @@ jobs:
             --edition "${{ steps.pin.outputs.edition }}" \
             --sha "${{ steps.at.outputs.sha }}" \
             --from "${{ steps.pin.outputs.from }}" \
+            --current work/edition-now.json \
             --out work/plan.json
           node -e "
             const p = require('./work/plan.json');

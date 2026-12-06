@@ -1342,5 +1342,74 @@ ok('reaching the library reports the articles as read', (() => {
     /href="read\/"/.test(app) && /new URL\('read\/', location\.href/.test(app) && /id="copyRead"/.test(app));
 }
 
+/* ── Changing a post that is on offer ────────────────────────────
+ *
+ * The owner can ask for one post to be changed before it is posted — more
+ * of the story, another picture, no picture. That is a workflow that
+ * writes to an edition at a person's word, so it is held to what the
+ * correction is held to: the owner only, the words never in a shell, no
+ * way to reach the account — and it must leave the offer showing what it
+ * made, or an approval would post the cards it had just replaced. */
+try { docs['revise.yml'] = load('revise.yml'); ok('revise.yml parses', true); }
+catch (e) { ok('revise.yml parses', false, e.message); }
+try { docs['reoffer.yml'] = load('reoffer.yml'); ok('reoffer.yml parses', true); }
+catch (e) { ok('reoffer.yml parses', false, e.message); }
+{
+  const rev = docs['revise.yml'], job = rev?.jobs?.revise, gate = job?.if || '';
+  const steps = job?.steps || [];
+  const runs = steps.filter(st => typeof st.run === 'string');
+  ok('a post is changed only at the owner’s word', (() => {
+    // Both ways of asking name the owner, and there is no third way.
+    return /github\.event\.comment\.user\.login == github\.repository_owner/.test(gate)
+      && /github\.event\.issue\.user\.login == github\.repository_owner/.test(gate)
+      && Object.keys(on(rev) || {}).sort().join() === 'issue_comment,issues';
+  })());
+  ok('by comment, only on an open approval issue',
+    /issue\.state == 'open'/.test(gate) && /awaiting-approval/.test(gate));
+  ok('it answers to its own three words and not to /approve',
+    ['/more', '/picture', '/nopicture'].every(w => gate.includes(`'${w}'`)) && !/approve'/.test(gate));
+  ok('changing a post cannot post to Instagram',
+    !JSON.stringify(rev).includes('IG_') && !JSON.stringify(rev).includes('publish.mjs')
+    && !JSON.stringify(rev).includes('secrets.'));
+  ok('the owner’s words never pass through a shell',
+    !runs.some(st => /github\.event\.(comment\.body|issue\.title|issue\.body)/.test(st.run))
+    && runs.some(st => /revise\.mjs .*--words-file work\/words\.txt/.test(st.run))
+    && !runs.some(st => /\$\{\{\s*steps\.ask\.outputs/.test(st.run)));
+  ok('the edition’s name is checked before it is used as one',
+    steps.some(st => /\^\[A-Za-z0-9_\.-\]\+\$/.test(st.with?.script || '')));
+  ok('it pushes only the edition it changed, through the retrying helper',
+    runs.some(st => /push-data\.sh "[^"]+" "data\/editions\/\$EDITION"/.test(st.run))
+    && !runs.some(st => /git push/.test(st.run)));
+  ok('it waits its turn with the builds, and a skipped run does not',
+    job?.concurrency?.group === docs['daily.yml']?.concurrency?.group && !rev?.concurrency);
+  ok('the offer is rewritten to show what was made', (() => {
+    const at = n => steps.findIndex(st => n.test(st.run || st.with?.script || ''));
+    const pushed = at(/push-data\.sh/), worked = at(/dv\.mjs reoffer/), wrote = at(/issues\.update\(\{[^}]*u\.number/);
+    return pushed >= 0 && worked > pushed && wrote > worked;
+  })());
+  ok('the owner is answered whichever way it went, from the file the stage wrote', (() => {
+    const say = steps.find(st => /Say what was done/.test(st.name || ''));
+    return say?.if === 'always()' && /work\/revise\.json/.test(say.with?.script || '')
+      && /Nothing was posted/.test(say.with?.script || '');
+  })());
+
+  const re = docs['reoffer.yml'];
+  ok('an edition changed by hand rewrites its offer',
+    (on(re)?.push?.paths || []).includes('data/editions/**/edition.json')
+    && Object.values(re?.jobs || {}).flatMap(j => j.steps || []).some(st => /dv\.mjs reoffer/.test(st.run || '')));
+  ok('keeping the offer true writes nothing to the repository and cannot post',
+    re?.permissions?.contents === 'read' && !JSON.stringify(re).includes('IG_')
+    && !JSON.stringify(re).includes('secrets.') && !JSON.stringify(re).includes('git push')
+    && !JSON.stringify(re).includes('push-data'));
+
+  /* And the approval itself: words written against an offer that has since
+     had a story withdrawn, or a post changed, do not post that post. */
+  ok('an approval is read against the edition as it stands on main', (() => {
+    const both = ['decide', 'publish'].map(j => a?.jobs?.[j]?.steps || []);
+    return both.every(st => st.some(x => /git show "origin\/main:data\/editions\/\$EDITION\/edition\.json" > work\/edition-now\.json/.test(x.run || ''))
+      && st.some(x => /dv\.mjs plan[\s\S]*--current work\/edition-now\.json/.test(x.run || '')));
+  })());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

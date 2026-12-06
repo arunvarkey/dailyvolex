@@ -276,6 +276,12 @@ function dailyIssueAt(edition, { raw, read }, detail) {
             ? `Add \`reel\` to post the reel as well — \`/approve ${first ? first.id : 'india'} reel\`.`
               + ' A reel never goes out on its own, because Instagram accepts no description on one.'
             : '',
+          /* One post can be changed before it is posted (lib/revise.mjs).
+             One line for all of them: a link a post would not fit in a
+             body that is already cut down to fit. */
+          `**To change one first**, comment \`/more ${eg}\` (one more card, from the article),`
+            + ` \`/picture ${eg}\` (another newsroom’s picture, or none) or \`/nopicture ${eg}\`.`
+            + ' It is drawn again and this list is rewritten; nothing is posted by that.',
         ].filter(Boolean).join('\n');
       })(),
       'Anything else, or no reply, and nothing is posted. Close this issue to discard it.',
@@ -461,6 +467,40 @@ export function editionIdIn(body) {
   if (url) return url[1];
   const named = text.match(/\bedition:\s*([A-Za-z0-9_.-]+)/i);
   return named ? named[1] : null;
+}
+
+/* The commit and the edition an offer shows: every card in its body is
+   fetched from that commit, and an approval by comment posts from it. */
+export function pinIn(body) {
+  const m = String(body || '').match(
+    /raw\.githubusercontent\.com\/[^/\s]+\/[^/\s]+\/([0-9a-f]{40})\/data\/editions\/([A-Za-z0-9_.-]+)\//i);
+  return m ? { sha: m[1].toLowerCase(), edition: m[2] } : null;
+}
+
+/* The open offers that no longer show what main holds.
+ *
+ * An offer is written when its edition is built, and rewritten when
+ * stories are added. It was NOT rewritten when a story was withdrawn or a
+ * card corrected between two builds — so for the rest of that hour, and
+ * for the whole night after the last build of the day, the list on GitHub
+ * went on offering what had been taken back, pinned to the commit where it
+ * still stood. On 2026-12-06 three withdrawn stories sat in the open offer
+ * that way; any of them could have been approved by a comment.
+ *
+ *   open         [{ number, body }] — the open issues awaiting approval
+ *   lastChange   edition id → the commit that last changed that edition
+ *
+ * Returns [{ number, edition, sha }]: which to rewrite, and at what commit.
+ */
+export function outOfDate(open = [], lastChange = () => null) {
+  const out = [];
+  for (const issue of open || []) {
+    const pin = issue && issue.number != null ? pinIn(issue.body) : null;
+    if (!pin) continue;
+    const now = String(lastChange(pin.edition) || '').toLowerCase();
+    if (/^[0-9a-f]{40}$/.test(now) && now !== pin.sha) out.push({ number: Number(issue.number), edition: pin.edition, sha: now });
+  }
+  return out;
 }
 
 /* The breaking offers still open, and which of them are finished with.

@@ -450,6 +450,10 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .tp-body{display:flex;flex-direction:column;gap:.5rem;padding:0 .55rem .6rem}
 .today-post.is-posted:not([open]){opacity:.7}
 .tp-row{display:flex;gap:.4rem}
+.tp-change{margin-top:.7rem;padding-top:.6rem;border-top:1px solid var(--ui-border)}
+.tp-changehead{margin:0 0 .4rem;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ui-muted,var(--ui-text));opacity:.75}
+.tp-change a.today-btn{text-decoration:none}
+.tp-change .today-whennote{margin-top:.55rem}
 .tp-row .today-btn{flex:1;margin-top:0;padding:.5rem .3rem;font-size:.66rem;font-weight:600}
 .field label.today-btn{text-transform:none;letter-spacing:0;color:var(--ui-text);cursor:pointer}
 .tp-cap>summary{cursor:pointer;font-size:.66rem;font-weight:700;color:var(--ui-muted);
@@ -1561,7 +1565,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-05-u'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-06-b'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5630,7 +5634,11 @@ async function loadToday() {
      every card of every post again — thirty-odd images over mobile data,
      each time the app came back from GitHub. An edition's files do not
      change unless it is rebuilt, and then its build time does. */
-  const v = '?v=' + encodeURIComponent(data.builtAt || data.id || '');
+  /* …and afresh when a post has been drawn again since: a card changed at
+     the owner's word (or corrected) has the same address as the one it
+     replaces, and a phone that kept the old one would show a change that
+     had not happened. */
+  const v = '?v=' + encodeURIComponent(data.revisedAt || data.builtAt || data.id || '');
 
   /* The run produces a post per section, so the phone shows all of them —
      it used to show only the first, with the other four silently invisible.
@@ -5696,6 +5704,15 @@ async function loadToday() {
     `https://github.com/${REPO}/issues/new`
     + `?title=${encodeURIComponent('/approve ' + words)}`
     + `&body=${encodeURIComponent(`edition: ${data.id}\n\nApproved from the DailyVolex app.`)}`;
+
+  /* Changing one post before it is posted — more of the story, another
+     picture, no picture (automation/lib/revise.mjs). Asked the way an
+     approval is: GitHub is handed an issue with the words as its title, and
+     the owner taps Create. The workflow that answers cannot post. */
+  const changeUrl = (what, id) =>
+    `https://github.com/${REPO}/issues/new`
+    + `?title=${encodeURIComponent('/' + what + ' ' + id)}`
+    + `&body=${encodeURIComponent(`edition: ${data.id}\n\nAsked from the DailyVolex app. Nothing is posted by this.`)}`;
 
   /* Already published, so it is not offered again.
    *
@@ -6057,6 +6074,20 @@ async function loadToday() {
             slides.length > 1 ? `${slides.length} cards` : 'the card'}</button>` : ''}
           ${done ? '' : edit}
         </div>
+        ${done || held || sent || post.kind === 'correction' ? '' : `<div class="tp-change">
+          <p class="tp-changehead">Change this post first</p>
+          <div class="tp-row">
+            <a class="today-btn ghost" data-change="more" target="_blank" rel="noopener"
+               href="${changeUrl('more', post.id)}">More detail</a>
+            ${st0.photo && !st0.noPhoto ? `<a class="today-btn ghost" data-change="picture" target="_blank" rel="noopener"
+               href="${changeUrl('picture', post.id)}">Change picture</a>
+            <a class="today-btn ghost" data-change="nopicture" target="_blank" rel="noopener"
+               href="${changeUrl('nopicture', post.id)}">No picture</a>` : ''}
+          </div>
+          <p class="today-whennote">Each opens GitHub with the request filled in — press the green <b>Create</b>
+            button there. The post is drawn again in about two minutes and nothing is posted; come back
+            and refresh to see it. <b>More detail</b> adds a card with the next lines of the article.</p>
+        </div>`}
       </div>
     </details>`;
   };

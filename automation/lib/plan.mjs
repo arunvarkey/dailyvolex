@@ -43,7 +43,7 @@ const WORDS = { ALL: 'all', REEL: 'reel', NOW: 'now' };
  */
 export function plan(edition, comment, {
   owner = null, repo = null, sha = null, exists = () => true, fromOffer = true,
-  now = Date.now(),
+  now = Date.now(), current = null,
 } = {}) {
   const available = allPosts(edition);
   /* The posts that stand on their own: a story's cards, the round-up's
@@ -124,6 +124,48 @@ export function plan(edition, comment, {
     });
   }
 
+  /* Not what has been taken back, or changed, since this was offered.
+   *
+   * An approval posts what the offer showed — the edition at the commit the
+   * offer was made at. That is right against a rebuild, and wrong against
+   * the two things that are done to an edition on purpose after it is
+   * offered: a story is withdrawn (lib/edition.mjs), or a post is drawn
+   * again at the owner's word (lib/revise.mjs). The offer is rewritten when
+   * either happens; an approval written against the old one — a page left
+   * open, or the minute in between — would have posted the story that was
+   * taken back, or the cards the owner had just asked to have changed.
+   *
+   * `current` is the same edition as it stands on main. A post whose story
+   * is withdrawn there, or has been changed there since, is not posted by
+   * these words; the rest are. A post that is another story there (the
+   * edition was rebuilt under the same names) is left to the pin, as before.
+   */
+  const heldBack = [];
+  if (current && current.id === edition.id) {
+    const storiesOf = ed => (ed.sections || []).flatMap(sec => sec.stories || []);
+    const storyOf = (ed, p) => storiesOf(ed).find(st => (st.display || st.headline) === p.story) || null;
+    chosen = chosen.filter(p => {
+      if (p.kind !== 'carousel') return true;
+      const stands = storyOf(current, p), offered = storyOf(edition, p);
+      if (!stands) return true;
+      if (stands.withdrawn) { heldBack.push({ id: p.id, why: `withdrawn since this was offered — ${stands.withdrawn}` }); return false; }
+      if ((Number(stands.revised) || 0) !== (Number(offered?.revised) || 0)) {
+        heldBack.push({ id: p.id, why: 'changed since this was offered — it is in the list as it is now; approve it there' });
+        return false;
+      }
+      return true;
+    });
+    // And a reel goes with its cards or not at all.
+    const kept = new Set(chosen.filter(p => p.kind === 'carousel').map(p => p.section + '/' + p.id));
+    if (heldBack.length) chosen = chosen.filter(p => p.kind !== 'reel'
+      || [...kept].some(k => k.startsWith(p.section + '/')));
+    if (!chosen.length) return {
+      error: `nothing to post: ${heldBack.map(h => `${h.id} was ${h.why}`).join('; ')}`,
+    };
+  }
+  const heldBackNote = heldBack.length
+    ? `Not posted: ${heldBack.map(h => `\`${h.id}\` — ${h.why}`).join('; ')}. ` : '';
+
   const missing = [];
   const out = chosen.map(p => {
     for (const f of [...p.files, p.caption, p.alts, p.commentFile].filter(Boolean))
@@ -178,7 +220,8 @@ export function plan(edition, comment, {
     remaining: left.map(p => ({ id: p.id, label: p.story || p.sectionLabel })),
     /* Written here rather than in the workflow, because what `/approve`
        means is decided in this file and nowhere else. */
-    remainingNote: !left.length ? ''
+    ...(heldBack.length ? { heldBack } : {}),
+    remainingNote: heldBackNote + (!left.length ? ''
       : fromOffer
         ? `Still offered — comment ${left.map(p => `\`/approve ${p.id}\``).join(' · ')}`
           + `, or \`/approve all\` for the rest.`
@@ -187,7 +230,7 @@ export function plan(edition, comment, {
            comment on the wrong issue: the gate requires an open, labelled
            offer, so a comment on this one does nothing at all. */
         : `${left.length} post${left.length === 1 ? '' : 's'} still offered`
-          + ` — tap another on the phone, or comment on the approval issue.`,
+          + ` — tap another on the phone, or comment on the approval issue.`),
 
     /* Whether the issue this came from should be closed now.
      *

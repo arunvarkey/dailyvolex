@@ -282,9 +282,9 @@ export function outsideSpeech(sentences) {
 
 /* An article's sentences, top first, with a null wherever the run is
    broken: a paragraph that is not prose — a cross-head, a caption. */
-function sentencesOfBody(body) {
+function sentencesOfBody(body, further = 0) {
   const out = [];
-  const look = body?.whole === false ? LOOK_UNCUT : body?.sure === false ? LOOK_UNSURE : LOOK;
+  const look = further || (body?.whole === false ? LOOK_UNCUT : body?.sure === false ? LOOK_UNSURE : LOOK);
   for (const paragraph of body?.paragraphs || []) {
     if (out.filter(Boolean).length >= look) break;
     const text = withoutBodyDateline(withoutDateline(String(paragraph || '').trim()));
@@ -308,7 +308,7 @@ function threadOf(body, headline) {
    were written and puts on the card the ones that add to it — keeping track
    of whether the sentence before is on the card (or says what the card
    already says), because some sentences cannot be printed without it. */
-function taking({ chosen, headline, avoid, most, room }) {
+function taking({ chosen, headline, avoid, most, room, earlier = [] }) {
   const used = () => chosen.reduce((n, c) => n + c.length, 0);
   const same = (c, s) => c === s || overlap(c, s) > 0.6 || norm(c).includes(norm(s)) || norm(s).includes(norm(c));
   /* `again`: how much of a sentence can be on the card already before it is
@@ -334,13 +334,16 @@ function taking({ chosen, headline, avoid, most, room }) {
         const on = new Set([...thread, ...chosen.flatMap(c => [...threadWords(c)])]);
         if (![...threadWords(s)].some(w => on.has(w))) { before = 0; continue; }
       }
+      // Said already on a card before this one (`earlier`): it is not said
+      // again, and it is not the line above either — a card is read alone.
+      if (earlier.some(c => same(c, s) || overlap(c, s) >= again)) { before = SAID; continue; }
       // Said already — by a line that is on the card, or by the headline.
       const twin = chosen.findIndex(c => same(c, s) || overlap(c, s) >= again);
       if (twin >= 0) { before = twin === chosen.length - 1 ? PRINTED : SAID; continue; }
       if (sameThing(s, headline) || overlap(s, headline) >= againHeadline) { before = SAID; continue; }
       if (!standsOnACard(s, { max: chosen.length ? max : Math.min(max, firstMax) })
           || namesAnOutlet(s, avoid) || citesANewsroom(s)
-          || disagrees(s, [headline, ...chosen])) { before = 0; continue; }
+          || disagrees(s, [headline, ...earlier, ...chosen])) { before = 0; continue; }
       /* And the first line on a card leans on nothing, whatever came before
          it in the article: "However, artists from abroad get no such
          restrictions." was a card's only line. */
@@ -413,6 +416,37 @@ export function fromTheArticle(body, headline, { avoid = [], most = MOST_LINES, 
   return chosen;
 }
 const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/* ── More, when the owner asks for it ─────────────────────────────
+ *
+ * A post says two things: the headline, and up to three sentences under
+ * it. For most stories that is the post. For some the owner wants the
+ * reader to have more of it — and the article has more.
+ *
+ * So, asked, a card is added after the second: the next sentences of the
+ * same article, further down than the second card looked, by the same
+ * rules and through the same loop — nothing an outlet did not publish,
+ * nothing that names one, nothing that leans on a sentence the card does
+ * not carry. A card is read alone (it is sent on alone), so its first line
+ * leans on nothing, however the article ran.
+ *
+ * Only from an article the newsroom itself declared the text of. Where the
+ * paragraphs were found by the page's layout alone, the top of them is
+ * safe enough for a second card and the rest is not known to be the
+ * article at all.
+ *
+ *   printed   every line the post's cards already carry
+ * Returns the new card's lines, or [] when the article has no more to give.
+ */
+export const LOOK_FURTHER = 18;
+export function moreFromTheArticle(body, headline, { printed = [], avoid = [], most = MOST_LINES, room = ROOM } = {}) {
+  const chosen = [];
+  if (!body?.paragraphs?.length || body.sure === false || body.whole === false) return chosen;
+  const earlier = (printed || []).map(l => String(l || '').trim()).filter(Boolean);
+  taking({ chosen, headline, avoid, most, room, earlier })(sentencesOfBody(body, LOOK_FURTHER),
+    { max: BODY_MAX, again: 0.5, againHeadline: 0.6 });
+  return chosen;
+}
 
 /* ── What is picked out ───────────────────────────────────────────
  *

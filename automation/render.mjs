@@ -13,7 +13,7 @@
  */
 
 import { createServer } from 'node:http';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { readFileSync, renameSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, extname, normalize, basename } from 'node:path';
@@ -141,7 +141,10 @@ async function mapWithLimit(list, limit, fn) {
 function dropDuplicatePhotos(stories) {
   const seen = new Set();
   for (const s of stories) {
-    const id = s.photo?.pageUrl || s.photo?.path;
+    /* By the picture's own address first. Two stories whose articles name
+       the very same file have not got the same photograph by chance: it is
+       the one their site gives to any story that has none. */
+    const id = s.photo?.url || s.photo?.pageUrl || s.photo?.path;
     if (!id) continue;
     if (seen.has(id)) {
       console.log(`  dropped a repeated photograph on "${(s.display || '').slice(0, 40)}…"`);
@@ -203,9 +206,16 @@ export async function articlePhotos(story, { fetchImpl, pages = null } = {}) {
   return out;
 }
 
+/* The pictures of this story the owner has said do not fit it
+   (lib/revise.mjs), each named by the article it came from — every size of
+   one photograph is still that photograph. */
+const passedOver = story => new Set((story?.photoPassed || []).filter(Boolean));
+const isPassed = (passed, c) => passed.has(c.pageUrl) || passed.has(c.link) || passed.has(c.url) || passed.has(c.feedImage);
+
 export async function findPhoto(story, opts) {
+  const passed = passedOver(story);
   if (!opts.noArticlePhotos) {
-    const carried = carriersOf(story);
+    const carried = carriersOf(story).filter(c => !isPassed(passed, c));
 
     /* The feed's own picture first of all. It costs nothing — the feed was
        already fetched — and it cannot be refused: NDTV answers 403 to a
@@ -239,12 +249,19 @@ export async function findPhoto(story, opts) {
       };
     }
 
-    const fromArticles = await articlePhotos(story, opts);
+    const fromArticles = (await articlePhotos(story, opts)).filter(c => !isPassed(passed, c));
     if (fromArticles.length) return {
       image: { ...fromArticles[0], alternatives: fromArticles.slice(1) },
       query: '(the article)', error: null, triedArticles: true,
     };
   }
+
+  /* Once a picture has been passed over, the next one is another newsroom's
+     photograph of this story or it is nothing. The library's pictures are
+     pictures of a subject, not of the story — the kind least likely to fit
+     where the story's own did not. */
+  if (passed.size) return { image: null, query: '(another newsroom’s photograph)',
+    error: 'no other newsroom has a picture of it', triedArticles: true };
 
   // The sensitivity rule applies to the LIBRARY only, and deliberately. It
   // exists because a stock photograph of an identifiable person under a story
@@ -263,11 +280,13 @@ export async function findPhoto(story, opts) {
   return { ...fromLibrary, triedArticles: !opts.noArticlePhotos };
 }
 
-async function imageFor(story, index, opts, dir = '') {
+export async function imageFor(story, index, opts, dir = '') {
   if (opts.noPhotos) return null;
   // A correction gets no photograph. There is no picture of being wrong, and
   // a stock image under one reads as an attempt to soften it.
   if (story.kind === 'correction') return null;
+  // Nor a story the owner said goes out without one (lib/revise.mjs).
+  if (story.noPhoto) { story.photoError = 'no picture — the owner’s choice'; return null; }
 
   const found = await findPhoto(story, opts);
   if (!found.image) {
@@ -340,6 +359,16 @@ async function imageFor(story, index, opts, dir = '') {
                // record of what was published is honest about it.
                from: cand.licence === 'publisher' ? 'article' : 'library' };
 
+      /* A small square is a badge, not a news photograph: a site's logo,
+         an agency's initials, an author's face. Two of them were on cards
+         on 2026-12-06, 400 and 600 pixels a side, used because nothing
+         bigger had turned up — which is what "held" is for, and is the
+         wrong thing to do with a logo. Not held; a card without a picture
+         is a better card. */
+      if (size && size.width === size.height && size.width <= 800) {
+        failures.push(`${size.width}×${size.height}, square — a badge, not a photograph`);
+        continue;
+      }
       const small = tooSmall(size);
       if (small) { failures.push(small); hold(got); continue; }
 
@@ -373,7 +402,8 @@ async function imageFor(story, index, opts, dir = '') {
    * It runs here rather than up front because it costs a request per outlet,
    * and on most stories the feed picture is fine. */
   if (held && !found.triedArticles && !opts.noArticlePhotos) {
-    const more = (await articlePhotos(story, opts)).filter(c => !usedPhotos.has(c.url));
+    const more = (await articlePhotos(story, opts))
+      .filter(c => !usedPhotos.has(c.url) && !isPassed(passedOver(story), c));
     if (more.length) {
       console.log(`  the feed only offered ${held.size} — reading ${more.length}`
         + ' picture(s) off the article pages');
@@ -398,9 +428,11 @@ async function imageFor(story, index, opts, dir = '') {
   return null;
 }
 
-async function main() {
+/* How the cards are drawn — the same for a whole edition and for one post
+   of it drawn again (automation/revise.mjs). */
+export function renderOptions() {
   const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
-  const opts = {
+  return {
     layout: arg('layout', 'breaking'),
     theme:  arg('theme', 'paper'),
     ratio:  arg('ratio', '4:5'),       // 4:5 is the largest Instagram feed size
@@ -426,9 +458,71 @@ async function main() {
     noArticlePhotos: process.argv.includes('--no-article-photos'),
     pages: WORK_PAGES,
   };
+}
 
-  const edition = await load(ROOT, arg('edition'));
+/* One story's post: every card of it drawn, described and recorded.
+ *
+ * `keepLead` leaves the first card as it is on disk. A change to the cards
+ * after it — more of the story, asked for by the owner — is no reason to
+ * fetch its photograph again, and a photograph fetched again is not always
+ * the same photograph.
+ */
+export async function drawPost(edition, section, story, n, { port, opts, keepLead = false } = {}) {
   const outDir = join(ROOT, dirFor(edition.id));
+  const dir = `${section.id}/${n}`;
+  let fontWarnings = 0;
+  // Every decision about every card, made in one pure call before a
+  // single pixel is drawn.
+  const specs = composeStoryPost(story, { ...opts, label: section.label });
+
+  await mkdir(join(outDir, dir), { recursive: true });
+  const files = [];
+  for (const [c, spec] of specs.entries()) {
+    const name = `slide-${c + 1}.jpg`;
+    files.push(`${dirFor(edition.id)}/${dir}/${name}`);
+    if (keepLead && c === 0 && existsSync(join(outDir, dir, name))) { console.log(`kept ${dir}/${name}`); continue; }
+    const slide = await renderUrl(cardUrl(port, spec), c);
+    await writeFile(join(outDir, dir, name), slide.bytes);
+    console.log(`rendered ${dir}/${name}  ${slide.dims.w}x${slide.dims.h}`
+      + `  ${(slide.bytes.length / 1024).toFixed(0)} KB  ${spec.kind}`
+      + (slide.fontsOk === false ? '  !! WEB FONTS DID NOT LOAD' : '')
+      // The page knows whether its picture arrived and nothing else
+      // can tell: a card without one is a valid card. Eight stories
+      // went out bare for a whole run with not a line in this log.
+      + (spec.params?.img && slide.imageReady !== true ? '  !! PHOTO DID NOT LOAD' : '')
+      + (slide.jsErrors.length ? `  (page errors: ${slide.jsErrors.join(' | ')})` : ''));
+    if (slide.fontsOk === false) fontWarnings++;
+  }
+  // A post drawn again with fewer cards leaves none of the old ones behind.
+  for (let k = specs.length + 1; existsSync(join(outDir, dir, `slide-${k}.jpg`)); k++)
+    await rm(join(outDir, dir, `slide-${k}.jpg`), { force: true });
+
+  // A news account that publishes images without alt text shuts blind
+  // readers out of the news. Written beside the slides, in slide order,
+  // so it reaches the publisher without going through a shell.
+  await writeFile(join(outDir, dir, 'alt.json'),
+                  JSON.stringify(specs.map(x => x.alt), null, 2) + '\n', 'utf8');
+
+  attachPost(edition, section.id, {
+    kind: 'carousel',
+    id: `${section.id}-${n}`,
+    story: story.display || story.headline,
+    files,
+    cover: files[0],
+    alts: `${dirFor(edition.id)}/${dir}/alt.json`,
+    // caption.mjs fills this in; validate() refuses an edition without it.
+    caption: '',
+    // A correction is attached to the post it corrects, so whoever finds
+    // the mistake finds the correction with it.
+    commentOn: story?.corrects?.mediaId || '',
+    commentFile: story?.corrects?.commentFile || '',
+  });
+  return { specs, files, fontWarnings };
+}
+
+async function main() {
+  const opts = renderOptions();
+  const edition = await load(ROOT, arg('edition'));
   let fontWarnings = 0;
 
   const { server, port } = await serve(ROOT);
@@ -474,48 +568,7 @@ async function main() {
         const dir = `${section.id}/${n}`;
         if (story.withdrawn) { console.log(`passed over ${dir} — withdrawn: ${story.withdrawn}`); continue; }
         if (kept.has(story)) { console.log(`kept ${dir} — already drawn`); continue; }
-        // Every decision about every card, made in one pure call before a
-        // single pixel is drawn.
-        const specs = composeStoryPost(story, { ...opts, label: section.label });
-
-        await mkdir(join(outDir, dir), { recursive: true });
-        const files = [];
-        for (const [c, spec] of specs.entries()) {
-          const slide = await renderUrl(cardUrl(port, spec), c);
-          const name = `slide-${c + 1}.jpg`;
-          await writeFile(join(outDir, dir, name), slide.bytes);
-          files.push(`${dirFor(edition.id)}/${dir}/${name}`);
-          console.log(`rendered ${dir}/${name}  ${slide.dims.w}x${slide.dims.h}`
-            + `  ${(slide.bytes.length / 1024).toFixed(0)} KB  ${spec.kind}`
-            + (slide.fontsOk === false ? '  !! WEB FONTS DID NOT LOAD' : '')
-            // The page knows whether its picture arrived and nothing else
-            // can tell: a card without one is a valid card. Eight stories
-            // went out bare for a whole run with not a line in this log.
-            + (spec.params?.img && slide.imageReady !== true ? '  !! PHOTO DID NOT LOAD' : '')
-            + (slide.jsErrors.length ? `  (page errors: ${slide.jsErrors.join(' | ')})` : ''));
-          if (slide.fontsOk === false) fontWarnings++;
-        }
-
-        // A news account that publishes images without alt text shuts blind
-        // readers out of the news. Written beside the slides, in slide order,
-        // so it reaches the publisher without going through a shell.
-        await writeFile(join(outDir, dir, 'alt.json'),
-                        JSON.stringify(specs.map(x => x.alt), null, 2) + '\n', 'utf8');
-
-        attachPost(edition, section.id, {
-          kind: 'carousel',
-          id: `${section.id}-${n}`,
-          story: story.display || story.headline,
-          files,
-          cover: files[0],
-          alts: `${dirFor(edition.id)}/${dir}/alt.json`,
-          // caption.mjs fills this in; validate() refuses an edition without it.
-          caption: '',
-          // A correction is attached to the post it corrects, so whoever finds
-          // the mistake finds the correction with it.
-          commentOn: story?.corrects?.mediaId || '',
-          commentFile: story?.corrects?.commentFile || '',
-        });
+        fontWarnings += (await drawPost(edition, section, story, n, { port, opts })).fontWarnings;
       }
     }
   } finally {

@@ -194,6 +194,24 @@ try {
   ok('an open post shows every card it would post',
     await js(`${rows}[0].open && ${rows}[0].querySelectorAll('.today-slides img').length`)
       === offered[0].files.length);
+  /* Changing one post first: more of the story, another picture, none.
+     Each is a link that hands GitHub an issue to open, as Approve is. */
+  ok('an open post offers to be changed first, by an issue the owner opens',
+    await js(`(() => { const row = ${rows}[0], id = row.dataset.id;
+      const a = row.querySelector('.tp-change a[data-change="more"]');
+      if (!a) return false;
+      const u = new URL(a.href);
+      return u.pathname.endsWith('/issues/new') && u.searchParams.get('title') === '/more ' + id
+        && /^edition: \\S+/.test(u.searchParams.get('body')) && /Nothing is posted/.test(u.searchParams.get('body'))
+        && a.target === '_blank'; })()`));
+  ok('the picture can be changed or taken off only where there is one',
+    await js(`${rows}.every(row => { const st = (window.__todayPosts || []).find(p => p.id === row.dataset.id);
+      const has = !!(st && st.stories && st.stories[0] && st.stories[0].photo && !st.stories[0].noPhoto);
+      const box = row.querySelector('.tp-change');
+      if (!box) return true;
+      const pic = box.querySelector('a[data-change="picture"]'), none = box.querySelector('a[data-change="nopicture"]');
+      return has ? (!!pic && !!none && new URL(none.href).searchParams.get('title') === '/nopicture ' + row.dataset.id)
+                 : (!pic && !none); })`));
   ok('the approve button comes straight after the cards and what to check',
     await js(`(() => { const b = ${rows}[0].querySelector('.tp-body');
       const kids = [...b.children].map(c => c.className);

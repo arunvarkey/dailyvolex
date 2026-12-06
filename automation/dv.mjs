@@ -33,7 +33,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readJson } from './lib/store.mjs';
 import { load, validate, posts, prune, KEEP_EDITIONS, catchUp, idsIn, regularId } from './lib/edition.mjs';
-import { approvalIssue, warningsFor, superseded, openOfferFor, breakingOffers } from './lib/offer.mjs';
+import { approvalIssue, warningsFor, superseded, openOfferFor, breakingOffers, outOfDate } from './lib/offer.mjs';
 import { plan } from './lib/plan.mjs';
 import { record } from './lib/ledger.mjs';
 import { decide, sayWhen, indiaClock, GAP_MINUTES } from './lib/timing.mjs';
@@ -115,6 +115,34 @@ async function cmdOffer() {
   await write(arg('out'), update ? { ...issue, update } : issue);
 }
 
+/* Make the open offers say what main says: `dv.mjs reoffer --open
+   work/open-issues.json --out work/reoffer.json`. Which of them are out of
+   date is decided in lib/offer.mjs; this finds each edition's last commit
+   and writes the issue again at it. The workflow carries the answer out. */
+async function cmdReoffer() {
+  const { execFileSync } = await import('node:child_process');
+  const open = await readJson(join(ROOT, arg('open', 'work/open-issues.json')), []);
+  const lastChange = id => {
+    if (!/^[A-Za-z0-9_.-]+$/.test(String(id))) return null;
+    try {
+      return execFileSync('git', ['log', '-1', '--format=%H', '--', `data/editions/${id}`],
+        { cwd: ROOT, encoding: 'utf8' }).trim() || null;
+    } catch { return null; }
+  };
+  const update = [];
+  for (const stale of outOfDate(Array.isArray(open) ? open : [], lastChange)) {
+    let edition;
+    try { edition = await load(ROOT, stale.edition); } catch { continue; }      // pruned: nothing to show
+    // A correction's offer carries who asked for it, which is not on disk.
+    if (edition.kind === 'correction' || validate(edition).length) continue;
+    const issue = approvalIssue(edition, { ...repoSlug(), sha: stale.sha, read });
+    update.push({ number: stale.number, edition: stale.edition, sha: stale.sha, title: issue.title, body: issue.body });
+    console.log(`#${stale.number} (${stale.edition}) is rewritten at ${stale.sha.slice(0, 7)}`);
+  }
+  if (!update.length) console.log('every open offer shows what main holds');
+  await write(arg('out'), { update });
+}
+
 /* Which older offers this one replaces. The workflow lists the open issues
    and closes what this names; which ones are stale is decided here. */
 async function cmdSupersede() {
@@ -137,8 +165,13 @@ async function cmdPlan() {
   const file = arg('comment-file');
   const comment = file ? await readFile(file, 'utf8') : arg('comment', '/approve');
   const sha = arg('sha', process.env.GITHUB_SHA);
+  /* The same edition as it stands on main, when the workflow could get it:
+     a story withdrawn or a post changed since the offer was made is not
+     posted by words written against the offer (lib/plan.mjs). */
+  const currentFile = arg('current', null);
+  const current = currentFile ? await readJson(join(ROOT, currentFile), null) : null;
   const decided = plan(edition, comment, {
-    ...repoSlug(), sha,
+    ...repoSlug(), sha, current,
     exists: f => existsSync(join(ROOT, f)),
     /* Where the approval came from: the offer itself, or an issue the app on
        the phone opened. The workflow reads that off the event and carries it
@@ -503,16 +536,19 @@ async function cmdStamp() {
    the story is left where it stands. Changes the edition on disk; whoever
    ran it commits and pushes. */
 async function cmdWithdraw() {
-  const { withdraw, save } = await import('./lib/edition.mjs');
+  const { withdraw, saveInPlace } = await import('./lib/edition.mjs');
   const id = arg('edition'), post = arg('post'), why = arg('why');
   if (!id || !post || !why) throw new Error('usage: dv.mjs withdraw --edition <id> --post <id> --why "<reason>"');
   const edition = await load(ROOT, id);
   if (!withdraw(edition, post, why)) throw new Error(`${post} is not on offer in ${id}`);
-  await save(ROOT, edition);
+  // The app is told to fetch this edition afresh; the phone is not pointed
+  // at it (it may not be today's).
+  edition.revisedAt = new Date().toISOString();
+  await saveInPlace(ROOT, edition);
   console.log(`${post} is withdrawn from ${id}: ${why}`);
 }
 
-const COMMANDS = { offer: cmdOffer, supersede: cmdSupersede, plan: cmdPlan, withdraw: cmdWithdraw,
+const COMMANDS = { offer: cmdOffer, reoffer: cmdReoffer, supersede: cmdSupersede, plan: cmdPlan, withdraw: cmdWithdraw,
                    record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
                    hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
                    release: cmdRelease, catchup: cmdCatchup, claim: cmdClaim,

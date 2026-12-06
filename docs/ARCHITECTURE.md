@@ -502,6 +502,62 @@ Instagram takes no caption and no description on a story. The text of the
 round-up is kept beside the frames all the same; and every story in it was
 offered through the day as a post that does carry descriptions.
 
+### Changing one post before it is posted
+
+An edition is built by rules and offered whole. Looking at one post of it,
+the owner sometimes sees what no rule did: this story deserves more than
+three sentences, or the photograph has nothing to do with it. Three things
+can be asked for, each of one post (`lib/revise.mjs`,
+`automation/revise.mjs`, `.github/workflows/revise.yml`):
+
+- **`/more india-3`** — one more card of the story: the next sentences of
+  the article it was read from, further down than the second card looks
+  (`moreFromTheArticle`), by every rule a line is held to. A card is read
+  alone, so its first line leans on nothing. Asked again, one more; two at
+  most (`MOST_MORE`). Only from an article the newsroom declared the text
+  of. A story with no second card is given one.
+- **`/picture india-3`** — the photograph is not used again for this story
+  (`photoPassed`); the next is another newsroom's picture of the same story,
+  and if no other newsroom has one, none. Never one from the library: those
+  are pictures of a subject, not of the story.
+- **`/nopicture india-3`** — the first card is the headline alone.
+
+They are asked the two ways an approval is — a comment on the open offer,
+or an issue with the words as its title, which is what the three buttons
+under a post in the app open — and answered by a workflow that is given no
+Instagram secret and runs nothing that publishes. The post is drawn again
+(`drawPost`; for more of a story the first card is left as it is, so its
+photograph is not fetched twice), the edition is pushed, the offer is
+rewritten, and the request is answered in words on its own issue. A post
+that has gone out, or is approved and lined up to, is not changed.
+
+Nothing in it writes: more of a story is more of what its newsroom
+published, in the order it was written.
+
+**The offer is kept true** (`outOfDate` in `lib/offer.mjs`, `dv.mjs
+reoffer`, `.github/workflows/reoffer.yml`). An offer shows an edition at one
+commit and an approval by comment posts from that commit. It used to be
+rewritten only by a build — so a story withdrawn, or a card put right,
+between two builds went on being offered as it had been, overnight if that
+was when. Now any change to an edition on main rewrites the offers that are
+out of date. And an approval is read against the edition as it stands on
+main (`plan(…, { current })`): a story **withdrawn** since the list was
+made, or a post **changed** since (`story.revised`), is not posted by words
+written against the old list — the owner is told which, and why.
+
+A change to an edition that is already offered is saved with `saveInPlace`,
+which does not point the phone at it: `save` does, and withdrawing a story
+from yesterday evening's edition must not make it today's.
+
+**What a picture may not be.** Reading the cards for this found four on
+offer wearing a newsroom's own logo as their photograph — the picture a
+site gives a story that has none — and seven with a library picture that
+had nothing to do with the story (a search-engine screenshot on the search
+for MH370; a clock on "Clock ticking for…"). The first kind is refused now:
+by name (`isFurniture`), by shape (a small square is a badge), and by being
+the same file on two stories. The second kind is what the owner's "no
+picture" is for, and is open in *What is next*.
+
 ### The public page — where a reader goes for the rest
 
 A post is a headline and a line, and a reader who wanted more had nowhere to
@@ -692,6 +748,15 @@ is built, tested when it is, and written up here when it lands.
    What would: asking it against every line of the card, and against the
    opening of the article that was read for it; and knowing that two names
    are one place. Until then it is caught by reading.
+13. **A library picture is a picture of a subject, not of the story.** When
+   no newsroom's photograph can be had, the card takes an openly-licensed
+   one found by the headline's words — and on 2026-12-06 seven of eleven
+   such pictures were wrong for their stories, two of them of a different,
+   named person. The match score does not tell them apart (the right ones
+   and the wrong ones scored the same). The owner can now take one off with
+   a tap. The question for the owner is whether to stop using them
+   altogether: a card with no newsroom photograph would go out as the
+   headline alone, which is about one card in three. Asked; not decided.
 
 ## What still grows
 

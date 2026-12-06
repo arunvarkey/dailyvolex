@@ -416,6 +416,21 @@ export async function save(root, edition) {
   return dir;
 }
 
+/* Save a change to an edition that is already offered — a story withdrawn,
+ * a post drawn again — and nothing else.
+ *
+ * Not `save`: that also points the phone at the edition it was given,
+ * which is right for the edition a build has just made and wrong for one
+ * that is merely being corrected. Withdrawing a story from the evening's
+ * edition after the next morning's had been built would have put the
+ * evening's back on the phone as today's.
+ */
+export async function saveInPlace(root, edition) {
+  const dir = join(root, dirFor(edition.id));
+  await writeJson(join(dir, 'edition.json'), { ...edition, warnings: doubtsAbout(edition) });
+  return dir;
+}
+
 /* Save an edition that is not one of the day's — the round-up.
  *
  * The same edition.json, in its own directory, and that is all. It does not

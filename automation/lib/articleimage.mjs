@@ -40,10 +40,23 @@ const META = [
    and a card illustrated with a newspaper's own logo looks like a mistake
    because it is one. */
 const FURNITURE = /(logo|favicon|sprite|placeholder|default[-_]?(image|thumb)|share[-_]?(icon|image)|1x1|pixel|blank|avatar|gravatar|_amp|facebook-?default)/i;
+/* …and the picture a site gives for a story that has none: its own name.
+   On 2026-12-06 four cards on offer had one as their photograph —
+   "/theme/images/og-image.png" from a newspaper, and "/2025/07/PTI.jpg",
+   a wire agency's initials in red, from a site that carries its copy. A
+   newsroom's name on a published card, by another door. Named for the
+   page-wide picture (og-image, no-image, fallback), kept with the site's
+   own furniture (/theme/, /themes/, /static/images/), or called nothing
+   but an agency's name. */
+const NO_PICTURE_OF_ITS_OWN = new RegExp([
+  '(?:^|[/_-])og[-_]?image(?:[-_.]|$)', 'no[-_]?(?:image|photo|pic)', 'fall[-_]?back', 'dummy', 'social[-_]?(?:share|default|card)',
+  'site[-_]?(?:image|thumb)', '/themes?/', '/static/(?:images?|img)/', '/assets/(?:images?|img)/(?:default|common|brand)',
+  '/(?:pti|ani|ians|uni|reuters|afp|ap|bloomberg|xinhua)(?:[-_](?:news|image|photo|file|default))?\\.(?:jpe?g|png|webp|gif)$',
+].join('|'), 'i');
 
 export function isFurniture(url) {
   const path = String(url || '').split('?')[0];
-  return FURNITURE.test(path);
+  return FURNITURE.test(path) || NO_PICTURE_OF_ITS_OWN.test(path);
 }
 
 /* The picture named in the page's structured data.

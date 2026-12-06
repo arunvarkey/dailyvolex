@@ -1,0 +1,170 @@
+/* Changing one post after it has been offered — at the owner's word.
+ *
+ * An edition is built by rules and offered whole. Looking at one post of
+ * it, the owner sometimes sees what no rule did: that this story deserves
+ * more than three sentences, or that the photograph the newsroom ran has
+ * nothing to do with it. Until now the only answers were to post it as it
+ * was or not to post it.
+ *
+ * Three things can be asked for, each of one post:
+ *
+ *   /more india-3        one more card of the story: the next sentences of
+ *                        the article it was read from (lib/detail.mjs
+ *                        chooses them, by the rules every line is held to).
+ *                        Asked again, one more; two at most.
+ *   /picture india-3     another photograph: the next newsroom's picture
+ *                        of the same story — and if no other newsroom has
+ *                        one, none.
+ *   /nopicture india-3   no photograph: the first card is the headline.
+ *
+ * They are asked the way an approval is — an issue the owner opens, its
+ * title the words, which is what a button in the app can do — and answered
+ * by a workflow that holds no Instagram credential and cannot post
+ * (.github/workflows/revise.yml). Nothing here publishes anything. It
+ * changes what is on offer, and the offer is rewritten to show it.
+ *
+ * WHAT IT DOES NOT DO. It does not write a word: more of a story is more
+ * of what its newsroom published. It does not touch a post that has gone
+ * out or is lined up to — that one was approved as it was. And it does
+ * not choose a picture: it stops using one the owner refused.
+ *
+ * Pure. An edition and the words in; what to do, or why not, out. The
+ * reading and the drawing are automation/revise.mjs.
+ */
+
+import { detailLinesOf, moreLinesOf, MOST_MORE } from './compose.mjs';
+import { fromTheArticle, moreFromTheArticle } from './detail.mjs';
+
+export const ASKS = ['more', 'picture', 'nopicture'];
+
+/* What the words ask for. A phone capitalises the first letter, and the
+   same gate that reads `/Approve` reads these. */
+export function asked(words) {
+  const m = /^\s*\/(more|picture|no[-\s]?picture)\b\s*([A-Za-z]+-\d+)?/i.exec(String(words || ''));
+  if (!m) return { error: 'that is not something that can be asked for here' };
+  const what = m[1].toLowerCase().replace(/[-\s]/g, '');
+  if (!m[2]) return { error: `which post? — say it like “/${what} india-3”` };
+  return { what, post: m[2].toLowerCase() };
+}
+
+/* The edition a request is about: the app writes `edition: <id>` in the
+   body of the issue it opens, as it does for an approval. */
+export function editionAsked(body) {
+  return /edition:\s*([A-Za-z0-9_.-]+)/i.exec(String(body || ''))?.[1] || null;
+}
+
+/* Where a post is in its edition: its section, its story, and its place on
+   the desk (posts are named for it, and so are their folders). */
+export function find(edition, postId) {
+  for (const section of edition?.sections || []) {
+    const post = (section.posts || []).find(p => p.id === postId && p.kind === 'carousel');
+    if (!post) continue;
+    const usable = (section.stories || []).filter(s => s.usable !== false);
+    const at = usable.findIndex(st => (st.display || st.headline) === post.story);
+    if (at < 0) return null;
+    return { section, post, story: usable[at], n: at + 1 };
+  }
+  return null;
+}
+
+/* Why a post cannot be changed, or null.
+ *
+ *   held     data/held.json — { held: [{ edition, posts: [{ id, state }] }] }
+ *   posted   the record's rows
+ */
+export function whyNot(edition, postId, { held = [], posted = [] } = {}) {
+  const at = find(edition, postId);
+  if (!at) return `there is no post ${postId} on offer in ${edition?.id || 'this edition'}`;
+  if (edition.kind === 'correction') return 'a correction says one thing and is not added to';
+  if (edition.kind === 'roundup') return 'the round-up is made from the day’s posts, not changed one by one';
+  const { story } = at;
+  const out = (posted || []).some(r => (r.edition === edition.id && r.post === postId)
+    || (story.link && r.link === story.link) || (r.title && r.title === (story.original || story.headline)));
+  if (out) return `${postId} has already gone out — what was posted is not changed`;
+  const lined = (held || []).some(e => e?.edition === edition.id && (e.posts || []).some(p => p.id === postId));
+  if (lined) return `${postId} is approved and lined up to go out as it is — stop it first, then ask again`;
+  return null;
+}
+
+/* Every line a post's cards already carry. */
+export const printedOn = story => [...detailLinesOf(story), ...moreLinesOf(story).flat()];
+
+/* One more card of the story, from its article.
+ *
+ *   article   what lib/reading.mjs read: { paragraphs, whole, sure, source }
+ *
+ * A story with no second card gets one — that is the "more" there is to
+ * give it. One with a second card gets a third; with a third, a fourth.
+ * Returns { changed, said } and changes the story when there is more.
+ */
+export function addMore(story, article) {
+  const headline = story.display || story.headline || '';
+  const avoid = [...(story.sourceNames || []), ...((story.framing?.versions || []).map(v => v.source))].filter(Boolean);
+  if (!article?.paragraphs?.length)
+    return { changed: false, said: 'the article could not be read just now, so there is nothing more to print' };
+
+  if (!detailLinesOf(story).length) {
+    const lines = fromTheArticle(article, headline, { avoid });
+    if (!lines.length) return { changed: false, said: 'the article says nothing more that can stand on a card' };
+    story.summary = lines[0];
+    story.summaryFrom = 'article';
+    story.details = lines;
+    if (article.source) story.readFrom = article.source;
+    return { changed: true, said: `a second card, ${count(lines.length)} from the article` };
+  }
+
+  const have = moreLinesOf(story).length;
+  if (have >= MOST_MORE) return { changed: false, said: `it already has ${MOST_MORE} cards more than the usual — that is the most a post carries` };
+  if (article.sure === false || article.whole === false)
+    return { changed: false, said: 'the newsroom’s page does not say which of its text is the article, so nothing further down it is printed' };
+  const lines = moreFromTheArticle(article, headline, { printed: printedOn(story), avoid });
+  if (!lines.length) return { changed: false, said: 'the article has nothing more that can stand on a card' };
+  // What is stored is what is drawn: cards that the drawing would refuse
+  // (an older edition's, from before a rule) are not kept in the count.
+  story.more = [...moreLinesOf(story), lines];
+  if (article.source && !story.readFrom) story.readFrom = article.source;
+  return { changed: true, said: `one more card, ${count(lines.length)} from the article` };
+}
+const count = n => (n === 1 ? 'one sentence' : `${n} sentences`);
+
+/* This photograph does not fit: it is not used again for this story. What
+   is tried next is decided where pictures are found (automation/render.mjs)
+   — another newsroom's, or none. */
+export function passPicture(story) {
+  if (story.noPhoto) return { changed: false, said: 'it already goes out without a picture' };
+  if (!story.photo) return { changed: false, said: 'it has no picture to change' };
+  const id = story.photo.pageUrl || story.photo.url;
+  if (!id) { story.noPhoto = true; return { changed: true, said: 'the picture is taken off' }; }
+  story.photoPassed = [...new Set([...(story.photoPassed || []), id])];
+  return { changed: true, said: 'the picture is taken off; another newsroom’s is used if there is one' };
+}
+
+export function noPicture(story) {
+  const had = !!story.photo;
+  story.noPhoto = true;
+  return had ? { changed: true, said: 'the picture is taken off' }
+             : { changed: false, said: 'it already goes out without a picture' };
+}
+
+/* Mark that a post is not as it was offered. The app shows the new cards
+   (its pictures are fetched afresh when this changes), and an approval
+   written against the old ones is not carried out (lib/plan.mjs). */
+export function stamp(edition, story, now = Date.now()) {
+  story.revised = (Number(story.revised) || 0) + 1;
+  edition.revisedAt = new Date(now).toISOString();
+  return story.revised;
+}
+
+/* Whose article to open, best first: the one the second card was read
+   from, so that more of the story goes on from where it stopped; then the
+   others. Aggregators' links are passed over where they are read. */
+export function whoToRead(story) {
+  const versions = (story.framing?.versions || []).filter(v => v?.link && !v.republisher);
+  const carried = (story.sources || []).filter(s => s?.link);
+  const all = [...versions.map(v => ({ link: v.link, title: v.title, source: v.source })),
+               ...carried.map(s => ({ link: s.link, title: s.title || story.original || story.headline, source: s.source }))];
+  const seen = new Set();
+  const uniq = all.filter(t => !seen.has(t.link) && seen.add(t.link));
+  const first = story.readFrom ? uniq.filter(t => t.source === story.readFrom) : [];
+  return [...first, ...uniq.filter(t => !first.includes(t))];
+}
