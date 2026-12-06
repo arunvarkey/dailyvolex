@@ -38,6 +38,7 @@
  */
 
 import { secondLineOf } from './compose.mjs';
+import { toldAlready } from './select.mjs';
 
 const IST_MINUTES = 330;
 const pad = n => String(n).padStart(2, '0');
@@ -53,6 +54,8 @@ export const ROUNDUP = {
 };
 /* How many one desk may have before the others have had their turn. */
 export const DESK_MOST = { india: 5, world: 3 };
+/* And the order they are chosen and shown in: India first, then the world. */
+export const DESK_ORDER = ['india', 'world'];
 export const OTHER_DESK_MOST = 1;
 export const RETRY_MINUTES = 45;
 
@@ -196,21 +199,36 @@ export function pick({ editions = [], ledgerRows = [], max = ROUNDUP.stories, le
     ...pool.filter(s => !s.posted).sort(byWeight),
   ];
   const chosen = [], perDesk = {};
-  for (const s of ranked) {
-    if (chosen.length >= max) break;
-    const most = DESK_MOST[s.desk] ?? OTHER_DESK_MOST;
-    if ((perDesk[s.desk] || 0) >= most) continue;
-    chosen.push(s);
-    perDesk[s.desk] = (perDesk[s.desk] || 0) + 1;
-  }
+  /* One frame a story. The first round-up nobody started by hand gave two
+     of its eight to one execution — "Hegseth calls Fort Hood execution by
+     firing squad 'justice'" and "US military executes Fort Hood attacker by
+     firing squad" — because two headlines are two stories to a list that
+     only knows identical ones. Asked the way the desks are asked. */
+  const again = s => toldAlready(s.headline, chosen.flatMap(c => [{ title: c.headline }, { title: c.original }]));
+  const take = (from, capped = true) => {
+    for (const s of from) {
+      if (chosen.length >= max) break;
+      if (chosen.includes(s) || again(s)) continue;
+      const most = DESK_MOST[s.desk] ?? OTHER_DESK_MOST;
+      if (capped && (perDesk[s.desk] || 0) >= most) continue;
+      chosen.push(s);
+      perDesk[s.desk] = (perDesk[s.desk] || 0) + 1;
+    }
+  };
+  /* What the owner posted first, whatever desk it is on: the round-up is
+     the channel's day. Then India's places, then the world's — the channel
+     is for India first, and the first unattended round-up opened on three
+     stories from abroad — and then a place for any other desk. */
+  take(ranked.filter(s => s.posted));
+  for (const desk of DESK_ORDER) take(ranked.filter(s => s.desk === desk));
+  take(ranked);
   // The day was all one desk's: better eight of those than five of anything.
-  for (const s of ranked) {
-    if (chosen.length >= max) break;
-    if (!chosen.includes(s)) chosen.push(s);
-  }
+  take(ranked, false);
   if (chosen.length < least) return { stories: [], pool: pool.length, posted: 0 };
-  // Shown most important first, whichever way each got in.
-  const stories = chosen.sort(byWeight).map(({ followsUp, ...s }) => s);
+  // Shown India first, then the world, then the rest — each most important
+  // first, whichever way it got in.
+  const place = s => { const at = DESK_ORDER.indexOf(s.desk); return at < 0 ? DESK_ORDER.length : at; };
+  const stories = chosen.sort((a, b) => place(a) - place(b) || byWeight(a, b)).map(({ followsUp, ...s }) => s);
   return { stories, pool: pool.length, posted: stories.filter(s => s.posted).length };
 }
 
@@ -266,11 +284,32 @@ export function cardSpecs(stories, { day, theme = 'paper', ratio = '9:16', handl
  * seconds — and the lengths are worked out here, where they can be checked,
  * and handed to the page that draws them.
  */
+/* Which five. They were the first five of the eight, and the eight are now
+   India's and then the world's — so the first five were India's five, and
+   the day in thirty seconds had nothing in it from anywhere else. India's
+   three and the world's two, in the order the frames have them; whatever
+   is next where either is short. */
+export const VIDEO_MOST = { india: 3, world: 2 };
+export function forVideo(stories) {
+  const all = stories || [];
+  const max = ROUNDUP.video;
+  if (all.length <= max) return all.slice();
+  const picked = new Set(), per = {};
+  for (const s of all) {
+    const most = VIDEO_MOST[s.desk];
+    if (!most || picked.size >= max || (per[s.desk] || 0) >= most) continue;
+    picked.add(s);
+    per[s.desk] = (per[s.desk] || 0) + 1;
+  }
+  for (const s of all) { if (picked.size >= max) break; picked.add(s); }
+  return all.filter(s => picked.has(s));
+}
+
 const words = t => String(t || '').trim().split(/\s+/).filter(Boolean).length;
 const round1 = n => Math.round(n * 10) / 10;
 
 export function timeline(stories, { seconds = ROUNDUP.seconds, intro = 1.8, outro = 3.4, least = 3.5 } = {}) {
-  const list = (stories || []).slice(0, ROUNDUP.video);
+  const list = forVideo(stories);
   const body = seconds - intro - outro;
   if (!list.length || body <= 0) return { seconds, intro, outro, cuts: [] };
   const floor = Math.min(least, body / list.length);
@@ -289,7 +328,7 @@ export function timeline(stories, { seconds = ROUNDUP.seconds, intro = 1.8, outr
 
 /* What the page is asked to draw for the video. */
 export function videoSpec(stories, { day, theme = 'paper', handle = '@dailyvolex', seconds = ROUNDUP.seconds } = {}) {
-  const list = (stories || []).slice(0, ROUNDUP.video);
+  const list = forVideo(stories);
   const tl = timeline(list, { seconds });
   return {
     kind: 'video',
@@ -316,7 +355,7 @@ export function videoSpec(stories, { day, theme = 'paper', handle = '@dailyvolex
 export function captions(stories, { day } = {}) {
   const date = dateWords(day);
   const list = arr => arr.map((s, i) => `${i + 1}. ${s.headline}`).join('\n');
-  const top = stories.slice(0, ROUNDUP.video);
+  const top = forVideo(stories);
   return {
     cards: [`Today in ${stories.length} stories — ${date}.`, '', list(stories)].join('\n'),
     video: [`Today in ${ROUNDUP.seconds} seconds — ${date}.`, '', list(top)].join('\n'),

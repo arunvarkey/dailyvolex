@@ -5617,7 +5617,15 @@ ok('and the word above the headline follows the desk',
   const ed = (id, sections, kind = 'daily') => ({ id, kind, builtAt: '2026-12-05T06:00:00Z',
     sections: Object.entries(sections).map(([desk, stories]) => ({ id: desk, label: desk.toUpperCase(), stories,
       posts: stories.map((s, i) => ({ kind: 'carousel', id: `${desk}-${i + 1}`, story: s.headline, files: ['x.jpg'] })) })) });
-  const india = n => Array.from({ length: n }, (_, i) => st(`India story number ${i + 1} happened today`, 'india', 30 - i));
+  /* Nine things that are nine things. They were "India story number 1…9
+     happened today" until the round-up began to ask whether two headlines
+     are one story — which, of those, they are. */
+  const INDIA = ['Kerala clears ferry link between Kochi and Lakshadweep', 'Rajasthan paper leak inquiry names eleven officials',
+    'Bengaluru metro fares rise from Monday', 'Assam tea workers end strike after wage deal',
+    'Chennai airport opens second runway to night flights', 'Punjab farmers block highway over paddy payments',
+    'Mumbai coastal road tunnel shut for repairs', 'Odisha schools shift to morning hours in heatwave',
+    'Gujarat court orders fresh count in Surat civic ward'];
+  const india = n => INDIA.slice(0, n).map((h, i) => st(h, 'india', 30 - i));
   const day = '2026-12-05';
   const at = iso => new Date(iso);
 
@@ -5648,15 +5656,39 @@ ok('and the word above the headline follows the desk',
   })());
 
   /* What is in it. */
-  const world = [st('World story one happened', 'world', 50), st('World story two happened', 'world', 40),
-                 st('World story three happened', 'world', 35), st('World story four happened', 'world', 34)];
+  const world = [st('Lisbon floods close the old town', 'world', 50), st('Kenya doctors return to work after pay offer', 'world', 40),
+                 st('Chile votes on mining royalty', 'world', 35), st('Iceland volcano grounds flights to Reykjavik', 'world', 34)];
   const morning = ed(day, { india: india(9), world, sports: [st('A team won the cup', 'sports', 5)] });
   const posted = hs => hs.map(h => ({ title: h, link: `https://example.org/${encodeURIComponent(h)}`, posted: '2026-12-05T08:00:00Z' }));
 
-  ok('a round-up is eight stories, most important first', (() => {
+  ok('a round-up is eight stories: India’s first, then the world’s, each most important first', (() => {
     const got = R.pick({ editions: [morning] });
+    const desks = got.stories.map(s => s.desk);
     return got.stories.length === 8 && got.pool === 14
-      && got.stories.every((s, i, a) => i === 0 || a[i - 1].score >= s.score);
+      && desks.join() === 'india,india,india,india,india,world,world,world'
+      && got.stories.every((s, i, a) => i === 0 || a[i - 1].desk !== s.desk || a[i - 1].score >= s.score);
+  })());
+  ok('one frame a story: the same story under two headlines is in it once', (() => {
+    const twice = ed(day, { india: india(4), world: [
+      st('Hegseth calls Fort Hood execution by firing squad ‘justice’', 'world', 60),
+      st('US military executes Fort Hood attacker by firing squad', 'world', 55),
+      st('Three foreigners among eight killed in militant attack on Pakistan mine', 'world', 50),
+      st('France to slash Russian tourist visas by half in 2027', 'world', 40)] });
+    const heads = R.pick({ editions: [twice] }).stories.map(s => s.headline);
+    return heads.filter(h => /Fort Hood/.test(h)).length === 1 && heads.includes('France to slash Russian tourist visas by half in 2027')
+      && heads.includes('Hegseth calls Fort Hood execution by firing squad ‘justice’');
+  })());
+  ok('the video is India’s three and the world’s two, in the frames’ order', (() => {
+    const all = R.pick({ editions: [morning] }).stories;
+    const five = R.forVideo(all);
+    const short = R.forVideo(R.pick({ editions: [ed(day, { india: india(7), world: world.slice(0, 1) })] }).stories);
+    return five.map(s => s.desk).join() === 'india,india,india,world,world'
+      && five[0] === all[0] && five[3] === all[5]
+      && R.captions(all, { day }).video.includes(`4. ${all[5].headline}`)
+      && R.videoSpec(all, { day }).params.ruitem.length === 5
+      // Short of one, whatever is next; and five or fewer are what they are.
+      && short.map(s => s.desk).join() === 'india,india,india,india,world'
+      && R.forVideo(all.slice(0, 4)).length === 4;
   })());
   ok('India first, then the world: five from India, three from abroad, one from any other', (() => {
     const by = {};
@@ -5672,8 +5704,7 @@ ok('and the word above the headline follows the desk',
     R.pick({ editions: [ed(day, { india: india(9) })] }).stories.length === 8);
   ok('what the owner posted today comes first in the choosing', (() => {
     // The three weakest India stories were the ones posted.
-    const rows = posted(['India story number 7 happened today', 'India story number 8 happened today',
-                         'India story number 9 happened today']);
+    const rows = posted(INDIA.slice(6, 9));
     const got = R.pick({ editions: [morning], ledgerRows: rows });
     const heads = got.stories.map(s => s.headline);
     return got.posted === 3 && rows.every(r => heads.includes(r.title))
@@ -5687,10 +5718,10 @@ ok('and the word above the headline follows the desk',
     return R.pick({ editions: [ed(day, { india: india(6) }), again] }).pool === 6;
   })());
   ok('a second post about something already told is the same story again', (() => {
-    const e = ed(day, { india: [...india(6), st('India story number 1: what happened next', 'india', 99,
-      { followsUp: 'India story number 1 happened today' })] });
+    const e = ed(day, { india: [...india(6), st('What happened next on the ferry link', 'india', 99,
+      { followsUp: INDIA[0] })] });
     const got = R.pick({ editions: [e] });
-    return got.pool === 6 && !got.stories.some(s => /what happened next/.test(s.headline));
+    return got.pool === 6 && !got.stories.some(s => /happened next/.test(s.headline));
   })());
   ok('a correction and a round-up are not the day’s news', (() => {
     const corr = ed('2026-12-05-correction-0900', { top: india(6) }, 'correction');

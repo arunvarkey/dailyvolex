@@ -460,9 +460,19 @@ weeks, and one that says "today" is still saying it then. A story is gone in
 a day, which is how long a day's headlines are worth.
 
 - **What is in it** is decided by `pick()`: what the owner posted today
-  first, most important first; filled from what was offered only if that is
-  fewer than eight; no desk more than its share. Fewer than five stories and
-  there is no round-up.
+  first; then India's places (five), then the world's (three), then one for
+  any other desk — filled from what was offered. Fewer than five stories and
+  there is no round-up. **One frame a story**: a story that is told already
+  by one chosen (`toldAlready`, the question the desks are asked) is passed
+  over. And it is **shown India first**, then the world, then the rest,
+  each most important first. The video's five are India's three and the
+  world's two (`forVideo`), in the frames' order.
+
+  All three of those came from reading the first round-up nobody started
+  by hand (2026-12-06, built 19:31 in India): two of its eight frames were
+  one execution under two headlines, and it opened on three stories from
+  abroad because the order was by score alone. It was rebuilt before it
+  was approved.
 - **What is on it** is the published headline and, where there is one, the
   line an outlet published under it. No photograph on any frame, no outlet's
   name — a line that cites an agency by name is refused (`citesANewsroom`,
@@ -653,6 +663,12 @@ is built, tested when it is, and written up here when it lands.
    second card was read from (`readFrom` is recorded). And a story led by
    an aggregator's link is not read at all (20 of 40 tries): resolving
    those links to the article would read more.
+10. **The round-up does not know the beat.** The desks keep a share of
+   India's places for the channel's subjects; the round-up fills India's
+   five by importance alone, and on its first evening two of them were road
+   accidents. Give `pick()` the beat the way `sortIntoDesks` has it — and
+   let it prefer, of two wordings of one story, the one that says what
+   happened over the one that says what somebody called it.
 
 ## What still grows
 
