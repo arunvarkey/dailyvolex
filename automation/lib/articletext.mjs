@@ -80,6 +80,9 @@ export function decodeEntities(text) {
    read faithfully. */
 export function textOf(fragment) {
   const bare = String(fragment || '')
+    // A <q> is drawn with quotation marks that are nowhere in the text. Left
+    // as it was, somebody's words become the channel's own.
+    .replace(/<q\b[^>]*>/gi, '“').replace(/<\/q\s*>/gi, '”')
     .replace(/<br\s*\/?>/gi, ' ')
     .replace(/<[^>]*>/g, '');
   const text = decodeEntities(bare);

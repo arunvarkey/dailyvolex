@@ -137,9 +137,13 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   if (/^["“][^"“”]*["”]$/.test(t)) return false;
   const letters = t.replace(/[^A-Za-z]/g, '');
   if (letters && t.replace(/[^A-Z]/g, '').length / letters.length > 0.4) return false;   // set in capitals
-  // The newsroom speaking for itself — "we asked", "our reporter" — outside
-  // anybody's quotation. On this channel's card that "we" would be this channel.
-  if (!/["“”]/.test(t) && /\b(?:I|We|we|Our|our|us|My|my)\b/.test(t)) return false;
+  // The newsroom speaking for itself — "we asked", "our reporter" — or to
+  // its reader — "not the word you'd expect" — outside anybody's quotation.
+  // On this channel's card that "we" would be this channel.
+  if (!/["“”]/.test(t) && /\b(?:I|We|we|Our|our|us|My|my|You|you|Your|your)\b/.test(t)) return false;
+  // One of a list: "First, urged him to…" was printed with nothing before it
+  // and no subject in it.
+  if (/^(?:(?:First|Second|Third|Fourth|Firstly|Secondly|Thirdly|Lastly|Finally),|[A-Da-d1-9][.)]\s)/.test(t)) return false;
   return true;
 }
 

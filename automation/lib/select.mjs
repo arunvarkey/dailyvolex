@@ -562,6 +562,10 @@ export function sharesMoreThanAnInstitution(a, b) {
   const A = keyWords(a);
   for (const w of keyWords(b)) {
     if (!A.has(w) || INSTITUTIONS.has(w)) continue;
+    // Nor a word that is in every other headline and names nothing:
+    // "illegal" and "held" put a former police officer's arrest in Pakistan
+    // and a parking-fee racket in Chandni Chowk together as one story.
+    if (NOT_A_SUBJECT.has(w) || DESCRIBES.has(w)) continue;
     if (/^\d+$/.test(w)) { if (w.length >= 2) return true; continue; }
     if (NEWS_VERBS.has(w) && !EVENTS.has(w)) continue;
     return true;
@@ -589,10 +593,14 @@ const NOT_A_SUBJECT = new Set(('one two three four five six seven eight nine ten
   + ' into onto near within amid against among across around between through without about while when where'
   + ' what which who more most also just still again first last next top big major key latest live update'
   + ' updates reported amid ahead back away along least over nearly almost another other').split(' '));
+/* Words that describe and do not name. */
+const DESCRIBES = new Set(('illegal legal alleged fake false new old former senior junior big huge massive fresh final'
+  + ' high low special public private national international local foreign political official young small'
+  + ' second third fourth fifth early late recent long short full free open close closed').split(' '));
 export function sharesASubject(a, b) {
   const A = keyWords(a);
   for (const w of keyWords(b)) {
-    if (!A.has(w) || INSTITUTIONS.has(w) || NOT_A_SUBJECT.has(w) || NEWS_VERBS.has(w) || /^\d+$/.test(w)) continue;
+    if (!A.has(w) || INSTITUTIONS.has(w) || NOT_A_SUBJECT.has(w) || DESCRIBES.has(w) || NEWS_VERBS.has(w) || /^\d+$/.test(w)) continue;
     return true;
   }
   return false;
@@ -653,11 +661,40 @@ export function differentStates(a, b) {
   return A.length > 0 && B.length > 0 && !A.some(st => B.includes(st));
 }
 
+/* Two headlines about two different kinds of thing that move.
+ *
+ * "Five oil tankers catch fire in Strait of Hormuz, Iran says" and "Iran's
+ * military blames friendly fire for US F-16 crash in the Strait of Hormuz"
+ * share Iran, the Strait, Hormuz and the word "fire", and were one story to
+ * this channel on 2026-12-06: the tankers' second card opened on the jet.
+ * The same water, the same day, the same word in two senses — and a ship is
+ * not an aircraft. A headline that names both is about both, and matches a
+ * report of either.
+ */
+const THINGS = {
+  aircraft: ['jet', 'jets', 'plane', 'planes', 'aircraft', 'f-16', 'f16', 'fighter', 'helicopter', 'chopper', 'drone',
+    'drones', 'flight', 'flights', 'airliner', 'pilot', 'pilots'],
+  ship: ['tanker', 'tankers', 'ship', 'ships', 'vessel', 'vessels', 'boat', 'boats', 'ferry', 'trawler', 'warship',
+    'freighter', 'carrier', 'submarine'],
+  road: ['bus', 'buses', 'truck', 'trucks', 'lorry', 'trailer', 'car', 'cars', 'suv', 'bike', 'bikes', 'motorcycle',
+    'autorickshaw', 'rickshaw', 'e-rickshaw', 'tempo', 'van', 'tractor', 'scooter'],
+  rail: ['train', 'trains', 'coach', 'coaches', 'metro', 'railway', 'derailment', 'locomotive'],
+};
+const thingsIn = title => {
+  const words = new Set(String(title || '').toLowerCase().replace(/[^a-z0-9-]+/g, ' ').split(' '));
+  return Object.keys(THINGS).filter(kind => THINGS[kind].some(w => words.has(w)));
+};
+export function differentThings(a, b) {
+  const A = thingsIn(a), B = thingsIn(b);
+  return A.length > 0 && B.length > 0 && !A.some(k => B.includes(k));
+}
+
 /* Are these two reports of the same thing? What clustering asks of an item
    and a cluster's lead, and what the second card asks of a line's own
    headline and the one it would sit under. */
 export function sameStory(a, b, threshold = 0.5) {
-  return similarity(a, b) >= threshold && sharesMoreThanAnInstitution(a, b) && !differentStates(a, b);
+  return similarity(a, b) >= threshold && sharesMoreThanAnInstitution(a, b) && !differentStates(a, b)
+    && !differentThings(a, b);
 }
 
 export function cluster(items, threshold = 0.5, { quotedThreshold = 0.2 } = {}) {

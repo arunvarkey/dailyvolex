@@ -27,4 +27,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node automation/probe-reading.mjs
+      # The last line of the file that started this may ask for one page to
+      # be taken apart instead: "… page: <address> | find: <words>".
+      - env:
+          ASK: ${{ github.event_name == 'push' && 'file' || 'none' }}
+        run: |
+          LAST=""
+          if [ "$ASK" = "file" ]; then LAST="$(tail -n 1 .github/probe-reading-now)"; fi
+          PAGE="$(printf '%s' "$LAST" | sed -n 's/^.*page: \([^ |]*\).*$/\1/p')"
+          FIND="$(printf '%s' "$LAST" | sed -n 's/^.*find: \(.*\)$/\1/p')"
+          if [ -n "$PAGE" ]; then
+            node automation/probe-reading.mjs --page "$PAGE" --find "$FIND"
+          else
+            node automation/probe-reading.mjs
+          fi

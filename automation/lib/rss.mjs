@@ -145,6 +145,7 @@ export function parseFeed(xml, feed) {
                  || tag(block, 'updated') || tag(block, 'dc:date');
     const published = Date.parse(dateStr);
 
+    const filed = filedUnder(link, feed);
     out.push({
       title,
       link,
@@ -162,19 +163,58 @@ export function parseFeed(xml, feed) {
       // already in hand, so there is no second request to be refused.
       feedImage: imageIn(block),
       feedId: feed.id,
-      topic: feed.topic,
+      // The feed's subject — unless the story's own address says the outlet
+      // filed it somewhere else (see filedUnder).
+      topic: filed.topic || feed.topic,
       requireTopical: !!feed.requireTopical,
       /* Which desk the feed itself says its stories belong on.
          `national` is an outlet's own India section — its editors filed the
          story as home news and that is taken as decided. `leans` is weaker:
          an Indian outlet's business page, say, where a headline that names
          no place is taken to be about here. lib/sections.mjs reads both. */
-      national: !!feed.national,
+      national: filed.topic ? false : (!!feed.national || !!filed.national),
       leans: feed.leans || null,
       weight: typeof feed.weight === 'number' ? feed.weight : 1,
     });
   }
   return out;
+}
+
+/* Where the outlet itself filed a story, read off its address.
+ *
+ * A "top stories" feed is everything an outlet thinks matters, and this
+ * channel read all of it as the feed's one subject: a court filing in New
+ * York that the Times of India published under /world/us/ was on the India
+ * desk, labelled INDIA, on 2026-12-06 — and a cricket trade under
+ * /sports/cricket/ beside it. The outlet's editors had already said where
+ * each belonged. Their address says it.
+ *
+ * Only for a feed of general news, where the subject is a guess; a feed
+ * that is all sport is not second-guessed. And only from the outlet's own
+ * address: an aggregator's says nothing.
+ */
+const SECTIONS_IN_AN_ADDRESS = [
+  [/^(?:world|world-news|international|us|uk|europe|americas|asia|africa|middle-east|rest-of-world)$/, 'world'],
+  [/^(?:sports?|cricket|football|tennis|hockey|ipl)$/, 'sports'],
+  [/^(?:business|markets|economy|money|companies|industry)$/, 'business'],
+  [/^(?:entertainment|movies|etimes|bollywood|web-series|tv|lifestyle)$/, 'entertainment'],
+  [/^(?:technology|tech|gadgets|gadgets-news)$/, 'tech'],
+  [/^(?:science)$/, 'science'],
+  [/^(?:health|health-fitness)$/, 'health'],
+];
+const GENERAL = new Set(['india', 'top', 'world']);
+export function filedUnder(link, feed = {}) {
+  if (!GENERAL.has(feed.topic) || feed.aggregator) return {};
+  let parts;
+  try { parts = new URL(link).pathname.toLowerCase().split('/').filter(Boolean).slice(0, 3); }
+  catch { return {}; }
+  // "news" and the like come first in many addresses and say nothing.
+  const path = parts.filter(p => !/^(?:news|article|articles|story|stories|en|english)$/.test(p));
+  if (!path.length) return {};
+  if (/^(?:india|india-news|national|nation|cities|city|states)$/.test(path[0])) return { national: true };
+  for (const [re, topic] of SECTIONS_IN_AN_ADDRESS)
+    if (re.test(path[0])) return topic === feed.topic ? {} : { topic };
+  return {};
 }
 
 export async function fetchFeed(feed, { timeoutMs = 15000, fetchImpl = fetch } = {}) {

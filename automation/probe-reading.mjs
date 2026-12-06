@@ -36,6 +36,33 @@ const arg = (name, fallback) => {
 const MOST = Math.max(1, parseInt(arg('most', '40'), 10) || 40);
 const HOURS = Math.max(1, parseFloat(arg('hours', '12')) || 12);
 
+/* --page <address> [--find "<words>"]: one page, taken apart. For when a
+   line on a card should not have been there and the question is what the
+   page had round it: every paragraph the reader found, what it was inside,
+   and — for those with the words in — the markup itself. */
+if (arg('page', '')) {
+  const { fetchPage } = await import('./lib/pages.mjs');
+  const { paragraphsOf, declared, articleFrom } = await import('./lib/articletext.mjs');
+  const url = arg('page', ''), find = arg('find', '').toLowerCase();
+  const page = await fetchPage(url);
+  console.log(`${url}\n  ${page.ok ? `read, ${page.html.length} characters` : `not read: ${page.error}`}`);
+  if (page.ok) {
+    const ld = declared(page.html);
+    console.log(`  declares its text: ${ld.body ? `${ld.body.length} characters` : 'no'}${ld.live ? ' · live' : ''}`);
+    const at = find && ld.body ? ld.body.toLowerCase().indexOf(find) : -1;
+    if (at >= 0) console.log(`  in the declared text: …${JSON.stringify(ld.body.slice(Math.max(0, at - 200), at + find.length + 200))}…`);
+    for (const p of paragraphsOf(page.html)) {
+      const hit = find && p.text.toLowerCase().includes(find);
+      if (find && !hit) continue;
+      console.log(`  ${p.furniture ? '✗' : ' '} [${p.path}] ${p.text.slice(0, 300)}`);
+      console.log(`      markup: ${JSON.stringify(page.html.slice(page.html.toLowerCase().indexOf(p.text.slice(0, 25).toLowerCase()) - 300).slice(0, 700))}`);
+    }
+    const a = articleFrom(page.html, { title: arg('title', ''), url: page.url });
+    console.log(`  as an article: ${a.from || 'none'}${a.why ? ` (${a.why})` : ''}, ${a.paragraphs.length} paragraphs`);
+  }
+  process.exit(0);
+}
+
 const { feeds } = JSON.parse(await readFile(join(HERE, 'feeds.json'), 'utf8'));
 /* --fixtures: the saved feeds and the saved pages, so that this script is
    itself checked where there is no network (automation/test.mjs runs it). */
