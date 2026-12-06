@@ -884,7 +884,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UK spy chief warns of AI-amplified Russian misinformation threat in 2027”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UK spy chief warns of AI-amplified Russian misinformation threat in 2027”. The card carries the photograph published with the report.",
+          "withdrawn": "the same story as world-5 in the morning's edition, under another newsroom's headline"
         },
         {
           "headline": "Meta says Australia social media ban hit 1.5 million teen accounts in first year",
@@ -1086,7 +1087,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nobel Peace Laureate Maria Machado's Convoy Attacked With Stones, Bottles”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nobel Peace Laureate Maria Machado's Convoy Attacked With Stones, Bottles”. The card carries the photograph published with the report.",
+          "withdrawn": "the same story as world-8 in the morning's edition, under another newsroom's headline"
         },
         {
           "headline": "Iran to lose all oil revenue by year-end, says CIA chief John Ratcliffe",
@@ -1196,21 +1198,6 @@
       "posts": [
         {
           "kind": "carousel",
-          "id": "world-1",
-          "story": "UK spy chief warns of AI-amplified Russian misinformation threat in 2027",
-          "files": [
-            "data/editions/2026-12-06-midday/world/1/slide-1.jpg",
-            "data/editions/2026-12-06-midday/world/1/slide-2.jpg",
-            "data/editions/2026-12-06-midday/world/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-midday/world/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-midday/world/1/alt.json",
-          "caption": "data/editions/2026-12-06-midday/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
           "id": "world-2",
           "story": "Meta says Australia social media ban hit 1.5 million teen accounts in first year",
           "files": [
@@ -1221,21 +1208,6 @@
           "cover": "data/editions/2026-12-06-midday/world/2/slide-1.jpg",
           "alts": "data/editions/2026-12-06-midday/world/2/alt.json",
           "caption": "data/editions/2026-12-06-midday/caption-world-2.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "world-3",
-          "story": "Nobel Peace Laureate Maria Machado's Convoy Attacked With Stones, Bottles",
-          "files": [
-            "data/editions/2026-12-06-midday/world/3/slide-1.jpg",
-            "data/editions/2026-12-06-midday/world/3/slide-2.jpg",
-            "data/editions/2026-12-06-midday/world/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-midday/world/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-midday/world/3/alt.json",
-          "caption": "data/editions/2026-12-06-midday/caption-world-3.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -1344,25 +1316,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Days after New York banned Al chatbot toys, Amazon starts removing them for saying ‘inappropriate, or dan”. The card carries a library photograph captioned “2022.07.04 Coach carrying Amazon employees, Tomaszow Mazowiecki,…”, credited to WrS.tm.pl / Public Domain. It is not a photograph of this event."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Days after New York banned Al chatbot toys, Amazon starts removing them for saying ‘inappropriate, or dan”. The card carries a library photograph captioned “2022.07.04 Coach carrying Amazon employees, Tomaszow Mazowiecki,…”, credited to WrS.tm.pl / Public Domain. It is not a photograph of this event.",
+          "withdrawn": "its headline was cut off by the feed in the middle of a word"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "tech-1",
-          "story": "Days after New York banned Al chatbot toys, Amazon starts removing them for saying ‘inappropriate, or dan",
-          "files": [
-            "data/editions/2026-12-06-midday/tech/1/slide-1.jpg",
-            "data/editions/2026-12-06-midday/tech/1/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-midday/tech/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-midday/tech/1/alt.json",
-          "caption": "data/editions/2026-12-06-midday/caption-tech-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     },
     {
       "id": "sports",
@@ -1897,10 +1855,9 @@
     "INDIA: \"RJD MLAs to meet at Tejashwi's house before …\" looks like a story you already posted today (“RJD MP seeks expulsion of Misa Bharti, 2 others over cross-voting on Delimitation Bill”). Posting it would be a second post about the same thing.",
     "INTERNATIONAL: \"Meta says Australia social media ban hit 1.5…\" — Told only by British outlets (Reuters, The Guardian) — no outlet from any other country is among the sources.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
-    "TECHNOLOGY: \"Days after New York banned Al chatbot toys, …\" has only ONE newsroom behind it.",
     "SPORTS: no photo — no image matched the story closely enough (searched \"Sri Lanka\")",
     "SCIENCE & HEALTH: \"NASA Astronaut Anil Menon Runs Full Marathon…\" has only ONE newsroom behind it.",
     "Feeds that failed: cbc-world: answered, with no stories in it",
-    "8 of 12 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "6 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ]
 }
