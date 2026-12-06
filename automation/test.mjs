@@ -7076,5 +7076,65 @@ ok('and the word above the headline follows the desk',
     && Object.keys(filed('https://www.thehindu.com/sci-tech/technology/a-new-chip/article3.ece', { topic: 'tech' })).length === 0);
 }
 
+/* ── What the evening's hourly updates showed (2026-12-06) ────────
+ * Five stories were withdrawn after they were offered. Each of these is
+ * the rule that would have kept one of them from being offered.
+ */
+{
+  const { isRepublisher, independentSources } = await import('./lib/outlets.mjs');
+  const { isOpinion, rejectionReason } = await import('./lib/select.mjs');
+  const { deskOfCluster, kickerSection } = await import('./lib/sections.mjs');
+  const { categoryFor } = await import('./lib/headline.mjs');
+  const { fromTheArticle, speakerByOneName } = await import('./lib/detail.mjs');
+
+  ok('a government’s own website is not a newsroom, whatever name an aggregator gives it',
+    ['www.pib.gov.in', 'pib.gov.in', 'mea.gov.in', 'nic.in', 'whitehouse.gov', 'www.gov.uk'].every(isRepublisher)
+    && !['The Hindu', 'Government Technology', 'Governance Now', 'News On AIR'].some(isRepublisher));
+  ok('so an announcement it carried has one newsroom behind it, not two',
+    (() => { const got = independentSources(['News On AIR', 'www.pib.gov.in']);
+             return got.count === 1 && got.republishers.join() === 'www.pib.gov.in'; })());
+
+  ok('a headline that asks what something means is an explainer',
+    isOpinion('‘Ayodhya Of The South’: What PM’s Visit To Madurai Temple Means Amid ‘Deepam’ Row')
+    && isOpinion('What the new tax slab means for you')
+    && !isOpinion('PM offers prayers at Thiruparankundram temple in Madurai amid Deepam row')
+    && !isOpinion('Minister says he knows what the verdict means and will appeal'));
+
+  const now = Date.now();
+  ok('a newsroom on itself is not offered',
+    rejectionReason({ title: 'State-level finale of The Hindu In School Science Fest and Maths Olympiad in Moodubidire',
+                      source: 'The Hindu', published: now }, { now }) === 'a newsroom on itself'
+    && rejectionReason({ title: 'Kerala clears ferry link between Kochi and Lakshadweep', source: 'The Hindu', published: now }, { now }) === null
+    // Another newsroom's headline that names one is a different question, asked where cards are written.
+    && rejectionReason({ title: 'Kerala clears ferry link between Kochi and Lakshadweep', source: 'Hindustan Times', published: now }, { now }) === null);
+
+  const shaheen = 'Shaheen says he opted for domestic first-class matches on advice of father-in-law Shahid Afridi';
+  const item = source => ({ title: shaheen, source, topic: 'india', national: true });
+  ok('what a sports paper reports is on the sports desk, wherever a wire filed it',
+    deskOfCluster({ lead: item('Press Trust of India'), items: [item('Press Trust of India'), item('Sportstar')] }) === 'sports'
+    && deskOfCluster({ lead: item('Press Trust of India'), items: [item('Press Trust of India'), item('ESPNcricinfo')] }) === 'sports'
+    && deskOfCluster({ lead: item('Press Trust of India'), items: [item('Press Trust of India'), item('ThePrint')] }) === 'india');
+  ok('and the word above its headline is SPORTS',
+    categoryFor('india', shaheen, kickerSection('india', shaheen, 'sports')) === 'SPORTS');
+
+  const VISIT = 'PM Modi’s Tirupparankundram visit on Babri Masjid demolition anniversary draws criticism';
+  const visit = { whole: true, sure: true, paragraphs: [
+    'Prime Minister Narendra Modi’s December 6 visit to the Arulmigu Subramaniaswamy Temple at Thiruparankundram in Madurai has triggered a fresh political confrontation in Tamil Nadu.',
+    'CPI(M) State secretary P Shanmugam alleged that the trip was driven by politics rather than devotion.',
+    '“Let him not politicise worship,” Tagore said.'] };
+  ok('somebody quoted by one name is somebody the card has already named', (() => {
+    const lines = fromTheArticle(visit, VISIT, {});
+    return lines.length === 2 && !lines.some(l => /Tagore/.test(l))
+      && speakerByOneName('“Let him not politicise worship,” Tagore said.') === 'Tagore'
+      && speakerByOneName('“Let him not politicise worship,” Manickam Tagore said.') === null
+      && speakerByOneName('“It also affects my future,” she said.') === null
+      && speakerByOneName('Police said two men were held.') === null;
+  })());
+  ok('or the headline has', fromTheArticle({ whole: true, sure: true, paragraphs: [
+      'The Congress said the visit was timed for the anniversary and asked the Election Commission to take note of it.',
+      '“Let him not politicise worship,” Tagore said.'] },
+    'Tagore asks poll body to act on PM’s temple visit', {}).some(l => /Tagore said/.test(l)));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

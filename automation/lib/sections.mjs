@@ -268,10 +268,20 @@ export function kickerSection(topic, headline, desk) {
   return (subject === 'india' || subject === 'world' || subject === 'top') ? desk : subject;
 }
 
+/* Outlets that report sport and nothing else. */
+const SPORT_ONLY = /^(?:the\s+)?(?:sportstar|espn\s?cricinfo|espn|cricbuzz|sky sports|bbc sport|wisden|sportskeeda|crictracker|olympics(?:\.com)?|the athletic|goal(?:\.com)?)(?:\s+(?:india|news))?$/i;
+
 /* The desk a whole cluster belongs on. One outlet filing it as national
    news is enough; otherwise the wording that was chosen decides. */
 export function deskOfCluster(c) {
   const items = c?.items || [];
+  /* What a sports paper reports is sport, whoever else carried it and
+     wherever they filed it. "Shaheen says he opted for domestic first-class
+     matches on advice of father-in-law Shahid Afridi" — a Pakistani
+     cricketer, from a wire's national feed and a sports magazine — was on
+     the India desk under the word INDIA: its headline names no game and no
+     country, and nothing else in it said what it was. */
+  if (items.some(i => SPORT_ONLY.test(String(i?.source || '').trim()))) return 'sports';
   const lean = items.find(i => i.leans)?.leans || null;
   /* One outlet filing it under India is enough — when that outlet is the
      lead, or at least half of those that carried it did the same. Not when

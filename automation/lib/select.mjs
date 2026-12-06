@@ -260,6 +260,11 @@ const OPINION = [
   /\bwhy .{3,40} matters\b/i,
   /\b(rethinking|reflections on|lessons from|a tribute to)\b/i,
   /\bwhat .{3,40} means for\b/i,
+  // …and whoever it is for: "'Ayodhya Of The South': What PM's Visit To
+  // Madurai Temple Means Amid 'Deepam' Row" was the headline over a card
+  // that said what he wore. The two newsrooms beside it had reported the
+  // visit, and theirs is the headline when this one is not in the running.
+  /(?:^|[:|–—-]\s*)["'‘“]?what .{3,60} means?\b/i,
   /\bis it time to\b/i,
   // An argument for what somebody ought to do: "How India can build an
   // ecosystem of lifelong health care learning".
@@ -328,7 +333,7 @@ export function similarity(a, b) {
                                                  // long one still counts.
 
 import { looksLikeNews, NEWS_VERBS } from './verbs.mjs';
-import { hasWireSlug } from './voice.mjs';
+import { hasWireSlug, namesAnOutlet } from './voice.mjs';
 
 /* What a headline is ABOUT, as far as word counting can tell.
  *
@@ -1008,6 +1013,11 @@ export function rejectionReason(item, { now = Date.now(), maxAgeHours = 24 } = {
   if (isOpinion(title))    return 'comment, not reporting';
   if (isTooThin(title))    return 'too thin to be a headline';
   if (isCutOff(title))     return 'cut off by its feed';
+  /* A newsroom on itself. "State-level finale of The Hindu In School
+     Science Fest and Maths Olympiad in Moodubidire" was offered on the
+     Science desk, from that newspaper alone: its own event, and its own
+     name in a headline of a channel that prints no outlet's name. */
+  if (item?.source && namesAnOutlet(title, [item.source])) return 'a newsroom on itself';
   /* One newspaper's feed stops every headline at 105 characters, in the
      middle of a word if that is where it falls: "…Harvard physician Vamsi
      Mootha join", "…for saying ‘inappropriate, or dan". Three were offered

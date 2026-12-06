@@ -266,7 +266,13 @@ export function isRepublisher(name) {
   // A company's blog reporting on that company is not a second newsroom
   // agreeing — it is the subject speaking. blog.google was corroborating a
   // story about a Google report.
-  return /^blog\b/.test(key) || /\bnewsroom$/.test(key);
+  if (/^blog\b/.test(key) || /\bnewsroom$/.test(key)) return true;
+  /* Nor is a government's own website. "www.pib.gov.in" stood behind a
+     ministry's announcement as its second newsroom: the list above had the
+     Press Information Bureau by its name, and an aggregator gives it by its
+     address. Any address under gov.in, nic.in, .gov or .gov.uk is the
+     subject speaking. */
+  return /(^|[.\s])(?:gov|nic)\.in$|(^|\.)gov(?:\.[a-z]{2})?$/.test(String(name || '').toLowerCase().trim().replace(/\/.*$/, ''));
 }
 
 /* The corroboration figure: how many independent newsrooms carried this.

@@ -181,6 +181,19 @@ export const leansOnTheLast = s => POINTS_BACK.test(String(s || '')) || SPEAKER_
 const leansOnAPerson = s => /^["“‘'(]?(?:He|She|They|His|Her|Hers|Their|Them)\b/.test(String(s || ''))
   || SPEAKER_UNNAMED.test(String(s || ''));
 
+/* …or whom it names by one name only, after their words: "“Let him not
+   politicise worship,” Tagore said." was the third line of a card that had
+   not said who Tagore is. That is a second mention, and the first — where
+   the report gave the name in full and said who he is — is not on the card
+   unless the headline or a line above has the name in it. */
+const SAYS = '(?:said|added|told|noted|stated|claimed|alleged|wrote|posted|tweeted|argued|warned|asked|explained|recalled|maintained|remarked|observed|stressed|says|adds)';
+const BY_ONE_NAME = new RegExp('(?:[,?!.]["”’\']|["”’\'],)\\s+(?:(?:Mr|Ms|Mrs|Dr|Prof)\\.?\\s+)?([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\\s+(?:also\\s+)?' + SAYS + '\\b');
+export function speakerByOneName(s) {
+  const who = BY_ONE_NAME.exec(String(s || ''))?.[1] || null;
+  return who && !/^(?:He|She|They|It|We|I)$/.test(who) ? who : null;
+}
+const namedOn = (who, texts) => texts.some(t => new RegExp('(^|[^A-Za-z])' + who + '([^a-z]|$)').test(String(t || '')));
+
 const ENDS = /[.!?]["”’')\]]*$/;
 /* How far down an article the card reads. The top of a report is the news;
    further down is background, and then other people's reactions. */
@@ -308,6 +321,8 @@ function taking({ chosen, headline, avoid, most, room }) {
          it in the article: "However, artists from abroad get no such
          restrictions." was a card's only line. */
       if (leansOnAPerson(s) ? before < PRINTED : leansOnTheLast(s) && (before < SAID || chosen.length === 0)) { before = 0; continue; }
+      const who = speakerByOneName(s);
+      if (who && !namedOn(who, [headline, ...chosen])) { before = 0; continue; }
       if (used() + s.length > room) { before = 0; continue; }
       chosen.push(s);
       got++;

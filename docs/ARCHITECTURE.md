@@ -669,6 +669,19 @@ is built, tested when it is, and written up here when it lands.
    accidents. Give `pick()` the beat the way `sortIntoDesks` has it — and
    let it prefer, of two wordings of one story, the one that says what
    happened over the one that says what somebody called it.
+11. **One event, counted again.** On 2026-12-06 the attacks in Nigeria were
+   offered at 30 dead, then 72, then — as breaking — 80, and the attack on
+   the mine in Pakistan at 5 and then 8: a toll is the part of a headline
+   that changes, so no two of those read as one story. Measured on the 30
+   headlines on record that count the dead, a rule finds exactly those
+   pairs: both count the dead, both name the same kind of event, both name
+   the same place, within about eighteen hours (daily attacks in one war
+   are a day apart). It is not built yet because refusing the later count
+   is the wrong answer — the later count is the news. What it should do:
+   the latest count **replaces** the one on offer (the earlier is
+   withdrawn, with the reason), a count that was already posted makes the
+   new one a follow-up, and a desk story is not offered beside a breaking
+   one of the same event. Until then it is caught by reading.
 
 ## What still grows
 
