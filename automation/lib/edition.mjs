@@ -296,6 +296,41 @@ export function attachPost(edition, sectionId, post) {
   return section;
 }
 
+/* Take a story off offer.
+ *
+ * An edition is offered to the owner the moment it is built, and what is
+ * wrong with a story is sometimes only seen after: on 2026-12-06 a report
+ * from a Pakistani paper was on the India desk as India's news, held there
+ * by a second "newsroom" whose report was about something else. Nothing
+ * could take it back. Deleting the story would have renumbered every post
+ * after it — a post is named for its story's place on the desk — under an
+ * issue that had already told the owner which was which.
+ *
+ * So a story is withdrawn where it stands. Its post is removed, which is
+ * what makes it un-approvable: the owner's words can only name a post that
+ * exists. The story stays, in its place, saying why — so that nothing after
+ * it moves, nothing draws it again (render.mjs passes over it), and it is
+ * not offered a second time under another headline.
+ *
+ * Returns true if there was such a post to withdraw.
+ */
+export function withdraw(edition, postId, why) {
+  const reason = String(why || '').trim();
+  if (!reason) throw new Error('a story is not withdrawn without saying why');
+  for (const section of edition?.sections || []) {
+    const at = (section.posts || []).findIndex(p => p.id === postId && p.kind === 'carousel');
+    if (at < 0) continue;
+    const post = section.posts[at];
+    const story = (section.stories || []).find(st => (st.display || st.headline) === post.story);
+    if (!story) throw new Error(`${postId} has no story to withdraw`);
+    story.withdrawn = reason;
+    // And the reel or anything else made from the same story.
+    section.posts = section.posts.filter(p => p.id !== postId && p.of !== postId && p.story !== post.story);
+    return true;
+  }
+  return false;
+}
+
 /* An edition is valid or it is not offered. These are the fields something
    downstream would crash on, or — worse — quietly publish wrongly. */
 export function validate(edition) {
@@ -312,7 +347,9 @@ export function validate(edition) {
     if (!s?.id) push(at, 'has no id');
     if (!s?.label) push(at, 'has no label');
     if (!Array.isArray(s?.stories) || !s.stories.length) push(at, 'has no stories');
-    if (!Array.isArray(s?.posts) || !s.posts.length) push(at, 'offers nothing to post');
+    // A desk whose every story was withdrawn has nothing to offer, rightly.
+    if ((!Array.isArray(s?.posts) || !s.posts.length) && !(s?.stories || []).every(st => st?.withdrawn))
+      push(at, 'offers nothing to post');
 
     for (const story of (s?.stories || [])) {
       const sat = `${at} "${String(story?.display || story?.headline || '?').slice(0, 30)}"`;

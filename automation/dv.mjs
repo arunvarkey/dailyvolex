@@ -498,7 +498,21 @@ async function cmdStamp() {
   console.log(`the app is now ${out.lock.build}`);
 }
 
-const COMMANDS = { offer: cmdOffer, supersede: cmdSupersede, plan: cmdPlan,
+/* Take a story off offer: `dv.mjs withdraw --edition <id> --post india-13
+   --why "…"`. See withdraw() in lib/edition.mjs for what that does and why
+   the story is left where it stands. Changes the edition on disk; whoever
+   ran it commits and pushes. */
+async function cmdWithdraw() {
+  const { withdraw, save } = await import('./lib/edition.mjs');
+  const id = arg('edition'), post = arg('post'), why = arg('why');
+  if (!id || !post || !why) throw new Error('usage: dv.mjs withdraw --edition <id> --post <id> --why "<reason>"');
+  const edition = await load(ROOT, id);
+  if (!withdraw(edition, post, why)) throw new Error(`${post} is not on offer in ${id}`);
+  await save(ROOT, edition);
+  console.log(`${post} is withdrawn from ${id}: ${why}`);
+}
+
+const COMMANDS = { offer: cmdOffer, supersede: cmdSupersede, plan: cmdPlan, withdraw: cmdWithdraw,
                    record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
                    hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
                    release: cmdRelease, catchup: cmdCatchup, claim: cmdClaim,

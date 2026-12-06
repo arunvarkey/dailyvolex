@@ -139,7 +139,7 @@ function poolOf(editions, ledgerRows) {
     if (!ed || ed.kind === 'correction' || ed.kind === 'roundup') continue;
     for (const sec of ed.sections || []) {
       for (const st of sec.stories || []) {
-        if (!st || st.usable === false || st.kind === 'correction') continue;
+        if (!st || st.usable === false || st.kind === 'correction' || st.withdrawn) continue;
         const headline = String(st.display || st.headline || '').trim();
         if (!headline) continue;
         const key = norm(headline);

@@ -454,7 +454,9 @@ async function main() {
         return !!p && p.story === (story.display || story.headline)
           && (p.files || []).length > 0 && p.files.every(f => existsSync(join(ROOT, f)));
       };
-      const kept = new Set(stories.filter(drawn));
+      /* Nor one that was withdrawn (lib/edition.mjs): it keeps its place on
+         the desk so that nothing after it is renumbered, and is not drawn. */
+      const kept = new Set(stories.filter((st, i) => st.withdrawn || drawn(st, i)));
       await mapWithLimit(stories, 3, async (story, i) => {
         if (kept.has(story)) return;
         story.photo = await imageFor(story, `${section.id}-${i + 2}`, opts, section.id);
@@ -470,6 +472,7 @@ async function main() {
       for (const [i, story] of stories.entries()) {
         const n = i + 1;
         const dir = `${section.id}/${n}`;
+        if (story.withdrawn) { console.log(`passed over ${dir} — withdrawn: ${story.withdrawn}`); continue; }
         if (kept.has(story)) { console.log(`kept ${dir} — already drawn`); continue; }
         // Every decision about every card, made in one pure call before a
         // single pixel is drawn.
