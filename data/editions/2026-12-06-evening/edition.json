@@ -535,7 +535,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth, women empowerment, clean energy”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth, women empowerment, clean energy”. The card carries the photograph published with the report.",
+          "withdrawn": "the same story as india-14 in the midday edition, under another newsroom's headline"
         },
         {
           "headline": "False propaganda against CPI(M) leaders aimed at publicly belittling party: Pinarayi Vijayan",
@@ -767,21 +768,6 @@
         },
         {
           "kind": "carousel",
-          "id": "india-2",
-          "story": "PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth, women empowerment, clean energy",
-          "files": [
-            "data/editions/2026-12-06-evening/india/2/slide-1.jpg",
-            "data/editions/2026-12-06-evening/india/2/slide-2.jpg",
-            "data/editions/2026-12-06-evening/india/2/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-evening/india/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-evening/india/2/alt.json",
-          "caption": "data/editions/2026-12-06-evening/caption-india-2.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
           "id": "india-3",
           "story": "False propaganda against CPI(M) leaders aimed at publicly belittling party: Pinarayi Vijayan",
           "files": [
@@ -907,7 +893,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “‘You do not stand alone’: Albanese addresses crowd gathered at Sydney’s Bondi beach to honour terror attack victims”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “‘You do not stand alone’: Albanese addresses crowd gathered at Sydney’s Bondi beach to honour terror attack victims”.",
+          "withdrawn": "the same event as world-10 in the midday edition"
         },
         {
           "headline": "US Senate Democratic leader Chuck Schumer to retire in 2028 after surviving leadership challenge",
@@ -1124,7 +1111,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “France’s Le Pen to meet Italy’s Meloni with eyes on European alliance”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “France’s Le Pen to meet Italy’s Meloni with eyes on European alliance”. The card carries the photograph published with the report.",
+          "withdrawn": "the same story as world-11 in the midday edition"
         },
         {
           "headline": "Fire breaks out in Chinese traffic tunnel, killing 26",
@@ -1230,24 +1218,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fire breaks out in Chinese traffic tunnel, killing 26”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fire breaks out in Chinese traffic tunnel, killing 26”. The card carries the photograph published with the report.",
+          "withdrawn": "yesterday's story, offered twice yesterday"
         }
       ],
       "posts": [
-        {
-          "kind": "carousel",
-          "id": "world-1",
-          "story": "‘You do not stand alone’: Albanese addresses crowd gathered at Sydney’s Bondi beach to honour terror attack victims",
-          "files": [
-            "data/editions/2026-12-06-evening/world/1/slide-1.jpg",
-            "data/editions/2026-12-06-evening/world/1/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-evening/world/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-evening/world/1/alt.json",
-          "caption": "data/editions/2026-12-06-evening/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
         {
           "kind": "carousel",
           "id": "world-2",
@@ -1260,36 +1235,6 @@
           "cover": "data/editions/2026-12-06-evening/world/2/slide-1.jpg",
           "alts": "data/editions/2026-12-06-evening/world/2/alt.json",
           "caption": "data/editions/2026-12-06-evening/caption-world-2.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "world-3",
-          "story": "France’s Le Pen to meet Italy’s Meloni with eyes on European alliance",
-          "files": [
-            "data/editions/2026-12-06-evening/world/3/slide-1.jpg",
-            "data/editions/2026-12-06-evening/world/3/slide-2.jpg",
-            "data/editions/2026-12-06-evening/world/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-evening/world/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-evening/world/3/alt.json",
-          "caption": "data/editions/2026-12-06-evening/caption-world-3.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "world-4",
-          "story": "Fire breaks out in Chinese traffic tunnel, killing 26",
-          "files": [
-            "data/editions/2026-12-06-evening/world/4/slide-1.jpg",
-            "data/editions/2026-12-06-evening/world/4/slide-2.jpg",
-            "data/editions/2026-12-06-evening/world/4/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-evening/world/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-evening/world/4/alt.json",
-          "caption": "data/editions/2026-12-06-evening/caption-world-4.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -1382,26 +1327,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Keralam’s orchids endure from highway trees to salt-sprayed shores”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Keralam’s orchids endure from highway trees to salt-sprayed shores”. The card carries the photograph published with the report.",
+          "withdrawn": "a feature about orchids, labelled TECHNOLOGY"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "tech-1",
-          "story": "Keralam’s orchids endure from highway trees to salt-sprayed shores",
-          "files": [
-            "data/editions/2026-12-06-evening/tech/1/slide-1.jpg",
-            "data/editions/2026-12-06-evening/tech/1/slide-2.jpg",
-            "data/editions/2026-12-06-evening/tech/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-evening/tech/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-evening/tech/1/alt.json",
-          "caption": "data/editions/2026-12-06-evening/caption-tech-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     },
     {
       "id": "sports",
@@ -1769,26 +1699,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Javed Akhtar asks Gautam Gambhir to ‘apologise or resign’ over remarks on Sunil Gavaskar, compares insult to national flag disrespect”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Javed Akhtar asks Gautam Gambhir to ‘apologise or resign’ over remarks on Sunil Gavaskar, compares insult to national flag disrespect”. The card carries the photograph published with the report.",
+          "withdrawn": "the same story as sports-1 in the midday edition"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "entertainment-1",
-          "story": "Javed Akhtar asks Gautam Gambhir to ‘apologise or resign’ over remarks on Sunil Gavaskar, compares insult to national flag disrespect",
-          "files": [
-            "data/editions/2026-12-06-evening/entertainment/1/slide-1.jpg",
-            "data/editions/2026-12-06-evening/entertainment/1/slide-2.jpg",
-            "data/editions/2026-12-06-evening/entertainment/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-evening/entertainment/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-evening/entertainment/1/alt.json",
-          "caption": "data/editions/2026-12-06-evening/caption-entertainment-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     },
     {
       "id": "science",
@@ -1877,45 +1792,22 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “From high school science fairs to governing US science: Indian-origin Harvard physician Vamsi Mootha join”. The card carries a library photograph captioned “Indian College at Harvard College conjectural image drawn by Harold…”, credited to Harold Robert Shurtleff, 1883-1938 / Public Domain. It is not a photograph of this event."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “From high school science fairs to governing US science: Indian-origin Harvard physician Vamsi Mootha join”. The card carries a library photograph captioned “Indian College at Harvard College conjectural image drawn by Harold…”, credited to Harold Robert Shurtleff, 1883-1938 / Public Domain. It is not a photograph of this event.",
+          "withdrawn": "its headline was cut off by the feed"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "From high school science fairs to governing US science: Indian-origin Harvard physician Vamsi Mootha join",
-          "files": [
-            "data/editions/2026-12-06-evening/science/1/slide-1.jpg",
-            "data/editions/2026-12-06-evening/science/1/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-evening/science/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-evening/science/1/alt.json",
-          "caption": "data/editions/2026-12-06-evening/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
     "INDIA: \"French teen allegedly raped by hotel worker …\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INDIA: \"French teen allegedly raped by hotel worker …\" looks like a story you already posted today (“Bengaluru FIR: BJP MLA CK Ramamurthy Accused Of Harassing Woman Doctor”). Posting it would be a second post about the same thing.",
     "INDIA: the only picture any outlet offered is 600×600 — smaller than the card, so it will look soft.",
-    "INDIA: \"PM Modi’s ‘2026 Wrapped’ features 7.9% GDP g…\" — The headline keeps this as somebody’s account; ThePrint states it as fact: “Modi’s 2026 Wrapped: 7.9% GDP growth, poverty removal, India-EU trade deal”.",
-    "INDIA: the only picture any outlet offered is 400×400 — smaller than the card, so it will look soft.",
     "INDIA: \"False propaganda against CPI(M) leaders aime…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INDIA: the only picture any outlet offered is 400×400 — smaller than the card, so it will look soft.",
     "INDIA: \"MCD health trade licence to become invalid a…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INDIA: the only picture any outlet offered is 400×400 — smaller than the card, so it will look soft.",
-    "INTERNATIONAL: \"‘You do not stand alone’: Albanese addresses…\" — The headline keeps this as somebody’s account; Sky News states it as fact: “Bondi Beach attack victims remembered one year on”.",
-    "INTERNATIONAL: \"‘You do not stand alone’: Albanese addresses…\" — Told only by British outlets (The Guardian, Sky News) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: no photo — a library photograph would misrepresent a story about people in harm (searched \"(none)\")",
-    "INTERNATIONAL: \"Fire breaks out in Chinese traffic tunnel, k…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
-    "INTERNATIONAL: \"Fire breaks out in Chinese traffic tunnel, k…\" — Told only by American outlets (NPR, AP News) — no outlet from any other country is among the sources.",
-    "TECHNOLOGY: \"Keralam’s orchids endure from highway trees …\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: \"From high school science fairs to governing …\" has only ONE newsroom behind it.",
     "Feeds that failed: dawn: answered, with no stories in it; gnews-india-independent: answered, with no stories in it",
-    "10 of 13 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "5 of 6 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ]
 }

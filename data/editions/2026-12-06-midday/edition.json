@@ -756,7 +756,6 @@
           "summaryFrom": "standfirst",
           "details": [
             "The row erupted after Azad voted in favour of the Bill despite the party’s reported directive to oppose the measure.",
-            "Advocate Namit Saxena, Azad's counsel, confirmed the development to HT.",
             "“We have filed both pleas on Saturday, and the matter is yet to be listed before any of the judges, both in the high court and the district court,” Saxena said."
           ],
           "readFrom": "Hindustan Times",
@@ -1127,7 +1126,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “FM Sitharaman on Indian Economy: Key Insights”."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “FM Sitharaman on Indian Economy: Key Insights”.",
+          "withdrawn": "its headline is a coaching site's study notes (Key Insights), not a report"
         },
         {
           "headline": "‘Go back’ slogans, eggs thrown at Prakash Raj’s car; actor says ‘I’ll make an omelette’",
@@ -1625,10 +1625,9 @@
             "it happened where the readers are"
           ],
           "link": "https://www.news18.com/india/ladakh-polls-lahdc-election-results-congress-nc-bjp-ws-l-10454858.html",
-          "summary": "Results for Ladakh polls today; Congress leads in seven seats, BJP in three",
-          "summaryFrom": "headline",
+          "summary": "The Congress has emerged as the dominant force in the Ladakh Autonomous Hill Development Council (LAHDC) elections, winning 49 of the 79 seats it contested, as results have been declared for 87 of the total 100 constituencies.",
+          "summaryFrom": "article",
           "details": [
-            "Results for Ladakh polls today; Congress leads in seven seats, BJP in three",
             "The Congress has emerged as the dominant force in the Ladakh Autonomous Hill Development Council (LAHDC) elections, winning 49 of the 79 seats it contested, as results have been declared for 87 of the total 100 constituencies.",
             "The Bharatiya Janata Party (BJP) has secured 20 seats out of the 79 it contested, while Independent candidates have won 14 of the 94 seats they contested."
           ],
@@ -2254,7 +2253,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Canada's Barrick suspends Pakistan mining operations after militants kill 8”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Canada's Barrick suspends Pakistan mining operations after militants kill 8”. The card carries the photograph published with the report.",
+          "withdrawn": "a story about Pakistan and a Canadian company, set on the India desk and labelled INDIA"
         },
         {
           "headline": "Bank of America's former India CEO Kaku Nakhate dies",
@@ -2582,7 +2582,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM to inaugurate The India Biennale’26 on 7th December”. The card carries a library photograph captioned “Kochi muziris biennale 12 12 12 panoramio (1)”, credited to Dipu TR / CC BY 3.0. It is not a photograph of this event."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM to inaugurate The India Biennale’26 on 7th December”. The card carries a library photograph captioned “Kochi muziris biennale 12 12 12 panoramio (1)”, credited to Dipu TR / CC BY 3.0. It is not a photograph of this event.",
+          "withdrawn": "a government announcement carried only by the government's own outlets"
         }
       ],
       "posts": [
@@ -2673,21 +2674,6 @@
           "cover": "data/editions/2026-12-06-midday/india/6/slide-1.jpg",
           "alts": "data/editions/2026-12-06-midday/india/6/alt.json",
           "caption": "data/editions/2026-12-06-midday/caption-india-6.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-7",
-          "story": "FM Sitharaman on Indian Economy: Key Insights",
-          "files": [
-            "data/editions/2026-12-06-midday/india/7/slide-1.jpg",
-            "data/editions/2026-12-06-midday/india/7/slide-2.jpg",
-            "data/editions/2026-12-06-midday/india/7/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-midday/india/7/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-midday/india/7/alt.json",
-          "caption": "data/editions/2026-12-06-midday/caption-india-7.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -2827,21 +2813,6 @@
         },
         {
           "kind": "carousel",
-          "id": "india-17",
-          "story": "Canada's Barrick suspends Pakistan mining operations after militants kill 8",
-          "files": [
-            "data/editions/2026-12-06-midday/india/17/slide-1.jpg",
-            "data/editions/2026-12-06-midday/india/17/slide-2.jpg",
-            "data/editions/2026-12-06-midday/india/17/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-midday/india/17/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-midday/india/17/alt.json",
-          "caption": "data/editions/2026-12-06-midday/caption-india-17.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
           "id": "india-18",
           "story": "Bank of America's former India CEO Kaku Nakhate dies",
           "files": [
@@ -2867,20 +2838,6 @@
           "cover": "data/editions/2026-12-06-midday/india/19/slide-1.jpg",
           "alts": "data/editions/2026-12-06-midday/india/19/alt.json",
           "caption": "data/editions/2026-12-06-midday/caption-india-19.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-20",
-          "story": "PM to inaugurate The India Biennale’26 on 7th December",
-          "files": [
-            "data/editions/2026-12-06-midday/india/20/slide-1.jpg",
-            "data/editions/2026-12-06-midday/india/20/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-midday/india/20/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-midday/india/20/alt.json",
-          "caption": "data/editions/2026-12-06-midday/caption-india-20.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -4759,11 +4716,9 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.bbc.co.uk/news/articles/cwm25d75l8gro?at_medium=RSS&at_campaign=rss",
-          "summary": "These are the games that caught our attention, and what they told us about the wider video game industry.",
-          "summaryFrom": "standfirst",
-          "details": [
-            "These are the games that caught our attention, and what they told us about the wider video game industry."
-          ],
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
           "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a84f/live/d9165b10-ee63-11f1-aca5-a54ec43fd11f.jpg",
           "sources": [
             {
@@ -4847,7 +4802,6 @@
           "story": "Hits, misses and hidden gems - the games that made 2026",
           "files": [
             "data/editions/2026-12-06-midday/tech/5/slide-1.jpg",
-            "data/editions/2026-12-06-midday/tech/5/slide-2.jpg",
             "data/editions/2026-12-06-midday/tech/5/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-06-midday/tech/5/slide-1.jpg",
@@ -5827,11 +5781,9 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://timesofindia.indiatimes.com/entertainment/punjabi/movies/news/diljit-dosanjh-supports-sunidhi-chauhan-on-concert-rules-it-should-be-the-same-for-everyone/articleshow/136496430.cms",
-          "summary": "However, artists from abroad get no such restrictions.",
-          "summaryFrom": "article",
-          "details": [
-            "However, artists from abroad get no such restrictions."
-          ],
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
           "readFrom": "Times of India",
           "feedImage": "https://static.toiimg.com/photo/msid-136496430,imgsize-97814.cms",
           "sources": [
@@ -5999,7 +5951,6 @@
           "story": "Diljit Dosanjh supports Sunidhi Chauhan on 'concert rules'",
           "files": [
             "data/editions/2026-12-06-midday/entertainment/2/slide-1.jpg",
-            "data/editions/2026-12-06-midday/entertainment/2/slide-2.jpg",
             "data/editions/2026-12-06-midday/entertainment/2/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-06-midday/entertainment/2/slide-1.jpg",
@@ -6193,7 +6144,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “COP31 and the unmet promises of climate action”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “COP31 and the unmet promises of climate action”. The card carries the photograph published with the report.",
+          "withdrawn": "comment, not reporting: its line was the writer's opinion in the channel's voice"
         },
         {
           "headline": "California ranch slated for 185 homes gets $15m grants to protect 869 acres",
@@ -6458,21 +6410,6 @@
           "cover": "data/editions/2026-12-06-midday/science/1/slide-1.jpg",
           "alts": "data/editions/2026-12-06-midday/science/1/alt.json",
           "caption": "data/editions/2026-12-06-midday/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "science-2",
-          "story": "COP31 and the unmet promises of climate action",
-          "files": [
-            "data/editions/2026-12-06-midday/science/2/slide-1.jpg",
-            "data/editions/2026-12-06-midday/science/2/slide-2.jpg",
-            "data/editions/2026-12-06-midday/science/2/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-06-midday/science/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-06-midday/science/2/alt.json",
-          "caption": "data/editions/2026-12-06-midday/caption-science-2.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -7028,7 +6965,6 @@
     "INDIA: \"President Murmu leads nation in paying tribu…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INDIA: \"RJD MLAs to meet at Tejashwi's house before …\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INDIA: \"RJD MLAs to meet at Tejashwi's house before …\" looks like a story you already posted today (“RJD MP seeks expulsion of Misa Bharti, 2 others over cross-voting on Delimitation Bill”). Posting it would be a second post about the same thing.",
-    "INDIA: no photo — no image matched the story closely enough (searched \"office towers business district\")",
     "INDIA: \"‘Go back’ slogans, eggs thrown at Prakash Ra…\" — The headline keeps this as somebody’s account; News18 states it as fact: “Actor Prakash Raj's Car Targeted With Eggs In Telangana Over Hindutva Stance; BJYM Workers Detained”.",
     "INDIA: \"Shashi Tharoor Flags Rs 38,000 Delhi-Kochi A…\" — The headline states this as fact; Mint reports it as somebody’s claim: “'This is awful': Shashi Tharoor on ‘ ₹38,355’ Delhi-Kochi airfare; here's what he said on switching to trains”.",
     "INDIA: the only picture any outlet offered is 600×338 — smaller than the card, so it will look soft.",
@@ -7057,14 +6993,13 @@
     "ENTERTAINMENT: \"Vrushakarma director Karthik Dandu admits us…\" — The second card says “face-off” — a disagreement told as a fight. It is the outlet’s word.",
     "ENTERTAINMENT: \"Vrushakarma director Karthik Dandu admits us…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “‘Vrushakarma’ director Kartik Dandu confirms AI use in Naga Chaitanya starrer”.",
     "SCIENCE & HEALTH: \"NASA Astronaut Anil Menon Runs Full Marathon…\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: \"COP31 and the unmet promises of climate acti…\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: \"California ranch slated for 185 homes gets $…\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: \"Ayushman Bharat PM-JAY crosses 50 crore Ayus…\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: no photo — no unused image left (searched \"Ayushman Bharat PM-JAY\")",
     "SCIENCE & HEALTH: \"Himachal teacher takes science class outdoor…\" has only ONE newsroom behind it.",
     "BUSINESS: \"Amended Section 12A on insolvency withdrawal…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "Feeds that failed: cbc-world: answered, with no stories in it",
-    "41 of 52 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "39 of 48 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-06T11:01:04.270Z"
 }
