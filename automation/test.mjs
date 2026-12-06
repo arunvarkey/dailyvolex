@@ -6868,5 +6868,42 @@ ok('and the word above the headline follows the desk',
   })());
 }
 
+/* ── Enough in common to be one story ─────────────────────────────
+ * From the hourly updates of 2026-12-06, and measured on that day's 937
+ * headlines before it was kept: it parted ten pairs, every one of them two
+ * stories ("Dignity of labour" from a report on bonded labour, a table of
+ * deaths from falls from one of deaths from pneumonia). */
+{
+  const { sameStory, enoughInCommon, isJunk: junk, isOpinion: opinion, cluster: clusterOf } = await import('./lib/select.mjs');
+  const { readBeat, onBeat } = await import('./lib/beat.mjs');
+  const growth = 'Growth is up, but so is India’s cost of living';
+  const reckitt = 'Reckitt\'s India business posts double-digit growth in Q3, led by product expansion';
+  ok('half of a short headline is not a story in common', !sameStory(growth, reckitt) && sameStory(growth, reckitt, 0.5, { loose: true })
+    && !sameStory('Dignity of labour', '64 rescued from bonded labour like condition in Bengal over past six months')
+    && !sameStory('Death rate from falls, 2023', 'Death rate from pneumonia, 2021'));
+  ok('two things in common are, and so is one that is a name or a figure',
+    enoughInCommon('Heavy rain shuts schools across Kerala for a second day', 'Schools shut across Kerala as heavy rain continues')
+    && enoughInCommon('Kharge criticises Modi over Manipur violence', 'Opposition leader attacks government over unrest in Manipur')
+    && enoughInCommon('Court fines firm 250 crore', 'Regulator told to recover 250 crore')
+    && !enoughInCommon(growth, reckitt));
+  ok('the same headline twice needs no second opinion', (() => {
+    const at = Date.now(); const it = source => ({ title: 'Central bank governor resigns without notice', source, topic: 'world', published: at - 600000, weight: 1 });
+    return clusterOf([it('A'), it('B'), it('C')]).length === 1;
+  })());
+  ok('a report already in a story is not held to it when it is asked for a line',
+    sameStory('Ex-US Army major Nidal Hasan, who killed 13, set to be executed by firing squad today',
+              'Top US court declines to halt firing squad execution of military base shooter', 0.2));
+  ok('a digest is not a story', junk('World in Brief: OpenAI and Anthropic restrict encryption research; US Army completes execution by firing squad')
+    && junk('Morning briefing: five things to know before the markets open') && junk('Evening wrap: the day in ten headlines')
+    && !junk('Parliament passes the insurance amendment in brief sitting after a walkout'));
+  ok('nor is an argument for what somebody ought to do', opinion('How India can build an ecosystem of lifelong health care learning')
+    && opinion('Why the Centre must rethink its fertiliser subsidy') && !opinion('How a paper leak reached 1,500 students in Patna')
+    && !opinion('Why the rupee fell to a record low on Friday'));
+  const beat = readBeat(JSON.parse(readFileSync(join(TEST_ROOT, 'automation', 'beat.json'), 'utf8')));
+  ok('the beat knows its own subjects by name', onBeat(growth, beat).join() === 'cost of living'
+    && onBeat('Bengaluru FIR: BJP MLA CK Ramamurthy Accused Of Harassing Woman Doctor', beat).join() === 'those in power, questioned'
+    && onBeat('Ex-SHO held for illegal detentions', beat).join() === 'rights');
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
