@@ -226,6 +226,15 @@ const NOT_NEWSROOMS = [
   // whoever wrote it is the subject, not a second check on the story.
   'instagram', 'facebook', 'x', 'twitter', 'youtube', 'reddit', 'tiktok',
   'threads', 'linkedin', 'telegram', 'whatsapp', 'medium', 'substack',
+  // The subject's own office. "PM to inaugurate The India Biennale'26" was
+  // on offer with two newsrooms behind it: the Prime Minister's website and
+  // the state broadcaster. An announcement is not corroborated by whoever
+  // made it.
+  'pm india', 'pmindia', 'pmo india', 'pib', 'press information bureau', 'mygov', 'narendra modi',
+  // Coaching and study-notes sites, which rewrite the news as revision
+  // material and are not reporting it.
+  'vajiram & ravi', 'vajiram and ravi', 'vajiram ravi', 'drishti ias', 'insights ias', 'insightsias', 'vision ias',
+  'studyiq', 'testbook', 'adda247', 'byjus', "byju's", 'unacademy', 'jagran josh', 'gktoday', 'affairscloud',
 ];
 
 /* Strip a masthead down to something comparable: "The Times of India",

@@ -280,7 +280,15 @@ export function deskOfCluster(c) {
      Pakistan on the India desk because one outlet of three ran its video
      in that feed. */
   const filed = items.filter(i => i.national).length;
-  const national = filed > 0 && (!!c?.lead?.national || filed * 2 >= items.length);
+  /* …and not, either, when the headline that was chosen is another
+     outlet's and names only places abroad: "Canada's Barrick suspends
+     Pakistan mining operations after militants kill 8", from an American
+     broadcaster, was India's news — labelled INDIA — because the one Indian
+     outlet beside it had it in its India feed. An outlet's own filing
+     decides for its own headline. */
+  const title = c?.lead?.title || '';
+  const abroadOnly = namesAbroad(title) && !namesHome(title);
+  const national = filed > 0 && (!!c?.lead?.national || (filed * 2 >= items.length && !abroadOnly));
   // A subject's desk first, unless an outlet filed it as national news.
   const subject = national ? null : subjectDeskOf(c?.lead?.topic, c?.lead?.title);
   return subject || deskOf(c?.lead?.topic, c?.lead?.title, { national, leans: lean });

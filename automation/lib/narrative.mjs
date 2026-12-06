@@ -158,6 +158,9 @@ const KINDS = [
   { what: 'injured',  re: new RegExp(`${NUM}\\s+(?:\\w+\\s+){0,2}?(?:injured|hurt|wounded|hospitalised|hospitalized)\\b|\\b(?:injures?|injuring|wounds?|wounding)\\s+(?:at least\\s+|over\\s+|nearly\\s+|more than\\s+)?${NUM}\\b`, 'gi') },
   { what: 'arrested', re: new RegExp(`${NUM}\\s+(?:\\w+\\s+){0,2}?(?:arrested|detained|held|booked)\\b|\\b(?:arrests?|detains?)\\s+${NUM}\\b`, 'gi') },
   { what: 'per cent', re: /(\d+(?:\.\d+)?)\s?(?:%|per ?cent|percent)/gi },
+  // A count that moves through a day of results: "leads in seven seats" at
+  // noon and "wins 49 seats" by evening were on one card.
+  { what: 'seats', re: new RegExp(`${NUM}\\s+(?:of\\s+(?:the\\s+)?\\d+\\s+)?seats?\\b`, 'gi') },
 ];
 
 const toNumber = raw => {

@@ -104,7 +104,10 @@ export function secondCardFor(c, headline) {
      else: a page's description ended "Read more at straitstimes.com". */
   // …and so is half of a quotation: a first line is the first sentence of
   // a summary, and a summary can open on somebody's words that run on.
-  const fit = line => (line && !citesANewsroom(line) && !isFurniture(line) && balanced(line) ? line : null);
+  // Nor is it the newsroom on itself: "These are the games that caught our
+  // attention, and what they told us…" was a first line, from a feed.
+  const itsOwnVoice = line => !/["“”]/.test(line) && /\b(?:I|We|we|Our|our|us|My|my)\b/.test(line);
+  const fit = line => (line && !citesANewsroom(line) && !isFurniture(line) && balanced(line) && !itsOwnVoice(line) ? line : null);
   const own = fit(standfirstFor(texts, headline, { avoid }))
     /* The line the page sets under its own headline: a standfirst too, and
        for a story whose feed carried none it is the first one found. Held

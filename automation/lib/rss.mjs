@@ -204,6 +204,16 @@ const SECTIONS_IN_AN_ADDRESS = [
 ];
 const GENERAL = new Set(['india', 'top', 'world']);
 export function filedUnder(link, feed = {}) {
+  /* A science-and-technology feed is two subjects. "Keralam's orchids
+     endure from highway trees to salt-sprayed shores", filed by its paper
+     under /sci-tech/science/, was offered as TECHNOLOGY. */
+  if (feed.topic === 'tech' && !feed.aggregator) {
+    let under = [];
+    try { under = new URL(link).pathname.toLowerCase().split('/').filter(Boolean).slice(0, 3); } catch { return {}; }
+    if (under.some(p => /^(?:science|energy-and-environment|environment|agriculture|space)$/.test(p))) return { topic: 'science' };
+    if (under.some(p => /^(?:health|medicine)$/.test(p))) return { topic: 'health' };
+    return {};
+  }
   if (!GENERAL.has(feed.topic) || feed.aggregator) return {};
   let parts;
   try { parts = new URL(link).pathname.toLowerCase().split('/').filter(Boolean).slice(0, 3); }

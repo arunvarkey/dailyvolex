@@ -6,7 +6,7 @@
  * putting something false out under the channel's name.
  */
 
-import { independentSources, concentrationWarnings } from './outlets.mjs';
+import { independentSources, concentrationWarnings, ownerOf } from './outlets.mjs';
 import { sortIntoSections, sortIntoDesks, deskOfCluster } from './sections.mjs';
 import { plainestWording, conflictsOfInterest } from './narrative.mjs';
 import { tierOf, TIER_POINTS, TIERS } from './importance.mjs';
@@ -134,6 +134,9 @@ const JUNK = [
   /\b(airport look|gym look|spotted (at|in|with)|was seen|steps out|turns heads|net worth|diet|workout|vacation|holiday(ing)? (pics?|photos?)|birthday (wish|bash|post)|wishes|trolled|trolls|fans (react|go|can'?t)|reacts? to|breaks? (the )?silence|opens? up (on|about)|shares? (a |an )?(pic|photo|video|post|glimpse|selfie)|glimpse|unseen (pics?|photos?)|throwback|ootd|outfit|lehenga|saree look|baby bump|dating rumou?rs?)\b/i,
   /\bquiz|crossword|puzzle\b/i,
   /\bdaily (digest|briefing) for\b/i,
+  // A page of notes on the news, not the news: "FM Sitharaman on Indian
+  // Economy: Key Insights".
+  /\b(?:key (?:insights|takeaways|highlights|points|facts)|all you need to know|everything you need to know|check details|details (?:here|inside))\b/i,
   // A digest is several stories under one label, and its headline is a list:
   // "World in Brief: OpenAI and Anthropic restrict encryption research; US
   // Army completes execution by firing squad" was offered as one story.
@@ -849,7 +852,15 @@ export function bestWording(items) {
    * one, an outlet with no stake over one whose owner is the story, a
    * wording that says who is claiming a thing over one that asserts it —
    * and the newest only breaks the tie that is left. */
-  return plainestWording(real.length ? real : newestFirst, { prefer: byNewest })
+  /* And from a newsroom on record, where there is one. A story carried by
+     the Hindustan Times and by a coaching institute's website went out on
+     offer under the institute's page title — "FM Sitharaman on Indian
+     Economy: Key Insights" — because it was the plainer of the two. Whose
+     words the channel prints is not decided by a site nobody can name the
+     owner of while a newsroom's are there to print. */
+  const pool = real.length ? real : newestFirst;
+  const onRecord = pool.filter(i => ownerOf(i.source)?.owner);
+  return plainestWording(onRecord.length ? onRecord : pool, { prefer: byNewest })
     || newestFirst[0];
 }
 
@@ -928,6 +939,26 @@ export function isRepeat(title, history, threshold = 0.6) {
   return history.some(h => similarity(title, h.title) >= threshold);
 }
 
+/* Told already, in other words.
+ *
+ * isRepeat wants six words in ten in common, which two newsrooms' headlines
+ * for one story often have not: "PM Modi's '2026 Wrapped' features 7.9% GDP
+ * growth, women empowerment, clean energy" and "'India First': PM Modi
+ * joins 2026 Wrapped trend, highlights GDP to women's reservation" are one
+ * story, and were on offer at once on 2026-12-06. So were a tunnel fire in
+ * China and the same fire a day earlier.
+ *
+ * Less alike is enough — four words in ten — when three of the words they
+ * share are the story's own: names, things, figures, and not the verbs and
+ * small words every headline has.
+ */
+export function toldAlready(title, history) {
+  return (history || []).some(h => {
+    const sim = similarity(title, h.title);
+    return sim >= 0.6 || (sim >= 0.4 && sharedWords(title, h.title).length >= 3);
+  });
+}
+
 /* Crypto, India markets and world markets are three topics but one beat: to
    anyone scrolling, a post made of all three is a finance post. Capping by
    topic alone let that happen — INDIA MARKETS, INDIA MARKETS, CRYPTO NEWS —
@@ -977,6 +1008,13 @@ export function rejectionReason(item, { now = Date.now(), maxAgeHours = 24 } = {
   if (isOpinion(title))    return 'comment, not reporting';
   if (isTooThin(title))    return 'too thin to be a headline';
   if (isCutOff(title))     return 'cut off by its feed';
+  /* One newspaper's feed stops every headline at 105 characters, in the
+     middle of a word if that is where it falls: "…Harvard physician Vamsi
+     Mootha join", "…for saying ‘inappropriate, or dan". Three were offered
+     in a day. A headline of exactly that length from that paper has been
+     cut, and there is no telling where its sentence was going. */
+  if (/times of india/i.test(item?.source || '') && [104, 105].includes(String(item?.title || '').trim().length))
+    return 'cut off by its feed';
   /* Last, and the only rule that works the other way round.
    *
    * Everything above says no to something specific, and three live runs
@@ -1182,7 +1220,7 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
          is another newsroom's than the morning's: on 2026-12-06 three
          stories were on offer twice, the second time with the very report
          that had led the first sitting inside it. */
-      && !(c.items?.length ? c.items : [c.lead]).some(i => isRepeat(i.title, history))
+      && !(c.items?.length ? c.items : [c.lead]).some(i => toldAlready(i.title, history))
       && !isRepeat(c.lead.title, elsewhere.map(t => ({ title: t })));
   };
   // `already` is the headlines of an edition being added to. One story per

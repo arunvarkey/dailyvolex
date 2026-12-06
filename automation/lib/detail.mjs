@@ -304,7 +304,10 @@ function taking({ chosen, headline, avoid, most, room }) {
       if (!standsOnACard(s, { max: chosen.length ? max : Math.min(max, firstMax) })
           || namesAnOutlet(s, avoid) || citesANewsroom(s)
           || disagrees(s, [headline, ...chosen])) { before = 0; continue; }
-      if (leansOnAPerson(s) ? before < PRINTED : leansOnTheLast(s) && before < SAID) { before = 0; continue; }
+      /* And the first line on a card leans on nothing, whatever came before
+         it in the article: "However, artists from abroad get no such
+         restrictions." was a card's only line. */
+      if (leansOnAPerson(s) ? before < PRINTED : leansOnTheLast(s) && (before < SAID || chosen.length === 0)) { before = 0; continue; }
       if (used() + s.length > room) { before = 0; continue; }
       chosen.push(s);
       got++;

@@ -4,7 +4,11 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-const KEEP = 400;        // plenty to catch repeats, small enough to stay quick
+/* A story is remembered under every newsroom's headline for it now — three
+   to six titles each, a hundred and more stories a day, for a day and a
+   half. Four hundred held less than a day of that, and what fell off the
+   end could be offered again. */
+const KEEP = 2000;
 
 export async function readJson(path, fallback) {
   try {

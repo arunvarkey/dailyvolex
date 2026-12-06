@@ -3885,9 +3885,19 @@ ok('a feed can lean one way without deciding it',
   deskOf('business', 'Exporters seek relief package', { leans: 'india' }) === 'india'
   && deskOf('business', 'Wall Street slides on rate fears', { leans: 'india' }) === 'world');
 ok('one outlet filing it as national is enough for the whole cluster', (() => {
-  const lead = { title: 'Washington talks end without a deal', topic: 'world' };
+  const lead = { title: 'Talks on the trade pact end without a deal', topic: 'world' };
   return deskOfCluster({ lead, items: [lead, { title: 'x', national: true }] }) === 'india'
     && deskOfCluster({ lead, items: [lead] }) === 'world';
+})());
+ok('but not for a headline that is another outlet’s and names only places abroad', (() => {
+  // An American broadcaster's wording, and one Indian outlet that had the
+  // story in its India feed: it was on the India desk, labelled INDIA.
+  const lead = { title: 'Canada\'s Barrick suspends Pakistan mining operations after militants kill 8', topic: 'world' };
+  const home = { title: 'Pakistan Mine Attack! Barrick Mining Suspends Operations After 8 Killed', topic: 'india', national: true };
+  const ours = { title: 'Jaishankar meets Rubio in Washington', topic: 'india', national: true };
+  return deskOfCluster({ lead, items: [lead, home] }) === 'world'
+    // An outlet's own filing still decides for its own headline.
+    && deskOfCluster({ lead: ours, items: [ours, { title: 'x', topic: 'world' }] }) === 'india';
 })());
 ok('but not when it is one outlet among several and the lead filed it as world', (() => {
   // The first two-desk edition: an attack on a mine in Pakistan, on the India
@@ -6420,8 +6430,12 @@ ok('and the word above the headline follows the desk',
     const body = { whole: true, sure: true, paragraphs: [
       'Dehradun police on Friday arrested a 62-year-old man for allegedly making an extortion call to a businessman in the name of the Lawrence Bishnoi gang and demanding ₹5 crore.',
       'The two accused first met in Muzaffarnagar jail in 2011 and remained in touch after their release.'] };
+    // And "The two accused…" points back at people the card has not named:
+    // it is not a card's first line. With a line above it, it follows.
     const lines = fromTheArticle(body, head, {});
-    return lines.length === 1 && lines[0].startsWith('The two accused first met');
+    const first = 'The police arrested Lalit Kumar Saini, a resident of Saharanpur, while his alleged accomplice is absconding.';
+    const after = detailsFor([first], head, { first, body });
+    return lines.length === 0 && after.length === 2 && after[1].startsWith('The two accused first met');
   })());
   ok('two reports that name different states are two stories', (() => {
     const bihar = 'Bihar to ratify delimitation, women\'s quota bills in special session on Dec 7, says CM Samrat Choudhary';
@@ -6956,6 +6970,79 @@ ok('and the word above the headline follows the desk',
   })());
   ok('two sentences run together by the page are not one', !standsOnACard('He has continued his club career with Bengaluru FC, remaining an active presence in Indian football.The ceremony was held in Dehradun.')
     && standsOnACard('The U.S. and India signed the pact on Friday after two years of talks in Washington.'));
+}
+
+/* ── The evening edition and a day of hourly updates, read (2026-12-06) ── */
+{
+  const { toldAlready, bestWording: wording, selectDesks: desksOf, isJunk: junk } = await import('./lib/select.mjs');
+  const { isRepublisher: notANewsroom, independentSources: independent } = await import('./lib/outlets.mjs');
+  const { figuresByKind: figures } = await import('./lib/narrative.mjs');
+  const { citesANewsroom: cites } = await import('./lib/voice.mjs');
+  const { fromTheArticle: fromArticle, disagrees: differ } = await import('./lib/detail.mjs');
+  const { secondCardFor: cardFor } = await import('./lib/secondcard.mjs');
+  const { filedUnder: filed } = await import('./lib/rss.mjs');
+
+  const wrappedA = 'PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth, women empowerment, clean energy';
+  const wrappedB = '\'India First\': PM Modi joins 2026 Wrapped trend, highlights GDP to women\'s reservation';
+  ok('told already, in other words: less alike is enough when the words they share are the story’s own',
+    toldAlready(wrappedA, [{ title: wrappedB }])
+    && toldAlready('Fire breaks out in Chinese traffic tunnel, killing 26', [{ title: '26 Dead After Truck Catches Fire In Tunnel In China, Trapping Many People' }])
+    && toldAlready('Javed Akhtar asks Gautam Gambhir to ‘apologise or resign’ over remarks on Sunil Gavaskar', [{ title: 'Javed Akhtar demands apology or resignation from Gautam Gambhir over remarks on former cricketers' }]));
+  ok('but another story about the same person is another story',
+    !toldAlready('PM Modi to visit Ottawa, Toronto next week as trade pact nears', [{ title: 'PM Modi To Visit Madurai Temple Today, Opposition Questions Timing' }])
+    && !toldAlready('Supreme Court stays High Court order on OBC quota in Bengal', [{ title: 'Supreme Court pulls up ED over delay in trial' }]));
+  ok('and it is asked of the desk: the evening does not offer the midday’s story again', (() => {
+    const t = Date.now();
+    const it = (title, source) => ({ title, source, topic: 'india', national: true, published: t - 30 * 60000, weight: 1, link: `https://x.example/${encodeURIComponent(source)}` });
+    const items = [it(wrappedA, 'Hindustan Times'), it('Modi’s 2026 Wrapped: 7.9% GDP growth, poverty removal, India-EU trade deal', 'ThePrint')];
+    return desksOf(items, { now: t, quota: { india: 3 } }).some(d => d.clusters.length === 1)
+      && desksOf(items, { now: t, quota: { india: 3 }, history: [{ title: wrappedB }] }).every(d => d.clusters.length === 0);
+  })());
+
+  ok('the words printed are a newsroom’s on record, where there is one', (() => {
+    const t = Date.now();
+    const notes = { title: 'FM Sitharaman on Indian Economy: Key Insights', source: 'Some Coaching Site', published: t };
+    const paper = { title: 'Indian economy on a sustained growth path, says finance minister Nirmala Sitharaman', source: 'Hindustan Times', published: t - 60000 };
+    return wording([notes, paper]).source === 'Hindustan Times' && wording([notes]).source === 'Some Coaching Site';
+  })());
+  ok('the subject’s own office is not a newsroom, nor is a page of study notes', notANewsroom('PM India') && notANewsroom('PIB')
+    && notANewsroom('Vajiram & Ravi') && !notANewsroom('DD India') && !notANewsroom('The Hindu')
+    && independent(['PM India', 'DD India']).count === 1
+    && junk('FM Sitharaman on Indian Economy: Key Insights') && junk('IIT Delhi rolls out six-month EV programme; check details'));
+  ok('a headline of exactly its feed’s limit was cut by it', (() => {
+    const t = Date.now(), rejected = [];
+    const cut = 'From high school science fairs to governing US science: Indian-origin Harvard physician Vamsi Mootha join';
+    const it = (title, source) => ({ title, source, topic: 'science', published: t - 30 * 60000, weight: 1 });
+    desksOf([it(cut, 'The Times of India'), it(cut, 'The Hindu')], { now: t, quota: { science: 2 }, rejected });
+    return cut.length === 105 && rejected.some(r => r.reason === 'cut off by its feed' && r.source === 'The Times of India')
+      && !rejected.some(r => r.source === 'The Hindu');
+  })());
+  ok('seats are counted, and two counts are not set side by side', figures('Congress Wins 49 Seats, BJP Gets 20').seats?.join() === '49'
+    && differ('Results for Ladakh polls today; Congress leads in seven seats, BJP in three', ['Ladakh Hill Council Election Results: Congress Wins 49 Seats, BJP Gets 20'])
+    && (() => {
+      const head = 'Ladakh Hill Council Election Results: Congress Wins 49 Seats, BJP Gets 20; Independents Secure 14';
+      const lead = { title: head, source: 'News18', link: 'https://a.example/1', summary: '' };
+      const early = { title: 'Results for Ladakh polls today; Congress leads in seven seats, BJP in three', source: 'The Indian Express', link: 'https://b.example/2', summary: '' };
+      return cardFor({ lead, items: [lead, early], sourceNames: ['News18', 'The Indian Express'] }, head).summary === null;
+    })());
+  ok('a newspaper’s initials are its name', cites('Advocate Namit Saxena, Azad\'s counsel, confirmed the development to HT.')
+    && cites('The minister told TOI that the order would be reviewed.') && !cites('The HTML standard was updated on Friday.'));
+  ok('the first line on a card leans on nothing', (() => {
+    const head = 'Diljit Dosanjh supports Sunidhi Chauhan on \'concert rules\'';
+    const body = { whole: true, sure: true, paragraphs: ['Diljit Dosanjh has supported Sunidhi Chauhan on the concert rules for Indian artists.',
+      'However, artists from abroad get no such restrictions.'] };
+    return fromArticle(body, head, {}).length === 0;
+  })());
+  ok('nor is a first line the newsroom talking about itself', (() => {
+    const head = 'Hits, misses and hidden gems - the games that made 2026';
+    const lead = { title: head, source: 'BBC News', link: 'https://a.example/1',
+      summary: 'These are the games that caught our attention, and what they told us about the wider video game industry.' };
+    return cardFor({ lead, items: [lead], sourceNames: ['BBC News'] }, head).summary === null;
+  })());
+  ok('a science story in a science-and-technology feed is science',
+    filed('https://www.thehindu.com/sci-tech/science/keralams-orchids-endure/article1.ece', { topic: 'tech' }).topic === 'science'
+    && filed('https://www.thehindu.com/sci-tech/health/a-new-vaccine/article2.ece', { topic: 'tech' }).topic === 'health'
+    && Object.keys(filed('https://www.thehindu.com/sci-tech/technology/a-new-chip/article3.ece', { topic: 'tech' })).length === 0);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

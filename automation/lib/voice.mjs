@@ -204,7 +204,9 @@ const CITED = ['Xinhua', 'Reuters', 'AFP', 'Agence France-Presse', 'Associated P
   'Haaretz', 'Times of Israel', 'Jerusalem Post', 'Kyiv Independent', 'Interfax', 'RIA Novosti', 'IRNA',
   'Tasnim', 'Press TV', 'Al Arabiya', 'Arab News', 'Gulf News', 'Khaleej Times', 'The Telegraph',
   'The Independent', 'Daily Mail', 'MSNBC', 'USA Today', 'Los Angeles Times', 'The Economist', 'Der Spiegel',
-  'Le Monde', 'Semafor', 'The Atlantic', 'ProPublica'];
+  'Le Monde', 'Semafor', 'The Atlantic', 'ProPublica',
+  // A newspaper's initials are its name: "…confirmed the development to HT."
+  'HT', 'TOI', 'TNIE', 'TOISA'];
 const CITED_RE = new RegExp(`(^|[^A-Za-z0-9])(${CITED
   .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})([^A-Za-z0-9]|$)`);
 /* The agencies whose names are also something else — PTI is a party in
