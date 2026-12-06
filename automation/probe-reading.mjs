@@ -81,6 +81,26 @@ if (FIXTURES) {
 }
 console.log(`read ${items.length} items from ${feeds.length} feeds`);
 
+/* What the rule "enough in common" changes, on today's news: every pair of
+   headlines that were one story without it and are two with it. Read them:
+   each should be two stories. (lib/select.mjs, enoughInCommon.) */
+{
+  const { cluster, enoughInCommon, similarity } = await import('./lib/select.mjs');
+  const fresh = items.filter(i => i.published && Date.now() - i.published < HOURS * 3600000);
+  const many = cs => cs.filter(c => new Set(c.items.map(i => i.source)).size >= 2).length;
+  const loose = cluster(fresh, 0.5, { loose: true }), strict = cluster(fresh);
+  console.log(`── same story? ── ${fresh.length} headlines: ${loose.length} stories without the rule (${many(loose)} with two newsrooms), ${strict.length} with it (${many(strict)})`);
+  let shown = 0;
+  for (const c of loose) {
+    const lead = c.items[0].title;
+    for (const i of c.items.slice(1)) {
+      if (similarity(i.title, lead) >= 0.75 || enoughInCommon(i.title, lead)) continue;
+      if (shown++ < 60) console.log(`   ≠  ${lead}\n      ${i.title}`);
+    }
+  }
+  console.log(`   ${shown} pairs parted\n`);
+}
+
 // The stories a build would be choosing among: carried by two newsrooms or
 // more, most important first.
 const clusters = rankEligible(items, { now: Date.now(), maxAgeHours: HOURS })

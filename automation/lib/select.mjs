@@ -134,6 +134,13 @@ const JUNK = [
   /\b(airport look|gym look|spotted (at|in|with)|was seen|steps out|turns heads|net worth|diet|workout|vacation|holiday(ing)? (pics?|photos?)|birthday (wish|bash|post)|wishes|trolled|trolls|fans (react|go|can'?t)|reacts? to|breaks? (the )?silence|opens? up (on|about)|shares? (a |an )?(pic|photo|video|post|glimpse|selfie)|glimpse|unseen (pics?|photos?)|throwback|ootd|outfit|lehenga|saree look|baby bump|dating rumou?rs?)\b/i,
   /\bquiz|crossword|puzzle\b/i,
   /\bdaily (digest|briefing) for\b/i,
+  // A digest is several stories under one label, and its headline is a list:
+  // "World in Brief: OpenAI and Anthropic restrict encryption research; US
+  // Army completes execution by firing squad" was offered as one story.
+  /^(?:the )?(?:world|news|india|nation|morning|evening|business|markets?|week|day|sports?) in brief\b/i,
+  /\bin brief\s*[:|–—-]/i,
+  /^(?:morning|evening|daily|weekly|weekend|sunday) (?:briefing|brief|digest|wrap|round-?up|newsletter)\b/i,
+  /\b(?:news wrap|top (?:stories|headlines) (?:of|today|this)|headlines (?:of the day|today|this (?:morning|evening)))\b/i,
   // An episode listing is not a story. "PODCAST: Ukraine intelligence
   // sharing, France reels and Alberta's vote" went out in a WORLD section —
   // three unrelated subjects and a running order, which is a programme, not
@@ -251,6 +258,9 @@ const OPINION = [
   /\b(rethinking|reflections on|lessons from|a tribute to)\b/i,
   /\bwhat .{3,40} means for\b/i,
   /\bis it time to\b/i,
+  // An argument for what somebody ought to do: "How India can build an
+  // ecosystem of lifelong health care learning".
+  /^(?:how|why) .{2,40} (?:can|should|must|needs? to|ought to)\b/i,
 ];
 
 export function isOpinion(title) {
@@ -661,6 +671,46 @@ export function differentStates(a, b) {
   return A.length > 0 && B.length > 0 && !A.some(st => B.includes(st));
 }
 
+/* Enough in common to be one story: two things, or one that is a name.
+ *
+ * Likeness is measured against the shorter headline, so a short one is like
+ * almost anything that shares two of its words. "Growth is up, but so is
+ * India's cost of living" and "Reckitt's India business posts double-digit
+ * growth in Q3" share "India" and "growth": half of the first headline's
+ * words, and one story to this channel on 2026-12-06 — the second was the
+ * first's second newsroom, and its headline was the first's second card.
+ *
+ * One shared word is enough when it is a name — "Manipur", "Hormuz",
+ * "Sitharaman" — or a figure. A word any headline might use is not: it
+ * takes two.
+ */
+function sharedWords(a, b) {
+  const A = keyWords(a), out = [];
+  for (const w of keyWords(b)) {
+    if (!A.has(w) || INSTITUTIONS.has(w) || NOT_A_SUBJECT.has(w) || DESCRIBES.has(w)) continue;
+    if (/^\d+$/.test(w)) { if (w.length >= 2) out.push(w); continue; }
+    if (NEWS_VERBS.has(w) && !EVENTS.has(w)) continue;
+    out.push(w);
+  }
+  return out;
+}
+/* Is this word a name in that headline: capitalised where it need not be?
+   A headline set with every word capitalised cannot say. */
+function isANameIn(word, title) {
+  const words = String(title || '').split(/\s+/).filter(Boolean);
+  const capitals = words.filter(x => /^["'‘“(]?[A-Z]/.test(x)).length;
+  if (words.length < 4 || capitals / words.length > 0.6) return false;        // set in title case
+  const at = words.findIndex((x, i) => i > 0 && x.toLowerCase().replace(/[^a-z0-9]+/g, '').startsWith(word.slice(0, 5)));
+  return at > 0 && /^["'‘“(]?[A-Z]/.test(words[at]);
+}
+export function enoughInCommon(a, b) {
+  const shared = sharedWords(a, b);
+  if (shared.length >= 2) return true;
+  if (shared.length === 0) return false;
+  const w = shared[0];
+  return /^\d+$/.test(w) || isANameIn(w, a) || isANameIn(w, b);
+}
+
 /* Two headlines about two different kinds of thing that move.
  *
  * "Five oil tankers catch fire in Strait of Hormuz, Iran says" and "Iran's
@@ -692,12 +742,18 @@ export function differentThings(a, b) {
 /* Are these two reports of the same thing? What clustering asks of an item
    and a cluster's lead, and what the second card asks of a line's own
    headline and the one it would sit under. */
-export function sameStory(a, b, threshold = 0.5) {
+export function sameStory(a, b, threshold = 0.5, { loose = false } = {}) {
   return similarity(a, b) >= threshold && sharesMoreThanAnInstitution(a, b) && !differentStates(a, b)
-    && !differentThings(a, b);
+    && !differentThings(a, b)
+    /* …and, where two headlines are being called one story outright (not
+       where a report already in a story is asked whether it may lend a
+       line, which has its own checks), enough in common: unless they are
+       all but the same headline, which needs no second opinion.
+       `loose` is for measuring what this rule changes (the probe does). */
+    && (loose || threshold < 0.5 || similarity(a, b) >= 0.75 || enoughInCommon(a, b));
 }
 
-export function cluster(items, threshold = 0.5, { quotedThreshold = 0.2 } = {}) {
+export function cluster(items, threshold = 0.5, { quotedThreshold = 0.2, loose = false } = {}) {
   const clusters = [];
   for (const item of items) {
     let placed = false;
@@ -705,7 +761,7 @@ export function cluster(items, threshold = 0.5, { quotedThreshold = 0.2 } = {}) 
     for (const c of clusters) {
       const lead = c.items[0].title;
       const same = who && who === attributionOf(lead);
-      if (sameStory(item.title, lead, same ? quotedThreshold : threshold)) {
+      if (sameStory(item.title, lead, same ? quotedThreshold : threshold, { loose })) {
         c.items.push(item);
         placed = true;
         break;
