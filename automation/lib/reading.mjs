@@ -21,7 +21,11 @@ import { join } from 'node:path';
 import { fetchPage, isRoundabout } from './pages.mjs';
 import { articleFrom } from './articletext.mjs';
 
-export const MOST_TRIES = 2;
+/* Four, not two: "more details of each story" is only possible for a story
+   whose article was read, and a second card was all that two tries had to
+   pay for. A story has several newsrooms behind it; more of them are asked
+   before it is given up. */
+export const MOST_TRIES = 4;
 
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 

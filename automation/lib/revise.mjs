@@ -11,7 +11,8 @@
  *   /more india-3        one more card of the story: the next sentences of
  *                        the article it was read from (lib/detail.mjs
  *                        chooses them, by the rules every line is held to).
- *                        Asked again, one more; two at most.
+ *                        Asked again, one more; three at most.
+ *   /more all            the same, for every post on offer in the edition.
  *   /picture india-3     another photograph: the next newsroom's picture
  *                        of the same story — and if no other newsroom has
  *                        one, none.
@@ -40,11 +41,15 @@ export const ASKS = ['more', 'picture', 'nopicture'];
 /* What the words ask for. A phone capitalises the first letter, and the
    same gate that reads `/Approve` reads these. */
 export function asked(words) {
-  const m = /^\s*\/(more|picture|no[-\s]?picture)\b\s*([A-Za-z]+-\d+)?/i.exec(String(words || ''));
+  const m = /^\s*\/(more|picture|no[-\s]?picture)\b\s*([A-Za-z]+-\d+|all\b)?/i.exec(String(words || ''));
   if (!m) return { error: 'that is not something that can be asked for here' };
   const what = m[1].toLowerCase().replace(/[-\s]/g, '');
   if (!m[2]) return { error: `which post? — say it like “/${what} india-3”` };
-  return { what, post: m[2].toLowerCase() };
+  const post = m[2].toLowerCase();
+  // Every post at once is for more of the story only: a picture is judged
+  // one at a time, by looking at it.
+  if (post === 'all' && what !== 'more') return { error: `which post? — say it like “/${what} india-3”` };
+  return { what, post };
 }
 
 /* The edition a request is about: the app writes `edition: <id>` in the

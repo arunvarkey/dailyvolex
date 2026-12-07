@@ -316,7 +316,7 @@ export function detailLinesOf(story) {
  * with no line is not drawn. Two at most — a post is a story, not the
  * article.
  */
-export const MOST_MORE = 2;
+export const MOST_MORE = 3;
 export function moreLinesOf(story) {
   const second = detailLinesOf(story);
   if (!second.length) return [];

@@ -32,7 +32,7 @@ import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
 import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
-import { documentFrequency, sharesSubject, isRepeat, keyWords } from './lib/select.mjs';
+import { documentFrequency, sharesSubject, isRepeat, keyWords, promisesAnAnswer } from './lib/select.mjs';
 import { whoToRead, secondCardFor } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
 import { readBeat } from './lib/beat.mjs';
@@ -417,7 +417,9 @@ async function main() {
       original: c.lead.title,
       truncated: h.truncated,
       lostAttribution: !!h.lostAttribution,
-      usable: h.usable,
+      // …and a headline that asks, or promises to explain, is offered only
+      // with the card that answers it (lib/select.mjs, promisesAnAnswer).
+      usable: h.usable && !(promisesAnAnswer(h.display) && !second.summary),
       // The label follows the section the story was sorted into, not only
       // the feed it arrived on — they are decided by different rules and
       // had been allowed to disagree.

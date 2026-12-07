@@ -263,6 +263,20 @@ export async function findPhoto(story, opts) {
   if (passed.size) return { image: null, query: '(another newsroom’s photograph)',
     error: 'no other newsroom has a picture of it', triedArticles: true };
 
+  /* No picture from the library, unless a run asks for it (--library).
+   *
+   * It was the fallback for a story no newsroom's photograph could be had
+   * for: an openly-licensed picture found by the headline's words. Words
+   * are not the story. In two days it put a search-engine screenshot about
+   * the pandemic on the search for MH370, a clock on "Clock ticking for…",
+   * another man's portrait on a story about an official, and — on "Dubai
+   * Capitals pip Desert Vipers by 4 runs" — a photograph of a viper. Eight
+   * of thirteen were wrong, and its own match score could not tell which.
+   * The owner's word for it was a picture with no significance to the
+   * news. A card with no picture is the headline, and is right. */
+  if (!opts.library) return { image: null, query: '(a newsroom’s photograph)',
+    error: 'no newsroom’s photograph of it could be had', triedArticles: !opts.noArticlePhotos };
+
   // The sensitivity rule applies to the LIBRARY only, and deliberately. It
   // exists because a stock photograph of an identifiable person under a story
   // about harm misrepresents them. The outlet's own picture of its own story
@@ -456,6 +470,8 @@ export function renderOptions() {
     noPhotos: process.argv.includes('--no-photos'),
     // Library only, for comparing coverage with and without.
     noArticlePhotos: process.argv.includes('--no-article-photos'),
+    // The picture library, which is off unless asked for (see findPhoto).
+    library: process.argv.includes('--library'),
     pages: WORK_PAGES,
   };
 }
@@ -481,7 +497,15 @@ export async function drawPost(edition, section, story, n, { port, opts, keepLea
     const name = `slide-${c + 1}.jpg`;
     files.push(`${dirFor(edition.id)}/${dir}/${name}`);
     if (keepLead && c === 0 && existsSync(join(outDir, dir, name))) { console.log(`kept ${dir}/${name}`); continue; }
-    const slide = await renderUrl(cardUrl(port, spec), c);
+    let slide = await renderUrl(cardUrl(port, spec), c);
+    /* The typeface comes over the network, and now and then it does not
+       come: one card in a run of fifty drawn in a fallback face, which the
+       strict build fails on and the daily one would have published. Drawn
+       again, twice at most — it is nearly always there the second time. */
+    for (let again = 0; slide.fontsOk === false && again < 2; again++) {
+      console.log(`  ${dir}/${name}: the typeface did not load — drawing it again`);
+      slide = await renderUrl(cardUrl(port, spec), c);
+    }
     await writeFile(join(outDir, dir, name), slide.bytes);
     console.log(`rendered ${dir}/${name}  ${slide.dims.w}x${slide.dims.h}`
       + `  ${(slide.bytes.length / 1024).toFixed(0)} KB  ${spec.kind}`

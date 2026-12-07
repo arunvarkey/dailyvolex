@@ -32,7 +32,36 @@
 import { sameStory, sharesASubject } from './select.mjs';
 import { makeHeadline } from './headline.mjs';
 import { standfirstFor, plainText, citesANewsroom } from './voice.mjs';
-import { detailsFor, fromTheArticle, withoutDateline, isFurniture, disagrees, balanced } from './detail.mjs';
+import { detailsFor, fromTheArticle, moreFromTheArticle, withoutDateline, isFurniture, disagrees, balanced } from './detail.mjs';
+
+/* More of every story, without being asked.
+ *
+ * The owner brought it back from the people who read the channel: "need
+ * more details of each stories". A post said a headline and up to three
+ * sentences; the article has more, and the owner could ask for it one post
+ * at a time (lib/revise.mjs). Now every story whose article was read, and
+ * has more to give, is built with a card after the second — the article's
+ * next sentences, by the same rules, chosen by the same loop. The owner can
+ * still ask for one more on top.
+ *
+ * Nothing is written for it. And a story whose article could not be read
+ * surely (lib/detail.mjs, moreFromTheArticle) has no such card: three
+ * sentences that are right are worth more than six that may not be the
+ * article's.
+ */
+export const MORE_BY_DEFAULT = 1;
+function withMore(card, article, headline, avoid) {
+  if (!article || !card.details?.length) return card;
+  const more = [];
+  let printed = [...card.details];
+  for (let k = 0; k < MORE_BY_DEFAULT; k++) {
+    const lines = moreFromTheArticle(article, headline, { printed, avoid });
+    if (!lines.length) break;
+    more.push(lines);
+    printed = [...printed, ...lines];
+  }
+  return more.length ? { ...card, more } : card;
+}
 
 /* The reports a story's second card may draw on.
  *
@@ -133,7 +162,7 @@ export function secondCardFor(c, headline) {
        description very often is — the headline again in other words. */
     || fit(article?.description
         ? standfirstFor([withoutDateline(article.description)], headline, { avoid, statements: true }) : null);
-  if (own) return { summary: own, summaryFrom: 'standfirst', details: more(own), ...read };
+  if (own) return withMore({ summary: own, summaryFrom: 'standfirst', details: more(own), ...read }, article, headline, avoid);
   /* Another newsroom's headline as the line. Held to more than a summary
      is: a summary sits under its own headline and can be checked against
      it, and a headline is all there is of the report it came from. So only
@@ -144,10 +173,10 @@ export function secondCardFor(c, headline) {
   const theirs = fit(standfirstFor(
     items.filter(i => i !== c.lead && sharesASubject(i.title, c.lead.title)).map(i => makeHeadline(i.title).display),
     headline, { avoid, statements: true }));
-  if (theirs) return { summary: theirs, summaryFrom: 'headline', details: more(theirs), ...read };
+  if (theirs) return withMore({ summary: theirs, summaryFrom: 'headline', details: more(theirs), ...read }, article, headline, avoid);
   // Neither: the article's own opening, past the sentence that says the
   // headline again. Until it was read, this story had no second card.
   const lines = article ? fromTheArticle(article, headline, { avoid }) : [];
-  return lines.length ? { summary: lines[0], summaryFrom: 'article', details: lines, ...read }
+  return lines.length ? withMore({ summary: lines[0], summaryFrom: 'article', details: lines, ...read }, article, headline, avoid)
                       : { summary: null, summaryFrom: null, details: [] };
 }

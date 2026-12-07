@@ -6557,11 +6557,11 @@ ok('and the word above the headline follows the desk',
   const second = await readStory(floodTries, { fetchImpl: counting });
   ok('a newsroom that refuses is passed over for the next', second.article?.source === 'BBC News'
     && second.tried.length === 1 && second.tried[0].why === 'HTTP 403' && second.tried[0].source === 'France 24');
-  ok('two are asked at most', MOST_TRIES === 2 && asked.length === 2 && (await (async () => {
+  ok('four are asked at most', MOST_TRIES === 4 && asked.length === 2 && (await (async () => {
     asked.length = 0;
-    const r = await readStory([{ link: 'https://x.example/1', title: FLOOD }, { link: 'https://x.example/2', title: FLOOD },
-      ...floodTries.slice(1)], { fetchImpl: counting });
-    return r.article === null && asked.length === 2;
+    const r = await readStory([1, 2, 3, 4].map(n => ({ link: `https://x.example/${n}`, title: FLOOD })).concat(floodTries.slice(1)),
+      { fetchImpl: counting });
+    return r.article === null && asked.length === 4;
   })()));
   ok('an aggregator’s link is not opened at all', isRoundabout('https://news.google.com/rss/articles/CBMi') && (await (async () => {
     asked.length = 0;
@@ -7279,9 +7279,10 @@ ok('and the word above the headline follows the desk',
     const b = RV.addMore(st, article());
     const cards2 = composeStoryPost(st, { theme: 'paper', ratio: '4:5' }).map(x => x.kind).join();
     const c = RV.addMore(st, article());
+    // The article has two cards' worth beyond the second; the third asking finds no more.
     return a.changed && cards1 === 'story,detail,more,follow'
-      && b.changed && cards2 === 'story,detail,more,more,follow' && st.more.length === MOST_MORE
-      && !c.changed && /most a post carries/.test(c.said)
+      && b.changed && cards2 === 'story,detail,more,more,follow' && st.more.length === 2 && MOST_MORE === 3
+      && !c.changed && /nothing more/.test(c.said)
       && !st.more.flat().some(l => second.includes(l)) && new Set(st.more.flat()).size === st.more.flat().length;
   })());
   ok('a story with no second card is given one — that is the more there is', (() => {
@@ -7551,6 +7552,88 @@ ok('and the word above the headline follows the desk',
         'The videos he directed in the 1980s set new standards - from Girls on Film, external, to Two Tribes, external.',
         'Godley’s death was first reported by a friend on Sunday.'] }, 'Kevin Godley: 10cc star and music video pioneer dies aged 81', {})
       .every(l => !/external/.test(l)));
+}
+
+/* ── "Need more details of each stories" (2026-12-07) ─────────────
+ * The owner, from the people who read the channel. Every story is built
+ * with a card after the second where its article has more; the picture
+ * library is off; and what the midday's reading found.
+ */
+{
+  const { secondCardFor: card, MORE_BY_DEFAULT } = await import('./lib/secondcard.mjs');
+  const { composeStoryPost: compose, MOST_MORE: most } = await import('./lib/compose.mjs');
+  const RV = await import('./lib/revise.mjs');
+  const { promisesAnAnswer, rejectionReason: why, isOpinion: opinion } = await import('./lib/select.mjs');
+  const { citesANewsroom: cites } = await import('./lib/voice.mjs');
+  const { findPhoto: find } = await import('./render.mjs');
+  const now = Date.now();
+
+  const H = 'Cabinet clears port expansion scheme for the east coast';
+  const article = { whole: true, sure: true, source: 'The Hindu', paragraphs: [
+    'The Union Cabinet on Thursday approved a port expansion scheme for the east coast.',
+    'Ports Minister R. Anand said the scheme would add four deep-water berths at Paradip and Visakhapatnam by 2029.',
+    'He said the work would be done in two phases, the first of them to be put out to tender in March.',
+    'Exporters’ bodies have asked for the eastern ports to be dredged for larger vessels since 2021.',
+    'The Odisha government has offered 400 acres near Paradip for a rail yard to serve the new berths.',
+    'Fishing unions in Paradip said they had not been consulted about the dredging.',
+    'The ministry said a public hearing would be held in January before any dredging begins.'] };
+  const lead = { title: H, source: 'The Hindu', link: 'https://thehindu.com/1', summary: '' };
+  const cluster = (a = article) => ({ lead, items: [lead], sourceNames: ['The Hindu'], article: a });
+
+  ok('every story is built with more of its article, without being asked', (() => {
+    const got = card(cluster(), H);
+    const st = { headline: H, display: H, category: 'INDIA', sourceNames: ['The Hindu'], ...got };
+    return MORE_BY_DEFAULT === 1 && got.details.length === 3 && got.more.length === 1 && got.more[0].length === 3
+      && !got.more[0].some(l => got.details.includes(l))
+      && compose(st, { theme: 'paper', ratio: '4:5' }).map(x => x.kind).join() === 'story,detail,more,follow';
+  })());
+  ok('and the owner can still ask for more on top of that', (() => {
+    const st = { headline: H, display: H, category: 'INDIA', sourceNames: ['The Hindu'], ...card(cluster(), H) };
+    const long = { ...article, paragraphs: [...article.paragraphs,
+      'A second phase would take the scheme to Kakinada and Tuticorin after 2030.',
+      'The scheme is to be paid for from the maritime development fund over four years.'] };
+    const r = RV.addMore(st, long);
+    return r.changed && st.more.length === 2 && most === 3
+      && compose(st, { theme: 'paper', ratio: '4:5' }).map(x => x.kind).join() === 'story,detail,more,more,follow';
+  })());
+  ok('not from an article that could not be read surely, and not where it has no more',
+    !card(cluster({ ...article, sure: false }), H).more
+    && !card(cluster({ ...article, paragraphs: article.paragraphs.slice(0, 4) }), H).more
+    && !card({ lead, items: [lead], sourceNames: ['The Hindu'] }, H).more);
+  ok('more can be asked for every post at once, and a picture cannot',
+    RV.asked('/more all').post === 'all' && RV.asked('/More ALL').post === 'all'
+    && !!RV.asked('/picture all').error && !!RV.asked('/nopicture all').error && RV.asked('/more allahabad-2').post !== 'all');
+
+  /* The library. */
+  {
+    const fetchImpl = async url => ({ ok: true, status: 200, url, text: async () => '<html><head><title>no picture</title></head></html>' });
+    const story = { display: 'Dubai Capitals pip Desert Vipers by 4 runs in ILT20', topic: 'sports',
+      sources: [{ link: 'https://a.example/1', source: 'Press Trust of India' }] };
+    const none = await find(story, { fetchImpl });
+    ok('a story no newsroom has a picture for goes out without one — the library is not asked',
+      none.image === null && /no newsroom/.test(none.error));
+  }
+
+  /* What the midday's reading found. */
+  ok('a headline that asks, or promises to explain, is known for one',
+    promisesAnAnswer('Why the Trump administration has barred South Africa from the G20 summit in Florida')
+    && promisesAnAnswer('How an exact diagnosis, expertise and the right donor are giving patients a fresh start at Zydus Cancer Hospital')
+    && promisesAnAnswer('Will the rupee fall further?') && promisesAnAnswer('‘What next for the coalition’')
+    && !promisesAnAnswer('SC makes Bilkis Bano party in appeals filed by 2 convicts')
+    && !promisesAnAnswer('Whatever it takes: RBI holds rates') && !promisesAnAnswer('Howrah bridge closed for repairs'));
+  ok('and is still a report when it is one — it is the missing answer that is refused, not the form',
+    !opinion('How a paper leak reached 1,500 students in Patna') && !opinion('Why the rupee fell to a record low on Friday'));
+  ok('a market report from one hour of the day is not offered for the next',
+    why({ title: 'Markets climb in early trade on buying in IT stocks', source: 'Press Trust of India', published: now }, { now }) === 'not news'
+    && why({ title: 'Sensex slips 200 points in opening trade', source: 'Mint', published: now }, { now }) === 'not news'
+    && why({ title: 'Sensex ends 300 points higher as IT stocks rally', source: 'Mint', published: now }, { now }) === null
+    && why({ title: 'India and EU sign trade deal after nine years of talks', source: 'Mint', published: now }, { now }) === null);
+  ok('a newsroom on no list is still a newsroom when the line says what it is',
+    cites('It remains unclear whether a compromise can be found, daily Aftenposten reported.')
+    && cites('The minister resigned on Monday, the newspaper Le Monde said.')
+    && cites('He told the Norwegian broadcaster NRK that talks had failed.')
+    && !cites('Officials said the daily tally of cases had fallen.') && !cites('The broadcaster said it would appeal.')
+    && !cites('The weekly market opened on Monday after two days of rain.'));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

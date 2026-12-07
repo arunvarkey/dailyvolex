@@ -142,6 +142,9 @@ const JUNK = [
   // Army completes execution by firing squad" was offered as one story.
   /^(?:the )?(?:world|news|india|nation|morning|evening|business|markets?|week|day|sports?) in brief\b/i,
   /\bin brief\s*[:|–—-]/i,
+  // A market report from one hour of the day is wrong by the next: "Markets
+  // climb in early trade on buying in IT stocks", on offer at noon.
+  /\b(?:in|at|during) (?:early|opening|morning|mid-?day|noon|afternoon|late|closing) (?:trade|deals|session)\b/i,
   // …or one story and a wave at the rest: "US military hits tanker trying
   // to evade its blockade of Iranian ports, and other Mideast news".
   /,? and (?:other|more) [\w’' -]{2,30} news\s*$/i,
@@ -273,6 +276,19 @@ const OPINION = [
   // ecosystem of lifelong health care learning".
   /^(?:how|why) .{2,40} (?:can|should|must|needs? to|ought to)\b/i,
 ];
+
+/* A headline that asks something, or promises to explain it. Some of those
+   are reports — "How a paper leak reached 1,500 students in Patna" — and
+   stay. But the card is a headline, and one that opens on How or Why with
+   nothing under it leaves the question standing: "Why the Trump
+   administration has barred South Africa from the G20 summit in Florida"
+   was offered with no second card, and "How an exact diagnosis, expertise
+   and the right donor are giving patients a fresh start at [a hospital]"
+   was an advertisement with none. Such a story is offered only with the
+   card that answers it (shortlist.mjs). */
+export const promisesAnAnswer = title =>
+  /^\s*["'‘“]?(?:how|why|what|who|where|when)\b/i.test(String(title || '')) || /\?\s*["'’”]?\s*$/.test(String(title || ''));
+
 
 export function isOpinion(title) {
   return OPINION.some(re => re.test(String(title)));

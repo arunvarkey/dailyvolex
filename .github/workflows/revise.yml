@@ -3,6 +3,7 @@ name: Change a post on offer
 # One post, changed at the owner's word before it is posted:
 #
 #   /more india-3        one more card of the story, from its article
+#   /more all            the same, for every post on offer in the edition
 #   /picture india-3     another newsroom's picture of it — or none
 #   /nopicture india-3   no picture: the first card is the headline
 #
@@ -149,8 +150,8 @@ jobs:
             const body = !ok
               ? `❌ That could not be done — see [the run](${run}). Nothing was changed, and nothing was posted.`
               : r.changed
-                ? `✅ \`${r.post}\`: ${r.said}. It has ${r.cards} cards now.\n\nNothing was posted — it is in the list as it is now, to approve when you are ready.`
-                : `➖ ${r.post ? `\`${r.post}\`: ` : ''}${r.said}.\n\nNothing was changed.`;
+                ? `✅ ${r.post && r.post !== 'all' ? `\`${r.post}\`: ` : ''}${r.said}.${r.cards ? ` It has ${r.cards} cards now.` : ''}\n\nNothing was posted — the list shows it as it is now, to approve when you are ready.`
+                : `➖ ${r.post && r.post !== 'all' ? `\`${r.post}\`: ` : ''}${r.said}.\n\nNothing was changed.`;
             await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
             // An issue the app opened is a request, not an offer: it closes
             // when it is answered. The offer stays open.

@@ -522,6 +522,25 @@ can be asked for, each of one post (`lib/revise.mjs`,
   are pictures of a subject, not of the story.
 - **`/nopicture india-3`** — the first card is the headline alone.
 
+**More of every story, by default** (2026-12-07). The owner brought it back
+from the people who read the channel: "need more details of each stories".
+So every story whose article was read, and has more to give, is now *built*
+with a card after the second (`MORE_BY_DEFAULT` in `lib/secondcard.mjs`) —
+the same sentences `/more` would have chosen — and `/more` adds another on
+top, three at most. `/more all` does it for every post on offer in an
+edition at once. More newsrooms are asked for their article before a story
+is given up (`MOST_TRIES`, four), because more of a story is only possible
+for a story that was read. What this takes from a newsroom is now up to
+six of its sentences on a post, and nine at the owner's word: that is the
+owner's decision, as the photographs were, and the read-more link under
+every post goes to the newsroom.
+
+**The picture library is off** (`--library` puts it back; `findPhoto`). It
+was the fallback when no newsroom's photograph could be had, found by the
+headline's words — and it put a photograph of a viper on "Dubai Capitals pip
+Desert Vipers by 4 runs". Eight of thirteen were wrong in two days. A story
+no newsroom has a picture for goes out as its headline.
+
 They are asked the two ways an approval is — a comment on the open offer,
 or an issue with the words as its title, which is what the three buttons
 under a post in the app open — and answered by a workflow that is given no
@@ -748,15 +767,13 @@ is built, tested when it is, and written up here when it lands.
    What would: asking it against every line of the card, and against the
    opening of the article that was read for it; and knowing that two names
    are one place. Until then it is caught by reading.
-13. **A library picture is a picture of a subject, not of the story.** When
-   no newsroom's photograph can be had, the card takes an openly-licensed
-   one found by the headline's words — and on 2026-12-06 seven of eleven
-   such pictures were wrong for their stories, two of them of a different,
-   named person. The match score does not tell them apart (the right ones
-   and the wrong ones scored the same). The owner can now take one off with
-   a tap. The question for the owner is whether to stop using them
-   altogether: a card with no newsroom photograph would go out as the
-   headline alone, which is about one card in three. Asked; not decided.
+13. **Read more of the stories.** "More details of each story" reaches only
+   the stories whose article could be read: on a typical build about half.
+   The rest come through an aggregator's link, which is a page that sends a
+   browser on and has no article on it, or from the few newsrooms that
+   refuse to be read. Finding the article behind an aggregator's link is
+   the single largest gain left, and is next. (The picture library, which
+   was item 13, is off: see *Changing one post before it is posted*.)
 14. **One wire report on two sites is counted as two newsrooms.** The
    bar is two independent newsrooms, and "independent" is judged by who
    owns the outlet. But a wire's report printed word for word by another

@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
 import { load, saveInPlace, validate, dirFor } from './lib/edition.mjs';
 import { asked, find, whyNot, addMore, passPicture, noPicture, stamp, whoToRead } from './lib/revise.mjs';
-import { readStory, pagesFromFixtures } from './lib/reading.mjs';
+import { readStory, readStories, pagesFromFixtures } from './lib/reading.mjs';
 import { serve, drawPost, imageFor, renderOptions } from './render.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -40,6 +40,48 @@ async function answer(result) {
   }
 }
 
+/* `/more all` — one more card for every post on offer in the edition that
+   can be given one. A post that has gone out or is lined up is passed over;
+   so is one whose article has no more, or could not be read. One answer for
+   all of them: how many were changed, and how many were not and why. */
+async function moreOfAll(edition, { held, posted }) {
+  const id = edition.id;
+  if (edition.kind === 'correction' || edition.kind === 'roundup')
+    return { changed: false, said: whyNot(edition, 'x-0', {}) || 'this edition is not added to', edition: id, what: 'more', post: 'all' };
+  const opts = renderOptions();
+  const fixtures = arg('pages-from');
+  const fetchImpl = fixtures ? await pagesFromFixtures(join(ROOT, fixtures)) : undefined;
+  const posts = edition.sections.flatMap(sec => (sec.posts || []).filter(p => p.kind === 'carousel').map(p => p.id));
+  const open = posts.filter(pid => !whyNot(edition, pid, { held, posted }));
+  const at = open.map(pid => ({ pid, ...find(edition, pid) }));
+  const read = await readStories(at.map((x, i) => ({ key: i, tries: whoToRead(x.story) })),
+    { ...(fetchImpl ? { fetchImpl } : {}), cacheDir: opts.pages, budgetMs: 240_000 });
+  const done = [], not = {};
+  const { server, port } = await serve(ROOT);
+  try {
+    for (const [i, x] of at.entries()) {
+      const did = addMore(x.story, read.get(i)?.article || null);
+      if (!did.changed) { not[did.said] = (not[did.said] || 0) + 1; continue; }
+      stamp(edition, x.story);
+      await drawPost(edition, x.section, x.story, x.n, { port, opts, keepLead: true });
+      done.push(x.pid);
+      console.log(`  ${x.pid}: ${did.said}`);
+    }
+  } finally { server.close(); }
+  const passed = posts.length - open.length;
+  const why = Object.entries(not).map(([w, n]) => `${n} — ${w}`);
+  if (passed) why.push(`${passed} — already out, or lined up to go`);
+  if (!done.length)
+    return { changed: false, said: `none of the ${posts.length} posts could be given more (${why.join('; ')})`, edition: id, what: 'more', post: 'all' };
+  await saveInPlace(ROOT, edition);
+  execFileSync(process.execPath, [join(HERE, 'caption.mjs'), '--all', '--edition', id, '--in-place'], { stdio: 'inherit' });
+  const wrong = validate(await load(ROOT, id));
+  if (wrong.length) throw new Error(`the edition is not fit to offer after the change:\n  ${wrong.join('\n  ')}`);
+  return { changed: true, edition: id, dir: dirFor(id), what: 'more', post: 'all', posts: done,
+    said: `${done.length} of ${posts.length} posts have one more card from their article`
+      + (why.length ? `; the rest: ${why.join('; ')}` : '') };
+}
+
 export async function main() {
   const id = arg('edition');
   if (!id) throw new Error('--edition is required: a post is one of an edition’s');
@@ -52,6 +94,7 @@ export async function main() {
   const edition = await load(ROOT, id);
   const held = (await readJson(join(ROOT, 'data/held.json'), { held: [] })).held || [];
   const posted = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
+  if (ask.post === 'all') return answer(await moreOfAll(edition, { held, posted }));
   const no = whyNot(edition, ask.post, { held, posted });
   if (no) return answer({ changed: false, said: no, edition: id, ...ask });
 
