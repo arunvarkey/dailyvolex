@@ -226,9 +226,23 @@ const CITED_BY_KIND = new RegExp('\\b(?:daily|newspaper|broadcaster|news agency|
   + '|\\b(?:reported|said|according to|told|quoted by)\\s+(?:the\\s+)?(?:\\w+\\s+)?(?:daily|newspaper|broadcaster|magazine|weekly|tabloid|news (?:agency|site|website|outlet|channel|portal))\\s+[A-Z]'
   // …or the other way about: "told the Telegraph newspaper that…".
   + '|\\b(?:told|tells|according to|quoted by|cited by|reported by|interview with)\\s+(?:the\\s+)?[A-Z][\\w’\'-]+(?:\\s+[A-Z][\\w’\'-]+)?\\s+(?:newspaper|daily|magazine|weekly|broadcaster|news agency|news site|news website|news channel|tabloid)\\b');
+/* …or by the kind of name only a newsroom has. The card after the second
+   reads further down an article, to where a newsroom says whom it read:
+   "according to the Taipei Times", "Taiwan News reported", "the Houston
+   Chronicle reported", "Bar and Bench quoted Dhond as saying" were all on
+   cards on 2026-12-07. A name that ends as a newspaper's does, beside a
+   word of telling; or anybody at all who "quoted … as saying". */
+const PAPER = '(?:Times|Post|News|Herald|Tribune|Chronicle|Journal|Express|Gazette|Mirror|Telegraph|Guardian|Observer|Standard|Review|Dispatch|Globe|Mail|Bulletin|Courier|Sentinel|Inquirer|Examiner|Daily|Weekly|Press|Wire|Shimbun|Zeitung)';
+const NAMED = `(?:the\\s+)?(?:[A-Z][\\w’'&-]+\\s+){1,3}${PAPER}`;
+const CITED_BY_ITS_NAME = new RegExp(
+  `\\b(?:according to|told|tells|reported by|quoted by|cited by|citing|interview with|report (?:in|by))\\s+${NAMED}\\b`
+  + `|\\b${NAMED}\\s+(?:reported|reports|quoted|said|wrote|cited)\\b`
+  + '|\\bquoted\\s+(?:\\S+\\s+){1,4}as saying\\b'
+  // "…, the Houston Chronicle reported." — whoever it is, it is telling.
+  + '|,\\s+(?:the\\s+)?(?:[A-Z][\\w’\'&-]+\\s+){1,3}reported\\s*\\.?\\s*$');
 export function citesANewsroom(line) {
   const text = String(line || '');
-  return CITED_RE.test(text) || CITED_AS_A_SOURCE.test(text) || CITED_BY_KIND.test(text);
+  return CITED_RE.test(text) || CITED_AS_A_SOURCE.test(text) || CITED_BY_KIND.test(text) || CITED_BY_ITS_NAME.test(text);
 }
 
 export function standfirstFor(candidates, headline, { avoid = [], statements = false } = {}) {

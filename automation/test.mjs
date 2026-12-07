@@ -7764,5 +7764,52 @@ ok('and the word above the headline follows the desk',
     && stands('Kerala Blasters overcome Churchill fightback to extend unbeaten run to four matches', ['Hindustan Times']));
 }
 
+/* ── The 11 am update (2026-12-07) ────────────────────────────────
+ * The card after the second reads to where a newsroom says whom it read.
+ */
+{
+  const { citesANewsroom: cites } = await import('./lib/voice.mjs');
+  const { standsOnOneNewsroom: stands } = await import('./lib/select.mjs');
+  const { deskOfCluster: deskOf } = await import('./lib/sections.mjs');
+  const { moreFromTheArticle: moreOf } = await import('./lib/detail.mjs');
+
+  ok('a newsroom cited by the kind of name only a newsroom has is a newsroom cited',
+    ['Several such cases are under investigation, according to the Taipei Times.',
+     'The Ministry added that it had held 18 industry outreach sessions this year, Taiwan News reported.',
+     'He was a contractor at NASA’s Johnson Space Center in suburban Houston, the Houston Chronicle reported.',
+     '“I expected them to close the matter,” Bar and Bench quoted Dhond as saying.',
+     'The Washington Post reported that talks had stalled.',
+     'He told the Financial Times that the bank would cut jobs.'].every(cites));
+  ok('and what only sounds like one is not',
+    !['Police reported three more cases on Monday.', 'The Times Square ball drop was cancelled.',
+      'New York Post Office workers went on strike.', 'She was quoted in court documents as the owner.',
+      'Growth was reported at 7.2% in the quarter, the ministry said.',
+      'The Supreme Court told the Centre to file its reply in four weeks.',
+      'Christopher Garcia, 28, is a former Air Force reservist, according to a Department of Justice release.'].some(cites));
+  ok('so it is not on the card after the second', (() => {
+    const H = 'Taiwan mulls tighter chip export controls amid U.S. efforts to curb shipments to China';
+    const body = { whole: true, sure: true, paragraphs: [
+      'Taiwan’s Ministry of Economic Affairs said on Sunday it was reviewing the expansion of export controls.',
+      'The Ministry said it was cooperating with U.S. authorities in cases involving suspected illegal transshipments of high-end AI servers to China.',
+      'Several such cases are under investigation, according to the Taipei Times.',
+      'The Ministry added that it had held 18 industry outreach sessions this year, Taiwan News reported.',
+      'Exports of advanced servers from the island rose by a third in the year to October.'] };
+    const lines = moreOf(body, H, { printed: [body.paragraphs[0]] });
+    return lines.length >= 1 && !lines.some(l => /Taipei Times|Taiwan News/.test(l));
+  })());
+
+  ok('an essay is not news on one newsroom’s word',
+    !stands('When the research is fake, the patient suffers: what’s ailing health science publications', ['The Hindu'])
+    && !stands('Explained: the new rules for campus elections', ['The Indian Express'])
+    && stands('Oregon blackbirds strike gopher snake model 80+ times, rattlesnake just once', ['Times of India']));
+
+  const it = (title, source) => ({ title, source, topic: 'india', national: false });
+  ok('America’s own institutions are abroad',
+    deskOf({ lead: it('Ex-NASA contractor stole $40,000 rover wheel, listed it for $2,000 on Facebook', 'Times of India'),
+             items: [it('Ex-NASA contractor stole $40,000 rover wheel, listed it for $2,000 on Facebook', 'Times of India')] }) === 'world'
+    && deskOf({ lead: it('ISRO and NASA launch joint radar satellite from Sriharikota', 'The Hindu'),
+                items: [it('ISRO and NASA launch joint radar satellite from Sriharikota', 'The Hindu')] }) !== 'world');
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

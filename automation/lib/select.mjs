@@ -1324,11 +1324,15 @@ const WHO_WANTS_WHAT = /\b(?:calls? for|demands?|flags|slams?|accuses?|alleges?|
    announcements: on one newsroom's word a launch is the launcher speaking.
    A launch that is news has a second newsroom. */
 const ITS_OWN_NEWS = /\b(?:launch(?:es|ed)?|unveil(?:s|ed)?|announc(?:es|ed)|introduc(?:es|ed)|rolls? out|debuts?|inaugurat(?:es|ed)|partners? with|ties? up with|raises? (?:funds|\$|rs|₹)|conferred|felicitated|honou?red with)\b/i;
+/* Nor an essay: "When the research is fake, the patient suffers: what’s
+   ailing health science publications" was offered as SCIENCE. A headline
+   that sets out to explain is one writer's account of why. */
+const EXPLAINS = /\bwhat(?:’|')?s (?:ailing|behind|wrong with|driving|next for|at stake)\b|\bwhat (?:is|are) (?:ailing|behind|driving|at stake)\b|\b(?:explained|explainer|decoded|deep dive|the story of|a look at|lessons from)\b|^when\b.*,/i;
 /* …and never the government's own broadcaster on its own. */
 const ITS_OWN_VOICE = new Set(['Government of India']);
 export function standsOnOneNewsroom(title, sources = []) {
   const t = String(title || '');
-  if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t)) return false;
+  if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t) || EXPLAINS.test(t)) return false;
   return !(sources || []).some(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner));
 }
 

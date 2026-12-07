@@ -81,6 +81,9 @@ const ABROAD = [
   // blocs and bodies
   'europe', 'european', 'european union', 'eu', 'nato', 'united nations',
   'un security council', 'federal reserve',
+  // …and America's own institutions: "Ex-NASA contractor stole $40,000
+  // rover wheel" was on the India desk under the word INDIA.
+  'nasa', 'ex-nasa', 'fbi', 'cia', 'us navy', 'us army', 'us air force', 'us senate', 'us congress', 'nhs',
   // capitals and cities that stand for a government or a place
   'washington', 'white house', 'pentagon', 'capitol hill', 'wall street', 'new york',
   'california', 'texas', 'florida', 'los angeles', 'chicago', 'silicon valley', 'hollywood',
