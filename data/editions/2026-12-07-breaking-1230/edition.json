@@ -1,0 +1,471 @@
+{
+  "id": "2026-12-07-breaking-1230",
+  "kind": "breaking",
+  "builtAt": "2026-12-07T12:30:35.549Z",
+  "pool": 1810,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1810,
+    "published": 1,
+    "refused": 1536,
+    "consideredNotChosen": 273,
+    "byRule": {
+      "older than the window": {
+        "count": 1439,
+        "samples": [
+          {
+            "title": "New Yorkers march to honour immigrant chef killed in subway attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "South Africa's ports face fresh disruption after cyber threat",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran says women can ride motorcycles - but only if they wear a hijab",
+            "source": "BBC News"
+          },
+          {
+            "title": "French presidential hopeful Le Pen joins Italy's Meloni for right-wing festival",
+            "source": "BBC News"
+          },
+          {
+            "title": "Democratic Senate leader Chuck Schumer will not seek re-election in 2028",
+            "source": "BBC News"
+          },
+          {
+            "title": "Senegal protesters demand easier access to EU visas after migrant boat tragedy",
+            "source": "BBC News"
+          },
+          {
+            "title": "Gambian president wins third term in tight election",
+            "source": "BBC News"
+          },
+          {
+            "title": "Dozens killed in attacks in Nigerian plateau, local group says",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 68,
+        "samples": [
+          {
+            "title": "COMMENTARY: Europe rewrites its winter gas playbook at its peril",
+            "source": "Reuters"
+          },
+          {
+            "title": "EXCLUSIVE: US NSA weighing restrictions on AI-powered cryptography work",
+            "source": "Reuters"
+          },
+          {
+            "title": "Does the US have an exit strategy for the Iran war?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "EXCLUSIVE: US NSA weighing restrictions on AI-powered cryptography work",
+            "source": "Reuters"
+          },
+          {
+            "title": "Two Florida Friends Complete 805-Km Journey In Toy Cars For Charity",
+            "source": "NDTV"
+          },
+          {
+            "title": "Syria 2 years after Assad's ouster: Progress, but obstacles remain",
+            "source": "DW"
+          },
+          {
+            "title": "A cultural stroll through Paris with singers Roberto Alagna and La Grande Sophie",
+            "source": "France 24"
+          },
+          {
+            "title": "Ex-UMNO division deputy chief among Malaysia drug ring masterminds",
+            "source": "CNA"
+          }
+        ]
+      },
+      "not news": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "Eisenkot would be open to attack on Iran, party says, accusing Israeli defence minister of lying – live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Russia wants to ‘destroy’ Britain’s financial markets, Zelenskyy warns ahead of meeting with Burnham – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "School assembly news headlines today- December 8: Top national, sports and world news curated for you",
+            "source": "India Today"
+          },
+          {
+            "title": "Invest Telangana Global Summit in Hyderabad LIVE: Investment proposals worth ₹1.35 lakh crore mark opening session",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India Biennale’26 LIVE: PM Modi arrives at Purana Qila, to inaugurate art show shortly",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Video: Rahul, Priyanka pray at J&K's Kheer Bhawani temple before Raihan's wedding",
+            "source": "India Today"
+          },
+          {
+            "title": "Invest Telangana Global Summit in Hyderabad LIVE: Investment proposals worth ₹1.35 lakh crore mark opening session",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Tesla and SpaceX abandon merger talks – business live",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "What would an Eisenkot government mean for Israeli relations with US?",
+            "source": "France 24"
+          },
+          {
+            "title": "Opinion: Opinion | What India And UAE Can Learn From Each Other About Water",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion: Opinion | Trump's Deportation Flights Have A New Destination. Inside US' Migrant Dumping Business",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion | What India And UAE Can Learn From Each Other About Water",
+            "source": "NDTV"
+          },
+          {
+            "title": "New-Gen Weapons To Drone Warfare: What Specialised Training During Agniveers' Extended Service Means",
+            "source": "News18"
+          },
+          {
+            "title": "Opinion | Trump's Deportation Flights Have A New Destination. Inside US' Migrant Dumping Business",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "My Fan Picks",
+            "source": "AP News"
+          },
+          {
+            "title": "Miami (FL) Hurricanes",
+            "source": "AP News"
+          },
+          {
+            "title": "Jagger and Frenzy please",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "An Australian manager’s contract promised her a 5% share of business earnings if targets were met; her em",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'They're a bit more fearless': Hazlewood on India's new generation of Test cricketers, warns of tougher p",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Rohit Sharma reveals how Mumbai cricket slang has become part of Team India's dressing-room conversations",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "India’s Top Eight Office Markets Could Require 260 Msf of Additional Space Under Workplace-Density Benchmark: Cushman & Wakefield",
+            "source": "Cushman & Wakefield"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "US may take longer to process H-1B, green card applications even after extra fees: What is changing? Check details",
+            "source": "Mint"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Match Predictions: Super 90 League 2026 - 10th & 11th Match - Lions vs Thunders; Giants vs Royals - December 8th",
+            "source": "Cricket World"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 33,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 39,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 40,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 22,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 5,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "Elon Musk's Tesla and SpaceX call off merger talks",
+          "display": "Elon Musk's Tesla and SpaceX call off merger talks",
+          "original": "Elon Musk's Tesla and SpaceX call off merger talks",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC News",
+                "title": "Elon Musk's Tesla and SpaceX call off merger talks",
+                "link": "https://www.bbc.co.uk/news/articles/cmq5v9qpz638o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Tesla, SpaceX call off merger talks over valuation deadlock",
+                "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQTW1FcjQ2X05zd2t2bWJFTnBmNzRtYkFUcWVQeDEtaW5yNElTQlhZNjFjV29RR01pSFlTNEJ5VUVCRkotVk82aWlqOFN5a1FEeWhaNURibDhINEVITF9ZRnJvYVM2TEZLSDVzcDlMRlhHc1F0T1otNVhncDZpNGJ6QzhwdEctcTdEdFRUS256emhuQQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Guardian",
+                "title": "Elon Musk’s Tesla and SpaceX end merger talks",
+                "link": "https://www.theguardian.com/technology/2026/dec/07/elon-musk-tesla-spacex-end-merger-talks",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Business Standard",
+                "title": "Tesla, SpaceX call off merger talks after failing to agree on valuation",
+                "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTzRBa3V2dUxtMG9yUHFSWUMtOHRaYmVqZ1ZTV09QSHZ0c3ZOYi1LUVN1elR4NzEyZ0xpTnpkNHNWOWxKdGY2dFpCX2RiOUwycUYwOUFOdHpOWS1rcElMYU40RjNWZXl0aEt5cTdhU0tjOWtnMDhRU3RJZEFiV2ZxWGhXUUZ3T0F3a1pEWGFXSmw0c2xLYWtNcG1ydlZIZThkRkItcDFSOGx5RG5jMXNpNjd3RFF3UFBfanR5emQ0UDdib0o0Q0R2N3lvV0FyZUVn0gHWAUFVX3lxTE9TR1p6YVRNTTJZZVdSRzlHc1lkbEZZaGN4STlUdEd6WmpIVDAxWXVrY3VfdWRSS3p",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "SpaceX, Tesla end merger talks in major setback for Elon Musk",
+                "link": "https://timesofindia.indiatimes.com/business/international-business/no-deal-on-terms-valuation-spacex-tesla-end-merger-talks-in-major-setback-for-elon-musk/articleshow/136528332.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "major setback"
+                ],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Guardian · Business Standard",
+          "sourceNames": [
+            "Reuters",
+            "The Guardian",
+            "Business Standard",
+            "Times of India",
+            "BBC News"
+          ],
+          "corroboration": 5,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Scott Trust",
+            "Business Standard Pvt Ltd",
+            "Bennett, Coleman & Co",
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 5,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "commercial",
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/cmq5v9qpz638o?at_medium=RSS&at_campaign=rss",
+          "summary": "The companies, both led by Elon Musk, said they were unable to reach an agreement over valuation.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The companies, both led by Elon Musk, said they were unable to reach an agreement over valuation.",
+            "Musk, who is also the largest shareholder in both Tesla and SpaceX, said in October the companies had set up special committees to explore a deal.",
+            "But on Monday, they announced that they \"have been unable to reach agreement on the terms, including among other things, with respect to valuation\"."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "A combination of the two companies would have marked one of the largest mergers in history with each worth more than $1 trillion.",
+              "Following the announcement, SpaceX's share price rose by 1.2% but Tesla's fell 8.7%."
+            ]
+          ],
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5733/live/9a79cd00-f238-11f1-9cef-c73695e27e64.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQTW1FcjQ2X05zd2t2bWJFTnBmNzRtYkFUcWVQeDEtaW5yNElTQlhZNjFjV29RR01pSFlTNEJ5VUVCRkotVk82aWlqOFN5a1FEeWhaNURibDhINEVITF9ZRnJvYVM2TEZLSDVzcDlMRlhHc1F0T1otNVhncDZpNGJ6QzhwdEctcTdEdFRUS256emhuQQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/technology/2026/dec/07/elon-musk-tesla-spacex-end-merger-talks",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/5ab2cb0916af2221f2996062a3e1b0ff434e3958/917_0_4583_3667/master/4583.jpg?width=140&quality=85&auto=format&fit=max&s=3f159849b7bbe357d76f85f5eb830df0"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPTzRBa3V2dUxtMG9yUHFSWUMtOHRaYmVqZ1ZTV09QSHZ0c3ZOYi1LUVN1elR4NzEyZ0xpTnpkNHNWOWxKdGY2dFpCX2RiOUwycUYwOUFOdHpOWS1rcElMYU40RjNWZXl0aEt5cTdhU0tjOWtnMDhRU3RJZEFiV2ZxWGhXUUZ3T0F3a1pEWGFXSmw0c2xLYWtNcG1ydlZIZThkRkItcDFSOGx5RG5jMXNpNjd3RFF3UFBfanR5emQ0UDdib0o0Q0R2N3lvV0FyZUVn0gHWAUFVX3lxTE9TR1p6YVRNTTJZZVdSRzlHc1lkbEZZaGN4STlUdEd6WmpIVDAxWXVrY3VfdWRSS3p",
+              "source": "Business Standard",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/business/international-business/no-deal-on-terms-valuation-spacex-tesla-end-merger-talks-in-major-setback-for-elon-musk/articleshow/136528332.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136528349,imgsize-73374.cms"
+            }
+          ],
+          "published": "2026-12-07T12:23:58.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "significant",
+          "score": 16.05,
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/business/international-business/no-deal-on-terms-valuation-spacex-tesla-end-merger-talks-in-major-setback-for-elon-musk/articleshow/136528332.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136528349,imgsize-73374.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Elon Musk's Tesla and SpaceX call off merger talks”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "Elon Musk's Tesla and SpaceX call off merger talks",
+          "files": [
+            "data/editions/2026-12-07-breaking-1230/business/1/slide-1.jpg",
+            "data/editions/2026-12-07-breaking-1230/business/1/slide-2.jpg",
+            "data/editions/2026-12-07-breaking-1230/business/1/slide-3.jpg",
+            "data/editions/2026-12-07-breaking-1230/business/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-breaking-1230/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-breaking-1230/business/1/alt.json",
+          "caption": "data/editions/2026-12-07-breaking-1230/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
