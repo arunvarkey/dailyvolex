@@ -85,6 +85,11 @@ export function textOf(fragment) {
     // as it was, somebody's words become the channel's own.
     .replace(/<q\b[^>]*>/gi, '“').replace(/<\/q\s*>/gi, '”')
     .replace(/<br\s*\/?>/gi, ' ')
+    /* Words a page hides from the eye and keeps for a screen reader — a
+       link's ", external", "opens in new tab" — are not the article's:
+       "…Duran Duran's Girls on Film, external, to … Two Tribes, external."
+       was printed as a sentence. */
+    .replace(/<(span|em|i|b|small|abbr)\b[^>]*\bclass=["'][^"']*(?:visually-?hidden|VisuallyHidden|sr-only|screen-?reader|offscreen|a11y-hidden)[^"']*["'][^>]*>[^<]*<\/\1\s*>/gi, '')
     .replace(/<[^>]*>/g, '');
   const text = decodeEntities(bare);
   if (text === null) return null;

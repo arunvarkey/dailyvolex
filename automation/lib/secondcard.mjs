@@ -44,6 +44,17 @@ import { detailsFor, fromTheArticle, withoutDateline, isFurniture, disagrees, ba
  * exactly what went out on 2026-12-05, when clustering was looser than it
  * is now. Checked here as well, because this is the last place before the
  * line is on a card. */
+/* A report from before the thing was settled, under a headline from
+   after. "Gambia's president clinches controversial third term" was
+   printed over "Polls show incumbent Adama Barrow is on course for a third
+   election victory" — the day before's report, in the same cluster because
+   it is the same election. What it says was true when it was written and
+   is not what the headline says now. */
+const BEFORE_IT = /\b(?:seeks?|seeking|bids? for|bidding for|eyes|eyeing|hop(?:es|ing) (?:for|to)|aims? (?:for|to)|set to|poised to|on course|heads? to (?:the )?polls|go(?:es)? to (?:the )?polls|vot(?:es|ing) (?:begins|under ?way|opens)|polls open|ahead of|faces? (?:a )?(?:deadline|vote|run-?off)|has until|clock ticking)\b/i;
+const AFTER_IT = /\b(?:wins?|won|clinch(?:es|ed)?|re-?elected|elected|secur(?:es|ed)|declared (?:the )?(?:winner|elected)|sworn in|loses|lost|defeat(?:s|ed)?|concedes?|has formed|formed|announces formation)\b/i;
+export const fromBeforeTheResult = (title, lead) =>
+  AFTER_IT.test(lead) && !BEFORE_IT.test(lead) && BEFORE_IT.test(title) && !AFTER_IT.test(title);
+
 function reportsOf(c) {
   /* …and not one whose own headline counts the same thing differently.
      "Two women killed as bus rams into e-rickshaw in Patna" was in a
@@ -52,7 +63,8 @@ function reportsOf(c) {
      said so. Two reports of one event can differ on a toll as well — and
      then the card does not set them side by side either. */
   const items = (c.items || []).filter(i => i === c.lead
-    || (sameStory(i.title, c.lead.title, 0.2) && !disagrees(i.title, [c.lead.title]) && !disagrees(c.lead.title, [i.title])));
+    || (sameStory(i.title, c.lead.title, 0.2) && !disagrees(i.title, [c.lead.title]) && !disagrees(c.lead.title, [i.title])
+        && !fromBeforeTheResult(i.title, c.lead.title)));
   const avoid = [...(c.sourceNames || []), ...(c.items || []).map(i => i.source)];
   // A wire's dateline at the head of a summary is taken off before
   // anything is chosen from it: "BANJUL, Dec 5 -" went onto a card.
@@ -107,7 +119,13 @@ export function secondCardFor(c, headline) {
   // Nor is it the newsroom on itself: "These are the games that caught our
   // attention, and what they told us…" was a first line, from a feed.
   const itsOwnVoice = line => !/["“”]/.test(line) && /\b(?:I|We|we|Our|our|us|My|my)\b/.test(line);
-  const fit = line => (line && !citesANewsroom(line) && !isFurniture(line) && balanced(line) && !itsOwnVoice(line) ? line : null);
+  // Nor one that goes on from something: "He added that while Russia
+  // occupied 1,700 sq km…" opened a card. Under its headline a first line
+  // may say "He" — the headline is who — but not that he said more.
+  const goesOn = line => /^["“‘']?(?:(?:He|She|They|It)\b|[A-Z][\w’'-]+)\s+(?:also\s+|further\s+)?(?:added|continued|went on)\b/.test(line)
+    || /\b(?:he|she|they)\s+(?:also\s+)?added\b/.test(line);
+  const fit = line => (line && !citesANewsroom(line) && !isFurniture(line) && balanced(line) && !itsOwnVoice(line)
+    && !goesOn(line) ? line : null);
   const own = fit(standfirstFor(texts, headline, { avoid }))
     /* The line the page sets under its own headline: a standfirst too, and
        for a story whose feed carried none it is the first one found. Held

@@ -269,7 +269,35 @@ export function kickerSection(topic, headline, desk) {
 }
 
 /* Outlets that report sport and nothing else. */
-const SPORT_ONLY = /^(?:the\s+)?(?:sportstar|espn\s?cricinfo|espn|cricbuzz|sky sports|bbc sport|wisden|sportskeeda|crictracker|olympics(?:\.com)?|the athletic|goal(?:\.com)?)(?:\s+(?:india|news))?$/i;
+const SPORT_ONLY = /^(?:the\s+)?(?:sportstar|espn\s?cricinfo|espn|cricbuzz|sky sports|bbc sport|wisden|sportskeeda|crictracker|olympics(?:\.com)?|the athletic|goal(?:\.com)?|chess\.com|chessbase|cricket\.com\.au|formula ?1|motorsport(?:\.com)?)(?:\s+(?:india|news))?$/i;
+/* Words that are only ever sport. A headline with one of them is on the
+   sports desk whichever feed carried it: "Gabriel equaliser earns Arsenal
+   derby draw at Tottenham" was on the India desk under the word INDIA, and
+   a college football coach's sacking was WORLD NEWS. Kept to words that
+   mean nothing else — not "goal", "Test", "century", "Grand Prix" (a film
+   wins one at Cannes), or the name of a city that has a club. And asked
+   only of a story from a general feed: one that came in on the business
+   or the entertainment feed is that desk's, whatever it mentions. */
+const SPORT_WORDS = new RegExp('\\b(?:' + [
+  'equali[sz]er', 'hat-trick', 'penalty shoot-?out', 'own goal', 'clean sheet', 'Premier League', 'La Liga', 'Serie A', 'Bundesliga',
+  'Champions League', 'Europa League', 'FA Cup', 'ISL', 'IPL', 'WPL', 'BBL', 'WBBL', 'Ranji Trophy', 'ODIs?', 'T20Is?', 'T20', 'Test (?:match|series|cricket)',
+  'wickets?', 'innings', 'Grand Slam', 'World Chess Championship', 'grandmaster', 'NFL', 'NBA', 'MLB', 'NHL',
+  'college football', 'head coach', 'Arsenal', 'Tottenham', 'Man(?:chester)? (?:City|United|Utd)', 'Real Madrid', 'FC Barcelona',
+  'Kerala Blasters', 'Mohun Bagan', 'East Bengal FC', 'BCCI', 'FIFA', 'UEFA', 'ICC (?:rankings|event|trophy|tournament|chair)',
+].join('|') + ')\\b');
+export const isSport = headline => SPORT_WORDS.test(String(headline || ''));
+
+/* Is a headline plainly of the desk it has been put on? Asked only of a
+   story that stands on one newsroom (lib/select.mjs): two newsrooms earn a
+   story its place whatever it is about. */
+const TECH_TOO = /\b(tech|technology|technologies|digital|online|gaming|video ?games?|satellites?|batter(?:y|ies)|EVs?|telecom|browser|laptops?|processors?|data cent(?:re|er)s?|encryption|algorithm\w*|open[- ]source|coding|developers?|wearables?|headset|drone)\b/i;
+const SCIENCE_TOO = /\b(science|scientific|NASA|ISRO|space|astronauts?|orbit\w*|rocket|launch(?:es|ed)? (?:satellite|rocket|mission)|research|birds?|animals?|snakes?|whales?|insects?|plants?|fossil|energy|solar|ocean|earthquake|eruption|health|hospitals?|doctors?|patients?|diseases?|medical|medicine|drugs?|cancer|outbreak|surger\w+|surgeons?|Nipah|Ebola|dengue|malaria|tuberculosis|diabetes|nutrition|mental health)\b/i;
+export function onItsDesk(desk, headline) {
+  const h = String(headline || '');
+  if (desk === 'tech') return TECH_WORDS.test(h) || TECH_TOO.test(h);
+  if (desk === 'science') return SCIENCE_WORDS.test(h) || SCIENCE_TOO.test(h);
+  return true;
+}
 
 /* The desk a whole cluster belongs on. One outlet filing it as national
    news is enough; otherwise the wording that was chosen decides. */
@@ -282,6 +310,10 @@ export function deskOfCluster(c) {
      the India desk under the word INDIA: its headline names no game and no
      country, and nothing else in it said what it was. */
   if (items.some(i => SPORT_ONLY.test(String(i?.source || '').trim()))) return 'sports';
+  // …or what any of its newsrooms filed under sport, or what its headline
+  // can only be.
+  const general = t => !t || t === 'india' || t === 'world' || t === 'top';
+  if (items.some(i => i?.topic === 'sports') || (general(c?.lead?.topic) && isSport(c?.lead?.title))) return 'sports';
   const lean = items.find(i => i.leans)?.leans || null;
   /* One outlet filing it under India is enough — when that outlet is the
      lead, or at least half of those that carried it did the same. Not when

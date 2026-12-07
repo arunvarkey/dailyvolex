@@ -7456,5 +7456,102 @@ ok('and the word above the headline follows the desk',
       'http://p.imgci.com/db/PICTURES/CMS/329100/329193.jpg', 'https://x.com/photos/2026/apple-store-opens.jpg'].some(furniture));
 }
 
+/* ── The first morning read with the pictures (2026-12-07) ────────
+ * Six stories withdrawn, four cards put right. The rule for each.
+ */
+{
+  const { makeHeadline: mk } = await import('./lib/headline.mjs');
+  const { rejectionReason: why } = await import('./lib/select.mjs');
+  const { deskOfCluster: deskOf, isSport, onItsDesk } = await import('./lib/sections.mjs');
+  const { independentSources: indep, isRepublisher: carries } = await import('./lib/outlets.mjs');
+  const { secondCardFor: card, fromBeforeTheResult } = await import('./lib/secondcard.mjs');
+  const { textOf: words } = await import('./lib/articletext.mjs');
+  const { isFurniture: notTheStory, fromTheArticle: lines } = await import('./lib/detail.mjs');
+  const now = Date.now();
+
+  ok('an attribution is part of the claim, and is not taken off a headline',
+    mk('EXCLUSIVE: Carney plans to attend Modi rally in Toronto, sources say').display === 'Carney plans to attend Modi rally in Toronto, sources say'
+    && mk('Bank to cut 2,000 jobs, sources say').display === 'Bank to cut 2,000 jobs, sources say'
+    && /according to/.test(mk('Monsoon to arrive a week early, according to a new report').display)
+    // What is still only furniture still goes.
+    && mk('Budget 2027: here’s what to know').display !== 'Budget 2027: here’s what to know');
+
+  ok('one story and a wave at the rest is a digest',
+    why({ title: 'US military hits tanker trying to evade its blockade of Iranian ports, and other Mideast news', source: 'AP News', published: now }, { now }) === 'not news'
+    && why({ title: 'US military hits tanker trying to evade its blockade of Iranian ports', source: 'AP News', published: now }, { now }) === null);
+
+  const it = (title, source, topic = 'india', more = {}) => ({ title, source, topic, ...more });
+  const cl = (...items) => ({ lead: items[0], items });
+  ok('what can only be sport is on the sports desk, whichever feed carried it',
+    deskOf(cl(it('Gabriel equaliser earns Arsenal derby draw at Tottenham', 'Deccan Herald', 'india', { national: true }))) === 'sports'
+    && deskOf(cl(it('Gukesh lets best chance slip in chaotic Game 10 draw as Sindarov stays two points clear', 'The Indian Express', 'india', { national: true }),
+                 it('Sindarov Survives Gukesh Onslaught In Game 10', 'Chess.com', 'india'))) === 'sports'
+    // …or what one of its newsrooms filed under sport.
+    && deskOf(cl(it('Michigan fires Kyle Whittingham after only one season', 'AP News', 'world'),
+                 it('Kyle Whittingham fired by Michigan after one season', 'Hindustan Times', 'sports'))) === 'sports');
+  ok('but a word sport shares is not enough, and nor is one on another subject’s feed',
+    !isSport('Payal Kapadia’s film wins the Grand Prix at Cannes') && !isSport('Minister sets a goal of 500 GW by 2030')
+    && !isSport('Liverpool council votes to close three libraries')
+    && deskOf(cl(it('BCCI’s media rights sale lifts broadcaster’s shares', 'Mint', 'business'))) === 'business'
+    && deskOf(cl(it('Kerala clears ferry link between Kochi and Lakshadweep', 'The Hindu', 'india', { national: true }))) === 'india');
+
+  ok('on one newsroom’s word, a story has to be the desk’s own subject',
+    !onItsDesk('tech', 'Canadian influencer’s LA River stunt draws fire dept ire; ICE catches visa overstay')
+    && !onItsDesk('science', 'NI Children’s Hospice to get £600,000 annual funding boost')
+    && onItsDesk('tech', 'UK protesters demand more AI oversight') && onItsDesk('tech', 'Cochin Shipyard to invest Rs 14.47 crore in 3 startups')
+    && onItsDesk('science', 'Oregon blackbirds strike gopher snake model 80+ times, rattlesnake just once')
+    && onItsDesk('science', 'Telangana issues advisory against Nipah after reported cases in Jagtial district')
+    && onItsDesk('sports', 'Anything at all') && onItsDesk('india', 'Anything at all'));
+
+  ok('a site that prints the wires’ reports, an app that shortens them and a supporters’ blog are not newsrooms',
+    ['U.S. News & World Report', 'Inshorts', 'Magzter', 'Pain in the Arsenal', 'Bavarian Football Works'].every(carries)
+    && indep(['Deccan Herald', 'Pain in the Arsenal']).count === 1 && indep(['Reuters', 'U.S. News & World Report']).count === 1
+    && indep(['Reuters', 'Al Jazeera']).count === 2);
+  ok('one group under many addresses is one owner',
+    indep(['Economic Times', 'bfsi.economictimes.indiatimes.com']).count === 1
+    && indep(['The Times of India', 'timesofindia.indiatimes.com']).count === 1);
+
+  /* A report from before the result, under a headline from after. */
+  const WON = 'Gambia’s president clinches controversial third term';
+  ok('a report from before the result is not printed under the result',
+    fromBeforeTheResult('Barrow seeking third term in Gambia’s presidential election', WON)
+    && !fromBeforeTheResult('Gambia’s Barrow holds off six challengers to win third term as president', WON)
+    && !fromBeforeTheResult('Barrow seeking third term in Gambia’s presidential election', 'Barrow heads to the polls in Gambia'));
+  ok('so its line is not the card’s', (() => {
+    const lead = { title: WON, source: 'South China Morning Post', link: 'https://a.example/1', summary: '' };
+    const before = { title: 'Barrow seeking third term in Gambia’s presidential election', source: 'DW', link: 'https://a.example/2',
+      summary: 'Polls show incumbent Adama Barrow is on course for a third election victory, despite rising voter concern about inflation.' };
+    const after = { title: 'The Gambia’s incumbent Barrow re-elected for third presidential term', source: 'Al Jazeera', link: 'https://a.example/3',
+      summary: 'Adama Barrow took 53 percent of the vote, the electoral commission said on Sunday.' };
+    const got = card({ lead, items: [lead, before, after], sourceNames: ['South China Morning Post', 'DW', 'Al Jazeera'] }, WON);
+    return !got.details.some(l => /on course/.test(l)) && got.details.some(l => /53 percent/.test(l));
+  })());
+
+  ok('a first line does not go on from something the card does not carry', (() => {
+    const head = 'Ukraine cut troop losses by a quarter while holding back Russia, commander says';
+    const lead = { title: head, source: 'Reuters', link: 'https://a.example/4',
+      summary: 'He added that while Russia occupied 1,700 sq km in 2026, Ukraine liberated another 1,200 sq km.' };
+    const fine = { ...lead, summary: 'He took command of the ground forces in July after two years in the east.' };
+    return card({ lead, items: [lead], sourceNames: ['Reuters'] }, head).summary === null
+      && /^He took command/.test(card({ lead: fine, items: [fine], sourceNames: ['Reuters'] }, head).summary || '');
+  })());
+
+  ok('what a page keeps for a screen reader is not read as the article',
+    words('the fashion shoot aesthetics of <a href="/x">Duran Duran\'s Girls on Film<span class="visually-hidden ssrcss-1f39n02">, external</span></a>, to the satire of Two Tribes.')
+      === 'the fashion shoot aesthetics of Duran Duran\'s Girls on Film, to the satire of Two Tribes.'
+    && words('See the <a href="/y">full list<span class="sr-only"> (opens in new tab)</span></a> here.') === 'See the full list here.'
+    // …and a span that is part of the sentence stays.
+    && words('It fell by <span class="figure">12%</span> in a year.') === 'It fell by 12% in a year.');
+  ok('and a line that carries a link’s marker anyway is not printed',
+    notTheStory('After leaving the band, the videos he directed set new standards - from Girls on Film, external, to Two Tribes, external.')
+    && !notTheStory('India’s external affairs minister said talks would resume in January.')
+    && !notTheStory('The report covers internal, external and cyber threats to the grid.')
+    && lines({ whole: true, sure: true, paragraphs: [
+        'Kevin Godley, the drummer for 1970s pop group 10cc, has died at the age of 81.',
+        'The videos he directed in the 1980s set new standards - from Girls on Film, external, to Two Tribes, external.',
+        'Godley’s death was first reported by a friend on Sunday.'] }, 'Kevin Godley: 10cc star and music video pioneer dies aged 81', {})
+      .every(l => !/external/.test(l)));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

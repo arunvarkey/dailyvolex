@@ -7,7 +7,7 @@
  */
 
 import { independentSources, concentrationWarnings, ownerOf } from './outlets.mjs';
-import { sortIntoSections, sortIntoDesks, deskOfCluster } from './sections.mjs';
+import { sortIntoSections, sortIntoDesks, deskOfCluster, onItsDesk } from './sections.mjs';
 import { plainestWording, conflictsOfInterest } from './narrative.mjs';
 import { tierOf, TIER_POINTS, TIERS } from './importance.mjs';
 import { shareScore, MAX_SHARE_POINTS } from './share.mjs';
@@ -142,6 +142,9 @@ const JUNK = [
   // Army completes execution by firing squad" was offered as one story.
   /^(?:the )?(?:world|news|india|nation|morning|evening|business|markets?|week|day|sports?) in brief\b/i,
   /\bin brief\s*[:|–—-]/i,
+  // …or one story and a wave at the rest: "US military hits tanker trying
+  // to evade its blockade of Iranian ports, and other Mideast news".
+  /,? and (?:other|more) [\w’' -]{2,30} news\s*$/i,
   /^(?:morning|evening|daily|weekly|weekend|sunday) (?:briefing|brief|digest|wrap|round-?up|newsletter)\b/i,
   /\b(?:news wrap|top (?:stories|headlines) (?:of|today|this)|headlines (?:of the day|today|this (?:morning|evening)))\b/i,
   // An episode listing is not a story. "PODCAST: Ukraine intelligence
@@ -1242,6 +1245,13 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
   const eligible = (c, chosenHere, elsewhere, desk = null) => {
     const solo = SOLO_DESKS.has(desk) && c.sources === 1 && c.knownSources >= 1
       && standsOnOneNewsroom(c.lead.title, c.sourceNames || (c.items || []).map(i => i.source))
+      /* …and is plainly of the desk it is on. A feed called technology
+         carries whatever its site files there: "Canadian influencer's LA
+         River stunt draws fire dept ire" was offered as TECHNOLOGY, and a
+         hospice's funding as science. With a second newsroom a story has
+         earned its place whatever it is about; on one newsroom's word it
+         has to be the desk's own subject. */
+      && onItsDesk(desk, c.lead.title)
       && chosenHere.filter(x => (x.sources || 0) < 2).length < Math.max(1, Math.floor((quota[desk] || 0) / 2));
     return (c.sources >= need || solo)
       && c.knownSources >= 1

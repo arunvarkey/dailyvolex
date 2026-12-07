@@ -131,9 +131,16 @@ function stripRunInKicker(t) {
   return !finite(kicker) && hasNewsVerb(rest) ? rest : t;
 }
 
-/* Phrases that can go without changing what is being claimed. */
+/* Phrases that can go without changing what is being claimed.
+ *
+ * "sources say", "report says" and "according to sources" were on this
+ * list, and they are not that: they are the newsroom saying that it has
+ * not confirmed the thing itself. "EXCLUSIVE: Carney plans to attend Modi
+ * rally in Toronto, sources say" was offered as "Carney plans to attend
+ * Modi rally in Toronto" — the channel stating as settled what its only
+ * report attributed to people it would not name. An attribution is part of
+ * the claim, and stays. */
 const FILLER = [
-  /\b(according to (a )?(new )?(report|reports|sources|data)|sources say|report says|reports say)\b[,:]?\s*/gi,
   /\b(here'?s (what|why|how)|what to know|here is what)\b[,:]?\s*/gi,
   /\s*\((reuters|ap|pti|ani|bloomberg)\)\s*/gi,
 ];

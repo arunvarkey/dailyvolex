@@ -116,7 +116,9 @@ const AN_ADDRESS = /(?:^|[^a-z0-9@])[a-z0-9-]{3,}\.(?:com|in|org|net|news|tv|co\
    "Read more at …" and a feed's summary can too. */
 export const isFurniture = line => {
   const t = String(line || '');
-  return /[|»›•→←©\\]|https?:|www\.|\S@\S|(?:^|\s)[@#]\w/.test(t) || AN_ADDRESS.test(t) || NOT_THE_STORY.test(t);
+  return /[|»›•→←©\\]|https?:|www\.|\S@\S|(?:^|\s)[@#]\w/.test(t) || AN_ADDRESS.test(t) || NOT_THE_STORY.test(t)
+    // A page's own marker for a link, read into the sentence it was in.
+    || /,\s*(?:external|opens in (?:a )?new (?:tab|window))\s*[,.;)]/i.test(t);
 };
 
 export function balanced(s) {

@@ -235,6 +235,12 @@ const NOT_NEWSROOMS = [
   // material and are not reporting it.
   'vajiram & ravi', 'vajiram and ravi', 'vajiram ravi', 'drishti ias', 'insights ias', 'insightsias', 'vision ias',
   'studyiq', 'testbook', 'adda247', 'byjus', "byju's", 'unacademy', 'jagran josh', 'gktoday', 'affairscloud',
+  /* Sites that print the wires' reports under the wires' headlines, apps
+     that shorten other people's, a shop for magazines, and supporters'
+     blogs. "Gabriel equaliser earns Arsenal derby draw at Tottenham" had
+     two newsrooms: a newspaper, and "Pain in the Arsenal". */
+  'u.s. news & world report', 'us news & world report', 'usnews', 'inshorts', 'dailyhunt', 'magzter', 'flipboard', 'smartnews',
+  'pain in the arsenal', 'bavarian football works', 'cartilage free captain', 'the busby babe', 'we ain\'t got no history',
 ];
 
 /* Strip a masthead down to something comparable: "The Times of India",
@@ -248,6 +254,9 @@ export function canonicalSource(name) {
     .replace(/\s+/g, ' ')
     .trim();
   if (!s) return '';
+  // One group under many addresses: bfsi.economictimes.indiatimes.com was
+  // counted beside the Economic Times as another newsroom.
+  if (/indiatimes|economictimes|timesofindia/.test(s.replace(/\s+/g, ''))) return 'times group';
   return ALIASES[s] || s;
 }
 

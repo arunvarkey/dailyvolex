@@ -757,6 +757,16 @@ is built, tested when it is, and written up here when it lands.
    a tap. The question for the owner is whether to stop using them
    altogether: a card with no newsroom photograph would go out as the
    headline alone, which is about one card in three. Asked; not decided.
+14. **One wire report on two sites is counted as two newsrooms.** The
+   bar is two independent newsrooms, and "independent" is judged by who
+   owns the outlet. But a wire's report printed word for word by another
+   site — the same headline, to the letter — is one report: PTI's on a
+   newspaper's site, Reuters' on a Singapore daily's. Sites that do
+   nothing else are off the list now (2026-12-07); a newsroom that also
+   reports is not, and most of the India desk's second sources on a given
+   day are this. Counting an identical headline once would be the honest
+   rule and would thin the desks sharply. To be measured on a week of
+   editions and put to the owner before it is changed.
 
 ## What still grows
 
