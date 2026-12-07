@@ -784,6 +784,20 @@ is built, tested when it is, and written up here when it lands.
    two-newsroom stories, 32 rest on a reprint alone, 18 of them on the
    world desk — a fifth of its candidates. Counting those once is the
    honest rule. It is the owner's to decide, with that number.
+15. **What reading still catches and no rule does (2026-12-07, 1 pm and
+   2 pm).** Three things were taken off by eye that afternoon and have no
+   rule yet. A headline carrying its newsroom's misspelling ("soliders"):
+   nothing here checks spelling, and the fix is to take another newsroom's
+   headline of the same story when one differs by a letter. One wire's
+   report on two sites under *different* headlines (a wire and a site that
+   rewrites its headlines): `oneReportOnce` sees only identical ones; the
+   articles' first sentences would show it, once they are read before
+   choosing (item 3). And a minister's speech on the technology desk because
+   it has the word "technology" in it: with two newsrooms a story is not
+   asked whether it is of its desk (`onItsDesk` is asked only of one) —
+   asking it of every story on the science and technology desks is the
+   change, after measuring what it would have removed from a week's
+   editions.
 
 ## What still grows
 
