@@ -1,0 +1,2041 @@
+{
+  "id": "2026-12-07-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-07T07:01:02.860Z",
+  "pool": 1816,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1816,
+    "published": 14,
+    "refused": 1106,
+    "consideredNotChosen": 696,
+    "byRule": {
+      "older than the window": {
+        "count": 860,
+        "samples": [
+          {
+            "title": "New Yorkers march to honour immigrant chef killed in subway attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran says women can ride motorcycles - but only if they wear a hijab",
+            "source": "BBC News"
+          },
+          {
+            "title": "French presidential hopeful Le Pen joins Italy's Meloni for right-wing festival",
+            "source": "BBC News"
+          },
+          {
+            "title": "Democratic Senate leader Chuck Schumer will not seek re-election in 2028",
+            "source": "BBC News"
+          },
+          {
+            "title": "Gambian president wins third term in tight election",
+            "source": "BBC News"
+          },
+          {
+            "title": "Dozens killed in attacks in Nigerian plateau, local group says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Surfer dies in shark attack in eastern Australia",
+            "source": "BBC News"
+          },
+          {
+            "title": "Violence in DR Congo is worsening Ebola outbreak, warns WHO chief",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 164,
+        "samples": [
+          {
+            "title": "What hurdles remain for Eisenkot to become Israel's next PM?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Will more budget airlines go bankrupt and ticket prices go up?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Taiwan expects even greater Chinese pressure in Xi Jinping's fourth term",
+            "source": "Reuters"
+          },
+          {
+            "title": "US lawmakers question Lutnick's oversight amid Nvidia scandal",
+            "source": "Reuters"
+          },
+          {
+            "title": "Malaysia repatriates more Myanmar nationals as rights groups question process",
+            "source": "Reuters"
+          },
+          {
+            "title": "EXCLUSIVE: US NSA weighing restrictions on AI-powered cryptography work",
+            "source": "Reuters"
+          },
+          {
+            "title": "College football | Latest News & Updates",
+            "source": "AP News"
+          },
+          {
+            "title": "Tiger Woods plays 72 holes for first time since the 2024 Masters. He's never finished further behind",
+            "source": "AP News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 41,
+        "samples": [
+          {
+            "title": "Watch: Destruction as tornadoes hit southern US states",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran war live: US says F-16 downed near Hormuz hit by another US aircraft",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Israel’s Eisenkot announces formation of new government to oust Netanyahu – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "News in Pics | December 7, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Invest Telangana Global Summit in Hyderabad LIVE: CM Revanth Reddy will unveil 13 new policies",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Keralam mulls mandatory registration for sale of cosmetics; 70 cases filed under ‘Operation Soundarya’",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Stock Market LIVE Updates, Sensex Today: Sensex, Nifty Trade Flat Amid Weak Global Cues",
+            "source": "NDTV"
+          },
+          {
+            "title": "Eetha box office collection day 3: Shraddha Kapoor’s film earns Rs 39 cr, outperforms Salman Khan’s Maatrubhumi",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 21,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Self-inflicted discomfort",
+            "source": "Dawn"
+          },
+          {
+            "title": "Antibiotic overdrive",
+            "source": "Dawn"
+          },
+          {
+            "title": "DATA POINTS",
+            "source": "Dawn"
+          },
+          {
+            "title": "COMPANY NEWS",
+            "source": "Dawn"
+          },
+          {
+            "title": "Silver service",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Anand Mahindra wants tourists to look beyond Jaipur, Udaipur and Jaisalmer; says Kota deserves a spot on Rajasthan's map",
+            "source": "Mint"
+          },
+          {
+            "title": "Bengaluru to Goa: Couple compares cost of living, reveals expenses on groceries, house help, petrol and entertainment",
+            "source": "Mint"
+          },
+          {
+            "title": "Lakshmi Yojana scheme: Delhi govt likely to scrap annual electricity consumption cap, make MP/MLA letter an option",
+            "source": "Mint"
+          },
+          {
+            "title": "‘Very dangerous’: Jensen Huang ‘certainly didn’t tell us the whole truth,’ says Moolenaar on links with ‘Chinese spy’",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Gadi Eisenkot? Meet former IDF chief of staff who is set to form the government, oust Netanyahu",
+            "source": "Mint"
+          },
+          {
+            "title": "Australia Tests for Possible Ebola Case in Traveler From Congo",
+            "source": "Mint"
+          },
+          {
+            "title": "Round-the-clock trading looms, bringing headaches and opportunities",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "The execution of Nidal Hasan: a Reuters eyewitness account",
+            "source": "Reuters"
+          },
+          {
+            "title": "NAZA: how and where to watch the Guardian’s acclaimed Gaza documentary",
+            "source": "The Guardian"
+          },
+          {
+            "title": "NEC Advances Strategy to Connect Technology with Social Value and Business Growth: Press Releases",
+            "source": "NEC"
+          },
+          {
+            "title": "LiveLawBiz | Top 10 Corporate & Business Law Stories From Last Week",
+            "source": "LiveLawBiz"
+          },
+          {
+            "title": "NEC Advances Strategy to Connect Technology with Social Value and Business Growth: Press Releases",
+            "source": "NEC"
+          },
+          {
+            "title": "KIIT Signs MoU with India Space Academy, New Delhi to Advance Space Education, Geospatial Research and Disaster Management",
+            "source": "KIIT"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "New Research Makes The Case For Hiring Disabled People To Build AI",
+            "source": "Forbes"
+          },
+          {
+            "title": "Why reading to kids can boost their life chances",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Tech picks: Tata Motors, Cohance among 5 stocks to buy for up to 20% returns in short term",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Positive Breakout: These 7 stocks close above their 200 DMA",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Meet Bhagwan Ingle, the Maharashtra farmer who replaced sugarcane with 450 drumstick trees on one acre, i",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Letitia Wright says she wants to ‘desperately’ reveal her scene partner on 'Doomsday,' but she cannot",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "AR Rahman faces copyright complaint over 'Jai Jai Ram' from Ranbir Kapoor, Sai Pallavi, Yash's 'Ramayana:",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 36,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 15,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 40,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 24,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 5,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "SC makes Bilkis Bano party in appeals filed by 2 convicts in gangrape, murder case",
+          "display": "SC makes Bilkis Bano party in appeals filed by 2 convicts in gangrape, murder case",
+          "original": "SC makes Bilkis Bano party in appeals filed by 2 convicts in gangrape, murder case",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "SC makes Bilkis Bano party in appeals filed by 2 convicts in gangrape, murder case",
+                "link": "https://timesofindia.indiatimes.com/india/sc-makes-bilkis-bano-party-in-appeals-filed-by-gujarat-riots-gangrape-convicts/articleshow/136517383.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Supreme Court allows Bilkis Bano to intervene in appeals by two gangrape convicts",
+                "link": "https://www.thehindu.com/news/national/supreme-court-allows-bilkis-bano-to-intervene-in-appeals-by-two-gangrape-convicts/article71785983.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "Supreme Court Allows Bilkis Bano To Be Impleaded In Bail Appeals Of Two Convicts In Gang Rape Case",
+                "link": "https://www.news18.com/india/supreme-court-allows-bilkis-bano-to-be-impleaded-in-bail-appeals-of-two-convicts-in-gang-rape-case-ws-l-10455781.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Times of India · News18",
+          "sourceNames": [
+            "The Hindu",
+            "Times of India",
+            "News18"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co",
+            "Reliance Industries"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://timesofindia.indiatimes.com/india/sc-makes-bilkis-bano-party-in-appeals-filed-by-gujarat-riots-gangrape-convicts/articleshow/136517383.cms",
+          "summary": "Bilkis Bano had moved the Supreme Court saying two convicts granted bail did not implead her in their appeal and denied her copy of their case records",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Bilkis Bano had moved the Supreme Court saying two convicts granted bail did not implead her in their appeal and denied her copy of their case records",
+            "Ms. Bano said she has finally been given copy of the appeal (special leave petition) filed by the convicts, who are currently on interim bail.",
+            "The short order, published recently on the court website, had reasoned that the two men had already undergone more than 17 years in prison and one of them suffered a severe handicap."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": "https://static.toiimg.com/photo/msid-136517389,imgsize-26994.cms",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/supreme-court-allows-bilkis-bano-to-intervene-in-appeals-by-two-gangrape-convicts/article71785983.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/mlyi73/article71785977.ece/alternates/LANDSCAPE_1200/bilkis_banoo_03.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/sc-makes-bilkis-bano-party-in-appeals-filed-by-gujarat-riots-gangrape-convicts/articleshow/136517383.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136517389,imgsize-26994.cms"
+            },
+            {
+              "link": "https://www.news18.com/india/supreme-court-allows-bilkis-bano-to-be-impleaded-in-bail-appeals-of-two-convicts-in-gang-rape-case-ws-l-10455781.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-07-Dec-2026-11-43-AM-853-2026-12-d1968ad6bf51cfad30e9cb818ae1fd6c-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-07T06:29:44.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/supreme-court-allows-bilkis-bano-to-intervene-in-appeals-by-two-gangrape-convicts/article71785983.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/mlyi73/article71785977.ece/alternates/LANDSCAPE_1200/bilkis_banoo_03.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “SC makes Bilkis Bano party in appeals filed by 2 convicts in gangrape, murder case”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "The Gandhi family visits Kheer Bhawani Temple ahead of Priyanka's wedding",
+          "display": "The Gandhi family visits Kheer Bhawani Temple ahead of Priyanka's wedding",
+          "original": "The Gandhi family visits Kheer Bhawani Temple ahead of Priyanka's wedding",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "The Gandhi family visits Kheer Bhawani Temple ahead of Priyanka's wedding",
+                "link": "https://www.indiatoday.in/india/video/the-gandhi-family-visits-kheer-bhawani-temple-in-jammu-and-kashmir-ytvd-3055636-2026-12-07?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "Rahul Gandhi, Priyanka Gandhi To Visit J&K's Kheer Bhawani Temple Today",
+                "link": "https://www.ndtv.com/india-news/rahul-gandhi-priyanka-gandhi-to-visit-kheer-bhawani-temple-in-jammu-and-kashmir-today-12427194#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · India Today",
+          "sourceNames": [
+            "NDTV",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.indiatoday.in/india/video/the-gandhi-family-visits-kheer-bhawani-temple-in-jammu-and-kashmir-ytvd-3055636-2026-12-07?utm_source=rss",
+          "summary": "Their scheduled programme includes offering prayers and performing worship at the temple.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Their scheduled programme includes offering prayers and performing worship at the temple."
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/gandhifamilyvisittemple-s0-original-sixteen-to-nine.jpg?VersionId=eUGXc154diGvFhJ9CB8xrQL1BIZTtG_L",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/rahul-gandhi-priyanka-gandhi-to-visit-kheer-bhawani-temple-in-jammu-and-kashmir-today-12427194#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2024-11/959mmblg_rahul-gandhi-priyanka-gandhi_625x300_11_November_24.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/video/the-gandhi-family-visits-kheer-bhawani-temple-in-jammu-and-kashmir-ytvd-3055636-2026-12-07?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/gandhifamilyvisittemple-s0-original-sixteen-to-nine.jpg?VersionId=eUGXc154diGvFhJ9CB8xrQL1BIZTtG_L"
+            }
+          ],
+          "published": "2026-12-07T05:34:54.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/rahul-gandhi-priyanka-gandhi-to-visit-kheer-bhawani-temple-in-jammu-and-kashmir-today-12427194#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2024-11/959mmblg_rahul-gandhi-priyanka-gandhi_625x300_11_November_24.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “The Gandhi family visits Kheer Bhawani Temple ahead of Priyanka's wedding”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "SC refuses to hear plea by Salman Khan Films against order barring Maatrubhumi song",
+          "display": "SC refuses to hear plea by Salman Khan Films against order barring Maatrubhumi song",
+          "original": "SC refuses to hear plea by Salman Khan Films against order barring Maatrubhumi song",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "SC refuses to hear plea by Salman Khan Films against order barring Maatrubhumi song",
+                "link": "https://www.indiatoday.in/india/law-news/story/supreme-court-refuses-to-hear-plea-by-salman-khan-films-against-hc-order-barring-maatrubhumis-madirapan-song-3055694-2026-12-07?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Supreme Court refuses to hear Salman Khan's plea against ‘Maatrubhumi’ song ban",
+                "link": "https://www.hindustantimes.com/india-news/sc-refuses-to-entertain-salman-khan-production-house-plea-against-removal-of-maatrubhumi-song-101796625246550.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · India Today",
+          "sourceNames": [
+            "Hindustan Times",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.indiatoday.in/india/law-news/story/supreme-court-refuses-to-hear-plea-by-salman-khan-films-against-hc-order-barring-maatrubhumis-madirapan-song-3055694-2026-12-07?utm_source=rss",
+          "summary": "Supreme Court permitted Salman Khan Ventures Private Limited to withdraw its appeal and seek an appropriate remedy before the Punjab and Haryana high court.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Supreme Court permitted Salman Khan Ventures Private Limited to withdraw its appeal and seek an appropriate remedy before the Punjab and Haryana high court.",
+            "A bench of justices Prashant Kumar Mishra and Shree Chandrashekhar was unconvinced by senior advocate Mukul Rohatgi’s argument that there was nothing objectionable about showing army personnel consuming alcohol."
+          ],
+          "readFrom": "Hindustan Times",
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/madirapan--maatrubhumi-074605311-16x9_0.jpg?VersionId=akzmh95RrNTVh0wmbSoLMtE_F_jtM9iq",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/sc-refuses-to-entertain-salman-khan-production-house-plea-against-removal-of-maatrubhumi-song-101796625246550.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/07/1600x900/Salman_Khan_Maatrubhumi_1796625367673_alCW_1796625367786_0X5E_aacea5aa-9958-46c1-b9aa-a43abf44d379_bUlG.png"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/law-news/story/supreme-court-refuses-to-hear-plea-by-salman-khan-films-against-hc-order-barring-maatrubhumis-madirapan-song-3055694-2026-12-07?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/madirapan--maatrubhumi-074605311-16x9_0.jpg?VersionId=akzmh95RrNTVh0wmbSoLMtE_F_jtM9iq"
+            }
+          ],
+          "published": "2026-12-07T06:42:11.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "photoSmall": "736×414",
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/law-news/story/supreme-court-refuses-to-hear-plea-by-salman-khan-films-against-hc-order-barring-maatrubhumis-madirapan-song-3055694-2026-12-07?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/madirapan--maatrubhumi-074605311-16x9_0.jpg?VersionId=akzmh95RrNTVh0wmbSoLMtE_F_jtM9iq",
+            "size": "736×414",
+            "edge": 736,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “SC refuses to hear plea by Salman Khan Films against order barring Maatrubhumi song”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "SC makes Bilkis Bano party in appeals filed by 2 convicts in gangrape, murder case",
+          "files": [
+            "data/editions/2026-12-07-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-07-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-07-midday/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "The Gandhi family visits Kheer Bhawani Temple ahead of Priyanka's wedding",
+          "files": [
+            "data/editions/2026-12-07-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-07-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-07-midday/india/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "SC refuses to hear plea by Salman Khan Films against order barring Maatrubhumi song",
+          "files": [
+            "data/editions/2026-12-07-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-07-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-07-midday/india/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Bain-backed software firm WHI pulls IPO after cyberattack",
+          "display": "Bain-backed software firm WHI pulls IPO after cyberattack",
+          "original": "EXCLUSIVE: Bain-backed software firm WHI pulls IPO after cyberattack",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "EXCLUSIVE: Bain-backed software firm WHI pulls IPO after cyberattack",
+                "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeUdSRzZGc3BuOFd4eV9ZOF8xeXc0SmE3OXNkeWxWVVZjTGVWX01NZ0N1LVUxc2d0Zkx3MjAzX2t2X3RmZlFHNW5sTWZXYlZaRmllUWZuQzgzMHBRVnBualdDLWRIbElfeEU0bWE0cWg0VFZPUWIxeXdoNlZyNmxsbmhXM01JdzF3UzJIaEZfenVIeWl1MFFaSG5tb0R2ZmU1WGY1NjVSRTNSWjZvUnUtMG1uMi0?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Economic Times",
+                "title": "Cyberattack disrupts Bain-backed software firm WHI's IPO plan: Sources",
+                "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/cyberattack-disrupts-bain-backed-software-firm-whis-ipo-plan-sources/articleshow/136512464.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; Economic Times reports it as somebody’s claim: “Cyberattack disrupts Bain-backed software firm WHI's IPO plan: Sources”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Economic Times",
+          "sourceNames": [
+            "Reuters",
+            "Economic Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeUdSRzZGc3BuOFd4eV9ZOF8xeXc0SmE3OXNkeWxWVVZjTGVWX01NZ0N1LVUxc2d0Zkx3MjAzX2t2X3RmZlFHNW5sTWZXYlZaRmllUWZuQzgzMHBRVnBualdDLWRIbElfeEU0bWE0cWg0VFZPUWIxeXdoNlZyNmxsbmhXM01JdzF3UzJIaEZfenVIeWl1MFFaSG5tb0R2ZmU1WGY1NjVSRTNSWjZvUnUtMG1uMi0?oc=5",
+          "summary": "WHI Holdings has made the decision to delay its initial public offering pricing announcement following a serious cybersecurity breach.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "WHI Holdings has made the decision to delay its initial public offering pricing announcement following a serious cybersecurity breach.",
+            "The company disclosed that an attacker unlawfully accessed over 2,000 files containing sensitive personal information.",
+            "This incident has compelled WHI to focus its efforts on addressing the breach prior to moving forward with the IPO."
+          ],
+          "readFrom": "Economic Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeUdSRzZGc3BuOFd4eV9ZOF8xeXc0SmE3OXNkeWxWVVZjTGVWX01NZ0N1LVUxc2d0Zkx3MjAzX2t2X3RmZlFHNW5sTWZXYlZaRmllUWZuQzgzMHBRVnBualdDLWRIbElfeEU0bWE0cWg0VFZPUWIxeXdoNlZyNmxsbmhXM01JdzF3UzJIaEZfenVIeWl1MFFaSG5tb0R2ZmU1WGY1NjVSRTNSWjZvUnUtMG1uMi0?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/cyberattack-disrupts-bain-backed-software-firm-whis-ipo-plan-sources/articleshow/136512464.cms",
+              "source": "Economic Times",
+              "feedImage": "https://img.etimg.com/photo/msid-136512464,imgsize-161634.cms"
+            }
+          ],
+          "published": "2026-12-07T05:22:19.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 11.55,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Economic Times",
+            "license": "publisher",
+            "pageUrl": "https://economictimes.indiatimes.com/markets/us-stocks/news/cyberattack-disrupts-bain-backed-software-firm-whis-ipo-plan-sources/articleshow/136512464.cms",
+            "query": "(the feed)",
+            "url": "https://img.etimg.com/photo/msid-136512464,imgsize-161634.cms",
+            "size": "1200×900",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Bain-backed software firm WHI pulls IPO after cyberattack”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Why the Trump administration has barred South Africa from the G20 summit in Florida",
+          "display": "Why the Trump administration has barred South Africa from the G20 summit in Florida",
+          "original": "Why the Trump administration has barred South Africa from the G20 summit in Florida",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Why the Trump administration has barred South Africa from the G20 summit in Florida",
+                "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOd3hLaVp0d2JhNWM2dFIwUUF5N21mRS1VUTVCaHJxMEZuOVp5TXBBdU9ua0Q5T0dLQlB2ZS1sU0xtX3VMUk1sMUU5c1lkd0l1R01Xdk56VEc0RXdad0lVTHNBbUNHU0hTMUIyTU5vWFNkSlVCWUxWVFZEMjExZjd2OS1kenhjRHllVU9IQXBrdEhNcjZkODhkVWVKaDhURjZSWk5GNjNWV3lsM09RaXp5NTZkWG8yOEpQZ251eGxnOTJtSThRYVVDS1ZaZEFmMkxIV1pHc0tsU215UVRDWWJj0gHkAUFVX3lxTFBFbmdMTnF5ZjBkSWpteEhPN2JxdGZiNnZtaWFwX1ZYUXF",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Why the Trump administration has barred South Africa from the G20 summit in Florida",
+                "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNmloSjM0SWZnWXZ5b0hsT2RSWHdtenVNUGd3TUQ1NjFFa3RyR3lVenJ5Qk1GTW5jMHdSWEtGaEdNVXQ3V0VQTnJGV3ktU2RzNm5POFpLMHNPVXJRdFJ6ZDJHcHlvLV8yY3hPSGloTGVqakduT1ZtdEctWUJkb05BUDlXTERVTEtDWkpYZVJEY1VER3RtRkZ4RHJxejQ?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Hindustan Times",
+          "sourceNames": [
+            "AP News",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOd3hLaVp0d2JhNWM2dFIwUUF5N21mRS1VUTVCaHJxMEZuOVp5TXBBdU9ua0Q5T0dLQlB2ZS1sU0xtX3VMUk1sMUU5c1lkd0l1R01Xdk56VEc0RXdad0lVTHNBbUNHU0hTMUIyTU5vWFNkSlVCWUxWVFZEMjExZjd2OS1kenhjRHllVU9IQXBrdEhNcjZkODhkVWVKaDhURjZSWk5GNjNWV3lsM09RaXp5NTZkWG8yOEpQZ251eGxnOTJtSThRYVVDS1ZaZEFmMkxIV1pHc0tsU215UVRDWWJj0gHkAUFVX3lxTFBFbmdMTnF5ZjBkSWpteEhPN2JxdGZiNnZtaWFwX1ZYUXF",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNmloSjM0SWZnWXZ5b0hsT2RSWHdtenVNUGd3TUQ1NjFFa3RyR3lVenJ5Qk1GTW5jMHdSWEtGaEdNVXQ3V0VQTnJGV3ktU2RzNm5POFpLMHNPVXJRdFJ6ZDJHcHlvLV8yY3hPSGloTGVqakduT1ZtdEctWUJkb05BUDlXTERVTEtDWkpYZVJEY1VER3RtRkZ4RHJxejQ?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOd3hLaVp0d2JhNWM2dFIwUUF5N21mRS1VUTVCaHJxMEZuOVp5TXBBdU9ua0Q5T0dLQlB2ZS1sU0xtX3VMUk1sMUU5c1lkd0l1R01Xdk56VEc0RXdad0lVTHNBbUNHU0hTMUIyTU5vWFNkSlVCWUxWVFZEMjExZjd2OS1kenhjRHllVU9IQXBrdEhNcjZkODhkVWVKaDhURjZSWk5GNjNWV3lsM09RaXp5NTZkWG8yOEpQZ251eGxnOTJtSThRYVVDS1ZaZEFmMkxIV1pHc0tsU215UVRDWWJj0gHkAUFVX3lxTFBFbmdMTnF5ZjBkSWpteEhPN2JxdGZiNnZtaWFwX1ZYUXF",
+              "source": "Hindustan Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-07T05:57:18.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 11.55,
+          "articlePhotoError": "AP News: HTTP 429; Hindustan Times: HTTP 400",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "File photo: Library of Congress / Public Domain",
+            "license": "pdm",
+            "pageUrl": "https://commons.wikimedia.org/wiki/File:Map_of_the_state_of_Florida,_1874.jpg",
+            "query": "Florida",
+            "relevance": 0.14,
+            "title": "Map of the state of Florida, 1874",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Map_of_the_state_of_Florida%2C_1874.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "size": "1920×1836",
+            "edge": 1920,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Why the Trump administration has barred South Africa from the G20 summit in Florida”. The card carries a library photograph captioned “Map of the state of Florida, 1874”, credited to Library of Congress / Public Domain. It is not a photograph of this event."
+        },
+        {
+          "headline": "Pakistan, US to resume bilateral political dialogue after nearly decade-long gap",
+          "display": "Pakistan, US to resume bilateral political dialogue after nearly decade-long gap",
+          "original": "Pakistan, US to resume bilateral political dialogue after nearly decade-long gap",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Press Trust of India",
+                "title": "Pakistan, US to resume bilateral political dialogue after nearly decade-long gap",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOWDAwU3luS250b3ZXTWJ3dUVRM2VQR0h2cnpCQ29OX20yU0NzOGprYVZvc1hkSUk2eVprV0lMZkhtMmpYYmZRYlFRUFpNRmNycjdkUkVwT09YSTZSckZLNUdSSHVWb0Q1MnMwS2p4R2tJbjBqSzd4NWhINkxGOFJzY205SUppWUhkUU1PdjUyS2NrTGdhekZMQmNDWFozek9sVzlfZkxIT2VjT2hHZlJvM1hYUUVtVTFlSk9KSTdkUWVEbFJt?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Dawn",
+                "title": "US, Pakistan to resume dialogue after a decade",
+                "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9KN0M4bXN0S3NYYS1RanBFY1FIeS1CR21kMUpZbl9oUjJRTWFVQ2l0RlZOaDl5TFpmY1lVajFUTVU3aXl3bEE5ZQ?oc=5",
+                "owner": "Pakistan Herald Publications",
+                "funding": "commercial",
+                "country": "PK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Dawn · Press Trust of India",
+          "sourceNames": [
+            "Dawn",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Pakistan Herald Publications",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "PK",
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOWDAwU3luS250b3ZXTWJ3dUVRM2VQR0h2cnpCQ29OX20yU0NzOGprYVZvc1hkSUk2eVprV0lMZkhtMmpYYmZRYlFRUFpNRmNycjdkUkVwT09YSTZSckZLNUdSSHVWb0Q1MnMwS2p4R2tJbjBqSzd4NWhINkxGOFJzY205SUppWUhkUU1PdjUyS2NrTGdhekZMQmNDWFozek9sVzlfZkxIT2VjT2hHZlJvM1hYUUVtVTFlSk9KSTdkUWVEbFJt?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9KN0M4bXN0S3NYYS1RanBFY1FIeS1CR21kMUpZbl9oUjJRTWFVQ2l0RlZOaDl5TFpmY1lVajFUTVU3aXl3bEE5ZQ?oc=5",
+              "source": "Dawn",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOWDAwU3luS250b3ZXTWJ3dUVRM2VQR0h2cnpCQ29OX20yU0NzOGprYVZvc1hkSUk2eVprV0lMZkhtMmpYYmZRYlFRUFpNRmNycjdkUkVwT09YSTZSckZLNUdSSHVWb0Q1MnMwS2p4R2tJbjBqSzd4NWhINkxGOFJzY205SUppWUhkUU1PdjUyS2NrTGdhekZMQmNDWFozek9sVzlfZkxIT2VjT2hHZlJvM1hYUUVtVTFlSk9KSTdkUWVEbFJt?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-07T04:36:52.000Z",
+          "topic": "india",
+          "section": "world",
+          "tier": "significant",
+          "score": 11.1,
+          "articlePhotoError": "Dawn: HTTP 429; Press Trust of India: HTTP 429",
+          "photoError": "no image matched the story closely enough (searched \"Pakistan\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Pakistan, US to resume bilateral political dialogue after nearly decade-long gap”."
+        },
+        {
+          "headline": "UN appeals for $37 billion aid for 2027 as Ebola, wars, climate change fuel needs",
+          "display": "UN appeals for $37 billion aid for 2027 as Ebola, wars, climate change fuel needs",
+          "original": "UN appeals for $37 billion aid for 2027 as Ebola, wars, climate change fuel needs",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "France 24",
+                "title": "UN appeals for $37 billion aid for 2027 as Ebola, wars, climate change fuel needs",
+                "link": "https://www.france24.com/en/africa/20261207-un-appeals-for-37-billion-aid-for-2027-as-ebola-wars-climate-change-fuel-needs",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "UN raises 2027 aid appeal to US$37 billion as Ebola, El Nino fuel needs",
+                "link": "https://www.straitstimes.com/world/un-raises-2027-aid-appeal-to-37-billion-as-ebola-el-nino-fuel-needs",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "UN raises 2027 aid appeal to $37 billion as Ebola, El Niño fuel needs",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNX3VOLW9aNC1zLVkxX3lfRXFCTkpzQlFjNWxoYWQyQ2dCN2pRZDNpSTQySjdlNEI5dGxyeUZkaTJMYUY3T0tlMUFSaXcybHB6UmxtU1E3cmZNLTlwa2lYTVhVYktGUXJTSkFKTUhtLTNqbDMzYWlzQ2xlcVl2U1BwV1BsQ1d0U2tvUGEtb196OVZtQTc1YVl1N0I0YndXZjRTUmxTUzNFSUJmc1lHN3czMnJoTVdRLS1t?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · France 24 · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "France 24",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "FR",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.france24.com/en/africa/20261207-un-appeals-for-37-billion-aid-for-2027-as-ebola-wars-climate-change-fuel-needs",
+          "summary": "UN humanitarian agency OCHA on Monday raised a 2027 humanitarian aid appeal for $37 billion to tackle numerous crises, including conflicts, Ebola and extreme weather disasters.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "UN humanitarian agency OCHA on Monday raised a 2027 humanitarian aid appeal for $37 billion to tackle numerous crises, including conflicts, Ebola and extreme weather disasters.",
+            "The largest funding appeal for next year concerns aid in the occupied Palestinian territories, at $4.6 billion, followed by $3.3 billion requested for Sudan.",
+            "In 2027, it aims to help 13 million more people or 148 million across 41 countries."
+          ],
+          "readFrom": "The Straits Times",
+          "feedImage": "https://s.france24.com/media/display/23e77eca-f207-11f1-92b7-39135063a4e7/w:1024/p:16x9/AP26319787625044.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNX3VOLW9aNC1zLVkxX3lfRXFCTkpzQlFjNWxoYWQyQ2dCN2pRZDNpSTQySjdlNEI5dGxyeUZkaTJMYUY3T0tlMUFSaXcybHB6UmxtU1E3cmZNLTlwa2lYTVhVYktGUXJTSkFKTUhtLTNqbDMzYWlzQ2xlcVl2U1BwV1BsQ1d0U2tvUGEtb196OVZtQTc1YVl1N0I0YndXZjRTUmxTUzNFSUJmc1lHN3czMnJoTVdRLS1t?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.france24.com/en/africa/20261207-un-appeals-for-37-billion-aid-for-2027-as-ebola-wars-climate-change-fuel-needs",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/23e77eca-f207-11f1-92b7-39135063a4e7/w:1024/p:16x9/AP26319787625044.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/un-raises-2027-aid-appeal-to-37-billion-as-ebola-el-nino-fuel-needs",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-07T06:56:25.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/africa/20261207-un-appeals-for-37-billion-aid-for-2027-as-ebola-wars-climate-change-fuel-needs",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/23e77eca-f207-11f1-92b7-39135063a4e7/w:1024/p:16x9/AP26319787625044.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UN appeals for $37 billion aid for 2027 as Ebola, wars, climate change fuel needs”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "UAE trained Colombian mercenaries, RSF fighters in Sudan war, Human Rights Watch says",
+          "display": "UAE trained Colombian mercenaries, RSF fighters in Sudan war, Human Rights Watch says",
+          "original": "UAE trained Colombian mercenaries, RSF fighters in Sudan war, Human Rights Watch says",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "UAE trained Colombian mercenaries, RSF fighters in Sudan war, Human Rights Watch says",
+                "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNXFkNHJGVnNOWlVIb3c3dFVwUHZxNTFNdV9KWHNLV0ZCZkhDRThEWFp6Z0tTTE1NVkJPeWM3WWx0OWlfSWJTcHplRmFkZFNiOXFOSTRhMDhQLWo1MUx1c212aHI3ZUpIckVVMFllY1kzdnZialNNYkZsR0I0RGZ3X24yVFJXME5ldm85dkk3bGhKNmRWUlRXdWJtd0VMcFR6NTU0X1EyT3c3M2RHU3pSWjNTVVNOemdhQ3FzT1E3VmhGczVxeENYNm83RQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "UAE trained Colombian mercenaries, RSF fighters in Sudan war, Human Rights Watch says",
+                "link": "https://www.straitstimes.com/world/middle-east/uae-trained-colombian-mercenaries-rsf-fighters-in-sudan-war-human-rights-watch-says",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNXFkNHJGVnNOWlVIb3c3dFVwUHZxNTFNdV9KWHNLV0ZCZkhDRThEWFp6Z0tTTE1NVkJPeWM3WWx0OWlfSWJTcHplRmFkZFNiOXFOSTRhMDhQLWo1MUx1c212aHI3ZUpIckVVMFllY1kzdnZialNNYkZsR0I0RGZ3X24yVFJXME5ldm85dkk3bGhKNmRWUlRXdWJtd0VMcFR6NTU0X1EyT3c3M2RHU3pSWjNTVVNOemdhQ3FzT1E3VmhGczVxeENYNm83RQ?oc=5",
+          "summary": "Sudan's civil war has sown hunger and disease across Africa's third-largest country and displaced millions of people since the army started fighting with the RSF in April 2023.",
+          "summaryFrom": "article",
+          "details": [
+            "Sudan's civil war has sown hunger and disease across Africa's third-largest country and displaced millions of people since the army started fighting with the RSF in April 2023."
+          ],
+          "readFrom": "The Straits Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNXFkNHJGVnNOWlVIb3c3dFVwUHZxNTFNdV9KWHNLV0ZCZkhDRThEWFp6Z0tTTE1NVkJPeWM3WWx0OWlfSWJTcHplRmFkZFNiOXFOSTRhMDhQLWo1MUx1c212aHI3ZUpIckVVMFllY1kzdnZialNNYkZsR0I0RGZ3X24yVFJXME5ldm85dkk3bGhKNmRWUlRXdWJtd0VMcFR6NTU0X1EyT3c3M2RHU3pSWjNTVVNOemdhQ3FzT1E3VmhGczVxeENYNm83RQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/uae-trained-colombian-mercenaries-rsf-fighters-in-sudan-war-human-rights-watch-says",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-07T05:16:33.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "Reuters: HTTP 429",
+          "photo": {
+            "path": "work/photos/world/photo-world-6.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/middle-east/uae-trained-colombian-mercenaries-rsf-fighters-in-sudan-war-human-rights-watch-says",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/dff062b9600c47a717205dd6e0411baaeda0887a20bd94be7ca8eef508e8cec9?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UAE trained Colombian mercenaries, RSF fighters in Sudan war, Human Rights Watch says”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "US says F-16 likely downed by ‘incorrect targeting’ near Iran",
+          "display": "US says F-16 likely downed by ‘incorrect targeting’ near Iran",
+          "original": "US says F-16 likely downed by ‘incorrect targeting’ near Iran",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "US says F-16 likely downed by ‘incorrect targeting’ near Iran",
+                "link": "https://www.aljazeera.com/news/2026/12/6/us-says-f-16-likely-downed-by-incorrect-targeting-near-iran?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "US military says downed F-16 ‘incorrectly targeted’ by own side near Iran",
+                "link": "https://www.scmp.com/news/world/middle-east/article/3377046/us-says-downed-f-16-fighter-jet-incorrectly-targeted-own-side",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · South China Morning Post",
+          "sourceNames": [
+            "Al Jazeera",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "HK"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/12/6/us-says-f-16-likely-downed-by-incorrect-targeting-near-iran?traffic_source=rss",
+          "summary": "The US military said on Sunday that one of its F-16 fighter jets downed near Iran two days ago was likely to have been mistakenly targeted by its own side but did not say whether it had been shot down.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The US military said on Sunday that one of its F-16 fighter jets downed near Iran two days ago was likely to have been mistakenly targeted by its own side but did not say whether it had been shot down.",
+            "The American fighter jet went down on Friday and the pilot was rescued.",
+            "In a statement on Sunday, US Central Command (CENTCOM), which oversees operations in the Middle East, explained that a “preliminary assessment” had concluded the F-16 was subjected to “incorrect targeting by another US aircraft”."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/6/us-says-f-16-likely-downed-by-incorrect-targeting-near-iran?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/world/middle-east/article/3377046/us-says-downed-f-16-fighter-jet-incorrectly-targeted-own-side",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/093a7d5f-34cc-4804-ae26-d52788134630_0975ce68.jpg?itok=4LqZgqKf&v=1796610619"
+            }
+          ],
+          "published": "2026-12-06T23:36:49.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.65,
+          "photo": {
+            "path": "work/photos/world/photo-world-7.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/middle-east/article/3377046/us-says-downed-f-16-fighter-jet-incorrectly-targeted-own-side",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/07/093a7d5f-34cc-4804-ae26-d52788134630_0975ce68.jpg?itok=4LqZgqKf&v=1796610619",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US says F-16 likely downed by ‘incorrect targeting’ near Iran”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Bain-backed software firm WHI pulls IPO after cyberattack",
+          "files": [
+            "data/editions/2026-12-07-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-07-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-07-midday/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Why the Trump administration has barred South Africa from the G20 summit in Florida",
+          "files": [
+            "data/editions/2026-12-07-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-07-midday/world/2/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Pakistan, US to resume bilateral political dialogue after nearly decade-long gap",
+          "files": [
+            "data/editions/2026-12-07-midday/world/3/slide-1.jpg",
+            "data/editions/2026-12-07-midday/world/3/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/world/3/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "UN appeals for $37 billion aid for 2027 as Ebola, wars, climate change fuel needs",
+          "files": [
+            "data/editions/2026-12-07-midday/world/4/slide-1.jpg",
+            "data/editions/2026-12-07-midday/world/4/slide-2.jpg",
+            "data/editions/2026-12-07-midday/world/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/world/4/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "UAE trained Colombian mercenaries, RSF fighters in Sudan war, Human Rights Watch says",
+          "files": [
+            "data/editions/2026-12-07-midday/world/5/slide-1.jpg",
+            "data/editions/2026-12-07-midday/world/5/slide-2.jpg",
+            "data/editions/2026-12-07-midday/world/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/world/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/world/5/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-6",
+          "story": "US says F-16 likely downed by ‘incorrect targeting’ near Iran",
+          "files": [
+            "data/editions/2026-12-07-midday/world/6/slide-1.jpg",
+            "data/editions/2026-12-07-midday/world/6/slide-2.jpg",
+            "data/editions/2026-12-07-midday/world/6/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/world/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/world/6/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-world-6.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "Oyo parent seeks $2.5 bn valuation in Dec 11 IPO",
+          "display": "Oyo parent seeks $2.5 bn valuation in Dec 11 IPO",
+          "original": "Oyo parent seeks $2.5 bn valuation in Dec 11 IPO",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Times of India",
+                "title": "Oyo parent seeks $2.5 bn valuation in Dec 11 IPO",
+                "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPX0R3MHpmM0RZWWFGNVpsQVNaUDQ0emQtelNVUUh5elV3eVNRMjlfdE42Ry1iYWVaQjJITXVrc19GdWVQUDRNYTgwOHF3aHB2akd2MkpMbHl6ZXI2RTlfS3RJZExEQkMzQ2JTbFpmdTZwZkw2SmFSbGJwUlYwMm5weGo4bk5pbEtMUWJWc3ZzLUVHN3A4Y2dMbGdqNmctZ0dTQTdobVY2RDBMaWZUeEszVUtYaTJnY2Eta3UwOUJlTEpBbnh4bVhNV2NIVW5MQQ?oc=5",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Oyo parent PRISM seeks $2.5 billion valuation in India IPO",
+                "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOLTM5Q0hLbWhOLTk2MXNtVld6QmRDeGF5ODRCWkxtVi12TEE0aXdMUGF4bFFOTGRNR0xUTEpzaHhpbHFJVzI5OTJNdEhuRmExdFo2bDdfRlJsYWtHbGItQktvcmR5eHFONE1xMUVlRExzRjJfRlI1TFVJZnFFZUpZRlBTaFlhajVNQlB2TnNLdGFLWDFiOWhnS2hGRkdob0Q0V2ZJUEVRRzJqMTJzc3VkUVNIdlpfQ3RRWHk5TUZUbDNpTnc?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Times of India",
+          "sourceNames": [
+            "Reuters",
+            "The Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPX0R3MHpmM0RZWWFGNVpsQVNaUDQ0emQtelNVUUh5elV3eVNRMjlfdE42Ry1iYWVaQjJITXVrc19GdWVQUDRNYTgwOHF3aHB2akd2MkpMbHl6ZXI2RTlfS3RJZExEQkMzQ2JTbFpmdTZwZkw2SmFSbGJwUlYwMm5weGo4bk5pbEtMUWJWc3ZzLUVHN3A4Y2dMbGdqNmctZ0dTQTdobVY2RDBMaWZUeEszVUtYaTJnY2Eta3UwOUJlTEpBbnh4bVhNV2NIVW5MQQ?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOLTM5Q0hLbWhOLTk2MXNtVld6QmRDeGF5ODRCWkxtVi12TEE0aXdMUGF4bFFOTGRNR0xUTEpzaHhpbHFJVzI5OTJNdEhuRmExdFo2bDdfRlJsYWtHbGItQktvcmR5eHFONE1xMUVlRExzRjJfRlI1TFVJZnFFZUpZRlBTaFlhajVNQlB2TnNLdGFLWDFiOWhnS2hGRkdob0Q0V2ZJUEVRRzJqMTJzc3VkUVNIdlpfQ3RRWHk5TUZUbDNpTnc?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPX0R3MHpmM0RZWWFGNVpsQVNaUDQ0emQtelNVUUh5elV3eVNRMjlfdE42Ry1iYWVaQjJITXVrc19GdWVQUDRNYTgwOHF3aHB2akd2MkpMbHl6ZXI2RTlfS3RJZExEQkMzQ2JTbFpmdTZwZkw2SmFSbGJwUlYwMm5weGo4bk5pbEtMUWJWc3ZzLUVHN3A4Y2dMbGdqNmctZ0dTQTdobVY2RDBMaWZUeEszVUtYaTJnY2Eta3UwOUJlTEpBbnh4bVhNV2NIVW5MQQ?oc=5",
+              "source": "The Times of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-07T06:26:00.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 9.35,
+          "articlePhotoError": "Reuters: HTTP 429; The Times of India: the article declares no picture",
+          "photoError": "no image matched the story closely enough (searched \"Oyo\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "chart",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Oyo parent seeks $2.5 bn valuation in Dec 11 IPO”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "Oyo parent seeks $2.5 bn valuation in Dec 11 IPO",
+          "files": [
+            "data/editions/2026-12-07-midday/business/1/slide-1.jpg",
+            "data/editions/2026-12-07-midday/business/1/slide-2.jpg",
+            "data/editions/2026-12-07-midday/business/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/business/1/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "After US alert, Canada sends encryption security warning to companies and citizens",
+          "display": "After US alert, Canada sends encryption security warning to companies and citizens",
+          "original": "After US alert, Canada sends encryption security warning to companies and citizens",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "After US alert, Canada sends encryption security warning to companies and citizens",
+                "link": "https://timesofindia.indiatimes.com/technology/tech-news/after-us-governments-warning-on-encryption-algorithms-canadas-cybersecurity-agency-warns-companies-and-sends-a-message-to-canadians/articleshow/136517224.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India",
+          "sourceNames": [
+            "Times of India"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/technology/tech-news/after-us-governments-warning-on-encryption-algorithms-canadas-cybersecurity-agency-warns-companies-and-sends-a-message-to-canadians/articleshow/136517224.cms",
+          "summary": "Canada's cybersecurity agency reassures citizens that current encryption remains secure despite AI advancements and related concerns.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Canada's cybersecurity agency reassures citizens that current encryption remains secure despite AI advancements and related concerns.",
+            "Organizations are urged to accelerate upgrades to cryptographic systems, addressing potential vulnerabilities posed by evolving technology.",
+            "The agency emphasizes the importance of proactive measures to safeguard personal data and essential services."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://static.toiimg.com/photo/msid-136517258,imgsize-699597.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/technology/tech-news/after-us-governments-warning-on-encryption-algorithms-canadas-cybersecurity-agency-warns-companies-and-sends-a-message-to-canadians/articleshow/136517224.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136517258,imgsize-699597.cms"
+            }
+          ],
+          "published": "2026-12-07T06:22:55.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 6.45,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/technology/tech-news/after-us-governments-warning-on-encryption-algorithms-canadas-cybersecurity-agency-warns-companies-and-sends-a-message-to-canadians/articleshow/136517224.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136517258,imgsize-699597.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “After US alert, Canada sends encryption security warning to companies and citizens”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "After US alert, Canada sends encryption security warning to companies and citizens",
+          "files": [
+            "data/editions/2026-12-07-midday/tech/1/slide-1.jpg",
+            "data/editions/2026-12-07-midday/tech/1/slide-2.jpg",
+            "data/editions/2026-12-07-midday/tech/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/tech/1/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Dubai Capitals pip Desert Vipers by 4 runs in ILT20",
+          "display": "Dubai Capitals pip Desert Vipers by 4 runs in ILT20",
+          "original": "Dubai Capitals pip Desert Vipers by 4 runs in ILT20",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Press Trust of India",
+                "title": "Dubai Capitals pip Desert Vipers by 4 runs in ILT20",
+                "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbjZFNGRqZXZ0Mk1YLWdMZ3c3X2d6RHpGRjdaZjZZNldwV0hiMkg5dF9PT29xWkRVRG9uckVPSG9NV0Q3Z2hvLU9Vbll6QTZWamJPUjJrOHNlTnJEaDBKVWlnc3FOV2R0aDcwamRfT1RDUFBUUnF5OXR5NTlLaHpDVFktcUtkSS1BaXJyYnZKbkJ2M2dDSWIwS2lMbmM?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Cricbuzz",
+                "title": "ILT20 2026: Muhammad Arfan holds nerve in final over as Dubai Capitals clinch thriller over Desert Vipers",
+                "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdTg1bl83c3ZnYXREZG1ucWNBeXlmLTFsWWRPT09KVzZHZHpmRzVEV3BlbWhiNjFmMnRsaUZ1YnAwa1hRcnZ3SmRSZTg1Z2ZyTW9FVVpQVFBSOEdBWjZMWTNfcVNfdklZemV3dENpZmtEdElEeHJIMzVHNV9HdjF6YzFaTFRENjFJNGl3VVlrSDFxcDRQQkVzUVFENHhUa2hibXNkMlBCeFZGWHVRRVdN?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Press Trust of India · Cricbuzz",
+          "sourceNames": [
+            "Press Trust of India",
+            "Cricbuzz"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "cooperative"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbjZFNGRqZXZ0Mk1YLWdMZ3c3X2d6RHpGRjdaZjZZNldwV0hiMkg5dF9PT29xWkRVRG9uckVPSG9NV0Q3Z2hvLU9Vbll6QTZWamJPUjJrOHNlTnJEaDBKVWlnc3FOV2R0aDcwamRfT1RDUFBUUnF5OXR5NTlLaHpDVFktcUtkSS1BaXJyYnZKbkJ2M2dDSWIwS2lMbmM?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbjZFNGRqZXZ0Mk1YLWdMZ3c3X2d6RHpGRjdaZjZZNldwV0hiMkg5dF9PT29xWkRVRG9uckVPSG9NV0Q3Z2hvLU9Vbll6QTZWamJPUjJrOHNlTnJEaDBKVWlnc3FOV2R0aDcwamRfT1RDUFBUUnF5OXR5NTlLaHpDVFktcUtkSS1BaXJyYnZKbkJ2M2dDSWIwS2lMbmM?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdTg1bl83c3ZnYXREZG1ucWNBeXlmLTFsWWRPT09KVzZHZHpmRzVEV3BlbWhiNjFmMnRsaUZ1YnAwa1hRcnZ3SmRSZTg1Z2ZyTW9FVVpQVFBSOEdBWjZMWTNfcVNfdklZemV3dENpZmtEdElEeHJIMzVHNV9HdjF6YzFaTFRENjFJNGl3VVlrSDFxcDRQQkVzUVFENHhUa2hibXNkMlBCeFZGWHVRRVdN?oc=5",
+              "source": "Cricbuzz",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-07T04:42:55.000Z",
+          "topic": "india",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.1,
+          "articlePhotoError": "Press Trust of India: the article declares no picture; Cricbuzz: the article declares no picture",
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "File photo: Unknown / CC0",
+            "license": "cc0",
+            "pageUrl": "https://www.rawpixel.com/image/6036662/photo-image-public-domain-tree-nature",
+            "query": "Desert Vipers",
+            "relevance": 0.17,
+            "title": "Horned desert viper snake",
+            "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJob3JuZWRfdmlwZXJfdmlwZXJfc25ha2UtaW1hZ2Uta3liZGlkY28uanBn.jpg",
+            "size": "1024×679",
+            "edge": 1024,
+            "from": "library"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Dubai Capitals pip Desert Vipers by 4 runs in ILT20”. The card carries a library photograph captioned “Horned desert viper snake”, credited to Unknown / CC0. It is not a photograph of this event."
+        },
+        {
+          "headline": "Yuvraj, Ritvij Raj among 6 Bihar U19 cricketers suspended over alleged age fraud",
+          "display": "Yuvraj, Ritvij Raj among 6 Bihar U19 cricketers suspended over alleged age fraud",
+          "original": "Yuvraj, Ritvij Raj among 6 Bihar U19 cricketers suspended over alleged age fraud",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Yuvraj, Ritvij Raj among 6 Bihar U19 cricketers suspended over alleged age fraud",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/yuvraj-yadav-ritvij-raj-among-6-bihar-u19-cricketers-suspended-over-alleged-age-fraud/articleshow/136514445.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "CricTracker",
+                "title": "Yuvraj Yadav, Ritvij Raj among six Bihar U19 cricketers suspended over alleged age fraud",
+                "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTnNwZWtxWFI3Qk5ETmpoSkF2Uk5qdjU2MEpIS2F3WjdnU1p6dk9MZnRNclNnY3JFSmxjbnRsZTd6T3JjdmhLc1VEZHNzZUo5ZXRES2REODNCUC1ZVHM5X1RXRHpMUHQyU2l4M3NBNHpLYURpMEdrSjAyOHRiZmk0aVcyTW8xd2JBOXN2ejB6Rld6RFpGNjB1aUx0dFhqX3VrQlVlWG9kVzdVMDNKeTNpZFUzbm94RnN1aUMwVnc0UlBrNnpPUFFqeDVwUlhSWEXSAdcBQVVfeXFMTVRFa0xjRjdNV0FiRWctdE5Ucm41b29jUUNEQWVFMmxoWjgzTmh0U3o0eWtQby1VRUJ",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · CricTracker",
+          "sourceNames": [
+            "Times of India",
+            "CricTracker"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/sports/cricket/news/yuvraj-yadav-ritvij-raj-among-6-bihar-u19-cricketers-suspended-over-alleged-age-fraud/articleshow/136514445.cms",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": "https://static.toiimg.com/photo/msid-136514565,imgsize-105662.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/yuvraj-yadav-ritvij-raj-among-6-bihar-u19-cricketers-suspended-over-alleged-age-fraud/articleshow/136514445.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136514565,imgsize-105662.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNNGVESXgtRjhiSTN3UU1ONW5hMDl3SE5ZdjY5d19KaTVQaGZOMmZ0bmdWeTRpRmVuOWwzYkJmQnNLaEZpcVpyMFJsMHA0Q2RoNHVEOXp5bEFqVGJueGN4R05ybXgydUNndDdsZlFfSTJZNTAzWHZYRWlyall5dDZCZnI3OTFYNUJZN3hOTXZaM2VSLUdVZ0U0bGVtMmtBSjgyU2dpYjg1LTR6Q2xEY0xmbWtjTEFFajlkY1RjVTdRYS1jcDlJbWVQSV9FdUtFVmVtOXNXdUVZb2t4TXkwckZ6UGowb3ppTGxnZjJCQk5YS0M2Qjczd3FtN25sa9IBgAJBVV95cUxPOUlsaFF",
+              "source": "The Times of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTnNwZWtxWFI3Qk5ETmpoSkF2Uk5qdjU2MEpIS2F3WjdnU1p6dk9MZnRNclNnY3JFSmxjbnRsZTd6T3JjdmhLc1VEZHNzZUo5ZXRES2REODNCUC1ZVHM5X1RXRHpMUHQyU2l4M3NBNHpLYURpMEdrSjAyOHRiZmk0aVcyTW8xd2JBOXN2ejB6Rld6RFpGNjB1aUx0dFhqX3VrQlVlWG9kVzdVMDNKeTNpZFUzbm94RnN1aUMwVnc0UlBrNnpPUFFqeDVwUlhSWEXSAdcBQVVfeXFMTVRFa0xjRjdNV0FiRWctdE5Ucm41b29jUUNEQWVFMmxoWjgzTmh0U3o0eWtQby1VRUJ",
+              "source": "CricTracker",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-07T06:09:00.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 7.8,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/yuvraj-yadav-ritvij-raj-among-6-bihar-u19-cricketers-suspended-over-alleged-age-fraud/articleshow/136514445.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136514565,imgsize-105662.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Yuvraj, Ritvij Raj among 6 Bihar U19 cricketers suspended over alleged age fraud”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Dubai Capitals pip Desert Vipers by 4 runs in ILT20",
+          "files": [
+            "data/editions/2026-12-07-midday/sports/1/slide-1.jpg",
+            "data/editions/2026-12-07-midday/sports/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/sports/1/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Yuvraj, Ritvij Raj among 6 Bihar U19 cricketers suspended over alleged age fraud",
+          "files": [
+            "data/editions/2026-12-07-midday/sports/2/slide-1.jpg",
+            "data/editions/2026-12-07-midday/sports/2/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/sports/2/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "Underfunded, overburdened—India’s researchers are paying the price for inadequate PhD funding",
+          "display": "Underfunded, overburdened—India’s researchers are paying the price for inadequate PhD funding",
+          "original": "Underfunded, overburdened—India’s researchers are paying the price for inadequate PhD funding",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "ThePrint",
+                "title": "Underfunded, overburdened—India’s researchers are paying the price for inadequate PhD funding",
+                "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOSlQ3VjNsTTRkNzlvMVRYR0RFR00ydWtRMDNqNlhMTWZJbjJyUHR4M2pZVlRKOXE3akg2OHlDNERpSW11Rkp6OWxpTUpuNGIyN0VGc3RZY0FQVnQzWnJjRVA4MldNa3FnN1VUZXZJVVlrTzZNTHp1Z2RzcnNiMU9tNzU1d2tBZ2lfeGFGMHFjeE9lQ0FRRFpPdmVlalkxaWVpNWsxSG1iV2gzT2tTSmxWbmJGTXNFN0JvMFp1N09CNTZSUmswNEE3RzhrTGVyY2JoT2fSAdcBQVVfeXFMTk4tcGI2UlB1OGxBbDJrV2JaR05BQkNBaW9MaHg3dVEybTJWSjUwLUxmbXM3YzZ",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ThePrint",
+          "sourceNames": [
+            "ThePrint"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Printline Media"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOSlQ3VjNsTTRkNzlvMVRYR0RFR00ydWtRMDNqNlhMTWZJbjJyUHR4M2pZVlRKOXE3akg2OHlDNERpSW11Rkp6OWxpTUpuNGIyN0VGc3RZY0FQVnQzWnJjRVA4MldNa3FnN1VUZXZJVVlrTzZNTHp1Z2RzcnNiMU9tNzU1d2tBZ2lfeGFGMHFjeE9lQ0FRRFpPdmVlalkxaWVpNWsxSG1iV2gzT2tTSmxWbmJGTXNFN0JvMFp1N09CNTZSUmswNEE3RzhrTGVyY2JoT2fSAdcBQVVfeXFMTk4tcGI2UlB1OGxBbDJrV2JaR05BQkNBaW9MaHg3dVEybTJWSjUwLUxmbXM3YzZ",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOSlQ3VjNsTTRkNzlvMVRYR0RFR00ydWtRMDNqNlhMTWZJbjJyUHR4M2pZVlRKOXE3akg2OHlDNERpSW11Rkp6OWxpTUpuNGIyN0VGc3RZY0FQVnQzWnJjRVA4MldNa3FnN1VUZXZJVVlrTzZNTHp1Z2RzcnNiMU9tNzU1d2tBZ2lfeGFGMHFjeE9lQ0FRRFpPdmVlalkxaWVpNWsxSG1iV2gzT2tTSmxWbmJGTXNFN0JvMFp1N09CNTZSUmswNEE3RzhrTGVyY2JoT2fSAdcBQVVfeXFMTk4tcGI2UlB1OGxBbDJrV2JaR05BQkNBaW9MaHg3dVEybTJWSjUwLUxmbXM3YzZ",
+              "source": "ThePrint",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-07T03:35:04.000Z",
+          "topic": "science",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.55,
+          "articlePhotoError": "ThePrint: HTTP 400",
+          "photoError": "no image matched the story closely enough (searched \"Underfunded\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Underfunded, overburdened—India’s researchers are paying the price for inadequate PhD funding”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "Underfunded, overburdened—India’s researchers are paying the price for inadequate PhD funding",
+          "files": [
+            "data/editions/2026-12-07-midday/science/1/slide-1.jpg",
+            "data/editions/2026-12-07-midday/science/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-midday/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-midday/science/1/alt.json",
+          "caption": "data/editions/2026-12-07-midday/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: the only picture any outlet offered is 736×414 — smaller than the card, so it will look soft.",
+    "INTERNATIONAL: \"Bain-backed software firm WHI pulls IPO afte…\" — The headline states this as fact; Economic Times reports it as somebody’s claim: “Cyberattack disrupts Bain-backed software firm WHI's IPO plan: Sources”.",
+    "INTERNATIONAL: \"Why the Trump administration has barred Sout…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INTERNATIONAL: no photo — no image matched the story closely enough (searched \"Pakistan\")",
+    "INTERNATIONAL: \"UAE trained Colombian mercenaries, RSF fight…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "BUSINESS: no photo — no image matched the story closely enough (searched \"Oyo\")",
+    "TECHNOLOGY: \"After US alert, Canada sends encryption secu…\" has only ONE newsroom behind it.",
+    "SCIENCE & HEALTH: \"Underfunded, overburdened—India’s researcher…\" has only ONE newsroom behind it.",
+    "SCIENCE & HEALTH: no photo — no image matched the story closely enough (searched \"Underfunded\")",
+    "9 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
