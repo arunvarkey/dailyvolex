@@ -35,13 +35,17 @@ let debug = null, me = null, accounts = [];
 const said = [];
 try { debug = (await get('debug_token', { input_token: token, access_token: token })).data || null; }
 catch (e) { said.push(`what the credential is could not be read: ${e.message}`); }
-const type = String(debug?.type || '').toUpperCase();
+let type = String(debug?.type || '').toUpperCase();
+/* A Page's own credential may not ask what it is. It can be asked who it
+   is: only a Page has an Instagram account linked to it to be asked about. */
+try { me = await get('me', { fields: 'id,name,instagram_business_account{username}', access_token: token }); } catch { me = null; }
+if (me?.instagram_business_account) type = 'PAGE';
+if (type === 'PAGE' && me && !debug) said.length = 0;
 try {
-  if (type === 'PAGE') me = await get('me', { fields: 'id,name,instagram_business_account{username}', access_token: token });
-  else accounts = (await get('me/accounts', { fields: 'id,name,tasks,instagram_business_account{username}', limit: '100', access_token: token })).data || [];
+  if (type !== 'PAGE') accounts = (await get('me/accounts', { fields: 'id,name,tasks,instagram_business_account{username}', limit: '100', access_token: token })).data || [];
 } catch (e) { said.push(`the Pages could not be listed: ${e.message}`); }
 
-const r = readiness({ debug, me, accounts });
+const r = readiness({ debug: debug || (type === 'PAGE' ? { type: 'PAGE' } : null), me, accounts });
 console.log(`The credential is a ${type === 'PAGE' ? 'Page’s own' : type === 'USER' ? 'person’s' : type ? type.toLowerCase() : 'kind that could not be read'}.`);
 if (debug?.scopes) {
   for (const s of NEEDS) console.log(`  ${debug.scopes.includes(s) ? 'has   ' : 'LACKS '} ${s}`);
@@ -51,7 +55,10 @@ console.log(`Pages it can see: ${type === 'PAGE' ? (me ? 1 : 0) : accounts.lengt
   + ` · linked to an Instagram account: ${(type === 'PAGE' ? [me] : accounts).filter(p => p?.instagram_business_account).length}`);
 if (r.page) console.log(`The Page: “${r.page.name}”${r.page.instagram ? ` — linked to @${r.page.instagram} on Instagram` : ''}`);
 for (const s of said) console.log(`  ! ${s}`);
+const unread = r.ready && !debug?.scopes;
+if (unread) console.log('What it was given leave to do cannot be read from here: Meta tells that only to the app’s developer.'
+  + ' Whether it may post to the Page is known when the first post is tried — and that does not touch the Instagram post.');
 console.log(r.ready
-  ? 'READY: posts can go to the Page with the credential there is.'
+  ? (unread ? 'THE PAGE IS FOUND: whether it can be posted to is known at the first post.' : 'READY: posts can go to the Page with the credential there is.')
   : `NOT READY: ${r.why}.`);
-console.log(`::notice::Facebook: ${r.ready ? `ready — the Page “${r.page.name}” can be posted to` : `not ready — ${r.why}`}`);
+console.log(`::notice::Facebook: ${r.ready ? `the Page “${r.page.name}” is found${unread ? ' — leave to post is known at the first post' : ' and can be posted to'}` : `not ready — ${r.why}`}`);

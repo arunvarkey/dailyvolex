@@ -82,10 +82,15 @@ export function readiness({ debug = null, me = null, accounts = [] } = {}, igUse
 export async function findPage(token, igUserId, { get }) {
   let debug = null;
   try { debug = (await get('debug_token', { input_token: token, access_token: token })).data || null; } catch { /* asked below anyway */ }
-  const type = text(debug?.type).toUpperCase();
-  if (type === 'PAGE') {
-    const me = await get('me', { fields: 'id,name,instagram_business_account', access_token: token });
-    const r = readiness({ debug, me }, igUserId);
+  /* A Page's own credential is not allowed to ask what it is (Meta answers
+     that only to the app's developer). It can be asked WHO it is: a Page
+     has an Instagram account linked to it, and a person does not have that
+     to be asked about — the question itself is refused for a person. */
+  let me = null;
+  try { me = await get('me', { fields: 'id,name,instagram_business_account', access_token: token }); } catch { /* a person's */ }
+  if (text(debug?.type).toUpperCase() === 'PAGE' || me?.instagram_business_account) {
+    if (!me) return { why: 'the Page the credential belongs to could not be read' };
+    const r = readiness({ debug: { ...(debug || {}), type: 'PAGE' }, me }, igUserId);
     return r.ready ? { id: me.id, name: me.name, token } : { why: r.why };
   }
   const got = await get('me/accounts', { fields: 'id,name,access_token,tasks,instagram_business_account', limit: '100', access_token: token });
