@@ -113,7 +113,7 @@ const results = await readStories(clusters.map((c, i) => ({ key: i, tries: whoTo
 const seconds = ((Date.now() - t0) / 1000).toFixed(1);
 
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return '?'; } };
-let before1 = 0, beforeMore = 0, after1 = 0, afterMore = 0, changed = 0;
+let before1 = 0, beforeMore = 0, after1 = 0, afterMore = 0, changed = 0, moreCards = 0;
 const refused = {}, readBy = {}, how = {};
 
 clusters.forEach((c, i) => {
@@ -150,6 +150,12 @@ clusters.forEach((c, i) => {
       + `${marksFor(withIt.details).length ? `, picked out: ${marksFor(withIt.details).join(' | ')}` : ''}`);
     for (const l of withIt.details) console.log(`      + ${l}`);
   }
+  // The card after the second, which every story is now built with.
+  for (const card of withIt.more || []) {
+    console.log(`    more — ${card.length} line(s), ${card.join(' ').length} characters`);
+    for (const l of card) console.log(`      » ${l}`);
+    moreCards++;
+  }
   // Where nothing but layout said which paragraphs were the article: what
   // each one was inside, so that a caption that got through can be named.
   for (const t of r?.article?.trace || [])
@@ -164,6 +170,7 @@ const lines = [
   `stories with a second card: ${before1} before, ${after1} after`,
   `second cards with more than one line: ${beforeMore} before, ${afterMore} after`,
   `second cards changed by reading: ${changed}`,
+  `stories with a card after the second: ${moreCards}`,
   `how the article was found: ${Object.entries(how).map(([k, v]) => `${v} × ${k}`).join(', ') || 'none'}`,
 ];
 console.log('── totals ──');

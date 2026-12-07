@@ -120,8 +120,8 @@ export function addMore(story, article) {
 
   const have = moreLinesOf(story).length;
   if (have >= MOST_MORE) return { changed: false, said: `it already has ${MOST_MORE} cards more than the usual — that is the most a post carries` };
-  if (article.sure === false || article.whole === false)
-    return { changed: false, said: 'the newsroom’s page does not say which of its text is the article, so nothing further down it is printed' };
+  if (article.whole === false)
+    return { changed: false, said: 'the newsroom gives its article as one unbroken run of text, so nothing further down it is printed' };
   const lines = moreFromTheArticle(article, headline, { printed: printedOn(story), avoid });
   if (!lines.length) return { changed: false, said: 'the article has nothing more that can stand on a card' };
   // What is stored is what is drawn: cards that the drawing would refuse

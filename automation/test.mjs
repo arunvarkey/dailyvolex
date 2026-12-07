@@ -7178,7 +7178,10 @@ ok('and the word above the headline follows the desk',
   })());
 
   ok('a sentence that points back from its middle leans on the one before it',
-    leansOnTheLast('Zelenskiy said that because of that shift, Washington should abandon “soft steps”.')
+    leansOnTheLast('BJP national spokesperson C.R. Kesavan, meanwhile, accused the Congress leadership of silence.')
+    && leansOnTheLast('The Greens, however, said they were not satisfied with the cut.')
+    && !leansOnTheLast('The Greens said, however reluctantly, that they would vote for it.')
+    && leansOnTheLast('Zelenskiy said that because of that shift, Washington should abandon “soft steps”.')
     && leansOnTheLast('Despite this setback, the team will go on to Chennai.')
     && !leansOnTheLast('Prices rose after this year’s monsoon failed in the north.')
     && !leansOnTheLast('The court ruled in March following a petition by residents.'));
@@ -7268,9 +7271,17 @@ ok('and the word above the headline follows the desk',
   ok('and it is held to every rule a line is held to',
     !more1.some(l => /Das said/.test(l))
     && more1.join(' ').length <= ROOMY && more1.length <= LINES);
-  ok('nothing further down a page that does not say which of its text is the article',
-    moreFromTheArticle({ ...article(), sure: false }, PORT_H, { printed: second }).length === 0
-    && moreFromTheArticle({ ...article(), whole: false }, PORT_H, { printed: second }).length === 0);
+  ok('from a page that does not say which of its text is the article, only along the story’s thread', (() => {
+    // Nothing from text that came as one unbroken run…
+    if (moreFromTheArticle({ ...article(), whole: false }, PORT_H, { printed: second }).length) return false;
+    // …and from layout alone, the sentence about another story is passed over.
+    const page = { whole: true, sure: false, paragraphs: [...article().paragraphs.slice(0, 5),
+      'The monsoon forecast has been revised upward for the third time this season, the weather office said.',
+      'Fishing unions in Paradip said they had not been consulted about the dredging.'] };
+    const lines = moreFromTheArticle(page, PORT_H, { printed: second });
+    return lines.length === 2 && lines[0].startsWith('The Odisha government') && lines[1].startsWith('Fishing unions')
+      && !lines.some(l => /monsoon/.test(l));
+  })());
 
   ok('asked once, a post gets one more card; asked again, another; and then no more', (() => {
     const st = withSecond();
@@ -7294,10 +7305,10 @@ ok('and the word above the headline follows the desk',
   ok('when the article has no more, or was not read, nothing changes and it says so', (() => {
     const short = { whole: true, sure: true, paragraphs: article().paragraphs.slice(0, 4) };
     const a = withSecond(), b = withSecond(), c = withSecond();
-    const r1 = RV.addMore(a, short), r2 = RV.addMore(b, null), r3 = RV.addMore(c, { ...article(), sure: false });
+    const r1 = RV.addMore(a, short), r2 = RV.addMore(b, null), r3 = RV.addMore(c, { ...article(), whole: false });
     return !r1.changed && /nothing more/.test(r1.said) && !a.more
       && !r2.changed && /could not be read/.test(r2.said)
-      && !r3.changed && /does not say which/.test(r3.said) && !c.more;
+      && !r3.changed && /one unbroken run/.test(r3.said) && !c.more;
   })());
   ok('a line the drawing would refuse is not drawn on the extra card either', (() => {
     const st = withSecond();
@@ -7596,8 +7607,8 @@ ok('and the word above the headline follows the desk',
     return r.changed && st.more.length === 2 && most === 3
       && compose(st, { theme: 'paper', ratio: '4:5' }).map(x => x.kind).join() === 'story,detail,more,more,follow';
   })());
-  ok('not from an article that could not be read surely, and not where it has no more',
-    !card(cluster({ ...article, sure: false }), H).more
+  ok('not from text that came as one unbroken run, and not where the article has no more',
+    !card(cluster({ ...article, whole: false }), H).more
     && !card(cluster({ ...article, paragraphs: article.paragraphs.slice(0, 4) }), H).more
     && !card({ lead, items: [lead], sourceNames: ['The Hindu'] }, H).more);
   ok('more can be asked for every post at once, and a picture cannot',

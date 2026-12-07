@@ -181,7 +181,11 @@ const SPEAKER_UNNAMED = /\b(?:he|she|they)\s+(?:also\s+)?(?:said|added|told|note
 /* …or points back from its middle: "Zelenskiy said that because of that
    shift, Washington should abandon “soft steps”…" opened a card on which
    nothing had shifted. */
-const POINTS_BACK_INSIDE = /\b(?:because of|due to|after|following|despite|given|in light of|in view of|as a result of) (?:that|this|these|those) (?!year|week|month|season|time|morning|evening|weekend)[a-z]+/i;
+const POINTS_BACK_INSIDE = new RegExp(
+  '\\b(?:because of|due to|after|following|despite|given|in light of|in view of|as a result of) (?:that|this|these|those) (?!year|week|month|season|time|morning|evening|weekend)[a-z]+'
+  // …or set off by commas after the subject: "BJP national spokesperson
+  // C.R. Kesavan, meanwhile, accused…" opened a card that had no "while".
+  + '|,\\s+(?:meanwhile|however|too|in turn|for (?:his|her|its|their) part|on the other hand),', 'i');
 export const leansOnTheLast = s => POINTS_BACK.test(String(s || '')) || SPEAKER_UNNAMED.test(String(s || ''))
   || POINTS_BACK_INSIDE.test(String(s || ''));
 /* …and on a person in it, whom this sentence does not name. */
@@ -432,21 +436,31 @@ const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim
  * not carry. A card is read alone (it is sent on alone), so its first line
  * leans on nothing, however the article ran.
  *
- * Only from an article the newsroom itself declared the text of. Where the
- * paragraphs were found by the page's layout alone, the top of them is
- * safe enough for a second card and the rest is not known to be the
- * article at all.
+ * From an article the newsroom itself declared the text of — or, where
+ * the paragraphs were found by the page's layout alone, from the run of
+ * prose at the top of the article (lib/articletext.mjs stops it at the
+ * first cross-head), and then only sentences on the story's own thread:
+ * each shares a word that matters with the headline, the article's
+ * opening, or a line the post already carries. Three of the newsrooms most
+ * of the world desk is read from declare no text, and "more of every
+ * story" that left the world out was half an answer. Not from text that
+ * came as one unbroken run: a cross-head run into a sentence cannot be
+ * seen from here.
  *
  *   printed   every line the post's cards already carry
  * Returns the new card's lines, or [] when the article has no more to give.
  */
 export const LOOK_FURTHER = 18;
+export const LOOK_FURTHER_UNSURE = 12;
 export function moreFromTheArticle(body, headline, { printed = [], avoid = [], most = MOST_LINES, room = ROOM } = {}) {
   const chosen = [];
-  if (!body?.paragraphs?.length || body.sure === false || body.whole === false) return chosen;
+  if (!body?.paragraphs?.length || body.whole === false) return chosen;
   const earlier = (printed || []).map(l => String(l || '').trim()).filter(Boolean);
-  taking({ chosen, headline, avoid, most, room, earlier })(sentencesOfBody(body, LOOK_FURTHER),
-    { max: BODY_MAX, again: 0.5, againHeadline: 0.6 });
+  const unsure = body.sure === false;
+  // An unsure page is read less far, and only along the thread.
+  const thread = unsure ? new Set([...threadOf(body, headline), ...earlier.flatMap(l => [...threadWords(l)])]) : null;
+  taking({ chosen, headline, avoid, most, room, earlier })(sentencesOfBody(body, unsure ? LOOK_FURTHER_UNSURE : LOOK_FURTHER),
+    { max: BODY_MAX, again: 0.5, againHeadline: 0.6, thread });
   return chosen;
 }
 
