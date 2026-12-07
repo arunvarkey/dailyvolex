@@ -1,0 +1,422 @@
+{
+  "id": "2026-12-07-breaking-2247",
+  "kind": "breaking",
+  "builtAt": "2026-12-07T22:47:01.024Z",
+  "pool": 1823,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1823,
+    "published": 1,
+    "refused": 1714,
+    "consideredNotChosen": 108,
+    "byRule": {
+      "older than the window": {
+        "count": 1675,
+        "samples": [
+          {
+            "title": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM",
+            "source": "BBC News"
+          },
+          {
+            "title": "Eisenkot's plan could make him Israel's next PM - but it's a gamble",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgian murderer swaps clothes with daughter to escape prison",
+            "source": "BBC News"
+          },
+          {
+            "title": "What we know about New York subway killing of chef Liang Jie Cai",
+            "source": "BBC News"
+          },
+          {
+            "title": "New stained-glass windows unveiled in Notre-Dame Cathedral",
+            "source": "BBC News"
+          },
+          {
+            "title": "Search for MH370 plane which vanished 12 years ago resumes as families cling to hope",
+            "source": "BBC News"
+          },
+          {
+            "title": "Former South African football star found murdered in Johannesburg",
+            "source": "BBC News"
+          },
+          {
+            "title": "Elon Musk's Tesla and SpaceX call off talks over mega-merger",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 28,
+        "samples": [
+          {
+            "title": "From London to New York and Rome, a look at some iconic Christmas trees",
+            "source": "AP News"
+          },
+          {
+            "title": "Ofsted to pause school inspections during Sats and in week before Christmas",
+            "source": "The Guardian"
+          },
+          {
+            "title": "New Banksy artwork pays tribute to Michael Caine – video",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Palestinians in Gaza wary of new Israeli government",
+            "source": "CBC"
+          },
+          {
+            "title": "Are Malaysia’s multi-million dollar sugar subsidies undermining its war on diabetes?",
+            "source": "CNA"
+          },
+          {
+            "title": "White House taps US$300 million from TikTok settlement for Trump’s construction projects",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "The populist scramble for the voters the West forgot",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Bangladesh unhappy with India’s reply on Ganga treaty",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Trump approval holds steady, rating on economy edges higher, Reuters/Ipsos poll finds",
+            "source": "Reuters"
+          },
+          {
+            "title": "10 quotes from MIT Sloan for business and management in 2026",
+            "source": "MIT Sloan"
+          },
+          {
+            "title": "Sky Sports Cricket Podcast: Who should England pick to replace Josh Tongue in South Africa?",
+            "source": "Sky Sports"
+          },
+          {
+            "title": "Sky Sports Cricket Podcast: Ollie Robinson 'felt like retiring' before dream England return",
+            "source": "Sky Sports"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Nozzle to the grindstone",
+            "source": "Northeastern Global News"
+          },
+          {
+            "title": "Nasdaq 100 Index",
+            "source": "Business Insider"
+          },
+          {
+            "title": "Following the question",
+            "source": "MIT News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "World News in Brief: Heavy rains in Gaza, hunger worsens in Yemen, drone attacks in Sudan",
+            "source": "UN News"
+          },
+          {
+            "title": "DDS vs UPP, 53rd Match, Group C, Indian Softball Cricket League 2026 - Commentary",
+            "source": "Cricbuzz"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Opinion | Don’t Mistake an Oil Shock for an Overheated Economy",
+            "source": "WSJ"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Rajnath Singh inaugurates missile technology start-up village in Hyderabad",
+            "source": "The Indian Awaaz"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 33,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 38,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 40,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 28,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "NASA’s Roman Space Telescope reveals the universe in first images",
+          "display": "NASA’s Roman Space Telescope reveals the universe in first images",
+          "original": "NASA’s Roman Space Telescope reveals the universe in first images",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "France 24",
+                "title": "NASA’s Roman Space Telescope reveals the universe in first images",
+                "link": "https://www.france24.com/en/americas/20261207-nasa-roman-space-telescope-universe-images",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "First pictures from NASA’s Roman Space Telescope reveal the vast beauty of the universe",
+                "link": "https://www.thehindu.com/sci-tech/science/first-pictures-from-nasas-roman-space-telescope-reveal-the-vast-beauty-of-the-universe/article71789048.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC News",
+                "title": "Nasa publishes first images of the Universe from new space telescope",
+                "link": "https://www.bbc.co.uk/news/articles/cq782zn2p104o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "NASA unveils Nancy Grace Roman Space Telescope’s ‘magical’ first images",
+                "link": "https://www.straitstimes.com/world/united-states/nasa-unveils-nancy-grace-roman-space-telescopes-magical-first-images",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Popular Science",
+                "title": "NASA unveils Roman Space Telescope’s jaw-dropping first images",
+                "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1yd3paM3BtRWEza2V1UGhVTFlqUkt0QlpnNFNLSWVlZVVfUjFjTzJWMWlwanZueUluQnlXOVE2NGVXaGpqMnlza2h5Y0YtbkU0VmVqLUk0OUZyc211emNJSE1FMlFUamRLUVZORkV5Ukh3dE84?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "France 24 · The Straits Times · Popular Science",
+          "sourceNames": [
+            "France 24",
+            "The Straits Times",
+            "Popular Science",
+            "The Hindu",
+            "BBC News"
+          ],
+          "corroboration": 5,
+          "republishers": [],
+          "owners": [
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)",
+            "The Hindu Group (family-held)",
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "FR",
+            "SG",
+            "IN",
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "NASA",
+              "url": "https://x.com/NASA/status/2130037478379663637",
+              "page": "The Straits Times",
+              "whose": "other",
+              "video": false,
+              "likes": 12355,
+              "photos": 7,
+              "text": "Seven images. Hundreds of thousands of light-years in view. Take it all in. This is our first look at @NASARoman's view of the cosmos. Dive in further: https://t.co/i3R23NIXEv https://t.co/eQh0qneSlW",
+              "at": "2026-12-07T20:31:23.000Z"
+            }
+          ],
+          "link": "https://www.france24.com/en/americas/20261207-nasa-roman-space-telescope-universe-images",
+          "summary": "NASA released seven images that offer a first glimpse of Roman’s capabilities while exhibiting the vastness and beauty of the universe.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "NASA released seven images that offer a first glimpse of Roman’s capabilities while exhibiting the vastness and beauty of the universe.",
+            "“This is nothing short of magical,” NASA Administrator Jared Isaacman told a news briefing in California presenting the images obtained by the orbiting telescope, launched in August."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "“When I first saw some of these images, I will admit I got a bit teary,” said Dominic Benford, the Roman programme scientist."
+            ]
+          ],
+          "feedImage": "https://s.france24.com/media/display/e85fa390-f28e-11f1-804a-39135063a4e7/w:1024/p:16x9/AP26341764512907.jpg",
+          "sources": [
+            {
+              "link": "https://www.france24.com/en/americas/20261207-nasa-roman-space-telescope-universe-images",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/e85fa390-f28e-11f1-804a-39135063a4e7/w:1024/p:16x9/AP26341764512907.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/nasa-unveils-nancy-grace-roman-space-telescopes-magical-first-images",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1yd3paM3BtRWEza2V1UGhVTFlqUkt0QlpnNFNLSWVlZVVfUjFjTzJWMWlwanZueUluQnlXOVE2NGVXaGpqMnlza2h5Y0YtbkU0VmVqLUk0OUZyc211emNJSE1FMlFUamRLUVZORkV5Ukh3dE84?oc=5",
+              "source": "Popular Science",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/sci-tech/science/first-pictures-from-nasas-roman-space-telescope-reveal-the-vast-beauty-of-the-universe/article71789048.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/fd0gpz/article71789049.ece/alternates/LANDSCAPE_1200/NASA_Roman_Telescope_129_7.jpg"
+            }
+          ],
+          "published": "2026-12-07T22:38:52.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 12.75,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/americas/20261207-nasa-roman-space-telescope-universe-images",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/e85fa390-f28e-11f1-804a-39135063a4e7/w:1024/p:16x9/AP26341764512907.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “NASA’s Roman Space Telescope reveals the universe in first images”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "NASA’s Roman Space Telescope reveals the universe in first images",
+          "files": [
+            "data/editions/2026-12-07-breaking-2247/world/1/slide-1.jpg",
+            "data/editions/2026-12-07-breaking-2247/world/1/slide-2.jpg",
+            "data/editions/2026-12-07-breaking-2247/world/1/slide-3.jpg",
+            "data/editions/2026-12-07-breaking-2247/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-07-breaking-2247/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-07-breaking-2247/world/1/alt.json",
+          "caption": "data/editions/2026-12-07-breaking-2247/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
