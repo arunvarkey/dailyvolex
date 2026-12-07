@@ -1594,7 +1594,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PrettyJobs Opens a Video-First Job Portal for Job Seekers and Employers in India”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PrettyJobs Opens a Video-First Job Portal for Job Seekers and Employers in India”.",
+          "withdrawn": "an advertisement for a jobs website, carried on a wire's paid service and on a site that prints that service"
         },
         {
           "headline": "AI Smarter Than Humans Is Almost Here, Says OpenAI CEO Sam Altman",
@@ -1783,8 +1784,7 @@
           "more": [
             [
               "SP's Awadhesh Prasad won the Faizabad seat, that includes Ayodhya, in the 2024 Lok Sabha polls.",
-              "The former Uttar Pradesh chief minister also questioned the Bharatiya Janata Party (BJP)'s objections to his religious practices.",
-              "On November 7, Pandey had announced that Yadav, his wife and Mainpuri MP Dimple Yadav and their children would visit Hanumangarhi, followed by the Ram Temple on November 12."
+              "The former Uttar Pradesh chief minister also questioned the Bharatiya Janata Party (BJP)'s objections to his religious practices."
             ]
           ],
           "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/at-agenda-aajtak--akhilesh-yadav-said-that-he-would-visit-the-ram-temple-on-december-12-photo-itg-072406558-16x9_0.jpeg?VersionId=xTcMFL3vcwgKpJlfP6uoosaVJz2CDPe7",
@@ -1820,7 +1820,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Lord Ram has blessed SP: Akhilesh says Ram Temple visit is to express gratitude”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Lord Ram has blessed SP: Akhilesh says Ram Temple visit is to express gratitude”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -1947,20 +1948,6 @@
           "cover": "data/editions/2026-12-07-midday/india/10/slide-1.jpg",
           "alts": "data/editions/2026-12-07-midday/india/10/alt.json",
           "caption": "data/editions/2026-12-07-midday/caption-india-10.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-11",
-          "story": "PrettyJobs Opens a Video-First Job Portal for Job Seekers and Employers in India",
-          "files": [
-            "data/editions/2026-12-07-midday/india/11/slide-1.jpg",
-            "data/editions/2026-12-07-midday/india/11/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-07-midday/india/11/slide-1.jpg",
-          "alts": "data/editions/2026-12-07-midday/india/11/alt.json",
-          "caption": "data/editions/2026-12-07-midday/caption-india-11.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -4226,7 +4213,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Dead-ball law ignored? Handkerchief falls during delivery, Pak batter still given out”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Dead-ball law ignored? Handkerchief falls during delivery, Pak batter still given out”. The card carries the photograph published with the report.",
+          "withdrawn": "a question for a headline — whether an umpire got it wrong — on one newsroom's word"
         }
       ],
       "posts": [
@@ -4271,21 +4259,6 @@
           "cover": "data/editions/2026-12-07-midday/sports/3/slide-1.jpg",
           "alts": "data/editions/2026-12-07-midday/sports/3/alt.json",
           "caption": "data/editions/2026-12-07-midday/caption-sports-3.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "sports-4",
-          "story": "Dead-ball law ignored? Handkerchief falls during delivery, Pak batter still given out",
-          "files": [
-            "data/editions/2026-12-07-midday/sports/4/slide-1.jpg",
-            "data/editions/2026-12-07-midday/sports/4/slide-2.jpg",
-            "data/editions/2026-12-07-midday/sports/4/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-07-midday/sports/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-07-midday/sports/4/alt.json",
-          "caption": "data/editions/2026-12-07-midday/caption-sports-4.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -4693,8 +4666,6 @@
     "INDIA: the only picture any outlet offered is 736×414 — smaller than the card, so it will look soft.",
     "INDIA: no photo — a library photograph would misrepresent a story about people in harm (searched \"(none)\")",
     "INDIA: Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
-    "INDIA: \"PrettyJobs Opens a Video-First Job Portal fo…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: \"Lord Ram has blessed SP: Akhilesh says Ram T…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Akhilesh Yadav's Ram Temple visit likely deferred; may now go in January: Party insiders”.",
     "INTERNATIONAL: \"Bain-backed software firm WHI pulls IPO afte…\" — The headline states this as fact; Economic Times reports it as somebody’s claim: “Cyberattack disrupts Bain-backed software firm WHI's IPO plan: Sources”.",
     "INTERNATIONAL: no photo — no image matched the story closely enough (searched \"Pakistan\")",
@@ -4711,13 +4682,12 @@
     "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SPORTS: no photo — no picture — the owner’s choice",
     "SPORTS: \"Athletic Bilbao vs Real Madrid ends in draw …\" has only ONE newsroom behind it.",
-    "SPORTS: \"Dead-ball law ignored? Handkerchief falls du…\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: \"Growing health inequalities in England cost …\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "ENTERTAINMENT: \"After doubting he’d sing again, tenor Brian …\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "22 of 31 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "21 of 29 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-07T09:01:50.926Z",
-  "revisedAt": "2026-12-07T08:24:24.515Z"
+  "revisedAt": "2026-12-07T09:12:46.609Z"
 }
