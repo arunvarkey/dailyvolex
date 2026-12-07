@@ -503,6 +503,7 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .today-now{margin:.1rem 0 .7rem}
 .tp-share{font-weight:700;color:var(--tp)}
 .today-why{font-size:.68rem;line-height:1.5;color:var(--ui-muted);margin:.35rem 0 0}
+.today-footage a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .today-whennote a{color:var(--tp);font-weight:600;white-space:nowrap}
 /* Shown only while something is ticked. */
 .today-bar{position:sticky;bottom:0;display:flex;flex-direction:column;gap:.3rem;padding:.4rem;
@@ -1565,7 +1566,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-06-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-07-a'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5688,6 +5689,18 @@ async function loadToday() {
   window.__todayStories = posts.flatMap(p => p.stories || [p]);
   window.__todayPosts = posts;
 
+  /* One clip that is going round, in a few words: where, what, whose, how
+     far it has gone — and the warning when it is a news agency's. The same
+     words the approval issue uses (automation/lib/footage.mjs). */
+  const footageWords = f => {
+    const place = { x: 'X', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' }[f.on] || f.on;
+    const what = f.video ? `video${f.seconds ? `, ${f.seconds}s` : ''}` : f.video === false ? (f.photos ? 'photo' : 'words only') : 'post';
+    const who = f.by ? ` by @${f.by}` : '';
+    const likes = Number.isFinite(f.likes) ? `, ${Number(f.likes).toLocaleString('en-GB')} likes` : '';
+    const whose = f.whose === 'agency' ? ' — a news agency’s footage: the kind a page is struck for carrying'
+      : f.whose === 'newsroom' ? ' — a newsroom’s own' : '';
+    return `${place} ${what}${who}${likes}${whose}`;
+  };
   const tierPill = t => !t ? '' :
     `<span class="today-tier t-${esc(t)}">${esc(t)}</span>`;
 
@@ -6021,6 +6034,8 @@ async function loadToday() {
             : 'Likely to be passed on'}: ${esc(st.shareReasons.join('; '))}.</p>` : ''}
         ${(st.beat || []).length ? `<p class="today-why">${st.beatPick
             ? 'Given a place because it is on our beat' : 'On our beat'}: ${esc(st.beat.join(' · '))}.</p>` : ''}
+        ${(st.footage || []).length ? `<p class="today-why today-footage">Footage going round: ${st.footage.map(f =>
+            `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(footageWords(f))}</a>`).join(' · ')}</p>` : ''}
         ${told}
       </div>`;
     }).join('');

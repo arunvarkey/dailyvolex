@@ -20,6 +20,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fetchPage, isRoundabout } from './pages.mjs';
 import { articleFrom } from './articletext.mjs';
+import { clipsIn } from './footage.mjs';
 
 /* Four, not two: "more details of each story" is only possible for a story
    whose article was read, and a second card was all that two tries had to
@@ -38,6 +39,10 @@ export async function readStory(tries, { fetchImpl, cacheDir = null, timeoutMs =
                                          busy = new Map(), trace = false } = {}) {
   const tried = [];
   const asked = new Set();
+  // The posts set into the pages that were opened, whether or not a page
+  // gave an article: lib/footage.mjs. For the owner's eye only.
+  const clips = [];
+  const seenClip = c => clips.some(x => x.url === c.url);
   for (const t of tries || []) {
     if (asked.size >= most) break;
     if (!t?.link || asked.has(t.link)) continue;
@@ -57,11 +62,12 @@ export async function readStory(tries, { fetchImpl, cacheDir = null, timeoutMs =
     finally { done(); }
     if (!page.ok) { tried.push({ source: t.source, link: t.link, why: page.error || 'not read' }); continue; }
     if (isRoundabout(page.url)) { tried.push({ source: t.source, link: t.link, why: 'sent on to a page that is not the article' }); continue; }
+    for (const c of clipsIn(page.html)) if (!seenClip(c)) clips.push({ ...c, page: t.source || hostOf(t.link) });
     const got = articleFrom(page.html, { title: t.title, url: page.url, trace });
     if (!got.paragraphs.length) { tried.push({ source: t.source, link: t.link, why: got.why || 'no article found' }); continue; }
-    return { article: { ...got, link: t.link, source: t.source || null }, tried };
+    return { article: { ...got, link: t.link, source: t.source || null }, tried, clips };
   }
-  return { article: null, tried };
+  return { article: null, tried, clips };
 }
 
 /* Every story. `jobs` is [{ key, tries }]; the answer is a Map from key to

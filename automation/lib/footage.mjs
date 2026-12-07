@@ -69,6 +69,53 @@ export function clipsIn(html) {
 const SAYS_FOOTAGE = /\b(?:videos?|viral|watch|footage|clip|cctv|caught on (?:camera|cam|tape)|on camera|dashcam|drone (?:video|footage)|visuals)\b/i;
 export const saysFootage = headline => SAYS_FOOTAGE.test(String(headline || ''));
 
+/* Whose a post is, as far as its account's name says.
+ *
+ *   'agency'    a wire. Its footage is what it sells, and it is the kind a
+ *               page is struck for carrying: said beside the clip.
+ *   'newsroom'  a newsroom's own account: its report, in another place.
+ *   'other'     anybody else — the person who was there, a party, a
+ *               minister, a club.
+ */
+const AGENCIES = new Set(['ani', 'ani_digital', 'anidigital', 'aninewsup', 'ani_hindinews', 'ani_mp_cg_rj', 'pti_news', 'ptivideos',
+  'reuters', 'reutersworld', 'reutersindia', 'afp', 'afpphoto', 'ap', 'ap_news', 'ians_india', 'uniindianews', 'ddnewslive', 'airnewsalerts',
+  'bloomberg', 'xhnews', 'tassagency_en']);
+const NEWSROOMS = new Set(['ndtv', 'ndtvindia', 'httweets', 'htbreaking', 'the_hindu', 'indianexpress', 'timesofindia', 'toiindianews', 'indiatoday',
+  'aajtak', 'news18india', 'cnnnews18', 'cnnnews18breaking', 'theprintindia', 'thewire_in', 'scroll_in', 'thequint', 'livemint', 'bsindia',
+  'economictimes', 'republic', 'timesnow', 'wionews', 'mirrornow', 'abpnews', 'abplive', 'zeenews', 'firstpost', 'dna', 'deccanherald',
+  'news9tweets', 'newindianxpress', 'tribuneindia', 'telegraphindia', 'bbcworld', 'bbcbreaking', 'bbcnews', 'bbcindia', 'bbchindi', 'cnn',
+  'cnnbrk', 'ajenglish', 'aje_news', 'guardian', 'guardiannews', 'nytimes', 'washingtonpost', 'skynews', 'dawn_com', 'livelawindia', 'barandbench',
+  'espncricinfo', 'cricbuzz', 'moneycontrolcom', 'thenewsminute', 'newslaundry', 'altnews', 'oneindia', 'india_today']);
+export function whoseIs(by) {
+  const h = String(by || '').toLowerCase().replace(/^@/, '');
+  return AGENCIES.has(h) ? 'agency' : NEWSROOMS.has(h) ? 'newsroom' : 'other';
+}
+
+/* What of a page's posts is worth the owner's eye: the ones on the places
+   where things go round. A newspaper's own video player is on every page
+   it publishes — of forty stories on 2026-12-07, seventeen "posts" were
+   that, on one newspaper's pages — and is not something going round. A
+   video first, then by how many liked it; four at most. */
+export const MOST_FOOTAGE = 4;
+export function worthShowing(clips) {
+  const rank = c => (c.video ? 2 : c.video === false ? 0 : 1);
+  return (clips || []).filter(c => c && c.on !== 'youtube' && c.url)
+    .sort((a, b) => rank(b) - rank(a) || (b.likes || 0) - (a.likes || 0))
+    .slice(0, MOST_FOOTAGE);
+}
+
+/* One clip, said to the owner in a line: where, what, whose, how far it
+   has gone — and the warning, when it is a wire's. Never published. */
+const PLACE = { x: 'X', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
+export function footageLine(f) {
+  const what = f.video ? `video${f.seconds ? `, ${f.seconds}s` : ''}` : f.video === false ? (f.photos ? 'photo' : 'words only') : 'post';
+  const who = f.by ? ` by @${f.by}` : '';
+  const likes = Number.isFinite(f.likes) ? `, ${Number(f.likes).toLocaleString('en-GB')} likes` : '';
+  const whose = f.whose === 'agency' ? ' — a news agency’s footage: the kind a page is struck for carrying'
+    : f.whose === 'newsroom' ? ' — a newsroom’s own' : '';
+  return `${PLACE[f.on] || f.on} ${what}${who}${likes}${whose}`;
+}
+
 /* The number X's own embed asks with, for a post's number: what a
    newsroom's page does when it shows a tweet. */
 export const embedToken = id => ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');

@@ -19,6 +19,7 @@
  */
 
 import { EVERY, HOURS } from './timing.mjs';
+import { footageLine } from './footage.mjs';
 import { posts as allPosts } from './edition.mjs';
 import { doubtsAbout } from './doubts.mjs';
 import { dateWords, dayOfRoundup } from './roundup.mjs';
@@ -59,6 +60,9 @@ function storyLine(s) {
     // The second edition of a day can come round to a story the first one
     // already posted. Said beside the story, where it is decided.
     + (s.followsUp ? `\n  ⚠️ _You already posted this story today: “${s.followsUp}”_` : '')
+    // The clips going round that a newsroom set into its report
+    // (lib/footage.mjs). To look at; nothing is made from them.
+    + (s.footage?.length ? s.footage.map(f => `\n  🎥 _${footageLine(f)}_ — ${f.url}`).join('') : '')
     + (s.link ? `\n  ${s.link}` : '');
 }
 

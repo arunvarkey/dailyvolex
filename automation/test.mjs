@@ -7960,6 +7960,71 @@ ok('and the word above the headline follows the desk',
     saysFootage('Watch: Bridge gives way in Morbi, caught on camera') && saysFootage('CCTV shows moment of blast')
     && saysFootage('Viral video of minister’s remark draws protest') && !saysFootage('Supreme Court sets aside Madras HC order')
     && !saysFootage('Rupee slips to 91 against the dollar'));
+  const { whoseIs, worthShowing, footageLine, MOST_FOOTAGE } = await import('./lib/footage.mjs');
+  const { askX, footageOf, EMBED } = await import('./lib/embed.mjs');
+  const { readStory: readOne } = await import('./lib/reading.mjs');
+  ok('whose a post is: a wire’s, a newsroom’s, or somebody else’s',
+    whoseIs('ANI') === 'agency' && whoseIs('@PTI_News') === 'agency' && whoseIs('ndtv') === 'newsroom' && whoseIs('a_witness') === 'other' && whoseIs('') === 'other');
+  ok('what is shown is what goes round: a video first, never a newspaper’s own player, four at most', (() => {
+    const got = worthShowing([{ on: 'youtube', url: 'y' }, { on: 'x', url: 'a', video: false, likes: 900 }, { on: 'x', url: 'b', video: true, likes: 5 },
+      { on: 'instagram', url: 'c' }, { on: 'x', url: 'd', video: true, likes: 50 }, { on: 'x', url: 'e', video: false }, { on: 'tiktok', url: 'f' }]);
+    return got.length === MOST_FOOTAGE && got[0].url === 'd' && got[1].url === 'b' && !got.some(c => c.on === 'youtube');
+  })());
+  ok('a clip is said to the owner in a line, with the warning when it is a wire’s',
+    footageLine({ on: 'x', by: 'a_witness', video: true, seconds: 16, likes: 1283, whose: 'other' }) === 'X video, 16s by @a_witness, 1,283 likes'
+    && /a news agency’s footage/.test(footageLine({ on: 'x', by: 'ANI', video: true, seconds: 20, whose: 'agency' }))
+    && footageLine({ on: 'instagram', by: '', whose: 'other' }) === 'Instagram post'
+    && footageLine({ on: 'x', by: 'someone', video: false, photos: 1, whose: 'other' }) === 'X photo by @someone');
+  const answer = body => async url => ({ ok: true, status: 200, json: async () => body, _url: url });
+  ok('X’s embed is asked about one post, and says whether there is a video in it', await (async () => {
+    let askedFor = '';
+    const a = await askX('1996650240127000001', { fetchImpl: async url => { askedFor = url; return (await answer({ text: 'Bridge gives way', created_at: '2026-12-07T12:09:00.000Z',
+      favorite_count: 1283, user: { screen_name: 'a_witness' }, mediaDetails: [{ type: 'video', video_info: { duration_millis: 16400, variants: [] } }] })(url)); } });
+    const words = await askX('2', { fetchImpl: answer({ text: 'A statement', user: { screen_name: 'someone' }, favorite_count: 11091, mediaDetails: [{ type: 'photo' }] }) });
+    const gone = await askX('3', { fetchImpl: answer({}) });
+    const refused = await askX('4', { fetchImpl: async () => ({ ok: false, status: 404 }) });
+    const broke = await askX('5', { fetchImpl: async () => { throw new Error('no network'); } });
+    return askedFor.startsWith(EMBED + '?id=1996650240127000001&token=') && a.answered && a.video && a.seconds === 16 && a.likes === 1283 && a.by === 'a_witness'
+      && words.answered && !words.video && words.photos === 1
+      && !gone.answered && !refused.answered && /404/.test(refused.why) && !broke.answered;
+  })());
+  ok('a story’s clips come back with what is known, and a build that cannot ask still has them', await (async () => {
+    const clips = clipsIn(page);
+    const told = await footageOf(clips, { fetchImpl: answer({ text: 'Bridge gives way', user: { screen_name: 'a_witness' }, favorite_count: 7,
+      mediaDetails: [{ type: 'video', video_info: { duration_millis: 9000 } }] }) });
+    const unasked = await footageOf(clips, { until: 0, fetchImpl: async () => { throw new Error('asked'); } });
+    const unanswered = await footageOf(clips, { fetchImpl: async () => { throw new Error('down'); } });
+    return told.length === MOST_FOOTAGE && told[0].video === true && told[0].seconds === 9 && !told.some(c => c.on === 'youtube')
+      && unasked.length === MOST_FOOTAGE && unasked.every(c => c.video === undefined && c.url)
+      && unanswered.length === MOST_FOOTAGE && unanswered.every(c => c.video === undefined);
+  })());
+  ok('the posts on the pages that were opened come back with the article', await (async () => {
+    const html = `<html><head><title>Flooding forces thousands from their homes</title></head><body><article>
+      <p>Thousands of people have been forced from their homes by flooding in southern Spain, officials said on Sunday.</p>
+      <p>More than 3,000 residents of the province were moved to sports halls overnight after the river burst its banks.</p>
+      <blockquote class="twitter-tweet"><a href="https://twitter.com/a_witness/status/1996650240127000001">x</a></blockquote>
+      <p>Schools in 14 towns will stay closed on Monday, the regional government said in a statement.</p></article></body></html>`;
+    const fetchImpl = async () => ({ ok: true, status: 200, url: 'https://paper.example/a', headers: { get: () => 'text/html' }, text: async () => html,
+      arrayBuffer: async () => new TextEncoder().encode(html).buffer, body: null });
+    const got = await readOne([{ link: 'https://paper.example/a', title: 'Flooding forces thousands from their homes', source: 'The Paper' }], { fetchImpl });
+    const none = await readOne([{ link: 'https://news.google.com/rss/articles/abc', title: 'x', source: 'Y' }], { fetchImpl });
+    return (got.clips || []).length === 1 && got.clips[0].by === 'a_witness' && got.clips[0].page === 'The Paper' && Array.isArray(none.clips) && !none.clips.length;
+  })());
+  ok('the owner is told of the footage on the approval issue, and nothing published is', (() => {
+    const story = { headline: 'Bridge gives way in Morbi, 12 dead', display: 'Bridge gives way in Morbi, 12 dead', category: 'INDIA',
+      source: 'A · B', sourceNames: ['A', 'B'], corroboration: 2, tier: 'significant', link: 'https://x.example/1',
+      summary: 'Rescue teams worked through the night, the district collector said.',
+      footage: [{ on: 'x', by: 'a_witness', url: 'https://x.com/a_witness/status/1996650240127000001', video: true, seconds: 16, likes: 1283, whose: 'other' },
+                { on: 'x', by: 'ANI', url: 'https://x.com/ANI/status/1996650240127000002', video: true, seconds: 20, whose: 'agency' }] };
+    const edition = { id: '2026-12-07', kind: 'daily', slot: 'morning', sections: [{ id: 'india', label: 'INDIA', stories: [story],
+      posts: [{ kind: 'carousel', id: 'india-1', story: story.display, files: ['data/editions/2026-12-07/india/1/slide-1.jpg'], caption: 'c', alts: 'a' }] }] };
+    const issue = approvalIssue(edition, { owner: 'o', repo: 'r', sha: 'abc', read: () => 'caption' });
+    return /🎥 _X video, 16s by @a_witness, 1,283 likes_ — https:\/\/x\.com\/a_witness\/status\/1996650240127000001/.test(issue.body)
+      && /a news agency’s footage/.test(issue.body)
+      && !/a_witness|x\.com|footage/i.test(buildCaption({ ...story, stories: [story] }))
+      && composeStoryPost(story, { theme: 'paper', ratio: '4:5', label: 'INDIA' })
+        .every(card => !/a_witness|x\.com|footage/i.test(JSON.stringify([card.params, card.alt])));
+  })());
   ok('the number X’s embed asks with is made from the post’s number', /^[a-z0-9]+$/.test(embedToken('1996650240127000001')) && embedToken('1996650240127000001') === embedToken('1996650240127000001'));
 }
 

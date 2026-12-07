@@ -35,6 +35,7 @@ import { passedOn } from './lib/share.mjs';
 import { documentFrequency, sharesSubject, isRepeat, keyWords, promisesAnAnswer } from './lib/select.mjs';
 import { whoToRead, secondCardFor } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
+import { footageOf } from './lib/embed.mjs';
 import { readBeat } from './lib/beat.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -468,6 +469,9 @@ async function main() {
       // For the owner's screens only: nothing published says so.
       ...(c.beat?.length ? { beat: c.beat } : {}),
       ...(c.beatPick ? { beatPick: true } : {}),
+      // The clips going round that a newsroom set into its report. For the
+      // owner's screens only: nothing published is made from them.
+      ...(c.footage?.length ? { footage: c.footage } : {}),
       // Has a reason to be forwarded besides being about India, which on
       // the India desk everything is. What the app marks.
       ...(passedOn(c.shareReasons) ? { passOn: true } : {}),
@@ -522,6 +526,23 @@ async function main() {
         // Kept for the run: the photograph is on the same page (lib/pages.mjs).
         : { cacheDir: join(ROOT, 'work', 'pages') });
     toRead.forEach((c, i) => { c.article = results.get(i)?.article || null; });
+    /* The clips that are going round, where a newsroom has set one into its
+       report (lib/footage.mjs) — and, of a post on X, whether it holds a
+       video (lib/embed.mjs). For the owner's screens only. A build from
+       fixtures asks nobody; one that is not answered says nothing. */
+    {
+      const until = Date.now() + 20_000;
+      const withClips = toRead.map((c, i) => [c, results.get(i)?.clips || []]).filter(([, clips]) => clips.length);
+      await Promise.all(withClips.map(async ([c, clips]) => {
+        try {
+          c.footage = FLAG('fixtures')
+            ? await footageOf(clips, { until: 0 })
+            : await footageOf(clips, { until });
+        } catch { c.footage = []; }
+      }));
+      const found = toRead.filter(c => c.footage?.length);
+      if (found.length) log(`footage: ${found.length} stor${found.length === 1 ? 'y has' : 'ies have'} a post set into an article, ${found.filter(c => c.footage.some(f => f.video)).length} with a video`);
+    }
     const report = readingReport(results);
     log(`\nread the article for ${report.read} of ${report.stories} stories`);
     for (const r of report.reasons) log(`  ! not read: ${r}`);

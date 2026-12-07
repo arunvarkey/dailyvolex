@@ -808,6 +808,28 @@ is built, tested when it is, and written up here when it lands.
    Bill): on a day when one subject fills the feeds, sharing its words is
    not being the same report. And a line that says "them" of people its
    card has not named.
+16. **The clips that are going round (2026-12-07).** The owner asked for
+   the videos travelling on X, Instagram and TikTok when they are the news.
+   Nothing here can look at those places: none lets a stranger ask what is
+   travelling, and TikTok is not in India at all. But a newsroom sets such a
+   post into its report, and the reports are read already — so the clips
+   this channel can find are the ones a newsroom found first, each attached
+   to a story two newsrooms carry. *Done, first step:* `lib/footage.mjs`
+   lists the posts set into the pages a build opens; `lib/embed.mjs` asks
+   X's own embed, for a post on X, whether it holds a video, how long, whose
+   and how many liked it; the story carries them as `footage`, and the
+   approval issue and the app say "Footage going round" beside it, with the
+   link and — for a wire's — the warning that it is the kind a page is
+   struck for. For the owner's eye only: nothing published is made from it.
+   Measured the day it was written (`probe-footage.mjs`): of 40 stories, 13
+   had a post in an article, X's embed answered 7 times of 7, and the only
+   videos were a wire's. *Next, and the owner's to ask for:* a request like
+   `/more` — `/clip india-3` — that takes the one clip the owner chose,
+   sets the channel's headline on it with the name of whoever filmed it, and
+   offers it as a Reel through the same approval. Not before the owner has
+   seen what "Footage going round" turns up on a day with something in it.
+   What it will not reach: a clip no newsroom has set into a report yet, and
+   the newsrooms that refuse to be read.
 
 ## What still grows
 

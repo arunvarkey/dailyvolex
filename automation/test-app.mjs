@@ -96,6 +96,13 @@ writeFileSync(join(ROOT, RU_DIR, 'caption-roundup-stories.txt'), 'Today in 6 sto
 writeFileSync(join(ROOT, RU_DIR, 'caption-roundup-video.txt'), 'Today in 30 seconds.\n\n1. One\n');
 writeFileSync(SPECIALS_FILE, JSON.stringify({ roundup: { id: RU_ID, dir: RU_DIR, kind: 'roundup',
   day: indiaToday, builtAt: roundup.builtAt } }, null, 2) + '\n');
+/* The real record may hold tonight's round-up already — the owner posts it
+   most evenings — and this test's round-up has its name. On 2026-12-07 the
+   frames went out at 8.54 pm India time and every run after it failed here:
+   the page said, rightly, that they were on Stories, and this looked for
+   the button to send them. For the length of the test the record has this
+   test's row for tonight's round-up and no other. */
+for (let i = ledger.length - 1; i >= 0; i--) if (ledger[i].edition === RU_ID) ledger.splice(i, 1);
 ledger.unshift({ title: 'Today in 30 seconds — a test', link: null, section: 'roundup', post: 'roundup-video',
   category: 'ROUND-UP', edition: RU_ID, cover: ruFrames[0], mediaId: '111', kind: 'video', as: 'story',
   permalink: 'https://www.instagram.com/stories/dailyvolex/111/', posted: new Date(Date.now() - 5 * 60000).toISOString() });
@@ -185,6 +192,15 @@ try {
     `${onBeat.length} on the beat`);
   ok('a story on the beat says so on its row, with the subject',
     await js(`[...document.querySelectorAll('#todayBody .tp-meta')].some(m => /our beat: /.test(m.textContent))`));
+  /* The clips going round (lib/footage.mjs): where a newsroom set a post
+     into its report, the story says so to the owner, with the way to it. */
+  const withFootage = edition.sections.flatMap(s => s.stories).filter(st => (st.footage || []).length);
+  ok('the sample edition has a story with a clip set into its article', withFootage.length > 0, `${withFootage.length} with footage`);
+  ok('it says so beside the story, with a link to the post and nothing fetched from it',
+    await js(`(() => { const a = [...document.querySelectorAll('#todayBody .today-footage a')];
+      return a.length > 0 && a.every(x => /^https:\\/\\/(x\\.com|www\\.instagram\\.com|www\\.tiktok\\.com)\\//.test(x.href) && x.target === '_blank')
+        && /Footage going round: X post by @/.test(a[0].closest('.today-footage').textContent)
+        && !document.querySelector('#todayBody iframe, #todayBody video[src*="twimg"]'); })()`));
   ok('the hours the channel posts in are the publisher’s own, in India’s time',
     await js(`!!window.__dvTiming && /India time/.test(window.__dvTiming.HOURS || '') && window.__dvTiming.WINDOWS.length === 3`));
 
