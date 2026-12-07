@@ -2977,7 +2977,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Interpol issues Red Corner Notice against gangster Ravi Rathi over Rohtak shooting that killed four”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Interpol issues Red Corner Notice against gangster Ravi Rathi over Rohtak shooting that killed four”. The card carries the photograph published with the report.",
+          "withdrawn": "its two newsrooms report two different men — one notice against Ravi Rathi, another sought against Shahzad Bhatti — and its picture is from the other man's story"
         },
         {
           "headline": "Bharat Forge-led consortium wins project to develop India's indigenous fifth-generation fighter jet AMCA: Report",
@@ -3082,21 +3083,14 @@
           "tier": "notable",
           "score": 8.2,
           "addedAt": "2026-12-07T16:01:56.187Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-25.jpg",
-            "credit": "Photo: News18",
-            "license": "publisher",
-            "pageUrl": "https://www.news18.com/india/bharat-forge-led-consortium-wins-mega-amca-project-to-build-indias-5th-gen-fighter-jet-ws-l-10456716.html",
-            "query": "(the feed)",
-            "url": "https://images.news18.com/ibnlive/uploads/2026/12/A-J-11BS-fighter-jet-performs-during-a-flying-display-at-the-China-International-Aviation-and-Aerosp-1-2026-12-985df1c39bd582878b7cd82e2c3cc360-1200x800.jpg",
-            "size": "1200×800",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bharat Forge-led consortium wins project to develop India's indigenous fifth-generation fighter jet AMCA: Report”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bharat Forge-led consortium wins project to develop India's indigenous fifth-generation fighter jet AMCA: Report”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -3406,22 +3400,6 @@
           "cover": "data/editions/2026-12-07-evening/india/22/slide-1.jpg",
           "alts": "data/editions/2026-12-07-evening/india/22/alt.json",
           "caption": "data/editions/2026-12-07-evening/caption-india-22.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-23",
-          "story": "Interpol issues Red Corner Notice against gangster Ravi Rathi over Rohtak shooting that killed four",
-          "files": [
-            "data/editions/2026-12-07-evening/india/23/slide-1.jpg",
-            "data/editions/2026-12-07-evening/india/23/slide-2.jpg",
-            "data/editions/2026-12-07-evening/india/23/slide-3.jpg",
-            "data/editions/2026-12-07-evening/india/23/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-07-evening/india/23/slide-1.jpg",
-          "alts": "data/editions/2026-12-07-evening/india/23/alt.json",
-          "caption": "data/editions/2026-12-07-evening/caption-india-23.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -6163,26 +6141,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Microsoft AI chief Mustafa Suleyman to AI labs: Stop building models if you cannot…”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Microsoft AI chief Mustafa Suleyman to AI labs: Stop building models if you cannot…”. The card carries the photograph published with the report.",
+          "withdrawn": "its headline stops at “if you cannot…”, and it is one man's view on one newsroom's word"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "tech-4",
-          "story": "Microsoft AI chief Mustafa Suleyman to AI labs: Stop building models if you cannot…",
-          "files": [
-            "data/editions/2026-12-07-evening/tech/4/slide-1.jpg",
-            "data/editions/2026-12-07-evening/tech/4/slide-2.jpg",
-            "data/editions/2026-12-07-evening/tech/4/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-07-evening/tech/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-07-evening/tech/4/alt.json",
-          "caption": "data/editions/2026-12-07-evening/caption-tech-4.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     },
     {
       "id": "sports",
@@ -6629,12 +6592,6 @@
             "The full 958-page report was published on Sunday, with previous redactions lifted."
           ],
           "readFrom": "Al Jazeera",
-          "more": [
-            [
-              "The findings are damning for senior City executives, including chairman Khaldoon Al Mubarak and chief executive Ferran Soriano, who the commission believes were fully aware of a scheme to disguise owner funding as sponsorship income.",
-              "But the commission said there was “no direct evidence” that City owner Sheikh Mansour bin Zayed Al Nahyan, vice president and deputy prime minister of the United Arab Emirates, was aware of the disguised funding scheme."
-            ]
-          ],
           "feedImage": null,
           "sources": [
             {
@@ -6663,7 +6620,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “English football regulator opens suitability probe into Man City officials”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “English football regulator opens suitability probe into Man City officials”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -6705,8 +6663,7 @@
           "files": [
             "data/editions/2026-12-07-evening/sports/5/slide-1.jpg",
             "data/editions/2026-12-07-evening/sports/5/slide-2.jpg",
-            "data/editions/2026-12-07-evening/sports/5/slide-3.jpg",
-            "data/editions/2026-12-07-evening/sports/5/slide-4.jpg"
+            "data/editions/2026-12-07-evening/sports/5/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-07-evening/sports/5/slide-1.jpg",
           "alts": "data/editions/2026-12-07-evening/sports/5/alt.json",
@@ -7507,7 +7464,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Research park to strengthen IIT Palakkad’s industry links”."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Research park to strengthen IIT Palakkad’s industry links”.",
+          "withdrawn": "a plan and what it is hoped to do, as SCIENCE, from one newsroom"
         }
       ],
       "posts": [
@@ -7522,20 +7480,6 @@
           "cover": "data/editions/2026-12-07-evening/science/1/slide-1.jpg",
           "alts": "data/editions/2026-12-07-evening/science/1/alt.json",
           "caption": "data/editions/2026-12-07-evening/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "science-5",
-          "story": "Research park to strengthen IIT Palakkad’s industry links",
-          "files": [
-            "data/editions/2026-12-07-evening/science/5/slide-1.jpg",
-            "data/editions/2026-12-07-evening/science/5/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-07-evening/science/5/slide-1.jpg",
-          "alts": "data/editions/2026-12-07-evening/science/5/alt.json",
-          "caption": "data/editions/2026-12-07-evening/caption-science-5.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -7559,6 +7503,7 @@
     "INDIA: \"Tamil Nadu Minister slams CBFC over muting A…\" — The headline says “slams” — a disagreement told as a fight. Every outlet carrying it uses wording like this.",
     "INDIA: \"Bharat Forge-led consortium wins project to …\" — The headline keeps this as somebody’s account; The Times of India states it as fact: “Bharat Forge-led consortium wins Rs 15,000 crore project to build India's fifth-gen fighter jet”.",
     "INDIA: \"Bharat Forge-led consortium wins project to …\" looks like a story you already posted today (“IRCTC Vande Bharat food rules: Why compulsory meal charges are facing criticism”). Posting it would be a second post about the same thing.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Norway's government limits future Arctic oil…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INTERNATIONAL: \"French holdout student protesters risk losin…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INTERNATIONAL: \"Polish teenager arrested for threatening to …\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
@@ -7570,7 +7515,6 @@
     "INTERNATIONAL: \"Free-marketeer Lisnard barges into French pr…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "BUSINESS: \"Accenture sacks Americas CEO John Walsh over…\" looks like a story you already posted today (“AI Smarter Than Humans Is Almost Here, Says OpenAI CEO Sam Altman”). Posting it would be a second post about the same thing.",
     "BUSINESS: \"SpiceJet auditors resign citing delays and l…\" looks like a story you already posted today (“SpiceJet Q4 Results: Net loss widens to Rs 705 crore; fundraise to put airline on ‘stable footing’, says MD Ajay Singh”). Posting it would be a second post about the same thing.",
-    "TECHNOLOGY: \"Microsoft AI chief Mustafa Suleyman to AI la…\" has only ONE newsroom behind it.",
     "SPORTS: \"Ben Mayes 175 from 158 seals series for Engl…\" has only ONE newsroom behind it.",
     "SPORTS: \"English football regulator opens suitability…\" has only ONE newsroom behind it.",
     "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
@@ -7578,11 +7522,9 @@
     "SCIENCE & HEALTH: \"Nigeria Ebola: WHO Confirms country is free …\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: \"Nigeria Ebola: WHO Confirms country is free …\" looks like a story you already posted today (“UN appeals for $37 billion aid for 2027 as Ebola, wars, climate change fuel needs”). Posting it would be a second post about the same thing.",
     "SCIENCE & HEALTH: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "SCIENCE & HEALTH: \"Research park to strengthen IIT Palakkad’s i…\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: moneycontrol: answered, with no stories in it",
-    "42 of 50 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "39 of 47 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-07T15:13:15.202Z",
+  "revisedAt": "2026-12-07T16:08:05.415Z",
   "toppedAt": "2026-12-07T16:01:56.187Z"
 }
