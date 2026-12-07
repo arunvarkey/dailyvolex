@@ -8181,5 +8181,71 @@ ok('and the word above the headline follows the desk',
   })());
 }
 
+/* ── The same post, on the Facebook Page ──────────────────────── */
+{
+  const { readiness, findPage, postToPage, whatGoes, captionForPage, redact, NEEDS, ALSO_ON_FACEBOOK } = await import('./lib/facebook.mjs');
+  const { record: recordIt } = await import('./lib/ledger.mjs');
+  const all = [...NEEDS, 'instagram_content_publish'];
+  const page = { id: 'page1', name: 'DailyVolex', access_token: 'PAGE-TOKEN-0123456789', tasks: ['CREATE_CONTENT'], instagram_business_account: { id: '99', username: 'dailyvolex' } };
+  const other = { id: 'page2', name: 'Another', access_token: 'x', tasks: ['CREATE_CONTENT'], instagram_business_account: { id: '77' } };
+  ok('it is on, because the owner asked', ALSO_ON_FACEBOOK === true);
+  ok('a credential that lists the Page and may post to it is ready',
+    readiness({ debug: { type: 'USER', scopes: all }, accounts: [page] }, '99').ready
+    && readiness({ debug: { type: 'USER', scopes: all }, accounts: [page] }, '99').page.name === 'DailyVolex'
+    && readiness({ debug: { type: 'USER', scopes: all }, accounts: [other, page] }, '99').ready);
+  ok('one that was not given leave to post, or sees no Page, is not — and it says which',
+    /pages_manage_posts/.test(readiness({ debug: { type: 'USER', scopes: all.filter(s => s !== 'pages_manage_posts') }, accounts: [page] }, '99').why)
+    && /pages_show_list/.test(readiness({ debug: { type: 'USER', scopes: ['instagram_content_publish'] }, accounts: [] }).why)
+    && /no Facebook Page can be seen/.test(readiness({ debug: null, accounts: [] }).why)
+    && /none of the Facebook Pages/.test(readiness({ debug: { type: 'USER', scopes: all }, accounts: [other] }, '99').why)
+    && /not known which/.test(readiness({ debug: { type: 'USER', scopes: all }, accounts: [other, page] }).why)
+    && /may not create posts/.test(readiness({ debug: { type: 'USER', scopes: all }, accounts: [{ ...page, tasks: ['ANALYZE'] }] }, '99').why)
+    && /no longer valid/.test(readiness({ debug: { type: 'USER', is_valid: false, scopes: all }, accounts: [page] }, '99').why));
+  ok('a Page’s own credential is the Page', readiness({ debug: { type: 'PAGE' }, me: page }, '99').ready
+    && !readiness({ debug: { type: 'PAGE' }, me: page }, '55').ready);
+  ok('the Page is found, with its own credential, from a person’s — or is the credential itself', await (async () => {
+    const person = async (path) => (path === 'debug_token' ? { data: { type: 'USER', scopes: all } }
+      : path === 'me' ? Promise.reject(new Error('nonexisting field')) : { data: [other, page] });
+    const itself = async (path) => (path === 'debug_token' ? Promise.reject(new Error('(#100) You must provide an app access token'))
+      : path === 'me' ? { id: 'page1', name: 'DailyVolex', instagram_business_account: { id: '99' } } : { data: [] });
+    const none = async (path) => (path === 'debug_token' ? Promise.reject(new Error('refused')) : path === 'me' ? Promise.reject(new Error('refused')) : { data: [] });
+    const a = await findPage('USER-TOKEN-0123456789', '99', { get: person });
+    const b = await findPage('PAGE-TOKEN-0123456789', '99', { get: itself });
+    const c = await findPage('ANY-TOKEN-0123456789', '99', { get: none });
+    return a.id === 'page1' && a.token === 'PAGE-TOKEN-0123456789' && b.id === 'page1' && b.token === 'PAGE-TOKEN-0123456789' && /no Facebook Page/.test(c.why);
+  })());
+  ok('what goes: cards as photographs, a Reel as a film, and Stories not yet',
+    whatGoes({ kind: 'carousel', urls: ['a', 'b'] }).kind === 'photos' && whatGoes({ kind: 'video', urls: ['a'] }).kind === 'video'
+    && whatGoes({ kind: 'reel', urls: ['a'] }).kind === 'video' && whatGoes({ kind: 'carousel', as: 'story', urls: ['a'] }).kind === null
+    && /Stories/.test(whatGoes({ kind: 'video', as: 'story', urls: ['a'] }).why));
+  ok('a post is put on the Page as its cards together, each with its description', await (async () => {
+    const sent = [];
+    const post = async (path, params) => { sent.push({ path, params }); return { id: path.endsWith('/photos') ? `ph${sent.length}` : 'page1_post9' }; };
+    const get = async () => ({ permalink_url: 'https://www.facebook.com/dailyvolex/posts/9' });
+    const done = await postToPage({ id: 'page1', token: 'T' }, { kind: 'carousel', urls: ['u1', 'u2'], caption: 'Headline.\n\nFollow @dailyvolex.', alts: ['one', 'two'] }, { post, get });
+    const feed = sent[2];
+    return done.id === 'page1_post9' && done.permalink === 'https://www.facebook.com/dailyvolex/posts/9' && sent.length === 3
+      && sent[0].path === 'page1/photos' && sent[0].params.published === 'false' && sent[0].params.alt_text_custom === 'one' && sent[1].params.url === 'u2'
+      && feed.path === 'page1/feed' && feed.params['attached_media[0]'] === '{"media_fbid":"ph1"}' && feed.params['attached_media[1]'] === '{"media_fbid":"ph2"}'
+      && feed.params.message === 'Headline.\n\nFollow DailyVolex.'
+      && (await postToPage({ id: 'page1', token: 'T' }, { kind: 'carousel', as: 'story', urls: ['u1'] }, { post, get })).skipped;
+  })());
+  ok('the caption is the same words, with the channel named in words', captionForPage('Follow @dailyvolex for more.\n\n#dailyvolex') === 'Follow DailyVolex for more.\n\n#dailyvolex');
+  ok('nothing Meta says back is printed with a credential in it',
+    redact('bad access_token=abc123456789 and abc123456789 again', 'abc123456789') === 'bad access_token=*** and *** again'
+    && redact('quotes PAGE-TOKEN-0123456789', 'x', 'PAGE-TOKEN-0123456789') === 'quotes ***');
+  ok('where a post is on Facebook is kept in the record, beside Instagram’s', (() => {
+    const story = { headline: 'Bridge gives way in Morbi, 12 dead', display: 'Bridge gives way in Morbi, 12 dead', category: 'INDIA', source: 'A · B', link: 'https://x.example/b' };
+    const edition = { id: '2026-12-07-evening', kind: 'daily', sections: [{ id: 'india', label: 'INDIA', stories: [story],
+      posts: [{ kind: 'carousel', id: 'india-1', story: story.display, files: ['f1.jpg'], caption: 'c', alts: 'a' }] }] };
+    const decided = plan(edition, '/approve india-1', { owner: 'o', repo: 'r', sha: 'abc' });
+    const withFb = recordIt({ posted: [] }, { edition, plan: decided, published: [{ post: 'india-1', kind: 'carousel', section: 'india', mediaId: '1',
+      permalink: 'https://www.instagram.com/p/A/', facebook: { id: 'page1_post1', permalink: 'https://www.facebook.com/dailyvolex/posts/1' } }] }).posted[0];
+    const without = recordIt({ posted: [] }, { edition, plan: decided, published: [{ post: 'india-1', kind: 'carousel', section: 'india', mediaId: '1', facebookError: 'refused' }] }).posted[0];
+    return withFb.fbId === 'page1_post1' && withFb.fbPermalink === 'https://www.facebook.com/dailyvolex/posts/1' && withFb.mediaId === '1'
+      && !('fbId' in without) && without.mediaId === '1';
+  })());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -25,6 +25,12 @@
  * --comment-on attaches a correction to the post it corrects, so that anyone
  * who finds the wrong post finds the correction with it.
  *
+ * THE FACEBOOK PAGE. A post that has gone to Instagram is then put on the
+ * Facebook Page linked to the account, with the same credential, in this
+ * same step (lib/facebook.mjs). After, never before or instead: it is asked
+ * once Instagram's receipt is written down, and whatever goes wrong there
+ * is said and passed over. It cannot stop or fail an Instagram post.
+ *
  * Instagram requires the image to be fetchable from a public URL — it pulls
  * the file itself rather than accepting an upload — which is why the graphic
  * is published to GitHub Pages first.
@@ -34,6 +40,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 import { sleepUntil } from './lib/wait.mjs';
+import { ALSO_ON_FACEBOOK, findPage, postToPage, whatGoes, redact as withoutSecrets } from './lib/facebook.mjs';
 const GRAPH = 'https://graph.facebook.com/v21.0';
 
 function arg(name, fallback) {
@@ -63,6 +70,52 @@ async function graph(path, params, method = 'POST') {
       + (e.code ? ` [code ${e.code}]` : ''));
   }
   return json;
+}
+
+/* The same post, on the Facebook Page linked to the account — after
+ * Instagram has taken it and the receipt is written (lib/facebook.mjs).
+ *
+ * Everything in here is caught. The Page is looked for once in a run; if
+ * the credential cannot see one or may not post to it, that is said once
+ * and no more is asked. What Meta says back is printed without the
+ * credential in it.
+ */
+let thePage;          // undefined: not looked for yet · null: none to post to
+// (The clock is stopped when the answer comes: left running, it would keep
+// the publisher alive for three minutes after every post.)
+const within = (promise, ms, what) => {
+  let clock;
+  return Promise.race([promise,
+    new Promise((_, no) => { clock = setTimeout(() => no(new Error(`${what} took longer than ${Math.round(ms / 1000)} seconds`)), ms); }),
+  ]).finally(() => clearTimeout(clock));
+};
+async function alsoOnFacebook(spec, { userId, token, mediaId }) {
+  if (!ALSO_ON_FACEBOOK) return;
+  const goes = whatGoes(spec);
+  if (!goes.kind) { console.log(`Facebook: not put there — ${goes.why}`); return; }
+  const get = (path, params) => graph(path, params, 'GET');
+  const post = (path, params) => graph(path, params);
+  const said = e => withoutSecrets(String(e?.message || e).replace(/^Instagram API/, 'Meta'), token, thePage?.token);
+  try {
+    if (thePage === undefined) {
+      const found = await within(findPage(token, userId, { get }), 30000, 'finding the Page');
+      thePage = found.why ? null : found;
+      console.log(found.why
+        ? `Facebook: not posted there — ${found.why}. The Instagram post is out and is not affected.`
+        : `Facebook: the Page “${found.name}” is the one linked to the account`);
+    }
+    if (!thePage) return;
+    // A film, from the address that serves it as one (as for Instagram).
+    const video = goes.kind === 'video' ? ((await sameFileOnTheSite(spec.urls[0])) || spec.urls[0]) : null;
+    const done = await within(postToPage(thePage, spec, { get, post, video }), 180000, 'posting to the Page');
+    if (done.skipped) { console.log(`Facebook: not put there — ${done.skipped}`); return; }
+    console.log(`Facebook: posted — ${done.permalink || done.id}`);
+    await amendPublished(mediaId, { facebook: { id: done.id, permalink: done.permalink || null, postedAt: new Date().toISOString() } });
+  } catch (e) {
+    if (thePage === undefined) thePage = null;       // the Page could not be asked for: not again this run
+    console.warn(`Facebook: this one did not go there — ${said(e)}. The Instagram post is out and is not affected.`);
+    try { await amendPublished(mediaId, { facebookError: said(e).slice(0, 300) }); } catch { /* the receipt is Instagram's */ }
+  }
 }
 
 /* A container is not ready the moment it is created; publishing too early
@@ -280,6 +333,8 @@ async function publishOne(spec, { userId, token, dryRun }) {
       console.log('    alt: ' + (alts[n] || '(none — this slide would publish without a description)'));
     }
     console.log('caption:\n' + caption);
+    if (ALSO_ON_FACEBOOK && whatGoes(spec).kind)
+      console.log(`and then the same on the Facebook Page linked to the account (${whatGoes(spec).kind}), if the credential may post there`);
     return null;
   }
 
@@ -353,6 +408,10 @@ async function publishOne(spec, { userId, token, dryRun }) {
     section: section || null, corrects: commentOn || null,
     postedAt: new Date().toISOString(),
   });
+
+  // …and then the Facebook Page. After the receipt above, so that nothing
+  // that happens there can lose it; and it throws nothing.
+  await alsoOnFacebook(spec, { userId, token, mediaId: published.id });
 
   // A correction is attached to the post it corrects, so anyone who finds the
   // wrong post finds the correction with it. A new post on its own reaches
@@ -492,6 +551,18 @@ async function recordPublished(entry) {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(all, null, 2) + '\n', 'utf8');
   console.log(`recorded in ${path}`);
+}
+
+/* Add to the receipt of a post that has gone out — what the Facebook Page
+   gave back for it. The receipt is found by Instagram's media id. */
+async function amendPublished(mediaId, more) {
+  const path = arg('record', 'work/published.json');
+  let all = [];
+  try { all = JSON.parse(await readFile(path, 'utf8')); } catch { return; }
+  const entry = Array.isArray(all) ? all.find(e => e.mediaId === mediaId) : null;
+  if (!entry) return;
+  Object.assign(entry, more);
+  await writeFile(path, JSON.stringify(all, null, 2) + '\n', 'utf8');
 }
 
 main().catch(err => { console.error('publish failed:', err.message); process.exit(1); });

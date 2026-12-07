@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Finds the day's news, renders it with the DailyVolex app, and asks before posting.",
   "scripts": {
-    "test": "node automation/test.mjs && node automation/test-token.mjs",
+    "test": "node automation/test.mjs && node automation/test-token.mjs && node automation/test-publish.mjs",
     "test:all": "npm test && npm run build:sample && node automation/test-workflows.mjs && node automation/test-cards.mjs && node automation/test-clip.mjs && node automation/test-app.mjs && node automation/test-push.mjs",
     "build:sample": "node automation/shortlist.mjs --fixtures --quiet && node automation/render.mjs --ratio 4:5 && node automation/caption.mjs --all",
     "shortlist": "node automation/shortlist.mjs",

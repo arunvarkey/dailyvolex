@@ -69,6 +69,21 @@ ok('publishing requires an open issue', /issue\.state == 'open'/.test(cond));
 const secretSteps = (a?.jobs?.publish?.steps || [])
   .filter(s => JSON.stringify(s.env || {}).includes('IG_'));
 ok('exactly one step is given the Instagram secrets', secretSteps.length === 1, `${secretSteps.length}`);
+/* Facebook is posted to by that same step, with that same credential, after
+   Instagram (lib/facebook.mjs; automation/test-publish.mjs holds the order).
+   No second secret, and no second place that can post. */
+ok('posting to the Facebook Page added no secret and no step', (() => {
+  const text = fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8');
+  const named = [...text.matchAll(/secrets\.([A-Z_]+)/g)].map(m => m[1]).filter(n => n !== 'GITHUB_TOKEN');
+  return [...new Set(named)].sort().join() === 'IG_ACCESS_TOKEN,IG_USER_ID' && !/FB_|FACEBOOK_/.test(text)
+    && secretSteps.length === 1 && /publish\.mjs --plan/.test(secretSteps[0].run || '');
+})());
+ok('the Facebook check reads and cannot post', (() => {
+  const text = fs.readFileSync(join(ROOT, '.github/workflows/facebook-check.yml'), 'utf8');
+  const script = fs.readFileSync(join(ROOT, 'automation/facebook-check.mjs'), 'utf8');
+  return !/publish\.mjs/.test(text) && !/IG_USER_ID/.test(text) && /contents: read/.test(text) && !/contents: write|issues: write/.test(text)
+    && !/method:\s*'POST'|postToPage|\bpost\(/.test(script);
+})());
 
 /* ── An approval waits for a good time, inside its own run ───────
  *

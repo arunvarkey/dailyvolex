@@ -42,7 +42,7 @@ let type = String(debug?.type || '').toUpperCase();
    is. A person's name is theirs and is never printed; a Page's is on the
    Page. */
 let node = null;
-try { node = String((await get('me', { metadata: '1', fields: 'metadata{type}', access_token: token })).metadata?.type || '').toLowerCase() || null; }
+try { node = String((await get('me', { metadata: '1', access_token: token })).metadata?.type || '').toLowerCase() || null; }
 catch (e) { said.push(`what it speaks for could not be read: ${e.message}`); }
 if (node) console.log(`It speaks for: a ${node}.`);
 try { me = await get('me', { fields: 'id,name,instagram_business_account{username}', access_token: token }); }

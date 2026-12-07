@@ -855,6 +855,32 @@ is built, tested when it is, and written up here when it lands.
    two-newsroom story to hang on, which it has.
    What it will not reach: a clip no newsroom has set into a report yet, and
    the newsrooms that refuse to be read.
+17. **The Facebook Page (2026-12-07).** The owner asked for every post to
+   go to Facebook as well, at the same time. *Built:* `lib/facebook.mjs` and
+   a dozen lines in `automation/publish.mjs`. A post that has just gone to
+   Instagram is put on the Facebook Page linked to the account — its cards
+   as one post of photographs with the same caption and each card's
+   description, a Reel as a film — by the same step, with the same
+   credential (a person's is exchanged for the Page's own, which Meta hands
+   over with the list of Pages). *What it cannot do:* stop, delay or fail an
+   Instagram post. It is asked after Instagram's receipt is written; it is
+   wholly caught; what the Page gave back, or why it refused, is added to
+   that receipt and the record keeps `fbId`/`fbPermalink` beside
+   Instagram's. If Instagram refuses, nothing goes to Facebook instead. No
+   second secret and no second step: `approve.yml` is unchanged, and a test
+   holds it to that. Tested against a Meta that is not Meta
+   (`automation/test-publish.mjs`, with `fixtures/fake-meta.mjs` standing in
+   for fetch — the publisher has no switch that could point a real
+   credential elsewhere).
+   *Not working yet, and why:* the credential in use was made for Instagram
+   alone. `facebook-check.yml` (reads, cannot post) says it can see no
+   Page. Until the owner makes one that includes the Page — with
+   `pages_show_list`, `pages_read_engagement` and `pages_manage_posts`
+   beside the Instagram permissions — and puts it in the same secret, every
+   post says once "Facebook: not posted there" and goes to Instagram as it
+   always has. *Next:* the round-up's Stories on the Page, the comment that
+   pins a correction to the post it corrects, and "also on Facebook" on the
+   app's Posted page.
 
 ## What still grows
 
