@@ -7716,5 +7716,53 @@ ok('and the word above the headline follows the desk',
                 items: [it('Kerala clears ferry link between Kochi and Lakshadweep', 'The Hindu')] }) === 'india');
 }
 
+/* ── The 10 am update (2026-12-07) ────────────────────────────────
+ * Three withdrawn, one post put right. The rule for each.
+ */
+{
+  const { makeHeadline: mk, categoryFor: label } = await import('./lib/headline.mjs');
+  const { sameStory: same, rejectionReason: why, standsOnOneNewsroom: stands } = await import('./lib/select.mjs');
+  const { citesANewsroom: cites } = await import('./lib/voice.mjs');
+  const now = Date.now();
+
+  ok('the end of a sentence is not its author',
+    mk('Who Is Neal Katyal, Indian-Origin Lawyer Roped In By Nvidia To Defend Jensen Huang').display
+      === 'Who Is Neal Katyal, Indian-Origin Lawyer Roped In By Nvidia To Defend Jensen Huang'
+    && mk('Road Built By Villagers Opens In Odisha After Ten Years').display === 'Road Built By Villagers Opens In Odisha After Ten Years'
+    // A byline after the headline has ended still goes.
+    && mk('Is the rally in bank stocks over? By Investing.com').display === 'Is the rally in bank stocks over?');
+
+  ok('where and when are the frame of a story, not its subject',
+    !same('Japan’s biggest IPO of 2026 suspended after cyberattack',
+          'Japan’s biggest retail hit of 2026? Collectible toys packaged with sweets', 0.2)
+    && same('Bain-backed software firm WHI pulls IPO after cyberattack', 'Cyberattack disrupts Bain-backed software firm WHI IPO plan: Sources', 0.2)
+    && same('Japan raises interest rates for the first time in a decade', 'Bank of Japan lifts rates, yen jumps', 0.2)
+    // …and two all-but-identical headlines about two countries are one report.
+    && same('Four killed by Russian attacks on Ukraine, Zelenskiy says', 'At least four people killed in Russian attack on Ukraine', 0.5));
+
+  ok('a live page’s headline, with the tail it puts on every line, is not a story',
+    why({ title: 'Russia wants to ‘destroy’ Britain’s financial markets, Ukrainian president warns ahead of meeting with Burnham – UK politics live',
+          source: 'The Guardian', published: now }, { now }) === 'not news'
+    && why({ title: 'Residents can now watch the launch live from the beach', source: 'The Hindu', published: now }, { now }) === null
+    && why({ title: 'Kerala clears ferry link between Kochi and Lakshadweep - a first', source: 'The Hindu', published: now }, { now }) === null);
+
+  ok('a newspaper named after the telling is still a newspaper named',
+    cites('Zelenskiy told the Telegraph newspaper that Putin hated Britain.')
+    && cites('In an interview with the Asahi Shimbun daily, the minister said talks had stalled.')
+    && !cites('She told the Kerala High Court on Monday that the order was illegal.') && !cites('He told the court that he was innocent.'));
+
+  ok('the word above a headline follows the desk a general story was moved to',
+    label('world', 'Anthropic boss backs global AI pause if China included', 'tech') === 'TECHNOLOGY'
+    && label('india', 'ISRO tests a reusable launch vehicle', 'science') === 'SCIENCE'
+    && label('markets-india', 'Sensex ends 300 points higher', 'business') === 'INDIA MARKETS'
+    && label('india', 'Kerala clears ferry link between Kochi and Lakshadweep', 'india') === 'INDIA');
+
+  ok('what somebody announces about itself is not news on one newsroom’s word',
+    !stands('9 in 10 Indian health studies link air pollution to adverse health outcomes; Pacific OneHealth launches Till the Air Clears', ['TheWire.in'])
+    && !stands('Blur India Cosmetics Raises Funds in a Seed Round', ['The Hindu'])
+    && stands('Oregon blackbirds strike gopher snake model 80+ times, rattlesnake just once', ['Times of India'])
+    && stands('Kerala Blasters overcome Churchill fightback to extend unbeaten run to four matches', ['Hindustan Times']));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -223,7 +223,9 @@ const CITED_AS_A_SOURCE = new RegExp(
    reported", "the newspaper Le Monde said", "broadcaster NRK reported". */
 const CITED_BY_KIND = new RegExp('\\b(?:daily|newspaper|broadcaster|news agency|news site|news website|news outlet|news channel|news portal|magazine|weekly|tabloid)\\s+'
   + '(?:the\\s+)?[A-Z][\\w’\'-]+(?:\\s+[A-Z][\\w’\'-]+){0,2}\\s+(?:reported|reports|said|says|quoted|cited|wrote|claimed)\\b'
-  + '|\\b(?:reported|said|according to|told|quoted by)\\s+(?:the\\s+)?(?:\\w+\\s+)?(?:daily|newspaper|broadcaster|magazine|weekly|tabloid|news (?:agency|site|website|outlet|channel|portal))\\s+[A-Z]');
+  + '|\\b(?:reported|said|according to|told|quoted by)\\s+(?:the\\s+)?(?:\\w+\\s+)?(?:daily|newspaper|broadcaster|magazine|weekly|tabloid|news (?:agency|site|website|outlet|channel|portal))\\s+[A-Z]'
+  // …or the other way about: "told the Telegraph newspaper that…".
+  + '|\\b(?:told|tells|according to|quoted by|cited by|reported by|interview with)\\s+(?:the\\s+)?[A-Z][\\w’\'-]+(?:\\s+[A-Z][\\w’\'-]+)?\\s+(?:newspaper|daily|magazine|weekly|broadcaster|news agency|news site|news website|news channel|tabloid)\\b');
 export function citesANewsroom(line) {
   const text = String(line || '');
   return CITED_RE.test(text) || CITED_AS_A_SOURCE.test(text) || CITED_BY_KIND.test(text);

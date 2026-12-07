@@ -183,6 +183,10 @@ const JUNK = [
    * after the blast" and "Live music returns to the city" keep their place. */
   /\blive\s*[:|]/i,
   /\blive\s+[-–—]\s/i,
+  // …or as the tail a live page puts on whatever its latest line is:
+  // "Russia wants to ‘destroy’ Britain’s financial markets, Ukrainian
+  // president warns ahead of meeting with Burnham – UK politics live".
+  /\s[-–—]\s[^–—]{0,40}\blive\s*$/i,
   /\blive\s+(updates?|blog|coverage|tracker|reporting|stream)\b/i,
   /[[(]\s*live\s*[\])]/i,
   /\bas it happened\b/i,
@@ -608,10 +612,28 @@ const INSTITUTIONS = new Set(('supreme court courts high judge judges bench just
 /* Do two headlines have anything in common that says what happened? A word
    that is not an institution's name and not just a verb — or a figure of
    two digits or more, which two reports of one event are both handed. */
+/* Where and when are the frame of a story, not its subject. "Japan's
+   biggest IPO of 2026 suspended after cyberattack" and "Japan's biggest
+   retail hit of 2026? Collectible toys packaged with sweets" share a
+   country, a year and a superlative — and were one story, with the toys
+   printed under the IPO. Two reports of one thing share the thing. */
+const A_YEAR = /^(?:19|20)\d{2}$/;
+const A_COUNTRY = new Set(('india china japan russia ukraine pakistan bangladesh nepal lanka bhutan myanmar afghanistan iran iraq israel'
+  + ' gaza syria lebanon turkey egypt saudi qatar uae britain england scotland ireland france germany italy spain portugal poland'
+  + ' netherlands sweden norway denmark finland greece hungary canada mexico brazil argentina chile colombia peru venezuela cuba'
+  + ' australia zealand indonesia malaysia singapore thailand vietnam philippines korea taiwan nigeria kenya ethiopia sudan congo'
+  + ' ghana uganda tanzania africa europe asia america american british chinese japanese russian indian pakistani french german').split(' '));
 export function sharesMoreThanAnInstitution(a, b) {
   const A = keyWords(a);
+  /* Unless they are nearly the same headline: "Four killed by Russian
+     attacks on Ukraine, Zelenskiy says" and "At least four people killed in
+     Russian attack on Ukraine" share little but the two countries, and are
+     one report. Measured on 409 pairs of reports inside one story: with
+     this, the frame parts the toys from the IPO and nothing else. */
+  const framed = similarity(a, b) < 0.6;
   for (const w of keyWords(b)) {
     if (!A.has(w) || INSTITUTIONS.has(w)) continue;
+    if (framed && (A_YEAR.test(w) || A_COUNTRY.has(w))) continue;
     // Nor a word that is in every other headline and names nothing:
     // "illegal" and "held" put a former police officer's arrest in Pakistan
     // and a parking-fee racket in Chandni Chowk together as one story.
@@ -645,6 +667,11 @@ const NOT_A_SUBJECT = new Set(('one two three four five six seven eight nine ten
   + ' updates reported amid ahead back away along least over nearly almost another other').split(' '));
 /* Words that describe and do not name. */
 const DESCRIBES = new Set(('illegal legal alleged fake false new old former senior junior big huge massive fresh final'
+  // How big a thing is said to be is not what it is: "Japan's biggest IPO
+  // of 2026 suspended after cyberattack" and "Japan's biggest retail hit of
+  // 2026? Collectible toys packaged with sweets" were one story, and the
+  // toys were printed under the IPO.
+  + ' biggest largest smallest highest lowest best worst first last latest top major key record'
   + ' high low special public private national international local foreign political official young small'
   + ' second third fourth fifth early late recent long short full free open close closed').split(' '));
 export function sharesASubject(a, b) {
@@ -1292,11 +1319,16 @@ const NOT_ON_ONE_SAY_SO = new RegExp([
 const WHO_GOVERNS = new RegExp('\\b(?:Govt|Government|Minister|Ministry|CM|Chief Minister|PM|Prime Minister|President|Centre|Cabinet|NITI Aayog|Parliament|MPs?|MLAs?|Lok Sabha|Rajya Sabha|Assembly)\\b'
   + '|\\b(?:govt|government|minister|ministry|lawmakers?|scheme|yojana|court|police|tribunal)\\b');
 const WHO_WANTS_WHAT = /\b(?:calls? for|demands?|flags|slams?|accuses?|alleges?|sacked|suspended|arrested|booked|deaths?|killed|dies)\b/i;
+/* Nor what somebody announces about itself. "…; Pacific OneHealth launches
+   Till the Air Clears" was offered as HEALTH from one site that prints such
+   announcements: on one newsroom's word a launch is the launcher speaking.
+   A launch that is news has a second newsroom. */
+const ITS_OWN_NEWS = /\b(?:launch(?:es|ed)?|unveil(?:s|ed)?|announc(?:es|ed)|introduc(?:es|ed)|rolls? out|debuts?|inaugurat(?:es|ed)|partners? with|ties? up with|raises? (?:funds|\$|rs|₹)|conferred|felicitated|honou?red with)\b/i;
 /* …and never the government's own broadcaster on its own. */
 const ITS_OWN_VOICE = new Set(['Government of India']);
 export function standsOnOneNewsroom(title, sources = []) {
   const t = String(title || '');
-  if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t)) return false;
+  if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t)) return false;
   return !(sources || []).some(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner));
 }
 

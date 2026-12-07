@@ -27,8 +27,14 @@ import { losesAttribution } from './narrative.mjs';
 /* Outlet furniture that carries no information. */
 const TRAILING_SOURCE = /\s*[|–—-]\s*(reuters|bloomberg|cnbc|coindesk|cointelegraph|decrypt|the block|economic times|moneycontrol|mint|livemint|business standard|ndtv profit|et now|the hindu|times of india|investing\.com|cryptoticker|yahoo finance|bbc news|al jazeera|ndtv)\s*$/i;
 
-/* Some outlets append their own byline: "… today? By Investing.com". */
-const TRAILING_BYLINE = /\s+[Bb]y\s+[A-Z][\w.&' -]{2,30}\s*$/;
+/* Some outlets append their own byline: "… today? By Investing.com".
+ *
+ * Only after the headline has ended — a full stop, a question mark, a dash
+ * — and only a name: one to three capitalised words. It used to be any
+ * "By" and thirty characters, and "Who Is Neal Katyal, Indian-Origin Lawyer
+ * Roped In By Nvidia To Defend Jensen Huang" was offered as "…Lawyer Roped
+ * In": the end of the sentence, taken for its author. */
+const TRAILING_BYLINE = /(?<=[?!.:|–—-])\s+[Bb]y\s+[A-Z][\w.&'’-]*(?:\s+[A-Z][\w.&'’-]*){0,2}\s*$/;
 
 /* Furniture that carries no information and can go.
  *
@@ -330,6 +336,14 @@ export function categoryFor(topic, headline, section = null) {
   if (section === 'india' && topic !== 'india') return 'INDIA';
   // Moved to the sports desk by who reported it: the word follows the desk.
   if (section === 'sports' && topic !== 'sports') return 'SPORTS';
+  // …and so for any subject's desk a story from a general feed was moved
+  // to: "Anthropic boss backs global AI pause…" was on the technology desk
+  // under the words WORLD NEWS.
+  const general = topic === 'india' || topic === 'world' || topic === 'top' || !topic;
+  if (general && section === 'tech') return 'TECHNOLOGY';
+  if (general && section === 'science') return 'SCIENCE';
+  if (general && section === 'business') return 'BUSINESS';
+  if (general && section === 'entertainment') return 'ENTERTAINMENT';
   // Re-filed between technology and science by what it is about: the word
   // above the headline follows the desk, not the feed.
   if (section === 'science' && topic === 'tech') return 'SCIENCE';
