@@ -68,6 +68,69 @@ async function fetchFile(url, to, { fetchImpl = fetch, timeoutMs = 90_000 } = {}
   } finally { clearTimeout(timer); }
 }
 
+/* The Reel itself: the clip fetched (or handed over), measured, set into
+ * the frame, and a still taken. Nothing here knows about an edition or an
+ * offer — automation/probe-clip.mjs makes a trial with it that is neither.
+ *
+ *   number    the post's number on X — asked of X's embed — or
+ *   clipFile  a film already on disk (the tests)
+ *   check     ({ by, video, seconds }) → why not, or null: asked once X has
+ *             said whose the post is and what is in it
+ *   out, cover  where the film and its still go, from `root`
+ *
+ * Returns { by, seconds } or { why }.
+ */
+export async function buildReel(root, { number = null, clipFile = null, by = '', headline, kicker, out, cover, name = 'clip',
+                                        check = () => null, fetchImpl } = {}) {
+  const work = join(root, 'work', 'clip');
+  const raw = join(work, `${name}-in.mp4`);
+  if (clipFile) {
+    await mkdir(work, { recursive: true });
+    await writeFile(raw, await readFile(join(root, clipFile)));
+  } else {
+    if (!number) return { why: 'that clip’s address has no post number in it' };
+    const a = await askX(number, { ...(fetchImpl ? { fetchImpl } : {}), timeoutMs: 10_000 });
+    if (!a.answered) return { why: `X did not answer for that post just now (${a.why}) — ask again in a few minutes` };
+    by = a.by || by;
+    const why = check({ by, video: a.video, seconds: a.seconds });
+    if (why) return { why };
+    const file = pickFile(a.files);
+    if (!file) return { why: 'that post’s video cannot be had as a file' };
+    try { await fetchFile(file.url, raw, { ...(fetchImpl ? { fetchImpl } : {}) }); }
+    catch (err) { return { why: `the clip could not be fetched (${String(err?.message || err).slice(0, 80)}) — ask again in a few minutes` }; }
+  }
+
+  const film = measure(raw);
+  if (!film || !film.w || !film.h) return { why: 'what came back is not a film that can be read' };
+  if (film.seconds > CLIP_MAX) return { why: `that clip runs ${Math.round(film.seconds)} seconds — a Reel is ${CLIP_MAX} at most, and a clip is not cut to fit` };
+  if (film.seconds < CLIP_MIN) return { why: `that clip runs ${film.seconds} seconds — a Reel is ${CLIP_MIN} at least` };
+
+  const box = boxFor(film.w, film.h);
+  const frame = join(work, `${name}-frame.png`);
+  const { server, port } = await serve(root);
+  try {
+    const q = frameQuery({ headline, kicker, credit: creditFor(by), box });
+    let drawn = null;
+    // The fonts are fetched; a frame in a fallback face is drawn again.
+    for (let tries = 0; tries < 3; tries++) {
+      drawn = await renderUrl(`http://127.0.0.1:${port}/automation/clip-frame.html?${q}`, 7 + tries, { quality: 0 });
+      if (drawn.fontsOk !== false) break;
+    }
+    if (drawn.jsErrors?.length) throw new Error(`the frame did not draw cleanly: ${drawn.jsErrors[0]}`);
+    if (drawn.dims.w !== 1080 || drawn.dims.h !== 1920) throw new Error(`the frame is ${drawn.dims.w}×${drawn.dims.h}`);
+    await writeFile(frame, drawn.bytes);
+  } finally { server.close(); }
+
+  await mkdir(dirname(join(root, out)), { recursive: true });
+  run('ffmpeg', clipArgs({ frame, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound }));
+  const made = measure(join(root, out));
+  if (!made || made.w !== 1080 || made.h !== 1920) throw new Error('the Reel did not come out 1080×1920');
+  const size = (await stat(join(root, out))).size;
+  if (size > MOST_OUT) { await rm(join(root, out), { force: true }); return { why: `the Reel came out at ${Math.round(size / 1048576)} MB — too large to keep` }; }
+  run('ffmpeg', coverArgs({ film: join(root, out), seconds: made.seconds, out: join(root, cover) }));
+  return { by, seconds: made.seconds, bytes: size, clip: film };
+}
+
 /* `ask` is what lib/revise.mjs made of the owner's words: { what: 'clip',
  * post, which }. `clipFile` is a film already on disk, for a run with no
  * network (the tests): X is not asked and nothing is fetched.
@@ -89,62 +152,19 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
 
   const pick = pickClip(story, ask.which ?? null);
   if (pick.why) return no(pick.why);
-  let by = pick.clip.by || '';
-  const work = join(root, 'work', 'clip');
-  const raw = join(work, `${clipId}-in.mp4`);
-
-  if (clipFile) {
-    await mkdir(work, { recursive: true });
-    await writeFile(raw, await readFile(join(root, clipFile)));
-  } else {
-    const number = postNumber(pick.clip.url);
-    if (!number) return no('that clip’s address has no post number in it');
-    const a = await askX(number, { ...(fetchImpl ? { fetchImpl } : {}), timeoutMs: 10_000 });
-    if (!a.answered) return no(`X did not answer for that post just now (${a.why}) — ask again in a few minutes`);
-    by = a.by || by;
-    // Asked again now, of the post itself: a build that was not answered
-    // did not know whose it was.
-    const why = whyNotThisClip({ ...pick.clip, by, whose: whoseIs(by), video: a.video, seconds: a.seconds ?? pick.clip.seconds });
-    if (why) return no(why);
-    const file = pickFile(a.files);
-    if (!file) return no('that post’s video cannot be had as a file');
-    try { await fetchFile(file.url, raw, { ...(fetchImpl ? { fetchImpl } : {}) }); }
-    catch (err) { return no(`the clip could not be fetched (${String(err?.message || err).slice(0, 80)}) — ask again in a few minutes`); }
-  }
-
-  const film = measure(raw);
-  if (!film || !film.w || !film.h) return no('what came back is not a film that can be read');
-  if (film.seconds > CLIP_MAX) return no(`that clip runs ${Math.round(film.seconds)} seconds — a Reel is ${CLIP_MAX} at most, and a clip is not cut to fit`);
-  if (film.seconds < CLIP_MIN) return no(`that clip runs ${film.seconds} seconds — a Reel is ${CLIP_MIN} at least`);
-
   // Beside the cards of the post it was made from.
   const folder = dirname(post.files[0]);
   const out = `${folder}/clip.mp4`, cover = `${folder}/clip-cover.jpg`;
   const caption = `${dirname(post.caption)}/caption-${clipId}.txt`;
-  const box = boxFor(film.w, film.h);
-  const frame = join(work, `${clipId}-frame.png`);
-
-  const { server, port } = await serve(root);
-  try {
-    const q = frameQuery({ headline: story.display || story.headline, kicker: story.category || section.label, credit: creditFor(by), box });
-    let drawn = null;
-    // The fonts are fetched; a frame in a fallback face is drawn again.
-    for (let tries = 0; tries < 3; tries++) {
-      drawn = await renderUrl(`http://127.0.0.1:${port}/automation/clip-frame.html?${q}`, 7 + tries, { quality: 0 });
-      if (drawn.fontsOk !== false) break;
-    }
-    if (drawn.jsErrors?.length) throw new Error(`the frame did not draw cleanly: ${drawn.jsErrors[0]}`);
-    if (drawn.dims.w !== 1080 || drawn.dims.h !== 1920) throw new Error(`the frame is ${drawn.dims.w}×${drawn.dims.h}`);
-    await writeFile(frame, drawn.bytes);
-  } finally { server.close(); }
-
-  await mkdir(join(root, folder), { recursive: true });
-  run('ffmpeg', clipArgs({ frame, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound }));
-  const made = measure(join(root, out));
-  if (!made || made.w !== 1080 || made.h !== 1920) throw new Error('the Reel did not come out 1080×1920');
-  const size = (await stat(join(root, out))).size;
-  if (size > MOST_OUT) { await rm(join(root, out), { force: true }); return no(`the Reel came out at ${Math.round(size / 1048576)} MB — too large to keep`); }
-  run('ffmpeg', coverArgs({ film: join(root, out), seconds: made.seconds, out: join(root, cover) }));
+  const built = await buildReel(root, {
+    number: clipFile ? null : postNumber(pick.clip.url), clipFile, by: pick.clip.by || '', name: clipId,
+    headline: story.display || story.headline, kicker: story.category || section.label, out, cover, fetchImpl,
+    // Asked again now, of the post itself: a build that was not answered
+    // did not know whose it was.
+    check: ({ by, video, seconds }) => whyNotThisClip({ ...pick.clip, by, whose: whoseIs(by), video, seconds: seconds ?? pick.clip.seconds }),
+  });
+  if (built.why) return no(built.why);
+  const by = built.by, made = { seconds: built.seconds };
 
   let words = '';
   try { words = await readFile(join(root, post.caption), 'utf8'); } catch { /* a post always has one; a Reel without is still a Reel */ }
