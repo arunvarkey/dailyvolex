@@ -146,7 +146,7 @@ const FOREIGN_CAPS = /\b(?:US|UN|EU|UK|UAE)\b/;
 const HOME_CAPS = /\b(?:HC|CJI|CM|UP|J&K|AAP|TMC|RJD|NIA|IIT|IIM|LoC)\b|\bRs\.?\s?\d|₹/;
 
 export const namesAbroad = h => FOREIGN.test(h) || FOREIGN_CAPS.test(h);
-const namesHome = h => HOME.test(h) || HOME_CAPS.test(h);
+export const namesHome = h => HOME.test(h) || HOME_CAPS.test(h);
 
 /* People killed or attacked. Deliberately about people and nothing wider: a
    rocket that explodes on the pad is a science story, and an outbreak is a

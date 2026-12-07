@@ -1,0 +1,145 @@
+/* A government's publicity is not the news.
+ *
+ * The owner said who the channel is for and what it is against, and asked
+ * for one thing by name (2026-12-07): that it stop offering the routine
+ * publicity of those who govern — the inauguration, the launch, the
+ * ceremonial speech, the story that is only that the Prime Minister said
+ * something. "PM Modi inaugurates India Biennale, takes lighthearted dig at
+ * oppn" was on offer that evening with two newsrooms behind it: every word
+ * a newsroom's, and all of it an event staged to be reported.
+ *
+ * WHAT IS PUBLICITY. A headline whose subject is somebody who governs in
+ * India — the Prime Minister, a minister, a chief minister, a governor,
+ * "the Centre", "Govt" — and whose verb is a ceremony (inaugurates,
+ * launches, flags off, lays the foundation stone, unveils, pays tribute,
+ * greets, hails, addresses) or is only speech (says, asserts, takes a dig
+ * at). It is whoever governs: a chief minister of any party cutting a
+ * ribbon is cutting a ribbon.
+ *
+ * WHAT IS NOT, AND MUST STAY ON OFFER.
+ *   What affects people. A law, an order, a ban, a price, a tax, a job, an
+ *     exam, a death, a probe, an arrest, relief after a disaster: a speech
+ *     with one of these in its headline is an announcement, not a ceremony.
+ *     (A ceremony stays a ceremony whatever was said at it.)
+ *   What somebody else did about it. "Opposition boycotts as PM inaugurates
+ *     new Parliament" is about the boycott: the rule asks who the headline's
+ *     subject is, and only a headline that opens on the one who governs is
+ *     theirs.
+ *   What a government launched against something: a probe, an inquiry, an
+ *     operation.
+ *   What happened abroad to another country's government.
+ *
+ * It is a choice of what to carry, which is every newsroom's to make. It
+ * changes no word of any story, and what the owner is offered still says
+ * why it is there. What it removes is counted in the run's log under its
+ * own name, so a rule that is wrong can be seen being wrong.
+ *
+ * Pure. A headline in, yes or no out.
+ */
+
+const MINISTRIES = ['Home', 'Defence', 'Finance', 'External Affairs', 'Health', 'Education', 'Railway', 'Railways', 'Law', 'Commerce',
+  'Agriculture', 'IT', 'I&B', 'Road Transport', 'Transport', 'Civil Aviation', 'Aviation', 'Labour', 'Power', 'Coal', 'Steel', 'Textiles',
+  'Jal Shakti', 'Environment', 'Culture', 'Tourism', 'Sports', 'Housing', 'Petroleum', 'Oil', 'Telecom', 'Parliamentary Affairs',
+  'Minority Affairs', 'Tribal Affairs', 'Women and Child Development', 'WCD', 'Food', 'Ayush', 'MSME', 'Skill Development', 'Cooperation',
+  'Science', 'Fisheries', 'Mines', 'Shipping', 'Ports', 'Urban Development', 'Rural Development', 'Panchayati Raj', 'Electronics'];
+const NAMES = ['Amit Shah', 'Rajnath Singh', 'Rajnath', 'Jaishankar', 'Sitharaman', 'Nirmala Sitharaman', 'Gadkari', 'Nitin Gadkari', 'Nadda',
+  'JP Nadda', 'Vaishnaw', 'Ashwini Vaishnaw', 'Piyush Goyal', 'Dharmendra Pradhan', 'Shivraj Singh Chouhan', 'Shivraj Chouhan', 'Rijiju',
+  'Kiren Rijiju', 'Hardeep Puri', 'Hardeep Singh Puri', 'Scindia', 'Mandaviya', 'Bhupender Yadav', 'Sonowal', 'Meghwal', 'Yogi Adityanath',
+  'Yogi', 'Adityanath'];
+const name = '(?:\\s+[A-Z][\\w.’\'-]+){0,3}';
+/* Those who govern the Union — the Prime Minister and his ministers — and
+   then everybody who governs anywhere: a chief minister, a governor. The
+   rule about ceremonies is for all of them. The rule about attacking an
+   opponent is for the first only: a State's government taking on the Centre
+   is a contest between two that govern, and that is news. */
+const UNION = [
+  '(?:India\\s+)?(?:PM|Prime Minister)(?:\\s+Narendra)?(?:\\s+Modi)?', 'Narendra Modi', 'Modi',
+  'President(?:\\s+Droupadi)?\\s+Murmu', 'Vice[- ]President' + name,
+  `(?:Union\\s+)?(?:${MINISTRIES.join('|')})\\s+Minister${name}`, 'Union\\s+Minister' + name, 'MoS' + name,
+  ...NAMES.map(n => n.replace(/\s+/g, '\\s+')),
+  '(?:the\\s+)?Centre',
+];
+const WHO_UNION = '(?:' + UNION.join('|') + ')';
+const WHO = '(?:' + [...UNION, 'Minister' + name,
+  `(?:[A-Z][\\w.]+\\s+){0,2}(?:CM|Chief Minister|Dy CM|Deputy CM|Deputy Chief Minister|Minister)${name}`,
+  'Governor' + name, '(?:L-?G|Lt\\.? Governor|Lieutenant Governor)' + name,
+  '(?:[A-Z][\\w.]+\\s+){0,2}(?:Govt|Government|govt|government)',
+].join('|') + ')';
+
+/* A ceremony: the thing done is that it was seen to be done. */
+const CEREMONY = '(?:' + [
+  '(?:to\\s+)?inaugurat(?:e|es|ed|ing)', 'flags?\\s+off', 'to\\s+flag\\s+off', 'lays?\\s+(?:the\\s+)?foundation', 'laid\\s+(?:the\\s+)?foundation',
+  'to\\s+lay\\s+(?:the\\s+)?foundation', 'dedicat(?:es|ed)\\b.{0,40}\\bto\\s+(?:the\\s+)?nation', '(?:to\\s+)?unveil(?:s|ed)?',
+  '(?:to\\s+)?launch(?:es|ed)?', 'rolls?\\s+out', 'releas(?:es|ed)\\s+(?:a\\s+|the\\s+)?(?:book|stamp|coin|commemorative|postal|logo|anthem|report card|vision document|coffee table)',
+  'pays?\\s+(?:floral\\s+)?(?:tribute|tributes|homage|respects|obeisance)', 'paid\\s+(?:floral\\s+)?(?:tribute|tributes|homage|respects)',
+  'greets?', 'extends?\\s+(?:greetings|wishes|best wishes)', 'wishes', 'congratulat(?:es|ed)', 'lauds?', 'hails?', 'prais(?:es|ed)', 'applauds?', 'thanks?',
+  // A visit to be seen making: a temple, a shrine, a memorial.
+  '(?:to\\s+)?(?:visits?|pray|prays)\\b[^,;:]{0,60}\\b(?:temple|shrine|mandir|math|mutt|gurdwara|dargah|ashram|memorial|samadhi|statue)', '(?:to\\s+)?pray',
+  // Their own post: "PM Modi shares 'India 2026 Wrapped' post", "…joins the trend".
+  '(?:shares?|posts?)\\b[^,;:]{0,50}\\b(?:post|video|photos?|pics?|pictures?|reel|message|[Ww]rapped)', 'joins?\\b[^,;:]{0,40}\\btrend',
+  'felicitat(?:es|ed)', 'offers?\\s+prayers', 'performs?\\s+(?:puja|pooja|aarti|bhoomi)', 'takes?\\s+(?:a\\s+)?holy\\s+dip',
+  '(?:to\\s+)?address(?:es|ed)?', 'attends?\\s+(?:the\\s+)?(?:\\w+\\s+){0,3}(?:ceremony|function|convocation|celebrations?|wedding|festival|event|gala|conclave)',
+  'highlights?', 'showcases?', 'hands?\\s+over\\s+(?:appointment\\s+letters|keys|certificates)', 'distribut(?:es|ed)\\s+(?:appointment\\s+letters|certificates|laptops|cycles)',
+  'holds?\\s+(?:a\\s+)?(?:mega\\s+)?road\\s?show', 'interacts?\\s+with',
+].join('|') + ')';
+/* …but not what a government sets going against something. */
+const NOT_A_CEREMONY = /\blaunch(?:es|ed)?\s+(?:a\s+|an\s+|the\s+|fresh\s+|massive\s+|major\s+|joint\s+)*(?:probe|inquiry|enquiry|investigation|crackdown|operation|manhunt|search|drive against|offensive|strikes?|attack|rescue|evacuation|helpline)/i;
+
+/* Only speech: that it was said is the whole of the news. */
+const SPEAKS = '(?:says|said|asserts?|reiterates?|credits|claims?|vows|assures?|urges?|appeals?|calls\\s+(?:for|on|upon)|asks|tells|reminds|invites?|'
+  + 'takes?\\s+(?:a\\s+)?(?:\\w+\\s+)?(?:dig|jibe|swipe|potshot|aim))';
+/* …or an attack on an opponent, from those who govern the Union. */
+const ATTACKS = '(?:slams?|attacks?|targets?|hits\\s+out|lashes\\s+out|mocks?|blames?|accuses?|tears\\s+into|rips\\s+into)';
+/* A ceremony somebody else has made an issue of is that issue's news:
+   "PM Modi To Visit Madurai Temple Today, Opposition Questions Timing". */
+const QUESTIONED = new RegExp('\\b(?:Opposition|Oppn|oppn|Congress|INDIA bloc|critics?|activists?|court|Court|SC|HC)\\b[^.]{0,40}\\b(?:question|slam|criticis|criticiz|object|protest|boycott|walk\\s?out|challeng)'
+  + '|\\b(?:draws?|sparks?|triggers?|faces?|stirs?|invites?)\\s+(?:sharp\\s+|fresh\\s+)?(?:criticism|row|flak|backlash|outrage|protests?|controversy)\\b'
+  + '|\\b(?:amid|despite)\\s+(?:protests?|boycott|opposition|backlash|outrage)\\b', 'i');
+
+/* What affects people: with one of these in it, a speech is an announcement. */
+const AFFECTS_PEOPLE = new RegExp('\\b(?:' + [
+  'Bill', 'Act', 'Ordinance', 'ordinance', 'law', 'laws', 'rules?', 'policy', 'order(?:s|ed)?', 'bans?', 'banned', 'curbs?', 'lifts?', 'scraps?', 'repeals?', 'withdraws?',
+  'announc(?:es|ed)', 'approves?', 'clears?', 'sanctions?', 'hikes?', 'cuts?', 'slash(?:es|ed)?', 'waives?', 'prices?', 'tax(?:es)?', 'GST', 'duty', 'fuel', 'petrol',
+  'diesel', 'LPG', 'subsid\\w+', 'MSP', 'DA', 'pension', 'salary', 'wages?', 'jobs?', 'vacanc\\w+', 'recruit\\w+', 'exams?', 'NEET', 'JEE', 'UPSC', 'paper leak',
+  'scholarships?', 'fees?', 'quota', 'reservation', 'census', 'delimitation', 'elections?', 'polls?', 'probe', 'inquiry', 'SIT', 'CBI', 'ED', 'arrest\\w*', 'raids?',
+  'suspend\\w*', 'sack\\w*', 'resign\\w*', 'quits?', 'dead', 'deaths?', 'dies', 'killed', 'injured', 'violence', 'riots?', 'clash\\w*', 'curfew', 'shutdown',
+  'ex[- ]gratia', 'compensation', 'relief', 'evacuat\\w+', 'floods?', 'cyclone', 'earthquake', 'landslide', 'ceasefire', 'war', 'strikes?', 'visa', 'deport\\w+',
+  'crore', 'lakh', 'budget', 'deadline', 'holiday', 'lockdown',
+].join('|') + ')\\b');
+
+// "‘Vote theft here too’: PM Modi inaugurates…" — the words quoted first
+// are his; the headline's subject is who comes after the colon. And a place
+// or a label set before the subject: "In Bihar, PM Modi…", "Watch: …".
+const OPENING = /^\s*(?:(?:Watch|WATCH|Video|LIVE|Live|In pics|In Pics|Photos)\s*[:|]\s*)?(?:[‘'"“][^’'"”]{2,90}[’'"”]\s*[:,]\s*)?(?:(?:In|At)\s+[A-Z][\w .'’-]{1,30},\s*|[A-Z][\w .'’-]{1,40}:\s*)?/;
+const SUBJECT_DOES = new RegExp(`^${WHO}\\b[^,;:]{0,60}?\\b${CEREMONY}\\b`, 'i');
+// "PM Modi In Madurai Today: Temple Visit, Roadshow, Public Meeting In Focus"
+const SUBJECT_AT_EVENT = new RegExp(`^${WHO}\\b[^.]{0,70}\\b(?:road\\s?show|temple visit|public meeting|mega rally)\\b`, 'i');
+// "PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth…"
+const THEIR_OWN = new RegExp(`^${WHO}[’']s\\s+[‘'"“]?[\\w ]{2,40}[’'"”]?\\s+(?:features?|highlights?|showcases?|lists?)\\b`, 'i');
+const SUBJECT_SPEAKS = new RegExp(`^${WHO}\\b[^,;:]{0,25}?\\b${SPEAKS}\\b`, 'i');
+const UNION_ATTACKS = new RegExp(`^${WHO_UNION}\\b[^,;:]{0,25}?\\b${ATTACKS}\\b`, 'i');
+/* A headline that is a sentence and then who said it — "…, says PM Modi",
+   "…: Piyush Goyal" — is theirs when they govern the Union. A State's
+   minister named after a fact ("Escaped tiger spotted…: Forest Minister")
+   is that fact's source, and it stays. */
+const SAID_BY = new RegExp(`(?:,|:|\\bsays|\\bsaid)\\s*${WHO_UNION}\\s*(?:(?:at|in|on|during)\\s+[^,;:]{2,40}|(?:tells|asks|urges|reminds)\\s+[^,;:]{2,40})?$`);
+const QUOTE_THEN_WHO = new RegExp(`^\\s*[‘'"“][^’'"”]{2,90}[’'"”]\\s*[:,]\\s*${WHO_UNION}\\b`);
+/* What is said to a court or a House is on the record, and is news. */
+const ON_THE_RECORD = /\b(?:tells?|told|informs?|informed|submits?|assures?)\s+(?:the\s+)?(?:SC|HC|Supreme Court|High Court|court|Court|NGT|tribunal|Parliament|Lok Sabha|Rajya Sabha|House|Assembly|panel)\b|\bin\s+(?:the\s+)?(?:SC|HC|Supreme Court|High Court|Parliament|Lok Sabha|Rajya Sabha)\b/;
+
+// Another country's government is not this rule's: lib/sections.mjs knows
+// what names abroad and what names home, and is handed in so that this file
+// imports nothing. A headline that names both is India's.
+export function isPublicity(title, { abroad = () => false, home = () => false } = {}) {
+  const t = String(title || '').trim();
+  if (!t || (abroad(t) && !home(t))) return false;
+  // The headline as written, and without what is set before its subject:
+  // either may open on the one who governs.
+  const openings = [t, t.replace(OPENING, '')];
+  const any = re => openings.some(o => re.test(o));
+  const ceremony = (any(SUBJECT_DOES) && !NOT_A_CEREMONY.test(t)) || any(SUBJECT_AT_EVENT) || any(THEIR_OWN);
+  if (ceremony) return !QUESTIONED.test(t);
+  // Speech: theirs, and nothing in the headline that changes anybody's day.
+  const theirs = any(SUBJECT_SPEAKS) || any(UNION_ATTACKS) || SAID_BY.test(t) || QUOTE_THEN_WHO.test(t);
+  return theirs && !AFFECTS_PEOPLE.test(t) && !QUESTIONED.test(t) && !ON_THE_RECORD.test(t);
+}

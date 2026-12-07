@@ -6689,7 +6689,7 @@ ok('and the word above the headline follows the desk',
     && real.desks.has('india') && !real.desks.has('world') && real.share > 0 && real.share <= 0.5);
   ok('a headline says which subjects it is on',
     onBeat('NEET paper leak: Supreme Court orders re-exam for 1,500 students', real).join() === 'exams,students'
-    && onBeat('Opposition slams Centre over rising unemployment', real).join() === 'jobs,those in power, questioned'
+    && onBeat('Opposition slams Centre over rising unemployment', real).join() === 'jobs,those in power, questioned,the opposition\'s case'
     && onBeat('Election Commission begins revision of voter rolls in 12 states', real).join() === 'the vote');
   ok('most headlines are on none', onBeat('Cabinet approves a port expansion scheme for the east coast', real).length === 0
     && onBeat('Sensex ends 300 points higher as banks gain', real).length === 0
@@ -6707,7 +6707,8 @@ ok('and the word above the headline follows the desk',
   ok('never more than half a desk, and a subject with nothing in it is not one', small.share === 0.5 && small.subjects.length === 1);
   ok('a beat that is missing is no beat', readBeat(null).subjects.length === 0 && onBeat('NEET exam', readBeat(null)).length === 0
     && placesFor('india', 12, null) === 0);
-  ok('places are kept on the India desk only, and not on a desk of two', placesFor('india', 14, real) === 5
+  // Half the desk, since the owner asked for more of it (2026-12-07): it was two fifths.
+  ok('places are kept on the India desk only, and not on a desk of two', placesFor('india', 14, real) === 7
     && placesFor('world', 8, real) === 0 && placesFor('india', 2, real) === 0);
   ok('it is said to the owner in a line', beatLine(['jobs', 'exams']) === 'on our beat: jobs · exams' && beatLine([]) === '');
 
@@ -8244,6 +8245,78 @@ ok('and the word above the headline follows the desk',
     const without = recordIt({ posted: [] }, { edition, plan: decided, published: [{ post: 'india-1', kind: 'carousel', section: 'india', mediaId: '1', facebookError: 'refused' }] }).posted[0];
     return withFb.fbId === 'page1_post1' && withFb.fbPermalink === 'https://www.facebook.com/dailyvolex/posts/1' && withFb.mediaId === '1'
       && !('fbId' in without) && without.mediaId === '1';
+  })());
+}
+
+/* ── A government's publicity is not the news ─────────────────── */
+{
+  const { isPublicity } = await import('./lib/publicity.mjs');
+  const { publicity: is, rankEligible: rank, bestWording: best } = await import('./lib/select.mjs');
+  ok('a ceremony by somebody who governs is publicity, whichever party they are of',
+    ['‘Vote theft here too’: PM Modi inaugurates India Biennale, takes lighthearted dig at oppn',
+     'PM to inaugurate The India Biennale’26 on 7th December',
+     'PM Modi Offers Prayers At Thiruparankundram Temple In Madurai Amid Deepam Row',
+     'Prime Minister Modi to visit Tirupparankundram hills and pray at Lord Murugan temple',
+     'PM Modi Shares \'India 2026 Wrapped\' Post, Highlights GDP Growth, Women\'s Quota',
+     'PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth, women empowerment, clean energy',
+     'Despite Ideological Differences: PM Modi Thanks DMK For Delimitation Support',
+     'Rajnath Singh Inaugurates Missile Technology Start-up Village SRIJAN in Hyderabad',
+     'Health Minister JP Nadda launches Swasthya Sangam digital system to strengthen allied healthcare sector',
+     'Govt to launch 1,000 soil health entrepreneurs to expand soil testing access',
+     'Tamil Nadu: CM launches cashless health insurance scheme for senior citizens',
+     'In Varanasi, PM Modi flags off four Vande Bharat trains',
+     'UP CM Yogi Adityanath lays foundation stone of film city',
+     'PM Modi In Madurai Today: Temple Visit, Roadshow, Public Meeting In Focus; Red Zone, 5-Tier Security Set Up'].every(is));
+  ok('so is a story that is only that one of them said something',
+    ['Rajnath urges Gen Z, millennials to retain faith in Indian culture, values',
+     'Retain faith in culture while embracing technology, Rajnath tells Gen Z',
+     '‘Someone may allege vote theft’: PM Modi takes dig at Opposition over Venice Art Biennale award',
+     'India will be a developed nation by 2047, says PM Modi',
+     'Will soon finalise good, first tranche of India-US bilateral trade pact: Piyush Goyal',
+     'PM Modi slams Congress over ‘traitor’ remark',
+     'Meghwal calls for technology use to speed up government litigation'].every(is));
+  ok('what affects people is not, though it was said in a speech',
+    ['PM Modi announces ₹2 lakh ex gratia for families of those killed in Morbi bridge collapse',
+     'Fuel prices to be cut from Monday, says Sitharaman',
+     'Govt launches probe into NEET paper leak, NTA chief removed',
+     'Centre bans 14 apps, orders takedown of 200 accounts',
+     'Amit Shah says CAA rules will be notified before the elections',
+     'Cabinet approves 8th Pay Commission'].every(t => !is(t)));
+  ok('nor what somebody else made of it, nor what was said to a court, nor a State taking on the Centre',
+    ['PM Modi To Visit Madurai Temple Today, Opposition Questions Timing',
+     'Opposition boycotts as PM inaugurates new Parliament building',
+     'PM Modi’s Tirupparankundram visit on Babri Masjid demolition anniversary draws criticism',
+     'Panel formed to review UGC 2026 regulations: Govt tells SC',
+     'Tamil Nadu Minister slams CBFC over muting Ambedkar’s name',
+     'Escaped tiger spotted within Vandalur zoo’s rehabilitation centre premises: Forest Minister',
+     'Supreme Court\'s Notice To Centre Over CEC Appointments: Delimitation Link In Focus',
+     'Rahul Gandhi says PM Modi is compromised, writes to MPs who opposed delimitation',
+     'Congress\'s ‘fancy dress competition’ jibe at PM Modi\'s attire for Tamil Nadu visit, BJP calls it ‘insult’ to Tamil culture',
+     'India PM Modi to visit Czech Republic, Canada, US and Belgium',
+     'TN CM Vijay to leave for Oslo, to take part in Nobel Peace Prize event',
+     'Sensex ends 300 points higher as banks gain',
+     'NEET paper leak: Supreme Court orders re-exam for 1,500 students'].every(t => !is(t)));
+  ok('another country’s government is not this rule’s',
+    !is('President Macron inaugurates restored Notre-Dame windows') && !is('Prime Minister hails trade deal in Tokyo, Japan')
+    && isPublicity('Prime Minister hails trade deal in Tokyo, Japan')      // asked without knowing what is abroad, it is a ceremony
+    && is('PM Modi addresses Indian community in Toronto'));
+  const now = Date.parse('2026-12-07T15:00:00Z');
+  const it = (title, source) => ({ title, source, link: 'https://x.example/' + encodeURIComponent(source + title).slice(0, 70), published: now - 3600e3, topic: 'india' });
+  ok('a story every newsroom told as the ceremony is not offered, and the log says why', (() => {
+    const rejected = [];
+    const got = rank([it('PM Modi inaugurates India Biennale at Purana Qila', 'The Hindu'), it('PM Modi inaugurates India Biennale, highlights art and culture', 'Hindustan Times'),
+      it('Assam assembly ratifies constitution amendment bill after heated debate', 'The Hindu'),
+      it('Assam assembly ratifies constitution amendment bill amid Opposition walkout', 'The Indian Express')], { now, rejected });
+    return got.length === 1 && /Assam assembly/.test(got[0].lead.title)
+      && rejected.filter(r => r.reason === 'a government’s publicity').length === 2;
+  })());
+  ok('one that a newsroom told as something else is, with that newsroom’s headline — and both newsrooms behind it', (() => {
+    const rejected = [];
+    const a = it('PM Modi offers prayers at Thiruparankundram temple in Madurai', 'The Hindu');
+    const b = it('PM Modi’s visit to Thiruparankundram temple in Madurai draws criticism from Opposition', 'The Indian Express');
+    const got = rank([a, b], { now, rejected });
+    return got.length === 1 && got[0].lead.title === b.title && got[0].sources === 2 && !rejected.some(r => r.reason === 'a government’s publicity')
+      && best([a, b]).title === b.title && best([a]).title === a.title;
   })());
 }
 

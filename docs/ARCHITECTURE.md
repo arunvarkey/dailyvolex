@@ -881,6 +881,34 @@ is built, tested when it is, and written up here when it lands.
    always has. *Next:* the round-up's Stories on the Page, the comment that
    pins a correction to the post it corrects, and "also on Facebook" on the
    app's Posted page.
+18. **Whose side the choosing is on (2026-12-07).** The owner said what the
+   channel is against — the Prime Minister's politics, by name — and agreed
+   two changes to what is offered. Both are choices of what to carry, which
+   is every newsroom's to make; neither changes a word of any story, lowers
+   the two-newsroom bar, or writes anything. *A government's publicity is
+   not offered* (`lib/publicity.mjs`): a headline whose subject is somebody
+   who governs in India and whose verb is a ceremony — inaugurates,
+   launches, flags off, offers prayers, thanks, shares a post — or only
+   speech. For every government: a chief minister of any party cutting a
+   ribbon is cutting a ribbon. Kept, by the same rule: what affects people
+   though it was said in a speech (a law, a price, a job, a death, a
+   probe); what somebody else made of the ceremony ("…draws criticism",
+   "Opposition questions timing"); what is said to a court or a House; a
+   State taking on the Centre; another country's government. It is decided
+   of the story, not of each headline — a story goes when every newsroom
+   told it as the ceremony, and where one did not, that one's headline is
+   the one shown and both newsrooms stand behind it. Measured before it was
+   switched on: 30 of 703 headlines in fifteen editions, every one read,
+   and none of the 43 the owner had posted. What it removes is in the
+   run's log under "a government's publicity". *More of the desk for those
+   in power being made to answer* (`beat.json`): the beat's share of the
+   India desk is half, from two fifths; its lists are longer; and "the
+   opposition's case" is a subject. On the same headlines, 31 of 134 are on
+   the beat, from 25. *What was refused in the same conversation and stays
+   refused:* a headline is not reworded to lean, a claim is not carried on
+   one newsroom's word because it suits, and nothing is written as comment
+   and printed as news. *Next:* read a week of the rejection log for the
+   publicity rule's mistakes in both directions.
 
 ## What still grows
 

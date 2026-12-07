@@ -7,7 +7,8 @@
  */
 
 import { independentSources, concentrationWarnings, ownerOf, canonicalSource } from './outlets.mjs';
-import { sortIntoSections, sortIntoDesks, deskOfCluster, onItsDesk, namesAbroad } from './sections.mjs';
+import { sortIntoSections, sortIntoDesks, deskOfCluster, onItsDesk, namesAbroad, namesHome } from './sections.mjs';
+import { isPublicity } from './publicity.mjs';
 import { plainestWording, conflictsOfInterest } from './narrative.mjs';
 import { tierOf, TIER_POINTS, TIERS } from './importance.mjs';
 import { shareScore, MAX_SHARE_POINTS } from './share.mjs';
@@ -987,7 +988,11 @@ export function isTeaser(title) {
 export function bestWording(items) {
   const byNewest = (a, b) => (b.published || 0) - (a.published || 0);
   const newestFirst = (items || []).slice().sort(byNewest);
-  const real = newestFirst.filter(i => !isTeaser(i.title));
+  // Not the headline that tells it as a government's ceremony, where
+  // another newsroom told it as something else (lib/publicity.mjs).
+  const told = newestFirst.filter(i => !isTeaser(i.title));
+  const notTheirs = told.filter(i => !publicity(i.title));
+  const real = notTheirs.length ? notTheirs : told;
   /* And among the real ones, the plainest — not simply the latest.
    *
    * The newest wording won, whatever it said. So when one outlet wrote
@@ -1203,8 +1208,25 @@ export function rankEligible(items, { now = Date.now(), maxAgeHours = 24,
     fresh.push(item);
   }
 
-  return rankClusters(cluster(fresh), { now, weights });
+  /* A government's publicity is not offered (lib/publicity.mjs) — decided of
+     the story, not of each headline. One newsroom's "PM offers prayers at
+     temple" beside another's "PM's temple visit draws criticism" is a story
+     with two newsrooms behind it, and the second is what it is about; taken
+     out headline by headline, it would have lost the one and been left
+     standing on the other alone. So a story goes when EVERY newsroom told
+     it as the ceremony; and where one did not, that one's headline is the
+     one shown (bestWording). */
+  const stories = [];
+  for (const c of cluster(fresh)) {
+    if (c.items.every(i => publicity(i.title))) {
+      if (rejected) for (const i of c.items) rejected.push({ reason: 'a government’s publicity', title: i.title, source: i.source });
+      continue;
+    }
+    stories.push(c);
+  }
+  return rankClusters(stories, { now, weights });
 }
+export const publicity = title => isPublicity(title, { abroad: namesAbroad, home: namesHome });
 
 export function selectStories(items, { history = [], count = 3, now = Date.now(),
                                        minSources = 1, maxAgeHours = 24,
