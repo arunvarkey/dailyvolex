@@ -20,6 +20,8 @@ import { dirname, join, basename } from 'node:path';
 import { load, saveInPlace, validate, dirFor } from './lib/edition.mjs';
 import { asked, find, whyNot, addMore, passPicture, noPicture, stamp, whoToRead } from './lib/revise.mjs';
 import { readStory, readStories, pagesFromFixtures } from './lib/reading.mjs';
+import { moreLinesOf } from './lib/compose.mjs';
+import { MORE_BY_DEFAULT } from './lib/secondcard.mjs';
 import { serve, drawPost, imageFor, renderOptions } from './render.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -60,6 +62,10 @@ async function moreOfAll(edition, { held, posted }) {
   const { server, port } = await serve(ROOT);
   try {
     for (const [i, x] of at.entries()) {
+      // Up to what a story is built with now, and no further: asking for
+      // every post is for the ones made before that, not a card on top of
+      // a card. One post's "/more" is still one more, whatever it has.
+      if (moreLinesOf(x.story).length >= MORE_BY_DEFAULT) { not['it has its card after the second already'] = (not['it has its card after the second already'] || 0) + 1; continue; }
       const did = addMore(x.story, read.get(i)?.article || null);
       if (!did.changed) { not[did.said] = (not[did.said] || 0) + 1; continue; }
       stamp(edition, x.story);
