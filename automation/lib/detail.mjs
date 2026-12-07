@@ -204,7 +204,9 @@ const BY_ONE_NAME = new RegExp('(?:[,?!.]["”’\']|["”’\'],)\\s+(?:(?:Mr|M
    supported women's reservation…" was the third line of a card that had
    named no Mandal. Not everything capitalised there is a person — "Police
    said", "Officials said" are nobody's second mention. */
-const OPENS_BY_ONE_NAME = new RegExp('^([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\\s+(?:also\\s+|further\\s+|later\\s+|then\\s+)?' + SAYS + '\\b');
+// At the head of the sentence, or of a clause in it ("On November 7, Pandey
+// had announced that…"), and with or without a "had".
+const OPENS_BY_ONE_NAME = new RegExp('(?:^|[,;]\\s+)([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\\s+(?:had\\s+|has\\s+)?(?:also\\s+|further\\s+|later\\s+|then\\s+)?' + SAYS + '\\b');
 const NOBODY_IN_PARTICULAR = new RegExp('^(?:' + [
   'He', 'She', 'They', 'It', 'We', 'I', 'Police', 'Officials', 'Authorities', 'Investigators', 'Prosecutors', 'Doctors',
   'Witnesses', 'Residents', 'Sources', 'Rescuers', 'Analysts', 'Experts', 'Scientists', 'Researchers', 'Organisers',

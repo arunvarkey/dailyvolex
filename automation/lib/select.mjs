@@ -6,7 +6,7 @@
  * putting something false out under the channel's name.
  */
 
-import { independentSources, concentrationWarnings, ownerOf } from './outlets.mjs';
+import { independentSources, concentrationWarnings, ownerOf, canonicalSource } from './outlets.mjs';
 import { sortIntoSections, sortIntoDesks, deskOfCluster, onItsDesk } from './sections.mjs';
 import { plainestWording, conflictsOfInterest } from './narrative.mjs';
 import { tierOf, TIER_POINTS, TIERS } from './importance.mjs';
@@ -817,7 +817,58 @@ export function cluster(items, threshold = 0.5, { quotedThreshold = 0.2, loose =
    counted as two, Mint and Livemint are one newsroom, and Yahoo Finance
    carrying a wire story is not a second outlet standing behind it. */
 function distinctSources(cluster) {
-  return independentSources(cluster.items.map(i => i.source)).count;
+  return independentSources(oneReportOnce(cluster.items).reporting.map(i => i.source)).count;
+}
+
+/* One report, printed twice, is one report.
+ *
+ * The bar is two independent newsrooms, and independence was judged by who
+ * owns the outlet. But a wire's report on another site, under the wire's
+ * own headline to the letter, is the wire's report: nobody at the second
+ * site checked it, and most did not read it. Counted as a second newsroom,
+ * it let through whatever a wire's PAID service carried — "PrettyJobs Opens
+ * a Video-First Job Portal…", "How an exact diagnosis… at [a hospital]",
+ * a company's funding round, an award — each "corroborated" by a site that
+ * prints that service whole. Measured on 294 two-newsroom stories: 32
+ * rested on a reprint alone, every advertisement among them.
+ *
+ * So where one of India's wires is among a story's reports, any other
+ * site's item under that wire's headline, letter for letter, is the wire's
+ * report: the wire's is the one that counts, and the others are named as
+ * having carried it (`reprints`), as aggregators are. A newsroom that
+ * wrote its own headline wrote, at the least, that.
+ *
+ * India's wires, and not yet the world's. It is their paid services that
+ * arrive looking like news, and the advertisements came in by them. The
+ * same is true in principle of a Reuters report on a Singapore daily's
+ * site (18 of the 32), and counting those once is the honest rule — it is
+ * written down as a decision for the owner (docs, What is next), because
+ * it takes a fifth of the world desk's candidates with it.
+ */
+const A_WIRE = /^(?:press trust of india|pti|ani|ani news|ians|uni|united news of india)$/i;
+const letters = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+export function oneReportOnce(items = []) {
+  const byTitle = new Map();
+  for (const i of items) {
+    const key = letters(i?.title);
+    // A few words can be two newsrooms' own: "Sensex ends higher".
+    if (key.length < 30) { byTitle.set(Symbol('own'), [i]); continue; }
+    byTitle.set(key, [...(byTitle.get(key) || []), i]);
+  }
+  const reporting = [], reprints = [];
+  for (const group of byTitle.values()) {
+    const first = group.find(i => A_WIRE.test(String(i?.source || '').trim()));
+    // No wire among them: two newsrooms with one headline are still two.
+    if (!first) { reporting.push(...group); continue; }
+    reporting.push(first);
+    for (const i of group) {
+      if (i === first) continue;
+      // The same outlet twice is not a reprint of itself.
+      if (canonicalSource(i.source) === canonicalSource(first.source)) continue;
+      reprints.push(i);
+    }
+  }
+  return { reporting, reprints };
 }
 
 function freshnessScore(ts, now) {
@@ -891,7 +942,11 @@ export function bestWording(items) {
 export function rankClusters(clusters, { now = Date.now(), weights = null } = {}) {
   return clusters.map(c => {
     const newest = Math.max(...c.items.map(i => i.published || 0));
-    const outlets = independentSources(c.items.map(i => i.source));
+    const once = oneReportOnce(c.items);
+    const outlets = independentSources(once.reporting.map(i => i.source));
+    // Named, not counted — with the aggregators, which is what they were.
+    for (const i of once.reprints)
+      if (i.source && !outlets.names.includes(i.source) && !outlets.republishers.includes(i.source)) outlets.republishers.push(i.source);
     const weight = Math.max(...c.items.map(i => i.weight || 1));
     const lead = bestWording(c.items);
     /* An outlet whose owner is the subject is not a second opinion.
@@ -1220,7 +1275,9 @@ const NOT_ON_ONE_SAY_SO = new RegExp([
   '\\b(says?|said|claims?|tells?|according to)\\b',
   '[\u2018\u201c"\'][^\u2019\u201d"\']{2,40}[\u2019\u201d"\']',     // a quotation
   ':\\s*[A-Z][\\w.&\'-]*(\\s+[A-Z][\\w.&\'-]*){0,4}\\s*$',            // "…: Bank of Baroda Research"
-  '\\?\\s*$',
+  // A question, wherever in the headline it is: "Dead-ball law ignored?
+  // Handkerchief falls during delivery, Pak batter still given out".
+  '\\?',
 ].join('|'), 'i');
 
 /* Nor for what a government did or said, or what somebody is calling for.

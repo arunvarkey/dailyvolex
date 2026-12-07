@@ -276,6 +276,10 @@ export function isRepublisher(name) {
   // agreeing — it is the subject speaking. blog.google was corroborating a
   // story about a Google report.
   if (/^blog\b/.test(key) || /\bnewsroom$/.test(key)) return true;
+  // Nor a ministry by its name: "Ministry of External Affairs" was the
+  // third newsroom behind a breaking story about that ministry's statement.
+  if (/^(?:ministry|department|government|office|embassy|high commission|consulate|secretariat) of\b/.test(key)
+      || /\b(?:ministry|secretariat|commission of india|government of india)$/.test(key)) return true;
   /* Nor is a government's own website. "www.pib.gov.in" stood behind a
      ministry's announcement as its second newsroom: the list above had the
      Press Information Bureau by its name, and an aggregator gives it by its

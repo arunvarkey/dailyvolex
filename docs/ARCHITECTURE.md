@@ -774,16 +774,16 @@ is built, tested when it is, and written up here when it lands.
    refuse to be read. Finding the article behind an aggregator's link is
    the single largest gain left, and is next. (The picture library, which
    was item 13, is off: see *Changing one post before it is posted*.)
-14. **One wire report on two sites is counted as two newsrooms.** The
-   bar is two independent newsrooms, and "independent" is judged by who
-   owns the outlet. But a wire's report printed word for word by another
-   site — the same headline, to the letter — is one report: PTI's on a
-   newspaper's site, Reuters' on a Singapore daily's. Sites that do
-   nothing else are off the list now (2026-12-07); a newsroom that also
-   reports is not, and most of the India desk's second sources on a given
-   day are this. Counting an identical headline once would be the honest
-   rule and would thin the desks sharply. To be measured on a week of
-   editions and put to the owner before it is changed.
+14. **One wire report on two sites: done for India's wires, a decision for
+   the world's.** A wire's report on another site under the wire's own
+   headline is one report, and counting it as two let through whatever a
+   wire's paid service carried — an advertisement for a jobs website and
+   one for a hospital in two days. For India's wires that is now the rule
+   (`oneReportOnce`, 2026-12-07). The same is true of a Reuters or AP
+   report on another paper's site, and was left: measured on 294
+   two-newsroom stories, 32 rest on a reprint alone, 18 of them on the
+   world desk — a fifth of its candidates. Counting those once is the
+   honest rule. It is the owner's to decide, with that number.
 
 ## What still grows
 

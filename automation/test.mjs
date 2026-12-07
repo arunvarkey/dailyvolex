@@ -7657,5 +7657,64 @@ ok('and the word above the headline follows the desk',
     && !cites('The weekly market opened on Monday after two days of rain.'));
 }
 
+/* ── The first build with more of every story (2026-12-07, 14:30 in India) ──
+ * Two stories withdrawn, one extra card put right. The rule for each.
+ */
+{
+  const { oneReportOnce, rankClusters: rank, standsOnOneNewsroom: stands } = await import('./lib/select.mjs');
+  const { isRepublisher: carries, independentSources: indep } = await import('./lib/outlets.mjs');
+  const { speakerByOneName: who } = await import('./lib/detail.mjs');
+  const { deskOfCluster: deskOf } = await import('./lib/sections.mjs');
+  const now = Date.now();
+  const it = (title, source, more = {}) => ({ title, source, topic: 'india', national: true, published: now - 600000, weight: 1, ...more });
+
+  const AD = 'PrettyJobs Opens a Video-First Job Portal for Job Seekers and Employers in India';
+  ok('a wire’s report on another site, under the wire’s own headline, is one report', (() => {
+    const ad = oneReportOnce([it(AD, 'Press Trust of India'), it(AD, 'TheWire.in')]);
+    const own = oneReportOnce([it('Two killed as bus overturns near Salem', 'Press Trust of India'),
+                               it('Two dead after bus overturns on Salem highway', 'The Hindu')]);
+    const mixed = oneReportOnce([it('Two killed as bus overturns near Salem', 'Press Trust of India'),
+                                 it('Two killed as bus overturns near Salem', 'ThePrint'),
+                                 it('Two dead after bus overturns on Salem highway', 'NDTV')]);
+    return ad.reporting.length === 1 && ad.reporting[0].source === 'Press Trust of India' && ad.reprints[0].source === 'TheWire.in'
+      && own.reporting.length === 2 && own.reprints.length === 0
+      && mixed.reporting.map(i => i.source).join() === 'Press Trust of India,NDTV' && mixed.reprints[0].source === 'ThePrint';
+  })());
+  ok('two newsrooms with one headline and no wire between them are still two — and a few words can be anybody’s',
+    oneReportOnce([it('Cabinet approves a port expansion scheme for the east coast', 'The Hindu'),
+                   it('Cabinet approves a port expansion scheme for the east coast', 'NDTV')]).reporting.length === 2
+    && oneReportOnce([it('Sensex ends higher', 'Press Trust of India'), it('Sensex ends higher', 'Mint')]).reporting.length === 2);
+  ok('so an advertisement carried on a wire’s paid service has one newsroom behind it, and says who printed it', (() => {
+    const [c] = rank([{ items: [it(AD, 'Press Trust of India'), it(AD, 'TheWire.in')] }], { now });
+    const [real] = rank([{ items: [it('Two killed as bus overturns near Salem', 'Press Trust of India'),
+                                   it('Two dead after bus overturns on Salem highway', 'The Hindu')] }], { now });
+    return c.sources === 1 && c.republishers.includes('TheWire.in') && real.sources === 2;
+  })());
+
+  ok('a ministry is not a newsroom, by whatever name',
+    ['Ministry of External Affairs', 'Government of India', 'Department of Telecommunications', 'High Commission of India', 'Finance Ministry']
+      .every(carries)
+    && !['The Hindu', 'Ministry Watch Daily', 'Office Chai'].some(carries)
+    && indep(['ANI News', 'Hindustan Times', 'Ministry of External Affairs']).count === 2);
+
+  ok('somebody named once only, after a clause and a “had”, is still somebody the card has not named',
+    who('On November 7, Pandey had announced that Yadav and his family would visit Hanumangarhi.') === 'Pandey'
+    && who('Earlier, Kishor has claimed the party was split.') === 'Kishor'
+    && who('On Monday, Police had said two men were held.') === null
+    && who('In November, the Akhilesh Yadav camp had announced a visit.') === null);
+
+  ok('a question anywhere in a headline is not news on one newsroom’s word',
+    !stands('Dead-ball law ignored? Handkerchief falls during delivery, Pak batter still given out', ['Times of India'])
+    && stands('Stubbs breaks Miller’s record with historic 136 against Bangladesh in 2nd ODI', ['Times of India']));
+
+  ok('what is only about the technology companies, with no place here in it, is technology',
+    deskOf({ lead: it('AI Smarter Than Humans Is Almost Here, Says OpenAI CEO Sam Altman', 'NDTV'),
+             items: [it('AI Smarter Than Humans Is Almost Here, Says OpenAI CEO Sam Altman', 'NDTV')] }) === 'tech'
+    && deskOf({ lead: it('OpenAI to open its first India office in Bengaluru', 'NDTV'),
+                items: [it('OpenAI to open its first India office in Bengaluru', 'NDTV')] }) === 'india'
+    && deskOf({ lead: it('Kerala clears ferry link between Kochi and Lakshadweep', 'The Hindu'),
+                items: [it('Kerala clears ferry link between Kochi and Lakshadweep', 'The Hindu')] }) === 'india');
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

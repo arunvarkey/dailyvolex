@@ -286,6 +286,7 @@ const SPORT_WORDS = new RegExp('\\b(?:' + [
   'Kerala Blasters', 'Mohun Bagan', 'East Bengal FC', 'BCCI', 'FIFA', 'UEFA', 'ICC (?:rankings|event|trophy|tournament|chair)',
 ].join('|') + ')\\b');
 export const isSport = headline => SPORT_WORDS.test(String(headline || ''));
+const ONLY_TECH = /\b(?:OpenAI|ChatGPT|Sam Altman|Anthropic|Nvidia|SpaceX|Starlink|TikTok|iPhone|WhatsApp|YouTube|Instagram|artificial intelligence|AI (?:model|chip|chatbot|start-?up|boom|bubble|race|safety)s?)\b/;
 
 /* Is a headline plainly of the desk it has been put on? Asked only of a
    story that stands on one newsroom (lib/select.mjs): two newsrooms earn a
@@ -313,6 +314,11 @@ export function deskOfCluster(c) {
   // …or what any of its newsrooms filed under sport, or what its headline
   // can only be.
   const general = t => !t || t === 'india' || t === 'world' || t === 'top';
+  /* …and what is only about the technology companies, with no place here
+     in it, is technology: "AI Smarter Than Humans Is Almost Here, Says
+     OpenAI CEO Sam Altman" was on the India desk under the word INDIA,
+     because the Indian site that carried it files everything there. */
+  if (general(c?.lead?.topic) && ONLY_TECH.test(c?.lead?.title || '') && !namesHome(c?.lead?.title || '')) return 'tech';
   if (items.some(i => i?.topic === 'sports') || (general(c?.lead?.topic) && isSport(c?.lead?.title))) return 'sports';
   const lean = items.find(i => i.leans)?.leans || null;
   /* One outlet filing it under India is enough — when that outlet is the
