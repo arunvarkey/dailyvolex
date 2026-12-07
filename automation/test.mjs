@@ -7577,6 +7577,7 @@ ok('and the word above the headline follows the desk',
   const { promisesAnAnswer, rejectionReason: why, isOpinion: opinion } = await import('./lib/select.mjs');
   const { citesANewsroom: cites } = await import('./lib/voice.mjs');
   const { findPhoto: find } = await import('./render.mjs');
+  const D2 = await import('./lib/detail.mjs');
   const now = Date.now();
 
   const H = 'Cabinet clears port expansion scheme for the east coast';
@@ -7639,6 +7640,15 @@ ok('and the word above the headline follows the desk',
     && why({ title: 'Sensex slips 200 points in opening trade', source: 'Mint', published: now }, { now }) === 'not news'
     && why({ title: 'Sensex ends 300 points higher as IT stocks rally', source: 'Mint', published: now }, { now }) === null
     && why({ title: 'India and EU sign trade deal after nine years of talks', source: 'Mint', published: now }, { now }) === null);
+  ok('a title and a surname is a second mention, wherever in the sentence it is', (() => {
+    const { speakerByOneName: who, leansOnTheLast: leans } = D2;
+    return who('On Priyanka Gandhi Vadra, Mr. Kesavan said she had failed to criticise the party.') === 'Kesavan'
+      && who('Mr. Gandhi said this was the verdict of Ladakh’s youth.') === 'Gandhi'
+      && who('Ms. Bano said she has finally been given a copy of the appeal.') === 'Bano'
+      && who('BJP national spokesperson C.R. Kesavan said the remark was an insult.') === null
+      && leans('According to another health department official, three people died of high fever.')
+      && !leans('According to the director of health, Nipah is carried by fruit bats.');
+  })());
   ok('a newsroom on no list is still a newsroom when the line says what it is',
     cites('It remains unclear whether a compromise can be found, daily Aftenposten reported.')
     && cites('The minister resigned on Monday, the newspaper Le Monde said.')

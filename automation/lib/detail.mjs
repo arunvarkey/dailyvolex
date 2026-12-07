@@ -168,7 +168,7 @@ const POINTS_BACK = new RegExp('^["“‘\'(]?(?:' + [
   'Accordingly', 'Consequently', 'In addition', 'In response', 'In turn', 'In contrast', 'In fact', 'Indeed',
   'As a result', 'As such', 'At the same time', 'On the other hand', 'For (?:this|that|his|her|their)',
   'With (?:this|that)', 'After (?:this|that|which)', 'Following (?:this|that|which)', 'Of (?:these|them|those)',
-  'Among (?:them|these|those)', 'According to (?:him|her|them|it)', 'Since then', 'By then', 'Until then',
+  'Among (?:them|these|those)', 'According to (?:him|her|them|it|another|the same)', 'Since then', 'By then', 'Until then',
   'Even so', 'Even then', 'That said', 'To this', 'On (?:this|his|her|their)',
   // A time counted from something the card does not say: "Three months
   // later, the administration deported her…" was a first line.
@@ -217,9 +217,15 @@ const NOBODY_IN_PARTICULAR = new RegExp('^(?:' + [
   'Bangladesh', 'Nepal', 'Canada', 'Australia', 'Washington', 'Moscow', 'Beijing', 'Delhi', 'Islamabad', 'Tehran',
   'Kyiv', 'London', 'Dhaka', 'Hamas', 'Hezbollah', 'Congress', 'Parliament',
 ].join('|') + ')$');
+/* And wherever in a sentence a title stands in for the first name: "On
+   Priyanka Gandhi Vadra, Mr. Kesavan said she…" and "Mr. Gandhi said this
+   was the verdict of Ladakh's youth" were each to be a card's line, of a
+   Kesavan and a Gandhi the card had not said one word about. A newspaper
+   that writes "Mr." writes it on the second mention. */
+const BY_TITLE_AND_NAME = new RegExp('\\b(?:Mr|Ms|Mrs|Dr|Prof)\\.?\\s+([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\\s+(?:also\\s+|further\\s+|then\\s+)?' + SAYS + '\\b');
 export function speakerByOneName(s) {
   const t = String(s || '');
-  const who = BY_ONE_NAME.exec(t)?.[1] || OPENS_BY_ONE_NAME.exec(t)?.[1] || null;
+  const who = BY_ONE_NAME.exec(t)?.[1] || OPENS_BY_ONE_NAME.exec(t)?.[1] || BY_TITLE_AND_NAME.exec(t)?.[1] || null;
   return who && !NOBODY_IN_PARTICULAR.test(who) ? who : null;
 }
 const namedOn = (who, texts) => texts.some(t => new RegExp('(^|[^A-Za-z])' + who + '([^a-z]|$)').test(String(t || '')));
