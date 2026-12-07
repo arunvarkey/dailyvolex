@@ -1,0 +1,34 @@
+name: Probe the footage
+
+# The owner asked for the clips that are going round when they are the
+# news. Nothing here can look at X, Instagram or TikTok — but a newsroom
+# sets such a post into its article, and the articles are read already.
+# Whether the posts are there, and whether they hold a video, is only known
+# on the day, from a machine that can ask.
+#
+# This asks: it reads the feeds, opens the articles of the stories two
+# newsrooms or more are carrying, and prints the posts set into each and
+# what X's own embed says is in them. It takes no video.
+#
+# It writes nothing and offers nothing.
+#
+# Touch .github/probe-footage-now and push.
+
+on:
+  push:
+    paths: ['.github/probe-footage-now']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node automation/probe-footage.mjs

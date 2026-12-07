@@ -7928,5 +7928,40 @@ ok('and the word above the headline follows the desk',
   })());
 }
 
+/* ── The clips a story's own newsrooms point at ───────────────── */
+{
+  const { clipsIn, saysFootage, embedToken } = await import('./lib/footage.mjs');
+  const page = `<html><body>
+    <a href="https://twitter.com/intent/tweet?text=x">Share</a> <a href="https://x.com/thepaper">Follow us</a>
+    <a href="https://www.instagram.com/thepaper/">Instagram</a>
+    <article><p>Video of the collapse was shared widely.</p>
+    <blockquote class="twitter-tweet"><p>Bridge gives way in Morbi</p>&mdash; A Witness (@a_witness)
+      <a href="https://twitter.com/a_witness/status/1996650240127000001?ref_src=twsrc%5Etfw">December 7, 2026</a></blockquote>
+    <p>He said so <a href="https://x.com/a_witness/status/1996650240127000001">in a post</a>.</p>
+    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DAbCdEfGhIj/?utm_source=ig_embed&amp;utm_campaign=loading"></blockquote>
+    <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@someone.here/video/7300000000000000001" data-video-id="7300000000000000001"></blockquote>
+    <amp-twitter width="375" height="472" layout="responsive" data-tweetid="1996650240127000002"></amp-twitter>
+    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0"></iframe>
+    <script>{"url":"https:\\/\\/x.com\\/another_one\\/status\\/1996650240127000003"}</script>
+    </article></body></html>`;
+  const clips = clipsIn(page);
+  ok('the posts set into an article are found, each once, and the newsroom’s own buttons are not',
+    clips.length === 6
+    && clips.filter(c => c.on === 'x').length === 3
+    && clips[0].url === 'https://x.com/a_witness/status/1996650240127000001' && clips[0].by === 'a_witness'
+    && clips.some(c => c.on === 'x' && c.id === '1996650240127000002')
+    && clips.some(c => c.on === 'x' && c.by === 'another_one')
+    && clips.some(c => c.on === 'instagram' && c.url === 'https://www.instagram.com/reel/DAbCdEfGhIj/')
+    && clips.some(c => c.on === 'tiktok' && c.by === 'someone.here' && c.id === '7300000000000000001')
+    && clips.some(c => c.on === 'youtube' && c.id === 'dQw4w9WgXcQ')
+    && !clips.some(c => /intent|thepaper/.test(c.url)));
+  ok('a page with no post in it has none', clipsIn('<p>Nothing here. <a href="https://x.com/search?q=bridge">Search</a></p>').length === 0 && clipsIn(null).length === 0);
+  ok('a headline can say there is something to watch',
+    saysFootage('Watch: Bridge gives way in Morbi, caught on camera') && saysFootage('CCTV shows moment of blast')
+    && saysFootage('Viral video of minister’s remark draws protest') && !saysFootage('Supreme Court sets aside Madras HC order')
+    && !saysFootage('Rupee slips to 91 against the dollar'));
+  ok('the number X’s embed asks with is made from the post’s number', /^[a-z0-9]+$/.test(embedToken('1996650240127000001')) && embedToken('1996650240127000001') === embedToken('1996650240127000001'));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
