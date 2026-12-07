@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+/* Can the channel's credential post to its Facebook Page?
+ *
+ * The owner asked for posts to go to Facebook as well. Whether they can,
+ * with the credential there already is, is a fact about that credential:
+ * which permissions it was given, and whether the Page that goes with the
+ * Instagram account can be seen with it. This asks, and says — in words a
+ * person can act on, and with nothing in them that is a secret: not the
+ * credential, not an id. A Page's name is on the Page.
+ *
+ * IT READS. It posts nothing and changes nothing.
+ *
+ *   node automation/facebook-check.mjs
+ */
+
+import { readiness, redact, NEEDS } from './lib/facebook.mjs';
+
+const GRAPH = 'https://graph.facebook.com/v21.0';
+const token = process.env.IG_ACCESS_TOKEN;
+
+async function get(path, params) {
+  const res = await fetch(`${GRAPH}/${path}?${new URLSearchParams(params)}`);
+  const body = await res.text();
+  let json; try { json = JSON.parse(body); } catch { json = { raw: body }; }
+  if (!res.ok || json.error) throw new Error(redact(json.error?.message || `HTTP ${res.status}`, token));
+  return json;
+}
+
+if (!token) {
+  console.log('No credential is set here, so there is nothing to ask.');
+  process.exit(0);
+}
+
+let debug = null, me = null, accounts = [];
+const said = [];
+try { debug = (await get('debug_token', { input_token: token, access_token: token })).data || null; }
+catch (e) { said.push(`what the credential is could not be read: ${e.message}`); }
+const type = String(debug?.type || '').toUpperCase();
+try {
+  if (type === 'PAGE') me = await get('me', { fields: 'id,name,instagram_business_account{username}', access_token: token });
+  else accounts = (await get('me/accounts', { fields: 'id,name,tasks,instagram_business_account{username}', limit: '100', access_token: token })).data || [];
+} catch (e) { said.push(`the Pages could not be listed: ${e.message}`); }
+
+const r = readiness({ debug, me, accounts });
+console.log(`The credential is a ${type === 'PAGE' ? 'Page’s own' : type === 'USER' ? 'person’s' : type ? type.toLowerCase() : 'kind that could not be read'}.`);
+if (debug?.scopes) {
+  for (const s of NEEDS) console.log(`  ${debug.scopes.includes(s) ? 'has   ' : 'LACKS '} ${s}`);
+  console.log(`  ${debug.scopes.includes('instagram_content_publish') ? 'has   ' : 'LACKS '} instagram_content_publish (what posting to Instagram needs)`);
+}
+console.log(`Pages it can see: ${type === 'PAGE' ? (me ? 1 : 0) : accounts.length}`
+  + ` · linked to an Instagram account: ${(type === 'PAGE' ? [me] : accounts).filter(p => p?.instagram_business_account).length}`);
+if (r.page) console.log(`The Page: “${r.page.name}”${r.page.instagram ? ` — linked to @${r.page.instagram} on Instagram` : ''}`);
+for (const s of said) console.log(`  ! ${s}`);
+console.log(r.ready
+  ? 'READY: posts can go to the Page with the credential there is.'
+  : `NOT READY: ${r.why}.`);
+console.log(`::notice::Facebook: ${r.ready ? `ready — the Page “${r.page.name}” can be posted to` : `not ready — ${r.why}`}`);

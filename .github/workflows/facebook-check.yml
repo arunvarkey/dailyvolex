@@ -1,0 +1,33 @@
+name: Facebook Page check
+
+# The owner asked for posts to go to the Facebook Page as well as to
+# Instagram. Whether the credential there already is can do that — which
+# permissions it was given, and whether it can see the Page that goes with
+# the Instagram account — is asked here, and said without a secret in it.
+#
+# IT READS. It posts nothing: this workflow never runs the publisher, and
+# "Publish on approval" is still the only one that does.
+#
+# Touch .github/facebook-check-now and push.
+
+on:
+  push:
+    paths: ['.github/facebook-check-now']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ask what the credential can do
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: node automation/facebook-check.mjs
