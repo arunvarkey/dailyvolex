@@ -798,6 +798,16 @@ is built, tested when it is, and written up here when it lands.
    asking it of every story on the science and technology desks is the
    change, after measuring what it would have removed from a week's
    editions.
+   The 3 pm update added three more. A headline cut at the comma that
+   closes an apposition keeps the subject and loses the verb ("Nishant
+   Batra, Founding Managing Partner of … Nokia"): the shortener asks only
+   that a cut end well, not that what is left still says something — the
+   rule to write is that a cut may not fall between a subject and its verb.
+   Two reports of two events in one long-running story, put together as one
+   (a party's demand in one state and a vote in another, both about the same
+   Bill): on a day when one subject fills the feeds, sharing its words is
+   not being the same report. And a line that says "them" of people its
+   card has not named.
 
 ## What still grows
 

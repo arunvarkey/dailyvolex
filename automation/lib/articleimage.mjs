@@ -57,6 +57,12 @@ const NO_PICTURE_OF_ITS_OWN = new RegExp([
      over ".../static/breaking-news/BreakingNews_1600x900.jpg": the words
      BREAKING NEWS and the newspaper's logo, as the picture of an arrest. */
   '/static/breaking', 'breaking[-_]?news[^/]*\\.(?:jpe?g|png|webp|gif)$',
+  /* …or a frame of its television programme. The same afternoon two cards
+     had ".../images/video/202612/…-sixteen-to-nine.jpg" as their picture:
+     one a map with the channel's own headline across it, cut off at the
+     card's edge, the other a presenter in a studio beside an advertiser's
+     logo. A still of a video is the video's title card. */
+  '/images?/videos?/',
 ].join('|'), 'i');
 
 export function isFurniture(url) {

@@ -7879,5 +7879,54 @@ ok('and the word above the headline follows the desk',
     && !leans('The Supreme Court set aside the order on Monday.'));
 }
 
+/* ── The 3 pm update (2026-12-07) ─────────────────────────────── */
+{
+  const { isFurniture: furniture } = await import('./lib/articleimage.mjs');
+  const { standsOnOneNewsroom: stands } = await import('./lib/select.mjs');
+  const { leansOnTheLast: leans, withoutDateline: undated } = await import('./lib/detail.mjs');
+  const { secondCardFor: card } = await import('./lib/secondcard.mjs');
+  ok('a frame of a television programme is not a photograph',
+    furniture('https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/ndastatesratifybill-s0-original-sixteen-to-nine.jpg?VersionId=QYYj')
+    && !furniture('https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/assam-assembly-071226-16x9.jpg'));
+  ok('the country after the town is part of a dateline',
+    undated('MANJUNG, Malaysia — Malaysia deported Monday 1,450 Myanmar nationals.') === 'Malaysia deported Monday 1,450 Myanmar nationals.'
+    && undated('BANJUL, Dec 5 - Gambia said on Friday it had recalled its envoy.') === 'Gambia said on Friday it had recalled its envoy.'
+    && undated('SAN JUAN, Puerto Rico — The storm made landfall overnight.') === 'The storm made landfall overnight.'
+    && undated('RBI: rates held for a fifth time') === 'RBI: rates held for a fifth time'
+    && undated('ISRO, NASA — two agencies, one satellite') === 'ISRO, NASA — two agencies, one satellite');
+  ok('“In another post, …” leans on the post before it',
+    leans('In another post, the chief minister accused the Congress of irregularities.')
+    && !leans('In Assam, the chief minister accused the Congress of irregularities.'));
+  ok('more than one minister is still who governs, and a hiring or a notice is nobody’s news but its own',
+    !stands('Sri Lanka Cricket Bill to end sports ministers’ influence on team selection after 53 years', ['ESPNcricinfo'])
+    && !stands('Nishant Batra, Founding Managing Partner of Dajji Capital and Former Chief Strategy and Technology Officer of Nokia, Joins FreeStream as Strategic Advisor', ['ANI News'])
+    && !stands('Infosys appoints Meera Rao as chief technology officer', ['Mint'])
+    && !stands('Health camp, mass feeding organised to mark Kamala Haris’s mother’s birthday', ['The Hindu'])
+    && stands('Gill joins Kohli as the only Indians with three double centuries in a year', ['ESPNcricinfo']) === true
+    && stands('Webb telescope finds water vapour around a rocky planet', ['The Hindu']));
+  ok('the article’s opening comes before another newsroom’s headline on the second card', (() => {
+    const head = 'SpiceJet auditors resign citing delays and lack of audit information';
+    const lead = { title: head, source: 'The Hindu', link: 'https://a.example/1', summary: '' };
+    const other = { title: 'India’s SpiceJet auditor quits, citing persistent lack of information', source: 'Reuters', link: 'https://a.example/2', summary: '' };
+    const article = { source: 'The Hindu', whole: true, sure: true, paragraphs: [
+      'SpiceJet’s auditors, Kalyaniwalla & Mistry LLP, have resigned, the airline told the BSE on Monday.',
+      'The board accepted their resignation on December 5, after they completed the audit for the year ended March 31, 2026.',
+      'The airline’s board had approved plans to raise ₹5,500 crore.' ] };
+    const read = card({ lead, items: [lead, other], sourceNames: ['The Hindu', 'Reuters'], article }, head);
+    const unread = card({ lead, items: [lead, other], sourceNames: ['The Hindu', 'Reuters'] }, head);
+    return read.summaryFrom === 'article' && /^SpiceJet’s auditors, Kalyaniwalla/.test(read.summary)
+      && !read.details.some(l => /auditor quits/.test(l))
+      && (unread.summaryFrom === 'headline' || unread.summary === null);
+  })());
+  ok('a summary that is only a headline is not a standfirst', (() => {
+    const head = 'BJP demands assembly resolution backing delimitation, women’s reservation';
+    const lead = { title: head, source: 'The Hindu', link: 'https://a.example/3', summary: '' };
+    const T = 'Andhra Pradesh assembly approves delimitation with 33 percent women’s reservation';
+    const clip = { title: T, source: 'India Today', link: 'https://a.example/4', summary: T };
+    const got = card({ lead, items: [lead, clip], sourceNames: ['The Hindu', 'India Today'] }, head);
+    return got.summaryFrom !== 'standfirst';
+  })());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

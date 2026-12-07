@@ -48,7 +48,10 @@ export function withoutDateline(text) {
   const place = "[A-Z][A-Z .'’/-]{2,40}";
   const date = '(?:,\\s*[A-Z][a-z]{2,8}\\.?\\s+\\d{1,2})';
   const agency = '(?:\\s*\\((?:Reuters|AP|AFP|PTI|ANI|IANS|Xinhua|Bloomberg)\\))';
-  const dashed = new RegExp(`^${place}${date}?${agency}?\\s+[-–—]\\s+(?=["“'‘(]?[A-Z0-9])`);
+  // …and the country after the town, as one wire writes it: "MANJUNG,
+  // Malaysia — Malaysia deported Monday 1,450…" was a line on a card.
+  const country = '(?:,\\s+[A-Z][A-Za-z.]+(?: [A-Z][A-Za-z.]+){0,2})';
+  const dashed = new RegExp(`^${place}${country}?${date}?${agency}?\\s+[-–—]\\s+(?=["“'‘(]?[A-Z0-9])`);
   const coloned = new RegExp(`^${place}(?:${date}${agency}?|${agency})\\s*:\\s+(?=["“'‘(]?[A-Z0-9])`);
   // And the date by itself, where the place has been taken off already or
   // was never there: "Dec 5 - ", "Dec 5 (Reuters) - ".
@@ -166,6 +169,7 @@ const POINTS_BACK = new RegExp('^["“‘\'(]?(?:' + [
   // reportedly began after…" opened a card on which nobody had exchanged
   // anything, and "The phrase is a common euphemism for corruption." stood
   // on one whose phrase had been left behind.
+  'In (?:another|a separate|a second|the same|a later|an earlier) (?:post|tweet|statement|letter|message|interview|incident|case|development|video|clip)',
   // (Not "The exchange rate", "The post of Lokpal", "The video game".)
   'The (?:phrase|term|word|expression|exchange|conversation|discussion|message|post|tweet|letter|clip|video|footage)(?! (?:of|rates?|games?|between|office)\\b)',
   'However', 'But', 'And', 'Or', 'Nor', 'So', 'Yet', 'Still', 'Also', 'Then', 'Thus', 'Hence', 'Therefore',

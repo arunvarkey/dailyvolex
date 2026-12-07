@@ -97,7 +97,16 @@ function reportsOf(c) {
   const avoid = [...(c.sourceNames || []), ...(c.items || []).map(i => i.source)];
   // A wire's dateline at the head of a summary is taken off before
   // anything is chosen from it: "BANJUL, Dec 5 -" went onto a card.
-  const texts = [c.lead.summary, ...items.map(i => i.summary)].map(t => withoutDateline(plainText(t)));
+  /* …and a summary that is only a headline is not a summary. A television
+     clip's feed gives its title twice, and "Andhra Pradesh assembly
+     approves delimitation with 33 percent women's reservation" became the
+     first line of a card about a party's demand in Telangana — a second
+     headline, let in as a standfirst and so never asked what a second
+     headline is asked (below). */
+  const bare = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const titles = (c.items || []).map(i => bare(i.title)).filter(t => t.length > 20);
+  const onlyATitle = t => { const b = bare(t); return b.length > 20 && titles.some(x => x === b || x.includes(b) || (b.startsWith(x) && b.length - x.length < 30)); };
+  const texts = [c.lead.summary, ...items.map(i => i.summary)].map(t => withoutDateline(plainText(t))).map(t => (onlyATitle(t) ? '' : t));
   return { items, avoid, texts };
 }
 
@@ -174,13 +183,18 @@ export function secondCardFor(c, headline) {
      the thing itself — and not merely the same kind of event
      (`sharesASubject`). It cannot be asked to be mostly the same words:
      one that is, is the first card again, and is refused for that. */
+  /* The article's own opening, past the sentence that says the headline
+     again — before another newsroom's headline, which was tried first until
+     2026-12-07: "India's SpiceJet auditor quits, citing persistent lack of
+     information" opened the card under "SpiceJet auditors resign citing
+     delays and lack of audit information", with the article read and two
+     sentences of it waiting underneath. A second headline is for the story
+     nothing more could be read of. */
+  const lines = article ? fromTheArticle(article, headline, { avoid }) : [];
+  if (lines.length) return withMore({ summary: lines[0], summaryFrom: 'article', details: lines, ...read }, article, headline, avoid);
   const theirs = fit(standfirstFor(
     items.filter(i => i !== c.lead && sharesASubject(i.title, c.lead.title)).map(i => makeHeadline(i.title).display),
     headline, { avoid, statements: true }));
   if (theirs) return withMore({ summary: theirs, summaryFrom: 'headline', details: more(theirs), ...read }, article, headline, avoid);
-  // Neither: the article's own opening, past the sentence that says the
-  // headline again. Until it was read, this story had no second card.
-  const lines = article ? fromTheArticle(article, headline, { avoid }) : [];
-  return lines.length ? withMore({ summary: lines[0], summaryFrom: 'article', details: lines, ...read }, article, headline, avoid)
-                      : { summary: null, summaryFrom: null, details: [] };
+  return { summary: null, summaryFrom: null, details: [] };
 }

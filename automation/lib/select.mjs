@@ -1318,19 +1318,30 @@ const NOT_ON_ONE_SAY_SO = new RegExp([
    own broadcaster, "Jamie Dimon calls for new ranking for schools and
    colleges in America" as TECHNOLOGY. Who governs, and who wants what, is
    the news a second newsroom is there to check. */
-const WHO_GOVERNS = new RegExp('\\b(?:Govt|Government|Minister|Ministry|CM|Chief Minister|PM|Prime Minister|President|Centre|Cabinet|NITI Aayog|Parliament|MPs?|MLAs?|Lok Sabha|Rajya Sabha|Assembly'
+const WHO_GOVERNS = new RegExp('\\b(?:Govt|Government|Ministers?|Ministry|CM|Chief Minister|PM|Prime Minister|President|Centre|Cabinet|NITI Aayog|Parliament|MPs?|MLAs?|Lok Sabha|Rajya Sabha|Assembly'
   /* …or what a court was asked, and by whom: "HC seeks NCTE affidavit on
      Haryana PGT Computer Science eligibility norms" was offered as SCIENCE
      from one newsroom — "court" was here, in small letters, and a headline
      writes HC. */
   + '|HC|SC|High Court|Supreme Court|Court|Tribunal|NGT|Police|CBI|ED|NIA|EC|ECI|Election Commission|Lokpal|CAG)\\b'
-  + '|\\b(?:govt|government|minister|ministry|lawmakers?|scheme|yojana|court|police|tribunal|affidavit|petition|plea)\\b');
+  // ("Sri Lanka Cricket Bill to end sports ministers' influence on team
+  // selection…" stood on one newsroom: the rule knew one minister, not two.)
+  + '|\\b(?:govt|governments?|ministers?|ministry|ministries|lawmakers?|scheme|yojana|court|police|tribunal|affidavit|petition|plea)\\b');
 const WHO_WANTS_WHAT = /\b(?:calls? for|demands?|flags|slams?|accuses?|alleges?|sacked|suspended|arrested|booked|deaths?|killed|dies)\b/i;
 /* Nor what somebody announces about itself. "…; Pacific OneHealth launches
    Till the Air Clears" was offered as HEALTH from one site that prints such
    announcements: on one newsroom's word a launch is the launcher speaking.
    A launch that is news has a second newsroom. */
-const ITS_OWN_NEWS = /\b(?:launch(?:es|ed)?|unveil(?:s|ed)?|announc(?:es|ed)|introduc(?:es|ed)|rolls? out|debuts?|inaugurat(?:es|ed)|partners? with|ties? up with|raises? (?:funds|\$|rs|₹)|conferred|felicitated|honou?red with)\b/i;
+const ITS_OWN_NEWS = new RegExp('\\b(?:launch(?:es|ed)?|unveil(?:s|ed)?|announc(?:es|ed)|introduc(?:es|ed)|rolls? out|debuts?|inaugurat(?:es|ed)|partners? with|ties? up with|raises? (?:funds|\\$|rs|₹)|conferred|felicitated|honou?red with)\\b'
+  /* …or whom it has taken on: "Nishant Batra, Founding Managing Partner of
+     Dajji Capital and Former Chief Strategy and Technology Officer of Nokia,
+     Joins FreeStream as Strategic Advisor" was offered as TECHNOLOGY from a
+     wire's paid service — and, cut to fit, as a name and two job titles. */
+  + '|\\bjoins?\\b.{1,60}\\bas (?:an? |its |the )?(?:\\w+ ){0,2}(?:advis[eo]r|director|partner|ceo|cto|cfo|coo|chair\\w*|president|head|member|officer|ambassador)\\b'
+  + '|\\b(?:appoints?|names?|ropes in|onboards?|elevates?)\\b.{1,60}\\bas (?:an? |its |the )?(?:\\w+ ){0,3}(?:advis[eo]r|director|partner|ceo|cto|cfo|coo|chair\\w*|president|head|member|officer|ambassador)\\b', 'i');
+/* Nor a notice of something held: "Health camp, mass feeding organised to
+   mark Kamala Haris’s mother’s birthday" was offered as HEALTH. */
+const A_NOTICE = /\b(?:organi[sz]ed|held|conducted|observed|celebrated|distributed)\b.{0,40}\b(?:to mark|on the occasion of|in memory of)\b|\b(?:to mark|on the occasion of)\b.{0,60}\b(?:birthday|birth anniversary|anniversary|jayanti)\b/i;
 /* Nor an essay: "When the research is fake, the patient suffers: what’s
    ailing health science publications" was offered as SCIENCE. A headline
    that sets out to explain is one writer's account of why. */
@@ -1352,7 +1363,7 @@ const AMONG_THEMSELVES = /\b(?:corporate|inter[- ]?(?:office|company|corporate|b
 export function standsOnOneNewsroom(title, sources = []) {
   const t = String(title || '');
   if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t) || EXPLAINS.test(t)
-      || AMONG_THEMSELVES.test(t)) return false;
+      || AMONG_THEMSELVES.test(t) || A_NOTICE.test(t)) return false;
   if ((sources || []).some(n => PRINTS_ANNOUNCEMENTS.test(String(n || '').trim()))) return false;
   return !(sources || []).some(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner));
 }
