@@ -7,7 +7,7 @@
  */
 
 import { independentSources, concentrationWarnings, ownerOf, canonicalSource } from './outlets.mjs';
-import { sortIntoSections, sortIntoDesks, deskOfCluster, onItsDesk } from './sections.mjs';
+import { sortIntoSections, sortIntoDesks, deskOfCluster, onItsDesk, namesAbroad } from './sections.mjs';
 import { plainestWording, conflictsOfInterest } from './narrative.mjs';
 import { tierOf, TIER_POINTS, TIERS } from './importance.mjs';
 import { shareScore, MAX_SHARE_POINTS } from './share.mjs';
@@ -984,6 +984,8 @@ export function rankClusters(clusters, { now = Date.now(), weights = null } = {}
      * does not count toward the number that decides whether the story is
      * corroborated enough to publish. */
     const conflicts = conflictsOfInterest(outlets.names, lead.title);
+    for (const own of itsOwnVoiceOn(outlets.names, lead.title))
+      if (!conflicts.some(x => x.key === own.key)) conflicts.push(own);
     const sources = Math.max(0, outlets.count - conflicts.length);
 
     // What the story IS now leads the ranking. The old score knew only how
@@ -1316,8 +1318,13 @@ const NOT_ON_ONE_SAY_SO = new RegExp([
    own broadcaster, "Jamie Dimon calls for new ranking for schools and
    colleges in America" as TECHNOLOGY. Who governs, and who wants what, is
    the news a second newsroom is there to check. */
-const WHO_GOVERNS = new RegExp('\\b(?:Govt|Government|Minister|Ministry|CM|Chief Minister|PM|Prime Minister|President|Centre|Cabinet|NITI Aayog|Parliament|MPs?|MLAs?|Lok Sabha|Rajya Sabha|Assembly)\\b'
-  + '|\\b(?:govt|government|minister|ministry|lawmakers?|scheme|yojana|court|police|tribunal)\\b');
+const WHO_GOVERNS = new RegExp('\\b(?:Govt|Government|Minister|Ministry|CM|Chief Minister|PM|Prime Minister|President|Centre|Cabinet|NITI Aayog|Parliament|MPs?|MLAs?|Lok Sabha|Rajya Sabha|Assembly'
+  /* …or what a court was asked, and by whom: "HC seeks NCTE affidavit on
+     Haryana PGT Computer Science eligibility norms" was offered as SCIENCE
+     from one newsroom — "court" was here, in small letters, and a headline
+     writes HC. */
+  + '|HC|SC|High Court|Supreme Court|Court|Tribunal|NGT|Police|CBI|ED|NIA|EC|ECI|Election Commission|Lokpal|CAG)\\b'
+  + '|\\b(?:govt|government|minister|ministry|lawmakers?|scheme|yojana|court|police|tribunal|affidavit|petition|plea)\\b');
 const WHO_WANTS_WHAT = /\b(?:calls? for|demands?|flags|slams?|accuses?|alleges?|sacked|suspended|arrested|booked|deaths?|killed|dies)\b/i;
 /* Nor what somebody announces about itself. "…; Pacific OneHealth launches
    Till the Air Clears" was offered as HEALTH from one site that prints such
@@ -1330,10 +1337,44 @@ const ITS_OWN_NEWS = /\b(?:launch(?:es|ed)?|unveil(?:s|ed)?|announc(?:es|ed)|int
 const EXPLAINS = /\bwhat(?:’|')?s (?:ailing|behind|wrong with|driving|next for|at stake)\b|\bwhat (?:is|are) (?:ailing|behind|driving|at stake)\b|\b(?:explained|explainer|decoded|deep dive|the story of|a look at|lessons from)\b|^when\b.*,/i;
 /* …and never the government's own broadcaster on its own. */
 const ITS_OWN_VOICE = new Set(['Government of India']);
+/* …nor the name under which a newsroom's site carries companies'
+   announcements beside its reporting. In two days the feeds gave five
+   stories as "TheWire.in" and four were announcements, each offered on one
+   newsroom's word: a hospital on its own transplant centre as HEALTH, a job
+   site on its own opening as TECHNOLOGY, a campaign on its own launch, and
+   "Carelon Global Solutions Lifts 2nd Annual MAHE Corporate Cricket
+   Championship" as SPORTS. What the newsroom reports has a second newsroom
+   or its own name ("The Wire"); under this one, alone, it is not told
+   apart from what it was sent. */
+const PRINTS_ANNOUNCEMENTS = /^(?:thewire\.in)$/i;
+/* …nor a tournament companies play among themselves, whoever reports it. */
+const AMONG_THEMSELVES = /\b(?:corporate|inter[- ]?(?:office|company|corporate|bank|department\w*)|employees?|staff|alumni) (?:\w+ ){0,2}(?:championship|tournament|league|cup|trophy|meet)\b/i;
 export function standsOnOneNewsroom(title, sources = []) {
   const t = String(title || '');
-  if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t) || EXPLAINS.test(t)) return false;
+  if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t) || EXPLAINS.test(t)
+      || AMONG_THEMSELVES.test(t)) return false;
+  if ((sources || []).some(n => PRINTS_ANNOUNCEMENTS.test(String(n || '').trim()))) return false;
   return !(sources || []).some(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner));
+}
+
+/* What the government did is not corroborated by the government's
+   broadcaster. "Health Minister JP Nadda launches Swasthya Sangam digital
+   system…" was offered with two newsrooms behind it: the broadcaster, and a
+   site nobody here can name an owner for (the press office, the third, was
+   already not counted). The rule that an outlet whose owner is the subject
+   is not a second opinion knew the broadcaster's interest only by a few
+   names — "Union Cabinet", "Modi". A minister, a ministry, a scheme is the
+   same owner speaking. Not abroad: another country's minister is not its
+   subject. */
+const THE_STATE_ACTS = new RegExp('\\b(?:Govt|Government|Minister|Ministry|PM|Prime Minister|Centre|Cabinet|NITI Aayog)\\b'
+  + '|\\b(?:govt|government|minister|ministry|scheme|yojana)\\b');
+export function itsOwnVoiceOn(sourceNames = [], headline = '') {
+  const h = String(headline || '');
+  if (!THE_STATE_ACTS.test(h) || namesAbroad(h)) return [];
+  return (sourceNames || []).filter(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner)).map(n => ({
+    source: n, key: canonicalSource(n), owner: ownerOf(n).owner, about: THE_STATE_ACTS.exec(h)[0],
+    why: `${n} is owned by ${ownerOf(n).owner}, and this story is about what the government did`,
+  }));
 }
 
 export function selectDesks(items, { history = [], quota = { india: 7, world: 5 },

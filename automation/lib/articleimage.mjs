@@ -52,6 +52,11 @@ const NO_PICTURE_OF_ITS_OWN = new RegExp([
   '(?:^|[/_-])og[-_]?image(?:[-_.]|$)', 'no[-_]?(?:image|photo|pic)', 'fall[-_]?back', 'dummy', 'social[-_]?(?:share|default|card)',
   'site[-_]?(?:image|thumb)', '/themes?/', '/static/(?:images?|img)/', '/assets/(?:images?|img)/(?:default|common|brand)',
   '/(?:pti|ani|ians|uni|reuters|afp|ap|bloomberg|xinhua)(?:[-_](?:news|image|photo|file|default))?\\.(?:jpe?g|png|webp|gif)$',
+  /* …or the slate a newspaper shows until it has a photograph. On
+     2026-12-07 "ED arrests TMC Rajya Sabha MP Nadimul Haque" was on offer
+     over ".../static/breaking-news/BreakingNews_1600x900.jpg": the words
+     BREAKING NEWS and the newspaper's logo, as the picture of an arrest. */
+  '/static/breaking', 'breaking[-_]?news[^/]*\\.(?:jpe?g|png|webp|gif)$',
 ].join('|'), 'i');
 
 export function isFurniture(url) {

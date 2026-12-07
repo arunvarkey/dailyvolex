@@ -162,6 +162,12 @@ const POINTS_BACK = new RegExp('^["“‘\'(]?(?:' + [
   'He', 'She', 'They', 'It', 'Its', 'His', 'Her', 'Hers', 'Their', 'Them', 'This', 'That', 'These', 'Those', 'Such',
   'Both', 'Neither', 'Either', 'Another', 'Others?',
   'The (?:former|latter|same|move|decision|statement|remarks?|comments?|announcement|development|incident|duo|trio|pair|two|three|four|five)',
+  // …or names a thing only by what kind of thing it is: "The exchange
+  // reportedly began after…" opened a card on which nobody had exchanged
+  // anything, and "The phrase is a common euphemism for corruption." stood
+  // on one whose phrase had been left behind.
+  // (Not "The exchange rate", "The post of Lokpal", "The video game".)
+  'The (?:phrase|term|word|expression|exchange|conversation|discussion|message|post|tweet|letter|clip|video|footage)(?! (?:of|rates?|games?|between|office)\\b)',
   'However', 'But', 'And', 'Or', 'Nor', 'So', 'Yet', 'Still', 'Also', 'Then', 'Thus', 'Hence', 'Therefore',
   'Meanwhile', 'Moreover', 'Furthermore', 'Further', 'Additionally', 'Besides', 'Instead', 'Otherwise',
   'Afterwards?', 'Thereafter', 'Subsequently', 'Similarly', 'Likewise', 'Nevertheless', 'Nonetheless',

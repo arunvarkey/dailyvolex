@@ -7833,5 +7833,51 @@ ok('and the word above the headline follows the desk',
   })());
 }
 
+/* ── The 1 pm and 2 pm updates (2026-12-07) ───────────────────── */
+{
+  const { isFurniture: furniture } = await import('./lib/articleimage.mjs');
+  const { standsOnOneNewsroom: stands, itsOwnVoiceOn, rankClusters: rank } = await import('./lib/select.mjs');
+  const { leansOnTheLast: leans } = await import('./lib/detail.mjs');
+  ok('a newspaper’s BREAKING NEWS slate is not a photograph',
+    furniture('https://images.hindustantimes.com/static/breaking-news/BreakingNews_1600x900.jpg')
+    && furniture('https://cdn.example.com/img/breaking_news.png')
+    && !furniture('https://images.hindustantimes.com/img/2026/12/07/1600x900/nadimul-haque-ed_1796650.jpg')
+    && !furniture('https://cdn.example.com/2026/12/breaking-the-ice-in-ladakh.jpg'));
+  ok('what a court was asked does not stand on one newsroom, though the headline says HC',
+    !stands('HC seeks NCTE affidavit on Haryana PGT Computer Science eligibility norms', ['The Tribune'])
+    && !stands('Supreme Court to hear plea on satellite spectrum', ['The Hindu'])
+    && !stands('ED questions gaming firm founder', ['The Hindu'])
+    && stands('ISRO puts radar satellite in orbit on third attempt', ['The Hindu']));
+  ok('nor a tournament companies play among themselves, nor the name a site prints announcements under',
+    !stands('Carelon Global Solutions Lifts 2nd Annual MAHE Corporate Cricket Championship', ['The Hindu'])
+    && !stands('Gill century puts India on top in Ranchi', ['TheWire.in'])
+    && stands('Gill century puts India on top in Ranchi', ['The Wire'])
+    && stands('Gill century puts India on top in Ranchi', ['The Hindu']));
+  ok('what the government did is not corroborated by the government’s broadcaster', (() => {
+    const T = 'Health Minister JP Nadda launches Swasthya Sangam digital system to strengthen allied healthcare sector';
+    const now = Date.parse('2026-12-07T13:00:00Z');
+    const it = (title, source) => ({ title, source, link: 'https://x.example/' + encodeURIComponent(source + title).slice(0, 60), published: now - 3600e3, topic: 'science' });
+    const [own] = rank([{ items: [it(T, 'News On AIR'), it(T + ' ', 'The Policy Edge'), it(T, 'www.pib.gov.in')] }], { now });
+    const [checked] = rank([{ items: [it(T, 'News On AIR'), it(T + ' ', 'The Hindu'), it(T + '  ', 'The Indian Express')] }], { now });
+    const [abroad] = rank([{ items: [it('British Health Minister resigns over hospital waiting lists', 'News On AIR'),
+                                     it('British Health Minister resigns over hospital waiting lists ', 'The Hindu')] }], { now });
+    const [quake] = rank([{ items: [it('Earthquake of magnitude 5.1 shakes Assam', 'News On AIR'),
+                                    it('Earthquake of magnitude 5.1 shakes Assam ', 'The Hindu')] }], { now });
+    return own.sources === 1 && own.knownSources === 0 && own.conflicts.length === 1
+      && checked.sources === 2
+      && abroad.sources === 2 && quake.sources === 2
+      && itsOwnVoiceOn(['DD News', 'The Hindu'], 'Govt to launch 1,000 soil health entrepreneurs').length === 1
+      && !itsOwnVoiceOn(['The Hindu'], 'Govt to launch 1,000 soil health entrepreneurs').length;
+  })());
+  ok('a line that names a thing only by its kind leans on the line that named it',
+    leans('The exchange reportedly began after a post on social media.')
+    && leans('The phrase is a common euphemism for corruption.')
+    && leans('The video shows two men leaving the building.')
+    && !leans('The Post reported the figure on Monday.')
+    && !leans('The exchange rate fell to 91 against the dollar.')
+    && !leans('The post of Lokpal has been vacant since May.')
+    && !leans('The Supreme Court set aside the order on Monday.'));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
