@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+/* Is a Reel actually made from a clip — the film, its still, its caption,
+ * and a post that can be approved and would be published as a Reel?
+ *
+ * lib/clip.mjs is tested as arithmetic (automation/test.mjs). This runs the
+ * thing itself, on the sample edition: a film is made here with ffmpeg (no
+ * newsroom and no X can be reached from where tests run), handed to the
+ * stage as the clip, and what comes out is measured.
+ *
+ * Needs the sample build (npm run build:sample), Chrome, and ffmpeg.
+ *
+ *   node automation/test-clip.mjs
+ */
+
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { validate } from './lib/edition.mjs';
+import { plan } from './lib/plan.mjs';
+import { measure } from './clip.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+let passed = 0, failed = 0;
+const ok = (name, cond, detail = '') => {
+  if (cond) { passed++; console.log(`PASS  ${name}`); }
+  else { failed++; console.log(`FAIL  ${name}${detail ? `  [${detail}]` : ''}`); }
+};
+const node = args => spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8' });
+
+if (spawnSync('ffmpeg', ['-version']).status !== 0) {
+  console.log('FAIL  ffmpeg is here to make a Reel with');
+  console.log('\n0 passed, 1 failed');
+  process.exit(1);
+}
+
+const today = JSON.parse(readFileSync(join(ROOT, 'data/today.json'), 'utf8'));
+const id = today.regular.id, file = join(ROOT, `data/editions/${id}/edition.json`);
+const read = () => JSON.parse(readFileSync(file, 'utf8'));
+let edition = read();
+const where = edition.sections.flatMap(s => (s.posts || []).filter(p => p.kind === 'carousel').map(p => ({
+  section: s, post: p, story: s.stories.find(st => (st.display || st.headline) === p.story) }))).find(x => (x.story?.footage || []).length);
+ok('the sample edition has a story with a clip set into its article', !!where);
+if (!where) { console.log(`\n${passed} passed, ${failed + 1} failed`); process.exit(1); }
+const postId = where.post.id, clipId = `${postId}-clip`;
+
+// A film to stand for the clip: six seconds, wide, with a tone on it.
+mkdirSync(join(ROOT, 'work'), { recursive: true });
+const made = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=1280x720:rate=30:duration=6',
+  '-f', 'lavfi', '-i', 'sine=frequency=440:duration=6', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest',
+  join(ROOT, 'work/test-clip.mp4')]);
+ok('a film was made to stand for the clip', made.status === 0 && existsSync(join(ROOT, 'work/test-clip.mp4')));
+
+/* A wire's clip is refused, and nothing is made. */
+{
+  const before = readFileSync(file, 'utf8');
+  const e = read();
+  for (const s of e.sections) for (const st of s.stories) for (const f of (st.footage || [])) { f.whose = 'agency'; f.by = 'ANI'; }
+  writeFileSync(file, JSON.stringify(e, null, 2) + '\n');
+  const r = node(['automation/revise.mjs', '--edition', id, '--what', 'clip', '--post', postId, '--clip-file', 'work/test-clip.mp4', '--out', 'work/revise-clip.json']);
+  const said = JSON.parse(readFileSync(join(ROOT, 'work/revise-clip.json'), 'utf8'));
+  ok('a news agency’s clip is refused, with the reason, and nothing is made',
+    r.status === 0 && said.changed === false && /news agency’s footage/.test(said.said)
+    && !read().sections.some(s => s.posts.some(p => p.id === clipId)) && !existsSync(join(ROOT, dirname(where.post.files[0]), 'clip.mp4')),
+    (r.stderr || '').slice(-200));
+  writeFileSync(file, before);
+}
+
+const r = node(['automation/revise.mjs', '--edition', id, '--what', 'clip', '--post', postId, '--clip-file', 'work/test-clip.mp4', '--out', 'work/revise-clip.json']);
+const said = r.status === 0 ? JSON.parse(readFileSync(join(ROOT, 'work/revise-clip.json'), 'utf8')) : {};
+ok('asked for, the Reel is made', r.status === 0 && said.changed === true && said.clip === clipId && /a Reel is made from the clip by @/.test(said.said || ''),
+  (r.stderr || r.stdout || '').slice(-300));
+
+edition = read();
+const section = edition.sections.find(s => s.posts.some(p => p.id === clipId));
+const clip = section?.posts.find(p => p.id === clipId);
+ok('it is a post of its own, named for the post it was made from',
+  !!clip && clip.kind === 'video' && clip.of === postId && clip.story === where.post.story && clip.files.length === 1
+  && clip.files[0] === `${dirname(where.post.files[0])}/clip.mp4` && clip.cover === `${dirname(where.post.files[0])}/clip-cover.jpg`
+  && clip.clip?.by === where.story.footage[0].by && !clip.as);
+ok('the cards it was made from are untouched, and so is their story’s place in line',
+  section.posts.some(p => p.id === postId && p.kind === 'carousel')
+  && (section.stories.find(st => (st.display || st.headline) === where.post.story).revised || 0) === (where.story.revised || 0));
+ok('the edition is still fit to offer', validate(edition).length === 0, validate(edition).join('; '));
+
+if (clip) {
+  const film = measure(join(ROOT, clip.files[0]));
+  ok('the film is a Reel’s shape, runs as long as the clip, and has the clip’s sound',
+    !!film && film.w === 1080 && film.h === 1920 && Math.abs(film.seconds - 6) < 0.4 && film.sound === true, JSON.stringify(film));
+  ok('it has a still to stand for it', existsSync(join(ROOT, clip.cover)) && statSync(join(ROOT, clip.cover)).size > 8000);
+  const caption = readFileSync(join(ROOT, clip.caption), 'utf8');
+  const cards = readFileSync(join(ROOT, where.post.caption), 'utf8');
+  ok('its caption is the story’s own, with who filmed it before the tags',
+    caption.includes(`Video: @${clip.clip.by} on X`) && caption.includes(cards.trim().split('\n')[0])
+    && caption.indexOf('Video: @') < caption.lastIndexOf('#') && caption.trim().split(/\n{2,}/).length === cards.trim().split(/\n{2,}/).length + 1);
+
+  const at = { owner: 'o', repo: 'r', sha: 'abc123', exists: f => existsSync(join(ROOT, f)) };
+  const named = plan(edition, `/approve ${clipId}`, at);
+  ok('approved by name, it is one post: the film and its still at the approved commit',
+    !named.error && named.posts.length === 1 && named.posts[0].kind === 'video' && /\/clip\.mp4$/.test(named.posts[0].urls[0])
+    && /\/clip-cover\.jpg$/.test(named.posts[0].cover || ''), named.error || '');
+  ok('approving the cards, the desk or everything does not post it',
+    [`/approve ${postId}`, `/approve ${section.id}`, '/approve all'].every(w => { const p = plan(edition, w, at); return !p.error && !p.posts.some(x => x.id === clipId); }));
+
+  // And the publisher, told not to post, says what it would: a reel, with the caption.
+  writeFileSync(join(ROOT, 'work/plan-clip.json'), JSON.stringify({ posts: plan(edition, `/approve ${clipId}`, { exists: at.exists }).posts }, null, 2));
+  const dry = node(['automation/publish.mjs', '--plan', 'work/plan-clip.json', '--dry-run']);
+  ok('the publisher would put it out as a Reel, with that caption, and posts nothing when told not to',
+    dry.status === 0 && /DRY RUN/.test(dry.stdout) && /video: .*clip\.mp4/.test(dry.stdout) && dry.stdout.includes(`Video: @${clip.clip.by} on X`),
+    (dry.stderr || dry.stdout || '').slice(-300));
+
+  // Asked again, it is made again in the same place: one Reel a post.
+  const again = node(['automation/revise.mjs', '--edition', id, '--what', 'clip', '--post', postId, '--clip-file', 'work/test-clip.mp4']);
+  ok('asked again, there is still one', again.status === 0 && read().sections.flatMap(s => s.posts).filter(p => p.id === clipId).length === 1);
+}
+
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

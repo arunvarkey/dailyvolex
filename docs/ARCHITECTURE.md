@@ -823,11 +823,36 @@ is built, tested when it is, and written up here when it lands.
    struck for. For the owner's eye only: nothing published is made from it.
    Measured the day it was written (`probe-footage.mjs`): of 40 stories, 13
    had a post in an article, X's embed answered 7 times of 7, and the only
-   videos were a wire's. *Next, and the owner's to ask for:* a request like
-   `/more` — `/clip india-3` — that takes the one clip the owner chose,
-   sets the channel's headline on it with the name of whoever filmed it, and
-   offers it as a Reel through the same approval. Not before the owner has
-   seen what "Footage going round" turns up on a day with something in it.
+   videos were a wire's. *Done the same evening, at the owner's word ("do
+   the reel part now"):* `/clip india-3` — a request like `/more`, asked by
+   the app's "Make a Reel of it" button and answered by the same workflow,
+   which holds no Instagram credential. `automation/clip.mjs` asks X's embed
+   for the post's video file, sets it — whole, at its own speed, with its
+   own sound — into a 1080×1920 frame in the channel's paper
+   (`automation/clip-frame.html`: the headline, and "Video: @handle on X"),
+   takes a still for the cover, and writes the story's caption with the
+   credit in it. The Reel is a post of its own in the edition — `video`,
+   `india-3-clip`, `of: india-3` — shown in the app under the cards it was
+   made from. `lib/clip.mjs` says what is refused and why: a wire's footage
+   or a newsroom's own (it could not go out without their name, and nothing
+   published names one), a clip not on X, one over ninety seconds or under
+   three (never cut to fit).
+   *What the gate does with it* (`lib/plan.mjs`): it is posted by its own
+   name and only so — `/approve india`, `/approve all` and a bare
+   `/approve` were written about the cards and do not take it; it is not
+   posted if its story was withdrawn after the offer (and withdrawing a
+   story removes its Reel); its still is pinned to the approved commit as
+   its film is. *What the record does with it* (`lib/ledger.mjs`): it is
+   recorded as itself, not as the story — otherwise the Reel going out would
+   mark the cards Posted in the app and the owner could no longer post them.
+   Tested end to end on the sample edition with a film made on the spot
+   (`automation/test-clip.mjs`), down to what the publisher says it would do.
+   *Not known until the first real one:* that the film's file can be fetched
+   from a runner (the probe now asks for its first bytes), and what
+   Instagram makes of it. *Next:* the first Reel the owner makes is read as
+   every post is; a clip the owner finds that no newsroom has embedded
+   (`/clip india-3 <link>`) is the request after that — it needs the same
+   two-newsroom story to hang on, which it has.
    What it will not reach: a clip no newsroom has set into a report yet, and
    the newsrooms that refuse to be read.
 

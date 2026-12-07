@@ -69,7 +69,11 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
        section" would make it — the record would say that story had gone out
        again, the app would mark it Posted, and the next edition would count
        it covered, on the strength of one line on a card. */
-    const story = p.digest ? {}
+    /* So is a Reel made from a clip of a story (lib/clip.mjs). The cards of
+       that story are another post, on offer beside it; recorded as the
+       story, the Reel going out would tell the app the cards had, and the
+       owner could no longer post them. */
+    const story = (p.digest || p.of) ? {}
       : (section.stories || []).find(s => (s.display || s.headline) === p.label)
         || (section.stories || [])[0] || {};
     const post = receipt(p);
@@ -87,7 +91,7 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
          on the card, the edition it came out of, and the first card, which
          is the picture of the post. Without them the record could say that
          something went out and not show what. */
-      category: story.category || (p.digest ? 'ROUND-UP' : null),
+      category: story.category || (p.digest ? 'ROUND-UP' : p.of ? 'REEL' : null),
       edition: edition?.id || null,
       // The still that stands for it: a video's first file is not a picture.
       cover: p.poster || (p.files || [])[0] || null,
@@ -102,12 +106,13 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
       // Where it went, when that was not the feed. A story is gone in a
       // day, and the screens that show this row need to know that it is.
       ...(p.as ? { as: p.as } : {}),
+      ...(p.of ? { of: p.of } : {}),
       /* What the public page shows of it: the line the post's second card
          carried, and where the article itself is — the direct address at
          one of the newsrooms that carried it, where the link above may be
          an aggregator's. Kept here because the page is made from the record
          alone, and the edition these came from is pruned within the week. */
-      ...(p.digest ? {} : { line: detailLinesOf(story).join(' '), more: bestLink(story) || '' }),
+      ...(p.digest || p.of ? {} : { line: detailLinesOf(story).join(' '), more: bestLink(story) || '' }),
       /* Why the ranking expected this one to be passed on.
        *
        * Recorded beside the media id so that what was predicted and what

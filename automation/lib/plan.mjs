@@ -16,6 +16,8 @@
  *   /approve india reel       those posts AND the reel that goes with them
  *   /approve india-2 now      that story, this minute rather than at the next
  *                             good time for the people reading
+ *   /approve india-2-clip     the Reel made from a clip of that story
+ *                             (lib/clip.mjs) — by its own name, and only so
  *
  * Naming nothing posts one story: the conservative reading of an ambiguous
  * approval. (While editions still had a mixed TOP STORIES section, a bare
@@ -80,7 +82,11 @@ export function plan(edition, comment, {
      single post id like "top-2". A section is now several posts, one per
      story, and naming one of them has to be possible or a single bad story
      costs the whole section. */
-  const matches = word => carousels.filter(p => p.id === word || p.section === word);
+  /* A Reel made from a clip (`of` the post it was made from) is a post on
+     its desk, and is not one of "every post on the India desk": the owner
+     asked for it to be made, watches it, and approves it by its own name.
+     Words that name a desk, or everything, were written about the cards. */
+  const matches = word => carousels.filter(p => p.id === word || (p.section === word && !p.of));
 
   // A word this edition does not have is a refusal, not a near-miss. The
   // owner may have meant yesterday's post.
@@ -92,7 +98,7 @@ export function plan(edition, comment, {
   };
 
   let chosen;
-  if (wantsAll)          chosen = carousels;
+  if (wantsAll)          chosen = carousels.filter(p => !p.of);
   // Deduplicated: naming a section and a post inside it is one post, not two.
   else if (named.length) chosen = [...new Set(named.flatMap(matches))];
   else                   chosen = carousels.filter(p => p.section === 'top');
@@ -103,7 +109,7 @@ export function plan(edition, comment, {
      and a breaking post never had one. A bare /approve there means the first
      post offered and nothing else: the most conservative thing the words
      can mean, which is what an approval that names nothing should get. */
-  if (!chosen.length) chosen = [carousels[0]];
+  if (!chosen.length) chosen = [carousels.find(p => !p.of) || carousels[0]];
 
   if (wantsReel) {
     const sections = new Set(chosen.map(p => p.section));
@@ -145,10 +151,14 @@ export function plan(edition, comment, {
     const storiesOf = ed => (ed.sections || []).flatMap(sec => sec.stories || []);
     const storyOf = (ed, p) => storiesOf(ed).find(st => (st.display || st.headline) === p.story) || null;
     chosen = chosen.filter(p => {
-      if (p.kind !== 'carousel') return true;
+      // A Reel made from a clip is of a story too, and goes when it does.
+      const ofAStory = p.kind === 'carousel' || (p.kind === 'video' && p.of);
+      if (!ofAStory) return true;
       const stands = storyOf(current, p), offered = storyOf(edition, p);
       if (!stands) return true;
       if (stands.withdrawn) { heldBack.push({ id: p.id, why: `withdrawn since this was offered — ${stands.withdrawn}` }); return false; }
+      // What was drawn again is the cards; the Reel is as it was made.
+      if (p.kind !== 'carousel') return true;
       if ((Number(stands.revised) || 0) !== (Number(offered?.revised) || 0)) {
         heldBack.push({ id: p.id, why: 'changed since this was offered — it is in the list as it is now; approve it there' });
         return false;
@@ -168,7 +178,7 @@ export function plan(edition, comment, {
 
   const missing = [];
   const out = chosen.map(p => {
-    for (const f of [...p.files, p.caption, p.alts, p.commentFile].filter(Boolean))
+    for (const f of [...p.files, p.caption, p.alts, p.commentFile, p.of ? p.cover : null].filter(Boolean))
       if (!exists(f)) missing.push(f);
     return {
       id: p.id,
@@ -177,7 +187,7 @@ export function plan(edition, comment, {
       /* Named by the story, not the section. Seven posts all labelled "TOP
          STORIES" is a list nobody can read, and this label is what the
          approval comment reports back and what the record keeps. */
-      label: (p.story || p.sectionLabel) + (p.kind === 'reel' ? ' (reel)' : ''),
+      label: (p.story || p.sectionLabel) + (p.kind === 'reel' || p.of ? ' (reel)' : ''),
       caption: p.caption,
       alts: p.alts || '',
       commentOn: p.commentOn || '',
@@ -189,6 +199,14 @@ export function plan(edition, comment, {
          it; and a video's first file is not a picture a list can show. */
       ...(p.digest ? { digest: true } : {}),
       ...(p.poster ? { poster: p.poster } : {}),
+      // A Reel made from a clip: the post it was made from, and whose the
+      // clip is. Recorded as itself (lib/ledger.mjs) — it going out does
+      // not say the story's cards have.
+      ...(p.of ? { of: p.of } : {}),
+      // …and the still that stands for it on the profile, pinned to the
+      // approved commit as the film is: the publisher is given an address.
+      ...(p.of && p.cover ? { cover: (owner && repo && sha)
+        ? `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${p.cover}` : p.cover } : {}),
       // Where it goes, when that is not the feed: the round-up is Stories.
       ...(p.as ? { as: p.as } : {}),
       // Pinned to the approved commit. What posts has to be what the issue

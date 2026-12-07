@@ -4,6 +4,7 @@
  *
  *   node automation/revise.mjs --edition <id> --words-file work/words.txt [--out work/revise.json]
  *   node automation/revise.mjs --edition <id> --what more --post india-3
+ *   node automation/revise.mjs --edition <id> --what clip --post india-3 [--which 2] [--clip-file work/a.mp4]
  *
  * Never fails for a request that simply cannot be met ("the article has
  * nothing more"): it says so in the answer, changes nothing, and exits 0 —
@@ -93,7 +94,7 @@ export async function main() {
   if (!id) throw new Error('--edition is required: a post is one of an edition’s');
   const file = arg('words-file');
   // From a file, never from argv: a person wrote the words.
-  const words = file ? await readFile(join(ROOT, file), 'utf8') : `/${arg('what', '')} ${arg('post', '')}`;
+  const words = file ? await readFile(join(ROOT, file), 'utf8') : `/${arg('what', '')} ${arg('post', '')} ${arg('which', '')}`;
   const ask = asked(words);
   if (ask.error) return answer({ changed: false, said: ask.error, edition: id });
 
@@ -101,6 +102,14 @@ export async function main() {
   const held = (await readJson(join(ROOT, 'data/held.json'), { held: [] })).held || [];
   const posted = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
   if (ask.post === 'all') return answer(await moreOfAll(edition, { held, posted }));
+  /* A Reel from the clip going round: a post of its own beside the cards,
+     so none of what follows — which is about changing the cards — is asked
+     of it. That the cards have gone out, or are lined up, does not stop a
+     Reel being made of the story. automation/clip.mjs. */
+  if (ask.what === 'clip') {
+    const { makeClip } = await import('./clip.mjs');
+    return answer(await makeClip(ROOT, edition, ask, { held, posted, clipFile: arg('clip-file') }));
+  }
   const no = whyNot(edition, ask.post, { held, posted });
   if (no) return answer({ changed: false, said: no, edition: id, ...ask });
 

@@ -8052,5 +8052,134 @@ ok('and the word above the headline follows the desk',
     && stands('Webb telescope finds water vapour around a rocky planet', ['The Hindu']));
 }
 
+/* ── A Reel made from a clip that is going round ──────────────── */
+{
+  const { pickClip, whyNotThisClip, pickFile, boxFor, clipArgs, coverArgs, clipCaption, creditFor, clipIdOf, postNumber,
+          frameQuery, CLIP_MAX, FRAME } = await import('./lib/clip.mjs');
+  const { asked: askedFor } = await import('./lib/revise.mjs');
+  const { askX } = await import('./lib/embed.mjs');
+  const { withdraw: takeBack, validate: fit } = await import('./lib/edition.mjs');
+  const { record: recordIt } = await import('./lib/ledger.mjs');
+  const person = { on: 'x', by: 'a_witness', url: 'https://x.com/a_witness/status/1996650240127000001', video: true, seconds: 16, whose: 'other' };
+  const wire = { on: 'x', by: 'ANI', url: 'https://x.com/ANI/status/1996650240127000002', video: true, seconds: 20, whose: 'agency' };
+  const paper = { on: 'x', by: 'ndtv', url: 'https://x.com/ndtv/status/1996650240127000003', video: true, seconds: 20, whose: 'newsroom' };
+  const reel = { on: 'instagram', by: '', url: 'https://www.instagram.com/reel/DAbCdEfGhIj/', whose: 'other' };
+
+  ok('the owner can ask for a Reel of a post, and for a particular clip of it',
+    JSON.stringify(askedFor('/clip india-3')) === JSON.stringify({ what: 'clip', post: 'india-3', which: null })
+    && askedFor('/Clip India-3 2').which === 2 && askedFor('/Clip India-3 2').post === 'india-3'
+    && !!askedFor('/clip all').error && !!askedFor('/clip').error
+    // …and the other three are as they were: a number after them is not theirs.
+    && JSON.stringify(askedFor('/more india-3')) === JSON.stringify({ what: 'more', post: 'india-3' })
+    && JSON.stringify(askedFor('/nopicture india-3 2')) === JSON.stringify({ what: 'nopicture', post: 'india-3' }));
+
+  ok('the first clip that can be used is the one that is, and a wire’s or a newsroom’s never',
+    pickClip({ footage: [wire, paper, reel, person] }).clip === person && pickClip({ footage: [wire, paper, reel, person] }).at === 4
+    && /news agency’s footage/.test(pickClip({ footage: [wire] }).why)
+    && /news agency’s footage/.test(pickClip({ footage: [wire, person] }, 1).why)
+    && /newsroom’s own footage/.test(whyNotThisClip(paper))
+    && /only a clip on X/.test(whyNotThisClip(reel)) && /Instagram/.test(whyNotThisClip(reel))
+    && /no number 5/.test(pickClip({ footage: [person] }, 5).why)
+    && /no clip was found/.test(pickClip({ footage: [] }).why) && /no clip was found/.test(pickClip({}).why));
+  ok('one with no video in it, or too long, or too short, is not made — and none is cut to fit',
+    /no video/.test(whyNotThisClip({ ...person, video: false }))
+    && /not cut to fit/.test(whyNotThisClip({ ...person, seconds: CLIP_MAX + 1 }))
+    && /at least/.test(whyNotThisClip({ ...person, seconds: 2 }))
+    // What a build was not told (X did not answer) is asked again when it is made.
+    && whyNotThisClip({ on: 'x', by: 'someone', url: 'u', whose: 'other' }) === null);
+
+  ok('the file taken is the best that is no larger than a phone shows',
+    pickFile([{ url: 'a', bitrate: 2176000, w: 1280, h: 720 }, { url: 'b', bitrate: 10368000, w: 1920, h: 1080 }, { url: 'c', bitrate: 832000, w: 640, h: 360 }]).url === 'a'
+    && pickFile([{ url: 'b', bitrate: 10368000, w: 1920, h: 1080 }, { url: 'd', bitrate: 25000000, w: 3840, h: 2160 }]).url === 'b'
+    && pickFile([{ url: 'tall', bitrate: 950000, w: 720, h: 1280 }]).url === 'tall'
+    && pickFile([]) === null);
+  ok('X’s embed says what files a post’s video can be had as', await (async () => {
+    const a = await askX('7', { fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ text: 'x', user: { screen_name: 'a_witness' },
+      mediaDetails: [{ type: 'video', video_info: { duration_millis: 16000, variants: [
+        { content_type: 'application/x-mpegURL', url: 'https://video.twimg.com/ext_tw_video/1/pu/pl/x.m3u8' },
+        { content_type: 'video/mp4', bitrate: 2176000, url: 'https://video.twimg.com/ext_tw_video/1/pu/vid/avc1/1280x720/a.mp4?tag=12' },
+        { content_type: 'video/mp4', bitrate: 832000, url: 'https://video.twimg.com/ext_tw_video/1/pu/vid/avc1/640x360/b.mp4?tag=12' }] } }] }) }) });
+    return a.files.length === 2 && a.files[0].w === 1280 && a.files[0].h === 720 && pickFile(a.files).bitrate === 2176000;
+  })());
+
+  ok('a wide clip fills the width; a tall one leaves the headline its room, and is centred',
+    JSON.stringify(boxFor(1280, 720)) === JSON.stringify({ x: 0, y: 230, w: 1080, h: 608 })
+    && boxFor(720, 1280).h === 900 && boxFor(720, 1280).w === 506 && boxFor(720, 1280).x === 286
+    && JSON.stringify(boxFor(720, 720)) === JSON.stringify({ x: 90, y: 230, w: 900, h: 900 })
+    && [boxFor(1280, 720), boxFor(720, 1280), boxFor(1000, 1000), boxFor(853, 480)].every(b =>
+      b.w % 2 === 0 && b.h % 2 === 0 && b.x % 2 === 0 && b.x >= 0 && b.x + b.w <= FRAME.w && b.y + b.h < 1200));
+  ok('the film is the clip, whole, at its own speed and with its own sound, in the frame', (() => {
+    const box = boxFor(1280, 720);
+    const a = clipArgs({ frame: 'f.png', clip: 'c.mp4', box, seconds: 16.4, out: 'o.mp4', sound: true });
+    const quiet = clipArgs({ frame: 'f.png', clip: 'c.mp4', box, seconds: 5, out: 'o.mp4', sound: false });
+    const filter = a[a.indexOf('-filter_complex') + 1];
+    return /scale=1080:608/.test(filter) && /overlay=0:230:shortest=1/.test(filter) && !/setpts|atempo|trim/.test(a.join(' '))
+      && a.includes('1:a:0') && a[a.indexOf('-t') + 1] === '16.4' && a[a.length - 1] === 'o.mp4' && a.includes('+faststart')
+      && quiet.includes('2:a:0') && quiet.join(' ').includes('anullsrc')
+      && clipArgs({ frame: 'f', clip: 'c', box, seconds: 500, out: 'o', sound: true }).includes(String(CLIP_MAX))
+      && coverArgs({ film: 'o.mp4', seconds: 16, out: 'c.jpg' }).includes('1') && coverArgs({ film: 'o.mp4', seconds: 1, out: 'c.jpg' }).includes('0.5');
+  })());
+  ok('who filmed it is said on it and in the caption, before the tags',
+    creditFor('a_witness') === 'Video: @a_witness on X' && creditFor('@a_witness') === 'Video: @a_witness on X'
+    && clipCaption('Headline.\n\nA line.\n\n#dailyvolex #news', 'a_witness') === 'Headline.\n\nA line.\n\nVideo: @a_witness on X\n\n#dailyvolex #news\n'
+    && clipCaption('Headline.', 'a_witness') === 'Headline.\n\nVideo: @a_witness on X\n'
+    && new URLSearchParams(frameQuery({ headline: 'Bridge gives way', kicker: 'INDIA', credit: creditFor('a_witness'), box: boxFor(1280, 720) })).get('h') === '608'
+    && clipIdOf('india-3') === 'india-3-clip' && postNumber(person.url) === '1996650240127000001' && postNumber('https://x.com/a') === null);
+
+  // An edition with a story, its cards, and a Reel made from a clip of it.
+  const story = { headline: 'Bridge gives way in Morbi, 12 dead', display: 'Bridge gives way in Morbi, 12 dead', original: 'Bridge gives way in Morbi, 12 dead',
+    category: 'INDIA', source: 'A · B', sourceNames: ['A', 'B'], corroboration: 2, link: 'https://x.example/bridge', footage: [person] };
+  const other = { headline: 'Rupee slips to 91 against the dollar', display: 'Rupee slips to 91 against the dollar', category: 'BUSINESS',
+    source: 'A · B', sourceNames: ['A', 'B'], corroboration: 2, link: 'https://x.example/rupee' };
+  const D = 'data/editions/2026-12-07-evening';
+  const make = () => ({ id: '2026-12-07-evening', kind: 'daily', slot: 'evening', sections: [{ id: 'india', label: 'INDIA',
+    stories: [{ ...story }, { ...other }], posts: [
+      { kind: 'carousel', id: 'india-1', story: story.display, files: [`${D}/india/1/slide-1.jpg`], caption: `${D}/caption-india-1.txt`, alts: `${D}/india/1/alt.json` },
+      { kind: 'carousel', id: 'india-2', story: other.display, files: [`${D}/india/2/slide-1.jpg`], caption: `${D}/caption-india-2.txt`, alts: `${D}/india/2/alt.json` },
+      { kind: 'video', id: 'india-1-clip', of: 'india-1', story: story.display, files: [`${D}/india/1/clip.mp4`], cover: `${D}/india/1/clip-cover.jpg`,
+        poster: `${D}/india/1/clip-cover.jpg`, caption: `${D}/caption-india-1-clip.txt`, alts: '', seconds: 16, clip: { on: 'x', by: 'a_witness', url: person.url } }] }] });
+  const at = { owner: 'o', repo: 'r', sha: 'abc123' };
+  const ids = (words, more = {}) => { const got = plan(make(), words, { ...at, ...more }); return got.error ? `error: ${got.error}` : got.posts.map(p => p.id).join(); };
+
+  ok('an edition with such a Reel in it is fit to offer', fit(make()).length === 0);
+  ok('the Reel is approved by its own name, and only so',
+    ids('/approve india-1-clip') === 'india-1-clip'
+    && ids('/approve india-1') === 'india-1' && ids('/approve india') === 'india-1,india-2' && ids('/approve all') === 'india-1,india-2'
+    && ids('/approve') === 'india-1' && ids('/approve india-1 india-1-clip') === 'india-1,india-1-clip'
+    && ids('/Approve India-1-clip now') === 'india-1-clip');
+  ok('what goes out is the film and its still, pinned to the approved commit, and said to be a reel', (() => {
+    const [p] = plan(make(), '/approve india-1-clip', at).posts;
+    return p.kind === 'video' && p.of === 'india-1' && p.label === 'Bridge gives way in Morbi, 12 dead (reel)' && !p.as
+      && p.urls.length === 1 && p.urls[0] === `https://raw.githubusercontent.com/o/r/abc123/${D}/india/1/clip.mp4`
+      && p.cover === `https://raw.githubusercontent.com/o/r/abc123/${D}/india/1/clip-cover.jpg`
+      && /missing at the approved commit/.test(plan(make(), '/approve india-1-clip', { ...at, exists: f => !/clip-cover/.test(f) }).error || '')
+      // The cards' own plan is as it always was: no cover, no `of`.
+      && !('cover' in plan(make(), '/approve india-1', at).posts[0]) && !('of' in plan(make(), '/approve india-1', at).posts[0]);
+  })());
+  ok('a Reel of a story that was withdrawn after it was offered is not posted, and withdrawing takes the Reel with it', (() => {
+    const now = make();
+    const had = takeBack(now, 'india-1', 'the clip was from another year');
+    const gone = !now.sections[0].posts.some(p => p.id === 'india-1-clip' || p.id === 'india-1') && now.sections[0].posts.length === 1;
+    const late = plan(make(), '/approve india-1-clip', { ...at, current: now });
+    return had && gone && /withdrawn since this was offered/.test(late.error || '');
+  })());
+  ok('it is recorded as itself: the Reel going out does not say the cards have', (() => {
+    const edition = make();
+    const decided = plan(edition, '/approve india-1-clip', at);
+    const after = recordIt({ posted: [] }, { edition, plan: decided, published: [{ post: 'india-1-clip', kind: 'video', section: 'india', mediaId: '999', permalink: 'https://www.instagram.com/reel/XYZ/' }], issue: 150 });
+    const [row] = after.posted;
+    return after.posted.length === 1 && row.post === 'india-1-clip' && row.of === 'india-1' && row.kind === 'video' && row.category === 'REEL'
+      && row.title === 'Bridge gives way in Morbi, 12 dead (reel)' && row.link === null && !('line' in row) && row.mediaId === '999'
+      && row.cover === `${D}/india/1/clip-cover.jpg`
+      // …so the page that marks a story Posted by its link or its headline does not mark this one's cards.
+      && row.title !== story.original && row.link !== story.link;
+  })());
+  ok('the owner is shown it on the approval issue, with the words that post it', (() => {
+    const issue = approvalIssue(make(), { ...at, read: () => 'caption' });
+    return /Reel from the clip going round/.test(issue.body) && /video by @a_witness/.test(issue.body)
+      && /<code>\/approve india-1-clip<\/code>/.test(issue.body) && /india\/1\/clip\.mp4/.test(issue.body);
+  })());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -6,6 +6,9 @@ name: Change a post on offer
 #   /more all            the same, for every post on offer in the edition
 #   /picture india-3     another newsroom's picture of it — or none
 #   /nopicture india-3   no picture: the first card is the headline
+#   /clip india-3        a Reel made from the clip of the story that is
+#                        going round — a post of its own, on offer beside
+#                        the cards, and posted only when approved by name
 #
 # Asked the two ways an approval is: a comment on the open approval issue,
 # or an issue the owner opens with those words as its title — which is what
@@ -41,7 +44,7 @@ jobs:
       group: dailyvolex-daily
       cancel-in-progress: false
 
-    # The owner, and one of the three words. For a comment, also an open
+    # The owner, and one of the four words. For a comment, also an open
     # approval issue. `/More` because a phone capitalises the first letter.
     if: >
       (github.event_name == 'issue_comment' &&
@@ -50,13 +53,15 @@ jobs:
        github.event.comment.user.login == github.repository_owner &&
        (startsWith(github.event.comment.body, '/more') || startsWith(github.event.comment.body, '/More') ||
         startsWith(github.event.comment.body, '/picture') || startsWith(github.event.comment.body, '/Picture') ||
-        startsWith(github.event.comment.body, '/nopicture') || startsWith(github.event.comment.body, '/Nopicture')))
+        startsWith(github.event.comment.body, '/nopicture') || startsWith(github.event.comment.body, '/Nopicture') ||
+        startsWith(github.event.comment.body, '/clip') || startsWith(github.event.comment.body, '/Clip')))
       ||
       (github.event_name == 'issues' &&
        github.event.issue.user.login == github.repository_owner &&
        (startsWith(github.event.issue.title, '/more') || startsWith(github.event.issue.title, '/More') ||
         startsWith(github.event.issue.title, '/picture') || startsWith(github.event.issue.title, '/Picture') ||
-        startsWith(github.event.issue.title, '/nopicture') || startsWith(github.event.issue.title, '/Nopicture')))
+        startsWith(github.event.issue.title, '/nopicture') || startsWith(github.event.issue.title, '/Nopicture') ||
+        startsWith(github.event.issue.title, '/clip') || startsWith(github.event.issue.title, '/Clip')))
 
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -96,6 +101,18 @@ jobs:
             fs.writeFileSync('work/words.txt', words, 'utf8');
             core.setOutput('edition', m[1]);
             core.setOutput('command', byComment ? 'no' : 'yes');
+
+      # A Reel is put together by ffmpeg. Asked for only when it is a Reel
+      # that was asked for; the other three need nothing of the kind.
+      - name: ffmpeg, for a Reel
+        run: |
+          if grep -qiE '^\s*/clip\b' work/words.txt; then
+            if ! ffmpeg -version >/dev/null 2>&1; then
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq --no-install-recommends ffmpeg
+            fi
+            ffmpeg -version | head -1
+          fi
 
       - name: Change the post
         env:

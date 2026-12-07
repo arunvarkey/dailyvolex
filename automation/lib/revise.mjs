@@ -17,6 +17,10 @@
  *                        of the same story — and if no other newsroom has
  *                        one, none.
  *   /nopicture india-3   no photograph: the first card is the headline.
+ *   /clip india-3        a Reel made from the clip that is going round of
+ *                        the story (lib/clip.mjs) — a post of its own, on
+ *                        offer beside the cards. "/clip india-3 2" for the
+ *                        second clip in the story's list.
  *
  * They are asked the way an approval is — an issue the owner opens, its
  * title the words, which is what a button in the app can do — and answered
@@ -36,19 +40,21 @@
 import { detailLinesOf, moreLinesOf, MOST_MORE } from './compose.mjs';
 import { fromTheArticle, moreFromTheArticle } from './detail.mjs';
 
-export const ASKS = ['more', 'picture', 'nopicture'];
+export const ASKS = ['more', 'picture', 'nopicture', 'clip'];
 
 /* What the words ask for. A phone capitalises the first letter, and the
    same gate that reads `/Approve` reads these. */
 export function asked(words) {
-  const m = /^\s*\/(more|picture|no[-\s]?picture)\b\s*([A-Za-z]+-\d+|all\b)?/i.exec(String(words || ''));
+  const m = /^\s*\/(more|picture|no[-\s]?picture|clip)\b\s*([A-Za-z]+-\d+|all\b)?(?:\s+(\d{1,2})\b)?/i.exec(String(words || ''));
   if (!m) return { error: 'that is not something that can be asked for here' };
   const what = m[1].toLowerCase().replace(/[-\s]/g, '');
   if (!m[2]) return { error: `which post? — say it like “/${what} india-3”` };
   const post = m[2].toLowerCase();
   // Every post at once is for more of the story only: a picture is judged
-  // one at a time, by looking at it.
+  // one at a time, by looking at it — and so is a film.
   if (post === 'all' && what !== 'more') return { error: `which post? — say it like “/${what} india-3”` };
+  // Which of the story's clips, when it is not the first that can be used.
+  if (what === 'clip') return { what, post, which: m[3] ? Number(m[3]) : null };
   return { what, post };
 }
 

@@ -43,6 +43,10 @@ export async function askX(id, { fetchImpl = fetch, timeoutMs = 6000 } = {}) {
       video: !!video,
       seconds: Number.isFinite(ms) ? Math.round(ms / 1000) : null,
       photos: media.filter(m => m.type === 'photo').length,
+      // The files the post's video can be had as — for a Reel the owner asks
+      // for (lib/clip.mjs), and for nothing else: a build does not keep them.
+      files: (video?.video_info?.variants || []).filter(v => v?.url && /mp4/i.test(v.content_type || ''))
+        .map(v => { const m = /\/(\d{2,4})x(\d{2,4})\//.exec(v.url); return { url: v.url, bitrate: v.bitrate || 0, w: m ? +m[1] : 0, h: m ? +m[2] : 0 }; }),
     };
   } catch (err) {
     return { answered: false, why: err?.name === 'AbortError' ? 'timed out' : String(err?.message || err).slice(0, 80) };

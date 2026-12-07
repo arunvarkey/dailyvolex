@@ -197,10 +197,40 @@ try {
   const withFootage = edition.sections.flatMap(s => s.stories).filter(st => (st.footage || []).length);
   ok('the sample edition has a story with a clip set into its article', withFootage.length > 0, `${withFootage.length} with footage`);
   ok('it says so beside the story, with a link to the post and nothing fetched from it',
-    await js(`(() => { const a = [...document.querySelectorAll('#todayBody .today-footage a')];
+    await js(`(() => { const a = [...document.querySelectorAll('#todayBody .today-footage a:not(.today-clipask)')];
       return a.length > 0 && a.every(x => /^https:\\/\\/(x\\.com|www\\.instagram\\.com|www\\.tiktok\\.com)\\//.test(x.href) && x.target === '_blank')
         && /Footage going round: X post by @/.test(a[0].closest('.today-footage').textContent)
         && !document.querySelector('#todayBody iframe, #todayBody video[src*="twimg"]'); })()`));
+  /* A Reel made from one of those clips (automation/lib/clip.mjs). The
+     button that asks for one is on every clip that could be made into one;
+     the Reel itself is in the sample edition when automation/test-clip.mjs
+     has run before this, as it does wherever the tests run in order. */
+  const footagePost = edition.sections.flatMap(s => (s.posts || []).filter(p => p.kind === 'carousel'
+    && (s.stories.find(st => (st.display || st.headline) === p.story)?.footage || []).length))[0];
+  ok('a clip that could be a Reel has the button that asks for one, with the post and the clip’s number in it',
+    await js(`(() => { const a = document.querySelector('#todayBody details.today-post[data-id="${footagePost.id}"] a.today-clipask');
+      if (!a) return false; const u = new URL(a.href);
+      return u.pathname.endsWith('/issues/new') && u.searchParams.get('title') === '/clip ${footagePost.id} 1'
+        && u.searchParams.get('body').includes('edition: ${edition.id}') && a.target === '_blank'; })()`));
+  const clipPost = edition.sections.flatMap(s => s.posts || []).find(p => p.kind === 'video' && p.of === footagePost.id);
+  if (!clipPost) console.log('SKIP  no Reel in the sample edition — automation/test-clip.mjs makes one');
+  else {
+    const row = `document.querySelector('#todayBody details.today-post[data-id="${footagePost.id}"]')`;
+    ok('the Reel is shown under the cards it was made from, to be watched',
+      await js(`(() => { const c = ${row}.querySelector('.today-clip[data-clip="${clipPost.id}"]'); const vid = c && c.querySelector('video');
+        return !!vid && vid.getAttribute('src').startsWith('${clipPost.files[0]}') && vid.controls && !vid.autoplay
+          && /Reel from the clip going round/.test(c.textContent) && /video by @${clipPost.clip.by}/.test(c.textContent); })()`));
+    ok('it is approved by its own name, and the cards by theirs',
+      await js(`(() => { const row = ${row};
+        const reel = row.querySelector('.today-clip a.today-approve');
+        const cards = [...row.querySelectorAll('a.today-approve')].find(a => !a.closest('.today-clip'));
+        return !!reel && !!cards && /the Reel/.test(reel.textContent)
+          && new URL(reel.href).searchParams.get('title') === '/approve ${clipPost.id}'
+          && new URL(cards.href).searchParams.get('title') === '/approve ${footagePost.id}'
+          && reel.dataset.approve === '${clipPost.id}'; })()`));
+    ok('once there is one, the button offers to make it again',
+      await js(`/Make the Reel again/.test(${row}.querySelector('a.today-clipask').textContent)`));
+  }
   ok('the hours the channel posts in are the publisher’s own, in India’s time',
     await js(`!!window.__dvTiming && /India time/.test(window.__dvTiming.HOURS || '') && window.__dvTiming.WINDOWS.length === 3`));
 

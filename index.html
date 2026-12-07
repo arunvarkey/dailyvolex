@@ -504,6 +504,11 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .tp-share{font-weight:700;color:var(--tp)}
 .today-why{font-size:.68rem;line-height:1.5;color:var(--ui-muted);margin:.35rem 0 0}
 .today-footage a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.today-footage a.today-clipask{display:inline-block;margin-left:.3rem;padding:.1rem .5rem;border:1px solid var(--ui-border);border-radius:999px;
+  text-decoration:none;font-family:var(--font);font-size:.72rem;font-weight:600;color:var(--ui-strong)}
+.today-clip{margin:.9rem 0;padding:.7rem;border:1px solid var(--ui-border);border-radius:12px}
+.today-clip .today-btn{margin-top:.6rem}
+.today-clip .today-whennote{margin-top:.6rem}
 .today-whennote a{color:var(--tp);font-weight:600;white-space:nowrap}
 /* Shown only while something is ticked. */
 .today-bar{position:sticky;bottom:0;display:flex;flex-direction:column;gap:.3rem;padding:.4rem;
@@ -1566,7 +1571,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-07-a'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-07-c'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5660,6 +5665,9 @@ async function loadToday() {
       caption: post.caption || '',
       // The reel belongs to the lead story of its section.
       reel: (reel && post.id.endsWith('-1')) ? reel : null,
+      // A Reel made from a clip of this story, at the owner's word: a post
+      // of its own, shown under the cards it was made from.
+      clip: (sec.posts || []).find(c => c.kind === 'video' && c.of === post.id) || null,
       kind: data.kind === 'correction' ? 'correction' : 'carousel',
     }));
   }).filter(p => p.images.length);
@@ -5737,11 +5745,16 @@ async function loadToday() {
    * Matched on the article's own link rather than the post's id: "top-1" is
    * a position, and tomorrow's top-1 is a different story. */
   const posted = new Map();
+  /* …and by its own name, for a Reel made from a clip: it is recorded as
+     itself (automation/lib/ledger.mjs), so that it going out does not say
+     the story's cards have, and it has no link to be matched on. */
+  const postedHere = new Map();
   try {
     const r = await fetch('data/ledger.json' + bust, { cache: 'no-store' });
     if (r.ok) for (const row of ((await r.json()).posted || [])) {
       if (row.link) posted.set(row.link, row);
       if (row.title) posted.set(row.title, row);
+      if (row.edition === data.id && row.post) postedHere.set(row.post, row);
     }
   } catch (e) { /* nothing posted yet is where this starts */ }
   const wentOut = post => {
@@ -5959,8 +5972,31 @@ async function loadToday() {
           ${esc((T && T.EVERY) || 'one at a time')}, ${esc((T && T.HOURS) ? 'in the hours India is on its phone: ' + T.HOURS : 'through the day in India')}.`
       : 'Goes out straight away.';
     return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
-       href="${approveUrl(what)}">Approve &amp; post${post.reel ? ' (with the reel)' : ''}</a>
+       href="${approveUrl(what)}">Approve &amp; post${post.reel ? ' (with the reel)' : post.isClip ? ' the Reel' : ''}</a>
       ${when ? `<p class="today-whennote">${when}${go.held ? ` ${nowLink('Post it this minute instead')}` : ''}</p>` : ''}`;
+  };
+
+  /* A clip the owner can ask to have made into a Reel: on X, a video as far
+     as is known, not too long, and not a news agency's or a newsroom's own
+     — those are refused where it is made (automation/lib/clip.mjs), and a
+     button that can only be refused is not offered. */
+  const canClip = f => f && f.on === 'x' && f.whose === 'other' && f.video !== false && !(f.seconds > 90) && !(f.seconds < 3);
+  /* The Reel made from a clip: watched here, and approved by its own name.
+     It has its own state — gone out, lined up, sent — apart from the cards'. */
+  const clipHtml = post => {
+    const c = post.clip;
+    if (!c || !(c.files || []).length) return '';
+    const mine = { id: c.id, images: [c.cover || c.files[0]], reel: null, isClip: true };
+    const doneC = postedHere.get(c.id) || null;
+    return `<div class="today-reel today-clip" data-clip="${esc(c.id)}">
+        <p class="tp-changehead">Reel from the clip going round</p>
+        <video src="${esc(c.files[0])}${v}" controls playsinline preload="metadata"
+               poster="${esc(c.cover || '')}${v}"></video>
+        <p class="today-reelnote">${c.seconds ? esc(String(c.seconds)) + 's' : 'A Reel'}${
+          c.clip && c.clip.by ? ` · video by @${esc(c.clip.by)}` : ''}. Watch it with the sound on before you approve.
+          It is a post of its own: approving the cards does not post it.</p>
+        ${actionHtml(mine, doneC, doneC ? 0 : sentAt(mine))}
+      </div>`;
   };
 
   // Added in the last two hours: after that it is not new, it is there.
@@ -6034,8 +6070,13 @@ async function loadToday() {
             : 'Likely to be passed on'}: ${esc(st.shareReasons.join('; '))}.</p>` : ''}
         ${(st.beat || []).length ? `<p class="today-why">${st.beatPick
             ? 'Given a place because it is on our beat' : 'On our beat'}: ${esc(st.beat.join(' · '))}.</p>` : ''}
-        ${(st.footage || []).length ? `<p class="today-why today-footage">Footage going round: ${st.footage.map(f =>
-            `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(footageWords(f))}</a>`).join(' · ')}</p>` : ''}
+        ${(st.footage || []).length ? `<p class="today-why today-footage">Footage going round: ${st.footage.map((f, fi) =>
+            `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(footageWords(f))}</a>${
+              canClip(f) && post.id && post.kind !== 'correction' ? ` <a class="today-clipask" data-change="clip" target="_blank" rel="noopener"
+                href="${changeUrl('clip', post.id + ' ' + (fi + 1))}">${post.clip ? 'Make the Reel again' : 'Make a Reel of it'}</a>` : ''}`).join(' · ')}</p>
+          ${st.footage.some(canClip) && post.id && post.kind !== 'correction' ? `<p class="today-whennote"><b>Make a Reel</b> opens GitHub with the request
+            filled in — press the green <b>Create</b> button there. The Reel is made in about three minutes and nothing is
+            posted; come back and refresh to watch it.</p>` : ''}` : ''}
         ${told}
       </div>`;
     }).join('');
@@ -6080,6 +6121,7 @@ async function loadToday() {
         </div>` : ''}
         ${done || held ? '' : notes.map(w => `<div class="today-warn">${esc(w)}</div>`).join('')}
         ${actionHtml(post, done, sent)}
+        ${clipHtml(post)}
         ${storyHtml}
         ${cap ? `<details class="tp-cap"><summary>Caption</summary>
           <div class="today-cap">${esc(cap)}</div></details>` : ''}

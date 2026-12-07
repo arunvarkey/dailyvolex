@@ -198,6 +198,9 @@ function dailyIssueAt(edition, { raw, read }, detail) {
       const slides = post.files || [];
       const story = (section.stories || []).find(
         st => (st.display || st.headline) === post.story) || {};
+      // The Reel made from a clip of this story, at the owner's word
+      // (lib/clip.mjs): a post of its own, approved by its own name.
+      const clip = (section.posts || []).find(p => p.kind === 'video' && p.of === post.id);
 
       return join([
         // The first post offered is open; the rest are a tap away.
@@ -223,6 +226,12 @@ function dailyIssueAt(edition, { raw, read }, detail) {
             + `, with a voice reading it · [download](${raw(reel.files[0])})`
             + '\n\nInstagram takes no description on a reel, so `reel` always posts the'
             + ' cards with it.\n'
+          : '',
+        clip
+          ? `🎬 **Reel from the clip going round** — ${clip.seconds ?? '?'}s`
+            + (clip.clip?.by ? `, video by @${clip.clip.by}` : '')
+            + ` · [watch it](${raw(clip.files[0])}) · post with <code>/approve ${clip.id}</code>`
+            + '\n\nIt is a post of its own: approving the cards, the desk or `all` does not post it.\n'
           : '',
         storyLine(story),
         '',

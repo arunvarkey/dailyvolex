@@ -37,6 +37,14 @@ const MOST = Math.max(1, parseInt(arg('most', '40'), 10) || 40);
 const HOURS = Math.max(1, parseFloat(arg('hours', '12')) || 12);
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return '?'; } };
 
+async function reaches(url) {
+  try {
+    const res = await fetch(url, { headers: { range: 'bytes=0-1023', 'user-agent': 'Mozilla/5.0 (compatible; newsreader)' } });
+    await res.arrayBuffer();
+    return `${res.status} ${res.headers.get('content-type') || '?'} ${res.headers.get('content-range') || ''}`.trim();
+  } catch (e) { return `not reached: ${String(e.message || e).slice(0, 60)}`; }
+}
+
 /* What X's embed says of one post: is there a video in it? */
 async function asked(id) {
   const ctrl = new AbortController();
@@ -56,6 +64,9 @@ async function asked(id) {
       likes: j.favorite_count ?? null, photos: media.filter(m => m.type === 'photo').length,
       video: !!video, seconds: video?.video_info?.duration_millis ? Math.round(video.video_info.duration_millis / 1000) : null,
       size: best ? (/\/(\d+x\d+)\//.exec(best.url)?.[1] || '?') : null, fileHost: best ? hostOf(best.url) : null,
+      // Whether the film itself can be reached from here — its first
+      // thousand bytes are asked for and thrown away; it is not taken.
+      reach: best ? await reaches(best.url) : null,
     };
   } catch (e) {
     return { answered: false, why: e.name === 'AbortError' ? 'timed out' : String(e.message || e).slice(0, 80) };
@@ -104,7 +115,7 @@ for (const [n, c] of clusters.entries()) {
       const a = await asked(clip.id);
       if (a.answered) {
         embedAnswers.yes++;
-        more = a.video ? ` · VIDEO ${a.seconds ?? '?'}s ${a.size} (${a.fileHost})` : (a.photos ? ` · ${a.photos} photo(s)` : ' · words only');
+        more = a.video ? ` · VIDEO ${a.seconds ?? '?'}s ${a.size} (${a.fileHost}; the file: ${a.reach})` : (a.photos ? ` · ${a.photos} photo(s)` : ' · words only');
         more += ` · @${a.by}${a.verified ? ' ✓' : ''} · ${a.likes ?? '?'} likes · ${a.at.slice(0, 16)}\n         “${a.text}”`;
         if (a.video) any = true;
       } else { embedAnswers.no++; more = ` · the embed did not answer (${a.why})`; }

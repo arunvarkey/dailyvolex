@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- The frame a clip is set into (automation/lib/clip.mjs): the channel's
+     paper, the story's headline, and who filmed it. Drawn on a canvas and
+     read off it by automation/render.mjs, as a card is; the clip itself is
+     laid into the box by ffmpeg afterwards. Nothing here is linked from the
+     app and nothing on it is written by this channel but the credit. -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Clip frame</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>html,body{margin:0;background:#F4F1EA}canvas{display:block;width:360px;height:640px}</style>
+</head><body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const P = { paper: '#F4F1EA', ink: '#14110E', soft: '#6A635A', accent: '#B23A14', well: '#E8E3D8' };
+  const W = 1080, H = 1920, M = 80;
+  const box = { x: +q.get('x') || 0, y: +q.get('y') || 230, w: +q.get('w') || 1080, h: +q.get('h') || 608 };
+  const headline = q.get('headline') || '', kicker = (q.get('kicker') || '').toUpperCase(), credit = q.get('credit') || '';
+  const cv = document.getElementById('cv'), c = cv.getContext('2d');
+
+  const wanted = ['600 80px Newsreader', '500 30px Inter', '600 30px "JetBrains Mono"'];
+  try {
+    await Promise.race([Promise.all(wanted.map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 8000))]);
+    await document.fonts.ready;
+  } catch (e) {}
+
+  const wrap = (text, font, width) => {
+    c.font = font;
+    const lines = []; let line = '';
+    for (const word of String(text).split(/\s+/).filter(Boolean)) {
+      const tryLine = line ? line + ' ' + word : word;
+      if (c.measureText(tryLine).width <= width || !line) line = tryLine;
+      else { lines.push(line); line = word; }
+    }
+    if (line) lines.push(line);
+    return lines;
+  };
+
+  c.fillStyle = P.paper; c.fillRect(0, 0, W, H);
+
+  // The handle, where every card has it.
+  c.fillStyle = P.soft; c.font = '400 34px "JetBrains Mono"'; c.textBaseline = 'alphabetic';
+  c.fillText('@dailyvolex', M - 16, 150);
+
+  // Where the clip goes, and the rule every picture on a card sits on.
+  c.fillStyle = P.well; c.fillRect(box.x, box.y, box.w, box.h);
+  c.fillStyle = P.accent; c.fillRect(0, box.y + box.h, W, 4);
+
+  // Who filmed it: directly under the film, where a caption to a picture
+  // goes — and clear of the foot of the screen, where a Reel's own caption
+  // and buttons are drawn over whatever is there.
+  const FOOT = 1580;
+  let y = box.y + box.h + 58;
+  if (credit) {
+    c.fillStyle = P.soft; c.font = '500 28px Inter'; c.fillText(credit, M, y);
+    y += 86;
+  } else y += 38;
+
+  // What the story is about, and its headline: as large as the room allows.
+  if (kicker) {
+    c.fillStyle = P.accent; c.font = '600 28px "JetBrains Mono"';
+    try { c.letterSpacing = '2px'; } catch (e) {}
+    c.fillText(kicker, M, y);
+    try { c.letterSpacing = '0px'; } catch (e) {}
+    y += 34;
+  }
+  const room = FOOT - y;
+  let size = 48, lines = [];
+  for (const s of [96, 88, 80, 72, 66, 60, 54, 48, 44, 40]) {
+    const l = wrap(headline, `600 ${s}px Newsreader`, W - 2 * M);
+    if (l.length * s * 1.1 <= room) { size = s; lines = l; break; }
+    size = s; lines = l;
+  }
+  c.fillStyle = P.ink; c.font = `600 ${size}px Newsreader`;
+  y += size;
+  for (const l of lines) { if (y > FOOT + 60) break; c.fillText(l, M, y); y += Math.round(size * 1.1); }
+
+  try { window.dvFontsOk = [...document.fonts].filter(f => /Newsreader|Inter|JetBrains/.test(f.family)).some(f => f.status === 'loaded')
+        && document.fonts.check('600 80px Newsreader'); }
+  catch (e) { window.dvFontsOk = null; }
+  window.dvFits = lines.length > 0 && y - Math.round(size * 1.1) <= FOOT + 60;
+  window.dvReady = true;
+})();
+</script>
+</body></html>

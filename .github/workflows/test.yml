@@ -16,7 +16,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +37,18 @@ jobs:
         run: |
           npm run build:sample:strict
           node automation/test-workflows.mjs
+
+      - name: Make a Reel from a clip, on the sample edition
+        # The film, its still, its caption, the post, and what the publisher
+        # would do with it when told not to post. Needs ffmpeg, which the
+        # runner does not always have; before the app's test, which looks
+        # for the Reel on the page.
+        run: |
+          if ! ffmpeg -version >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          node automation/test-clip.mjs
 
       - name: Use the owner's app the way it is used
         # Opens the page in Chrome at the size of a phone: the list, ticking
