@@ -8028,5 +8028,29 @@ ok('and the word above the headline follows the desk',
   ok('the number X’s embed asks with is made from the post’s number', /^[a-z0-9]+$/.test(embedToken('1996650240127000001')) && embedToken('1996650240127000001') === embedToken('1996650240127000001'));
 }
 
+/* ── The 4 pm update (2026-12-07) ─────────────────────────────── */
+{
+  const { differentPeople, sameStory: same, cluster: clusterOf, standsOnOneNewsroom: stands } = await import('./lib/select.mjs');
+  const A = 'Interpol issues Red Corner Notice against gangster Ravi Rathi over Rohtak shooting that killed four';
+  const B = 'India moves Interpol for Red Corner Notice against Pakistani gangster Shahzad Bhatti';
+  ok('two headlines that name two different people as the same kind of person are two stories',
+    differentPeople(A, B) && !same(A, B, 0.2)
+    && clusterOf([{ title: A, source: 'Hindustan Times' }, { title: B, source: 'India Today' }]).length === 2);
+  ok('one that names both, or names the same one, is not parted',
+    !differentPeople('Actor Vijay Deverakonda marries actor Rashmika Mandanna in Udaipur', 'Actor Rashmika Mandanna ties the knot with Vijay Deverakonda')
+    && !differentPeople('Interpol notice against gangster Ravi Rathi', 'Red Corner Notice issued for gangster Ravi Rathi over Rohtak shooting')
+    && !differentPeople('Gangster Rathi held in Georgia', 'Interpol notice against gangster Ravi Rathi')
+    && !differentPeople('Minister Atishi inaugurates flyover', 'Flyover opens in east Delhi')
+    && !differentPeople('Supreme Court sets aside Madras HC order', 'SC sets aside High Court order in Maran case'));
+  ok('a headline its newsroom left unfinished is not used',
+    makeHeadline('Microsoft AI chief Mustafa Suleyman to AI labs: Stop building models if you cannot…').usable === false
+    && makeHeadline('He said he would never return. Then the letter came...').usable === false
+    && makeHeadline('Microsoft AI chief Mustafa Suleyman tells AI labs to stop building models they cannot control').usable === true);
+  ok('what a thing is hoped to do does not stand on one newsroom',
+    !stands('Research park to strengthen IIT Palakkad’s industry links', ['The Hindu'])
+    && !stands('New sequencing lab to boost genomic research in the Northeast', ['The Hindu'])
+    && stands('Webb telescope finds water vapour around a rocky planet', ['The Hindu']));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

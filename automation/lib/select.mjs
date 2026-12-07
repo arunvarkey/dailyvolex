@@ -806,12 +806,56 @@ export function differentThings(a, b) {
   return A.length > 0 && B.length > 0 && !A.some(k => B.includes(k));
 }
 
+/* Two headlines about two different people.
+ *
+ * "Interpol issues Red Corner Notice against gangster Ravi Rathi over Rohtak
+ * shooting that killed four" and "India moves Interpol for Red Corner
+ * Notice against Pakistani gangster Shahzad Bhatti" were one story to this
+ * channel on 2026-12-07 — Interpol, a notice, a gangster — and went on
+ * offer as a lead: one man named as wanted on one newsroom's word, the
+ * other newsroom counted beside it, and the picture from the other man's
+ * story on the card.
+ *
+ * When each headline names somebody after the same word for what they are
+ * ("gangster", "minister", "actor"), and neither headline has any part of
+ * the other's name anywhere in it, they are about two people. A headline
+ * that names both is about both, and matches a report of either.
+ */
+const WHAT_THEY_ARE = ['gangster', 'minister', 'leader', 'actor', 'actress', 'singer', 'rapper', 'comedian', 'cricketer', 'footballer',
+  'player', 'captain', 'coach', 'judge', 'justice', 'activist', 'journalist', 'lawyer', 'advocate', 'doctor', 'professor', 'student',
+  'officer', 'cop', 'inspector', 'commissioner', 'collector', 'mayor', 'governor', 'founder', 'chairman', 'businessman', 'industrialist',
+  'billionaire', 'accused', 'convict', 'suspect', 'fugitive', 'terrorist', 'militant', 'spokesperson', 'candidate', 'director',
+  'filmmaker', 'author', 'writer', 'youtuber', 'influencer', 'mla', 'mp', 'ceo'];
+// The word in small letters or with a capital ("Gangster", "MLA"); the
+// name as a name is written, which is why this cannot simply ignore case.
+const NAMED_AS = new RegExp(`\\b(${WHAT_THEY_ARE.map(w => `[${w[0].toUpperCase()}${w[0]}]${w.slice(1)}|${w.toUpperCase()}`).join('|')})\\s+([A-Z][a-z]+(?:\\s+[A-Z][a-z]+){1,2})`, 'g');
+function namedAs(title) {
+  const out = new Map();
+  for (const m of String(title || '').matchAll(NAMED_AS)) {
+    // The words after it have to be a name as written: capitals, in a
+    // headline that is not capitals throughout.
+    if (!/^[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2}$/.test(m[2])) continue;
+    if (!out.has(m[1].toLowerCase())) out.set(m[1].toLowerCase(), m[2].toLowerCase().split(/\s+/));
+  }
+  return out;
+}
+export function differentPeople(a, b) {
+  const A = namedAs(a), B = namedAs(b);
+  const la = ` ${String(a || '').toLowerCase().replace(/[^a-z]+/g, ' ')} `, lb = ` ${String(b || '').toLowerCase().replace(/[^a-z]+/g, ' ')} `;
+  for (const [what, nameA] of A) {
+    const nameB = B.get(what);
+    if (!nameB) continue;
+    if (!nameA.some(p => lb.includes(` ${p} `)) && !nameB.some(p => la.includes(` ${p} `))) return true;
+  }
+  return false;
+}
+
 /* Are these two reports of the same thing? What clustering asks of an item
    and a cluster's lead, and what the second card asks of a line's own
    headline and the one it would sit under. */
 export function sameStory(a, b, threshold = 0.5, { loose = false } = {}) {
   return similarity(a, b) >= threshold && sharesMoreThanAnInstitution(a, b) && !differentStates(a, b)
-    && !differentThings(a, b)
+    && !differentThings(a, b) && !differentPeople(a, b)
     /* …and, where two headlines are being called one story outright (not
        where a report already in a story is asked whether it may lend a
        line, which has its own checks), enough in common: unless they are
@@ -1360,10 +1404,14 @@ const ITS_OWN_VOICE = new Set(['Government of India']);
 const PRINTS_ANNOUNCEMENTS = /^(?:thewire\.in)$/i;
 /* …nor a tournament companies play among themselves, whoever reports it. */
 const AMONG_THEMSELVES = /\b(?:corporate|inter[- ]?(?:office|company|corporate|bank|department\w*)|employees?|staff|alumni) (?:\w+ ){0,2}(?:championship|tournament|league|cup|trophy|meet)\b/i;
+/* Nor what a thing is hoped to do: "Research park to strengthen IIT
+   Palakkad’s industry links" was offered as SCIENCE. It has not
+   strengthened anything yet, and who says it will is who built it. */
+const WHAT_IT_IS_HOPED = /\bto (?:strengthen|boost|enhance|promote|improve|benefit|transform|empower|foster|bolster|accelerate|revolutioni[sz]e|pave the way)\b/i;
 export function standsOnOneNewsroom(title, sources = []) {
   const t = String(title || '');
   if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t) || EXPLAINS.test(t)
-      || AMONG_THEMSELVES.test(t) || A_NOTICE.test(t)) return false;
+      || AMONG_THEMSELVES.test(t) || A_NOTICE.test(t) || WHAT_IT_IS_HOPED.test(t)) return false;
   if ((sources || []).some(n => PRINTS_ANNOUNCEMENTS.test(String(n || '').trim()))) return false;
   return !(sources || []).some(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner));
 }

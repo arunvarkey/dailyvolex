@@ -302,7 +302,10 @@ export function makeHeadline(raw, { max = MAX } = {}) {
     lostAttribution: truncated && losesAttribution(tidied, out),
     // A headline cut so hard it lost its verb is not worth posting; flag it
     // for review rather than quietly publishing a fragment.
-    usable: out.split(' ').length >= 4 && out.length >= 20,
+    // Nor is one its own newsroom left unfinished: "Microsoft AI chief
+    // Mustafa Suleyman to AI labs: Stop building models if you cannot…"
+    // was on offer, three dots and all. The rest is on their page, not here.
+    usable: out.split(' ').length >= 4 && out.length >= 20 && !/(?:…|\.{3})\s*["”’']?\s*$/.test(out),
   };
 }
 
