@@ -32,7 +32,7 @@
 import { sameStory, sharesASubject } from './select.mjs';
 import { makeHeadline } from './headline.mjs';
 import { standfirstFor, plainText, citesANewsroom } from './voice.mjs';
-import { detailsFor, fromTheArticle, moreFromTheArticle, withoutDateline, isFurniture, disagrees, balanced } from './detail.mjs';
+import { detailsFor, fromTheArticle, moreFromTheArticle, withoutDateline, isFurniture, disagrees, balanced, speakerByOneName } from './detail.mjs';
 
 /* More of every story, without being asked.
  *
@@ -153,8 +153,12 @@ export function secondCardFor(c, headline) {
   // may say "He" — the headline is who — but not that he said more.
   const goesOn = line => /^["“‘']?(?:(?:He|She|They|It)\b|[A-Z][\w’'-]+)\s+(?:also\s+|further\s+)?(?:added|continued|went on)\b/.test(line)
     || /\b(?:he|she|they)\s+(?:also\s+)?added\b/.test(line);
+  // Nor one that quotes somebody by one name whom the headline has not
+  // named: "Bhinda said the attackers fired 11 bullets…" opened a card
+  // under a headline about "SAD district president's office".
+  const stranger = line => { const who = speakerByOneName(line); return !!who && !new RegExp(`(^|[^A-Za-z])${who}([^a-z]|$)`).test(headline); };
   const fit = line => (line && !citesANewsroom(line) && !isFurniture(line) && balanced(line) && !itsOwnVoice(line)
-    && !goesOn(line) ? line : null);
+    && !goesOn(line) && !stranger(line) ? line : null);
   const own = fit(standfirstFor(texts, headline, { avoid }))
     /* The line the page sets under its own headline: a standfirst too, and
        for a story whose feed carried none it is the first one found. Held

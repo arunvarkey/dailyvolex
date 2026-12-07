@@ -7811,5 +7811,27 @@ ok('and the word above the headline follows the desk',
                 items: [it('ISRO and NASA launch joint radar satellite from Sriharikota', 'The Hindu')] }) !== 'world');
 }
 
+/* ── The evening edition (2026-12-07) ─────────────────────────── */
+{
+  const { deskOfCluster: deskOf, onItsDesk } = await import('./lib/sections.mjs');
+  const { secondCardFor: card } = await import('./lib/secondcard.mjs');
+  const it = (title, source, topic = 'world') => ({ title, source, topic });
+  ok('a market report is not technology because it mentions a chipmaker',
+    deskOf({ lead: it('Stocks ease as caution prevails before Nvidia earnings, Fed meeting', 'Reuters'),
+             items: [it('Stocks ease as caution prevails before Nvidia earnings, Fed meeting', 'Reuters')] }) !== 'tech'
+    && !onItsDesk('tech', 'Stocks ease as caution prevails before Nvidia earnings, Fed meeting')
+    && deskOf({ lead: it('Anthropic boss backs global AI pause if China included', 'Dawn'),
+                items: [it('Anthropic boss backs global AI pause if China included', 'Dawn')] }) === 'tech'
+    && onItsDesk('tech', 'Nvidia unveils a chip for humanoid robots'));
+  ok('a first line does not quote, by one name, somebody the headline has not named', (() => {
+    const head = 'Assailants open fire at SAD district president’s office in Ludhiana, no one hurt';
+    const lead = { title: head, source: 'The Hindu', link: 'https://a.example/9',
+      summary: 'Bhinda said the attackers fired 11 bullets at the shutter of the office when no one was inside.' };
+    const named = { ...lead, title: 'Assailants open fire at SAD leader Bhinda’s office in Ludhiana, no one hurt' };
+    return card({ lead, items: [lead], sourceNames: ['The Hindu'] }, head).summary === null
+      && /^Bhinda said/.test(card({ lead: named, items: [named], sourceNames: ['The Hindu'] }, named.title).summary || '');
+  })());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

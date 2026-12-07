@@ -296,8 +296,11 @@ const ONLY_TECH = /\b(?:OpenAI|ChatGPT|Sam Altman|Anthropic|Nvidia|SpaceX|Starli
    story its place whatever it is about. */
 const TECH_TOO = /\b(tech|technology|technologies|digital|online|gaming|video ?games?|satellites?|batter(?:y|ies)|EVs?|telecom|browser|laptops?|processors?|data cent(?:re|er)s?|encryption|algorithm\w*|open[- ]source|coding|developers?|wearables?|headset|drone)\b/i;
 const SCIENCE_TOO = /\b(science|scientific|NASA|ISRO|space|astronauts?|orbit\w*|rocket|launch(?:es|ed)? (?:satellite|rocket|mission)|research|birds?|animals?|snakes?|whales?|insects?|plants?|fossil|energy|solar|ocean|earthquake|eruption|health|hospitals?|doctors?|patients?|diseases?|medical|medicine|drugs?|cancer|outbreak|surger\w+|surgeons?|Nipah|Ebola|dengue|malaria|tuberculosis|diabetes|nutrition|mental health)\b/i;
+const MARKET_REPORT = /\b(?:stocks?|shares?|equit(?:y|ies)|markets?|sensex|nifty|nasdaq|dow|wall street|bonds?|yields?|gold|oil|crude|rupee|dollar|earnings|fed (?:meeting|decision))\b.*\b(?:ease|eases|rise|rises|fall|falls|slip|slips|climb|climbs|gain|gains|drop|drops|steady|steadies|rally|rallies|surge|surges|retreat|retreats|ahead of|before)\b/i;
 export function onItsDesk(desk, headline) {
   const h = String(headline || '');
+  // A market report is the business desk's, whichever company it mentions.
+  if ((desk === 'tech' || desk === 'science') && MARKET_REPORT.test(h)) return false;
   if (desk === 'tech') return TECH_WORDS.test(h) || TECH_TOO.test(h);
   if (desk === 'science') return SCIENCE_WORDS.test(h) || SCIENCE_TOO.test(h);
   return true;
@@ -321,7 +324,11 @@ export function deskOfCluster(c) {
      in it, is technology: "AI Smarter Than Humans Is Almost Here, Says
      OpenAI CEO Sam Altman" was on the India desk under the word INDIA,
      because the Indian site that carried it files everything there. */
-  if (general(c?.lead?.topic) && ONLY_TECH.test(c?.lead?.title || '') && !namesHome(c?.lead?.title || '')) return 'tech';
+  // (Not a market report that mentions one of them: "Stocks ease as caution
+  // prevails before Nvidia earnings, Fed meeting" went to the technology
+  // desk by this rule on the day it was written.)
+  if (general(c?.lead?.topic) && ONLY_TECH.test(c?.lead?.title || '') && !namesHome(c?.lead?.title || '')
+      && !MONEY_WORDS.test(c?.lead?.title || '') && !MARKET_REPORT.test(c?.lead?.title || '')) return 'tech';
   if (items.some(i => i?.topic === 'sports') || (general(c?.lead?.topic) && isSport(c?.lead?.title))) return 'sports';
   const lean = items.find(i => i.leans)?.leans || null;
   /* One outlet filing it under India is enough — when that outlet is the
