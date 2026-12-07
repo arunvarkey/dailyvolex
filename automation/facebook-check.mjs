@@ -38,8 +38,29 @@ catch (e) { said.push(`what the credential is could not be read: ${e.message}`);
 let type = String(debug?.type || '').toUpperCase();
 /* A Page's own credential may not ask what it is. It can be asked who it
    is: only a Page has an Instagram account linked to it to be asked about. */
-try { me = await get('me', { fields: 'id,name,instagram_business_account{username}', access_token: token }); } catch { me = null; }
-if (me?.instagram_business_account) type = 'PAGE';
+/* …and what kind of thing it speaks for: Meta says, of any node, what it
+   is. A person's name is theirs and is never printed; a Page's is on the
+   Page. */
+let node = null;
+try { node = String((await get('me', { metadata: '1', fields: 'metadata{type}', access_token: token })).metadata?.type || '').toLowerCase() || null; }
+catch (e) { said.push(`what it speaks for could not be read: ${e.message}`); }
+if (node) console.log(`It speaks for: a ${node}.`);
+try { me = await get('me', { fields: 'id,name,instagram_business_account{username}', access_token: token }); }
+catch (e) { me = null; if (node === 'page') said.push(`the Page’s Instagram account could not be read: ${e.message}`); }
+if (node === 'page' && !me) { try { me = await get('me', { fields: 'id,name', access_token: token }); } catch { /* said above */ } }
+if (me && node !== 'page') me = null;
+if (node === 'page' || me?.instagram_business_account) type = 'PAGE';
+/* The Instagram accounts it can reach another way — through a business,
+   not a Page it lists — counted, not named. */
+if (type !== 'PAGE') {
+  for (const [what, path, fields] of [['businesses', 'me/businesses', 'id'], ['Instagram accounts through its businesses', 'me/businesses', 'instagram_business_accounts{id}'],
+                                      ['Pages assigned to it', 'me/assigned_pages', 'id']]) {
+    try { const got = await get(path, { fields, limit: '25', access_token: token });
+      const n = fields.startsWith('instagram') ? (got.data || []).reduce((s, b) => s + ((b.instagram_business_accounts?.data || []).length), 0) : (got.data || []).length;
+      console.log(`  ${what}: ${n}`); }
+    catch (e) { console.log(`  ${what}: could not be asked (${e.message.slice(0, 90)})`); }
+  }
+}
 if (type === 'PAGE' && me && !debug) said.length = 0;
 try {
   if (type !== 'PAGE') accounts = (await get('me/accounts', { fields: 'id,name,tasks,instagram_business_account{username}', limit: '100', access_token: token })).data || [];
