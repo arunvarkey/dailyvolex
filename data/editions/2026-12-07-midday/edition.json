@@ -2031,7 +2031,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Who Is Neal Katyal, Indian-Origin Lawyer Roped In”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Who Is Neal Katyal, Indian-Origin Lawyer Roped In”. The card carries the photograph published with the report.",
+          "withdrawn": "its headline was cut off mid-phrase ('…Lawyer Roped In'), and it is a profile, not a report"
         },
         {
           "headline": "'Playing double role': Stalin targets Vijay over silence on Deepam row, delimitation",
@@ -2436,21 +2437,6 @@
           "cover": "data/editions/2026-12-07-midday/india/14/slide-1.jpg",
           "alts": "data/editions/2026-12-07-midday/india/14/alt.json",
           "caption": "data/editions/2026-12-07-midday/caption-india-14.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-15",
-          "story": "Who Is Neal Katyal, Indian-Origin Lawyer Roped In",
-          "files": [
-            "data/editions/2026-12-07-midday/india/15/slide-1.jpg",
-            "data/editions/2026-12-07-midday/india/15/slide-2.jpg",
-            "data/editions/2026-12-07-midday/india/15/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-07-midday/india/15/slide-1.jpg",
-          "alts": "data/editions/2026-12-07-midday/india/15/alt.json",
-          "caption": "data/editions/2026-12-07-midday/caption-india-15.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -3815,8 +3801,8 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nepal flood survivors wait for aid as winter sets in”. The card carries the photograph published with the report."
         },
         {
-          "headline": "Russia wants to ‘destroy’ Britain’s financial markets, Ukrainian president warns ahead of meeting with Burnham – UK politics live",
-          "display": "Russia wants to ‘destroy’ Britain’s financial markets, Ukrainian president warns ahead of meeting with Burnham – UK politics live",
+          "headline": "In London, Zelenskiy says Russia wants to destroy UK's financial centre",
+          "display": "In London, Zelenskiy says Russia wants to destroy UK's financial centre",
           "original": "Russia wants to ‘destroy’ Britain’s financial markets, Ukrainian president warns ahead of meeting with Burnham – UK politics live",
           "truncated": false,
           "lostAttribution": false,
@@ -3881,8 +3867,7 @@
           "summary": "Ukrainian President Volodymyr Zelenskiy marked the start of a visit to Britain on Monday with a warning to his hosts to brace for more Russian hybrid attacks, accusing Moscow of wanting to destroy London's financial centre.",
           "summaryFrom": "standfirst",
           "details": [
-            "Ukrainian President Volodymyr Zelenskiy marked the start of a visit to Britain on Monday with a warning to his hosts to brace for more Russian hybrid attacks, accusing Moscow of wanting to destroy London's financial centre.",
-            "Zelenskiy, in London for a parliamentary meeting on Crimea, which Russia wrested from Ukraine in 2014, told the Telegraph newspaper that Russian President Vladimir Putin hated Britain and was determined to destroy financial markets."
+            "Ukrainian President Volodymyr Zelenskiy marked the start of a visit to Britain on Monday with a warning to his hosts to brace for more Russian hybrid attacks, accusing Moscow of wanting to destroy London's financial centre."
           ],
           "readFrom": "The Straits Times",
           "more": [
@@ -3913,8 +3898,10 @@
           "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": "chart",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Russia wants to ‘destroy’ Britain’s financial markets, Ukrainian president warns ahead of meeting with Burnham – UK politics live”."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “In London, Zelenskiy says Russia wants to destroy UK's financial centre”.",
+          "noPhoto": true,
+          "revised": 2
         }
       ],
       "posts": [
@@ -4090,7 +4077,7 @@
         {
           "kind": "carousel",
           "id": "world-13",
-          "story": "Russia wants to ‘destroy’ Britain’s financial markets, Ukrainian president warns ahead of meeting with Burnham – UK politics live",
+          "story": "In London, Zelenskiy says Russia wants to destroy UK's financial centre",
           "files": [
             "data/editions/2026-12-07-midday/world/13/slide-1.jpg",
             "data/editions/2026-12-07-midday/world/13/slide-2.jpg",
@@ -4425,7 +4412,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Japan’s biggest IPO of 2026 suspended after cyberattack”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Japan’s biggest IPO of 2026 suspended after cyberattack”. The card carries the photograph published with the report.",
+          "withdrawn": "the second newsroom's report is another story (collectible toys), and its line was on the card; the IPO is on offer already as world-1"
         }
       ],
       "posts": [
@@ -4457,21 +4445,6 @@
           "cover": "data/editions/2026-12-07-midday/business/2/slide-1.jpg",
           "alts": "data/editions/2026-12-07-midday/business/2/alt.json",
           "caption": "data/editions/2026-12-07-midday/caption-business-2.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "business-3",
-          "story": "Japan’s biggest IPO of 2026 suspended after cyberattack",
-          "files": [
-            "data/editions/2026-12-07-midday/business/3/slide-1.jpg",
-            "data/editions/2026-12-07-midday/business/3/slide-2.jpg",
-            "data/editions/2026-12-07-midday/business/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-07-midday/business/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-07-midday/business/3/alt.json",
-          "caption": "data/editions/2026-12-07-midday/caption-business-3.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -5646,7 +5619,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “9 in 10 Indian health studies link air pollution to adverse health outcomes; Pacific OneHealth launches Till the Air Clears”."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “9 in 10 Indian health studies link air pollution to adverse health outcomes; Pacific OneHealth launches Till the Air Clears”.",
+          "withdrawn": "a campaign's own announcement, from one site that prints such announcements"
         }
       ],
       "posts": [
@@ -5662,20 +5636,6 @@
           "cover": "data/editions/2026-12-07-midday/science/3/slide-1.jpg",
           "alts": "data/editions/2026-12-07-midday/science/3/alt.json",
           "caption": "data/editions/2026-12-07-midday/caption-science-3.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "science-4",
-          "story": "9 in 10 Indian health studies link air pollution to adverse health outcomes; Pacific OneHealth launches Till the Air Clears",
-          "files": [
-            "data/editions/2026-12-07-midday/science/4/slide-1.jpg",
-            "data/editions/2026-12-07-midday/science/4/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-07-midday/science/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-07-midday/science/4/alt.json",
-          "caption": "data/editions/2026-12-07-midday/caption-science-4.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -5839,12 +5799,10 @@
     "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SCIENCE & HEALTH: \"Growing health inequalities in England cost …\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "SCIENCE & HEALTH: \"9 in 10 Indian health studies link air pollu…\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "ENTERTAINMENT: \"After doubting he’d sing again, tenor Brian …\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "27 of 39 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "25 of 36 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-07T10:01:07.122Z",
-  "revisedAt": "2026-12-07T09:12:46.609Z"
+  "revisedAt": "2026-12-07T10:13:54.182Z"
 }
