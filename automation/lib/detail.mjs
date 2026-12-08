@@ -157,6 +157,12 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   // its reader — "not the word you'd expect" — outside anybody's quotation.
   // On this channel's card that "we" would be this channel.
   if (!/["“”]/.test(t) && /\b(?:I|We|we|Our|our|us|My|my|You|you|Your|your)\b/.test(t)) return false;
+  // A sentence the page lost the middle of: "The network a former Ukrainian
+  // local government official turned Russian national." was a card's first
+  // line (2026-12-08) — a subject, and then what should have followed its
+  // verb. Whatever was between them (a name, in a link) did not come with
+  // the text, and from here only the join shows.
+  if (/^["“‘(]?(?:The|This|That)\s+[a-z]+\s+(?:a|an)\s+[a-z]+/.test(t)) return false;
   // An introduction made to the reader: "Meet Bryn and Beti, two adorable
   // young beavers who have found a new home…" opened a card (2026-12-08).
   if (/^["“‘'(]?(?:Meet|Say hello to|Introducing)\s+[A-Z]/.test(t)) return false;

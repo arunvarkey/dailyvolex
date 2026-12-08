@@ -8507,6 +8507,12 @@ ok('and the word above the headline follows the desk',
     return says(lead.title) && !says(other.title) && says('Three held over blast: police') && !says('Three held over blast in Pune')
       && !claimed.summary && plain.summary === b.title;
   })());
+  ok('a sentence that lost its verb on the way from the page is not a line', (() => {
+    const { standsOnACard: card } = D3;
+    return !card('The network a former Ukrainian local government official turned Russian national.')
+      && card('The network is run by a former Ukrainian local government official turned Russian national.')
+      && card('The court the next day ordered the release of all seven men held since Friday.');
+  })());
   ok('“The officer also reported…” opens nothing',
     leans('The officer also reported that steps had been taken to trace and recapture the tiger.')
     && leans('The ministry also highlighted the impact of the West Asia conflict.')
