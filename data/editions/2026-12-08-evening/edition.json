@@ -3418,11 +3418,9 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOTmQzaTEtcnVJQm1YUGpNVjVoVGpicFk1OXM5Y3Aya05CTFZuY29qNTFEOWFnWXpWVlV5RmVWbEdfczB1WXI2UmJWSlhyWTA3YmlSdGw4dTJwN19oVW80V2MtMXJiYkxPb2pfV1VnV29QaFJ2T3JzeWJTNjVyT0I0UU5QOXA1UFZEc3pZS2xFYjJzUjI2STRuLWZTMzhVOWNHNDJYQnphdVlWLWpSZkZOa3RXMGVMUERtOHVzcGozUkhRakZtVEx6S3RGeFhOWW50?oc=5",
-          "summary": "Pakistan airstrike in Afghanistan kills dozens of terrorists, including high-value targets ‘linked’ to Reko Diq attack",
-          "summaryFrom": "headline",
-          "details": [
-            "Pakistan airstrike in Afghanistan kills dozens of terrorists, including high-value targets ‘linked’ to Reko Diq attack"
-          ],
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
           "feedImage": null,
           "sources": [
             {
@@ -3448,7 +3446,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Pakistan says it killed dozens in Afghanistan after Barrick mine attack”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Pakistan says it killed dozens in Afghanistan after Barrick mine attack”.",
+          "revised": 1
         },
         {
           "headline": "Kenya court declares $2.5bn US health deal unconstitutional",
@@ -3807,7 +3806,6 @@
           "story": "Pakistan says it killed dozens in Afghanistan after Barrick mine attack",
           "files": [
             "data/editions/2026-12-08-evening/world/11/slide-1.jpg",
-            "data/editions/2026-12-08-evening/world/11/slide-2.jpg",
             "data/editions/2026-12-08-evening/world/11/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-08-evening/world/11/slide-1.jpg",
@@ -4975,7 +4973,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “NIMS, Stanford University sign MoU to explore collaboration in genetics research”."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “NIMS, Stanford University sign MoU to explore collaboration in genetics research”.",
+          "withdrawn": "one newsroom only, and an institution's own announcement of an agreement to explore"
         }
       ],
       "posts": [
@@ -4990,20 +4989,6 @@
           "cover": "data/editions/2026-12-08-evening/science/2/slide-1.jpg",
           "alts": "data/editions/2026-12-08-evening/science/2/alt.json",
           "caption": "data/editions/2026-12-08-evening/caption-science-2.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "science-3",
-          "story": "NIMS, Stanford University sign MoU to explore collaboration in genetics research",
-          "files": [
-            "data/editions/2026-12-08-evening/science/3/slide-1.jpg",
-            "data/editions/2026-12-08-evening/science/3/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-08-evening/science/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-08-evening/science/3/alt.json",
-          "caption": "data/editions/2026-12-08-evening/caption-science-3.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -5472,7 +5457,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “As blamed AI for over 208,000 job cuts in the US, here's one tech job that is booming”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “As blamed AI for over 208,000 job cuts in the US, here's one tech job that is booming”. The card carries the photograph published with the report.",
+          "withdrawn": "one newsroom only, under a headline with a word missing that promises an answer"
         }
       ],
       "posts": [
@@ -5487,21 +5473,6 @@
           "cover": "data/editions/2026-12-08-evening/tech/1/slide-1.jpg",
           "alts": "data/editions/2026-12-08-evening/tech/1/alt.json",
           "caption": "data/editions/2026-12-08-evening/caption-tech-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "tech-3",
-          "story": "As blamed AI for over 208,000 job cuts in the US, here's one tech job that is booming",
-          "files": [
-            "data/editions/2026-12-08-evening/tech/3/slide-1.jpg",
-            "data/editions/2026-12-08-evening/tech/3/slide-2.jpg",
-            "data/editions/2026-12-08-evening/tech/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-08-evening/tech/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-08-evening/tech/3/alt.json",
-          "caption": "data/editions/2026-12-08-evening/caption-tech-3.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -5536,17 +5507,14 @@
     "ENTERTAINMENT: \"Naga Chaitanya can't get over Sobhita Dhulip…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Sobhita calls her ‘Vettuvam’ character Rathi a ‘Badass’”.",
     "ENTERTAINMENT: \"Ayushmann ADMITS 'boy next door Indian with …\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Ayushmann Khurrana on struggling to break stereotypes: The boy-next-door North Indian image stayed with me”.",
     "SCIENCE & HEALTH: \"Two orphaned beavers moved to Wales, returni…\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: \"NIMS, Stanford University sign MoU to explor…\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "BUSINESS: \"Australia Post reveals 5m customers affected…\" — The second card says “exposes” — a verdict on the event. It is the outlet’s word.",
     "BUSINESS: \"Australia Post reveals 5m customers affected…\" — The headline states this as fact; Reuters reports it as somebody’s claim: “Australia Post says hack exposes data of 5 million customers”.",
     "BUSINESS: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
     "TECHNOLOGY: \"Anthropic and OpenAI Tighten Access to Resea…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "TECHNOLOGY: \"As blamed AI for over 208,000 job cuts in th…\" has only ONE newsroom behind it.",
     "Feeds that failed: france24: HTTP 403",
-    "24 of 34 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "23 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-08T14:16:07.854Z",
+  "revisedAt": "2026-12-08T15:13:18.800Z",
   "toppedAt": "2026-12-08T15:02:05.795Z"
 }
