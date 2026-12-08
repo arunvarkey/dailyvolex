@@ -97,8 +97,11 @@ jobs:
             // What the owner added under the edition's name, in an issue
             // from the app. The line the app wrote to say where to write is
             // not the owner's.
-            const extra = byComment ? '' : body.replace(/edition:\s*[A-Za-z0-9_.-]+/i, '')
-              .replace(/^.*\(optional\).*$/gim, '').replace(/^Said from the DailyVolex app\..*$/gim, '').trim();
+            // A request for a change has nowhere for the owner to write:
+            // what its issue says under the edition is the app's own line.
+            const asking = !/^\s*\/feedback\b/i.test(words);
+            const extra = byComment || asking ? '' : body.replace(/edition:\s*[A-Za-z0-9_.-]+/i, '')
+              .replace(/^.*\(optional\).*$/gim, '').replace(/^(?:Said|Asked) from the DailyVolex app\..*$/gim, '').trim();
             fs.mkdirSync('work', { recursive: true });
             fs.writeFileSync('work/words.txt', words, 'utf8');
             fs.writeFileSync('work/extra.txt', extra, 'utf8');
@@ -109,7 +112,7 @@ jobs:
             core.setOutput('ref', byComment ? `comment-${context.payload.comment.id}` : `issue-${context.payload.issue.number}`);
             // A request for a change is answered by the workflow that makes
             // the change. This one writes it down and says nothing.
-            core.setOutput('asking', /^\s*\/feedback\b/i.test(words) ? 'no' : 'yes');
+            core.setOutput('asking', asking ? 'yes' : 'no');
 
       # One file, written and pushed by the helper that starts again from
       # main (automation/keep-feedback.sh). The words stay in their files.
