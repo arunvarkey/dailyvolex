@@ -1,0 +1,2440 @@
+{
+  "id": "2026-12-08-evening",
+  "kind": "daily",
+  "slot": "evening",
+  "builtAt": "2026-12-08T12:00:58.398Z",
+  "pool": 1793,
+  "feedErrors": [
+    "france24: HTTP 403"
+  ],
+  "refusals": {
+    "read": 1793,
+    "published": 15,
+    "refused": 916,
+    "consideredNotChosen": 862,
+    "byRule": {
+      "older than the window": {
+        "count": 592,
+        "samples": [
+          {
+            "title": "Nasa publishes first images of the Universe from new space telescope",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgian murderer swaps clothes with daughter to escape prison",
+            "source": "BBC News"
+          },
+          {
+            "title": "Charges against teen suspects in NYC killing of Liang Jie Cai upgraded to murder",
+            "source": "BBC News"
+          },
+          {
+            "title": "Snubs and surprises from this year's Golden Globe nominations",
+            "source": "BBC News"
+          },
+          {
+            "title": "White House uses $300m in settlement funds for Trump's DC projects",
+            "source": "BBC News"
+          },
+          {
+            "title": "What hurdles remain for Eisenkot to become Israel's next PM?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Destruction as tornadoes hit southern US states",
+            "source": "BBC News"
+          },
+          {
+            "title": "What do Australian teenagers think of the social media ban one year on?",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 213,
+        "samples": [
+          {
+            "title": "EXCLUSIVE: Russia readies ground for central bank chief to stay on and handle Ukraine war fallout",
+            "source": "Reuters"
+          },
+          {
+            "title": "US government plane travels to Russia for second time in three days",
+            "source": "Reuters"
+          },
+          {
+            "title": "Morning Bid: The Fed after 'peak Trump'",
+            "source": "Reuters"
+          },
+          {
+            "title": "Takeaways from Nvidia lawyer's testimony on China chip sales",
+            "source": "Reuters"
+          },
+          {
+            "title": "Japan's Q3 GDP contraction widens on weak exports, inventories",
+            "source": "Reuters"
+          },
+          {
+            "title": "US senator blasts Nvidia donation for Trump ballroom as 'pay-to-play scheme'",
+            "source": "Reuters"
+          },
+          {
+            "title": "Supreme Court will consider deportations of people to countries other than their own",
+            "source": "AP News"
+          },
+          {
+            "title": "NYC Mayor Zohran Mamdani wants to ‘tax the rich.’ Here’s how he would do it",
+            "source": "AP News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 47,
+        "samples": [
+          {
+            "title": "Germany’s far-right AfD candidate elected state premier of Saxony-Anhalt – Europe live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Badenoch hits back at ‘ridiculous’ criticism of her ‘when a women says no’ consent joke about Labour MPs – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "FTSE 100 hits new all-time high; AI demand drives China trade surplus to record – business live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World News in Brief: Heavy rains in Gaza, hunger worsens in Yemen, drone attacks in Sudan",
+            "source": "Global Issues.org"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "Video: 32 Armed Men Raid Bolivia Hospital To Free \"Pablo Escobar Of Goias\"",
+            "source": "NDTV"
+          },
+          {
+            "title": "How Global Arms Sales Hit Record $766 Billion: All You Need To Know",
+            "source": "NDTV"
+          },
+          {
+            "title": "Viral video of baggage-tossing at Thailand’s Bangkok airport stirs debate",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 18,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "Artificial intelligence",
+            "source": "AP News"
+          },
+          {
+            "title": "Golf",
+            "source": "AP News"
+          },
+          {
+            "title": "Newspaper headlines:",
+            "source": "BBC"
+          },
+          {
+            "title": "December Politburo meeting readout",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Protest called off",
+            "source": "Dawn"
+          },
+          {
+            "title": "Bumpy ride ahead",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "Who is Pavithra Gowda? Why did Karnataka HC grant 5-day interim bail to actress accused in the Renukaswamy murder case?",
+            "source": "Mint"
+          },
+          {
+            "title": "Mumbai-Pune Expressway, Samruddhi Mahamarg toll refund: How EV owners can claim money back; check deadline, key details",
+            "source": "Mint"
+          },
+          {
+            "title": "‘Can you imagine Trump doing this?’ Barack Obama wins hearts with surprise Thanksgiving gesture",
+            "source": "Mint"
+          },
+          {
+            "title": "Waiting train tickets: Indian Railways’ VIKALP Scheme offers alternative travel options; check eligibility, rules, more",
+            "source": "Mint"
+          },
+          {
+            "title": "Priyanka Gandhi's son Raihan Vadra likely to marry fiancée Aviva Baig on February 15: What we know",
+            "source": "Mint"
+          },
+          {
+            "title": "World Hindu Expo from Dec 18-20 at Jio World Convention Centre Mumbai to bring 230 exhibitors, leaders from 68 countries",
+            "source": "Mint"
+          },
+          {
+            "title": "US State Department shuts global payments system 'SHIFTS' used by American embassies amid a breach",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi AQI today: Air quality still severe at 203; sunny afternoon likely, check weather forecast",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "CM Maryam approves food supplement programme to address malnutrition in Punjab",
+            "source": "Dawn"
+          },
+          {
+            "title": "PM calls for joint climate action and economic cooperation",
+            "source": "Dawn"
+          },
+          {
+            "title": "PM offers prayers at Thirupparankundram temple, vows to protect Tamil Nadu’s traditions",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Govt launches 23 more Quantum Teaching Labs across India",
+            "source": "News On AIR"
+          },
+          {
+            "title": "PM Modi to inaugurate India Biennale 2026 to showcase contemporary art, architecture, and cultural exchange in New Delhi today",
+            "source": "News On AIR"
+          },
+          {
+            "title": "‘AAP became a shrap for Punjab’: PM Modi accuses state govt of making false promises",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "‘Sheesh Mahal Of Corruption’: PM Modi Targets Mann Govt, Claims Punjab CM Is Run By ‘Remote Control’",
+            "source": "News18"
+          },
+          {
+            "title": "'Broom, Hand Conspired': PM Modi Accuses AAP, Congress Of Trying To Block Women’s Reservation",
+            "source": "News18"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "France’s fractured center and divided left face an election that could reshape Europe",
+            "source": "AP News"
+          },
+          {
+            "title": "Prediction: This Is How Micron Technology Stock Will Do in 2027",
+            "source": "Nasdaq"
+          },
+          {
+            "title": "Council recommends regular health checks to prevent deaths from heart disease",
+            "source": "Council, European Union"
+          },
+          {
+            "title": "Stocks to buy in 2027: Nomura bullish on these 10 sectors, lists top picks",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Tesla-SpaceX merger talks collapse: $168 billion wiped out in record stock rout; what's next for Elon Musk?",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Positive Breakout: These 5 stocks close above their 200 DMA",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "What Modi’s divisive new electoral map means for India’s weakened democracy",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Why India’s monsoon heat can be dangerous even when temperatures fall",
+            "source": "Audacy"
+          },
+          {
+            "title": "Opinion: Opinion | The Deepam Battle, And The BJP's Search For A Tamil Identity",
+            "source": "NDTV"
+          },
+          {
+            "title": "What Modi’s divisive new electoral map means for India’s weakened democracy",
+            "source": "The Guardian"
+          },
+          {
+            "title": "New initiative makes the case for investing in global health",
+            "source": "Medical Xpress"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "'Land of gurus, martyrs': PM Modi dons green turban, sounds Punjab poll bugle at Moga rally after BJP-SAD",
+            "source": "The Times of India"
+          },
+          {
+            "title": "No one knew Delhi woman was dead for 6 days. Then her killer returned and was caught cleaning bloodstains",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Dr M.L. Jat Inaugurates Ceremony of Inter-ICAR-Deemed Universities “QUADRICAR-2026 (Khel Utsav) - Indian Council of Agricultural Research (ICAR)",
+            "source": "Google News"
+          },
+          {
+            "title": "Early puberty in girls: New research reveals it may be linked to a common scented chemical in personal ca",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Aishwarya Rai and Abhishek Bachchan attend Manish Malhotra's birthday celebrations; Bollywood stars twin",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Sungrow Advances Grid-Forming Technologies and Solar-plus-Storage Solutions at India Innovation Summit 2026",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Sungrow Advances Grid-Forming Technologies and Solar-plus-Storage Solutions at India Innovation Summit 2026",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Stop Buying the Foreign Degree Dream Blindly: Polaris School of Technology Launches The New Global Indian",
+            "source": "ANI News"
+          },
+          {
+            "title": "TEXMiN and ITI Limited partner on 5G solutions",
+            "source": "Bisinfotech"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "How Does Tukaram Mundhe Stay Healthy? The NDTV Health Leader Of The Year 2026 Reveals His Secrets",
+            "source": "NDTV"
+          },
+          {
+            "title": "Keck Medicine of USC hospitals named Leapfrog Top Teaching Hospitals",
+            "source": "Keck Medicine of USC"
+          },
+          {
+            "title": "AI told the BBC how to build and detonate a bomb",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "When Prabhas dismissed rumours of buying a house with Anushka",
+            "source": "Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 25,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 0,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 40,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 32,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "'Human life cheap under BJP': Rahul Gandhi, Kharge, Opposition leaders attack Odisha govt over 42 hooch deaths",
+          "display": "'Human life cheap under BJP': Rahul Gandhi, Kharge, Opposition leaders attack Odisha govt over 42 hooch deaths",
+          "original": "'Human life cheap under BJP': Rahul Gandhi, Kharge, Opposition leaders attack Odisha govt over 42 hooch deaths",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "'Human life cheap under BJP': Rahul Gandhi, Kharge, Opposition leaders attack Odisha govt over 42 hooch deaths",
+                "link": "https://www.hindustantimes.com/india-news/human-life-cheap-under-bjp-rahul-gandhi-kharge-opposition-leaders-attack-odisha-govt-over-42-hooch-deaths-101796716994772.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Rediff.com",
+                "title": "Odisha CM orders 'bulldozer action' after hooch deaths",
+                "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVlZoOUU4S3cwajQ5MEl3QlVEYkprODZxcU9NU2UwdWNVOFRQVmpXZ0xxTWNnYWlHR3NMbV84OGE2eFVpQ0wyQ2NPZFZVcUk1UFVGX1VpZkpYdEVYXzJnRUJLc052a3RNemVVNk5OY0M1SlZ1dUJ4ZHhybVJ5Y3F1ZVg4bjdZUkw2OExONk0yQnlqQjlZYkJ1UWE0MEoyX1nSAaQBQVVfeXFMTk54N0pibFI3c1BBWFZXcFZRaUlCYU9MMWRTeV96N2RRaDQ5Q2d0Q1lQU2VRek8wVjJhY3N0SXluekFmSTZYRFl3cWtneDR1dnV1b05IWTVINHdJaFlXOWdoazdhZXZHdWR",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "\"Sold Out, Surrendered\": In Rahul Gandhi's 'Thank You Letter' To MPs, A Dig At Ex-Allies",
+          "source": "Hindustan Times · Rediff.com",
+          "sourceNames": [
+            "Hindustan Times",
+            "Rediff.com"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "ANI",
+              "url": "https://x.com/ANI/status/2129979510900863361",
+              "page": "Hindustan Times",
+              "whose": "agency",
+              "video": true,
+              "seconds": 63,
+              "likes": 31,
+              "text": "#WATCH | Simulia, Odisha: After meeting families of the Simulia hooch tragedy victims, Odisha Congress President Bhakta Charan Das says, \"This is an open killing. Spurious chemical liquor was being ma",
+              "at": "2026-12-07T16:41:03.000Z"
+            },
+            {
+              "on": "x",
+              "by": "RahulGandhi",
+              "url": "https://x.com/RahulGandhi/status/2130174311948562712",
+              "page": "Hindustan Times",
+              "whose": "other",
+              "video": false,
+              "likes": 12450,
+              "text": "ओडिशा के बालासोर में ज़हरीली शराब ने 37 ज़िंदगियाँ छीन लीं। दर्जनों लोग अब भी अस्पताल में मौत से लड़ रहे हैं। और मोहन माझी सरकार का जवाब? 7 एक्साइज़ कर्मचारी सस्पेंड, और एक जाँच। 37 मौतें, 7 सस्पेंशन,",
+              "at": "2026-12-08T05:35:07.000Z"
+            },
+            {
+              "on": "x",
+              "by": "Naveen_Odisha",
+              "url": "https://x.com/Naveen_Odisha/status/2129551069596529093",
+              "page": "Hindustan Times",
+              "whose": "other",
+              "video": false,
+              "likes": 1135,
+              "text": "ଲୋକଙ୍କ ଜୀବନ ନେଇ ବିଜେପି ସରକାର ଗଢୁଛି ମଦମୁକ୍ତ ଓଡ଼ିଶା? ବାଲେଶ୍ୱର ସିମୁଳିଆରେ ବିଭତ୍ସ ମଦମୃତ୍ୟୁ ଘଟଣାରେ ୩୯ରୁ ଅଧିକ ଲୋକଙ୍କ ଜୀବନ ଯିବା ମୋତେ ଏବଂ ସମଗ୍ର ଓଡ଼ିଶାବାସୀଙ୍କୁ ବିଚଳିତ କରିଛି। ନିଜ ପ୍ରିୟଜନଙ୍କୁ ହରାଇଥିବା ପରିବାରର ସଦସ",
+              "at": "2026-12-06T12:18:34.000Z"
+            },
+            {
+              "on": "x",
+              "by": "kharge",
+              "url": "https://x.com/kharge/status/2130200336677966138",
+              "page": "Hindustan Times",
+              "whose": "other",
+              "video": false,
+              "likes": 930,
+              "text": "37 lives lost to poisonous liquor in Odisha is a shocking tragedy. My deepest condolences to the bereaved families. From Chikiti to Balasore, and similar hooch tragedies in Bihar’s Siwan-Saran, Gujara",
+              "at": "2026-12-08T07:18:32.000Z"
+            }
+          ],
+          "link": "https://www.hindustantimes.com/india-news/human-life-cheap-under-bjp-rahul-gandhi-kharge-opposition-leaders-attack-odisha-govt-over-42-hooch-deaths-101796716994772.html",
+          "summary": "Investigators suspect that a consignment of around 500 litres of illicit liquor was responsible for the deaths.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Investigators suspect that a consignment of around 500 litres of illicit liquor was responsible for the deaths.",
+            "Opposition leaders have criticised the BJP government in Odisha after 42 people died in a hooch tragedy in Balasore district.",
+            "The victims died after consuming spurious liquor, or illegally brewed poisonous alcohol, in the Simulia area."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Lok Sabha Leader of Opposition Rahul Gandhi also targeted chief minister Mohan Charan Majhi's government, questioning its response to the tragedy.",
+              "Gandhi also drew a comparison with the August 2024 Chikiti hooch tragedy in Odisha.",
+              "He alleged that the inquiry report into that incident had still not been made public, despite a similar investigation being ordered at the time."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/08/1600x900/logo/ANI-20260909458-0_1796719156004_otkg_1796719249831_alYt_64da98d1-8cc7-4e66-84d9-e7dca409b055_xPcn.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/human-life-cheap-under-bjp-rahul-gandhi-kharge-opposition-leaders-attack-odisha-govt-over-42-hooch-deaths-101796716994772.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/08/1600x900/logo/ANI-20260909458-0_1796719156004_otkg_1796719249831_alYt_64da98d1-8cc7-4e66-84d9-e7dca409b055_xPcn.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVlZoOUU4S3cwajQ5MEl3QlVEYkprODZxcU9NU2UwdWNVOFRQVmpXZ0xxTWNnYWlHR3NMbV84OGE2eFVpQ0wyQ2NPZFZVcUk1UFVGX1VpZkpYdEVYXzJnRUJLc052a3RNemVVNk5OY0M1SlZ1dUJ4ZHhybVJ5Y3F1ZVg4bjdZUkw2OExONk0yQnlqQjlZYkJ1UWE0MEoyX1nSAaQBQVVfeXFMTk54N0pibFI3c1BBWFZXcFZRaUlCYU9MMWRTeV96N2RRaDQ5Q2d0Q1lQU2VRek8wVjJhY3N0SXluekFmSTZYRFl3cWtneDR1dnV1b05IWTVINHdJaFlXOWdoazdhZXZHdWR",
+              "source": "Rediff.com",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-08T09:14:24.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 15.35,
+          "articlePhotoError": "Hindustan Times: the article declares no picture; Rediff.com: HTTP 400",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Human life cheap under BJP': Rahul Gandhi, Kharge, Opposition leaders attack Odisha govt over 42 hooch deaths”."
+        },
+        {
+          "headline": "Madras High Court Orders T-37 Tiger To Be Captured Alive, Warns Tamil Nadu Officials",
+          "display": "Madras High Court Orders T-37 Tiger To Be Captured Alive, Warns Tamil Nadu Officials",
+          "original": "Madras High Court Orders T-37 Tiger To Be Captured Alive, Warns Tamil Nadu Officials",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Madras High Court Orders T-37 Tiger To Be Captured Alive, Warns Tamil Nadu Officials",
+                "link": "https://www.news18.com/videos/breaking-news/madras-high-court-orders-t-37-tiger-to-be-captured-alive-warns-tamil-nadu-officials-news18-10458055.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Do not hunt down elusive tiger in Vandalur: Madras High Court orders Tamil Nadu forest department",
+                "link": "https://www.thehindu.com/news/national/tamil-nadu/do-not-hunt-down-elusive-tiger-in-vandalur-madras-high-court-directs-tamil-nadu-forest-department/article71790834.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Do not hunt down elusive tiger in Vandalur: Madras High Court orders Tamil Nadu forest department”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · News18",
+          "sourceNames": [
+            "The Hindu",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "PTI_News",
+              "url": "https://x.com/PTI_News/status/2130130535087485289",
+              "page": "The Hindu",
+              "whose": "agency",
+              "video": true,
+              "seconds": 21,
+              "likes": 61,
+              "text": "VIDEO | Chengalpattu, Tamil Nadu: Tiger was spotted on Vandalur Road, search operation continues. The administration has issued alert for six villages. #ChengalpattuNews (Source: Third Party) (Full vi",
+              "at": "2026-12-08T02:41:10.000Z"
+            },
+            {
+              "on": "x",
+              "by": "THChennai",
+              "url": "https://x.com/THChennai/status/2130241205808370142",
+              "page": "The Hindu",
+              "whose": "other",
+              "video": true,
+              "seconds": 61,
+              "likes": 24,
+              "photos": 2,
+              "text": "Bomman, the #kumki #elephant at #Theppakadu Elephant camp in #Mudumalai of The #Nilgiris district is headed to #Chennai to assist in the operation to capture the elusive #tiger GFD-22 in #Vandalur. 📸",
+              "at": "2026-12-08T10:00:56.000Z"
+            }
+          ],
+          "link": "https://www.news18.com/videos/breaking-news/madras-high-court-orders-t-37-tiger-to-be-captured-alive-warns-tamil-nadu-officials-news18-10458055.html",
+          "summary": "The Madras High Court has stepped in as the search for escaped tiger T-37 at Chennai’s Vandalur rescue centre continues.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Madras High Court has stepped in as the search for escaped tiger T-37 at Chennai’s Vandalur rescue centre continues.",
+            "A Division Bench of Justices N. Sathish Kumar and G.K. Muthukumaar also disapproved of the deployment of commandos since there was every possibility of them hunting down the wild animal.",
+            "The orders were passed pursuant to an urgent mention made before the judges seized of various forest and environment related cases regarding the elusive tiger."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The officer also reported that steps had been taken to trace and recapture the tiger from the reserve forest adjoining the cage buildings by constituting seven teams comprising four to five personnel.",
+              "The teams comprised of forest veterinary officers, police personnel, forest department officials and tiger trackers equipped with tranquilising guns, arms and ammunition.",
+              "Further, various measures such placing sound traps, lures, and trap cages were undertaken."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1796728621_a0b55d93-9353-4916-a68b-5c08cfd9ba00-1200x720.jpeg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/tamil-nadu/do-not-hunt-down-elusive-tiger-in-vandalur-madras-high-court-directs-tamil-nadu-forest-department/article71790834.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/news/national/tamil-nadu/kzkmhc/article71791077.ece/alternates/LANDSCAPE_1200/Vandalur%20tiger.jpeg"
+            },
+            {
+              "link": "https://www.news18.com/videos/breaking-news/madras-high-court-orders-t-37-tiger-to-be-captured-alive-warns-tamil-nadu-officials-news18-10458055.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1796728621_a0b55d93-9353-4916-a68b-5c08cfd9ba00-1200x720.jpeg"
+            }
+          ],
+          "published": "2026-12-08T11:15:34.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 12.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/tamil-nadu/do-not-hunt-down-elusive-tiger-in-vandalur-madras-high-court-directs-tamil-nadu-forest-department/article71790834.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/news/national/tamil-nadu/kzkmhc/article71791077.ece/alternates/LANDSCAPE_1200/Vandalur%20tiger.jpeg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Madras High Court Orders T-37 Tiger To Be Captured Alive, Warns Tamil Nadu Officials”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Delhi High Court Acquits Industrialist's Son In 2008 BMW Hit-And-Run Case",
+          "display": "Delhi High Court Acquits Industrialist's Son In 2008 BMW Hit-And-Run Case",
+          "original": "Delhi High Court Acquits Industrialist's Son In 2008 BMW Hit-And-Run Case",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Delhi High Court Acquits Industrialist's Son In 2008 BMW Hit-And-Run Case",
+                "link": "https://www.ndtv.com/delhi-news/delhi-high-court-acquits-industrialists-son-utsav-bhasin-in-2008-bmw-hit-and-run-case-12432787#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ThePrint",
+                "title": "Delhi HC acquits industrialist’s son in 2008 BMW hit-and-run case",
+                "link": "https://theprint.in/india/delhi-hc-acquits-industrialist%c2%80%c2%99s-son-in-2008-bmw-hit-and-run-case/3120567/",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · ThePrint",
+          "sourceNames": [
+            "NDTV",
+            "ThePrint"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Printline Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.ndtv.com/delhi-news/delhi-high-court-acquits-industrialists-son-utsav-bhasin-in-2008-bmw-hit-and-run-case-12432787#publisher=newsstand",
+          "summary": "Utsav Bhasin was driving his BMW car when he had allegedly hit the two-wheeler on the Moolchand flyover in South Delhi, killing its pillion rider Anuj Singh on September 11, 2008.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Utsav Bhasin was driving his BMW car when he had allegedly hit the two-wheeler on the Moolchand flyover in South Delhi, killing its pillion rider Anuj Singh on September 11, 2008."
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-03/s21frk2k_delhi-high-court_625x300_19_March_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/delhi-news/delhi-high-court-acquits-industrialists-son-utsav-bhasin-in-2008-bmw-hit-and-run-case-12432787#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-03/s21frk2k_delhi-high-court_625x300_19_March_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://theprint.in/india/delhi-hc-acquits-industrialist%c2%80%c2%99s-son-in-2008-bmw-hit-and-run-case/3120567/",
+              "source": "ThePrint",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-08T08:50:04.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 11.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/delhi-news/delhi-high-court-acquits-industrialists-son-utsav-bhasin-in-2008-bmw-hit-and-run-case-12432787#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-03/s21frk2k_delhi-high-court_625x300_19_March_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi High Court Acquits Industrialist's Son In 2008 BMW Hit-And-Run Case”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "National Herald case: Subramanian Swamy withdraws plea in Delhi HC against Sonia, Rahul",
+          "display": "National Herald case: Subramanian Swamy withdraws plea in Delhi HC against Sonia, Rahul",
+          "original": "National Herald case: Subramanian Swamy withdraws plea in Delhi HC against Sonia, Rahul",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "National Herald case: Subramanian Swamy withdraws plea in Delhi HC against Sonia, Rahul",
+                "link": "https://www.thehindu.com/news/national/national-herald-case-subramanian-swamy-withdraws-plea-in-delhi-hc-against-sonia-rahul/article71791050.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "National Herald trial against Sonia, Rahul Gandhi may resume after Swamy withdraws plea",
+                "link": "https://www.indiatoday.in/india/story/national-herald-case-subramanian-swamy-withdraws-plea-against-sonia-rahul-gandhi-delhi-high-court-3056805-2026-12-08?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Live Law",
+                "title": "Stay On National Herald Case Trial Against Sonia Gandhi, Rahul Gandhi Vacated As Subramanian Swamy...",
+                "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPN2RJV0RxTHdNZWxhVE45cEh6Q1I4MGlHRUdqQm5TXzNmaThkcGxDd2o2NS1kQTAtVmlvZFZibGs2WHVNXzk3LUdxd203ZXZvUzhqUzluemR6NkxCTUdLeXlQY1pEbjJFSXp0TmNJOHp4RXgwRXhGdlhiWkpUSzR6bG9TSFZDRWh5STY1YkFhcHQ3TWFHR1pSOXBtbUM2ZDZUVXlCdUJXb05naVNGUEhCc29NTHdsUTZOQVluS1p6MDhRNGU1YU5BbWU1eHRpUlVCTzAtTHYzT0hKbG5rc0VUUEtXNmtmYVBwc3ZFUkNvdXVYcnhCdFF5eEhTdkNOOERYaU1saGY1SDJOR05",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · India Today · Live Law",
+          "sourceNames": [
+            "The Hindu",
+            "India Today",
+            "Live Law"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/national-herald-case-subramanian-swamy-withdraws-plea-in-delhi-hc-against-sonia-rahul/article71791050.ece",
+          "summary": "Subramanian Swamy had approached the High Court in 2021 seeking to lead certain evidence before the trial court in the case",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Subramanian Swamy had approached the High Court in 2021 seeking to lead certain evidence before the trial court in the case",
+            "The senior politician told Justice Sachin Datta that he wished to withdraw his petition in the High Court.",
+            "The High Court had, on February 22, 2021, issued notice to the Gandhis, AICC general secretary Oscar Fernandes (who died on September 13, 2021), Suman Dubey, Sam Pitroda and Young Indian (YI) and sought their stand on Mr. Swamy's plea and stayed the trial court proceedings in the matter."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The Congress leaders were represented through senior advocate R.S. Cheema and Tarannum Cheema.",
+              "The trial court had said that Mr. Swamy's application under section 244 of the Criminal Procedure Code (CrPC) to lead evidence would be considered after his examination in the case was over."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/r6js7v/article71791076.ece/alternates/LANDSCAPE_1200/TH24-Phukan-RajG9HGRFSK9.3.jpg.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/national-herald-case-subramanian-swamy-withdraws-plea-in-delhi-hc-against-sonia-rahul/article71791050.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/r6js7v/article71791076.ece/alternates/LANDSCAPE_1200/TH24-Phukan-RajG9HGRFSK9.3.jpg.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/national-herald-case-subramanian-swamy-withdraws-plea-against-sonia-rahul-gandhi-delhi-high-court-3056805-2026-12-08?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/rahul-gandhi-and-sonia-gandhi-082952407-16x9_0.png?VersionId=0rtVZOY7rQ5_s82jHWVs0V3eTvQlPCB6"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPN2RJV0RxTHdNZWxhVE45cEh6Q1I4MGlHRUdqQm5TXzNmaThkcGxDd2o2NS1kQTAtVmlvZFZibGs2WHVNXzk3LUdxd203ZXZvUzhqUzluemR6NkxCTUdLeXlQY1pEbjJFSXp0TmNJOHp4RXgwRXhGdlhiWkpUSzR6bG9TSFZDRWh5STY1YkFhcHQ3TWFHR1pSOXBtbUM2ZDZUVXlCdUJXb05naVNGUEhCc29NTHdsUTZOQVluS1p6MDhRNGU1YU5BbWU1eHRpUlVCTzAtTHYzT0hKbG5rc0VUUEtXNmtmYVBwc3ZFUkNvdXVYcnhCdFF5eEhTdkNOOERYaU1saGY1SDJOR05",
+              "source": "Live Law",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-08T11:27:42.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/national-herald-case-subramanian-swamy-withdraws-plea-in-delhi-hc-against-sonia-rahul/article71791050.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/r6js7v/article71791076.ece/alternates/LANDSCAPE_1200/TH24-Phukan-RajG9HGRFSK9.3.jpg.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “National Herald case: Subramanian Swamy withdraws plea in Delhi HC against Sonia, Rahul”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Delhi Cabinet Clears New Excise Policy: 100 Liquor Outlets To Shut, Prices May Rise",
+          "display": "Delhi Cabinet Clears New Excise Policy: 100 Liquor Outlets To Shut, Prices May Rise",
+          "original": "Delhi Cabinet Clears New Excise Policy: 100 Liquor Outlets To Shut, Prices May Rise",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Delhi Cabinet Clears New Excise Policy: 100 Liquor Outlets To Shut, Prices May Rise",
+                "link": "https://www.news18.com/india/delhi-cabinet-clears-new-excise-policy-100-liquor-outlets-to-shut-prices-may-rise-ws-kl-10458076.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Mint",
+                "title": "Delhi's new excise policy may make liquor costlier as license fees, excise duty set to rise",
+                "link": "https://www.livemint.com/news/india/delhi-government-approves-new-excise-policy-rollout-set-for-april-2027-11796727474652.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · News18",
+          "sourceNames": [
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "beat": [
+            "cost of living"
+          ],
+          "beatPick": true,
+          "link": "https://www.news18.com/india/delhi-cabinet-clears-new-excise-policy-100-liquor-outlets-to-shut-prices-may-rise-ws-kl-10458076.html",
+          "summary": "The revised excise policy is also expected to introduce stricter licensing norms for liquor shops, hotels and restaurants, alongside measures to rationalise location of outlets.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The revised excise policy is also expected to introduce stricter licensing norms for liquor shops, hotels and restaurants, alongside measures to rationalise location of outlets.",
+            "The Delhi Cabinet has approved a new Excise Policy, which will come into effect from April 1, 2027, with a focus on boosting the sale of premium liquor brands and tightening measures to curb liquor smuggling.",
+            "Under the new policy, around 100 liquor shops in the national capital will be shut down."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The government also plans to introduce stricter rules to prevent the illegal transportation and smuggling of liquor.",
+              "Under the existing system, licence fees for hotels, clubs and restaurants are increased by 10 per cent every year.",
+              "The new policy proposes revising these fees once every three years instead."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/07/telangana-karnataka-andhra-pradesh-liquor-price-comparison-2026-07-c42024addb4700889e7c77199b813687-1200x800.png",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/delhi-excise-policy-approved-by-cabinet-to-be-implemented-from-april-2027-101796726515916.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/08/1600x900/delhi_excise_policy_1796726713128_TZcR_1796726713256_MCP9_35237588-1018-47dc-82ad-7295d0fe3c20_8QUT.JPG"
+            },
+            {
+              "link": "https://www.news18.com/india/delhi-cabinet-clears-new-excise-policy-100-liquor-outlets-to-shut-prices-may-rise-ws-kl-10458076.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/07/telangana-karnataka-andhra-pradesh-liquor-price-comparison-2026-07-c42024addb4700889e7c77199b813687-1200x800.png"
+            },
+            {
+              "link": "https://www.livemint.com/news/india/delhi-government-approves-new-excise-policy-rollout-set-for-april-2027-11796727474652.html",
+              "source": "Mint",
+              "feedImage": "https://www.livemint.com/lm-img/img/2026/12/08/1600x900/INDIA-UK-SCOTCH-TAX-0_1796727970198_THm6_1796727982951_f7HU_80aa99eb-ec8c-4ed7-9fa0-f51fa782a80b_oLMa.JPG"
+            }
+          ],
+          "published": "2026-12-08T11:40:10.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.25,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/delhi-cabinet-clears-new-excise-policy-100-liquor-outlets-to-shut-prices-may-rise-ws-kl-10458076.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/07/telangana-karnataka-andhra-pradesh-liquor-price-comparison-2026-07-c42024addb4700889e7c77199b813687.png",
+            "size": "1600×900",
+            "edge": 1600,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi Cabinet Clears New Excise Policy: 100 Liquor Outlets To Shut, Prices May Rise”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Pakistan military experts, troops deployed in Yemen, MEA tells parliamentary panel",
+          "display": "Pakistan military experts, troops deployed in Yemen, MEA tells parliamentary panel",
+          "original": "Pakistan military experts, troops deployed in Yemen, MEA tells parliamentary panel",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Pakistan military experts, troops deployed in Yemen, MEA tells parliamentary panel",
+                "link": "https://www.indiatoday.in/india/story/pakistan-troops-yemen-mea-india-red-sea-energy-trade-risks-ptag-3056772-2026-12-08?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Pakistani troops said to have been deployed in Yemen: MEA to Parliamentary panel",
+                "link": "https://www.thehindu.com/news/national/pakistani-troops-said-to-have-been-deployed-in-yemen-mea-to-parliamentary-panel/article71790888.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · India Today",
+          "sourceNames": [
+            "The Hindu",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.indiatoday.in/india/story/pakistan-troops-yemen-mea-india-red-sea-energy-trade-risks-ptag-3056772-2026-12-08?utm_source=rss",
+          "summary": "The external affairs ministry briefed a parliamentary panel on reported Pakistani military deployment in Yemen.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The external affairs ministry briefed a parliamentary panel on reported Pakistani military deployment in Yemen.",
+            "The ministry also highlighted the impact of the West Asia conflict and disruption in the Strait of Hormuz on India, citing risks to millions of Indians in the region, energy supplies and trade routes.",
+            "The agreement seeks to develop joint defence capabilities and strategic deterrence."
+          ],
+          "readFrom": "India Today",
+          "more": [
+            [
+              "In a presentation to the Parliamentary Standing Committee on External Affairs, headed by Congress leader Shashi Tharoor, the ministry said Saudi Arabia, Trkiye and Pakistan had ratified the Makkah Joint Defence Agreement signed in August.",
+              "The ministry said Qatar, Pakistan, Trkiye and Indonesia signed the Badr Memorandum of Understanding in Doha on October 21.",
+              "Saudi Arabia also launched the Multinational Maritime Defence Alliance in July, with 14 founding countries endorsing its establishment."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/tharoor-said-he-was-shocked-by-the-centres-assertion-that-no-promise-had-been-made-to-establish-an-085352347-16x9_0.jpg?VersionId=Dc.V3KVQ3WexlPu9GCYaRkV05giGu.r1",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/pakistani-troops-said-to-have-been-deployed-in-yemen-mea-to-parliamentary-panel/article71790888.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/polkjz/article71790955.ece/alternates/LANDSCAPE_1200/2026-11-15T185151Z_1602078490_RC2IOOAF6U4J_RTRMADP_3_IRAN-CRISIS-SAUDI-YEMEN-HOUTHIS.JPG"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/pakistan-troops-yemen-mea-india-red-sea-energy-trade-risks-ptag-3056772-2026-12-08?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/tharoor-said-he-was-shocked-by-the-centres-assertion-that-no-promise-had-been-made-to-establish-an-085352347-16x9_0.jpg?VersionId=Dc.V3KVQ3WexlPu9GCYaRkV05giGu.r1"
+            }
+          ],
+          "published": "2026-12-08T11:12:49.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.7,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/pakistani-troops-said-to-have-been-deployed-in-yemen-mea-to-parliamentary-panel/article71790888.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/polkjz/article71790955.ece/alternates/LANDSCAPE_1200/2026-11-15T185151Z_1602078490_RC2IOOAF6U4J_RTRMADP_3_IRAN-CRISIS-SAUDI-YEMEN-HOUTHIS.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Pakistan military experts, troops deployed in Yemen, MEA tells parliamentary panel”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Thiruparankundram Dargah committee moves SC for directions to hold Urs festival",
+          "display": "Thiruparankundram Dargah committee moves SC for directions to hold Urs festival",
+          "original": "Thiruparankundram Dargah committee moves SC for directions to hold Urs festival",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "ThePrint",
+                "title": "Thiruparankundram Dargah committee moves SC for directions to hold Urs festival",
+                "link": "https://theprint.in/india/thiruparankundram-dargah-committee-moves-sc-for-directions-to-hold-urs-festival/3120565/",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Live Law",
+                "title": "Thiruparankundram Sikandar Dargah Moves Supreme Court Seeking Directions To Hold 'Urs'",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPVEU4YXlEMmlXRzYxNVViOGE0WGhCV0JXMmtUZ2JTbVBmdTdzanFBMzFCaDFFR0k2MjNXMnN6RWpJME5TaE5Fejh5eUNKS1gwRmo4OVR2VjdoOFA4SUxVcFlpNkRiZ1Q3bTgzVkIxWC1yQmxhOW04Y185VFFlZkQxNWhJbGoxWVViWDBnQWU1c0dNSDFUeXJXQzEwNEFyYnZSQThhWnQzYzFRVzFjZW1TRWQtallZcnM3QVlmV0VxdENfVERW0gHKAUFVX3lxTE5nV2FKT1hLeEwyNW9jRGdkTmZPZnJ4TGYwb3lCdUtvRWpMMTBCdVdnNTYtMHZYc2V2b0lNcEViNHJJVUt",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ThePrint · Live Law",
+          "sourceNames": [
+            "ThePrint",
+            "Live Law"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Printline Media"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://theprint.in/india/thiruparankundram-dargah-committee-moves-sc-for-directions-to-hold-urs-festival/3120565/",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://theprint.in/india/thiruparankundram-dargah-committee-moves-sc-for-directions-to-hold-urs-festival/3120565/",
+              "source": "ThePrint",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPVEU4YXlEMmlXRzYxNVViOGE0WGhCV0JXMmtUZ2JTbVBmdTdzanFBMzFCaDFFR0k2MjNXMnN6RWpJME5TaE5Fejh5eUNKS1gwRmo4OVR2VjdoOFA4SUxVcFlpNkRiZ1Q3bTgzVkIxWC1yQmxhOW04Y185VFFlZkQxNWhJbGoxWVViWDBnQWU1c0dNSDFUeXJXQzEwNEFyYnZSQThhWnQzYzFRVzFjZW1TRWQtallZcnM3QVlmV0VxdENfVERW0gHKAUFVX3lxTE5nV2FKT1hLeEwyNW9jRGdkTmZPZnJ4TGYwb3lCdUtvRWpMMTBCdVdnNTYtMHZYc2V2b0lNcEViNHJJVUt",
+              "source": "Live Law",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-08T06:15:43.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.2,
+          "articlePhotoError": "Live Law: HTTP 400",
+          "photoError": "every candidate failed to download (400×400, square — a badge, not a photograph; only 2 KB — furniture, not a photograph)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Thiruparankundram Dargah committee moves SC for directions to hold Urs festival”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "'Human life cheap under BJP': Rahul Gandhi, Kharge, Opposition leaders attack Odisha govt over 42 hooch deaths",
+          "files": [
+            "data/editions/2026-12-08-evening/india/1/slide-1.jpg",
+            "data/editions/2026-12-08-evening/india/1/slide-2.jpg",
+            "data/editions/2026-12-08-evening/india/1/slide-3.jpg",
+            "data/editions/2026-12-08-evening/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/india/1/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Madras High Court Orders T-37 Tiger To Be Captured Alive, Warns Tamil Nadu Officials",
+          "files": [
+            "data/editions/2026-12-08-evening/india/2/slide-1.jpg",
+            "data/editions/2026-12-08-evening/india/2/slide-2.jpg",
+            "data/editions/2026-12-08-evening/india/2/slide-3.jpg",
+            "data/editions/2026-12-08-evening/india/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/india/2/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Delhi High Court Acquits Industrialist's Son In 2008 BMW Hit-And-Run Case",
+          "files": [
+            "data/editions/2026-12-08-evening/india/3/slide-1.jpg",
+            "data/editions/2026-12-08-evening/india/3/slide-2.jpg",
+            "data/editions/2026-12-08-evening/india/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/india/3/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "National Herald case: Subramanian Swamy withdraws plea in Delhi HC against Sonia, Rahul",
+          "files": [
+            "data/editions/2026-12-08-evening/india/4/slide-1.jpg",
+            "data/editions/2026-12-08-evening/india/4/slide-2.jpg",
+            "data/editions/2026-12-08-evening/india/4/slide-3.jpg",
+            "data/editions/2026-12-08-evening/india/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/india/4/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Delhi Cabinet Clears New Excise Policy: 100 Liquor Outlets To Shut, Prices May Rise",
+          "files": [
+            "data/editions/2026-12-08-evening/india/5/slide-1.jpg",
+            "data/editions/2026-12-08-evening/india/5/slide-2.jpg",
+            "data/editions/2026-12-08-evening/india/5/slide-3.jpg",
+            "data/editions/2026-12-08-evening/india/5/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/india/5/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "Pakistan military experts, troops deployed in Yemen, MEA tells parliamentary panel",
+          "files": [
+            "data/editions/2026-12-08-evening/india/6/slide-1.jpg",
+            "data/editions/2026-12-08-evening/india/6/slide-2.jpg",
+            "data/editions/2026-12-08-evening/india/6/slide-3.jpg",
+            "data/editions/2026-12-08-evening/india/6/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/india/6/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "Thiruparankundram Dargah committee moves SC for directions to hold Urs festival",
+          "files": [
+            "data/editions/2026-12-08-evening/india/7/slide-1.jpg",
+            "data/editions/2026-12-08-evening/india/7/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/india/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/india/7/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Conservative Lisnard seen beating Le Pen if he reaches runoff, poll shows",
+          "display": "Conservative Lisnard seen beating Le Pen if he reaches runoff, poll shows",
+          "original": "Conservative Lisnard seen beating Le Pen if he reaches runoff, poll shows",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Conservative Lisnard seen beating Le Pen if he reaches runoff, poll shows",
+                "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPb0RoTHUydk1MWVR0YVl3eUt3Tjl3d3dOM010TjRUVjBpdmlXTkNuRkZiRHBLaXJrYkk3UGR3OEJVNjdpY3Mxc0pXMkM3S3RtNVpNejVWN0lKTGxaWDI1NC12R0hmb204aUYwMzR2akxZMDI2bGVMajdXdktTLTNQMG45OXI2N0xHb0g2VDRIVTk1WDFNMFllcVRGOHdienZtd21yY1J0RHFlMFZ3RU1Ec29PbUQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Conservative Lisnard seen beating Le Pen if he reaches runoff, poll shows",
+                "link": "https://www.straitstimes.com/world/europe/conservative-lisnard-seen-beating-le-pen-if-he-reaches-runoff-poll-shows",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPb0RoTHUydk1MWVR0YVl3eUt3Tjl3d3dOM010TjRUVjBpdmlXTkNuRkZiRHBLaXJrYkk3UGR3OEJVNjdpY3Mxc0pXMkM3S3RtNVpNejVWN0lKTGxaWDI1NC12R0hmb204aUYwMzR2akxZMDI2bGVMajdXdktTLTNQMG45OXI2N0xHb0g2VDRIVTk1WDFNMFllcVRGOHdienZtd21yY1J0RHFlMFZ3RU1Ec29PbUQ?oc=5",
+          "summary": "French presidential election poll shows Lisnard could beat Le Pen in a runoff, with Melenchon second and Le Pen leading the first round.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "French presidential election poll shows Lisnard could beat Le Pen in a runoff, with Melenchon second and Le Pen leading the first round.",
+            "David Lisnard, the conservative mayor of Cannes who wants to shred regulation and shrink the state, would beat far-right leader Marine Le Pen if he reached a runoff in the French presidential election vote, showed an Odoxa survey on Tuesday.",
+            "The survey showed Lisnard drawing closer in polls to hard-left candidate Jean-Luc Melenchon who remains second."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Marine Le Pen continues to lead the polls.",
+              "If no candidate wins more than 50%, the two front-runners will contest a runoff on May 2."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPb0RoTHUydk1MWVR0YVl3eUt3Tjl3d3dOM010TjRUVjBpdmlXTkNuRkZiRHBLaXJrYkk3UGR3OEJVNjdpY3Mxc0pXMkM3S3RtNVpNejVWN0lKTGxaWDI1NC12R0hmb204aUYwMzR2akxZMDI2bGVMajdXdktTLTNQMG45OXI2N0xHb0g2VDRIVTk1WDFNMFllcVRGOHdienZtd21yY1J0RHFlMFZ3RU1Ec29PbUQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/conservative-lisnard-seen-beating-le-pen-if-he-reaches-runoff-poll-shows",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-08T10:52:59.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "Reuters: HTTP 429",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/europe/conservative-lisnard-seen-beating-le-pen-if-he-reaches-runoff-poll-shows",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/9062c7e8dfceeb95e2824345b4eb0c25e02b401b863dbf6a7397d3cff79b9a7a?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Conservative Lisnard seen beating Le Pen if he reaches runoff, poll shows”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Zelenskiy set to meet 'Trump whisperer' Stubb, seeks funding in Finland",
+          "display": "Zelenskiy set to meet 'Trump whisperer' Stubb, seeks funding in Finland",
+          "original": "Zelenskiy set to meet 'Trump whisperer' Stubb, seeks funding in Finland",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Zelenskiy set to meet 'Trump whisperer' Stubb, seeks funding in Finland",
+                "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNV0VZVU14VUZuNkQzUk1ubDRzRk1WTjZPTzZqMXVGbmNwQTlQRUVBZ1JHcTRNU3JwVVUtWUV3SHpRd2FUdWd3c25EbkpRWF9DY3puandjWTJxME5Iazlwcm5SSW9fa2x2WmJTSUFNWHVSRDgxNDZVNUN5emYwclZKUl9pUTA2X2Rham9VVU54VlpudXRTTUdORFdTVVl0U1Z2b1hKWFFOUk8?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Zelenskiy set to meet 'Trump whisperer' Stubb, seeks funding in Finland",
+                "link": "https://www.straitstimes.com/world/europe/zelenskiy-to-visit-finland-for-summit-on-ukraines-civilian-defence",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNV0VZVU14VUZuNkQzUk1ubDRzRk1WTjZPTzZqMXVGbmNwQTlQRUVBZ1JHcTRNU3JwVVUtWUV3SHpRd2FUdWd3c25EbkpRWF9DY3puandjWTJxME5Iazlwcm5SSW9fa2x2WmJTSUFNWHVSRDgxNDZVNUN5emYwclZKUl9pUTA2X2Rham9VVU54VlpudXRTTUdORFdTVVl0U1Z2b1hKWFFOUk8?oc=5",
+          "summary": "Ukrainian President Volodymyr Zelenskiy visited Finland on Tuesday for an international summit and talks with Finnish President Alexander Stubb, who has pushed for an end to the war in Ukraine with both the Russian and US leaders.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Ukrainian President Volodymyr Zelenskiy visited Finland on Tuesday for an international summit and talks with Finnish President Alexander Stubb, who has pushed for an end to the war in Ukraine with both the Russian and US leaders.",
+            "Stubb, who has played golf with Donald Trump, has built a stronger personal relationship with the US president than many other Western leaders, and also took the rare step on October 27 of speaking directly to Russian President Vladimir Putin."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Stubb and Norway's prime minister called Putin to try to influence the diplomatic process after Trump shifted his position in favour of Russia and US ties with Ukraine hit their lowest point in 18 months.",
+              "Zelenskiy, who has been trying to ensure Kyiv continues to receive foreign funding for its war effort, travelled to Finland after visiting London, which like Helsinki has been a strong supporter of Ukraine since Russia's invasion in 2022.",
+              "Russia denies targeting civilians in its war in Ukraine."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNV0VZVU14VUZuNkQzUk1ubDRzRk1WTjZPTzZqMXVGbmNwQTlQRUVBZ1JHcTRNU3JwVVUtWUV3SHpRd2FUdWd3c25EbkpRWF9DY3puandjWTJxME5Iazlwcm5SSW9fa2x2WmJTSUFNWHVSRDgxNDZVNUN5emYwclZKUl9pUTA2X2Rham9VVU54VlpudXRTTUdORFdTVVl0U1Z2b1hKWFFOUk8?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/zelenskiy-to-visit-finland-for-summit-on-ukraines-civilian-defence",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-08T11:21:39.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/europe/zelenskiy-to-visit-finland-for-summit-on-ukraines-civilian-defence",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/ebe32f65f2c5727331b28fca8637518f816594552d2bb4d326862ac753790658?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Zelenskiy set to meet 'Trump whisperer' Stubb, seeks funding in Finland”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Gold steady ahead of Fed rate call, US inflation data",
+          "display": "Gold steady ahead of Fed rate call, US inflation data",
+          "original": "Gold steady ahead of Fed rate call, US inflation data",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Gold steady ahead of Fed rate call, US inflation data",
+                "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Economic Times",
+                "title": "Fed set for another 25-bps rate hike? Inflation worries, Trump pressure and what lies ahead",
+                "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/fed-set-for-another-25-bps-rate-hike-inflation-worries-trump-pressure-and-what-lies-ahead/slideshow/136557894.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Economic Times",
+          "sourceNames": [
+            "Reuters",
+            "Economic Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
+          "summary": "US Fed is likely to hike interest rates by 25 basis points on Wednesday, taking its benchmark rate to around 4.1%.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "US Fed is likely to hike interest rates by 25 basis points on Wednesday, taking its benchmark rate to around 4.1%."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXoyVDMweDgyOVNVUzNvV3dlVDRFMFBIb2w1ZEZveWw3eTdidzBrSWJubHBtQWNZZVRaOFdhTEZ6M2k0al9DZWxQUkpRd09VMF9RZWZuVDk1M004Z3QyZnlaX1lhZ1ZMMk1DMGpMOFRmRXljLXNUTWx6WlpjcVQ5RjRzbjk3U0tFbHdvX0tnbWlmMW1DRGVJ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/fed-set-for-another-25-bps-rate-hike-inflation-worries-trump-pressure-and-what-lies-ahead/slideshow/136557894.cms",
+              "source": "Economic Times",
+              "feedImage": "https://img.etimg.com/photo/msid-136557449,imgsize-50266.cms"
+            }
+          ],
+          "published": "2026-12-08T10:41:07.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: Economic Times",
+            "license": "publisher",
+            "pageUrl": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/fed-set-for-another-25-bps-rate-hike-inflation-worries-trump-pressure-and-what-lies-ahead/slideshow/136557894.cms",
+            "query": "(the feed)",
+            "url": "https://img.etimg.com/photo/msid-136557449,imgsize-50266.cms",
+            "size": "1200×900",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Gold steady ahead of Fed rate call, US inflation data”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Lawyer urges Belgian fugitive to surrender after she escaped jail in daughter's clothes",
+          "display": "Lawyer urges Belgian fugitive to surrender after she escaped jail in daughter's clothes",
+          "original": "Lawyer urges Belgian fugitive to surrender after she escaped jail in daughter's clothes",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Lawyer urges Belgian fugitive to surrender after she escaped jail in daughter's clothes",
+                "link": "https://www.straitstimes.com/world/europe/lawyer-urges-belgian-fugitive-to-surrender-after-she-escaped-jail-in-daughters-clothes",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Dawn",
+                "title": "Belgian prisoner escapes after swapping clothes with daughter",
+                "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBzWlNJMmhkbllDXzRfY0x4WnhqQlppdHBrUTM1VmFPT21Wa05EZXlpWTR5MEp6dTQ5SHBwTkhKb1FxcmVrT3BpbA?oc=5",
+                "owner": "Pakistan Herald Publications",
+                "funding": "commercial",
+                "country": "PK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Dawn states it as fact: “Belgian prisoner escapes after swapping clothes with daughter”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Straits Times · Dawn",
+          "sourceNames": [
+            "The Straits Times",
+            "Dawn"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "SPH Media Trust (government-funded)",
+            "Pakistan Herald Publications"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "SG",
+            "PK"
+          ],
+          "fundings": [
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/europe/lawyer-urges-belgian-fugitive-to-surrender-after-she-escaped-jail-in-daughters-clothes",
+          "summary": "The lawyer for a Belgian woman who escaped prison by disguising herself in her teenage daughter's clothes called on Tuesday for her to hand herself in and return to jail.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The lawyer for a Belgian woman who escaped prison by disguising herself in her teenage daughter's clothes called on Tuesday for her to hand herself in and return to jail.",
+            "Escaping from jail is a criminal offence in Belgium, but surrendering to authorities within 48 hours can mean no charges are filed, lawyer Ricardo Bruno said."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The daughter remained behind wearing her mother's clothes.",
+              "She was arrested and questioned by the police, but given her age she did not remain in custody.",
+              "Belgian police have put Lancini on their \"most wanted\" list."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.straitstimes.com/world/europe/lawyer-urges-belgian-fugitive-to-surrender-after-she-escaped-jail-in-daughters-clothes",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBzWlNJMmhkbllDXzRfY0x4WnhqQlppdHBrUTM1VmFPT21Wa05EZXlpWTR5MEp6dTQ5SHBwTkhKb1FxcmVrT3BpbA?oc=5",
+              "source": "Dawn",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-08T11:48:35.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "Dawn: HTTP 429",
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/europe/lawyer-urges-belgian-fugitive-to-surrender-after-she-escaped-jail-in-daughters-clothes",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/a7d5d4a5ab03c70855094280d576f7962c93721f691cc06583aeb4252213e1ab?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Lawyer urges Belgian fugitive to surrender after she escaped jail in daughter's clothes”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Conservative Lisnard seen beating Le Pen if he reaches runoff, poll shows",
+          "files": [
+            "data/editions/2026-12-08-evening/world/1/slide-1.jpg",
+            "data/editions/2026-12-08-evening/world/1/slide-2.jpg",
+            "data/editions/2026-12-08-evening/world/1/slide-3.jpg",
+            "data/editions/2026-12-08-evening/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/world/1/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Zelenskiy set to meet 'Trump whisperer' Stubb, seeks funding in Finland",
+          "files": [
+            "data/editions/2026-12-08-evening/world/2/slide-1.jpg",
+            "data/editions/2026-12-08-evening/world/2/slide-2.jpg",
+            "data/editions/2026-12-08-evening/world/2/slide-3.jpg",
+            "data/editions/2026-12-08-evening/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/world/2/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Gold steady ahead of Fed rate call, US inflation data",
+          "files": [
+            "data/editions/2026-12-08-evening/world/3/slide-1.jpg",
+            "data/editions/2026-12-08-evening/world/3/slide-2.jpg",
+            "data/editions/2026-12-08-evening/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/world/3/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Lawyer urges Belgian fugitive to surrender after she escaped jail in daughter's clothes",
+          "files": [
+            "data/editions/2026-12-08-evening/world/4/slide-1.jpg",
+            "data/editions/2026-12-08-evening/world/4/slide-2.jpg",
+            "data/editions/2026-12-08-evening/world/4/slide-3.jpg",
+            "data/editions/2026-12-08-evening/world/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/world/4/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "England announce schedule for two-Test series in Bangladesh in 2027",
+          "display": "England announce schedule for two-Test series in Bangladesh in 2027",
+          "original": "England announce schedule for two-Test series in Bangladesh in 2027",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "ANI News",
+                "title": "England announce schedule for two-Test series in Bangladesh in 2027",
+                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcGpDZzVYaEg2MHVXRkUzaVpqTXNyX1pqQlRoWVVUckFYbjIyajQwMl9mTGxMS0t4al9zclp6WnJsS2xudW0wZlBjbUoyU21vajBTdFQ0M3hVNmtlcl9EV0o1VEl3ZkZmM1VGa2hrd2puRG1FeFBXeW5FWXdVcHNTc2Z2d1Q4eFIzX0tjbzg5U0xLMjQzbW9KaXk0MWw4OTFDUjljZmc4VXZSSk9ZSGF1bnJIT09JdlpLTDdBZGQyY01idw?oc=5",
+                "owner": "ANI Media Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Sky Sports",
+                "title": "England's schedule for Bangladesh Test series in February confirmed",
+                "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWVUyR3N5a1BIVUg4NUR2d1V1dFQ0ZV9aM1p0YzhQQ1lnSGgzcFg3cU9UOEYzS2JWaU5NRWRMay1BOXZMRElaRkwxdGx4X0d3Rk9fclo4ZFZuQUJQaXdWd1J1d1dpZ2dNRWhqd3Q5dkh4Z1lxQlJuMGVGLVR3aHhfRkxoZzI1OGJ4QUI0cWctNk5YSEpIeDB6UWxkYjBXVG93UE5RMTdzRWtLVlVaYXZQZXYtMDE?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ICC",
+                "title": "England confirm schedule for Bangladesh WTC27 series",
+                "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPZVE2UHZZVlF6MTROQzVIV1BRbjlZb25ybWZkVjFHZS1GeGpjZmpldXBrSFBENDVCbnQ1VkwxZWx3d29HZlA2WjgwbDhwQlUwbHBxbDhxN0hWZ1Q3QTFIcGU2dlF1bkNKTHlIQm83MHBzTEVtV3g3Rl81b1lVM182T3ZpMEI4a08yMWhZZjV1MGN6b1NVM3pMV29ZU19YdlNyWEI1c1dIZ0Y4LVRUQTdkRms5dTdqMW55QkdCTEx3?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Google News",
+                "title": "Schedule for England Men’s Test series in Bangladesh confirmed - England and Wales Cricket Board (ECB)",
+                "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkxnbFhSTGNKbUxzYTZ4eU5LN3lFOGtkaHFqSUQtenBuZUllQ3UxNGNXYmxYa1BfenBqTkpoMUFqSEtuRFhWR1NUTGxhelc2dk16YllTUTBsbS1OZ3pfX29kYlJLc09rY0FHWXRoRkhjdF9tTjNVOF9fR0lHV2ZrMGVWQlNRczV0S0VrZDFvMi1GY0toemg1LWZNRUE?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": true,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ICC · Sky Sports · ANI News",
+          "sourceNames": [
+            "ICC",
+            "Sky Sports",
+            "ANI News"
+          ],
+          "corroboration": 3,
+          "republishers": [
+            "Google News"
+          ],
+          "owners": [
+            "ANI Media Pvt Ltd"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcGpDZzVYaEg2MHVXRkUzaVpqTXNyX1pqQlRoWVVUckFYbjIyajQwMl9mTGxMS0t4al9zclp6WnJsS2xudW0wZlBjbUoyU21vajBTdFQ0M3hVNmtlcl9EV0o1VEl3ZkZmM1VGa2hrd2puRG1FeFBXeW5FWXdVcHNTc2Z2d1Q4eFIzX0tjbzg5U0xLMjQzbW9KaXk0MWw4OTFDUjljZmc4VXZSSk9ZSGF1bnJIT09JdlpLTDdBZGQyY01idw?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUkxnbFhSTGNKbUxzYTZ4eU5LN3lFOGtkaHFqSUQtenBuZUllQ3UxNGNXYmxYa1BfenBqTkpoMUFqSEtuRFhWR1NUTGxhelc2dk16YllTUTBsbS1OZ3pfX29kYlJLc09rY0FHWXRoRkhjdF9tTjNVOF9fR0lHV2ZrMGVWQlNRczV0S0VrZDFvMi1GY0toemg1LWZNRUE?oc=5",
+              "source": "Google News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPZVE2UHZZVlF6MTROQzVIV1BRbjlZb25ybWZkVjFHZS1GeGpjZmpldXBrSFBENDVCbnQ1VkwxZWx3d29HZlA2WjgwbDhwQlUwbHBxbDhxN0hWZ1Q3QTFIcGU2dlF1bkNKTHlIQm83MHBzTEVtV3g3Rl81b1lVM182T3ZpMEI4a08yMWhZZjV1MGN6b1NVM3pMV29ZU19YdlNyWEI1c1dIZ0Y4LVRUQTdkRms5dTdqMW55QkdCTEx3?oc=5",
+              "source": "ICC",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWVUyR3N5a1BIVUg4NUR2d1V1dFQ0ZV9aM1p0YzhQQ1lnSGgzcFg3cU9UOEYzS2JWaU5NRWRMay1BOXZMRElaRkwxdGx4X0d3Rk9fclo4ZFZuQUJQaXdWd1J1d1dpZ2dNRWhqd3Q5dkh4Z1lxQlJuMGVGLVR3aHhfRkxoZzI1OGJ4QUI0cWctNk5YSEpIeDB6UWxkYjBXVG93UE5RMTdzRWtLVlVaYXZQZXYtMDE?oc=5",
+              "source": "Sky Sports",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcGpDZzVYaEg2MHVXRkUzaVpqTXNyX1pqQlRoWVVUckFYbjIyajQwMl9mTGxMS0t4al9zclp6WnJsS2xudW0wZlBjbUoyU21vajBTdFQ0M3hVNmtlcl9EV0o1VEl3ZkZmM1VGa2hrd2puRG1FeFBXeW5FWXdVcHNTc2Z2d1Q4eFIzX0tjbzg5U0xLMjQzbW9KaXk0MWw4OTFDUjljZmc4VXZSSk9ZSGF1bnJIT09JdlpLTDdBZGQyY01idw?oc=5",
+              "source": "ANI News",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-08T11:19:00.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 9.15,
+          "articlePhotoError": "Google News: the article declares no picture; ICC: HTTP 429; Sky Sports: HTTP 429; ANI News: HTTP 429",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “England announce schedule for two-Test series in Bangladesh in 2027”."
+        },
+        {
+          "headline": "Vijay Hazare Trophy: Pant to lead Delhi, Aaryavir Sehwag gets maiden senior call",
+          "display": "Vijay Hazare Trophy: Pant to lead Delhi, Aaryavir Sehwag gets maiden senior call",
+          "original": "Vijay Hazare Trophy: Pant to lead Delhi, Aaryavir Sehwag gets maiden senior call",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Indian Express",
+                "title": "Vijay Hazare Trophy: Pant to lead Delhi, Aaryavir Sehwag gets maiden senior call",
+                "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdHR0OXdHSzRxWGRXWThPcW9QQ1VoeG1CWlJJS01TaTRZYTFWakdHRjJEWGY2dTBILXM1aGRYb0JvYjBmdUQzMEhCWlJoY3FxcEg4N0YzMXZqZC1ZVG0ybzlpV3Jfdlhfc1V6Z3J0SldFeU90dG9WTm9BaTdUNzNfSld3QjVPZnFGUzB6cjYxWmY4ZkY1MTZvcmhCYUp6ZlM2WVFmdGdSOVhvUy1VenNNT2ZkM01CNHlBcFHSAcABQVVfeXFMTzBBMnhhbW4wMFNyMU44MWIxQ2lVX2J2cE1GWnY1UkY5N2RwRnNpZjlDb0RlVWt5OFpjR3haa1k5eTA5ZHgteFhRbnEzY2t",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Star India batter named Delhi's captain for Vijay Hazare; Sehwag gets maiden call-up",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/star-india-batter-appointed-delhis-captain-for-vijay-hazare-trophy-sehwag-gets-maiden-call-up/articleshow/136556842.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “Star India batter named Delhi's captain for Vijay Hazare; Sehwag gets maiden call-up”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Times of India",
+          "sourceNames": [
+            "The Indian Express",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdHR0OXdHSzRxWGRXWThPcW9QQ1VoeG1CWlJJS01TaTRZYTFWakdHRjJEWGY2dTBILXM1aGRYb0JvYjBmdUQzMEhCWlJoY3FxcEg4N0YzMXZqZC1ZVG0ybzlpV3Jfdlhfc1V6Z3J0SldFeU90dG9WTm9BaTdUNzNfSld3QjVPZnFGUzB6cjYxWmY4ZkY1MTZvcmhCYUp6ZlM2WVFmdGdSOVhvUy1VenNNT2ZkM01CNHlBcFHSAcABQVVfeXFMTzBBMnhhbW4wMFNyMU44MWIxQ2lVX2J2cE1GWnY1UkY5N2RwRnNpZjlDb0RlVWt5OFpjR3haa1k5eTA5ZHgteFhRbnEzY2t",
+          "summary": "India wicketkeeper batter Rishabh Pant on Tuesday was appointed Delhi's captain for the upcoming Vijay Hazare Trophy, domestic One-Day tournament, scheduled in Ahmedabad from December 14.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "India wicketkeeper batter Rishabh Pant on Tuesday was appointed Delhi's captain for the upcoming Vijay Hazare Trophy, domestic One-Day tournament, scheduled in Ahmedabad from December 14."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdHR0OXdHSzRxWGRXWThPcW9QQ1VoeG1CWlJJS01TaTRZYTFWakdHRjJEWGY2dTBILXM1aGRYb0JvYjBmdUQzMEhCWlJoY3FxcEg4N0YzMXZqZC1ZVG0ybzlpV3Jfdlhfc1V6Z3J0SldFeU90dG9WTm9BaTdUNzNfSld3QjVPZnFGUzB6cjYxWmY4ZkY1MTZvcmhCYUp6ZlM2WVFmdGdSOVhvUy1VenNNT2ZkM01CNHlBcFHSAcABQVVfeXFMTzBBMnhhbW4wMFNyMU44MWIxQ2lVX2J2cE1GWnY1UkY5N2RwRnNpZjlDb0RlVWt5OFpjR3haa1k5eTA5ZHgteFhRbnEzY2t",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/star-india-batter-appointed-delhis-captain-for-vijay-hazare-trophy-sehwag-gets-maiden-call-up/articleshow/136556842.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136557080,imgsize-110750.cms"
+            }
+          ],
+          "published": "2026-12-08T11:22:28.000Z",
+          "topic": "india",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/star-india-batter-appointed-delhis-captain-for-vijay-hazare-trophy-sehwag-gets-maiden-call-up/articleshow/136556842.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136557080,imgsize-110750.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Vijay Hazare Trophy: Pant to lead Delhi, Aaryavir Sehwag gets maiden senior call”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "England announce schedule for two-Test series in Bangladesh in 2027",
+          "files": [
+            "data/editions/2026-12-08-evening/sports/1/slide-1.jpg",
+            "data/editions/2026-12-08-evening/sports/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/sports/1/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Vijay Hazare Trophy: Pant to lead Delhi, Aaryavir Sehwag gets maiden senior call",
+          "files": [
+            "data/editions/2026-12-08-evening/sports/2/slide-1.jpg",
+            "data/editions/2026-12-08-evening/sports/2/slide-2.jpg",
+            "data/editions/2026-12-08-evening/sports/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/sports/2/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "Naga Chaitanya can't get over Sobhita Dhulipala's fiery motorcycle shot in Pa Ranjith's Vettuvam teaser",
+          "display": "Naga Chaitanya can't get over Sobhita Dhulipala's fiery motorcycle shot in Pa Ranjith's Vettuvam teaser",
+          "original": "Naga Chaitanya can't get over Sobhita Dhulipala's fiery motorcycle shot in Pa Ranjith's Vettuvam teaser; she calls her role ‘unafraid and badass’",
+          "truncated": true,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Naga Chaitanya can't get over Sobhita Dhulipala's fiery motorcycle shot in Pa Ranjith's Vettuvam teaser; she calls her role ‘unafraid and badass’",
+                "link": "https://www.hindustantimes.com/entertainment/tamil-cinema/naga-chaitanya-cannot-get-over-sobhita-dhulipala-fiery-motorcycle-shot-in-pa-ranjith-vettuvam-teaser-she-calls-her-role-unafraid-and-badass-101796723818940.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Sobhita calls her ‘Vettuvam’ character Rathi a ‘Badass’",
+                "link": "https://timesofindia.indiatimes.com/entertainment/tamil/movies/news/sobhita-dhulipala-calls-rathi-in-vettuvam-a-badass-says-pa-ranjith-encouraged-her-to-embrace-the-characters-fierce-side/articleshow/136557078.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “Sobhita calls her ‘Vettuvam’ character Rathi a ‘Badass’”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Times of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/entertainment/tamil-cinema/naga-chaitanya-cannot-get-over-sobhita-dhulipala-fiery-motorcycle-shot-in-pa-ranjith-vettuvam-teaser-she-calls-her-role-unafraid-and-badass-101796723818940.html",
+          "summary": "Pa Ranjith's Vettuvam teaser was released on Monday evening and it left many impressed, including Sobhita Dhulipala's husband Naga Chaitanya.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Pa Ranjith's Vettuvam teaser was released on Monday evening and it left many impressed, including Sobhita Dhulipala's husband Naga Chaitanya.",
+            "Sobhita Dhulipala, who plays one of the film’s leads, received praise from her husband, actor Naga Chaitanya.",
+            "Describing her role of Rathi, a woman who stands up to men and holds her own in a power play, Sobhita called her ‘unafraid and badass’."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Sobhita thanked her ‘atta’ (mother-in-law) in response.",
+              "Vettuvam depicts a power struggle among five people after a vacuum forms.",
+              "However, the teaser also hints at an apocalyptic sci-fi story rather than the traditional martial arts action film it seems to be on the surface."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/08/1600x900/logo/Naga_Chaitanya_Sobhita_Vettuvan_1796723806498_P6aG_1796723814357_gmi5_cd0c8098-7903-4cfd-be75-917248b959e1_AABz.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/entertainment/tamil-cinema/naga-chaitanya-cannot-get-over-sobhita-dhulipala-fiery-motorcycle-shot-in-pa-ranjith-vettuvam-teaser-she-calls-her-role-unafraid-and-badass-101796723818940.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/08/1600x900/logo/Naga_Chaitanya_Sobhita_Vettuvan_1796723806498_P6aG_1796723814357_gmi5_cd0c8098-7903-4cfd-be75-917248b959e1_AABz.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/entertainment/tamil/movies/news/sobhita-dhulipala-calls-rathi-in-vettuvam-a-badass-says-pa-ranjith-encouraged-her-to-embrace-the-characters-fierce-side/articleshow/136557078.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136557255,imgsize-71403.cms"
+            }
+          ],
+          "published": "2026-12-08T11:28:55.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 7.65,
+          "photo": {
+            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/tamil/movies/news/sobhita-dhulipala-calls-rathi-in-vettuvam-a-badass-says-pa-ranjith-encouraged-her-to-embrace-the-characters-fierce-side/articleshow/136557078.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136557255,imgsize-71403.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Naga Chaitanya can't get over Sobhita Dhulipala's fiery motorcycle shot in Pa Ranjith's Vettuvam teaser”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "Naga Chaitanya can't get over Sobhita Dhulipala's fiery motorcycle shot in Pa Ranjith's Vettuvam teaser",
+          "files": [
+            "data/editions/2026-12-08-evening/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-08-evening/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-08-evening/entertainment/1/slide-3.jpg",
+            "data/editions/2026-12-08-evening/entertainment/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "A bee that makes plastic & a cosmic treasure trove: The scientific wonders of 2026",
+          "display": "A bee that makes plastic & a cosmic treasure trove: The scientific wonders of 2026",
+          "original": "A bee that makes plastic & a cosmic treasure trove: The scientific wonders of 2026",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "A bee that makes plastic & a cosmic treasure trove: The scientific wonders of 2026",
+                "link": "https://timesofindia.indiatimes.com/science/a-bee-that-makes-plastic-light-that-controls-brain-cells-a-cosmic-treasure-trove-the-scientific-wonders-of-2026/articleshow/136558127.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India",
+          "sourceNames": [
+            "Times of India"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/science/a-bee-that-makes-plastic-light-that-controls-brain-cells-a-cosmic-treasure-trove-the-scientific-wonders-of-2026/articleshow/136558127.cms",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": "https://static.toiimg.com/photo/msid-136559034,imgsize-260928.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/science/a-bee-that-makes-plastic-light-that-controls-brain-cells-a-cosmic-treasure-trove-the-scientific-wonders-of-2026/articleshow/136558127.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136559034,imgsize-260928.cms"
+            }
+          ],
+          "published": "2026-12-08T11:25:48.000Z",
+          "topic": "science",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.45,
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/science/a-bee-that-makes-plastic-light-that-controls-brain-cells-a-cosmic-treasure-trove-the-scientific-wonders-of-2026/articleshow/136558127.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136559034,imgsize-260928.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “A bee that makes plastic & a cosmic treasure trove: The scientific wonders of 2026”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "A bee that makes plastic & a cosmic treasure trove: The scientific wonders of 2026",
+          "files": [
+            "data/editions/2026-12-08-evening/science/1/slide-1.jpg",
+            "data/editions/2026-12-08-evening/science/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-evening/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-evening/science/1/alt.json",
+          "caption": "data/editions/2026-12-08-evening/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"'Human life cheap under BJP': Rahul Gandhi, …\" looks like a story you already posted today (“\"Sold Out, Surrendered\": In Rahul Gandhi's 'Thank You Letter' To MPs, A Dig At Ex-Allies”). Posting it would be a second post about the same thing.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: \"Madras High Court Orders T-37 Tiger To Be Ca…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Do not hunt down elusive tiger in Vandalur: Madras High Court orders Tamil Nadu forest department”.",
+    "INDIA: no photo — every candidate failed to download (400×400, square — a badge, not a photograph; only 2 KB — furniture, not a photograph)",
+    "INTERNATIONAL: \"Conservative Lisnard seen beating Le Pen if …\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INTERNATIONAL: \"Zelenskiy set to meet 'Trump whisperer' Stub…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INTERNATIONAL: \"Lawyer urges Belgian fugitive to surrender a…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Belgian prisoner escapes after swapping clothes with daughter”.",
+    "SPORTS: also carried by Google News — not counted as corroboration.",
+    "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "SPORTS: \"Vijay Hazare Trophy: Pant to lead Delhi, Aar…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Star India batter named Delhi's captain for Vijay Hazare; Sehwag gets maiden call-up”.",
+    "ENTERTAINMENT: \"Naga Chaitanya can't get over Sobhita Dhulip…\" was shortened — it lost “she calls her role ‘unafraid and badass’”.",
+    "ENTERTAINMENT: \"Naga Chaitanya can't get over Sobhita Dhulip…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Sobhita calls her ‘Vettuvam’ character Rathi a ‘Badass’”.",
+    "SCIENCE & HEALTH: \"A bee that makes plastic & a cosmic treasure…\" has only ONE newsroom behind it.",
+    "Feeds that failed: france24: HTTP 403",
+    "12 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
