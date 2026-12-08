@@ -1426,5 +1426,48 @@ catch (e) { ok('reoffer.yml parses', false, e.message); }
   })());
 }
 
+/* ── What the owner said about a post (2026-12-08) ──────────────
+ * A remark is written down and answered. It must not be able to post, or
+ * to change a post; the owner's words must never reach a shell; and the
+ * two workflows that act on an issue's title must not take it for theirs. */
+try { docs['feedback.yml'] = load('feedback.yml'); ok('feedback.yml parses', true); }
+catch (e) { ok('feedback.yml parses', false, e.message); }
+{
+  const fb = docs['feedback.yml'], job = fb?.jobs?.feedback, gate = job?.if || '';
+  const steps = job?.steps || [];
+  const runs = steps.filter(st => typeof st.run === 'string');
+  ok('a remark is taken only from the owner, by an issue or on an open offer',
+    /github\.event\.comment\.user\.login == github\.repository_owner/.test(gate)
+    && /github\.event\.issue\.user\.login == github\.repository_owner/.test(gate)
+    && /issue\.state == 'open'/.test(gate) && /awaiting-approval/.test(gate)
+    && Object.keys(on(fb) || {}).sort().join() === 'issue_comment,issues');
+  ok('it answers to its own word, and nobody else answers to it',
+    gate.includes("'/feedback'") && gate.includes("'/Feedback'") && !/approve'|more'|picture'|clip'/.test(gate)
+    && !JSON.stringify(docs['revise.yml']?.jobs?.revise?.if || '').includes('feedback')
+    && !fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8').includes('/feedback'));
+  ok('saying something about a post cannot post it, and cannot change it',
+    !JSON.stringify(fb).includes('IG_') && !JSON.stringify(fb).includes('publish.mjs') && !JSON.stringify(fb).includes('secrets.')
+    && !JSON.stringify(fb).includes('revise.mjs') && !JSON.stringify(fb).includes('render'));
+  ok('the owner’s words never pass through a shell',
+    !runs.some(st => /github\.event\.(comment\.body|issue\.title|issue\.body)/.test(st.run))
+    && runs.some(st => /feedback\.mjs .*--words-file work\/words\.txt .*--extra-file work\/extra\.txt/.test(st.run))
+    && !runs.some(st => /\$\{\{\s*steps\.ask\.outputs/.test(st.run))
+    && steps.some(st => /\^\[A-Za-z0-9_\.-\]\+\$/.test(st.with?.script || '')));
+  ok('it pushes the one file it wrote, through the retrying helper, in the builds’ line',
+    runs.some(st => /push-data\.sh "[^"]+" "data\/feedback\.json"$/.test(st.run.trim()))
+    && !runs.some(st => /git push/.test(st.run))
+    && job?.concurrency?.group === docs['daily.yml']?.concurrency?.group && !fb?.concurrency);
+  ok('the owner is told it was heard, from the file the stage wrote, and the issue is closed', (() => {
+    const say = steps.find(st => /Say it was heard/.test(st.name || ''));
+    return say?.if === 'always()' && /work\/feedback\.json/.test(say.with?.script || '')
+      && /Nothing was posted or changed/.test(say.with?.script || '') && /state: 'closed'/.test(say.with?.script || '');
+  })());
+  ok('the script that writes a remark down holds no credential and writes one file', (() => {
+    const src = fs.readFileSync(join(ROOT, 'automation/feedback.mjs'), 'utf8') + fs.readFileSync(join(ROOT, 'automation/lib/feedback.mjs'), 'utf8');
+    return !/IG_|ACCESS_TOKEN|graph\.facebook|fetch\(/.test(src) && (src.match(/writeFile\(/g) || []).length === 2
+      && /data', 'feedback\.json'/.test(src);
+  })());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

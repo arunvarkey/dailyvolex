@@ -1,0 +1,145 @@
+/* What the owner says about one post.
+ *
+ * The owner reads every post before it goes out and knows at once what is
+ * wrong with one — no details, the wrong picture, not news at all. Until
+ * 2026-12-08 the only way to say so was to tell whoever was working on the
+ * project, and only what happened to be said was learned from. The owner
+ * asked for a way to say it on each story, so that the next news is better.
+ *
+ * So each post in the app has a row of things that can be said about it.
+ * Tapping one hands GitHub an issue titled "/feedback india-3 no details"
+ * (the way an approval or a change is asked for — a static page holds no
+ * credential), the owner can add anything in their own words, and
+ * .github/workflows/feedback.yml writes it down here, in data/feedback.json.
+ *
+ * What is written down is the remark AND the story as it stood — headline,
+ * newsrooms, how many cards, where its lines came from, whose addresses its
+ * reports had — because the edition is pruned in a few weeks and the lesson
+ * is in the particulars: "no details" on a story whose every address was an
+ * aggregator's is a different fault from "no details" on one whose article
+ * was read and gave nothing.
+ *
+ * Nothing here changes a post, and nothing here can publish. A remark is
+ * read — at every reading of an edition, before anything else — the post is
+ * put right if it is still on offer, the cause is found and given a rule
+ * and a test, and the remark is answered (`answered`) in plain words the
+ * app shows under the post. That is the whole of "learning from it", and it
+ * is said here so nobody takes this file for a machine that learns by
+ * itself.
+ */
+
+/* What can be said with one tap. `say` is what the app writes after the
+   post's name; `label` is the button. Anything else the owner writes is
+   kept whole, as `other`. */
+export const KINDS = [
+  { id: 'no-details',    say: 'no details',    label: 'No details' },
+  { id: 'wrong-details', say: 'wrong details', label: 'Details wrong' },
+  { id: 'picture',       say: 'picture',       label: 'Picture wrong' },
+  { id: 'headline',      say: 'headline',      label: 'Headline unclear' },
+  { id: 'not-news',      say: 'not news',      label: 'Not news' },
+  { id: 'repeat',        say: 'repeat',        label: 'Old or a repeat' },
+  { id: 'good',          say: 'good',          label: 'Good — more like this' },
+];
+export const OTHER = { id: 'other', say: '', label: 'Something else' };
+export const MOST_WORDS = 800;        // of the owner's own, kept
+export const MOST_KEPT = 400;         // remarks kept in the file
+
+const clean = s => String(s || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim();
+
+/* "/feedback india-3 no details — the second card is missing".
+   Returns { post, kind, note } or null when these are not feedback words.
+   The post may be missing (a remark about the whole edition): post is ''. */
+export function said(words) {
+  const m = /^\s*\/feedback\b[ \t]*([A-Za-z]+-\d+(?:-clip)?|roundup-[a-z]+)?[ \t]*([\s\S]*)$/i.exec(String(words || ''));
+  if (!m) return null;
+  const rest = clean(m[2]).replace(/\s+/g, ' ');
+  const lower = rest.toLowerCase();
+  // The longest phrase first: "wrong details" before "details".
+  const kind = [...KINDS].sort((a, b) => b.say.length - a.say.length)
+    .find(k => lower === k.say || lower.startsWith(k.say + ' ') || lower.startsWith(k.say + ':')
+      || lower.startsWith(k.say + ',') || lower.startsWith(k.say + '.') || lower.startsWith(k.say + ' —'));
+  const note = kind ? rest.slice(kind.say.length).replace(/^[\s:,.—–-]+/, '') : rest;
+  return { post: (m[1] || '').toLowerCase(), kind: kind ? kind.id : OTHER.id, note: note.slice(0, MOST_WORDS) };
+}
+
+/* What the app writes for a button: the words, and nothing of the story's. */
+export const wordsFor = (post, kindId) => {
+  const k = KINDS.find(x => x.id === kindId);
+  return `/feedback ${post}${k ? ' ' + k.say : ''}`;
+};
+
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+
+/* The story as it stood, small enough to keep for good. */
+export function snapshot(edition, postId) {
+  for (const section of edition?.sections || []) {
+    const post = (section.posts || []).find(p => p.id === postId);
+    if (!post) continue;
+    const story = (section.stories || []).find(st => (st.display || st.headline) === post.story)
+      || (post.of ? (section.stories || []).find(st => (st.display || st.headline) === post.story) : null) || null;
+    return {
+      headline: post.story || story?.display || '',
+      desk: section.id, category: story?.category || section.label || '',
+      newsrooms: story?.sourceNames || [], counted: story?.corroboration ?? null,
+      cards: (post.files || []).length, kind: post.kind || 'carousel',
+      lines: (story?.details || []).length, linesFrom: story?.summaryFrom || null,
+      more: (story?.more || []).length, read: story?.readFrom || null,
+      picture: story?.photo ? (story.photo.credit || 'yes') : null,
+      addresses: (story?.sources || []).map(s => hostOf(s.link)).filter(Boolean),
+      withdrawn: story?.withdrawn || null,
+    };
+  }
+  return null;
+}
+
+/* Write one remark down. Returns { feedback, entry }: the file as it should
+   now be (newest first, the oldest answered ones dropped past MOST_KEPT) and
+   the entry made. Never refuses for a post it cannot find: the owner said
+   something, and it is kept with what is known. */
+export function record(feedback, { edition = null, editionId = '', words = '', extra = '', issue = null, now = Date.now() } = {}) {
+  const what = said(words);
+  if (!what) throw new Error('these are not feedback words');
+  const at = new Date(now).toISOString();
+  const more = clean(extra).slice(0, MOST_WORDS);
+  const note = [what.note, more].filter(Boolean).join(what.note && more ? ' — ' : '');
+  const entry = {
+    id: `${at.replace(/[-:.TZ]/g, '').slice(0, 14)}-${what.post || 'edition'}`,
+    at, edition: String(editionId || edition?.id || ''), post: what.post, kind: what.kind, note,
+    story: what.post && edition ? snapshot(edition, what.post) : null,
+    issue: issue == null ? null : Number(issue),
+    answered: null,
+  };
+  const list = Array.isArray(feedback?.said) ? feedback.said : [];
+  const kept = [entry, ...list.filter(e => e && e.id !== entry.id)];
+  // What has not been answered is never dropped to make room.
+  while (kept.length > MOST_KEPT) {
+    const at = kept.map((e, i) => (e.answered ? i : -1)).filter(i => i >= 0).pop();
+    if (at == null) break;
+    kept.splice(at, 1);
+  }
+  return { feedback: { said: kept }, entry };
+}
+
+/* What has been said and not yet answered, oldest first: the order to take them in. */
+export const waiting = feedback => (Array.isArray(feedback?.said) ? feedback.said : [])
+  .filter(e => e && !e.answered).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+
+/* Answer one: what was done about it, in words the owner will read. */
+export function answer(feedback, id, { say = '', now = Date.now() } = {}) {
+  const list = Array.isArray(feedback?.said) ? feedback.said : [];
+  const text = clean(say).replace(/\s+/g, ' ');
+  if (!text) throw new Error('an answer says what was done');
+  if (!list.some(e => e && e.id === id)) throw new Error(`no remark is called ${id}`);
+  return { said: list.map(e => (e && e.id === id ? { ...e, answered: { at: new Date(now).toISOString(), say: text.slice(0, MOST_WORDS) } } : e)) };
+}
+
+export const labelOf = kindId => (KINDS.find(k => k.id === kindId) || OTHER).label;
+
+/* What to say back on the issue. */
+export function receipt(entry) {
+  const about = entry.story?.headline ? `“${entry.story.headline}”` : entry.post ? `\`${entry.post}\`` : 'this edition';
+  return `Noted about ${about}: **${labelOf(entry.kind)}**${entry.note ? ` — ${entry.note}` : ''}.`
+    + (entry.post && !entry.story ? '\n\n(That post is not in the edition as it stands now; your words are kept all the same.)' : '')
+    + '\n\nIt is read before the next news is made, and what was done about it will show under the post in the app.'
+    + ' Nothing was posted or changed by this.';
+}

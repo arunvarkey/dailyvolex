@@ -1,0 +1,69 @@
+#!/usr/bin/env node
+/* Write down what the owner said about a post — lib/feedback.mjs says what
+ * can be said and why; this reads the words, finds the story and saves.
+ *
+ *   node automation/feedback.mjs --edition <id> --words-file work/words.txt
+ *        [--extra-file work/extra.txt] [--issue 161] [--out work/feedback.json]
+ *   node automation/feedback.mjs --waiting                 what has not been answered
+ *   node automation/feedback.mjs --answer <id> --say "…"   what was done about one
+ *
+ * It changes no post and cannot publish: it holds no credential, draws
+ * nothing, and writes one file, data/feedback.json.
+ */
+
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, join, basename } from 'node:path';
+import { record, waiting, answer, receipt, labelOf } from './lib/feedback.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..');
+const FILE = join(ROOT, 'data', 'feedback.json');
+
+function arg(name, fallback = null) {
+  const i = process.argv.indexOf(`--${name}`);
+  return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : fallback;
+}
+const has = name => process.argv.includes(`--${name}`);
+const readJson = async (p, fallback) => { try { return JSON.parse(await readFile(p, 'utf8')); } catch { return fallback; } };
+const save = async feedback => { await mkdir(dirname(FILE), { recursive: true }); await writeFile(FILE, JSON.stringify(feedback, null, 2) + '\n'); };
+
+async function main() {
+  const feedback = await readJson(FILE, { said: [] });
+
+  if (has('waiting')) {
+    const list = waiting(feedback);
+    if (!list.length) { console.log('nothing is waiting for an answer'); return; }
+    for (const e of list) {
+      console.log(`\n${e.id}  ${e.at.slice(0, 16)}Z  ${e.edition} ${e.post || '(the edition)'}  — ${labelOf(e.kind)}`);
+      if (e.note) console.log(`   in their words: ${e.note}`);
+      if (e.story) console.log(`   ${e.story.headline}\n   ${e.story.cards} cards · lines: ${e.story.lines} (${e.story.linesFrom || 'none'}) · read: ${e.story.read || '-'} · `
+        + `newsrooms: ${(e.story.newsrooms || []).join(', ')} · addresses: ${(e.story.addresses || []).join(', ') || '-'}`);
+    }
+    return;
+  }
+
+  if (arg('answer')) {
+    await save(answer(feedback, arg('answer'), { say: arg('say', '') }));
+    console.log(`answered ${arg('answer')}`);
+    return;
+  }
+
+  const id = arg('edition');
+  if (!id || !/^[A-Za-z0-9_.-]+$/.test(id)) throw new Error('--edition is required: a post is one of an edition’s');
+  // From files, never from argv: a person wrote the words.
+  const words = await readFile(join(ROOT, arg('words-file', 'work/words.txt')), 'utf8');
+  const extra = arg('extra-file') ? await readFile(join(ROOT, arg('extra-file')), 'utf8').catch(() => '') : '';
+  const edition = await readJson(join(ROOT, 'data', 'editions', id, 'edition.json'), null);
+  const { feedback: next, entry } = record(feedback, { edition, editionId: id, words, extra, issue: arg('issue') });
+  await save(next);
+  console.log(`written down: ${entry.id} — ${labelOf(entry.kind)}${entry.note ? ' — ' + entry.note : ''}`);
+  const out = arg('out');
+  if (out) {
+    await mkdir(dirname(join(ROOT, out)), { recursive: true });
+    await writeFile(join(ROOT, out), JSON.stringify({ id: entry.id, post: entry.post, kind: entry.kind, said: receipt(entry) }, null, 2) + '\n');
+  }
+}
+
+if (process.argv[1] && basename(process.argv[1]) === 'feedback.mjs')
+  main().catch(err => { console.error(err.message || err); process.exit(1); });

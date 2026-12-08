@@ -108,6 +108,20 @@ ledger.unshift({ title: 'Today in 30 seconds — a test', link: null, section: '
   permalink: 'https://www.instagram.com/stories/dailyvolex/111/', posted: new Date(Date.now() - 5 * 60000).toISOString() });
 writeFileSync(LEDGER_FILE, JSON.stringify({ posted: ledger }, null, 2) + '\n');
 
+/* What the owner has said about one post of this edition — one remark
+   answered, one not — for the length of this test. Put back afterwards. */
+const FEEDBACK_FILE = join(ROOT, 'data/feedback.json');
+let feedbackBefore = null;
+try { feedbackBefore = readFileSync(FEEDBACK_FILE, 'utf8'); } catch { /* none yet */ }
+const saidPost = offered[4] || offered[offered.length - 2];
+writeFileSync(FEEDBACK_FILE, JSON.stringify({ said: [
+  { id: 't2', at: new Date(Date.now() - 9 * 60000).toISOString(), edition: edition.id, post: saidPost.id, kind: 'no-details',
+    note: 'only the headline <b>here</b>', story: null, issue: 2, answered: null },
+  { id: 't1', at: new Date(Date.now() - 50 * 60000).toISOString(), edition: edition.id, post: saidPost.id, kind: 'picture',
+    note: '', story: null, issue: 1, answered: { at: new Date(Date.now() - 20 * 60000).toISOString(), say: 'The picture was taken off this post.' } },
+  { id: 't0', at: new Date(Date.now() - 80 * 60000).toISOString(), edition: 'some-other-edition', post: saidPost.id, kind: 'good',
+    note: '', story: null, issue: 0, answered: null }] }, null, 2) + '\n');
+
 /* The public page's feed, for the length of this test: four stories on two
    subjects, one of them corrected, one with nowhere to read on. Put back. */
 const READ_FILE = join(ROOT, 'data/read.json');
@@ -263,6 +277,31 @@ try {
       const kids = [...b.children].map(c => c.className);
       const at = kids.findIndex(c => /today-approve/.test(c));
       return at > 0 && kids.slice(0, at).every(c => /today-slides|today-warn|today-reel/.test(c)); })()`));
+
+  /* ── Saying something about a post ────────────────────────────
+     Under every post: a row of things to say with one tap, each an issue
+     GitHub is handed with the words as its title (automation/lib/
+     feedback.mjs) — and what has been said about this post, with what was
+     done about it. */
+  const saidRow = `${rows}.find(d => d.dataset.id === ${JSON.stringify(saidPost.id)})`;
+  ok('every post has the row of things to say about it',
+    await js(`${rows}.every(d => d.querySelectorAll('.tp-feedback a.tp-chip').length === 8)`));
+  ok('each one is the post’s own words on GitHub, with the edition named and room for more', (() => true)()
+    && await js(`(() => { const a = [...${saidRow}.querySelectorAll('.tp-feedback a.tp-chip')];
+      const u = x => decodeURIComponent(x.href);
+      return a.every(x => x.target === '_blank' && u(x).startsWith('https://github.com/arunvarkey/dailyvolex/issues/new?title=/feedback ${saidPost.id}')
+          && u(x).includes('edition: ${edition.id}') && /Nothing is posted or changed by this/.test(u(x)) && !u(x).includes('/approve'))
+        && /title=\\/feedback ${saidPost.id} no details&body=/.test(u(a.find(x => x.dataset.feedback === 'no details')))
+        && /title=\\/feedback ${saidPost.id}&body=/.test(u(a.find(x => x.dataset.feedback === 'other'))); })()`),
+    await js(`decodeURIComponent(${saidRow}.querySelector('.tp-feedback a.tp-chip').href)`));
+  ok('what was said about this post is under it — answered, and not yet — and nothing said about another edition', (() => true)()
+    && await js(`(() => { const li = [...${saidRow}.querySelectorAll('.tp-said li')];
+      return li.length === 2 && /You said: Picture wrong/.test(li[0].textContent) && /✓ The picture was taken off this post\\./.test(li[0].textContent)
+        && /You said: No details — only the headline <b>here<\\/b>/.test(li[1].textContent) && !li[1].querySelector('b + b')
+        && /Not looked at yet/.test(li[1].querySelector('.tp-answer.wait').textContent)
+        && /you left a note/.test(${saidRow}.querySelector('.tp-meta').textContent)
+        && ${rows}.filter(d => d.querySelector('.tp-said')).length === 1; })()`),
+    await js(`${saidRow}.querySelector('.tp-feedback')?.textContent.replace(/\\s+/g, ' ').slice(0, 300)`));
 
   /* ── When it goes out ───────────────────────────────────────── */
   const heldRow = `${rows}.find(d => d.dataset.id === ${JSON.stringify(heldPost.id)})`;
@@ -629,6 +668,8 @@ try {
   if (heldBefore != null) writeFileSync(HELD_FILE, heldBefore);
   if (todayBefore != null) writeFileSync(TODAY_FILE, todayBefore);
   if (ledgerBefore != null) writeFileSync(LEDGER_FILE, ledgerBefore);
+  if (feedbackBefore != null) writeFileSync(FEEDBACK_FILE, feedbackBefore);
+  else rmSync(FEEDBACK_FILE, { force: true });
   if (readBefore != null) writeFileSync(READ_FILE, readBefore);
   else rmSync(READ_FILE, { force: true });
   if (specialsBefore != null) writeFileSync(SPECIALS_FILE, specialsBefore);

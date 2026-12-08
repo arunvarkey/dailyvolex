@@ -8519,5 +8519,59 @@ ok('and the word above the headline follows the desk',
     && !leans('The officer in charge of the station was suspended on Monday.'));
 }
 
+/* ── What the owner says about a post (2026-12-08) ──────────────
+ * "I need an option to give feedback in each news and then you can learn
+ * from it and make the next news better."
+ */
+{
+  const F = await import('./lib/feedback.mjs');
+  const app = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
+  ok('the words of a remark are read: which post, what kind, and the owner’s own', (() => {
+    const a = F.said('/feedback india-3 no details'), b = F.said('/Feedback world-2 picture — that is not the minister');
+    const c = F.said('/feedback tech-1 wrong details: the figure is last year’s'), d = F.said('/feedback india-3 the second line is about somebody else');
+    const e = F.said('/feedback  good'), f = F.said('/feedback india-7-clip not news');
+    return a.post === 'india-3' && a.kind === 'no-details' && a.note === ''
+      && b.post === 'world-2' && b.kind === 'picture' && b.note === 'that is not the minister'
+      && c.kind === 'wrong-details' && c.note === 'the figure is last year’s'
+      && d.kind === 'other' && d.note === 'the second line is about somebody else'
+      && e.post === '' && e.kind === 'good' && f.post === 'india-7-clip' && f.kind === 'not-news'
+      && F.said('/approve india-3') === null && F.said('/more india-3') === null && F.said('feedback india-3') === null;
+  })());
+  ok('it is written down with the story as it stood, newest first, and nothing unanswered is dropped for room', (() => {
+    const edition = { id: '2026-12-08-evening', sections: [{ id: 'india', label: 'INDIA',
+      stories: [{ display: 'Bangladesh summons India diplomat over alleged drone incursion', category: 'INDIA', sourceNames: ['Dawn', 'The New Indian Express'],
+        corroboration: 2, details: [], summaryFrom: null, sources: [{ link: 'https://news.google.com/rss/articles/abc' }, { link: 'https://www.dawn.com/news/1' }] }],
+      posts: [{ id: 'india-14', kind: 'carousel', story: 'Bangladesh summons India diplomat over alleged drone incursion', files: ['a.jpg', 'b.jpg'] }] }] };
+    const now = Date.parse('2026-12-08T16:30:00Z');
+    const one = F.record({ said: [] }, { edition, words: '/feedback india-14 no details', extra: 'only the headline', issue: 161, now });
+    const two = F.record(one.feedback, { edition, words: '/feedback india-99 picture', now: now + 60000 });
+    const e = one.entry;
+    let full = { said: [] };
+    for (let i = 0; i < F.MOST_KEPT + 5; i++) full = F.record(full, { edition, words: '/feedback india-14 good', now: now + i * 1000 }).feedback;
+    return e.kind === 'no-details' && e.note === 'only the headline' && e.issue === 161 && e.answered === null && e.edition === '2026-12-08-evening'
+      && e.story.headline.startsWith('Bangladesh summons') && e.story.cards === 2 && e.story.lines === 0
+      && e.story.addresses.join() === 'news.google.com,dawn.com' && e.story.newsrooms.length === 2
+      && two.feedback.said.length === 2 && two.feedback.said[0].post === 'india-99' && two.entry.story === null
+      && /not in the edition as it stands/.test(F.receipt(two.entry)) && /Nothing was posted or changed/.test(F.receipt(e))
+      && full.said.length === F.MOST_KEPT + 5;      // none answered, so none dropped
+  })());
+  ok('what is waiting is taken oldest first, and an answer says what was done', (() => {
+    const now = Date.parse('2026-12-08T16:30:00Z');
+    let f = F.record({ said: [] }, { editionId: 'e', words: '/feedback india-1 not news', now }).feedback;
+    f = F.record(f, { editionId: 'e', words: '/feedback india-2 headline', now: now + 5000 }).feedback;
+    const first = F.waiting(f)[0];
+    const done = F.answer(f, first.id, { say: 'Taken off offer; a vacancy no longer stands on one newsroom.', now: now + 9000 });
+    let threw = 0;
+    try { F.answer(f, first.id, { say: '  ' }); } catch { threw++; }
+    try { F.answer(f, 'nobody', { say: 'x' }); } catch { threw++; }
+    return first.post === 'india-1' && F.waiting(f).length === 2 && F.waiting(done).length === 1 && F.waiting(done)[0].post === 'india-2'
+      && done.said.find(e => e.id === first.id).answered.say.startsWith('Taken off offer') && threw === 2;
+  })());
+  ok('the app’s buttons say exactly the words that are read', F.KINDS.every(k =>
+    app.includes(`['${k.say}', '${k.label}']`) && F.said(F.wordsFor('india-1', k.id)).kind === k.id
+    && new RegExp(`['"]?${k.id}['"]?: '${k.label}'`).test(app))
+    && app.includes("'/feedback ' + id + (say ? ' ' + say : '')"));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

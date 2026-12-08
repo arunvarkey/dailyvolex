@@ -1,0 +1,122 @@
+name: What the owner said about a post
+
+# The owner says what is wrong — or right — with one post:
+#
+#   /feedback india-3 no details
+#   /feedback world-2 picture — that is not the minister
+#   /feedback tech-1 not news
+#
+# Asked the way a change is: an issue the owner opens with those words as
+# its title, which is what the buttons under a post in the app do (a static
+# page holds no credential, and GitHub will prefill a new issue from a
+# link) — or a comment on the open approval issue. Anything written in the
+# issue under the edition's name is kept with it, in the owner's own words.
+#
+# It is written down in data/feedback.json with the story as it stood
+# (automation/lib/feedback.mjs), answered on the issue, and the issue is
+# closed. It is read before the next news is made.
+#
+# THIS WORKFLOW CANNOT POST AND CHANGES NO POST. It is given no Instagram
+# secret, draws nothing, and pushes one file.
+
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  feedback:
+    # With the builds: it pushes to main, as they do. On the JOB, so that
+    # the runs this file starts for every other comment — all skipped by
+    # the gate below — take no place in their line.
+    concurrency:
+      group: dailyvolex-daily
+      cancel-in-progress: false
+
+    # The owner, and the one word. `/Feedback` because a phone capitalises
+    # the first letter.
+    if: >
+      (github.event_name == 'issue_comment' &&
+       github.event.issue.state == 'open' &&
+       contains(github.event.issue.labels.*.name, 'awaiting-approval') &&
+       github.event.comment.user.login == github.repository_owner &&
+       (startsWith(github.event.comment.body, '/feedback') || startsWith(github.event.comment.body, '/Feedback')))
+      ||
+      (github.event_name == 'issues' &&
+       github.event.issue.user.login == github.repository_owner &&
+       (startsWith(github.event.issue.title, '/feedback') || startsWith(github.event.issue.title, '/Feedback')))
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Never through a shell: a person wrote these words. They go to
+      # files, and the edition's name is checked letter by letter before it
+      # is used as one.
+      - name: Read what was said
+        id: ask
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const byComment = context.eventName === 'issue_comment';
+            const words = byComment ? context.payload.comment.body : context.payload.issue.title;
+            const body = context.payload.issue.body || '';
+            const m = byComment
+              ? body.match(/raw\.githubusercontent\.com\/[^/\s]+\/[^/\s]+\/[0-9a-f]{40}\/data\/editions\/([A-Za-z0-9_.-]+)\//i)
+              : body.match(/edition:\s*([A-Za-z0-9_.-]+)/i);
+            if (!m || !/^[A-Za-z0-9_.-]+$/.test(m[1]))
+              return core.setFailed('this does not say which edition the post is in — the app fills that in');
+            // What the owner added under the edition's name, in an issue
+            // from the app. The line the app wrote to say where to write is
+            // not the owner's.
+            const extra = byComment ? '' : body.replace(/edition:\s*[A-Za-z0-9_.-]+/i, '')
+              .replace(/^.*\(optional\).*$/gim, '').replace(/^Said from the DailyVolex app\..*$/gim, '').trim();
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/words.txt', words, 'utf8');
+            fs.writeFileSync('work/extra.txt', extra, 'utf8');
+            core.setOutput('edition', m[1]);
+            core.setOutput('command', byComment ? 'no' : 'yes');
+
+      - name: Write it down
+        env:
+          EDITION: ${{ steps.ask.outputs.edition }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: node automation/feedback.mjs --edition "$EDITION" --words-file work/words.txt --extra-file work/extra.txt --issue "$ISSUE" --out work/feedback.json
+
+      # Only the one file: nothing else was touched.
+      - name: Keep it
+        run: automation/push-data.sh "What the owner said about a post" "data/feedback.json"
+
+      # What was written down is read from the file the stage wrote — never
+      # pasted into this script.
+      - name: Say it was heard
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            let r = null;
+            try { r = require(`${process.env.GITHUB_WORKSPACE}/work/feedback.json`); } catch (e) {}
+            const ok = '${{ job.status }}' === 'success' && r;
+            const body = ok ? `📝 ${r.said}`
+              : `❌ That could not be written down — see [the run](${run}). Nothing was posted or changed.`;
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+            // An issue the app opened is a remark, not an offer: it closes
+            // when it is answered. The offer stays open.
+            if ('${{ steps.ask.outputs.command }}' === 'yes')
+              await github.rest.issues.update({ ...context.repo, issue_number: context.issue.number,
+                state: 'closed', state_reason: ok ? 'completed' : 'not_planned' });

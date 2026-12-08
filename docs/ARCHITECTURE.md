@@ -943,6 +943,30 @@ is built, tested when it is, and written up here when it lands.
    post going out changes the record, not the edition); if the owner
    approves from there rather than from the app, it should mark them too.
 
+20. **What the owner says about a post (2026-12-08).** "Some news still
+   don't have details. I need an option to give feedback in each news and
+   then you can learn from it and make the next news better." Under every
+   post in the app there is now a row of things to say with one tap — no
+   details, details wrong, picture wrong, headline unclear, not news, old or
+   a repeat, good, something else — each an issue GitHub is handed with the
+   words as its title, and room for the owner's own. `feedback.yml` writes
+   it to `data/feedback.json` with the story as it stood (cards, where its
+   lines came from, whose addresses its reports had), answers and closes
+   the issue. It cannot post and changes no post. *How it is learned from,
+   and by whom:* nothing here learns by itself. At every reading of an
+   edition the remarks not yet answered are read first
+   (`node automation/feedback.mjs --waiting`); the post is put right if it
+   is still on offer; the cause is found and given a rule and a test; and
+   the remark is answered in plain words (`--answer <id> --say "…"`), which
+   the app shows under the post. *The first thing it says:* of 41 posts on
+   offer that evening, nine had no second card and two had only another
+   newsroom's headline — and in eight of those eleven every report's
+   address was an aggregator's, which is not read (`lib/reading.mjs`,
+   `isRoundabout`). *Next:* find the article behind an aggregator's address
+   (try it on a runner first — nothing here can reach one), so those
+   stories are read like the rest; then count remarks by kind each week and
+   say what changed because of them.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

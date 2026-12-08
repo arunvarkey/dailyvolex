@@ -471,6 +471,19 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .tp-changehead{margin:0 0 .4rem;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ui-muted,var(--ui-text));opacity:.75}
 .tp-change a.today-btn{text-decoration:none}
 .tp-change .today-whennote{margin-top:.55rem}
+/* What the owner says about one post (automation/lib/feedback.mjs): a row
+   of things to say with one tap, and under it what has been said and what
+   was done about it. */
+.tp-chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.tp-chip{font-size:.66rem;font-weight:600;padding:.34rem .62rem;border-radius:999px;text-decoration:none;
+  border:1px solid var(--ui-border2);color:var(--ui-text);background:var(--ui-card)}
+.tp-chip[data-feedback="good"]{border-color:var(--ok);color:var(--ok)}
+.tp-said{list-style:none;margin:.55rem 0 0;padding:0;display:flex;flex-direction:column;gap:.35rem;
+  font-size:.66rem;line-height:1.45;color:var(--ui-text)}
+.tp-said li{background:var(--ui-tint);border-radius:8px;padding:.45rem .55rem}
+.tp-said i{font-style:normal;color:var(--ui-muted);margin-left:.3rem}
+.tp-answer{display:block;margin-top:.2rem;color:var(--ok);font-weight:600}
+.tp-answer.wait{color:var(--ui-muted);font-weight:500}
 .tp-row .today-btn{flex:1;margin-top:0;padding:.5rem .3rem;font-size:.66rem;font-weight:600}
 .field label.today-btn{text-transform:none;letter-spacing:0;color:var(--ui-text);cursor:pointer}
 .tp-cap>summary{cursor:pointer;font-size:.66rem;font-weight:700;color:var(--ui-muted);
@@ -849,6 +862,12 @@ aside > *, .right-panel > * { flex-shrink:0 }
   .tp-body{padding:0 .8rem .9rem;gap:.75rem}
   .tp-row{gap:.5rem}
   .tp-row .today-btn{padding:.75rem .3rem;font-size:.86rem;border-radius:10px}
+  .tp-chips{gap:.5rem}
+  .tp-chip{font-size:.88rem;padding:.5rem .85rem}
+  .tp-said{font-size:.9rem;gap:.5rem}
+  .tp-said li{padding:.6rem .7rem;border-radius:10px}
+  .today-key{font-size:.8rem;gap:.35rem 1rem}
+  .today-key i{width:.85rem;height:.85rem}
   .tp-cap>summary{font-size:.9rem;padding:.3rem 0}
   .today-sent{font-size:.95rem;padding:.75rem .85rem;border-radius:10px}
   .today-link{font-size:.88rem;padding:.6rem}
@@ -1588,7 +1607,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-08-a'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-08-b'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5752,6 +5771,26 @@ async function loadToday() {
     + `?title=${encodeURIComponent('/' + what + ' ' + id)}`
     + `&body=${encodeURIComponent(`edition: ${data.id}\n\nAsked from the DailyVolex app. Nothing is posted by this.`)}`;
 
+  /* Saying something about one post (automation/lib/feedback.mjs): the
+     same way a change is asked for — an issue with the words as its title,
+     and room under the edition's name for the owner's own. The workflow
+     that answers writes it down and can neither post nor change a post. */
+  const FEEDBACK = [['no details', 'No details'], ['wrong details', 'Details wrong'], ['picture', 'Picture wrong'],
+    ['headline', 'Headline unclear'], ['not news', 'Not news'], ['repeat', 'Old or a repeat'],
+    ['good', 'Good — more like this'], ['', 'Something else']];
+  const FEEDBACK_NAMES = { 'no-details': 'No details', 'wrong-details': 'Details wrong', picture: 'Picture wrong',
+    headline: 'Headline unclear', 'not-news': 'Not news', repeat: 'Old or a repeat', good: 'Good — more like this', other: 'Something else' };
+  const feedbackUrl = (id, say) =>
+    `https://github.com/${REPO}/issues/new`
+    + `?title=${encodeURIComponent('/feedback ' + id + (say ? ' ' + say : ''))}`
+    + `&body=${encodeURIComponent(`edition: ${data.id}\n\nSaid from the DailyVolex app. Nothing is posted or changed by this.\nWrite anything more below (optional):\n\n`)}`;
+  const saidHere = new Map();
+  try {
+    const r = await fetch('data/feedback.json' + bust, { cache: 'no-store' });
+    if (r.ok) for (const e of ((await r.json()).said || []).slice().reverse())
+      if (e && e.edition === data.id && e.post) saidHere.set(e.post, [...(saidHere.get(e.post) || []), e]);
+  } catch (e) { /* nothing said yet is where this starts */ }
+
   /* Already published, so it is not offered again.
    *
    * Approving a story left its green button exactly where it was. Tapping it
@@ -6032,6 +6071,7 @@ async function loadToday() {
       || (post.kind === 'correction' ? 'CORRECTION' : 'POST');
     const cap = captions[pi];
     const done = wentOut(post);
+    const saidOf = saidHere.get(post.id) || [];
     const sent = done ? 0 : sentAt(post);
     const held = done ? null : heldAt(post);
     const notes = stories.flatMap(notesOf);
@@ -6121,6 +6161,7 @@ async function loadToday() {
             (st0.passOn || st0.sharePick) && !done ? ' · <b class="tp-share">people pass this on</b>' : ''}${
             (st0.beat || []).length && !done ? ` · <b class="tp-share">our beat: ${esc(st0.beat[0])}</b>` : ''}${
             notes.length && !done && !held ? ` · <em>${notes.length} to check</em>` : ''}${
+            saidOf.length ? ' · <b class="tp-share">you left a note</b>' : ''}${
             post.reel ? ' · reel' : ''}</span>
         </span>
         ${done || sent || held ? '' : `<button type="button" class="tp-pick" data-pick="${esc(post.id)}"
@@ -6161,6 +6202,18 @@ async function loadToday() {
           <p class="today-whennote">Each opens GitHub with the request filled in — press the green <b>Create</b>
             button there. The post is drawn again in about two minutes and nothing is posted; come back
             and refresh to see it. <b>More detail</b> adds a card with the next lines of the article.</p>
+        </div>`}
+        ${post.kind === 'correction' || !post.id ? '' : `<div class="tp-change tp-feedback">
+          <p class="tp-changehead">Tell me about this one</p>
+          <div class="tp-chips">${FEEDBACK.map(([say, label]) => `<a class="tp-chip" data-feedback="${esc(say || 'other')}"
+            target="_blank" rel="noopener" href="${feedbackUrl(post.id, say)}">${esc(label)}</a>`).join('')}</div>
+          ${saidOf.length ? `<ul class="tp-said">${saidOf.map(e => `<li><b>You said:</b> ${esc(FEEDBACK_NAMES[e.kind] || 'Something else')}${
+            e.note ? ' — ' + esc(e.note) : ''}<i>${esc(here(e.at))}</i>${e.answered && e.answered.say
+              ? `<span class="tp-answer">✓ ${esc(e.answered.say)}</span>`
+              : '<span class="tp-answer wait">Not looked at yet — it is read before the next news is made.</span>'}</li>`).join('')}</ul>` : ''}
+          <p class="today-whennote">Each opens GitHub with your note filled in — add anything in your own words, then
+            press the green <b>Create</b> button there. It is read before the next news is made, and what was done
+            about it shows here. Nothing is posted or changed by it.</p>
         </div>`}
       </div>
     </details>`;
