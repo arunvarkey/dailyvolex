@@ -122,5 +122,32 @@ if (clip) {
   ok('asked again, there is still one', again.status === 0 && read().sections.flatMap(s => s.posts).filter(p => p.id === clipId).length === 1);
 }
 
+/* ── And a post taken off the list at the owner's word ────────────
+   "Remove — not news" in the app is "/remove <post> not news" here. Run on
+   the last post of the fullest desk — not the one the Reel was made from —
+   so that no desk is emptied and nothing after this misses it. */
+{
+  const before = read();
+  const fullest = [...before.sections].sort((a, b) => (b.posts || []).length - (a.posts || []).length)[0];
+  const last = (fullest.posts || []).filter(p => p.kind === 'carousel' && !p.of && p.id !== postId).pop();
+  writeFileSync(join(ROOT, 'work/remove-words.txt'), `/Remove ${last.id} not news`);
+  const r = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/remove-words.txt', '--out', 'work/revise-remove.json']);
+  const said = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'work/revise-remove.json'), 'utf8')); } catch { return null; } })();
+  const after = read();
+  const story = after.sections.flatMap(sec => sec.stories).find(st => (st.display || st.headline) === last.story);
+  ok('a post is taken off the list at the owner’s word, and the story says why',
+    r.status === 0 && said?.changed === true && /taken off the list/.test(said.said)
+    && !after.sections.some(sec => (sec.posts || []).some(p => p.id === last.id))
+    && story?.withdrawn === 'taken off by the owner: not news'
+    && after.sections.flatMap(sec => sec.stories).length === before.sections.flatMap(sec => sec.stories).length,
+    (r.stderr || r.stdout || '').slice(-300));
+  ok('and it can no longer be approved, nor taken off twice', (() => {
+    const p = plan(after, `/approve ${last.id}`, { owner: 'o', repo: 'r', sha: 'abc123', exists: f => existsSync(join(ROOT, f)) });
+    const again = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/remove-words.txt', '--out', 'work/revise-remove.json']);
+    const said2 = JSON.parse(readFileSync(join(ROOT, 'work/revise-remove.json'), 'utf8'));
+    return (!!p.error || !p.posts.some(x => x.id === last.id)) && again.status === 0 && said2.changed === false && /no post/.test(said2.said);
+  })());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

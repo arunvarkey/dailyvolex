@@ -119,6 +119,8 @@ writeFileSync(FEEDBACK_FILE, JSON.stringify({ said: [
     note: 'only the headline <b>here</b>', story: null, issue: 2, answered: null },
   { id: 't1', at: new Date(Date.now() - 50 * 60000).toISOString(), edition: edition.id, post: saidPost.id, kind: 'picture',
     note: '', story: null, issue: 1, answered: { at: new Date(Date.now() - 20 * 60000).toISOString(), say: 'The picture was taken off this post.' } },
+  { id: 't3', at: new Date(Date.now() - 70 * 60000).toISOString(), edition: edition.id, post: saidPost.id, kind: 'no-details', asked: 'more',
+    note: '', story: null, issue: 3, answered: null },
   { id: 't0', at: new Date(Date.now() - 80 * 60000).toISOString(), edition: 'some-other-edition', post: saidPost.id, kind: 'good',
     note: '', story: null, issue: 0, answered: null }] }, null, 2) + '\n');
 
@@ -258,7 +260,7 @@ try {
      Each is a link that hands GitHub an issue to open, as Approve is. */
   ok('an open post offers to be changed first, by an issue the owner opens',
     await js(`(() => { const row = ${rows}[0], id = row.dataset.id;
-      const a = row.querySelector('.tp-change a[data-change="more"]');
+      const a = row.querySelector('.tp-change:not(.tp-feedback) a[data-change="more"]');
       if (!a) return false;
       const u = new URL(a.href);
       return u.pathname.endsWith('/issues/new') && u.searchParams.get('title') === '/more ' + id
@@ -267,7 +269,7 @@ try {
   ok('the picture can be changed or taken off only where there is one',
     await js(`${rows}.every(row => { const st = (window.__todayPosts || []).find(p => p.id === row.dataset.id);
       const has = !!(st && st.stories && st.stories[0] && st.stories[0].photo && !st.stories[0].noPhoto);
-      const box = row.querySelector('.tp-change');
+      const box = row.querySelector('.tp-change:not(.tp-feedback)');
       if (!box) return true;
       const pic = box.querySelector('a[data-change="picture"]'), none = box.querySelector('a[data-change="nopicture"]');
       return has ? (!!pic && !!none && new URL(none.href).searchParams.get('title') === '/nopicture ' + row.dataset.id)
@@ -284,21 +286,32 @@ try {
      feedback.mjs) — and what has been said about this post, with what was
      done about it. */
   const saidRow = `${rows}.find(d => d.dataset.id === ${JSON.stringify(saidPost.id)})`;
-  ok('every post has the row of things to say about it',
-    await js(`${rows}.every(d => d.querySelectorAll('.tp-feedback a.tp-chip').length === 8)`));
+  ok('a post still to decide can be fixed there and then — more details, off the list — and told about the rest',
+    await js(`${rows}.filter(d => d.querySelector('.tp-pick')).every(d => { const id = d.dataset.id;
+      const t = a => new URL(a.href).searchParams.get('title');
+      const fix = d.querySelector('.tp-change:not(.tp-feedback)');
+      const more = fix && fix.querySelector('a[data-change="more"]'), rm = fix ? [...fix.querySelectorAll('a[data-change="remove"]')] : [];
+      return !!more && more.textContent.trim() === 'More details' && t(more) === '/more ' + id
+        && rm.length === 2 && t(rm[0]) === '/remove ' + id + ' not news' && t(rm[1]) === '/remove ' + id + ' repeat'
+        && rm.every(a => /Nothing is posted/.test(new URL(a.href).searchParams.get('body')) && a.target === '_blank')
+        && [...d.querySelectorAll('.tp-feedback a.tp-chip')].map(a => a.dataset.feedback).join() === 'wrong details,headline,good,other'; })`));
+  ok('one that is approved and waiting cannot be changed, and can be told about everything',
+    await js(`(() => { const d = ${rows}.find(d => d.dataset.id === ${JSON.stringify(heldPost.id)});
+      return !d.querySelector('.tp-change:not(.tp-feedback)') && d.querySelectorAll('.tp-feedback a.tp-chip').length === 8; })()`));
   ok('each one is the post’s own words on GitHub, with the edition named and room for more', (() => true)()
     && await js(`(() => { const a = [...${saidRow}.querySelectorAll('.tp-feedback a.tp-chip')];
       const u = x => decodeURIComponent(x.href);
       return a.every(x => x.target === '_blank' && u(x).startsWith('https://github.com/arunvarkey/dailyvolex/issues/new?title=/feedback ${saidPost.id}')
           && u(x).includes('edition: ${edition.id}') && /Nothing is posted or changed by this/.test(u(x)) && !u(x).includes('/approve'))
-        && /title=\\/feedback ${saidPost.id} no details&body=/.test(u(a.find(x => x.dataset.feedback === 'no details')))
+        && /title=\\/feedback ${saidPost.id} wrong details&body=/.test(u(a.find(x => x.dataset.feedback === 'wrong details')))
         && /title=\\/feedback ${saidPost.id}&body=/.test(u(a.find(x => x.dataset.feedback === 'other'))); })()`),
     await js(`decodeURIComponent(${saidRow}.querySelector('.tp-feedback a.tp-chip').href)`));
   ok('what was said about this post is under it — answered, and not yet — and nothing said about another edition', (() => true)()
     && await js(`(() => { const li = [...${saidRow}.querySelectorAll('.tp-said li')];
-      return li.length === 2 && /You said: Picture wrong/.test(li[0].textContent) && /✓ The picture was taken off this post\\./.test(li[0].textContent)
-        && /You said: No details — only the headline <b>here<\\/b>/.test(li[1].textContent) && !li[1].querySelector('b + b')
-        && /Not looked at yet/.test(li[1].querySelector('.tp-answer.wait').textContent)
+      return li.length === 3 && /You asked: More details/.test(li[0].textContent) && /Done at the time/.test(li[0].querySelector('.tp-answer.wait').textContent)
+        && /You said: Picture wrong/.test(li[1].textContent) && /✓ The picture was taken off this post\\./.test(li[1].textContent)
+        && /You said: No details — only the headline <b>here<\\/b>/.test(li[2].textContent) && !li[2].querySelector('b + b')
+        && /Not looked at yet/.test(li[2].querySelector('.tp-answer.wait').textContent)
         && /you left a note/.test(${saidRow}.querySelector('.tp-meta').textContent)
         && ${rows}.filter(d => d.querySelector('.tp-said')).length === 1; })()`),
     await js(`${saidRow}.querySelector('.tp-feedback')?.textContent.replace(/\\s+/g, ' ').slice(0, 300)`));

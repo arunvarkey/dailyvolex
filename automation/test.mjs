@@ -8526,6 +8526,7 @@ ok('and the word above the headline follows the desk',
 {
   const F = await import('./lib/feedback.mjs');
   const app = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
+  const { asked: askedRemove, ASKS: RVASKS } = await import('./lib/revise.mjs');
   ok('the words of a remark are read: which post, what kind, and the owner’s own', (() => {
     const a = F.said('/feedback india-3 no details'), b = F.said('/Feedback world-2 picture — that is not the minister');
     const c = F.said('/feedback tech-1 wrong details: the figure is last year’s'), d = F.said('/feedback india-3 the second line is about somebody else');
@@ -8535,7 +8536,29 @@ ok('and the word above the headline follows the desk',
       && c.kind === 'wrong-details' && c.note === 'the figure is last year’s'
       && d.kind === 'other' && d.note === 'the second line is about somebody else'
       && e.post === '' && e.kind === 'good' && f.post === 'india-7-clip' && f.kind === 'not-news'
-      && F.said('/approve india-3') === null && F.said('/more india-3') === null && F.said('feedback india-3') === null;
+      && F.said('/approve india-3') === null && F.said('/clip india-3') === null && F.said('feedback india-3') === null;
+  })());
+  ok('asking for a change says something about the post too — and “more of everything” says nothing of any one', (() => {
+    const more = F.said('/more india-3'), pic = F.said('/Picture world-2'), none = F.said('/nopicture world-2');
+    const notNews = F.said('/remove tech-1 not news'), old = F.said('/Remove india-9 repeat'), bare = F.said('/remove india-9');
+    return more.kind === 'no-details' && more.asked === 'more' && more.post === 'india-3'
+      && pic.kind === 'picture' && pic.asked === 'picture' && none.kind === 'picture' && none.asked === 'nopicture' && /no picture/.test(none.note)
+      && notNews.kind === 'not-news' && notNews.asked === 'remove' && old.kind === 'repeat' && bare.kind === 'not-news'
+      && F.said('/more all') === null && F.said('/feedback india-3 good').asked === undefined;
+  })());
+  ok('a remark is written down once, however often the writing is tried', (() => {
+    const now = Date.parse('2026-12-08T17:30:00Z');
+    const one = F.record({ said: [] }, { editionId: 'e', words: '/more india-3', issue: 170, ref: 'issue-170', now });
+    const two = F.record(one.feedback, { editionId: 'e', words: '/more india-3', issue: 170, ref: 'issue-170', now: now + 4000 });
+    const other = F.record(two.feedback, { editionId: 'e', words: '/feedback india-3 good', issue: 158, ref: 'comment-991', now: now + 8000 });
+    return one.entry.asked === 'more' && one.entry.ref === 'issue-170' && !one.again
+      && two.again === true && two.entry.id === one.entry.id && two.feedback.said.length === 1
+      && other.feedback.said.length === 2 && !other.again;
+  })());
+  ok('“remove” is asked for one post, with why', (() => {
+    const a = askedRemove('/remove india-3 not news'), b = askedRemove('/Remove world-2 repeat'), c = askedRemove('/remove tech-1');
+    return a.what === 'remove' && a.post === 'india-3' && a.why === 'not news' && b.why === 'old or a repeat' && c.why === ''
+      && !!askedRemove('/remove all').error && !!askedRemove('/remove').error && RVASKS.includes('remove');
   })());
   ok('it is written down with the story as it stood, newest first, and nothing unanswered is dropped for room', (() => {
     const edition = { id: '2026-12-08-evening', sections: [{ id: 'india', label: 'INDIA',

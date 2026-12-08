@@ -46,10 +46,29 @@ export const MOST_KEPT = 400;         // remarks kept in the file
 
 const clean = s => String(s || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim();
 
+/* Asking for a post to be changed says something about it too: "More
+   details" is pressed on a post that had too few, "Better picture" on one
+   whose picture was wrong. lib/revise.mjs makes the change, there and then;
+   the same words are written down here, so that what kept being asked for
+   is known — and is fixed where it starts, not one post at a time. */
+const CHANGES = { more: 'no-details', picture: 'picture', nopicture: 'picture', remove: 'not-news' };
+function saidByAsking(words) {
+  const m = /^\s*\/(more|picture|no[-\s]?picture|remove)\b[ \t]*([A-Za-z]+-\d+)\b[ \t]*([\s\S]*)$/i.exec(String(words || ''));
+  if (!m) return null;
+  const asked = m[1].toLowerCase().replace(/[-\s]/g, '');
+  const rest = clean(m[3]).replace(/\s+/g, ' ');
+  const kind = asked === 'remove' && /\b(?:repeat|old|already)\b/i.test(rest) ? 'repeat' : CHANGES[asked];
+  const note = asked === 'nopicture' ? 'asked for no picture' : asked === 'remove' ? 'taken off the list' : '';
+  return { post: m[2].toLowerCase(), kind, note, asked };
+}
+
 /* "/feedback india-3 no details — the second card is missing".
    Returns { post, kind, note } or null when these are not feedback words.
-   The post may be missing (a remark about the whole edition): post is ''. */
+   The post may be missing (a remark about the whole edition): post is ''.
+   With `asked`, the words were a request for a change (above). */
 export function said(words) {
+  const byAsking = saidByAsking(words);
+  if (byAsking) return byAsking;
   const m = /^\s*\/feedback\b[ \t]*([A-Za-z]+-\d+(?:-clip)?|roundup-[a-z]+)?[ \t]*([\s\S]*)$/i.exec(String(words || ''));
   if (!m) return null;
   const rest = clean(m[2]).replace(/\s+/g, ' ');
@@ -96,9 +115,14 @@ export function snapshot(edition, postId) {
    now be (newest first, the oldest answered ones dropped past MOST_KEPT) and
    the entry made. Never refuses for a post it cannot find: the owner said
    something, and it is kept with what is known. */
-export function record(feedback, { edition = null, editionId = '', words = '', extra = '', issue = null, now = Date.now() } = {}) {
+export function record(feedback, { edition = null, editionId = '', words = '', extra = '', issue = null, ref = '', now = Date.now() } = {}) {
   const what = said(words);
   if (!what) throw new Error('these are not feedback words');
+  /* Written down once, however often it is tried: the workflow starts again
+     from main when main has moved under it, and the second attempt must not
+     be a second remark. `ref` names the issue or the comment it came from. */
+  const before = ref ? (Array.isArray(feedback?.said) ? feedback.said : []).find(e => e && e.ref === ref) : null;
+  if (before) return { feedback: { said: feedback.said }, entry: before, again: true };
   const at = new Date(now).toISOString();
   // On one line: it is shown under the post, between other lines.
   const more = clean(extra).replace(/\s+/g, ' ').slice(0, MOST_WORDS);
@@ -108,6 +132,9 @@ export function record(feedback, { edition = null, editionId = '', words = '', e
     at, edition: String(editionId || edition?.id || ''), post: what.post, kind: what.kind, note,
     story: what.post && edition ? snapshot(edition, what.post) : null,
     issue: issue == null ? null : Number(issue),
+    ...(ref ? { ref: String(ref) } : {}),
+    // The change that was asked for with it, and made by itself (lib/revise.mjs).
+    ...(what.asked ? { asked: what.asked } : {}),
     answered: null,
   };
   const list = Array.isArray(feedback?.said) ? feedback.said : [];

@@ -14,7 +14,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
-import { record, waiting, answer, receipt, labelOf } from './lib/feedback.mjs';
+import { record, waiting, answer, receipt, labelOf, said } from './lib/feedback.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -54,15 +54,17 @@ async function main() {
   // From files, never from argv: a person wrote the words.
   const words = await readFile(join(ROOT, arg('words-file', 'work/words.txt')), 'utf8');
   const extra = arg('extra-file') ? await readFile(join(ROOT, arg('extra-file')), 'utf8').catch(() => '') : '';
-  const edition = await readJson(join(ROOT, 'data', 'editions', id, 'edition.json'), null);
-  const { feedback: next, entry } = record(feedback, { edition, editionId: id, words, extra, issue: arg('issue') });
-  await save(next);
-  console.log(`written down: ${entry.id} — ${labelOf(entry.kind)}${entry.note ? ' — ' + entry.note : ''}`);
   const out = arg('out');
-  if (out) {
+  const tell = async what => { if (!out) return;
     await mkdir(dirname(join(ROOT, out)), { recursive: true });
-    await writeFile(join(ROOT, out), JSON.stringify({ id: entry.id, post: entry.post, kind: entry.kind, said: receipt(entry) }, null, 2) + '\n');
-  }
+    await writeFile(join(ROOT, out), JSON.stringify(what, null, 2) + '\n'); };
+  // "/more all" is a request, and about no one post: there is nothing to say of it.
+  if (!said(words)) { console.log('not a remark about a post: nothing written down'); await tell({ id: null }); return; }
+  const edition = await readJson(join(ROOT, 'data', 'editions', id, 'edition.json'), null);
+  const { feedback: next, entry, again } = record(feedback, { edition, editionId: id, words, extra, issue: arg('issue'), ref: arg('ref', '') });
+  if (!again) await save(next);
+  console.log(`${again ? 'already written down' : 'written down'}: ${entry.id} — ${labelOf(entry.kind)}${entry.note ? ' — ' + entry.note : ''}${entry.asked ? ` (with /${entry.asked})` : ''}`);
+  await tell({ id: entry.id, post: entry.post, kind: entry.kind, asked: entry.asked || null, said: receipt(entry) });
 }
 
 if (process.argv[1] && basename(process.argv[1]) === 'feedback.mjs')

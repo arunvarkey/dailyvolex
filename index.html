@@ -474,6 +474,8 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 /* What the owner says about one post (automation/lib/feedback.mjs): a row
    of things to say with one tap, and under it what has been said and what
    was done about it. */
+.tp-removes{margin-top:.4rem}
+.tp-removes a.today-btn.ghost{color:var(--lead)}
 .tp-chips{display:flex;flex-wrap:wrap;gap:.35rem}
 .tp-chip{font-size:.66rem;font-weight:600;padding:.34rem .62rem;border-radius:999px;text-decoration:none;
   border:1px solid var(--ui-border2);color:var(--ui-text);background:var(--ui-card)}
@@ -1607,7 +1609,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-08-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-08-c'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5780,6 +5782,10 @@ async function loadToday() {
     ['good', 'Good — more like this'], ['', 'Something else']];
   const FEEDBACK_NAMES = { 'no-details': 'No details', 'wrong-details': 'Details wrong', picture: 'Picture wrong',
     headline: 'Headline unclear', 'not-news': 'Not news', repeat: 'Old or a repeat', good: 'Good — more like this', other: 'Something else' };
+  // What a post still to decide is only told, because the rest it can be
+  // asked to do there and then: more details, another picture, off the list.
+  const TOLD_ONLY = ['wrong details', 'headline', 'good', ''];
+  const ASKED_NAMES = { more: 'More details', picture: 'Better picture', nopicture: 'No picture', remove: 'Remove' };
   const feedbackUrl = (id, say) =>
     `https://github.com/${REPO}/issues/new`
     + `?title=${encodeURIComponent('/feedback ' + id + (say ? ' ' + say : ''))}`
@@ -6072,6 +6078,8 @@ async function loadToday() {
     const cap = captions[pi];
     const done = wentOut(post);
     const saidOf = saidHere.get(post.id) || [];
+    // Still to decide: it can be changed, or taken off the list.
+    const canChange = !(wentOut(post) || sentAt(post) || heldAt(post) || post.kind === 'correction' || !post.id);
     const sent = done ? 0 : sentAt(post);
     const held = done ? null : heldAt(post);
     const notes = stories.flatMap(notesOf);
@@ -6189,28 +6197,36 @@ async function loadToday() {
             slides.length > 1 ? `${slides.length} cards` : 'the card'}</button>` : ''}
           ${done ? '' : edit}
         </div>
-        ${done || held || sent || post.kind === 'correction' ? '' : `<div class="tp-change">
-          <p class="tp-changehead">Change this post first</p>
+        ${!canChange ? '' : `<div class="tp-change">
+          <p class="tp-changehead">Fix it now</p>
           <div class="tp-row">
             <a class="today-btn ghost" data-change="more" target="_blank" rel="noopener"
-               href="${changeUrl('more', post.id)}">More detail</a>
+               href="${changeUrl('more', post.id)}">More details</a>
             ${st0.photo && !st0.noPhoto ? `<a class="today-btn ghost" data-change="picture" target="_blank" rel="noopener"
-               href="${changeUrl('picture', post.id)}">Change picture</a>
+               href="${changeUrl('picture', post.id)}">Better picture</a>
             <a class="today-btn ghost" data-change="nopicture" target="_blank" rel="noopener"
                href="${changeUrl('nopicture', post.id)}">No picture</a>` : ''}
           </div>
+          <div class="tp-row tp-removes">
+            <a class="today-btn ghost" data-change="remove" data-why="not news" target="_blank" rel="noopener"
+               href="${changeUrl('remove', post.id + ' not news')}">Remove — not news</a>
+            <a class="today-btn ghost" data-change="remove" data-why="repeat" target="_blank" rel="noopener"
+               href="${changeUrl('remove', post.id + ' repeat')}">Remove — old or a repeat</a>
+          </div>
           <p class="today-whennote">Each opens GitHub with the request filled in — press the green <b>Create</b>
-            button there. The post is drawn again in about two minutes and nothing is posted; come back
-            and refresh to see it. <b>More detail</b> adds a card with the next lines of the article.</p>
+            button there. It is done by itself in about two minutes and nothing is posted; come back and refresh
+            to see it. It is also noted, so the next news needs it less.</p>
         </div>`}
         ${post.kind === 'correction' || !post.id ? '' : `<div class="tp-change tp-feedback">
-          <p class="tp-changehead">Tell me about this one</p>
-          <div class="tp-chips">${FEEDBACK.map(([say, label]) => `<a class="tp-chip" data-feedback="${esc(say || 'other')}"
+          <p class="tp-changehead">${canChange ? 'Or tell Claude' : 'Tell Claude about this one'}</p>
+          <div class="tp-chips">${FEEDBACK.filter(([say]) => !canChange || TOLD_ONLY.includes(say)).map(([say, label]) => `<a class="tp-chip" data-feedback="${esc(say || 'other')}"
             target="_blank" rel="noopener" href="${feedbackUrl(post.id, say)}">${esc(label)}</a>`).join('')}</div>
-          ${saidOf.length ? `<ul class="tp-said">${saidOf.map(e => `<li><b>You said:</b> ${esc(FEEDBACK_NAMES[e.kind] || 'Something else')}${
-            e.note ? ' — ' + esc(e.note) : ''}<i>${esc(here(e.at))}</i>${e.answered && e.answered.say
+          ${saidOf.length ? `<ul class="tp-said">${saidOf.map(e => `<li><b>${e.asked ? 'You asked:' : 'You said:'}</b> ${
+            esc(e.asked ? (ASKED_NAMES[e.asked] || 'A change') + (e.asked === 'remove' && e.kind === 'repeat' ? ' — old or a repeat' : e.asked === 'remove' ? ' — not news' : '')
+                        : (FEEDBACK_NAMES[e.kind] || 'Something else') + (e.note ? ' — ' + e.note : ''))}<i>${esc(here(e.at))}</i>${e.answered && e.answered.say
               ? `<span class="tp-answer">✓ ${esc(e.answered.say)}</span>`
-              : '<span class="tp-answer wait">Not looked at yet — it is read before the next news is made.</span>'}</li>`).join('')}</ul>` : ''}
+              : `<span class="tp-answer wait">${e.asked ? 'Done at the time. Why it was needed is looked at before the next news is made.'
+                  : 'Not looked at yet — it is read before the next news is made.'}</span>`}</li>`).join('')}</ul>` : ''}
           <p class="today-whennote">Each opens GitHub with your note filled in — add anything in your own words, then
             press the green <b>Create</b> button there. It is read before the next news is made, and what was done
             about it shows here. Nothing is posted or changed by it.</p>

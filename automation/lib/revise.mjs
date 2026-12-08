@@ -40,12 +40,12 @@
 import { detailLinesOf, moreLinesOf, MOST_MORE } from './compose.mjs';
 import { fromTheArticle, moreFromTheArticle } from './detail.mjs';
 
-export const ASKS = ['more', 'picture', 'nopicture', 'clip'];
+export const ASKS = ['more', 'picture', 'nopicture', 'clip', 'remove'];
 
 /* What the words ask for. A phone capitalises the first letter, and the
    same gate that reads `/Approve` reads these. */
 export function asked(words) {
-  const m = /^\s*\/(more|picture|no[-\s]?picture|clip)\b\s*([A-Za-z]+-\d+|all\b)?(?:\s+(\d{1,2})\b)?/i.exec(String(words || ''));
+  const m = /^\s*\/(more|picture|no[-\s]?picture|clip|remove)\b\s*([A-Za-z]+-\d+|all\b)?(?:\s+(\d{1,2})\b)?/i.exec(String(words || ''));
   if (!m) return { error: 'that is not something that can be asked for here' };
   const what = m[1].toLowerCase().replace(/[-\s]/g, '');
   if (!m[2]) return { error: `which post? — say it like “/${what} india-3”` };
@@ -55,6 +55,14 @@ export function asked(words) {
   if (post === 'all' && what !== 'more') return { error: `which post? — say it like “/${what} india-3”` };
   // Which of the story's clips, when it is not the first that can be used.
   if (what === 'clip') return { what, post, which: m[3] ? Number(m[3]) : null };
+  /* Off the list: "/remove india-3 not news", "/remove india-3 repeat".
+     The owner would not have approved it anyway; taken off, it is out of
+     the way, cannot be approved by a slip of "all", and the reason is kept
+     (lib/feedback.mjs writes the same words down to be learned from). */
+  if (what === 'remove') {
+    const rest = String(words).slice(m[0].length).toLowerCase();
+    return { what, post, why: /\b(?:repeat|old|already)\b/.test(rest) ? 'old or a repeat' : /\bnot\s+news\b/.test(rest) ? 'not news' : '' };
+  }
   return { what, post };
 }
 

@@ -2,9 +2,17 @@ name: What the owner said about a post
 
 # The owner says what is wrong — or right — with one post:
 #
-#   /feedback india-3 no details
-#   /feedback world-2 picture — that is not the minister
-#   /feedback tech-1 not news
+#   /feedback india-3 wrong details — the figure is last year's
+#   /feedback world-2 headline
+#   /feedback tech-1 good
+#
+# …and asking for a post to be changed says something about it too, so
+# those words are written down as well (the change itself is made by
+# "Change a post on offer", which answers the owner; this is silent then):
+#
+#   /more india-3        it had too few details
+#   /picture india-3     its picture was wrong      /nopicture india-3
+#   /remove india-3 not news                        /remove india-3 repeat
 #
 # Asked the way a change is: an issue the owner opens with those words as
 # its title, which is what the buttons under a post in the app do (a static
@@ -31,25 +39,31 @@ permissions:
 
 jobs:
   feedback:
-    # With the builds: it pushes to main, as they do. On the JOB, so that
-    # the runs this file starts for every other comment — all skipped by
-    # the gate below — take no place in their line.
-    concurrency:
-      group: dailyvolex-daily
-      cancel-in-progress: false
+    # In nobody's line. GitHub keeps one run waiting behind a lock and
+    # cancels the rest, and a remark must not be the one cancelled — nor
+    # hold up a build. It needs no lock: automation/keep-feedback.sh starts
+    # again from main whenever main has moved.
 
-    # The owner, and the one word. `/Feedback` because a phone capitalises
-    # the first letter.
+    # The owner, and one of the words. `/Feedback` because a phone
+    # capitalises the first letter.
     if: >
       (github.event_name == 'issue_comment' &&
        github.event.issue.state == 'open' &&
        contains(github.event.issue.labels.*.name, 'awaiting-approval') &&
        github.event.comment.user.login == github.repository_owner &&
-       (startsWith(github.event.comment.body, '/feedback') || startsWith(github.event.comment.body, '/Feedback')))
+       (startsWith(github.event.comment.body, '/feedback') || startsWith(github.event.comment.body, '/Feedback') ||
+        startsWith(github.event.comment.body, '/more') || startsWith(github.event.comment.body, '/More') ||
+        startsWith(github.event.comment.body, '/picture') || startsWith(github.event.comment.body, '/Picture') ||
+        startsWith(github.event.comment.body, '/nopicture') || startsWith(github.event.comment.body, '/Nopicture') ||
+        startsWith(github.event.comment.body, '/remove') || startsWith(github.event.comment.body, '/Remove')))
       ||
       (github.event_name == 'issues' &&
        github.event.issue.user.login == github.repository_owner &&
-       (startsWith(github.event.issue.title, '/feedback') || startsWith(github.event.issue.title, '/Feedback')))
+       (startsWith(github.event.issue.title, '/feedback') || startsWith(github.event.issue.title, '/Feedback') ||
+        startsWith(github.event.issue.title, '/more') || startsWith(github.event.issue.title, '/More') ||
+        startsWith(github.event.issue.title, '/picture') || startsWith(github.event.issue.title, '/Picture') ||
+        startsWith(github.event.issue.title, '/nopicture') || startsWith(github.event.issue.title, '/Nopicture') ||
+        startsWith(github.event.issue.title, '/remove') || startsWith(github.event.issue.title, '/Remove')))
 
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -90,21 +104,26 @@ jobs:
             fs.writeFileSync('work/extra.txt', extra, 'utf8');
             core.setOutput('edition', m[1]);
             core.setOutput('command', byComment ? 'no' : 'yes');
+            // Where it was said: a remark is written down once, however
+            // often the writing is tried.
+            core.setOutput('ref', byComment ? `comment-${context.payload.comment.id}` : `issue-${context.payload.issue.number}`);
+            // A request for a change is answered by the workflow that makes
+            // the change. This one writes it down and says nothing.
+            core.setOutput('asking', /^\s*\/feedback\b/i.test(words) ? 'no' : 'yes');
 
-      - name: Write it down
+      # One file, written and pushed by the helper that starts again from
+      # main (automation/keep-feedback.sh). The words stay in their files.
+      - name: Write it down and keep it
         env:
           EDITION: ${{ steps.ask.outputs.edition }}
           ISSUE: ${{ github.event.issue.number }}
-        run: node automation/feedback.mjs --edition "$EDITION" --words-file work/words.txt --extra-file work/extra.txt --issue "$ISSUE" --out work/feedback.json
-
-      # Only the one file: nothing else was touched.
-      - name: Keep it
-        run: automation/push-data.sh "What the owner said about a post" "data/feedback.json"
+          REF: ${{ steps.ask.outputs.ref }}
+        run: automation/keep-feedback.sh "$EDITION" "$ISSUE" "$REF"
 
       # What was written down is read from the file the stage wrote — never
       # pasted into this script.
       - name: Say it was heard
-        if: always()
+        if: always() && steps.ask.outputs.asking == 'no'
         uses: actions/github-script@v7
         with:
           script: |

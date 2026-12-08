@@ -9,6 +9,8 @@ name: Change a post on offer
 #   /clip india-3        a Reel made from the clip of the story that is
 #                        going round — a post of its own, on offer beside
 #                        the cards, and posted only when approved by name
+#   /remove india-3      off the list: the owner would not post it. With
+#                        "not news" or "repeat" after it, that is why
 #
 # Asked the two ways an approval is: a comment on the open approval issue,
 # or an issue the owner opens with those words as its title — which is what
@@ -54,14 +56,16 @@ jobs:
        (startsWith(github.event.comment.body, '/more') || startsWith(github.event.comment.body, '/More') ||
         startsWith(github.event.comment.body, '/picture') || startsWith(github.event.comment.body, '/Picture') ||
         startsWith(github.event.comment.body, '/nopicture') || startsWith(github.event.comment.body, '/Nopicture') ||
-        startsWith(github.event.comment.body, '/clip') || startsWith(github.event.comment.body, '/Clip')))
+        startsWith(github.event.comment.body, '/clip') || startsWith(github.event.comment.body, '/Clip') ||
+        startsWith(github.event.comment.body, '/remove') || startsWith(github.event.comment.body, '/Remove')))
       ||
       (github.event_name == 'issues' &&
        github.event.issue.user.login == github.repository_owner &&
        (startsWith(github.event.issue.title, '/more') || startsWith(github.event.issue.title, '/More') ||
         startsWith(github.event.issue.title, '/picture') || startsWith(github.event.issue.title, '/Picture') ||
         startsWith(github.event.issue.title, '/nopicture') || startsWith(github.event.issue.title, '/Nopicture') ||
-        startsWith(github.event.issue.title, '/clip') || startsWith(github.event.issue.title, '/Clip')))
+        startsWith(github.event.issue.title, '/clip') || startsWith(github.event.issue.title, '/Clip') ||
+        startsWith(github.event.issue.title, '/remove') || startsWith(github.event.issue.title, '/Remove')))
 
     runs-on: ubuntu-latest
     timeout-minutes: 15

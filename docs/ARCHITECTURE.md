@@ -976,6 +976,21 @@ is built, tested when it is, and written up here when it lands.
    report as another newsroom printed it, where the wire's own page is
    refused; (d) count remarks by kind each week and say what changed
    because of them.
+   Later the same evening the owner asked for the options to be the ones
+   that are needed — "better picture, more details" — and that pressing one
+   reaches whoever acts on it. So a post still to decide now has **Fix it
+   now**: More details · Better picture · No picture · Remove — not news ·
+   Remove — old or a repeat. Each is done by itself in about two minutes
+   (`revise.yml`; "remove" is new there and takes the post off the list,
+   saying why) — and each is also written down as a remark, silently, by
+   `feedback.yml`, because what keeps being asked for is the thing to fix
+   where it starts. What cannot be done by itself is told: Details wrong ·
+   Headline unclear · Good · Something else. A remark is written down once
+   however often the writing is tried (`keep-feedback.sh` starts again
+   from main; it waits in nobody's line). *Still two taps:* the app holds
+   no credential, so GitHub's own Create button sends it. One tap would
+   need a key kept on the owner's phone that could also approve posts —
+   the owner's decision, not made here.
 
 ## What still grows
 

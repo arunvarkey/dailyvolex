@@ -1441,26 +1441,36 @@ catch (e) { ok('feedback.yml parses', false, e.message); }
     && /github\.event\.issue\.user\.login == github\.repository_owner/.test(gate)
     && /issue\.state == 'open'/.test(gate) && /awaiting-approval/.test(gate)
     && Object.keys(on(fb) || {}).sort().join() === 'issue_comment,issues');
-  ok('it answers to its own word, and nobody else answers to it',
-    gate.includes("'/feedback'") && gate.includes("'/Feedback'") && !/approve'|more'|picture'|clip'/.test(gate)
+  ok('it answers to its own word and to a request for a change, never to an approval; and only it answers to /feedback',
+    ['/feedback', '/Feedback', '/more', '/picture', '/nopicture', '/remove', '/Remove'].every(w => gate.includes(`'${w}'`))
+    && !/approve'|clip'/i.test(gate)
     && !JSON.stringify(docs['revise.yml']?.jobs?.revise?.if || '').includes('feedback')
-    && !fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8').includes('/feedback'));
+    && !fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8').includes('/feedback')
+    && !fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8').includes('/remove'));
+  ok('a post is taken off the list by the workflow that changes posts, which cannot post',
+    ['/remove', '/Remove'].every(w => (docs['revise.yml']?.jobs?.revise?.if || '').includes(`'${w}'`)));
   ok('saying something about a post cannot post it, and cannot change it',
     !JSON.stringify(fb).includes('IG_') && !JSON.stringify(fb).includes('publish.mjs') && !JSON.stringify(fb).includes('secrets.')
     && !JSON.stringify(fb).includes('revise.mjs') && !JSON.stringify(fb).includes('render'));
+  const keeper = fs.readFileSync(join(ROOT, 'automation/keep-feedback.sh'), 'utf8');
   ok('the owner’s words never pass through a shell',
     !runs.some(st => /github\.event\.(comment\.body|issue\.title|issue\.body)/.test(st.run))
-    && runs.some(st => /feedback\.mjs .*--words-file work\/words\.txt .*--extra-file work\/extra\.txt/.test(st.run))
+    && runs.some(st => /^automation\/keep-feedback\.sh "\$EDITION" "\$ISSUE" "\$REF"$/.test(st.run.trim()))
+    && /feedback\.mjs --edition "\$EDITION" --words-file work\/words\.txt --extra-file work\/extra\.txt/.test(keeper)
     && !runs.some(st => /\$\{\{\s*steps\.ask\.outputs/.test(st.run))
     && steps.some(st => /\^\[A-Za-z0-9_\.-\]\+\$/.test(st.with?.script || '')));
-  ok('it pushes the one file it wrote, through the retrying helper, in the builds’ line',
-    runs.some(st => /push-data\.sh "[^"]+" "data\/feedback\.json"$/.test(st.run.trim()))
-    && !runs.some(st => /git push/.test(st.run))
-    && job?.concurrency?.group === docs['daily.yml']?.concurrency?.group && !fb?.concurrency);
-  ok('the owner is told it was heard, from the file the stage wrote, and the issue is closed', (() => {
+  ok('it keeps the one file it wrote, starting again from main when main has moved — and waits in nobody’s line',
+    /git reset -q --hard origin\/main/.test(keeper) && /git add -- data\/feedback\.json/.test(keeper)
+    && /git push -q origin HEAD:main/.test(keeper) && !/git add -A|data\/editions|ledger|held/.test(keeper)
+    && keeper.indexOf('git reset -q --hard origin/main') < keeper.indexOf('feedback.mjs --edition')
+    && /--ref "\$REF"/.test(keeper)
+    && !runs.some(st => /git push|push-data|push-shared/.test(st.run))
+    && job?.concurrency === undefined && fb?.concurrency === undefined);
+  ok('the owner is told a remark was heard, from the file the stage wrote, and the issue is closed — and a request is answered by the workflow that makes the change', (() => {
     const say = steps.find(st => /Say it was heard/.test(st.name || ''));
-    return say?.if === 'always()' && /work\/feedback\.json/.test(say.with?.script || '')
-      && /Nothing was posted or changed/.test(say.with?.script || '') && /state: 'closed'/.test(say.with?.script || '');
+    return say?.if === "always() && steps.ask.outputs.asking == 'no'" && /work\/feedback\.json/.test(say.with?.script || '')
+      && /Nothing was posted or changed/.test(say.with?.script || '') && /state: 'closed'/.test(say.with?.script || '')
+      && steps.some(st => /core\.setOutput\('asking'/.test(st.with?.script || ''));
   })());
   ok('the script that writes a remark down holds no credential and writes one file', (() => {
     const src = fs.readFileSync(join(ROOT, 'automation/feedback.mjs'), 'utf8') + fs.readFileSync(join(ROOT, 'automation/lib/feedback.mjs'), 'utf8');

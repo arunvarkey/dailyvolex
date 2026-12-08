@@ -18,7 +18,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
-import { load, saveInPlace, validate, dirFor } from './lib/edition.mjs';
+import { load, saveInPlace, validate, dirFor, withdraw } from './lib/edition.mjs';
 import { asked, find, whyNot, addMore, passPicture, noPicture, stamp, whoToRead } from './lib/revise.mjs';
 import { readStory, readStories, pagesFromFixtures } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
@@ -115,6 +115,18 @@ export async function main() {
   }
   const no = whyNot(edition, ask.post, { held, posted });
   if (no) return answer({ changed: false, said: no, edition: id, ...ask });
+
+  /* Taken off the list. Nothing is drawn: the story stays where it stands,
+     saying why, and its post is gone (lib/edition.mjs, withdraw). */
+  if (ask.what === 'remove') {
+    if (!withdraw(edition, ask.post, `taken off by the owner${ask.why ? ': ' + ask.why : ''}`))
+      return answer({ changed: false, said: 'that post is not on the list', edition: id, ...ask });
+    edition.revisedAt = new Date().toISOString();
+    await saveInPlace(ROOT, edition);
+    const wrong = validate(await load(ROOT, id));
+    if (wrong.length) throw new Error(`the edition is not fit to offer after the change:\n  ${wrong.join('\n  ')}`);
+    return answer({ changed: true, said: 'it is taken off the list', edition: id, dir: dirFor(id), ...ask });
+  }
 
   const { section, story, n } = find(edition, ask.post);
   const opts = renderOptions();
