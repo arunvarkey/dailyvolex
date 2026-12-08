@@ -26,7 +26,15 @@ const ok = (name, cond, detail = '') => {
   if (cond) { passed++; console.log(`PASS  ${name}`); }
   else { failed++; console.log(`FAIL  ${name}${detail ? `  [${detail}]` : ''}`); }
 };
-const node = args => spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8' });
+/* With a limit: on 2026-12-08 this step sat for thirteen minutes without a
+   word and took the whole job with it at its fifteenth. Whatever stops
+   answering now stops this in four, and says which command it was. */
+const LIMIT = 240_000;
+const node = args => {
+  const r = spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', timeout: LIMIT });
+  if (r.error?.code === 'ETIMEDOUT') { console.error(`did not finish in ${LIMIT / 1000}s: node ${args.join(' ')}`); process.exit(1); }
+  return r;
+};
 
 if (spawnSync('ffmpeg', ['-version']).status !== 0) {
   console.log('FAIL  ffmpeg is here to make a Reel with');
