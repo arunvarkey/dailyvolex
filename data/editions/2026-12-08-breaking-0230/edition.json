@@ -1,0 +1,430 @@
+{
+  "id": "2026-12-08-breaking-0230",
+  "kind": "breaking",
+  "builtAt": "2026-12-08T02:30:34.885Z",
+  "pool": 1824,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1824,
+    "published": 1,
+    "refused": 1684,
+    "consideredNotChosen": 139,
+    "byRule": {
+      "older than the window": {
+        "count": 1600,
+        "samples": [
+          {
+            "title": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM",
+            "source": "BBC News"
+          },
+          {
+            "title": "Eisenkot's plan could make him Israel's next PM - but it's a gamble",
+            "source": "BBC News"
+          },
+          {
+            "title": "Nvidia shares fall further as Huang's affair delays financial filing",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgian murderer swaps clothes with daughter to escape prison",
+            "source": "BBC News"
+          },
+          {
+            "title": "What we know about New York subway killing of chef Liang Jie Cai",
+            "source": "BBC News"
+          },
+          {
+            "title": "New stained-glass windows unveiled in Notre-Dame Cathedral",
+            "source": "BBC News"
+          },
+          {
+            "title": "White House uses $300m in settlement funds for Trump's DC projects",
+            "source": "BBC News"
+          },
+          {
+            "title": "Search for MH370 plane which vanished 12 years ago resumes as families cling to hope",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 53,
+        "samples": [
+          {
+            "title": "Takeaways from Nvidia lawyer's testimony on China chip sales",
+            "source": "Reuters"
+          },
+          {
+            "title": "Sydney accountant suspected of spying for China allegedly compiled dossier on Australian leaders",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Trump To Use $300 Million From TikTok Settlement For Washington Makeover",
+            "source": "NDTV"
+          },
+          {
+            "title": "Central Tokyo logs record annual rainfall: Japan weather agency",
+            "source": "CNA"
+          },
+          {
+            "title": "Empty 2029 picture frame lets Trump bring a touch of The Apprentice to the White House",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Why China plays down immediate threat from AI’s ability to crack encryption",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Hong Kong must do more to avoid grave injustice for mentally vulnerable",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Nvidia lawyer grilled by Congress: 5 takeaways on China chip sales, Jensen Huang’s relationship",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Jamming sessions",
+            "source": "Dawn"
+          },
+          {
+            "title": "A leaner, meaner opposition",
+            "source": "Dawn"
+          },
+          {
+            "title": "BRT is a waste",
+            "source": "Dawn"
+          },
+          {
+            "title": "Pakistan Greens beat Belgium",
+            "source": "Dawn"
+          },
+          {
+            "title": "Penelope’s web",
+            "source": "Dawn"
+          },
+          {
+            "title": "Virtual asset security",
+            "source": "Dawn"
+          },
+          {
+            "title": "NOT IN STOCK",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "not news": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "How Global Arms Sales Hit Record $766 Billion: All You Need To Know",
+            "source": "NDTV"
+          },
+          {
+            "title": "How Global Arms Sales Hit Record $766 Billion: All You Need To Know",
+            "source": "NDTV"
+          },
+          {
+            "title": "CID actor Ansha Sayed’s lat pulldown workout has us talking about back strength",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "‘NAZA’ review: A gut-wrenching expose of targetted killings in Gaza",
+            "source": "Scroll.in"
+          },
+          {
+            "title": "Aquarius Tarot Horoscope Today, December 8, 2026: Responsibilities will increase today, business will gain profit",
+            "source": "India Today"
+          },
+          {
+            "title": "Sensex Today | Nifty 50 | Stock Market Live Updates: GIFT Nifty signals a positive start; Asian shares trade lower",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Maatrubhumi collection day 3 LIVE updates: Apoorva Lakhia admits Salman Khan-starrer faced restrictions; film struggles to pass first Monday test",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "'Maatrubhumi' box office collections day 4",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "India Always Views Knowledge, Science, Art As Humanity's Shared Wealth: PM Modi",
+            "source": "NDTV"
+          },
+          {
+            "title": "India Biennale reflects country’s growing stature on global stage in art and culture, says PM Modi",
+            "source": "News On AIR"
+          },
+          {
+            "title": "India Always Views Knowledge, Science, Art As Humanity's Shared Wealth: PM Modi",
+            "source": "NDTV"
+          },
+          {
+            "title": "PM Modi says, India’s soft power making global impact",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Health Minister JP Nadda launches Swasthya Sangam digital system to strengthen allied healthcare sector",
+            "source": "News On AIR"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Delhi AQI today: Air quality still severe at 203; sunny afternoon likely, check weather forecast",
+            "source": "Mint"
+          },
+          {
+            "title": "Public Health Officials Standardize Definition of Measles Death",
+            "source": "Mint"
+          },
+          {
+            "title": "Wall Street extends the trading day, faces test of overnight liquidity",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Bogus land allotments",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Analysis-India’s silver economy grows, but senior care is out of reach for most people By Reuters",
+            "source": "Investing.com"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 33,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 39,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 40,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 28,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Heather Knight retires from professional cricket",
+          "display": "Heather Knight retires from professional cricket",
+          "original": "Heather Knight retires from professional cricket",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "ESPNcricinfo",
+                "title": "Heather Knight retires from professional cricket",
+                "link": "https://www.cricinfo.com/ci/content/story/1565993.html?ex_cid=OTC-RSS",
+                "owner": "The Walt Disney Company (ESPN)",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Cricbuzz",
+                "title": "Heather Knight calls time on professional cricket career after WBBL",
+                "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcFhPdVo3MWdpQTZ6bnFWbXdQZTY1Mktpb2hDNXJBTG9IamFEeEYzQ1JYYmJtZUJVQUdwazlYaXBuTlBkOUtJMVJzQXJMV1NEUzh0emtmQXhjUzlCdjlJQ0JyeERrcGN3TUlJTDctU2E5UVFSTk54Y3Q3VHV6cEFTX1Nvb0k3ZzJBN1BqQmdjRjVnMVcydTJFYlVyZmx0UFZPdXhnWWdsNHNkNGFBcDdZeVB3?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "World Cup-winning England captain Heather Knight retires from professional cricket",
+                "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQb2xKOW05NkE5TXgwREFpSHAySmNiZXI0QnJsVjlFOHhqNVhvaW0zZ0xZVFB6QWVnX084QjhiYm5NZERQUGdGdjZkbkhxU0NOcmVZaGM5dGZaVldiTDRKano1ZWhEOVVWOF8zU28yb05IQmc0T0VyVGtPZE1tWjFkRHJWc3JrVDR2M3ZMbFpSeWxDT0pjbmZHSlFGMTVZcjZoSnRHUjBlcmxRWG5Tc2RRNFY3eWo3RldIektiSlB0Y1ZzRXMzTzk5dG1iLWJDLW9WVjVId0gyMEgzLTTSAeABQVVfeXFMTURybkRmZExpWERMN2hHSTJ1ai1zc3NFOVpGSGlhTlRTenBFdFh",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ESPNcricinfo · Cricbuzz · India Today",
+          "sourceNames": [
+            "ESPNcricinfo",
+            "Cricbuzz",
+            "India Today"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Walt Disney Company (ESPN)",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.cricinfo.com/ci/content/story/1565993.html?ex_cid=OTC-RSS",
+          "summary": "Former England Women's captain confirms ends of playing career after final WBBL stint",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Former England Women's captain confirms ends of playing career after final WBBL stint"
+          ],
+          "feedImage": "http://p.imgci.com/db/PICTURES/CMS/424600/424696.jpg",
+          "sources": [
+            {
+              "link": "https://www.cricinfo.com/ci/content/story/1565993.html?ex_cid=OTC-RSS",
+              "source": "ESPNcricinfo",
+              "feedImage": "http://p.imgci.com/db/PICTURES/CMS/424600/424696.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcFhPdVo3MWdpQTZ6bnFWbXdQZTY1Mktpb2hDNXJBTG9IamFEeEYzQ1JYYmJtZUJVQUdwazlYaXBuTlBkOUtJMVJzQXJMV1NEUzh0emtmQXhjUzlCdjlJQ0JyeERrcGN3TUlJTDctU2E5UVFSTk54Y3Q3VHV6cEFTX1Nvb0k3ZzJBN1BqQmdjRjVnMVcydTJFYlVyZmx0UFZPdXhnWWdsNHNkNGFBcDdZeVB3?oc=5",
+              "source": "Cricbuzz",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQb2xKOW05NkE5TXgwREFpSHAySmNiZXI0QnJsVjlFOHhqNVhvaW0zZ0xZVFB6QWVnX084QjhiYm5NZERQUGdGdjZkbkhxU0NOcmVZaGM5dGZaVldiTDRKano1ZWhEOVVWOF8zU28yb05IQmc0T0VyVGtPZE1tWjFkRHJWc3JrVDR2M3ZMbFpSeWxDT0pjbmZHSlFGMTVZcjZoSnRHUjBlcmxRWG5Tc2RRNFY3eWo3RldIektiSlB0Y1ZzRXMzTzk5dG1iLWJDLW9WVjVId0gyMEgzLTTSAeABQVVfeXFMTURybkRmZExpWERMN2hHSTJ1ai1zc3NFOVpGSGlhTlRTenBFdFh",
+              "source": "India Today",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-08T02:17:50.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 9.6,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: ESPNcricinfo",
+            "license": "publisher",
+            "pageUrl": "https://www.cricinfo.com/ci/content/story/1565993.html?ex_cid=OTC-RSS",
+            "query": "(the feed)",
+            "url": "http://p.imgci.com/db/PICTURES/CMS/424600/424696.jpg",
+            "size": "1400×933",
+            "edge": 1400,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Heather Knight retires from professional cricket”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Heather Knight retires from professional cricket",
+          "files": [
+            "data/editions/2026-12-08-breaking-0230/sports/1/slide-1.jpg",
+            "data/editions/2026-12-08-breaking-0230/sports/1/slide-2.jpg",
+            "data/editions/2026-12-08-breaking-0230/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-breaking-0230/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-breaking-0230/sports/1/alt.json",
+          "caption": "data/editions/2026-12-08-breaking-0230/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
