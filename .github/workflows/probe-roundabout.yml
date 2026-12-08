@@ -1,0 +1,31 @@
+name: Probe the aggregator's addresses
+
+# A third of the feeds are searches of an aggregator, and its address for
+# an article opens a page that sends a browser on — so a story told only
+# through those feeds is never read, and has no details. Whether the
+# article behind such an address can be found (automation/lib/
+# roundabout.mjs) is only known from a machine that can ask.
+#
+# This asks, of the addresses in the editions on disk, and prints what it
+# found. It writes nothing and offers nothing.
+#
+# Touch .github/probe-roundabout-now and push.
+
+on:
+  push:
+    paths: ['.github/probe-roundabout-now']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node automation/probe-roundabout.mjs

@@ -8573,5 +8573,43 @@ ok('and the word above the headline follows the desk',
     && app.includes("'/feedback ' + id + (say ? ' ' + say : '')"));
 }
 
+/* ── The article behind an aggregator's address (2026-12-08) ──── */
+{
+  const R = await import('./lib/roundabout.mjs');
+  const pack = url => Buffer.concat([Buffer.from([0x08, 0x13, 0x22, url.length]), Buffer.from(url), Buffer.from([0xd2, 0x01, 0x00])])
+    .toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const DAWN = 'https://www.dawn.com/news/1999999/bangladesh-summons-india-diplomat';
+  const REF = 'https://news.google.com/rss/articles/CBMinAFBVV95cUxNeF95dERLTFQtekRqcjcyWW1TTUZ0SDFfbjJhcWEya2sycW9LME1q?oc=5';
+  const reply = ")]}'\n\n" + JSON.stringify([['wrb.fr', 'Fbv4je', JSON.stringify(['garturlres', DAWN, 1]), null, null, null, 'generic'], ['di', 29]]) + '\n';
+  ok('an older aggregator’s address holds the article’s own, and a newer one does not',
+    R.inTheName(`https://news.google.com/rss/articles/${pack(DAWN)}?oc=5`) === DAWN
+    && R.inTheName(`https://news.google.com/articles/${pack(DAWN)}`) === DAWN
+    && R.inTheName(REF) === null && R.inTheName(DAWN) === null && R.nameIn(DAWN) === null
+    // The aggregator's own address inside a name is not an article.
+    && R.inTheName(`https://news.google.com/rss/articles/${pack('https://news.google.com/topics/x')}`) === null);
+  ok('the question its own page asks, and the address in the answer',
+    R.signedBy('<c-wiz><div jscontroller="x" data-n-a-sg="AbCd_12-x" data-n-a-ts="1765200000"></div></c-wiz>').sg === 'AbCd_12-x'
+    && R.signedBy('<html>nothing</html>') === null
+    && decodeURIComponent(R.questionFor('NAME', { sg: 'SIG', ts: '1765200000' })).includes('\\"NAME\\",1765200000,\\"SIG\\"]')
+    && R.answerIn(reply) === DAWN && R.answerIn('nonsense') === null && R.answerIn('') === null);
+  ok('the article is found by asking, and whatever goes wrong it is only “not found”', await (async () => {
+    const asked = [];
+    const fake = async (url, opts = {}) => { asked.push(opts.method || 'GET');
+      return /batchexecute/.test(url) ? { ok: true, status: 200, url, text: async () => reply }
+        : { ok: true, status: 200, url, text: async () => '<div data-n-a-sg="S" data-n-a-ts="1765200000"></div>' }; };
+    const found = await R.articleBehind(REF, { fetchImpl: fake });
+    const inName = await R.articleBehind(`https://news.google.com/rss/articles/${pack(DAWN)}`, { fetchImpl: async () => { throw new Error('never asked'); } });
+    const broken = await R.articleBehind(REF, { fetchImpl: async () => { throw new Error('boom'); } });
+    const refused = await R.articleBehind(REF, { fetchImpl: async url => ({ ok: false, status: 429, url, text: async () => '' }) });
+    const unsigned = await R.articleBehind(REF, { fetchImpl: async url => ({ ok: true, status: 200, url, text: async () => '<html></html>' }) });
+    const sentOn = await R.articleBehind(REF, { fetchImpl: async () => ({ ok: true, status: 200, url: DAWN, text: async () => '' }) });
+    return found.url === DAWN && found.how === 'asked' && asked.join() === 'GET,POST'
+      && inName.url === DAWN && inName.how === 'in the name'
+      && broken.url === null && broken.why === 'boom' && refused.url === null && /429/.test(refused.why)
+      && unsigned.url === null && /no signature/.test(unsigned.why) && sentOn.url === DAWN
+      && (await R.articleBehind(DAWN)).url === null;
+  })());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
