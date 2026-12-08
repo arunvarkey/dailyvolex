@@ -397,8 +397,15 @@ async function main() {
    * same words, so not a repeat, and very much the same story. It is not
    * refused, because sometimes it is a real development. It is marked. */
   const dayAgo = Date.now() - 20 * 3600000;
-  const postedToday = (await loadHistory(HISTORY))
-    .filter(r => r.title && r.posted && Date.parse(r.posted) >= dayAgo);
+  /* …and what is approved and lined up to go out counts as gone: on
+     2026-12-08 "Zelenskiy set to meet 'Trump whisperer' Stubb…" was offered
+     at noon while "Zelenskiy to visit Finland…" was waiting for its turn
+     at half past, and nothing said they were one story. */
+  const linedUp = ((await readJson(join(ROOT, 'data', 'held.json'), { held: [] }))?.held || [])
+    .flatMap(e => (e?.posts || []).map(p => ({ title: String(p?.label || '').replace(/ \(reel\)$/, ''), posted: e.heldAt || new Date().toISOString() })))
+    .filter(r => r.title);
+  const postedToday = [...(await loadHistory(HISTORY))
+    .filter(r => r.title && r.posted && Date.parse(r.posted) >= dayAgo), ...linedUp];
   const leads = postedToday.length && sections
     ? rankEligible(items, { now: Date.now(), maxAgeHours, weights: learned }).map(c => c.lead.title)
     : [];

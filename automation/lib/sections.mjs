@@ -297,6 +297,9 @@ const ONLY_TECH = /\b(?:OpenAI|ChatGPT|Sam Altman|Anthropic|Nvidia|SpaceX|Starli
 const TECH_TOO = /\b(tech|technology|technologies|digital|online|gaming|video ?games?|satellites?|batter(?:y|ies)|EVs?|telecom|browser|laptops?|processors?|data cent(?:re|er)s?|encryption|algorithm\w*|open[- ]source|coding|developers?|wearables?|headset|drone)\b/i;
 const SCIENCE_TOO = /\b(science|scientific|NASA|ISRO|space|astronauts?|orbit\w*|rocket|launch(?:es|ed)? (?:satellite|rocket|mission)|research|birds?|animals?|snakes?|whales?|insects?|plants?|fossil|energy|solar|ocean|earthquake|eruption|health|hospitals?|doctors?|patients?|diseases?|medical|medicine|drugs?|cancer|outbreak|surger\w+|surgeons?|Nipah|Ebola|dengue|malaria|tuberculosis|diabetes|nutrition|mental health)\b/i;
 const MARKET_REPORT = /\b(?:stocks?|shares?|equit(?:y|ies)|markets?|sensex|nifty|nasdaq|dow|wall street|bonds?|yields?|gold|oil|crude|rupee|dollar|earnings|fed (?:meeting|decision))\b.*\b(?:ease|eases|rise|rises|fall|falls|slip|slips|climb|climbs|gain|gains|drop|drops|steady|steadies|rally|rallies|surge|surges|retreat|retreats|ahead of|before)\b/i;
+/* A headline whose subject IS a market: narrower than the above, which only
+   has to keep such a report off two desks and may be wrong about a tanker. */
+const MARKET_HEADLINE = /^(?:Gold|Silver|Oil|Crude|Brent|Stocks|Shares|Sensex|Nifty|Rupee|Dollar|Bitcoin|Markets?|Wall Street|Bond yields|(?:Asian|European|US|Indian|Global) (?:shares|stocks|markets))\b[^,;:]{0,30}\b(?:steady|steadies|eases?|rises?|falls?|slips?|climbs?|gains?|drops?|rall(?:y|ies)|surges?|retreats?|edges?|inch(?:es)?|holds?|flat|higher|lower|opens?|ends?|closes?)\b/;
 export function onItsDesk(desk, headline) {
   const h = String(headline || '');
   // A market report is the business desk's, whichever company it mentions.
@@ -330,6 +333,10 @@ export function deskOfCluster(c) {
   if (general(c?.lead?.topic) && ONLY_TECH.test(c?.lead?.title || '') && !namesHome(c?.lead?.title || '')
       && !MONEY_WORDS.test(c?.lead?.title || '') && !MARKET_REPORT.test(c?.lead?.title || '')) return 'tech';
   if (items.some(i => i?.topic === 'sports') || (general(c?.lead?.topic) && isSport(c?.lead?.title))) return 'sports';
+  /* …and a market report is the business desk's: "Gold steady ahead of Fed
+     rate call, US inflation data", from a wire's general feed, was WORLD
+     NEWS on 2026-12-08. */
+  if (general(c?.lead?.topic) && MARKET_HEADLINE.test(c?.lead?.title || '') && SECTIONS.some(s => s.id === 'business')) return 'business';
   const lean = items.find(i => i.leans)?.leans || null;
   /* One outlet filing it under India is enough — when that outlet is the
      lead, or at least half of those that carried it did the same. Not when

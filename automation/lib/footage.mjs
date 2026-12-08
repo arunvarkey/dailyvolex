@@ -86,9 +86,32 @@ const NEWSROOMS = new Set(['ndtv', 'ndtvindia', 'httweets', 'htbreaking', 'the_h
   'news9tweets', 'newindianxpress', 'tribuneindia', 'telegraphindia', 'bbcworld', 'bbcbreaking', 'bbcnews', 'bbcindia', 'bbchindi', 'cnn',
   'cnnbrk', 'ajenglish', 'aje_news', 'guardian', 'guardiannews', 'nytimes', 'washingtonpost', 'skynews', 'dawn_com', 'livelawindia', 'barandbench',
   'espncricinfo', 'cricbuzz', 'moneycontrolcom', 'thenewsminute', 'newslaundry', 'altnews', 'oneindia', 'india_today']);
+/* …and a newsroom has more accounts than can be listed: one a city, one a
+   desk. On 2026-12-08 a film by "THChennai" — a newspaper's city account —
+   was on a story as somebody else's, with the button to make a Reel of it
+   beside it. So an account is also a newsroom's when it is NAMED for one:
+   the newsroom's letters, and then a place or a desk. */
+// The newsroom's own name at the head of the account's: any case.
+const NAMED_IN_FULL = ['thehindu', 'the_hindu', 'timesofindia', 'economictimes', 'hindustantimes', 'httweets', 'htweets', 'indianexpress', 'ndtv', 'news18',
+  'cnnnews18', 'indiatoday', 'india_today', 'aajtak', 'theprint', 'thewire', 'scroll_in', 'thequint', 'livemint', 'bsindia', 'republic', 'timesnow', 'mirrornow',
+  'firstpost', 'deccanherald', 'deccanchronicle', 'news9', 'newindianxpress', 'tribuneindia', 'telegraphindia', 'aljazeera', 'guardian', 'nytimes', 'washingtonpost',
+  'skynews', 'msnbc', 'france24', 'livelaw', 'barandbench', 'cricbuzz', 'espncricinfo', 'moneycontrol', 'thenewsminute', 'newslaundry', 'altnews', 'oneindia', 'ddnews',
+  'airnews', 'prasarbharati', 'mathrubhumi', 'manorama', 'onmanorama', 'dinamalar', 'eenadu', 'lokmat', 'jagran', 'bhaskar', 'amarujala', 'anandabazar', 'thestatesman',
+  'outlookindia', 'theweek', 'bloomberg', 'cnbc', 'forbes', 'financialexpress', 'businesstoday', 'reuters'];
+// …or its letters, in capitals, and then a place or a desk: "THChennai",
+// "TOIMumbai", "BBCWorld", "PTI_News". In capitals, because "th", "et" and
+// "sky" begin a great many names that are nobody's newsroom.
+const LETTERS = ['TH', 'TOI', 'ET', 'HT', 'IE', 'BS', 'DH', 'DW', 'ABC', 'CBS', 'NBC', 'BBC', 'CNN', 'AJE', 'NPR', 'ABP', 'DNA', 'WION', 'ESPN', 'PIB', 'MIB', 'NDTV', 'DD'];
+const WIRE_LETTERS = ['ANI', 'PTI', 'IANS', 'AFP', 'UNI'];
+const lettered = (raw, list) => list.some(l => raw.startsWith(l) && (raw.length === l.length || /[_A-Z0-9]/.test(raw[l.length])));
 export function whoseIs(by) {
-  const h = String(by || '').toLowerCase().replace(/^@/, '');
-  return AGENCIES.has(h) ? 'agency' : NEWSROOMS.has(h) ? 'newsroom' : 'other';
+  const raw = String(by || '').replace(/^@/, '');
+  const h = raw.toLowerCase();
+  if (AGENCIES.has(h) || lettered(raw, WIRE_LETTERS) || h.startsWith('reuters')) return 'agency';
+  if (NEWSROOMS.has(h) || NAMED_IN_FULL.some(n => h.startsWith(n)) || lettered(raw, LETTERS)
+      // …or says what it is at its end: "…News", "…TV", "…Live".
+      || /(?:news|tv|live|times|express|herald|daily|journal)$/i.test(raw)) return 'newsroom';
+  return 'other';
 }
 
 /* What of a page's posts is worth the owner's eye: the ones on the places

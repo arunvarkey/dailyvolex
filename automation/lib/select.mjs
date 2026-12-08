@@ -1439,10 +1439,14 @@ const AMONG_THEMSELVES = /\b(?:corporate|inter[- ]?(?:office|company|corporate|b
    Palakkad’s industry links" was offered as SCIENCE. It has not
    strengthened anything yet, and who says it will is who built it. */
 const WHAT_IT_IS_HOPED = /\bto (?:strengthen|boost|enhance|promote|improve|benefit|transform|empower|foster|bolster|accelerate|revolutioni[sz]e|pave the way)\b/i;
+/* Nor the year looked back on: "A bee that makes plastic & a cosmic
+   treasure trove: The scientific wonders of 2026" was offered as SCIENCE in
+   December, with nothing under it. Every newsroom writes one; none is news. */
+const THE_YEAR_LOOKED_BACK_ON = /\b(?:wonders|moments|stories|highlights|discoveries|breakthroughs|trends|lessons|winners|losers|best|worst|biggest|top\s+\d+|\d+\s+(?:things|ways|moments|stories))\b[^.]{0,40}\bof\s+(?:the\s+year|20\d\d)\b|\b(?:year[- ]ender|year in review|yearender|looking back at 20\d\d|20\d\d in review|rewind 20\d\d)\b/i;
 export function standsOnOneNewsroom(title, sources = []) {
   const t = String(title || '');
   if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t) || EXPLAINS.test(t)
-      || AMONG_THEMSELVES.test(t) || A_NOTICE.test(t) || WHAT_IT_IS_HOPED.test(t)) return false;
+      || AMONG_THEMSELVES.test(t) || A_NOTICE.test(t) || WHAT_IT_IS_HOPED.test(t) || THE_YEAR_LOOKED_BACK_ON.test(t)) return false;
   if ((sources || []).some(n => PRINTS_ANNOUNCEMENTS.test(String(n || '').trim()))) return false;
   return !(sources || []).some(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner));
 }

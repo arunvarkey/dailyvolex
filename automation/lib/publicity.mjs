@@ -114,6 +114,12 @@ const OPENING = /^\s*(?:(?:Watch|WATCH|Video|LIVE|Live|In pics|In Pics|Photos)\s
 const SUBJECT_DOES = new RegExp(`^${WHO}\\b[^,;:]{0,60}?\\b${CEREMONY}\\b`, 'i');
 // "PM Modi In Madurai Today: Temple Visit, Roadshow, Public Meeting In Focus"
 const SUBJECT_AT_EVENT = new RegExp(`^${WHO}\\b[^.]{0,70}\\b(?:road\\s?show|temple visit|public meeting|mega rally)\\b`, 'i');
+/* …and a campaign rally of theirs: "Modi At Moga Rally: BJP-SAD Alliance's
+   First Big Show Ahead Of Punjab 2027 Elections" was a BREAKING offer on
+   2026-12-08 — a speech asking for votes, its three lines all his. */
+const UNION_AT_RALLY = new RegExp(`^${WHO_UNION}\\b[^.]{0,45}\\b(?:rally|rallies|jan\\s?sabha|sabha)\\b`, 'i');
+/* A ceremony at which something happened is that thing's news. */
+const SOMETHING_HAPPENED = /\b(?:dead|deaths?|dies|died|killed|injured|hurt|stampede|blast|explosion|attack(?:ed)?|clash\w*|violence|collapse[sd]?|fire|accident|arrest\w*|detain\w*|lathi\w*|black flags?|heckl\w+|shoe|security breach|cancel\w*|called off|postpon\w*)\b/i;
 // "PM Modi’s ‘2026 Wrapped’ features 7.9% GDP growth…"
 const THEIR_OWN = new RegExp(`^${WHO}[’']s\\s+[‘'"“]?[\\w ]{2,40}[’'"”]?\\s+(?:features?|highlights?|showcases?|lists?)\\b`, 'i');
 const SUBJECT_SPEAKS = new RegExp(`^${WHO}\\b[^,;:]{0,25}?\\b${SPEAKS}\\b`, 'i');
@@ -137,8 +143,8 @@ export function isPublicity(title, { abroad = () => false, home = () => false } 
   // either may open on the one who governs.
   const openings = [t, t.replace(OPENING, '')];
   const any = re => openings.some(o => re.test(o));
-  const ceremony = (any(SUBJECT_DOES) && !NOT_A_CEREMONY.test(t)) || any(SUBJECT_AT_EVENT) || any(THEIR_OWN);
-  if (ceremony) return !QUESTIONED.test(t);
+  const ceremony = (any(SUBJECT_DOES) && !NOT_A_CEREMONY.test(t)) || any(SUBJECT_AT_EVENT) || any(THEIR_OWN) || any(UNION_AT_RALLY);
+  if (ceremony) return !QUESTIONED.test(t) && !SOMETHING_HAPPENED.test(t);
   // Speech: theirs, and nothing in the headline that changes anybody's day.
   const theirs = any(SUBJECT_SPEAKS) || any(UNION_ATTACKS) || SAID_BY.test(t) || QUOTE_THEN_WHO.test(t);
   return theirs && !AFFECTS_PEOPLE.test(t) && !QUESTIONED.test(t) && !ON_THE_RECORD.test(t);

@@ -8379,5 +8379,37 @@ ok('and the word above the headline follows the desk',
   })());
 }
 
+/* ── The evening edition (2026-12-08) ─────────────────────────── */
+{
+  const { whoseIs } = await import('./lib/footage.mjs');
+  const { pickClip } = await import('./lib/clip.mjs');
+  const { publicity: is, standsOnOneNewsroom: stands } = await import('./lib/select.mjs');
+  const { deskOfCluster: deskOf } = await import('./lib/sections.mjs');
+  const { leansOnTheLast: leans } = await import('./lib/detail.mjs');
+  ok('an account named for a newsroom is the newsroom’s, and a wire’s is the wire’s',
+    ['THChennai', 'TOIMumbai', 'BBCWorld', 'CNNnews18', 'ETNOWlive', 'IndianExpress', 'ABPNews', 'TimesNow', 'SomeLocalNews', 'ndtv'].every(h => whoseIs(h) === 'newsroom')
+    && ['ANI', 'PTI_News', 'ani_digital', 'ReutersIndia', 'IANS_India'].every(h => whoseIs(h) === 'agency')
+    && ['a_witness', 'RahulGandhi', 'kharge', 'Naveen_Odisha', 'chargers', 'NASA', 'thomas_k', 'Ethan_M', 'skywalker99', 'foxyfarms', 'dwaynejohnson', 'abcdefg', 'malaga_resident']
+      .every(h => whoseIs(h) === 'other'));
+  ok('so no Reel is made of a newspaper’s city account’s film',
+    /newsroom’s own footage/.test(pickClip({ footage: [{ on: 'x', by: 'THChennai', url: 'https://x.com/THChennai/status/2130241205808370142', video: true, seconds: 61, whose: whoseIs('THChennai') }] }).why || ''));
+  ok('a rally speech by those who govern the Union is their publicity — unless something happened at it',
+    is('Modi At Moga Rally: BJP-SAD Alliance\'s First Big Show Ahead Of Punjab 2027 Elections')
+    && is('PM Modi addresses rally in Moga, attacks AAP and Congress')
+    && !is('PM Modi rally in Moga: three dead in stampede at venue') && !is('Farmers show black flags at PM Modi rally in Moga')
+    && !is('Opposition holds joint rally in Patna against delimitation') && !is('Rahul Gandhi at Moga rally: Congress will scrap the farm cess'));
+  ok('a market report is the business desk’s, on whichever feed it came — and a tanker is not a market',
+    deskOf({ lead: { title: 'Gold steady ahead of Fed rate call, US inflation data', topic: 'world', source: 'Reuters' }, items: [{ title: 'Gold steady ahead of Fed rate call, US inflation data', topic: 'world', source: 'Reuters' }] }) === 'business'
+    && deskOf({ lead: { title: 'Oil tanker catches fire before reaching port in Oman', topic: 'world', source: 'Reuters' }, items: [{ title: 'Oil tanker catches fire before reaching port in Oman', topic: 'world', source: 'Reuters' }] }) !== 'business');
+  ok('the year looked back on does not stand on one newsroom',
+    !stands('A bee that makes plastic & a cosmic treasure trove: The scientific wonders of 2026', ['Times of India'])
+    && !stands('Year-ender: the ten biggest discoveries in space', ['The Hindu'])
+    && stands('Webb telescope finds water vapour around a rocky planet', ['The Hindu']));
+  ok('“The officer also reported…” opens nothing',
+    leans('The officer also reported that steps had been taken to trace and recapture the tiger.')
+    && leans('The ministry also highlighted the impact of the West Asia conflict.')
+    && !leans('The officer in charge of the station was suspended on Monday.'));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

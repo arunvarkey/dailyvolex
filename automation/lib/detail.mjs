@@ -170,6 +170,9 @@ const POINTS_BACK = new RegExp('^["“‘\'(]?(?:' + [
   // anything, and "The phrase is a common euphemism for corruption." stood
   // on one whose phrase had been left behind.
   'In (?:another|a separate|a second|the same|a later|an earlier) (?:post|tweet|statement|letter|message|interview|incident|case|development|video|clip)',
+  // …or says somebody "also" did, of somebody the card has not met: "The
+  // officer also reported that steps had been taken…" opened an extra card.
+  'The (?:officer|official|officials|minister|spokesperson|spokesman|judge|bench|court|company|firm|agency|ministry|department|panel|committee|police|report|study|survey|order|teams?) (?:also|further|then|later|added|had also|has also)',
   // (Not "The exchange rate", "The post of Lokpal", "The video game".)
   'The (?:phrase|term|word|expression|exchange|conversation|discussion|message|post|tweet|letter|clip|video|footage)(?! (?:of|rates?|games?|between|office)\\b)',
   'However', 'But', 'And', 'Or', 'Nor', 'So', 'Yet', 'Still', 'Also', 'Then', 'Thus', 'Hence', 'Therefore',
