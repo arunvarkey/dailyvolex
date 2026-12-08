@@ -132,6 +132,11 @@ export function balanced(s) {
   return count(/[“”"]/g) % 2 === 0 && count(/“/g) <= count(/[”"]/g) && count(/\(/g) === count(/\)/g);
 }
 
+const A_PASSER_BY = new RegExp('^["“‘\'(]?(?:(?:One|Another|A|Some|Several|Many|Most|Other|Few|A few)\\s+'
+  + '(?:(?:social[- ]media|internet|online|X|Twitter|Instagram|Reddit|Facebook|YouTube|TikTok)\\s+)?(?:users?|netizens?|commenters?)'
+  + '|Netizens|Social[- ]media users|Internet users)\\s+(?:also\\s+|even\\s+|have\\s+|had\\s+)?'
+  + '(?:wrote|said|commented|warned|added|joked|quipped|asked|pointed|reacted|remarked|posted|tweeted|questioned|criticised|criticized'
+  + '|praised|called|felt|noted|claimed|argued|demanded|wondered|slammed|hailed|were quick|was quick|expressed|urged|shared|replied)\\b');
 /* Whole, plain, and the story's own. */
 export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   const t = String(s || '');
@@ -152,6 +157,11 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   // its reader — "not the word you'd expect" — outside anybody's quotation.
   // On this channel's card that "we" would be this channel.
   if (!/["“”]/.test(t) && /\b(?:I|We|we|Our|our|us|My|my|You|you|Your|your)\b/.test(t)) return false;
+  // Somebody nobody can name, saying something on social media: "One user
+  // warned that…" and "Another user wrote, “Because just looking at it was
+  // making my heart race."" were the whole of a card (2026-12-08). That a
+  // stranger said it is not the news, and the card cannot say who.
+  if (A_PASSER_BY.test(t)) return false;
   // One of a list: "First, urged him to…" was printed with nothing before it
   // and no subject in it.
   if (/^(?:(?:First|Second|Third|Fourth|Firstly|Secondly|Thirdly|Lastly|Finally),|[A-Da-d1-9][.)]\s)/.test(t)) return false;
@@ -248,6 +258,49 @@ export function speakerByOneName(s) {
   const who = BY_ONE_NAME.exec(t)?.[1] || OPENS_BY_ONE_NAME.exec(t)?.[1] || BY_TITLE_AND_NAME.exec(t)?.[1] || null;
   return who && !NOBODY_IN_PARTICULAR.test(who) ? who : null;
 }
+/* …and whichever verb follows, where the report has two people of that
+   family name. "Mr. Mahanta was organiser of the North East India Festival"
+   and "Four of them are facing murder charges, including Mr. Mahanta" were
+   on a post (2026-12-08) whose only Mahanta was "Amritprava Mahanta" — one
+   of "the other accused", and not the Mahanta the sentences are about. The
+   report's first mention, "Shyamkanu Mahanta", was the headline in other
+   words and so not on the card. A reader had every reason to take the one
+   for the other, in a murder case. */
+const TITLED = /\b(?:Mr|Ms|Mrs|Dr|Prof)\.?\s+([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\b(?!\s+[A-Z][a-z])/g;
+export const namedByTitle = s => [...String(s || '').matchAll(TITLED)].map(m => m[1]);
+/* What stands before a family name and is not a first name: the word a
+   sentence opened on, a title, an office. */
+const NOT_A_FIRST_NAME = new Set(('The A An In On At By For To Of From With After Before When While But And Or As If Since Though'
+  + ' Although However Meanwhile Later Earlier Then Both Also Yet So That This These Those It He She They We His Her Their Its'
+  + ' Says Said According Under Over Against Like Unlike Even Only Now Today Yesterday Tomorrow Monday Tuesday Wednesday Thursday'
+  + ' Friday Saturday Sunday January February March April May June July August September October November December'
+  + ' Mr Ms Mrs Dr Prof Shri Smt Sir Lord Lady Dame Justice Judge Minister President Premier Chancellor Senator Governor Mayor'
+  + ' Speaker Secretary General Gen Colonel Col Major Maj Captain Capt Commander Admiral Marshal Inspector Commissioner'
+  + ' Superintendent Constable Officer Director Chairman Chairperson Chair Chief Leader King Queen Prince Princess Pope Bishop'
+  + ' Father Sister Brother Advocate Counsel Coach Skipper Manager Singer Actor Actress Accused Late'
+  // …or says whose side, or which of several, somebody is: "Former Modi aide".
+  + ' Former Then Ex Senior Junior Veteran Young Younger Elder Rival Fellow Incumbent Outgoing Acting Interim Deputy Vice'
+  + ' Republican Democrat Democratic Conservative Labour Congress Opposition Union State Home Finance Defence Defense Foreign').split(' '));
+/* The family names a report gives to two people: "Shyamkanu Mahanta" and
+   "Amritprava Mahanta". Not two when the report itself runs the first names
+   together somewhere — "Himanta Biswa Sarma" and then "Himanta Sarma" is one
+   man. */
+export function sharedFamilyNames(paragraphs) {
+  const text = (paragraphs || []).filter(Boolean).join(' \n ');
+  const before = new Map();
+  for (const m of text.matchAll(/\b([A-Z][a-z]+)[ \t]+(?=([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\b)/g)) {
+    if (NOT_A_FIRST_NAME.has(m[1])) continue;
+    if (!before.has(m[2])) before.set(m[2], new Set());
+    before.get(m[2]).add(m[1]);
+  }
+  const oneMan = (a, b) => before.get(a)?.has(b) || before.get(b)?.has(a);
+  const out = new Set();
+  for (const [family, firsts] of before) {
+    const names = [...firsts];
+    if (names.some((a, i) => names.slice(i + 1).some(b => !oneMan(a, b)))) out.add(family);
+  }
+  return out;
+}
 const namedOn = (who, texts) => texts.some(t => new RegExp('(^|[^A-Za-z])' + who + '([^a-z]|$)').test(String(t || '')));
 
 const ENDS = /[.!?]["”’')\]]*$/;
@@ -340,7 +393,7 @@ function threadOf(body, headline) {
    were written and puts on the card the ones that add to it — keeping track
    of whether the sentence before is on the card (or says what the card
    already says), because some sentences cannot be printed without it. */
-function taking({ chosen, headline, avoid, most, room, earlier = [] }) {
+function taking({ chosen, headline, avoid, most, room, earlier = [], twins = new Set() }) {
   const used = () => chosen.reduce((n, c) => n + c.length, 0);
   const same = (c, s) => c === s || overlap(c, s) > 0.6 || norm(c).includes(norm(s)) || norm(s).includes(norm(c));
   /* `again`: how much of a sentence can be on the card already before it is
@@ -382,6 +435,10 @@ function taking({ chosen, headline, avoid, most, room, earlier = [] }) {
       if (leansOnAPerson(s) ? before < PRINTED : leansOnTheLast(s) && (before < SAID || chosen.length === 0)) { before = 0; continue; }
       const who = speakerByOneName(s);
       if (who && !namedOn(who, [headline, ...chosen])) { before = 0; continue; }
+      // Which of the two, the card cannot say (sharedFamilyNames, above).
+      // Asked only of a name a title stands before: that is certainly a
+      // person, where a capital and "said" may be "Former Trump aide said".
+      if (twins.size && namedByTitle(s).some(w => twins.has(w))) { before = 0; continue; }
       if (used() + s.length > room) { before = 0; continue; }
       chosen.push(s);
       got++;
@@ -417,7 +474,7 @@ export function detailsFor(texts, headline, { first = '', avoid = [], most = MOS
                                                  fromOthers = 1, body = null } = {}) {
   const chosen = first ? [first] : [];
   if (!first) return chosen;
-  const take = taking({ chosen, headline, avoid, most, room });
+  const take = taking({ chosen, headline, avoid, most, room, twins: sharedFamilyNames(body?.paragraphs) });
   const head = norm(first).slice(0, 40);
   const itsOwn = t => norm(withoutDateline(plainText(t))).includes(head);
   const summaries = [...new Set((texts || []).map(t => String(t || '')).filter(Boolean))];
@@ -443,7 +500,7 @@ export function detailsFor(texts, headline, { first = '', avoid = [], most = MOS
 export function fromTheArticle(body, headline, { avoid = [], most = MOST_LINES, room = ROOM } = {}) {
   const chosen = [];
   if (!body?.paragraphs?.length) return chosen;
-  taking({ chosen, headline, avoid, most, room })(sentencesOfBody(body),
+  taking({ chosen, headline, avoid, most, room, twins: sharedFamilyNames(body.paragraphs) })(sentencesOfBody(body),
     { max: BODY_MAX, firstMax: 240, thread: threadOf(body, headline), again: 0.5, againHeadline: 0.6 });
   return chosen;
 }
@@ -485,7 +542,7 @@ export function moreFromTheArticle(body, headline, { printed = [], avoid = [], m
   const unsure = body.sure === false;
   // An unsure page is read less far, and only along the thread.
   const thread = unsure ? new Set([...threadOf(body, headline), ...earlier.flatMap(l => [...threadWords(l)])]) : null;
-  taking({ chosen, headline, avoid, most, room, earlier })(sentencesOfBody(body, unsure ? LOOK_FURTHER_UNSURE : LOOK_FURTHER),
+  taking({ chosen, headline, avoid, most, room, earlier, twins: sharedFamilyNames(body.paragraphs) })(sentencesOfBody(body, unsure ? LOOK_FURTHER_UNSURE : LOOK_FURTHER),
     { max: BODY_MAX, again: 0.5, againHeadline: 0.6, thread });
   return chosen;
 }

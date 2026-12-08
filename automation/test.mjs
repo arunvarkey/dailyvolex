@@ -8414,6 +8414,38 @@ ok('and the word above the headline follows the desk',
       && /nothing here to approve/.test(issue.body) && !/\/approve/.test(issue.body)
       && issue.body.includes(`raw.githubusercontent.com/o/r/${'a'.repeat(40)}/data/editions/2026-12-08-breaking-1030/`);
   })());
+  const D3 = await import('./lib/detail.mjs');
+  ok('two people of one family name in a report: “Mr. Mahanta” is not put on a card that cannot say which', (() => {
+    const { fromTheArticle: lines, moreFromTheArticle: more, sharedFamilyNames: shared, namedByTitle: titled } = D3;
+    const P = ['The Supreme Court on Tuesday denied bail to Shyamkanu Mahanta and Siddharth Sharma, two of the accused in the case of the death of singer Zubeen Garg in Singapore last year.',
+      'The top court also dismissed the Assam government’s appeal challenging the bail recently granted by the Gauhati High Court to Amritprava Mahanta and Sandipon Garg, the other accused in the case.',
+      'Mr. Mahanta was organiser of the North East India Festival, while Sharma was manager of the late Assamese singer.',
+      'A Special Investigation Team of Assam Police’s CID probed the death and filed its chargesheet before a local court in December last year, naming seven accused.',
+      'Four of them are facing murder charges, including Mr. Mahanta.',
+      'Singapore Police, which has carried out a separate probe, has concluded that there is no evidence of foul play.'];
+    const H = 'Supreme Court denies bail to two accused in Zubeen death case';
+    const two = { whole: true, sure: true, paragraphs: P }, one = { whole: true, sure: true, paragraphs: P.filter((_, i) => i !== 1) };
+    return shared(P).has('Mahanta') && shared(P).has('Garg') && !shared(P).has('Sharma')
+      && !lines(two, H, {}).some(l => /Mr\. Mahanta/.test(l)) && lines(two, H, {}).some(l => /Special Investigation Team/.test(l))
+      && !more(two, H, { printed: [P[1]] }).some(l => /Mr\. Mahanta/.test(l))
+      // One Mahanta in the report: the same sentence is whose it says it is.
+      && lines(one, H, {}).some(l => /^Mr\. Mahanta was organiser/.test(l))
+      // One man under two forms of his name, an office, or a word that is not a name, is one man.
+      && shared(['Assam Chief Minister Himanta Biswa Sarma said so.', 'Himanta Sarma later left for Delhi.']).size === 0
+      && !shared(['Prime Minister Narendra Modi spoke first.', 'Prime Minister Modi left at noon. After Modi spoke, a former Modi aide and Former Modi minister replied.']).has('Modi')
+      // A title and a full name is a first mention, not a second.
+      && titled('Dr. Anil Kumar, who led the surgery, and Mr. Rao were there.').join() === 'Rao';
+  })());
+  ok('a passer-by on social media is not a line', (() => {
+    const { standsOnACard: stands } = D3;
+    return !stands('One user warned that failure to take action could encourage teenagers and children to attempt even more dangerous stunts.')
+      && !stands('Another user wrote, “Because just looking at it was making my heart race.”')
+      && !stands('Netizens were quick to point out that the minister had said the opposite a year ago.')
+      && !stands('Several social media users questioned why the police had taken three days to act.')
+      && stands('One user of the bridge, a truck driver from Salem, was killed when the span gave way on Monday.')
+      && stands('Users will be able to pay by card from January, the company said on Monday.')
+      && stands('Another protester was taken to hospital with a head injury, the police said.');
+  })());
   ok('“The officer also reported…” opens nothing',
     leans('The officer also reported that steps had been taken to trace and recapture the tiger.')
     && leans('The ministry also highlighted the impact of the West Asia conflict.')

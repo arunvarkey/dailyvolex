@@ -808,6 +808,16 @@ is built, tested when it is, and written up here when it lands.
    Bill): on a day when one subject fills the feeds, sharing its words is
    not being the same report. And a line that says "them" of people its
    card has not named.
+   2026-12-08, 1 pm: a report with two people of one family name, and a
+   card that named one of them and then said "Mr. Mahanta" of the other —
+   in a murder case. That now has a rule (lib/detail.mjs,
+   sharedFamilyNames). What it does not catch: a family name with no title
+   before it ("while Sharma was manager"), which from here looks like any
+   capitalised word. Also that day: an extra card that was a reporter's
+   impressions of a place ("feels more stable", "here, many still see him
+   with suspicion") — every sentence whole and attributed to nobody, and
+   none of it a fact. No rule; taken off by hand. And strangers on social
+   media as a card's lines ("One user warned…"), which has one now.
 16. **The clips that are going round (2026-12-07).** The owner asked for
    the videos travelling on X, Instagram and TikTok when they are the news.
    Nothing here can look at those places: none lets a stranger ask what is
