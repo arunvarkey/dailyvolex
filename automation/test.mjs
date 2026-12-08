@@ -8446,6 +8446,44 @@ ok('and the word above the headline follows the desk',
       && stands('Users will be able to pay by card from January, the company said on Monday.')
       && stands('Another protester was taken to hospital with a head injury, the police said.');
   })());
+  /* The 2 pm update (2026-12-08): four stories taken back by hand. The rule for each. */
+  const S8 = await import('./lib/select.mjs');
+  const O8 = await import('./lib/outlets.mjs');
+  const HON = 'Hon\'ble Prime Minister Narendra Modi Visits the Godrej Pavilion at India Biennale 2026';
+  ok('“Hon’ble” in a headline is whoever sent it out speaking, and one headline is one report whatever its punctuation',
+    S8.isPressRelease(HON) && S8.isPressRelease(HON.replace('\'', '')) && S8.isPressRelease(HON.replace('\'', '’'))
+    && !S8.isPressRelease('Honourable mention for Indian film at Cannes') && !S8.isPressRelease('Prime Minister visits flood-hit districts of Assam')
+    && S8.oneReportOnce([{ title: HON, source: 'Press Trust of India' }, { title: HON.replace('\'', ''), source: 'TheWire.in' }]).reporting.length === 1
+    && S8.oneReportOnce([{ title: 'Two killed as bus overturns on the highway near Salem', source: 'The Hindu' },
+      { title: 'Two killed as bus overturns on the highway near Salem', source: 'NDTV' }]).reporting.length === 2
+    && is('PM Modi visits Godrej pavilion at India Biennale') && !is('PM Modi visits flood-hit villages in Assam, announces relief'));
+  ok('one publisher’s two front pages are one newsroom',
+    O8.independentSources(['ESPNcricinfo', 'ESPN India']).count === 1 && O8.independentSources(['ESPNcricinfo', 'BBC Sport']).count === 2);
+  ok('a price one newsroom has rising and another falling is still moving, and is not offered', (() => {
+    const now = Date.parse('2026-12-08T14:00:00Z');
+    const it = (title, source, n) => ({ title, source, link: `https://x.example/${n}`, published: now - 3600e3, topic: 'business', weight: 1 });
+    const rejected = [];
+    const got = S8.rankEligible([it('Oil prices rise as Hormuz shipping risk outweighs surplus concern', 'Reuters', 1),
+      it('Oil extends decline as surplus concern outweighs Hormuz shipping risk', 'Dawn', 2),
+      it('Airline profits set for extended slide on record jet fuel costs, IATA says', 'Reuters', 3),
+      it('Global airline profits tumble on record jet fuel costs, IATA says', 'The Straits Times', 4)], { now, rejected });
+    return rejected.filter(r => r.reason === 'a price still moving').length === 2
+      && got.some(c => /Airline profits/i.test(c.lead.title)) && !got.some(c => /^Oil/.test(c.lead.title))
+      && S8.movesBothWays(['Gold falls 1% as dollar firms', 'Gold gains as dollar weakens ahead of Fed'])
+      // One headline with both in it is one market against another, not a disagreement.
+      && !S8.movesBothWays(['Oil rises as stocks fall on Fed worries', 'Oil prices rise on Hormuz risk'])
+      // And not everything that rises or falls is a price.
+      && !S8.movesBothWays(['Bridge falls in Bihar, three dead', 'Toll rises to five in Bihar bridge collapse']);
+  })());
+  ok('a vacancy is the employer speaking, and does not stand on one newsroom',
+    !stands('Anthropic offering Indians up to Rs 7.7 crore for AI research role, H-1B sponsorship possible', ['India Today'])
+    && !stands('TCS is hiring 40,000 freshers this year', ['Mint']) && !stands('Railways announces 12,000 job openings for technicians', ['Mint'])
+    && stands('Infosys cuts 2,000 jobs in Pune as contracts end', ['Mint']) && stands('Airline offers refunds to passengers stranded by fog in Delhi', ['Mint']));
+  ok('an introduction made to the reader is not a line', (() => {
+    const { standsOnACard: card } = D3;
+    return !card('Meet Bryn and Beti, two adorable young beavers who have found a new home at Amelia Trust Farm in Wales.')
+      && card('Meetings between the two sides will resume in Geneva on Monday, officials said.');
+  })());
   ok('“The officer also reported…” opens nothing',
     leans('The officer also reported that steps had been taken to trace and recapture the tiger.')
     && leans('The ministry also highlighted the impact of the West Asia conflict.')

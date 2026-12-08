@@ -818,6 +818,16 @@ is built, tested when it is, and written up here when it lands.
    with suspicion") — every sentence whole and attributed to nobody, and
    none of it a fact. No rule; taken off by hand. And strangers on social
    media as a card's lines ("One user warned…"), which has one now.
+   2 pm the same day, four taken back and each now has a rule: a company's
+   release with "Hon'ble" in its headline; one publisher's report on two of
+   its own front pages counted as two newsrooms; oil "rising" in one
+   newsroom and "extending its decline" in the other; a vacancy offered as
+   technology news on one newsroom's word. Still only caught by reading: a
+   match preview (nothing has happened yet, and no word in the headline
+   says so); a line that gives the old figure under a headline about the
+   new one ("this summer, the World Bank projected…" under "cuts growth
+   outlook"); and an agency's mark in the corner of a newsroom's picture,
+   which is in the pixels and nowhere in the page.
 16. **The clips that are going round (2026-12-07).** The owner asked for
    the videos travelling on X, Instagram and TikTok when they are the news.
    Nothing here can look at those places: none lets a stranger ask what is

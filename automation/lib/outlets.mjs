@@ -37,6 +37,9 @@ const ALIASES = {
   // The rest, spelling only
   'bbc': 'bbc', 'bbc sport': 'bbc', 'ndtv': 'ndtv', 'ndtv profit': 'ndtv', 'ndtv sports': 'ndtv',
   'espn cricinfo': 'espncricinfo', 'cricinfo': 'espncricinfo', 'espn': 'espncricinfo',
+  // …and its Indian front page, which carries the same report under the
+  // same headline: "ESPNcricinfo" and "ESPN India" were two newsrooms.
+  'espn india': 'espncricinfo', 'espn in': 'espncricinfo',
   'hindu': 'the hindu', 'thehindu': 'the hindu',
   'indian express': 'indian express', 'financial express': 'indian express',
   'wsj': 'wall street journal', 'ft': 'financial times',

@@ -74,7 +74,9 @@ const CEREMONY = '(?:' + [
   'pays?\\s+(?:floral\\s+)?(?:tribute|tributes|homage|respects|obeisance)', 'paid\\s+(?:floral\\s+)?(?:tribute|tributes|homage|respects)',
   'greets?', 'extends?\\s+(?:greetings|wishes|best wishes)', 'wishes', 'congratulat(?:es|ed)', 'lauds?', 'hails?', 'prais(?:es|ed)', 'applauds?', 'thanks?',
   // A visit to be seen making: a temple, a shrine, a memorial.
-  '(?:to\\s+)?(?:visits?|pray|prays)\\b[^,;:]{0,60}\\b(?:temple|shrine|mandir|math|mutt|gurdwara|dargah|ashram|memorial|samadhi|statue)', '(?:to\\s+)?pray',
+  '(?:to\\s+)?(?:visits?|pray|prays)\\b[^,;:]{0,60}\\b(?:temple|shrine|mandir|math|mutt|gurdwara|dargah|ashram|memorial|samadhi|statue'
+    // …or a stand at a show: "…Visits the Godrej Pavilion at India Biennale".
+    + '|pavilion|stall|expo|exhibition|biennale|trade fair|book fair)', '(?:to\\s+)?pray',
   // Their own post: "PM Modi shares 'India 2026 Wrapped' post", "…joins the trend".
   '(?:shares?|posts?)\\b[^,;:]{0,50}\\b(?:post|video|photos?|pics?|pictures?|reel|message|[Ww]rapped)', 'joins?\\b[^,;:]{0,40}\\btrend',
   'felicitat(?:es|ed)', 'offers?\\s+prayers', 'performs?\\s+(?:puja|pooja|aarti|bhoomi)', 'takes?\\s+(?:a\\s+)?holy\\s+dip',

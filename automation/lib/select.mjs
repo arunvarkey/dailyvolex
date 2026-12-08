@@ -231,6 +231,11 @@ const PRESS_RELEASE = [
   // A company's own event. A climate or security summit is news; an
   // innovation, developer or user conference is a marketing occasion.
   /\b(innovation|developer|user|partner|investor)\s+(conference|summit|day|forum)\b/i,
+  // No newsroom writes "Hon'ble" in a headline; whoever sent it out does.
+  // "Hon'ble Prime Minister Narendra Modi Visits the Godrej Pavilion at
+  // India Biennale 2026" was offered as INDIA (2026-12-08): a company's
+  // release, from a wire's paid service and a site that reprinted it.
+  /\bHon['’]?ble\b/i,
 ];
 
 export function isPressRelease(title) {
@@ -926,9 +931,11 @@ const letters = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').t
 export function oneReportOnce(items = []) {
   const byTitle = new Map();
   for (const i of items) {
-    const key = letters(i?.title);
+    // …whatever each site did to its punctuation: one printed "Hon'ble"
+    // and the other "Honble", and that was two reports.
+    const key = letters(i?.title).replace(/ /g, '');
     // A few words can be two newsrooms' own: "Sensex ends higher".
-    if (key.length < 30) { byTitle.set(Symbol('own'), [i]); continue; }
+    if (letters(i?.title).length < 30) { byTitle.set(Symbol('own'), [i]); continue; }
     byTitle.set(key, [...(byTitle.get(key) || []), i]);
   }
   const reporting = [], reprints = [];
@@ -1227,6 +1234,16 @@ export function rankEligible(items, { now = Date.now(), maxAgeHours = 24,
      one shown (bestWording). */
   const stories = [];
   for (const c of cluster(fresh)) {
+    /* A price that one newsroom has rising and another falling is a price
+       still moving: "Oil prices rise as Hormuz shipping risk outweighs
+       surplus concern" and "Oil extends decline as surplus concern outweighs
+       Hormuz shipping risk" were one story with two newsrooms behind it
+       (2026-12-08). They are the same market at two times of day, and a
+       card pinned now is wrong by the time it is read. */
+    if (movesBothWays(c.items.map(i => i.title))) {
+      if (rejected) for (const i of c.items) rejected.push({ reason: 'a price still moving', title: i.title, source: i.source });
+      continue;
+    }
     if (c.items.every(i => publicity(i.title))) {
       if (rejected) for (const i of c.items) rejected.push({ reason: 'a government’s publicity', title: i.title, source: i.source });
       continue;
@@ -1236,6 +1253,15 @@ export function rankEligible(items, { now = Date.now(), maxAgeHours = 24,
   return rankClusters(stories, { now, weights });
 }
 export const publicity = title => isPublicity(title, { abroad: namesAbroad, home: namesHome });
+
+const A_PRICE = /\b(?:oil|crude|brent|gold|silver|copper|prices?|shares?|stocks?|equities|sensex|nifty|rupee|dollar|yen|euro|pound|bitcoin|crypto|yields?|bonds?|index|indices|markets?|futures)\b/i;
+const GOES_UP = /\b(?:rises?|rose|climbs?|climbed|gains?|gained|jumps?|jumped|surges?|surged|rall(?:y|ies|ied)|rebounds?|rebounded|higher|advances?|soars?|soared|extends?\s+(?:gains|rally|rise))\b/i;
+const GOES_DOWN = /\b(?:falls?|fell|declines?|declined|drops?|dropped|slips?|slipped|slides?|slid|sinks?|sank|tumbles?|tumbled|lower|retreats?|eases?|eased|dips?|dipped|plunges?|plunged|extends?\s+(?:decline|losses|fall|slide))\b/i;
+export function movesBothWays(titles = []) {
+  const way = t => (A_PRICE.test(t) ? (GOES_UP.test(t) ? 1 : 0) - (GOES_DOWN.test(t) ? 1 : 0) : 0);
+  const ways = (titles || []).map(t => way(String(t || '')));
+  return ways.includes(1) && ways.includes(-1);
+}
 
 export function selectStories(items, { history = [], count = 3, now = Date.now(),
                                        minSources = 1, maxAgeHours = 24,
@@ -1414,6 +1440,12 @@ const ITS_OWN_NEWS = new RegExp('\\b(?:launch(?:es|ed)?|unveil(?:s|ed)?|announc(
      wire's paid service — and, cut to fit, as a name and two job titles. */
   + '|\\bjoins?\\b.{1,60}\\bas (?:an? |its |the )?(?:\\w+ ){0,2}(?:advis[eo]r|director|partner|ceo|cto|cfo|coo|chair\\w*|president|head|member|officer|ambassador)\\b'
   + '|\\b(?:appoints?|names?|ropes in|onboards?|elevates?)\\b.{1,60}\\bas (?:an? |its |the )?(?:\\w+ ){0,3}(?:advis[eo]r|director|partner|ceo|cto|cfo|coo|chair\\w*|president|head|member|officer|ambassador)\\b', 'i');
+/* Nor a job somebody is advertising: "Anthropic offering Indians up to Rs
+   7.7 crore for AI research role, H-1B sponsorship possible" was offered as
+   TECHNOLOGY on one newsroom's word (2026-12-08). It is a vacancy, read off
+   the employer's own page. */
+const A_VACANCY = new RegExp('\\b(?:offer(?:s|ing|ed)?|pay(?:s|ing)?)\\b.{0,60}\\b(?:for|to)\\b.{0,40}\\b(?:roles?|jobs?|positions?|posts?|engineers?|interns?|freshers|graduates)\\b'
+  + '|\\b(?:is|are|now)\\s+hiring\\b|\\bhiring\\s+(?:for|in|across)\\b|\\bjob\\s+openings?\\b|\\bopenings?\\s+for\\b|\\b(?:salary|package)\\s+(?:of|up\\s+to)\\b', 'i');
 /* Nor a notice of something held: "Health camp, mass feeding organised to
    mark Kamala Haris’s mother’s birthday" was offered as HEALTH. */
 const A_NOTICE = /\b(?:organi[sz]ed|held|conducted|observed|celebrated|distributed)\b.{0,40}\b(?:to mark|on the occasion of|in memory of)\b|\b(?:to mark|on the occasion of)\b.{0,60}\b(?:birthday|birth anniversary|anniversary|jayanti)\b/i;
@@ -1446,7 +1478,8 @@ const THE_YEAR_LOOKED_BACK_ON = /\b(?:wonders|moments|stories|highlights|discove
 export function standsOnOneNewsroom(title, sources = []) {
   const t = String(title || '');
   if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t) || EXPLAINS.test(t)
-      || AMONG_THEMSELVES.test(t) || A_NOTICE.test(t) || WHAT_IT_IS_HOPED.test(t) || THE_YEAR_LOOKED_BACK_ON.test(t)) return false;
+      || AMONG_THEMSELVES.test(t) || A_NOTICE.test(t) || WHAT_IT_IS_HOPED.test(t) || THE_YEAR_LOOKED_BACK_ON.test(t)
+      || A_VACANCY.test(t)) return false;
   if ((sources || []).some(n => PRINTS_ANNOUNCEMENTS.test(String(n || '').trim()))) return false;
   return !(sources || []).some(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner));
 }
