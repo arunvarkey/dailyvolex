@@ -962,10 +962,20 @@ is built, tested when it is, and written up here when it lands.
    offer that evening, nine had no second card and two had only another
    newsroom's headline — and in eight of those eleven every report's
    address was an aggregator's, which is not read (`lib/reading.mjs`,
-   `isRoundabout`). *Next:* find the article behind an aggregator's address
-   (try it on a runner first — nothing here can reach one), so those
-   stories are read like the rest; then count remarks by kind each week and
-   say what changed because of them.
+   `isRoundabout`). *Done the same evening:* the article behind an
+   aggregator's address is found (`lib/roundabout.mjs`) and read, and a
+   feed's address is no longer cut at 400 letters — which had made the
+   address of nothing out of 196 of that hour's 645. Asked from a runner
+   (`probe-roundabout`): all 31 addresses asked about were found, and 13 of
+   40 stories that had no address but an aggregator's could then be read.
+   The other 27: Reuters and AP refuse a machine (not asked about any
+   more), Dawn, the Guardian and NDTV answer 403, and a PTI page is not
+   recognised as an article. *Next:* (a) Dawn's own feed, if a runner can
+   reach it — a feed's summary is a second card even where the page is
+   refused; (b) what a PTI page looks like, so it is read; (c) a wire's
+   report as another newsroom printed it, where the wire's own page is
+   refused; (d) count remarks by kind each week and say what changed
+   because of them.
 
 ## What still grows
 
