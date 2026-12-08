@@ -135,7 +135,11 @@ async function cmdReoffer() {
     try { edition = await load(ROOT, stale.edition); } catch { continue; }      // pruned: nothing to show
     // A correction's offer carries who asked for it, which is not on disk.
     if (edition.kind === 'correction' || validate(edition).length) continue;
-    const issue = approvalIssue(edition, { ...repoSlug(), sha: stale.sha, read });
+    /* One offer that cannot be written must not leave the others showing
+       what is no longer so: it is said, and the rest are rewritten. */
+    let issue;
+    try { issue = approvalIssue(edition, { ...repoSlug(), sha: stale.sha, read }); }
+    catch (err) { console.log(`::warning::#${stale.number} (${stale.edition}) could not be rewritten: ${err.message}`); continue; }
     update.push({ number: stale.number, edition: stale.edition, sha: stale.sha, title: issue.title, body: issue.body });
     console.log(`#${stale.number} (${stale.edition}) is rewritten at ${stale.sha.slice(0, 7)}`);
   }

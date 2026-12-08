@@ -303,10 +303,32 @@ function dailyIssueAt(edition, { raw, read }, detail) {
 }
 
 /* ── A breaking story the watch caught ────────────────────────── */
+/* An offer whose story has been taken back (lib/edition.mjs, withdraw).
+ *
+ * It has no post left, so there is nothing to show and nothing an approval
+ * could name. It still has to be an issue that says so — and that carries
+ * the edition's address at this commit, which is how an offer is known to
+ * be up to date. On 2026-12-08 a breaking story was withdrawn and the
+ * rewriting of offers stopped dead on it ("reading 'files'"), leaving the
+ * evening's offer showing three stories that had been taken back too. */
+function withdrawnIssue(edition, s, { raw }) {
+  return {
+    title: `Withdrawn — ${String(s?.display || s?.headline || 'story').slice(0, 60)}`,
+    body: join([
+      `**${s?.display || s?.headline || 'This story'}** has been taken off offer${s?.withdrawn ? `: ${s.withdrawn}` : ''}.`,
+      '',
+      'There is nothing here to approve, and nothing was posted. Close this issue.',
+      '',
+      `<sub>[the edition as it stands](${raw(`data/editions/${edition.id}/edition.json`)})</sub>`,
+    ]),
+  };
+}
+
 function breakingIssue(edition, { raw, read }) {
   const section = edition.sections[0];
   const carousel = section.posts.find(p => p.kind === 'carousel');
   const s = section.stories[0];
+  if (!carousel) return withdrawnIssue(edition, s, { raw });
   // How old the story is matters more here than anywhere else: the watch runs
   // every fifteen minutes and a "breaking" card about something from this
   // morning is not breaking.

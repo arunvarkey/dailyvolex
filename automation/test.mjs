@@ -8405,6 +8405,15 @@ ok('and the word above the headline follows the desk',
     !stands('A bee that makes plastic & a cosmic treasure trove: The scientific wonders of 2026', ['Times of India'])
     && !stands('Year-ender: the ten biggest discoveries in space', ['The Hindu'])
     && stands('Webb telescope finds water vapour around a rocky planet', ['The Hindu']));
+  ok('an offer whose story was taken back says so, and can still be told to be up to date', (() => {
+    const story = { headline: 'Modi At Moga Rally: BJP-SAD Alliance\'s First Big Show', display: 'Modi At Moga Rally: BJP-SAD Alliance\'s First Big Show', source: 'A · B',
+      withdrawn: 'a government’s publicity' };
+    const edition = { id: '2026-12-08-breaking-1030', kind: 'breaking', sections: [{ id: 'india', label: 'INDIA', stories: [story], posts: [] }] };
+    const issue = approvalIssue(edition, { owner: 'o', repo: 'r', sha: 'a'.repeat(40), read: () => '' });
+    return /^Withdrawn — Modi At Moga Rally/.test(issue.title) && /taken off offer: a government’s publicity/.test(issue.body)
+      && /nothing here to approve/.test(issue.body) && !/\/approve/.test(issue.body)
+      && issue.body.includes(`raw.githubusercontent.com/o/r/${'a'.repeat(40)}/data/editions/2026-12-08-breaking-1030/`);
+  })());
   ok('“The officer also reported…” opens nothing',
     leans('The officer also reported that steps had been taken to trace and recapture the tiger.')
     && leans('The ministry also highlighted the impact of the West Asia conflict.')
