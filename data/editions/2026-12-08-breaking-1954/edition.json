@@ -1,0 +1,415 @@
+{
+  "id": "2026-12-08-breaking-1954",
+  "kind": "breaking",
+  "builtAt": "2026-12-08T19:54:02.854Z",
+  "pool": 1810,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1810,
+    "published": 1,
+    "refused": 1676,
+    "consideredNotChosen": 133,
+    "byRule": {
+      "older than the window": {
+        "count": 1636,
+        "samples": [
+          {
+            "title": "World on borrowed time with AI safety, Microsoft warns",
+            "source": "BBC News"
+          },
+          {
+            "title": "Far right takes power in German state for first time since World War Two",
+            "source": "BBC News"
+          },
+          {
+            "title": "Estonia questions whether Nato ready to fend off Russian threat by 2030",
+            "source": "BBC News"
+          },
+          {
+            "title": "French right-winger Lisnard shakes up presidential race and challenges front-runners",
+            "source": "BBC News"
+          },
+          {
+            "title": "North Koreans told to use app to donate for warships",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ethiopian athlete Frehiwot Gesese found killed at home",
+            "source": "BBC News"
+          },
+          {
+            "title": "Two years after Assad, optimism gives way to realism in Syria",
+            "source": "BBC News"
+          },
+          {
+            "title": "Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 28,
+        "samples": [
+          {
+            "title": "Utah judge throws out murder case against man who spent decades on death row",
+            "source": "AP News"
+          },
+          {
+            "title": "Arsenal vs Real Madrid: Champions League – Teams, predictions, lineups, TV",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Can evening courts solve pendency?",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Seven highways in Bengaluru South district record 1,034 deaths in four years",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Education is key to women empowerment: VIT executive director",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Avoid blacklisted judges for arts festival: Minister",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Woman Gang-Raped Near Kolkata, Suspects Caught While Assaulting Another",
+            "source": "NDTV"
+          },
+          {
+            "title": "Over 40 Lakh Voters May Not Make It To Delhi's Final Electoral Roll",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "not news": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "MPs vote on spending £3bn on first stage of restoring parliament – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "WATCH: US fighter jet is refuelled during patrol over Middle East",
+            "source": "Dawn"
+          },
+          {
+            "title": "Connor McDavid’s wife Lauren Kyle turns heads alongside Celeste Desjardins",
+            "source": "Times of India"
+          },
+          {
+            "title": "Johnson & Johnson’s 2026 Enterprise Business Review: CEO and CFO opening remarks",
+            "source": "Johnson & Johnson"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Scam Centers Are Making Cambodia Border Feud Worse",
+            "source": "Mint"
+          },
+          {
+            "title": "ChatGPT Told Alleged Canada Mass Shooter She’d Be ‘Worshipped’",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Modi and Sukhbir Singh Badal hold joint rally after BJP-Akali Dal alliance renewal for Punjab polls",
+            "source": "India Today"
+          },
+          {
+            "title": "Prime Minister Modi addresses joint SAD and BJP rally in Moga ahead of Punjab elections",
+            "source": "India Today"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "A man bought an old doorstop for a few pounds in Bradford in the 1970s, and decades later his grandson le",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Opinion | How a surprising country became a model of economic growth",
+            "source": "The Washington Post"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Penn State Health hospitals earn high rankings for maternity care",
+            "source": "Penn State Health News"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 31,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 7,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 36,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 17,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Frank Miller, comics icon behind Sin City and Batman: The Dark Knight Returns, dies at 69",
+          "display": "Frank Miller, comics icon behind Sin City and Batman: The Dark Knight Returns, dies at 69",
+          "original": "Frank Miller, comics icon behind Sin City and Batman: The Dark Knight Returns, dies at 69",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "Frank Miller, comics icon behind Sin City and Batman: The Dark Knight Returns, dies at 69",
+                "link": "https://www.scmp.com/news/world/united-states-canada/article/3377351/frank-miller-comics-icon-behind-batman-dark-knight-returns-and-sin-city-dies-69",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC News",
+                "title": "Batman and Daredevil comic book author Frank Miller dies at 69",
+                "link": "https://www.bbc.co.uk/news/articles/crgj3p5z121eo?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "France 24",
+                "title": "Prolific comic book artist and filmmaker Frank Miller dies at 69",
+                "link": "https://www.france24.com/en/culture/20261208-prolific-comic-book-artist-and-filmmaker-frank-miller-dies-age-69",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Frank Miller, creator of 'Sin City', 'Batman: The Dark Knight Returns' and '300', dies at 69",
+                "link": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/frank-miller-creator-of-sin-city-batman-the-dark-knight-returns-and-300-dies-at-69-brother-steve-miller-says-my-little-brother-showed-me-how-dreams-are-accomplished/articleshow/136571224.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; Times of India reports it as somebody’s claim: “Frank Miller, creator of 'Sin City', 'Batman: The Dark Knight Returns' and '300', dies at 69”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · France 24 · South China Morning Post",
+          "sourceNames": [
+            "BBC News",
+            "France 24",
+            "South China Morning Post",
+            "Times of India"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of France (France Médias Monde)",
+            "Alibaba Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "GB",
+            "FR",
+            "HK",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/news/world/united-states-canada/article/3377351/frank-miller-comics-icon-behind-batman-dark-knight-returns-and-sin-city-dies-69",
+          "summary": "Best known for his acclaimed comic book series, including Sin City and 300, Miller died from a cardiovascular-related condition, his family said in a statement.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Best known for his acclaimed comic book series, including Sin City and 300, Miller died from a cardiovascular-related condition, his family said in a statement.",
+            "Frank Miller, the acclaimed cartoonist and comic book writer who wrote stories for the Batman and Daredevil series, has died at the age of 69.",
+            "\"My little brother showed me how dreams are accomplished,\" his brother, Steve Miller, wrote."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "Tributes have poured in across social media, with one fellow comic book writer describing him as \"the most singular, dynamic and influential creator of an era\".",
+              "Miller, who was born in Maryland in 1957 and raised in Vermont, created works for both the Marvel and DC superhero universe, as well as his own works which were highly sought after in Hollywood.",
+              "Miller began working as a professional comic book artist as a teenager."
+            ]
+          ],
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/09/230d543b-e3d8-417b-8e5f-4de07156bdd6_c18516da.jpg?itok=W1FUKTHZ&v=1796758278",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/crgj3p5z121eo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/b84e/live/eb52aa90-f32c-11f1-a094-5fdc692f3e33.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1IaWxKVElNaFlqTTNvX3dHM0JuZHluVGVFSnN3c1RIRjZFMEJWRnppcUR0anhOUmpLUk5tQi1kbWd1VkViQ0MwYlpSQWhTb1pQT19Ra1BBQVpDbWs?oc=5",
+              "source": "BBC",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.france24.com/en/culture/20261208-prolific-comic-book-artist-and-filmmaker-frank-miller-dies-age-69",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/13baec3a-f333-11f1-84a3-7347ce762d59/w:1024/p:16x9/e9ce6c01809dfc01b9aeec9db6a7e8a8f7b572fa.jpg"
+            },
+            {
+              "link": "https://www.scmp.com/news/world/united-states-canada/article/3377351/frank-miller-comics-icon-behind-batman-dark-knight-returns-and-sin-city-dies-69",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/09/230d543b-e3d8-417b-8e5f-4de07156bdd6_c18516da.jpg?itok=W1FUKTHZ&v=1796758278"
+            }
+          ],
+          "published": "2026-12-08T19:31:30.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 11.85,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/crgj3p5z121eo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/b84e/live/eb52aa90-f32c-11f1-a094-5fdc692f3e33.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Frank Miller, comics icon behind Sin City and Batman: The Dark Knight Returns, dies at 69”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Frank Miller, comics icon behind Sin City and Batman: The Dark Knight Returns, dies at 69",
+          "files": [
+            "data/editions/2026-12-08-breaking-1954/world/1/slide-1.jpg",
+            "data/editions/2026-12-08-breaking-1954/world/1/slide-2.jpg",
+            "data/editions/2026-12-08-breaking-1954/world/1/slide-3.jpg",
+            "data/editions/2026-12-08-breaking-1954/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-breaking-1954/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-breaking-1954/world/1/alt.json",
+          "caption": "data/editions/2026-12-08-breaking-1954/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Frank Miller, comics icon behind Sin City an…\" — The headline states this as fact; Times of India reports it as somebody’s claim: “Frank Miller, creator of 'Sin City', 'Batman: The Dark Knight Returns' and '300', dies at 69”.",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
