@@ -100,7 +100,8 @@ export function record(feedback, { edition = null, editionId = '', words = '', e
   const what = said(words);
   if (!what) throw new Error('these are not feedback words');
   const at = new Date(now).toISOString();
-  const more = clean(extra).slice(0, MOST_WORDS);
+  // On one line: it is shown under the post, between other lines.
+  const more = clean(extra).replace(/\s+/g, ' ').slice(0, MOST_WORDS);
   const note = [what.note, more].filter(Boolean).join(what.note && more ? ' — ' : '');
   const entry = {
     id: `${at.replace(/[-:.TZ]/g, '').slice(0, 14)}-${what.post || 'edition'}`,

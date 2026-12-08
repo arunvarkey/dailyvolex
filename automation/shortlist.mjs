@@ -35,6 +35,7 @@ import { passedOn } from './lib/share.mjs';
 import { documentFrequency, sharesSubject, isRepeat, keyWords, promisesAnAnswer } from './lib/select.mjs';
 import { whoToRead, secondCardFor } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
+import { finder } from './lib/roundabout.mjs';
 import { footageOf } from './lib/embed.mjs';
 import { citesANewsroom } from './lib/voice.mjs';
 import { readBeat } from './lib/beat.mjs';
@@ -416,6 +417,7 @@ async function main() {
     return hit ? hit.title : null;
   };
 
+  const articleAt = new Map();
   const toStory = c => {
     const h = makeHeadline(c.lead.title);
     const desk = deskOfCluster(c);
@@ -507,7 +509,10 @@ async function main() {
          Deduplicated and capped, because this is a list of things to fetch. */
       sources: [...new Map((c.items || [])
         .filter(i => i.link)
-        .map(i => [i.link, { link: i.link, source: i.source, feedImage: i.feedImage || null }]))
+        .map(i => [i.link, { link: i.link, source: i.source, feedImage: i.feedImage || null,
+          // The article's own address, where the link is an aggregator's and
+          // the article was found behind it (lib/roundabout.mjs).
+          ...(articleAt.get(i.link) ? { article: articleAt.get(i.link) } : {}) }]))
         .values()].slice(0, 4),
       published: c.newest ? new Date(c.newest).toISOString() : null,
       topic: c.lead.topic,
@@ -530,13 +535,21 @@ async function main() {
   const toRead = sections ? sections.flatMap(s => s.clusters) : chosen;
   let readNote = null;
   if (!FLAG('no-read') && toRead.length) {
+    /* A story told only through an aggregator's feeds has only the
+       aggregator's address, which is not the article. The article behind
+       it is found (lib/roundabout.mjs) — a few, one at a time, and never
+       from fixtures, which ask nobody. --no-roundabout turns it off. */
+    const find = FLAG('fixtures') || FLAG('no-roundabout') ? null : finder();
     const results = await readStories(
       toRead.map((c, i) => ({ key: i, tries: whoToRead(c) })),
       FLAG('fixtures')
         ? { fetchImpl: await pagesFromFixtures(join(HERE, 'fixtures', 'pages')) }
         // Kept for the run: the photograph is on the same page (lib/pages.mjs).
-        : { cacheDir: join(ROOT, 'work', 'pages') });
+        : { cacheDir: join(ROOT, 'work', 'pages'), find });
     toRead.forEach((c, i) => { c.article = results.get(i)?.article || null; });
+    // Where each was found, for the picture, which is on the same page.
+    for (const r of results.values()) for (const [from, to] of r?.found || []) articleAt.set(from, to);
+    if (find) log(`\nthe article behind an aggregator’s address: ${articleAt.size} found, ${find.count()} asked about`);
     /* The clips that are going round, where a newsroom has set one into its
        report (lib/footage.mjs) — and, of a post on X, whether it holds a
        video (lib/embed.mjs). For the owner's screens only. A build from

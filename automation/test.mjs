@@ -8543,7 +8543,7 @@ ok('and the word above the headline follows the desk',
         corroboration: 2, details: [], summaryFrom: null, sources: [{ link: 'https://news.google.com/rss/articles/abc' }, { link: 'https://www.dawn.com/news/1' }] }],
       posts: [{ id: 'india-14', kind: 'carousel', story: 'Bangladesh summons India diplomat over alleged drone incursion', files: ['a.jpg', 'b.jpg'] }] }] };
     const now = Date.parse('2026-12-08T16:30:00Z');
-    const one = F.record({ said: [] }, { edition, words: '/feedback india-14 no details', extra: 'only the headline', issue: 161, now });
+    const one = F.record({ said: [] }, { edition, words: '/feedback india-14 no details', extra: 'only\n\n the   headline\n', issue: 161, now });
     const two = F.record(one.feedback, { edition, words: '/feedback india-99 picture', now: now + 60000 });
     const e = one.entry;
     let full = { said: [] };
@@ -8608,6 +8608,68 @@ ok('and the word above the headline follows the desk',
       && broken.url === null && broken.why === 'boom' && refused.url === null && /429/.test(refused.why)
       && unsigned.url === null && /no signature/.test(unsigned.why) && sentOn.url === DAWN
       && (await R.articleBehind(DAWN)).url === null;
+  })());
+}
+
+/* ── …and reading it (2026-12-08) ─────────────────────────────── */
+{
+  const R = await import('./lib/roundabout.mjs');
+  const { readStory: read1, readStories: readAll } = await import('./lib/reading.mjs');
+  const { parseFeed: parse } = await import('./lib/rss.mjs');
+  const { articlePhotos: photos } = await import('./render.mjs');
+  const LONG = 'https://news.google.com/rss/articles/CBMi' + 'Qx'.repeat(260) + '?oc=5';
+  ok('an address in a feed is kept whole, however long — and a headline is still cut', (() => {
+    const xml = `<rss><channel><item><title>${'A very long headline '.repeat(40)} - Dawn</title><link>${LONG}</link><pubDate>Tue, 08 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>`;
+    const [item] = parse(xml, { name: 'Google News', topic: 'world', aggregator: true });
+    return item.link === LONG && item.link.length > 500 && item.title.length <= 400;
+  })());
+  const ARTICLE = 'https://www.dawn.com/news/1999999/bangladesh-summons-india-diplomat';
+  const page = `<html><head><meta property="og:image" content="https://i.dawn.com/large/2026/12/abc.jpg"></head><body><article>
+    <p>Bangladesh on Tuesday summoned the acting Indian high commissioner in Dhaka over what it called a drone incursion near the border at Benapole.</p>
+    <p>The foreign ministry said the drone had crossed about two kilometres into Bangladeshi territory on Sunday night before turning back.</p>
+    <p>India’s external affairs ministry said it was looking into the report and that the two border forces were in touch.</p>
+    <p>Dhaka handed over a protest note and asked that such flights stop, an official at the ministry told reporters afterwards.</p>
+    <p>Relations between the two neighbours have been strained since the change of government in Dhaka two years ago.</p>
+    <p>The two countries share a border of more than four thousand kilometres, much of it fenced on the Indian side.</p></article></body></html>`;
+  const web = (seen = []) => async url => { seen.push(String(url));
+    return String(url) === ARTICLE ? { ok: true, status: 200, url: ARTICLE, text: async () => page } : { ok: false, status: 404, url: String(url), text: async () => '' }; };
+  ok('a story told only through an aggregator is read, once the article behind its address is found', await (async () => {
+    const seen = [];
+    const tries = [{ link: 'https://news.google.com/rss/articles/CBMiREUTERS?oc=5', title: 'x', source: 'Reuters' },
+      { link: LONG, title: 'Bangladesh summons India diplomat over alleged drone incursion', source: 'Dawn' }];
+    const asked = [];
+    const find = async link => { asked.push(link); return link === LONG ? { url: ARTICLE, how: 'asked' } : { url: null, why: 'its page said 400' }; };
+    const got = await read1(tries, { fetchImpl: web(seen), find });
+    const without = await read1(tries, { fetchImpl: web() });
+    const lost = await read1([tries[1]], { fetchImpl: web(), find: async () => ({ url: null, why: 'its page said 400' }) });
+    return got.article && got.article.paragraphs.length >= 2 && got.article.source === 'Dawn' && got.article.at === ARTICLE
+      && got.found.length === 1 && got.found[0][0] === LONG && got.found[0][1] === ARTICLE
+      // The newsroom that refuses to be read is not asked about, and nothing but the article is opened.
+      && asked.join() === LONG && seen.join() === ARTICLE
+      && got.tried.some(t => /does not let its articles be read/.test(t.why))
+      && without.article === null && without.tried.every(t => /an aggregator’s link, not the article/.test(t.why))
+      && lost.article === null && /was not found \(its page said 400\)/.test(lost.tried[0].why);
+  })());
+  ok('the aggregator is asked one at a time, a few times, and not at all once it is refusing', await (async () => {
+    const link = n => `https://news.google.com/rss/articles/CBMiAAAA${n}`;
+    let live = 0, most = 0, calls = 0;
+    const slow = async (url) => { calls++; live++; most = Math.max(most, live); await new Promise(r => setTimeout(r, 2)); live--;
+      return /batchexecute/.test(url) ? { ok: true, status: 200, url, text: async () => ")]}'\n\n" + JSON.stringify([['wrb.fr', 'Fbv4je', JSON.stringify(['garturlres', ARTICLE, 1])]]) }
+        : { ok: true, status: 200, url, text: async () => '<div data-n-a-sg="S" data-n-a-ts="1"></div>' }; };
+    const f = R.finder({ fetchImpl: slow, most: 3, gapMs: 0 });
+    const got = await Promise.all([1, 2, 3, 4, 1].map(n => f(link(n))));
+    const refusing = R.finder({ fetchImpl: async url => ({ ok: false, status: 429, url, text: async () => '' }), most: 20, gapMs: 0 });
+    const no = []; for (let n = 1; n <= 6; n++) no.push(await refusing(link(n)));
+    return most === 1 && f.count() === 3 && got.slice(0, 3).every(g => g.url === ARTICLE) && got[4].url === ARTICLE
+      && got[3].url === null && /enough has been asked/.test(got[3].why) && calls === 6
+      && refusing.count() === 3 && /is refusing/.test(no[5].why) && no.every(x => x.url === null)
+      && R.willNotBeRead('Reuters') && R.willNotBeRead('AP News') && !R.willNotBeRead('Dawn') && !R.willNotBeRead('The Hindu');
+  })());
+  ok('and its picture is looked for on the article, not on the way to it', await (async () => {
+    const seen = [];
+    const story = { source: 'Dawn', sources: [{ link: LONG, source: 'Dawn', article: ARTICLE }] };
+    const got = await photos(story, { fetchImpl: web(seen) });
+    return seen.includes(ARTICLE) && !seen.some(u => /news\.google\.com/.test(u)) && got.some(p => /i\.dawn\.com/.test(p.url));
   })());
 }
 

@@ -119,3 +119,45 @@ export async function articleBehind(link, { fetchImpl = fetch, timeoutMs = 6000 
   if (inside) return { url: inside, how: 'in the name' };
   return askWhere(name, { fetchImpl, timeoutMs });
 }
+
+/* Newsrooms that answer a machine's request for an article with a refusal
+   (asked from a runner on 2026-12-08: 401 and 403), or keep their articles
+   behind a wall. Finding the address of an article that will not be opened
+   is two requests to the aggregator for nothing. */
+const WILL_NOT_BE_READ = /^(?:reuters|ap news|ap|associated press|bloomberg|bloomberg\.com|wsj|the wall street journal|wall street journal|financial times|ft)$/i;
+export const willNotBeRead = source => WILL_NOT_BE_READ.test(String(source || '').trim());
+
+/* One finder for a whole run: asks one at a time with a pause between, at
+   most `most` times, remembers what it was told, and stops asking for the
+   rest of the run once the aggregator has refused three times running —
+   after which every answer is "not found", and the run goes on as it
+   always has. Returns an async link → { url, how } | { url: null, why }. */
+export function finder({ fetchImpl = fetch, most = 40, gapMs = 250, timeoutMs = 6000,
+                         wait = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
+  const told = new Map();
+  let line = Promise.resolve(), asked = 0, refusals = 0;
+  const find = link => {
+    if (told.has(link)) return told.get(link);
+    const answer = (async () => {
+      const inside = inTheName(link);
+      if (inside) return { url: inside, how: 'in the name' };
+      if (!nameIn(link)) return { url: null, why: 'not an aggregator’s address' };
+      // Its turn in the line, whatever happened to the one before.
+      const turn = line.then(async () => {
+        if (refusals >= 3) return { url: null, why: 'the aggregator is refusing, and is not asked again this run' };
+        if (asked >= most) return { url: null, why: 'enough has been asked of the aggregator for one run' };
+        if (asked) await wait(gapMs);
+        asked++;
+        const got = await articleBehind(link, { fetchImpl, timeoutMs });
+        refusals = got.url ? 0 : /said (?:429|403|5\d\d)|was (?:429|403|5\d\d)/.test(got.why || '') ? refusals + 1 : refusals;
+        return got;
+      });
+      line = turn.catch(() => null);
+      return turn;
+    })().catch(err => ({ url: null, why: String(err?.message || err).slice(0, 80) }));
+    told.set(link, answer);
+    return answer;
+  };
+  find.count = () => asked;
+  return find;
+}

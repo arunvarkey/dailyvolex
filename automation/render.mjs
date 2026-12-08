@@ -191,7 +191,9 @@ export async function articlePhotos(story, { fetchImpl, pages = null } = {}) {
   const out = [];
   const refused = [];
   for (const c of carriersOf(story)) {
-    const got = await imageFromArticle(c.link,
+    // The article's own address where the link is an aggregator's
+    // (lib/roundabout.mjs): the picture is on the article, not on the way to it.
+    const got = await imageFromArticle(c.article || c.link,
       { source: c.source || story.source, ...(fetchImpl ? { fetchImpl } : {}),
         // The page as it was read a moment ago for its text, if it was.
         ...(pages ? { cacheDir: pages } : {}) });

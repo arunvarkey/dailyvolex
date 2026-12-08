@@ -21,6 +21,7 @@ import { join } from 'node:path';
 import { fetchPage, isRoundabout } from './pages.mjs';
 import { articleFrom } from './articletext.mjs';
 import { clipsIn } from './footage.mjs';
+import { willNotBeRead } from './roundabout.mjs';
 
 /* Four, not two: "more details of each story" is only possible for a story
    whose article was read, and a second card was all that two tries had to
@@ -36,9 +37,12 @@ const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } 
  *   tried    [{ source, link, why }] — every one that gave nothing, and why
  */
 export async function readStory(tries, { fetchImpl, cacheDir = null, timeoutMs = 8000, most = MOST_TRIES,
-                                         busy = new Map(), trace = false } = {}) {
+                                         busy = new Map(), trace = false, find = null } = {}) {
   const tried = [];
   const asked = new Set();
+  // The articles found behind aggregators' addresses (lib/roundabout.mjs):
+  // [aggregator's address, the article's own]. The picture is on that page too.
+  const found = [];
   // The posts set into the pages that were opened, whether or not a page
   // gave an article: lib/footage.mjs. For the owner's eye only.
   const clips = [];
@@ -48,33 +52,47 @@ export async function readStory(tries, { fetchImpl, cacheDir = null, timeoutMs =
     if (!t?.link || asked.has(t.link)) continue;
     // An aggregator's link is to a page that sends a browser on to the
     // article. There is no article on it to read.
-    if (isRoundabout(t.link)) { tried.push({ source: t.source, link: t.link, why: 'an aggregator’s link, not the article' }); continue; }
+    // …unless the article behind it can be found (`find`), and its
+    // newsroom is one that lets an article be read.
+    let at = t.link;
+    if (isRoundabout(t.link)) {
+      if (!find) { tried.push({ source: t.source, link: t.link, why: 'an aggregator’s link, not the article' }); continue; }
+      if (willNotBeRead(t.source)) { tried.push({ source: t.source, link: t.link, why: 'a newsroom that does not let its articles be read' }); continue; }
+      let where;
+      try { where = await find(t.link); } catch (err) { where = { url: null, why: String(err?.message || err) }; }
+      if (!where?.url || isRoundabout(where.url)) {
+        tried.push({ source: t.source, link: t.link, why: `an aggregator’s link, and the article behind it was not found (${where?.why || 'no answer'})` });
+        continue;
+      }
+      at = where.url;
+      found.push([t.link, at]);
+    }
     asked.add(t.link);
     // One page at a time from any one site.
-    const host = hostOf(t.link);
+    const host = hostOf(at);
     const before = busy.get(host) || Promise.resolve();
     let done;
     busy.set(host, new Promise(r => { done = r; }));
     await before;
     let page;
-    try { page = await fetchPage(t.link, { ...(fetchImpl ? { fetchImpl } : {}), cacheDir, timeoutMs }); }
-    catch (err) { page = { ok: false, html: '', url: t.link, error: String(err?.message || err) }; }
+    try { page = await fetchPage(at, { ...(fetchImpl ? { fetchImpl } : {}), cacheDir, timeoutMs }); }
+    catch (err) { page = { ok: false, html: '', url: at, error: String(err?.message || err) }; }
     finally { done(); }
     if (!page.ok) { tried.push({ source: t.source, link: t.link, why: page.error || 'not read' }); continue; }
     if (isRoundabout(page.url)) { tried.push({ source: t.source, link: t.link, why: 'sent on to a page that is not the article' }); continue; }
     for (const c of clipsIn(page.html)) if (!seenClip(c)) clips.push({ ...c, page: t.source || hostOf(t.link) });
     const got = articleFrom(page.html, { title: t.title, url: page.url, trace });
     if (!got.paragraphs.length) { tried.push({ source: t.source, link: t.link, why: got.why || 'no article found' }); continue; }
-    return { article: { ...got, link: t.link, source: t.source || null }, tried, clips };
+    return { article: { ...got, link: t.link, source: t.source || null, ...(at !== t.link ? { at } : {}) }, tried, clips, found };
   }
-  return { article: null, tried, clips };
+  return { article: null, tried, clips, found };
 }
 
 /* Every story. `jobs` is [{ key, tries }]; the answer is a Map from key to
    what readStory returned. A story not reached before the clock ran out is
    in the Map with `late: true` and no article. */
 export async function readStories(jobs, { fetchImpl, cacheDir = null, timeoutMs = 8000, concurrency = 6,
-                                          budgetMs = 90_000, now = () => Date.now(), trace = false } = {}) {
+                                          budgetMs = 90_000, now = () => Date.now(), trace = false, find = null } = {}) {
   const out = new Map();
   const queue = [...(jobs || [])];
   const until = now() + budgetMs;
@@ -82,7 +100,7 @@ export async function readStories(jobs, { fetchImpl, cacheDir = null, timeoutMs 
   const worker = async () => {
     for (let job = queue.shift(); job; job = queue.shift()) {
       if (now() >= until) { out.set(job.key, { article: null, tried: [], late: true }); continue; }
-      try { out.set(job.key, await readStory(job.tries, { fetchImpl, cacheDir, timeoutMs, busy, trace })); }
+      try { out.set(job.key, await readStory(job.tries, { fetchImpl, cacheDir, timeoutMs, busy, trace, find })); }
       catch (err) { out.set(job.key, { article: null, tried: [{ why: String(err?.message || err) }] }); }
     }
   };

@@ -12,6 +12,12 @@ import { BOT_AGENT } from './agent.mjs';
 
 const MAX_ITEMS_PER_FEED = 40;
 const MAX_FIELD = 400;
+/* An address is not prose and is not cut like it. An aggregator's address
+   for an article runs to 400 letters and more, and cut at 400 it is the
+   address of nothing: on 2026-12-08 five of fourteen that were asked about
+   answered "400 Bad Request" for exactly that reason — and those were the
+   newsrooms whose articles can be read (lib/roundabout.mjs). */
+const MAX_LINK = 2000;
 
 /* Decode the handful of entities that actually appear in feed titles. */
 function decodeEntities(str) {
@@ -32,28 +38,28 @@ function safeChar(code) {
 /* Strip tags, collapse whitespace, cap length.
    Tags are stripped on both sides of decoding: a title carrying &lt;b&gt;
    decodes INTO markup, and stripping only beforehand leaves it in the text. */
-function clean(str) {
+function clean(str, most = MAX_FIELD) {
   if (!str) return '';
   const once = String(str).replace(/<[^>]*>/g, ' ');
   return decodeEntities(once)
     .replace(/<[^>]*>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .slice(0, MAX_FIELD);
+    .slice(0, most);
 }
 
-function tag(block, name) {
+function tag(block, name, most = MAX_FIELD) {
   // CDATA first: titles routinely wrap markup in it.
   const cdata = new RegExp(`<${name}[^>]*>\\s*<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>`, 'i').exec(block);
-  if (cdata) return clean(cdata[1]);
+  if (cdata) return clean(cdata[1], most);
   const plain = new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, 'i').exec(block);
-  return plain ? clean(plain[1]) : '';
+  return plain ? clean(plain[1], most) : '';
 }
 
 /* Atom puts the link in an attribute rather than in the element body. */
 function atomLink(block) {
   const m = /<link[^>]*href=["']([^"']+)["']/i.exec(block);
-  return m ? clean(m[1]) : '';
+  return m ? clean(m[1], MAX_LINK) : '';
 }
 
 /* Google News titles always end "— Real Publisher". Without pulling that out,
@@ -140,7 +146,7 @@ export function parseFeed(xml, feed) {
     }
     title = stripTail(title, source);
 
-    const link = tag(block, 'link') || atomLink(block);
+    const link = tag(block, 'link', MAX_LINK) || atomLink(block);
     const dateStr = tag(block, 'pubDate') || tag(block, 'published')
                  || tag(block, 'updated') || tag(block, 'dc:date');
     const published = Date.parse(dateStr);

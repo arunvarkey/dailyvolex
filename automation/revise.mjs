@@ -21,6 +21,7 @@ import { dirname, join, basename } from 'node:path';
 import { load, saveInPlace, validate, dirFor } from './lib/edition.mjs';
 import { asked, find, whyNot, addMore, passPicture, noPicture, stamp, whoToRead } from './lib/revise.mjs';
 import { readStory, readStories, pagesFromFixtures } from './lib/reading.mjs';
+import { finder } from './lib/roundabout.mjs';
 import { moreLinesOf } from './lib/compose.mjs';
 import { MORE_BY_DEFAULT } from './lib/secondcard.mjs';
 import { serve, drawPost, imageFor, renderOptions } from './render.mjs';
@@ -58,7 +59,9 @@ async function moreOfAll(edition, { held, posted }) {
   const open = posts.filter(pid => !whyNot(edition, pid, { held, posted }));
   const at = open.map(pid => ({ pid, ...find(edition, pid) }));
   const read = await readStories(at.map((x, i) => ({ key: i, tries: whoToRead(x.story) })),
-    { ...(fetchImpl ? { fetchImpl } : {}), cacheDir: opts.pages, budgetMs: 240_000 });
+    // …and the article behind an aggregator's address, for a story that
+    // has no other (lib/roundabout.mjs). Not from fixtures: they ask nobody.
+    { ...(fetchImpl ? { fetchImpl } : { find: finder() }), cacheDir: opts.pages, budgetMs: 240_000 });
   const done = [], not = {};
   const { server, port } = await serve(ROOT);
   try {
@@ -122,7 +125,7 @@ export async function main() {
     const fixtures = arg('pages-from');
     const fetchImpl = fixtures ? await pagesFromFixtures(join(ROOT, fixtures)) : undefined;
     const { article, tried } = await readStory(whoToRead(story),
-      { ...(fetchImpl ? { fetchImpl } : {}), cacheDir: opts.pages, most: 4 });
+      { ...(fetchImpl ? { fetchImpl } : { find: finder() }), cacheDir: opts.pages, most: 4 });
     if (!article) console.log(`  not read: ${tried.map(t => `${t.source || '?'} — ${t.why}`).join('; ') || 'nobody to ask'}`);
     did = addMore(story, article);
   } else if (ask.what === 'picture') {
