@@ -448,7 +448,24 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
   width:5px;height:10px;margin:-7px 0 0 -3px;border:solid #fff;border-width:0 2px 2px 0;
   transform:rotate(45deg)}
 .tp-body{display:flex;flex-direction:column;gap:.5rem;padding:0 .55rem .6rem}
-.today-post.is-posted:not([open]){opacity:.7}
+/* Which has gone out, at a glance. A posted row said so in a small faint
+   pill and was otherwise the colour of every other row, a little dimmer;
+   the owner could not tell them apart (2026-12-08). Three colours now:
+   paper for what is still to decide, amber for approved and waiting its
+   turn, green for posted — the whole row, its edge and its label. */
+.today-post.is-posted{background:var(--ok-bg);border-color:var(--ok);box-shadow:inset 5px 0 0 var(--ok)}
+.today-post.is-lined{background:var(--warn-bg);border-color:var(--warn);box-shadow:inset 5px 0 0 var(--warn)}
+.today-post.is-posted .tp-state.ok{background:var(--ok);color:var(--ui-card)}
+.today-post.is-lined .tp-state.wait{background:var(--warn);color:var(--ui-card)}
+.today-post.is-posted .tp-kick{color:var(--ok)}
+.today-post.is-lined .tp-kick{color:var(--warn)}
+.today-post.is-posted .tp-thumb{opacity:.8}
+.today-desk.is-posted-head{color:var(--ok)}
+.today-key{display:flex;flex-wrap:wrap;gap:.3rem .85rem;margin:0;font-size:.62rem;color:var(--ui-muted)}
+.today-key span{display:inline-flex;align-items:center;gap:.32rem}
+.today-key i{width:.72rem;height:.72rem;border-radius:3px;border:1px solid var(--ui-border2);background:var(--ui-card)}
+.today-key i.k-lined{background:var(--warn);border-color:var(--warn)}
+.today-key i.k-posted{background:var(--ok);border-color:var(--ok)}
 .tp-row{display:flex;gap:.4rem}
 .tp-change{margin-top:.7rem;padding-top:.6rem;border-top:1px solid var(--ui-border)}
 .tp-changehead{margin:0 0 .4rem;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ui-muted,var(--ui-text));opacity:.75}
@@ -1571,7 +1588,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-07-c'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-08-a'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6084,7 +6101,7 @@ async function loadToday() {
     /* Added since the edition was made. News comes through the day now, and
        what arrived this hour has to be findable among what was already there. */
     const fresh = addedLately(st0);
-    const state = done ? '<i class="tp-state ok">Posted</i>'
+    const state = done ? `<i class="tp-state ok">✓ Posted${done.posted ? ' ' + esc(here(done.posted)) : ''}</i>`
       : held ? `<i class="tp-state wait">${lapsed(held) ? 'Did not go out'
           : 'Goes out ' + esc(here(held.due))}</i>`
       : sent ? `<i class="tp-state wait">${Date.now() - sent > SENT_SLOW ? 'Not received' : 'Sent'}</i>`
@@ -6092,7 +6109,7 @@ async function loadToday() {
     const edit = stories.length ? `<button type="button" class="today-btn ghost today-use"
         data-story="${storyIndex.get(stories[0])}">Edit this card</button>` : '';
 
-    return `<details class="today-post${done ? ' is-posted' : ''}" data-id="${esc(post.id)}" ${
+    return `<details class="today-post${done ? ' is-posted' : held || sent ? ' is-lined' : ''}" data-id="${esc(post.id)}" ${
         wasOpen.has(post.id) ? 'open' : ''}>
       <summary>
         ${slides.length ? `<img class="tp-thumb" src="${esc(slides[0])}${v}" alt="" loading="lazy">` : ''}
@@ -6182,7 +6199,7 @@ async function loadToday() {
          href="${approveUrl(waiting.length === posts.length
            ? 'all' + (posts.some(p => p.reel) ? ' reel' : '')
            : waiting.map(x => x.p.id).join(' '))}">Post all ${waiting.length}</a>` : '')
-    + (gone.length ? `<h3 class="today-desk">Posted<span>${gone.length} from this edition</span></h3>`
+    + (gone.length ? `<h3 class="today-desk is-posted-head">Posted<span>${gone.length} from this edition</span></h3>`
         + gone.map(({ p, i }) => postHtml(p, i)).join('') : '');
 
   /* What the approval issue would warn about, in front of the button rather
@@ -6288,6 +6305,8 @@ async function loadToday() {
                 : '<b>Nothing newer has been made yet.</b> The next is made'} ${esc(nextMade)}.</p>
     <p class="today-sub">${esc(counts)}${waiting.length > 1
       ? ' — tick the ones you want and post them together, or open one to look first.' : ''}</p>
+    <p class="today-key" aria-label="What the colours mean"><span><i></i>Not posted</span><span><i
+      class="k-lined"></i>Approved, waiting its turn</span><span><i class="k-posted"></i>Posted</span></p>
     ${lineupHtml}
     ${todo.length ? '' : `<div class="today-empty">Everything in this edition has gone out.<br>
       The next one is made ${esc(nextMade)}.</div>`}
@@ -6832,7 +6851,7 @@ async function loadSpecials() {
        href="${approveUrl(post.id)}">Approve &amp; post ${what}</a>
       <p class="today-whennote">${when}${go && go.held ? ` ${nowLink('Post it this minute instead')}` : ''}</p>`;
   };
-  const stateOf = post => posted.get(post.id) ? '<i class="tp-state ok">On Stories</i>'
+  const stateOf = post => posted.get(post.id) ? '<i class="tp-state ok">✓ On Stories</i>'
     : !tonight ? ''
     : heldPosts.get(post.id) ? `<i class="tp-state wait">${lapsed(heldPosts.get(post.id)) ? 'Did not go out'
         : 'Goes out ' + esc(here(heldPosts.get(post.id).due))}</i>`
@@ -6854,7 +6873,9 @@ async function loadSpecials() {
     ? `<p class="sp-note"><b>The other one is already on your Stories.</b> This carries the same headlines —
          posting it too is the day twice.</p>` : '';
 
-  const cardsHtml = !cards ? '' : `<section class="today-post sp-post" data-id="${esc(cards.id)}">
+  const colourOf = post => posted.get(post.id) ? ' is-posted'
+    : tonight && (heldPosts.get(post.id) || sentAt(post)) ? ' is-lined' : '';
+  const cardsHtml = !cards ? '' : `<section class="today-post sp-post${colourOf(cards)}" data-id="${esc(cards.id)}">
       <div class="sp-head">
         <span class="tp-kick">Stories · ${cards.files.length} frames${stateOf(cards)}</span>
         <h3 class="sp-title">${esc(cards.story || 'Today')}</h3>
@@ -6876,7 +6897,7 @@ async function loadSpecials() {
     </section>`;
 
   const videoHtml = !video ? (cards ? `<p class="sp-note">No video was made this time. The frames are the whole of it.</p>` : '')
-    : `<section class="today-post sp-post" data-id="${esc(video.id)}">
+    : `<section class="today-post sp-post${colourOf(video)}" data-id="${esc(video.id)}">
       <div class="sp-head">
         <span class="tp-kick">Or as a video story · ${Math.round(video.seconds || 30)} seconds${stateOf(video)}</span>
         <h3 class="sp-title">${esc(video.story || 'Today in 30 seconds')}</h3>

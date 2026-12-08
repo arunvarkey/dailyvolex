@@ -930,6 +930,19 @@ is built, tested when it is, and written up here when it lands.
    and printed as news. *Next:* read a week of the rejection log for the
    publicity rule's mistakes in both directions.
 
+19. **Which has gone out, at a glance (2026-12-08).** The owner: "once we
+   post we need to know which is posted and which isn't — either the news
+   goes once posted or shows a different colour". The Today list already
+   put posted rows under a Posted heading, but a posted row was the colour
+   of every other with a small faint pill. Now the whole row is coloured —
+   paper for what is still to decide, amber for approved and waiting its
+   turn (or sent), green for posted, with the time it went out — and the
+   three colours are named at the top; the round-up's two posts the same.
+   *Next:* the approval issue on GitHub still lists a posted post exactly
+   as it lists the others (it is rewritten when an edition changes, and a
+   post going out changes the record, not the edition); if the owner
+   approves from there rather than from the app, it should mark them too.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

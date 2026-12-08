@@ -358,6 +358,41 @@ try {
     await js(`${rows}[0].querySelector('.tp-thumb').src.includes('?v=')
       && !${rows}[0].querySelector('.tp-thumb').src.includes('?t=')`));
 
+  /* ── Which has gone out, at a glance ──────────────────────────
+     The owner could not tell a posted row from one still to post: it said
+     so in a small faint pill and was the colour of every other row
+     (2026-12-08). The whole row is coloured now — amber while it is
+     approved and waiting, green once it has gone out — and the colours are
+     named at the top. */
+  ok('a row that is approved or sent is the colour of waiting, and one still to decide is neither',
+    await js(`${heldRow}.classList.contains('is-lined') && !${heldRow}.classList.contains('is-posted')
+      && ${rows}.filter(d => d.classList.contains('is-lined')).length === 3
+      && ${rows}.filter(d => !d.classList.contains('is-lined') && !d.classList.contains('is-posted')).every(d => !!d.querySelector('.tp-pick'))`));
+  ok('the colours are named at the top of the list',
+    /Not posted\s*Approved, waiting its turn\s*Posted/.test(await js(`document.querySelector('#todayBody .today-key').textContent`)),
+    await js(`document.querySelector('#todayBody .today-key')?.textContent`));
+  const gonePost = offered[offered.length - 1];
+  ledger.unshift({ title: gonePost.story, link: null, section: 'india', post: gonePost.id, category: 'INDIA', edition: edition.id,
+    cover: gonePost.files[0], mediaId: '222', kind: 'carousel', permalink: 'https://www.instagram.com/p/TEST222/',
+    posted: new Date(Date.now() - 4 * 60000).toISOString() });
+  writeFileSync(LEDGER_FILE, JSON.stringify({ posted: ledger }, null, 2) + '\n');
+  await js(`loadToday()`, true);
+  await wait(300);
+  const goneRow = `${rows}.find(d => d.dataset.id === ${JSON.stringify(gonePost.id)})`;
+  ok('a post that has gone out is green, says Posted and when, and sits under Posted — below everything still to post',
+    await js(`(() => { const d = ${goneRow}; const all = ${rows};
+      const head = [...document.querySelectorAll('#todayBody .today-desk')].find(h => /^Posted/.test(h.textContent.trim()));
+      return d.classList.contains('is-posted') && !d.classList.contains('is-lined')
+        && /^✓ Posted \\d{1,2}[:.]\\d{2}/.test(d.querySelector('summary .tp-state.ok').textContent.trim())
+        && !d.querySelector('.tp-pick') && !!head && head.classList.contains('is-posted-head')
+        && all.indexOf(d) === all.length - 1
+        && !!(head.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING); })()`),
+    await js(`(() => { const d = ${goneRow}; return d ? d.className + ' | ' + (d.querySelector('summary .tp-state')?.textContent || '') : 'no row'; })()`));
+  ok('and a green row is a different colour from one still to post',
+    await js(`(() => { const all = ${rows}; const bg = d => getComputedStyle(d).backgroundColor;
+      const plain = all.find(d => !d.classList.contains('is-lined') && !d.classList.contains('is-posted'));
+      return bg(${goneRow}) !== bg(plain) && bg(${heldRow}) !== bg(plain) && bg(${goneRow}) !== bg(${heldRow}); })()`));
+
   /* ── Posted ─────────────────────────────────────────────────── */
   await js(`document.querySelector('.mob-tab[data-panel="posted"]').click()`);
   ok('Posted lists what the record says went out',
@@ -404,7 +439,8 @@ try {
   ok('the one that has gone out says so, and is not offered again',
     await js(`(() => { const v = ${sp('roundup-video')};
       return /On your Stories/.test(v.querySelector('.today-done').textContent) && !v.querySelector('a.today-approve')
-        && /On Stories/.test(v.querySelector('.tp-state').textContent); })()`));
+        && /On Stories/.test(v.querySelector('.tp-state').textContent)
+        && v.classList.contains('is-posted') && !${sp('roundup-stories')}.classList.contains('is-posted'); })()`));
   ok('and the other is told it carries the same headlines',
     await js(`/already on your Stories/.test(${sp('roundup-stories')}.textContent)`));
   ok('both can be saved, to be put out by hand',
@@ -414,7 +450,8 @@ try {
     a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); })()`);
   ok('after the tap it says what the second tap is',
     await until(`/Opened on GitHub/.test(${sp('roundup-stories')}?.textContent || '')`)
-    && await js(`/Sent/.test(${sp('roundup-stories')}.querySelector('.tp-state').textContent)`));
+    && await js(`/Sent/.test(${sp('roundup-stories')}.querySelector('.tp-state').textContent)
+      && ${sp('roundup-stories')}.classList.contains('is-lined')`));
   ok('a tap on Specials does not mark anything on Today as sent',
     await js(`!Object.keys((JSON.parse(localStorage.getItem('dv-sent') || '{}')['${edition.id}']) || {}).includes('roundup-stories')`));
 
