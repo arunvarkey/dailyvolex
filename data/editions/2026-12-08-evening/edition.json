@@ -1809,7 +1809,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Hon'ble Prime Minister Narendra Modi Visits the Godrej Pavilion at India Biennale 2026”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Hon'ble Prime Minister Narendra Modi Visits the Godrej Pavilion at India Biennale 2026”.",
+          "withdrawn": "a company's press release, not a newsroom's report"
         },
         {
           "headline": "Ex-NCP (SP) leader Anish Gawande joins CJP; Dipke calls him 'our Dark Knight'",
@@ -1881,8 +1882,7 @@
           "summaryFrom": "standfirst",
           "details": [
             "Anish Gawande also announced ‘Project 850’, a move against the government's three bills linked to delimitation that recently cleared the Parliament.",
-            "Former NCP-SP spokesperson Anish Gawande joined Abhijeet Dipke's Cockroach Janta Party (CJP) on Tuesday, a day after resigning from the Sharad Pawar-led party.",
-            "He announced his decision in a joint press conference led by Gawande, Dipke and CJP spokespersons Saurav Das and Abhijeet Dipke."
+            "Former NCP-SP spokesperson Anish Gawande joined Abhijeet Dipke's Cockroach Janta Party (CJP) on Tuesday, a day after resigning from the Sharad Pawar-led party."
           ],
           "readFrom": "Hindustan Times",
           "more": [
@@ -1925,7 +1925,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ex-NCP (SP) leader Anish Gawande joins CJP; Dipke calls him 'our Dark Knight'”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ex-NCP (SP) leader Anish Gawande joins CJP; Dipke calls him 'our Dark Knight'”. The card carries the photograph published with the report.",
+          "revised": 1
         },
         {
           "headline": "Bangladesh summons India diplomat over alleged drone incursion",
@@ -2189,20 +2190,6 @@
           "cover": "data/editions/2026-12-08-evening/india/11/slide-1.jpg",
           "alts": "data/editions/2026-12-08-evening/india/11/alt.json",
           "caption": "data/editions/2026-12-08-evening/caption-india-11.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-12",
-          "story": "Hon'ble Prime Minister Narendra Modi Visits the Godrej Pavilion at India Biennale 2026",
-          "files": [
-            "data/editions/2026-12-08-evening/india/12/slide-1.jpg",
-            "data/editions/2026-12-08-evening/india/12/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-08-evening/india/12/slide-1.jpg",
-          "alts": "data/editions/2026-12-08-evening/india/12/alt.json",
-          "caption": "data/editions/2026-12-08-evening/caption-india-12.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -3324,8 +3311,7 @@
           "summary": "Myanmar's economy fell off a cliff when the military launched a 2021 coup, sparking a civil war, the flight of foreign capital, and an exodus of millions of citizens abroad.",
           "summaryFrom": "article",
           "details": [
-            "Myanmar's economy fell off a cliff when the military launched a 2021 coup, sparking a civil war, the flight of foreign capital, and an exodus of millions of citizens abroad.",
-            "In its biannual Myanmar Economic Monitor report this summer, the World Bank projected a modest 2 per cent GDP growth for the 2026/27 financial year concluding in March."
+            "Myanmar's economy fell off a cliff when the military launched a 2021 coup, sparking a civil war, the flight of foreign capital, and an exodus of millions of citizens abroad."
           ],
           "readFrom": "CNA",
           "more": [
@@ -3354,21 +3340,14 @@
           "tier": "notable",
           "score": 7.35,
           "addedAt": "2026-12-08T14:01:50.705Z",
-          "photo": {
-            "path": "work/photos/world/photo-world-11.jpg",
-            "credit": "Photo: CNA",
-            "license": "publisher",
-            "pageUrl": "https://www.channelnewsasia.com/asia/world-bank-cuts-myanmar-iranar-el-nino-6633176",
-            "query": "(the feed)",
-            "url": "https://dam.mediacorp.sg/image/upload/s--uVVMvA2m--/f_auto,q_auto/c_fill,g_auto,h_468,w_830/myanmar-60939-jpg-1612243864.jpg?itok=3FmuJpeH",
-            "size": "830×468",
-            "edge": 830,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “World Bank cuts Myanmar growth outlook on Iran war, El Nino”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “World Bank cuts Myanmar growth outlook on Iran war, El Nino”.",
+          "revised": 2,
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
@@ -3939,7 +3918,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “India's red-ball experience meets South Africa's homecoming ambition”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “India's red-ball experience meets South Africa's homecoming ambition”. The card carries the photograph published with the report.",
+          "withdrawn": "one publisher's match preview on two of its own sites"
         }
       ],
       "posts": [
@@ -3985,21 +3965,6 @@
           "cover": "data/editions/2026-12-08-evening/sports/3/slide-1.jpg",
           "alts": "data/editions/2026-12-08-evening/sports/3/alt.json",
           "caption": "data/editions/2026-12-08-evening/caption-sports-3.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "sports-4",
-          "story": "India's red-ball experience meets South Africa's homecoming ambition",
-          "files": [
-            "data/editions/2026-12-08-evening/sports/4/slide-1.jpg",
-            "data/editions/2026-12-08-evening/sports/4/slide-2.jpg",
-            "data/editions/2026-12-08-evening/sports/4/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-08-evening/sports/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-08-evening/sports/4/alt.json",
-          "caption": "data/editions/2026-12-08-evening/caption-sports-4.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -4407,13 +4372,9 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://timesofindia.indiatimes.com/science/wildlife/two-orphaned-beavers-rescued-in-scotland-were-given-a-temporary-home-in-cornwall-they-have-now-moved-to-a-specially-built-wetland-enclosure-in-wales-returning-the-native-species-to-the-county-after-centuries/articleshow/136500591.cms",
-          "summary": "Meet Bryn and Beti, two adorable young beavers who have found a new home at Amelia Trust Farm in Wales.",
-          "summaryFrom": "standfirst",
-          "details": [
-            "Meet Bryn and Beti, two adorable young beavers who have found a new home at Amelia Trust Farm in Wales.",
-            "Rescued from orphaned kits in Scotland, they've enjoyed a thorough rehabilitation journey before arriving here.",
-            "Settling in a custom-designed enclosure, they are now part of an exciting conservation project aimed at restoring wildlife."
-          ],
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
           "readFrom": "Times of India",
           "feedImage": "https://static.toiimg.com/photo/msid-136500665,imgsize-63646.cms",
           "sources": [
@@ -4443,7 +4404,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Two orphaned beavers moved to Wales, returning native species after centuries”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Two orphaned beavers moved to Wales, returning native species after centuries”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -4453,7 +4415,6 @@
           "story": "Two orphaned beavers moved to Wales, returning native species after centuries",
           "files": [
             "data/editions/2026-12-08-evening/science/2/slide-1.jpg",
-            "data/editions/2026-12-08-evening/science/2/slide-2.jpg",
             "data/editions/2026-12-08-evening/science/2/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-08-evening/science/2/slide-1.jpg",
@@ -4664,7 +4625,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "chart",
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Oil prices rise as Hormuz shipping risk outweighs surplus concern”."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Oil prices rise as Hormuz shipping risk outweighs surplus concern”.",
+          "withdrawn": "the two reports disagree on whether the price rose or fell"
         }
       ],
       "posts": [
@@ -4680,20 +4642,6 @@
           "cover": "data/editions/2026-12-08-evening/business/1/slide-1.jpg",
           "alts": "data/editions/2026-12-08-evening/business/1/alt.json",
           "caption": "data/editions/2026-12-08-evening/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "business-2",
-          "story": "Oil prices rise as Hormuz shipping risk outweighs surplus concern",
-          "files": [
-            "data/editions/2026-12-08-evening/business/2/slide-1.jpg",
-            "data/editions/2026-12-08-evening/business/2/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-08-evening/business/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-08-evening/business/2/alt.json",
-          "caption": "data/editions/2026-12-08-evening/caption-business-2.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -4851,7 +4799,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Anthropic offering Indians up to Rs 7.7 crore for AI research role, H-1B sponsorship possible”."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Anthropic offering Indians up to Rs 7.7 crore for AI research role, H-1B sponsorship possible”.",
+          "withdrawn": "one newsroom only, and about a job advertisement"
         }
       ],
       "posts": [
@@ -4868,21 +4817,6 @@
           "caption": "data/editions/2026-12-08-evening/caption-tech-1.txt",
           "commentOn": "",
           "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "tech-2",
-          "story": "Anthropic offering Indians up to Rs 7.7 crore for AI research role, H-1B sponsorship possible",
-          "files": [
-            "data/editions/2026-12-08-evening/tech/2/slide-1.jpg",
-            "data/editions/2026-12-08-evening/tech/2/slide-2.jpg",
-            "data/editions/2026-12-08-evening/tech/2/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-08-evening/tech/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-08-evening/tech/2/alt.json",
-          "caption": "data/editions/2026-12-08-evening/caption-tech-2.txt",
-          "commentOn": "",
-          "commentFile": ""
         }
       ]
     }
@@ -4895,17 +4829,16 @@
     "INDIA: \"On Cam: Noida Man's Risky Parachute Jump Fro…\" — The headline says “goes viral” — written to be clicked. Every outlet carrying it uses wording like this.",
     "INDIA: \"On Cam: Noida Man's Risky Parachute Jump Fro…\" — The second card says “exposed” — a verdict on the event. It is the outlet’s word.",
     "INDIA: \"On Cam: Noida Man's Risky Parachute Jump Fro…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Parachute stunt from Noida building goes viral, police probe authorisation”.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: \"Ex-NCP (SP) leader Anish Gawande joins CJP; …\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Anish Gawande joins Abhijeet Dipke's CJP day after resigning from NCP-SP”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: \"Conservative Lisnard seen beating Le Pen if …\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INTERNATIONAL: \"Lawyer urges Belgian fugitive to surrender a…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Belgian prisoner escapes after swapping clothes with daughter”.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: \"World Bank cuts Myanmar growth outlook on Ir…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "SPORTS: also carried by Google News — not counted as corroboration.",
     "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SPORTS: \"Vijay Hazare Trophy: Pant to lead Delhi, Aar…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Star India batter named Delhi's captain for Vijay Hazare; Sehwag gets maiden call-up”.",
-    "SPORTS: \"India's red-ball experience meets South Afri…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "ENTERTAINMENT: \"Naga Chaitanya can't get over Sobhita Dhulip…\" was shortened — it lost “she calls her role ‘unafraid and badass’”.",
     "ENTERTAINMENT: \"Naga Chaitanya can't get over Sobhita Dhulip…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Sobhita calls her ‘Vettuvam’ character Rathi a ‘Badass’”.",
     "ENTERTAINMENT: \"Ayushmann ADMITS 'boy next door Indian with …\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Ayushmann Khurrana on struggling to break stereotypes: The boy-next-door North Indian image stayed with me”.",
@@ -4913,14 +4846,11 @@
     "BUSINESS: \"Australia Post reveals 5m customers affected…\" — The second card says “exposes” — a verdict on the event. It is the outlet’s word.",
     "BUSINESS: \"Australia Post reveals 5m customers affected…\" — The headline states this as fact; Reuters reports it as somebody’s claim: “Australia Post says hack exposes data of 5 million customers”.",
     "BUSINESS: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
-    "BUSINESS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "TECHNOLOGY: \"Anthropic and OpenAI Tighten Access to Resea…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "TECHNOLOGY: \"Anthropic offering Indians up to Rs 7.7 cror…\" has only ONE newsroom behind it.",
-    "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: france24: HTTP 403",
-    "22 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "20 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-08T13:14:31.360Z",
+  "revisedAt": "2026-12-08T14:16:07.854Z",
   "toppedAt": "2026-12-08T14:01:50.705Z"
 }
