@@ -166,8 +166,12 @@ export function secondCardFor(c, headline) {
   // named: "Bhinda said the attackers fired 11 bullets…" opened a card
   // under a headline about "SAD district president's office".
   const stranger = line => { const who = speakerByOneName(line); return !!who && !new RegExp(`(^|[^A-Za-z])${who}([^a-z]|$)`).test(headline); };
+  // Nor a question: "Will Akhilesh Yadav visit Ayodhya's Ram Mandir amid
+  // objections from Muslim organisations?" was a card's only line — a
+  // programme's trailer for itself, under that programme's headline.
+  const asks = line => /\?\s*["”’']?\s*$/.test(line);
   const fit = line => (line && !citesANewsroom(line) && !isFurniture(line) && balanced(line) && !itsOwnVoice(line)
-    && !goesOn(line) && !stranger(line) ? line : null);
+    && !goesOn(line) && !stranger(line) && !asks(line) ? line : null);
   const own = fit(standfirstFor(texts, headline, { avoid }))
     /* The line the page sets under its own headline: a standfirst too, and
        for a story whose feed carried none it is the first one found. Held

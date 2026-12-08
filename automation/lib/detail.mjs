@@ -195,7 +195,12 @@ const POINTS_BACK_INSIDE = new RegExp(
   '\\b(?:because of|due to|after|following|despite|given|in light of|in view of|as a result of) (?:that|this|these|those) (?!year|week|month|season|time|morning|evening|weekend)[a-z]+'
   // …or set off by commas after the subject: "BJP national spokesperson
   // C.R. Kesavan, meanwhile, accused…" opened a card that had no "while".
-  + '|,\\s+(?:meanwhile|however|too|in turn|for (?:his|her|its|their) part|on the other hand),', 'i');
+  + '|,\\s+(?:meanwhile|however|too|in turn|for (?:his|her|its|their) part|on the other hand),'
+  // …or answers something: "Israel rejected the UN findings…", "Myanmar’s
+  // government has denied genocide…" each stood on a card that had made no
+  // finding and no charge. And "…was then the first service to…".
+  + '|\\b(?:denied|denies|rejected|rejects|dismissed|dismisses|refuted|refutes)\\s+(?:the\\s+|those\\s+|these\\s+|such\\s+)?(?:UN\\s+|report’s\\s+)?(?:findings|allegations?|claims?|charges?|accusations?|genocide|wrongdoing)\\b'
+  + '|\\b(?:was|were)\\s+then\\s+the\\b', 'i');
 export const leansOnTheLast = s => POINTS_BACK.test(String(s || '')) || SPEAKER_UNNAMED.test(String(s || ''))
   || POINTS_BACK_INSIDE.test(String(s || ''));
 /* …and on a person in it, whom this sentence does not name. */

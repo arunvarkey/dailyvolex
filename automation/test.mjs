@@ -8320,5 +8320,64 @@ ok('and the word above the headline follows the desk',
   })());
 }
 
+/* ── The morning edition (2026-12-08) ─────────────────────────── */
+{
+  const { isFurniture: furniture } = await import('./lib/articleimage.mjs');
+  const { citesANewsroom: cites, splitSentences: sentences } = await import('./lib/voice.mjs');
+  const { bestWording: best, promisesAnAnswer: promises, selectDesks: desksOf } = await import('./lib/select.mjs');
+  const { leansOnTheLast: leans } = await import('./lib/detail.mjs');
+  const { secondCardFor: card } = await import('./lib/secondcard.mjs');
+  ok('a television programme’s title card is not a photograph, by the way its site files it',
+    furniture('https://images.news18.com/ibnlive/uploads/2026/12/1796660245_75687bce-e11b-4e77-a24a-fb5ac67eb53d-1200x720.jpeg')
+    && !furniture('https://images.news18.com/ibnlive/uploads/2026/12/3139984_1796364172877.jpg')
+    && !furniture('https://images.news18.com/ibnlive/uploads/2026/06/Nipah-virus-2026-06-51d5f2cd61f1d757aa22ae38fe2c3ce8.png'));
+  ok('a broadcaster named as the source is a newsroom named, on a line or in a headline',
+    cites('The SHIFTS system is used by US embassies worldwide to make basic payments, NBC said.')
+    && cites('US State Department payment tool ‘SHIFTS’ breached in hack: NBC News')
+    && cites('US State Department payment tool breached in hack, NBC News reports')
+    && cites('Two officials told CNN the system was taken offline on Friday.')
+    && !cites('US State Department Payment Tool \'SHIFTS\' Shuts Down After Hack: Report')
+    && !cites('The ban will cover platforms including TikTok, Instagram, Facebook and YouTube.')
+    && !cites('An official said all necessary steps to protect sensitive information were taken.'));
+  ok('where another newsroom told it without naming one, that headline is the one shown', (() => {
+    const now = Date.parse('2026-12-08T02:00:00Z');
+    const it = (title, source) => ({ title, source, link: 'https://x.example/' + encodeURIComponent(source), published: now - 3600e3, topic: 'world' });
+    const a = it('US State Department payment tool ‘SHIFTS’ breached in hack: NBC News', 'The Straits Times');
+    const b = it('US State Department Payment Tool \'SHIFTS\' Shuts Down After Hack: Report', 'NDTV');
+    return best([a, b]).title === b.title && best([a]).title === a.title;
+  })());
+  ok('a month, shortened, before its day does not end a sentence',
+    sentences('The 22-year-old was defending the title she won exactly a year earlier, on Dec. 7, 2025, in Doha. She shot 34 in the final.').length === 2
+    && sentences('The hearing is on Jan. 12. The court will sit at ten.').length === 2
+    && sentences('It ended in Dec. The next begins in March.').length === 2);
+  ok('a headline that turns to Why half way through promises an answer too',
+    promises('Rs 1 Crore Health Cover, No Room-Rent Limit. Why A Hospital Can Still Refuse You A Cashless Suite')
+    && promises('Explained: How the new tax slabs work') && !promises('West Bengal Assembly passes bill seeking to allow shops to remain open 24 hours'));
+  ok('a question is not a line of a report', (() => {
+    const head = 'Akhilesh Yadav’s Ayodhya Visit: Muslim Panel Says \'No Means No\'';
+    const lead = { title: head, source: 'News18', link: 'https://a.example/7', summary: 'Will Akhilesh Yadav visit Ayodhya\'s Ram Mandir amid objections from Muslim organisations?' };
+    const said = { ...lead, summary: 'The Samajwadi Party chief will now visit the temple on Wednesday, a day earlier than planned, the party said.' };
+    return card({ lead, items: [lead], sourceNames: ['News18'] }, head).summary === null
+      && /^The Samajwadi Party chief/.test(card({ lead: said, items: [said], sourceNames: ['News18'] }, head).summary || '');
+  })());
+  ok('a line that answers a finding or a charge its card has not made leans on it',
+    leans('Israel rejected the UN findings and has defended its actions in Lebanon.')
+    && leans('Myanmar’s government has denied genocide, saying its forces were tackling a violent insurgency.')
+    && leans('The air force was then the first service to entrust the command of a combat unit to a woman officer.')
+    && !leans('The court rejected the bail plea of the two accused on Monday.')
+    && !leans('More than 100 states agreed on Monday to a declaration aimed at preserving the rules of war.'));
+  ok('one story is one post in an edition, though its two headlines are less alike than a repeat', (() => {
+    const now = Date.parse('2026-12-08T02:00:00Z');
+    const it = (title, source, n) => ({ title, source, link: `https://x.example/${n}`, published: now - 3600e3, topic: 'world', weight: 1 });
+    const items = [
+      it('Britain’s social media ban for under-16s set for May 2027', 'The Straits Times', 1), it('Britain’s sweeping social media ban for under-16s to begin in May 2027', 'Reuters', 2),
+      it('UK To Ban Social Media Use For Under-16s From May Next Year', 'NDTV', 3), it('UK To Ban Social Media Use For Under-16s From May Next Year ', 'BBC News', 4),
+      it('Man arrested in Australia accused of spying for China', 'CNA', 5), it('Man arrested in Australia accused of spying for China, police say', 'The Guardian', 6)];
+    const world = desksOf(items, { now, quota: { india: 0, world: 5 } }).find(d => d.id === 'world')?.clusters || [];
+    const bans = world.filter(c => /under-16s/i.test(c.lead.title));
+    return bans.length === 1 && world.some(c => /spying for China/.test(c.lead.title));
+  })());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

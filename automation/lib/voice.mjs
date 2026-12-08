@@ -48,6 +48,8 @@ export function plainText(html) {
 const ABBREVIATIONS = new Set(('mr mrs ms dr prof sen rep gen col lt capt sgt st rs no nos vs jr sr inc ltd co corp'
   + ' govt dept hon shri smt adv retd maj cmdr justice u.s u.k u.n e.g i.e a.m p.m').split(' '));
 
+const MONTHS = new Set('jan feb mar apr jun jul aug sep sept oct nov dec'.split(' '));
+
 /* The whole sentences of a piece of plain text, in order.
  *
  * A sentence ends at a full stop that is followed by a space and a capital
@@ -71,6 +73,9 @@ export function splitSentences(text) {
     const word = before.replace(/^[("“‘']+/, '').toLowerCase();
     // An initial, a run of them, or a title: the sentence goes on.
     if (m[1] === '.' && (/^[a-z]$/.test(word) || /^(?:[a-z]\.)+[a-z]$/.test(word) || ABBREVIATIONS.has(word))) continue;
+    // A month, shortened, before its day: "…a year earlier, on Dec. 7, 2025"
+    // was cut at "on Dec." and went onto a card like that.
+    if (m[1] === '.' && MONTHS.has(word) && /^\d/.test(t.slice(boundary.lastIndex))) continue;
     out.push(t.slice(from, m.index + 1 + m[2].length).trim());
     from = boundary.lastIndex;
   }
@@ -234,12 +239,19 @@ const CITED_BY_KIND = new RegExp('\\b(?:daily|newspaper|broadcaster|news agency|
    word of telling; or anybody at all who "quoted … as saying". */
 const PAPER = '(?:Times|Post|News|Herald|Tribune|Chronicle|Journal|Express|Gazette|Mirror|Telegraph|Guardian|Observer|Standard|Review|Dispatch|Globe|Mail|Bulletin|Courier|Sentinel|Inquirer|Examiner|Daily|Weekly|Press|Wire|Shimbun|Zeitung)';
 const NAMED = `(?:the\\s+)?(?:[A-Z][\\w’'&-]+\\s+){1,3}${PAPER}`;
+const ON_AIR = '(?:NBC|CNN|ABC|CBS|MSNBC|CNBC|Fox|Sky|NPR|PBS|BBC|ITV|Al Jazeera|Reuters|AFP|AP|Bloomberg|Axios|Politico|Semafor|ANI|PTI|IANS|NDTV|Kyodo|Yonhap|Xinhua|TASS)(?:\\s+News)?';
 const CITED_BY_ITS_NAME = new RegExp(
   `\\b(?:according to|told|tells|reported by|quoted by|cited by|citing|interview with|report (?:in|by))\\s+${NAMED}\\b`
   + `|\\b${NAMED}\\s+(?:reported|reports|quoted|said|wrote|cited)\\b`
   + '|\\bquoted\\s+(?:\\S+\\s+){1,4}as saying\\b'
   // "…, the Houston Chronicle reported." — whoever it is, it is telling.
-  + '|,\\s+(?:the\\s+)?(?:[A-Z][\\w’\'&-]+\\s+){1,3}reported\\s*\\.?\\s*$');
+  + '|,\\s+(?:the\\s+)?(?:[A-Z][\\w’\'&-]+\\s+){1,3}reported\\s*\\.?\\s*$'
+  /* …or a broadcaster or a wire by the letters it goes by: "…payroll for US
+     diplomats and employees, NBC said." was on a card on 2026-12-08, under
+     a headline that ended ": NBC News". */
+  + `|\\b${ON_AIR}\\s+(?:said|says|reported|reports|quoted|cited|wrote|learned|has learned|has reported)\\b`
+  + `|\\b(?:according to|told|tells|citing|cited by|reported by|quoted by|interview with)\\s+(?:the\\s+)?${ON_AIR}\\b`
+  + `|[:,–—-]\\s*${ON_AIR}(?:\\s+reports?)?\\s*$`);
 export function citesANewsroom(line) {
   const text = String(line || '');
   return CITED_RE.test(text) || CITED_AS_A_SOURCE.test(text) || CITED_BY_KIND.test(text) || CITED_BY_ITS_NAME.test(text);

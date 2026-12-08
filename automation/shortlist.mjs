@@ -36,6 +36,7 @@ import { documentFrequency, sharesSubject, isRepeat, keyWords, promisesAnAnswer 
 import { whoToRead, secondCardFor } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
 import { footageOf } from './lib/embed.mjs';
+import { citesANewsroom } from './lib/voice.mjs';
 import { readBeat } from './lib/beat.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -420,7 +421,10 @@ async function main() {
       lostAttribution: !!h.lostAttribution,
       // …and a headline that asks, or promises to explain, is offered only
       // with the card that answers it (lib/select.mjs, promisesAnAnswer).
-      usable: h.usable && !(promisesAnAnswer(h.display) && !second.summary),
+      // …and one that names a newsroom as its source is not offered at
+      // all: where another newsroom told it without, that one's headline
+      // was chosen (lib/select.mjs, bestWording); here none did.
+      usable: h.usable && !(promisesAnAnswer(h.display) && !second.summary) && !citesANewsroom(h.display),
       // The label follows the section the story was sorted into, not only
       // the feed it arrived on — they are decided by different rules and
       // had been allowed to disagree.

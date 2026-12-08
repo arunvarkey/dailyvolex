@@ -63,6 +63,13 @@ const NO_PICTURE_OF_ITS_OWN = new RegExp([
      card's edge, the other a presenter in a studio beside an advertiser's
      logo. A still of a video is the video's title card. */
   '/images?/videos?/',
+  /* …under another name. On 2026-12-08 two cards had a broadcaster's
+     programme as their picture — its logo, its presenter and its own
+     headline across it ("THE HARD FACTS ON …", "THE 5PM BRIEF") — from
+     ".../uploads/2026/12/1796660245_75687bce-e11b-4e77-a24a-fb5ac67eb53d-1200x720.jpeg":
+     a clock's number, a made-up name and a size, which is how that site
+     files the frame it shows for a programme. Its photographs have names. */
+  '/\\d{9,11}_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-\\d+x\\d+\\.jpe?g$',
 ].join('|'), 'i');
 
 export function isFurniture(url) {

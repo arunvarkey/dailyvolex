@@ -291,8 +291,12 @@ const OPINION = [
    and the right donor are giving patients a fresh start at [a hospital]"
    was an advertisement with none. Such a story is offered only with the
    card that answers it (shortlist.mjs). */
+// (…or turns to it half way: "Rs 1 Crore Health Cover, No Room-Rent Limit.
+// Why A Hospital Can Still Refuse You A Cashless Suite" was offered with
+// nothing under it.)
 export const promisesAnAnswer = title =>
-  /^\s*["'‘“]?(?:how|why|what|who|where|when)\b/i.test(String(title || '')) || /\?\s*["'’”]?\s*$/.test(String(title || ''));
+  /^\s*["'‘“]?(?:how|why|what|who|where|when)\b/i.test(String(title || '')) || /\?\s*["'’”]?\s*$/.test(String(title || ''))
+  || /[.:!]\s+["'‘“]?(?:How|Why|What|Here(?:’|')s (?:how|why|what))\b/.test(String(title || ''));
 
 
 export function isOpinion(title) {
@@ -357,7 +361,7 @@ export function similarity(a, b) {
                                                  // long one still counts.
 
 import { looksLikeNews, NEWS_VERBS } from './verbs.mjs';
-import { hasWireSlug, namesAnOutlet } from './voice.mjs';
+import { hasWireSlug, namesAnOutlet, citesANewsroom } from './voice.mjs';
 
 /* What a headline is ABOUT, as far as word counting can tell.
  *
@@ -992,7 +996,12 @@ export function bestWording(items) {
   // another newsroom told it as something else (lib/publicity.mjs).
   const told = newestFirst.filter(i => !isTeaser(i.title));
   const notTheirs = told.filter(i => !publicity(i.title));
-  const real = notTheirs.length ? notTheirs : told;
+  /* Nor one that names another newsroom as where it heard it — "…breached
+     in hack: NBC News" was a card's headline on 2026-12-08, with a second
+     newsroom's "…Shuts Down After Hack: Report" beside it. Nothing this
+     channel publishes names a newsroom. */
+  const unnamed = (notTheirs.length ? notTheirs : told).filter(i => !citesANewsroom(i.title));
+  const real = unnamed.length ? unnamed : notTheirs.length ? notTheirs : told;
   /* And among the real ones, the plainest — not simply the latest.
    *
    * The newest wording won, whatever it said. So when one outlet wrote
@@ -1492,7 +1501,12 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
          stories were on offer twice, the second time with the very report
          that had led the first sitting inside it. */
       && !(c.items?.length ? c.items : [c.lead]).some(i => toldAlready(i.title, history))
-      && !isRepeat(c.lead.title, elsewhere.map(t => ({ title: t })));
+      /* …nor already in this edition, under any of its newsrooms' headlines
+         — asked the way the history is. "Britain’s social media ban for
+         under-16s set for May 2027" and "UK To Ban Social Media Use For
+         Under-16s From May Next Year" were two posts of one morning: less
+         alike than a repeat has to be, and plainly the one story. */
+      && !(c.items?.length ? c.items : [c.lead]).some(i => toldAlready(i.title, elsewhere.map(t => ({ title: t }))));
   };
   // `already` is the headlines of an edition being added to. One story per
   // subject holds across the whole edition, not only across what this run
