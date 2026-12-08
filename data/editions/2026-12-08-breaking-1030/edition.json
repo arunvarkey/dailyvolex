@@ -1,0 +1,469 @@
+{
+  "id": "2026-12-08-breaking-1030",
+  "kind": "breaking",
+  "builtAt": "2026-12-08T10:30:30.262Z",
+  "pool": 1817,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1817,
+    "published": 1,
+    "refused": 1567,
+    "consideredNotChosen": 249,
+    "byRule": {
+      "older than the window": {
+        "count": 1481,
+        "samples": [
+          {
+            "title": "Two years after Assad, optimism gives way to realism in Syria",
+            "source": "BBC News"
+          },
+          {
+            "title": "North Koreans told to use app to donate for warships",
+            "source": "BBC News"
+          },
+          {
+            "title": "Nasa publishes first images of the Universe from new space telescope",
+            "source": "BBC News"
+          },
+          {
+            "title": "Zimbabwe brings home remains of 12 ancestors from UK",
+            "source": "BBC News"
+          },
+          {
+            "title": "Indigenous deaths in custody jump to record level in Australia",
+            "source": "BBC News"
+          },
+          {
+            "title": "Retail giant Woolworths websites down after new suspected cyber-attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgian murderer swaps clothes with daughter to escape prison",
+            "source": "BBC News"
+          },
+          {
+            "title": "Charges against teen suspects in NYC killing of Liang Jie Cai upgraded to murder",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 55,
+        "samples": [
+          {
+            "title": "US government plane travels to Russia for second time in three days",
+            "source": "Reuters"
+          },
+          {
+            "title": "Movie News | Latest New Movie News",
+            "source": "AP News"
+          },
+          {
+            "title": "Could AI unlock your digital secrets? What’s at stake",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "‘Not good’: Nvidia counsel on Jensen Huang affair with Alice",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Batam drawing up roadmap to manage data centre growth amid water, power concerns",
+            "source": "CNA"
+          },
+          {
+            "title": "Hong Kong fourth-most competitive financial hub as gap with Singapore narrows: NYU study",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "YSRCP questions Sharmila’s ‘contradictory’ statements on YSR, Jagan cases",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Shiv Sena row: SC to hear arguments on Thackeray-led faction's pleas on Dec 16",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 15,
+        "samples": [
+          {
+            "title": "No decision in first round of voting in Saxony-Anhalt as Germany’s far-right AfD bids for state government – Europe live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "MPs to vote on spending £3bn as first step towards multi-billion Palace of Westminster repair project – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "FTSE 100 hits new all-time high; AI demand drives China trade surplus to record – business live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World News in Brief: Heavy rains in Gaza, hunger worsens in Yemen, drone attacks in Sudan",
+            "source": "Global Issues.org"
+          },
+          {
+            "title": "Viral video of baggage-tossing at Thailand’s Bangkok airport stirs debate",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Telangana Nipah virus alert: What are the symptoms, who is at high risk and all you need to know",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Vandalur Tiger News LIVE: Forest Guards, NSG Commandos Join Hunt For Man-Eating Tiger",
+            "source": "News18"
+          },
+          {
+            "title": "Top 5 Astrologers in India Decoding Destiny Through Expertise in Vedic Astrology",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "December Politburo meeting readout",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "The India Biennale ’26",
+            "source": "INSIGHTS IAS"
+          },
+          {
+            "title": "Virtual Digital Health Digest",
+            "source": "Legal 500"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Centre working to ensure mine operated entirely by women, says Union Minister Kishan Reddy",
+            "source": "The Hindu"
+          },
+          {
+            "title": "‘AAP became a shrap for Punjab’: PM Modi hits out at state govt of making false promises",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "‘Sheesh Mahal Of Corruption’: PM Modi Targets Mann Govt, Claims Punjab CM Is Run By ‘Remote Control’",
+            "source": "News18"
+          },
+          {
+            "title": "'Broom, Hand Conspired': PM Modi Accuses AAP, Congress Of Trying To Block Women’s Reservation",
+            "source": "News18"
+          },
+          {
+            "title": "'Not After Babar': Bengal CM Suvendu Tells Humayun Kabir To Rename Murshidabad Mosque To Get Permission",
+            "source": "News18"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | The Deepam Battle, And The BJP's Search For A Tamil Identity",
+            "source": "NDTV"
+          },
+          {
+            "title": "QUICK TAKE | Plastic Money Is Coming: What India's New ₹10 And ₹20 Polymer Notes Mean? Seven Things to Know",
+            "source": "Open Magazine"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "‘Can you imagine Trump doing this?’ Barack Obama wins hearts with surprise Thanksgiving gesture",
+            "source": "Mint"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "ETA Green Power and siliXcon partner on integrated electric drive technology",
+            "source": "New Electronics"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Council recommends regular health checks to prevent deaths from heart disease",
+            "source": "Council, European Union"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "AI told the BBC how to build and detonate a bomb",
+            "source": "BBC News"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 25,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 40,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 32,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Modi At Moga Rally: BJP-SAD Alliance's First Big Show Ahead Of Punjab 2027 Elections",
+          "display": "Modi At Moga Rally: BJP-SAD Alliance's First Big Show Ahead Of Punjab 2027 Elections",
+          "original": "Modi At Moga Rally: BJP-SAD Alliance's First Big Show Ahead Of Punjab 2027 Elections",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Modi At Moga Rally: BJP-SAD Alliance's First Big Show Ahead Of Punjab 2027 Elections",
+                "link": "https://www.news18.com/videos/breaking-news/modi-at-moga-rally-bjp-sad-alliance-s-first-big-show-ahead-of-punjab-2027-elections-news18-10457783.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Drugs, gangsters have trapped Punjab: PM Modi at Moga rally",
+                "link": "https://www.thehindu.com/news/national/punjab/pm-modi-moga-rally-bjp-sad-2027-polls-alliance/article71790909.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "Prime minister Modi addresses first joint rally with Akali Dal in Punjab's Moga",
+                "link": "https://www.indiatoday.in/india/video/prime-minister-modis-first-joint-rally-with-akali-dal-in-punjabs-moga-ytvd-3056768-2026-12-08?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "'Land of gurus, martyrs': PM Modi sounds Punjab poll bugle at Moga rally in green turban",
+                "link": "https://timesofindia.indiatimes.com/india/land-of-gurus-martyrs-pm-modi-sounds-punjab-poll-bugle-at-moga-rally-in-green-turban/articleshow/136554426.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "martyrs"
+                ],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Drugs, gangsters have trapped Punjab: PM Modi at Moga rally”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Times of India · India Today",
+          "sourceNames": [
+            "The Hindu",
+            "Times of India",
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co",
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.news18.com/videos/breaking-news/modi-at-moga-rally-bjp-sad-alliance-s-first-big-show-ahead-of-punjab-2027-elections-news18-10457783.html",
+          "summary": "Prime Minister Narendra Modi addressed the NDA's Sadbhavna Rally in Moga, Punjab, sharing the stage with Shiromani Akali Dal (SAD) president Sukhbir Singh Badal.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Prime Minister Narendra Modi addressed the NDA's Sadbhavna Rally in Moga, Punjab, sharing the stage with Shiromani Akali Dal (SAD) president Sukhbir Singh Badal.",
+            "Prime Minister Narendra Modi on Tuesday (December 8, 2026) attacked the Congress and the Aam Aadmi Party (AAP), saying they had pushed a once-prosperous Punjab into a vicious trap of drugs, and vowed to leave no stone unturned to end the menace.",
+            "On the women’s reservation-linked delimitation bills, the Prime Minister said he had fulfilled his promise."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Addressing his first rally in the poll-bound State, Mr. Modi targeted the AAP Government on law and order, saying gangsters were ruling Punjab and even police personnel were not safe.",
+              "He also said the State’s industries had suffered and fresh investments were not coming in.",
+              "“I understand the pain of Punjab’s farmer, give me an opportunity to serve Punjab,” Mr. Modi said."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1796724194_78336618-a0fb-415e-8fa7-8c4ae91a5d66-1200x720.jpeg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/punjab/pm-modi-moga-rally-bjp-sad-2027-polls-alliance/article71790909.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/fej303/article71790916.ece/alternates/LANDSCAPE_1200/20261208183L.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/land-of-gurus-martyrs-pm-modi-sounds-punjab-poll-bugle-at-moga-rally-in-green-turban/articleshow/136554426.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136554474,imgsize-1103099.cms"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/video/prime-minister-modis-first-joint-rally-with-akali-dal-in-punjabs-moga-ytvd-3056768-2026-12-08?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/modisfirstjointrally-s0-original-sixteen-to-nine.jpg?VersionId=PrvstaIxopiEsaP9.rNWZFq11e0lXma_"
+            },
+            {
+              "link": "https://www.news18.com/videos/breaking-news/modi-at-moga-rally-bjp-sad-alliance-s-first-big-show-ahead-of-punjab-2027-elections-news18-10457783.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1796724194_78336618-a0fb-415e-8fa7-8c4ae91a5d66-1200x720.jpeg"
+            }
+          ],
+          "published": "2026-12-08T10:16:09.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 12.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/punjab/pm-modi-moga-rally-bjp-sad-2027-polls-alliance/article71790909.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/fej303/article71790916.ece/alternates/LANDSCAPE_1200/20261208183L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Modi At Moga Rally: BJP-SAD Alliance's First Big Show Ahead Of Punjab 2027 Elections”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Modi At Moga Rally: BJP-SAD Alliance's First Big Show Ahead Of Punjab 2027 Elections",
+          "files": [
+            "data/editions/2026-12-08-breaking-1030/india/1/slide-1.jpg",
+            "data/editions/2026-12-08-breaking-1030/india/1/slide-2.jpg",
+            "data/editions/2026-12-08-breaking-1030/india/1/slide-3.jpg",
+            "data/editions/2026-12-08-breaking-1030/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-08-breaking-1030/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-08-breaking-1030/india/1/alt.json",
+          "caption": "data/editions/2026-12-08-breaking-1030/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Modi At Moga Rally: BJP-SAD Alliance's First…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Drugs, gangsters have trapped Punjab: PM Modi at Moga rally”.",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
