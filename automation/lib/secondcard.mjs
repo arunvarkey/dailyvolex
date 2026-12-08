@@ -34,6 +34,11 @@ import { makeHeadline } from './headline.mjs';
 import { standfirstFor, plainText, citesANewsroom } from './voice.mjs';
 import { detailsFor, fromTheArticle, moreFromTheArticle, withoutDateline, isFurniture, disagrees, balanced, speakerByOneName } from './detail.mjs';
 
+/* A headline that gives a claim as somebody's: "Pakistan says it killed…",
+   "…, police say", "… : officials". */
+export const saysWhoSays = t => /\b(?:says?|said|claims?|claimed|alleges?|alleged|according to|reportedly)\b|:\s*(?:reports?|officials?|police|sources?|army|military|ministry|minister|govt|government)\s*$/i
+  .test(String(t || ''));
+
 /* More of every story, without being asked.
  *
  * The owner brought it back from the people who read the channel: "need
@@ -196,9 +201,16 @@ export function secondCardFor(c, headline) {
      nothing more could be read of. */
   const lines = article ? fromTheArticle(article, headline, { avoid }) : [];
   if (lines.length) return withMore({ summary: lines[0], summaryFrom: 'article', details: lines, ...read }, article, headline, avoid);
-  const theirs = fit(standfirstFor(
+  /* …and not one that says as fact what the shown headline says somebody
+     says: under "Pakistan says it killed dozens in Afghanistan after Barrick
+     mine attack" the card's one line was "Pakistan airstrike in Afghanistan
+     kills dozens of terrorists, including high-value targets ‘linked’ to
+     Reko Diq attack" (2026-12-08) — the claim, with whose claim it is taken
+     off, in the channel's own voice. */
+  const asFact = line => saysWhoSays(headline) && !saysWhoSays(line);
+  const theirs = (t => (t && !asFact(t) ? t : null))(fit(standfirstFor(
     items.filter(i => i !== c.lead && sharesASubject(i.title, c.lead.title)).map(i => makeHeadline(i.title).display),
-    headline, { avoid, statements: true }));
+    headline, { avoid, statements: true })));
   if (theirs) return withMore({ summary: theirs, summaryFrom: 'headline', details: more(theirs), ...read }, article, headline, avoid);
   return { summary: null, summaryFrom: null, details: [] };
 }

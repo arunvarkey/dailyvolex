@@ -8449,6 +8449,7 @@ ok('and the word above the headline follows the desk',
   /* The 2 pm update (2026-12-08): four stories taken back by hand. The rule for each. */
   const S8 = await import('./lib/select.mjs');
   const O8 = await import('./lib/outlets.mjs');
+  const SC8 = await import('./lib/secondcard.mjs');
   const HON = 'Hon\'ble Prime Minister Narendra Modi Visits the Godrej Pavilion at India Biennale 2026';
   ok('“Hon’ble” in a headline is whoever sent it out speaking, and one headline is one report whatever its punctuation',
     S8.isPressRelease(HON) && S8.isPressRelease(HON.replace('\'', '')) && S8.isPressRelease(HON.replace('\'', '’'))
@@ -8483,6 +8484,28 @@ ok('and the word above the headline follows the desk',
     const { standsOnACard: card } = D3;
     return !card('Meet Bryn and Beti, two adorable young beavers who have found a new home at Amelia Trust Farm in Wales.')
       && card('Meetings between the two sides will resume in Geneva on Monday, officials said.');
+  })());
+  /* The 3 pm update (2026-12-08). */
+  ok('a headline that keeps the answer back, an agreement to explore: neither stands on one newsroom', (() => {
+    const HOOK = 'As blamed AI for over 208,000 job cuts in the US, here\'s one tech job that is booming';
+    return S8.promisesAnAnswer(HOOK) && S8.promisesAnAnswer('Here are the five changes to income tax from April')
+      && !S8.promisesAnAnswer('‘Here is your answer’, Rahul Gandhi tells PM after Odisha deaths') && !S8.promisesAnAnswer('Residents told to stay where they are as river rises')
+      && !stands(HOOK, ['Times of India'])
+      && !stands('NIMS, Stanford University sign MoU to explore collaboration in genetics research', ['The Hindu'])
+      && stands('India and France sign defence pact after two years of talks', ['The Hindu']);
+  })());
+  ok('another newsroom’s headline is not the line where it says as fact what the first card says somebody says', (() => {
+    const says = SC8.saysWhoSays;
+    const now = Date.parse('2026-12-08T15:00:00Z');
+    const it = (title, source, n) => ({ title, source, link: `https://x.example/${n}`, published: now - 3600e3, topic: 'world', weight: 1, summary: '' });
+    const lead = it('Pakistan says it killed dozens in Afghanistan after Barrick mine attack', 'Reuters', 1);
+    const other = it('Pakistan airstrike in Afghanistan kills dozens of terrorists, including high-value targets ‘linked’ to Reko Diq attack', 'Dawn', 2);
+    const claimed = SC8.secondCardFor({ lead, items: [lead, other], sourceNames: ['Reuters', 'Dawn'] }, lead.title);
+    const a = it('Van carrying wedding guests plunges into ravine in northwestern Pakistan, killing at least 9', 'AP News', 3);
+    const b = it('9 dead, 6 injured as vehicle carrying wedding party plunges into ravine in KP\'s Lower Kohistan', 'Dawn', 4);
+    const plain = SC8.secondCardFor({ lead: a, items: [a, b], sourceNames: ['AP News', 'Dawn'] }, a.title);
+    return says(lead.title) && !says(other.title) && says('Three held over blast: police') && !says('Three held over blast in Pune')
+      && !claimed.summary && plain.summary === b.title;
   })());
   ok('“The officer also reported…” opens nothing',
     leans('The officer also reported that steps had been taken to trace and recapture the tiger.')

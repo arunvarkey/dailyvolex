@@ -301,7 +301,10 @@ const OPINION = [
 // nothing under it.)
 export const promisesAnAnswer = title =>
   /^\s*["'‘“]?(?:how|why|what|who|where|when)\b/i.test(String(title || '')) || /\?\s*["'’”]?\s*$/.test(String(title || ''))
-  || /[.:!]\s+["'‘“]?(?:How|Why|What|Here(?:’|')s (?:how|why|what))\b/.test(String(title || ''));
+  || /[.:!]\s+["'‘“]?(?:How|Why|What|Here(?:’|')s (?:how|why|what))\b/.test(String(title || ''))
+  // "…, here's one tech job that is booming": whatever "here's" points at
+  // is on the newsroom's page and not in the headline.
+  || /(?:^|[,:;–—-]\s+)here(?:(?:’|')?s| is| are)\b/i.test(String(title || ''));
 
 
 export function isOpinion(title) {
@@ -1433,7 +1436,9 @@ const WHO_WANTS_WHAT = /\b(?:calls? for|demands?|flags|slams?|accuses?|alleges?|
    Till the Air Clears" was offered as HEALTH from one site that prints such
    announcements: on one newsroom's word a launch is the launcher speaking.
    A launch that is news has a second newsroom. */
-const ITS_OWN_NEWS = new RegExp('\\b(?:launch(?:es|ed)?|unveil(?:s|ed)?|announc(?:es|ed)|introduc(?:es|ed)|rolls? out|debuts?|inaugurat(?:es|ed)|partners? with|ties? up with|raises? (?:funds|\\$|rs|₹)|conferred|felicitated|honou?red with)\\b'
+const ITS_OWN_NEWS = new RegExp('\\b(?:launch(?:es|ed)?|unveil(?:s|ed)?|announc(?:es|ed)|introduc(?:es|ed)|rolls? out|debuts?|inaugurat(?:es|ed)|partners? with|ties? up with|raises? (?:funds|\\$|rs|₹)|conferred|felicitated|honou?red with'
+  // "NIMS, Stanford University sign MoU to explore collaboration in genetics research".
+  + '|sign(?:s|ed)?\\s+(?:an?\\s+|the\\s+)?(?:mous?|memorandum|letter of intent))\\b'
   /* …or whom it has taken on: "Nishant Batra, Founding Managing Partner of
      Dajji Capital and Former Chief Strategy and Technology Officer of Nokia,
      Joins FreeStream as Strategic Advisor" was offered as TECHNOLOGY from a
@@ -1479,7 +1484,13 @@ export function standsOnOneNewsroom(title, sources = []) {
   const t = String(title || '');
   if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t) || EXPLAINS.test(t)
       || AMONG_THEMSELVES.test(t) || A_NOTICE.test(t) || WHAT_IT_IS_HOPED.test(t) || THE_YEAR_LOOKED_BACK_ON.test(t)
-      || A_VACANCY.test(t)) return false;
+      || A_VACANCY.test(t)
+      /* Nor a headline that keeps the answer back: "As blamed AI for over
+         208,000 job cuts in the US, here's one tech job that is booming"
+         was offered as TECHNOLOGY from one newsroom (2026-12-08). With a
+         second newsroom there is a headline that says it; with one, there
+         is only the hook. */
+      || promisesAnAnswer(t)) return false;
   if ((sources || []).some(n => PRINTS_ANNOUNCEMENTS.test(String(n || '').trim()))) return false;
   return !(sources || []).some(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner));
 }
