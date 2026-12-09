@@ -1,0 +1,414 @@
+{
+  "id": "2026-12-09-breaking-1808",
+  "kind": "breaking",
+  "builtAt": "2026-12-09T18:08:41.210Z",
+  "pool": 1817,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1817,
+    "published": 1,
+    "refused": 1621,
+    "consideredNotChosen": 195,
+    "byRule": {
+      "older than the window": {
+        "count": 1553,
+        "samples": [
+          {
+            "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran in public shutdown over flu outbreak and gas shortages",
+            "source": "BBC News"
+          },
+          {
+            "title": "Germany's Merz heavily criticised as far-right AfD takes charge in eastern state",
+            "source": "BBC News"
+          },
+          {
+            "title": "Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anthropic tries to block Claude AI from being used to crack security systems",
+            "source": "BBC News"
+          },
+          {
+            "title": "TikTok first company to be fined under Australia's social media ban",
+            "source": "BBC News"
+          },
+          {
+            "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
+            "source": "BBC News"
+          },
+          {
+            "title": "Flights cancelled across Japan after outage hits travel software firm Amadeus",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 48,
+        "samples": [
+          {
+            "title": "EXCLUSIVE: Inside the hunger zone in South Sudan as famine looms",
+            "source": "Reuters"
+          },
+          {
+            "title": "US stocks drift as the countdown ticks toward the Federal Reserve's announcement on interest rates",
+            "source": "AP News"
+          },
+          {
+            "title": "The 1980s in the Arab World: Politics, Economy and Society",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "BBC will ‘cease to exist’ in current form without licence fee reform – Lisa Nandy",
+            "source": "The Guardian"
+          },
+          {
+            "title": "'Dealing with Iran would require uncomfortable political compromises Trump is not willing to make'",
+            "source": "France 24"
+          },
+          {
+            "title": "Macron rekindles France’s 80-year love affair with nuclear power",
+            "source": "France 24"
+          },
+          {
+            "title": "Germany's political mainstream prepares for life with the AfD",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Here's how human forerunners butchered an elephant 2.6 million years ago",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "not news": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Elephant grave offers rare glimpse into life of early humans",
+            "source": "BBC News"
+          },
+          {
+            "title": "Arsenal vs Real Madrid LIVE: UEFA Champions League",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Merz denies rebels from his party helped far-right AfD to victory in German state – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "One-off Test: Sayali, Sneh help India bowl out South Africa for 276 on Day 1",
+            "source": "Times of India"
+          },
+          {
+            "title": "Recent Match Report - Cricket South Africa Invitation XI vs England Tour Match 2026",
+            "source": "ESPN"
+          },
+          {
+            "title": "Cricket match highlights | SW vs ADKR, 24th Match, International League T20 2026",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "KJo's 'Ananya got him first' remark on 'KWK 9' sets off dating rumours about Sara and Aditya",
+            "source": "Times of India"
+          },
+          {
+            "title": "Elephant grave offers rare glimpse into life of early humans",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "‘No fixed pocket money, demands’: Vaibhav Sooryavanshi's father reveals he manages 15 year old cricket star's finances",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Pavan Kapoor? Veteran diplomat with stints in Russia, Israel to replace Vikram Misri as India's foreign secretary",
+            "source": "Mint"
+          },
+          {
+            "title": "Tamil Nadu mandates biometric verification for pensioners: Check which schemes are applicable, deadline and more",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Ashok Khemka? IAS officer who cancelled Robert Vadra's DLF land deal gets Centre's nod for top posts",
+            "source": "Mint"
+          }
+        ]
+      },
+      "the newsrooms give different figures": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Watch the moment Diana's iconic 'revenge dress' sells for $5.8m",
+            "source": "BBC News"
+          },
+          {
+            "title": "Diana’s ‘revenge dress’ sells for US$5.8 million at New York auction",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Princess Diana’s iconic ‘revenge dress’ sells for US$7.2 million at auction",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Telangana Nipah virus alert",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Scotland’s economy",
+            "source": "The House of Commons Library"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "A selection of the year’s scientific hits at Stanford Medicine",
+            "source": "Stanford Medicine"
+          },
+          {
+            "title": "Councils warn adding BBC levy to council tax could see non-payment rise",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "A cancer research fundraiser brought together thousands of cyclists and runners in Seattle; the community",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 36,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 7,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 20,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 38,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 16,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 10,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Influencer Andrew Tate faces further sex offence charges in UK, prosecutors say",
+          "display": "Influencer Andrew Tate faces further sex offence charges in UK, prosecutors say",
+          "original": "Influencer Andrew Tate faces further sex offence charges in UK, prosecutors say",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Influencer Andrew Tate faces further sex offence charges in UK, prosecutors say",
+                "link": "https://www.straitstimes.com/world/europe/andrew-tate-faces-further-sex-offence-charges-in-uk-prosecutors-say",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Manosphere influencer Andrew Tate faces four new sex-offence charges",
+                "link": "https://www.aljazeera.com/news/2026/12/9/manosphere-influencer-andrew-tate-faces-4-new-counts-of-sex-offence-charges?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Andrew Tate faces further sex offence charges in UK, prosecutors say",
+                "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSHEwaVdTYUdvVXJva29nWUpTOFZfOWpRQ1ZDUExMbWxqejNzR1pkZlB3bzZyUWxtV21VdFd1T0VRM25sbjFnaGVxSDNGcGNyaU5hVVFCVWVQb3dJbXhtLU4zcWUwUngtRnRKUTRpUXo0QzYzOG5vM2swTUNOV1pmbTh4Y2lLTHhqQkpzQjBHaEdqVjQ0Tm1VN09iNzdNN2h3ZDlOclNB?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Manosphere influencer Andrew Tate faces four new sex-offence charges”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/europe/andrew-tate-faces-further-sex-offence-charges-in-uk-prosecutors-say",
+          "summary": "Andrew Tate and his brother Tristan are jailed in US, fighting extradition to UK to face charges including rape.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Andrew Tate and his brother Tristan are jailed in US, fighting extradition to UK to face charges including rape.",
+            "The Crown Prosecution Service (CPS) said on Wednesday that the new charges were over alleged sexual activity with a 15-year-old in 2012."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPSHEwaVdTYUdvVXJva29nWUpTOFZfOWpRQ1ZDUExMbWxqejNzR1pkZlB3bzZyUWxtV21VdFd1T0VRM25sbjFnaGVxSDNGcGNyaU5hVVFCVWVQb3dJbXhtLU4zcWUwUngtRnRKUTRpUXo0QzYzOG5vM2swTUNOV1pmbTh4Y2lLTHhqQkpzQjBHaEdqVjQ0Tm1VN09iNzdNN2h3ZDlOclNB?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/9/manosphere-influencer-andrew-tate-faces-4-new-counts-of-sex-offence-charges?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/andrew-tate-faces-further-sex-offence-charges-in-uk-prosecutors-say",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-09T17:57:44.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/9/manosphere-influencer-andrew-tate-faces-4-new-counts-of-sex-offence-charges?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b198a404a-1796835904.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Influencer Andrew Tate faces further sex offence charges in UK, prosecutors say”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Influencer Andrew Tate faces further sex offence charges in UK, prosecutors say",
+          "files": [
+            "data/editions/2026-12-09-breaking-1808/world/1/slide-1.jpg",
+            "data/editions/2026-12-09-breaking-1808/world/1/slide-2.jpg",
+            "data/editions/2026-12-09-breaking-1808/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-breaking-1808/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-breaking-1808/world/1/alt.json",
+          "caption": "data/editions/2026-12-09-breaking-1808/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Influencer Andrew Tate faces further sex off…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Manosphere influencer Andrew Tate faces four new sex-offence charges”.",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
