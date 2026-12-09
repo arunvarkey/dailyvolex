@@ -1,0 +1,1746 @@
+{
+  "id": "2026-12-09-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-09T07:02:19.600Z",
+  "pool": 1771,
+  "feedErrors": [
+    "ap-world: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1771,
+    "published": 10,
+    "refused": 1093,
+    "consideredNotChosen": 668,
+    "byRule": {
+      "older than the window": {
+        "count": 829,
+        "samples": [
+          {
+            "title": "World on borrowed time with AI safety, Microsoft warns",
+            "source": "BBC News"
+          },
+          {
+            "title": "Far right takes power in German state for first time since World War Two",
+            "source": "BBC News"
+          },
+          {
+            "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
+            "source": "BBC News"
+          },
+          {
+            "title": "Batman and Daredevil comic book author Frank Miller dies at 69",
+            "source": "BBC News"
+          },
+          {
+            "title": "Estonia questions whether Nato ready to fend off Russian threat by 2030",
+            "source": "BBC News"
+          },
+          {
+            "title": "French right-winger Lisnard shakes up presidential race and challenges front-runners",
+            "source": "BBC News"
+          },
+          {
+            "title": "North Koreans told to use app to donate for warships",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ethiopian athlete Frehiwot Gesese found killed at home",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 159,
+        "samples": [
+          {
+            "title": "Gold ticks up with Fed rate decision on tap",
+            "source": "Reuters"
+          },
+          {
+            "title": "Spanish chess commentator apologises for imitating Indian accent",
+            "source": "Reuters"
+          },
+          {
+            "title": "Spanish commentator apologises after racist remarks allegation about Gukesh",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Can the Gulf achieve digital sovereignty without digital resilience?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Boxing clever with the chessboxers of London",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Nancy Pelosi bids farewell to the House",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "US Supreme Court weighs Arizona’s proof-of-citizenship voter requirements",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Brazilian crime boss expelled by Bolivia after hospital shootout",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 52,
+        "samples": [
+          {
+            "title": "Lebanon protests live: Hezbollah supporters block roads in Beirut, Bekaa",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Iran war live: US tightens sanctions; 13 wounded in attack on Riyadh tower",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "News in Pics | December 9, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "AP Photos: Asia confronts a changing world in 2026",
+            "source": "AP News"
+          },
+          {
+            "title": "Live: Hezbollah supporters block major roads in and around Beirut",
+            "source": "France 24"
+          },
+          {
+            "title": "Cyclone 'Kaani' LIVE: Cyclonic Storm likely to intensify by today evening",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Hearing on Thirupparankundram dargah LIVE: Supreme Court relists the case for December 10",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Making food compulsory on Vande Bharat unjustifiable, says rail passenger outfit",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 23,
+        "samples": [
+          {
+            "title": "JAL boarding system trouble",
+            "source": "NHKニュース"
+          },
+          {
+            "title": "Nurses beyond borders",
+            "source": "CNA"
+          },
+          {
+            "title": "Ad Astra, Pakistan",
+            "source": "Dawn"
+          },
+          {
+            "title": "AI-induced psychosis",
+            "source": "Dawn"
+          },
+          {
+            "title": "Taking action",
+            "source": "Dawn"
+          },
+          {
+            "title": "Cartoon: 9 December, 2026",
+            "source": "Dawn"
+          },
+          {
+            "title": "India’s quick-commerce FDI reset",
+            "source": "Law.asia"
+          },
+          {
+            "title": "The economics of delimitation",
+            "source": "Finshots"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "MP HC denies bail to Mahakumbh viral woman’s husband, says marriage invalid under Hindu Marriage Act",
+            "source": "Mint"
+          },
+          {
+            "title": "ChatGPT spoke about ‘executing children’: AI helped teenager plan mass shooting, newly-released court documents allege",
+            "source": "Mint"
+          },
+          {
+            "title": "Trump AI task force to hold cybersecurity meet: Who will attend and what is on agenda?",
+            "source": "Mint"
+          },
+          {
+            "title": "AOC chooses the Senate over the White House: Here's a look at who's likely to lead the progressive movement",
+            "source": "Mint"
+          },
+          {
+            "title": "US indicts Chinese CEO over alleged role in diverting Nvidia AI servers to China for Megaspeed: What we know",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi AQI today: Air quality hovers in ‘unhealthy’ category on Wednesday; Check the top 10 most polluted cities",
+            "source": "Mint"
+          },
+          {
+            "title": "IMD weather update: Dense fog likely in Delhi today, rain expected on 10-11 Dec; check full forecast",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Poor economies",
+            "source": "Dawn"
+          },
+          {
+            "title": "Tribune India The Tribune, Tue, 8 Dec 26",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Curiosity With Purpose: 189 NJIT Honors Scholars Showcase Research at Record-Setting Forum",
+            "source": "NJIT News"
+          },
+          {
+            "title": "University of Utah appoints Jake Hochhalter, PhD, associate vice president for research, science & engineering",
+            "source": "The University of Utah"
+          },
+          {
+            "title": "December 9th - Open door Number NINE of the Sky Sports Advent Calendar",
+            "source": "Sky Sports"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Stock Market: This Smallcap Stock Bets Big On AI Infrastructure. Should You Buy?",
+            "source": "NDTV"
+          },
+          {
+            "title": "‘The forest is our god.. where will we go?’: Anguish over the felling of a forest in Maharashtra",
+            "source": "Scroll.in"
+          },
+          {
+            "title": "Stocks to buy: 7 bank bets can deliver up to 18% returns in 2027. Own any?",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Negative Breakout: These 4 stocks closed below their 200 DMA",
+            "source": "Economic Times"
+          },
+          {
+            "title": "OnePlus Pad Go 2R vs Redmi Pad 2 Pro vs Lenovo Tab Plus Gen 2: Which tablet should you buy?",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "World Spirituality Summit 2026 to bring faith leaders, business icons and changemakers together in Delhi",
+            "source": "The Times of India"
+          },
+          {
+            "title": "From a 5-year-old pocketing 15k to becoming India's 2nd-youngest IM after Praggnanandhaa: The rise of che",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Beyond Asia Book of Records, DCL Humanity Cup cricket tournament sets a new benchmark in service to human",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Mahesh Babu and Priyanka Chopra's 'Varanasi' eyes August 5, 2027 release; SS Rajamouli's film may arrive",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Sagar Verma charts the many stages of love in his debut solo EP ‘AAkhri Tohfa‘",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Africell partners with Flytxt to advance digital customer engagement",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Ferrari boss says controversial EV was launched in wrong colour",
+            "source": "BBC News"
+          },
+          {
+            "title": "LIG D&A, Epirus partner on high-power microwave counterdrone technology",
+            "source": "Korea JoongAng Daily"
+          },
+          {
+            "title": "Meet Carole Mundell, new Director of Science",
+            "source": "ESA"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "QUICK TAKE | What Does Air India’s First Airbus A350-1000 Mean for Passengers? Seven Things to Know",
+            "source": "Open Magazine"
+          },
+          {
+            "title": "Opinion | Why China's stock market can't keep up with India's",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "CM to launch Karnatak Law Society foundation day celebrations in Belagavi on December 10",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Centre working to ensure mine operated entirely by women, says Union Minister Kishan Reddy",
+            "source": "The Hindu"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 31,
+    "reuters-world": 40,
+    "ap-world": 0,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 34,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 20,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 10,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Murder accused killed in exchange of fire with police in West Bengal’s Malda; sixth such death since July",
+          "display": "Murder accused killed in exchange of fire with police in West Bengal’s Malda; sixth such death since July",
+          "original": "Murder accused killed in exchange of fire with police in West Bengal’s Malda; sixth such death since July",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Murder accused killed in exchange of fire with police in West Bengal’s Malda; sixth such death since July",
+                "link": "https://www.thehindu.com/news/national/west-bengal/murder-accused-killed-in-exchange-of-fire-with-police-in-west-bengals-malda-sixth-such-death-since-july/article71794371.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV",
+                "title": "Bengal Double Murder Accused Killed In Encounter, 6th Such Death In 6 Months",
+                "link": "https://www.ndtv.com/india-news/bengal-malda-murder-accused-killed-in-encounter-6th-such-death-in-6-months-12437959#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "encounter"
+                ],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "19-yr-old murder accused killed in police encounter in WB’s Malda district",
+                "link": "https://www.hindustantimes.com/india-news/19yrold-murder-accused-killed-in-police-encounter-in-wb-s-malda-district-101796792187918.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "encounter"
+                ],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · NDTV · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "NDTV",
+            "Hindustan Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/west-bengal/murder-accused-killed-in-exchange-of-fire-with-police-in-west-bengals-malda-sixth-such-death-since-july/article71794371.ece",
+          "summary": "Police took one of the accused to his residence to recover a weapon and the jewellery he had stolen after allegedly murdering the woman and her son, The accused, however, opened fire at police",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Police took one of the accused to his residence to recover a weapon and the jewellery he had stolen after allegedly murdering the woman and her son, The accused, however, opened fire at police",
+            "A 19-year-old man, earlier arrested in connection with the murder of a woman and her seven-year-old son, was shot dead by the police in West Bengal’s Malda district in the early hours of Wednesday.",
+            "A 35-year-old woman and her seven-year-old son were found murdered inside their residence in Malda’s Kaliachak on Sunday morning."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "On Monday, police arrested three people and they were sent to police custody for ten days by the court.",
+              "Preliminary investigation by the police revealed that Ajmal Momin, husband of the woman Sajid Bibi, works as a migrant labour and also supplies labour.",
+              "Akib had taken money from Momin to work as a migrant labourer but never joined work."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/mvh9fi/article71794427.ece/alternates/LANDSCAPE_1200/iStock-1423240018.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/west-bengal/murder-accused-killed-in-exchange-of-fire-with-police-in-west-bengals-malda-sixth-such-death-since-july/article71794371.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/mvh9fi/article71794427.ece/alternates/LANDSCAPE_1200/iStock-1423240018.jpg"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/bengal-malda-murder-accused-killed-in-encounter-6th-such-death-in-6-months-12437959#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/t0uume0hw_malda-encounter_625x300_09_December_26.jpeg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/19yrold-murder-accused-killed-in-police-encounter-in-wb-s-malda-district-101796792187918.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/09/1600x900/logo/The-two-other-accused-persons-in-the-case-Akib-She_1796792180301_ILEr.jpg"
+            }
+          ],
+          "published": "2026-12-09T06:47:41.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 17.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/west-bengal/murder-accused-killed-in-exchange-of-fire-with-police-in-west-bengals-malda-sixth-such-death-since-july/article71794371.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/mvh9fi/article71794427.ece/alternates/LANDSCAPE_1200/iStock-1423240018.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Murder accused killed in exchange of fire with police in West Bengal’s Malda; sixth such death since July”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "BJD's Odisha shutdown over hooch tragedy disrupts normal life",
+          "display": "BJD's Odisha shutdown over hooch tragedy disrupts normal life",
+          "original": "BJD's Odisha shutdown over hooch tragedy disrupts normal life",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "BJD's Odisha shutdown over hooch tragedy disrupts normal life",
+                "link": "https://www.thehindu.com/news/national/odisha/bjds-odisha-shutdown-over-hooch-tragedy/article71794384.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "Odisha grinds to a halt as BJD calls shutdown over hooch tragedy that killed 42",
+                "link": "https://www.indiatoday.in/india/odisha/story/odisha-hooch-deaths-bjd-calls-for-shutdown-demands-ministers-dismissal-after-42-dead-in-balasore-markets-and-educational-institutions-closed-no-public-transport-train-tracks-blocked-ptag-3057393-2026-12-09?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "'Human life cheap under BJP': Rahul Gandhi, Kharge, Opposition leaders attack Odisha govt over 42 hooch deaths",
+          "source": "The Hindu · India Today",
+          "sourceNames": [
+            "The Hindu",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/odisha/bjds-odisha-shutdown-over-hooch-tragedy/article71794384.ece",
+          "summary": "BJD workers blocked roads and railway tracks at various places across the State",
+          "summaryFrom": "standfirst",
+          "details": [
+            "BJD workers blocked roads and railway tracks at various places across the State",
+            "The shutdown began at 6 a.m. and is scheduled to continue till 2 p.m..",
+            "The Private Bus Owners' Association extended its support to the bandh and kept buses off the roads."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "In the State capital, BJD workers picketed at major junctions, including Master Canteen Square, Jaydev Vihar, Raj Mahal, AG Chhak and Vani Vihar.",
+              "Commuters faced difficulties in Cuttack, where bus services remained suspended.",
+              "Shops, petrol pumps, business establishments and several educational institutions also remained closed, while auto-rickshaws stayed off the roads."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/toskmt/article71794433.ece/alternates/LANDSCAPE_1200/PTI12_09_2026_000029B.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/odisha/bjds-odisha-shutdown-over-hooch-tragedy/article71794384.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/toskmt/article71794433.ece/alternates/LANDSCAPE_1200/PTI12_09_2026_000029B.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/odisha/story/odisha-hooch-deaths-bjd-calls-for-shutdown-demands-ministers-dismissal-after-42-dead-in-balasore-markets-and-educational-institutions-closed-no-public-transport-train-tracks-blocked-ptag-3057393-2026-12-09?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/balasore-hooch-tragedy-093057545-16x9_0.png?VersionId=qJKJ9afu2jS3WyO42nROEUcEiKOMBXDa"
+            }
+          ],
+          "published": "2026-12-09T06:56:58.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/odisha/bjds-odisha-shutdown-over-hooch-tragedy/article71794384.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/toskmt/article71794433.ece/alternates/LANDSCAPE_1200/PTI12_09_2026_000029B.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “BJD's Odisha shutdown over hooch tragedy disrupts normal life”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Traders' body warns Centre of IndiGo, Air India's duopoly in aviation market; seeks fare caps, more airlines",
+          "display": "Traders' body warns Centre of IndiGo, Air India's duopoly in aviation market; seeks fare caps, more airlines",
+          "original": "Traders' body warns Centre of IndiGo, Air India's duopoly in aviation market; seeks fare caps, more airlines",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Traders' body warns Centre of IndiGo, Air India's duopoly in aviation market; seeks fare caps, more airlines",
+                "link": "https://www.hindustantimes.com/india-news/traders-body-cti-warns-centre-of-indigo-air-india-duopoly-in-aviation-market-seeks-fare-caps-more-airlines-101796796178634.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "'IndiGo, Air India Group hold 90% aviation market': Traders' body flags duopoly",
+                "link": "https://timesofindia.indiatimes.com/business/india-business/indigo-air-india-group-hold-90-aviation-market-traders-body-flags-duopoly-writes-to-govt/articleshow/136580197.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Hindustan Times",
+          "sourceNames": [
+            "Times of India",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/traders-body-cti-warns-centre-of-indigo-air-india-duopoly-in-aviation-market-seeks-fare-caps-more-airlines-101796796178634.html",
+          "summary": "The Chamber of trade and industry has raised a serious issue with the Union Civil Aviation Minister regarding the duopoly observed in India's aviation sector.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Chamber of trade and industry has raised a serious issue with the Union Civil Aviation Minister regarding the duopoly observed in India's aviation sector.",
+            "With IndiGo and the Air India Group controlling a staggering 90.7% of the market, the letter emphasizes an urgent need for government action to foster competition and implement fare regulations.",
+            "It flagged that IndiGo and the Air India Group together control 90.7% of the country's aviation market, leaving passengers with limited choices."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/09/1600x900/logo/photo-1569629743817-70d8db6c323b_1796797222419_ObWh_1796797231481_ghz7_ce52066d-e286-4536-a8b2-6bc4119c32df_VzAc.jpg",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/business/india-business/indigo-air-india-group-hold-90-aviation-market-traders-body-flags-duopoly-writes-to-govt/articleshow/136580197.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136580244,imgsize-108105.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNaGxHblpsM0w4UVQxTjl5SmhVa2NYN2lENEFQU2ZFNEpHRjFicU1zM3dkY1FQR0pjeHdtZkJzbXhDVDNIT0ZvcmNDdTBnTnJLLWFPQW1xR2tTZDdZcFVTbTZqbjNZeGVYQnZ1SmpMUkNxSEVrS3EtWHBnSTVJdWg2c1VIckFZQUFDa1VwTVJXR1JqYlBPTWdVbzNaQmFvN1VFMXVqZ1lxS3JHM0tDNXg3UGlFbGx4TEpWSmpZTFgzXzc0SlVtRTE2V3VzTTVXY0tzTkZlbGZ2bm1lRThiTWR5UU0zYy1zSVFTWGZsd2YwNlJSYTNvNTlBUjM5SUJwNE15MkxlZg?oc=5",
+              "source": "The Times of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/traders-body-cti-warns-centre-of-indigo-air-india-duopoly-in-aviation-market-seeks-fare-caps-more-airlines-101796796178634.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/09/1600x900/logo/photo-1569629743817-70d8db6c323b_1796797222419_ObWh_1796797231481_ghz7_ce52066d-e286-4536-a8b2-6bc4119c32df_VzAc.jpg"
+            }
+          ],
+          "published": "2026-12-09T06:38:08.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/business/india-business/indigo-air-india-group-hold-90-aviation-market-traders-body-flags-duopoly-writes-to-govt/articleshow/136580197.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136580244,imgsize-108105.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Traders' body warns Centre of IndiGo, Air India's duopoly in aviation market; seeks fare caps, more airlines”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Murder accused killed in exchange of fire with police in West Bengal’s Malda; sixth such death since July",
+          "files": [
+            "data/editions/2026-12-09-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-09-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-09-midday/india/1/slide-3.jpg",
+            "data/editions/2026-12-09-midday/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-09-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "BJD's Odisha shutdown over hooch tragedy disrupts normal life",
+          "files": [
+            "data/editions/2026-12-09-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-09-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-09-midday/india/2/slide-3.jpg",
+            "data/editions/2026-12-09-midday/india/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-09-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Traders' body warns Centre of IndiGo, Air India's duopoly in aviation market; seeks fare caps, more airlines",
+          "files": [
+            "data/editions/2026-12-09-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-09-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-09-midday/india/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-09-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "House panel says CIA interfered with findings about 'Havana syndrome'",
+          "display": "House panel says CIA interfered with findings about 'Havana syndrome'",
+          "original": "House panel says CIA interfered with findings about 'Havana syndrome'",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NPR",
+                "title": "House panel says CIA interfered with findings about 'Havana syndrome'",
+                "link": "https://www.npr.org/2026/12/09/nx-s1-6070439/house-panel-intelligence-havana-syndrome",
+                "owner": "NPR (non-profit, member stations)",
+                "funding": "reader",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Guardian",
+                "title": "CIA downplayed Havana syndrome medical findings, House committee report finds",
+                "link": "https://www.theguardian.com/world/2026/dec/09/havana-syndrome-house-committee-report-findings-cia",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The second card says “mocked” — a disagreement told as a fight. It is the outlet’s word.",
+              "The headline keeps this as somebody’s account; The Guardian states it as fact: “CIA downplayed Havana syndrome medical findings, House committee report finds”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Guardian · NPR",
+          "sourceNames": [
+            "The Guardian",
+            "NPR"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Scott Trust",
+            "NPR (non-profit, member stations)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "US"
+          ],
+          "fundings": [
+            "trust",
+            "reader"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.npr.org/2026/12/09/nx-s1-6070439/house-panel-intelligence-havana-syndrome",
+          "summary": "The House Intelligence Committee said Tuesday that U.S. intelligence officials dismissed findings of medical experts on brain injuries and mocked victims of the mysterious ailment.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The House Intelligence Committee said Tuesday that U.S. intelligence officials dismissed findings of medical experts on brain injuries and mocked victims of the mysterious ailment.",
+            "The committee's 83-page, unclassified report leaves unanswered the questions of the condition's cause and whether a foreign adversary was involved.",
+            "The committee also completed a more detailed classified report, which has not been released to the public."
+          ],
+          "readFrom": "NPR",
+          "more": [
+            [
+              "In 2016, U.S. personnel stationed in Cuba began reporting symptoms such as headaches, dizziness and imbalance.",
+              "Diplomats, intelligence officers and members of the military stationed in other countries have reported similar symptoms.",
+              "U.S. intelligence agencies released the findings of their investigation in 2023, which cast doubt on suspicions that Russia or another country may have been running a global campaign to harass Americans using some form of directed energy."
+            ]
+          ],
+          "feedImage": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/8014x5342+0+0/resize/8014x5342!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F87%2F13%2Fa6e301fd44678514ceee00b51692%2Fap26338702532265.jpg",
+          "sources": [
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/09/havana-syndrome-house-committee-report-findings-cia",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/611052a9fc53fa5a2e696e8e0e45bab79bbe519a/77_0_2966_2372/master/2966.jpg?width=140&quality=85&auto=format&fit=max&s=f23ccefc9100d0ba5f8ad8e7216552d3"
+            },
+            {
+              "link": "https://www.npr.org/2026/12/09/nx-s1-6070439/house-panel-intelligence-havana-syndrome",
+              "source": "NPR",
+              "feedImage": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/8014x5342+0+0/resize/8014x5342!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F87%2F13%2Fa6e301fd44678514ceee00b51692%2Fap26338702532265.jpg"
+            }
+          ],
+          "published": "2026-12-09T06:49:16.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.4,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: NPR",
+            "license": "publisher",
+            "pageUrl": "https://www.npr.org/2026/12/09/nx-s1-6070439/house-panel-intelligence-havana-syndrome",
+            "query": "(the feed)",
+            "url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/8014x5342+0+0/resize/8014x5342!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F87%2F13%2Fa6e301fd44678514ceee00b51692%2Fap26338702532265.jpg",
+            "size": "8014×5342",
+            "edge": 8014,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “House panel says CIA interfered with findings about 'Havana syndrome'”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Zelensky says he is worried about public morale through a tough winter",
+          "display": "Zelensky says he is worried about public morale through a tough winter",
+          "original": "Zelensky says he is worried about public morale through a tough winter",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Zelensky says he is worried about public morale through a tough winter",
+                "link": "https://www.straitstimes.com/world/europe/zelenskiy-says-he-is-worried-about-public-morale-through-a-tough-winter",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Guardian",
+                "title": "Ukraine war briefing: Zelenskyy frets about public morale as Russia steps up winter strikes",
+                "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNmZ0QWgwUzc1SXpxOEN2QmI2aUkwcmVXc01YVkFrSDZCOU5uR1FSUWZIWW5oclE2aFhxeUhUeTZKYk1SQkc2d2tzNFNsS0ROeFVISFVFWFNjZmRrWFdtc0I3SzkwaUJlMU0yYjVfNmMxWjNfTHhhRk9xRE9EMWpsU2dCMi1wVlhqcDRfWnVFMjlYblZTalJnREVHbUJ1VXY4N3dRcg?oc=5",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Guardian states it as fact: “Ukraine war briefing: Zelenskyy frets about public morale as Russia steps up winter strikes”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Guardian · The Straits Times",
+          "sourceNames": [
+            "The Guardian",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Scott Trust",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/europe/zelenskiy-says-he-is-worried-about-public-morale-through-a-tough-winter",
+          "summary": "Zelensky, interviewed by the Finnish newspaper Helsingin Sanomat, also said he had not had any direct contact with US President Donald Trump since Zelensky and Ukraine’s Western allies attended a summit in Berlin in November.",
+          "summaryFrom": "article",
+          "details": [
+            "Zelensky, interviewed by the Finnish newspaper Helsingin Sanomat, also said he had not had any direct contact with US President Donald Trump since Zelensky and Ukraine’s Western allies attended a summit in Berlin in November.",
+            "Asked what he fears most about the coming months, Zelensky said, “That we lose our unity and become divided.”"
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Moscow and Kyiv each deny targeting civilians.",
+              "Russian forces have since September regularly pounded Ukrainian cities and infrastructure, particularly energy sites.",
+              "On Dec 8, Russian strikes caused blackouts in the cities of Dnipro and Chernihiv, cutting power to hundreds of thousands of residents."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQNmZ0QWgwUzc1SXpxOEN2QmI2aUkwcmVXc01YVkFrSDZCOU5uR1FSUWZIWW5oclE2aFhxeUhUeTZKYk1SQkc2d2tzNFNsS0ROeFVISFVFWFNjZmRrWFdtc0I3SzkwaUJlMU0yYjVfNmMxWjNfTHhhRk9xRE9EMWpsU2dCMi1wVlhqcDRfWnVFMjlYblZTalJnREVHbUJ1VXY4N3dRcg?oc=5",
+              "source": "The Guardian",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/zelenskiy-says-he-is-worried-about-public-morale-through-a-tough-winter",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-09T01:21:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.5,
+          "articlePhotoError": "The Guardian: HTTP 429",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/europe/zelenskiy-says-he-is-worried-about-public-morale-through-a-tough-winter",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/c3f47547ea9883d376c44be867ae41993226456925784a3fe0b444852f78d033?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Zelensky says he is worried about public morale through a tough winter”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "House panel says CIA interfered with findings about 'Havana syndrome'",
+          "files": [
+            "data/editions/2026-12-09-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-09-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-09-midday/world/1/slide-3.jpg",
+            "data/editions/2026-12-09-midday/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-09-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Zelensky says he is worried about public morale through a tough winter",
+          "files": [
+            "data/editions/2026-12-09-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-09-midday/world/2/slide-2.jpg",
+            "data/editions/2026-12-09-midday/world/2/slide-3.jpg",
+            "data/editions/2026-12-09-midday/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-midday/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-09-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "PhonePe turns profitable for first time with PAT of ₹201 crore",
+          "display": "PhonePe turns profitable for first time with PAT of ₹201 crore",
+          "original": "PhonePe turns profitable for first time with PAT of ₹201 crore",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "PhonePe turns profitable for first time with PAT of ₹201 crore",
+                "link": "https://www.thehindu.com/business/Industry/phonepe-turns-profitable-for-first-time-with-pat-of-201-crore/article71794126.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "PhonePe turns profitable for first time at group level, posts Rs 201 crore profit in H1 FY27",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQYVZLdldHMHVZS2xyNFUtUFAyRm0yY3QwU0MteFZrV0IwN0I4cThWUGJnVGx2YV9JTTF3SWMzbVVRSVlnSU8xT05BSUlsU2RGUWc0UjlNa3dZMGg5T2NRWWVRX0YtYk5malMtOTZqem1OdWlWVTFLRGdxMVBmZFA3bklyTlB1bGt2NUpTa3FJbVVubUUxZC1mRDNIeU1ycGNxdWlaVkQ0cG1RMnphdDJUUEdpZ3VSZnZiWkRId1RESFdJbHZyUlpKZ0YyWkp0alZFc3ZFQw?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Press Trust of India · The Hindu",
+          "sourceNames": [
+            "Press Trust of India",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "PTI (newspaper cooperative)",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "says how many people it happened to",
+            "a first, a record or a largest"
+          ],
+          "passOn": true,
+          "link": "https://www.thehindu.com/business/Industry/phonepe-turns-profitable-for-first-time-with-pat-of-201-crore/article71794126.ece",
+          "summary": "The company showed a consolidated net profit of ₹201.2 crore as per latest filings with SEBI",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The company showed a consolidated net profit of ₹201.2 crore as per latest filings with SEBI",
+            "The profit is with no adjustments, exceptional items or one-time gains.",
+            "A year earlier it showed losses of ₹1,249.7 crore."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The company has filed an addendum to its DRHP with SEBI with its updated numbers.",
+              "The DRHP is to launch an Initial Public Offering (IPO) with the size of ₹12,000 crore to ₹14,000 crore.",
+              "As per the latest filing the company’s revenue for the first half of FY27 at ₹4,889 crore grew 24.89% excluding incentives growth of 32.5%."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/4ovszj/article71794203.ece/alternates/LANDSCAPE_1200/_DSC7082.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQYVZLdldHMHVZS2xyNFUtUFAyRm0yY3QwU0MteFZrV0IwN0I4cThWUGJnVGx2YV9JTTF3SWMzbVVRSVlnSU8xT05BSUlsU2RGUWc0UjlNa3dZMGg5T2NRWWVRX0YtYk5malMtOTZqem1OdWlWVTFLRGdxMVBmZFA3bklyTlB1bGt2NUpTa3FJbVVubUUxZC1mRDNIeU1ycGNxdWlaVkQ0cG1RMnphdDJUUEdpZ3VSZnZiWkRId1RESFdJbHZyUlpKZ0YyWkp0alZFc3ZFQw?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/business/Industry/phonepe-turns-profitable-for-first-time-with-pat-of-201-crore/article71794126.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/4ovszj/article71794203.ece/alternates/LANDSCAPE_1200/_DSC7082.jpg"
+            }
+          ],
+          "published": "2026-12-09T05:02:18.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 10.4,
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/business/Industry/phonepe-turns-profitable-for-first-time-with-pat-of-201-crore/article71794126.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/4ovszj/article71794203.ece/alternates/LANDSCAPE_1200/_DSC7082.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “PhonePe turns profitable for first time with PAT of ₹201 crore”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "PhonePe turns profitable for first time with PAT of ₹201 crore",
+          "files": [
+            "data/editions/2026-12-09-midday/business/1/slide-1.jpg",
+            "data/editions/2026-12-09-midday/business/1/slide-2.jpg",
+            "data/editions/2026-12-09-midday/business/1/slide-3.jpg",
+            "data/editions/2026-12-09-midday/business/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-midday/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-midday/business/1/alt.json",
+          "caption": "data/editions/2026-12-09-midday/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Anthropic prohibits use of Claude to break encryption",
+          "display": "Anthropic prohibits use of Claude to break encryption",
+          "original": "Anthropic prohibits use of Claude to break encryption",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Anthropic prohibits use of Claude to break encryption",
+                "link": "https://www.thehindu.com/sci-tech/technology/anthropic-prohibits-use-of-claude-to-break-encryption/article71794060.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Guardian",
+                "title": "Anthropic bans using Claude chatbot to crack encryption systems",
+                "link": "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Guardian · The Hindu",
+          "sourceNames": [
+            "The Guardian",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Scott Trust",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.thehindu.com/sci-tech/technology/anthropic-prohibits-use-of-claude-to-break-encryption/article71794060.ece",
+          "summary": "In recent months OpenAI and Anthropic have touted their technology's ability to solve major mathematical problems",
+          "summaryFrom": "standfirst",
+          "details": [
+            "In recent months OpenAI and Anthropic have touted their technology's ability to solve major mathematical problems",
+            "The San Francisco-based company announced that its usage policy now prohibits such efforts, which it estimates will impact a tiny fraction of chats on its most advanced models.",
+            "The policy does not restrict other types of cyber security activity such as adding encryption protocols to products, finding software bugs and other quantum-related work."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Anthropic's updated policy comes nearly a week after the U.S. National Security Administration issued a warning about threats to current cybersecurity protocols due to both AI and quantum computing.",
+              "\"Organizations must prioritize the transition to (post-quantum cryptography) before outdated systems can be exploited,\" the NSA said in a press release on December 2."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/ffd5hh/article71794064.ece/alternates/LANDSCAPE_1200/2026-12-03T164437Z_925185887_RC2C0PA8HJA1_RTRMADP_3_ANTHROPIC-STOCKS.JPG",
+          "sources": [
+            {
+              "link": "https://www.theguardian.com/technology/2026/dec/08/anthropic-claude-ai-encryption",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/d9a8f99d18fb543b76c41516705403f535ae8c51/498_0_4977_3983/master/4977.jpg?width=140&quality=85&auto=format&fit=max&s=d537bd06300f7de7cbfae01002eae251"
+            },
+            {
+              "link": "https://www.thehindu.com/sci-tech/technology/anthropic-prohibits-use-of-claude-to-break-encryption/article71794060.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/ffd5hh/article71794064.ece/alternates/LANDSCAPE_1200/2026-12-03T164437Z_925185887_RC2C0PA8HJA1_RTRMADP_3_ANTHROPIC-STOCKS.JPG"
+            }
+          ],
+          "published": "2026-12-09T04:12:10.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 7.8,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sci-tech/technology/anthropic-prohibits-use-of-claude-to-break-encryption/article71794060.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/ffd5hh/article71794064.ece/alternates/LANDSCAPE_1200/2026-12-03T164437Z_925185887_RC2C0PA8HJA1_RTRMADP_3_ANTHROPIC-STOCKS.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Anthropic prohibits use of Claude to break encryption”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Anthropic prohibits use of Claude to break encryption",
+          "files": [
+            "data/editions/2026-12-09-midday/tech/1/slide-1.jpg",
+            "data/editions/2026-12-09-midday/tech/1/slide-2.jpg",
+            "data/editions/2026-12-09-midday/tech/1/slide-3.jpg",
+            "data/editions/2026-12-09-midday/tech/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-midday/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-midday/tech/1/alt.json",
+          "caption": "data/editions/2026-12-09-midday/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Rashid Khan questions Test cricket's opportunities for Afghanistan, backs T20 leagues",
+          "display": "Rashid Khan questions Test cricket's opportunities for Afghanistan, backs T20 leagues",
+          "original": "Rashid Khan questions Test cricket's opportunities for Afghanistan, backs T20 leagues",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Week",
+                "title": "Rashid Khan questions Test cricket's opportunities for Afghanistan, backs T20 leagues",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQb0V4VjJ4d1RDQjNSR1RGRTkwWnBEbkhIYXhYU0xGTkJacWtNZG9EZ0hLUFg5Skt1ZmxHWGNzeFZQN19FRzRZbEJZdHo0b2tYUDYwUkhLUWZ3U2ctNWNSajJYVjV2S3ZhbWo1cnRLRjZWb0hodW1Xek9TQjFHLVNoOXdCVUhYbDFSaklBYXU4X1lsX1Q1aC1VbzRRWlBCMFFMa1VOTkc0TTF2ajZ0VVHSAbMBQVVfeXFMUHR1cDN4TnlGVXFnU1R5cnE4cXNlRmFwUzdlbUJJMGtPd0xjcHFIdFFEV0lWQ0wwSW55bkZaQjVDRnpsbWh2U21rQzFIQlR3UkVBSllzdGotRDNNMC1uMTZjbDNVXzdKOVlYMHVnN3BQSGpHR0g0clBIS05hYy1TeTVDcUpIRmxIcXZXc3YyRTFLdjVoZlU5YUhtQ214cEY4dzBtbDJsaU1tcG1yQWl2bTI3SFE?oc=5",
+                "owner": "Malayala Manorama Co",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Afghanistan in dark when it comes to Test cricket, ICC can help set targets: Rashid Khan",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbDJBa05JaUdrdDFqUUNmbmF0YlNOYW9QODgzUkZZVVRnX0JKQ3pjVk9MRHFUSnBtQkFkZnl6R2hvWDBucHM5ejJqNXlrNDkxenFmTm5wUDUxTzB4aE5NWG8zVGMtci1GeDlVVG81XzRYbWZ5d3l1R1R5RTVrSVY3Y3ZkaU5HQ0VsbkExXzBCSlZCUlcxTXFReXJVa0JzUGpaNFNRSTJtanprRnh4bk05Y0szR2lFMzJ3NDBEc2JJS2J0YWNhZGlyazBxck9XVmxWbU5yYg?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Press Trust of India · The Week",
+          "sourceNames": [
+            "Press Trust of India",
+            "The Week"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "PTI (newspaper cooperative)",
+            "Malayala Manorama Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQb0V4VjJ4d1RDQjNSR1RGRTkwWnBEbkhIYXhYU0xGTkJacWtNZG9EZ0hLUFg5Skt1ZmxHWGNzeFZQN19FRzRZbEJZdHo0b2tYUDYwUkhLUWZ3U2ctNWNSajJYVjV2S3ZhbWo1cnRLRjZWb0hodW1Xek9TQjFHLVNoOXdCVUhYbDFSaklBYXU4X1lsX1Q1aC1VbzRRWlBCMFFMa1VOTkc0TTF2ajZ0VVHSAbMBQVVfeXFMUHR1cDN4TnlGVXFnU1R5cnE4cXNlRmFwUzdlbUJJMGtPd0xjcHFIdFFEV0lWQ0wwSW55bkZaQjVDRnpsbWh2U21rQzFIQlR3UkVBSllzdGotRDNNMC1uMTZjbDNVXzdKOVlYMHVnN3BQSGpHR0g0clBIS05hYy1TeTVDcUpIRmxIcXZXc3YyRTFLdjVoZlU5YUhtQ214cEY4dzBtbDJsaU1tcG1yQWl2bTI3SFE?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbDJBa05JaUdrdDFqUUNmbmF0YlNOYW9QODgzUkZZVVRnX0JKQ3pjVk9MRHFUSnBtQkFkZnl6R2hvWDBucHM5ejJqNXlrNDkxenFmTm5wUDUxTzB4aE5NWG8zVGMtci1GeDlVVG81XzRYbWZ5d3l1R1R5RTVrSVY3Y3ZkaU5HQ0VsbkExXzBCSlZCUlcxTXFReXJVa0JzUGpaNFNRSTJtanprRnh4bk05Y0szR2lFMzJ3NDBEc2JJS2J0YWNhZGlyazBxck9XVmxWbU5yYg?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQb0V4VjJ4d1RDQjNSR1RGRTkwWnBEbkhIYXhYU0xGTkJacWtNZG9EZ0hLUFg5Skt1ZmxHWGNzeFZQN19FRzRZbEJZdHo0b2tYUDYwUkhLUWZ3U2ctNWNSajJYVjV2S3ZhbWo1cnRLRjZWb0hodW1Xek9TQjFHLVNoOXdCVUhYbDFSaklBYXU4X1lsX1Q1aC1VbzRRWlBCMFFMa1VOTkc0TTF2ajZ0VVHSAbMBQVVfeXFMUHR1cDN4TnlGVXFnU1R5cnE4cXNlRmFwUzdlbUJJMGtPd0xjcHFIdFFEV0lWQ0wwSW55bkZaQjVDRnpsbWh2U21rQzFIQlR3UkVBSllzdGotRDNNMC1uMTZjbDNVXzdKOVlYMHVnN3BQSGpHR0g0clBIS05hYy1TeTVDcUpIRmxIcXZXc3YyRTFLdjVoZlU5YUhtQ214cEY4dzBtbDJsaU1tcG1yQWl2bTI3SFE?oc=5",
+              "source": "The Week",
+              "feedImage": null,
+              "article": "https://www.theweek.in/news/sports/2026/12/09/rashid-khan-questions-test-cricket-afghanistan-t20-leagues.html"
+            }
+          ],
+          "published": "2026-12-09T06:09:52.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.4,
+          "articlePhotoError": "Press Trust of India: the article declares no picture; The Week: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Rashid Khan questions Test cricket's opportunities for Afghanistan, backs T20 leagues”."
+        },
+        {
+          "headline": "IPL needed overseas players then, doesn't need them today: Lalit Modi",
+          "display": "IPL needed overseas players then, doesn't need them today: Lalit Modi",
+          "original": "IPL needed overseas players then, doesn't need them today: Lalit Modi",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "IPL needed overseas players then, doesn't need them today: Lalit Modi",
+                "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQWWdSaExEYmlQZHk0S3NRSzVBcFFnMHYtSjFSWGYyUGoyekV4V1NiQVp3dDlQbmxiOXR0SkdtRFo4YkF6MEowSDY2cDRIUVhmVGlhMXVZb2l4MWEtWXlqeC1jZkZIZ200cUtfT3lmc0ItTENlbWZPbjFmZFMtSmJmMjlDNUM3Uk9vdU0zNDB0aDlJRVBJYnBRODJ0TTh5NmFFd2RibGRWM0F6TGRYUlkwcFhOZXRzeE8tWHlRQ3VDdi1xWTF4T2hyV2xET1E1YzMybXpV0gHYAUFVX3lxTE9iNmVUSzdsWF90ZmFtcW4zOW0zWVpIMVhZMXk5ZnNwSHRmVHVaVzlGX1Z4Slluckd4Y3Vrc3o3VGQxUng4YldkWmVCaEpya2YyOEhJcjhqYXVEejdwLV95U2VDVWZDZFBrbVpPYzliZFB6V2pFclJXNC1UTmJQTGd4dEthSFRMZ0VtVXQzZUdmcWV5dmIycjFyN1FLU0VuR2hwdDlvNkZPTHowZ1lzbG8ySDRWV0c3NEtLbGVvbXVBSXhfNk5LNGZjck53dGx4bVZDdlBINXlsSw?oc=5",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "We needed them then, don't need them today: Lalit Modi says IPL can do without overseas stars",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPeGpnbGNId0sxVm5CSU1DVkpwX1YtdWZNWm0ydmtjamRYNkxVcUJVUjVaWFlfVUlXZ1pvTU5kZmFVN1lhSkVnWEdQajdVVGVEQVdZZjRaR3R3eWZuV2tCcDg0QThWTEhBN1JybmM4U1Vsa19QVUFDUktvSlU4UGxzNWFIOE1IQUpDNERQNEF2NExEWGZOUDY4TzVTMUZMeFFhNW0yU00yUnFZZEYxVjFQNEpCVS1HT1dmYVo3VElpeDlkS0ZPRmRWeFB2VEFqTW1rdTVBbA?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Press Trust of India · India Today",
+          "sourceNames": [
+            "Press Trust of India",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "PTI (newspaper cooperative)",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQWWdSaExEYmlQZHk0S3NRSzVBcFFnMHYtSjFSWGYyUGoyekV4V1NiQVp3dDlQbmxiOXR0SkdtRFo4YkF6MEowSDY2cDRIUVhmVGlhMXVZb2l4MWEtWXlqeC1jZkZIZ200cUtfT3lmc0ItTENlbWZPbjFmZFMtSmJmMjlDNUM3Uk9vdU0zNDB0aDlJRVBJYnBRODJ0TTh5NmFFd2RibGRWM0F6TGRYUlkwcFhOZXRzeE8tWHlRQ3VDdi1xWTF4T2hyV2xET1E1YzMybXpV0gHYAUFVX3lxTE9iNmVUSzdsWF90ZmFtcW4zOW0zWVpIMVhZMXk5ZnNwSHRmVHVaVzlGX1Z4Slluckd4Y3Vrc3o3VGQxUng4YldkWmVCaEpya2YyOEhJcjhqYXVEejdwLV95U2VDVWZDZFBrbVpPYzliZFB6V2pFclJXNC1UTmJQTGd4dEthSFRMZ0VtVXQzZUdmcWV5dmIycjFyN1FLU0VuR2hwdDlvNkZPTHowZ1lzbG8ySDRWV0c3NEtLbGVvbXVBSXhfNk5LNGZjck53dGx4bVZDdlBINXlsSw?oc=5",
+          "summary": "Lalit Modi believes the IPL has grown enough to thrive without overseas stars, amid growing concerns over foreign players pulling out of the tournament.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Lalit Modi believes the IPL has grown enough to thrive without overseas stars, amid growing concerns over foreign players pulling out of the tournament.",
+            "The Indian Premier League (IPL) was built on the coming together of the world's best cricketers.",
+            "Overseas stars were central to its appeal when the tournament began in 2008, bringing global recognition, star power and a level of competition that helped establish it as the biggest T20 league in the world."
+          ],
+          "readFrom": "India Today",
+          "more": [
+            [
+              "Modi's comments come at a time when the relationship between the IPL and overseas cricketers appears to be facing fresh challenges.",
+              "The latest instance was South African all-rounder Marco Jansen's retirement from the league at the age of 26, after the retention announcements by the 10 franchises.",
+              "Punjab Kings, who had retained Jansen, were left disappointed by his decision, with the player citing workload management as a factor."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPeGpnbGNId0sxVm5CSU1DVkpwX1YtdWZNWm0ydmtjamRYNkxVcUJVUjVaWFlfVUlXZ1pvTU5kZmFVN1lhSkVnWEdQajdVVGVEQVdZZjRaR3R3eWZuV2tCcDg0QThWTEhBN1JybmM4U1Vsa19QVUFDUktvSlU4UGxzNWFIOE1IQUpDNERQNEF2NExEWGZOUDY4TzVTMUZMeFFhNW0yU00yUnFZZEYxVjFQNEpCVS1HT1dmYVo3VElpeDlkS0ZPRmRWeFB2VEFqTW1rdTVBbA?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQWWdSaExEYmlQZHk0S3NRSzVBcFFnMHYtSjFSWGYyUGoyekV4V1NiQVp3dDlQbmxiOXR0SkdtRFo4YkF6MEowSDY2cDRIUVhmVGlhMXVZb2l4MWEtWXlqeC1jZkZIZ200cUtfT3lmc0ItTENlbWZPbjFmZFMtSmJmMjlDNUM3Uk9vdU0zNDB0aDlJRVBJYnBRODJ0TTh5NmFFd2RibGRWM0F6TGRYUlkwcFhOZXRzeE8tWHlRQ3VDdi1xWTF4T2hyV2xET1E1YzMybXpV0gHYAUFVX3lxTE9iNmVUSzdsWF90ZmFtcW4zOW0zWVpIMVhZMXk5ZnNwSHRmVHVaVzlGX1Z4Slluckd4Y3Vrc3o3VGQxUng4YldkWmVCaEpya2YyOEhJcjhqYXVEejdwLV95U2VDVWZDZFBrbVpPYzliZFB6V2pFclJXNC1UTmJQTGd4dEthSFRMZ0VtVXQzZUdmcWV5dmIycjFyN1FLU0VuR2hwdDlvNkZPTHowZ1lzbG8ySDRWV0c3NEtLbGVvbXVBSXhfNk5LNGZjck53dGx4bVZDdlBINXlsSw?oc=5",
+              "source": "India Today",
+              "feedImage": null,
+              "article": "https://www.indiatoday.in/sports/cricket/story/ipl-overseas-players-lalit-modi-league-can-thrive-without-foreign-stars-3057436-2026-12-09"
+            }
+          ],
+          "published": "2026-12-09T06:29:06.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.4,
+          "articlePhotoError": "Press Trust of India: the article declares no picture",
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/sports/cricket/story/ipl-overseas-players-lalit-modi-league-can-thrive-without-foreign-stars-3057436-2026-12-09",
+            "query": "(the article)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/lalit-modi-092801481-16x9_0.jpg?VersionId=yZMzGoDzAHCgHYPO3dpeIor9l9AhSpTO",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “IPL needed overseas players then, doesn't need them today: Lalit Modi”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Rashid Khan questions Test cricket's opportunities for Afghanistan, backs T20 leagues",
+          "files": [
+            "data/editions/2026-12-09-midday/sports/1/slide-1.jpg",
+            "data/editions/2026-12-09-midday/sports/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-midday/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-midday/sports/1/alt.json",
+          "caption": "data/editions/2026-12-09-midday/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "IPL needed overseas players then, doesn't need them today: Lalit Modi",
+          "files": [
+            "data/editions/2026-12-09-midday/sports/2/slide-1.jpg",
+            "data/editions/2026-12-09-midday/sports/2/slide-2.jpg",
+            "data/editions/2026-12-09-midday/sports/2/slide-3.jpg",
+            "data/editions/2026-12-09-midday/sports/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-midday/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-midday/sports/2/alt.json",
+          "caption": "data/editions/2026-12-09-midday/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "Manoj Kumar Bhatia Dies: CINTAA confirms his death",
+          "display": "Manoj Kumar Bhatia Dies: CINTAA confirms his death",
+          "original": "Manoj Kumar Bhatia Dies: CINTAA confirms his death",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Manoj Kumar Bhatia Dies: CINTAA confirms his death",
+                "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/did-you-know/did-you-know-late-veteran-actor-manoj-kumar-bhatia-appeared-in-over-300-films-and-tv-shows/articleshow/136582903.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Dhamaal actor Manoj Kumar Bhatia dies, CINTAA pays tribute",
+                "link": "https://www.hindustantimes.com/entertainment/bollywood/dhamaal-actor-manoj-kumar-bhatia-dies-on-december-7-cintaa-pays-tribute-101796785540759.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Dhamaal actor Manoj Kumar Bhatia dies, CINTAA pays tribute”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Times of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "instagram",
+              "by": "",
+              "url": "https://www.instagram.com/p/DgonUy-lDo8/",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/did-you-know/did-you-know-late-veteran-actor-manoj-kumar-bhatia-appeared-in-over-300-films-and-tv-shows/articleshow/136582903.cms",
+          "summary": "Veteran actor Manoj Kumar Bhatia has passed away.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Veteran actor Manoj Kumar Bhatia has passed away.",
+            "The news of his demise was shared on the official Instagram handle of Cine & TV Artistes' Association.",
+            "The Cine & TV Artistes' Association (CINTAA) confirmed the news in a social media post."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Following the announcement, several members of the industry paid tribute to the actor and offered their condolences to his family.",
+              "\"CINTAA expresses its condolences on the demise of Manoj Kumar Bhatia ji,\" CINTAA's post read.",
+              "Actress Sudha Chandran also reacted to the news."
+            ]
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136583007,imgsize-247896.cms",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/entertainment/bollywood/dhamaal-actor-manoj-kumar-bhatia-dies-on-december-7-cintaa-pays-tribute-101796785540759.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/09/1600x900/logo/MKB_1796786531562_rubr_1796786538139_lwR6_e729cd42-7508-4770-829d-5f68b78a3c6b_qrzJ.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/did-you-know/did-you-know-late-veteran-actor-manoj-kumar-bhatia-appeared-in-over-300-films-and-tv-shows/articleshow/136582903.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136583007,imgsize-247896.cms"
+            }
+          ],
+          "published": "2026-12-09T06:36:37.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "lead",
+          "score": 14.65,
+          "photo": {
+            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/did-you-know/did-you-know-late-veteran-actor-manoj-kumar-bhatia-appeared-in-over-300-films-and-tv-shows/articleshow/136582903.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136583007,imgsize-247896.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Manoj Kumar Bhatia Dies: CINTAA confirms his death”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "Manoj Kumar Bhatia Dies: CINTAA confirms his death",
+          "files": [
+            "data/editions/2026-12-09-midday/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-09-midday/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-09-midday/entertainment/1/slide-3.jpg",
+            "data/editions/2026-12-09-midday/entertainment/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-midday/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-midday/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-09-midday/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"BJD's Odisha shutdown over hooch tragedy dis…\" looks like a story you already posted today (“'Human life cheap under BJP': Rahul Gandhi, Kharge, Opposition leaders attack Odisha govt over 42 hooch deaths”). Posting it would be a second post about the same thing.",
+    "INTERNATIONAL: \"House panel says CIA interfered with finding…\" — The second card says “mocked” — a disagreement told as a fight. It is the outlet’s word.",
+    "INTERNATIONAL: \"House panel says CIA interfered with finding…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “CIA downplayed Havana syndrome medical findings, House committee report finds”.",
+    "INTERNATIONAL: \"Zelensky says he is worried about public mor…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “Ukraine war briefing: Zelenskyy frets about public morale as Russia steps up winter strikes”.",
+    "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "ENTERTAINMENT: \"Manoj Kumar Bhatia Dies: CINTAA confirms his…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Dhamaal actor Manoj Kumar Bhatia dies, CINTAA pays tribute”.",
+    "Feeds that failed: ap-world: HTTP 429",
+    "9 of 10 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
