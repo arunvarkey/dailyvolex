@@ -1,0 +1,374 @@
+{
+  "id": "2026-12-09-breaking-0100",
+  "kind": "breaking",
+  "builtAt": "2026-12-09T01:00:34.736Z",
+  "pool": 1813,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1813,
+    "published": 1,
+    "refused": 1721,
+    "consideredNotChosen": 91,
+    "byRule": {
+      "older than the window": {
+        "count": 1695,
+        "samples": [
+          {
+            "title": "World on borrowed time with AI safety, Microsoft warns",
+            "source": "BBC News"
+          },
+          {
+            "title": "Far right takes power in German state for first time since World War Two",
+            "source": "BBC News"
+          },
+          {
+            "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
+            "source": "BBC News"
+          },
+          {
+            "title": "Batman and Daredevil comic book author Frank Miller dies at 69",
+            "source": "BBC News"
+          },
+          {
+            "title": "Estonia questions whether Nato ready to fend off Russian threat by 2030",
+            "source": "BBC News"
+          },
+          {
+            "title": "French right-winger Lisnard shakes up presidential race and challenges front-runners",
+            "source": "BBC News"
+          },
+          {
+            "title": "Alexandria Ocasio-Cortez to run for Senate in 2028",
+            "source": "BBC News"
+          },
+          {
+            "title": "North Koreans told to use app to donate for warships",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 18,
+        "samples": [
+          {
+            "title": "AOC isn't running for president. Which other Bernie Sanders loyalists are stepping into the void?",
+            "source": "AP News"
+          },
+          {
+            "title": "Supreme Court wrestles with Arizona law requiring citizenship proof and voter-roll purges",
+            "source": "AP News"
+          },
+          {
+            "title": "Christmas retail jobs in UK ‘could be at risk from employment reforms’",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Local 10 World News @6:30 PM",
+            "source": "WPLG Local 10"
+          },
+          {
+            "title": "China’s precise gravity field map could guide long-range weapons when GPS goes down",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Chronic leaks: Fairview Park residents in conflict over HK$500m pipe repairs",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "News Archives for Culture - 2026-12-08",
+            "source": "Dawn"
+          },
+          {
+            "title": "‘Don’t need his trust, we’ve trust of 140 cr people’: Amit Shah slams Rahul Gandhi",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "not news": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Iran war live: US tightens sanctions; Houthi missile hits tower in Riyadh",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "News in Pics | December 9, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Live: Hezbollah supporters clash with police in Beirut over explosives case",
+            "source": "France 24"
+          },
+          {
+            "title": "'Eetha' box office collection day 5: Shraddha Kapoor's film earns Rs 7 cr",
+            "source": "Times of India"
+          },
+          {
+            "title": "‘Doomsday’ advance crosses Rs 140 cr; to beat 'Ramayana' Day 1 record",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Missile hits central Riyadh after Houthis threaten to attack tower, Reuters witness says",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Centre working to ensure mine operated entirely by women, says Union Minister Kishan Reddy",
+            "source": "The Hindu"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 31,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 7,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 36,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 20,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "US Senate Turns Away Effort To Reject Trump's Nuclear Deal With Saudi",
+          "display": "US Senate Turns Away Effort To Reject Trump's Nuclear Deal With Saudi",
+          "original": "US Senate Turns Away Effort To Reject Trump's Nuclear Deal With Saudi",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "US Senate Turns Away Effort To Reject Trump's Nuclear Deal With Saudi",
+                "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONXpCaHNmQ2ZqUnhLNUJsUU9wZ1MzME92T2dwMjlGM055akE2ckhpM3ctbm9CMXZxdS1CVjZFRnk4cGYtbW00LXhFNUpCSThqQ2NGb2x4UjVONW5XckIwR00xNkdJc1N3M2luZlBzOFhPb1pGbm1yZnFzbXA2Q3NXenJqZ2hfd1k2clE4SU1MNTVkQnNBSWd5eGQtbV96THpIYkxaSks2UUUzX21pTzJ3TWdnQ3M3QmPSAb8BQVVfeXFMT0djTVVYRW5qeGdvbzNXazFPSXcwbzdCMmRGYUptQ3NlYkpKRXJYRzM2STBuQlpPVTR6RGhqRlI2M3ZsTDdhS2E3bnVkVWhaaFNmSzc2TlVmQlJfQ0h3cE9VQW9Lc0dnU3ZnUVpWcDN1ZGNMWXA4d3FSNUVsVEdNU1lwV2FhYi1vTEdHaWhFYjVjRjQ3Z0VXS3BYUzdvdHhxTTd4VWdBUWdJaEgyQ1lXYmtkUE1VY093MkM2bF9aamM?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "US Senate blocks bid to stop Trump’s Saudi nuclear deal",
+                "link": "https://www.straitstimes.com/world/united-states/us-senate-blocks-bid-to-stop-trumps-saudi-nuclear-deal",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Guardian",
+                "title": "Senate motion to block Trump from sharing nuclear technology with Saudi Arabia fails",
+                "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTndRMFFOZHNIN2EtZ1JwaDJhVnlOV0t0ZkZOalFmV3JBTnVUTDRyUlhoSjhocjJCMGlIN1lEcXlkYzF0MnpFQnl0bG9hT2FINzYxN3U4UURzYmRTWkI1YzFkbks4YXdzNzYyVVVjMTZVVzZQVzVJaWhUMU9JRlZQVkMwNjhhcnRL?oc=5",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "What happens next as Senate fails to block Trump’s US-Saudi nuclear deal?",
+                "link": "https://www.aljazeera.com/news/2026/12/8/senate-votes-on-us-iran-nuclear-deal?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · NDTV · The Straits Times",
+          "sourceNames": [
+            "Al Jazeera",
+            "NDTV",
+            "The Straits Times",
+            "The Guardian"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Adani Group",
+            "SPH Media Trust (government-funded)",
+            "Scott Trust"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "QA",
+            "IN",
+            "SG",
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONXpCaHNmQ2ZqUnhLNUJsUU9wZ1MzME92T2dwMjlGM055akE2ckhpM3ctbm9CMXZxdS1CVjZFRnk4cGYtbW00LXhFNUpCSThqQ2NGb2x4UjVONW5XckIwR00xNkdJc1N3M2luZlBzOFhPb1pGbm1yZnFzbXA2Q3NXenJqZ2hfd1k2clE4SU1MNTVkQnNBSWd5eGQtbV96THpIYkxaSks2UUUzX21pTzJ3TWdnQ3M3QmPSAb8BQVVfeXFMT0djTVVYRW5qeGdvbzNXazFPSXcwbzdCMmRGYUptQ3NlYkpKRXJYRzM2STBuQlpPVTR6RGhqRlI2M3ZsTDdhS2E3bnVkVWhaaFNmSzc2TlVmQlJfQ0h3cE9VQW9Lc0dnU3ZnUVpWcDN1ZGNMWXA4d3FSNUVsVEdNU1lwV2FhYi1vTEdHaWhFYjVjRjQ3Z0VXS3BYUzdvdHhxTTd4VWdBUWdJaEgyQ1lXYmtkUE1VY093MkM2bF9aamM?oc=5",
+          "summary": "The nuclear agreement, signed by leaders from both the US and Saudi governments in July, is slated to go into effect Dec. 14.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The nuclear agreement, signed by leaders from both the US and Saudi governments in July, is slated to go into effect Dec. 14.",
+            "A Senate resolution to block a deal between the United States and Saudi Arabia to develop Riyadh’s civilian nuclear programme has failed, paving the way for the 30-year-pact to go into effect."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/8/senate-votes-on-us-iran-nuclear-deal?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONXpCaHNmQ2ZqUnhLNUJsUU9wZ1MzME92T2dwMjlGM055akE2ckhpM3ctbm9CMXZxdS1CVjZFRnk4cGYtbW00LXhFNUpCSThqQ2NGb2x4UjVONW5XckIwR00xNkdJc1N3M2luZlBzOFhPb1pGbm1yZnFzbXA2Q3NXenJqZ2hfd1k2clE4SU1MNTVkQnNBSWd5eGQtbV96THpIYkxaSks2UUUzX21pTzJ3TWdnQ3M3QmPSAb8BQVVfeXFMT0djTVVYRW5qeGdvbzNXazFPSXcwbzdCMmRGYUptQ3NlYkpKRXJYRzM2STBuQlpPVTR6RGhqRlI2M3ZsTDdhS2E3bnVkVWhaaFNmSzc2TlVmQlJfQ0h3cE9VQW9Lc0dnU3ZnUVpWcDN1ZGNMWXA4d3FSNUVsVEdNU1lwV2FhYi1vTEdHaWhFYjVjRjQ3Z0VXS3BYUzdvdHhxTTd4VWdBUWdJaEgyQ1lXYmtkUE1VY093MkM2bF9aamM?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/us-senate-turns-away-effort-to-reject-trumps-nuclear-deal-with-saudi-arabia-12437096"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/us-senate-blocks-bid-to-stop-trumps-saudi-nuclear-deal",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/us-senate-turns-away-effort-to-reject-trumps-nuclear-deal-with-saudi-arabia-12437096#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/uhyk6gjx2_trump-and-bin-salman_625x300_09_December_26.jpeg"
+            }
+          ],
+          "published": "2026-12-09T00:21:29.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 18.4,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/world-news/us-senate-turns-away-effort-to-reject-trumps-nuclear-deal-with-saudi-arabia-12437096#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/uhyk6gjx2_trump-and-bin-salman_625x300_09_December_26.jpeg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US Senate Turns Away Effort To Reject Trump's Nuclear Deal With Saudi”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "US Senate Turns Away Effort To Reject Trump's Nuclear Deal With Saudi",
+          "files": [
+            "data/editions/2026-12-09-breaking-0100/world/1/slide-1.jpg",
+            "data/editions/2026-12-09-breaking-0100/world/1/slide-2.jpg",
+            "data/editions/2026-12-09-breaking-0100/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-09-breaking-0100/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-09-breaking-0100/world/1/alt.json",
+          "caption": "data/editions/2026-12-09-breaking-0100/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
