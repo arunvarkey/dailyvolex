@@ -1111,6 +1111,13 @@ is built, tested when it is, and written up here when it lands.
    preview written as a question ("When will war be over, some Russians ask
    before Putin's marathon Q+A").
 
+   *The 4 pm read of 2026-12-09.* What a speaker "sees" coming and what a
+   district council did for itself do not stand on one newsroom. Still by
+   looking: an illustration of another subject with a word across it
+   ("SANCTIONS" over an oil pump, on a story about recruiting fighters), and
+   a picture the card's crop cuts off at the neck — the crop should follow
+   the face, which needs the photograph looked at, not its address.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

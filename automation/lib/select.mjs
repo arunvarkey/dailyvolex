@@ -1531,7 +1531,11 @@ export const SOLO_DESKS = new Set(['sports', 'tech', 'science']);
    Baroda Research". */
 const NOT_ON_ONE_SAY_SO = new RegExp([
   '\\b(could|might|may|will|would|should|set to|expected to|likely to|poised to|on track to|to (?:open|launch|debut|host|convene|hold|unveil)\\b)\\b',
-  '\\b(hopes?|confident|optimistic|believes?|thinks?|wants?|vows?|warns?|urges?|predicts?|forecasts?|expects?)\\b',
+  // (…"sees", too: "Quantum technology: Ex DRDO chief sees major change in
+  // India's defence landscape" was offered as TECHNOLOGY on 2026-12-09 —
+  // what a speaker at a summit expects.)
+  '\\b(hopes?|confident|optimistic|believes?|thinks?|wants?|vows?|warns?|urges?|predicts?|forecasts?|expects?|foresees?|envisions?|envisages?|anticipates?)\\b',
+  '\\bsees\\s+(?:a\\s+|an\\s+|the\\s+)?(?:major|big|huge|bright|strong|rapid|significant|fundamental|sea|more|no)\\b',
   // What one newsroom judges a thing to be: "Open sewage poses health and
   // safety hazard near Hosur bus stand" was offered as SCIENCE (2026-12-09).
   '\\bposes?\\b.{0,40}\\b(hazard|risk|threat|danger)s?\\b',
@@ -1552,7 +1556,9 @@ const NOT_ON_ONE_SAY_SO = new RegExp([
    own broadcaster, "Jamie Dimon calls for new ranking for schools and
    colleges in America" as TECHNOLOGY. Who governs, and who wants what, is
    the news a second newsroom is there to check. */
-const WHO_GOVERNS = new RegExp('\\b(?:Govt|Government|Ministers?|Ministry|Dept|Department|CM|Chief Minister|PM|Prime Minister|President|Centre|Cabinet|NITI Aayog|Parliament|MPs?|MLAs?|Lok Sabha|Rajya Sabha|Assembly'
+// (…down to the district: "Pune Zilla Parishad Takes 27 Rural Students To
+// European Science Centres" was offered as SCIENCE on 2026-12-09.)
+const WHO_GOVERNS = new RegExp('\\b(?:Govt|Government|Ministers?|Ministry|Dept|Department|Zilla Parishad|Panchayat|Municipal Corporation|Municipality|Collector|District Administration|CM|Chief Minister|PM|Prime Minister|President|Centre|Cabinet|NITI Aayog|Parliament|MPs?|MLAs?|Lok Sabha|Rajya Sabha|Assembly'
   /* …or what a court was asked, and by whom: "HC seeks NCTE affidavit on
      Haryana PGT Computer Science eligibility norms" was offered as SCIENCE
      from one newsroom — "court" was here, in small letters, and a headline

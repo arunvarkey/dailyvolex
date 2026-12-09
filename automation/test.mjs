@@ -8976,6 +8976,11 @@ ok('and the word above the headline follows the desk',
         && A.isFurniture('https://www.aljazeera.com/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-13.01.27-1796821401.png')
         && !A.isFurniture('https://www.aljazeera.com/wp-content/uploads/2026/12/image-1796821557.jpg');
     })());
+  ok('what a speaker “sees” coming, and what a district council did for itself, do not stand on one newsroom',
+    !S10.standsOnOneNewsroom('Quantum technology: Ex DRDO chief sees major change in India\'s defence landscape', ['Deccan Herald'])
+    && !S10.standsOnOneNewsroom('Pune Zilla Parishad Takes 27 Rural Students To European Science Centres', ['NDTV'])
+    && S10.standsOnOneNewsroom('Rohan Bopanna appointed India\'s Davis Cup captain, replaces Rohit Rajpal', ['Times of India'])
+    && S10.standsOnOneNewsroom('Hubble sees star torn apart by black hole 300 million light years away', ['India Today']));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
