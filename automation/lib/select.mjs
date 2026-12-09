@@ -149,6 +149,10 @@ const JUNK = [
   // A page of notes on the news, not the news: "FM Sitharaman on Indian
   // Economy: Key Insights".
   /\b(?:key (?:insights|takeaways|highlights|points|facts)|all you need to know|everything you need to know|check details|details (?:here|inside))\b/i,
+  // …or a list of them: "Manchester City financial rule breaches: The 10
+  // most interesting findings" was offered as SPORTS on 2026-12-09. The
+  // finding was the news, a day before; this is a newsroom counting.
+  /\b(?:the\s+)?(?:\d+|five|six|seven|eight|nine|ten)\s+(?:most\s+\w+|biggest|key|main|major|top)\s+(?:findings|takeaways|things|points|moments|questions|lessons|revelations|highlights|facts)\b/i,
   // A digest is several stories under one label, and its headline is a list:
   // "World in Brief: OpenAI and Anthropic restrict encryption research; US
   // Army completes execution by firing squad" was offered as one story.
@@ -307,6 +311,10 @@ const OPINION = [
   // 2026-12-09, a columnist's, over the news report's lines. Who says
   // somebody should is the news; "should", said by nobody, is the paper.
   /^(?![\s\S]*\b(?:says?|said|told|tells|urges?|asks?|according to|rules?|orders?)\b)[^"“”‘’:]*\bshould\b[^"“”‘’:]*$/i,
+  // …or "must", or what a country "needs, not just": "India needs better
+  // PhD research, not just more scholars. Industry must step in" was
+  // offered as SCIENCE on 2026-12-09 with nothing under it.
+  /^(?![\s\S]*(?:[:"“”‘’]|\b(?:says?|said|told|tells|urges?|asks?|according to|rules?|orders?|warns?)\b))[\s\S]*\b(?:must|needs?)\b[\s\S]*\b(?:not just|not merely|not only|step in|step up|do more|act now|rethink|wake up)\b/i,
 ];
 
 /* A headline that asks something, or promises to explain it. Some of those

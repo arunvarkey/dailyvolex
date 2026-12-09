@@ -8900,6 +8900,24 @@ ok('and the word above the headline follows the desk',
     !S10.standsOnOneNewsroom('PierSight expands radar technology into defence, targets global satellite surveillance market', ['BusinessLine'])
     && S10.standsOnOneNewsroom('After 25 years orbiting Mars, Nasa’s longest-running Odyssey mission runs out of fuel', ['India Today'])
     && S10.standsOnOneNewsroom('Cochin Shipyard to invest Rs 14.47 crore in 3 startups', ['The New Indian Express']));
+  ok('a newsroom counting its findings is a list, and what a country “needs, not just” is an essay',
+    S10.isJunk('Manchester City financial rule breaches: The 10 most interesting findings')
+    && S10.isJunk('Seven key questions about the UK\'s social media ban for under-16s')
+    && !S10.isJunk('Court lists 10 main accused in Malegaon blast case')
+    && S10.isOpinion('India needs better PhD research, not just more scholars. Industry must step in')
+    && !S10.isOpinion('Delhi must act now on pollution: SC')
+    && !S10.isOpinion('Industry must step in to fund PhD research, says Pradhan')
+    && !S10.isOpinion('India needs 200 GW more to meet 2030 target'));
+  ok('a picture a newsroom has put its name on for sharing is asked for without it, and never used with it',
+    await (async () => {
+      const A = await import('./lib/articleimage.mjs');
+      const marked = 'https://ichef.bbci.co.uk/news/1024/branded_news/2fa6/live/966c3810-f3b9-11f1-a094-5fdc692f3e33.jpg';
+      const plain = 'https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/2fa6/live/966c3810-f3b9-11f1-a094-5fdc692f3e33.jpg';
+      return A.withoutItsMark(marked) === plain && A.withoutItsMark(plain) === plain
+        && A.isFurniture(marked) && !A.isFurniture(plain)
+        && A.imageUrlFrom(`<meta property="og:image" content="${marked}">`, 'https://www.bbc.com/news/articles/x') === plain
+        && A.withoutItsMark('https://ichef.bbci.co.uk/news/1024/branded_sport/12ab/live/x.jpg') === 'https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/12ab/live/x.jpg';
+    })());
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

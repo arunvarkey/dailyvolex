@@ -1057,6 +1057,19 @@ is built, tested when it is, and written up here when it lands.
    post the owner had lined up that hour and failed; it now passes over the
    posts lined up or posted in its edition.
 
+   *The 11 am read of 2026-12-09.* A newsroom counting its findings ("The
+   10 most interesting findings") is a list, and what a country "needs, not
+   just … must step in" is an essay (`JUNK`, `OPINION`). The BBC's picture
+   came with BBC NEWS across its corner: a story found behind an
+   aggregator's address has no picture from the feed, so the article's
+   og:image was used, and that is the copy the BBC marks for sharing. It is
+   now asked for without the mark and never used with it
+   (`lib/articleimage.mjs`, `withoutItsMark`) — the first fault the
+   roundabout itself brought in; other newsrooms' og:images may be marked
+   too, and are only caught by looking. Still by reading: celebrity talk
+   carried by two newsrooms ("X says his father treats him like
+   competition"), with the father's biography as its cards.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

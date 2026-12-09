@@ -74,7 +74,25 @@ const NO_PICTURE_OF_ITS_OWN = new RegExp([
 
 export function isFurniture(url) {
   const path = String(url || '').split('?')[0];
-  return FURNITURE.test(path) || NO_PICTURE_OF_ITS_OWN.test(path);
+  return FURNITURE.test(path) || NO_PICTURE_OF_ITS_OWN.test(path) || ITS_MARK_ON_IT.test(path);
+}
+
+/* A picture a newsroom has put its own name on for sharing — and the same
+ * picture without it.
+ *
+ * "Anthropic restricts new AI models over hacking fears…" was on offer on
+ * 2026-12-09 with BBC NEWS across the corner of its picture. The story had
+ * come by an aggregator's address, so there was no picture from the feed and
+ * the article's og:image was used: ".../news/1024/branded_news/2fa6/live/
+ * <id>.jpg", the copy the BBC marks for other people's timelines. The copy
+ * its own page and feed show is ".../ace/standard/1024/cpsprodpb/2fa6/live/
+ * <id>.jpg" — every BBC picture this channel had used before was that one.
+ * Nothing this channel publishes names a newsroom, so the marked copy is
+ * never used: it is asked for without the mark, and where that fails the
+ * card goes without a picture. */
+const ITS_MARK_ON_IT = /ichef\.bbci\.co\.uk\/.*\/branded_[a-z]+\//i;
+export function withoutItsMark(url) {
+  return String(url || '').replace(/(ichef\.bbci\.co\.uk)\/(?:news|ace\/standard)\/(\d{2,4})\/branded_[a-z]+\//i, '$1/ace/standard/$2/cpsprodpb/');
 }
 
 /* The picture named in the page's structured data.
@@ -127,6 +145,7 @@ export function imageUrlFrom(html, pageUrl) {
     let abs;
     try { abs = new URL(cleaned, pageUrl).toString(); } catch { return null; }
     if (!/^https?:/i.test(abs)) return null;
+    abs = withoutItsMark(abs);
     return isFurniture(abs) ? null : abs;
   };
 
