@@ -641,7 +641,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Tamil Nadu comes first': MK Stalin defends DMK's support for Delimitation Bill, says state secured 59 Lok Sabha seats”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Tamil Nadu comes first': MK Stalin defends DMK's support for Delimitation Bill, says state secured 59 Lok Sabha seats”.",
+          "withdrawn": "one newsroom only — the second newsroom’s report was a different story (another Bill, another speaker)"
         },
         {
           "headline": "Supreme Court to hear pleas challenging CAPF Act from January 11",
@@ -709,12 +710,11 @@
           ],
           "passOn": true,
           "link": "https://www.thehindu.com/news/national/supreme-court-to-hear-pleas-challenging-capf-act-from-january-11/article71795272.ece",
-          "summary": "SC to hear challenges to CAPF Act, January 11 hearing date, with cadre review and vires arguments underway.",
-          "summaryFrom": "standfirst",
+          "summary": "The CAPF officials have alleged that the Centre has not complied with the direction to carry out the cadre review in all the forces.",
+          "summaryFrom": "article",
           "details": [
-            "SC to hear challenges to CAPF Act, January 11 hearing date, with cadre review and vires arguments underway.",
-            "A Bench of Justices Manoj Mishra and Ujjal Bhuyan said it will examine the Act to decide if there was any wilful disobedience of its order dated May 23, 2025, which directed that a cadre review should be carried out within six months.",
-            "The CAPF officials have alleged that the Centre has not complied with the direction to carry out the cadre review in all the forces."
+            "The CAPF officials have alleged that the Centre has not complied with the direction to carry out the cadre review in all the forces.",
+            "A Bench of Justices Manoj Mishra and Ujjal Bhuyan said it will examine the Act to decide if there was any wilful disobedience of its order dated May 23, 2025, which directed that a cadre review should be carried out within six months."
           ],
           "readFrom": "The Hindu",
           "more": [
@@ -755,7 +755,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court to hear pleas challenging CAPF Act from January 11”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court to hear pleas challenging CAPF Act from January 11”. The card carries the photograph published with the report.",
+          "revised": 1
         },
         {
           "headline": "Days After Firing Incident, 25–30 Cartridges Found Near Tiger Shroff’s Home In Mumbai",
@@ -821,21 +822,14 @@
             "it happened where the readers are"
           ],
           "link": "https://www.news18.com/india/25-30-discarded-cartridges-found-near-ganesh-temple-at-carter-road-in-mumbai-ws-kl-10459758.html",
-          "summary": "Acting on a tip-off, Khar Police recovered the cartridges and sent them for forensic analysis.",
-          "summaryFrom": "standfirst",
+          "summary": "Around 25–30 cartridges have been recovered from a plastic bag near a Ganesh temple along Mumbai’s Carter Road in Bandra.",
+          "summaryFrom": "article",
           "details": [
-            "Acting on a tip-off, Khar Police recovered the cartridges and sent them for forensic analysis.",
             "Around 25–30 cartridges have been recovered from a plastic bag near a Ganesh temple along Mumbai’s Carter Road in Bandra.",
-            "The cartridges, some of which are old and damaged, were found discarded near the seashore in an area where several Bollywood celebrities reside."
+            "Acting on a tip-off, Khar Police recovered the cartridges and sent them for forensic analysis.",
+            "Top Mumbai Police sources said there was no foul play suspected in the matter so far."
           ],
           "readFrom": "News18",
-          "more": [
-            [
-              "According to Mumbai Police, the cartridges appear to have been discarded by an unidentified person inside a plastic bag.",
-              "Some of them are old, while others are damaged.",
-              "Top Mumbai Police sources said there was no foul play suspected in the matter so far."
-            ]
-          ],
           "feedImage": "https://images.news18.com/ibnlive/uploads/2026/10/Tiger-Shroff-2026-10-d4236e81e4c31fff3784eb6c5cd3e0cc-1200x800.jpg",
           "sources": [
             {
@@ -868,12 +862,13 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Days After Firing Incident, 25–30 Cartridges Found Near Tiger Shroff’s Home In Mumbai”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Days After Firing Incident, 25–30 Cartridges Found Near Tiger Shroff’s Home In Mumbai”. The card carries the photograph published with the report.",
+          "revised": 1
         },
         {
-          "headline": "'Because I Am A Dalit': Chandrashekhar Azad After Rahul Gandhi's Big Charge",
-          "display": "'Because I Am A Dalit': Chandrashekhar Azad After Rahul Gandhi's Big Charge",
-          "original": "'Because I Am A Dalit': Chandrashekhar Azad After Rahul Gandhi's Big Charge",
+          "headline": "‘Because I Am a Dalit’: Chandrashekhar Azad Accuses Rahul Gandhi Of Using His Photo For Politics",
+          "display": "‘Because I Am a Dalit’: Chandrashekhar Azad Accuses Rahul Gandhi Of Using His Photo For Politics",
+          "original": "‘Because I Am a Dalit’: Chandrashekhar Azad Accuses Rahul Gandhi Of Using His Photo For Politics",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -888,7 +883,7 @@
                 "owner": "Adani Group",
                 "funding": "conglomerate",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": true
@@ -900,7 +895,7 @@
                 "owner": "Reliance Industries",
                 "funding": "conglomerate",
                 "country": "IN",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": true
@@ -910,7 +905,7 @@
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "NDTV · News18",
+          "source": "News18",
           "sourceNames": [
             "NDTV",
             "News18"
@@ -937,17 +932,16 @@
             "rights"
           ],
           "beatPick": true,
-          "link": "https://www.ndtv.com/india-news/because-i-am-a-dalit-chandrashekhar-azad-after-rahul-gandhis-big-charge-12439037#publisher=newsstand",
-          "summary": "Chandrashekhar Azad, taking a swipe at Rahul Gandhi, whom he referred to as \"Raja Babu\", said by putting up his picture, people who did not know him will also come to know about him now.",
-          "summaryFrom": "standfirst",
+          "link": "https://www.news18.com/india/because-i-am-a-dalit-chandrashekhar-azad-accuses-rahul-gandhi-of-using-his-photo-for-politics-ws-lt-10459333.html",
+          "summary": "Taking particular exception to Rahul Gandhi displaying his photograph during a press conference, Azad alleged that the Congress leader had used his image because of his caste identity rather than his political position.",
+          "summaryFrom": "article",
           "details": [
-            "Chandrashekhar Azad, taking a swipe at Rahul Gandhi, whom he referred to as \"Raja Babu\", said by putting up his picture, people who did not know him will also come to know about him now.",
+            "Taking particular exception to Rahul Gandhi displaying his photograph during a press conference, Azad alleged that the Congress leader had used his image because of his caste identity rather than his political position.",
             "“Dalits and Muslims will no longer act as tyres to keep Congress’s political vehicle moving,\" Azad said, signalling that these communities should no longer be taken for granted by the Congress."
           ],
           "readFrom": "News18",
           "more": [
             [
-              "Taking particular exception to Rahul Gandhi displaying his photograph during a press conference, Azad alleged that the Congress leader had used his image because of his caste identity rather than his political position.",
               "He also questioned the Congress leader’s repeated invocation of the Constitution, saying, “Simply holding the Constitution does not mean you are protecting it.\"",
               "Gandhi accused them of taking positions that weakened the Opposition’s collective stand on the delimitation legislation."
             ]
@@ -984,7 +978,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Because I Am A Dalit': Chandrashekhar Azad After Rahul Gandhi's Big Charge”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Because I Am a Dalit’: Chandrashekhar Azad Accuses Rahul Gandhi Of Using His Photo For Politics”. The card carries the photograph published with the report.",
+          "revised": 1
         },
         {
           "headline": "Sita-Ravana furniture ad: VHP lodges complaint, FIR registered",
@@ -1051,10 +1046,9 @@
             "it happened where the readers are"
           ],
           "link": "https://theprint.in/india/sita-ravana-furniture-ad-vhp-lodges-complaint-fir-registered/3121922/",
-          "summary": "Keralam furniture brand faces backlash over Sita-Ravan ad; VHP files complaint",
-          "summaryFrom": "headline",
+          "summary": "Actors dressed as Goddess Sita and Ravana engaged in a flirtatious manner in the promotional video.",
+          "summaryFrom": "article",
           "details": [
-            "Keralam furniture brand faces backlash over Sita-Ravan ad; VHP files complaint",
             "Actors dressed as Goddess Sita and Ravana engaged in a flirtatious manner in the promotional video."
           ],
           "readFrom": "Times of India",
@@ -1090,7 +1084,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sita-Ravana furniture ad: VHP lodges complaint, FIR registered”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sita-Ravana furniture ad: VHP lodges complaint, FIR registered”. The card carries the photograph published with the report.",
+          "revised": 1
         },
         {
           "headline": "Look Out Circular Against CJP's Saurav Das: Centre Tells Delhi HC It Will Furnish Available Details",
@@ -1203,7 +1198,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Look Out Circular Against CJP's Saurav Das: Centre Tells Delhi HC It Will Furnish Available Details”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Look Out Circular Against CJP's Saurav Das: Centre Tells Delhi HC It Will Furnish Available Details”. The card carries the photograph published with the report.",
+          "withdrawn": "one newsroom only — the second newsroom’s report was about a different case in the same court"
         }
       ],
       "posts": [
@@ -1220,22 +1216,6 @@
           "cover": "data/editions/2026-12-09-evening/india/1/slide-1.jpg",
           "alts": "data/editions/2026-12-09-evening/india/1/alt.json",
           "caption": "data/editions/2026-12-09-evening/caption-india-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-2",
-          "story": "'Tamil Nadu comes first': MK Stalin defends DMK's support for Delimitation Bill, says state secured 59 Lok Sabha seats",
-          "files": [
-            "data/editions/2026-12-09-evening/india/2/slide-1.jpg",
-            "data/editions/2026-12-09-evening/india/2/slide-2.jpg",
-            "data/editions/2026-12-09-evening/india/2/slide-3.jpg",
-            "data/editions/2026-12-09-evening/india/2/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-09-evening/india/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-09-evening/india/2/alt.json",
-          "caption": "data/editions/2026-12-09-evening/caption-india-2.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -1262,8 +1242,7 @@
           "files": [
             "data/editions/2026-12-09-evening/india/4/slide-1.jpg",
             "data/editions/2026-12-09-evening/india/4/slide-2.jpg",
-            "data/editions/2026-12-09-evening/india/4/slide-3.jpg",
-            "data/editions/2026-12-09-evening/india/4/slide-4.jpg"
+            "data/editions/2026-12-09-evening/india/4/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-09-evening/india/4/slide-1.jpg",
           "alts": "data/editions/2026-12-09-evening/india/4/alt.json",
@@ -1274,7 +1253,7 @@
         {
           "kind": "carousel",
           "id": "india-5",
-          "story": "'Because I Am A Dalit': Chandrashekhar Azad After Rahul Gandhi's Big Charge",
+          "story": "‘Because I Am a Dalit’: Chandrashekhar Azad Accuses Rahul Gandhi Of Using His Photo For Politics",
           "files": [
             "data/editions/2026-12-09-evening/india/5/slide-1.jpg",
             "data/editions/2026-12-09-evening/india/5/slide-2.jpg",
@@ -1299,22 +1278,6 @@
           "cover": "data/editions/2026-12-09-evening/india/6/slide-1.jpg",
           "alts": "data/editions/2026-12-09-evening/india/6/alt.json",
           "caption": "data/editions/2026-12-09-evening/caption-india-6.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-7",
-          "story": "Look Out Circular Against CJP's Saurav Das: Centre Tells Delhi HC It Will Furnish Available Details",
-          "files": [
-            "data/editions/2026-12-09-evening/india/7/slide-1.jpg",
-            "data/editions/2026-12-09-evening/india/7/slide-2.jpg",
-            "data/editions/2026-12-09-evening/india/7/slide-3.jpg",
-            "data/editions/2026-12-09-evening/india/7/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-09-evening/india/7/slide-1.jpg",
-          "alts": "data/editions/2026-12-09-evening/india/7/alt.json",
-          "caption": "data/editions/2026-12-09-evening/caption-india-7.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -1413,21 +1376,14 @@
           "section": "world",
           "tier": "notable",
           "score": 8.55,
-          "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
-            "credit": "Photo: France 24",
-            "license": "publisher",
-            "pageUrl": "https://www.france24.com/en/video/20261209-a-community-on-edge-anger-deepens-over-nyc-killing-of-chinese-chef",
-            "query": "(the feed)",
-            "url": "https://s.france24.com/media/display/fe7ad16a-f3bd-11f1-8db7-dbc46eed09f8/w:1024/p:16x9/EN-20261209-104109-104254-CS.jpg",
-            "size": "1024×576",
-            "edge": 1024,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “A ‘community on edge’: Anger deepens over NYC killing of Chinese chef”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “A ‘community on edge’: Anger deepens over NYC killing of Chinese chef”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "Israel’s Knesset to hold confidence vote on new Eisenkot government",
@@ -1642,9 +1598,9 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Latvia seeks prosecution of couple for spying on behalf of Russia”."
         },
         {
-          "headline": "🔴 France's Macron asks for 'consultations' regarding 2027 presidential election dates",
-          "display": "🔴 France's Macron asks for 'consultations' regarding 2027 presidential election dates",
-          "original": "🔴 France's Macron asks for 'consultations' regarding 2027 presidential election dates",
+          "headline": "France to hold fresh discussions on changing dates of 2027 presidential election",
+          "display": "France to hold fresh discussions on changing dates of 2027 presidential election",
+          "original": "France to hold fresh discussions on changing dates of 2027 presidential election",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -1659,7 +1615,7 @@
                 "owner": "Government of France (France Médias Monde)",
                 "funding": "state",
                 "country": "FR",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": true
@@ -1671,19 +1627,19 @@
                 "owner": "SPH Media Trust (government-funded)",
                 "funding": "state",
                 "country": "SG",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
               }
             ],
             "notes": [
-              "The headline keeps this as somebody’s account; The Straits Times states it as fact: “France to hold fresh discussions on changing dates of 2027 presidential election”."
+              "The headline states this as fact; France 24 reports it as somebody’s claim: “🔴 France's Macron asks for 'consultations' regarding 2027 presidential election dates”."
             ]
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "France 24 · The Straits Times",
+          "source": "The Straits Times",
           "sourceNames": [
             "France 24",
             "The Straits Times"
@@ -1705,9 +1661,9 @@
           "unknownOwners": 0,
           "concentration": [],
           "shareReasons": [],
-          "link": "https://www.france24.com/en/france/20261209-macron-asks-for-consultations-regarding-french-presidential-election-dates",
+          "link": "https://www.straitstimes.com/world/europe/france-to-hold-fresh-discussions-on-changing-dates-of-2027-presidential-election",
           "summary": "French President Emmanuel Macron has asked Interior Minister Laurent Nunez to evaluate whether to change the dates of the 2027 presidential election, government spokesman Mathieu Lefevre said on Wednesday.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "French President Emmanuel Macron has asked Interior Minister Laurent Nunez to evaluate whether to change the dates of the 2027 presidential election, government spokesman Mathieu Lefevre said on Wednesday.",
             "\"The President asked the Interior Minister to consult with candidates and political parties in order to find a consensus on the issue of the dates of the elections,\" Lefevre told reporters during the news conference following the weekly cabinet meeting."
@@ -1751,7 +1707,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “🔴 France's Macron asks for 'consultations' regarding 2027 presidential election dates”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “France to hold fresh discussions on changing dates of 2027 presidential election”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -1804,7 +1761,7 @@
         {
           "kind": "carousel",
           "id": "world-4",
-          "story": "🔴 France's Macron asks for 'consultations' regarding 2027 presidential election dates",
+          "story": "France to hold fresh discussions on changing dates of 2027 presidential election",
           "files": [
             "data/editions/2026-12-09-evening/world/4/slide-1.jpg",
             "data/editions/2026-12-09-evening/world/4/slide-2.jpg",
@@ -2022,7 +1979,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Indian economy to grow at 7 pc in FY27 and FY28 on strong domestic demand: Moody's”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Indian economy to grow at 7 pc in FY27 and FY28 on strong domestic demand: Moody's”. The card carries the photograph published with the report.",
+          "withdrawn": "one publisher under two of its own names, with nothing under the headline"
         }
       ],
       "posts": [
@@ -2038,20 +1996,6 @@
           "cover": "data/editions/2026-12-09-evening/business/1/slide-1.jpg",
           "alts": "data/editions/2026-12-09-evening/business/1/alt.json",
           "caption": "data/editions/2026-12-09-evening/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "business-2",
-          "story": "Indian economy to grow at 7 pc in FY27 and FY28 on strong domestic demand: Moody's",
-          "files": [
-            "data/editions/2026-12-09-evening/business/2/slide-1.jpg",
-            "data/editions/2026-12-09-evening/business/2/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-09-evening/business/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-09-evening/business/2/alt.json",
-          "caption": "data/editions/2026-12-09-evening/caption-business-2.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -2158,17 +2102,14 @@
           ],
           "link": "https://www.hindustantimes.com/technology/openai-and-anthropic-are-threatened-by-a-mass-shift-to-cheap-chinese-models-101796799679023.html",
           "summary": "Key measures indicate companies and developers swung the bulk of their AI usage from American frontier labs’ models to those made by China upstarts.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Key measures indicate companies and developers swung the bulk of their AI usage from American frontier labs’ models to those made by China upstarts.",
-            "The AI industry is in a race to the bottom on price.",
             "Leading labs OpenAI and Anthropic might be growing, but they are losing market share to established U.S. tech giants as well as upstarts from China."
           ],
           "readFrom": "Hindustan Times",
           "more": [
             [
-              "Research just released by the company shows that—while overall artificial-intelligence use is booming across all models—U.S.",
-              "AI labs went from dominating the share of tokens used to being a minority of it.",
               "The biggest selling point for the most popular Chinese models is that they are “open-weight”: Any business can download and run them, typically free of charge, and they can even sell access to the models on their own cloud platforms."
             ]
           ],
@@ -2191,7 +2132,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “OpenAI and Anthropic are threatened by a mass shift to cheap Chinese models”."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “OpenAI and Anthropic are threatened by a mass shift to cheap Chinese models”.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -2376,11 +2318,9 @@
             "it happened where the readers are"
           ],
           "link": "https://timesofindia.indiatimes.com/sports/tennis/top-stories/rohan-bopanna-appointed-indias-davis-cup-captain-replaces-rohit-rajpal/articleshow/136591423.cms",
-          "summary": "More recently, Rajpal had thrown his hat in the ring for All India Tennis Association (AITA) president's role.AITA communicated the appointment through a letter signed by honorary secretary general Sunder Iyer.",
-          "summaryFrom": "article",
-          "details": [
-            "More recently, Rajpal had thrown his hat in the ring for All India Tennis Association (AITA) president's role.AITA communicated the appointment through a letter signed by honorary secretary general Sunder Iyer."
-          ],
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
           "readFrom": "Times of India",
           "feedImage": "https://static.toiimg.com/photo/msid-136591482,imgsize-39734.cms",
           "sources": [
@@ -2409,7 +2349,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Rohan Bopanna appointed India's Davis Cup captain, replaces Rohit Rajpal”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Rohan Bopanna appointed India's Davis Cup captain, replaces Rohit Rajpal”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -2434,7 +2375,6 @@
           "story": "Rohan Bopanna appointed India's Davis Cup captain, replaces Rohit Rajpal",
           "files": [
             "data/editions/2026-12-09-evening/sports/2/slide-1.jpg",
-            "data/editions/2026-12-09-evening/sports/2/slide-2.jpg",
             "data/editions/2026-12-09-evening/sports/2/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-09-evening/sports/2/slide-1.jpg",
@@ -2553,19 +2493,12 @@
           ],
           "link": "https://www.hindustantimes.com/entertainment/hollywood/the-odyssey-project-hail-mary-and-disclosure-day-make-it-to-barack-obamas-favourite-movies-list-of-2026-beyonc-s-song-features-in-his-playlist-101796813524097.html",
           "summary": "Former US President Barack Obama has shared his annual list of favourite songs, movies and books for 2026.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Former US President Barack Obama has shared his annual list of favourite songs, movies and books for 2026.",
-            "Sharing his music selections on social media, Obama said that the songs had been on repeat for him throughout the year and encouraged people to listen to them and share their own favourites."
+            "The list also included some titles from his summer reading recommendations, such as Tayari Jones' Kin, Colson Whitehead's Cool Machine and Ann Patchett's Whistler."
           ],
           "readFrom": "Hindustan Times",
-          "more": [
-            [
-              "The remaining selections are Going Shopping by The Strokes, Make Me Wanna by October London, White Flag by Vince Staples, Inglés En Miami by Rawayana and Manuel Turizo, and Rubber Band Man by Mumford & Sons featuring Hozier.",
-              "A note accompanying the lists indicates that tracks marked with an asterisk also appeared on Obama's 2026 Summer Playlist.",
-              "The list also included some titles from his summer reading recommendations, such as Tayari Jones' Kin, Colson Whitehead's Cool Machine and Ann Patchett's Whistler."
-            ]
-          ],
           "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/09/1600x900/logo/Barack_1796815096927_uP9B_1796815104543_xhM5_bfb54800-0e80-415e-9407-c648d9f1f99d_0CPE.jpg",
           "sources": [
             {
@@ -2595,7 +2528,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “The Odyssey, Project Hail Mary and Disclosure Day make it to Barack Obama's favourite movies list of 2026”."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “The Odyssey, Project Hail Mary and Disclosure Day make it to Barack Obama's favourite movies list of 2026”.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -2606,8 +2540,7 @@
           "files": [
             "data/editions/2026-12-09-evening/entertainment/1/slide-1.jpg",
             "data/editions/2026-12-09-evening/entertainment/1/slide-2.jpg",
-            "data/editions/2026-12-09-evening/entertainment/1/slide-3.jpg",
-            "data/editions/2026-12-09-evening/entertainment/1/slide-4.jpg"
+            "data/editions/2026-12-09-evening/entertainment/1/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-09-evening/entertainment/1/slide-1.jpg",
           "alts": "data/editions/2026-12-09-evening/entertainment/1/alt.json",
@@ -2712,38 +2645,20 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Telangana Health Dept issues precautions to be taken”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Telangana Health Dept issues precautions to be taken”. The card carries the photograph published with the report.",
+          "withdrawn": "one newsroom’s copy of a health advisory: the headline had lost the word Nipah and the cards were instructions to the reader"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "Telangana Health Dept issues precautions to be taken",
-          "files": [
-            "data/editions/2026-12-09-evening/science/1/slide-1.jpg",
-            "data/editions/2026-12-09-evening/science/1/slide-2.jpg",
-            "data/editions/2026-12-09-evening/science/1/slide-3.jpg",
-            "data/editions/2026-12-09-evening/science/1/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-09-evening/science/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-09-evening/science/1/alt.json",
-          "caption": "data/editions/2026-12-09-evening/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
     "INDIA: \"FCRA Bill JPC to seek extension of tenure; C…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"Look Out Circular Against CJP's Saurav Das: …\" — The headline keeps this as somebody’s account; ThePrint states it as fact: “Examine representation for CBDT probe against CJP: Delhi HC to Centre”.",
-    "INDIA: \"Look Out Circular Against CJP's Saurav Das: …\" looks like a story you already posted today (“'Why Target Just One Party?': Delhi HC Questions Plea Seeking Probe Into CJP, AISA Funding”). Posting it would be a second post about the same thing.",
     "INTERNATIONAL: \"A ‘community on edge’: Anger deepens over NY…\" — The headline keeps this as somebody’s account; AP News states it as fact: “The brutal killing of a Chinese chef in NYC brings back COVID-era fears for Asian Americans”.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Latvia seeks prosecution of couple for spyin…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 10 KB — furniture, not a photograph)",
-    "INTERNATIONAL: \"🔴 France's Macron asks for 'consultations' …\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “France to hold fresh discussions on changing dates of 2027 presidential election”.",
+    "INTERNATIONAL: \"France to hold fresh discussions on changing…\" — The headline states this as fact; France 24 reports it as somebody’s claim: “🔴 France's Macron asks for 'consultations' regarding 2027 presidential election dates”.",
     "BUSINESS: \"Trump aide ‘emailed Fed officials urging the…\" — The headline keeps this as somebody’s account; AP News states it as fact: “Trump pressures the Federal Reserve to lower interest rates ahead of its meeting”.",
     "BUSINESS: no photo — every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
     "TECHNOLOGY: \"OpenAI and Anthropic are threatened by a mas…\" has only ONE newsroom behind it.",
@@ -2752,7 +2667,7 @@
     "ENTERTAINMENT: \"The Odyssey, Project Hail Mary and Disclosur…\" was shortened — it lost “Beyoncé's song features in his playlist”.",
     "ENTERTAINMENT: \"The Odyssey, Project Hail Mary and Disclosur…\" — The headline keeps this as somebody’s account; The Indian Express states it as fact: “From fiction to non-fiction: Barack Obama's favourite books of 2026”.",
     "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "SCIENCE & HEALTH: \"Telangana Health Dept issues precautions to …\" has only ONE newsroom behind it.",
-    "13 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "9 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ],
+  "revisedAt": "2026-12-09T12:16:52.944Z"
 }
