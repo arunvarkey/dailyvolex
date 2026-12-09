@@ -8861,6 +8861,29 @@ ok('and the word above the headline follows the desk',
   ok('whom somebody was interviewed by is a newsroom’s name on the card',
     V10.citesANewsroom('Zelensky, interviewed by the Finnish newspaper Helsingin Sanomat, also said he had not had any direct contact with the US President.')
     && !V10.citesANewsroom('Zelensky, interviewed in Helsinki on Monday, said he feared a loss of unity.'));
+  ok('a catalogue of what is on sale this year and the toss of a match are not news',
+    S10.isJunk('Wi-Fi 6 Routers in India (2026) From TP-Link, Tenda And D-Link For High Speed Home Broadband Internet')
+    && S10.isJunk('Best laptops for students (2026)')
+    && S10.isJunk('South Africa field six debutants, ask India to bowl in Gqeberha')
+    && S10.isJunk('India win toss, opt to bat in Rajkot')
+    && !S10.isJunk('Rohit asks bowlers to bowl fuller lengths in the nets')
+    && !S10.isJunk('Elections in Assam (2026) with new voter rolls: EC')
+    && !S10.isJunk('Kohli elected to ICC panel')
+    && !S10.isJunk('Parliament asks government to field questions on Adani'));
+  ok('where two newsrooms count the dead differently, the headline that says what is confirmed is the one shown',
+    (() => {
+      const A = 'Telangana On High Alert As Nipah Cases Rise: 5 Deaths, 2 Confirmed Cases So Far';
+      const B = 'Four Nipah deaths confirmed in Telangana, surveillance stepped up';
+      const best = items => S10.bestWording(items).title;
+      return S10.countsDiffer([A, B]) && S10.confirmedCount(B) && !S10.confirmedCount(A)
+        && S10.confirmedCount('Blast in Quetta: 12 confirmed dead') && S10.confirmedCount('Officials confirm nine deaths in Assam floods')
+        && best([{ title: A, source: 'News18', published: 2 }, { title: B, source: 'The Hindu', published: 1 }]) === B
+        // The same count told two ways is no disagreement: the newest, as before.
+        && !S10.countsDiffer(['Bus crash kills 5 in Nashik', 'Five deaths confirmed in Nashik bus crash'])
+        && best([{ title: 'Bus crash kills 5 in Nashik', source: 'News18', published: 2 }, { title: 'Five deaths confirmed in Nashik bus crash', source: 'The Hindu', published: 1 }]) === 'Bus crash kills 5 in Nashik'
+        // And where nobody says which is confirmed, nothing changes.
+        && best([{ title: 'Quetta blast kills 12', source: 'News18', published: 2 }, { title: 'Quetta blast kills 9, police say', source: 'The Hindu', published: 1 }]) !== undefined;
+    })());
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

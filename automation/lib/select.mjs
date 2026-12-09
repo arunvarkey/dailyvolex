@@ -9,7 +9,7 @@
 import { independentSources, concentrationWarnings, ownerOf, canonicalSource } from './outlets.mjs';
 import { sortIntoSections, sortIntoDesks, deskOfCluster, onItsDesk, namesAbroad, namesHome } from './sections.mjs';
 import { isPublicity } from './publicity.mjs';
-import { plainestWording, conflictsOfInterest } from './narrative.mjs';
+import { plainestWording, conflictsOfInterest, figuresByKind } from './narrative.mjs';
 import { tierOf, TIER_POINTS, TIERS } from './importance.mjs';
 import { shareScore, MAX_SHARE_POINTS } from './share.mjs';
 
@@ -130,6 +130,13 @@ const JUNK = [
   // charges fastest" was offered on the Technology desk.
   /\b(we (tested|tried|reviewed|compared|ranked)|hands[- ]on|buying guide|buyer'?s guide|worth (buying|it)\b|should you buy|best .{0,30} to buy|\breview:|\btop \d+ \w+ (to|for|under)\b)/i,
   /\bbest \d+ (phones?|laptops?|gadgets?|gifts?)\b/i,
+  // …nor is a catalogue of what is on sale this year: "Wi-Fi 6 Routers in
+  // India (2026) From TP-Link, Tenda And D-Link For High Speed Home
+  // Broadband Internet" was offered on the Technology desk on 2026-12-09,
+  // its card telling the reader which was "the safest buy". The year in
+  // brackets after the goods is the catalogue's mark.
+  /\b\w+s(?: in [A-Z][\w-]+)? \(20\d\d\)\s+(?:from|under|to buy)\b/i,
+  /\bbest\b[^.]*\(20\d\d\)/i,
   /\b(photos?|pics?|images?|in pictures)\s*[:|]/i,
   /\bviral video|watch:|caught on camera\b/i,
   /\b(wedding|birthday|dating|girlfriend|boyfriend|divorce) (photos?|pics?|rumou?rs?)\b/i,
@@ -170,6 +177,12 @@ const JUNK = [
   // 3rd T20I" was published as news; it is a line in a schedule.
   /\bvs\.?\b[^.]*\b(\d+(st|nd|rd|th)\s+)?(t20i?|odi|test|match|leg|round|final|semi|quarter)\b/i,
   /\b(live\s+(score|blog|updates)|scorecard|playing\s+xi|match\s+(preview|report)|day\s+[1-5]\b)/i,
+  // The toss is where a match begins, and a card that says who bats first
+  // is out of date before it is approved: "South Africa field six
+  // debutants, ask India to bowl in Gqeberha" was offered on 2026-12-09.
+  /\b(?:wins?|won) (?:the )?toss\b|\b(?:opts?|opted|elects?|elected|chooses?|chose) to (?:bat|bowl|field)\b/i,
+  /\b(?:asks?|asked|invites?|invited) \w+(?: \w+)? to (?:bat|bowl|field)(?: first)?(?=\s*(?:$|[,;:]|(?:in|at|on|after|as)\b))/i,
+  /\bput(?:s)? \w+(?: \w+)? in to bat\b/i,
   /* A live blog is not a story.
    *
    * "Brazil election results 2026 live: Lula-Bolsonaro voting extended by 2
@@ -1056,8 +1069,37 @@ export function bestWording(items) {
      owner of while a newsroom's are there to print. */
   const pool = real.length ? real : newestFirst;
   const onRecord = pool.filter(i => ownerOf(i.source)?.owner);
-  return plainestWording(onRecord.length ? onRecord : pool, { prefer: byNewest })
+  /* And where two of them count the dead differently, the one that says
+     what is confirmed. "Telangana On High Alert As Nipah Cases Rise: 5
+     Deaths, 2 Confirmed Cases So Far" was a card's headline on 2026-12-09
+     with "Four Nipah deaths confirmed in Telangana, surveillance stepped
+     up" beside it. A count moves through a day and nobody here can say
+     which is the latest; what a newsroom says is confirmed is true
+     whichever it is. */
+  const from = onRecord.length ? onRecord : pool;
+  const sure = countsDiffer(from.map(i => i.title)) ? from.filter(i => confirmedCount(i.title)) : [];
+  return plainestWording(sure.length ? sure : from, { prefer: byNewest })
     || newestFirst[0];
+}
+
+/* Do two headlines count the dead (or the hurt) differently? */
+export function countsDiffer(titles = []) {
+  const all = (titles || []).map(t => figuresByKind(t));
+  return ['killed', 'injured'].some(kind => all.some((a, i) => a[kind]?.length
+    && all.slice(i + 1).some(b => b[kind]?.length && !a[kind].some(n => b[kind].includes(n)))));
+}
+
+/* Does this headline say its count is the confirmed one? "Four Nipah deaths
+   confirmed", "12 confirmed dead", "officials confirm nine deaths" — and not
+   "5 Deaths, 2 Confirmed Cases", where it is the cases that are. */
+const A_COUNT = '(?:\\d[\\d,]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozens?|scores?|hundreds?)';
+const THE_DEAD = '(?:deaths?|dead|killed|fatalit(?:y|ies)|injured|hurt|wounded)';
+const CONFIRMED_COUNT = new RegExp(
+  `\\b${A_COUNT}\\s+(?:\\w+\\s+){0,2}?${THE_DEAD}\\s+(?:are |is |have been |has been )?confirmed\\b`
+  + `|\\b${A_COUNT}\\s+confirmed\\s+${THE_DEAD}\\b`
+  + `|\\bconfirm(?:s|ed)?\\s+(?:the\\s+)?${A_COUNT}\\s+(?:\\w+\\s+){0,2}?${THE_DEAD}\\b`, 'i');
+export function confirmedCount(title) {
+  return CONFIRMED_COUNT.test(String(title || ''));
 }
 
 export function rankClusters(clusters, { now = Date.now(), weights = null } = {}) {

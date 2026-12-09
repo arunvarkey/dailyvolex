@@ -1027,6 +1027,20 @@ is built, tested when it is, and written up here when it lands.
    ("Mandhana: …"); another airline's aircraft on a story about two
    airlines; a placeholder graphic that says NEWS.
 
+   *The 9 am read of 2026-12-09.* Three rules: a catalogue of goods with
+   the year in brackets and the toss of a match are not news
+   (`lib/select.mjs`, `JUNK`); where two newsrooms count the dead
+   differently, the headline that says what is *confirmed* is shown
+   (`countsDiffer`, `confirmedCount`, in `bestWording`). A headline can now
+   be changed by hand without losing the picture — the photograph is taken
+   back off the lead card already drawn. Still only caught by reading: a
+   file picture of an *earlier* event (a television showing a launch dated
+   the 4th on a story of the 9th; a market board showing another day's
+   6.6% fall). A wire picture's own number gives its day ("AP26308…" is
+   day 308), but on the seven such pictures so far most old ones were
+   ordinary file pictures of a person or a place, so age alone is no rule;
+   it needs "the headline is about something that happened today" beside it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
