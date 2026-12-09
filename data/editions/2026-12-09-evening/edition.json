@@ -2032,7 +2032,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “2 sides of same coin: EAM Jaishankar links India's rise to changing world order”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “2 sides of same coin: EAM Jaishankar links India's rise to changing world order”. The card carries the photograph published with the report.",
+          "withdrawn": "a minister’s speech at a university summit — a government’s publicity, nothing decided"
         },
         {
           "headline": "Banga to Paschim Banga: The history of West Bengal’s name, and the bids to rename it",
@@ -2147,7 +2148,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Banga to Paschim Banga: The history of West Bengal’s name, and the bids to rename it”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Banga to Paschim Banga: The history of West Bengal’s name, and the bids to rename it”. The card carries the photograph published with the report.",
+          "withdrawn": "two explainers about a proposal that has not been tabled yet — not a report of something that happened"
         }
       ],
       "posts": [
@@ -2288,38 +2290,6 @@
           "cover": "data/editions/2026-12-09-evening/india/13/slide-1.jpg",
           "alts": "data/editions/2026-12-09-evening/india/13/alt.json",
           "caption": "data/editions/2026-12-09-evening/caption-india-13.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-14",
-          "story": "2 sides of same coin: EAM Jaishankar links India's rise to changing world order",
-          "files": [
-            "data/editions/2026-12-09-evening/india/14/slide-1.jpg",
-            "data/editions/2026-12-09-evening/india/14/slide-2.jpg",
-            "data/editions/2026-12-09-evening/india/14/slide-3.jpg",
-            "data/editions/2026-12-09-evening/india/14/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-09-evening/india/14/slide-1.jpg",
-          "alts": "data/editions/2026-12-09-evening/india/14/alt.json",
-          "caption": "data/editions/2026-12-09-evening/caption-india-14.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-15",
-          "story": "Banga to Paschim Banga: The history of West Bengal’s name, and the bids to rename it",
-          "files": [
-            "data/editions/2026-12-09-evening/india/15/slide-1.jpg",
-            "data/editions/2026-12-09-evening/india/15/slide-2.jpg",
-            "data/editions/2026-12-09-evening/india/15/slide-3.jpg",
-            "data/editions/2026-12-09-evening/india/15/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-09-evening/india/15/slide-1.jpg",
-          "alts": "data/editions/2026-12-09-evening/india/15/alt.json",
-          "caption": "data/editions/2026-12-09-evening/caption-india-15.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -3651,7 +3621,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “When will war be over, some Russians ask before Putin's marathon Q+A”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “When will war be over, some Russians ask before Putin's marathon Q+A”. The card carries the photograph published with the report.",
+          "withdrawn": "a preview of tomorrow’s question-and-answer session, not something that has happened"
         },
         {
           "headline": "Iran will control Strait of Hormuz 'forever', IRGC spokesperson vows",
@@ -3757,21 +3728,14 @@
           "score": 8.4,
           "addedAt": "2026-12-09T15:01:20.727Z",
           "articlePhotoError": "Dawn: the article declares no picture",
-          "photo": {
-            "path": "work/photos/world/photo-world-14.jpg",
-            "credit": "Photo: Al Jazeera",
-            "license": "publisher",
-            "pageUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/9/iran-declares-strait-of-hormuz-will-remain-under-its-control?traffic_source=rss",
-            "query": "(the article)",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-13.01.27-1796821401.png?resize=1200%2C630",
-            "size": "1200×630",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Iran will control Strait of Hormuz 'forever', IRGC spokesperson vows”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Iran will control Strait of Hormuz 'forever', IRGC spokesperson vows”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -3926,22 +3890,6 @@
           "cover": "data/editions/2026-12-09-evening/world/11/slide-1.jpg",
           "alts": "data/editions/2026-12-09-evening/world/11/alt.json",
           "caption": "data/editions/2026-12-09-evening/caption-world-11.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "world-12",
-          "story": "When will war be over, some Russians ask before Putin's marathon Q+A",
-          "files": [
-            "data/editions/2026-12-09-evening/world/12/slide-1.jpg",
-            "data/editions/2026-12-09-evening/world/12/slide-2.jpg",
-            "data/editions/2026-12-09-evening/world/12/slide-3.jpg",
-            "data/editions/2026-12-09-evening/world/12/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-09-evening/world/12/slide-1.jpg",
-          "alts": "data/editions/2026-12-09-evening/world/12/alt.json",
-          "caption": "data/editions/2026-12-09-evening/caption-world-12.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -4271,19 +4219,13 @@
           "shareReasons": [],
           "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPTFJqUWFVeGZEVlRORjJaUkZFTUNQd2F1YkFZamprRjg2V2l1ZUQxckk5dlc0TFQtU3hJUG9kZTUtd25UNE53VXN6TmVqTUQwQU1kWDFBdDI1V1E4dW9WTm53QTBrWXk1d0FpZFkzN0lhN3FVM2JBcmw4RkkyTU52ZTdfOUp5cUZsZV9PSGJvVENHTGMyMERoNzZheTJRSWJOYk54UXg4NUVVVXJzbXZvSE5WcGE2blhiaG5pbkMyVVFRTy1vNGxGZ0lIN1R5elpsWkdTZFpIVENtSUhmbXdhbHZma9IB6AFBVV95cUxNaEdCb0VLQnc5bUNQTHNjV2lScTJzdGNCYmZsUUxPY09mWjhKeFNjU01BWnhUQ1pqbjR1YWdCbWU4ZHFBSUJSUWRfMXFsekVoYWwxMFd4X0MxaG1ucnhMaVhqajhfdHgyNkk0M3dmeE1NLVU5c2ZwUUNVTmdQWGxvbkFpVVpuMFFYOXd5TXAwemR2Q1NtNFNxbDd6TjBrNHg1WEZlcVVmU0xfVzM4OWNWamZUenZBWU9CVS1ITF9tMFJfWEZESGpYYXFWRVozVTdGUWVYd29kME1iODdPbEZuVFZzdElETXpY?oc=5",
           "summary": "Shareholders to get 1 share for every 10 held",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Shareholders to get 1 share for every 10 held",
             "Telecom equipment manufacturer HFCL Limited on Wednesday announced that its board has approved the demerger of its Engineering, Procurement and Construction (EPC) and System Integration business into HFCL Connectivity Systems Limited (HCSL), currently a wholly owned subsidiary.",
             "HCSL's shares are proposed to be listed on the BSE and National Stock Exchange (NSE), subject to regulatory approvals."
           ],
           "readFrom": "Business Today",
-          "more": [
-            [
-              "The proposed restructuring will result in two separately listed entities, allowing HFCL to sharpen its focus on telecom and defence equipment manufacturing while the demerged entity independently pursues opportunities in digital infrastructure and project execution.",
-              "Following the restructuring, HFCL will focus on its technology-driven products and manufacturing operations, including high-end optical fibre, optical fibre cables, optical connectivity solutions, and telecom and defence equipment."
-            ]
-          ],
           "feedImage": null,
           "sources": [
             {
@@ -4315,21 +4257,14 @@
           "score": 10.8,
           "addedAt": "2026-12-09T15:01:20.727Z",
           "articlePhotoError": "TradingView: the article declares no picture; Upstox: the article declares no picture; scanx.trade: HTTP 429",
-          "photo": {
-            "path": "work/photos/business/photo-business-4.jpg",
-            "credit": "Photo: Business Today",
-            "license": "publisher",
-            "pageUrl": "https://www.businesstoday.in/latest/corporate/story/hfcl-demerger-board-approves-epc-business-split-announces-110-share-entitlement-572225-2026-12-09",
-            "query": "(the article)",
-            "url": "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202612/6b19623873831-following-the-restructuring--hfcl-will-focus-on-its-technology-driven-products-and-manufacturing-ope-091414966-16x9.png",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “HFCL demerger: Board approves EPC business split, announces 1:10 share entitlement”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “HFCL demerger: Board approves EPC business split, announces 1:10 share entitlement”.",
+          "revised": 2,
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
@@ -4355,8 +4290,7 @@
           "files": [
             "data/editions/2026-12-09-evening/business/3/slide-1.jpg",
             "data/editions/2026-12-09-evening/business/3/slide-2.jpg",
-            "data/editions/2026-12-09-evening/business/3/slide-3.jpg",
-            "data/editions/2026-12-09-evening/business/3/slide-4.jpg"
+            "data/editions/2026-12-09-evening/business/3/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-09-evening/business/3/slide-1.jpg",
           "alts": "data/editions/2026-12-09-evening/business/3/alt.json",
@@ -5355,7 +5289,7 @@
           "shareReasons": [],
           "link": "https://www.bbc.co.uk/sport/football/articles/c6ly5p0xy88po?at_medium=RSS&at_campaign=rss",
           "summary": "The acquittal of former Barcelona and Brazil right-back Dani Alves over a sexual assault charge is upheld by Spain's Supreme Court.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "The acquittal of former Barcelona and Brazil right-back Dani Alves over a sexual assault charge is upheld by Spain's Supreme Court.",
             "The court unanimously confirmed the decision taken by Catalonia's High Court of Justice in March 2025 to overturn Alves' conviction for raping a woman in a Barcelona nightclub.",
@@ -5365,8 +5299,7 @@
           "more": [
             [
               "Spain's Supreme Court found that, when Alves' appeal was upheld, the court made a \"rational assessment in concluding that there was not enough evidence to convict\".",
-              "Alves, who made 126 international appearances, was released on bail in March 2024 while his appeal was heard by a higher court.",
-              "During his playing career, he enjoyed trophy-laden spells with Sevilla, Barcelona, Juventus and Paris St-Germain."
+              "Alves, who made 126 international appearances, was released on bail in March 2024 while his appeal was heard by a higher court."
             ]
           ],
           "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1375/live/ca4f7dd0-0bc7-11f0-9028-6b47f4f81c48.jpg",
@@ -5402,7 +5335,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Spanish Supreme Court upholds Alves' rape acquittal”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Spanish Supreme Court upholds Alves' rape acquittal”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -5957,20 +5891,13 @@
           ],
           "link": "https://www.hindustantimes.com/entertainment/bollywood/nafisa-ali-reveals-undergoing-her-fourth-targeted-therapy-after-chemotherapy-stopped-working-for-her-cancer-101796822582906.html",
           "summary": "Nafisa Ali Sodhi has received messages of support from fellow actors and fans after revealing she underwent her fourth targeted therapy.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Nafisa Ali Sodhi has received messages of support from fellow actors and fans after revealing she underwent her fourth targeted therapy.",
             "In 2018, Veteran actor Nafisa Ali Sodhi revealed that she had been diagnosed with stage 3 peritoneal and ovarian cancer.",
             "Since then, she has openly documented her treatment journey."
           ],
           "readFrom": "Hindustan Times",
-          "more": [
-            [
-              "Recently, she gave a new update revealing that she has completed her fourth targeted therapy as chemotherapy is not helping her treatment anymore.",
-              "On Wednesday, Nafisa took to Instagram to share a picture from a hospital bed, with drips on her right hand.",
-              "She was seen smiling and showing a thumbs-up in the photo."
-            ]
-          ],
           "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/09/1600x900/logo/Nafisa4_1758048018420_1758048038658_1796822781590_CjAV_cc5ca44b-8edb-4dc0-a5c6-f0428b3264a4_mWbr.jpg",
           "sources": [
             {
@@ -6004,7 +5931,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Nafisa Ali reveals undergoing her fourth targeted therapy after chemotherapy stopped working for her cancer”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Nafisa Ali reveals undergoing her fourth targeted therapy after chemotherapy stopped working for her cancer”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -6061,8 +5989,7 @@
           "files": [
             "data/editions/2026-12-09-evening/entertainment/4/slide-1.jpg",
             "data/editions/2026-12-09-evening/entertainment/4/slide-2.jpg",
-            "data/editions/2026-12-09-evening/entertainment/4/slide-3.jpg",
-            "data/editions/2026-12-09-evening/entertainment/4/slide-4.jpg"
+            "data/editions/2026-12-09-evening/entertainment/4/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-09-evening/entertainment/4/slide-1.jpg",
           "alts": "data/editions/2026-12-09-evening/entertainment/4/alt.json",
@@ -6446,7 +6373,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Open sewage poses health and safety hazard near Hosur bus stand”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Open sewage poses health and safety hazard near Hosur bus stand”. The card carries the photograph published with the report.",
+          "withdrawn": "a local civic complaint from one newsroom, filed under science"
         }
       ],
       "posts": [
@@ -6465,22 +6393,6 @@
           "caption": "data/editions/2026-12-09-evening/caption-science-3.txt",
           "commentOn": "",
           "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "science-4",
-          "story": "Open sewage poses health and safety hazard near Hosur bus stand",
-          "files": [
-            "data/editions/2026-12-09-evening/science/4/slide-1.jpg",
-            "data/editions/2026-12-09-evening/science/4/slide-2.jpg",
-            "data/editions/2026-12-09-evening/science/4/slide-3.jpg",
-            "data/editions/2026-12-09-evening/science/4/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-09-evening/science/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-09-evening/science/4/alt.json",
-          "caption": "data/editions/2026-12-09-evening/caption-science-4.txt",
-          "commentOn": "",
-          "commentFile": ""
         }
       ]
     }
@@ -6489,7 +6401,6 @@
     "INDIA: \"FCRA Bill JPC to seek extension of tenure; C…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INDIA: \"10% Quota For Poor Must Come From General Ca…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “SC observes 10% EWS quota must come from 50% General category”.",
     "INDIA: \"10% Quota For Poor Must Come From General Ca…\" — The headline says 10 per cent; India Today says 50. Figures like this move — check which is latest.",
-    "INDIA: \"Banga to Paschim Banga: The history of West …\" looks like a story you already posted today (“Murder accused killed in exchange of fire with police in West Bengal’s Malda; sixth such death since July”). Posting it would be a second post about the same thing.",
     "INTERNATIONAL: \"A ‘community on edge’: Anger deepens over NY…\" — The headline keeps this as somebody’s account; AP News states it as fact: “The brutal killing of a Chinese chef in NYC brings back COVID-era fears for Asian Americans”.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Latvia seeks prosecution of couple for spyin…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
@@ -6499,11 +6410,12 @@
     "INTERNATIONAL: \"Ukraine plans to produce several times more …\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INTERNATIONAL: \"Hezbollah supporters block roads in latest p…\" — The headline states this as fact; Dawn reports it as somebody’s claim: “Hezbollah supporters block major roads in and around Beirut: AFP”.",
     "INTERNATIONAL: \"Russia jails US citizen for over 10 years in…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
-    "INTERNATIONAL: \"When will war be over, some Russians ask bef…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INTERNATIONAL: \"Iran will control Strait of Hormuz 'forever'…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Iran declares Strait of Hormuz will remain under its control ‘forever’”.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "BUSINESS: \"Trump aide ‘emailed Fed officials urging the…\" — The headline keeps this as somebody’s account; AP News states it as fact: “Trump pressures the Federal Reserve to lower interest rates ahead of its meeting”.",
     "BUSINESS: no photo — every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
     "BUSINESS: also carried by TradingView — not counted as corroboration.",
+    "BUSINESS: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"OpenAI and Anthropic are threatened by a mas…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "TECHNOLOGY: \"Anthropic expands AI safeguards amid growing…\" has only ONE newsroom behind it.",
@@ -6518,9 +6430,8 @@
     "ENTERTAINMENT: \"Ranveer Singh's Dhurandhar The Revenge beats…\" was shortened — it lost “Pritam and Pedro leads web series”.",
     "ENTERTAINMENT: \"Ranveer Singh's Dhurandhar The Revenge beats…\" — The headline keeps this as somebody’s account; Sacnilk states it as fact: “Dhurandhar 2: The Revenge Tops IMDb's Most Popular Indian Movies of 2026, Ramayana and Hanuman Ansh Follow:…”.",
     "SCIENCE & HEALTH: \"Dangerous Humid Heat Rising Faster Across In…\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: \"Open sewage poses health and safety hazard n…\" has only ONE newsroom behind it.",
-    "33 of 40 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "27 of 36 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-09T14:24:59.094Z",
+  "revisedAt": "2026-12-09T15:13:07.836Z",
   "toppedAt": "2026-12-09T15:01:20.727Z"
 }
