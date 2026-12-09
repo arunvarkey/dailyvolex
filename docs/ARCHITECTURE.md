@@ -1102,6 +1102,15 @@ is built, tested when it is, and written up here when it lands.
    / no temple visit): both are the same missing rule — what each headline
    says happened has to be the same thing.
 
+   *The 3 pm read of 2026-12-09.* A minister's address is publicity under
+   an office or an initial too ("EAM Jaishankar links…", "…: S Jaishankar At
+   JNU Summit"), and "the world order" is not an order anybody gave; "the
+   history of" a thing is an explainer; what one newsroom says a thing
+   "poses" does not stand on it; a "Screenshot-2026-…" is a frame of a
+   video. Still by looking: a company's logo as the picture of its news; a
+   preview written as a question ("When will war be over, some Russians ask
+   before Putin's marathon Q+A").
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

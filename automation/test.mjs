@@ -8958,6 +8958,24 @@ ok('and the word above the headline follows the desk',
     && !D10.standsOnACard('The Revenge\' has claimed the number one spot among films, while \'Pritam and Pedro\' leads the streaming chart.')
     && D10.standsOnACard('The players\' union said it would strike from Monday over the unpaid match fees.')
     && D10.standsOnACard('\'Pritam and Pedro\' leads the streaming chart, the company said on Wednesday.'));
+  ok('a minister’s address is publicity under an office or an initial too, and “the world order” is not an order',
+    S10.publicity('2 sides of same coin: EAM Jaishankar links India\'s rise to changing world order')
+    && S10.publicity('Remaking Of India, World Order Two Sides Of Same Coin: S Jaishankar At JNU Summit')
+    && !S10.publicity('EAM Jaishankar summons Canadian envoy over visa row')
+    && !S10.publicity('S Jaishankar meets Rubio, signs critical minerals pact')
+    && !S10.publicity('Amit Shah links Naxal funding to urban networks, NIA files chargesheet')
+    && !S10.publicity('Modi says new order bans single-use plastic from January')
+    && !S10.publicity('10% Quota For Poor Must Come From General Category: Supreme Court'));
+  ok('the history of a thing is not news, what a thing “poses” does not stand on one newsroom, and a screenshot is not a photograph',
+    await (async () => {
+      const A = await import('./lib/articleimage.mjs');
+      return S10.isOpinion('Banga to Paschim Banga: The history of West Bengal’s name, and the bids to rename it')
+        && !S10.isOpinion('Court cites history of delays in denying bail')
+        && !S10.standsOnOneNewsroom('Open sewage poses health and safety hazard near Hosur bus stand', ['The Hindu'])
+        && S10.standsOnOneNewsroom('After 25 years orbiting Mars, Nasa’s longest-running Odyssey mission runs out of fuel', ['India Today'])
+        && A.isFurniture('https://www.aljazeera.com/wp-content/uploads/2026/12/Screenshot-2026-12-09-at-13.01.27-1796821401.png')
+        && !A.isFurniture('https://www.aljazeera.com/wp-content/uploads/2026/12/image-1796821557.jpg');
+    })());
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

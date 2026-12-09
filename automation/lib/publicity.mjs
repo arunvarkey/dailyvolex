@@ -56,7 +56,9 @@ const UNION = [
   '(?:India\\s+)?(?:PM|Prime Minister)(?:\\s+Narendra)?(?:\\s+Modi)?', 'Narendra Modi', 'Modi',
   'President(?:\\s+Droupadi)?\\s+Murmu', 'Vice[- ]President' + name,
   `(?:Union\\s+)?(?:${MINISTRIES.join('|')})\\s+Minister${name}`, 'Union\\s+Minister' + name, 'MoS' + name,
-  ...NAMES.map(n => n.replace(/\s+/g, '\\s+')),
+  // (…with the office or the initial a headline sets before the name: "EAM
+  // Jaishankar", "S Jaishankar".)
+  ...NAMES.map(n => '(?:(?:EAM|FM|HM|RM|Dr\\.?|Shri|[A-Z]\\.?)\\s+)?' + n.replace(/\s+/g, '\\s+')),
   '(?:the\\s+)?Centre',
 ];
 const WHO_UNION = '(?:' + UNION.join('|') + ')';
@@ -93,7 +95,12 @@ const CEREMONY = '(?:' + [
 const NOT_A_CEREMONY = /\blaunch(?:es|ed)?\s+(?:a\s+|an\s+|the\s+|fresh\s+|massive\s+|major\s+|joint\s+)*(?:probe|inquiry|enquiry|investigation|crackdown|operation|manhunt|search|drive against|offensive|strikes?|attack|rescue|evacuation|helpline)/i;
 
 /* Only speech: that it was said is the whole of the news. */
+// ("2 sides of same coin: EAM Jaishankar links India's rise to changing world
+// order" was offered on 2026-12-09: an address at a university's summit.)
 const SPEAKS = '(?:says|said|asserts?|reiterates?|credits|claims?|vows|assures?|urges?|appeals?|calls\\s+(?:for|on|upon)|asks|tells|reminds|invites?|'
+  // ("links" only where it is the whole of the headline: "Amit Shah links
+  // Naxal funding to urban networks, NIA files chargesheet" is an agency acting.)
+  + 'links?\\b(?=[^,;:]*$)|describes?|outlines?|underlines?|underscores?|stresses|emphasi[sz]es|bats\\s+for|pitches\\s+for|'
   + 'takes?\\s+(?:a\\s+)?(?:\\w+\\s+)?(?:dig|jibe|swipe|potshot|aim))';
 /* …or an attack on an opponent, from those who govern the Union. */
 const ATTACKS = '(?:slams?|attacks?|targets?|hits\\s+out|lashes\\s+out|mocks?|blames?|accuses?|tears\\s+into|rips\\s+into)';
@@ -117,7 +124,7 @@ const AFFECTS_PEOPLE = new RegExp('\\b(?:' + [
 // "‘Vote theft here too’: PM Modi inaugurates…" — the words quoted first
 // are his; the headline's subject is who comes after the colon. And a place
 // or a label set before the subject: "In Bihar, PM Modi…", "Watch: …".
-const OPENING = /^\s*(?:(?:Watch|WATCH|Video|LIVE|Live|In pics|In Pics|Photos)\s*[:|]\s*)?(?:[‘'"“][^’'"”]{2,90}[’'"”]\s*[:,]\s*)?(?:(?:In|At)\s+[A-Z][\w .'’-]{1,30},\s*|[A-Z][\w .'’-]{1,40}:\s*)?/;
+const OPENING = /^\s*(?:(?:Watch|WATCH|Video|LIVE|Live|In pics|In Pics|Photos)\s*[:|]\s*)?(?:[‘'"“][^’'"”]{2,90}[’'"”]\s*[:,]\s*)?(?:(?:In|At)\s+[A-Z][\w .'’-]{1,30},\s*|[A-Z0-9][\w .'’-]{1,40}:\s*)?/;
 const SUBJECT_DOES = new RegExp(`^${WHO}\\b[^,;:]{0,60}?\\b${CEREMONY}\\b`, 'i');
 // "PM Modi In Madurai Today: Temple Visit, Roadshow, Public Meeting In Focus"
 const SUBJECT_AT_EVENT = new RegExp(`^${WHO}\\b[^.]{0,70}\\b(?:road\\s?show|temple visit|public meeting|mega rally)\\b`, 'i');
@@ -135,7 +142,7 @@ const UNION_ATTACKS = new RegExp(`^${WHO_UNION}\\b[^,;:]{0,25}?\\b${ATTACKS}\\b`
    "…: Piyush Goyal" — is theirs when they govern the Union. A State's
    minister named after a fact ("Escaped tiger spotted…: Forest Minister")
    is that fact's source, and it stays. */
-const SAID_BY = new RegExp(`(?:,|:|\\bsays|\\bsaid)\\s*${WHO_UNION}\\s*(?:(?:at|in|on|during)\\s+[^,;:]{2,40}|(?:tells|asks|urges|reminds)\\s+[^,;:]{2,40})?$`);
+const SAID_BY = new RegExp(`(?:,|:|\\bsays|\\bsaid)\\s*${WHO_UNION}\\s*(?:(?:[Aa]t|[Ii]n|[Oo]n|[Dd]uring)\\s+[^,;:]{2,40}|(?:tells|asks|urges|reminds)\\s+[^,;:]{2,40})?$`);
 const QUOTE_THEN_WHO = new RegExp(`^\\s*[‘'"“][^’'"”]{2,90}[’'"”]\\s*[:,]\\s*${WHO_UNION}\\b`);
 /* What is said to a court or a House is on the record, and is news. */
 const ON_THE_RECORD = /\b(?:tells?|told|informs?|informed|submits?|assures?)\s+(?:the\s+)?(?:SC|HC|Supreme Court|High Court|court|Court|NGT|tribunal|Parliament|Lok Sabha|Rajya Sabha|House|Assembly|panel)\b|\bin\s+(?:the\s+)?(?:SC|HC|Supreme Court|High Court|Parliament|Lok Sabha|Rajya Sabha)\b/;
@@ -154,5 +161,7 @@ export function isPublicity(title, { abroad = () => false, home = () => false } 
   if (ceremony) return !QUESTIONED.test(t) && !SOMETHING_HAPPENED.test(t);
   // Speech: theirs, and nothing in the headline that changes anybody's day.
   const theirs = any(SUBJECT_SPEAKS) || any(UNION_ATTACKS) || SAID_BY.test(t) || QUOTE_THEN_WHO.test(t);
-  return theirs && !AFFECTS_PEOPLE.test(t) && !QUESTIONED.test(t) && !ON_THE_RECORD.test(t);
+  // ("the world order" is not an order anybody gave.)
+  const said = t.replace(/\b(?:world|global|international|rules[- ]based|new|old)\s+order\b/gi, '');
+  return theirs && !AFFECTS_PEOPLE.test(said) && !QUESTIONED.test(t) && !ON_THE_RECORD.test(t);
 }

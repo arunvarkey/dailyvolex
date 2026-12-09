@@ -75,6 +75,10 @@ const NO_PICTURE_OF_ITS_OWN = new RegExp([
      date and two times of day, which is a cut from a bulletin, with the
      place written across its corner. */
   '/[A-Z]{2}-\\d{8}-\\d{6}-\\d{6}-[A-Z]{2}\\.jpe?g$',
+  /* …or a frame of anybody's video, saved off a screen:
+     ".../2026/12/Screenshot-2026-12-09-at-13.01.27-1796821401.png" was the
+     picture of a spokesman on 2026-12-09, enlarged until it blurred. */
+  '/screen[-_ ]?shot[-_ ]?\\d{4}',
 ].join('|'), 'i');
 
 export function isFurniture(url) {

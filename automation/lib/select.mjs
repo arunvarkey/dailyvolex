@@ -313,6 +313,11 @@ const OPINION = [
   // 2026-12-09, a columnist's, over the news report's lines. Who says
   // somebody should is the news; "should", said by nobody, is the paper.
   /^(?![\s\S]*\b(?:says?|said|told|tells|urges?|asks?|according to|rules?|orders?)\b)[^"“”‘’:]*\bshould\b[^"“”‘’:]*$/i,
+  // …or the history of a thing: "Banga to Paschim Banga: The history of West
+  // Bengal’s name, and the bids to rename it" was offered on 2026-12-09
+  // beside a newsroom's question about identity cards, the proposal itself
+  // not yet tabled.
+  /(?:^|[:|–—-]\s*)(?:the|a brief|a short) (?:history|evolution|origins?|backstory) of\b/i,
   // …or one that opens on what ought to be done, with nobody doing it:
   // "Giving Indian research room to lead" was offered as SCIENCE on
   // 2026-12-09 from one newsroom, its cards the essay's first lines.
@@ -1527,6 +1532,9 @@ export const SOLO_DESKS = new Set(['sports', 'tech', 'science']);
 const NOT_ON_ONE_SAY_SO = new RegExp([
   '\\b(could|might|may|will|would|should|set to|expected to|likely to|poised to|on track to|to (?:open|launch|debut|host|convene|hold|unveil)\\b)\\b',
   '\\b(hopes?|confident|optimistic|believes?|thinks?|wants?|vows?|warns?|urges?|predicts?|forecasts?|expects?)\\b',
+  // What one newsroom judges a thing to be: "Open sewage poses health and
+  // safety hazard near Hosur bus stand" was offered as SCIENCE (2026-12-09).
+  '\\bposes?\\b.{0,40}\\b(hazard|risk|threat|danger)s?\\b',
   '\\b(says?|said|claims?|tells?|according to)\\b',
   '[\u2018\u201c"\'][^\u2019\u201d"\']{2,40}[\u2019\u201d"\']',     // a quotation
   ':\\s*[A-Z][\\w.&\'-]*(\\s+[A-Z][\\w.&\'-]*){0,4}\\s*$',            // "…: Bank of Baroda Research"
