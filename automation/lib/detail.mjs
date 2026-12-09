@@ -104,6 +104,14 @@ const NOT_THE_STORY = new RegExp('(?:' + [
   'for comment', 'did not (?:immediately )?(?:respond|reply)', 'could not (?:immediately |be )?(?:be )?reached',
   'declined to comment', 'when contacted', 'reached out to', 'independently (?:verify|confirm)',
   'no immediate (?:comment|response|reaction|reply)',
+  // ("The NSA and Anthropic did not return messages seeking comment on Dec
+  // 8." was on a card, 2026-12-09.)
+  'did not return (?:messages|calls|requests|emails)', 'seeking comment',
+  // Who paid for the reporter's journey: "The writer is in Hanoi on
+  // invitation from Vinhomes, part of Vingroup." was a card's last line.
+  'The (?:writer|reporter|author|correspondent) (?:is|was) (?:in|at)\\b', 'on (?:an |the )?invitation (?:from|of|by)', 'at the invitation of',
+  // Whom somebody talked to: "In a recent chat with [an interviewer], …".
+  'in a (?:recent |candid |freewheeling )?(?:chat|conversation|interaction|interview) with',
   // A news agency, named or not: "Iran's semi-official Mehr news agency
   // withdrew its report" is a newsroom's name on the card all the same.
   'news agenc', 'wire service', 'newswire',
@@ -157,6 +165,13 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   // its reader — "not the word you'd expect" — outside anybody's quotation.
   // On this channel's card that "we" would be this channel.
   if (!/["“”]/.test(t) && /\b(?:I|We|we|Our|our|us|My|my|You|you|Your|your)\b/.test(t)) return false;
+  // A sentence its feed cut off: "…as it scrambles to conserve natural gas
+  // amid" was a card's only line (2026-12-09).
+  if (/\b(?:amid|and|or|of|the|to|with|as|in|on|for|a|an|by|at|from|that|which|but|after|before|over|into|than|its|their|his|her)\s*$/i.test(t)) return false;
+  // A list, not a sentence: "The award winners: Lifetime Achievement Award:
+  // Sandeep Patil & Steve Waugh." and "Women: International Batter of the
+  // Year: Laura Wolvaardt; …" were a card's lines.
+  if (!/["“”]/.test(t) && (t.match(/:\s+[A-Z]/g) || []).length >= 2) return false;
   // What somebody "is said to have" done, by nobody: "…the Opposition
   // leader is said to have made it clear that…" was a card's first line
   // (2026-12-09). Who says so is not in the sentence, and the card cannot add it.

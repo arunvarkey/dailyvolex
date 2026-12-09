@@ -32,6 +32,7 @@
 import { sameStory, sharesASubject } from './select.mjs';
 import { makeHeadline } from './headline.mjs';
 import { standfirstFor, plainText, citesANewsroom } from './voice.mjs';
+import { canonicalSource } from './outlets.mjs';
 import { detailsFor, fromTheArticle, moreFromTheArticle, withoutDateline, isFurniture, disagrees, balanced, speakerByOneName } from './detail.mjs';
 
 /* A headline that gives a claim as somebody's: "Pakistan says it killed…",
@@ -144,9 +145,36 @@ export function whoToRead(c) {
  *   details      every line of the card, the first included
  *   readFrom     whose article was read, when one was
  */
+/* Is this article about this headline?
+ *
+ * A story is several newsrooms' reports, and the article that gets read is
+ * whichever of them would open. When two reports were put together that are
+ * not one story, the card took its headline from one and its lines from the
+ * other: "All 30 under quarantine test negative for Nipah; no new cases
+ * reported: Telangana Health Minister" went out over a feature on the price
+ * of breakfast in Hyderabad (2026-12-09). The headline's own newsroom's
+ * article is its article. Anybody else's has to say, near its top, a fair
+ * part of what the headline says: a third of its words that matter, and
+ * never fewer than two.
+ */
+const NOT_A_SUBJECT = new Set(('that this with from have been were will said says would could should their there after before about which'
+  + ' where when over into than they them also more most year years people last first what while against between because during under'
+  + ' other some such only just very much many each every being does made make take took week month today amid among seeks seek calls').split(' '));
+const wordsThatMatter = text => [...new Set(String(text || '').toLowerCase().replace(/[’']s\b/g, '').replace(/[^a-z0-9]+/g, ' ').split(' ')
+  .filter(w => (w.length > 3 || /^\d{2,}$/.test(w)) && !NOT_A_SUBJECT.has(w)).map(w => w.replace(/(?:es|s|ed|ing)$/, '')))];
+export function isAbout(headline, article) {
+  const want = wordsThatMatter(headline);
+  if (want.length < 3) return true;                 // too little to judge by
+  const top = `${article?.description || ''} ${(article?.paragraphs || []).slice(0, 6).join(' ')}`.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+  const has = want.filter(w => top.includes(w)).length;
+  return has >= Math.max(2, Math.ceil(want.length / 3));
+}
+
 export function secondCardFor(c, headline) {
   const { items, avoid, texts } = reportsOf(c);
-  const article = c.article?.paragraphs?.length ? c.article : null;
+  const wasRead = c.article?.paragraphs?.length ? c.article : null;
+  const itsOwn = wasRead && c.lead?.source && canonicalSource(wasRead.source) === canonicalSource(c.lead.source);
+  const article = wasRead && (itsOwn || isAbout(c.lead?.title || headline, wasRead)) ? wasRead : null;
   /* What more there is to say. The card carried one sentence; it carries up
      to three, all of them published — lib/detail.mjs. The first is the one
      it always was. */

@@ -1007,6 +1007,25 @@ is built, tested when it is, and written up here when it lands.
    agency ("Screen grab from video tweeted by @…") — the next thing to
    build is to see that strip in the pixels and cut it off — and a picture
    of the wrong thing (a measles vaccine vial on a tuberculosis story).
+   *The same morning, what was added through the night* (read at 7 am,
+   after it had been superseded by the midday edition — so the owner never
+   saw it, and the lesson is to read whatever is ON OFFER first): the
+   worst was a Nipah headline over a feature on prices, two reports joined
+   because both said "all", "no" and "Telangana". Those words are no longer
+   what a story is about, and an article is used under a headline only if
+   it is that newsroom's own or says, near its top, a third of what the
+   headline says (`isAbout`, lib/secondcard.mjs). Also now by rule: a
+   columnist's "should" is comment and is not the headline shown; an essay,
+   a list of the year's searches and what is "to open" do not stand on one
+   newsroom; a headline that shouts a word (NEW, ADMITS) is a teaser; one
+   sum of money given two ways is not offered; a sentence cut off, a list,
+   "did not return messages", who paid for the reporter's journey and whom
+   somebody was interviewed by are not lines. *Still only caught by
+   reading:* a name nobody has introduced where there is no title and no
+   verb of saying ("Pinki’s relatives", "against Ghuman", "Akib had taken")
+   — the commonest fault left; a speaker label on one newsroom's word
+   ("Mandhana: …"); another airline's aircraft on a story about two
+   airlines; a placeholder graphic that says NEWS.
 
 ## What still grows
 

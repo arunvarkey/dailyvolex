@@ -8775,5 +8775,86 @@ ok('and the word above the headline follows the desk',
   })());
 }
 
+/* ── …and what was added to it through the night (2026-12-09) ──── */
+{
+  const S10 = await import('./lib/select.mjs');
+  const D10 = await import('./lib/detail.mjs');
+  const V10 = await import('./lib/voice.mjs');
+  const SC10 = await import('./lib/secondcard.mjs');
+  const NIPAH = 'All 30 under quarantine test negative for Nipah; no new cases reported: Telangana Health Minister';
+  const PRICES = 'All cost and no living in Telangana';
+  const now = Date.parse('2026-12-09T05:30:00Z');
+  const it = (title, source, n, more = {}) => ({ title, source, link: `https://x.example/${n}`, published: now - 3600e3, topic: 'india', weight: 1, summary: '', ...more });
+  ok('“all”, “no” and a State are not a story in common', (() => {
+    const cl = S10.cluster([it(NIPAH, 'ANI News', 1), it(PRICES, 'The Hindu', 2)]);
+    return S10.similarity(NIPAH, PRICES) < 0.5 && cl.length === 2;
+  })());
+  ok('an article that is not about the headline is not that story’s article', (() => {
+    const prices = { whole: true, sure: true, source: 'The Hindu', description: 'Inflation devastates budgets in Telangana, squeezing daily wages, pensions and middle-class families.',
+      paragraphs: ['Chanti Mess in Hyderabad’s Srinagar Colony does not sell idli, vada and dosa for breakfast anymore.',
+        'The price of a commercial cooking gas cylinder has risen by more than seventy per cent since the war began.',
+        'Households across the State say the cost of food and rent leaves nothing to save at the end of the month.',
+        'Pensioners in the old city said they had cut down on milk and vegetables to pay for medicines.'] };
+    const nipah = { whole: true, sure: true, source: 'The Hindu', description: 'Thirty people quarantined after two Nipah deaths have tested negative.',
+      paragraphs: ['All thirty people placed under quarantine in Telangana after two deaths from Nipah have tested negative, the Health Minister said on Tuesday.',
+        'No new cases have been reported since Sunday, and the contacts will remain under observation for twenty-one days.',
+        'Samples were tested at the National Institute of Virology in Pune, officials in the health department said.',
+        'The two who died were from the same family in a village near the border with Kerala.'] };
+    const lead = it(NIPAH, 'ANI News', 1), other = it(PRICES, 'The Hindu', 2);
+    const wrong = SC10.secondCardFor({ lead, items: [lead, other], sourceNames: ['ANI News', 'The Hindu'], article: prices }, lead.title);
+    const right = SC10.secondCardFor({ lead, items: [lead, other], sourceNames: ['ANI News', 'The Hindu'], article: nipah }, lead.title);
+    const own = SC10.secondCardFor({ lead: other, items: [other], sourceNames: ['The Hindu'], article: prices }, other.title);
+    return !SC10.isAbout(NIPAH, prices) && SC10.isAbout(NIPAH, nipah)
+      && !(wrong.details || []).some(l => /idli|cylinder|Pensioners|rent/.test(l)) && !wrong.readFrom
+      && right.readFrom === 'The Hindu' && (right.details || []).some(l => /quarantine|observation|Virology/.test(l))
+      // A newsroom's own article is its headline's, whatever the headline is like.
+      && own.readFrom === 'The Hindu';
+  })());
+  ok('what somebody should do, said by nobody, is a column — and is not the headline shown', (() => {
+    const COL = 'Labour should be bolder than the Tories with stamp duty on shares – just abolish it';
+    const NEWS = 'Tories pledge to scrap stamp duty on shares for most companies';
+    return S10.isOpinion(COL) && !S10.isOpinion(NEWS)
+      && !S10.isOpinion('Doctors should not prescribe antibiotics for colds, new guidelines say')
+      && !S10.isOpinion('Banks should report frauds within a week: RBI')
+      && !S10.isOpinion('‘India should have declared earlier’: Gavaskar on Adelaide defeat');
+  })());
+  ok('an essay, a list of the year’s searches and what is to open do not stand on one newsroom',
+    !S10.standsOnOneNewsroom('Brain health: The missing conversation in healthy ageing', ['BusinessLine'])
+    && !S10.standsOnOneNewsroom('Australia’s top Google searches of 2026 laid bare: Fifa, the Epstein files, negative gearing and GTA VI', ['The Guardian'])
+    && !S10.standsOnOneNewsroom('World’s largest stadium to open in Vietnam in July 2027', ['The Hindu'])
+    && S10.standsOnOneNewsroom('635 million people affected by low back pain globally in 2023, study estimates', ['The Hindu']));
+  ok('a headline that shouts a word keeps something back, and the one that says it is shown', (() => {
+    const tease = { title: 'Mahesh Babu’s ‘Varanasi’ eyes NEW release date', source: 'Times of India', published: now };
+    const plain = { title: 'Mahesh Babu’s Varanasi to release on August 5', source: 'The Hindu', published: now - 600000 };
+    return S10.isTeaser(tease.title) && S10.isTeaser('Ayushmann ADMITS he struggled to break his image') && !S10.isTeaser(plain.title)
+      && !S10.isTeaser('BJP wins new mandate in Haryana') && !S10.isTeaser('NIA court declares 26/11 accused an absconder')
+      && S10.bestWording([tease, plain]).title === plain.title;
+  })());
+  ok('one sum of money, given two ways by two newsrooms, is not offered as the fact', (() => {
+    const A = '‘Tax the rich’: New York’s leftist mayor Mamdani seeks $10.35 billion tax hike', B = 'To Fund Childcare, Free Buses, Mamdani Seeks $8 Billion Tax Hike On New York’s Richest';
+    const rejected = [];
+    S10.rankEligible([it(A, 'The Straits Times', 1, { topic: 'world' }), it(B, 'NDTV', 2, { topic: 'world' })], { now, rejected });
+    return S10.figuresDisagree([A, B])
+      && !S10.figuresDisagree(['India seeks $100-billion Canada investment pledge', 'India-Canada trade deal: $100 billion investment on table'])
+      && !S10.figuresDisagree(['Samsung to buy Modexus for $14.5 bn', 'Samsung to buy Modexus for $14.5 billion, its biggest bet yet'])
+      && !S10.figuresDisagree(['PhonePe posts ₹201 crore profit', 'PhonePe revenue at ₹4,889 crore, profit ₹201 crore'])
+      && !S10.figuresDisagree(['Fine doubled to A$99 million', 'Court orders $65 million payout'].map(t => t.replace('A$', '$')).slice(0, 1))
+      && rejected.some(r => r.reason === 'the newsrooms give different figures');
+  })());
+  ok('a sentence cut off, a list, the newsroom on its own asking and on who paid for the journey are not lines',
+    !D10.standsOnACard('Iran has declared a nationwide public holiday for Wednesday, shutting government offices across the country as it scrambles to conserve natural gas amid')
+    && !D10.standsOnACard('The award winners: Lifetime Achievement Award: Sandeep Patil & Steve Waugh.')
+    && !D10.standsOnACard('Women: International Batter of the Year: Laura Wolvaardt; International Bowler of the Year: Alana King.')
+    && !D10.standsOnACard('The NSA and Anthropic did not return messages seeking comment on Dec 8.')
+    && !D10.standsOnACard('The writer is in Hanoi on invitation from Vinhomes, part of Vingroup.')
+    && !D10.standsOnACard('In a recent chat with Faridoon Shahryar, Kabir Khan admitted that even an announcement would secure them streaming deals.')
+    && D10.standsOnACard('The deadline for submitting nominations closes on Wednesday, the federation said.')
+    && D10.standsOnACard('The woman told the police that she managed to escape at around 11:45 pm and was dropped at home.')
+    && D10.standsOnACard('The court asked the State what the money had been spent on and what it was for.'));
+  ok('whom somebody was interviewed by is a newsroom’s name on the card',
+    V10.citesANewsroom('Zelensky, interviewed by the Finnish newspaper Helsingin Sanomat, also said he had not had any direct contact with the US President.')
+    && !V10.citesANewsroom('Zelensky, interviewed in Helsinki on Monday, said he feared a loss of unity.'));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

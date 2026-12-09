@@ -15,7 +15,11 @@ import { shareScore, MAX_SHARE_POINTS } from './share.mjs';
 
 const STOP = new Set(('a an the and or but of for to in on at by with from as is are was were be been '
   + 'has have had will would could should may might can says said after before over under new '
-  + 'this that these those it its his her their our your up down out off than then now').split(' '));
+  /* ("All 30 under quarantine test negative for Nipah; no new cases
+     reported: Telangana Health Minister" and "All cost and no living in
+     Telangana" were one story on 2026-12-09 — they share "all" and the
+     State — and the Nipah headline went out over a feature on prices.) */
+  + 'this that these those it its his her their our your up down out off than then now all no not').split(' '));
 
 /* Outlets write the same fact differently, and the differences are
    predictable. Without folding these together, "Fed cuts rates 25bps" and
@@ -285,6 +289,11 @@ const OPINION = [
   // An argument for what somebody ought to do: "How India can build an
   // ecosystem of lifelong health care learning".
   /^(?:how|why) .{2,40} (?:can|should|must|needs? to|ought to)\b/i,
+  // …with or without the "how": "Labour should be bolder than the Tories
+  // with stamp duty on shares – just abolish it" was a card's headline on
+  // 2026-12-09, a columnist's, over the news report's lines. Who says
+  // somebody should is the news; "should", said by nobody, is the paper.
+  /^(?![\s\S]*\b(?:says?|said|told|tells|urges?|asks?|according to|rules?|orders?)\b)[^"“”‘’:]*\bshould\b[^"“”‘’:]*$/i,
 ];
 
 /* A headline that asks something, or promises to explain it. Some of those
@@ -983,6 +992,9 @@ export function isTeaser(title) {
   // A wire's label for the kind of item — "VIEW …", "FACTBOX-…" — marks a
   // roundup or a sidebar, not the report of the event.
   if (hasWireSlug(t)) return true;
+  // A word set in capitals to be clicked on: "…eyes NEW release date",
+  // "Ayushmann ADMITS…". What is new, or admitted, is on the other side of it.
+  if (/\b(?:NEW|ADMITS?|REVEALS?|REVEALED|SHOCKING|REACTS?|BREAKS SILENCE|FINALLY|HUGE|BIG|CONFIRMS?|SLAMS|WATCH)\b/.test(t)) return true;
   if (/\?\s*$/.test(t)) return true;                       // ends by asking
   if (/\?\s+\S/.test(t)) return true;                      // asks, then dangles
   if (/^(what|why|how|who|when|where|which)\b/i.test(t)) return true;
@@ -1259,6 +1271,10 @@ export function rankEligible(items, { now = Date.now(), maxAgeHours = 24,
       if (rejected) for (const i of c.items) rejected.push({ reason: 'two markets put together', title: i.title, source: i.source });
       continue;
     }
+    if (figuresDisagree(c.items.map(i => i.title))) {
+      if (rejected) for (const i of c.items) rejected.push({ reason: 'the newsrooms give different figures', title: i.title, source: i.source });
+      continue;
+    }
     if (c.items.every(i => publicity(i.title))) {
       if (rejected) for (const i of c.items) rejected.push({ reason: 'a government’s publicity', title: i.title, source: i.source });
       continue;
@@ -1284,6 +1300,25 @@ const marketOf = t => MARKETS.findIndex(re => re.test(String(t || '').trim()));
 export function twoMarkets(titles = []) {
   const which = new Set((titles || []).map(marketOf).filter(n => n >= 0));
   return which.size > 1;
+}
+/* …and so is a figure two newsrooms give differently. "‘Tax the rich’: New
+   York’s leftist mayor Mamdani seeks $10.35 billion tax hike" and "…Mamdani
+   Seeks $8 Billion Tax Hike On New York's Richest" were one story on
+   2026-12-09, and the card would have carried one of them as the fact.
+   Only where each headline has one sum of money in it, in the same money
+   and the same thousands, and they are more than a twentieth apart. */
+const A_SUM = /(₹|rs\.?|us\$|\$|£|€)\s?(\d+(?:[.,]\d+)?)[\s-]?(trillion|billion|million|crore|lakh|bn|mn|tn)\b/gi;
+const UNIT = { bn: 'billion', mn: 'million', tn: 'trillion' };
+function theSumIn(title) {
+  const all = [...String(title || '').matchAll(A_SUM)];
+  if (all.length !== 1) return null;
+  const [, money, n, unit] = all[0];
+  return { money: money.toLowerCase().replace(/^us\$/, '$').replace(/^rs\.?$/, '₹'), unit: UNIT[unit.toLowerCase()] || unit.toLowerCase(), n: Number(n.replace(',', '')) };
+}
+export function figuresDisagree(titles = []) {
+  const sums = (titles || []).map(theSumIn).filter(Boolean);
+  return sums.some((a, i) => sums.slice(i + 1).some(b =>
+    a.money === b.money && a.unit === b.unit && Math.abs(a.n - b.n) / Math.max(a.n, b.n) > 0.05));
 }
 export function movesBothWays(titles = []) {
   const way = t => (A_PRICE.test(t) ? (GOES_UP.test(t) ? 1 : 0) - (GOES_DOWN.test(t) ? 1 : 0) : 0);
@@ -1428,7 +1463,7 @@ export const SOLO_DESKS = new Set(['sports', 'tech', 'science']);
    2028" and "risks may push RBI to deliver two more rate hikes: Bank of
    Baroda Research". */
 const NOT_ON_ONE_SAY_SO = new RegExp([
-  '\\b(could|might|may|will|would|should|set to|expected to|likely to|poised to|on track to)\\b',
+  '\\b(could|might|may|will|would|should|set to|expected to|likely to|poised to|on track to|to (?:open|launch|debut|host)\\b)\\b',
   '\\b(hopes?|confident|optimistic|believes?|thinks?|wants?|vows?|warns?|urges?|predicts?|forecasts?|expects?)\\b',
   '\\b(says?|said|claims?|tells?|according to)\\b',
   '[\u2018\u201c"\'][^\u2019\u201d"\']{2,40}[\u2019\u201d"\']',     // a quotation
@@ -1486,7 +1521,7 @@ const A_NOTICE = /\b(?:organi[sz]ed|held|conducted|observed|celebrated|distribut
 /* Nor an essay: "When the research is fake, the patient suffers: what’s
    ailing health science publications" was offered as SCIENCE. A headline
    that sets out to explain is one writer's account of why. */
-const EXPLAINS = /\bwhat(?:’|')?s (?:ailing|behind|wrong with|driving|next for|at stake)\b|\bwhat (?:is|are) (?:ailing|behind|driving|at stake)\b|\b(?:explained|explainer|decoded|deep dive|the story of|a look at|lessons from)\b|^when\b.*,/i;
+const EXPLAINS = /\bthe (?:missing|forgotten|hidden|untold|overlooked|neglected|unfinished) (?:conversation|story|piece|link|crisis|dimension|debate|agenda|question)\b|\bwhat(?:’|')?s (?:ailing|behind|wrong with|driving|next for|at stake)\b|\bwhat (?:is|are) (?:ailing|behind|driving|at stake)\b|\b(?:explained|explainer|decoded|deep dive|the story of|a look at|lessons from)\b|^when\b.*,/i;
 /* …and never the government's own broadcaster on its own. */
 const ITS_OWN_VOICE = new Set(['Government of India']);
 /* …nor the name under which a newsroom's site carries companies'
@@ -1508,7 +1543,7 @@ const WHAT_IT_IS_HOPED = /\bto (?:strengthen|boost|enhance|promote|improve|benef
 /* Nor the year looked back on: "A bee that makes plastic & a cosmic
    treasure trove: The scientific wonders of 2026" was offered as SCIENCE in
    December, with nothing under it. Every newsroom writes one; none is news. */
-const THE_YEAR_LOOKED_BACK_ON = /\b(?:wonders|moments|stories|highlights|discoveries|breakthroughs|trends|lessons|winners|losers|best|worst|biggest|top\s+\d+|\d+\s+(?:things|ways|moments|stories))\b[^.]{0,40}\bof\s+(?:the\s+year|20\d\d)\b|\b(?:year[- ]ender|year in review|yearender|looking back at 20\d\d|20\d\d in review|rewind 20\d\d)\b/i;
+const THE_YEAR_LOOKED_BACK_ON = /\b(?:wonders|moments|stories|highlights|discoveries|breakthroughs|trends|lessons|winners|losers|best|worst|biggest|searches|words?|names|songs|films|movies|books|shows|memes|gadgets|top\s+\d+|\d+\s+(?:things|ways|moments|stories))\b[^.]{0,40}\bof\s+(?:the\s+year|20\d\d)\b|\b(?:year[- ]ender|year in review|yearender|looking back at 20\d\d|20\d\d in review|rewind 20\d\d)\b/i;
 export function standsOnOneNewsroom(title, sources = []) {
   const t = String(title || '');
   if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t) || EXPLAINS.test(t)
