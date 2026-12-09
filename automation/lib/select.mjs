@@ -1013,6 +1013,12 @@ export function isTeaser(title) {
  * before — this chooses between what was published and never refuses it. */
 export const lostItsApostrophes = title =>
   /\b(?:Indias|Pakistans|Chinas|Russias|Irans|Israels|Ukraines|Trumps|Modis|Bidens|Putins|Honble|Dont|Doesnt|Didnt|Isnt|Arent|Wasnt|Werent|Couldnt|Shouldnt|Wouldnt|Hasnt|Havent)\b/
+    .test(String(title || ''))
+  /* …or whoever's it was, by what follows: "…Questions BJP-Led Bihar Govts
+     Decision to Close Urdu Schools…" (2026-12-09), "…Questions Ministers
+     Remarks". A plural is not followed, in a headline set in capitals, by
+     the thing that is somebody's. */
+  || /\b(?:Govts|Governments|Ministers|Ministrys|Partys|Centres|Leaders|Presidents|Courts|Companys|Officers|Polices) (?:Decision|Remarks?|Allegations?|Statement|Order|Plea|Arrest|Bail|Office|Residence|Aide|Claim|Demand|Resignation|Death|Visit|Speech|Reply|Notice|Verdict|Ruling)\b/
     .test(String(title || ''));
 export function bestWording(items) {
   const byNewest = (a, b) => (b.published || 0) - (a.published || 0);
@@ -1463,7 +1469,7 @@ export const SOLO_DESKS = new Set(['sports', 'tech', 'science']);
    2028" and "risks may push RBI to deliver two more rate hikes: Bank of
    Baroda Research". */
 const NOT_ON_ONE_SAY_SO = new RegExp([
-  '\\b(could|might|may|will|would|should|set to|expected to|likely to|poised to|on track to|to (?:open|launch|debut|host)\\b)\\b',
+  '\\b(could|might|may|will|would|should|set to|expected to|likely to|poised to|on track to|to (?:open|launch|debut|host|convene|hold|unveil)\\b)\\b',
   '\\b(hopes?|confident|optimistic|believes?|thinks?|wants?|vows?|warns?|urges?|predicts?|forecasts?|expects?)\\b',
   '\\b(says?|said|claims?|tells?|according to)\\b',
   '[\u2018\u201c"\'][^\u2019\u201d"\']{2,40}[\u2019\u201d"\']',     // a quotation

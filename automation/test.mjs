@@ -8851,6 +8851,13 @@ ok('and the word above the headline follows the desk',
     && D10.standsOnACard('The deadline for submitting nominations closes on Wednesday, the federation said.')
     && D10.standsOnACard('The woman told the police that she managed to escape at around 11:45 pm and was dropped at home.')
     && D10.standsOnACard('The court asked the State what the money had been spent on and what it was for.'));
+  ok('whose decision it was, with the apostrophe gone, is a headline not shown where another is whole — and a plan does not stand on one newsroom',
+    S10.lostItsApostrophes('Alliance Partner JD (U) Questions BJP-Led Bihar Govts Decision to Close Urdu Schools on Sunday Instead of Friday')
+    && S10.lostItsApostrophes('India Questions Ministers Remarks on Balochistan')
+    && !S10.lostItsApostrophes('Ministers Meet in Delhi as Govts Differ on Funds') && !S10.lostItsApostrophes('Court’s Order Stayed; Officers Decision Awaited'.replace('Officers Decision Awaited', 'Officers Await Decision'))
+    && !S10.standsOnOneNewsroom('Melania Trump’s global coalition to convene G20 leaders’ spouses for education and technology programme', ['ANI News'])
+    && !S10.lostItsApostrophes('Pavithra Gowda Gets Bail In Renukaswamy Murder Case To Attend Brother’s Wedding')
+    && S10.standsOnOneNewsroom('After 25 years orbiting Mars, Nasa’s longest-running Odyssey mission runs out of fuel', ['India Today']));
   ok('whom somebody was interviewed by is a newsroom’s name on the card',
     V10.citesANewsroom('Zelensky, interviewed by the Finnish newspaper Helsingin Sanomat, also said he had not had any direct contact with the US President.')
     && !V10.citesANewsroom('Zelensky, interviewed in Helsinki on Monday, said he feared a loss of unity.'));
