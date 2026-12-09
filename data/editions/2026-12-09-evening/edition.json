@@ -3826,21 +3826,14 @@
           "score": 11.25,
           "addedAt": "2026-12-09T16:01:55.129Z",
           "articlePhotoError": "Reuters: HTTP 429",
-          "photo": {
-            "path": "work/photos/world/photo-world-15.jpg",
-            "credit": "Photo: The Straits Times",
-            "license": "publisher",
-            "pageUrl": "https://www.straitstimes.com/world/europe/eu-should-weigh-sanctions-to-counter-russias-recruitment-of-foreign-fighters-diplomatic-service-says",
-            "query": "(the article)",
-            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/92c4617c911bf6aa0a07f568afdd78cba6a67539317e9726b03c2fb0dfd48ebf?t=og",
-            "size": "1200×630",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “EU should weigh sanctions to counter Russia's recruitment of foreign fighters, diplomatic service says”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “EU should weigh sanctions to counter Russia's recruitment of foreign fighters, diplomatic service says”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "Ohio mother charged in fatal shooting of 2 girls who fought with her daughter",
@@ -3909,17 +3902,17 @@
           ],
           "passOn": true,
           "link": "https://www.straitstimes.com/world/united-states/an-ohio-mother-has-been-charged-in-the-fatal-shooting-of-2-girls-who-fought-with-her-daughter",
-          "summary": "Allesha Young said her daughter was being “savagely beaten” at a bus stop when the shooting happened.",
-          "summaryFrom": "standfirst",
+          "summary": "Two girls were fatally shot during a fight outside an Ohio elementary school and the mother of a third girl involved has been arrested and charged with two counts of murder, police said.",
+          "summaryFrom": "article",
           "details": [
-            "Allesha Young said her daughter was being “savagely beaten” at a bus stop when the shooting happened.",
             "Two girls were fatally shot during a fight outside an Ohio elementary school and the mother of a third girl involved has been arrested and charged with two counts of murder, police said.",
-            "The shooting happened on the afternoon of Dec 8 in Columbus near Weinland Park Elementary School, police sergeant James Fuqua said."
+            "The shooting happened on the afternoon of Dec 8 in Columbus near Weinland Park Elementary School, police sergeant James Fuqua said.",
+            "Allesha Young, 37, was arraigned on the morning of Dec 9 on two counts of murder, and was ordered to stay away from her family, drugs and guns."
           ],
           "readFrom": "The Straits Times",
           "more": [
             [
-              "Allesha Young, 37, was arraigned on the morning of Dec 9 on two counts of murder, and was ordered to stay away from her family, drugs and guns.",
+              "Allesha Young said her daughter was being “savagely beaten” at a bus stop when the shooting happened.",
               "A police affidavit said Young “admitted to firing her weapon following a physical altercation involving her daughter and the victims”, that the weapon was recovered from the scene and the shooting was captured on video.",
               "Classes at the elementary school, along with a middle and a high school, were cancelled on Dec 9 , the school district said."
             ]
@@ -3958,7 +3951,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ohio mother charged in fatal shooting of 2 girls who fought with her daughter”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ohio mother charged in fatal shooting of 2 girls who fought with her daughter”. The card carries the photograph published with the report.",
+          "revised": 1
         },
         {
           "headline": "Israel parliament repeals key parts of Netanyahu's judicial overhaul",
@@ -5310,7 +5304,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Quantum technology: Ex DRDO chief sees major change in India's defence landscape”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Quantum technology: Ex DRDO chief sees major change in India's defence landscape”. The card carries the photograph published with the report.",
+          "withdrawn": "one newsroom only — what a speaker at a summit expects, not something that happened"
         }
       ],
       "posts": [
@@ -5371,22 +5366,6 @@
           "cover": "data/editions/2026-12-09-evening/tech/4/slide-1.jpg",
           "alts": "data/editions/2026-12-09-evening/tech/4/alt.json",
           "caption": "data/editions/2026-12-09-evening/caption-tech-4.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "tech-5",
-          "story": "Quantum technology: Ex DRDO chief sees major change in India's defence landscape",
-          "files": [
-            "data/editions/2026-12-09-evening/tech/5/slide-1.jpg",
-            "data/editions/2026-12-09-evening/tech/5/slide-2.jpg",
-            "data/editions/2026-12-09-evening/tech/5/slide-3.jpg",
-            "data/editions/2026-12-09-evening/tech/5/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-09-evening/tech/5/slide-1.jpg",
-          "alts": "data/editions/2026-12-09-evening/tech/5/alt.json",
-          "caption": "data/editions/2026-12-09-evening/caption-tech-5.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -6021,21 +6000,14 @@
           "tier": "significant",
           "score": 9.6,
           "addedAt": "2026-12-09T16:01:55.129Z",
-          "photo": {
-            "path": "work/photos/sports/photo-sports-7.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/sport/weightlifting-gyaneshwari-has-raised-the-bar-in-her-breakthrough-year/article71795925.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/sport/1trc6g/article71796129.ece/alternates/LANDSCAPE_1200/TH10GYAN.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Weightlifting: Gyaneshwari has raised the bar in her breakthrough year”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Weightlifting: Gyaneshwari has raised the bar in her breakthrough year”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -7163,7 +7135,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Pune Zilla Parishad Takes 27 Rural Students To European Science Centres”."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Pune Zilla Parishad Takes 27 Rural Students To European Science Centres”.",
+          "withdrawn": "one newsroom only — a district council’s own programme, with nothing under the headline"
         }
       ],
       "posts": [
@@ -7180,20 +7153,6 @@
           "cover": "data/editions/2026-12-09-evening/science/3/slide-1.jpg",
           "alts": "data/editions/2026-12-09-evening/science/3/alt.json",
           "caption": "data/editions/2026-12-09-evening/caption-science-3.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "science-5",
-          "story": "Pune Zilla Parishad Takes 27 Rural Students To European Science Centres",
-          "files": [
-            "data/editions/2026-12-09-evening/science/5/slide-1.jpg",
-            "data/editions/2026-12-09-evening/science/5/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-09-evening/science/5/slide-1.jpg",
-          "alts": "data/editions/2026-12-09-evening/science/5/alt.json",
-          "caption": "data/editions/2026-12-09-evening/caption-science-5.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -7216,6 +7175,7 @@
     "INTERNATIONAL: \"Iran will control Strait of Hormuz 'forever'…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Iran declares Strait of Hormuz will remain under its control ‘forever’”.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"EU should weigh sanctions to counter Russia'…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "BUSINESS: \"Trump aide ‘emailed Fed officials urging the…\" — The headline keeps this as somebody’s account; AP News states it as fact: “Trump pressures the Federal Reserve to lower interest rates ahead of its meeting”.",
     "BUSINESS: no photo — every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
     "BUSINESS: also carried by TradingView — not counted as corroboration.",
@@ -7227,20 +7187,18 @@
     "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "TECHNOLOGY: \"US defence bill seeks to curb China's access…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "TECHNOLOGY: \"Quantum technology: Ex DRDO chief sees major…\" has only ONE newsroom behind it.",
     "SPORTS: \"Rohan Bopanna appointed India's Davis Cup ca…\" has only ONE newsroom behind it.",
     "SPORTS: \"BWF World Tour Finals: Brilliant Lakshya Sen…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Lakshya Sen stuns World No. 1 Vitidsarn with straight-game win at BWF Finals”.",
     "SPORTS: \"Weightlifting: Gyaneshwari has raised the ba…\" has only ONE newsroom behind it.",
+    "SPORTS: no photo — no picture — the owner’s choice",
     "ENTERTAINMENT: \"The Odyssey, Project Hail Mary and Disclosur…\" was shortened — it lost “Beyoncé's song features in his playlist”.",
     "ENTERTAINMENT: \"The Odyssey, Project Hail Mary and Disclosur…\" — The headline keeps this as somebody’s account; The Indian Express states it as fact: “From fiction to non-fiction: Barack Obama's favourite books of 2026”.",
     "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "ENTERTAINMENT: \"Ranveer Singh's Dhurandhar The Revenge beats…\" was shortened — it lost “Pritam and Pedro leads web series”.",
     "ENTERTAINMENT: \"Ranveer Singh's Dhurandhar The Revenge beats…\" — The headline keeps this as somebody’s account; Sacnilk states it as fact: “Dhurandhar 2: The Revenge Tops IMDb's Most Popular Indian Movies of 2026, Ramayana and Hanuman Ansh Follow:…”.",
     "SCIENCE & HEALTH: \"Dangerous Humid Heat Rising Faster Across In…\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: \"Pune Zilla Parishad Takes 27 Rural Students …\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "32 of 43 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "29 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-09T15:13:07.836Z",
+  "revisedAt": "2026-12-09T16:34:53.625Z",
   "toppedAt": "2026-12-09T16:01:55.129Z"
 }
