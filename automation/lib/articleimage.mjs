@@ -70,6 +70,11 @@ const NO_PICTURE_OF_ITS_OWN = new RegExp([
      a clock's number, a made-up name and a size, which is how that site
      files the frame it shows for a programme. Its photographs have names. */
   '/\\d{9,11}_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-\\d+x\\d+\\.jpe?g$',
+  /* …and another broadcaster's: ".../p:16x9/EN-20261209-104109-104254-CS.jpg"
+     was the picture of a killing in New York on 2026-12-09 — a language, a
+     date and two times of day, which is a cut from a bulletin, with the
+     place written across its corner. */
+  '/[A-Z]{2}-\\d{8}-\\d{6}-\\d{6}-[A-Z]{2}\\.jpe?g$',
 ].join('|'), 'i');
 
 export function isFurniture(url) {
@@ -92,7 +97,10 @@ export function isFurniture(url) {
  * card goes without a picture. */
 const ITS_MARK_ON_IT = /ichef\.bbci\.co\.uk\/.*\/branded_[a-z]+\//i;
 export function withoutItsMark(url) {
-  return String(url || '').replace(/(ichef\.bbci\.co\.uk)\/(?:news|ace\/standard)\/(\d{2,4})\/branded_[a-z]+\//i, '$1/ace/standard/$2/cpsprodpb/');
+  return String(url || '').replace(/(ichef\.bbci\.co\.uk)\/(?:news|ace\/standard)\/(\d{2,4})\/branded_[a-z]+\//i, '$1/ace/standard/$2/cpsprodpb/')
+    // …and a trade page's name laid over its picture, which is asked for in
+    // the address: ".../thumb/msid-…,width-1200,height=627,overlay-etbfsi,…".
+    .replace(/(etb2bimg\.com\/[^?#]*?),overlay-[a-z0-9]+/i, '$1');
 }
 
 /* The picture named in the page's structured data.

@@ -70,7 +70,10 @@ export function splitSentences(text) {
   let m;
   while ((m = boundary.exec(t))) {
     const before = t.slice(from, m.index).split(/\s+/).pop() || '';
-    const word = before.replace(/^[("“‘']+/, '').toLowerCase();
+    // (The word, and not what a dash has joined it to: "…across all
+    // models—U.S. AI labs went from…" was cut at "U.S." on 2026-12-09, and
+    // each half went onto a card.)
+    const word = before.replace(/^.*[—–/]/, '').replace(/^[("“‘']+/, '').toLowerCase();
     // An initial, a run of them, or a title: the sentence goes on.
     if (m[1] === '.' && (/^[a-z]$/.test(word) || /^(?:[a-z]\.)+[a-z]$/.test(word) || ABBREVIATIONS.has(word))) continue;
     // A month, shortened, before its day: "…a year earlier, on Dec. 7, 2025"

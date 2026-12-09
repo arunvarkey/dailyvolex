@@ -1538,7 +1538,7 @@ const NOT_ON_ONE_SAY_SO = new RegExp([
    own broadcaster, "Jamie Dimon calls for new ranking for schools and
    colleges in America" as TECHNOLOGY. Who governs, and who wants what, is
    the news a second newsroom is there to check. */
-const WHO_GOVERNS = new RegExp('\\b(?:Govt|Government|Ministers?|Ministry|CM|Chief Minister|PM|Prime Minister|President|Centre|Cabinet|NITI Aayog|Parliament|MPs?|MLAs?|Lok Sabha|Rajya Sabha|Assembly'
+const WHO_GOVERNS = new RegExp('\\b(?:Govt|Government|Ministers?|Ministry|Dept|Department|CM|Chief Minister|PM|Prime Minister|President|Centre|Cabinet|NITI Aayog|Parliament|MPs?|MLAs?|Lok Sabha|Rajya Sabha|Assembly'
   /* …or what a court was asked, and by whom: "HC seeks NCTE affidavit on
      Haryana PGT Computer Science eligibility norms" was offered as SCIENCE
      from one newsroom — "court" was here, in small letters, and a headline

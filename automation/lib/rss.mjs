@@ -135,7 +135,10 @@ export function parseFeed(xml, feed) {
   const blocks = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
 
   for (const block of blocks.slice(0, MAX_ITEMS_PER_FEED)) {
-    let title = tag(block, 'title');
+    // A mark set before the headline is the site's own signal, not a word
+    // of it: "🔴 France's Macron asks for 'consultations'…" was a card's
+    // headline on 2026-12-09, red dot and all.
+    let title = tag(block, 'title').replace(/^(?:[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]\s*)+/u, '');
     if (!title) continue;
 
     // For an aggregator, the publisher in the title is the real source.

@@ -156,7 +156,9 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   if (isFurniture(t)) return false;                     // furniture, links, handles, pointers elsewhere
   // Two sentences run together by the page: "…in Indian football.The ceremony
   // was held in…". Not one sentence, and not as anybody wrote it.
-  if (/[a-z]{2}[.!?][A-Z][a-z]/.test(t)) return false;
+  // (…or an acronym after the stop: "…for president's role.AITA communicated
+  // the appointment…" was a card on 2026-12-09.)
+  if (/[a-z]{2}[.!?][A-Z][A-Za-z]/.test(t)) return false;
   // A whole sentence in quotation marks and nobody saying it: a pull-quote.
   if (/^["“][^"“”]*["”]$/.test(t)) return false;
   const letters = t.replace(/[^A-Za-z]/g, '');

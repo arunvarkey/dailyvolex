@@ -260,6 +260,10 @@ export function canonicalSource(name) {
   // One group under many addresses: bfsi.economictimes.indiatimes.com was
   // counted beside the Economic Times as another newsroom.
   if (/indiatimes|economictimes|timesofindia/.test(s.replace(/\s+/g, ''))) return 'times group';
+  // …and under the names it gives its trade pages: "ETHRWorld.com" beside
+  // "bfsi.economictimes.indiatimes.com" was two newsrooms on 2026-12-09, and
+  // "ET Government" a second one beside The Hindu.
+  if (/^et ?(?:hr|bfsi|energy|auto|telecom|retail|health|realty|travel|legal|hospitality|cio|ciso|cfo|infra|government|brandequity|brand equity|edge|pharma|education|manufacturing|b2b)[a-z ]*$/.test(s)) return 'times group';
   return ALIASES[s] || s;
 }
 

@@ -8918,6 +8918,31 @@ ok('and the word above the headline follows the desk',
         && A.imageUrlFrom(`<meta property="og:image" content="${marked}">`, 'https://www.bbc.com/news/articles/x') === plain
         && A.withoutItsMark('https://ichef.bbci.co.uk/news/1024/branded_sport/12ab/live/x.jpg') === 'https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/12ab/live/x.jpg';
     })());
+  ok('a cut from a bulletin is not a photograph, and a trade page’s name is not laid over its picture',
+    await (async () => {
+      const A = await import('./lib/articleimage.mjs');
+      return A.isFurniture('https://s.france24.com/media/display/fe7ad16a-f3bd-11f1-8db7-dbc46eed09f8/w:1024/p:16x9/EN-20261209-104109-104254-CS.jpg')
+        && !A.isFurniture('https://s.france24.com/media/display/00983d5e-f3a8-11f1-9ef8-bb901a9e300d/w:1024/p:16x9/AP26321467037094.jpg')
+        && A.withoutItsMark('https://etimg.etb2bimg.com/thumb/msid-136587051,imgsize-160427,width-1200,height=627,overlay-etbfsi,resizemode-75/articles/x.jpg')
+          === 'https://etimg.etb2bimg.com/thumb/msid-136587051,imgsize-160427,width-1200,height=627,resizemode-75/articles/x.jpg';
+    })());
+  ok('two sentences run together before an acronym are not a line, and “U.S.” after a dash does not end one',
+    !D10.standsOnACard('More recently, Rajpal had thrown his hat in the ring for All India Tennis Association (AITA) president\'s role.AITA communicated the appointment through a letter signed by honorary secretary general Sunder Iyer.')
+    && D10.standsOnACard('AITA communicated the appointment through a letter signed by honorary secretary general Sunder Iyer.')
+    && V10.splitSentences('Research shows that—while use is booming across all models—U.S. AI labs went from dominating the share of tokens used to being a minority of it. The next one stands.').length === 2
+    && V10.splitSentences('The court adjourned. The hearing resumes on Monday.').length === 2);
+  ok('a mark set before a headline is not a word of it; a group’s trade pages are the group; a department’s advice does not stand on one newsroom',
+    await (async () => {
+      const R = await import('./lib/rss.mjs');
+      const O = await import('./lib/outlets.mjs');
+      const xml = `<rss><channel><item><title>🔴 France's Macron asks for 'consultations' regarding 2027 presidential election dates</title><link>https://www.france24.com/en/x</link><pubDate>Wed, 09 Dec 2026 11:00:00 GMT</pubDate></item></channel></rss>`;
+      const items = R.parseFeed(xml, { name: 'France 24', url: 'https://www.france24.com/en/rss' });
+      return items.length === 1 && items[0].title.startsWith('France\'s Macron asks')
+        && O.canonicalSource('ETHRWorld.com') === 'times group' && O.canonicalSource('ET Government') === 'times group'
+        && O.canonicalSource('bfsi.economictimes.indiatimes.com') === 'times group' && O.canonicalSource('ETV Bharat') !== 'times group'
+        && !S10.standsOnOneNewsroom('Telangana Health Dept issues precautions to be taken', ['The Hindu'])
+        && S10.standsOnOneNewsroom('After 25 years orbiting Mars, Nasa’s longest-running Odyssey mission runs out of fuel', ['India Today']);
+    })());
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

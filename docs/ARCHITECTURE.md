@@ -1070,6 +1070,25 @@ is built, tested when it is, and written up here when it lands.
    carried by two newsrooms ("X says his father treats him like
    competition"), with the father's biography as its cards.
 
+   *The evening edition of 2026-12-09* (18 stories: 4 taken back, 9
+   corrected). Seven small rules: a mark set before a headline ("🔴") is
+   taken off where the feed is read; a group's trade pages are the group
+   (`canonicalSource`); a department's advice does not stand on one
+   newsroom; two sentences run together before an acronym are not a line;
+   "U.S." after a dash does not end a sentence; a cut from a bulletin
+   ("EN-20261209-104109-104254-CS.jpg") is not a photograph; a trade page's
+   name is not laid over its picture. NOT yet a rule, and the fault that
+   matters most: **two different stories counted as one** — "Stalin defends
+   DMK's support for Delimitation Bill" beside "DMK will support FCRA bill
+   if…: MP A Raja", and a look-out circular beside a tax-probe plea, both
+   in the same court about the same party. Each stood on one newsroom and
+   passed the two-newsroom bar. The clustering puts them together on
+   shared names; what would part them is the thing each headline is about
+   (which Bill, which order). That is the next rule to build, measured on
+   the editions on file before it is switched on. Also still by reading: a
+   label that carried the subject, taken off ("Nipah Virus | Telangana
+   Health Dept issues precautions to be taken").
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
