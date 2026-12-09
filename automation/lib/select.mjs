@@ -257,6 +257,8 @@ const PRESS_RELEASE = [
   // India Biennale 2026" was offered as INDIA (2026-12-08): a company's
   // release, from a wire's paid service and a site that reprinted it.
   /\bHon['’]?ble\b/i,
+  // Nor "Reaffirms Long-Term Commitment": what a company says of itself.
+  /\breaffirms?\s+(?:its\s+|their\s+)?(?:long[- ]term|strong|continued|unwavering|deep|steadfast)\s+commitment\b/i,
 ];
 
 export function isPressRelease(title) {
@@ -311,6 +313,10 @@ const OPINION = [
   // 2026-12-09, a columnist's, over the news report's lines. Who says
   // somebody should is the news; "should", said by nobody, is the paper.
   /^(?![\s\S]*\b(?:says?|said|told|tells|urges?|asks?|according to|rules?|orders?)\b)[^"“”‘’:]*\bshould\b[^"“”‘’:]*$/i,
+  // …or one that opens on what ought to be done, with nobody doing it:
+  // "Giving Indian research room to lead" was offered as SCIENCE on
+  // 2026-12-09 from one newsroom, its cards the essay's first lines.
+  /^(?:giving|reimagining|unlocking|bridging|towards?|navigating|decoding|harnessing|empowering)\s+(?![\s\S]*(?:[:;,]|\b(?:says?|said|is|are|was|were|has|have|will|cuts?|kills?|wins?|records?|finds?)\b))/i,
   // …or "must", or what a country "needs, not just": "India needs better
   // PhD research, not just more scholars. Industry must step in" was
   // offered as SCIENCE on 2026-12-09 with nothing under it.

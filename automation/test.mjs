@@ -8943,6 +8943,21 @@ ok('and the word above the headline follows the desk',
         && !S10.standsOnOneNewsroom('Telangana Health Dept issues precautions to be taken', ['The Hindu'])
         && S10.standsOnOneNewsroom('After 25 years orbiting Mars, Nasa’s longest-running Odyssey mission runs out of fuel', ['India Today']);
     })());
+  ok('a company’s announcement carried for a fee is known by who signs it, and by “reaffirms long-term commitment”',
+    V10.aPaidRelease({ description: 'Mars highlights how local sourcing is helping meet growing demand in IndiaHyderabad, Telangana, India (NewsVoir)', paragraphs: [] })
+    && V10.aPaidRelease({ description: null, paragraphs: ['Mumbai (Maharashtra) [India], December 9 (ANI-PR): The company said it had opened a plant.'.replace('ANI-PR', 'PNN')] })
+    && !V10.aPaidRelease({ description: 'The court adjourned.', paragraphs: ['The hearing resumes on Monday.'] }) && !V10.aPaidRelease(null)
+    && !D10.standsOnACard('Mars highlights how local sourcing and manufacturing in Siddipet is helping meet growing demand in India, Hyderabad, Telangana, India (NewsVoir).')
+    && S10.isPressRelease('Mars Reaffirms Long-Term Commitment to the state at Invest Telangana Global Summit 2026')
+    && !S10.isPressRelease('US reaffirms commitment to NATO after summit, says Rubio'));
+  ok('an essay’s opening on what ought to be done is comment, and a line that begins inside a title is not a line',
+    S10.isOpinion('Giving Indian research room to lead')
+    && S10.isOpinion('Bridging the gap between research and industry')
+    && !S10.isOpinion('Giving up smoking cuts stroke risk within a year, study finds')
+    && !S10.isOpinion('Towards Zero: India records fewest malaria deaths since 1990')
+    && !D10.standsOnACard('The Revenge\' has claimed the number one spot among films, while \'Pritam and Pedro\' leads the streaming chart.')
+    && D10.standsOnACard('The players\' union said it would strike from Monday over the unpaid match fees.')
+    && D10.standsOnACard('\'Pritam and Pedro\' leads the streaming chart, the company said on Wednesday.'));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

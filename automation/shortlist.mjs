@@ -37,7 +37,8 @@ import { whoToRead, secondCardFor } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
 import { footageOf } from './lib/embed.mjs';
-import { citesANewsroom } from './lib/voice.mjs';
+import { citesANewsroom, aPaidRelease } from './lib/voice.mjs';
+import { canonicalSource } from './lib/outlets.mjs';
 import { readBeat } from './lib/beat.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -547,6 +548,22 @@ async function main() {
         // Kept for the run: the photograph is on the same page (lib/pages.mjs).
         : { cacheDir: join(ROOT, 'work', 'pages'), find });
     toRead.forEach((c, i) => { c.article = results.get(i)?.article || null; });
+    /* What was read may show a "report" to be a company's own announcement,
+       carried for a fee (lib/voice.mjs, aPaidRelease). If it is the report
+       the story's headline came from, the story is not offered; if it is
+       another site's, it is only not read from. */
+    {
+      const same = (x, y) => canonicalSource(x) && canonicalSource(x) === canonicalSource(y);
+      const goes = c => {
+        if (!aPaidRelease(c.article)) return false;
+        if (!same(c.article.source, c.lead?.source)) { c.article = null; return false; }
+        rejected.push({ reason: 'marketing, not reporting', title: c.lead.title, source: c.lead.source });
+        log(`  ! a paid release, once read — not offered: ${c.lead.title}`);
+        return true;
+      };
+      if (sections) for (const s of sections) s.clusters = s.clusters.filter(c => !goes(c));
+      else chosen = chosen.filter(c => !goes(c));
+    }
     // Where each was found, for the picture, which is on the same page.
     for (const r of results.values()) for (const [from, to] of r?.found || []) articleAt.set(from, to);
     if (find) log(`\nthe article behind an aggregator’s address: ${articleAt.size} found, ${find.count()} asked about`);

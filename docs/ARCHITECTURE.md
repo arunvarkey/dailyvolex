@@ -1089,6 +1089,19 @@ is built, tested when it is, and written up here when it lands.
    label that carried the subject, taken off ("Nipah Virus | Telangana
    Health Dept issues precautions to be taken").
 
+   *The 1 pm read of 2026-12-09.* A company's announcement carried for a
+   fee is known once the article is opened — the service that was paid
+   signs the first line ("(NewsVoir)") — and a story whose headline came
+   from one is then not offered (`aPaidRelease`, in `shortlist.mjs` after
+   the reading); "Reaffirms Long-Term Commitment" is a release's wording;
+   an essay that opens "Giving … room to lead" is comment; a line that
+   begins inside a title ("The Revenge' has claimed…") is not a line. A
+   third pair of different stories counted as one (a pet-food maker's
+   release beside a games fair, both "at Invest Telangana Global Summit"),
+   and a pair of newsrooms that flatly disagreed (he will visit the temple
+   / no temple visit): both are the same missing rule — what each headline
+   says happened has to be the same thing.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

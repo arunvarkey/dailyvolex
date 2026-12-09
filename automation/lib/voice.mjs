@@ -142,6 +142,22 @@ export function hasWireSlug(title) {
   return /^(INSTANT VIEW|VIEW|FACTBOX|EXPLAINER|ANALYSIS|WRAPUP|UPDATE|RPT|REFILE|CORRECTED|TIMELINE|BREAKINGVIEWS|COLUMN|GRAPHIC|TAKE FIVE|LIVE MARKETS)\b[\s:\-–—0-9]/.test(String(title || '').trim());
 }
 
+/* A company's own announcement, carried for a fee: the service that was
+ * paid signs the first line. "…complete and balanced pet nutrition in
+ * IndiaHyderabad, Telangana, India (NewsVoir)" was a card on 2026-12-09,
+ * under "Mars Reaffirms Long-Term Commitment to the state…", graded
+ * significant. Read off the article once it has been opened
+ * (shortlist.mjs): the headline alone did not say so.
+ */
+const PAID_WIRE = /\((?:NewsVoir|PRNewswire|PR Newswire|Business ?Wire(?: India)?|PNN|SRV|VMPL|GPRC|ATK|NewsReach|HT Syndication|Globe ?Newswire|ANI[- ]PR|PTI[- ]PR)\)|\b(?:NewsVoir|PRNewswire|Business Wire India)\b/;
+export function isPaidRelease(text) {
+  return PAID_WIRE.test(String(text || ''));
+}
+export function aPaidRelease(article) {
+  if (!article) return false;
+  return isPaidRelease(article.description) || (article.paragraphs || []).slice(0, 4).some(isPaidRelease);
+}
+
 /* The best line any outlet in the cluster published about the story.
  *
  * A story is several newsrooms' reports of one event, and the summary used

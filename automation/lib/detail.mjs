@@ -30,7 +30,7 @@
  * or shortens a sentence.
  */
 
-import { plainText, splitSentences, overlap, sameThing, namesAnOutlet, citesANewsroom } from './voice.mjs';
+import { plainText, splitSentences, overlap, sameThing, namesAnOutlet, citesANewsroom, isPaidRelease } from './voice.mjs';
 import { figuresByKind } from './narrative.mjs';
 
 export const MOST_LINES = 3;
@@ -159,6 +159,13 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   // (…or an acronym after the stop: "…for president's role.AITA communicated
   // the appointment…" was a card on 2026-12-09.)
   if (/[a-z]{2}[.!?][A-Z][A-Za-z]/.test(t)) return false;
+  // A quotation closed that nobody opened — the line begins inside a title:
+  // "The Revenge' has claimed the number one spot among films, while 'Pritam
+  // and Pedro' leads the streaming chart." was a card on 2026-12-09. (Not a
+  // plural's apostrophe: "the players' union".)
+  if (/^[^'‘’"“”]*[A-Za-rt-z0-9]['’]\s/.test(t)) return false;
+  // Signed by the service a company paid to carry it.
+  if (isPaidRelease(t)) return false;
   // A whole sentence in quotation marks and nobody saying it: a pull-quote.
   if (/^["“][^"“”]*["”]$/.test(t)) return false;
   const letters = t.replace(/[^A-Za-z]/g, '');
