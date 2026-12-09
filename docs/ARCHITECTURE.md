@@ -991,6 +991,22 @@ is built, tested when it is, and written up here when it lands.
    no credential, so GitHub's own Create button sends it. One tap would
    need a key kept on the owner's phone that could also approve posts —
    the owner's decision, not made here.
+   *The first morning after (2026-12-09):* the edition was made in three
+   minutes, 21 of 25 articles read, one post of 25 without details where
+   the evening before had eight of 41. The aggregator answered "too many
+   requests" to two of six questions — it is now asked once more after a
+   pause. And reading more articles from more newsrooms put more of their
+   habits on cards: a wire named at the head of a sentence ("According to
+   PTI"), a dateline in ordinary letters ("New Delhi: "), "The meeting
+   assumes significance…", what somebody "is said to have" done, a speaker
+   by one name with what he is before the verb, a third person's private
+   life in a story about something else — each has a rule now. So have a
+   death and a suicide on one newsroom's word, two markets put together as
+   one story, and a headline that lost its apostrophes. *Only caught by
+   looking, still:* a picture with a caption burned into it that names an
+   agency ("Screen grab from video tweeted by @…") — the next thing to
+   build is to see that strip in the pixels and cut it off — and a picture
+   of the wrong thing (a measles vaccine vial on a tuberculosis story).
 
 ## What still grows
 

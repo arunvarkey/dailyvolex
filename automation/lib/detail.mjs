@@ -157,6 +157,10 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   // its reader — "not the word you'd expect" — outside anybody's quotation.
   // On this channel's card that "we" would be this channel.
   if (!/["“”]/.test(t) && /\b(?:I|We|we|Our|our|us|My|my|You|you|Your|your)\b/.test(t)) return false;
+  // What somebody "is said to have" done, by nobody: "…the Opposition
+  // leader is said to have made it clear that…" was a card's first line
+  // (2026-12-09). Who says so is not in the sentence, and the card cannot add it.
+  if (/\b(?:is|are|was|were) (?:said|learnt|learned|understood) to (?:have|be)\b/.test(t)) return false;
   // A sentence the page lost the middle of: "The network a former Ukrainian
   // local government official turned Russian national." was a card's first
   // line (2026-12-08) — a subject, and then what should have followed its
@@ -184,6 +188,10 @@ const POINTS_BACK = new RegExp('^["“‘\'(]?(?:' + [
   'He', 'She', 'They', 'It', 'Its', 'His', 'Her', 'Hers', 'Their', 'Them', 'This', 'That', 'These', 'Those', 'Such',
   'Both', 'Neither', 'Either', 'Another', 'Others?',
   'The (?:former|latter|same|move|decision|statement|remarks?|comments?|announcement|development|incident|duo|trio|pair|two|three|four|five)',
+  // …or says why the thing matters, of a thing the card may not have: "The
+  // meeting assumes significance as the Youth Congress campaign had
+  // targeted MPs…" stood under a headline with no meeting in it (2026-12-09).
+  'The [a-z]+ (?:assumes?|gains?|acquires?|holds?) (?:added |greater |special )?significance',
   // …or names a thing only by what kind of thing it is: "The exchange
   // reportedly began after…" opened a card on which nobody had exchanged
   // anything, and "The phrase is a common euphemism for corruption." stood
@@ -236,7 +244,10 @@ const leansOnAPerson = s => /^["“‘'(]?(?:He|She|They|His|Her|Hers|Their|Them
    unless the headline or a line above has the name in it. */
 const SAYS = '(?:said|added|told|noted|stated|claimed|alleged|wrote|posted|tweeted|argued|warned|asked|explained|recalled|maintained|remarked|observed|stressed|says|adds'
   + '|reiterated|clarified|asserted|insisted|emphasised|emphasized|indicated|announced|confirmed|denied|admitted|acknowledged)';
-const BY_ONE_NAME = new RegExp('(?:[,?!.]["”’\']|["”’\'],)\\s+(?:(?:Mr|Ms|Mrs|Dr|Prof)\\.?\\s+)?([A-Z][a-z]+(?:-[A-Z][a-z]+)?)\\s+(?:also\\s+)?' + SAYS + '\\b');
+/* (…with or without what he is between the name and the verb: "…so to
+   speak,” Johnson, a Louisiana Republican, said." opened a card whose
+   headline named no Johnson, 2026-12-09.) */
+const BY_ONE_NAME = new RegExp('(?:[,?!.]["”’\']|["”’\'],)\\s+(?:(?:Mr|Ms|Mrs|Dr|Prof)\\.?\\s+)?([A-Z][a-z]+(?:-[A-Z][a-z]+)?)(?:,\\s+[^,“”"]{3,50},)?\\s+(?:also\\s+)?' + SAYS + '\\b');
 /* The same at the head of a sentence: "Mandal reiterated that the RJD
    supported women's reservation…" was the third line of a card that had
    named no Mandal. Not everything capitalised there is a person — "Police
@@ -340,8 +351,16 @@ const threadWords = text => new Set(String(text || '').toLowerCase().replace(/[^
    Pakistan: ". In a headline, capitals and a colon may be the subject
    ("RBI: rates held") and are left alone; at the head of a paragraph of an
    article they are where it was filed from. */
+/* …and so is the same in ordinary letters, where it is a place a report is
+   filed from: "New Delhi: India on Tuesday (December 8) reiterated…" was a
+   card's line, dateline and all (2026-12-09). Only places — "Analysis: " or
+   a speaker's name before a colon is not where anything was filed from. */
+const FILED_FROM = '(?:New Delhi|Delhi|Mumbai|Kolkata|Chennai|Bengaluru|Bangalore|Hyderabad|Lucknow|Patna|Jaipur|Bhopal|Chandigarh|Srinagar|Jammu|Guwahati'
+  + '|Ahmedabad|Pune|Thiruvananthapuram|Kochi|Bhubaneswar|Ranchi|Raipur|Dehradun|Shimla|Imphal|Islamabad|Lahore|Karachi|Dhaka|Kathmandu|Colombo|Kabul'
+  + '|Washington|New York|United Nations|London|Paris|Berlin|Brussels|Geneva|Moscow|Kyiv|Beijing|Tokyo|Seoul|Singapore|Dubai|Tehran|Jerusalem|Cairo)';
 const withoutBodyDateline = text => String(text || '')
-  .replace(/^[A-Z][A-Z .'’-]{2,30}(?:,\s+[A-Z][A-Za-z .]{2,24})?\s*:\s+(?=["“'‘(]?[A-Z0-9])/, '');
+  .replace(/^[A-Z][A-Z .'’-]{2,30}(?:,\s+[A-Z][A-Za-z .]{2,24})?\s*:\s+(?=["“'‘(]?[A-Z0-9])/, '')
+  .replace(new RegExp('^' + FILED_FROM + '(?:,\\s+[A-Z][a-z]+\\.?\\s+\\d{1,2})?(?:\\s*\\((?:PTI|ANI|IANS|UNI|AP|AFP|Reuters)\\))?\\s*[:–—]\\s+(?=["“\'‘(]?[A-Z0-9])'), '');
 
 /* The sentences of one paragraph that are not inside somebody's words.
  *
@@ -398,6 +417,8 @@ function threadOf(body, headline) {
   return threadWords(`${headline} ${opening}`);
 }
 
+const PRIVATE_LIFE = /\b(?:had|having|has|have)\s+an\s+(?:extramarital\s+)?affair\b|\bextramarital\b|\bmistress\b|\blove child\b|\bsex tape\b/i;
+
 /* The one loop every source goes through. Reads sentences in the order they
    were written and puts on the card the ones that add to it — keeping track
    of whether the sentence before is on the card (or says what the card
@@ -442,6 +463,11 @@ function taking({ chosen, headline, avoid, most, room, earlier = [], twins = new
          it in the article: "However, artists from abroad get no such
          restrictions." was a card's only line. */
       if (leansOnAPerson(s) ? before < PRINTED : leansOnTheLast(s) && (before < SAID || chosen.length === 0)) { before = 0; continue; }
+      // Somebody's private life, where that is not what the headline is
+      // about: "…following revelations that [a named man] had an affair
+      // with…" was the second line of a card about an indictment of
+      // somebody else (2026-12-09).
+      if (PRIVATE_LIFE.test(s) && !PRIVATE_LIFE.test(headline)) { before = 0; continue; }
       const who = speakerByOneName(s);
       if (who && !namedOn(who, [headline, ...chosen])) { before = 0; continue; }
       // Which of the two, the card cannot say (sharedFamilyNames, above).

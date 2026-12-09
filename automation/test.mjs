@@ -8681,11 +8681,19 @@ ok('and the word above the headline follows the desk',
         : { ok: true, status: 200, url, text: async () => '<div data-n-a-sg="S" data-n-a-ts="1"></div>' }; };
     const f = R.finder({ fetchImpl: slow, most: 3, gapMs: 0 });
     const got = await Promise.all([1, 2, 3, 4, 1].map(n => f(link(n))));
-    const refusing = R.finder({ fetchImpl: async url => ({ ok: false, status: 429, url, text: async () => '' }), most: 20, gapMs: 0 });
+    const refusing = R.finder({ fetchImpl: async url => ({ ok: false, status: 429, url, text: async () => '' }), most: 20, gapMs: 0, retryMs: 0 });
+    // "Too many requests" once is asked again, once, and then answered.
+    let n429 = 0;
+    const answers = async url => (/batchexecute/.test(url)
+      ? { ok: true, status: 200, url, text: async () => ")]}'\n\n" + JSON.stringify([['wrb.fr', 'Fbv4je', JSON.stringify(['garturlres', ARTICLE, 1])]]) }
+      : { ok: true, status: 200, url, text: async () => '<div data-n-a-sg="S" data-n-a-ts="1"></div>' });
+    const slowDown = R.finder({ gapMs: 0, retryMs: 0, fetchImpl: async url => (n429++ === 0 ? { ok: false, status: 429, url, text: async () => '' } : answers(url)) });
+    const second = await slowDown(link(9));
     const no = []; for (let n = 1; n <= 6; n++) no.push(await refusing(link(n)));
     return most === 1 && f.count() === 3 && got.slice(0, 3).every(g => g.url === ARTICLE) && got[4].url === ARTICLE
       && got[3].url === null && /enough has been asked/.test(got[3].why) && calls === 6
       && refusing.count() === 3 && /is refusing/.test(no[5].why) && no.every(x => x.url === null)
+      && second.url === ARTICLE && slowDown.count() === 1
       && R.willNotBeRead('Reuters') && R.willNotBeRead('AP News') && !R.willNotBeRead('Dawn') && !R.willNotBeRead('The Hindu');
   })());
   ok('and its picture is looked for on the article, not on the way to it', await (async () => {
@@ -8693,6 +8701,77 @@ ok('and the word above the headline follows the desk',
     const story = { source: 'Dawn', sources: [{ link: LONG, source: 'Dawn', article: ARTICLE }] };
     const got = await photos(story, { fetchImpl: web(seen) });
     return seen.includes(ARTICLE) && !seen.some(u => /news\.google\.com/.test(u)) && got.some(p => /i\.dawn\.com/.test(p.url));
+  })());
+}
+
+/* ── The first morning with articles read from more newsrooms (2026-12-09) ──
+ * Two stories taken back and nine posts corrected by hand. The rule for each
+ * that has one.
+ */
+{
+  const V9 = await import('./lib/voice.mjs');
+  const D9 = await import('./lib/detail.mjs');
+  const S9 = await import('./lib/select.mjs');
+  ok('a wire named at the head of a sentence is a newsroom’s name on the card',
+    V9.citesANewsroom('According to PTI, Sharma said in a statement that neither the Industries Minister nor senior officials accompanied the chief minister.')
+    && V9.citesANewsroom('Citing ANI, officials said the road had been closed since morning.')
+    && V9.citesANewsroom('According to Reuters, the tanker was hit near the strait.')
+    && !V9.citesANewsroom('According to police, the incident took place on February 3, 2020.')
+    && !V9.citesANewsroom('Citing security concerns, the court declined to hear the plea in public.'));
+  ok('why its own story matters, and what somebody “is said to have” done, are not lines',
+    D9.leansOnTheLast('The meeting assumes significance as the Youth Congress campaign had targeted MPs from Opposition parties.')
+    && D9.leansOnTheLast('The visit gains added significance ahead of the summit in Miami.')
+    && !D9.leansOnTheLast('The meeting was held at the party headquarters in Delhi on Monday.')
+    && !D9.standsOnACard('Backing the protestors, the Opposition leader is said to have made it clear that those who “switched” sides betrayed the cause.')
+    && D9.standsOnACard('The Opposition leader said those who “switched” sides had betrayed the cause of the Constitution.'));
+  ok('a speaker by one name is a stranger, with or without what he is between the name and the verb',
+    D9.speakerByOneName('“We think that’s the simplest nonpartisan way to ensure that there’s not a threat of a shutdown,” Johnson, a Louisiana Republican, said.') === 'Johnson'
+    && D9.speakerByOneName('“We think that’s the simplest way,” Mike Johnson, a Louisiana Republican, said.') === null);
+  ok('a place a report is filed from is not part of its sentence, in capitals or not — and a label is not a place', (() => {
+    const body = lead => ({ whole: true, sure: true, paragraphs: [lead,
+      'The external affairs ministry said the allegation had been made before and had been answered before.',
+      'Islamabad has not made public any evidence for the claim, the spokesperson added in reply to a question.',
+      'The attack on the mining project in Balochistan last week killed nine workers, according to officials there.'] });
+    const H = 'Court orders fresh inquiry into dam collapse in northern province';
+    const a = D9.fromTheArticle(body('New Delhi: India on Tuesday reiterated its rejection of the allegation linking it to the attack on the copper and gold project.'), H, {});
+    const b = D9.fromTheArticle(body('New Delhi, Dec 8 (PTI): India on Tuesday reiterated its rejection of the allegation linking it to the attack on the copper and gold project.'), H, {});
+    const c = D9.fromTheArticle(body('Analysis: India on Tuesday reiterated its rejection of the allegation linking it to the attack on the copper and gold project.'), H, {});
+    return a[0].startsWith('India on Tuesday reiterated') && b[0].startsWith('India on Tuesday reiterated') && !c.some(l => /^India on Tuesday/.test(l));
+  })());
+  ok('somebody’s private life is not a line of a story about something else', (() => {
+    const body = { whole: true, sure: true, paragraphs: [
+      'A federal grand jury has indicted the chief executive of a Chinese electronics company on charges of diverting restricted chips to China.',
+      'China’s access to the chips has come under scrutiny following revelations that a named executive had an affair with a former employee of the company.',
+      'U.S. authorities have been investigating the company since 2024 for potential export control violations, the Justice Department said.',
+      'The chipmaker said on Tuesday that it is cooperating with the US government and had broken no rule.'] };
+    const lines = D9.fromTheArticle(body, 'U.S. indictment alleges Chinese CEO diverted Nvidia technology to China', {});
+    return lines.length >= 1 && !lines.some(l => /affair/.test(l)) && lines.some(l => /investigating the company since 2024/.test(l));
+  })());
+  ok('a death by violence or by one’s own hand, and a named suspect, do not stand on one newsroom',
+    !S9.standsOnOneNewsroom('Steeplechase runner found dead, husband commits suicide after being named suspect', ['Times of India'])
+    && !S9.standsOnOneNewsroom('Teacher shot dead outside school in Patna', ['The Hindu'])
+    && S9.standsOnOneNewsroom('Loughnane equals record for Flat wins in calendar year', ['BBC Sport'])
+    && S9.standsOnOneNewsroom('Webb telescope finds water vapour around a rocky planet', ['The Hindu']));
+  ok('two markets are two stories, and are not offered as one', (() => {
+    const now = Date.parse('2026-12-09T02:30:00Z');
+    const it = (title, source, n) => ({ title, source, link: `https://x.example/${n}`, published: now - 3600e3, topic: 'business', weight: 1 });
+    const OIL = 'Oil edges lower as US crude and fuel inventories rise', SENSEX = 'Sensex, Nifty rise for third straight day on firm Asian market cues, lower crude oil prices';
+    const rejected = [];
+    S9.rankEligible([it(OIL, 'Economic Times', 1), it(SENSEX, 'The Hindu', 2)], { now, rejected });
+    return S9.twoMarkets([OIL, SENSEX]) && !S9.twoMarkets([OIL, 'Oil prices slip as US stockpiles build'])
+      && !S9.twoMarkets(['Bridge falls in Bihar, three dead', 'Toll rises to five in Bihar bridge collapse'])
+      && !S9.twoMarkets(['Gold steady ahead of Fed rate call', 'Fed seen holding rates as inflation cools'])
+      // Whether or not the two were put together, nothing on offer has both behind it.
+      && !S9.rankEligible([it(OIL, 'Economic Times', 1), it(SENSEX, 'The Hindu', 2)], { now })
+        .some(c => c.items.some(i => i.title === OIL) && c.items.some(i => i.title === SENSEX));
+  })());
+  ok('a headline that lost its apostrophes is not the one shown where another newsroom’s is whole', (() => {
+    const now = Date.parse('2026-12-09T02:30:00Z');
+    const lost = { title: 'India Rejects Pakistans Allegations Over Balochistan Attack Again, Questions Ministers Remarks', source: 'TheWire.in', published: now };
+    const whole = { title: 'India rejects Pakistan’s allegations over Reko Diq mining project attack in Balochistan', source: 'The Hindu', published: now - 600000 };
+    return S9.lostItsApostrophes(lost.title) && S9.lostItsApostrophes('Honble Prime Minister Narendra Modi Visits the Godrej Pavilion')
+      && !S9.lostItsApostrophes(whole.title) && !S9.lostItsApostrophes('Ministers meet in Delhi to discuss India’s reply')
+      && S9.bestWording([lost, whole]).title === whole.title && S9.bestWording([lost]).title === lost.title;
   })());
 }
 

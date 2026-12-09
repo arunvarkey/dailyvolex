@@ -221,7 +221,10 @@ const CITED_RE = new RegExp(`(^|[^A-Za-z0-9])(${CITED
    and until articles were read there was no second paragraph to quote it. */
 const ALSO_A_WORD = '(?:PTI|AP|UNI)';
 const CITED_AS_A_SOURCE = new RegExp(
-  `\\b(?:told|tells|informed|quoted by|cited by|reported by|according to|news agency|wire service)\\s+(?:the\\s+)?(?:news agency\\s+)?${ALSO_A_WORD}\\b`
+  /* ("According to PTI, Sharma said in a statement…" was a card's third
+     line on 2026-12-09: the words were here, in small letters, and a
+     sentence opens on a capital.) */
+  `\\b(?:told|tells|informed|quoted by|cited by|reported by|[Aa]ccording to|[Cc]iting|news agency|wire service)\\s+(?:the\\s+)?(?:news agency\\s+)?${ALSO_A_WORD}\\b`
   + `|\\b${ALSO_A_WORD}\\s+(?:reported|reports|quoted|said|says|news|videos?|photo|file)\\b`
   + `|\\(${ALSO_A_WORD}\\)`);
 /* A newsroom that is on no list, cited by what it is: "…, daily Aftenposten
@@ -241,7 +244,7 @@ const PAPER = '(?:Times|Post|News|Herald|Tribune|Chronicle|Journal|Express|Gazet
 const NAMED = `(?:the\\s+)?(?:[A-Z][\\w’'&-]+\\s+){1,3}${PAPER}`;
 const ON_AIR = '(?:NBC|CNN|ABC|CBS|MSNBC|CNBC|Fox|Sky|NPR|PBS|BBC|ITV|Al Jazeera|Reuters|AFP|AP|Bloomberg|Axios|Politico|Semafor|ANI|PTI|IANS|NDTV|Kyodo|Yonhap|Xinhua|TASS)(?:\\s+News)?';
 const CITED_BY_ITS_NAME = new RegExp(
-  `\\b(?:according to|told|tells|reported by|quoted by|cited by|citing|interview with|report (?:in|by))\\s+${NAMED}\\b`
+  `\\b(?:[Aa]ccording to|told|tells|reported by|quoted by|cited by|[Cc]iting|interview with|report (?:in|by))\\s+${NAMED}\\b`
   + `|\\b${NAMED}\\s+(?:reported|reports|quoted|said|wrote|cited)\\b`
   + '|\\bquoted\\s+(?:\\S+\\s+){1,4}as saying\\b'
   // "…, the Houston Chronicle reported." — whoever it is, it is telling.
@@ -250,7 +253,7 @@ const CITED_BY_ITS_NAME = new RegExp(
      diplomats and employees, NBC said." was on a card on 2026-12-08, under
      a headline that ended ": NBC News". */
   + `|\\b${ON_AIR}\\s+(?:said|says|reported|reports|quoted|cited|wrote|learned|has learned|has reported)\\b`
-  + `|\\b(?:according to|told|tells|citing|cited by|reported by|quoted by|interview with)\\s+(?:the\\s+)?${ON_AIR}\\b`
+  + `|\\b(?:[Aa]ccording to|told|tells|[Cc]iting|cited by|reported by|quoted by|interview with)\\s+(?:the\\s+)?${ON_AIR}\\b`
   + `|[:,–—-]\\s*${ON_AIR}(?:\\s+reports?)?\\s*$`);
 export function citesANewsroom(line) {
   const text = String(line || '');

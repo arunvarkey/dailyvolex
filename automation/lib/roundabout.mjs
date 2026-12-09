@@ -132,7 +132,7 @@ export const willNotBeRead = source => WILL_NOT_BE_READ.test(String(source || ''
    rest of the run once the aggregator has refused three times running —
    after which every answer is "not found", and the run goes on as it
    always has. Returns an async link → { url, how } | { url: null, why }. */
-export function finder({ fetchImpl = fetch, most = 40, gapMs = 250, timeoutMs = 6000,
+export function finder({ fetchImpl = fetch, most = 40, gapMs = 250, timeoutMs = 6000, retryMs = 1500,
                          wait = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
   const told = new Map();
   let line = Promise.resolve(), asked = 0, refusals = 0;
@@ -148,7 +148,11 @@ export function finder({ fetchImpl = fetch, most = 40, gapMs = 250, timeoutMs = 
         if (asked >= most) return { url: null, why: 'enough has been asked of the aggregator for one run' };
         if (asked) await wait(gapMs);
         asked++;
-        const got = await articleBehind(link, { fetchImpl, timeoutMs });
+        let got = await articleBehind(link, { fetchImpl, timeoutMs });
+        // "Too many requests" is "not so fast", not "no": two of six were
+        // answered so in the first build that asked (2026-12-09). Once more,
+        // after a longer pause — and if it says so again, that counts.
+        if (!got.url && /(?:said|was) 429/.test(got.why || '')) { await wait(retryMs); got = await articleBehind(link, { fetchImpl, timeoutMs }); }
         refusals = got.url ? 0 : /said (?:429|403|5\d\d)|was (?:429|403|5\d\d)/.test(got.why || '') ? refusals + 1 : refusals;
         return got;
       });

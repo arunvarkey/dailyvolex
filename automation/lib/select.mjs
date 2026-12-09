@@ -999,12 +999,20 @@ export function isTeaser(title) {
  * Among statements the newest still wins, since it is the likeliest to
  * carry the latest figure. When every outlet teased, the newest goes out as
  * before — this chooses between what was published and never refuses it. */
+export const lostItsApostrophes = title =>
+  /\b(?:Indias|Pakistans|Chinas|Russias|Irans|Israels|Ukraines|Trumps|Modis|Bidens|Putins|Honble|Dont|Doesnt|Didnt|Isnt|Arent|Wasnt|Werent|Couldnt|Shouldnt|Wouldnt|Hasnt|Havent)\b/
+    .test(String(title || ''));
 export function bestWording(items) {
   const byNewest = (a, b) => (b.published || 0) - (a.published || 0);
   const newestFirst = (items || []).slice().sort(byNewest);
   // Not the headline that tells it as a government's ceremony, where
   // another newsroom told it as something else (lib/publicity.mjs).
-  const told = newestFirst.filter(i => !isTeaser(i.title));
+  /* Nor one that has lost its apostrophes on the way — "India Rejects
+     Pakistans Allegations Over Balochistan Attack Again, Questions Ministers
+     Remarks" was a card's headline on 2026-12-09, with another newsroom's
+     "…rejects Pakistan’s allegations…" beside it. */
+  const whole = newestFirst.filter(i => !lostItsApostrophes(i.title));
+  const told = (whole.length ? whole : newestFirst).filter(i => !isTeaser(i.title));
   const notTheirs = told.filter(i => !publicity(i.title));
   /* Nor one that names another newsroom as where it heard it — "…breached
      in hack: NBC News" was a card's headline on 2026-12-08, with a second
@@ -1247,6 +1255,10 @@ export function rankEligible(items, { now = Date.now(), maxAgeHours = 24,
       if (rejected) for (const i of c.items) rejected.push({ reason: 'a price still moving', title: i.title, source: i.source });
       continue;
     }
+    if (twoMarkets(c.items.map(i => i.title))) {
+      if (rejected) for (const i of c.items) rejected.push({ reason: 'two markets put together', title: i.title, source: i.source });
+      continue;
+    }
     if (c.items.every(i => publicity(i.title))) {
       if (rejected) for (const i of c.items) rejected.push({ reason: 'a government’s publicity', title: i.title, source: i.source });
       continue;
@@ -1260,6 +1272,19 @@ export const publicity = title => isPublicity(title, { abroad: namesAbroad, home
 const A_PRICE = /\b(?:oil|crude|brent|gold|silver|copper|prices?|shares?|stocks?|equities|sensex|nifty|rupee|dollar|yen|euro|pound|bitcoin|crypto|yields?|bonds?|index|indices|markets?|futures)\b/i;
 const GOES_UP = /\b(?:rises?|rose|climbs?|climbed|gains?|gained|jumps?|jumped|surges?|surged|rall(?:y|ies|ied)|rebounds?|rebounded|higher|advances?|soars?|soared|extends?\s+(?:gains|rally|rise))\b/i;
 const GOES_DOWN = /\b(?:falls?|fell|declines?|declined|drops?|dropped|slips?|slipped|slides?|slid|sinks?|sank|tumbles?|tumbled|lower|retreats?|eases?|eased|dips?|dipped|plunges?|plunged|extends?\s+(?:decline|losses|fall|slide))\b/i;
+/* …and two markets are two stories. "Oil edges lower as US crude and fuel
+   inventories rise" and "Sensex, Nifty rise for third straight day on firm
+   Asian market cues, lower crude oil prices" were one story on 2026-12-09,
+   because each has crude, oil, lower and rise in it — an oil headline over
+   the stock market's opening trade of the day before. What a market
+   headline is about is the market it opens on. */
+const MARKETS = [/^(?:oil|crude|brent|wti)\b/i, /^(?:gold|silver|copper)\b/i, /^(?:sensex|nifty|stocks?|shares?|equities|wall st(?:reet)?|dow|nasdaq|s&p|markets?|asian (?:stocks|shares|markets))\b/i,
+  /^(?:rupee|dollar|yen|euro|pound|sterling)\b/i, /^(?:bitcoin|crypto\w*|ether\w*)\b/i];
+const marketOf = t => MARKETS.findIndex(re => re.test(String(t || '').trim()));
+export function twoMarkets(titles = []) {
+  const which = new Set((titles || []).map(marketOf).filter(n => n >= 0));
+  return which.size > 1;
+}
 export function movesBothWays(titles = []) {
   const way = t => (A_PRICE.test(t) ? (GOES_UP.test(t) ? 1 : 0) - (GOES_DOWN.test(t) ? 1 : 0) : 0);
   const ways = (titles || []).map(t => way(String(t || '')));
@@ -1431,7 +1456,11 @@ const WHO_GOVERNS = new RegExp('\\b(?:Govt|Government|Ministers?|Ministry|CM|Chi
   // ("Sri Lanka Cricket Bill to end sports ministers' influence on team
   // selection…" stood on one newsroom: the rule knew one minister, not two.)
   + '|\\b(?:govt|governments?|ministers?|ministry|ministries|lawmakers?|scheme|yojana|court|police|tribunal|affidavit|petition|plea)\\b');
-const WHO_WANTS_WHAT = /\b(?:calls? for|demands?|flags|slams?|accuses?|alleges?|sacked|suspended|arrested|booked|deaths?|killed|dies)\b/i;
+/* (…and a death by violence or by one's own hand, or somebody named as a
+   suspect: "Steeplechase runner found dead, husband commits suicide after
+   being named suspect" was offered as SPORTS, a lead, on one newsroom's
+   word — 2026-12-09.) */
+const WHO_WANTS_WHAT = /\b(?:calls? for|demands?|flags|slams?|accuses?|alleges?|sacked|suspended|arrested|booked|deaths?|killed|dies|dead|murder\w*|suicide|suspects?|rap(?:e|ed|ist)|molest\w*|assault\w*|stabb\w*|shot dead)\b/i;
 /* Nor what somebody announces about itself. "…; Pacific OneHealth launches
    Till the Air Clears" was offered as HEALTH from one site that prints such
    announcements: on one newsroom's word a launch is the launcher speaking.
