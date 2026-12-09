@@ -42,7 +42,7 @@ const MINISTRIES = ['Home', 'Defence', 'Finance', 'External Affairs', 'Health', 
   'Jal Shakti', 'Environment', 'Culture', 'Tourism', 'Sports', 'Housing', 'Petroleum', 'Oil', 'Telecom', 'Parliamentary Affairs',
   'Minority Affairs', 'Tribal Affairs', 'Women and Child Development', 'WCD', 'Food', 'Ayush', 'MSME', 'Skill Development', 'Cooperation',
   'Science', 'Fisheries', 'Mines', 'Shipping', 'Ports', 'Urban Development', 'Rural Development', 'Panchayati Raj', 'Electronics'];
-const NAMES = ['Amit Shah', 'Rajnath Singh', 'Rajnath', 'Jaishankar', 'Sitharaman', 'Nirmala Sitharaman', 'Gadkari', 'Nitin Gadkari', 'Nadda',
+export const NAMES = ['Amit Shah', 'Rajnath Singh', 'Rajnath', 'Jaishankar', 'Sitharaman', 'Nirmala Sitharaman', 'Gadkari', 'Nitin Gadkari', 'Nadda',
   'JP Nadda', 'Vaishnaw', 'Ashwini Vaishnaw', 'Piyush Goyal', 'Dharmendra Pradhan', 'Shivraj Singh Chouhan', 'Shivraj Chouhan', 'Rijiju',
   'Kiren Rijiju', 'Hardeep Puri', 'Hardeep Singh Puri', 'Scindia', 'Mandaviya', 'Bhupender Yadav', 'Sonowal', 'Meghwal', 'Yogi Adityanath',
   'Yogi', 'Adityanath'];
@@ -83,6 +83,11 @@ const CEREMONY = '(?:' + [
   '(?:to\\s+)?address(?:es|ed)?', 'attends?\\s+(?:the\\s+)?(?:\\w+\\s+){0,3}(?:ceremony|function|convocation|celebrations?|wedding|festival|event|gala|conclave)',
   'highlights?', 'showcases?', 'hands?\\s+over\\s+(?:appointment\\s+letters|keys|certificates)', 'distribut(?:es|ed)\\s+(?:appointment\\s+letters|certificates|laptops|cycles)',
   'holds?\\s+(?:a\\s+)?(?:mega\\s+)?road\\s?show', 'interacts?\\s+with',
+  // A call paid, and words for what came of it: "Nitin Gadkari meets Nepal PM
+  // Balendra Shah, reaffirms India's commitment to infrastructure
+  // partnership" (2026-12-09). A meeting that signed, agreed or raised
+  // something says so, and is news.
+  '(?:meets?|met|calls\\s+on|called\\s+on)\\b[^;:]{0,70}\\b(?:reaffirms?|reiterates?|underlines?|underscores?|stresses|emphasi[sz]es|assures?)\\b[^;:]{0,40}\\b(?:commitment|support|ties|partnership|cooperation|friendship|resolve)',
 ].join('|') + ')';
 /* …but not what a government sets going against something. */
 const NOT_A_CEREMONY = /\blaunch(?:es|ed)?\s+(?:a\s+|an\s+|the\s+|fresh\s+|massive\s+|major\s+|joint\s+)*(?:probe|inquiry|enquiry|investigation|crackdown|operation|manhunt|search|drive against|offensive|strikes?|attack|rescue|evacuation|helpline)/i;

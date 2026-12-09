@@ -8,7 +8,7 @@
 
 import { independentSources, concentrationWarnings, ownerOf, canonicalSource } from './outlets.mjs';
 import { sortIntoSections, sortIntoDesks, deskOfCluster, onItsDesk, namesAbroad, namesHome } from './sections.mjs';
-import { isPublicity } from './publicity.mjs';
+import { isPublicity, NAMES as UNION_NAMES } from './publicity.mjs';
 import { plainestWording, conflictsOfInterest, figuresByKind } from './narrative.mjs';
 import { tierOf, TIER_POINTS, TIERS } from './importance.mjs';
 import { shareScore, MAX_SHARE_POINTS } from './share.mjs';
@@ -1556,7 +1556,12 @@ const ITS_OWN_NEWS = new RegExp('\\b(?:launch(?:es|ed)?|unveil(?:s|ed)?|announc(
      Joins FreeStream as Strategic Advisor" was offered as TECHNOLOGY from a
      wire's paid service — and, cut to fit, as a name and two job titles. */
   + '|\\bjoins?\\b.{1,60}\\bas (?:an? |its |the )?(?:\\w+ ){0,2}(?:advis[eo]r|director|partner|ceo|cto|cfo|coo|chair\\w*|president|head|member|officer|ambassador)\\b'
-  + '|\\b(?:appoints?|names?|ropes in|onboards?|elevates?)\\b.{1,60}\\bas (?:an? |its |the )?(?:\\w+ ){0,3}(?:advis[eo]r|director|partner|ceo|cto|cfo|coo|chair\\w*|president|head|member|officer|ambassador)\\b', 'i');
+  + '|\\b(?:appoints?|names?|ropes in|onboards?|elevates?)\\b.{1,60}\\bas (?:an? |its |the )?(?:\\w+ ){0,3}(?:advis[eo]r|director|partner|ceo|cto|cfo|coo|chair\\w*|president|head|member|officer|ambassador)\\b'
+  /* …or where it means to sell next: "PierSight expands radar technology
+     into defence, targets global satellite surveillance market" was offered
+     as TECHNOLOGY from one newsroom (2026-12-09), its card the company's
+     account of its own product. */
+  + '|\\b(?:targets?|eyes?|taps?)\\b.{1,50}\\bmarkets?\\b|\\bexpands?\\b.{1,50}\\binto\\b', 'i');
 /* Nor a job somebody is advertising: "Anthropic offering Indians up to Rs
    7.7 crore for AI research role, H-1B sponsorship possible" was offered as
    TECHNOLOGY on one newsroom's word (2026-12-08). It is a vacancy, read off
@@ -1618,11 +1623,17 @@ export function standsOnOneNewsroom(title, sources = []) {
    subject. */
 const THE_STATE_ACTS = new RegExp('\\b(?:Govt|Government|Minister|Ministry|PM|Prime Minister|Centre|Cabinet|NITI Aayog)\\b'
   + '|\\b(?:govt|government|minister|ministry|scheme|yojana)\\b');
+/* …but a minister of the Union named is its subject wherever he is: "Nitin
+   Gadkari meets Nepal PM Balendra Shah, reaffirms India's commitment to
+   infrastructure partnership" was offered on 2026-12-09 with a newspaper
+   and the broadcaster behind it, because the headline named Nepal. */
+const A_UNION_MINISTER = new RegExp('\\b(?:' + UNION_NAMES.join('|') + '|PM Modi|Narendra Modi)\\b');
 export function itsOwnVoiceOn(sourceNames = [], headline = '') {
   const h = String(headline || '');
-  if (!THE_STATE_ACTS.test(h) || namesAbroad(h)) return [];
+  const who = A_UNION_MINISTER.exec(h) || (!namesAbroad(h) && THE_STATE_ACTS.exec(h));
+  if (!who) return [];
   return (sourceNames || []).filter(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner)).map(n => ({
-    source: n, key: canonicalSource(n), owner: ownerOf(n).owner, about: THE_STATE_ACTS.exec(h)[0],
+    source: n, key: canonicalSource(n), owner: ownerOf(n).owner, about: who[0],
     why: `${n} is owned by ${ownerOf(n).owner}, and this story is about what the government did`,
   }));
 }

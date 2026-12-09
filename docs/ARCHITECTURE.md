@@ -1041,6 +1041,22 @@ is built, tested when it is, and written up here when it lands.
    ordinary file pictures of a person or a place, so age alone is no rule;
    it needs "the headline is about something that happened today" beside it.
 
+   *The 10 am read of 2026-12-09.* Three more: a minister's call paid
+   abroad with only words to show for it ("meets …, reaffirms commitment")
+   is publicity (`lib/publicity.mjs`); the state broadcaster is no second
+   newsroom for a named Union minister wherever he is (`itsOwnVoiceOn`);
+   where a company means to sell next ("expands … into", "targets … market")
+   does not stand on one newsroom. Measured and NOT made a rule: a second
+   "newsroom" whose owner nobody here can name (a trade magazine carrying
+   the press release) — 31 stories so far rested on one known owner and such
+   a site, and only 6 were taken back; most were Live Law, Cricbuzz, Rediff.
+   Naming those owners in `lib/outlets.mjs` is the next step, then the rule.
+   Still only by reading: a promotional graphic with words in it used as the
+   picture; a publication named with "speaking to Country Life" (a pattern
+   for it would also drop "speaking to BJP workers"). The Reel test picked a
+   post the owner had lined up that hour and failed; it now passes over the
+   posts lined up or posted in its edition.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

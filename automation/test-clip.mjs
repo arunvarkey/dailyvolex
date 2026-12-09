@@ -129,7 +129,16 @@ if (clip) {
 {
   const before = read();
   const fullest = [...before.sections].sort((a, b) => (b.posts || []).length - (a.posts || []).length)[0];
-  const last = (fullest.posts || []).filter(p => p.kind === 'carousel' && !p.of && p.id !== postId).pop();
+  /* …and not one the owner has lined up or posted under the same number:
+     the run reads the real lists, and on 2026-12-09 "india-9" was waiting to
+     go out when this picked it, and was rightly refused. */
+  const listed = (file, ids) => { try { return ids(JSON.parse(readFileSync(join(ROOT, file), 'utf8'))); } catch { return []; } };
+  const busy = new Set([
+    ...listed('data/held.json', j => (j.held || []).filter(h => h.edition === id).flatMap(h => (h.posts || []).map(p => p.id))),
+    ...listed('data/ledger.json', j => (j.posted || []).filter(p => p.edition === id).map(p => p.post)),
+  ]);
+  const free = sec => (sec.posts || []).filter(p => p.kind === 'carousel' && !p.of && p.id !== postId && !busy.has(p.id));
+  const last = free(fullest).pop() || before.sections.flatMap(free).pop();
   writeFileSync(join(ROOT, 'work/remove-words.txt'), `/Remove ${last.id} not news`);
   const r = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/remove-words.txt', '--out', 'work/revise-remove.json']);
   const said = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'work/revise-remove.json'), 'utf8')); } catch { return null; } })();

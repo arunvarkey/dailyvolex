@@ -8884,6 +8884,22 @@ ok('and the word above the headline follows the desk',
         // And where nobody says which is confirmed, nothing changes.
         && best([{ title: 'Quetta blast kills 12', source: 'News18', published: 2 }, { title: 'Quetta blast kills 9, police say', source: 'The Hindu', published: 1 }]) !== undefined;
     })());
+  ok('a minister’s call paid abroad with only words to show for it is publicity, and the broadcaster is no second newsroom for it',
+    (() => {
+      const H = 'Nitin Gadkari meets Nepal PM Balendra Shah, reaffirms India\'s commitment to infrastructure partnership';
+      return S10.publicity(H)
+        && !S10.publicity('Jaishankar meets Blinken, raises visa delays')
+        && !S10.publicity('Rajnath Singh meets Russian counterpart, signs S-400 delivery schedule')
+        && !S10.publicity('Nepal PM meets Gadkari, reaffirms commitment to ties')
+        && S10.itsOwnVoiceOn(['Hindustan Times', 'DD News'], H).length === 1
+        // Another country's minister is still not its subject.
+        && S10.itsOwnVoiceOn(['DD News'], 'Nepal PM Balendra Shah wins confidence vote').length === 0
+        && S10.itsOwnVoiceOn(['DD News'], 'Health Minister launches scheme').length === 1;
+    })());
+  ok('where a company means to sell next does not stand on one newsroom',
+    !S10.standsOnOneNewsroom('PierSight expands radar technology into defence, targets global satellite surveillance market', ['BusinessLine'])
+    && S10.standsOnOneNewsroom('After 25 years orbiting Mars, Nasa’s longest-running Odyssey mission runs out of fuel', ['India Today'])
+    && S10.standsOnOneNewsroom('Cochin Shipyard to invest Rs 14.47 crore in 3 startups', ['The New Indian Express']));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
