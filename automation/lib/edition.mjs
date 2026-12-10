@@ -226,6 +226,21 @@ export function topUp(edition, sections, { now = new Date() } = {}) {
 
 export const dueSlot = (at, have) => due(at, have)?.slot || null;
 
+/* Read or not.
+ *
+ * An edition is stamped with how far the reading of it for mistakes has got
+ * (`checkedAt`, by automation/checked.mjs), and the owner's app marks every
+ * story newer than the stamp "Not read yet". The stamp is the time of the
+ * newest story in the copy that was read; adding to an edition keeps the
+ * stamp and gives the new stories a later time, so they show as unread
+ * without anything having to be cleared.
+ */
+export const readUpTo = edition => edition?.toppedAt || edition?.builtAt || null;
+export function notReadYet(edition, story) {
+  const made = Date.parse(story?.addedAt || edition?.builtAt || '') || 0;
+  return made > (Date.parse(edition?.checkedAt || '') || 0);
+}
+
 /* The ids in a listing of data/editions — one path or name a line, as
    `git ls-tree --name-only` prints it. */
 export function idsIn(listing) {

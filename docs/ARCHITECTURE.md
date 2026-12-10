@@ -1276,6 +1276,22 @@ is built, tested when it is, and written up here when it lands.
    nothing. The key lacks `instagram_manage_insights`. One new key with
    that and the three Page permissions puts right both that and item 17.
 
+22. **Read, or not yet (2026-12-10).** Every story is read for mistakes
+    after it is made, by a reader that is one session and restarts. Twice in
+    one day that showed: at 11 am the owner lined up three stories before
+    the reading reached them, and from 2 to 4 pm nothing was read at all —
+    and the app looked the same either way. So the edition now carries how
+    far the reading has got (`checkedAt`, written by `automation/checked.mjs
+    --shown` at the end of each read: the time of the newest story in the
+    copy that was read, never "now"), and the app marks every row still to
+    decide that is newer than the stamp **Not read yet**, with a line under
+    it saying to wait. Adding to an edition keeps the stamp, so only the new
+    stories show the mark (`notReadYet`, `readUpTo` in `lib/edition.mjs`;
+    the app says the same thing in `index.html`). It stops nothing: approval
+    is the owner's. What it does not do is read — the gap from 11 pm to
+    7 am UK has no fallback, and a reader that does not restart is still
+    what is wanted.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

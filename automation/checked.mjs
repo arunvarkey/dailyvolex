@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+/* Stamp an edition as read.
+ *
+ * Every story is read for mistakes after it is made, and until it has been
+ * the owner's app says "Not read yet" on its row. This is what takes the
+ * mark off: it writes into the edition how far the reading has got.
+ *
+ *   node automation/checked.mjs --shown              every edition the app shows today
+ *   node automation/checked.mjs --edition <id> …     these editions
+ *
+ * The stamp is the time of the newest story in the copy that was read — the
+ * edition's last addition, or its making — and never "now": a story added
+ * while the reading was going on is not in that copy and has not been read.
+ * It changes nothing that is published and nothing the cards say.
+ */
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { load, saveInPlace, readUpTo } from './lib/edition.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const ids = args.flatMap((a, i) => (a === '--edition' && args[i + 1] ? [args[i + 1]] : []));
+if (args.includes('--shown')) {
+  const today = JSON.parse(await readFile(join(ROOT, 'data', 'today.json'), 'utf8'));
+  for (const e of [today.regular, ...(today.breaking || [])]) if (e?.id && !ids.includes(e.id)) ids.push(e.id);
+}
+if (!ids.length) { console.error('which edition? --shown, or --edition <id>'); process.exit(2); }
+
+for (const id of ids) {
+  const edition = await load(ROOT, id);
+  const at = readUpTo(edition);
+  if (!at) { console.log(`${id}: nothing to stamp — it says neither when it was made nor when it was added to`); continue; }
+  if (edition.checkedAt === at) { console.log(`${id}: already read up to ${at}`); continue; }
+  await saveInPlace(ROOT, { ...edition, checkedAt: at });
+  console.log(`${id}: read up to ${at}`);
+}

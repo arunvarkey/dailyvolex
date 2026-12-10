@@ -41,6 +41,7 @@ const offered = edition.sections.flatMap(s => (s.posts || []).filter(p => p.kind
 /* One post is already approved and waiting for its time — the fourth —
    so the screen has all four states to show: waiting to be decided, sent,
    held for a time, and (from the record) posted. Put back afterwards. */
+let editionBefore = null;            // the edition's own file, stamped as read partway through
 const HELD_FILE = join(ROOT, 'data/held.json');
 let heldBefore = null;
 try { heldBefore = readFileSync(HELD_FILE, 'utf8'); } catch { /* none yet */ }
@@ -423,6 +424,45 @@ try {
   ok('the colours are named at the top of the list',
     /Not posted\s*Approved, waiting its turn\s*Posted/.test(await js(`document.querySelector('#todayBody .today-key').textContent`)),
     await js(`document.querySelector('#todayBody .today-key')?.textContent`));
+
+  /* ── Read, or not yet ─────────────────────────────────────────
+     Every story is read for mistakes after it is made. On 2026-12-10 three
+     were approved before the reading had reached them, and for two hours
+     that afternoon nothing was read at all — and the list looked the same
+     either way. A row says "Not read yet" until the edition has been
+     stamped as read up to it (automation/checked.mjs). */
+  const undecided = `${rows}.filter(d => !d.classList.contains('is-lined') && !d.classList.contains('is-posted'))`;
+  ok('an edition nobody has read says so on every row still to decide, and on none that is lined up',
+    await js(`${undecided}.length > 0 && ${undecided}.every(d => /^Not read yet/.test(d.querySelector('summary .tp-state.unread')?.textContent || ''))
+      && ${undecided}.every(d => !!d.querySelector('.tp-body .today-unread'))
+      && !${heldRow}.querySelector('.tp-state.unread')`),
+    await js(`${undecided}.map(d => d.querySelector('summary .tp-state')?.textContent || '-').join(' | ')`));
+  const EDITION_FILE = join(ROOT, latest.dir, 'edition.json');
+  editionBefore = readFileSync(EDITION_FILE, 'utf8');
+  const readTo = edition.toppedAt || edition.builtAt;
+  writeFileSync(EDITION_FILE, JSON.stringify({ ...edition, checkedAt: readTo }, null, 2) + '\n');
+  await js(`loadToday()`, true);
+  await wait(300);
+  ok('once it has been read, no row says so',
+    await js(`${rows}.length > 0 && ${rows}.every(d => !d.querySelector('.tp-state.unread') && !d.querySelector('.today-unread'))`));
+  const lateId = await js(`${undecided}[0].dataset.id`);
+  const [lateSec, lateN] = String(lateId).split('-');
+  const later = { ...edition, checkedAt: readTo, toppedAt: new Date(Date.parse(readTo) + 3600000).toISOString(),
+    sections: edition.sections.map(sec => sec.id !== lateSec ? sec : { ...sec,
+      stories: sec.stories.map((st, i) => i !== Number(lateN) - 1 ? st
+        : { ...st, addedAt: new Date(Date.parse(readTo) + 3600000).toISOString() }) }) };
+  writeFileSync(EDITION_FILE, JSON.stringify(later, null, 2) + '\n');
+  await js(`loadToday()`, true);
+  await wait(300);
+  ok('a story added after the reading is the one row that says “Not read yet”, with a line under it saying to wait',
+    await js(`(() => { const marked = ${rows}.filter(d => d.querySelector('.tp-state.unread'));
+      return marked.length === 1 && marked[0].dataset.id === ${JSON.stringify(lateId)}
+        && /has not been checked/.test(marked[0].querySelector('.tp-body .today-unread')?.textContent || ''); })()`),
+    await js(`${rows}.filter(d => d.querySelector('.tp-state.unread')).map(d => d.dataset.id).join(',')`));
+  writeFileSync(EDITION_FILE, JSON.stringify({ ...edition, checkedAt: readTo }, null, 2) + '\n');
+  await js(`loadToday()`, true);
+  await wait(300);
+
   const gonePost = offered[offered.length - 1];
   ledger.unshift({ title: gonePost.story, link: null, section: 'india', post: gonePost.id, category: 'INDIA', edition: edition.id,
     cover: gonePost.files[0], mediaId: '222', kind: 'carousel', permalink: 'https://www.instagram.com/p/TEST222/',
@@ -678,6 +718,7 @@ try {
 } finally {
   await closeChrome(chrome);
   server.close();
+  if (editionBefore != null) writeFileSync(join(ROOT, latest.dir, 'edition.json'), editionBefore);
   if (heldBefore != null) writeFileSync(HELD_FILE, heldBefore);
   if (todayBefore != null) writeFileSync(TODAY_FILE, todayBefore);
   if (ledgerBefore != null) writeFileSync(LEDGER_FILE, ledgerBefore);

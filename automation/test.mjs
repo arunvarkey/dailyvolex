@@ -9067,6 +9067,20 @@ ok('and the word above the headline follows the desk',
     && !D10.dayAndDateDisagree('The hearing was held on Friday (January 1) after the court reopened.', new Date('2026-12-30T12:00:00Z'))   // next year's January
     && !D10.standsOnACard('While speaking, Lande tried to strangle himself with a black scarf, prompting the Chair to intervene and advise him against the act.')
     && D10.standsOnACard('Speaking in the assembly, Shiv Sena MLA Dilip Lande accused the government of trying to subject farmers in Bhor and Rajgad in Pune district to injustice.'));
+  ok('an edition is read up to its newest story, and a story added after that has not been read',
+    await (async () => {
+      const E = await import('./lib/edition.mjs');
+      const ed = { id: '2026-12-10-evening', builtAt: '2026-12-10T12:02:00.000Z', sections: [{ id: 'india', label: 'India', stories: [{ headline: 'a' }], posts: [] }] };
+      const read = { ...ed, checkedAt: E.readUpTo(ed) };
+      const more = E.topUp(read, [{ id: 'india', label: 'India', stories: [{ headline: 'b' }] }], { now: new Date('2026-12-10T13:02:10.000Z') }).edition;
+      const [first, second] = more.sections[0].stories;
+      return E.notReadYet(ed, ed.sections[0].stories[0])                 // never stamped: nothing has been read
+        && !E.notReadYet(read, read.sections[0].stories[0])
+        && more.checkedAt === read.checkedAt                             // adding to it keeps the stamp…
+        && !E.notReadYet(more, first) && E.notReadYet(more, second)      // …and only the new story is unread
+        && E.readUpTo(more) === '2026-12-10T13:02:10.000Z'
+        && !E.notReadYet({ ...more, checkedAt: E.readUpTo(more) }, second);
+    })());
   ok('a fight’s press conference, a market at one hour, a year-end list and a figure kept back are not offered on one newsroom’s word',
     S10.isJunk('Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss')
     && S10.isJunk('Tyson Fury wins coin toss during face-off with Anthony Joshua')
