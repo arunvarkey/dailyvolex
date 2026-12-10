@@ -1139,6 +1139,20 @@ is built, tested when it is, and written up here when it lands.
    from the app until it has been read — is the next thing to plan with
    the owner.
 
+   *The 9 and 10 am reads of 2026-12-10.* One story was offered twice in one
+   update, under four headlines no two of which matched. The desks now
+   compare all that a story's newsrooms say of it with all that another's do
+   (`oneStoryToldTwice`, in `lib/sections.mjs`), leaving out the words every
+   parliament or court story shares; on thirteen editions it finds four true
+   repeats and nothing else. Three small ones beside it: "facing a
+   reckoning", a first person's own account, and a speech "set to" be made.
+   This is half of the rule the last two days kept asking for. The other
+   half — two DIFFERENT stories counted as ONE — is the same comparison
+   turned round (a story's own headlines must share its subject) and is
+   next. Still by reading: celebrity talk in a promotional interview under
+   "X says, '…'"; a stock graphic with words in it; a caption cut off at a
+   picture's edge.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

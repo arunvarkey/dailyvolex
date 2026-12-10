@@ -14,7 +14,7 @@
 
 import { passedOn as hasReason } from './share.mjs';
 import { onBeat, placesFor } from './beat.mjs';
-import { documentFrequency, sharesSubject } from './select.mjs';
+import { documentFrequency, sharesSubject, oneStoryToldTwice } from './select.mjs';
 
 /* Ordered by prominence, the way a front page is: Top first, then home news,
    then the world, then the rest. The order here is the order the posts are
@@ -515,6 +515,9 @@ export function sortIntoDesks(ranked, {
   const df = documentFrequency([...ranked.map(c => c.lead.title), ...already]);
   const taken = new Set();
   const elsewhere = [...already];  // every headline already in the edition
+  // …and, of the stories taken in this run, every headline each was told
+  // under (select.mjs, oneStoryToldTwice).
+  const told = [];
   // The ones with a reason to be passed on, most reasons first; rank decides
   // between equals, because the sort is stable and `ranked` is in rank order.
   // Being about India is not such a reason — on this desk everything is.
@@ -565,6 +568,8 @@ export function sortIntoDesks(ranked, {
         // One story per subject, across both desks: they go to one account
         // on one morning, and nobody reads them as desks.
         if (elsewhere.some(title => sharesSubject(c.lead.title, title, df))) continue;
+        const under = (c.items || []).map(i => i.title).filter(Boolean);
+        if (told.some(titles => oneStoryToldTwice(under, titles, df))) continue;
         if (!eligible(c, chosen, elsewhere, desk.id)) continue;
         // Said on the story, so the owner can see which places were given
         // for this and disagree: a reason nobody can see cannot be argued.
@@ -579,6 +584,7 @@ export function sortIntoDesks(ranked, {
         });
         taken.add(c);
         elsewhere.push(c.lead.title);
+        told.push(under);
         perTopic.set(t, (perTopic.get(t) || 0) + 1);
       }
     };

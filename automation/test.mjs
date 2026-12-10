@@ -8998,6 +8998,23 @@ ok('and the word above the headline follows the desk',
     && !S10.standsOnOneNewsroom('Sooryavanshi makes global top 10, joins Messi, Haaland in Google\'s 2026 list', ['Times of India'])
     && !S10.standsOnOneNewsroom('11 Days As Nvidia CEO, Colette Kress Earned More Than Most Earn In A Lifetime', ['NDTV'])
     && S10.standsOnOneNewsroom('Mitchell Starc scripts Test history, equals James Anderson\'s world record in Perth', ['Times of India']));
+  ok('one story told by four newsrooms under four headlines is one story, and two Bills in one Congress are two',
+    (() => {
+      const A = ['Influencer arrested for parachute stunt from NCR\'s tallest skyscraper', 'Man Who Performed Parachute Stunt From NCR\'s Tallest Skyscraper Supernova Arrested'];
+      const B = ['23-year-old detained over video of parachute jump from Noida skyscraper', 'Noida: 23-Year-Old Stuntman Detained After Parachute Jump From Supernova Building Goes Viral'];
+      const C = ['US Senate fails to advance its own government funding bill to avert a shutdown', 'Senate blocks House-passed funding bill'];
+      const D = ['US House passes bill to ban imports of Chinese vehicles', 'House passes bill to keep Chinese cars out of market until 2042'];
+      const df = S10.documentFrequency([...A, ...B, ...C, ...D, 'Supreme Court bars meat at Madurai hill', 'Spotify to lay off 400 employees'].map(title => ({ title })));
+      return S10.oneStoryToldTwice(A, B, df) && !A.some(a => B.some(b => S10.sharesSubject(a, b, df)))
+        && !S10.oneStoryToldTwice(C, D, df) && !S10.oneStoryToldTwice(A, D, df);
+    })());
+  ok('a reckoning, a first person’s own account, and a speech “set to” be made are not news',
+    S10.isOpinion('India’s cyber systems are facing a reckoning driven by AI agents')
+    && S10.isOpinion('Women\'s Health Action Plan: I collected labels like Pokemon cards before PMDD diagnosis')
+    && !S10.isOpinion('‘I am not giving up’: Netanyahu calls protest rally against Eisenkot')
+    && !S10.isOpinion('IIT Madras opens campus in Zanzibar')
+    && S10.isJunk('Putin is set to hold his annual year-end news conference')
+    && !S10.isJunk('Putin says Russia will take all of Zaporizhzhia at year-end news conference'));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

@@ -191,6 +191,9 @@ const JUNK = [
   // and Anthony Joshua trade barbs at press conference and ring walk settled
   // with coin toss" was offered on 2026-12-10, three days before the fight.
   /\btrade[sd]? barbs\b|\bweigh[- ]in\b/i,
+  // …and a speech that is "set to" be made: "Putin is set to hold his annual
+  // year-end news conference" (2026-12-10).
+  /\bset to (?:hold|host|address|deliver|give)\b[^.]{0,60}\b(?:news conference|press conference|speech|address|rally|summit|briefing)\b/i,
   // A market at one hour of the day: "Asia markets choppy after Fed hikes,
   // Nvidia files 10-Q" (2026-12-10).
   /\bmarkets? (?:choppy|mixed|volatile|subdued|flat|muted|cautious|jittery|wobbles?|wavers?)\b/i,
@@ -329,6 +332,12 @@ const OPINION = [
   // "Giving Indian research room to lead" was offered as SCIENCE on
   // 2026-12-09 from one newsroom, its cards the essay's first lines.
   /^(?:giving|reimagining|unlocking|bridging|towards?|navigating|decoding|harnessing|empowering)\s+(?![\s\S]*(?:[:;,]|\b(?:says?|said|is|are|was|were|has|have|will|cuts?|kills?|wins?|records?|finds?)\b))/i,
+  // …or a reckoning somebody is said to face, or a first person's own
+  // account: "India’s cyber systems are facing a reckoning driven by AI
+  // agents" and "Women's Health Action Plan: I collected labels like Pokemon
+  // cards before PMDD diagnosis" were both offered on 2026-12-10.
+  /\bfac(?:es|ing|ed) a reckoning\b/i,
+  /(?:^|[:|–—-]\s+)I (?:was|am|had|have|collected|lost|found|spent|thought|never|did|felt|feel|want|wanted|couldn['’]t|can['’]t|didn['’]t)\b/,
   // …or "must", or what a country "needs, not just": "India needs better
   // PhD research, not just more scholars. Industry must step in" was
   // offered as SCIENCE on 2026-12-09 with nothing under it.
@@ -588,6 +597,32 @@ export function sharesSubject(a, b, df, opts) {
   const RA = rareWords(a, df);
   for (const w of rareWords(b, df)) if (RA.has(w)) return sameNumber();
   return false;
+}
+
+/* Two STORIES, each told by several newsrooms: are they one?
+ *
+ * "Influencer arrested for parachute stunt from NCR's tallest skyscraper"
+ * and "23-year-old detained over video of parachute jump from Noida
+ * skyscraper" were offered as two posts in one update on 2026-12-10. No one
+ * headline of the first shares three things with any one headline of the
+ * second — but the first story's headlines, taken together, and the
+ * second's share "parachute", "skyscraper" and the building's name. What a
+ * story is about is what all its newsrooms say of it.
+ */
+/* …but not by the words every story of a parliament or a court shares.
+   Measured on thirteen editions: without this, "US Senate fails to advance
+   its own government funding bill" and "US House passes bill to ban imports
+   of Chinese vehicles" were one story, on "house", "senate" and "bill". */
+const SAID_OF_ANYTHING = new Set(('bill bills house senate parliament congress assembly court courts govt government minister ministers '
+  + 'police case plea order report decision ahead amid passes pass passed says said state states centre india us uk china '
+  + 'man woman people year day week new first').split(' '));
+export function oneStoryToldTwice(titlesA = [], titlesB = [], df) {
+  for (const a of titlesA) for (const b of titlesB) if (sharesSubject(a, b, df)) return true;
+  const A = new Set();
+  for (const a of titlesA) for (const w of topicWords(a, df)) A.add(w);
+  const shared = new Set();
+  for (const b of titlesB) for (const w of topicWords(b, df)) if (A.has(w) && !SAID_OF_ANYTHING.has(w)) shared.add(w);
+  return shared.size >= 3;
 }
 
 /* The words of a headline that few of the day's headlines use — names and
