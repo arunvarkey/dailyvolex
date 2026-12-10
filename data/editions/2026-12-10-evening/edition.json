@@ -1,0 +1,1953 @@
+{
+  "id": "2026-12-10-evening",
+  "kind": "daily",
+  "slot": "evening",
+  "builtAt": "2026-12-10T12:02:00.444Z",
+  "pool": 1775,
+  "feedErrors": [
+    "gnews-sports: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1775,
+    "published": 11,
+    "refused": 897,
+    "consideredNotChosen": 867,
+    "byRule": {
+      "older than the window": {
+        "count": 564,
+        "samples": [
+          {
+            "title": "Chinese graduates are paying to secure office jobs - only to find they may have been scammed",
+            "source": "BBC News"
+          },
+          {
+            "title": "Rubio calls Ukraine's Zelensky 'ungrateful' for questioning Trump's support",
+            "source": "BBC News"
+          },
+          {
+            "title": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
+            "source": "BBC News"
+          },
+          {
+            "title": "Has Australia's under-16s social media ban worked, one year on?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anthropic tries to block Claude AI from being used to crack security systems",
+            "source": "BBC News"
+          },
+          {
+            "title": "Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say",
+            "source": "BBC News"
+          },
+          {
+            "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
+            "source": "BBC News"
+          },
+          {
+            "title": "Flights cancelled across Japan after outage hits travel software firm Amadeus",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 219,
+        "samples": [
+          {
+            "title": "Kenya's capital risks running out of water by April 2027 if rains fail",
+            "source": "BBC News"
+          },
+          {
+            "title": "Data of 1.7 million passengers stolen in Singapore Changi airport hack",
+            "source": "BBC News"
+          },
+          {
+            "title": "'I don't think Vance has it in the bag' - some top Republicans sceptical of VP's 2028 chances",
+            "source": "BBC News"
+          },
+          {
+            "title": "What can Germany's far-right AfD do with its new power in east?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Militarised and fractured: 20 years of Mexico's drug war",
+            "source": "BBC News"
+          },
+          {
+            "title": "South Korea parliament impeaches chief justice over martial law cases",
+            "source": "Reuters"
+          },
+          {
+            "title": "Morning Bid - Nvidia to Jensen Huang: 'Bah, humbug!'",
+            "source": "Reuters"
+          },
+          {
+            "title": "From Arrakis to 007: Villeneuve and Pattinson eye Bond's next chapter",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "not news": {
+        "count": 44,
+        "samples": [
+          {
+            "title": "Italy's Meloni pours cold water on chances of December deal on EU budget",
+            "source": "Reuters"
+          },
+          {
+            "title": "Tyson Fury wins coin toss during face-off with Anthony Joshua",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Law firm flags class action over Woolworths breach as hacking crisis expands – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Vladimir Putin discusses Xi, Macron, Burnham and Ukraine in annual televised news conference – Europe live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Hospital flu cases in England jump 50% in a week, NHS figures show – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "News in Pics | December 10, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "Live: Russia ready to work with next French president, says Putin",
+            "source": "France 24"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "Why are Bengaluru women choosing lab-grown diamonds for everyday wear over expensive natural diamond jewellery?",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Shyam Lal Poonia? 2010-batch IAS officer’s central deputation at MoHUA extended till Dec 2027",
+            "source": "Mint"
+          },
+          {
+            "title": "Mint Explainer | Can mediation resolve family business feuds?",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Sudarsan Pattnaik? Meet Odisha’s pride, who is set to receive Swiss Lifetime Achievement Award 2026",
+            "source": "Mint"
+          },
+          {
+            "title": "'Catch Me If You Can' in real life: Ex-flight attendant gets 6 months in US jail for 245 free flights",
+            "source": "Mint"
+          },
+          {
+            "title": "IRCTC's New Year special Singapore-Malaysia tour: Check cost, itinerary, visa rules and booking details",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Pavan Kapoor? Meet India's next foreign secretary with experience in Russia, Israel and UAE",
+            "source": "Mint"
+          },
+          {
+            "title": "Who was Laljit Singh Bhullar? AAP MLA, former Punjab minister jailed in abetment case, dies by suicide",
+            "source": "Mint"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 15,
+        "samples": [
+          {
+            "title": "‘Heavy hearts’",
+            "source": "Dawn"
+          },
+          {
+            "title": "Poverty is not a crime",
+            "source": "Dawn"
+          },
+          {
+            "title": "Returns on T-bills increase",
+            "source": "Dawn"
+          },
+          {
+            "title": "Reaping the whirlwind",
+            "source": "Dawn"
+          },
+          {
+            "title": "Engulfed by RSS",
+            "source": "Dawn"
+          },
+          {
+            "title": "Zimbabwe in India Matches",
+            "source": "BCCI"
+          },
+          {
+            "title": "Dev Narsinghani",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Erin Cunningham",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 13,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | Ahead Of Modi's Canada Visit, How The West Should Read India",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion: Opinion | Vandalur Tiger, And When Conservation Comes At Too High A Price",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion: Opinion | Why Pak Shouldn't Really Be So Frustrated About Not Being Invited To G20",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion: Opinion | India And Canada Have Made Up. Because Neither Can Afford Another Fallout",
+            "source": "NDTV"
+          },
+          {
+            "title": "How Telecom and Life Sciences Can Expand India's Space Economy",
+            "source": "orfonline.org"
+          },
+          {
+            "title": "Opinion | Ahead Of Modi's Canada Visit, How The West Should Read India",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion | India And Canada Have Made Up. Because Neither Can Afford Another Fallout",
+            "source": "NDTV"
+          },
+          {
+            "title": "How Telecom and Life Sciences Can Expand India's Space Economy",
+            "source": "orfonline.org"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Pakistani singers behind hit ‘Alfaaz’ speak to Al Jazeera",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "'Stronger Chabahar Link': Afghanistan Minister To NDTV On Trade With India",
+            "source": "NDTV"
+          },
+          {
+            "title": "News On AIR | December 10, 2026 3:29 PM",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Clarivate launches Web of Science DeepR, connecting research discovery, full text and AI",
+            "source": "Clarivate"
+          },
+          {
+            "title": "Ericsson Positioned as a Pacesetter in Counterpoint Research Entitlement Server CORE Rankings",
+            "source": "Ericsson"
+          },
+          {
+            "title": "BBC speaks to the stars of Dune: Part Three on red carpet",
+            "source": "BBC News"
+          },
+          {
+            "title": "Authorities warn adding BBC levy to council tax could see non-payment rise",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "'850-seat Lok Sabha could resemble Chinese parliament': Kharge at CWC meet; INDIA bloc's future on agenda",
+            "source": "The Times of India"
+          },
+          {
+            "title": "‘People often forget the human being behind the cricketer’: Ishant Sharma’s wife slams Delhi selectors ov",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Vaibhav Sooryavanshi makes global top 10, joins Lionel Messi, Erling Haaland, and Kylian Mbappe in Google",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Eetha' box office collection day 6: Shraddha Kapoor's period drama sees 17.2% drop; worldwide earnings a",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Vaibhav Sooryavanshi makes global top 10, joins Lionel Messi, Erling Haaland, and Kylian Mbappe in Google",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Zendaya recreates Lady Gaga's ICONIC 'Bad Romance' look at 'Dune: Part Three' London premiere; actress sp",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Sagar Verma charts the many stages of love in his debut solo EP ‘Aakhri Tohfa‘",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "PM Shehbaz tells SIFC to speed up industrial growth",
+            "source": "Dawn"
+          },
+          {
+            "title": "Govt launches 23 more Quantum Teaching Labs across India",
+            "source": "News On AIR"
+          },
+          {
+            "title": "\"Grateful\": Dharmendra Pradhan Thanks PM Modi For Attending Daughter's Wedding",
+            "source": "NDTV"
+          },
+          {
+            "title": "Farmers are key to Atmanirbhar Bharat as agriculture contributes 14% to economy, says Union Minister Nitin Gadkari",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Govt to launch 1,000 soil health entrepreneurs to expand soil testing access",
+            "source": "News On AIR"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Rubio says he has ‘no plans’ on leaving State Dept as speculation swirls about his political future",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Youth ends life after rape video goes viral",
+            "source": "Dawn"
+          },
+          {
+            "title": "Former champ Madison Keys to miss Australian Open; shuts down pregnancy rumours",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Up to 348% upside! Analysts see the highest 12-month return potential in these 5 stocks",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Capital markets winners: These 9 stocks delivered gains of up to 83% in 2026; do you own any?",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Positive breakout: These 4 stocks close above their 200 DMA",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet the toktokkie, the fog-basking beetle teaching researchers to harvest water",
+            "source": "The Guardian"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 37,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 35,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 21,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Allahabad HC orders withdrawal of Noida DM Medha Roopam's NSA detention powers: 'Her role worthy of highest degree of derision'",
+          "display": "Allahabad HC orders withdrawal of Noida DM Medha Roopam's NSA detention powers: 'Her role worthy of highest degree of derision'",
+          "original": "Allahabad HC orders withdrawal of Noida DM Medha Roopam's NSA detention powers: 'Her role worthy of highest degree of derision'",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Allahabad HC orders withdrawal of Noida DM Medha Roopam's NSA detention powers: 'Her role worthy of highest degree of derision'",
+                "link": "https://www.hindustantimes.com/india-news/allahabad-hc-orders-withdrawal-of-noida-dm-medha-roopams-nsa-detention-powers-highest-degree-derision-journalist-satyam-verma-101796900672911.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "TheWire.in",
+                "title": "Allahabad HC Quashes Satyam Vermas Detention, Orders UP Govt to Withdraw NSA Detention Powers From DM Medha Roopam",
+                "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNRzFPeDdSX1h4UloxeVJoclBiMnNuU0o5dmdEWUk0eHBNYVNzYXJJM0pUN1Njc1d2UW1SYXlBNVVEaHh4TmZxaHlCWXg1OFV5WlRLT2dDMlVEeDJYa3NzUVJhSTJ4S1l6SVpHc2RYTER3UkVIOFppTVFHTnd0c3lGTjBmWVhxQVJ2NkFkX24tbVZTT3E3UWZPbkhaS0U3ZElMS0d4b2hkdUdvcGpGSXB2RzhVb1FNOHpObDY0UmZLRFhqWmI3Tk0tQzlQZER6SGRrX3dhc1hsRXRQTDJMUXRr0gHkAUFVX3lxTE1VR0ZmX0ZIZjNtVWljdHY5T2pZdlpxdnd3dmFGRHpuV1BLN1JhbURDblBvRWFGdEVaQmNaMHNobkZvT0FWSlpqMXAzRC0xa2hXODhsMjdjS3VGQUxnN0pQWDQ3Y2pkUXdPbjFkN3RMN29BbERZZnVmNXB4Q09wdWhmdmJ3NDRZSGU0eDFYaFBWWms2ZEJxU25md1pjNnVaQjJJczhZN2pmYUpPQzJqWFphWFV4VFNsNVRlbUV1M1NhM2VjUDRFck8zcDU1RGtkbHAwWGd4SXhHXzg2c3dwb0xoWUhVag?oc=5",
+                "owner": "Foundation for Independent Journalism",
+                "funding": "reader",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; TheWire.in states it as fact: “Allahabad HC Quashes Satyam Vermas Detention, Orders UP Govt to Withdraw NSA Detention Powers From DM Medha…”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · TheWire.in",
+          "sourceNames": [
+            "Hindustan Times",
+            "TheWire.in"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Foundation for Independent Journalism"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "reader"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a first, a record or a largest",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.hindustantimes.com/india-news/allahabad-hc-orders-withdrawal-of-noida-dm-medha-roopams-nsa-detention-powers-highest-degree-derision-journalist-satyam-verma-101796900672911.html",
+          "summary": "The court not only set aside the detention order but also directed the state government to withdraw NSA detention powers from the Noida DM with immediate effect",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The court not only set aside the detention order but also directed the state government to withdraw NSA detention powers from the Noida DM with immediate effect",
+            "A division bench of Justice Atul Sreedharan and Justice Achal Sachdev described the DM’s role as “worthy of the highest degree of derision” and directed the state government to forthwith withdraw the powers of preventive detention under the NSA from her."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The order was passed on a habeas corpus petition filed by Verma challenging his detention under the NSA, 1980, over his alleged role in the workers’ protest.",
+              "While examining the grounds of detention, the bench observed that the real reason behind Verma’s detention was reflected in the DM’s personal bias against him.",
+              "Verma has challenged the detention order dated May 12, 2026, passed by the district magistrate, Gautam Buddh Nagar, under section 3(2) read with Section 3(3) of the National Security Act (NSA)."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/10/1600x900/Allahabad-High-Court--File-_1690921383811_1796900887045_D8qN_fae6b72e-86af-4a36-81c7-5207903c08a1_Y4IK.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/allahabad-hc-orders-withdrawal-of-noida-dm-medha-roopams-nsa-detention-powers-highest-degree-derision-journalist-satyam-verma-101796900672911.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/10/1600x900/Allahabad-High-Court--File-_1690921383811_1796900887045_D8qN_fae6b72e-86af-4a36-81c7-5207903c08a1_Y4IK.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNRzFPeDdSX1h4UloxeVJoclBiMnNuU0o5dmdEWUk0eHBNYVNzYXJJM0pUN1Njc1d2UW1SYXlBNVVEaHh4TmZxaHlCWXg1OFV5WlRLT2dDMlVEeDJYa3NzUVJhSTJ4S1l6SVpHc2RYTER3UkVIOFppTVFHTnd0c3lGTjBmWVhxQVJ2NkFkX24tbVZTT3E3UWZPbkhaS0U3ZElMS0d4b2hkdUdvcGpGSXB2RzhVb1FNOHpObDY0UmZLRFhqWmI3Tk0tQzlQZER6SGRrX3dhc1hsRXRQTDJMUXRr0gHkAUFVX3lxTE1VR0ZmX0ZIZjNtVWljdHY5T2pZdlpxdnd3dmFGRHpuV1BLN1JhbURDblBvRWFGdEVaQmNaMHNobkZvT0FWSlpqMXAzRC0xa2hXODhsMjdjS3VGQUxnN0pQWDQ3Y2pkUXdPbjFkN3RMN29BbERZZnVmNXB4Q09wdWhmdmJ3NDRZSGU0eDFYaFBWWms2ZEJxU25md1pjNnVaQjJJczhZN2pmYUpPQzJqWFphWFV4VFNsNVRlbUV1M1NhM2VjUDRFck8zcDU1RGtkbHAwWGd4SXhHXzg2c3dwb0xoWUhVag?oc=5",
+              "source": "TheWire.in",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-10T11:46:39.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.25,
+          "photoError": "every candidate failed to download (not an image (application/octet-stream, image/webp))",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Allahabad HC orders withdrawal of Noida DM Medha Roopam's NSA detention powers: 'Her role worthy of highest degree of derision'”."
+        },
+        {
+          "headline": "Supreme Court permits preparations for Uroos, but disallows flag-hoisting at ‘disputed spot’ on Thirupparankundram hill",
+          "display": "Supreme Court permits preparations for Uroos, but disallows flag-hoisting at ‘disputed spot’ on Thirupparankundram hill",
+          "original": "Supreme Court permits preparations for Uroos, but disallows flag-hoisting at ‘disputed spot’ on Thirupparankundram hill",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Supreme Court permits preparations for Uroos, but disallows flag-hoisting at ‘disputed spot’ on Thirupparankundram hill",
+                "link": "https://www.thehindu.com/news/national/tamil-nadu/supreme-court-allows-urs-bars-flag-hoisting/article71798859.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "Thirupparankundram Dargah Flag-Hoisting: Supreme Court Allows Urs, Bars Dargah Flag at Disputed Site",
+                "link": "https://www.news18.com/videos/india/thirupparankundram-dargah-flag-hoisting-supreme-court-allows-urs-bars-dargah-flag-at-disputed-site-10460951.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · News18",
+          "sourceNames": [
+            "The Hindu",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/tamil-nadu/supreme-court-allows-urs-bars-flag-hoisting/article71798859.ece",
+          "summary": "A century-old flag-hoisting tradition sparks a legal battle in Tirupparankundram.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A century-old flag-hoisting tradition sparks a legal battle in Tirupparankundram.",
+            "A Bench of Justices Aravind Kumar and Vipul M. Pancholi allowed the dargah to hoist the flag “within the dargah” as a temporary measure.",
+            "After the order was read out, senior advocate Huzefa Ahmadi said the dargah did not want to hoist the flag at all."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Since the court had disallowed the dargah from hoisting the flag there for the time being, the senior counsel related his client’s position that religious dogma barred them from flying it elsewhere.",
+              "The senior counsel for the dargah, also represented by advocate Abdulla Naseeh V.T., referred to past litigation records to show that even the temple devasthanam had not contested the hoisting of the flag on the now disputed spot.",
+              "He referred to a Privy Council decision of 1923 in this regard."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/365ww6/article71798865.ece/alternates/LANDSCAPE_1200/9871_9_12_2026_19_31_52_3_DARGA__03.JPG",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/tamil-nadu/supreme-court-allows-urs-bars-flag-hoisting/article71798859.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/365ww6/article71798865.ece/alternates/LANDSCAPE_1200/9871_9_12_2026_19_31_52_3_DARGA__03.JPG"
+            },
+            {
+              "link": "https://www.thehindu.com/news/national/tamil-nadu/supreme-court-on-sikandar-badusah-dargah-dispute-on-decemeber-10-thirupparankundram/article71798412.ece",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.news18.com/videos/india/thirupparankundram-dargah-flag-hoisting-supreme-court-allows-urs-bars-dargah-flag-at-disputed-site-10460951.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1796887938_c2840f92-b660-4234-a6f2-7cbf794b8652-1200x720.jpeg"
+            },
+            {
+              "link": "https://www.news18.com/videos/india/thirupparankundram-dargah-flag-hoisting-supreme-court-allows-urs-bars-dargah-flag-at-disputed-site-10460950.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1796887938_c2840f92-b660-4234-a6f2-7cbf794b8652-1200x720.jpeg"
+            }
+          ],
+          "published": "2026-12-10T11:21:41.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/tamil-nadu/supreme-court-allows-urs-bars-flag-hoisting/article71798859.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/365ww6/article71798865.ece/alternates/LANDSCAPE_1200/9871_9_12_2026_19_31_52_3_DARGA__03.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court permits preparations for Uroos, but disallows flag-hoisting at ‘disputed spot’ on Thirupparankundram hill”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Allahabad HC orders withdrawal of Noida DM Medha Roopam's NSA detention powers: 'Her role worthy of highest degree of derision'",
+          "files": [
+            "data/editions/2026-12-10-evening/india/1/slide-1.jpg",
+            "data/editions/2026-12-10-evening/india/1/slide-2.jpg",
+            "data/editions/2026-12-10-evening/india/1/slide-3.jpg",
+            "data/editions/2026-12-10-evening/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-evening/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-evening/india/1/alt.json",
+          "caption": "data/editions/2026-12-10-evening/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Supreme Court permits preparations for Uroos, but disallows flag-hoisting at ‘disputed spot’ on Thirupparankundram hill",
+          "files": [
+            "data/editions/2026-12-10-evening/india/2/slide-1.jpg",
+            "data/editions/2026-12-10-evening/india/2/slide-2.jpg",
+            "data/editions/2026-12-10-evening/india/2/slide-3.jpg",
+            "data/editions/2026-12-10-evening/india/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-evening/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-evening/india/2/alt.json",
+          "caption": "data/editions/2026-12-10-evening/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Rainstorm kills four, including a child, in Gaza as floods wash away tents of displaced families",
+          "display": "Rainstorm kills four, including a child, in Gaza as floods wash away tents of displaced families",
+          "original": "Rainstorm kills four, including a child, in Gaza as floods wash away tents of displaced families",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Rainstorm kills four, including a child, in Gaza as floods wash away tents of displaced families",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPeEtNam5GV3NtWDN2ZmJQd0RwS0U0enlfYWlVdW1WNUJ3TWt2QzkyVGlncWptWEZ2Wlowb1Z3VWFEZ2dEYjRMRUhnOE9meEl6cmU0UG1yN1Q3cVZET0w3RkxiRzQ5d2ctdGdDMGM1VDJaZ29CYXFmRWZnVDE0MnRSQnhSU1N4QnVkOGduRnF2d041YVh4bjUxS250SlpjWWtja01sZDZ4c2tXMTdxRWU4MzY5VVdGdFZBREw2TWMwUElFUVhyU0g5RVI2SzM?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Rainstorm kills four, including a child, in Gaza as floods wash away tents of displaced families",
+                "link": "https://www.straitstimes.com/world/middle-east/rainstorm-kills-three-including-a-child-in-gaza-as-floods-wash-away-tents-of-displaced-families",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPeEtNam5GV3NtWDN2ZmJQd0RwS0U0enlfYWlVdW1WNUJ3TWt2QzkyVGlncWptWEZ2Wlowb1Z3VWFEZ2dEYjRMRUhnOE9meEl6cmU0UG1yN1Q3cVZET0w3RkxiRzQ5d2ctdGdDMGM1VDJaZ29CYXFmRWZnVDE0MnRSQnhSU1N4QnVkOGduRnF2d041YVh4bjUxS250SlpjWWtja01sZDZ4c2tXMTdxRWU4MzY5VVdGdFZBREw2TWMwUElFUVhyU0g5RVI2SzM?oc=5",
+          "summary": "Four Palestinians, including a child, died in the Gaza Strip on Thursday in separate incidents caused by heavy rain and strong winds, medics and local authorities said, as tens of thousands of tents sheltering displaced people flooded.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Four Palestinians, including a child, died in the Gaza Strip on Thursday in separate incidents caused by heavy rain and strong winds, medics and local authorities said, as tens of thousands of tents sheltering displaced people flooded."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "More than 120,000 tents have been flooded or damaged, impacting more than 220,000 of Gaza's displaced.",
+              "Local authorities declared over 1,000 displacement camps and centers as disaster areas.",
+              "The civil defence service said at least 40 people had been hurt in separate incidents resulting from the rainstorm, which has raised fears of further collapses among the 2,000 damaged buildings, where people are living."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPeEtNam5GV3NtWDN2ZmJQd0RwS0U0enlfYWlVdW1WNUJ3TWt2QzkyVGlncWptWEZ2Wlowb1Z3VWFEZ2dEYjRMRUhnOE9meEl6cmU0UG1yN1Q3cVZET0w3RkxiRzQ5d2ctdGdDMGM1VDJaZ29CYXFmRWZnVDE0MnRSQnhSU1N4QnVkOGduRnF2d041YVh4bjUxS250SlpjWWtja01sZDZ4c2tXMTdxRWU4MzY5VVdGdFZBREw2TWMwUElFUVhyU0g5RVI2SzM?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/rainstorm-kills-three-including-a-child-in-gaza-as-floods-wash-away-tents-of-displaced-families",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-10T10:56:09.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 15.55,
+          "articlePhotoError": "Reuters: HTTP 429",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/middle-east/rainstorm-kills-three-including-a-child-in-gaza-as-floods-wash-away-tents-of-displaced-families",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/5c5d8016ccba227ccdab9c4855294c994d13596a9fa63513972ad87be730a5db?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Rainstorm kills four, including a child, in Gaza as floods wash away tents of displaced families”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Russian investigative journalist sentenced to 5 years and 10 months in prison",
+          "display": "Russian investigative journalist sentenced to 5 years and 10 months in prison",
+          "original": "Russian investigative journalist sentenced to 5 years and 10 months in prison",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Russian investigative journalist sentenced to 5 years and 10 months in prison",
+                "link": "https://www.straitstimes.com/world/europe/russian-investigative-journalist-sentenced-to-5-years-and-10-months-in-prison",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Russian investigative journalist sentenced to 5 years and 10 months in prison",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSmpkTjJmV2tUQk0zMHhNcEJZNTdzWElYeDYtWU1ScjNYU0VMRlgtOHE2UGM0MGx0VnIzbFV0clVaekF6RmZWa1VCTDVmQUFIZXFtUE9JZHJUbUZYR3JYbW0tZnh1dDhHUnBjTXNNYVhWTGo2blpnSXQ4RE01SnFTUHNPQ250djlFTnV3TU9vOEl0Zk0xd0VPRDZwa3E2aUVEOVFZUnNhN3JxWGNOb1E?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Russian nuclear plant blast killed scientists behind experimental military project: documents",
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "somebody is held to account"
+          ],
+          "passOn": true,
+          "link": "https://www.straitstimes.com/world/europe/russian-investigative-journalist-sentenced-to-5-years-and-10-months-in-prison",
+          "summary": "Roldugin was found guilty of illegally using personal data.",
+          "summaryFrom": "article",
+          "details": [
+            "Roldugin was found guilty of illegally using personal data.",
+            "He was arrested following a search at his home in April and a raid by masked security agents on the offices of Novaya Gazeta, one of Russia's best-known investigative outlets.",
+            "\"We are in shock and horror,\" said Novaya spokeswoman Nadezhda Prusenkova."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Founded in 1993, Novaya Gazeta is one of Russia's leading investigative media organisations, known for its probes into corruption and its critical coverage of Russian politics.",
+              "Like all media outlets in Russia, Novaya was subjected to sweeping censorship rules, introduced after the start of the war in Ukraine in February 2022, that mandated long jail terms for \"discrediting\" the Russian army or disseminating what authorities deemed to be fake news."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSmpkTjJmV2tUQk0zMHhNcEJZNTdzWElYeDYtWU1ScjNYU0VMRlgtOHE2UGM0MGx0VnIzbFV0clVaekF6RmZWa1VCTDVmQUFIZXFtUE9JZHJUbUZYR3JYbW0tZnh1dDhHUnBjTXNNYVhWTGo2blpnSXQ4RE01SnFTUHNPQ250djlFTnV3TU9vOEl0Zk0xd0VPRDZwa3E2aUVEOVFZUnNhN3JxWGNOb1E?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/russian-investigative-journalist-sentenced-to-5-years-and-10-months-in-prison",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-10T10:23:57.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.85,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/europe/russian-investigative-journalist-sentenced-to-5-years-and-10-months-in-prison",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/ba7f16fbe79201637bcc57e8839960fa34bb119ffdf56efaa295e11523e73bfc?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Russian investigative journalist sentenced to 5 years and 10 months in prison”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "US Court To Decide Today If Luigi Mangione's State Trial Can Go Forward",
+          "display": "US Court To Decide Today If Luigi Mangione's State Trial Can Go Forward",
+          "original": "US Court To Decide Today If Luigi Mangione's State Trial Can Go Forward",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "US Court To Decide Today If Luigi Mangione's State Trial Can Go Forward",
+                "link": "https://www.ndtv.com/world-news/us-court-to-decide-if-luigi-mangiones-state-trial-can-go-forward-12444219#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Judge set to decide future of Luigi Mangione’s state murder case amid double jeopardy fight",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYmJ3b3FVUF9OMDdub0ZSY0Q4M1NVV0QyNk9WWFlHcUl2c2FwaFJkVUp2ajBZY1VjRUdxX2hDai1acEF1dzlFVlNDczdKNGljRENZV3daSHgwc0dBX0pkeXA1THBjSnVSN2hNZ1EyTWFQZE55b3JNNmN6NzhwRzBqOG5DaFYwVDg4MXJ1NXVnTUc4VFpWYUdSZHdCcWExenNTZWF0dUE5RnVwV1I2NXc?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · NDTV",
+          "sourceNames": [
+            "AP News",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.ndtv.com/world-news/us-court-to-decide-if-luigi-mangiones-state-trial-can-go-forward-12444219#publisher=newsstand",
+          "summary": "Mangione, 28, pleaded guilty in August to federal stalking-to-kill charges and admitted in court that he targeted and gunned down Thompson, 50, outside a Manhattan hotel on December 4, 2024.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Mangione, 28, pleaded guilty in August to federal stalking-to-kill charges and admitted in court that he targeted and gunned down Thompson, 50, outside a Manhattan hotel on December 4, 2024."
+          ],
+          "feedImage": "https://c.ndtvimg.com/2025-04/sdqblkv_luigi-mangione_625x300_01_April_25.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYmJ3b3FVUF9OMDdub0ZSY0Q4M1NVV0QyNk9WWFlHcUl2c2FwaFJkVUp2ajBZY1VjRUdxX2hDai1acEF1dzlFVlNDczdKNGljRENZV3daSHgwc0dBX0pkeXA1THBjSnVSN2hNZ1EyTWFQZE55b3JNNmN6NzhwRzBqOG5DaFYwVDg4MXJ1NXVnTUc4VFpWYUdSZHdCcWExenNTZWF0dUE5RnVwV1I2NXc?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOV0pybTY0aEdFbUgyalhGMjVwSDJ4QUdOMExXQmdQUGh5UEg5cklucGJOMlAwUDdEMU9zaEgxYUNQcjZldGlzdDI1bkZkMVNMRC1FT0l0QXZneTB5QmI5eHdMU0Z6VjJYMWw5UVcwcHViWm03ZHdNSnlCU3Ntbk44Y1lTbkdaZUhBZ0VJSjM3MEtnUlliTDZ1ckhLRWVvOUczMXRtV0JHTWbSAbABQVVfeXFMTzNtWDlWQ1c0Z3ZIZ0s4dWxnTk9BNVlJYVVTTG1aelZhMUFTdjlLZnFFVGlaT3Y5TzJQM25MUnZza0NaenNrYmwxTUlhREx3aWgwUW1QRmtjbm1fTXdqNTA0S2d3YlRGXzlweWJvdllPWXBEVE9qdlhiUnoyQzA2bF9GNXZMX1ZjYlF5eXJ5cDhDcnFoaW12Q25WeGZSb0t0aDV5NGN1T1l1RGxNMS05MEw?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/us-court-to-decide-if-luigi-mangiones-state-trial-can-go-forward-12444219"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/us-court-to-decide-if-luigi-mangiones-state-trial-can-go-forward-12444219#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2025-04/sdqblkv_luigi-mangione_625x300_01_April_25.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-12-10T09:17:53.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/world-news/us-court-to-decide-if-luigi-mangiones-state-trial-can-go-forward-12444219#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2025-04/sdqblkv_luigi-mangione_625x300_01_April_25.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US Court To Decide Today If Luigi Mangione's State Trial Can Go Forward”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Salman Rushdie stabber to get federal sentence in US court",
+          "display": "Salman Rushdie stabber to get federal sentence in US court",
+          "original": "Salman Rushdie stabber to get federal sentence in US court",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Salman Rushdie stabber to get federal sentence in US court",
+                "link": "https://www.straitstimes.com/world/salman-rushdie-stabber-to-get-federal-sentence-in-us-court",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "U.S. News & World Report",
+                "title": "Salman Rushdie Stabber to Get Federal Sentence in US Court",
+                "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcGZhdVJialhNNl9KWHJfU1ctaWZRU2dyelAzREF0Nlk3MldNbDB0aWdmRm9XblZ4dDdBcTVGSjlnNW5uTWktZzFyS2VmM3NyQVdWdG5UZWVfYWJsRTJOQjZ6VEZFaU45RWJwZXc0YmdmYTN6Y2pvZUtmNFdRbF9haHZGYlptNVRQbE90dk9VTmh0czlFRWxsODU4RHNNRThYa2l1aG03cU5wNmVoSEFEa3N3?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": true,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Man who stabbed Salman Rushdie faces sentencing in US federal court for terrorism",
+                "link": "https://timesofindia.indiatimes.com/world/us/salman-rushdie-stabbing-attacker-faces-second-prison-sentence-after-conviction-in-terrorism-case/articleshow/136616260.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Straits Times · Times of India",
+          "sourceNames": [
+            "The Straits Times",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "U.S. News & World Report"
+          ],
+          "owners": [
+            "SPH Media Trust (government-funded)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "SG",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/salman-rushdie-stabber-to-get-federal-sentence-in-us-court",
+          "summary": "US District Judge Richard Arcara is scheduled to sentence Matar at 11 a.m. ET (1600 GMT) in Buffalo, New York.",
+          "summaryFrom": "article",
+          "details": [
+            "US District Judge Richard Arcara is scheduled to sentence Matar at 11 a.m. ET (1600 GMT) in Buffalo, New York."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The man who stabbed novelist Salman Rushdie faces sentencing by a federal US judge on Thursday after a jury convicted him of aiding a foreign terrorist group in an attack prosecutors said was inspired by the Iranian government's order to kill Rushdie.",
+              "Hadi Matar, 28, is already serving a 25-year prison term on state charges for the 2022 knife assault at a New York arts institute.",
+              "He faces a maximum penalty of life behind bars for his federal conviction."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQcGZhdVJialhNNl9KWHJfU1ctaWZRU2dyelAzREF0Nlk3MldNbDB0aWdmRm9XblZ4dDdBcTVGSjlnNW5uTWktZzFyS2VmM3NyQVdWdG5UZWVfYWJsRTJOQjZ6VEZFaU45RWJwZXc0YmdmYTN6Y2pvZUtmNFdRbF9haHZGYlptNVRQbE90dk9VTmh0czlFRWxsODU4RHNNRThYa2l1aG03cU5wNmVoSEFEa3N3?oc=5",
+              "source": "U.S. News & World Report",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/salman-rushdie-stabber-to-get-federal-sentence-in-us-court",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/us/salman-rushdie-stabbing-attacker-faces-second-prison-sentence-after-conviction-in-terrorism-case/articleshow/136616260.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136616713,imgsize-116514.cms"
+            }
+          ],
+          "published": "2026-12-10T11:08:02.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.95,
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/world/us/salman-rushdie-stabbing-attacker-faces-second-prison-sentence-after-conviction-in-terrorism-case/articleshow/136616260.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136616713,imgsize-116514.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Salman Rushdie stabber to get federal sentence in US court”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Israel Will Have a New Prime Minister Today if Parliament Backs Eisenkots Government",
+          "display": "Israel Will Have a New Prime Minister Today if Parliament Backs Eisenkots Government",
+          "original": "Israel Will Have a New Prime Minister Today if Parliament Backs Eisenkots Government",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "TheWire.in",
+                "title": "Israel Will Have a New Prime Minister Today if Parliament Backs Eisenkots Government",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQamRxZjYxOEdLVldwejdGaWhNNThZQWtMMlJya2M1eFlDcm1PaEhJN0ZoNG5jT1lZVzJ1M3lRVS1GZ1VKR3JfdHBjaDUxaV9Mbm1tRDc3aDRXT29id1Via1J6X1kzemt1Q0syZ0otN0VCRlhNMHNGQ05uU0JHcDc2Mmt0cjRzdldsMUM4Y3U3VEJiVlVWX1U2WFdBMHNDLU41SzJKYUU1M2Q0UExmbnfSAcABQVVfeXFMTTBTc2lwS0pxZXFCWUxLeldLUGlST0J2X0NBZTN1S0h0bGloUllfa1VMY25vREI0b1RlakIzUGstaGpMQjRSaTZXeDB6OW9VTHItQml0ZXdHc2twMElGdGh4QmVPVkU3dVJLS0dWell1ZmJ2aVJBOGJxZzJ2NU9xVlJGOVJUM1FBclFLcG5PRmpnbDhidmFrNDNnS2JNOHUxY1c3SGt0ZTJKXzJRX1pCU0wxMGVITDlHeDVVNm10Q3lQ?oc=5",
+                "owner": "Foundation for Independent Journalism",
+                "funding": "reader",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Israel will have a new prime minister if parliament backs Eisenkot’s government",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNFZkRTJYSXYyNEV4SGVxNmZQblZ2SlNRUFNmMlFZQThnWWI1aDhWN0trN3ZnSlA0aDdxTDRVMHNxUXpmM2p5MTZ1bVZ2bGJvaVRUN0ROU25leVptRkpCNzRPQlBPUmVuSWhhSlJiWmdOMG1fWTJwek4xQkNsbjZlUkZ5N0FHdkNJS0hqWTFfdWJsV01wN1R1d2drRmRBZnU5VDR2MDNRMHo3Nlk1X2c?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · TheWire.in",
+          "sourceNames": [
+            "AP News",
+            "TheWire.in"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Foundation for Independent Journalism"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "reader"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQamRxZjYxOEdLVldwejdGaWhNNThZQWtMMlJya2M1eFlDcm1PaEhJN0ZoNG5jT1lZVzJ1M3lRVS1GZ1VKR3JfdHBjaDUxaV9Mbm1tRDc3aDRXT29id1Via1J6X1kzemt1Q0syZ0otN0VCRlhNMHNGQ05uU0JHcDc2Mmt0cjRzdldsMUM4Y3U3VEJiVlVWX1U2WFdBMHNDLU41SzJKYUU1M2Q0UExmbnfSAcABQVVfeXFMTTBTc2lwS0pxZXFCWUxLeldLUGlST0J2X0NBZTN1S0h0bGloUllfa1VMY25vREI0b1RlakIzUGstaGpMQjRSaTZXeDB6OW9VTHItQml0ZXdHc2twMElGdGh4QmVPVkU3dVJLS0dWell1ZmJ2aVJBOGJxZzJ2NU9xVlJGOVJUM1FBclFLcG5PRmpnbDhidmFrNDNnS2JNOHUxY1c3SGt0ZTJKXzJRX1pCU0wxMGVITDlHeDVVNm10Q3lQ?oc=5",
+          "summary": "If Netanyahu is no longer prime minister, he would have fewer means to postpone the next steps in a legal reckoning over corruption charges he has faced for years.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "If Netanyahu is no longer prime minister, he would have fewer means to postpone the next steps in a legal reckoning over corruption charges he has faced for years."
+          ],
+          "readFrom": "TheWire.in",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNFZkRTJYSXYyNEV4SGVxNmZQblZ2SlNRUFNmMlFZQThnWWI1aDhWN0trN3ZnSlA0aDdxTDRVMHNxUXpmM2p5MTZ1bVZ2bGJvaVRUN0ROU25leVptRkpCNzRPQlBPUmVuSWhhSlJiWmdOMG1fWTJwek4xQkNsbjZlUkZ5N0FHdkNJS0hqWTFfdWJsV01wN1R1d2drRmRBZnU5VDR2MDNRMHo3Nlk1X2c?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQamRxZjYxOEdLVldwejdGaWhNNThZQWtMMlJya2M1eFlDcm1PaEhJN0ZoNG5jT1lZVzJ1M3lRVS1GZ1VKR3JfdHBjaDUxaV9Mbm1tRDc3aDRXT29id1Via1J6X1kzemt1Q0syZ0otN0VCRlhNMHNGQ05uU0JHcDc2Mmt0cjRzdldsMUM4Y3U3VEJiVlVWX1U2WFdBMHNDLU41SzJKYUU1M2Q0UExmbnfSAcABQVVfeXFMTTBTc2lwS0pxZXFCWUxLeldLUGlST0J2X0NBZTN1S0h0bGloUllfa1VMY25vREI0b1RlakIzUGstaGpMQjRSaTZXeDB6OW9VTHItQml0ZXdHc2twMElGdGh4QmVPVkU3dVJLS0dWell1ZmJ2aVJBOGJxZzJ2NU9xVlJGOVJUM1FBclFLcG5PRmpnbDhidmFrNDNnS2JNOHUxY1c3SGt0ZTJKXzJRX1pCU0wxMGVITDlHeDVVNm10Q3lQ?oc=5",
+              "source": "TheWire.in",
+              "feedImage": null,
+              "article": "https://thewire.in/world/israel-will-have-a-new-prime-minister-today-if-parliament-backs-eisenkots-government"
+            }
+          ],
+          "published": "2026-12-10T05:55:51.000Z",
+          "topic": "india",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-6.jpg",
+            "credit": "Photo: TheWire.in",
+            "license": "publisher",
+            "pageUrl": "https://thewire.in/world/israel-will-have-a-new-prime-minister-today-if-parliament-backs-eisenkots-government",
+            "query": "(the article)",
+            "url": "https://cms.thewire.in/wp-content/uploads/2026/12/AP12_09_2026_000203A.jpg",
+            "size": "4800×3201",
+            "edge": 4800,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Israel Will Have a New Prime Minister Today if Parliament Backs Eisenkots Government”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Rainstorm kills four, including a child, in Gaza as floods wash away tents of displaced families",
+          "files": [
+            "data/editions/2026-12-10-evening/world/1/slide-1.jpg",
+            "data/editions/2026-12-10-evening/world/1/slide-2.jpg",
+            "data/editions/2026-12-10-evening/world/1/slide-3.jpg",
+            "data/editions/2026-12-10-evening/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-evening/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-evening/world/1/alt.json",
+          "caption": "data/editions/2026-12-10-evening/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Russian investigative journalist sentenced to 5 years and 10 months in prison",
+          "files": [
+            "data/editions/2026-12-10-evening/world/2/slide-1.jpg",
+            "data/editions/2026-12-10-evening/world/2/slide-2.jpg",
+            "data/editions/2026-12-10-evening/world/2/slide-3.jpg",
+            "data/editions/2026-12-10-evening/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-evening/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-evening/world/2/alt.json",
+          "caption": "data/editions/2026-12-10-evening/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "US Court To Decide Today If Luigi Mangione's State Trial Can Go Forward",
+          "files": [
+            "data/editions/2026-12-10-evening/world/3/slide-1.jpg",
+            "data/editions/2026-12-10-evening/world/3/slide-2.jpg",
+            "data/editions/2026-12-10-evening/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-evening/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-evening/world/3/alt.json",
+          "caption": "data/editions/2026-12-10-evening/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Salman Rushdie stabber to get federal sentence in US court",
+          "files": [
+            "data/editions/2026-12-10-evening/world/4/slide-1.jpg",
+            "data/editions/2026-12-10-evening/world/4/slide-2.jpg",
+            "data/editions/2026-12-10-evening/world/4/slide-3.jpg",
+            "data/editions/2026-12-10-evening/world/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-evening/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-evening/world/4/alt.json",
+          "caption": "data/editions/2026-12-10-evening/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "Israel Will Have a New Prime Minister Today if Parliament Backs Eisenkots Government",
+          "files": [
+            "data/editions/2026-12-10-evening/world/5/slide-1.jpg",
+            "data/editions/2026-12-10-evening/world/5/slide-2.jpg",
+            "data/editions/2026-12-10-evening/world/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-evening/world/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-evening/world/5/alt.json",
+          "caption": "data/editions/2026-12-10-evening/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Technology sovereignty a strategic priority for 71% of Indian business leaders: Report",
+          "display": "Technology sovereignty a strategic priority for 71% of Indian business leaders: Report",
+          "original": "Technology sovereignty a strategic priority for 71% of Indian business leaders: Report",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "ET BrandEquity",
+                "title": "Technology sovereignty a strategic priority for 71% of Indian business leaders: Report",
+                "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNUjA0dWZMWGtHQXg1cFg3cmp6cGxRWDF2cFJEbGRIOTNVemdGNmlRR19ZR3BHbnhvQWpXOWZ3dHIwWWhRSlkxc2NLbFNFSmpmOHhFSVBVaVdYZnItdkVmblRwU1lTYVRFS2pFaVZiSlZQZkdlc0tNV00ySXVOTnZTUDRRdHlIanpPOTdjY1N0bF9vTk5IQ0lCV181MkZRYW5KVkM5MERBeG8xRjhrdG8tcGUwVmMtc3BhTHk1WE5yV2Y4Rm8wWWZLeEI2MHVsOWZmU05BajkyTDJFT3BEbVBQX0ZEZ0dleGFDYWhpd0VKV0F1TXpOejM5UVJKZ0daUdIB_gFBVV95cUxNUjA0dWZMWGtHQXg1cFg3cmp6cGxRWDF2cFJEbGRIOTNVemdGNmlRR19ZR3BHbnhvQWpXOWZ3dHIwWWhRSlkxc2NLbFNFSmpmOHhFSVBVaVdYZnItdkVmblRwU1lTYVRFS2pFaVZiSlZQZkdlc0tNV00ySXVOTnZTUDRRdHlIanpPOTdjY1N0bF9vTk5IQ0lCV181MkZRYW5KVkM5MERBeG8xRjhrdG8tcGUwVmMtc3BhTHk1WE5yV2Y4Rm8wWWZLeEI2MHVsOWZmU05BajkyTDJFT3BEbVBQX0ZEZ0dleGFDYWhpd0VKV0F1TXpOejM5UVJKZ0daUQ?oc=5",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "BMI",
+                "title": "71% of Indian business leaders flag technology sovereignty as strategic issue: Report",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQnlfRVhLTWVtZWtnNzVrVnYxYkE2RTJpRnZEY1A4RHR0TTBTbExrTE5sR2xXNHhMTVQyZXI1VTJjXzhVcXFSM2V3dEdMS1RDaExmVWV4T0dOSE9jZmhuRjJFU1dZX08zZndkbGFiUl9UcGZmS1JSWUF6dXRzNVVrVFFxWkgwdlBhYUJ6NjItN2FHQlpoWlVUaHI4U2tLbDlTQURQd01GaTZ5ZVEtMm9pN1dwcmR2UzNNOEhBWW5TVHVLWTktZlHSAcYBQVVfeXFMTkJ5X0VYS01lbWVrZzc1a1Z2MWJBNkUyaUZ2RGNQOER0dE0wU2xMa0xObEdsVzR4TE1UMmVyNVUyY184VXFxUjNld3RHTEtUQ2hMZlVleE9HTkhPY2ZobkYyRVNXWV9PM2Z3ZGxhYlJfVHBmZktSUllBenV0czVVa1RRcVpIMHZQYWFCejYyLTdhR0JaaFpVVGhyOFNrS2w5U0FEUHdNRmk2eWVRLTJvaTdXcHJkdlMzTThIQVluU1R1S1k5LWZR?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "MediaNews4U",
+                "title": "71% of Indian Business Leaders identify technology sovereignty as strategic priority: Deloitte",
+                "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdU8xSVN2UFkxMGtyaEQxQ2xaN0NQYi0tdnE3d2tfUDBGNXVrTVl1RHhCbmdoMUptRlNOQld2LUJtR1R0M3JucHRlbmRlcjNta2lORkIzSnZkclM3TExyQXZoQXdGS245OVJJd2JPY1RjSjlfTUFDV1VpcTlrX2dnQUhhMl9hcEt0cmY5SWVNU091emFjenNPNkRVZmZRRG5oS1NSTXAycnlWR3FuVTduMHRHMWhqcGl6LVdlWk1n?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deloitte",
+                "title": "Technology sovereignty moves to the boardroom, with 71 percent of Indian leaders flagging it as a strategic issue",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPYWVQRDFsOFBSaTF2bktSLTRFQzItTjZkUUZSRWRBWGdVeTRYZ3k0STZLZFI0YXgwbVBmaGNBSHRIWU9fX1Y2QlRsVlFZU3I1VmwyZEtYN0RKcUZlTnBvVGd4Q1R5ZjlJWkhaZ0hUZ0pMNGRBMkRNYjd4NmluS1ByZ0hMNXJ1cDhhMmhuUFdYUjkxcmgzYl8waG5KRlM3U2tyLTFfZHdnUEVZSFdPR0NwOEtieGtPMVc1Vzlid1lNaTZpOUlDWFdLdEVnLVU?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Deloitte states it as fact: “Technology sovereignty moves to the boardroom, with 71 percent of Indian leaders flagging it as a strategic…”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "MediaNews4U · Deloitte · BMI",
+          "sourceNames": [
+            "MediaNews4U",
+            "Deloitte",
+            "BMI",
+            "ET BrandEquity"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 3,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNUjA0dWZMWGtHQXg1cFg3cmp6cGxRWDF2cFJEbGRIOTNVemdGNmlRR19ZR3BHbnhvQWpXOWZ3dHIwWWhRSlkxc2NLbFNFSmpmOHhFSVBVaVdYZnItdkVmblRwU1lTYVRFS2pFaVZiSlZQZkdlc0tNV00ySXVOTnZTUDRRdHlIanpPOTdjY1N0bF9vTk5IQ0lCV181MkZRYW5KVkM5MERBeG8xRjhrdG8tcGUwVmMtc3BhTHk1WE5yV2Y4Rm8wWWZLeEI2MHVsOWZmU05BajkyTDJFT3BEbVBQX0ZEZ0dleGFDYWhpd0VKV0F1TXpOejM5UVJKZ0daUdIB_gFBVV95cUxNUjA0dWZMWGtHQXg1cFg3cmp6cGxRWDF2cFJEbGRIOTNVemdGNmlRR19ZR3BHbnhvQWpXOWZ3dHIwWWhRSlkxc2NLbFNFSmpmOHhFSVBVaVdYZnItdkVmblRwU1lTYVRFS2pFaVZiSlZQZkdlc0tNV00ySXVOTnZTUDRRdHlIanpPOTdjY1N0bF9vTk5IQ0lCV181MkZRYW5KVkM5MERBeG8xRjhrdG8tcGUwVmMtc3BhTHk1WE5yV2Y4Rm8wWWZLeEI2MHVsOWZmU05BajkyTDJFT3BEbVBQX0ZEZ0dleGFDYWhpd0VKV0F1TXpOejM5UVJKZ0daUQ?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdU8xSVN2UFkxMGtyaEQxQ2xaN0NQYi0tdnE3d2tfUDBGNXVrTVl1RHhCbmdoMUptRlNOQld2LUJtR1R0M3JucHRlbmRlcjNta2lORkIzSnZkclM3TExyQXZoQXdGS245OVJJd2JPY1RjSjlfTUFDV1VpcTlrX2dnQUhhMl9hcEt0cmY5SWVNU091emFjenNPNkRVZmZRRG5oS1NSTXAycnlWR3FuVTduMHRHMWhqcGl6LVdlWk1n?oc=5",
+              "source": "MediaNews4U",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPYWVQRDFsOFBSaTF2bktSLTRFQzItTjZkUUZSRWRBWGdVeTRYZ3k0STZLZFI0YXgwbVBmaGNBSHRIWU9fX1Y2QlRsVlFZU3I1VmwyZEtYN0RKcUZlTnBvVGd4Q1R5ZjlJWkhaZ0hUZ0pMNGRBMkRNYjd4NmluS1ByZ0hMNXJ1cDhhMmhuUFdYUjkxcmgzYl8waG5KRlM3U2tyLTFfZHdnUEVZSFdPR0NwOEtieGtPMVc1Vzlid1lNaTZpOUlDWFdLdEVnLVU?oc=5",
+              "source": "Deloitte",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQnlfRVhLTWVtZWtnNzVrVnYxYkE2RTJpRnZEY1A4RHR0TTBTbExrTE5sR2xXNHhMTVQyZXI1VTJjXzhVcXFSM2V3dEdMS1RDaExmVWV4T0dOSE9jZmhuRjJFU1dZX08zZndkbGFiUl9UcGZmS1JSWUF6dXRzNVVrVFFxWkgwdlBhYUJ6NjItN2FHQlpoWlVUaHI4U2tLbDlTQURQd01GaTZ5ZVEtMm9pN1dwcmR2UzNNOEhBWW5TVHVLWTktZlHSAcYBQVVfeXFMTkJ5X0VYS01lbWVrZzc1a1Z2MWJBNkUyaUZ2RGNQOER0dE0wU2xMa0xObEdsVzR4TE1UMmVyNVUyY184VXFxUjNld3RHTEtUQ2hMZlVleE9HTkhPY2ZobkYyRVNXWV9PM2Z3ZGxhYlJfVHBmZktSUllBenV0czVVa1RRcVpIMHZQYWFCejYyLTdhR0JaaFpVVGhyOFNrS2w5U0FEUHdNRmk2eWVRLTJvaTdXcHJkdlMzTThIQVluU1R1S1k5LWZR?oc=5",
+              "source": "BMI",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNUjA0dWZMWGtHQXg1cFg3cmp6cGxRWDF2cFJEbGRIOTNVemdGNmlRR19ZR3BHbnhvQWpXOWZ3dHIwWWhRSlkxc2NLbFNFSmpmOHhFSVBVaVdYZnItdkVmblRwU1lTYVRFS2pFaVZiSlZQZkdlc0tNV00ySXVOTnZTUDRRdHlIanpPOTdjY1N0bF9vTk5IQ0lCV181MkZRYW5KVkM5MERBeG8xRjhrdG8tcGUwVmMtc3BhTHk1WE5yV2Y4Rm8wWWZLeEI2MHVsOWZmU05BajkyTDJFT3BEbVBQX0ZEZ0dleGFDYWhpd0VKV0F1TXpOejM5UVJKZ0daUdIB_gFBVV95cUxNUjA0dWZMWGtHQXg1cFg3cmp6cGxRWDF2cFJEbGRIOTNVemdGNmlRR19ZR3BHbnhvQWpXOWZ3dHIwWWhRSlkxc2NLbFNFSmpmOHhFSVBVaVdYZnItdkVmblRwU1lTYVRFS2pFaVZiSlZQZkdlc0tNV00ySXVOTnZTUDRRdHlIanpPOTdjY1N0bF9vTk5IQ0lCV181MkZRYW5KVkM5MERBeG8xRjhrdG8tcGUwVmMtc3BhTHk1WE5yV2Y4Rm8wWWZLeEI2MHVsOWZmU05BajkyTDJFT3BEbVBQX0ZEZ0dleGFDYWhpd0VKV0F1TXpOejM5UVJKZ0daUQ?oc=5",
+              "source": "ET BrandEquity",
+              "feedImage": null,
+              "article": "https://brandequity.economictimes.indiatimes.com/amp/news/the-pitch-report/technology-sovereignty-a-strategic-priority-for-71-of-indian-business-leaders-report/136615564"
+            }
+          ],
+          "published": "2026-12-10T10:50:00.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 11.2,
+          "articlePhotoError": "MediaNews4U: the article declares no picture; Deloitte: the article declares no picture; BMI: the article declares no picture",
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: ET BrandEquity",
+            "license": "publisher",
+            "pageUrl": "https://brandequity.economictimes.indiatimes.com/amp/news/the-pitch-report/technology-sovereignty-a-strategic-priority-for-71-of-indian-business-leaders-report/136615564",
+            "query": "(the article)",
+            "url": "https://etimg.etb2bimg.com/thumb/msid-136615564,imgsize-82920,width-1200,height=627,resizemode-75/the-pitch-report/technology-sovereignty-a-strategic-priority-for-71-of-indian-business-leaders-report.jpg",
+            "size": "1200×627",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Technology sovereignty a strategic priority for 71% of Indian business leaders: Report”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Technology sovereignty a strategic priority for 71% of Indian business leaders: Report",
+          "files": [
+            "data/editions/2026-12-10-evening/tech/1/slide-1.jpg",
+            "data/editions/2026-12-10-evening/tech/1/slide-2.jpg",
+            "data/editions/2026-12-10-evening/tech/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-evening/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-evening/tech/1/alt.json",
+          "caption": "data/editions/2026-12-10-evening/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Adam Hollioake returns to Surrey as head coach",
+          "display": "Adam Hollioake returns to Surrey as head coach",
+          "original": "Adam Hollioake returns to Surrey as head coach",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "ESPNcricinfo",
+                "title": "Adam Hollioake returns to Surrey as head coach",
+                "link": "https://www.cricinfo.com/ci/content/story/1566387.html?ex_cid=OTC-RSS",
+                "owner": "The Walt Disney Company (ESPN)",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC Sport",
+                "title": "Hollioake leaves Kent to become Surrey head coach",
+                "link": "https://www.bbc.co.uk/sport/cricket/articles/cm8x0g5r2zzvo?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ESPNcricinfo · BBC Sport",
+          "sourceNames": [
+            "ESPNcricinfo",
+            "BBC Sport"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Walt Disney Company (ESPN)",
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "GB"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.cricinfo.com/ci/content/story/1566387.html?ex_cid=OTC-RSS",
+          "summary": "Former club captain is back at The Oval on multi-year deal, after two-year stint at Kent",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Former club captain is back at The Oval on multi-year deal, after two-year stint at Kent",
+            "Former England all-rounder Hollioake, 55, led Kent to promotion to Division One this year but has decided to return to The Oval, where he spent 11 years as a player and won three County Championship titles as skipper.",
+            "Hollioake said making the switch had been the \"most difficult cricketing decision of my life\" but the opportunity to return to his \"cricketing home\" was one he \"simply couldn't turn down\"."
+          ],
+          "readFrom": "BBC Sport",
+          "more": [
+            [
+              "After winning the County Championship in 2022, 2023, and 2024, Surrey finished as runners-up to Nottinghamshire in 2025 but endured a torrid 2026 campaign.",
+              "They briefly flirting with the prospect of relegation before ending the season in seventh with just two wins from their 14 matches, finishing 73 points adrift of champions Warwickshire.",
+              "Hollioake's departure from Canterbury follows two seasons of contrasting fortunes in charge."
+            ]
+          ],
+          "feedImage": "http://p.imgci.com/db/PICTURES/CMS/398000/398094.png",
+          "sources": [
+            {
+              "link": "https://www.cricinfo.com/ci/content/story/1566387.html?ex_cid=OTC-RSS",
+              "source": "ESPNcricinfo",
+              "feedImage": "http://p.imgci.com/db/PICTURES/CMS/398000/398094.png"
+            },
+            {
+              "link": "https://www.bbc.co.uk/sport/cricket/articles/cm8x0g5r2zzvo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC Sport",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2a66/live/f1c4b640-e740-11f1-802a-678be58471bb.jpg"
+            }
+          ],
+          "published": "2026-12-10T11:38:35.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: ESPNcricinfo",
+            "license": "publisher",
+            "pageUrl": "https://www.cricinfo.com/ci/content/story/1566387.html?ex_cid=OTC-RSS",
+            "query": "(the feed)",
+            "url": "http://p.imgci.com/db/PICTURES/CMS/398000/398094.png",
+            "size": "1400×868",
+            "edge": 1400,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Adam Hollioake returns to Surrey as head coach”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Boos turn to cheers for Cummins before NZ dig in",
+          "display": "Boos turn to cheers for Cummins before NZ dig in",
+          "original": "Boos turn to cheers for Cummins before NZ dig in",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC Sport",
+                "title": "Boos turn to cheers for Cummins before NZ dig in",
+                "link": "https://www.bbc.co.uk/sport/cricket/articles/c65y1z04y4mro?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Boos then, cheers now: Cummins changes Perth crowd's mood in one day - Watch",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/boos-then-cheers-now-pat-cummins-changes-perth-crowds-mood-in-one-day-watch/articleshow/136610430.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · BBC Sport",
+          "sourceNames": [
+            "Times of India",
+            "BBC Sport"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "GB"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/sport/cricket/articles/c65y1z04y4mro?at_medium=RSS&at_campaign=rss",
+          "summary": "Having been jeered when he emerged to bat on day one amid Australia's sandpaper scandal, Cummins was given a standing ovation when reaching his fifty in the morning session at Optus Stadium.",
+          "summaryFrom": "article",
+          "details": [
+            "Having been jeered when he emerged to bat on day one amid Australia's sandpaper scandal, Cummins was given a standing ovation when reaching his fifty in the morning session at Optus Stadium.",
+            "Resuming on 36, Cummins extended his partnership with day-one centurion Jack Clayton to 75 before edging seamer Kyle Jamieson to gully a ball after passing 50.",
+            "It helped Australia reach 379 before being dismissed, with debutant Clayton making 144."
+          ],
+          "readFrom": "BBC Sport",
+          "more": [
+            [
+              "The importance of Cummins' support for Clayton was then shown by New Zealand's resilience with the bat through the remaining 58 overs.",
+              "Despite losing captain Tom Latham in the first over - Mitchell Starc nicked off the left-hander to equal England legend James Anderson's record haul of 29 wickets in the first over - the Black Caps reached 148-2 at the close.",
+              "Opener Devon Conway and number three Henry Nicholls dug in for a stand of 139 in 53 overs - thwarting the Australia attack on a flat batting surface."
+            ]
+          ],
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3a3a/live/97b13b20-f47d-11f1-a11e-7d1d67700488.jpg",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/boos-then-cheers-now-pat-cummins-changes-perth-crowds-mood-in-one-day-watch/articleshow/136610430.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136611022,imgsize-112519.cms"
+            },
+            {
+              "link": "https://www.bbc.co.uk/sport/cricket/articles/c65y1z04y4mro?at_medium=RSS&at_campaign=rss",
+              "source": "BBC Sport",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3a3a/live/97b13b20-f47d-11f1-a11e-7d1d67700488.jpg"
+            }
+          ],
+          "published": "2026-12-10T10:30:37.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 7.95,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/boos-then-cheers-now-pat-cummins-changes-perth-crowds-mood-in-one-day-watch/articleshow/136610430.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136611022,imgsize-112519.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Boos turn to cheers for Cummins before NZ dig in”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Adam Hollioake returns to Surrey as head coach",
+          "files": [
+            "data/editions/2026-12-10-evening/sports/1/slide-1.jpg",
+            "data/editions/2026-12-10-evening/sports/1/slide-2.jpg",
+            "data/editions/2026-12-10-evening/sports/1/slide-3.jpg",
+            "data/editions/2026-12-10-evening/sports/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-evening/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-evening/sports/1/alt.json",
+          "caption": "data/editions/2026-12-10-evening/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Boos turn to cheers for Cummins before NZ dig in",
+          "files": [
+            "data/editions/2026-12-10-evening/sports/2/slide-1.jpg",
+            "data/editions/2026-12-10-evening/sports/2/slide-2.jpg",
+            "data/editions/2026-12-10-evening/sports/2/slide-3.jpg",
+            "data/editions/2026-12-10-evening/sports/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-evening/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-evening/sports/2/alt.json",
+          "caption": "data/editions/2026-12-10-evening/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "Omar Abdullah ‘campaigns’ for fellow Kashmiri Qazi Touqeer, shares detailed process on how to vote for him in Bigg Boss 20",
+          "display": "Omar Abdullah ‘campaigns’ for fellow Kashmiri Qazi Touqeer, shares detailed process on how to vote for him in Bigg Boss 20",
+          "original": "Omar Abdullah ‘campaigns’ for fellow Kashmiri Qazi Touqeer, shares detailed process on how to vote for him in Bigg Boss 20",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Omar Abdullah ‘campaigns’ for fellow Kashmiri Qazi Touqeer, shares detailed process on how to vote for him in Bigg Boss 20",
+                "link": "https://www.hindustantimes.com/entertainment/tv/omar-abdullah-campaigns-for-fellow-kashmiri-qazi-touqeer-shares-detailed-process-on-how-to-vote-for-him-in-bigg-boss-20-101796877066826.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Greater Kashmir",
+                "title": "“Every vote matters”: Omar Abdullah roots for Kashmir’s own Qazi Touqeer in Bigg Boss 20",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQRDRDclNrNTh3eGZ4US1pVnJZVUdjZ1JiWHdmdWZoellPeU9rTmFXX3dZR0NNbmxkV2M4TXhCWnVLaGRPMHo0WmNkNE43UVgwQjd5dUp1dDdVQXkzeDhPSDhUWmFqTkFOb2FvVHMyb1pQVEo2bFNyWWpzNXBOaFJXa3hoVUJWR3Vrd1BwcVZkbndWWmVEcE14QURtLXF6NHhJZC1oaVdBcVBOZGpBRGhnMjZJekVXQzJiLXhUVVk5TFgyRlo4ZHo4T2kyUTHSAdIBQVVfeXFMUEdNZlB0aUtYNHZtYzQyMnpUVWl4RERSTUtsX05jaHJhX2d2OFQyZDkyS2o3YjZseExXTGpkYWF1aEZiSFlRUFAtOGJFUlNLUmlfQmxxUGJST0hnSEF1OTluLTNvWnBfN0lYRC1qYW1ZT2F6bmJFX3JmYnFfRnFtTENVaGtxSk9XbG1XSmdyaVBoazlBSkYtX3VTQUR2aklteTlrV0NzZE52WWlZWnBpS0tYaDBhMzUzMjlEWEx5OHY3MFVEOFlWbFNRRHVYUDJQTkR3?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; Greater Kashmir reports it as somebody’s claim: ““Every vote matters”: Omar Abdullah roots for Kashmir’s own Qazi Touqeer in Bigg Boss 20”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Greater Kashmir · Hindustan Times",
+          "sourceNames": [
+            "Greater Kashmir",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "OmarAbdullah",
+              "url": "https://x.com/OmarAbdullah/status/2130868294987239926",
+              "page": "Hindustan Times",
+              "whose": "other",
+              "video": false,
+              "likes": 15970,
+              "text": "Please vote for Qazi Touqeer the undisputed star of Bigg Boss 20. Voting closes tomorrow at 10:00 AM &amp; every vote matters (who knows this better than a career politician 😊). Before you ask my fam",
+              "at": "2026-12-10T03:32:45.000Z"
+            }
+          ],
+          "link": "https://www.hindustantimes.com/entertainment/tv/omar-abdullah-campaigns-for-fellow-kashmiri-qazi-touqeer-shares-detailed-process-on-how-to-vote-for-him-in-bigg-boss-20-101796877066826.html",
+          "summary": "Jammu and Kashmir chief minister Omar Abdullah had earlier praised Qazi Touqeer’s singing and said he would vote for him to win Bigg Boss 20.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Jammu and Kashmir chief minister Omar Abdullah had earlier praised Qazi Touqeer’s singing and said he would vote for him to win Bigg Boss 20.",
+            "On Thursday, Omar took to social media to urge his followers to vote for Qazi in Bigg Boss, and even detailed the exact voting procedure.",
+            "On Thursday, Omar posted a note on X (now Twitter) in support of Qazi."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The J&K chief minister then detailed the exact step-by-step process for voting for Qazi.",
+              "“They call it a one-click vote, but it’s really a five-step process,” he quipped at the end.",
+              "Last month, Omar appeared on a podcast on Shubhankar Mishra's YouTube channel, where he revealed that, although he does not watch Bigg Boss, he is aware of Qazi Touqeer's participation in the show."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/10/1600x900/logo/Omar_Qazi_1793hz_1793677656720_mvhn_70_1796877173798_uF8E_1796877173924_ZWbm_ab6940c5-9b90-4a7a-ad65-5a0fc72597f6_MUWm.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQRDRDclNrNTh3eGZ4US1pVnJZVUdjZ1JiWHdmdWZoellPeU9rTmFXX3dZR0NNbmxkV2M4TXhCWnVLaGRPMHo0WmNkNE43UVgwQjd5dUp1dDdVQXkzeDhPSDhUWmFqTkFOb2FvVHMyb1pQVEo2bFNyWWpzNXBOaFJXa3hoVUJWR3Vrd1BwcVZkbndWWmVEcE14QURtLXF6NHhJZC1oaVdBcVBOZGpBRGhnMjZJekVXQzJiLXhUVVk5TFgyRlo4ZHo4T2kyUTHSAdIBQVVfeXFMUEdNZlB0aUtYNHZtYzQyMnpUVWl4RERSTUtsX05jaHJhX2d2OFQyZDkyS2o3YjZseExXTGpkYWF1aEZiSFlRUFAtOGJFUlNLUmlfQmxxUGJST0hnSEF1OTluLTNvWnBfN0lYRC1qYW1ZT2F6bmJFX3JmYnFfRnFtTENVaGtxSk9XbG1XSmdyaVBoazlBSkYtX3VTQUR2aklteTlrV0NzZE52WWlZWnBpS0tYaDBhMzUzMjlEWEx5OHY3MFVEOFlWbFNRRHVYUDJQTkR3?oc=5",
+              "source": "Greater Kashmir",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/tv/omar-abdullah-campaigns-for-fellow-kashmiri-qazi-touqeer-shares-detailed-process-on-how-to-vote-for-him-in-bigg-boss-20-101796877066826.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/10/1600x900/logo/Omar_Qazi_1793hz_1793677656720_mvhn_70_1796877173798_uF8E_1796877173924_ZWbm_ab6940c5-9b90-4a7a-ad65-5a0fc72597f6_MUWm.jpg"
+            }
+          ],
+          "published": "2026-12-10T04:44:34.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 6.9,
+          "articlePhotoError": "Greater Kashmir: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "chart",
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Omar Abdullah ‘campaigns’ for fellow Kashmiri Qazi Touqeer, shares detailed process on how to vote for him in Bigg Boss 20”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "Omar Abdullah ‘campaigns’ for fellow Kashmiri Qazi Touqeer, shares detailed process on how to vote for him in Bigg Boss 20",
+          "files": [
+            "data/editions/2026-12-10-evening/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-10-evening/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-10-evening/entertainment/1/slide-3.jpg",
+            "data/editions/2026-12-10-evening/entertainment/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-evening/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-evening/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-10-evening/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Allahabad HC orders withdrawal of Noida DM M…\" — The headline keeps this as somebody’s account; TheWire.in states it as fact: “Allahabad HC Quashes Satyam Vermas Detention, Orders UP Govt to Withdraw NSA Detention Powers From DM Medha…”.",
+    "INDIA: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
+    "INTERNATIONAL: \"Rainstorm kills four, including a child, in …\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INTERNATIONAL: \"Russian investigative journalist sentenced t…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INTERNATIONAL: \"Russian investigative journalist sentenced t…\" looks like a story you already posted today (“Russian nuclear plant blast killed scientists behind experimental military project: documents”). Posting it would be a second post about the same thing.",
+    "INTERNATIONAL: also carried by U.S. News & World Report — not counted as corroboration.",
+    "TECHNOLOGY: \"Technology sovereignty a strategic priority …\" — The headline keeps this as somebody’s account; Deloitte states it as fact: “Technology sovereignty moves to the boardroom, with 71 percent of Indian leaders flagging it as a strategic…”.",
+    "ENTERTAINMENT: \"Omar Abdullah ‘campaigns’ for fellow Kashmir…\" — The headline states this as fact; Greater Kashmir reports it as somebody’s claim: ““Every vote matters”: Omar Abdullah roots for Kashmir’s own Qazi Touqeer in Bigg Boss 20”.",
+    "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "Feeds that failed: gnews-sports: HTTP 429",
+    "9 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
