@@ -1153,6 +1153,44 @@ is built, tested when it is, and written up here when it lands.
    "X says, '…'"; a stock graphic with words in it; a caption cut off at a
    picture's edge.
 
+21. **Threads, with every post (2026-12-10).** The owner: "i want to start
+   posting on thread and facebook at the same time when we post on
+   instagram". One approval now means Instagram, then the Facebook Page
+   (item 17), then Threads — in that order, in the one step, and neither of
+   the other two can stop, delay or fail the Instagram post. *Built:*
+   `lib/threads.mjs` (what goes, the words, the asking), thirty lines in
+   `automation/publish.mjs`, `threadsId`/`threadsPermalink` in the record
+   beside Instagram's, and `threads-check.yml` (reads, cannot post; touch
+   `.github/threads-check-now`). A post's cards go as one Threads post of
+   pictures with each card's description; a Reel as a video; above them the
+   caption's own words, as many whole sentences as Threads' 500 characters
+   hold, without the line of hashtags. Nothing is reworded and nothing is
+   written for Threads. The round-up's Stories do not go: Threads has none.
+   *Its own key.* Threads does not take Instagram's, so — unlike the Page —
+   it did add a secret: `THREADS_ACCESS_TOKEN` (and `THREADS_USER_ID`, which
+   may be left unset: the account is then asked for by the key). It is read
+   by the one step that reads Instagram's and by the check, and a test
+   holds every other workflow to not being given it. Where it is not set
+   the publisher says once "Threads: not set up" and posts as it always
+   has. *What was confirmed on Meta's own pages that day, and what was
+   not,* is written at the top of `lib/threads.mjs`. Tested against a Meta
+   that is not Meta (`fixtures/fake-meta.mjs` now stands in for Threads
+   too): after Instagram and after the Page; an Instagram refusal sends
+   nothing; a Threads refusal changes nothing; no key is ever printed.
+   *Not working yet, and why:* there is no key until the owner makes one —
+   the app needs the Threads use case, the owner's Threads account added as
+   a tester, and a key with `threads_basic` and `threads_content_publish`.
+   A key lasts 60 days. *Next:* renewing the key from the weekly check
+   (Threads allows it once a key is a day old; putting the new one back
+   into the secret needs a credential this repository does not have, so for
+   now the check will only say how many days are left); "also on Threads"
+   on the app's Posted page; the pinned correction.
+   *The same morning, found while looking:* Instagram refuses every request
+   for a post's numbers — "(#10) Application does not have permission" —
+   so of 61 posts none has ever been measured and the ranking has learned
+   nothing. The key lacks `instagram_manage_insights`. One new key with
+   that and the three Page permissions puts right both that and item 17.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

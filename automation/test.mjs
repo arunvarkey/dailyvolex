@@ -9017,5 +9017,38 @@ ok('and the word above the headline follows the desk',
     && !S10.isJunk('Putin says Russia will take all of Zaporizhzhia at year-end news conference'));
 }
 
+/* ══ Threads: the caption's own words, as far as they fit ══════════ */
+{
+  const TH = await import('./lib/threads.mjs');
+  const head = 'Four Nipah deaths confirmed in Telangana, surveillance stepped up';
+  const off = 'Know someone who should see this? Send it to them.\nFollow @dailyvolex for more stories like this, hour by hour.';
+  const tags = '#dailyvolex #news #india #indianews';
+  const short = 'Officials confirmed that no fresh cases had been reported so far.';
+  const long = 'Officials confirmed that no fresh cases had been reported so far. Amid growing concerns, the Health Minister held a telephonic review with senior health officials to assess the prevailing situation and review the preventive measures being implemented to contain the possible spread of the virus. During the review, officials informed the Minister that around 30 people currently in quarantine had tested negative for Nipah virus. The Health Minister directed officials to ensure that all identified contacts remain under quarantine in accordance with prescribed protocols and undergo testing whenever required.';
+  const all = TH.textForThreads([head, short, off, tags].join('\n\n'));
+  ok('a caption that fits goes to Threads whole, without its line of hashtags',
+    all === [head, short, off].join('\n\n') && !all.includes('#'));
+  const cut = TH.textForThreads([head, long, off, tags].join('\n\n'));
+  ok('one that does not fit is cut at the end of a sentence, inside the limit, and nothing after the cut is taken',
+    new TextEncoder().encode(cut).length <= TH.TEXT_MOST && cut.startsWith(head + '\n\nOfficials confirmed that no fresh cases had been reported so far. Amid growing concerns')
+    && /[.]$/.test(cut) && !cut.includes('Follow @dailyvolex') && !cut.includes('#') && long.startsWith(cut.slice(head.length + 2)), cut.slice(-120));
+  ok('a headline that will not fit by itself gives no words, and an emoji is counted as its bytes',
+    TH.textForThreads('x'.repeat(501)) === '' && TH.textForThreads('🔴'.repeat(126)) === '' && TH.textForThreads('🔴'.repeat(125)) !== '');
+  ok('what goes to Threads: cards as one post of pictures, one card as a picture, a Reel as a video, a Story not at all',
+    TH.whatGoes({ kind: 'carousel', urls: ['a', 'b'] }).kind === 'carousel' && TH.whatGoes({ kind: 'carousel', urls: ['a'] }).kind === 'image'
+    && TH.whatGoes({ kind: 'reel', urls: ['a.mp4'] }).kind === 'video' && TH.whatGoes({ kind: 'carousel', as: 'story', urls: ['a'] }).kind === null
+    && TH.whatGoes({ kind: 'carousel', urls: [] }).kind === null);
+  const day = 86400, now = Date.parse('2026-12-10T00:00:00Z');
+  ok('whether the Threads key can post is said in words a person can act on',
+    TH.readiness({ me: { id: '1', username: 'dailyvolex' }, debug: { is_valid: true, scopes: ['threads_basic', 'threads_content_publish'], expires_at: now / 1000 + 40 * day }, now }).ready === true
+    && TH.readiness({ me: { id: '1', username: 'dailyvolex' }, debug: { is_valid: true, scopes: ['threads_basic', 'threads_content_publish'], expires_at: now / 1000 + 40 * day }, now }).days === 40
+    && /leave to post/.test(TH.readiness({ me: { id: '1' }, debug: { is_valid: true, scopes: ['threads_basic'] }, now }).why)
+    && /does not know this key/.test(TH.readiness({ me: null, debug: null, now }).why)
+    && /run out/.test(TH.readiness({ me: { id: '1' }, debug: { is_valid: true, scopes: TH.NEEDS, expires_at: now / 1000 - day }, now }).why)
+    && TH.readiness({ me: { id: '1', username: 'dailyvolex' }, debug: null, now }).ready === true);
+  ok('nothing Threads says back is printed with a key in it',
+    TH.redact('refused for access_token=ABCDEFGHIJ and again ABCDEFGHIJ', 'ABCDEFGHIJ') === 'refused for access_token=*** and again ***');
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

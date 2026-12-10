@@ -110,6 +110,8 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
       // Where it is on the Facebook Page, when it went there too
       // (lib/facebook.mjs): beside Instagram's, never in place of it.
       ...(post.facebook?.id ? { fbId: post.facebook.id, fbPermalink: post.facebook.permalink || null } : {}),
+      // …and on Threads (lib/threads.mjs), held to the same.
+      ...(post.threads?.id ? { threadsId: post.threads.id, threadsPermalink: post.threads.permalink || null } : {}),
       /* What the public page shows of it: the line the post's second card
          carried, and where the article itself is — the direct address at
          one of the newsrooms that carried it, where the link above may be

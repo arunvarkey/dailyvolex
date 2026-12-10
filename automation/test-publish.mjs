@@ -32,21 +32,23 @@ const reel = { id: 'india-1-clip', kind: 'video', of: 'india-1', section: 'india
   caption: `${W}/caption.txt`, alts: '', urls: [`${RAW}/clip.mp4`], cover: `${RAW}/clip-cover.jpg` };
 const story = { id: 'roundup-stories', kind: 'carousel', as: 'story', section: 'roundup', label: 'Today', digest: true,
   caption: `${W}/caption.txt`, alts: '', urls: [`${RAW}/slide-1.jpg`] };
-const TOKEN = 'ACCOUNT-TOKEN-0123456789', PAGE = 'PAGE-TOKEN-0123456789';
+const TOKEN = 'ACCOUNT-TOKEN-0123456789', PAGE = 'PAGE-TOKEN-0123456789', THREADS = 'THREADS-TOKEN-0123456789';
 
-function publish(kind, posts) {
+function publish(kind, posts, { threads = false, threadsUser = '' } = {}) {
   const log = join(ROOT, W, 'meta.log'), receipt = `${W}/published.json`;
   rmSync(log, { force: true }); rmSync(join(ROOT, receipt), { force: true });
   writeFileSync(join(ROOT, W, 'plan.json'), JSON.stringify({ posts }));
   const r = spawnSync(process.execPath, ['--import', './automation/fixtures/fake-meta.mjs', 'automation/publish.mjs',
     '--plan', `${W}/plan.json`, '--record', receipt], { cwd: ROOT, encoding: 'utf8',
-    env: { ...process.env, IG_USER_ID: 'IGUSER', IG_ACCESS_TOKEN: TOKEN, FAKE_META: kind, FAKE_META_LOG: log } });
+    env: { ...process.env, IG_USER_ID: 'IGUSER', IG_ACCESS_TOKEN: TOKEN, FAKE_META: kind, FAKE_META_LOG: log,
+      THREADS_ACCESS_TOKEN: threads ? THREADS : '', THREADS_USER_ID: threadsUser } });
   const calls = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
   let receipts = []; try { receipts = JSON.parse(readFileSync(join(ROOT, receipt), 'utf8')); } catch { /* none */ }
   return { status: r.status, out: `${r.stdout}\n${r.stderr}`, calls, receipts };
 }
 const at = (calls, path) => calls.findIndex(c => c.path === path);
 const toPage = calls => calls.filter(c => c.path.startsWith('page1'));
+const toThreads = calls => calls.filter(c => c.path.startsWith('threads:'));
 
 /* A person's credential that may post to the Page. */
 {
@@ -111,6 +113,66 @@ const toPage = calls => calls.filter(c => c.path.startsWith('page1'));
     r.out.slice(-300));
   const s = publish('user', [story]);
   ok('Stories are not put on Facebook yet, and say nothing false about it', s.status === 0 && toPage(s.calls).length === 0);
+}
+
+/* ── Threads: its own key, after Instagram and the Page, never instead ── */
+{
+  const r = publish('user', [cards]);
+  ok('with no key for Threads, nothing is asked of it, and that is said once', r.status === 0 && toThreads(r.calls).length === 0
+    && (r.out.match(/Threads: not set up/g) || []).length === 1 && !r.receipts[0].threads && !r.receipts[0].threadsError);
+  const two = publish('user', [cards, { ...cards, id: 'india-2' }]);
+  ok('…once in a run, not for every post', two.status === 0 && two.receipts.length === 2 && (two.out.match(/Threads: not set up/g) || []).length === 1);
+}
+{
+  const r = publish('user', [cards], { threads: true });
+  const first = r.calls.findIndex(c => c.path.startsWith('threads:'));
+  ok('with a key, the cards go to Threads after Instagram and after the Page', r.status === 0 && first > at(r.calls, 'IGUSER/media_publish')
+    && first > at(r.calls, 'media1') && first > at(r.calls, 'page1/feed'), r.out.slice(-400));
+  const items = r.calls.filter(c => c.path === 'threads:TH1/threads' && c.item === 'true');
+  const whole = r.calls.find(c => c.path === 'threads:TH1/threads' && c.type === 'CAROUSEL');
+  const publishIt = r.calls.find(c => c.path === 'threads:TH1/threads_publish');
+  const kids = whole ? whole.children.split(',') : [];
+  ok('each card is sent with its description, and the post is the cards together under the caption’s own words',
+    items.length === 2 && items[0].alt === 'The headline on a card.' && items[1].alt === 'Two lines of the report.' && items.every(c => c.type === 'IMAGE' && !c.text)
+    && kids.length === 2 && kids.every(id => /^tc\d+$/.test(id)) && kids[0] !== kids[1]
+    && whole.text === 'Bridge gives way in Morbi, 12 dead\n\nFollow @dailyvolex for more stories like this, hour by hour.'
+    && !!publishIt && /^tc\d+$/.test(publishIt.creation) && !kids.includes(publishIt.creation), JSON.stringify(whole || null).slice(0, 300));
+  ok('the line of hashtags is left off: Threads takes one topic, and they are not it', !!whole && !/#/.test(whole.text));
+  ok('Threads is asked in its own key’s name, and Instagram’s key never goes there',
+    toThreads(r.calls).length > 0 && toThreads(r.calls).every(c => c.who === 'threads') && r.calls.filter(c => !c.path.startsWith('threads:')).every(c => c.who !== 'threads'));
+  ok('where it is on Threads is written beside Instagram’s receipt', r.receipts[0].threads?.id === 'thpost1'
+    && r.receipts[0].threads.permalink === 'https://www.threads.net/@dailyvolex/post/AAA' && r.receipts[0].mediaId === 'media1' && r.receipts[0].facebook?.id === 'page1_post1');
+  ok('no credential is printed, Threads’ included', !r.out.includes(TOKEN) && !r.out.includes(PAGE) && !r.out.includes(THREADS) && !JSON.stringify(r.receipts).includes(THREADS));
+  const named = publish('user', [cards], { threads: true, threadsUser: 'TH1' });
+  ok('given the account’s number, it does not ask whose key it is', named.status === 0 && named.receipts[0].threads?.id === 'thpost1'
+    && !named.calls.some(c => c.path === 'threads:me'));
+}
+{
+  const r = publish('thfails', [cards], { threads: true });
+  ok('if Threads refuses, the Instagram post, the Page’s and the receipt stand, and the run does not fail',
+    r.status === 0 && r.receipts.length === 1 && r.receipts[0].mediaId === 'media1' && r.receipts[0].facebook?.id === 'page1_post1' && !r.receipts[0].threads
+    && /not a tester/.test(r.receipts[0].threadsError || '') && /Threads: this one did not go there/.test(r.out) && /not affected/.test(r.out), r.out.slice(-400));
+  ok('and what Threads said back is printed without the key it quoted', !r.out.includes(THREADS) && !JSON.stringify(r.receipts).includes(THREADS) && /access_token=\*\*\*/.test(r.out));
+  const nobody = publish('thnobody', [cards, { ...cards, id: 'india-2' }], { threads: true });
+  ok('a key Threads does not know is said once, and both posts go to Instagram', nobody.status === 0 && nobody.receipts.length === 2
+    && (nobody.out.match(/Threads: this one did not go there/g) || []).length === 1 && toThreads(nobody.calls).length === 1 && !nobody.out.includes(THREADS));
+}
+{
+  const r = publish('thslow', [cards], { threads: true });
+  const asks = r.calls.filter(c => /^threads:tc\d+$/.test(c.path));
+  ok('a post Threads is still working on is asked about again, and then published', r.status === 0 && asks.length === 2
+    && r.receipts[0].threads?.id === 'thpost1' && r.calls.findIndex(c => c.path === 'threads:TH1/threads_publish') > r.calls.lastIndexOf(asks[1]), r.out.slice(-300));
+}
+{
+  const r = publish('igfails', [cards], { threads: true });
+  ok('if Instagram refuses, nothing goes to Threads instead', r.status !== 0 && r.receipts.length === 0 && toThreads(r.calls).length === 0);
+  const film = publish('user', [reel], { threads: true });
+  const made = film.calls.find(c => c.path === 'threads:TH1/threads');
+  ok('a Reel goes to Threads as a video, with the words, from the address that serves it as one',
+    film.status === 0 && !!made && made.type === 'VIDEO' && /github\.io\/r\/data\/editions\/x\/india\/1\/clip\.mp4$/.test(made.file || '')
+    && /Bridge gives way/.test(made.text || '') && film.receipts[0].threads?.id === 'thpost1', film.out.slice(-300));
+  const s = publish('user', [story], { threads: true });
+  ok('the round-up’s Stories are not put on Threads, which has none', s.status === 0 && toThreads(s.calls).length === 0);
 }
 
 rmSync(join(ROOT, W), { recursive: true, force: true });

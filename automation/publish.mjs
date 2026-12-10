@@ -41,7 +41,11 @@ import { dirname } from 'node:path';
 
 import { sleepUntil } from './lib/wait.mjs';
 import { ALSO_ON_FACEBOOK, findPage, postToPage, whatGoes, redact as withoutSecrets } from './lib/facebook.mjs';
+import { ALSO_ON_THREADS, postToThreads, whatGoes as whatGoesToThreads } from './lib/threads.mjs';
 const GRAPH = 'https://graph.facebook.com/v21.0';
+// Threads is another service at another address, with a key of its own
+// (lib/threads.mjs).
+const THREADS = 'https://graph.threads.net/v1.0';
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);
@@ -51,8 +55,8 @@ function arg(name, fallback) {
 const FLAG = n => process.argv.includes(`--${n}`);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-async function graph(path, params, method = 'POST') {
-  const url = new URL(`${GRAPH}/${path}`);
+async function graph(path, params, method = 'POST', { base = GRAPH, name = 'Instagram API' } = {}) {
+  const url = new URL(`${base}/${path}`);
   const body = new URLSearchParams(params);
   const res = method === 'GET'
     ? await fetch(`${url}?${body}`)
@@ -65,7 +69,7 @@ async function graph(path, params, method = 'POST') {
     const e = json.error || {};
     // Report what Meta actually said; these errors are specific and the
     // guesswork otherwise costs hours.
-    throw new Error(`Instagram API ${res.status}: ${e.message || text}`
+    throw new Error(`${name} ${res.status}: ${e.message || text}`
       + (e.error_user_msg ? ` — ${e.error_user_msg}` : '')
       + (e.code ? ` [code ${e.code}]` : ''));
   }
@@ -115,6 +119,50 @@ async function alsoOnFacebook(spec, { userId, token, mediaId }) {
     if (thePage === undefined) thePage = null;       // the Page could not be asked for: not again this run
     console.warn(`Facebook: this one did not go there — ${said(e)}. The Instagram post is out and is not affected.`);
     try { await amendPublished(mediaId, { facebookError: said(e).slice(0, 300) }); } catch { /* the receipt is Instagram's */ }
+  }
+}
+
+/* The same post, on Threads — after Instagram has taken it, its receipt is
+ * written and the Page has been asked (lib/threads.mjs).
+ *
+ * Everything in here is caught. Threads has a key of its own; where there
+ * is none, that is said once in a run and nothing is asked. Whose account
+ * the key is for is asked once. What Threads says back is printed without
+ * a credential in it.
+ */
+let onThreads;        // undefined: not looked for yet · null: not to be posted to
+async function alsoOnThreads(spec, { token, mediaId }) {
+  if (!ALSO_ON_THREADS || onThreads === null) return;
+  const key = process.env.THREADS_ACCESS_TOKEN;
+  if (!key) {
+    onThreads = null;
+    console.log('Threads: not set up — there is no key for it here. The Instagram post is out and is not affected.');
+    return;
+  }
+  const goes = whatGoesToThreads(spec);
+  if (!goes.kind) { console.log(`Threads: not put there — ${goes.why}`); return; }
+  const ask = { base: THREADS, name: 'Threads' };
+  const get = (path, params) => graph(path, params, 'GET', ask);
+  const post = (path, params) => graph(path, params, 'POST', ask);
+  const said = e => withoutSecrets(String(e?.message || e), key, token);
+  try {
+    if (onThreads === undefined) {
+      const id = process.env.THREADS_USER_ID
+        || (await within(get('me', { fields: 'id,username', access_token: key }), 30000, 'asking Threads whose key it is')).id;
+      if (!id) throw new Error('Threads would not say whose key this is');
+      onThreads = { id: String(id), token: key };
+    }
+    // A film, from the address that serves it as one (as for Instagram).
+    const video = goes.kind === 'video' ? ((await sameFileOnTheSite(spec.urls[0])) || spec.urls[0]) : null;
+    const done = await within(postToThreads(onThreads, spec, { get, post, video }),
+      goes.kind === 'video' ? 420000 : 180000, 'posting to Threads');
+    if (done.skipped) { console.log(`Threads: not put there — ${done.skipped}`); return; }
+    console.log(`Threads: posted — ${done.permalink || done.id}`);
+    await amendPublished(mediaId, { threads: { id: done.id, permalink: done.permalink || null, postedAt: new Date().toISOString() } });
+  } catch (e) {
+    if (onThreads === undefined) onThreads = null;   // whose key it is could not be asked: not again this run
+    console.warn(`Threads: this one did not go there — ${said(e)}. The Instagram post is out and is not affected.`);
+    try { await amendPublished(mediaId, { threadsError: said(e).slice(0, 300) }); } catch { /* the receipt is Instagram's */ }
   }
 }
 
@@ -335,6 +383,8 @@ async function publishOne(spec, { userId, token, dryRun }) {
     console.log('caption:\n' + caption);
     if (ALSO_ON_FACEBOOK && whatGoes(spec).kind)
       console.log(`and then the same on the Facebook Page linked to the account (${whatGoes(spec).kind}), if the credential may post there`);
+    if (ALSO_ON_THREADS && whatGoesToThreads(spec).kind)
+      console.log(`and then the same on Threads (${whatGoesToThreads(spec).kind}), if there is a key for it`);
     return null;
   }
 
@@ -412,6 +462,9 @@ async function publishOne(spec, { userId, token, dryRun }) {
   // …and then the Facebook Page. After the receipt above, so that nothing
   // that happens there can lose it; and it throws nothing.
   await alsoOnFacebook(spec, { userId, token, mediaId: published.id });
+  // …and then Threads, which is held to the same: after, and it throws
+  // nothing.
+  await alsoOnThreads(spec, { token, mediaId: published.id });
 
   // A correction is attached to the post it corrects, so anyone who finds the
   // wrong post finds the correction with it. A new post on its own reaches

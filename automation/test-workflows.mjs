@@ -75,9 +75,30 @@ ok('exactly one step is given the Instagram secrets', secretSteps.length === 1, 
 ok('posting to the Facebook Page added no secret and no step', (() => {
   const text = fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8');
   const named = [...text.matchAll(/secrets\.([A-Z_]+)/g)].map(m => m[1]).filter(n => n !== 'GITHUB_TOKEN');
-  return [...new Set(named)].sort().join() === 'IG_ACCESS_TOKEN,IG_USER_ID' && !/FB_|FACEBOOK_/.test(text)
+  return [...new Set(named)].filter(n => !n.startsWith('THREADS_')).sort().join() === 'IG_ACCESS_TOKEN,IG_USER_ID' && !/FB_|FACEBOOK_/.test(text)
     && secretSteps.length === 1 && /publish\.mjs --plan/.test(secretSteps[0].run || '');
 })());
+/* Threads is another service with a key of its own (lib/threads.mjs), so it
+   did add a secret — and no step: its key is handed to the one step that is
+   handed Instagram's, written once, and to nothing else in this workflow. */
+ok('posting to Threads added its own key and no step: the one step that reads Instagram’s reads it, and nothing else does', (() => {
+  const text = fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8');
+  const named = [...new Set([...text.matchAll(/secrets\.([A-Z_]+)/g)].map(m => m[1]).filter(n => n !== 'GITHUB_TOKEN'))].sort().join();
+  const withThreads = Object.values(a?.jobs || {}).flatMap(j => j.steps || []).filter(st => JSON.stringify(st.env || {}).includes('THREADS_'));
+  return named === 'IG_ACCESS_TOKEN,IG_USER_ID,THREADS_ACCESS_TOKEN,THREADS_USER_ID'
+    && (text.match(/secrets\.THREADS_/g) || []).length === 2
+    && withThreads.length === 1 && withThreads[0] === secretSteps[0];
+})());
+ok('the Threads check reads and cannot post', (() => {
+  const text = fs.readFileSync(join(ROOT, '.github/workflows/threads-check.yml'), 'utf8');
+  const script = fs.readFileSync(join(ROOT, 'automation/threads-check.mjs'), 'utf8');
+  return !/publish\.mjs/.test(text) && !/IG_/.test(text) && /contents: read/.test(text) && !/contents: write|issues: write/.test(text)
+    && (text.match(/secrets\./g) || []).length === 1 && /secrets\.THREADS_ACCESS_TOKEN/.test(text)
+    && !/method:\s*'POST'|postToThreads|\bpost\(|threads_publish\b|\/threads['`]/.test(script);
+})());
+ok('no other workflow is given the Threads key', fs.readdirSync(join(ROOT, '.github/workflows'))
+  .filter(f => !['approve.yml', 'threads-check.yml'].includes(f))
+  .every(f => !/THREADS_/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'))));
 ok('the Facebook check reads and cannot post', (() => {
   const text = fs.readFileSync(join(ROOT, '.github/workflows/facebook-check.yml'), 'utf8');
   const script = fs.readFileSync(join(ROOT, 'automation/facebook-check.mjs'), 'utf8');

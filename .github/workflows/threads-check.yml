@@ -1,0 +1,33 @@
+name: Threads check
+
+# The owner asked for posts to go to Threads as well as to Instagram.
+# Threads has a key of its own. Whether the one that has been saved works —
+# whose account it is for, what it was given leave to do, how long it has
+# left — is asked here, and said without a secret in it.
+#
+# IT READS. It posts nothing: this workflow never runs the publisher, and
+# "Publish on approval" is still the only one that does.
+#
+# Touch .github/threads-check-now and push.
+
+on:
+  push:
+    paths: ['.github/threads-check-now']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ask what the key can do
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: node automation/threads-check.mjs

@@ -481,6 +481,11 @@ jobs:
         env:
           IG_USER_ID:      ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          # Threads has a key of its own (lib/threads.mjs). Read here and
+          # nowhere else; where it is not set the publisher says so once and
+          # posts to Instagram as it always has.
+          THREADS_USER_ID:      ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
         run: node automation/publish.mjs --plan work/plan.json --schedule work/schedule.json
 
       # The record outlives the day: the next run reads it to avoid

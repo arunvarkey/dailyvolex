@@ -9,6 +9,11 @@
  *   nopage     a credential that can see no Page
  *   fbfails    the Page refuses the post
  *   igfails    Instagram refuses to publish
+ *   thfails    Threads refuses to publish
+ *   thslow     Threads says a container is in progress, once, before it is ready
+ *   thnobody   Threads does not know the key
+ * Threads is there at all only when THREADS_ACCESS_TOKEN is set, as it is
+ * for the publisher (lib/threads.mjs): a separate service with its own key.
  * Every request is written to FAKE_META_LOG, with which credential it
  * carried by name — never the credential.
  */
@@ -18,6 +23,9 @@ const KIND = process.env.FAKE_META || 'user';
 const LOG = process.env.FAKE_META_LOG || 'work/fake-meta.log';
 const IG = process.env.IG_ACCESS_TOKEN, PAGE = 'PAGE-TOKEN-0123456789';
 const G = 'https://graph.facebook.com/v21.0/';
+const T = 'https://graph.threads.net/v1.0/';
+const TH = process.env.THREADS_ACCESS_TOKEN;
+let asked = 0;
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 const refuse = (message, code = 200) => json({ error: { message, code } }, 400);
 let n = 0;
@@ -25,6 +33,25 @@ let n = 0;
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(String(input));
   const method = (init.method || 'GET').toUpperCase();
+  if (String(input).startsWith(T)) {
+    // Threads: its own address, its own key. Every request is written down
+    // with "threads:" before its path, and never the key.
+    const path = url.pathname.slice('/v1.0/'.length);
+    const params = method === 'GET' ? url.searchParams : new URLSearchParams(String(init.body || ''));
+    const token = params.get('access_token');
+    const who = token === TH ? 'threads' : token === IG ? 'account' : 'unknown';
+    appendFileSync(LOG, JSON.stringify({ method, path: `threads:${path}`, who, keys: [...params.keys()].filter(k => k !== 'access_token').sort(),
+      type: params.get('media_type') || undefined, text: params.get('text') || undefined, alt: params.get('alt_text') || undefined,
+      item: params.get('is_carousel_item') || undefined, children: params.get('children') || undefined,
+      file: params.get('video_url') || params.get('image_url') || undefined, creation: params.get('creation_id') || undefined }) + '\n');
+    if (token !== TH) return refuse('Invalid OAuth access token - Cannot parse access token', 190);
+    if (path === 'me') return KIND === 'thnobody' ? refuse(`Error validating access token access_token=${token}`, 190) : json({ id: 'TH1', username: 'dailyvolex' });
+    if (path === 'TH1/threads') return json({ id: `tc${++n}` });
+    if (/^tc\d+$/.test(path)) return json({ status: KIND === 'thslow' && ++asked === 1 ? 'IN_PROGRESS' : 'FINISHED' });
+    if (path === 'TH1/threads_publish') return KIND === 'thfails' ? refuse(`The user is not a tester for access_token=${token}`, 10) : json({ id: 'thpost1' });
+    if (path === 'thpost1') return json({ id: 'thpost1', permalink: 'https://www.threads.net/@dailyvolex/post/AAA' });
+    return refuse(`the fake Threads has no ${path}`, 1);
+  }
   if (!String(input).startsWith(G)) {
     // A card or a film, asked for to see that it can be reached.
     const film = /\.mp4$/.test(url.pathname);
