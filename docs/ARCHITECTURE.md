@@ -1212,6 +1212,32 @@ is built, tested when it is, and written up here when it lands.
    the desks make turned inward — the headline a card wears must share its
    subject with the article its lines were read from — and that is next.
 
+   *The 2, 3 and 4 pm additions of 2026-12-10, a breaking story and the
+   round-up* — read together at 4:25 pm, because the 2:12 pm read was lost
+   to a restart of the reader and the hourly check after it was lost the
+   same way. Twenty-nine stories; eleven off, thirteen corrected. Nothing
+   had been lined up from them in the gap, which was luck. Rules: on the
+   sports and entertainment desks a headline that is what somebody said to
+   an interviewer is not offered (`isSomebodysSaying`; seven of the 47
+   stories those desks had offered, all seven talk); "What's next?" and a
+   newspaper's "briefing" are explainers; an attempt at self-harm is
+   refused with its method, as a suicide's was; and a line whose weekday
+   and date cannot both be right ("on Tuesday (December 10)", a Thursday)
+   is refused (`dayAndDateDisagree`). Found and NOT yet mended: one Nobel
+   lecture was offered on two desks two hours apart — the two headlines
+   share the laureate's name, which the test counts as a subject only
+   while it is in two to four of the day's headlines; on the day of the
+   ceremony it was in more. A name that is in MANY headlines on one day is
+   the day's biggest story, which is exactly when it is offered twice. And
+   "Britain secures $717 million in India deals" was offered after
+   "India-UK Trade Ties Get £500 Million Boost" had been posted: one
+   announcement, two currencies, two names for one country. Still by
+   reading, too: a caption strip along the bottom of a picture; a drawn
+   robot; one newsroom's headline over another's story (again — the truce
+   over Beijing's conference); a company's position on a rule that binds
+   it. The gap itself is the lesson that matters most: the reader is one
+   session that restarts, and nothing stands in for it.
+
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
    instagram". One approval now means Instagram, then the Facebook Page

@@ -146,9 +146,30 @@ const A_PASSER_BY = new RegExp('^["“‘\'(]?(?:(?:One|Another|A|Some|Several|M
   + '(?:wrote|said|commented|warned|added|joked|quipped|asked|pointed|reacted|remarked|posted|tweeted|questioned|criticised|criticized'
   + '|praised|called|felt|noted|claimed|argued|demanded|wondered|slammed|hailed|were quick|was quick|expressed|urged|shared|replied)\\b');
 /* Whole, plain, and the story's own. */
+/* A weekday and a date that cannot both be right: "…razed down his house
+   with a bulldozer on Tuesday (December 10)." was on an extra card on
+   Thursday 10 December 2026. One of the two is the newsroom's slip, the
+   card cannot tell which, and it is not the card's to mend. The year is
+   the one given, or else whichever of this year and its neighbours the
+   weekday fits — only a date that fits none of them is refused. */
+const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const DAY_AND_DATE = /\b(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day,?\s*\(\s*(?:(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})|(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?)(?:,?\s*((?:19|20)\d{2}))?\s*\)/g;
+export function dayAndDateDisagree(s, now = new Date()) {
+  for (const m of String(s || '').matchAll(DAY_AND_DATE)) {
+    const day = DAYS.findIndex(d => d.startsWith(m[1].toLowerCase()));
+    const month = MONTHS.indexOf((m[2] || m[5]).toLowerCase());
+    const date = Number(m[3] || m[4]);
+    const years = m[6] ? [Number(m[6])] : [0, -1, 1].map(d => now.getUTCFullYear() + d);
+    if (!years.some(y => new Date(Date.UTC(y, month, date)).getUTCDay() === day)) return true;
+  }
+  return false;
+}
+
 export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   const t = String(s || '');
   if (t.length < min || t.length > max) return false;
+  if (dayAndDateDisagree(t)) return false;
   if (/(…|\.\.\.)["”’')\]]*$/.test(t) || /\?["”’')\]]*$/.test(t)) return false;   // a teaser; a hook
   if (!/^["“‘'(]?[A-Z0-9₹$£€]/.test(t)) return false;                              // starts like a sentence
   if (t.split(/\s+/).length < 7) return false;
@@ -176,6 +197,9 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
      breaking card on 2026-12-10. That a person died, where, and what is
      being inquired into is the news; the method is what every guideline on
      reporting suicide asks a publisher to leave out. */
+  // (…or of an attempt at it: "While speaking, Lande tried to strangle
+  // himself with a black scarf…" was on an extra card on 2026-12-10.)
+  if (/\b(?:strangl(?:e|ed|ing)|hang(?:ing)?|chok(?:e|ed|ing)|immolat(?:e|ed|ing)|stab(?:bed|bing)?|poison(?:ed|ing)?)\s+(?:himself|herself|themselves)\b/.test(t)) return false;
   if (/\b(?:hanged|hung)\s+(?:himself|herself|themselves)\b|\bfound\s+hanging\b|\b(?:died|death|suicide)\s+by\s+hanging\b|\bconsum(?:ed|ing)\s+(?:poison|pesticide)\b|\bjumped\s+to\s+(?:his|her|their)\s+death\b|\bshot\s+(?:himself|herself)\b|\bslit\s+(?:his|her)\s+(?:wrists?|throat)\b|\bset\s+(?:himself|herself)\s+(?:on\s+fire|ablaze)\b/i.test(t)) return false;
   // A whole sentence in quotation marks and nobody saying it: a pull-quote.
   if (/^["“][^"“”]*["”]$/.test(t)) return false;

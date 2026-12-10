@@ -14,7 +14,7 @@
 
 import { passedOn as hasReason } from './share.mjs';
 import { onBeat, placesFor } from './beat.mjs';
-import { documentFrequency, sharesSubject, oneStoryToldTwice } from './select.mjs';
+import { documentFrequency, sharesSubject, oneStoryToldTwice, isSomebodysSaying } from './select.mjs';
 
 /* Ordered by prominence, the way a front page is: Top first, then home news,
    then the world, then the rest. The order here is the order the posts are
@@ -559,6 +559,8 @@ export function sortIntoDesks(ranked, {
         if (c.tier === 'minor' && !(!PLACE_DESKS.has(desk.id) && t !== 'crypto'
                                     && (c.sources || 0) >= SUBJECT_MINOR_SOURCES)) continue;
         if (desk.id === 'entertainment' && (c.sources || 0) < ENTERTAINMENT_SOURCES) continue;
+        // What somebody said to an interviewer is not the desk's news.
+        if ((desk.id === 'sports' || desk.id === 'entertainment') && isSomebodysSaying(c.lead.title, desk.id)) continue;
         // The caps are for the desks named after places. A subject's own
         // desk is all that subject, which is the point of it.
         if (PLACE_DESKS.has(desk.id)) {

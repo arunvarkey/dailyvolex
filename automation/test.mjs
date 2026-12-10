@@ -9047,6 +9047,26 @@ ok('and the word above the headline follows the desk',
     && !S10.standsOnOneNewsroom('Bus cuts will isolate villages, council hears', ['BBC News'])
     && S10.standsOnOneNewsroom('ChatGPT spots man is having stroke in chat about tech support', ['BBC News'])
     && S10.standsOnOneNewsroom('Rohan Bopanna appointed India\'s Davis Cup captain, replaces Rohit Rajpal', ['Times of India']));
+  ok('an interview is not the sports desk’s news, an explainer is not a report, and a Tuesday that was a Thursday is not a line',
+    S10.isSomebodysSaying('The natural landscape has changed to T20 cricket: Jonny Bairstow', 'sports')
+    && S10.isSomebodysSaying('‘When you fail, you learn and move on’: Kuldeep Yadav on dealing with setbacks', 'sports')
+    && S10.isSomebodysSaying('Novak Djokovic won’t break all-time tennis Grand Slam record: Rafael Nadal', 'sports')
+    && S10.isSomebodysSaying('Suriya is Tamil cinema\'s biggest star after Rajinikanth and Kamal Haasan, says producer Elred', 'entertainment')
+    && !S10.isSomebodysSaying('KL Rahul set to replace Axar Patel as DC captain in IPL 2027: Report', 'sports')
+    && !S10.isSomebodysSaying('Henry out of second Test with disc injury, says New Zealand coach', 'sports')
+    && !S10.isSomebodysSaying('WFI suspends Vinesh Phogat for six months over Paris Olympics disqualification', 'sports')
+    && !S10.isSomebodysSaying('India Vs South Africa: Rain Delays Toss', 'sports')
+    && !S10.isSomebodysSaying('Adam Hollioake returns to Surrey as head coach', 'sports')
+    && S10.isJunk('Germany’s far-right AfD now has a state government: What’s next?')
+    && S10.isJunk('Thursday briefing: In one German state, the far-right AfD is now in power – what happens next?')
+    && !S10.isJunk('South Korea parliament votes to impeach Supreme Court chief justice')
+    && !S10.isJunk('Next year seen as Earth\'s hottest yet, UK weather office says')
+    && D10.dayAndDateDisagree('The Indore Municipal Corporation (IMC) also razed down his house with a bulldozer on Tuesday (December 10).', new Date('2026-12-10T12:00:00Z'))
+    && !D10.dayAndDateDisagree('The framework was released on Wednesday (December 9, 2026) by Canadian Foreign Minister Anita Anand.', new Date('2026-12-10T12:00:00Z'))
+    && !D10.dayAndDateDisagree('On Monday (December 7) around 2 p.m., the girl had gone to buy a snack at a neighbouring shop.', new Date('2026-12-10T12:00:00Z'))
+    && !D10.dayAndDateDisagree('The hearing was held on Friday (January 1) after the court reopened.', new Date('2026-12-30T12:00:00Z'))   // next year's January
+    && !D10.standsOnACard('While speaking, Lande tried to strangle himself with a black scarf, prompting the Chair to intervene and advise him against the act.')
+    && D10.standsOnACard('Speaking in the assembly, Shiv Sena MLA Dilip Lande accused the government of trying to subject farmers in Bhor and Rajgad in Pune district to injustice.'));
   ok('a fight’s press conference, a market at one hour, a year-end list and a figure kept back are not offered on one newsroom’s word',
     S10.isJunk('Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss')
     && S10.isJunk('Tyson Fury wins coin toss during face-off with Anthony Joshua')

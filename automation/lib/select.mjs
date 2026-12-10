@@ -194,6 +194,11 @@ const JUNK = [
   // …and a speech that is "set to" be made: "Putin is set to hold his annual
   // year-end news conference" (2026-12-10).
   /\bset to (?:hold|host|address|deliver|give)\b[^.]{0,60}\b(?:news conference|press conference|speech|address|rally|summit|briefing)\b/i,
+  // …and a piece that explains instead of reporting: "Germany's far-right
+  // AfD now has a state government: What's next?" was offered as WORLD on
+  // 2026-12-10, two days after the swearing-in, with a newspaper's morning
+  // briefing counted as its second newsroom.
+  /\bwhat(?:'|’)?s next\??\s*$|\bwhat (?:happens|comes) next\??\s*$|\bwhat (?:we know(?: so far)?|to know|you need to know)\b|^(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|Morning|Evening|Daily|Weekend) briefing\b/i,
   // …and a ruling a court has not yet given: "US Court To Decide Today If
   // Luigi Mangione's State Trial Can Go Forward" and "Salman Rushdie stabber
   // to get federal sentence in US court" were both offered at noon on
@@ -1686,6 +1691,27 @@ const WHAT_IT_IS_HOPED = /\bto (?:strengthen|boost|enhance|promote|improve|benef
    treasure trove: The scientific wonders of 2026" was offered as SCIENCE in
    December, with nothing under it. Every newsroom writes one; none is news. */
 const THE_YEAR_LOOKED_BACK_ON = /\b(?:wonders|moments|stories|highlights|discoveries|breakthroughs|trends|lessons|winners|losers|best|worst|biggest|searches|words?|names|songs|films|movies|books|shows|memes|gadgets|top\s+\d+|\d+\s+(?:things|ways|moments|stories))\b[^.]{0,40}\bof\s+(?:the\s+year|20\d\d)\b|\b(?:year[- ]ender|year in review|yearender|looking back at 20\d\d|20\d\d in review|rewind 20\d\d)\b|\b(?:Google|IMDb|Spotify|YouTube|Forbes|Time)(?:'|’)s\s+(?:20\d\d|annual|year[- ]end)\b[^.]{0,40}\b(?:list|rankings?|wrapped|search(?:es)?)\b|\b20\d\d\s+list\b/i;
+/* On the sports and entertainment desks, a headline that is what somebody
+   said to an interviewer is talk, however many newsrooms carried the
+   interview: "The natural landscape has changed to T20 cricket: Jonny
+   Bairstow", "‘When you fail, you learn and move on’: Kuldeep Yadav on
+   dealing with setbacks", "Suriya is Tamil cinema's biggest star…, says
+   producer Elred" were all offered on 2026-12-10. Seven of the 47 stories
+   those desks had offered were this, and all seven were talk. (Not "…:
+   Report", and not a headline with every word capitalised, where a colon
+   is followed by capitals whatever it says. ", says" counts only on the
+   entertainment desk: in sport it is as often a coach on an injury.) */
+const NOT_A_SPEAKER = 'Reports?|Sources?|Police|Court|Officials?|Study|Survey|Poll|Data|Watch|Video|Photos|Pics|Explained|Live|Updates?';
+const ENDS_ON_A_NAME = new RegExp(':\\s*(?!(?:' + NOT_A_SPEAKER + ')\\b)(?:[A-Z][\\w.\'’-]+\\s+){1,2}[A-Z][\\w.\'’-]+\\s*$');
+const A_QUOTE_AND_WHO = /^[‘'"“][^‘'"“”’]{12,}[’'"”]\s*:\s*(?:[A-Z][\w.'’-]+\s+){1,3}on\s/;
+const inTitleCase = t => { const w = String(t).split(/\s+/).filter(x => /^[A-Za-z]/.test(x)); return w.filter(x => /^[A-Z]/.test(x)).length / Math.max(1, w.length) > 0.7; };
+export function isSomebodysSaying(title, desk = '') {
+  const t = String(title || '');
+  if (A_QUOTE_AND_WHO.test(t)) return true;
+  if (desk === 'entertainment' && /,\s*says\s/.test(t)) return true;
+  return !inTitleCase(t) && ENDS_ON_A_NAME.test(t);
+}
+
 /* What a hospital's board, a council or a committee was told at its
    meeting is the local paper's beat: "Hospital gynaecology service
    problematic, board told" was offered as HEALTH on 2026-12-10, from one
