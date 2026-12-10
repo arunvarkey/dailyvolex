@@ -8989,6 +8989,24 @@ ok('and the word above the headline follows the desk',
     && V10.standfirst('It underscored the uncertainty among military leaders at that point about what outcome Trump was seeking as the US and Israel rushed to war.') === ''
     && V10.standfirst('The slowdown likely reflects portfolio rebalancing rather than a broader retreat from equities, industry executives said.') !== ''
     && V10.standfirst('It was the first time the court had sat on a Sunday, the registrar said in a statement issued later.') !== '');
+  ok('a first line that says “also” or “added” leans on a sentence left behind, and “per the news outlet” is another newsroom retold',
+    V10.standfirst('The obituaries also revealed that six people were killed in the blast on December 3, higher than the figure of five given by Russian officials.') === ''
+    && V10.standfirst('The framework added that the relationship, "guided" by the renewed "Canada-India Strategic Partnership", will see both New Delhi and Ottawa advancing the relationship across several areas') === ''
+    && V10.standfirst('Justice Bhuyan also lamented the state of affairs at human rights commissions') === ''
+    && V10.standfirst('Huang will also not receive any cash bonuses or new stock awards through the end of the fiscal year, the company said.') === ''
+    && V10.standfirst('The Wrestling Federation of India has ratified a disciplinary committee’s decision to suspend Vinesh Phogat for six months.') !== ''
+    && V10.standfirst('The company added 500 engineers to its Bengaluru office in the quarter, taking its headcount there past 4,000.') !== ''
+    && V10.standfirst('Trade ties between India and the UK have received a fresh boost, with Britain announcing agreements worth more than £500 million.') !== ''
+    && V10.citesANewsroom('DataOne plans to switch from gas generators to fuel cells to make their data centre less noisy, per the news outlet.')
+    && V10.citesANewsroom('Microsoft told ARSTechnica that the company expects suppliers and partners to comply with legal regulations.')
+    && V10.citesANewsroom('He told The Verge that the launch had been delayed by a month.')
+    && V10.citesANewsroom('The actor told Variety that filming would begin in March.')
+    && V10.citesANewsroom('The newspaper reported that two officers had been suspended.')
+    && !V10.citesANewsroom('Kharge told Congress leaders to closely monitor the delimitation process across all states.')
+    && !V10.citesANewsroom('The firm told the agency that it would appeal against the order within a month.')
+    && !V10.citesANewsroom('The Information Technology Ministry said the rules would be notified this month.')
+    && !V10.citesANewsroom('A wide variety of crops failed after the floods, the state government said.')
+    && !V10.citesANewsroom('The deadline was extended to December 31 after banks asked for more time.'));
   ok('a fight’s press conference, a market at one hour, a year-end list and a figure kept back are not offered on one newsroom’s word',
     S10.isJunk('Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss')
     && S10.isJunk('Tyson Fury wins coin toss during face-off with Anthony Joshua')

@@ -121,6 +121,7 @@ export function firstSentence(text, { min = 40, max = 240 } = {}) {
  * cannot end anything. A feed that truncates mid-word with no mark at all
  * cannot be told apart from here, which is why the unterminated case is held
  * to a shorter length than a feed's cut-off point tends to be. */
+const LEANS_AS_A_FIRST_LINE = /^(?:["“‘'(]?\S+\s+){1,5}(?:also\b|(?:added|adds)(?:\s+that\b|,))/;
 export function standfirst(text, { min = 40, max = 240 } = {}) {
   /* A standfirst that opens "It underscored…" is leaning on the headline
      above it — its own newsroom's, which is not always the one on the card.
@@ -128,6 +129,13 @@ export function standfirst(text, { min = 40, max = 240 } = {}) {
      of a second card on 2026-12-10, under another newsroom's headline that
      never said what "it" was. */
   if (/^["“‘'(]?(?:It|This|That|These|Those)\s+(?:also\s+)?(?:underscored|underlined|highlighted|showed|shows|reflected|reflects|illustrated|suggested|suggests|marked|marks|followed|follows|came|comes|means|meant)\b/.test(plainText(text))) return '';
+  /* …and so is one that says somebody "also" did a thing, or "added" it:
+     the sentence it adds to was left in the article. "The obituaries also
+     revealed that six people were killed…" opened a second card on
+     2026-12-10 that had not yet said there were obituaries, and "The
+     framework added that the relationship…" another. Five first lines in
+     275 opened so, and every one of the five leaned. */
+  if (LEANS_AS_A_FIRST_LINE.test(plainText(text))) return '';
   const whole = firstSentence(text, { min, max });
   if (whole) return whole;
   const t = plainText(text);
@@ -235,6 +243,10 @@ const CITED = ['Xinhua', 'Reuters', 'AFP', 'Agence France-Presse', 'Associated P
   'Tasnim', 'Press TV', 'Al Arabiya', 'Arab News', 'Gulf News', 'Khaleej Times', 'The Telegraph',
   'The Independent', 'Daily Mail', 'MSNBC', 'USA Today', 'Los Angeles Times', 'The Economist', 'Der Spiegel',
   'Le Monde', 'Semafor', 'The Atlantic', 'ProPublica',
+  // The trade press an article is retold from: "Microsoft told ARSTechnica
+  // that the company expects suppliers…" was on an extra card, 2026-12-10.
+  'Ars Technica', 'ArsTechnica', 'ARSTechnica', 'The Verge', 'TechCrunch', 'Engadget', '404 Media',
+  'Business Insider', 'Gizmodo', 'ZDNet', 'CNET', 'The Hollywood Reporter', 'ESPNcricinfo', 'Cricbuzz', 'TMZ',
   // A newspaper's initials are its name: "…confirmed the development to HT."
   'HT', 'TOI', 'TNIE', 'TOISA'];
 const CITED_RE = new RegExp(`(^|[^A-Za-z0-9])(${CITED
@@ -244,7 +256,7 @@ const CITED_RE = new RegExp(`(^|[^A-Za-z0-9])(${CITED
    one as a source: "told PTI", "PTI reported", "news agency PTI", "(AP)".
    An article quotes its wire in the second paragraph more often than not,
    and until articles were read there was no second paragraph to quote it. */
-const ALSO_A_WORD = '(?:PTI|AP|UNI)';
+const ALSO_A_WORD = '(?:PTI|AP|UNI|Wired|Forbes|Fortune|Variety|Deadline|Mint|The Athletic|The Information)';
 const CITED_AS_A_SOURCE = new RegExp(
   /* ("According to PTI, Sharma said in a statement…" was a card's third
      line on 2026-12-09: the words were here, in small letters, and a
@@ -283,9 +295,18 @@ const CITED_BY_ITS_NAME = new RegExp(
   + `|\\b${ON_AIR}\\s+(?:said|says|reported|reports|quoted|cited|wrote|learned|has learned|has reported)\\b`
   + `|\\b(?:[Aa]ccording to|told|tells|[Cc]iting|cited by|reported by|quoted by|interview with)\\s+(?:the\\s+)?${ON_AIR}\\b`
   + `|[:,–—-]\\s*${ON_AIR}(?:\\s+reports?)?\\s*$`);
+/* …or by no name at all: "DataOne plans to switch from gas generators to
+   fuel cells…, per the news outlet." closed an extra card on 2026-12-10.
+   Whichever outlet it was, the line is somebody else's reporting retold.
+   (Not "told the agency", which is as often the police; and not "The
+   broadcaster said it would appeal", where the broadcaster is the story.) */
+const CITED_AS_THE_OUTLET = new RegExp(
+  '\\b(?:per|as per|[Aa]ccording to|told|quoted by|cited by|reported by)\\s+the\\s+(?:news\\s+)?(?:outlet|publication|portal|daily|newspaper|magazine|broadcaster)\\b'
+  + '|\\b[Tt]he\\s+(?:news\\s+)?(?:outlet|publication|newspaper|daily|magazine|broadcaster)\\s+(?:reported|reports|quoted)\\b');
 export function citesANewsroom(line) {
   const text = String(line || '');
-  return CITED_RE.test(text) || CITED_AS_A_SOURCE.test(text) || CITED_BY_KIND.test(text) || CITED_BY_ITS_NAME.test(text);
+  return CITED_RE.test(text) || CITED_AS_A_SOURCE.test(text) || CITED_BY_KIND.test(text) || CITED_BY_ITS_NAME.test(text)
+    || CITED_AS_THE_OUTLET.test(text);
 }
 
 export function standfirstFor(candidates, headline, { avoid = [], statements = false } = {}) {

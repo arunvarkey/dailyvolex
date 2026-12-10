@@ -1153,6 +1153,26 @@ is built, tested when it is, and written up here when it lands.
    "X says, '…'"; a stock graphic with words in it; a caption cut off at a
    picture's edge.
 
+   *The 11 am read of 2026-12-10.* Nine stories; one off, four put in order,
+   one picture taken off. This read came late: the owner had lined up eight
+   posts by 11:24 and three of them were among the nine. A lined-up post is
+   pinned and cannot be corrected, only reported — so the owner was told of
+   one (a drawn picture of two flags and cargo ships, and an office given to
+   a man who may not hold it) with the way to stop it. Two rules: a first
+   line that says somebody "also" did a thing, or "added" it, leans on a
+   sentence left in the article (`standfirst`, in `lib/voice.mjs`; five
+   first lines in 275 opened so and all five leaned); and "per the news
+   outlet", "told ARSTechnica" are another newsroom's reporting retold
+   (`citesANewsroom`). Measured and NOT built: refusing a first line that
+   opens "The <thing> was…" when the headline has no such thing — eleven in
+   275, and most were good lines ("The attack took place on Tuesday…").
+   Still by reading: a drawn or staged picture (flags, a hacker's hands, a
+   logo); an office or title that is wrong in the newsroom's own line; a
+   name misspelt in the only headline; a story on one newsroom that is
+   itself retold from another's. What this read shows is wanted most: the
+   reader has to finish BEFORE the owner sees a story, or the app has to
+   say "not yet checked".
+
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
    instagram". One approval now means Instagram, then the Facebook Page
