@@ -1,0 +1,1473 @@
+{
+  "id": "2026-12-10-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-10T07:01:22.211Z",
+  "pool": 1826,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1826,
+    "published": 8,
+    "refused": 1106,
+    "consideredNotChosen": 712,
+    "byRule": {
+      "older than the window": {
+        "count": 819,
+        "samples": [
+          {
+            "title": "Rubio calls Ukraine's Zelensky 'ungrateful' for questioning Trump's support",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anthropic tries to block Claude AI from being used to crack security systems",
+            "source": "BBC News"
+          },
+          {
+            "title": "Houthi projectile hits Riyadh skyscraper injuring at least 13, Saudi officials say",
+            "source": "BBC News"
+          },
+          {
+            "title": "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China",
+            "source": "BBC News"
+          },
+          {
+            "title": "Flights cancelled across Japan after outage hits travel software firm Amadeus",
+            "source": "BBC News"
+          },
+          {
+            "title": "Batman and Daredevil comic book author Frank Miller dies at 69",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran in public shutdown over flu outbreak and gas shortages",
+            "source": "BBC News"
+          },
+          {
+            "title": "Elephant grave offers rare glimpse into life of early humans",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 171,
+        "samples": [
+          {
+            "title": "'I don't think Vance has it in the bag' - some top Republicans sceptical of VP's 2028 chances",
+            "source": "BBC News"
+          },
+          {
+            "title": "What can Germany's far-right AfD do with its new power in the east?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Supreme Court grapples over how to resolve Ohio zoning case involving Orthodox Jewish prayer group",
+            "source": "AP News"
+          },
+          {
+            "title": "NCAA College Basketball Rankings: AP Top 25 Basketball Poll",
+            "source": "AP News"
+          },
+          {
+            "title": "How major US stock indexes fared Wednesday 12/9/2026",
+            "source": "AP News"
+          },
+          {
+            "title": "Nancy Pelosi’s exiting advice to House Democratic leaders: ‘Just do the bills’",
+            "source": "AP News"
+          },
+          {
+            "title": "Texas U.S. Senate Election Live Results 2026",
+            "source": "AP News"
+          },
+          {
+            "title": "Bangladesh’s BNP is fighting the old regime with a self-inflicted handicap",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 41,
+        "samples": [
+          {
+            "title": "Iran war live: Trump says US is ‘winning’, cannot ‘quit’ war with Iran",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Australia cyber-attack live news: Woolworths, AusPost hack; 4WD Supacentre data breach; NAB online banking services return after outage – latest updates",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World News in Brief: $2 billion appeal for Myanmar, Blue Nile displacement doubles in Sudan, pregnant women at risk in Yemen",
+            "source": "UN News"
+          },
+          {
+            "title": "News in Pics | December 10, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "World News Live Updates: Israel’s Eisenkot set to unseat Netanyahu in key vote, unveils new cabinet lineup",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Watch: Billboard Ads For Russian President Vladimir Putin's Annual Show Appear In New York Times Square",
+            "source": "NDTV"
+          },
+          {
+            "title": "Live: Putin to give annual year-end news conference as Ukraine war drags on",
+            "source": "France 24"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 22,
+        "samples": [
+          {
+            "title": "Reaping the whirlwind",
+            "source": "Dawn"
+          },
+          {
+            "title": "Engulfed by RSS",
+            "source": "Dawn"
+          },
+          {
+            "title": "Poverty is not a crime",
+            "source": "Dawn"
+          },
+          {
+            "title": "Returns on T-bills increase",
+            "source": "Dawn"
+          },
+          {
+            "title": "Two killed in ‘encounter’",
+            "source": "Dawn"
+          },
+          {
+            "title": "India-Bangladesh Joint River Commission",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Sri Lanka in India Squads",
+            "source": "BCCI"
+          },
+          {
+            "title": "P. Arun",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "News | CoStar World News for Dec. 10",
+            "source": "CoStar"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Hydro-electric power",
+            "source": "Dawn"
+          },
+          {
+            "title": "Manish Malik Joins Hone Health as Chief Technology Officer",
+            "source": "Hone Health"
+          },
+          {
+            "title": "MIT Science Bowl High School Invitational sees highest number of teams yet",
+            "source": "MIT News"
+          },
+          {
+            "title": "Synthetic biologist Angad Mehta joins Scripps Research faculty to engineer solutions inspired by evolution",
+            "source": "Scripps Research"
+          },
+          {
+            "title": "Three Women Researchers from the Caribbean Receive UNESCO 2026 WINGS Fellowships",
+            "source": "UNESCO"
+          },
+          {
+            "title": "NYU Langone Health Welcomes Sanam Loghavi, MD, to Advance Blood Cancer Diagnostics and Research",
+            "source": "NYU Langone Health"
+          },
+          {
+            "title": "Inside the BBC funding crisis: Could it still clinch the deal it wants?",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "IFFK 2026 | What does this year’s festival logo mean?",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Tata Sons is a successful holding company. It should not be forced to list",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "How Telecom and Life Sciences Can Expand India's Space Economy",
+            "source": "orfonline.org"
+          },
+          {
+            "title": "Why India can’t have another Hanuman Ansh: Most indie films don’t survive week 1",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Dollar Gets Stronger, Testing Time For Rupee? What The US Fed Rate Hike Means For India",
+            "source": "News18"
+          },
+          {
+            "title": "How Telecom and Life Sciences Can Expand India's Space Economy",
+            "source": "orfonline.org"
+          },
+          {
+            "title": "Frontier AI and cybersecurity: Building machine-speed defense in the agentic era",
+            "source": "Capgemini"
+          },
+          {
+            "title": "IFFK 2026 | What does this year’s festival logo mean?",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Who was Laljit Singh Bhullar? AAP MLA, former Punjab minister jailed in abetment case, dies by suicide",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Ashima Mittal? From IIT Bombay student to Mumbai City Collector, IAS officer returns after 16 years",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Natalie Harp? Donald Trump aide faces questions over conflicting cancer claims",
+            "source": "Mint"
+          },
+          {
+            "title": "Vande Bharat compulsory food charges: IRCTC takes U-turn, says passengers can opt out of meals — Here’s what happened",
+            "source": "Mint"
+          },
+          {
+            "title": "Mumbai-Bengaluru Vande Bharat Sleeper timings revised: Check new schedule, stoppages and fares",
+            "source": "Mint"
+          },
+          {
+            "title": "Trump strips Harvard, Yale Law accreditor of federal recognition: What happens next?",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi's air quality slumps to 'poor' category at 207, days after recording cleanest December air",
+            "source": "Mint"
+          },
+          {
+            "title": "IMD weather forecast: Shallow fog to blanket Delhi today, rain likely over next 2 days; snowfall alert in Himachal, J&K",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "'There is a sword on Sanju Samson’s head all the time': Ex-India cricketer questions T20 World Cup winner",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'There is a sword on Sanju Samson’s head all the time': Ex-India cricketer questions T20 World Cup winner",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Vaibhav Sooryavanshi makes global top 10, joins Lionel Messi, Erling Haaland, and Kylian Mbappe in Google",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Maatrubhumi' box office collection day 6: Salman Khan's film sees 30% drop; worldwide earnings reach Rs",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Ramayana: Rise of a Legend' box office collection day 35: Ranbir Kapoor's epic earns Rs 2.20 cr; worldwi",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Sagar Verma charts the many stages of love in his debut solo EP ‘Aakhri Tohfa‘",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Rubio says he has ‘no plans’ on leaving State Dept as speculation swirls about his political future",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Youth ends life after rape video goes viral",
+            "source": "Dawn"
+          },
+          {
+            "title": "'Zero truth': Rajinikanth shoots down presidential rumors",
+            "source": "Times of India"
+          },
+          {
+            "title": "Rajinikanth clears up false rumours about running for Indian presidency",
+            "source": "India Today"
+          },
+          {
+            "title": "Superstar Rajinikanth dismisses rumours of becoming India's next President",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "the newsrooms give different figures": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Princess Diana's 'revenge' dress sells for record $7.2 million at auction",
+            "source": "Reuters"
+          },
+          {
+            "title": "Princess Diana’s iconic black ‘revenge dress’ sells at auction for $7.2 million",
+            "source": "AP News"
+          },
+          {
+            "title": "Princess Diana’s ‘revenge dress’ sells for $7.2m, setting a world record",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Diana's 'revenge dress' sells for record $5.8 mn at New York auction",
+            "source": "France 24"
+          },
+          {
+            "title": "Princess Diana's iconic 'revenge' dress sold for $7.2 million",
+            "source": "Rediff.com"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Will consider Bihar’s concerns before Ganga treaty renewal, says Jaishankar",
+            "source": "The Hindu"
+          },
+          {
+            "title": "\"Grateful\": Dharmendra Pradhan Thanks PM Modi For Attending Daughter's Wedding",
+            "source": "NDTV"
+          },
+          {
+            "title": "Rajaji’s legacy, vision of prosperous India continue to inspire: PM Modi",
+            "source": "DD News"
+          },
+          {
+            "title": "Govt launches 23 more Quantum Teaching Labs across India",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Health Minister JP Nadda launches Swasthya Sangam digital system to strengthen allied healthcare sector",
+            "source": "News On AIR"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Western UP on the boil: Why two murders could upend the BJP’s election math",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Gold price prediction: Will gold go to Rs 1.4 lakh & silver hit Rs 1.75 lakh",
+            "source": "Times of India"
+          },
+          {
+            "title": "Credit cards, mortgages, savings: How the Fed rate hike could hit American households",
+            "source": "Times of India"
+          },
+          {
+            "title": "Positive breakout: These 4 stocks close above their 200 DMA",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Meet the toktokkie, the fog-basking beetle teaching researchers to harvest water",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Meet Nidhi Pant, a Mumbai chemical technology graduate who set out to solve a problem farmers faced after",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 39,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 37,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 24,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "CWC meets to discuss implications of delimitation bill passage",
+          "display": "CWC meets to discuss implications of delimitation bill passage",
+          "original": "CWC meets to discuss implications of delimitation bill passage",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "CWC meets to discuss implications of delimitation bill passage",
+                "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPcGIza3cxSVlweWhIQ2VQdk5xbGlvcGhtZ0libkpxZWZidEFyUEZtVlhpT1JablcyNkJnb3BjYnpkcTRUV3VPa19NWVdrZlM1OFBSTWY3ZEtiUUJtNUxrc0xkQkNfNTlkelR5cmJadUc3VFpuQks1Q2d4ZUhGd2ZTeUt4MVdKYVdIeFNPRTZLV1Y5S2x0aFRzd2JlNFBNOEE1Z1p5NnlMdEo?oc=5",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The New Indian Express",
+                "title": "CWC meets to discuss implications of delimitation bill passage, future of INDIA bloc",
+                "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZlJac3BCcEE1RDc3SjhLOHFaSU4yVi1UT1FuQS1JWWUzWmhFekszNURpOGh4d08xY1dDVVBqYkpENjJRakNaNlVnZklOSEdVUzdiNnR3REZSSmIxYVl1d3RpcHlrM1FPODBqbFZCR2x4MTRXNHVDYXN3UXg2VmdOaDJBcm55WWJNMDFUYjljWXRoX3JnaWNreHJONklKY0Q4NWFER25HaUZHZ0VfMTRvVmZIR0RBVk1GaGhGTHh6eUVOSjhRczZkMUlNMFh4WGfSAdwBQVVfeXFMUHVPT1FnQmw0UDN5R0pfWTlzazh1NWhTQkZ5ajV4OEg2QUwwOV9aU3JHZVpHZm1SaTZRQ3Q1VXhRUVRCN01qX25zdGk1bFBGSmdkR09CblNoZExXdl9MYmV3M3VFU2VUQ0JDdlRTYWJub0F6VlZsWld5UVlGbERrSGZfdzJ5YkxDNW4wR0NXS1JCb1BtdDdjSU0xRlA1bTJ6WmRHb09LQzRWX0Yxa1E2QkVBX3AzdXIyMjVQTkZNOGM3T2RXdk9iQkFYbnBMTlBRT2JGSjlwNThFNk9ZVA?oc=5",
+                "owner": "Express Publications (Madurai)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The New Indian Express · Deccan Herald",
+          "sourceNames": [
+            "The New Indian Express",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Express Publications (Madurai)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "the vote"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPcGIza3cxSVlweWhIQ2VQdk5xbGlvcGhtZ0libkpxZWZidEFyUEZtVlhpT1JablcyNkJnb3BjYnpkcTRUV3VPa19NWVdrZlM1OFBSTWY3ZEtiUUJtNUxrc0xkQkNfNTlkelR5cmJadUc3VFpuQks1Q2d4ZUhGd2ZTeUt4MVdKYVdIeFNPRTZLV1Y5S2x0aFRzd2JlNFBNOEE1Z1p5NnlMdEo?oc=5",
+          "summary": "Opposition unity: CWC evaluates fallout from opposition MPs backing the delimitation bills and women quota legislation, charting the future of the alliance.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Opposition unity: CWC evaluates fallout from opposition MPs backing the delimitation bills and women quota legislation, charting the future of the alliance.",
+            "The meeting, at the Congress' Indira Bhawan headquarters, is being chaired by party president Mallikarjun Kharge and attended by Leader of Opposition in the Lok Sabha Rahul Gandhi and AICC general secretaries Jairam Ramesh and K C Venugopal, among others."
+          ],
+          "readFrom": "Deccan Herald",
+          "more": [
+            [
+              "Sources said a resolution slamming the delimitation bill and highlighting the \"dangers\" emanating from it is likely to be taken up and passed at the meeting.",
+              "Earlier this week, Ramesh, while responding to a question on INDIA bloc parties whose MPs voted in favour of the bill and their future in the opposition grouping, had said the matter will be discussed at the CWC meeting.",
+              "Two related bills were passed by a simple majority."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZlJac3BCcEE1RDc3SjhLOHFaSU4yVi1UT1FuQS1JWWUzWmhFekszNURpOGh4d08xY1dDVVBqYkpENjJRakNaNlVnZklOSEdVUzdiNnR3REZSSmIxYVl1d3RpcHlrM1FPODBqbFZCR2x4MTRXNHVDYXN3UXg2VmdOaDJBcm55WWJNMDFUYjljWXRoX3JnaWNreHJONklKY0Q4NWFER25HaUZHZ0VfMTRvVmZIR0RBVk1GaGhGTHh6eUVOSjhRczZkMUlNMFh4WGfSAdwBQVVfeXFMUHVPT1FnQmw0UDN5R0pfWTlzazh1NWhTQkZ5ajV4OEg2QUwwOV9aU3JHZVpHZm1SaTZRQ3Q1VXhRUVRCN01qX25zdGk1bFBGSmdkR09CblNoZExXdl9MYmV3M3VFU2VUQ0JDdlRTYWJub0F6VlZsWld5UVlGbERrSGZfdzJ5YkxDNW4wR0NXS1JCb1BtdDdjSU0xRlA1bTJ6WmRHb09LQzRWX0Yxa1E2QkVBX3AzdXIyMjVQTkZNOGM3T2RXdk9iQkFYbnBMTlBRT2JGSjlwNThFNk9ZVA?oc=5",
+              "source": "The New Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPcGIza3cxSVlweWhIQ2VQdk5xbGlvcGhtZ0libkpxZWZidEFyUEZtVlhpT1JablcyNkJnb3BjYnpkcTRUV3VPa19NWVdrZlM1OFBSTWY3ZEtiUUJtNUxrc0xkQkNfNTlkelR5cmJadUc3VFpuQks1Q2d4ZUhGd2ZTeUt4MVdKYVdIeFNPRTZLV1Y5S2x0aFRzd2JlNFBNOEE1Z1p5NnlMdEo?oc=5",
+              "source": "Deccan Herald",
+              "feedImage": null,
+              "article": "https://www.deccanherald.com/india/cwc-meets-to-discuss-implications-of-delimitation-bill-passage-4248869"
+            }
+          ],
+          "published": "2026-12-10T06:41:05.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 11.5,
+          "articlePhotoError": "The New Indian Express: HTTP 429",
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Deccan Herald",
+            "license": "publisher",
+            "pageUrl": "https://www.deccanherald.com/india/cwc-meets-to-discuss-implications-of-delimitation-bill-passage-4248869",
+            "query": "(the article)",
+            "url": "https://media.assettype.com/deccanherald%2F2026-12-10%2Fjsr8hyzk%2Ffile88u4blgy5hhkng058fb.jpg?rect=0%2C24%2C1108%2C582&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CWC meets to discuss implications of delimitation bill passage”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "CWC meets to discuss implications of delimitation bill passage",
+          "files": [
+            "data/editions/2026-12-10-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-10-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-10-midday/india/1/slide-3.jpg",
+            "data/editions/2026-12-10-midday/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-10-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Crocodiles found at alleged gang property in Ecuador",
+          "display": "Crocodiles found at alleged gang property in Ecuador",
+          "original": "Crocodiles found at alleged gang property in Ecuador",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Crocodiles found at alleged gang property in Ecuador",
+                "link": "https://www.straitstimes.com/world/crocodiles-found-at-alleged-gang-property-in-ecuador",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Ecuador seizes crocodiles used to ‘disappear’ victims at gang torture house",
+                "link": "https://www.scmp.com/news/world/americas/article/3377521/ecuador-seizes-crocodiles-used-disappear-victims-gang-torture-house",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Ecuador raid uncovers 10 crocodiles at criminal gang torture centre- video",
+                "link": "https://timesofindia.indiatimes.com/world/rest-of-world/ecuador-raid-uncovers-10-crocodiles-at-criminal-gang-torture-centre-allegedly-used-to-make-victims-disappear-video/articleshow/136610335.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; South China Morning Post states it as fact: “Ecuador seizes crocodiles used to ‘disappear’ victims at gang torture house”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Straits Times · South China Morning Post · Times of India",
+          "sourceNames": [
+            "The Straits Times",
+            "South China Morning Post",
+            "Times of India"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "SPH Media Trust (government-funded)",
+            "Alibaba Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "SG",
+            "HK",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/crocodiles-found-at-alleged-gang-property-in-ecuador",
+          "summary": "Officials found around 10 crocodiles at a property suspected of being used by an Ecuadorean gang, the country's defense ministry said in a statement on Wednesday.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Officials found around 10 crocodiles at a property suspected of being used by an Ecuadorean gang, the country's defense ministry said in a statement on Wednesday.",
+            "The operation, carried out at three properties in Milagro, in Guayas province, led to the arrest of four suspected members of the Las Aguilas gang, the ministry said.",
+            "The statement provided no evidence for either claim."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Officials also found firearms, ammunition and surveillance cameras at the properties, the ministry said.",
+              "Officials turned the animals over to environmental authorities, it said."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.straitstimes.com/world/crocodiles-found-at-alleged-gang-property-in-ecuador",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/world/americas/article/3377521/ecuador-seizes-crocodiles-used-disappear-victims-gang-torture-house",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/10/f868848e-1109-46d4-bf35-59b39b0022c7_31a198ce.jpg?itok=OI4YcNbY&v=1796876639"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/rest-of-world/ecuador-raid-uncovers-10-crocodiles-at-criminal-gang-torture-centre-allegedly-used-to-make-victims-disappear-video/articleshow/136610335.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136610376,imgsize-10500928.cms"
+            }
+          ],
+          "published": "2026-12-10T04:24:03.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.15,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/americas/article/3377521/ecuador-seizes-crocodiles-used-disappear-victims-gang-torture-house",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/10/f868848e-1109-46d4-bf35-59b39b0022c7_31a198ce.jpg?itok=OI4YcNbY&v=1796876639",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Crocodiles found at alleged gang property in Ecuador”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Military top commander warned Trump of Iran war risks, urged more planning",
+          "display": "Military top commander warned Trump of Iran war risks, urged more planning",
+          "original": "Military top commander warned Trump of Iran war risks, urged more planning",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Business Standard",
+                "title": "Military top commander warned Trump of Iran war risks, urged more planning",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOS2RweEd5OXpOZEhKRFUyaDdycFRRV241OFpuNDFUZlgwRTZrZktIY0dydXNvWm5LbFZYbHBOdUM5R0dTRlpDSm95Vmh6UE1nY1JhSkRlT18yRWFOUVU4dlEtVC05V1pIaW4yUHQwenFFVmwwVV8xSDU0RGowSWluV1F6THZyeEtHdzBZbnNOV04tZlVpVnFDTzl0THRtdTR1b0xkY0tSS29KN05Tb0tfcUJmWWZFcmpYdjVlR01FVGhKS1ZibE1sekVEUTlsM18xblhTa9IB2gFBVV95cUxPRVlFSUlZVHpIVkVoYjNoZ0o3b05kNUVxQ1Z0Tlo3N2s5Z1VkMC1kNjVnMElsTE5mVEJXSHJTVzhKeU1URi15dG1rSnloQlJLdWF2RHlxel80Mmg3S2JkVlVrTzZUZlFJeU1rSWx3MDVZSDVEc0haZnlKeXloM3dPQmdUZXJ2RWtPck8zVmFtTEgxT3M5TWlxZlZNWUpKdEFYc2Zld1ZEb000WVRfQjBIZkJHeDI3aHVWN1N0UXdmTlQtNHA0dEkzNUZqcFdpeDFOY0dIQWNHWm8wdw?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Top US commander pushed for more planning in secret message before Iran war",
+                "link": "https://www.straitstimes.com/world/united-states/top-us-commander-pushed-for-more-planning-in-secret-message-before-iran-war",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Straits Times states it as fact: “Top US commander pushed for more planning in secret message before Iran war”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Business Standard · The Straits Times",
+          "sourceNames": [
+            "Business Standard",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Business Standard Pvt Ltd",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "commercial",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOS2RweEd5OXpOZEhKRFUyaDdycFRRV241OFpuNDFUZlgwRTZrZktIY0dydXNvWm5LbFZYbHBOdUM5R0dTRlpDSm95Vmh6UE1nY1JhSkRlT18yRWFOUVU4dlEtVC05V1pIaW4yUHQwenFFVmwwVV8xSDU0RGowSWluV1F6THZyeEtHdzBZbnNOV04tZlVpVnFDTzl0THRtdTR1b0xkY0tSS29KN05Tb0tfcUJmWWZFcmpYdjVlR01FVGhKS1ZibE1sekVEUTlsM18xblhTa9IB2gFBVV95cUxPRVlFSUlZVHpIVkVoYjNoZ0o3b05kNUVxQ1Z0Tlo3N2s5Z1VkMC1kNjVnMElsTE5mVEJXSHJTVzhKeU1URi15dG1rSnloQlJLdWF2RHlxel80Mmg3S2JkVlVrTzZUZlFJeU1rSWx3MDVZSDVEc0haZnlKeXloM3dPQmdUZXJ2RWtPck8zVmFtTEgxT3M5TWlxZlZNWUpKdEFYc2Zld1ZEb000WVRfQjBIZkJHeDI3aHVWN1N0UXdmTlQtNHA0dEkzNUZqcFdpeDFOY0dIQWNHWm8wdw?oc=5",
+          "summary": "It underscored the uncertainty among military leaders at that point about what outcome Trump was seeking as the US and Israel rushed to war.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "It underscored the uncertainty among military leaders at that point about what outcome Trump was seeking as the US and Israel rushed to war."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOS2RweEd5OXpOZEhKRFUyaDdycFRRV241OFpuNDFUZlgwRTZrZktIY0dydXNvWm5LbFZYbHBOdUM5R0dTRlpDSm95Vmh6UE1nY1JhSkRlT18yRWFOUVU4dlEtVC05V1pIaW4yUHQwenFFVmwwVV8xSDU0RGowSWluV1F6THZyeEtHdzBZbnNOV04tZlVpVnFDTzl0THRtdTR1b0xkY0tSS29KN05Tb0tfcUJmWWZFcmpYdjVlR01FVGhKS1ZibE1sekVEUTlsM18xblhTa9IB2gFBVV95cUxPRVlFSUlZVHpIVkVoYjNoZ0o3b05kNUVxQ1Z0Tlo3N2s5Z1VkMC1kNjVnMElsTE5mVEJXSHJTVzhKeU1URi15dG1rSnloQlJLdWF2RHlxel80Mmg3S2JkVlVrTzZUZlFJeU1rSWx3MDVZSDVEc0haZnlKeXloM3dPQmdUZXJ2RWtPck8zVmFtTEgxT3M5TWlxZlZNWUpKdEFYc2Zld1ZEb000WVRfQjBIZkJHeDI3aHVWN1N0UXdmTlQtNHA0dEkzNUZqcFdpeDFOY0dIQWNHWm8wdw?oc=5",
+              "source": "Business Standard",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/top-us-commander-pushed-for-more-planning-in-secret-message-before-iran-war",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-10T05:44:10.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "Business Standard: HTTP 429",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/top-us-commander-pushed-for-more-planning-in-secret-message-before-iran-war",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/2a2d037274b031f2590326caa70cb880bf1224e842d94871b9abae8de73e5c0d?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Military top commander warned Trump of Iran war risks, urged more planning”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Singapore envoy testifies on attack during terrifying Malaysia clinic robbery",
+          "display": "Singapore envoy testifies on attack during terrifying Malaysia clinic robbery",
+          "original": "Singapore envoy testifies on attack during terrifying Malaysia clinic robbery",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "Singapore envoy testifies on attack during terrifying Malaysia clinic robbery",
+                "link": "https://www.scmp.com/news/asia/southeast-asia/article/3377505/singapore-envoy-testifies-attack-during-terrifying-malaysia-clinic-robbery",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "CNA",
+                "title": "Singapore envoy to Malaysia testifies in KL court over clinic robbery that left him injured",
+                "link": "https://www.channelnewsasia.com/asia/singapore-envoy-malaysia-vanu-gopala-menon-clinic-robbery-testify-court-6660256",
+                "owner": "Mediacorp (Temasek, Singapore state investor)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "CNA · South China Morning Post",
+          "sourceNames": [
+            "CNA",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Mediacorp (Temasek, Singapore state investor)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "SG",
+            "HK"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/news/asia/southeast-asia/article/3377505/singapore-envoy-testifies-attack-during-terrifying-malaysia-clinic-robbery",
+          "summary": "Singapore’s High Commissioner to Malaysia Vanu Gopala Menon told a Kuala Lumpur court on Wednesday how he was attacked during a robbery at a clinic in Bangsar, where his wife was among those being held hostage, Malaysian media reported.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Singapore’s High Commissioner to Malaysia Vanu Gopala Menon told a Kuala Lumpur court on Wednesday how he was attacked during a robbery at a clinic in Bangsar, where his wife was among those being held hostage, Malaysian media reported.",
+            "Mr Vanu Gopala Menon told the court he was testifying voluntarily, as he could not be compelled to give evidence under the Vienna Convention on Diplomatic Relations."
+          ],
+          "readFrom": "CNA",
+          "more": [
+            [
+              "A tussle ensued, involving a doctor identified only as Dr Ganesh and the receptionist, Sajid Ahmed Abbasi, reported FMT."
+            ]
+          ],
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/10/4a321f02-c2ff-40a5-a5c3-4418226be583_30cedf7c.jpg?itok=mdXtc19b&v=1796869237",
+          "sources": [
+            {
+              "link": "https://www.channelnewsasia.com/asia/singapore-envoy-malaysia-vanu-gopala-menon-clinic-robbery-testify-court-6660256",
+              "source": "CNA",
+              "feedImage": "https://dam.mediacorp.sg/image/upload/s--bU6dDiI---/c_crop,h_223,w_398,x_0,y_1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/10/vanu_menon.jpeg?itok=d5CtWwEl"
+            },
+            {
+              "link": "https://www.scmp.com/news/asia/southeast-asia/article/3377505/singapore-envoy-testifies-attack-during-terrifying-malaysia-clinic-robbery",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/10/4a321f02-c2ff-40a5-a5c3-4418226be583_30cedf7c.jpg?itok=mdXtc19b&v=1796869237"
+            }
+          ],
+          "published": "2026-12-10T02:20:39.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: CNA",
+            "license": "publisher",
+            "pageUrl": "https://www.channelnewsasia.com/asia/singapore-envoy-malaysia-vanu-gopala-menon-clinic-robbery-testify-court-6660256",
+            "query": "(the feed)",
+            "url": "https://dam.mediacorp.sg/image/upload/s--bU6dDiI---/c_crop,h_223,w_398,x_0,y_1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/10/vanu_menon.jpeg?itok=d5CtWwEl",
+            "size": "830×468",
+            "edge": 830,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Singapore envoy testifies on attack during terrifying Malaysia clinic robbery”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Crocodiles found at alleged gang property in Ecuador",
+          "files": [
+            "data/editions/2026-12-10-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-10-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-10-midday/world/1/slide-3.jpg",
+            "data/editions/2026-12-10-midday/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-10-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Military top commander warned Trump of Iran war risks, urged more planning",
+          "files": [
+            "data/editions/2026-12-10-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-10-midday/world/2/slide-2.jpg",
+            "data/editions/2026-12-10-midday/world/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-midday/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-10-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Singapore envoy testifies on attack during terrifying Malaysia clinic robbery",
+          "files": [
+            "data/editions/2026-12-10-midday/world/3/slide-1.jpg",
+            "data/editions/2026-12-10-midday/world/3/slide-2.jpg",
+            "data/editions/2026-12-10-midday/world/3/slide-3.jpg",
+            "data/editions/2026-12-10-midday/world/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-midday/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-midday/world/3/alt.json",
+          "caption": "data/editions/2026-12-10-midday/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "11 Days As Nvidia CEO, Colette Kress Earned More Than Most Earn In A Lifetime",
+          "display": "11 Days As Nvidia CEO, Colette Kress Earned More Than Most Earn In A Lifetime",
+          "original": "11 Days As Nvidia CEO, Colette Kress Earned More Than Most Earn In A Lifetime",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "11 Days As Nvidia CEO, Colette Kress Earned More Than Most Earn In A Lifetime",
+                "link": "https://www.ndtv.com/business-news/rs-69-lakh-per-hour-nvidia-interim-ceo-colette-kress-salary-11-days-jensen-huang-12443252#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV",
+          "sourceNames": [
+            "NDTV"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Adani Group"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.ndtv.com/business-news/rs-69-lakh-per-hour-nvidia-interim-ceo-colette-kress-salary-11-days-jensen-huang-12443252#publisher=newsstand",
+          "summary": "Colette Kress took over as interim CEO after Nvidia co-founder and chief executive Jensen Huang stepped down on November 11, 2026.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Colette Kress took over as interim CEO after Nvidia co-founder and chief executive Jensen Huang stepped down on November 11, 2026."
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-11/m4r87fn8_kress-huang_625x300_18_November_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/business-news/rs-69-lakh-per-hour-nvidia-interim-ceo-colette-kress-salary-11-days-jensen-huang-12443252#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-11/m4r87fn8_kress-huang_625x300_18_November_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-12-10T05:59:13.000Z",
+          "topic": "india",
+          "section": "tech",
+          "tier": "notable",
+          "score": 6.9,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/business-news/rs-69-lakh-per-hour-nvidia-interim-ceo-colette-kress-salary-11-days-jensen-huang-12443252#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-11/m4r87fn8_kress-huang_625x300_18_November_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “11 Days As Nvidia CEO, Colette Kress Earned More Than Most Earn In A Lifetime”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "11 Days As Nvidia CEO, Colette Kress Earned More Than Most Earn In A Lifetime",
+          "files": [
+            "data/editions/2026-12-10-midday/tech/1/slide-1.jpg",
+            "data/editions/2026-12-10-midday/tech/1/slide-2.jpg",
+            "data/editions/2026-12-10-midday/tech/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-midday/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-midday/tech/1/alt.json",
+          "caption": "data/editions/2026-12-10-midday/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Sooryavanshi makes global top 10, joins Messi, Haaland in Google's 2026 list",
+          "display": "Sooryavanshi makes global top 10, joins Messi, Haaland in Google's 2026 list",
+          "original": "Sooryavanshi makes global top 10, joins Messi, Haaland in Google's 2026 list",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Sooryavanshi makes global top 10, joins Messi, Haaland in Google's 2026 list",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/vaibhav-sooryavanshi-makes-global-top-10-joins-lionel-messi-erling-haaland-and-kylian-mbappe-in-googles-2026-list/articleshow/136612685.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India",
+          "sourceNames": [
+            "Times of India"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/sports/cricket/news/vaibhav-sooryavanshi-makes-global-top-10-joins-lionel-messi-erling-haaland-and-kylian-mbappe-in-googles-2026-list/articleshow/136612685.cms",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": "https://static.toiimg.com/photo/msid-136612990,imgsize-84846.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/vaibhav-sooryavanshi-makes-global-top-10-joins-lionel-messi-erling-haaland-and-kylian-mbappe-in-googles-2026-list/articleshow/136612685.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136612990,imgsize-84846.cms"
+            }
+          ],
+          "published": "2026-12-10T06:16:53.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "significant",
+          "score": 9.3,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/vaibhav-sooryavanshi-makes-global-top-10-joins-lionel-messi-erling-haaland-and-kylian-mbappe-in-googles-2026-list/articleshow/136612685.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136612990,imgsize-84846.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Sooryavanshi makes global top 10, joins Messi, Haaland in Google's 2026 list”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss",
+          "display": "Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss",
+          "original": "Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Press Trust of India",
+                "title": "Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss",
+                "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNZkduMVo3TWtzWGIxR3F0OWI5TGl6dGhkX1BVNHhBZkxOcWFGbm9yUnMxVmVFZnNwdDNHYU5iaWZ0WTZma0VHS3pJQWNSaEtFWHJPb0dELW84aFdoUlBsdGVVYzlzcUE0SVRkMGZ2UWp6THMzZU5rU2pHVVlQY2F0UkhsbXdiODJ6ejNMTFRCSDJHRXFDRVNiY0M2YzB0SkR3U1AwU0xZYkV6UWktSF9ORnR5dzBQc282OVpIVnV0dUFma1pmazY5SHV3ZDF0R1h0V1BzNjlPN1BUZS0t?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Tyson Fury wins coin toss during face-off with Anthony Joshua",
+                "link": "https://www.aljazeera.com/sports/2026/12/10/tyson-fury-wins-coin-toss-during-face-off-with-anthony-joshua?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "face-off"
+                ],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · Press Trust of India",
+          "sourceNames": [
+            "Al Jazeera",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNZkduMVo3TWtzWGIxR3F0OWI5TGl6dGhkX1BVNHhBZkxOcWFGbm9yUnMxVmVFZnNwdDNHYU5iaWZ0WTZma0VHS3pJQWNSaEtFWHJPb0dELW84aFdoUlBsdGVVYzlzcUE0SVRkMGZ2UWp6THMzZU5rU2pHVVlQY2F0UkhsbXdiODJ6ejNMTFRCSDJHRXFDRVNiY0M2YzB0SkR3U1AwU0xZYkV6UWktSF9ORnR5dzBQc282OVpIVnV0dUFma1pmazY5SHV3ZDF0R1h0V1BzNjlPN1BUZS0t?oc=5",
+          "summary": "Joshua will walk first at Cardiff's Principality Stadium and then wait for 'Gypsy King' Fury on Saturday at 01:00 GMT.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Joshua will walk first at Cardiff's Principality Stadium and then wait for 'Gypsy King' Fury on Saturday at 01:00 GMT.",
+            "Tyson Fury celebrated an early victory over Anthony Joshua when he won a coin toss to decide the ringwalk order for their long-awaited heavyweight “Battle of Britain” clash."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/sports/2026/12/10/tyson-fury-wins-coin-toss-during-face-off-with-anthony-joshua?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNZkduMVo3TWtzWGIxR3F0OWI5TGl6dGhkX1BVNHhBZkxOcWFGbm9yUnMxVmVFZnNwdDNHYU5iaWZ0WTZma0VHS3pJQWNSaEtFWHJPb0dELW84aFdoUlBsdGVVYzlzcUE0SVRkMGZ2UWp6THMzZU5rU2pHVVlQY2F0UkhsbXdiODJ6ejNMTFRCSDJHRXFDRVNiY0M2YzB0SkR3U1AwU0xZYkV6UWktSF9ORnR5dzBQc282OVpIVnV0dUFma1pmazY5SHV3ZDF0R1h0V1BzNjlPN1BUZS0t?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-10T06:20:05.000Z",
+          "topic": "india",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.4,
+          "articlePhotoError": "Press Trust of India: HTTP 429",
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/sports/2026/12/10/tyson-fury-wins-coin-toss-during-face-off-with-anthony-joshua?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b1a3927-1796880679.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Sooryavanshi makes global top 10, joins Messi, Haaland in Google's 2026 list",
+          "files": [
+            "data/editions/2026-12-10-midday/sports/1/slide-1.jpg",
+            "data/editions/2026-12-10-midday/sports/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-midday/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-midday/sports/1/alt.json",
+          "caption": "data/editions/2026-12-10-midday/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss",
+          "files": [
+            "data/editions/2026-12-10-midday/sports/2/slide-1.jpg",
+            "data/editions/2026-12-10-midday/sports/2/slide-2.jpg",
+            "data/editions/2026-12-10-midday/sports/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-midday/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-midday/sports/2/alt.json",
+          "caption": "data/editions/2026-12-10-midday/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "Malaria changed us more profoundly than we thought: impact of malaria on early human populations",
+          "display": "Malaria changed us more profoundly than we thought: impact of malaria on early human populations",
+          "original": "Malaria changed us more profoundly than we thought: impact of malaria on early human populations",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Malaria changed us more profoundly than we thought: impact of malaria on early human populations",
+                "link": "https://www.thehindu.com/sci-tech/science/malaria-changed-us-more-profoundly-than-we-thought-impact-of-malaria-on-early-human-populations/article71798538.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu",
+          "sourceNames": [
+            "The Hindu"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.thehindu.com/sci-tech/science/malaria-changed-us-more-profoundly-than-we-thought-impact-of-malaria-on-early-human-populations/article71798538.ece",
+          "summary": "Malaria shaped early human survival, settlement, and evolution far earlier than thought, mapped across 74,000 years of sub-Saharan Africa.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Malaria shaped early human survival, settlement, and evolution far earlier than thought, mapped across 74,000 years of sub-Saharan Africa.",
+            "Malaria continues to be a major global health threat.",
+            "Researchers have given significant attention to malaria, but surprisingly little is known about its evolutionary past."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Researching the distant human past is difficult, and studying periods for which there is no direct evidence of the disease, such as ancient DNA, is especially challenging.",
+              "In other words, it may have been a driver of human evolution.",
+              "Traditionally, malaria is viewed as having become a significant problem only after the emergence of agriculture, around 10,000 to 8,000 years ago."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/pg9yam/article71798633.ece/alternates/LANDSCAPE_1200/iStock-1212178707.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/sci-tech/science/malaria-changed-us-more-profoundly-than-we-thought-impact-of-malaria-on-early-human-populations/article71798538.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/pg9yam/article71798633.ece/alternates/LANDSCAPE_1200/iStock-1212178707.jpg"
+            }
+          ],
+          "published": "2026-12-10T06:51:48.000Z",
+          "topic": "science",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.45,
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sci-tech/science/malaria-changed-us-more-profoundly-than-we-thought-impact-of-malaria-on-early-human-populations/article71798538.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/pg9yam/article71798633.ece/alternates/LANDSCAPE_1200/iStock-1212178707.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Malaria changed us more profoundly than we thought: impact of malaria on early human populations”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "Malaria changed us more profoundly than we thought: impact of malaria on early human populations",
+          "files": [
+            "data/editions/2026-12-10-midday/science/1/slide-1.jpg",
+            "data/editions/2026-12-10-midday/science/1/slide-2.jpg",
+            "data/editions/2026-12-10-midday/science/1/slide-3.jpg",
+            "data/editions/2026-12-10-midday/science/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-midday/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-midday/science/1/alt.json",
+          "caption": "data/editions/2026-12-10-midday/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INTERNATIONAL: \"Crocodiles found at alleged gang property in…\" — The headline keeps this as somebody’s account; South China Morning Post states it as fact: “Ecuador seizes crocodiles used to ‘disappear’ victims at gang torture house”.",
+    "INTERNATIONAL: \"Military top commander warned Trump of Iran …\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Top US commander pushed for more planning in secret message before Iran war”.",
+    "TECHNOLOGY: \"11 Days As Nvidia CEO, Colette Kress Earned …\" has only ONE newsroom behind it.",
+    "SPORTS: \"Sooryavanshi makes global top 10, joins Mess…\" has only ONE newsroom behind it.",
+    "SCIENCE & HEALTH: \"Malaria changed us more profoundly than we t…\" has only ONE newsroom behind it.",
+    "8 of 8 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
