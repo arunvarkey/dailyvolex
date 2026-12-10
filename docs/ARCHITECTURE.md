@@ -1118,6 +1118,27 @@ is built, tested when it is, and written up here when it lands.
    a picture the card's crop cuts off at the neck — the crop should follow
    the face, which needs the photograph looked at, not its address.
 
+   *The midday edition of 2026-12-10* (19 stories and two breaking ones:
+   5 taken back, 13 corrected — read five hours late, the reader having
+   been down from 02:45 to 07:20 UTC; the morning edition went unread and
+   was replaced before anybody could approve from it). Six rules: how
+   somebody took their own life is not a line; a standfirst that opens "It
+   underscored…" leans on a headline that is not ours; a fight's press
+   conference, a market at one hour of the day and a year-end list in a
+   company's name are not offered; a headline dressed to be clicked on
+   (`isTeaser`) does not stand on one newsroom. Still by reading: a line
+   about ANOTHER state set after one about Punjab ("The state is preparing
+   for its first Assembly polls since ethnic clashes…"), background about
+   old incidents set under an accident, a private death in a famous
+   person's family carried by two newsrooms, and a newsroom's mark at the
+   very edge of a picture. THE READER ITSELF is the weakest part: it runs
+   in a session that restarts, and a restart loses the booked read. The
+   hourly check (7 am–11 pm UK) now also looks for anything built and
+   unread; nothing covers 11 pm–7 am UK, when the morning edition is built.
+   A check that runs on GitHub's own schedule — and holds an edition back
+   from the app until it has been read — is the next thing to plan with
+   the owner.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

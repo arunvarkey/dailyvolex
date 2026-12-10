@@ -166,6 +166,12 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   if (/^[^'‘’"“”]*[A-Za-rt-z0-9]['’]\s/.test(t)) return false;
   // Signed by the service a company paid to carry it.
   if (isPaidRelease(t)) return false;
+  /* How somebody took their own life is not printed, whoever published it:
+     "…said that Bhullar hanged himself inside the jail." was a line on a
+     breaking card on 2026-12-10. That a person died, where, and what is
+     being inquired into is the news; the method is what every guideline on
+     reporting suicide asks a publisher to leave out. */
+  if (/\b(?:hanged|hung)\s+(?:himself|herself|themselves)\b|\bfound\s+hanging\b|\b(?:died|death|suicide)\s+by\s+hanging\b|\bconsum(?:ed|ing)\s+(?:poison|pesticide)\b|\bjumped\s+to\s+(?:his|her|their)\s+death\b|\bshot\s+(?:himself|herself)\b|\bslit\s+(?:his|her)\s+(?:wrists?|throat)\b|\bset\s+(?:himself|herself)\s+(?:on\s+fire|ablaze)\b/i.test(t)) return false;
   // A whole sentence in quotation marks and nobody saying it: a pull-quote.
   if (/^["“][^"“”]*["”]$/.test(t)) return false;
   const letters = t.replace(/[^A-Za-z]/g, '');

@@ -122,6 +122,12 @@ export function firstSentence(text, { min = 40, max = 240 } = {}) {
  * cannot be told apart from here, which is why the unterminated case is held
  * to a shorter length than a feed's cut-off point tends to be. */
 export function standfirst(text, { min = 40, max = 240 } = {}) {
+  /* A standfirst that opens "It underscored…" is leaning on the headline
+     above it — its own newsroom's, which is not always the one on the card.
+     "It underscored the uncertainty among military leaders…" was the whole
+     of a second card on 2026-12-10, under another newsroom's headline that
+     never said what "it" was. */
+  if (/^["“‘'(]?(?:It|This|That|These|Those)\s+(?:also\s+)?(?:underscored|underlined|highlighted|showed|shows|reflected|reflects|illustrated|suggested|suggests|marked|marks|followed|follows|came|comes|means|meant)\b/.test(plainText(text))) return '';
   const whole = firstSentence(text, { min, max });
   if (whole) return whole;
   const t = plainText(text);

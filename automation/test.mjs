@@ -8981,6 +8981,23 @@ ok('and the word above the headline follows the desk',
     && !S10.standsOnOneNewsroom('Pune Zilla Parishad Takes 27 Rural Students To European Science Centres', ['NDTV'])
     && S10.standsOnOneNewsroom('Rohan Bopanna appointed India\'s Davis Cup captain, replaces Rohit Rajpal', ['Times of India'])
     && S10.standsOnOneNewsroom('Hubble sees star torn apart by black hole 300 million light years away', ['India Today']));
+  ok('how somebody took their own life is not a line, and a standfirst that opens “It underscored” leans on a headline that is not ours',
+    !D10.standsOnACard('Speaking over phone, Additional Director General of Police (Prisons) RK Jaiswal said that Bhullar hanged himself inside the jail.')
+    && !D10.standsOnACard('The 34-year-old was found hanging at his residence in the city on Tuesday morning, police said.')
+    && D10.standsOnACard('Further details regarding the exact circumstances of the incident and the mandatory inquiry into the custodial death are awaited.')
+    && D10.standsOnACard('The court said the man would be hanged on Friday unless the President granted him clemency.')
+    && V10.standfirst('It underscored the uncertainty among military leaders at that point about what outcome Trump was seeking as the US and Israel rushed to war.') === ''
+    && V10.standfirst('The slowdown likely reflects portfolio rebalancing rather than a broader retreat from equities, industry executives said.') !== ''
+    && V10.standfirst('It was the first time the court had sat on a Sunday, the registrar said in a statement issued later.') !== '');
+  ok('a fight’s press conference, a market at one hour, a year-end list and a figure kept back are not offered on one newsroom’s word',
+    S10.isJunk('Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss')
+    && S10.isJunk('Tyson Fury wins coin toss during face-off with Anthony Joshua')
+    && S10.isJunk('Asia markets choppy after Fed hikes, Nvidia files 10-Q')
+    && !S10.isJunk('India and US trade deal signed after months of talks')
+    && !S10.isJunk('Sensex ends 400 points higher as banks rally')
+    && !S10.standsOnOneNewsroom('Sooryavanshi makes global top 10, joins Messi, Haaland in Google\'s 2026 list', ['Times of India'])
+    && !S10.standsOnOneNewsroom('11 Days As Nvidia CEO, Colette Kress Earned More Than Most Earn In A Lifetime', ['NDTV'])
+    && S10.standsOnOneNewsroom('Mitchell Starc scripts Test history, equals James Anderson\'s world record in Perth', ['Times of India']));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

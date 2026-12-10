@@ -184,9 +184,16 @@ const JUNK = [
   // The toss is where a match begins, and a card that says who bats first
   // is out of date before it is approved: "South Africa field six
   // debutants, ask India to bowl in Gqeberha" was offered on 2026-12-09.
-  /\b(?:wins?|won) (?:the )?toss\b|\b(?:opts?|opted|elects?|elected|chooses?|chose) to (?:bat|bowl|field)\b/i,
+  /\b(?:wins?|won) (?:the )?(?:coin )?toss\b|\b(?:opts?|opted|elects?|elected|chooses?|chose) to (?:bat|bowl|field)\b/i,
   /\b(?:asks?|asked|invites?|invited) \w+(?: \w+)? to (?:bat|bowl|field)(?: first)?(?=\s*(?:$|[,;:]|(?:in|at|on|after|as)\b))/i,
   /\bput(?:s)? \w+(?: \w+)? in to bat\b/i,
+  // …and so is what two fighters say of each other beforehand: "Tyson Fury
+  // and Anthony Joshua trade barbs at press conference and ring walk settled
+  // with coin toss" was offered on 2026-12-10, three days before the fight.
+  /\btrade[sd]? barbs\b|\bweigh[- ]in\b/i,
+  // A market at one hour of the day: "Asia markets choppy after Fed hikes,
+  // Nvidia files 10-Q" (2026-12-10).
+  /\bmarkets? (?:choppy|mixed|volatile|subdued|flat|muted|cautious|jittery|wobbles?|wavers?)\b/i,
   /* A live blog is not a story.
    *
    * "Brazil election results 2026 live: Lula-Bolsonaro voting extended by 2
@@ -1027,6 +1034,9 @@ export function isTeaser(title) {
   // A word set in capitals to be clicked on: "…eyes NEW release date",
   // "Ayushmann ADMITS…". What is new, or admitted, is on the other side of it.
   if (/\b(?:NEW|ADMITS?|REVEALS?|REVEALED|SHOCKING|REACTS?|BREAKS SILENCE|FINALLY|HUGE|BIG|CONFIRMS?|SLAMS|WATCH)\b/.test(t)) return true;
+  // A comparison that keeps the figure back: "11 Days As Nvidia CEO, Colette
+  // Kress Earned More Than Most Earn In A Lifetime" (2026-12-10).
+  if (/\bmore than (?:most|many)\b[^.]{0,30}\bin a (?:lifetime|year|decade)\b/i.test(t)) return true;
   if (/\?\s*$/.test(t)) return true;                       // ends by asking
   if (/\?\s+\S/.test(t)) return true;                      // asks, then dangles
   if (/^(what|why|how|who|when|where|which)\b/i.test(t)) return true;
@@ -1624,7 +1634,7 @@ const WHAT_IT_IS_HOPED = /\bto (?:strengthen|boost|enhance|promote|improve|benef
 /* Nor the year looked back on: "A bee that makes plastic & a cosmic
    treasure trove: The scientific wonders of 2026" was offered as SCIENCE in
    December, with nothing under it. Every newsroom writes one; none is news. */
-const THE_YEAR_LOOKED_BACK_ON = /\b(?:wonders|moments|stories|highlights|discoveries|breakthroughs|trends|lessons|winners|losers|best|worst|biggest|searches|words?|names|songs|films|movies|books|shows|memes|gadgets|top\s+\d+|\d+\s+(?:things|ways|moments|stories))\b[^.]{0,40}\bof\s+(?:the\s+year|20\d\d)\b|\b(?:year[- ]ender|year in review|yearender|looking back at 20\d\d|20\d\d in review|rewind 20\d\d)\b/i;
+const THE_YEAR_LOOKED_BACK_ON = /\b(?:wonders|moments|stories|highlights|discoveries|breakthroughs|trends|lessons|winners|losers|best|worst|biggest|searches|words?|names|songs|films|movies|books|shows|memes|gadgets|top\s+\d+|\d+\s+(?:things|ways|moments|stories))\b[^.]{0,40}\bof\s+(?:the\s+year|20\d\d)\b|\b(?:year[- ]ender|year in review|yearender|looking back at 20\d\d|20\d\d in review|rewind 20\d\d)\b|\b(?:Google|IMDb|Spotify|YouTube|Forbes|Time)(?:'|’)s\s+(?:20\d\d|annual|year[- ]end)\b[^.]{0,40}\b(?:list|rankings?|wrapped|search(?:es)?)\b|\b20\d\d\s+list\b/i;
 export function standsOnOneNewsroom(title, sources = []) {
   const t = String(title || '');
   if (NOT_ON_ONE_SAY_SO.test(t) || WHO_GOVERNS.test(t) || WHO_WANTS_WHAT.test(t) || ITS_OWN_NEWS.test(t) || EXPLAINS.test(t)
@@ -1635,7 +1645,10 @@ export function standsOnOneNewsroom(title, sources = []) {
          was offered as TECHNOLOGY from one newsroom (2026-12-08). With a
          second newsroom there is a headline that says it; with one, there
          is only the hook. */
-      || promisesAnAnswer(t)) return false;
+      || promisesAnAnswer(t)
+      // …or dresses it to be clicked on (isTeaser): with one newsroom there
+      // is no other wording to show in its place.
+      || isTeaser(t)) return false;
   if ((sources || []).some(n => PRINTS_ANNOUNCEMENTS.test(String(n || '').trim()))) return false;
   return !(sources || []).some(n => ITS_OWN_VOICE.has(ownerOf(n)?.owner));
 }
