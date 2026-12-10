@@ -32,7 +32,7 @@ import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
 import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
-import { documentFrequency, sharesSubject, isRepeat, keyWords, promisesAnAnswer } from './lib/select.mjs';
+import { documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer } from './lib/select.mjs';
 import { whoToRead, secondCardFor } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
@@ -412,9 +412,18 @@ async function main() {
     ? rankEligible(items, { now: Date.now(), maxAgeHours, weights: learned }).map(c => c.lead.title)
     : [];
   const dfToday = documentFrequency(leads);
-  const followsUp = title => {
+  /* Every headline the story's newsrooms gave it is held against what was
+     posted, not the leading one alone. "2027 already predicted to be
+     world's hottest on record, Met Office warns" was offered at 13:00 on
+     2026-12-10 while "Next year seen as Earth's hottest yet, UK weather
+     office says" was lined up to post at 13:34: the two leading headlines
+     share one word, and the second newsroom's — "2027 to be hottest year
+     on record…: UK Met Office" — shares the story. */
+  const followsUp = (title, titles = []) => {
+    const all = [...new Set([title, ...titles].filter(Boolean))];
     const hit = postedToday.find(r =>
-      isRepeat(title, [r], 0.45) || sharesSubject(title, r.title, dfToday));
+      isRepeat(title, [r], 0.45) || sharesSubject(title, r.title, dfToday)
+      || oneStoryToldTwice(all, [r.title], dfToday));
     return hit ? hit.title : null;
   };
 
@@ -454,7 +463,7 @@ async function main() {
       framing: framingOf(c.items || [], c.lead,
         { headline: h.display, summary: second.summary || '', desk }),
       conflicts: (c.conflicts || []).map(x => x.why),
-      followsUp: followsUp(c.lead.title),
+      followsUp: followsUp(c.lead.title, (c.items || []).map(i => i.title)),
       source: sourceLine(c.sourceNames),
       sourceNames: c.sourceNames,
       corroboration: c.sources,

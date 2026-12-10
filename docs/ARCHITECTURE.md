@@ -1194,6 +1194,24 @@ is built, tested when it is, and written up here when it lands.
    one side's argument at length on a court card; a name the cards never
    give in full.
 
+   *The 1 pm additions of 2026-12-10* (the first build with the country
+   rule: eight stories from six desks, none of them a repeat of another).
+   Two off, three corrected, two pictures off. A story lined up to post at
+   13:34 was offered again under another newsroom's headline, with no
+   warning: the two leading headlines share one word. The "already posted
+   today" check (`followsUp`, in `shortlist.mjs`) now holds EVERY headline
+   the story's newsrooms gave it against what was posted or lined up, as
+   the desks do among themselves. And what a board or a council "was told"
+   does not stand on one newsroom. The other find is the one this list has
+   named for three days and it is still by reading: ONE NEWSROOM'S HEADLINE
+   OVER ANOTHER'S STORY — "Rubio warns UK over under-16s social media ban"
+   above three lines, all the BBC's, about the regulator's guidance, none
+   of which names him. Measured and not built: "the headline names somebody
+   no line mentions" finds 21 in 226, nearly all good posts (a place, a
+   surname the lines give in full). What would catch it is the comparison
+   the desks make turned inward — the headline a card wears must share its
+   subject with the article its lines were read from — and that is next.
+
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
    instagram". One approval now means Instagram, then the Facebook Page

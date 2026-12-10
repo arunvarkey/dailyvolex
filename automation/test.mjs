@@ -9032,6 +9032,21 @@ ok('and the word above the headline follows the desk',
     && !D10.standsOnACard('They briefly flirting with the prospect of relegation before ending the season in seventh with just two wins from their 14 matches.')
     && D10.standsOnACard('They bring three decades of experience between them to a bench that has been short of judges since March.')
     && D10.standsOnACard('They were briefly flirting with relegation before ending the season in seventh with just two wins from 14 matches.'));
+  ok('a story lined up under one newsroom’s headline is known again under another’s, and what a board was told is the local paper’s',
+    (() => {
+      const lined = 'Next year seen as Earth\'s hottest yet, UK weather office says';
+      const again = ['2027 already predicted to be world\'s hottest on record, Met Office warns', '2027 to be hottest year on record as El Niño adds to warming: UK Met Office'];
+      const other = ['South Korea parliament votes to impeach Supreme Court chief justice', 'South Korean lawmakers vote to impeach Supreme Court chief justice'];
+      const df = S10.documentFrequency([lined, ...again, ...other, 'Spotify to lay off 400 employees, more cuts possible in 2027',
+        'Hottest ticket in town: the play that sold out in a minute', 'Met chief defends record on stop and search']);
+      return !S10.sharesSubject(again[0], lined, df)          // the leading headlines alone do not say so
+        && S10.oneStoryToldTwice(again, [lined], df)
+        && !S10.oneStoryToldTwice(other, [lined], df);
+    })()
+    && !S10.standsOnOneNewsroom('Hospital gynaecology service problematic, board told', ['BBC News'])
+    && !S10.standsOnOneNewsroom('Bus cuts will isolate villages, council hears', ['BBC News'])
+    && S10.standsOnOneNewsroom('ChatGPT spots man is having stroke in chat about tech support', ['BBC News'])
+    && S10.standsOnOneNewsroom('Rohan Bopanna appointed India\'s Davis Cup captain, replaces Rohit Rajpal', ['Times of India']));
   ok('a fight’s press conference, a market at one hour, a year-end list and a figure kept back are not offered on one newsroom’s word',
     S10.isJunk('Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss')
     && S10.isJunk('Tyson Fury wins coin toss during face-off with Anthony Joshua')
