@@ -194,6 +194,14 @@ const JUNK = [
   // …and a speech that is "set to" be made: "Putin is set to hold his annual
   // year-end news conference" (2026-12-10).
   /\bset to (?:hold|host|address|deliver|give)\b[^.]{0,60}\b(?:news conference|press conference|speech|address|rally|summit|briefing)\b/i,
+  // …and a ruling a court has not yet given: "US Court To Decide Today If
+  // Luigi Mangione's State Trial Can Go Forward" and "Salman Rushdie stabber
+  // to get federal sentence in US court" were both offered at noon on
+  // 2026-12-10 for cards that would be read after the court had sat. The
+  // news is the ruling. Eight headlines in 608 said so, all of them
+  // previews. (Not "refuses to rule", "asks the court to decide".)
+  /^(?!.*\b(?:asks?|asked|urg(?:es|ed)|wants?|seeks?|sought|mov(?:es|ed)|requests?|requested|tells?|told)\b[^.]{0,40}\b(?:court|judge|bench|tribunal|SC|HC)\s+to\b).*\b(?:court|judge|bench|tribunal|jury|HC|SC|justices?)\b[^.]*?(?<!\b(?:refus(?:es|ed|ing)|declin(?:es|ed|ing)|fail(?:s|ed)|ask(?:s|ed)|urg(?:es|ed)|want(?:s|ed)|seeks?|sought|mov(?:es|ed)|unable|yet|not|how|whether|right|power|jurisdiction|authority)\s)\b(?:set to|expected to|due to|scheduled to|likely to|to|will)\s+(?:decide|rule|sentence|pronounce|deliver (?:its |the |a )?(?:verdict|judg))/i,
+  /\b(?:to get|to receive)\s+(?:\w+\s+){0,2}sentence\b|\b(?:to be sentenced|faces sentencing|awaits sentencing|awaiting sentencing|set for sentencing)\b|\bverdict\s+(?:today|tomorrow|on (?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)\b/i,
   // A market at one hour of the day: "Asia markets choppy after Fed hikes,
   // Nvidia files 10-Q" (2026-12-10).
   /\bmarkets? (?:choppy|mixed|volatile|subdued|flat|muted|cautious|jittery|wobbles?|wavers?)\b/i,
@@ -482,6 +490,14 @@ export function subjectsOf(title, df, { min = 2, max = 4 } = {}) {
     if (NEWS_VERBS.has(w)) continue;
     // A common noun, by the evidence of how the day's headlines wrote it.
     if (df.plain?.has(w) || CALENDAR.has(w)) continue;
+    /* Nor is where it happened. "Russian" was in three headlines of
+       2026-12-10 — rare enough to pass for a subject — and so "Russian
+       investigative journalist sentenced to 5 years and 10 months in
+       prison" was marked to the owner as a story "already posted today",
+       under "Russian nuclear plant blast killed scientists…". A country is
+       the frame of a story (as `sharesMoreThanAnInstitution` already
+       holds); two reports of one thing share the thing. */
+    if (A_COUNTRY.has(w)) continue;
     const n = df.get(w) || 0;
     if (n >= min && n <= max) out.add(w);
   }

@@ -9007,6 +9007,31 @@ ok('and the word above the headline follows the desk',
     && !V10.citesANewsroom('The Information Technology Ministry said the rules would be notified this month.')
     && !V10.citesANewsroom('A wide variety of crops failed after the floods, the state government said.')
     && !V10.citesANewsroom('The deadline was extended to December 31 after banks asked for more time.'));
+  ok('where a thing happened is not what happened: a country is no subject, a ruling not yet given is no news, and a line that lost its verb is no line',
+    (() => {
+      const a = 'Russian investigative journalist sentenced to 5 years and 10 months in prison';
+      const b = 'Russian nuclear plant blast killed scientists behind experimental military project: documents';
+      const c = 'US FBI Director Patel traveled to Russia and met Russian officials, Blanche confirms';
+      const d = 'Munitions blast kills five at Russian nuclear research centre';
+      const df = S10.documentFrequency([a, b, c, d, 'Singapore envoy testifies on attack during Malaysia clinic robbery',
+        'Suspected mastermind of Malaysia drug smuggling ring arrested in Indonesia', 'Spotify to lay off 400 employees']);
+      return !S10.sharesSubject(a, b, df) && !S10.sharesSubject(a, c, df)
+        && !S10.sharesSubject('Singapore envoy testifies on attack during Malaysia clinic robbery', 'Suspected mastermind of Malaysia drug smuggling ring arrested in Indonesia', df)
+        && S10.sharesSubject(b, d, df);
+    })()
+    && S10.isJunk('US Court To Decide Today If Luigi Mangione\'s State Trial Can Go Forward')
+    && S10.isJunk('Judge set to decide future of Luigi Mangione’s state murder case amid double jeopardy fight')
+    && S10.isJunk('Salman Rushdie stabber to get federal sentence in US court')
+    && S10.isJunk('Man who stabbed Salman Rushdie faces sentencing in US federal court for terrorism')
+    && S10.isJunk('Supreme Court to decide Thiruparankundram dargah’s flag-hoisting plea today')
+    && !S10.isJunk('Supreme Court refuses to rule on plea against delimitation, sends it to High Court')
+    && !S10.isJunk('Centre asks Supreme Court to decide Governor’s powers once and for all')
+    && !S10.isJunk('Salman Rushdie stabber sentenced to life in US federal court')
+    && !S10.isJunk('Russian investigative journalist sentenced to 5 years and 10 months in prison')
+    && !S10.isJunk('Allahabad HC orders withdrawal of Noida DM Medha Roopam\'s NSA detention powers')
+    && !D10.standsOnACard('They briefly flirting with the prospect of relegation before ending the season in seventh with just two wins from their 14 matches.')
+    && D10.standsOnACard('They bring three decades of experience between them to a bench that has been short of judges since March.')
+    && D10.standsOnACard('They were briefly flirting with relegation before ending the season in seventh with just two wins from 14 matches.'));
   ok('a fight’s press conference, a market at one hour, a year-end list and a figure kept back are not offered on one newsroom’s word',
     S10.isJunk('Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss')
     && S10.isJunk('Tyson Fury wins coin toss during face-off with Anthony Joshua')

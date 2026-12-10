@@ -154,6 +154,11 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   if (t.split(/\s+/).length < 7) return false;
   if (!balanced(t)) return false;                       // half of a quotation
   if (isFurniture(t)) return false;                     // furniture, links, handles, pointers elsewhere
+  // A sentence that lost its verb on the way: "They briefly flirting with
+  // the prospect of relegation before ending the season in seventh…" was on
+  // an extra card on 2026-12-10. (Not "They bring", "He sings".)
+  if (/^(?:They|He|She|We|It)\s+(?:[a-z]+ly\s+)?(?!(?:string|during|evening|morning|nothing|anything|something|everything)\b)[a-z]{3,}ing\b/.test(t)
+      && !/^(?:They|He|She|We|It)\s+(?:[a-z]+ly\s+)?(?:bring|spring|cling|fling|swing|sting|wring|sling)\b/.test(t)) return false;
   // Two sentences run together by the page: "…in Indian football.The ceremony
   // was held in…". Not one sentence, and not as anybody wrote it.
   // (…or an acronym after the stop: "…for president's role.AITA communicated

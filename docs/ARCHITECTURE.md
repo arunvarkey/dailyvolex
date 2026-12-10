@@ -1173,6 +1173,27 @@ is built, tested when it is, and written up here when it lands.
    reader has to finish BEFORE the owner sees a story, or the app has to
    say "not yet checked".
 
+   *The evening edition of 2026-12-10.* Eleven stories; three off, five
+   corrected, one picture taken off. The find of the day was not on a card.
+   "Russian investigative journalist sentenced…" carried the owner's private
+   warning "you already posted this story today", under a story about a
+   nuclear plant: the two share one word, and "Russian" was in three of the
+   day's headlines — few enough to pass for a subject. `subjectsOf` now
+   leaves out countries and nationalities, as the test inside one story
+   already did. Measured on every edition: 48 pairs of stories stop being
+   "one subject", and 47 of them are plainly two stories (a school shooting
+   in Canada and trade talks with Canada). The same test is what the desks
+   use to skip a story "already taken" — so stories were being dropped,
+   unseen, for sharing a country with another. This is most of the long-
+   promised other half: two different stories counted as one. Beside it:
+   a ruling a court has not yet given is not news (eight headlines in 608,
+   all previews — "to decide today", "to get federal sentence"); a line
+   that lost its verb ("They briefly flirting with…") is not a line.
+   Still by reading: a consultancy's own survey told by trade pages; two
+   frames of a broadcast for a picture under a headline ending "- Watch";
+   one side's argument at length on a court card; a name the cards never
+   give in full.
+
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
    instagram". One approval now means Instagram, then the Facebook Page
