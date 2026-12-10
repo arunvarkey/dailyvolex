@@ -1,0 +1,442 @@
+{
+  "id": "2026-12-10-breaking-0500",
+  "kind": "breaking",
+  "builtAt": "2026-12-10T05:00:35.190Z",
+  "pool": 1822,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1822,
+    "published": 1,
+    "refused": 1662,
+    "consideredNotChosen": 159,
+    "byRule": {
+      "older than the window": {
+        "count": 1606,
+        "samples": [
+          {
+            "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
+            "source": "BBC News"
+          },
+          {
+            "title": "Rubio calls Ukraine's Zelensky 'ungrateful' for questioning Trump's support",
+            "source": "BBC News"
+          },
+          {
+            "title": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran in public shutdown over flu outbreak and gas shortages",
+            "source": "BBC News"
+          },
+          {
+            "title": "Diana's iconic 'revenge dress' sells for $5.8m at New York auction",
+            "source": "BBC News"
+          },
+          {
+            "title": "Germany's Merz heavily criticised as far-right AfD takes charge in eastern state",
+            "source": "BBC News"
+          },
+          {
+            "title": "Elephant grave offers rare glimpse into life of early humans",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anthropic tries to block Claude AI from being used to crack security systems",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 32,
+        "samples": [
+          {
+            "title": "10 Cops Kidnapped After 40 Minute Fight At Checkpost In Pakistan",
+            "source": "NDTV"
+          },
+          {
+            "title": "US, South Korea still have 'shared goal' of North's denuclearisation",
+            "source": "CNA"
+          },
+          {
+            "title": "Santa? No, not this red-coated man stuck up a chimney",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "2027 ‘very likely’ to be hottest on record: Britain’s weather agency",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "As Chinese youth use psychological labels, they must integrate new with old",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Pavan Kapoor: Who is India’s next Foreign Secretary?",
+            "source": "The Hindu"
+          },
+          {
+            "title": "10 Cops Kidnapped After 40 Minute Fight At Checkpost In Pakistan",
+            "source": "NDTV"
+          },
+          {
+            "title": "Violence, nudity, crime: Why Iraq has banned video game GTA VI",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "not news": {
+        "count": 13,
+        "samples": [
+          {
+            "title": "Australia cyber-attack live news: Woolworths, AusPost hack; 4WD Supacentre data breach; ; NAB online banking services return after outage – latest updates",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World News Live Updates: Israel’s Eisenkot set to unseat Netanyahu in key vote, unveils new cabinet lineup",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "IRCTC rolls back mandatory Vande Bharat meal charges: All you need to know",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Stock Market LIVE Updates, Sensex Today: Sensex, Nifty Open Flat As US Fed Hikes Interest Rate",
+            "source": "NDTV"
+          },
+          {
+            "title": "TMC Transformers IPO Allotment Status: Check Online on MUFG Intime India, NSE & BSE for Live Updates",
+            "source": "Kotak Neo"
+          },
+          {
+            "title": "Madurai Dargah hearing LIVE: Security tightened at Thiruparankundram Hill ahead of SC order on flag hoisting",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Stock Market LIVE Updates, Sensex Today: Markets Likely To Open In Red, US Fed Hikes Interest Rate",
+            "source": "NDTV"
+          },
+          {
+            "title": "Rupee rises 12 paise to 92.46 against US dollar in early trade",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Will Crescent Moon Flag Fly On Thiruparankundram Hill? Top Court To Decide Today",
+            "source": "NDTV"
+          },
+          {
+            "title": "Credit cards, mortgages, savings: How the Fed rate hike could hit American households",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Modi’s Czechia visit: Why the Central European country matters to India",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Dollar Gets Stronger, Testing Time For Rupee? What The US Fed Rate Hike Means For India",
+            "source": "News18"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "- Scroll.in",
+            "source": "Google News"
+          },
+          {
+            "title": "- Scroll.in",
+            "source": "Google News"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Who is Natalie Harp? Donald Trump aide faces questions over conflicting cancer claims",
+            "source": "Mint"
+          },
+          {
+            "title": "Vande Bharat compulsory food charges: IRCTC takes U-turn, says passengers can opt out of meals — Here’s what happened",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "\"Grateful\": Dharmendra Pradhan Thanks PM Modi For Attending Daughter's Wedding",
+            "source": "NDTV"
+          },
+          {
+            "title": "PM Modi says India’s G20 Presidency strengthened the voice of the Global South with African Union’s inclusion as permanent member",
+            "source": "News On AIR"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Youth ends life after rape video goes viral",
+            "source": "Dawn"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 37,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 7,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 37,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 21,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 9,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Former Punjab minister Laljit Bhullar allegedly dies by suicide in Amritsar jail",
+          "display": "Former Punjab minister Laljit Bhullar allegedly dies by suicide in Amritsar jail",
+          "original": "Former Punjab minister Laljit Bhullar allegedly dies by suicide in Amritsar jail",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Former Punjab minister Laljit Bhullar allegedly dies by suicide in Amritsar jail",
+                "link": "https://www.indiatoday.in/india/video/former-punjab-minister-laljit-bhullar-reportedly-dies-by-suicide-in-amritsar-jail-ytvd-3058193-2026-12-10?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "Former Punjab Minister Laljit Singh Bhullar Dies By Suicide In Amritsar Central Jail",
+                "link": "https://www.news18.com/india/former-punjab-minister-laljit-singh-bhullar-dies-by-suicide-in-amritsar-central-jail-10460635.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "In jail for abetment to suicide, ex-Punjab minister Bhullar kills self",
+                "link": "https://timesofindia.indiatimes.com/city/chandigarh/former-punjab-minister-laljit-bhullar-dies-by-suicide-in-amritsar-jail/articleshow/136610928.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Former Punjab minister Laljit Bhullar dies by suicide",
+                "link": "https://www.hindustantimes.com/india-news/former-punjab-minister-laljit-bhullar-dies-by-suicide-101796876526347.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; News18 states it as fact: “Former Punjab Minister Laljit Singh Bhullar Dies By Suicide In Amritsar Central Jail”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Hindustan Times · India Today",
+          "sourceNames": [
+            "Times of India",
+            "Hindustan Times",
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family",
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.indiatoday.in/india/video/former-punjab-minister-laljit-bhullar-reportedly-dies-by-suicide-in-amritsar-jail-ytvd-3058193-2026-12-10?utm_source=rss",
+          "summary": "Laljit Bhullar, who was the sitting MLA from Tarn Taran district's Patti constituency, was lodged at the Amritsar jail.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Laljit Bhullar, who was the sitting MLA from Tarn Taran district's Patti constituency, was lodged at the Amritsar jail.",
+            "Speaking over phone, Additional Director General of Police (Prisons) RK Jaiswal said that Bhullar hanged himself inside the jail.",
+            "Further details regarding the exact circumstances of the incident and the mandatory inquiry into the custodial death are awaited."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Randhawa died by suicide on March 21, 2026, at his Amritsar residence, leaving behind a brief video message that named Bhullar and alleged severe mental harassment.",
+              "Randhawa’s family and warehouse employees alleged that the officer was being pressured to clear warehouse tenders for political associates despite technical shortcomings.",
+              "Punjab's education minister, Harjot Singh Bains, condoled the demise of Bhullar, calling the late AAP MLA a \"fighter.\""
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/bhullardiesinjail-s0-original-sixteen-to-nine.jpg?VersionId=H7_M.duZjNai4mJZuPfjvovumnfYZ0y_",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/city/chandigarh/former-punjab-minister-laljit-bhullar-dies-by-suicide-in-amritsar-jail/articleshow/136610928.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136611162,imgsize-105466.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/former-punjab-minister-laljit-bhullar-dies-by-suicide-101796876526347.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/10/1600x900/Patti-MLA-Laljit-Singh-Bhullar__1796876732001_uCif_1796876732145_2C06_1143ccf1-548e-48a9-8409-b310e899eb98_b51n.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/video/former-punjab-minister-laljit-bhullar-reportedly-dies-by-suicide-in-amritsar-jail-ytvd-3058193-2026-12-10?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/bhullardiesinjail-s0-original-sixteen-to-nine.jpg?VersionId=H7_M.duZjNai4mJZuPfjvovumnfYZ0y_"
+            },
+            {
+              "link": "https://www.news18.com/india/former-punjab-minister-laljit-singh-bhullar-dies-by-suicide-in-amritsar-central-jail-10460635.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/Laljit-Singh-Bhullar-2026-12-0565f3d68bec0c79c09bc797045c5965-1200x800.png"
+            }
+          ],
+          "published": "2026-12-10T04:59:28.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 11.65,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/city/chandigarh/former-punjab-minister-laljit-bhullar-dies-by-suicide-in-amritsar-jail/articleshow/136610928.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136611162,imgsize-105466.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Former Punjab minister Laljit Bhullar allegedly dies by suicide in Amritsar jail”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Former Punjab minister Laljit Bhullar allegedly dies by suicide in Amritsar jail",
+          "files": [
+            "data/editions/2026-12-10-breaking-0500/india/1/slide-1.jpg",
+            "data/editions/2026-12-10-breaking-0500/india/1/slide-2.jpg",
+            "data/editions/2026-12-10-breaking-0500/india/1/slide-3.jpg",
+            "data/editions/2026-12-10-breaking-0500/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-10-breaking-0500/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-10-breaking-0500/india/1/alt.json",
+          "caption": "data/editions/2026-12-10-breaking-0500/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Former Punjab minister Laljit Bhullar allege…\" — The headline keeps this as somebody’s account; News18 states it as fact: “Former Punjab Minister Laljit Singh Bhullar Dies By Suicide In Amritsar Central Jail”.",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
