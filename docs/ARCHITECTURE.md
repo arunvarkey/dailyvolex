@@ -1258,6 +1258,16 @@ is built, tested when it is, and written up here when it lands.
    showed the Chancellor in Delhi. A doubt about who holds an office is
    worth raising only with what today's reports say.
 
+   *Later that morning, with nothing to correct:* a state or a city is where
+   a story happened, as a country is. Measured on every edition: 27 pairs of
+   stories stop being "one subject" — two Odisha stories, two at the Delhi
+   High Court, a Punjab death and a Punjab bail hearing — and all 27 are two
+   stories; a man's death and what his wife said of it are still one. The
+   India desk, where nearly every headline names a state, had been skipping
+   stories for it. And an interview is talk on any desk when its headline is
+   a quotation and then who "reveals" or "recalls" it; on the entertainment
+   desk, when it opens on a name and "says".
+
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
    instagram". One approval now means Instagram, then the Facebook Page

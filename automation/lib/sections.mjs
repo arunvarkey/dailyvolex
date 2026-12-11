@@ -560,7 +560,8 @@ export function sortIntoDesks(ranked, {
                                     && (c.sources || 0) >= SUBJECT_MINOR_SOURCES)) continue;
         if (desk.id === 'entertainment' && (c.sources || 0) < ENTERTAINMENT_SOURCES) continue;
         // What somebody said to an interviewer is not the desk's news.
-        if ((desk.id === 'sports' || desk.id === 'entertainment') && isSomebodysSaying(c.lead.title, desk.id)) continue;
+        // (Which desk it is on decides how much counts as talk: select.mjs.)
+        if (isSomebodysSaying(c.lead.title, desk.id)) continue;
         // The caps are for the desks named after places. A subject's own
         // desk is all that subject, which is the point of it.
         if (PLACE_DESKS.has(desk.id)) {

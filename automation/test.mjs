@@ -9081,6 +9081,25 @@ ok('and the word above the headline follows the desk',
         && E.readUpTo(more) === '2026-12-10T13:02:10.000Z'
         && !E.notReadYet({ ...more, checkedAt: E.readUpTo(more) }, second);
     })());
+  ok('a state is where a story happened as a country is, and what somebody “reveals” to an interviewer is talk on any desk',
+    (() => {
+      const a = 'Bihar children appeal to PM Modi to build a school in their Darbhanga village';
+      const b = 'Khan Sir seriously injured in Bihar road accident, to be airlifted to Delhi';
+      const c = 'Inter-state cyber fraud syndicate busted in Delhi, Bihar; 10 arrested';
+      const d = 'Former Punjab minister Laljit Bhullar allegedly dies by suicide in Amritsar jail';
+      const e = '\'Tortured My Husband\': Ex-Punjab Minister Bhullar\'s Wife Accuses Bhagwant Mann After Post-Mortem';
+      const f = 'Lawrence Bishnoi\'s Bail Request To Attend Father\'s Funeral In Punjab Rejected';
+      const df = S10.documentFrequency([a, b, c, d, e, f, 'Spotify to lay off 400 employees', 'Ursula von der Leyen rules out third term as EU chief']);
+      return !S10.sharesSubject(a, b, df) && !S10.sharesSubject(b, c, df) && !S10.sharesSubject(d, f, df)
+        && S10.sharesSubject(d, e, df);                      // one man's death and what his wife said of it: still one
+    })()
+    && S10.isSomebodysSaying('‘An eye-opening experience’: Gukesh reveals secret phone call with Virat Kohli helped him in tough times', 'india')
+    && S10.isSomebodysSaying('Shahid Kapoor says boundaries between OTT and theatres are not real, come from ‘a place of insecurity’ among actors', 'entertainment')
+    && !S10.isSomebodysSaying('\'Tortured My Husband\': Ex-Punjab Minister Bhullar\'s Wife Accuses Bhagwant Mann After Post-Mortem', 'india')
+    && !S10.isSomebodysSaying('Forced listing of Tata Sons is coerced transfer of control: Rahul Gandhi', 'india')
+    && !S10.isSomebodysSaying('850-member Lok Sabha would resemble Chinese legislature, weaken Opposition: Kharge', 'india')
+    && !S10.isSomebodysSaying('Trump says US will extend China trade truce ahead of G20 meeting with Xi in Miami', 'world')
+    && S10.isSomebodysSaying('The natural landscape has changed to T20 cricket: Jonny Bairstow', 'sports'));
   ok('a fight’s press conference, a market at one hour, a year-end list and a figure kept back are not offered on one newsroom’s word',
     S10.isJunk('Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss')
     && S10.isJunk('Tyson Fury wins coin toss during face-off with Anthony Joshua')

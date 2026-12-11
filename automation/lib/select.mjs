@@ -739,7 +739,15 @@ const A_COUNTRY = new Set(('india china japan russia ukraine pakistan bangladesh
   + ' gaza syria lebanon turkey egypt saudi qatar uae britain england scotland ireland france germany italy spain portugal poland'
   + ' netherlands sweden norway denmark finland greece hungary canada mexico brazil argentina chile colombia peru venezuela cuba'
   + ' australia zealand indonesia malaysia singapore thailand vietnam philippines korea taiwan nigeria kenya ethiopia sudan congo'
-  + ' ghana uganda tanzania africa europe asia america american british chinese japanese russian indian pakistani french german').split(' '));
+  + ' ghana uganda tanzania africa europe asia america american british chinese japanese russian indian pakistani french german'
+  /* …and a state or a city is as much a frame as a country is. "Bihar
+     children appeal to PM Modi to build a school in their Darbhanga
+     village" was marked to the owner as already posted, under "Khan Sir
+     seriously injured in Bihar road accident" (2026-12-11). */
+  + ' bihar kerala karnataka punjab gujarat maharashtra tamil nadu bengal odisha assam delhi mumbai bengaluru chennai kolkata'
+  + ' hyderabad pune rajasthan haryana telangana andhra kashmir jharkhand chhattisgarh uttarakhand himachal goa manipur tripura'
+  + ' meghalaya nagaland mizoram sikkim ladakh jammu noida gurugram lucknow patna jaipur ahmedabad kochi indore bhopal nagpur surat'
+  + ' chandigarh amritsar varanasi madurai london washington california texas florida paris berlin moscow beijing tokyo dubai').split(' '));
 export function sharesMoreThanAnInstitution(a, b) {
   const A = keyWords(a);
   /* Unless they are nearly the same headline: "Four killed by Russian
@@ -1705,10 +1713,22 @@ const NOT_A_SPEAKER = 'Reports?|Sources?|Police|Court|Officials?|Study|Survey|Po
 const ENDS_ON_A_NAME = new RegExp(':\\s*(?!(?:' + NOT_A_SPEAKER + ')\\b)(?:[A-Z][\\w.\'’-]+\\s+){1,2}[A-Z][\\w.\'’-]+\\s*$');
 const A_QUOTE_AND_WHO = /^[‘'"“][^‘'"“”’]{12,}[’'"”]\s*:\s*(?:[A-Z][\w.'’-]+\s+){1,3}on\s/;
 const inTitleCase = t => { const w = String(t).split(/\s+/).filter(x => /^[A-Za-z]/.test(x)); return w.filter(x => /^[A-Z]/.test(x)).length / Math.max(1, w.length) > 0.7; };
+/* …and on any desk, a quotation and then who "reveals" or "recalls" it:
+   "‘An eye-opening experience’: Gukesh reveals secret phone call with
+   Virat Kohli helped him in tough times" was offered as INDIA on
+   2026-12-11. (Not "…: Rahul Gandhi on…" off the sports desk, which is
+   as often a politician on the day's news; and not "…’: Bhullar's Wife
+   Accuses…", which is something done.) On the entertainment desk so is a
+   headline that opens on a name and "says": "Shahid Kapoor says boundaries
+   between OTT and theatres are not real…", from a company's summit. */
+const A_QUOTE_AND_A_CONFIDENCE = /^[‘'"“][^‘'"“”’]{12,}[’'"”]\s*:\s*(?:[A-Z][\w.'’-]+\s+){1,3}(?:reveals|recalls|opens up|shares|looks back|reflects)\b/;
+const A_NAME_SAYS = /^(?:[A-Z][\w.'’-]+\s+){1,3}says\s/;
 export function isSomebodysSaying(title, desk = '') {
   const t = String(title || '');
+  if (A_QUOTE_AND_A_CONFIDENCE.test(t)) return true;
+  if (desk !== 'sports' && desk !== 'entertainment') return false;
   if (A_QUOTE_AND_WHO.test(t)) return true;
-  if (desk === 'entertainment' && /,\s*says\s/.test(t)) return true;
+  if (desk === 'entertainment' && (/,\s*says\s/.test(t) || A_NAME_SAYS.test(t))) return true;
   return !inTitleCase(t) && ENDS_ON_A_NAME.test(t);
 }
 
