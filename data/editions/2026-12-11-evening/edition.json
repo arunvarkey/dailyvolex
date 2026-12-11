@@ -1261,11 +1261,11 @@
           ],
           "passOn": true,
           "link": "https://www.channelnewsasia.com/asia/imf-nepal-floods-105-million-6709411",
-          "summary": "The Aug 26 deluge was triggered by the collapse of a mountain glacier on the China-Nepal border, creating a tsunami-like wall of water and mud that roared downstream, destroying everything in its path.",
+          "summary": "The funds made available on Thursday will \"help address urgent balance of payments and fiscal pressures arising from the catastrophic flash floods,\" the IMF said in a statement.",
           "summaryFrom": "article",
           "details": [
-            "The Aug 26 deluge was triggered by the collapse of a mountain glacier on the China-Nepal border, creating a tsunami-like wall of water and mud that roared downstream, destroying everything in its path.",
-            "The funds made available on Thursday will \"help address urgent balance of payments and fiscal pressures arising from the catastrophic flash floods,\" the IMF said in a statement."
+            "The funds made available on Thursday will \"help address urgent balance of payments and fiscal pressures arising from the catastrophic flash floods,\" the IMF said in a statement.",
+            "The Aug 26 deluge was triggered by the collapse of a mountain glacier on the China-Nepal border, creating a tsunami-like wall of water and mud that roared downstream, destroying everything in its path."
           ],
           "readFrom": "CNA",
           "more": [
@@ -1308,7 +1308,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “IMF approves US$105 million for Nepal after devastating floods”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “IMF approves US$105 million for Nepal after devastating floods”. The card carries the photograph published with the report.",
+          "revised": 1
         },
         {
           "headline": "Russia's oil output plunges almost 9% in November on Ukrainian strikes: IEA",
@@ -1405,21 +1406,14 @@
           "score": 8.55,
           "addedAt": "2026-12-11T13:01:30.963Z",
           "articlePhotoError": "Reuters: the article declares no picture",
-          "photo": {
-            "path": "work/photos/world/photo-world-7.jpg",
-            "credit": "Photo: Business Standard",
-            "license": "publisher",
-            "pageUrl": "https://www.business-standard.com/world-news/russia-s-oil-output-plunges-almost-9-in-november-on-ukrainian-strikes-iea-126121100662_1.html",
-            "query": "(the article)",
-            "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2025-12/03/thumb/fitandfill/1200X628/1764786108-7958.png",
-            "size": "1200×628",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Russia's oil output plunges almost 9% in November on Ukrainian strikes: IEA”. The card carries the photograph published with the report."
+          "backdrop": "chart",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Russia's oil output plunges almost 9% in November on Ukrainian strikes: IEA”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -1807,27 +1801,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Wipro expands Designit into global marketing and experience business”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Wipro expands Designit into global marketing and experience business”. The card carries the photograph published with the report.",
+          "withdrawn": "A company's own announcement of its plans, carried by trade sites"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "business-2",
-          "story": "Wipro expands Designit into global marketing and experience business",
-          "files": [
-            "data/editions/2026-12-11-evening/business/2/slide-1.jpg",
-            "data/editions/2026-12-11-evening/business/2/slide-2.jpg",
-            "data/editions/2026-12-11-evening/business/2/slide-3.jpg",
-            "data/editions/2026-12-11-evening/business/2/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-11-evening/business/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-11-evening/business/2/alt.json",
-          "caption": "data/editions/2026-12-11-evening/caption-business-2.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     },
     {
       "id": "sports",
@@ -2179,9 +2157,9 @@
           "withdrawn": "Talk from an interview about a family's private life"
         },
         {
-          "headline": "Sai Durgha Tej marries childhood friend Kiran Guttikonda, gives her playful kisses during ceremony",
-          "display": "Sai Durgha Tej marries childhood friend Kiran Guttikonda, gives her playful kisses during ceremony",
-          "original": "Sai Durgha Tej marries childhood friend Kiran Guttikonda, gives her playful kisses during ceremony",
+          "headline": "Sai Durgha Tej marries Kiran Guttikonda in Hyderabad, Mega family attends",
+          "display": "Sai Durgha Tej marries Kiran Guttikonda in Hyderabad, Mega family attends",
+          "original": "Sai Durgha Tej marries Kiran Guttikonda in Hyderabad, Mega family attends",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -2196,7 +2174,7 @@
                 "owner": "HT Media / KK Birla family",
                 "funding": "conglomerate",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -2208,7 +2186,7 @@
                 "owner": "Bennett, Coleman & Co",
                 "funding": "conglomerate",
                 "country": "IN",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [
                   "mega"
@@ -2216,11 +2194,13 @@
                 "claim": false
               }
             ],
-            "notes": []
+            "notes": [
+              "The headline says “mega” — a verdict on the event. Hindustan Times tells it without: “Sai Durgha Tej marries childhood friend Kiran Guttikonda, gives her playful kisses during ceremony”."
+            ]
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "Hindustan Times · Times of India",
+          "source": "Times of India",
           "sourceNames": [
             "Hindustan Times",
             "Times of India"
@@ -2269,22 +2249,14 @@
               "whose": "other"
             }
           ],
-          "link": "https://www.hindustantimes.com/entertainment/telugu-cinema/sai-durgha-tej-marries-childhood-friend-kiran-guttikonda-gives-her-playful-kisses-during-ceremony-101796972936247.html",
+          "link": "https://timesofindia.indiatimes.com/entertainment/telugu/movies/news/sai-durgha-tej-ties-the-knot-with-kiran-guttikonda-in-grand-hyderabad-wedding-chiranjeevi-pawan-kalyan-ram-charan-allu-arjun-and-other-mega-family-members-attend/articleshow/136653215.cms",
           "summary": "Sai Durgha Tej and Kiran Guttikonda were married in a grand ceremony in Hyderabad on December 10.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Sai Durgha Tej and Kiran Guttikonda were married in a grand ceremony in Hyderabad on December 10.",
-            "Ram Charan, Allu Arjun, and others attended the wedding.",
-            "The wedding took place on Thursday evening at the Taj Falaknuma Palace in Hyderabad."
+            "Ram Charan, Allu Arjun, and others attended the wedding."
           ],
           "readFrom": "Hindustan Times",
-          "more": [
-            [
-              "A video taken during the wedding ceremony shows Sai and Kiran in a playful moment.",
-              "The actor can’t seem to help himself as he gives playful kisses to his bride during the ceremony.",
-              "She shyly giggles as he even pretends to be shocked after kissing her, and the guests cheer for the couple."
-            ]
-          ],
           "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/11/1600x900/logo/Sai_Durgha_Tej_wedding_1796972920442_4BFX_1796972932007_pGFm_fd5d9cbf-c45b-495a-bf66-dccf8ca1a1aa_uA2M.jpg",
           "sources": [
             {
@@ -2318,19 +2290,19 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Sai Durgha Tej marries childhood friend Kiran Guttikonda, gives her playful kisses during ceremony”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Sai Durgha Tej marries Kiran Guttikonda in Hyderabad, Mega family attends”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "entertainment-2",
-          "story": "Sai Durgha Tej marries childhood friend Kiran Guttikonda, gives her playful kisses during ceremony",
+          "story": "Sai Durgha Tej marries Kiran Guttikonda in Hyderabad, Mega family attends",
           "files": [
             "data/editions/2026-12-11-evening/entertainment/2/slide-1.jpg",
             "data/editions/2026-12-11-evening/entertainment/2/slide-2.jpg",
-            "data/editions/2026-12-11-evening/entertainment/2/slide-3.jpg",
-            "data/editions/2026-12-11-evening/entertainment/2/slide-4.jpg"
+            "data/editions/2026-12-11-evening/entertainment/2/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-11-evening/entertainment/2/slide-1.jpg",
           "alts": "data/editions/2026-12-11-evening/entertainment/2/alt.json",
@@ -2432,26 +2404,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Sandbox to invest ₹40 crore in startup and technology hub in Kozhikode”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Sandbox to invest ₹40 crore in startup and technology hub in Kozhikode”. The card carries the photograph published with the report.",
+          "withdrawn": "One newsroom, and a company's own account of its plans"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "tech-1",
-          "story": "Sandbox to invest ₹40 crore in startup and technology hub in Kozhikode",
-          "files": [
-            "data/editions/2026-12-11-evening/tech/1/slide-1.jpg",
-            "data/editions/2026-12-11-evening/tech/1/slide-2.jpg",
-            "data/editions/2026-12-11-evening/tech/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-11-evening/tech/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-11-evening/tech/1/alt.json",
-          "caption": "data/editions/2026-12-11-evening/caption-tech-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     },
     {
       "id": "science",
@@ -2584,26 +2541,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “GUF to invest ₹2,700 crore in Hyderabad research university and hospital”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “GUF to invest ₹2,700 crore in Hyderabad research university and hospital”. The card carries the photograph published with the report.",
+          "withdrawn": "An organisation's announcement of what it plans to spend and expects to create"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "GUF to invest ₹2,700 crore in Hyderabad research university and hospital",
-          "files": [
-            "data/editions/2026-12-11-evening/science/1/slide-1.jpg",
-            "data/editions/2026-12-11-evening/science/1/slide-2.jpg",
-            "data/editions/2026-12-11-evening/science/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-11-evening/science/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-11-evening/science/1/alt.json",
-          "caption": "data/editions/2026-12-11-evening/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -2613,13 +2555,13 @@
     "INTERNATIONAL: \"UN chief encouraged after Cyprus leaders agr…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INTERNATIONAL: \"Iran declares fresh public holiday to save e…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "INTERNATIONAL: \"Russia's oil output plunges almost 9% in Nov…\" — The headline keeps this as somebody’s account; Reuters states it as fact: “Russia oil output plunges as refinery production hits post-Soviet lows on Ukraine strikes”.",
-    "BUSINESS: also carried by Google News, TradingView — not counted as corroboration.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "SPORTS: \"Nicholls, Phillips frustrate Australia as Ne…\" — The headline states this as fact; Rediff.com reports it as somebody’s claim: “Perth Test: Phillips, Blundell punish Australia after Nicholls ton”.",
-    "TECHNOLOGY: \"Sandbox to invest ₹40 crore in startup and t…\" has only ONE newsroom behind it.",
+    "ENTERTAINMENT: \"Sai Durgha Tej marries Kiran Guttikonda in H…\" — The headline says “mega” — a verdict on the event. Hindustan Times tells it without: “Sai Durgha Tej marries childhood friend Kiran Guttikonda, gives her playful kisses during ceremony”.",
     "Feeds that failed: pti: HTTP 429",
-    "13 of 13 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "9 of 10 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-11T12:40:41.620Z",
+  "revisedAt": "2026-12-11T13:24:36.651Z",
   "checkedAt": "2026-12-11T12:02:29.541Z",
   "toppedAt": "2026-12-11T13:01:30.963Z"
 }
