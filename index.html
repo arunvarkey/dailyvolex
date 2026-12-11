@@ -1611,7 +1611,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-10-a'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-11-a'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -2931,7 +2931,10 @@ function ruFit(text, maxW, maxH, cap, floor, weight, family, lead) {
   for (; sz>=floor; sz-=2) {
     ctx.font=`${weight} ${sz}px '${family}'`;
     lines=wrapLines(text, maxW);
-    if (lines.length*sz*lead <= maxH) break;
+    /* Every line must also be narrower than the page: one long word
+       ("India-Bangladesh") is a line of its own, and wrapping cannot make it
+       shorter. The round-up of 2026-12-11 drew it off the frame's edge. */
+    if (lines.length*sz*lead <= maxH && lines.every(l => ctx.measureText(l).width <= maxW)) break;
   }
   return { sz:Math.max(sz, floor), lines };
 }

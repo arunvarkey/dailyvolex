@@ -173,6 +173,15 @@ try {
   ok('the app opens on the list of posts',
     await until(`document.querySelectorAll('#todayBody details.today-post[data-id]').length > 0`));
 
+  /* A round-up frame's headline with a word longer than the page is a
+     line of its own: the size goes down until it fits (2026-12-11, "Ganga:
+     India-Bangladesh water treaty…" was drawn off the frame's edge). */
+  ok('a round-up headline is made small enough that its longest word fits the frame',
+    await js(`(() => { const T = typeOf(), W = 640;
+      const r = ruFit('Ganga: India-Bangladesh water treaty set to expire with no deal in sight', W, 1400, 128, 46, T.hw, T.display, 1.05);
+      ctx.font = T.hw + ' ' + r.sz + "px '" + T.display + "'";
+      return r.sz < 128 && r.lines.every(l => ctx.measureText(l).width <= W); })()`));
+
   /* ── The three things it is for ─────────────────────────────── */
   ok('there are four tabs: what to post, the evening round-up, what was posted, and making a card',
     await js(`[...document.querySelectorAll('#mob-tabs .mob-tab')].map(t => t.dataset.panel).join()`)
