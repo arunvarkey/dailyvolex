@@ -199,6 +199,14 @@ const JUNK = [
   // 2026-12-10, two days after the swearing-in, with a newspaper's morning
   // briefing counted as its second newsroom.
   /\bwhat(?:'|’)?s next\??\s*$|\bwhat (?:happens|comes) next\??\s*$|\bwhat (?:we know(?: so far)?|to know|you need to know)\b|^(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|Morning|Evening|Daily|Weekend) briefing\b/i,
+  // …or says of itself that it explains: "Yogi announces CM Kamal Yojana
+  // for UP women; eligibility and benefits - explained" was offered an hour
+  // after the announcement itself (2026-12-11), as a second story.
+  /[-–—:;|,]\s*explained\s*$|\b(?:eligibility|benefits|rules|timeline|controversy|row)\s+explained\s*$|^what is\b.*\bexplained\s*$/i,
+  // …and the day's markets, told as they stand at one hour: "Stocks slide on
+  // AI financing worries, boosting US bonds" came with a second newsroom's
+  // report of Hong Kong's close under it (2026-12-11).
+  /^(?:(?:Asian?|Global|World|Wall Street|Hong Kong|US|European|Indian|Japanese|Chinese)\s+)?(?:stocks|shares|equities|markets|bourses)\s+(?:slide|slip|fall|drop|sink|tumble|dip|rise|gain|rally|climb|jump|surge|edge|open|close|end)\b/i,
   // …and a ruling a court has not yet given: "US Court To Decide Today If
   // Luigi Mangione's State Trial Can Go Forward" and "Salman Rushdie stabber
   // to get federal sentence in US court" were both offered at noon on

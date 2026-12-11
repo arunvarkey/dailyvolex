@@ -9110,6 +9110,16 @@ ok('and the word above the headline follows the desk',
       return !S10.keyWords(a).has('exclusive') && !S10.sharesSubject(a, b, df) && !S10.sharesSubject(b, c, df)
         && S10.sharesSubject(a, d, df) && S10.keyWords('Exclusive economic zone talks stall as fishing fleets clash').has('exclusive');
     })());
+  ok('a headline that says it explains, and the markets as they stand at one hour, are not news',
+    S10.isJunk('Yogi announces CM Kamal Yojana for UP women; eligibility and benefits - explained')
+    && S10.isJunk('What Is CM KAMAL Yojana Announced By UP CM Yogi Adityanath? Eligibility And Benefits Explained')
+    && S10.isJunk('Stocks slide on AI financing worries, boosting US bonds')
+    && S10.isJunk('Hong Kong stocks slide as turmoil in US equities underscores AI financing jitters')
+    && !S10.isJunk('UK economy stalled in October as consumers faced higher energy costs')
+    && !S10.isJunk('Minister explained the delay to MPs after the audit found missing files')
+    && !S10.isJunk('Markets regulator fines three brokers over front-running')
+    && !S10.isJunk('India market regulator probing SpiceJet over possible disclosure violations, sources say')
+    && !S10.isJunk('Shares in Tata Motors jump 9% after record quarterly profit'));
   ok('a fight’s press conference, a market at one hour, a year-end list and a figure kept back are not offered on one newsroom’s word',
     S10.isJunk('Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss')
     && S10.isJunk('Tyson Fury wins coin toss during face-off with Anthony Joshua')

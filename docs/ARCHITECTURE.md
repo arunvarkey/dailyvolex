@@ -1268,6 +1268,30 @@ is built, tested when it is, and written up here when it lands.
    a quotation and then who "reveals" or "recalls" it; on the entertainment
    desk, when it opens on a name and "says".
 
+   *The owner sends a post on X (09:00 that morning).* Twice, with "can you
+   make a news on this". Nothing here can open X; `probe-post.mjs` asks X's
+   embed from GitHub what one post says and holds, and reads the feeds for
+   the same story (touch `.github/probe-post-now`, last line "post: <url>").
+   The first was a commentary account's claim that no newsroom had, and
+   whose point — that an election body had "just rebranded" duplicates —
+   was a term of long standing: not printed, and the owner told why. The
+   second was a real Bill, already on offer since 7 am under a newsroom's
+   headline, with the very line the owner wanted dropped that morning for a
+   doubled word; it went back with the one word taken out. A post is not a
+   report, and the answer to "make news of this" is always: who has
+   reported it?
+
+   *The 9 am additions.* Six; two off, two corrected. A headline that says
+   it explains ("…- explained") and the markets as they stand at one hour
+   are not offered. Found again, not mended: an explainer of a story
+   already on offer was added an hour after it — the test for one story
+   told twice holds a new story against every headline of those taken IN
+   THE SAME RUN, but only against the leading headline of those already in
+   the edition. And a story four newsrooms carry had no article that could
+   be read: one page answers 403, two do not allow it, one is not a page
+   that says it is an article — its second card is another newsroom's
+   headline, which is all there is.
+
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
    instagram". One approval now means Instagram, then the Facebook Page
