@@ -8,8 +8,9 @@
 import { readFileSync } from 'node:fs';
 
 const [a, b] = process.argv.slice(2).map(f => JSON.parse(readFileSync(f, 'utf8')));
-const stories = e => (e.sections || []).flatMap(s => (s.stories || []).map(st => ({ desk: s.id, st })));
-const key = st => (st.title || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').filter(w => w.length > 3).slice(0, 6).join(' ');
+const stories = e => (e.sections || []).flatMap(s => (s.stories || []).filter(st => !st.withdrawn).map(st => ({ desk: s.id, st })));
+const title = st => st.headline || st.title || st.original || '';
+const key = st => title(st).toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').filter(w => w.length > 3).slice(0, 6).join(' ');
 const srcs = st => (st.framing?.versions || []).map(v => v.source).join(', ') || (st.sources || []).map(x => x.name || x).join(', ');
 
 const before = stories(a), after = stories(b);
@@ -21,10 +22,10 @@ for (const d of desks)
 const had = new Set(before.map(x => key(x.st)));
 const has = new Set(after.map(x => key(x.st)));
 console.log('\nOnly WITH the new sources:');
-for (const { desk, st } of after) if (!had.has(key(st))) console.log(`  + ${desk.padEnd(13)} ${st.title}\n      ${srcs(st)}`);
+for (const { desk, st } of after) if (!had.has(key(st))) console.log(`  + ${desk.padEnd(13)} ${title(st)}\n      ${srcs(st)}`);
 console.log('\nOnly WITHOUT them (pushed out):');
-for (const { desk, st } of before) if (!has.has(key(st))) console.log(`  - ${desk.padEnd(13)} ${st.title}\n      ${srcs(st)}`);
+for (const { desk, st } of before) if (!has.has(key(st))) console.log(`  - ${desk.padEnd(13)} ${title(st)}\n      ${srcs(st)}`);
 console.log('\nIn both, now also told by a new source:');
 const NEW = /^(Scroll|Deccan Herald|LiveLaw|Bar and Bench|Newslaundry|Alt News|Mongabay India|The Wire|The News Minute)$/;
 for (const { desk, st } of after) if (had.has(key(st)) && (st.framing?.versions || []).some(v => NEW.test(v.source)))
-  console.log(`  = ${desk.padEnd(13)} ${st.title}\n      ${srcs(st)}`);
+  console.log(`  = ${desk.padEnd(13)} ${title(st)}\n      ${srcs(st)}`);
