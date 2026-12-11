@@ -1,0 +1,28 @@
+name: Probe new sources
+
+# The owner asked for sources beyond the big newsrooms, and for what is
+# trending on X. Before anything is built on a source, this reads each
+# candidate from where the channel runs and says what came back.
+#
+# It writes nothing, offers nothing, and is given no secret.
+#
+# Touch .github/probe-sources-now and push.
+
+on:
+  push:
+    paths: ['.github/probe-sources-now']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node automation/probe-sources.mjs
