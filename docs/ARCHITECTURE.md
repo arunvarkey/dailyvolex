@@ -1292,6 +1292,21 @@ is built, tested when it is, and written up here when it lands.
    that says it is an article — its second card is another newsroom's
    headline, which is all there is.
 
+   *The 11 am additions and the evening edition.* Six added at 11; three
+   off (a police shooting whose lines were all about the victim's sister,
+   a minister's statement abroad, a ministry's own figures), two set in
+   order, a field of glowing binary digits behind a company's name taken
+   off as stock art. Nine in the evening edition; three off — a company's
+   exchange filing that stood on one newsroom and a LinkedIn repost of it,
+   a highlights video whose one line was "Watch the highlights…" under a
+   picture that says HIGHLIGHTS, and an interview about a family's private
+   life that the talk rule missed because its verb was in capitals
+   ("…’: Seema Sajdeh Recalls…"). The rule now reads the verb in either
+   case, and on the sports and entertainment desks a headline that opens
+   on a name and "reveals" or "recalls" is the same interview without the
+   quotation (two of 272 headlines, both talk). A line that said the
+   first line again was taken out of another.
+
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
    instagram". One approval now means Instagram, then the Facebook Page
@@ -1384,6 +1399,43 @@ is built, tested when it is, and written up here when it lands.
     told. The weekly key check now asks Threads about the Threads key
     (`GRAPH_OF` in `token-check.mjs`) and keeps a reminder of its own
     (`threads-key-expiry`), with the renewal steps as the owner did them.
+
+25. **More kinds of newsroom, and what India is talking about (planned
+    2026-12-11).** The owner: "currently you are only using media and the
+    media are baiased … can we go with the trending in x app as well … can
+    we go to world monitor repo … i want the best". *What was looked at.*
+    World Monitor (koala73/worldmonitor) is a map dashboard that writes
+    AI-synthesised briefs from its feeds, under AGPL-3.0: the writing is
+    what this channel does not do (nothing is written or reworded here), a
+    dashboard is not a post, and its code would bind this one — so its idea
+    (many sources, each labelled with who owns it) is taken and its code is
+    not. *What can be read from where the channel runs* (probe-sources.yml,
+    12:00 UTC): Scroll, LiveLaw, Bar & Bench, Deccan Herald, Newslaundry,
+    Alt News, Mongabay India and Frontline each publish a feed that answers;
+    The Wire, The News Minute and Article 14 answer only through Google
+    News; The Telegraph and The Tribune refuse (403). India's X trends are
+    readable from getdaytrends.com (trends24 refuses), and what India
+    searches for from Google Trends' own feed. The trends that hour were
+    mostly party hashtag campaigns, of every side — which is the reason a
+    trend is a lead and never a report.
+    *Step 1 — independent newsrooms as sources of their own.* Today they
+    reach the channel through one Google News search, counted as one feed,
+    so a story only they report never has two newsrooms. Each becomes its
+    own feed, chosen for who owns it (reader-funded, court reporters, a
+    fact-checker, an environment desk), not for which side it takes; the
+    two-newsroom bar stays, and two outlets of one owner (The Hindu and
+    Frontline) still count once. Before it is switched on, the shortlist is
+    built with and without them on GitHub and the difference per desk is
+    printed — a desk that floods or empties is fixed first.
+    *Step 2 — what India is talking about, as leads.* Hourly, the X trends
+    and Google's searches for India are read and each is matched against
+    the newsrooms' headlines. The owner's app gets a private list,
+    "Trending now": each trend, whether any newsroom has reported it, and
+    the story on offer if there is one. A story on offer that is trending
+    is marked "Trending" and moves up. A trend no newsroom has reported is
+    never posted; a fact-check of a viral claim by Alt News or BOOM is a
+    newsroom's report and can be. Nothing is posted that was not; the
+    owner's approval is still the only way out.
 
 ## What still grows
 

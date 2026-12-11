@@ -9063,6 +9063,12 @@ ok('and the word above the headline follows the desk',
     && S10.isSomebodysSaying('Novak Djokovic won’t break all-time tennis Grand Slam record: Rafael Nadal', 'sports')
     && S10.isSomebodysSaying('Suriya is Tamil cinema\'s biggest star after Rajinikanth and Kamal Haasan, says producer Elred', 'entertainment')
     && !S10.isSomebodysSaying('KL Rahul set to replace Axar Patel as DC captain in IPL 2027: Report', 'sports')
+    // 2026-12-11: the verb in capitals, and a name that "reveals" without the quotation
+    && S10.isSomebodysSaying('\'I Was A Wreck\': Seema Sajdeh Recalls Son Yohan Distancing Himself After Her Divorce With Sohail Khan', 'entertainment')
+    && S10.isSomebodysSaying('Seema Sajdeh reveals how an argument with son Yohan led to him moving out; talks about seeking therapy after divorce from Sohail Khan', 'entertainment')
+    && S10.isSomebodysSaying('Ben Stokes reveals he delayed IPL 2027 auction decision until the last moment', 'sports')
+    && !S10.isSomebodysSaying('Study reveals rising heat deaths in Indian cities', 'india')
+    && !S10.isSomebodysSaying('Iran declares fresh public holiday to save energy', 'world')
     && !S10.isSomebodysSaying('Henry out of second Test with disc injury, says New Zealand coach', 'sports')
     && !S10.isSomebodysSaying('WFI suspends Vinesh Phogat for six months over Paris Olympics disqualification', 'sports')
     && !S10.isSomebodysSaying('India Vs South Africa: Rain Delays Toss', 'sports')

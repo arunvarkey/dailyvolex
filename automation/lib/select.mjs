@@ -1735,14 +1735,24 @@ const inTitleCase = t => { const w = String(t).split(/\s+/).filter(x => /^[A-Za-
    as often a politician on the day's news; and not "…’: Bhullar's Wife
    Accuses…", which is something done.) On the entertainment desk so is a
    headline that opens on a name and "says": "Shahid Kapoor says boundaries
-   between OTT and theatres are not real…", from a company's summit. */
-const A_QUOTE_AND_A_CONFIDENCE = /^[‘'"“][^‘'"“”’]{12,}[’'"”]\s*:\s*(?:[A-Z][\w.'’-]+\s+){1,3}(?:reveals|recalls|opens up|shares|looks back|reflects)\b/;
+   between OTT and theatres are not real…", from a company's summit.
+   The verb may be in capitals as well: "‘I Was A Wreck’: Seema Sajdeh
+   Recalls Son Yohan Distancing Himself After Her Divorce…" was offered as
+   ENTERTAINMENT on 2026-12-11. And on the sports and entertainment desks
+   a headline that opens on a name and "reveals" or "recalls" is the same
+   interview without the quotation: "Seema Sajdeh reveals how an argument
+   with son Yohan led to him moving out…", "Ben Stokes reveals he delayed
+   IPL 2027 auction decision…" (measured: these two of 272 headlines, and
+   nothing else). */
+const CONFIDES = String.raw`(?:[Rr]eveals|[Rr]ecalls|[Oo]pens [Uu]p|[Ss]hares|[Ll]ooks [Bb]ack|[Rr]eflects)`;
+const A_QUOTE_AND_A_CONFIDENCE = new RegExp(String.raw`^[‘'"“][^‘'"“”’]{12,}[’'"”]\s*:\s*(?:[A-Z][\w.'’-]+\s+){1,3}` + CONFIDES + String.raw`\b`);
+const A_NAME_CONFIDES = new RegExp(String.raw`^(?:[A-Z][\w.'’-]+\s+){1,3}(?:[Rr]eveals|[Rr]ecalls|[Oo]pens [Uu]p|[Ll]ooks [Bb]ack|[Rr]eflects)\b`);
 const A_NAME_SAYS = /^(?:[A-Z][\w.'’-]+\s+){1,3}says\s/;
 export function isSomebodysSaying(title, desk = '') {
   const t = String(title || '');
   if (A_QUOTE_AND_A_CONFIDENCE.test(t)) return true;
   if (desk !== 'sports' && desk !== 'entertainment') return false;
-  if (A_QUOTE_AND_WHO.test(t)) return true;
+  if (A_QUOTE_AND_WHO.test(t) || A_NAME_CONFIDES.test(t)) return true;
   if (desk === 'entertainment' && (/,\s*says\s/.test(t) || A_NAME_SAYS.test(t))) return true;
   return !inTitleCase(t) && ENDS_ON_A_NAME.test(t);
 }
