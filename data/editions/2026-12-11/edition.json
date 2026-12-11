@@ -1,0 +1,3438 @@
+{
+  "id": "2026-12-11",
+  "kind": "daily",
+  "slot": "morning",
+  "builtAt": "2026-12-11T02:31:05.085Z",
+  "pool": 1824,
+  "feedErrors": [],
+  "refusals": {
+    "read": 1824,
+    "published": 20,
+    "refused": 819,
+    "consideredNotChosen": 985,
+    "byRule": {
+      "older than the window": {
+        "count": 358,
+        "samples": [
+          {
+            "title": "Chinese graduates are paying to secure office jobs - only to find they are being scammed",
+            "source": "BBC News"
+          },
+          {
+            "title": "Rubio calls Ukraine's Zelensky 'ungrateful' for questioning Trump's support",
+            "source": "BBC News"
+          },
+          {
+            "title": "Federal Reserve hikes US interest rate and signals further rises likely in 2027",
+            "source": "BBC News"
+          },
+          {
+            "title": "Has Australia's under-16s social media ban worked, one year on?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anthropic tries to block Claude AI from being used to crack security systems",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch the moment Diana's iconic 'revenge dress' sells for $5.8m",
+            "source": "BBC News"
+          },
+          {
+            "title": "Tracing the victims of one of Russia's deadliest attacks on Ukraine",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Rare twin tropical cyclones in the Indian Ocean",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 293,
+        "samples": [
+          {
+            "title": "Data of 1.7 million passengers stolen in Singapore Changi airport hack",
+            "source": "BBC News"
+          },
+          {
+            "title": "Kenya's capital risks running out of water by April 2027 if rains fail",
+            "source": "BBC News"
+          },
+          {
+            "title": "Steve Rosenberg: Putin puts on relaxed front during annual phone-in despite Ukraine losses",
+            "source": "BBC News"
+          },
+          {
+            "title": "How much crime is there on the New York City subway?",
+            "source": "BBC News"
+          },
+          {
+            "title": "What can Germany's far-right AfD do with its new power in east?",
+            "source": "BBC News"
+          },
+          {
+            "title": "US racks up $587 billion deficit for first two months of fiscal 2027",
+            "source": "Reuters"
+          },
+          {
+            "title": "Trump's efforts to influence the Fed were almost all in vain",
+            "source": "Reuters"
+          },
+          {
+            "title": "Putin wants to convert Arctic coal mines into underground data centres with US",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "not news": {
+        "count": 53,
+        "samples": [
+          {
+            "title": "Watch: BBC inside court as Thomas Markle pleads not guilty",
+            "source": "BBC News"
+          },
+          {
+            "title": "Eisenkot wins vote to become Israel’s new prime minister, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Sale of The Blade newspaper in Toledo to MediaNews Group comes weeks before looming shutdown",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: Tehran closes some schools to save energy as shortages hit",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Putin’s year-end news conference: What are the key takeaways?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Australia cyber-attacks live: PM to address nation on hacking crisis that has spread to government – latest news",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Vladimir Putin discusses Xi, Macron, Burnham and Ukraine in annual televised news conference – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World leaders welcome Eisenkot’s election as Israeli prime minister after he ousts Netanyahu in Knesset vote – live",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 29,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Reuters World News Summary",
+            "source": "Devdiscourse"
+          },
+          {
+            "title": "Relativity behind mercury's liquidity",
+            "source": "Chemistry World"
+          },
+          {
+            "title": "Railways secretary made OSD",
+            "source": "Dawn"
+          },
+          {
+            "title": "Dedicated hotel",
+            "source": "Dawn"
+          },
+          {
+            "title": "Apathetic KE",
+            "source": "Dawn"
+          },
+          {
+            "title": "TRAFFIC WARDENS",
+            "source": "Dawn"
+          },
+          {
+            "title": "Nutrition strategy",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 24,
+        "samples": [
+          {
+            "title": "Centre asks states to up surveillance for Nipah virus, deploys central teams to Telangana to tackle outbreak",
+            "source": "Mint"
+          },
+          {
+            "title": "Telcos push back against Trai’s AI rule plan, seek non-binding norms",
+            "source": "Mint"
+          },
+          {
+            "title": "China Widens Scope of Weapons to Hit US Satellites, Nominee Says",
+            "source": "Mint"
+          },
+          {
+            "title": "Venezuelans in Chile Queue Up for Passports After Years in Limbo",
+            "source": "Mint"
+          },
+          {
+            "title": "WhatsApp gets breather as India relaxes SIM binding rules",
+            "source": "Mint"
+          },
+          {
+            "title": "Grounded by LOC? Tina Ambani puts foreign travel plans on hold, agrees to face ED and SFIO",
+            "source": "Mint"
+          },
+          {
+            "title": "LNG supplies from Qatar trickle in, 3 cargoes expected in December, says BPCL official",
+            "source": "Mint"
+          },
+          {
+            "title": "Venu Srinivasan, son reject mediation in Lakshmi Venu’s TVS family asset dispute",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 19,
+        "samples": [
+          {
+            "title": "'India Is A Reliable Trading Partner. Period': Ontario Minister To NDTV",
+            "source": "NDTV"
+          },
+          {
+            "title": "'India's Voice To The World': NDTV World Unveils New Logo In Canada",
+            "source": "NDTV"
+          },
+          {
+            "title": "Canada Must Look Beyond US, India Must Fix Trade Volatility: Patanjali CEO To NDTV",
+            "source": "NDTV"
+          },
+          {
+            "title": "AI Could Change World More Than Internet Did: Canadian Minister To NDTV",
+            "source": "NDTV"
+          },
+          {
+            "title": "Elon Musk’s Starlink found in Iranian military hands, FRANCE 24 reveals",
+            "source": "France 24"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Protecting democracy",
+            "source": "Dawn"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1951: Seventy-five years ago: Vietnam plot",
+            "source": "Dawn"
+          },
+          {
+            "title": "Karnataka Minister says revenue from Muzrai temples only spent on Hindu temples and priests",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 15,
+        "samples": [
+          {
+            "title": "Eisenkot in, Netanyahu out: What new Israel govt means for the Middle East",
+            "source": "Times of India"
+          },
+          {
+            "title": "Should you always go to work socials?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Rethinking Food Systems From innovation to impact: what will it take to scale food technologies?",
+            "source": "Economist Enterprise"
+          },
+          {
+            "title": "Can technology help reduce clinician burnout? Lessons from laser dentistry",
+            "source": "Dental Economics"
+          },
+          {
+            "title": "WHO Health Emergencies EPI-WIN webinar: Epidemic of Ebola Bundibugyo virus disease (BVD): what WHO’s updated recommendations mean for countries",
+            "source": "World Health Organization (WHO)"
+          },
+          {
+            "title": "How GERD Can Affect Your Long-Term Health",
+            "source": "Hartford HealthCare"
+          },
+          {
+            "title": "I am willing to take notes from Shreyas: Connolly on playing spin",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Column | How Hollywood got its mojo back in 2026",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 13,
+        "samples": [
+          {
+            "title": "Keralam government to consider proposal for Velliyamkallu tourism circuit: Tourism Minister",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India-Czech Republic Trade More Than Doubled In 5 Years: PM Modi",
+            "source": "NDTV"
+          },
+          {
+            "title": "India-Czech Republic Trade More Than Doubled In 5 Years: PM Modi",
+            "source": "NDTV"
+          },
+          {
+            "title": "Prague welcome reflected India-Czech cultural bonds: PM Modi",
+            "source": "DD News"
+          },
+          {
+            "title": "PM Modi sets target to triple India-Czech trade in 5 years",
+            "source": "India Today"
+          },
+          {
+            "title": "Government asks officials to closely monitor cost of shifting Central Secretariat Library",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "'Enduring friendship with Israel': PM Modi congratulates Gadi Eisenkot on becoming PM",
+            "source": "Times of India"
+          },
+          {
+            "title": "India-Israel ties to reach new heights, says Modi in message to new PM Gadi Eisenkot",
+            "source": "The New Indian Express"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "In 2006, he survived an Iraqi blast while reporting news; in 2026 he is running an organisation to help 2",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Archaeologists preparing a construction site in Belgium found hollow tree trunks 13 feet underground that",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Women's quota, delimitation clears another step as 14 states ratify Bill; President's assent likely withi",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Dr. Sabari on Precision Medicine: “There Is No One Right Regimen for Every Patient",
+            "source": "CancerNetwork"
+          },
+          {
+            "title": "'Virat Kohli was very kind to agree to talk to me': D Gukesh reaveals how the India cricketer helped him",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'There is a sword on Sanju Samson’s head all the time': Ex-India cricketer questions T20 World Cup winner",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Virat Kohli was very kind to agree to talk to me': D Gukesh reaveals how the India cricketer helped him",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Angelina Jolie explores Varanasi's craft lanes, spends 40 minutes admiring Gulabi Meenakari and visits a",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Up to 348% upside! Analysts see the highest 12-month return potential in these 5 stocks",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Capital markets winners: These 9 stocks delivered gains of up to 83% in 2026; do you own any?",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Positive breakout: These 4 stocks close above their 200 DMA",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Meet the toktokkie, the fog-basking beetle teaching researchers to harvest water",
+            "source": "The Guardian"
+          },
+          {
+            "title": "School of Medicine’s 2026 Medical Education Research and Innovation Conference showcases research and innovation projects",
+            "source": "Today@Wayne"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Former champ Madison Keys to miss Australian Open; shuts down pregnancy rumours",
+            "source": "Hindustan Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 36,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 7,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 34,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 27,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 10,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "India, Czech Republic elevate ties to strategic partnership, set five-year goal to triple bilateral trade",
+          "display": "India, Czech Republic elevate ties to strategic partnership, set five-year goal to triple bilateral trade",
+          "original": "India, Czech Republic elevate ties to strategic partnership, set five-year goal to triple bilateral trade",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "India, Czech Republic elevate ties to strategic partnership, set five-year goal to triple bilateral trade",
+                "link": "https://www.thehindu.com/news/national/india-czech-republic-elevate-ties-to-strategic-partnership-set-five-year-goal-to-triple-bilateral-trade/article71802506.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News On AIR",
+                "title": "India and Czech Republic decide to elevate their relations to Strategic Partnership, says PM Modi",
+                "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQNTYyU3lpXzlZMVlqSHFYd1BaOEZ4QzBYUWJoMnQ2ajZNTlRGU1g2QXlpQU1UVjhhU2tzZmZBT2Y4SmlDTmZXc0YtaV9MTjZEZlRFcHFFbXg2VEN0SkpNZTd2clp0Z0JoNWRqUXdrSEtESTNiaDktc3ZVOXdYdnRFSFdOSUtzd3JjMGFZVGlRYUpwQkl2TFc2b2hQaVJsQmpLVmpPY0xia0w5SnhUMTF4cFItYlI0MHpQamlBLTJXVFdrR1JJRzNZZXQzMFFqWkRzQmhvbmQtTk43UXQzZl96emlXYVJhaTlmSTZiVG93?oc=5",
+                "owner": "Government of India",
+                "funding": "state",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "India, Czech Republic elevate ties to strategic partnership, set 5-year goal to triple bilateral trade",
+                "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPbktjWFZuNnI5WTFiRlludkxybGdwZG1rVVZVWEpnNnB2ZWlfVlUtWFd2bVg0N2RKbG1sSHhmRkluN0ZQQnFXVkpvd3ljcmQ0cVd4RXhPUjQzNUZ1dkg4WHBucUxBd0ppV3JVUGR3bjduSzNWQ3BwMGk0SVA0ZnU5VVlnUkxJdXgwdXV5cHNqRm5qQ1VyenNVMVFTelFJM25oTzF4Nm9QZDFjdFA4MWVBMElWby1fWHd2aVB0N2FpWERPd2VqQ3VGQ3hUOVlTWVRWUV9jZmVubVB1WjZ5RnV5ZA?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; News On AIR reports it as somebody’s claim: “India and Czech Republic decide to elevate their relations to Strategic Partnership, says PM Modi”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · News On AIR · Press Trust of India",
+          "sourceNames": [
+            "The Hindu",
+            "News On AIR",
+            "Press Trust of India"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Government of India",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "state",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/india-czech-republic-elevate-ties-to-strategic-partnership-set-five-year-goal-to-triple-bilateral-trade/article71802506.ece",
+          "summary": "The trip marks the first visit by an Indian PM to the Czech Republic.",
+          "summaryFrom": "article",
+          "details": [
+            "The trip marks the first visit by an Indian PM to the Czech Republic."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The Prime Minister also announced that both sides set a target to triple annual bilateral trade over the next five years.",
+              "The Prime Minister also underlined the importance of the India-European Union free trade deal.",
+              "\"In this period of global economic uncertainty, the India-European Union Free Trade Agreement concluded this year has opened many new doors for cooperation,\" he said."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/xx4fxn/article71802507.ece/alternates/LANDSCAPE_1200/2026-12-10T190727Z_1150542796_RC275PAWNH2N_RTRMADP_3_CZECH-INDIA.JPG",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/india-czech-republic-elevate-ties-to-strategic-partnership-set-five-year-goal-to-triple-bilateral-trade/article71802506.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/xx4fxn/article71802507.ece/alternates/LANDSCAPE_1200/2026-12-10T190727Z_1150542796_RC275PAWNH2N_RTRMADP_3_CZECH-INDIA.JPG"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOVGhiSVl0dzR6cFVwdktjeENlajEyTWpQcFBTdW9abFczdDB4cW1KX1lTM3pMTEpEV2UxNFlkZ3dVZkVhZl9oNzQ4cF9BeWpsUm1rSlhBMFpvUTlHWFQyTjJGbV9yOVVRN0lEYndhU3ZLOWVSNjA1bTkxRGRnRkxyb2hTSDJiUmluUVJ1MWNvNVJGd012eGZSNGxjTWY3YW50SHI4QUpZQ0xXcms1Q1plbUwxTmJjekQwTFpwNlU1ZGJRcGNnakJFcEotNnRYNWlOV0gtekRpbXlZcXEyTGJFWWdKclJZUm4tMTBCYXNiWE9wNTB50gH7AUFVX3lxTE9BMVI2RWNLRmxDTTNvd0hMQ29IcldtQmhXdXRuT1hmd0puUUlfd3Itei1ONV9fanFiVlctcEpvOVJRektLa2o4QUlrLXhZd2hzV3lrQnp6QUN1YzdoSkVrRks3YnRxYXhXMDRYTXZMc195MkM2TXp4YS10UnlIdU9GN09ZaXpfbGdpMmFEX0ppZ29GZlR3c3lFbG1DMGlPUHpqSGlxODVZWGN5TER5b3dYa29oOVpYaVQ5QUtuUG5La1Jld2xtOVZIRjRlbWMyeF9QOHRBdExnWVQwMFNJQ0dadWhqTGF6ZnJVNzBqX1h0S1RrQXNJS2hJMng4?oc=5",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQNTYyU3lpXzlZMVlqSHFYd1BaOEZ4QzBYUWJoMnQ2ajZNTlRGU1g2QXlpQU1UVjhhU2tzZmZBT2Y4SmlDTmZXc0YtaV9MTjZEZlRFcHFFbXg2VEN0SkpNZTd2clp0Z0JoNWRqUXdrSEtESTNiaDktc3ZVOXdYdnRFSFdOSUtzd3JjMGFZVGlRYUpwQkl2TFc2b2hQaVJsQmpLVmpPY0xia0w5SnhUMTF4cFItYlI0MHpQamlBLTJXVFdrR1JJRzNZZXQzMFFqWkRzQmhvbmQtTk43UXQzZl96emlXYVJhaTlmSTZiVG93?oc=5",
+              "source": "News On AIR",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPQ29ObldpQ0RualZSQkxvNnZLaV9hdWliNWtSbUtxQ1BsQkpNbEJESzIyYllVaWlrQ1NPR0dqUFJJUzRicVVvc2dsLThpRTBUVHdpX2Q5Z01GM1ZEVlNkNnMybmNMYldSVlFzNGppMjBfZlR3MXRIMzVST1RxdmdjRXZPV1hmc0FEamxRUzFfWXJ0UmxKTER0Y2xaaElMZm4xMUNDQmozZXQ3MmphQTJJT0N6Y2ZFNkNDQ3Qw?oc=5",
+              "source": "DD News",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T01:51:51.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 13.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/india-czech-republic-elevate-ties-to-strategic-partnership-set-five-year-goal-to-triple-bilateral-trade/article71802506.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/xx4fxn/article71802507.ece/alternates/LANDSCAPE_1200/2026-12-10T190727Z_1150542796_RC275PAWNH2N_RTRMADP_3_CZECH-INDIA.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India, Czech Republic elevate ties to strategic partnership, set five-year goal to triple bilateral trade”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Ahead Of PM Modi's Visit, India, US Launch Energy Security Partnership",
+          "display": "Ahead Of PM Modi's Visit, India, US Launch Energy Security Partnership",
+          "original": "Ahead Of PM Modi's Visit, India, US Launch Energy Security Partnership",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Ahead Of PM Modi's Visit, India, US Launch Energy Security Partnership",
+                "link": "https://www.ndtv.com/india-news/ahead-of-pm-modis-visit-india-us-launch-energy-security-partnership-12447806#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Times of India",
+                "title": "India, US launch energy security pact: From oil and gas to nuclear power, here's what the deal covers",
+                "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQSW9Ta0dSM2hwMllOekMzYm5NZVhWcS1uVTA4SlVrd1VaNzRvODZmMFVVMnhKYk9JbFRFNDVLalVhbGt4T2hVc2p6UTdqdnZOa21ZRmJPOVhheDZONjJBTW9DNGVnbjhLRl9OR0JMbUpQWjRnMEhabkowRGNLWGNEWGdsYUpudk9ZVmZWRGtWR1JnWTA0NFk3NzF1Tjc5Sk01aUl1c2FQNjh0Z1c5WGFmNXYxRVFFdnliMThqY2I4RXZ6WHNoMkgxWlZ1d29HNWI3Y0VxUWhvaWJPbzRyZmI0QjFVbE5lR0dCSkV2TE5SVkdZYXd2blhXUE9pc0V4QTc0LTFWc3pzdG1LUnZXYzJiYtIBlgJBVV95cUxOcGx2bW5XYmhTaWpJZTJ5Q3FlaGVpN0tLdldZeUU5cVg2RU5zaWxsNEpvb05wbTIyem13X0lpQzVrUTB1cjI3NVVEVlVQVkh0dHRfdE5jcDRHOTI1cUR5c04yTGxwd2pDR3pOcDRpYS1LeWpKMTFzMXpPanlmdGc0NnFMeURFcnZoZV83cklDVi1nNEFOMWhUUUg3VVBpWmx1My1LNXpnb1d1cm56WlFKbEMtbVc4TXBqZ3BFbk45MU5TSEV1WVd5Ylh4S1o2Y3hFLTJWYmxQWHlIUFRfRUxtb2VscG8tUVh1dGhkeDJNVFFZRlowTEVaM2E0N1VTekpHWThveFVueTVRVTZybXcxcDdienYyQQ?oc=5",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Business Standard",
+                "title": "Critical minerals in focus as India, US launch energy security alliance",
+                "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMHJDQVJZN3RPOHNsYzFQZ09qdUM3cXBWRS1EaGxoMVoxcTFVX2x0Q1hqaTRndXE0aVRsTS1iSjNkeXBtUlF3aG01WUxfRjNTRWczQXNldVE5SzktdTJZMVF4cmZad3ZFSmlpbHpLczdXVVJmdXhTaWpuSVpHcDhiQktGaTNzSjN0cElWWjVxZEdFVEt2R0hib2RSd084Z3FXLXlwZGNnUEZCRVUxY3NTOUVEVWdJcFFKaDlTMllSWGNYV3A1WU52WTNCWGFzbnk5Mmow0gHYAUFVX3lxTE9PdVc2cnpRY281bWJjb2dBUnp6ZWx1bHBwc2Q0LTc2UTZ1RTBPQU9WUUk5R00tVlE5RWFjR3ppUnQzaWxyRFhaRjV0a3VKbU05S2pPMDVuYmQwVGQzY3F4LW85LXgzelNSdjdnZkVLSW03ZWhzZEpzV2I5cXBROEpsV0pLNlFxMWZqemYxamw0Y2dfajd1WEpvbHlvcXROaGlsSnRmU0hKY2hyY2M4T0FFVEU4Zk8zejdNMWNVcGdqZ1cwS0s0SDU3a1FsVGtPcmgydmtBaG5IeA?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "India, U.S. launch energy security pact to deepen trade, investment",
+                "link": "https://www.thehindu.com/business/india-us-launch-energy-security-pact-to-deepen-trade-investment/article71801130.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "India And US Launch Energy Partnership With Focus On Oil, Gas And Critical Minerals",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdXh3NHFMdlp1OHlLc21RdVVtcFhMX1kwY2NaWHM2c2UxZnJDMnNnRUJEcllwcDc4VUM5YUFDQ0ZyR3VJb0VmMVQ1d2MxYWVDejVFYVdBQVlEVmtrSnpqdDlPZmN2N2d5LWZTUU1tQXpsQU16dWczQVpXNTFqZ3JsR2psVDVOcW9lZkVZZldmemp2RTV4dExyVmJZZUExVmN6eGM2OVBnLUxWSGZJNDlHalgwd18wNmRnZXlMUHJwcllOMW1lcUHSAcsBQVVfeXFMTXVGTjFPSnlWTW5ZRm5MOXE2T2s4cUppWnlXcnhkcWJQZkU3TDdMZVlQQmc2TzBNZV9nU1pSUUEyUW1iQ2t4R1JQajBlU1pVOWtKZHhMcXVvYVV2VGEzeUU2M2VvNlNJdVhyckdSdkJsZUcwQVdlbWRpb2xJWjNKWDV2bGZEbkFhU01EZnZjdmdpTmRmaHAxeFE4ZWNOVy1Yd0s4V1g5QW9JTzRlZUNyQWZjLW9SWjgwT3ZyUG9BdDRHai1XSk5kNE5zWGs?oc=5",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · The Times of India · News18",
+          "sourceNames": [
+            "NDTV",
+            "The Times of India",
+            "News18",
+            "The Hindu",
+            "Business Standard"
+          ],
+          "corroboration": 5,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Bennett, Coleman & Co",
+            "Reliance Industries",
+            "The Hindu Group (family-held)",
+            "Business Standard Pvt Ltd"
+          ],
+          "ownerCount": 5,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.ndtv.com/india-news/ahead-of-pm-modis-visit-india-us-launch-energy-security-partnership-12447806#publisher=newsstand",
+          "summary": "The partnership envisages greater energy trade and investment, deeper technical and institutional cooperation, technology innovation and diversification of supply chains to strengthen energy security in both countries.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The partnership envisages greater energy trade and investment, deeper technical and institutional cooperation, technology innovation and diversification of supply chains to strengthen energy security in both countries.",
+            "India and the U.S. on Thursday formally unveiled the India-U.S.",
+            "Energy Security Partnership (ESP), aimed at expanding bilateral cooperation in oil and gas, power, emerging fuels and technologies, and critical minerals."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The formal launch follows the February 2025 meeting between Prime Minister Narendra Modi and U.S. President Donald Trump.",
+              "India’s Petroleum and Natural Gas Minister Hardeep Singh Puri and U.S. Energy Secretary Chris Wright agreed to facilitate greater commercial engagement and bilateral investment flows.",
+              "The ESP also seeks to promote affordable and reliable energy supplies and strengthen power-system resilience through grid-scale energy storage, parallel distribution licensing and regulatory cooperation."
+            ]
+          ],
+          "feedImage": "https://c.ndtvimg.com/2018-09/q35u6gic_india-us-flags-reuters_625x300_18_September_18.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/ahead-of-pm-modis-visit-india-us-launch-energy-security-partnership-12447806#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2018-09/q35u6gic_india-us-flags-reuters_625x300_18_September_18.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQX0tNVEhhYmFHMzhVUDBuWHZpSUJRZVhRSi1VSURBZ0pnNjF4UVVqalc1bl9UenJLTThKRHNRdHB0NFlURFhtbmpHcEJncklzSmhZM1JaWkpzRlQtamQ5ckNQYmduaGFPVmF1RE9OQUMzT0UyQ2QteEc3OTBfQS1HNkdjZk90RWRWankwX3JSNE9DdFpISGM4X0U3WGxVNHhIdWw2S0EzMGhQN1hT0gG0AUFVX3lxTE9FUnhwNTZMOXRPRFdkcXIzWFRTUV9UeWVTVHFJUEd5amNfeG41VnN1LUZ4Qk9uNTV2ZVJIMFdsdF9CeWdXOXQwUWZNbXVodkx0S002djJLLUdiTHQ2VlhKdHMtQ1dWeG4wU1ItVk50UmtmQ1ZHd1VpdHBHMnVtVnpxelN5ZFNsZlNRY2xjMmVLUkVBQjAwelE2a0c2Z1REZnc3dlFRT2VYYnFNaEZnNlU1azVMNw?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQSW9Ta0dSM2hwMllOekMzYm5NZVhWcS1uVTA4SlVrd1VaNzRvODZmMFVVMnhKYk9JbFRFNDVLalVhbGt4T2hVc2p6UTdqdnZOa21ZRmJPOVhheDZONjJBTW9DNGVnbjhLRl9OR0JMbUpQWjRnMEhabkowRGNLWGNEWGdsYUpudk9ZVmZWRGtWR1JnWTA0NFk3NzF1Tjc5Sk01aUl1c2FQNjh0Z1c5WGFmNXYxRVFFdnliMThqY2I4RXZ6WHNoMkgxWlZ1d29HNWI3Y0VxUWhvaWJPbzRyZmI0QjFVbE5lR0dCSkV2TE5SVkdZYXd2blhXUE9pc0V4QTc0LTFWc3pzdG1LUnZXYzJiYtIBlgJBVV95cUxOcGx2bW5XYmhTaWpJZTJ5Q3FlaGVpN0tLdldZeUU5cVg2RU5zaWxsNEpvb05wbTIyem13X0lpQzVrUTB1cjI3NVVEVlVQVkh0dHRfdE5jcDRHOTI1cUR5c04yTGxwd2pDR3pOcDRpYS1LeWpKMTFzMXpPanlmdGc0NnFMeURFcnZoZV83cklDVi1nNEFOMWhUUUg3VVBpWmx1My1LNXpnb1d1cm56WlFKbEMtbVc4TXBqZ3BFbk45MU5TSEV1WVd5Ylh4S1o2Y3hFLTJWYmxQWHlIUFRfRUxtb2VscG8tUVh1dGhkeDJNVFFZRlowTEVaM2E0N1VTekpHWThveFVueTVRVTZybXcxcDdienYyQQ?oc=5",
+              "source": "The Times of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdXh3NHFMdlp1OHlLc21RdVVtcFhMX1kwY2NaWHM2c2UxZnJDMnNnRUJEcllwcDc4VUM5YUFDQ0ZyR3VJb0VmMVQ1d2MxYWVDejVFYVdBQVlEVmtrSnpqdDlPZmN2N2d5LWZTUU1tQXpsQU16dWczQVpXNTFqZ3JsR2psVDVOcW9lZkVZZldmemp2RTV4dExyVmJZZUExVmN6eGM2OVBnLUxWSGZJNDlHalgwd18wNmRnZXlMUHJwcllOMW1lcUHSAcsBQVVfeXFMTXVGTjFPSnlWTW5ZRm5MOXE2T2s4cUppWnlXcnhkcWJQZkU3TDdMZVlQQmc2TzBNZV9nU1pSUUEyUW1iQ2t4R1JQajBlU1pVOWtKZHhMcXVvYVV2VGEzeUU2M2VvNlNJdVhyckdSdkJsZUcwQVdlbWRpb2xJWjNKWDV2bGZEbkFhU01EZnZjdmdpTmRmaHAxeFE4ZWNOVy1Yd0s4V1g5QW9JTzRlZUNyQWZjLW9SWjgwT3ZyUG9BdDRHai1XSk5kNE5zWGs?oc=5",
+              "source": "News18",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T00:23:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 13,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/ahead-of-pm-modis-visit-india-us-launch-energy-security-partnership-12447806#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2018-09/q35u6gic_india-us-flags-reuters_625x300_18_September_18.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ahead Of PM Modi's Visit, India, US Launch Energy Security Partnership”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Whisky row: India releases 50,000 litres of seized Scotch as UK urges full trade deal rollout",
+          "display": "Whisky row: India releases 50,000 litres of seized Scotch as UK urges full trade deal rollout",
+          "original": "Whisky row: India releases 50,000 litres of seized Scotch as UK urges full trade deal rollout",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Times of India",
+                "title": "Whisky row: India releases 50,000 litres of seized Scotch as UK urges full trade deal rollout",
+                "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPNU9LOFJqNDBzNkpzVV96VTl5blJ6d01RSkJOdVJtVllaci1paHR2VW5ON3lTci1xLXVBS0R3MEFWZWtvaUFXeDBXdzJpRGRYR0dQMS1vN3hYUkpELTMyME9wdHV4TS1obWpnRjJadGdra01HR3RZU1RVSjRGM0ZTZ2VCcGNFUGtLWmNQNUtNbHJFbV9fOC04c09EbHg2TEVCbExRSGVKejFjRGdlRXBNc1hoMXJyTzNnNEdOMWl2VUV1SU5MWm5KQTlmTF83NG1Bb0doZzFjWG80UmJOUDFoenJ5MHZsNGZPSUwtQWpjZVU?oc=5",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "India, UK move to resolve Scotch whisky tariff row, 50,000 litres to be released",
+                "link": "https://www.hindustantimes.com/india-news/india-uk-move-to-resolve-scotch-whisky-tariff-row-50-000-litres-to-be-released-101796953540404.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Hindustan Times states it as fact: “India, UK move to resolve Scotch whisky tariff row, 50,000 litres to be released”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · The Times of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "The Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPNU9LOFJqNDBzNkpzVV96VTl5blJ6d01RSkJOdVJtVllaci1paHR2VW5ON3lTci1xLXVBS0R3MEFWZWtvaUFXeDBXdzJpRGRYR0dQMS1vN3hYUkpELTMyME9wdHV4TS1obWpnRjJadGdra01HR3RZU1RVSjRGM0ZTZ2VCcGNFUGtLWmNQNUtNbHJFbV9fOC04c09EbHg2TEVCbExRSGVKejFjRGdlRXBNc1hoMXJyTzNnNEdOMWl2VUV1SU5MWm5KQTlmTF83NG1Bb0doZzFjWG80UmJOUDFoenJ5MHZsNGZPSUwtQWpjZVU?oc=5",
+          "summary": "India, UK move to resolve Scotch whisky tariff row, 50,000 litres to be released",
+          "summaryFrom": "headline",
+          "details": [
+            "India, UK move to resolve Scotch whisky tariff row, 50,000 litres to be released",
+            "India and the UK on Thursday agreed to opt for a legally tenable solution to rectify Britain’s oversight over tariff classification of Scotch whiskey, without tampering with the letter and spirit of their recently signed free trade agreement, people with direct knowledge of the matter said."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "“FM and Chancellor are fully engaged to resolve the matter in letter and spirit of the India-UK Comprehensive Economic and Trade Agreement (CETA) and a mutually acceptable solution is expected soon,” one of them, a government official, said, not wishing to be named.",
+              "According to trade experts, CETA, which came into force on July 15 this year after 14 rounds of negotiations since 2022, slashed import duty on ready-to-drink Scotch whisky from 150% to 75% in the Indian market and its bulk concentrate to 110%."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/india-uk-move-to-resolve-scotch-whisky-tariff-row-50-000-litres-to-be-released-101796953540404.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/11/1600x900/logo/BRITAIN-INDIA-TRADE-4_1796953607335_FtfC_1796953621620_aoVw_0a182d97-9b33-4352-b9f7-f75d5554508e_rakk.JPG"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPNU9LOFJqNDBzNkpzVV96VTl5blJ6d01RSkJOdVJtVllaci1paHR2VW5ON3lTci1xLXVBS0R3MEFWZWtvaUFXeDBXdzJpRGRYR0dQMS1vN3hYUkpELTMyME9wdHV4TS1obWpnRjJadGdra01HR3RZU1RVSjRGM0ZTZ2VCcGNFUGtLWmNQNUtNbHJFbV9fOC04c09EbHg2TEVCbExRSGVKejFjRGdlRXBNc1hoMXJyTzNnNEdOMWl2VUV1SU5MWm5KQTlmTF83NG1Bb0doZzFjWG80UmJOUDFoenJ5MHZsNGZPSUwtQWpjZVU?oc=5",
+              "source": "The Times of India",
+              "feedImage": null,
+              "article": "https://timesofindia.indiatimes.com/india/whisky-row-india-releases-50000-litres-of-seized-scotch-as-uk-urges-full-trade-deal-rollout/articleshow/136624171.cms"
+            }
+          ],
+          "published": "2026-12-11T01:51:13.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 11.65,
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/whisky-row-india-releases-50000-litres-of-seized-scotch-as-uk-urges-full-trade-deal-rollout/articleshow/136624171.cms",
+            "query": "(the article)",
+            "url": "https://static.toiimg.com/thumb/msid-136624284,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Whisky row: India releases 50,000 litres of seized Scotch as UK urges full trade deal rollout”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Odisha, West Bengal and Uttarakhand Assemblies ratify 132nd Constitutional Amendment",
+          "display": "Odisha, West Bengal and Uttarakhand Assemblies ratify 132nd Constitutional Amendment",
+          "original": "Odisha, West Bengal and Uttarakhand Assemblies ratify 132nd Constitutional Amendment",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Odisha, West Bengal and Uttarakhand Assemblies ratify 132nd Constitutional Amendment",
+                "link": "https://www.thehindu.com/news/national/odisha-west-bengal-and-uttarakhand-assemblies-ratify-bill-linked-to-delimitation/article71800139.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Uttarakhand Assembly ratifies 132nd Constitutional Amendment Bill",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNU0hrSGZud2R6YXg4Tk9YX1Q0NmVDWGJWMzBoS3BFNGlUaGplQm12Vjc4cEpILVlEdWVnUE8xNXJHSG5OU1RLSG9jWTMybmxZU1o5a1g4NURmZGxwUUdlY25rcGl1RHBCOGl1SVdpNHBhakh2LWg1dHBSbE00eTZaLTZiTEZFRHBROHRtek1ZdFViTVdsQ25xeUNselJxVFdDd3lwbWNjdHRuWEJkXzVlVkdiNEtxNTVxQnJZR9IBwwFBVV95cUxOUEJCbWdNTk96S2NDOWlQOFhyVEhxbDhFbk1haDV4MkRodXFwa0NITm0xckpvQU5pUTFnTzJBekIxYnpzeWo0TzM5ejBpcndvUXZNcUxCSlM1ZTVIUXN5T0xGZ3dzMmgtd1FmVEs4OVVGT05scldaNl91Vi1RczVJS2hndDEzNFp2UmlPLXVjcEpiOUo5emp0dUZHdW5zMDhEQW94cS13ZUNIOE5NbE9ld3JRdktlbTBCNk41bVlTZGYxQzA?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Bengal Assembly passes resolution to ratify 132nd Constitutional Amendment",
+                "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVEZKNkZmTE45OHpITGJDU3dSWXk0OWlpa05lcGJGYVo0YWR0bUVBVjIwcUo3MDUyUWlscEhIRzBZUUxjUy1SemNWYV9wbk1FVUYyUjFsWmFpRk5JU09yVEp2Yy14M1dNMVVzaTJ0UmlvMkREYlp1NlNwaURMSVk0X0tDQVQ1OWs5YVB2bkRucWJPV2t2N2pWUnlVamtIYUNCNlJtVmNLOW9KQ3pfSHc1SFY4TXhGVGtNNTQ4?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ThePrint",
+                "title": "Bengal Assembly takes up resolution to ratify 132nd Constitutional Amendment, discussion underway",
+                "link": "https://theprint.in/india/bengal-assembly-takes-up-resolution-to-ratify-132nd-constitutional-amendment-discussion-underway/3123036/",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · The Indian Express · ThePrint",
+          "sourceNames": [
+            "The Hindu",
+            "The Indian Express",
+            "ThePrint",
+            "Press Trust of India"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Indian Express Group",
+            "Printline Media",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/odisha-west-bengal-and-uttarakhand-assemblies-ratify-bill-linked-to-delimitation/article71800139.ece",
+          "summary": "While the BJD demonstrated outside the House, Congress members resorted to shouting inside the House on hooch tragedy.",
+          "summaryFrom": "article",
+          "details": [
+            "While the BJD demonstrated outside the House, Congress members resorted to shouting inside the House on hooch tragedy."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "On the issue of delimitation, the Chief Minister gave a historical perspective saying the Lok Sabha had 489 seats in 1951.",
+              "Subsequently, the number of seats was increased to 494 in 1952 following an exercise by the Delimitation Commission.",
+              "“If, instead of adopting this formula, the 543 Lok Sabha seats had been redistributed on the basis of the 2027 Census, as demanded by the Congress and its allies, southern India, along with Odisha, would have lost some seats,” the Odisha Chief Minister said."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/ijx7lz/article71801247.ece/alternates/LANDSCAPE_1200/20261210155L.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/odisha-west-bengal-and-uttarakhand-assemblies-ratify-bill-linked-to-delimitation/article71800139.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/ijx7lz/article71801247.ece/alternates/LANDSCAPE_1200/20261210155L.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNU0hrSGZud2R6YXg4Tk9YX1Q0NmVDWGJWMzBoS3BFNGlUaGplQm12Vjc4cEpILVlEdWVnUE8xNXJHSG5OU1RLSG9jWTMybmxZU1o5a1g4NURmZGxwUUdlY25rcGl1RHBCOGl1SVdpNHBhakh2LWg1dHBSbE00eTZaLTZiTEZFRHBROHRtek1ZdFViTVdsQ25xeUNselJxVFdDd3lwbWNjdHRuWEJkXzVlVkdiNEtxNTVxQnJZR9IBwwFBVV95cUxOUEJCbWdNTk96S2NDOWlQOFhyVEhxbDhFbk1haDV4MkRodXFwa0NITm0xckpvQU5pUTFnTzJBekIxYnpzeWo0TzM5ejBpcndvUXZNcUxCSlM1ZTVIUXN5T0xGZ3dzMmgtd1FmVEs4OVVGT05scldaNl91Vi1RczVJS2hndDEzNFp2UmlPLXVjcEpiOUo5emp0dUZHdW5zMDhEQW94cS13ZUNIOE5NbE9ld3JRdktlbTBCNk41bVlTZGYxQzA?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://theprint.in/india/bengal-assembly-takes-up-resolution-to-ratify-132nd-constitutional-amendment-discussion-underway/3123036/",
+              "source": "ThePrint",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVEZKNkZmTE45OHpITGJDU3dSWXk0OWlpa05lcGJGYVo0YWR0bUVBVjIwcUo3MDUyUWlscEhIRzBZUUxjUy1SemNWYV9wbk1FVUYyUjFsWmFpRk5JU09yVEp2Yy14M1dNMVVzaTJ0UmlvMkREYlp1NlNwaURMSVk0X0tDQVQ1OWs5YVB2bkRucWJPV2t2N2pWUnlVamtIYUNCNlJtVmNLOW9KQ3pfSHc1SFY4TXhGVGtNNTQ4?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-10T18:46:31.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 11.35,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/odisha-west-bengal-and-uttarakhand-assemblies-ratify-bill-linked-to-delimitation/article71800139.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/ijx7lz/article71801247.ece/alternates/LANDSCAPE_1200/20261210155L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Odisha, West Bengal and Uttarakhand Assemblies ratify 132nd Constitutional Amendment”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "2 Couples Among 5 Linked To Conversion Racket Arrested In UP: Cops",
+          "display": "2 Couples Among 5 Linked To Conversion Racket Arrested In UP: Cops",
+          "original": "2 Couples Among 5 Linked To Conversion Racket Arrested In UP: Cops",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "2 Couples Among 5 Linked To Conversion Racket Arrested In UP: Cops",
+                "link": "https://www.ndtv.com/india-news/2-couples-among-5-linked-to-conversion-racket-targeting-dalits-held-in-up-12447261#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "2 couples among 5 linked to conversion racket targeting Dalits held in UP",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQOUprYW9ZWjNrN2dRSGNWdUxSSDl3aDRTczZlZExfOE5RemtXT09xWnhmLS1vV0dWRGVCTGxMa293c25UaldzRlRaRTVNRGkyNV92akNWTmNqanA4U0w4OUxzaVhpQm1nM0ljQXBMalBUVl9FanZFb0dSOU5yTDY3UmZtLVgzbjlFdV9JSGNMUHlCcFBzejh2UmNlcmd5UmJjSUxDZm5CdUNkTUJOU3ptYnI5blk3Q3hIUEJreQ?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Press Trust of India states it as fact: “2 couples among 5 linked to conversion racket targeting Dalits held in UP”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Press Trust of India",
+          "sourceNames": [
+            "NDTV",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.ndtv.com/india-news/2-couples-among-5-linked-to-conversion-racket-targeting-dalits-held-in-up-12447261#publisher=newsstand",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": "https://c.ndtvimg.com/2024-07/oia0qjtg_police-generic_625x300_30_July_24.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/2-couples-among-5-linked-to-conversion-racket-targeting-dalits-held-in-up-12447261#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2024-07/oia0qjtg_police-generic_625x300_30_July_24.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQOUprYW9ZWjNrN2dRSGNWdUxSSDl3aDRTczZlZExfOE5RemtXT09xWnhmLS1vV0dWRGVCTGxMa293c25UaldzRlRaRTVNRGkyNV92akNWTmNqanA4U0w4OUxzaVhpQm1nM0ljQXBMalBUVl9FanZFb0dSOU5yTDY3UmZtLVgzbjlFdV9JSGNMUHlCcFBzejh2UmNlcmd5UmJjSUxDZm5CdUNkTUJOU3ptYnI5blk3Q3hIUEJreQ?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null,
+              "article": "https://www.ptinews.com/story/national/2-couples-among-5-linked-to-conversion-racket-targeting-dalits-held-in-up/4343759"
+            }
+          ],
+          "published": "2026-12-11T00:08:12.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/2-couples-among-5-linked-to-conversion-racket-targeting-dalits-held-in-up-12447261#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2024-07/oia0qjtg_police-generic_625x300_30_July_24.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “2 Couples Among 5 Linked To Conversion Racket Arrested In UP: Cops”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Only proportionate toll fees levied at Nattika toll plaza, says Kerala High Court",
+          "display": "Only proportionate toll fees levied at Nattika toll plaza, says Kerala High Court",
+          "original": "Only proportionate toll fees levied at Nattika toll plaza, says Kerala High Court",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Only proportionate toll fees levied at Nattika toll plaza, says Kerala High Court",
+                "link": "https://www.thehindu.com/news/national/kerala/only-proportionate-toll-fees-levied-at-nattika-toll-plaza-says-kerala-high-court/article71800854.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Bar and Bench",
+                "title": "Strictly enforce 90,000 daily pilgrim limit at Sabarimala; don't permit those without valid booking: Kerala High Court",
+                "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxObkgyRFd4WTZqZFcxeEtPSUs5dUhzLUtKUDJISk9tV3EwRFMxWnlMakZibzZzdFNpUFdEbVcyM1liWHdadmJ3TUxDMV9kWGZGRklCM1JxRGVLQkZjZ0hXMUJOOE1iY28tTGdlaHhPMjhUU2JSVmdNbWI0cFZHZldlRFdNRmllQ1hKT0sza2N0SWhRWmsxcFBybTFMdnpHeVJtYWI3VE84aDM1SjdHRFlzcm5IQ1lRYXZXa1ByamRGS1VPeUJzYXZUbnJyZExIQkF3RHVaN3hnMzdTVS03b0NFQm5XSWdIOVgyaE9INWxYQdIB_AFBVV95cUxQT2oxME1KN2haQzA2T2M0a2cySzd5WjZMbDhvNV9WZDBTRFU0dzdfZ2lYUlRLczlqRTNoempsR3VKVmoyMk0tZTFMS0o5M1RKQllkdVlGLVQwQ1JGUkJ5NVd5a1FOa1hIc2p1Q3M3eXVheG5TNFAzbzlKdV9KNnRPMEcwN3A0OURjYWdieDNOWnVqcXMtVjJrR1pacXB6NUU5VXZQcmdKY1lCbW0ydjZlblpfYmZNNkZ5c1lxOU56YVFVVVFyRkRhNHlBdDB0aFdrakMxeDZjc2hjYUxlZFNvM28wR3hYenN6Y3R1ZjJNWFE1WmtaamtaTXdvZDI?oc=5",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Bar and Bench",
+          "sourceNames": [
+            "The Hindu",
+            "Bar and Bench"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bar & Bench"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "beat": [
+            "students"
+          ],
+          "beatPick": true,
+          "link": "https://www.thehindu.com/news/national/kerala/only-proportionate-toll-fees-levied-at-nattika-toll-plaza-says-kerala-high-court/article71800854.ece",
+          "summary": "Kerala HC says Nattika toll is proportional, excludes unfinished NH 66 stretches, and directs NHAI to finish remaining work promptly.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Kerala HC says Nattika toll is proportional, excludes unfinished NH 66 stretches, and directs NHAI to finish remaining work promptly.",
+            "The Division Bench of Chief Justice Soumen Sen and Justice V.M. Syam Kumar disposed of the public interest litigation filed by former MP T.N. Prathapan against the toll collection, alleging that the levy was based on administrative approvals, while highway works were pending.",
+            "The court noted that only a proportionate toll fee was levied from users."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The court was informed that the stretches, including the Chavakkad bypass, Chettuva bridge, Vadanappally flyover, and Edamuttam underpass, were excluded from the distance calculated for toll fees.",
+              "The petitioner pointed out that there were certain issues in the service road infrastructure.",
+              "However, the court noted that the deficiencies on service roads do not fall within the project scope."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/6y835e/article71801520.ece/alternates/LANDSCAPE_1200/10018_3_9_2025_14_27_34_5_PONNARIMANGALAM_TOLL_01.JPG",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/kerala/only-proportionate-toll-fees-levied-at-nattika-toll-plaza-says-kerala-high-court/article71800854.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/6y835e/article71801520.ece/alternates/LANDSCAPE_1200/10018_3_9_2025_14_27_34_5_PONNARIMANGALAM_TOLL_01.JPG"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxObkgyRFd4WTZqZFcxeEtPSUs5dUhzLUtKUDJISk9tV3EwRFMxWnlMakZibzZzdFNpUFdEbVcyM1liWHdadmJ3TUxDMV9kWGZGRklCM1JxRGVLQkZjZ0hXMUJOOE1iY28tTGdlaHhPMjhUU2JSVmdNbWI0cFZHZldlRFdNRmllQ1hKT0sza2N0SWhRWmsxcFBybTFMdnpHeVJtYWI3VE84aDM1SjdHRFlzcm5IQ1lRYXZXa1ByamRGS1VPeUJzYXZUbnJyZExIQkF3RHVaN3hnMzdTVS03b0NFQm5XSWdIOVgyaE9INWxYQdIB_AFBVV95cUxQT2oxME1KN2haQzA2T2M0a2cySzd5WjZMbDhvNV9WZDBTRFU0dzdfZ2lYUlRLczlqRTNoempsR3VKVmoyMk0tZTFMS0o5M1RKQllkdVlGLVQwQ1JGUkJ5NVd5a1FOa1hIc2p1Q3M3eXVheG5TNFAzbzlKdV9KNnRPMEcwN3A0OURjYWdieDNOWnVqcXMtVjJrR1pacXB6NUU5VXZQcmdKY1lCbW0ydjZlblpfYmZNNkZ5c1lxOU56YVFVVVFyRkRhNHlBdDB0aFdrakMxeDZjc2hjYUxlZFNvM28wR3hYenN6Y3R1ZjJNWFE1WmtaamtaTXdvZDI?oc=5",
+              "source": "Bar and Bench",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-10T20:42:39.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.4,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/kerala/only-proportionate-toll-fees-levied-at-nattika-toll-plaza-says-kerala-high-court/article71800854.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/6y835e/article71801520.ece/alternates/LANDSCAPE_1200/10018_3_9_2025_14_27_34_5_PONNARIMANGALAM_TOLL_01.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Only proportionate toll fees levied at Nattika toll plaza, says Kerala High Court”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "India backs down from SIM-binding rule for WhatsApp and others after industry pushback",
+          "display": "India backs down from SIM-binding rule for WhatsApp and others after industry pushback",
+          "original": "EXCLUSIVE: India backs down from SIM-binding rule for WhatsApp and others after industry pushback",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "EXCLUSIVE: India backs down from SIM-binding rule for WhatsApp and others after industry pushback",
+                "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVjNGbVl3dGVSV2R6MGU4ZmJOOHdNTThlVGpnaDQ4VklBd25VQlp3Mi1SLWNDV3hfZ2o1b3FXQXBXdno4aU9CZkp3Q2JoM2ZZNkJRelltOUszZXZBVFkxYV9xZ0xpT01mYVRBRklCUk1xaHpGaklqSEV4X3BPZFRsVlVoYlpUUThiczVxcVBERGM4Vi1Dam1mTGxBUWVxTnpnblNRWUZKVm1ZbnFpa3E1RDJjWkp1OWF2Yy10TmNGNlFzUGs?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "WhatsApp Users Get Relief As Govt Drops Mandatory SIM-Binding Rule After Pushback",
+                "link": "https://www.news18.com/india/whatsapp-users-get-relief-as-govt-drops-mandatory-sim-binding-rule-after-pushback-ws-l-10461834.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · News18",
+          "sourceNames": [
+            "Reuters",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVjNGbVl3dGVSV2R6MGU4ZmJOOHdNTThlVGpnaDQ4VklBd25VQlp3Mi1SLWNDV3hfZ2o1b3FXQXBXdno4aU9CZkp3Q2JoM2ZZNkJRelltOUszZXZBVFkxYV9xZ0xpT01mYVRBRklCUk1xaHpGaklqSEV4X3BPZFRsVlVoYlpUUThiczVxcVBERGM4Vi1Dam1mTGxBUWVxTnpnblNRWUZKVm1ZbnFpa3E1RDJjWkp1OWF2Yy10TmNGNlFzUGs?oc=5",
+          "summary": "The revised approach will allow existing users to continue using these apps even if the SIM card linked to their account is not in their phone.",
+          "summaryFrom": "article",
+          "details": [
+            "The revised approach will allow existing users to continue using these apps even if the SIM card linked to their account is not in their phone."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The Telecom Ministry introduced the SIM-binding rules in November 2025 to curb online fraud.",
+              "It had argued that scammers, often operating from overseas, were using accounts linked to Indian phone numbers long after the registered SIM cards had been removed or deactivated, making them difficult to trace.",
+              "Under the original proposal, messaging apps would have stopped working if the SIM card used to register an account was removed from the device."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVjNGbVl3dGVSV2R6MGU4ZmJOOHdNTThlVGpnaDQ4VklBd25VQlp3Mi1SLWNDV3hfZ2o1b3FXQXBXdno4aU9CZkp3Q2JoM2ZZNkJRelltOUszZXZBVFkxYV9xZ0xpT01mYVRBRklCUk1xaHpGaklqSEV4X3BPZFRsVlVoYlpUUThiczVxcVBERGM4Vi1Dam1mTGxBUWVxTnpnblNRWUZKVm1ZbnFpa3E1RDJjWkp1OWF2Yy10TmNGNlFzUGs?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.news18.com/india/whatsapp-users-get-relief-as-govt-drops-mandatory-sim-binding-rule-after-pushback-ws-l-10461834.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/07/WhatsApp-logo-on-a-mobile-phone-2026-07-225771318e5f09e1562a06a2527381de-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-10T17:33:07.000Z",
+          "topic": "world",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.2,
+          "articlePhotoError": "Reuters: the article declares no picture; News18: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India backs down from SIM-binding rule for WhatsApp and others after industry pushback”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "India, Czech Republic elevate ties to strategic partnership, set five-year goal to triple bilateral trade",
+          "files": [
+            "data/editions/2026-12-11/india/1/slide-1.jpg",
+            "data/editions/2026-12-11/india/1/slide-2.jpg",
+            "data/editions/2026-12-11/india/1/slide-3.jpg",
+            "data/editions/2026-12-11/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/india/1/alt.json",
+          "caption": "data/editions/2026-12-11/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Ahead Of PM Modi's Visit, India, US Launch Energy Security Partnership",
+          "files": [
+            "data/editions/2026-12-11/india/2/slide-1.jpg",
+            "data/editions/2026-12-11/india/2/slide-2.jpg",
+            "data/editions/2026-12-11/india/2/slide-3.jpg",
+            "data/editions/2026-12-11/india/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/india/2/alt.json",
+          "caption": "data/editions/2026-12-11/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Whisky row: India releases 50,000 litres of seized Scotch as UK urges full trade deal rollout",
+          "files": [
+            "data/editions/2026-12-11/india/3/slide-1.jpg",
+            "data/editions/2026-12-11/india/3/slide-2.jpg",
+            "data/editions/2026-12-11/india/3/slide-3.jpg",
+            "data/editions/2026-12-11/india/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/india/3/alt.json",
+          "caption": "data/editions/2026-12-11/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Odisha, West Bengal and Uttarakhand Assemblies ratify 132nd Constitutional Amendment",
+          "files": [
+            "data/editions/2026-12-11/india/4/slide-1.jpg",
+            "data/editions/2026-12-11/india/4/slide-2.jpg",
+            "data/editions/2026-12-11/india/4/slide-3.jpg",
+            "data/editions/2026-12-11/india/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/india/4/alt.json",
+          "caption": "data/editions/2026-12-11/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "2 Couples Among 5 Linked To Conversion Racket Arrested In UP: Cops",
+          "files": [
+            "data/editions/2026-12-11/india/5/slide-1.jpg",
+            "data/editions/2026-12-11/india/5/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/india/5/alt.json",
+          "caption": "data/editions/2026-12-11/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "Only proportionate toll fees levied at Nattika toll plaza, says Kerala High Court",
+          "files": [
+            "data/editions/2026-12-11/india/6/slide-1.jpg",
+            "data/editions/2026-12-11/india/6/slide-2.jpg",
+            "data/editions/2026-12-11/india/6/slide-3.jpg",
+            "data/editions/2026-12-11/india/6/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/india/6/alt.json",
+          "caption": "data/editions/2026-12-11/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "India backs down from SIM-binding rule for WhatsApp and others after industry pushback",
+          "files": [
+            "data/editions/2026-12-11/india/7/slide-1.jpg",
+            "data/editions/2026-12-11/india/7/slide-2.jpg",
+            "data/editions/2026-12-11/india/7/slide-3.jpg",
+            "data/editions/2026-12-11/india/7/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/india/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/india/7/alt.json",
+          "caption": "data/editions/2026-12-11/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Gadi Eisenkot sworn in as Israel PM, Netanyahu ousted after confidence vote",
+          "display": "Gadi Eisenkot sworn in as Israel PM, Netanyahu ousted after confidence vote",
+          "original": "Gadi Eisenkot sworn in as Israel PM, Netanyahu ousted after confidence vote",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Business Standard",
+                "title": "Gadi Eisenkot sworn in as Israel PM, Netanyahu ousted after confidence vote",
+                "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOelZkWkhUSXQ2bzg5R2VwVVhEQ3lvdHhWek1UcWlhMXZmZHA4eGNza0IxVmYtQ1B6MVhlY3FLdDZkUVp3X3pIaHF5dmtkcW03UkktZ0RXWWtIYld1eC1oQm9CeWdjQ2JBZUVNeFF3SEJzRFFPWElkUGZYZHhzWDBNR1dfM2Z3bGZsczM4NzZGdWViWUFkT1lMejNXMlZrb1NZdHJaSms3emFpY2hRcEdnUXdaV2dqeFNXNC14QUR1T0ZYYnVDWktjTUVINWRjTEttb1NVZHJn0gHbAUFVX3lxTE9zbENwVUpEZGdMcU8xS3N3UGNQMHVPSk5valdNT2hJZFJ3bm80OGloYkF3YWNYcnpQZlVqYVNfMUhNLThFUEVKaG9veG9Fc19ONl9mWGh0cXk1QXFGUHl1bkI2cHNCYVBQZXFvWXlQNWJtMDRRakh3T1ZqaUhDejVqY3FDc1FFeE4zQXZPZkVYWjMzcDNOSDJmWl80aEZORTNEMjhJM2VwQmlDSDJlVjdmeFJPNVlOZGdSNWI1ZHcweEZ5aEtRYnJ1alJ5a3N2Qm03SktCMXRVV0RqYw?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Gadi Eisenkot: How Israel’s new PM built a consensus to unseat Netanyahu",
+                "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVVpZQ2NnSXplNUtsQ053N211THRUMnF3Z1FCM1lKSDE2UDB1YTBGN0lxM0ZsM1ZvcUlES0NjcWFuMlFJWlVCVHIyMUZfakhVa3NQeXFfQzdqQVQ2SDZYN3M4QjdVZ1JvS2RzVWk1dk0xQ21lZDF4NkNfUkFxdkNlOXotZ2VqYW02RVVlSkpZcjdrR2ZrZ1A0WFFyN2ZxV0s5aTZETUFSbDhnalRERVN6T3kzYzjSAbsBQVVfeXFMTzF0NjJnbW9hYXFLNTFqM2FFVTYtcmU1SEVOd0JWMjVmZmlFT09BS2hucVA5UFJqeHgySkxMWng1cUVmMzZUSjFEMWZYa0Y3Rld1SGVVaEd6dEZ5THZPeHZyd0NIOTQxUFBnLXZjdmJHS2tYTXpUZWFoV1hnLUVORW1KU1dxb2tVT3lwd0F6NGtqVFo5YmlGbWlpcFZzdGhjSXZwZXRqR3RZOW5oWWgzbWhTNlBCeHY1eDcxZw?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "AP News",
+                "title": "Gadi Eisenkot wins vote to become Israel’s prime minister, unseating Benjamin Netanyahu",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNFZkRTJYSXYyNEV4SGVxNmZQblZ2SlNRUFNmMlFZQThnWWI1aDhWN0trN3ZnSlA0aDdxTDRVMHNxUXpmM2p5MTZ1bVZ2bGJvaVRUN0ROU25leVptRkpCNzRPQlBPUmVuSWhhSlJiWmdOMG1fWTJwek4xQkNsbjZlUkZ5N0FHdkNJS0hqWTFfdWJsV01wN1R1d2drRmRBZnU5VDR2MDNRMHo3Nlk1X2c?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "CBC",
+                "title": "Israeli Prime Minister Benjamin Netanyahu ousted from power by Gadi Eisenkot",
+                "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPU0NELTBZU0trOVR0YWZOVzI5OC1PRkszOE1sOThBSFB1OWgzc3FrZmFVd2tRZE94TmdaNjJkVkNlRkdOcW5TT1U0aU50Z1NNekwzb1k2VUwwQkpyY2RGa2ZfMm55SFpxOF9zdHlCcnRWM0ZZNmVqaXZwQnRDalpLaEc2SjJ2Y0RE?oc=5",
+                "owner": "Government of Canada (Crown corporation)",
+                "funding": "state",
+                "country": "CA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC News",
+                "title": "Gadi Eisenkot is Israel's new PM – how could it change the country?",
+                "link": "https://www.bbc.co.uk/news/articles/cw1mdyp0z55po?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Gadi Eisenkot wins vote to become new prime minister of Israel",
+                "link": "https://www.aljazeera.com/video/newsfeed/2026/12/10/gadi-eisenkot-wins-vote-to-become-new-prime-minister-of-israel?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Gadi Eisenkot becomes new Israel PM, ousts Netanyahu after confidence vote",
+                "link": "https://timesofindia.indiatimes.com/world/middle-east/new-israel-pm-gadi-eisenkot-unseats-netanyahu-after-winning-israel-confidence-vote-ends-far-right-rule/articleshow/136636221.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Israel’s Gadi Eisenkot ousts Netanyahu, takes power with fragile new government",
+                "link": "https://www.scmp.com/news/world/middle-east/article/3377653/israels-gadi-eisenkot-ousts-netanyahu-takes-power-fragile-new-government",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; The Indian Express reports it as somebody’s claim: “Gadi Eisenkot: How Israel’s new PM built a consensus to unseat Netanyahu”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · AP News · Al Jazeera",
+          "sourceNames": [
+            "BBC News",
+            "AP News",
+            "Al Jazeera",
+            "The Indian Express",
+            "Business Standard",
+            "France 24",
+            "CBC",
+            "The Straits Times",
+            "South China Morning Post",
+            "Times of India"
+          ],
+          "corroboration": 10,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "AP (member cooperative)",
+            "Government of Qatar",
+            "Indian Express Group",
+            "Business Standard Pvt Ltd",
+            "Government of France (France Médias Monde)",
+            "Government of Canada (Crown corporation)",
+            "SPH Media Trust (government-funded)",
+            "Alibaba Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 10,
+          "countries": [
+            "GB",
+            "US",
+            "QA",
+            "IN",
+            "FR",
+            "CA",
+            "SG",
+            "HK"
+          ],
+          "fundings": [
+            "state",
+            "cooperative",
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOelZkWkhUSXQ2bzg5R2VwVVhEQ3lvdHhWek1UcWlhMXZmZHA4eGNza0IxVmYtQ1B6MVhlY3FLdDZkUVp3X3pIaHF5dmtkcW03UkktZ0RXWWtIYld1eC1oQm9CeWdjQ2JBZUVNeFF3SEJzRFFPWElkUGZYZHhzWDBNR1dfM2Z3bGZsczM4NzZGdWViWUFkT1lMejNXMlZrb1NZdHJaSms3emFpY2hRcEdnUXdaV2dqeFNXNC14QUR1T0ZYYnVDWktjTUVINWRjTEttb1NVZHJn0gHbAUFVX3lxTE9zbENwVUpEZGdMcU8xS3N3UGNQMHVPSk5valdNT2hJZFJ3bm80OGloYkF3YWNYcnpQZlVqYVNfMUhNLThFUEVKaG9veG9Fc19ONl9mWGh0cXk1QXFGUHl1bkI2cHNCYVBQZXFvWXlQNWJtMDRRakh3T1ZqaUhDejVqY3FDc1FFeE4zQXZPZkVYWjMzcDNOSDJmWl80aEZORTNEMjhJM2VwQmlDSDJlVjdmeFJPNVlOZGdSNWI1ZHcweEZ5aEtRYnJ1alJ5a3N2Qm03SktCMXRVV0RqYw?oc=5",
+          "summary": "Benjamin Netanyahu survived for three decades on and off at the top of Israeli politics, making him the country's longest serving prime minister.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Benjamin Netanyahu survived for three decades on and off at the top of Israeli politics, making him the country's longest serving prime minister.",
+            "The eternal political survivor finally lost his bid to continue on Thursday, outmanoeuvred by a newcomer, former head of the IDF Gadi Eisenkot.",
+            "Gadi Eisenkot, a retired general, will be the next Israeli prime minister after winning a confidence vote in parliament to form a new government."
+          ],
+          "readFrom": "Business Standard",
+          "more": [
+            [
+              "Eisenkot, who ran as the head of the main opposition bloc in the Oct 27 elections, must now lead a country that is internally divided, embroiled in multiple conflicts and increasingly isolated over the wars unleashed by Hamas' Oct 7, 2023, attack.",
+              "He has vowed to launch a public inquiry into the failures surrounding the attack, to support US President Donald Trump's stalled peace plan for Gaza and to crack down on settler violence in the occupied West Bank."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/61da/live/82058aa0-f4e7-11f1-a11e-7d1d67700488.jpg"
+            },
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cw1mdyp0z55po?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1b0c/live/f9e62e80-f4a1-11f1-a11e-7d1d67700488.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNFZkRTJYSXYyNEV4SGVxNmZQblZ2SlNRUFNmMlFZQThnWWI1aDhWN0trN3ZnSlA0aDdxTDRVMHNxUXpmM2p5MTZ1bVZ2bGJvaVRUN0ROU25leVptRkpCNzRPQlBPUmVuSWhhSlJiWmdOMG1fWTJwek4xQkNsbjZlUkZ5N0FHdkNJS0hqWTFfdWJsV01wN1R1d2drRmRBZnU5VDR2MDNRMHo3Nlk1X2c?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQa1FMVXdUeVpteFBZYlFSc3hnbUlfU2JVdXVoc3VQZEM0cFA2eE55Sjl1dWozXzJQd0RuaGZyengyR0R6b3kybzUtQTIteEQ3LXd2UTEwX1FWSVJJMjhZb3NYTXp6VmVBM255c2k5RWx0ZTNOckxWMXE1VzNFVUNkeGh5VHlBWlZlOElXSkFiUFRqTlBVSkF4cER2TWFyaXpOYkVETW1Qcm10aGhRdFE?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T01:59:30.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 27.85,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/61da/live/82058aa0-f4e7-11f1-a11e-7d1d67700488.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Gadi Eisenkot sworn in as Israel PM, Netanyahu ousted after confidence vote”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Earthquake of magnitude 4.6 strikes Caraballeda in Venezuela, USGS says",
+          "display": "Earthquake of magnitude 4.6 strikes Caraballeda in Venezuela, USGS says",
+          "original": "Earthquake of magnitude 4.6 strikes Caraballeda in Venezuela, USGS says",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Earthquake of magnitude 4.6 strikes Caraballeda in Venezuela, USGS says",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOeFFkYXlxckFOS3ZIbDFIc2padEl1cXVCUjRwT3RkSVRwbUhQM0VqVTFQZVN4bVVNTDFNTUtNaVd2RHltZk9yYzZvUXBoV0o4djZteU5nVkh2UmJJZTBSNDdSSTRlN0lQeGhJTmY4cmRoM0lUb2VmRXRDdEk5dlpCdzdiZjVuSDBGc084bnUzOWlYNGdYeEljQ1MzTy10dmppWWRPOXNJdVduRkRRMkJwM2ZiNWxZZDFPWWhSd3RzYWstQURh?oc=5",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Venezuela says no significant damage from shallow quake, logged as 4.6 magnitude by USGS",
+                "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYmxPd1VHc3lCUFdZQUlJdEIzdUp3Y0luc3ZoNGN6TGY1bnlVSTVic2c4NkNuNEJCWElKSDhjMG5hZU1rZkdkYlFqT3pTVDVtODJIZVhyYVY1WGxmSktfSmFYR1VTd0hVckRzbENMaE52NXhjYnlHWmQxM0JEOHdySElNdTVLa0JLRF90VTAza3FWb25XN0tzT1JEQjlpWVQ4VV9VMEl4aXJMdw?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Venezuela says no significant damage from shallow quake, logged as 4.6 magnitude by USGS",
+                "link": "https://www.straitstimes.com/world/quake-felt-in-venezuelas-capital-caracas-reuters-witnesses",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times · Deccan Herald",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times",
+            "Deccan Herald"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "SG",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOeFFkYXlxckFOS3ZIbDFIc2padEl1cXVCUjRwT3RkSVRwbUhQM0VqVTFQZVN4bVVNTDFNTUtNaVd2RHltZk9yYzZvUXBoV0o4djZteU5nVkh2UmJJZTBSNDdSSTRlN0lQeGhJTmY4cmRoM0lUb2VmRXRDdEk5dlpCdzdiZjVuSDBGc084bnUzOWlYNGdYeEljQ1MzTy10dmppWWRPOXNJdVduRkRRMkJwM2ZiNWxZZDFPWWhSd3RzYWstQURh?oc=5",
+          "summary": "A low-magnitude but shallow earthquake, lasting seconds, shook Venezuela's capital Caracas and several other locations around the country on Thursday, though acting President Delcy Rodriguez said there were no reports of significant damage.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A low-magnitude but shallow earthquake, lasting seconds, shook Venezuela's capital Caracas and several other locations around the country on Thursday, though acting President Delcy Rodriguez said there were no reports of significant damage.",
+            "Twin earthquakes struck the country in June, killing at least 6,500 people and causing billions of dollars in damage.",
+            "The Venezuela Seismological Investigations Foundation had earlier registered the quake as 4.3 magnitude at 1.6 kilometers (less than 1 mile) deep."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The US Geological Survey said the 4.6-magnitude quake struck offshore at a depth of 10 kilometers (6.2 miles) just opposite La Guaira state, which suffered widespread damage and deaths in the June quakes.",
+              "Rodriguez in a call broadcast on state television cited the metrics from the local seismological agency and said the shallow depth meant the quake was felt strongly.",
+              "Zulay Barrios, 64, said she clutched a table to steady herself as the ground shook in Caracas."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYmxPd1VHc3lCUFdZQUlJdEIzdUp3Y0luc3ZoNGN6TGY1bnlVSTVic2c4NkNuNEJCWElKSDhjMG5hZU1rZkdkYlFqT3pTVDVtODJIZVhyYVY1WGxmSktfSmFYR1VTd0hVckRzbENMaE52NXhjYnlHWmQxM0JEOHdySElNdTVLa0JLRF90VTAza3FWb25XN0tzT1JEQjlpWVQ4VV9VMEl4aXJMdw?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/quake-felt-in-venezuelas-capital-caracas-reuters-witnesses",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOeFFkYXlxckFOS3ZIbDFIc2padEl1cXVCUjRwT3RkSVRwbUhQM0VqVTFQZVN4bVVNTDFNTUtNaVd2RHltZk9yYzZvUXBoV0o4djZteU5nVkh2UmJJZTBSNDdSSTRlN0lQeGhJTmY4cmRoM0lUb2VmRXRDdEk5dlpCdzdiZjVuSDBGc084bnUzOWlYNGdYeEljQ1MzTy10dmppWWRPOXNJdVduRkRRMkJwM2ZiNWxZZDFPWWhSd3RzYWstQURh?oc=5",
+              "source": "Deccan Herald",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T01:16:04.000Z",
+          "topic": "india",
+          "section": "world",
+          "tier": "lead",
+          "score": 17.05,
+          "articlePhotoError": "Reuters: HTTP 429; Deccan Herald: HTTP 429",
+          "photoError": "every candidate failed to download (only 10 KB — furniture, not a photograph)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Earthquake of magnitude 4.6 strikes Caraballeda in Venezuela, USGS says”."
+        },
+        {
+          "headline": "Don McLean, who wrote the masterpiece eulogy ‘American Pie,’ dies at 81",
+          "display": "Don McLean, who wrote the masterpiece eulogy ‘American Pie,’ dies at 81",
+          "original": "Don McLean, who wrote the masterpiece eulogy ‘American Pie,’ dies at 81",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "AP News",
+                "title": "Don McLean, who wrote the masterpiece eulogy ‘American Pie,’ dies at 81",
+                "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMnFxeWV3RnZUcFRES21IT3lobFdSSDJLMnFUSDhrSmRoWmNja3pfbGtqY1VDVU5rcXZ1RGNOb0tSVFpvWWRsTy1zM1RNSHI4VXRKM2xvUjdhLXdxbF9CWUlydVRuOTlhZHFoamRFbmZGVGNHbXJqbERkMWZ4LXZWODdqRUEySWRLSl9XS3JkX0NPUQ?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "BBC News",
+                "title": "Don McLean, singer of American Pie, dies at 81",
+                "link": "https://www.bbc.co.uk/news/articles/cmregl3w379wo?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Don McLean, who sang folk-rock epic 'American Pie', dies at 81",
+                "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNXBwbW1IT3Z0c0UxZkxJUXlWaVNMajhabnVTanBFREo3dGlCV09CLWZXam1EVEtDRjRxV09jWkxycGdrcF84aDFSdHJ5SDMyUEwwbHJxb2lhb0RjVi1rUDF3aWJJMkFWU0wyaTEwWFh1SUZjOHVfeVJWNjJkd0doakpmWkZJdnBRTFNn?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "epic"
+                ],
+                "claim": true
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Don McLean, who wrote the masterpiece eulogy American Pie, dies at 81",
+                "link": "https://www.scmp.com/news/world/united-states-canada/article/3377656/don-mclean-who-wrote-masterpiece-eulogy-american-pie-dies-81",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "‘American Pie’ singer Don McLean passes away at 81",
+                "link": "https://timesofindia.indiatimes.com/entertainment/english/music/news/don-mclean-passes-away-at-81-american-pie-singers-cause-of-death-confirmed-as-cardiac-arrest/articleshow/136636749.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Don McLean, American Pie singer, dies at 71 from cardiac arrest linked to heart disease complications",
+                "link": "https://www.hindustantimes.com/entertainment/music/don-mcclean-american-pie-and-vincent-singer-dies-at-71-from-cardiac-arrest-linked-to-heart-disease-complications-101796939263955.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; BBC News states it as fact: “Don McLean, singer of American Pie, dies at 81”.",
+              "AP News and South China Morning Post carry the same sentence word for word — probably one agency report, so that is one source, not 2."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · Reuters · Hindustan Times",
+          "sourceNames": [
+            "BBC News",
+            "Reuters",
+            "Hindustan Times",
+            "AP News",
+            "South China Morning Post",
+            "Times of India"
+          ],
+          "corroboration": 6,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Thomson Reuters (Trust Principles)",
+            "HT Media / KK Birla family",
+            "AP (member cooperative)",
+            "Alibaba Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 6,
+          "countries": [
+            "GB",
+            "IN",
+            "US",
+            "HK"
+          ],
+          "fundings": [
+            "state",
+            "trust",
+            "conglomerate",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMnFxeWV3RnZUcFRES21IT3lobFdSSDJLMnFUSDhrSmRoWmNja3pfbGtqY1VDVU5rcXZ1RGNOb0tSVFpvWWRsTy1zM1RNSHI4VXRKM2xvUjdhLXdxbF9CWUlydVRuOTlhZHFoamRFbmZGVGNHbXJqbERkMWZ4LXZWODdqRUEySWRLSl9XS3JkX0NPUQ?oc=5",
+          "summary": "Don McLean, the singer-songwriter whose eulogy for the American dream set on the “day the music died” in the song “American Pie” became a nostalgic anthem for generations, died on Thursday.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Don McLean, the singer-songwriter whose eulogy for the American dream set on the “day the music died” in the song “American Pie” became a nostalgic anthem for generations, died on Thursday.",
+            "McLean died at a hospital in Palm Springs, California, of cardiac arrest brought on by complications of heart disease, his brand manager Kirt Webster said in a statement.",
+            "McLean's death was announced on his official Instagram account and website, which said he died at hospital in Palm Springs on Thursday."
+          ],
+          "readFrom": "BBC News",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/videos/c95y1zjd23r0o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/aaf2/live/7eb802c0-f4e6-11f1-8195-9b194497d3ab.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNXBwbW1IT3Z0c0UxZkxJUXlWaVNMajhabnVTanBFREo3dGlCV09CLWZXam1EVEtDRjRxV09jWkxycGdrcF84aDFSdHJ5SDMyUEwwbHJxb2lhb0RjVi1rUDF3aWJJMkFWU0wyaTEwWFh1SUZjOHVfeVJWNjJkd0doakpmWkZJdnBRTFNn?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMnFxeWV3RnZUcFRES21IT3lobFdSSDJLMnFUSDhrSmRoWmNja3pfbGtqY1VDVU5rcXZ1RGNOb0tSVFpvWWRsTy1zM1RNSHI4VXRKM2xvUjdhLXdxbF9CWUlydVRuOTlhZHFoamRFbmZGVGNHbXJqbERkMWZ4LXZWODdqRUEySWRLSl9XS3JkX0NPUQ?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/world/united-states-canada/article/3377656/don-mclean-who-wrote-masterpiece-eulogy-american-pie-dies-81",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/80451253-a861-445a-a796-3c2e81043784_fec5d551.jpg?itok=NKBeJN9E&v=1796942236"
+            }
+          ],
+          "published": "2026-12-11T01:16:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 14.85,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/videos/c95y1zjd23r0o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/aaf2/live/7eb802c0-f4e6-11f1-8195-9b194497d3ab.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Don McLean, who wrote the masterpiece eulogy ‘American Pie,’ dies at 81”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "US House backs resolution to end Iran war, four Republicans break ranks",
+          "display": "US House backs resolution to end Iran war, four Republicans break ranks",
+          "original": "US House backs resolution to end Iran war, four Republicans break ranks",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "US House backs resolution to end Iran war, four Republicans break ranks",
+                "link": "https://timesofindia.indiatimes.com/world/us/us-house-backs-resolution-to-end-iran-war-four-republicans-break-ranks/articleshow/136640193.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "US House of Representatives passes another resolution seeking to end the Iran war",
+                "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPSnVlVEdtZ1hfTFNXc3czOVZ4T3NMeU1abjR1M182QjNfMWd0UThvRXJobzZ5djEwZE1abzZEYlgtbTR3Z3BST25ORDB4SzJqd1gtUVowWjEzTnZqN3UyN0VfczlPRGVQTm9HeVVhbzkxYUtMZi13TXFhYWVDY2hWbXVaSFhkLXdxdFNVZkd3RVdMNjNwTG4zQW1JZWs0NzdsRjZUckljSmFURi1mOWtOdHowdFIzdTBGS1VuMUlaamRnRC1QSEpzci12MmV2N3NTUmdhMUxldVBUU2g1dVZsaVYyY3ZlX3PSAewBQVVfeXFMUE1lbjJNTTM1M1FwUkxjUXVMdGlybE5qeWw4MlV1ZWVYOVd3UXg5d0JjOUIwWk9pZ3pKYjRqSEJnWjdVUk1pdnZhSERTaUJRMmhCWmRXbFZxTThROV9UYU5PRjNRTHpnQ0Z0bmNKV2JHcmtLQzVyWkJjR3VzbHYzUEFsS0VUVlJEZU1KMldpRTJNbWZEU3VNeW5KeVJ2QVk0MUZZNlBHdGRjbGkwcW9hOXhIdDdrMGxyblhVRVlmYXFVZDBaNDA1dU93dnNaSV9CcTdEYUFBckd0M1Bzc3FyYXZfelUtTUNEbmZubFM?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "US House backs resolution seeking to end Iran war",
+                "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRTU1b1FsbnFMd0tGWk1XQ3RQem1yR0hyQ3BmOUZlX04ybXk1MURkbzVqbk1VLTFYSENlM29yOGtZWVR5Q0VwVDFQQ19mUnlaTk9JRlZvc1NKZ3hMVFZZN3lkY0JHOVFaaFMyUEJpTlJMOEtKY3RIcW5jdFROVnBpbkN1Y1hpcVotQXc4UE5fLTRxM3RSeUE?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "US House backs resolution seeking to end Iran war",
+                "link": "https://www.straitstimes.com/world/united-states/us-house-backs-resolution-seeking-to-end-iran-war",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times · Hindustan Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times",
+            "Hindustan Times",
+            "Times of India"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)",
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "GB",
+            "SG",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/world/us/us-house-backs-resolution-to-end-iran-war-four-republicans-break-ranks/articleshow/136640193.cms",
+          "summary": "The House voted 213 to 208 in favour of the resolution, with four Republicans joining Democrats in support.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The House voted 213 to 208 in favour of the resolution, with four Republicans joining Democrats in support.",
+            "The US House of Representatives on Dec 10 narrowly backed a resolution aiming to stop the Iran war unless hostilities are authorised by Congress, weeks after sweeping Republican defeats in midterm elections that reflected voters’ frustration with the conflict.",
+            "Republicans control slim majorities in the House and Senate, but will lose both when the new Congress is seated on Jan 3."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Democrats, who will hold 56 seats in the 100-member Senate and at least a 260-to-173 seat majority in the House, have vowed to end the war on Iran that began with US and Israeli attacks on Feb 28.",
+              "The House and Senate have voted on war powers resolutions nearly two dozen times since the conflict began.",
+              "Only a handful have passed or advanced in procedural votes, but backers said they want to put supporters of the war on record."
+            ]
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136640218,imgsize-93180.cms",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRTU1b1FsbnFMd0tGWk1XQ3RQem1yR0hyQ3BmOUZlX04ybXk1MURkbzVqbk1VLTFYSENlM29yOGtZWVR5Q0VwVDFQQ19mUnlaTk9JRlZvc1NKZ3hMVFZZN3lkY0JHOVFaaFMyUEJpTlJMOEtKY3RIcW5jdFROVnBpbkN1Y1hpcVotQXc4UE5fLTRxM3RSeUE?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPSnVlVEdtZ1hfTFNXc3czOVZ4T3NMeU1abjR1M182QjNfMWd0UThvRXJobzZ5djEwZE1abzZEYlgtbTR3Z3BST25ORDB4SzJqd1gtUVowWjEzTnZqN3UyN0VfczlPRGVQTm9HeVVhbzkxYUtMZi13TXFhYWVDY2hWbXVaSFhkLXdxdFNVZkd3RVdMNjNwTG4zQW1JZWs0NzdsRjZUckljSmFURi1mOWtOdHowdFIzdTBGS1VuMUlaamRnRC1QSEpzci12MmV2N3NTUmdhMUxldVBUU2g1dVZsaVYyY3ZlX3PSAewBQVVfeXFMUE1lbjJNTTM1M1FwUkxjUXVMdGlybE5qeWw4MlV1ZWVYOVd3UXg5d0JjOUIwWk9pZ3pKYjRqSEJnWjdVUk1pdnZhSERTaUJRMmhCWmRXbFZxTThROV9UYU5PRjNRTHpnQ0Z0bmNKV2JHcmtLQzVyWkJjR3VzbHYzUEFsS0VUVlJEZU1KMldpRTJNbWZEU3VNeW5KeVJ2QVk0MUZZNlBHdGRjbGkwcW9hOXhIdDdrMGxyblhVRVlmYXFVZDBaNDA1dU93dnNaSV9CcTdEYUFBckd0M1Bzc3FyYXZfelUtTUNEbmZubFM?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/us-house-backs-resolution-seeking-to-end-iran-war",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/us/us-house-backs-resolution-to-end-iran-war-four-republicans-break-ranks/articleshow/136640193.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136640218,imgsize-93180.cms"
+            }
+          ],
+          "published": "2026-12-11T01:43:10.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 11.55,
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/world/us/us-house-backs-resolution-to-end-iran-war-four-republicans-break-ranks/articleshow/136640193.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136640218,imgsize-93180.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US House backs resolution to end Iran war, four Republicans break ranks”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Saudi crown prince calls off trip to US for G20 summit: Sources",
+          "display": "Saudi crown prince calls off trip to US for G20 summit: Sources",
+          "original": "Saudi crown prince calls off trip to US for G20 summit: Sources",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Saudi crown prince calls off trip to US for G20 summit: Sources",
+                "link": "https://www.straitstimes.com/world/middle-east/saudi-crown-prince-calls-off-trip-to-us-for-g20-summit-sources",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "AP News",
+                "title": "Saudi crown prince will skip G20 summit in Florida as Houthi attacks on kingdom escalate",
+                "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYjhOMHhFT214TU5vbHBJWmVhU2Y0X0JTaDhmY25uU2dLb05rSTg4ZlQ1b0FWVHNRR1pibzlSYzZ4c05HWTJBVjY1RHR1X0UwZGI3TUx2YUwxTGYybGNWWFhZaENIeXBaREtDQWRZckstTTlVTkVsZWVmYm8tbFBPWV8wdmh6MnBKb1phaEhsYkFfTU1va2s0aW9LZUhVZw?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; AP News states it as fact: “Saudi crown prince will skip G20 summit in Florida as Houthi attacks on kingdom escalate”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · The Straits Times",
+          "sourceNames": [
+            "AP News",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "SG"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/middle-east/saudi-crown-prince-calls-off-trip-to-us-for-g20-summit-sources",
+          "summary": "Saudi Arabia has come under regular attacks by the Iran-backed Houthis.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Saudi Arabia has come under regular attacks by the Iran-backed Houthis.",
+            "A second source familiar with arrangements confirmed the information.",
+            "The summit, hosted by US President Donald Trump as his country holds the rotating presidency of the Group of 20 major economies, takes place from Dec 14-15 in Florida."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The grouping brings together countries including the United States, China, India, Japan, France, Brazil and Russia.",
+              "On Dec 10 , the Saudi leader attended his nephew’s wedding in Riyadh, making a rare public appearance in recent weeks.",
+              "Political analyst Suleiman al-Oqaily described this as a “message of defiance” in the face of attacks on the Saudi capital."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYjhOMHhFT214TU5vbHBJWmVhU2Y0X0JTaDhmY25uU2dLb05rSTg4ZlQ1b0FWVHNRR1pibzlSYzZ4c05HWTJBVjY1RHR1X0UwZGI3TUx2YUwxTGYybGNWWFhZaENIeXBaREtDQWRZckstTTlVTkVsZWVmYm8tbFBPWV8wdmh6MnBKb1phaEhsYkFfTU1va2s0aW9LZUhVZw?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/saudi-crown-prince-calls-off-trip-to-us-for-g20-summit-sources",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T00:05:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 11.25,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-6.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/middle-east/saudi-crown-prince-calls-off-trip-to-us-for-g20-summit-sources",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/a1e9caea737eff0cce5e236c94e91ef3858d0fd35444c59e720304591c08e97f?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Saudi crown prince calls off trip to US for G20 summit: Sources”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "US Air Force restricts software delivery platform after Chinese code discovery, sources say",
+          "display": "US Air Force restricts software delivery platform after Chinese code discovery, sources say",
+          "original": "EXCLUSIVE: US Air Force restricts software delivery platform after Chinese code discovery, sources say",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "EXCLUSIVE: US Air Force restricts software delivery platform after Chinese code discovery, sources say",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQS3kxY0QtalBOMnpORzBMRm9xcG5teUNKZEhWQXFmTEx4ZFYzbFJtcVZoWE9mNGdJQXVvTl9FQXhUck9YSmVKTUtKcU5QT3FVNDVTeXJlMi1RSjhSakhlYWlBVnF0TExDWUhDX3h0a2s2akZyT0ZzSFNuQi1XM0FsVXJrcTJoNjU3c0FpTUVHUDBUdHppQnpKMFZOTk9LSVhhSnhCRnZ0UnlUWlJHdmJYbnNrX3Nqb3U3MTFjR01KenBVSlBj?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "US Air Force restricts software delivery platform after Chinese code discovery: Sources",
+                "link": "https://www.straitstimes.com/world/united-states/us-air-force-restricts-software-delivery-platform-after-chinese-code-discovery-sources",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV",
+                "title": "US Air Force Restricts Software Platform After Chinese Code Discovery: Report",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNVVhXWU9Hc1ZnTFRQMURadl9TWWRkeHBrdWZvM2I2bTl0U21ka0QyQWI2NFg0cmFoWjlVbHN6ZGdvclhzakhfMDNwdmhnVVBzRHBuUGk1amt0SzN4Sk45Z3QzTmtYOF9Zd3p3WHFRVXVkaHMyNTgwYVJoZzlWdW5DQlhPeC0tNGFqV2hCMEJJZUw0bGFXdEZZRUw2WlFNckc5YXhXV0hJay1CQ3B5M2paSFpZWTJqUlp20gHAAUFVX3lxTE4zRjNYZTRhdVg3X1lPMkhCOU9HTEJiNlJZVHVuSW5QXzZQcHkxYXlaU0pRa1dZbVNqUzdnZGNBanVpeTk4bDB3N3NnOHBBNWJMRzVXcUxtMk1EYXk4TEJuNnJKUDdmRU9ZcDNXYU5GNTBBeHhlTWZjLVRKNXkxQml1XzltRTQxSWwxZzc1Z0JTNFJhRzFWWjBnY2hSbTBDbC1KUVhtNjlyeWlOMndZQ21weEpXU0E5R3kyYTNzdno3ag?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · NDTV · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "NDTV",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Adani Group",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQS3kxY0QtalBOMnpORzBMRm9xcG5teUNKZEhWQXFmTEx4ZFYzbFJtcVZoWE9mNGdJQXVvTl9FQXhUck9YSmVKTUtKcU5QT3FVNDVTeXJlMi1RSjhSakhlYWlBVnF0TExDWUhDX3h0a2s2akZyT0ZzSFNuQi1XM0FsVXJrcTJoNjU3c0FpTUVHUDBUdHppQnpKMFZOTk9LSVhhSnhCRnZ0UnlUWlJHdmJYbnNrX3Nqb3U3MTFjR01KenBVSlBj?oc=5",
+          "summary": "An AI company that focuses on national security work disclosed the discovery to the military around November.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "An AI company that focuses on national security work disclosed the discovery to the military around November."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The discovery of Chinese code in Platform One’s repository ahead of the lockdown has not been previously reported.",
+              "Air Force restrictions on Platform One were first reported last week by UnbiasedHeadlines, an AI-powered news site run by Nicolas Chaillan, a former chief software officer at the Air Force.",
+              "The NBC report also described a breach at Cyber Command – the US military’s cyber force – attributed to a foreign adversary, but it said the incident had occurred separately."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQS3kxY0QtalBOMnpORzBMRm9xcG5teUNKZEhWQXFmTEx4ZFYzbFJtcVZoWE9mNGdJQXVvTl9FQXhUck9YSmVKTUtKcU5QT3FVNDVTeXJlMi1RSjhSakhlYWlBVnF0TExDWUhDX3h0a2s2akZyT0ZzSFNuQi1XM0FsVXJrcTJoNjU3c0FpTUVHUDBUdHppQnpKMFZOTk9LSVhhSnhCRnZ0UnlUWlJHdmJYbnNrX3Nqb3U3MTFjR01KenBVSlBj?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNVVhXWU9Hc1ZnTFRQMURadl9TWWRkeHBrdWZvM2I2bTl0U21ka0QyQWI2NFg0cmFoWjlVbHN6ZGdvclhzakhfMDNwdmhnVVBzRHBuUGk1amt0SzN4Sk45Z3QzTmtYOF9Zd3p3WHFRVXVkaHMyNTgwYVJoZzlWdW5DQlhPeC0tNGFqV2hCMEJJZUw0bGFXdEZZRUw2WlFNckc5YXhXV0hJay1CQ3B5M2paSFpZWTJqUlp20gHAAUFVX3lxTE4zRjNYZTRhdVg3X1lPMkhCOU9HTEJiNlJZVHVuSW5QXzZQcHkxYXlaU0pRa1dZbVNqUzdnZGNBanVpeTk4bDB3N3NnOHBBNWJMRzVXcUxtMk1EYXk4TEJuNnJKUDdmRU9ZcDNXYU5GNTBBeHhlTWZjLVRKNXkxQml1XzltRTQxSWwxZzc1Z0JTNFJhRzFWWjBnY2hSbTBDbC1KUVhtNjlyeWlOMndZQ21weEpXU0E5R3kyYTNzdno3ag?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/us-air-force-restricts-software-delivery-platform-after-chinese-code-discovery-sources",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-10T23:30:02.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.75,
+          "articlePhotoError": "Reuters: the article declares no picture; NDTV: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-7.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/us-air-force-restricts-software-delivery-platform-after-chinese-code-discovery-sources",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/3aefad5d166adecc4e44f4b9e605aaa15207ce5db2d483a80de57858bc925b61?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US Air Force restricts software delivery platform after Chinese code discovery, sources say”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Sword Napoleon carried on his rise to French emperor sells for US$3.4 million in Paris",
+          "display": "Sword Napoleon carried on his rise to French emperor sells for US$3.4 million in Paris",
+          "original": "Sword Napoleon carried on his rise to French emperor sells for US$3.4 million in Paris",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "Sword Napoleon carried on his rise to French emperor sells for US$3.4 million in Paris",
+                "link": "https://www.scmp.com/news/world/europe/article/3377647/napoleons-battle-sword-his-path-french-emperor-sells-us34-million-paris",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Sword Napoleon carried into battle on his path to emperor sells for $3.4 million in Paris",
+                "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPT0ppMXdTQ0pYc1VZVGUyNnVQYmthcjBOdExUZWl0NEQ4RkZSbDd4SnBjOXV1LTN2bW1wOHNsRzdmMU1nVzNoT3JSRU4xOEpuZXVtVWxpdGZLRC03aE1vZWNiQk5NUjhqR25WQ3ozU1RhYVBvaDNxZEhjS0Z4cWtuOHZpOXRpNUhaTlYwX2xKaHpMZUMwTm1ZUU81bGV1NnhGMUtNRg?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "WFI suspends Vinesh Phogat for six months over Paris Olympics disqualification",
+          "source": "AP News · South China Morning Post",
+          "sourceNames": [
+            "AP News",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "HK"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "sharePick": true,
+          "passOn": true,
+          "link": "https://www.scmp.com/news/world/europe/article/3377647/napoleons-battle-sword-his-path-french-emperor-sells-us34-million-paris",
+          "summary": "A sword Napoleon Bonaparte carried into battle on his path to becoming emperor sold for US$3.4 million at auction in Paris on Thursday, Sotheby’s said.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A sword Napoleon Bonaparte carried into battle on his path to becoming emperor sold for US$3.4 million at auction in Paris on Thursday, Sotheby’s said.",
+            "The price of €3.155 million, including fees, was about a third less than the €4.8 million the sabre fetched in 2007, when Countess Viviane de Witt bought it to keep it in the Bonaparte family."
+          ],
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/509f556f-8e47-491f-9bbd-1a6977bb793b_12d1a7a1.jpg?itok=9C7KUaMp&v=1796926892",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPT0ppMXdTQ0pYc1VZVGUyNnVQYmthcjBOdExUZWl0NEQ4RkZSbDd4SnBjOXV1LTN2bW1wOHNsRzdmMU1nVzNoT3JSRU4xOEpuZXVtVWxpdGZLRC03aE1vZWNiQk5NUjhqR25WQ3ozU1RhYVBvaDNxZEhjS0Z4cWtuOHZpOXRpNUhaTlYwX2xKaHpMZUMwTm1ZUU81bGV1NnhGMUtNRg?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/world/europe/article/3377647/napoleons-battle-sword-his-path-french-emperor-sells-us34-million-paris",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/509f556f-8e47-491f-9bbd-1a6977bb793b_12d1a7a1.jpg?itok=9C7KUaMp&v=1796926892"
+            }
+          ],
+          "published": "2026-12-10T18:03:23.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.6,
+          "photo": {
+            "path": "work/photos/world/photo-world-8.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/europe/article/3377647/napoleons-battle-sword-his-path-french-emperor-sells-us34-million-paris",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/509f556f-8e47-491f-9bbd-1a6977bb793b_12d1a7a1.jpg?itok=9C7KUaMp&v=1796926892",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Sword Napoleon carried on his rise to French emperor sells for US$3.4 million in Paris”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Poll on next UN leader delayed as Britain holds firm against UAE, sources say",
+          "display": "Poll on next UN leader delayed as Britain holds firm against UAE, sources say",
+          "original": "Poll on next UN leader delayed as Britain holds firm against UAE, sources say",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Poll on next UN leader delayed as Britain holds firm against UAE, sources say",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOaVB6TmR3bkFPWU1QMDFFdWU3MVU4QnJOd2hBbHRwV1JYUEUyb1NIWnZ5QmF0UWloTkdfR0tCSXh3NTlhRHhpR1dMNzJsTW1ZUTYxUFdmb1hVVnhSaXVua2J2RzVYX1RTRW40Q1ZoSEwxbjBuRjZTYVBDemlNNklDT1dDLXJ5VHVSWUpLS2NoWl9zakdyWVQtcGRJQWp4NlhUSXBrUkdoNEdDdHFMX2JfOXVWSWw0Z2ZwYnJSa0ZZOUVRNy1R?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "UN to delay poll on next leader as Britain holds firm against UAE candidate, sources say",
+                "link": "https://www.scmp.com/news/world/europe/article/3377650/un-delay-poll-next-leader-britain-holds-firm-against-uae-candidate-sources-say",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "UN to delay poll on next leader as Britain holds firm against UAE candidate, sources say",
+                "link": "https://www.straitstimes.com/world/un-to-delay-poll-on-next-leader-as-britain-holds-firm-against-uae-candidate-sources-say",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times · South China Morning Post",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times",
+            "South China Morning Post"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "SG",
+            "HK"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOaVB6TmR3bkFPWU1QMDFFdWU3MVU4QnJOd2hBbHRwV1JYUEUyb1NIWnZ5QmF0UWloTkdfR0tCSXh3NTlhRHhpR1dMNzJsTW1ZUTYxUFdmb1hVVnhSaXVua2J2RzVYX1RTRW40Q1ZoSEwxbjBuRjZTYVBDemlNNklDT1dDLXJ5VHVSWUpLS2NoWl9zakdyWVQtcGRJQWp4NlhUSXBrUkdoNEdDdHFMX2JfOXVWSWw0Z2ZwYnJSa0ZZOUVRNy1R?oc=5",
+          "summary": "The global body is perilously close to having no sitting leader for the first time in more than 65 years.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The global body is perilously close to having no sitting leader for the first time in more than 65 years.",
+            "States have failed to settle on a single candidate, with veto-wielding permanent member Britain keeping up its opposition to Emirati diplomat Lana Nusseibeh because of her country’s alleged role in Sudan’s civil war, the sources said."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Nusseibeh has regularly spoken for the UAE, dismissing reports by UN investigators and human rights groups that it has supported the paramilitary Rapid Support Forces, which have been widely accused of atrocities in Sudan.",
+              "Nusseibeh had been gaining ground with other Security Council members last week, but Britain has refused to budge, causing other countries to reassess their potential backing for her, three of the sources said, speaking on condition of anonymity to discuss behind-the-scenes negotiations."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOaVB6TmR3bkFPWU1QMDFFdWU3MVU4QnJOd2hBbHRwV1JYUEUyb1NIWnZ5QmF0UWloTkdfR0tCSXh3NTlhRHhpR1dMNzJsTW1ZUTYxUFdmb1hVVnhSaXVua2J2RzVYX1RTRW40Q1ZoSEwxbjBuRjZTYVBDemlNNklDT1dDLXJ5VHVSWUpLS2NoWl9zakdyWVQtcGRJQWp4NlhUSXBrUkdoNEdDdHFMX2JfOXVWSWw0Z2ZwYnJSa0ZZOUVRNy1R?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/un-to-delay-poll-on-next-leader-as-britain-holds-firm-against-uae-candidate-sources-say",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/world/europe/article/3377650/un-delay-poll-next-leader-britain-holds-firm-against-uae-candidate-sources-say",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/49fef260-02cb-4e4f-8e58-37b2a0711bc8_abccd123.jpg?itok=44kYMvtO&v=1796930167"
+            }
+          ],
+          "published": "2026-12-11T00:15:15.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.75,
+          "photo": {
+            "path": "work/photos/world/photo-world-9.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/europe/article/3377650/un-delay-poll-next-leader-britain-holds-firm-against-uae-candidate-sources-say",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/49fef260-02cb-4e4f-8e58-37b2a0711bc8_abccd123.jpg?itok=44kYMvtO&v=1796930167",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Poll on next UN leader delayed as Britain holds firm against UAE, sources say”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Gadi Eisenkot sworn in as Israel PM, Netanyahu ousted after confidence vote",
+          "files": [
+            "data/editions/2026-12-11/world/1/slide-1.jpg",
+            "data/editions/2026-12-11/world/1/slide-2.jpg",
+            "data/editions/2026-12-11/world/1/slide-3.jpg",
+            "data/editions/2026-12-11/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/world/1/alt.json",
+          "caption": "data/editions/2026-12-11/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Earthquake of magnitude 4.6 strikes Caraballeda in Venezuela, USGS says",
+          "files": [
+            "data/editions/2026-12-11/world/2/slide-1.jpg",
+            "data/editions/2026-12-11/world/2/slide-2.jpg",
+            "data/editions/2026-12-11/world/2/slide-3.jpg",
+            "data/editions/2026-12-11/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/world/2/alt.json",
+          "caption": "data/editions/2026-12-11/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Don McLean, who wrote the masterpiece eulogy ‘American Pie,’ dies at 81",
+          "files": [
+            "data/editions/2026-12-11/world/3/slide-1.jpg",
+            "data/editions/2026-12-11/world/3/slide-2.jpg",
+            "data/editions/2026-12-11/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/world/3/alt.json",
+          "caption": "data/editions/2026-12-11/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "US House backs resolution to end Iran war, four Republicans break ranks",
+          "files": [
+            "data/editions/2026-12-11/world/4/slide-1.jpg",
+            "data/editions/2026-12-11/world/4/slide-2.jpg",
+            "data/editions/2026-12-11/world/4/slide-3.jpg",
+            "data/editions/2026-12-11/world/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/world/4/alt.json",
+          "caption": "data/editions/2026-12-11/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "Saudi crown prince calls off trip to US for G20 summit: Sources",
+          "files": [
+            "data/editions/2026-12-11/world/5/slide-1.jpg",
+            "data/editions/2026-12-11/world/5/slide-2.jpg",
+            "data/editions/2026-12-11/world/5/slide-3.jpg",
+            "data/editions/2026-12-11/world/5/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/world/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/world/5/alt.json",
+          "caption": "data/editions/2026-12-11/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-6",
+          "story": "US Air Force restricts software delivery platform after Chinese code discovery, sources say",
+          "files": [
+            "data/editions/2026-12-11/world/6/slide-1.jpg",
+            "data/editions/2026-12-11/world/6/slide-2.jpg",
+            "data/editions/2026-12-11/world/6/slide-3.jpg",
+            "data/editions/2026-12-11/world/6/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/world/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/world/6/alt.json",
+          "caption": "data/editions/2026-12-11/caption-world-6.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-7",
+          "story": "Sword Napoleon carried on his rise to French emperor sells for US$3.4 million in Paris",
+          "files": [
+            "data/editions/2026-12-11/world/7/slide-1.jpg",
+            "data/editions/2026-12-11/world/7/slide-2.jpg",
+            "data/editions/2026-12-11/world/7/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/world/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/world/7/alt.json",
+          "caption": "data/editions/2026-12-11/caption-world-7.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-8",
+          "story": "Poll on next UN leader delayed as Britain holds firm against UAE, sources say",
+          "files": [
+            "data/editions/2026-12-11/world/8/slide-1.jpg",
+            "data/editions/2026-12-11/world/8/slide-2.jpg",
+            "data/editions/2026-12-11/world/8/slide-3.jpg",
+            "data/editions/2026-12-11/world/8/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/world/8/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/world/8/alt.json",
+          "caption": "data/editions/2026-12-11/caption-world-8.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Nvidia’s Huang announces new safeguards to prevent chip transfers to China",
+          "display": "Nvidia’s Huang announces new safeguards to prevent chip transfers to China",
+          "original": "Nvidia’s Huang announces new safeguards to prevent chip transfers to China",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Nvidia’s Huang announces new safeguards to prevent chip transfers to China",
+                "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZFhoMWRhSlZTdlBtRTg1RXdobDFtSmMzNG5lTk5Tb3owSjdfaDVrZ0EyYnN3czk3bWR5bjh4cXlPLXc2cWV2cXhLZDVfYVdOR1BFaFFWNUZ3eEtRZTVhZGxlYTZzSm9DclcyVkc2OGk1czl2R2VFN1ViVlFvbVNkanR4YXdPc2l3MkpJMHNmY0xJRTRyVENGUUFWa3h2R2ljbXExbnd3aHVPdVlpRHEtLTdiN0hDTUxHV0HSAb8BQVVfeXFMUE5zQXJWQnZySXUxQmtrQkpIejZsRV9wZ0lWUHozV0lzblVWLXZqRXJuNUROemo2X1JROG5iVHdKNzJwZ2FVWWhNQ1hDX2ZiTlp4ZU9kRTV2QTFRUmNRd0REdFFKdURyd3IwVWxVOW9lUThPcU4xZ2U3UEZGYjZCWUR4SHNnVG1YUnJxRWVwT3AtOFFSSW14WXNPa195anBPWElGSXdYV0NEMWx0T3dwNGtUQjlCTThoTWI4RlctM0E?oc=5",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "France 24",
+                "title": "Nvidia's Huang pledges new safeguards to prevent chip smuggling to China",
+                "link": "https://www.france24.com/en/technology/20261211-nvidia-huang-pledges-new-safeguards-to-prevent-chip-smuggling-to-china",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Nvidia chief Jensen Huang unveils China safeguards as lawmakers grill him over affair",
+                "link": "https://www.straitstimes.com/world/united-states/nvidia-chief-jensen-huang-pledges-ai-chip-supply-overhaul-to-stop-china-diversion",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · France 24 · The Straits Times",
+          "sourceNames": [
+            "Al Jazeera",
+            "France 24",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "QA",
+            "FR",
+            "SG"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "cspan",
+              "url": "https://x.com/cspan/status/2131097679560077400",
+              "page": "The Straits Times",
+              "whose": "other",
+              "video": true,
+              "seconds": 13,
+              "likes": 146,
+              "text": "NVIDIA CEO Jensen Huang arrives at the U.S. Capitol for a closed-door meeting with the House Intelligence Committee. https://t.co/oss4Kkzd71",
+              "at": "2026-12-10T18:44:15.000Z"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZFhoMWRhSlZTdlBtRTg1RXdobDFtSmMzNG5lTk5Tb3owSjdfaDVrZ0EyYnN3czk3bWR5bjh4cXlPLXc2cWV2cXhLZDVfYVdOR1BFaFFWNUZ3eEtRZTVhZGxlYTZzSm9DclcyVkc2OGk1czl2R2VFN1ViVlFvbVNkanR4YXdPc2l3MkpJMHNmY0xJRTRyVENGUUFWa3h2R2ljbXExbnd3aHVPdVlpRHEtLTdiN0hDTUxHV0HSAb8BQVVfeXFMUE5zQXJWQnZySXUxQmtrQkpIejZsRV9wZ0lWUHozV0lzblVWLXZqRXJuNUROemo2X1JROG5iVHdKNzJwZ2FVWWhNQ1hDX2ZiTlp4ZU9kRTV2QTFRUmNRd0REdFFKdURyd3IwVWxVOW9lUThPcU4xZ2U3UEZGYjZCWUR4SHNnVG1YUnJxRWVwT3AtOFFSSW14WXNPa195anBPWElGSXdYV0NEMWx0T3dwNGtUQjlCTThoTWI4RlctM0E?oc=5",
+          "summary": "Huang made the remarks ahead of a closed-door House Intelligence Committee hearing on Dec 10.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Huang made the remarks ahead of a closed-door House Intelligence Committee hearing on Dec 10.",
+            "After the hearing, Jim Himes, the committee’s top Democrat, pointed his finger at the Trump administration, calling the affair “a massive counterintelligence failure”, adding: “We still don’t know precisely who Alice Huang is.”"
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Under the plan, Nvidia would supply regional cloud providers – companies offering computing power to other businesses – with complete AI computer systems while retaining ownership throughout their working lives.",
+              "The company would conduct periodic physical inspections and deploy technology to verify the identity and location of its graphics processing units, the powerful chips used to run AI applications.",
+              "Nvidia would also share intelligence with Washington to help detect unauthorised use."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/economy/2026/12/11/nvidias-huang-announces-new-safeguards-to-prevent-chip-transfers-to-china?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.france24.com/en/technology/20261211-nvidia-huang-pledges-new-safeguards-to-prevent-chip-smuggling-to-china",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/ad00195a-f4d3-11f1-8965-f7e012e49acf/w:1024/p:16x9/6698a4b01151bed0736e8b97752caf5f8b130b65.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/nvidia-chief-jensen-huang-pledges-ai-chip-supply-overhaul-to-stop-china-diversion",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZFhoMWRhSlZTdlBtRTg1RXdobDFtSmMzNG5lTk5Tb3owSjdfaDVrZ0EyYnN3czk3bWR5bjh4cXlPLXc2cWV2cXhLZDVfYVdOR1BFaFFWNUZ3eEtRZTVhZGxlYTZzSm9DclcyVkc2OGk1czl2R2VFN1ViVlFvbVNkanR4YXdPc2l3MkpJMHNmY0xJRTRyVENGUUFWa3h2R2ljbXExbnd3aHVPdVlpRHEtLTdiN0hDTUxHV0HSAb8BQVVfeXFMUE5zQXJWQnZySXUxQmtrQkpIejZsRV9wZ0lWUHozV0lzblVWLXZqRXJuNUROemo2X1JROG5iVHdKNzJwZ2FVWWhNQ1hDX2ZiTlp4ZU9kRTV2QTFRUmNRd0REdFFKdURyd3IwVWxVOW9lUThPcU4xZ2U3UEZGYjZCWUR4SHNnVG1YUnJxRWVwT3AtOFFSSW14WXNPa195anBPWElGSXdYV0NEMWx0T3dwNGtUQjlCTThoTWI4RlctM0E?oc=5",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T01:36:42.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "minor",
+          "score": 6.9,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/technology/20261211-nvidia-huang-pledges-new-safeguards-to-prevent-chip-smuggling-to-china",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/ad00195a-f4d3-11f1-8965-f7e012e49acf/w:1024/p:16x9/6698a4b01151bed0736e8b97752caf5f8b130b65.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Nvidia’s Huang announces new safeguards to prevent chip transfers to China”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Revealed: Woolworths cyber-attack far greater than reported, with CCTV and hot chicken checks hit",
+          "display": "Revealed: Woolworths cyber-attack far greater than reported, with CCTV and hot chicken checks hit",
+          "original": "Revealed: Woolworths cyber-attack far greater than reported, with CCTV and hot chicken checks hit",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Guardian",
+                "title": "Revealed: Woolworths cyber-attack far greater than reported, with CCTV and hot chicken checks hit",
+                "link": "https://www.theguardian.com/technology/2026/dec/11/woolworths-cyber-attack-greater-than-reported-internal-documents-staff",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Guardian",
+          "sourceNames": [
+            "The Guardian"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Scott Trust"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.theguardian.com/technology/2026/dec/11/woolworths-cyber-attack-greater-than-reported-internal-documents-staff",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": "https://i.guim.co.uk/img/media/282a5e1b6a7f0007001555046af47265450e9913/286_0_2864_2292/master/2864.jpg?width=140&quality=85&auto=format&fit=max&s=b02193a04d2e3ce5515512860fdab57e",
+          "sources": [
+            {
+              "link": "https://www.theguardian.com/technology/2026/dec/11/woolworths-cyber-attack-greater-than-reported-internal-documents-staff",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/282a5e1b6a7f0007001555046af47265450e9913/286_0_2864_2292/master/2864.jpg?width=140&quality=85&auto=format&fit=max&s=b02193a04d2e3ce5515512860fdab57e"
+            }
+          ],
+          "published": "2026-12-11T01:56:36.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 6.9,
+          "photoError": "every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Revealed: Woolworths cyber-attack far greater than reported, with CCTV and hot chicken checks hit”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Nvidia’s Huang announces new safeguards to prevent chip transfers to China",
+          "files": [
+            "data/editions/2026-12-11/tech/1/slide-1.jpg",
+            "data/editions/2026-12-11/tech/1/slide-2.jpg",
+            "data/editions/2026-12-11/tech/1/slide-3.jpg",
+            "data/editions/2026-12-11/tech/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/tech/1/alt.json",
+          "caption": "data/editions/2026-12-11/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "tech-2",
+          "story": "Revealed: Woolworths cyber-attack far greater than reported, with CCTV and hot chicken checks hit",
+          "files": [
+            "data/editions/2026-12-11/tech/2/slide-1.jpg",
+            "data/editions/2026-12-11/tech/2/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/tech/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/tech/2/alt.json",
+          "caption": "data/editions/2026-12-11/caption-tech-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Uzbekistan’s Javokhir Sindarov wins World Chess Championship at 21",
+          "display": "Uzbekistan’s Javokhir Sindarov wins World Chess Championship at 21",
+          "original": "Uzbekistan’s Javokhir Sindarov wins World Chess Championship at 21",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Uzbekistan’s Javokhir Sindarov wins World Chess Championship at 21",
+                "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNMHB5d1RReEx4ZWx2OVlUYkF6eEt6aVI0eXpybXAtYkpGNWtJS1FienR3SU9yR3VJLUViaEZQUU5KMEp0X0VXblc2bEQ2OWZRT2o1OVpRMHdfMWpFSS1lZ1JmNlJBNHg4Sl9hMUZmY0xQSlUzdXh3SDFDTGEyNnIzdDhoVk1XaHhsaGNqU0JPeGUybWxOcllkZUJqSVhlU2N4bEpTOUlTM2pvV3PSAbABQVVfeXFMTlBqcGF0bndMTXVUa0R0X3ZIQ216RUtiUjktLTBabEJPWXVyQllhZlhnU0Eta2lHNVItRmdEZDk3MkRTVUpJZ1NUanhkaGtrMzQ3SUtrei1YUTBOZFR0YzJqdFgzZkFpR0VHUk1vYmFNUkdSQzA4M21SNFNFaDJDY2hmSnpnbHB6ZEdXNjI3NEZZTVNhV1VhTVlaeVloU25LdllHUWxRanVVaUQ0WEs3Y0I?oc=5",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Chess-Uzbekistan's Sindarov beats Gukesh to win world title",
+                "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbVpCc1lOSUZoTjBhMjdfazc1NjhIdmJVczJzN1hsSUhWZHhmdThCbFFLT01ySS0xdk9IWnZMUjI0NnRzUHFNQ3F3RmZNQXdWN0JEY296UW9waFg2ZmlOOGpUcXVWYURoT2RQTVhBbHJnVGZOdE5iUlBITEdVeHNzWU9tWVdfWldwdnlwSGFYVF9Gekl1MFp3YW5xWXN0NDdOQkJ0MUNVX2RhT2JL?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Javokhir Sindarov dethrones Gukesh: Full list of Chess World Champions since 1886",
+                "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPcVd1T2pUU2NLV2VITDdNdlllakZmUEhoVVg1My0yUWRFR2xqbTNDQ2oyMmNXajROZWhfSnFmWW1ySi0xVy04YTc5eHFsRWQ4V1ZUeEZNVElUZFlsNkpNUVNVVTk5aFRmLUhCVlVpclVvTUtjS1VBalBBY3ZhUjRCTmJ0UTJyR2Z6NlUzMzlYNnpIdVpVM3pFMjJmdW1zVTlsTjhlMTFWQWd3U2pVM2lYaDlZN1ZWajJ4RDEtcHRXbW5VOWNUM2pUbWNfUC1hSlJRVHNZ0gHaAUFVX3lxTE5DTXZXa2IteWNnbmIySkp3UW5uUUpBeG1WMTMwMXFXMlVIXzZ1R1ZfeGJuVW9xTjgwOUxxdEJ3ODl5NGZKaURZR0tkdWNtX0xwcTgzUmR1XzRKZmFzVkNkU0s3SVJRa1NXbHY0TlpTQnotTnBTSjY4dGxXcndROGpPUXE5a01LczIxQ194WlFGYUJubkFGMHp2VDc3R0NOeVlIbkEzZ2pSYkpObkEzd2JXMUlOUGotbWl0YzlnUUIzTkdIM2VEX3FWb1didGFfdVlETEt2NkpKRzhB?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · The Indian Express",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "The Indian Express"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "Indian Express Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNMHB5d1RReEx4ZWx2OVlUYkF6eEt6aVI0eXpybXAtYkpGNWtJS1FienR3SU9yR3VJLUViaEZQUU5KMEp0X0VXblc2bEQ2OWZRT2o1OVpRMHdfMWpFSS1lZ1JmNlJBNHg4Sl9hMUZmY0xQSlUzdXh3SDFDTGEyNnIzdDhoVk1XaHhsaGNqU0JPeGUybWxOcllkZUJqSVhlU2N4bEpTOUlTM2pvV3PSAbABQVVfeXFMTlBqcGF0bndMTXVUa0R0X3ZIQ216RUtiUjktLTBabEJPWXVyQllhZlhnU0Eta2lHNVItRmdEZDk3MkRTVUpJZ1NUanhkaGtrMzQ3SUtrei1YUTBOZFR0YzJqdFgzZkFpR0VHUk1vYmFNUkdSQzA4M21SNFNFaDJDY2hmSnpnbHB6ZEdXNjI3NEZZTVNhV1VhTVlaeVloU25LdllHUWxRanVVaUQ0WEs3Y0I?oc=5",
+          "summary": "Uzbek grandmaster Javokhir Sindarov has defeated India's Gukesh Dommaraju to become world chess champion.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Uzbek grandmaster Javokhir Sindarov has defeated India's Gukesh Dommaraju to become world chess champion.",
+            "Sindarov, who turned 21 on Tuesday, finished with 7.5 points to Gukesh’s 5.5 in Geneva on Thursday.",
+            "His victory ended the Indian grandmaster’s two-year reign."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbVpCc1lOSUZoTjBhMjdfazc1NjhIdmJVczJzN1hsSUhWZHhmdThCbFFLT01ySS0xdk9IWnZMUjI0NnRzUHFNQ3F3RmZNQXdWN0JEY296UW9waFg2ZmlOOGpUcXVWYURoT2RQTVhBbHJnVGZOdE5iUlBITEdVeHNzWU9tWVdfWldwdnlwSGFYVF9Gekl1MFp3YW5xWXN0NDdOQkJ0MUNVX2RhT2JL?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/11/uzbekistans-javokhir-sindarov-wins-world-chess-championship-at-21?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/10/10-12-clip-javokhir-sindarov-world-chess-champion?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNMHB5d1RReEx4ZWx2OVlUYkF6eEt6aVI0eXpybXAtYkpGNWtJS1FienR3SU9yR3VJLUViaEZQUU5KMEp0X0VXblc2bEQ2OWZRT2o1OVpRMHdfMWpFSS1lZ1JmNlJBNHg4Sl9hMUZmY0xQSlUzdXh3SDFDTGEyNnIzdDhoVk1XaHhsaGNqU0JPeGUybWxOcllkZUJqSVhlU2N4bEpTOUlTM2pvV3PSAbABQVVfeXFMTlBqcGF0bndMTXVUa0R0X3ZIQ216RUtiUjktLTBabEJPWXVyQllhZlhnU0Eta2lHNVItRmdEZDk3MkRTVUpJZ1NUanhkaGtrMzQ3SUtrei1YUTBOZFR0YzJqdFgzZkFpR0VHUk1vYmFNUkdSQzA4M21SNFNFaDJDY2hmSnpnbHB6ZEdXNjI3NEZZTVNhV1VhTVlaeVloU25LdllHUWxRanVVaUQ0WEs3Y0I?oc=5",
+              "source": "Al Jazeera",
+              "feedImage": null,
+              "article": "https://www.aljazeera.com/news/2026/12/11/uzbekistans-javokhir-sindarov-wins-world-chess-championship-at-21"
+            }
+          ],
+          "published": "2026-12-11T01:46:12.000Z",
+          "topic": "world",
+          "section": "sports",
+          "tier": "notable",
+          "score": 10.05,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/11/uzbekistans-javokhir-sindarov-wins-world-chess-championship-at-21?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b1b35e26e58-1796945378.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Uzbekistan’s Javokhir Sindarov wins World Chess Championship at 21”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Harmanpreet's maiden Test ton, Richa's 88 put India in command against SA",
+          "display": "Harmanpreet's maiden Test ton, Richa's 88 put India in command against SA",
+          "original": "Harmanpreet's maiden Test ton, Richa's 88 put India in command against SA",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Harmanpreet's maiden Test ton, Richa's 88 put India in command against SA",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/harmanpreet-kaurs-maiden-test-ton-richa-ghoshs-88-put-india-in-command-against-south-africa/articleshow/136630352.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Harmanpreet Kaur, unburdened, hits maiden Test hundred to put India in charge",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUWlZa2NTS3BQRy1FX1lzVDJ1Q1ZlaUNuUlpabW1OQjQydEVteUtKaV8yV0lOWWVraUx6dVA4MDFESDg1eHk1MVFKVnlmb0dfcHpobXRjdVdWdXJmOVFEV3Q2ekZmbG1yWjdUWlRBM3RXS2FCS0ZpZExfZl80SkZiVkQ0azFhNE5iXy1rTk9UUy02TzdTS0RVZ3dxNXItdFVldEdmRUw0bUxPM053YWNFWHRkMjBVUU5CX1lySNIBwwFBVV95cUxPUlFLUGdFNkllSm1XeTlqSzgwR1pUekdYckVrWmFVOGo0OTFvQVF3Q0hTeV8yRkF4WWtBd2ZjZGZwemR0VzFJWGFwc1N0RE1mRW9SY1FLc19DOU0xeEIwR2ZUdmw2QkxWS2RMQWdGOXE2N3FKQTY3UEswUGNDa2h0bjNRYkp0YXpPa2hCUkhoaWtZTFRuV1ZVbXViZk5wbzhmZFRkbmd2Q21IQmhWNTR6ZVYxVGVaMkFNeGZOR1d3RE5ZYVk?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Indian Express states it as fact: “Harmanpreet Kaur, unburdened, hits maiden Test hundred to put India in charge”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · The Times of India",
+          "sourceNames": [
+            "The Indian Express",
+            "The Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://timesofindia.indiatimes.com/sports/cricket/news/harmanpreet-kaurs-maiden-test-ton-richa-ghoshs-88-put-india-in-command-against-south-africa/articleshow/136630352.cms",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": "https://static.toiimg.com/photo/msid-136630416,imgsize-160050.cms",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUWlZa2NTS3BQRy1FX1lzVDJ1Q1ZlaUNuUlpabW1OQjQydEVteUtKaV8yV0lOWWVraUx6dVA4MDFESDg1eHk1MVFKVnlmb0dfcHpobXRjdVdWdXJmOVFEV3Q2ekZmbG1yWjdUWlRBM3RXS2FCS0ZpZExfZl80SkZiVkQ0azFhNE5iXy1rTk9UUy02TzdTS0RVZ3dxNXItdFVldEdmRUw0bUxPM053YWNFWHRkMjBVUU5CX1lySNIBwwFBVV95cUxPUlFLUGdFNkllSm1XeTlqSzgwR1pUekdYckVrWmFVOGo0OTFvQVF3Q0hTeV8yRkF4WWtBd2ZjZGZwemR0VzFJWGFwc1N0RE1mRW9SY1FLc19DOU0xeEIwR2ZUdmw2QkxWS2RMQWdGOXE2N3FKQTY3UEswUGNDa2h0bjNRYkp0YXpPa2hCUkhoaWtZTFRuV1ZVbXViZk5wbzhmZFRkbmd2Q21IQmhWNTR6ZVYxVGVaMkFNeGZOR1d3RE5ZYVk?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPNkZoNnBlaGUzMTFtTTBIcWotVDFJemduVkdwNmlhUmxtMVJnbnlBbWFJOHF1V3V5RFhUVHlsSGhUUWNBSWYtU01BRXk3eDR1THkyVE90ZkdnT3JILWh6TUNKbHEwMmI3QmFNLWZVMm1iN2c0TnNkclpQVUVjRnVVS0pjMGR1M0xGNEh2Y2dEdnB2U3ludlBfdndNekY5Ul8tRUxzX1E5TUh5dVFRRzl2a2J0b0QtWlBtSUVBejBFTzM3U25uRTNXVDZuN2tQQzZ0QTdiWlNaY2haeWhxWnRQUjlxSHNEVklmQk0wV0paUXZuQy0wNDYwSW1wWGxlOTh1cFNn0gGIAkFVX3lxTFB3WmdZZS0tT1BEMTZ6SzFjZkU4dXBUenpZem91OGlURDMySFZOYmRORFYyanJUSG5FSl9HeGVOUXZJMHdMZUpBZUNYa0xzcDAzU3NCYnp1M2hmYVhaSzRST1h0OVRJbzNFelZ6ZkZnX1VPeUpXRUY5Mzd6clBOX1RzWWRpMjFtYmYwZ25ERnd4em5SdEZFZ1d2bXA3a1hIQTJURlVaNTgyVGpoanY1M3B5OS1ocjFKck15Q2dhTmpLcWszbTV6UDUzMmQ4SndBMUpmSHA1dUdYN19IbG52b2pydW1LYlBGRnlxRWRrWGJDQU5kZDRmaUJldHhXb0Q4ZFQ4SHVySDFmNQ?oc=5",
+              "source": "The Times of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/harmanpreet-kaurs-maiden-test-ton-richa-ghoshs-88-put-india-in-command-against-south-africa/articleshow/136630352.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136630416,imgsize-160050.cms"
+            }
+          ],
+          "published": "2026-12-10T16:46:21.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.05,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/harmanpreet-kaurs-maiden-test-ton-richa-ghoshs-88-put-india-in-command-against-south-africa/articleshow/136630352.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136630416,imgsize-160050.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Harmanpreet's maiden Test ton, Richa's 88 put India in command against SA”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Uzbekistan’s Javokhir Sindarov wins World Chess Championship at 21",
+          "files": [
+            "data/editions/2026-12-11/sports/1/slide-1.jpg",
+            "data/editions/2026-12-11/sports/1/slide-2.jpg",
+            "data/editions/2026-12-11/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/sports/1/alt.json",
+          "caption": "data/editions/2026-12-11/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Harmanpreet's maiden Test ton, Richa's 88 put India in command against SA",
+          "files": [
+            "data/editions/2026-12-11/sports/2/slide-1.jpg",
+            "data/editions/2026-12-11/sports/2/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/sports/2/alt.json",
+          "caption": "data/editions/2026-12-11/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "Benefit of statins lasts decades for people at risk of heart disease, study finds",
+          "display": "Benefit of statins lasts decades for people at risk of heart disease, study finds",
+          "original": "Benefit of statins lasts decades for people at risk of heart disease, study finds",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "HEALTH",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Benefit of statins lasts decades for people at risk of heart disease, study finds",
+                "link": "https://www.thehindu.com/sci-tech/health/benefit-of-statins-lasts-decades-for-people-at-risk-of-heart-disease-study-finds/article71799085.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu",
+          "sourceNames": [
+            "The Hindu"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.thehindu.com/sci-tech/health/benefit-of-statins-lasts-decades-for-people-at-risk-of-heart-disease-study-finds/article71799085.ece",
+          "summary": "The researchers said their latest results also provide reassuring news about the overall safety of statin treatment, with no evidence of long-term serious health risks associated with the medications",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The researchers said their latest results also provide reassuring news about the overall safety of statin treatment, with no evidence of long-term serious health risks associated with the medications",
+            "People with high cholesterol but no history of heart problems can benefit for decades from statin treatment, a study in men suggests.",
+            "The statin group also had lower rates of hospitalisation for cardiovascular causes."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The findings support the continued and wider use of statins, which lower “bad” LDL cholesterol, for the primary prevention of cardiovascular disease, study leader Professor Ian Ford of the University of Glasgow said in a statement.",
+              "This was the case even though most participants who had received a placebo were later prescribed statins, the researchers noted.",
+              "Most statins, including these, are now available as inexpensive generics."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/17jg6w/article71800019.ece/alternates/LANDSCAPE_1200/IMG_iStock-884795626_2_1_1OE9B2L5.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/sci-tech/health/benefit-of-statins-lasts-decades-for-people-at-risk-of-heart-disease-study-finds/article71799085.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/17jg6w/article71800019.ece/alternates/LANDSCAPE_1200/IMG_iStock-884795626_2_1_1OE9B2L5.jpg"
+            }
+          ],
+          "published": "2026-12-10T16:03:56.000Z",
+          "topic": "health",
+          "section": "science",
+          "tier": "notable",
+          "score": 5.7,
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sci-tech/health/benefit-of-statins-lasts-decades-for-people-at-risk-of-heart-disease-study-finds/article71799085.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/17jg6w/article71800019.ece/alternates/LANDSCAPE_1200/IMG_iStock-884795626_2_1_1OE9B2L5.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Benefit of statins lasts decades for people at risk of heart disease, study finds”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "Benefit of statins lasts decades for people at risk of heart disease, study finds",
+          "files": [
+            "data/editions/2026-12-11/science/1/slide-1.jpg",
+            "data/editions/2026-12-11/science/1/slide-2.jpg",
+            "data/editions/2026-12-11/science/1/slide-3.jpg",
+            "data/editions/2026-12-11/science/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11/science/1/alt.json",
+          "caption": "data/editions/2026-12-11/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"India, Czech Republic elevate ties to strate…\" — The headline states this as fact; News On AIR reports it as somebody’s claim: “India and Czech Republic decide to elevate their relations to Strategic Partnership, says PM Modi”.",
+    "INDIA: \"Whisky row: India releases 50,000 litres of …\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “India, UK move to resolve Scotch whisky tariff row, 50,000 litres to be released”.",
+    "INDIA: \"2 Couples Among 5 Linked To Conversion Racke…\" — The headline keeps this as somebody’s account; Press Trust of India states it as fact: “2 couples among 5 linked to conversion racket targeting Dalits held in UP”.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: \"Gadi Eisenkot sworn in as Israel PM, Netanya…\" — The headline states this as fact; The Indian Express reports it as somebody’s claim: “Gadi Eisenkot: How Israel’s new PM built a consensus to unseat Netanyahu”.",
+    "INTERNATIONAL: no photo — every candidate failed to download (only 10 KB — furniture, not a photograph)",
+    "INTERNATIONAL: \"Don McLean, who wrote the masterpiece eulogy…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Don McLean, singer of American Pie, dies at 81”.",
+    "INTERNATIONAL: \"Don McLean, who wrote the masterpiece eulogy…\" — AP News and South China Morning Post carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "INTERNATIONAL: \"Saudi crown prince calls off trip to US for …\" — The headline keeps this as somebody’s account; AP News states it as fact: “Saudi crown prince will skip G20 summit in Florida as Houthi attacks on kingdom escalate”.",
+    "INTERNATIONAL: \"Sword Napoleon carried on his rise to French…\" looks like a story you already posted today (“WFI suspends Vinesh Phogat for six months over Paris Olympics disqualification”). Posting it would be a second post about the same thing.",
+    "TECHNOLOGY: \"Revealed: Woolworths cyber-attack far greate…\" has only ONE newsroom behind it.",
+    "TECHNOLOGY: no photo — every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
+    "SPORTS: \"Harmanpreet's maiden Test ton, Richa's 88 pu…\" — The headline keeps this as somebody’s account; The Indian Express states it as fact: “Harmanpreet Kaur, unburdened, hits maiden Test hundred to put India in charge”.",
+    "SCIENCE & HEALTH: \"Benefit of statins lasts decades for people …\" has only ONE newsroom behind it.",
+    "17 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
