@@ -1,0 +1,32 @@
+name: Probe a post on X
+
+# The owner sent the address of a post on X and asked for news to be made
+# of it. This asks X's own embed what that one post says and holds — as a
+# newsroom's page does to show it — and then reads the feeds to see whether
+# any newsroom has reported the same thing, because what this channel
+# prints is what newsrooms published.
+#
+# It writes nothing, offers nothing, takes no video, and is given no
+# secret.
+#
+# Touch .github/probe-post-now and push. Its last line names the post:
+#   "… post: https://x.com/someone/status/123"
+
+on:
+  push:
+    paths: ['.github/probe-post-now']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node automation/probe-post.mjs
