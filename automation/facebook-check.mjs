@@ -87,7 +87,9 @@ if (debug && Number.isFinite(debug.expires_at)) {
 console.log(`The credential is a ${type === 'PAGE' ? 'Page’s own' : type === 'USER' ? 'person’s' : type ? type.toLowerCase() : 'kind that could not be read'}.`);
 if (debug?.scopes) {
   for (const s of NEEDS) console.log(`  ${debug.scopes.includes(s) ? 'has   ' : 'LACKS '} ${s}`);
-  console.log(`  ${debug.scopes.includes('instagram_content_publish') ? 'has   ' : 'LACKS '} instagram_content_publish (what posting to Instagram needs)`);
+  // Asked of the Instagram key only: the Page's own key is not what posts
+  // to Instagram, and "LACKS" beside it read as something to mend.
+  if (!own) console.log(`  ${debug.scopes.includes('instagram_content_publish') ? 'has   ' : 'LACKS '} instagram_content_publish (what posting to Instagram needs)`);
 }
 console.log(`Pages it can see: ${type === 'PAGE' ? (me ? 1 : 0) : accounts.length}`
   + ` · linked to an Instagram account: ${(type === 'PAGE' ? [me] : accounts).filter(p => p?.instagram_business_account).length}`);
