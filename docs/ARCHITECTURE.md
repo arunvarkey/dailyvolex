@@ -1346,6 +1346,26 @@ is built, tested when it is, and written up here when it lands.
     7 am UK has no fallback, and a reader that does not restart is still
     what is wanted.
 
+23. **The Page has a key of its own (2026-12-11).** Facebook was built on the
+    Instagram key (item 19: no second secret), and never posted: that key
+    sees no Page, cannot be asked what it is, and the owner's Facebook
+    account had no Page at all. Getting there would have meant making the
+    Instagram key again with more on it — and a key made wrongly would have
+    stopped the one thing that works. So the Page has its own key,
+    `FB_ACCESS_TOKEN`: a person's key with the three Page permissions, good
+    for sixty days once extended. Where it is set the Page is found with it
+    and the Instagram key is never asked about a Page; where it is not,
+    nothing changes. The Page need not be linked to Instagram: a key made
+    for the Page that sees one Page has found it (`readiness`, `own`). It is
+    read by the one step that posts and by its check
+    (`.github/facebook-check-now`), which now says which key it asked with
+    and how long it lasts. The owner's steps, as given: make the Page; in
+    the Graph API Explorer choose the app, User Token, add
+    pages_show_list, pages_read_engagement, pages_manage_posts, Generate,
+    tick the Page; Access Token Tool → Extend; save as the secret. Threads
+    is the same shape (item 21). Next: the weekly key check should warn for
+    this key and the Threads one as it does for Instagram's.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

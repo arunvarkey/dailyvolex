@@ -16,7 +16,11 @@
 import { readiness, redact, NEEDS } from './lib/facebook.mjs';
 
 const GRAPH = 'https://graph.facebook.com/v21.0';
-const token = process.env.IG_ACCESS_TOKEN;
+/* The Page's own key where there is one (FB_ACCESS_TOKEN); the Instagram
+   key otherwise, as it was before the Page had one. Which is said, because
+   the answer means different things. */
+const own = !!process.env.FB_ACCESS_TOKEN;
+const token = process.env.FB_ACCESS_TOKEN || process.env.IG_ACCESS_TOKEN;
 
 async function get(path, params) {
   const res = await fetch(`${GRAPH}/${path}?${new URLSearchParams(params)}`);
@@ -31,6 +35,8 @@ if (!token) {
   process.exit(0);
 }
 
+console.log(own ? 'Asking with the Facebook key (FB_ACCESS_TOKEN).'
+  : 'There is no Facebook key yet (FB_ACCESS_TOKEN is not saved) — asking with the Instagram key, as before.');
 let debug = null, me = null, accounts = [];
 const said = [];
 try { debug = (await get('debug_token', { input_token: token, access_token: token })).data || null; }
@@ -66,7 +72,18 @@ try {
   if (type !== 'PAGE') accounts = (await get('me/accounts', { fields: 'id,name,tasks,instagram_business_account{username}', limit: '100', access_token: token })).data || [];
 } catch (e) { said.push(`the Pages could not be listed: ${e.message}`); }
 
-const r = readiness({ debug: debug || (type === 'PAGE' ? { type: 'PAGE' } : null), me, accounts });
+const r = readiness({ debug: debug || (type === 'PAGE' ? { type: 'PAGE' } : null), me, accounts }, null, { own });
+/* How long the key lasts, where Meta says: a key from the Explorer lasts an
+   hour or two until it is extended, and sixty days after. */
+if (debug && Number.isFinite(debug.expires_at)) {
+  if (debug.expires_at === 0) console.log('The key does not run out.');
+  else {
+    const hours = (debug.expires_at * 1000 - Date.now()) / 3600000;
+    console.log(hours < 0 ? 'The key HAS RUN OUT.'
+      : hours < 48 ? `The key runs out in about ${Math.max(1, Math.round(hours))} hour(s) — it was NOT EXTENDED: press “Extend Access Token” in the Access Token Tool and save the new one.`
+      : `The key lasts about ${Math.round(hours / 24)} more days.`);
+  }
+}
 console.log(`The credential is a ${type === 'PAGE' ? 'Page’s own' : type === 'USER' ? 'person’s' : type ? type.toLowerCase() : 'kind that could not be read'}.`);
 if (debug?.scopes) {
   for (const s of NEEDS) console.log(`  ${debug.scopes.includes(s) ? 'has   ' : 'LACKS '} ${s}`);

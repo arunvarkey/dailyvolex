@@ -99,14 +99,20 @@ async function alsoOnFacebook(spec, { userId, token, mediaId }) {
   if (!goes.kind) { console.log(`Facebook: not put there — ${goes.why}`); return; }
   const get = (path, params) => graph(path, params, 'GET');
   const post = (path, params) => graph(path, params);
-  const said = e => withoutSecrets(String(e?.message || e).replace(/^Instagram API/, 'Meta'), token, thePage?.token);
+  /* The Page has a key of its own where one is set (FB_ACCESS_TOKEN), and
+     the Instagram key is then not used for it at all — so that making a key
+     for Facebook can never be what breaks Instagram. Where none is set, the
+     Instagram key is asked as it always was. */
+  const fbKey = process.env.FB_ACCESS_TOKEN || '';
+  const key = fbKey || token;
+  const said = e => withoutSecrets(String(e?.message || e).replace(/^Instagram API/, 'Meta'), token, fbKey, thePage?.token);
   try {
     if (thePage === undefined) {
-      const found = await within(findPage(token, userId, { get }), 30000, 'finding the Page');
+      const found = await within(findPage(key, userId, { get, own: !!fbKey }), 30000, 'finding the Page');
       thePage = found.why ? null : found;
       console.log(found.why
         ? `Facebook: not posted there — ${found.why}. The Instagram post is out and is not affected.`
-        : `Facebook: the Page “${found.name}” is the one linked to the account`);
+        : `Facebook: the Page “${found.name}” is the one ${fbKey ? 'its own key is for' : 'linked to the account'}`);
     }
     if (!thePage) return;
     // A film, from the address that serves it as one (as for Instagram).

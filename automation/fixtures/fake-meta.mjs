@@ -25,6 +25,7 @@ const IG = process.env.IG_ACCESS_TOKEN, PAGE = 'PAGE-TOKEN-0123456789';
 const G = 'https://graph.facebook.com/v21.0/';
 const T = 'https://graph.threads.net/v1.0/';
 const TH = process.env.THREADS_ACCESS_TOKEN;
+const FB = process.env.FB_ACCESS_TOKEN || null;      // the Page's own key, where one is set
 let asked = 0;
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 const refuse = (message, code = 200) => json({ error: { message, code } }, 400);
@@ -61,12 +62,22 @@ globalThis.fetch = async (input, init = {}) => {
   const path = url.pathname.slice('/v21.0/'.length);
   const params = method === 'GET' ? url.searchParams : new URLSearchParams(String(init.body || ''));
   const token = params.get('access_token') || params.get('input_token');
-  const who = token === IG ? 'account' : token === PAGE ? 'page' : 'unknown';
+  const who = token === IG ? 'account' : token === PAGE ? 'page' : FB && token === FB ? 'fbkey' : 'unknown';
   const keys = [...params.keys()].filter(k => k !== 'access_token').sort();
   appendFileSync(LOG, JSON.stringify({ method, path, who, keys, message: params.get('message') || params.get('description') || undefined,
     published: params.get('published') || undefined, alt: params.get('alt_text_custom') || undefined, file: params.get('file_url') || undefined }) + '\n');
 
   const pageOf = { id: 'page1', name: 'DailyVolex', access_token: PAGE, tasks: ['CREATE_CONTENT'], instagram_business_account: { id: process.env.IG_USER_ID } };
+  /* ownpage: the Instagram key sees no Page at all (as the owner's did), and
+     a key made for the Page sees one Page that is linked to no Instagram
+     account. */
+  if (KIND === 'ownpage') {
+    const mine = FB && token === FB;
+    if (path === 'debug_token') return json({ data: { type: 'USER', is_valid: true,
+      scopes: mine ? ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts'] : ['instagram_content_publish'] } });
+    if (path === 'me') return refuse('(#100) Tried accessing nonexisting field (instagram_business_account) on node type (User)', 100);
+    if (path === 'me/accounts') return json({ data: mine ? [{ id: 'page1', name: 'DailyVolex', access_token: PAGE, tasks: ['CREATE_CONTENT'] }] : [] });
+  }
   if (path === 'debug_token') return KIND === 'page' ? refuse('(#100) You must provide an app access token', 100)
     : json({ data: { type: 'USER', is_valid: true, scopes: KIND === 'nopage' ? ['instagram_content_publish'] : ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'instagram_content_publish'] } });
   if (path === 'me') return KIND === 'page' ? json({ id: 'page1', name: 'DailyVolex', instagram_business_account: { id: process.env.IG_USER_ID } })

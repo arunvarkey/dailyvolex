@@ -69,15 +69,24 @@ ok('publishing requires an open issue', /issue\.state == 'open'/.test(cond));
 const secretSteps = (a?.jobs?.publish?.steps || [])
   .filter(s => JSON.stringify(s.env || {}).includes('IG_'));
 ok('exactly one step is given the Instagram secrets', secretSteps.length === 1, `${secretSteps.length}`);
-/* Facebook is posted to by that same step, with that same credential, after
-   Instagram (lib/facebook.mjs; automation/test-publish.mjs holds the order).
-   No second secret, and no second place that can post. */
-ok('posting to the Facebook Page added no secret and no step', (() => {
+/* Facebook is posted to by that same step, after Instagram (lib/facebook.mjs;
+   automation/test-publish.mjs holds the order). It began with no secret of
+   its own; it has one now (2026-12-11), so that making a key for the Page
+   can never be what breaks Instagram's — and still no second place that can
+   post: the key is handed to the one step, written once. */
+ok('the Facebook Page has a key of its own and no step of its own: the one step that posts is handed it, and nothing else in this workflow is', (() => {
   const text = fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8');
   const named = [...text.matchAll(/secrets\.([A-Z_]+)/g)].map(m => m[1]).filter(n => n !== 'GITHUB_TOKEN');
-  return [...new Set(named)].filter(n => !n.startsWith('THREADS_')).sort().join() === 'IG_ACCESS_TOKEN,IG_USER_ID' && !/FB_|FACEBOOK_/.test(text)
+  const withFb = Object.values(a?.jobs || {}).flatMap(j => j.steps || []).filter(st => JSON.stringify(st.env || {}).includes('FB_'));
+  return [...new Set(named)].filter(n => !n.startsWith('THREADS_')).sort().join() === 'FB_ACCESS_TOKEN,IG_ACCESS_TOKEN,IG_USER_ID'
+    && (text.match(/secrets\.FB_/g) || []).length === 1 && !/FACEBOOK_/.test(text)
+    && withFb.length === 1 && withFb[0] === secretSteps[0]
     && secretSteps.length === 1 && /publish\.mjs --plan/.test(secretSteps[0].run || '');
 })());
+ok('no other workflow is given the Facebook key, and its check reads it and nothing more', fs.readdirSync(join(ROOT, '.github/workflows'))
+  .filter(f => !['approve.yml', 'facebook-check.yml'].includes(f))
+  .every(f => !/FB_ACCESS_TOKEN/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8')))
+  && (fs.readFileSync(join(ROOT, '.github/workflows/facebook-check.yml'), 'utf8').match(/secrets\.FB_ACCESS_TOKEN/g) || []).length === 1);
 /* Threads is another service with a key of its own (lib/threads.mjs), so it
    did add a secret — and no step: its key is handed to the one step that is
    handed Instagram's, written once, and to nothing else in this workflow. */
@@ -85,7 +94,7 @@ ok('posting to Threads added its own key and no step: the one step that reads In
   const text = fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8');
   const named = [...new Set([...text.matchAll(/secrets\.([A-Z_]+)/g)].map(m => m[1]).filter(n => n !== 'GITHUB_TOKEN'))].sort().join();
   const withThreads = Object.values(a?.jobs || {}).flatMap(j => j.steps || []).filter(st => JSON.stringify(st.env || {}).includes('THREADS_'));
-  return named === 'IG_ACCESS_TOKEN,IG_USER_ID,THREADS_ACCESS_TOKEN,THREADS_USER_ID'
+  return named === 'FB_ACCESS_TOKEN,IG_ACCESS_TOKEN,IG_USER_ID,THREADS_ACCESS_TOKEN,THREADS_USER_ID'
     && (text.match(/secrets\.THREADS_/g) || []).length === 2
     && withThreads.length === 1 && withThreads[0] === secretSteps[0];
 })());

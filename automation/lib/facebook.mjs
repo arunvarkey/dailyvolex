@@ -45,7 +45,7 @@ const text = v => String(v == null ? '' : v);
  *
  * Returns { ready, type, missing, page, why }.
  */
-export function readiness({ debug = null, me = null, accounts = [] } = {}, igUserId = null) {
+export function readiness({ debug = null, me = null, accounts = [] } = {}, igUserId = null, { own = false } = {}) {
   const type = text(debug?.type).toUpperCase() || 'UNKNOWN';
   const scopes = new Set(debug?.scopes || []);
   const missing = debug?.scopes ? NEEDS.filter(s => !scopes.has(s)) : [];
@@ -53,7 +53,13 @@ export function readiness({ debug = null, me = null, accounts = [] } = {}, igUse
   let pages = [];
   if (type === 'PAGE' && me?.id) pages = [me];
   else pages = (accounts || []).filter(Boolean);
-  const mine = igUserId ? pages.filter(p => text(linked(p)) === text(igUserId)) : pages.filter(linked);
+  let mine = igUserId ? pages.filter(p => text(linked(p)) === text(igUserId)) : pages.filter(linked);
+  /* A key made for the Page (FB_ACCESS_TOKEN) was given the Page by name,
+     in Meta's own window: "tick the Page this app may act for". If it sees
+     one Page, that is the Page — whether or not Instagram is linked to it.
+     The owner's Facebook Page was made on 2026-12-11 and is linked to
+     nothing; the Instagram key was left exactly as it was. */
+  if (own && !mine.length && pages.length === 1) mine = pages;
   const page = mine.length === 1 ? mine[0] : null;
   const say = p => (p ? { name: p.name || '(unnamed)', instagram: p.instagram_business_account?.username || null } : null);
   if (debug && debug.is_valid === false) return { ready: false, type, missing, page: null, why: 'the credential is no longer valid' };
@@ -63,6 +69,7 @@ export function readiness({ debug = null, me = null, accounts = [] } = {}, igUse
       : 'no Facebook Page can be seen with this credential' };
   if (!page) return { ready: false, type, missing, page: null,
     why: mine.length > 1 ? `${mine.length} Facebook Pages are linked to an Instagram account, and it is not known which is the channel’s`
+      : own ? `this key can see ${pages.length} Facebook Pages, and it is not known which is the channel’s — make it again and tick only the one`
       : 'none of the Facebook Pages this credential can see is linked to the Instagram account' };
   if (missing.includes('pages_manage_posts')) return { ready: false, type, missing, page: say(page),
     why: 'the credential can see the Page and was not given leave to post to it (pages_manage_posts)' };
@@ -79,7 +86,7 @@ export function readiness({ debug = null, me = null, accounts = [] } = {}, igUse
  * as it is; a person's is exchanged for the Page's, which Meta hands over
  * with the list of Pages.
  */
-export async function findPage(token, igUserId, { get }) {
+export async function findPage(token, igUserId, { get, own = false }) {
   let debug = null;
   try { debug = (await get('debug_token', { input_token: token, access_token: token })).data || null; } catch { /* asked below anyway */ }
   /* A Page's own credential is not allowed to ask what it is (Meta answers
@@ -90,15 +97,16 @@ export async function findPage(token, igUserId, { get }) {
   try { me = await get('me', { fields: 'id,name,instagram_business_account', access_token: token }); } catch { /* a person's */ }
   if (text(debug?.type).toUpperCase() === 'PAGE' || me?.instagram_business_account) {
     if (!me) return { why: 'the Page the credential belongs to could not be read' };
-    const r = readiness({ debug: { ...(debug || {}), type: 'PAGE' }, me }, igUserId);
+    const r = readiness({ debug: { ...(debug || {}), type: 'PAGE' }, me }, igUserId, { own });
     return r.ready ? { id: me.id, name: me.name, token } : { why: r.why };
   }
   const got = await get('me/accounts', { fields: 'id,name,access_token,tasks,instagram_business_account', limit: '100', access_token: token });
   const accounts = got?.data || [];
-  const r = readiness({ debug, accounts }, igUserId);
+  const r = readiness({ debug, accounts }, igUserId, { own });
   if (!r.ready) return { why: r.why };
   const page = accounts.find(p => text(p.instagram_business_account?.id) === text(igUserId))
-    || accounts.find(p => p.instagram_business_account?.id);
+    || accounts.find(p => p.instagram_business_account?.id)
+    || (own && accounts.length === 1 ? accounts[0] : null);
   if (!page?.access_token) return { why: 'Meta did not hand over the Page’s own credential' };
   return { id: page.id, name: page.name, token: page.access_token };
 }

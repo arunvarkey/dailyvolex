@@ -481,6 +481,10 @@ jobs:
         env:
           IG_USER_ID:      ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          # The Facebook Page has a key of its own too (lib/facebook.mjs), so
+          # that making one for Facebook never touches Instagram's. Read
+          # here and nowhere else; where it is not set, nothing changes.
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
           # Threads has a key of its own (lib/threads.mjs). Read here and
           # nowhere else; where it is not set the publisher says so once and
           # posts to Instagram as it always has.

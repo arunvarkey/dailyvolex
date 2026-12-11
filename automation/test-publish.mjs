@@ -33,15 +33,16 @@ const reel = { id: 'india-1-clip', kind: 'video', of: 'india-1', section: 'india
 const story = { id: 'roundup-stories', kind: 'carousel', as: 'story', section: 'roundup', label: 'Today', digest: true,
   caption: `${W}/caption.txt`, alts: '', urls: [`${RAW}/slide-1.jpg`] };
 const TOKEN = 'ACCOUNT-TOKEN-0123456789', PAGE = 'PAGE-TOKEN-0123456789', THREADS = 'THREADS-TOKEN-0123456789';
+const FBKEY = 'FACEBOOK-KEY-0123456789';
 
-function publish(kind, posts, { threads = false, threadsUser = '' } = {}) {
+function publish(kind, posts, { threads = false, threadsUser = '', fb = false } = {}) {
   const log = join(ROOT, W, 'meta.log'), receipt = `${W}/published.json`;
   rmSync(log, { force: true }); rmSync(join(ROOT, receipt), { force: true });
   writeFileSync(join(ROOT, W, 'plan.json'), JSON.stringify({ posts }));
   const r = spawnSync(process.execPath, ['--import', './automation/fixtures/fake-meta.mjs', 'automation/publish.mjs',
     '--plan', `${W}/plan.json`, '--record', receipt], { cwd: ROOT, encoding: 'utf8',
     env: { ...process.env, IG_USER_ID: 'IGUSER', IG_ACCESS_TOKEN: TOKEN, FAKE_META: kind, FAKE_META_LOG: log,
-      THREADS_ACCESS_TOKEN: threads ? THREADS : '', THREADS_USER_ID: threadsUser } });
+      THREADS_ACCESS_TOKEN: threads ? THREADS : '', THREADS_USER_ID: threadsUser, FB_ACCESS_TOKEN: fb ? FBKEY : '' } });
   const calls = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
   let receipts = []; try { receipts = JSON.parse(readFileSync(join(ROOT, receipt), 'utf8')); } catch { /* none */ }
   return { status: r.status, out: `${r.stdout}\n${r.stderr}`, calls, receipts };
@@ -94,6 +95,27 @@ const toThreads = calls => calls.filter(c => c.path.startsWith('threads:'));
   ok('with no Page to be seen, both posts go to Instagram and nothing is asked of a Page',
     r.status === 0 && r.receipts.length === 2 && toPage(r.calls).length === 0 && !r.receipts.some(x => x.facebook));
   ok('and that is said once, not for every post', (r.out.match(/Facebook: not posted there/g) || []).length === 1);
+}
+
+/* The Page has a key of its own (2026-12-11). The owner's Instagram key sees
+   no Page and was not to be touched: a second key, made for the Page alone,
+   is what finds it and posts to it — and the Instagram key is never asked
+   about a Page again. */
+{
+  const r = publish('ownpage', [cards], { fb: true });
+  const lookups = r.calls.filter(c => ['debug_token', 'me', 'me/accounts'].includes(c.path));
+  ok('with a key of its own, the Page is found by that key and the post goes there after Instagram',
+    r.status === 0 && r.receipts.length === 1 && r.receipts[0].mediaId === 'media1' && toPage(r.calls).length > 0
+    && at(r.calls, 'IGUSER/media_publish') < r.calls.findIndex(c => c.path.startsWith('page1'))
+    && !!r.receipts[0].facebook?.id, r.out.slice(-300));
+  ok('the Instagram key is not asked about a Page, and Instagram is not posted to with the Page’s',
+    lookups.length > 0 && lookups.every(c => c.who === 'fbkey')
+    && r.calls.filter(c => c.path.startsWith('IGUSER')).every(c => c.who === 'account'),
+    lookups.map(c => `${c.path}:${c.who}`).join(' '));
+  ok('and neither key is printed', !r.out.includes(FBKEY) && !r.out.includes(TOKEN) && !r.out.includes(PAGE));
+  const none = publish('ownpage', [cards]);
+  ok('without that key the Instagram post goes out as ever and nothing is asked of the Page',
+    none.status === 0 && none.receipts.length === 1 && toPage(none.calls).length === 0 && /Facebook: not posted there/.test(none.out));
 }
 
 /* Instagram refuses: nothing goes to Facebook instead. */

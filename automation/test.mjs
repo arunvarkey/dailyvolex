@@ -8202,6 +8202,16 @@ ok('and the word above the headline follows the desk',
     && /not known which/.test(readiness({ debug: { type: 'USER', scopes: all }, accounts: [other, page] }).why)
     && /may not create posts/.test(readiness({ debug: { type: 'USER', scopes: all }, accounts: [{ ...page, tasks: ['ANALYZE'] }] }, '99').why)
     && /no longer valid/.test(readiness({ debug: { type: 'USER', is_valid: false, scopes: all }, accounts: [page] }, '99').why));
+  ok('a key made for the Page finds it whether or not Instagram is linked to it — if it sees one Page, and only then', (() => {
+    const bare = { id: 'p9', name: 'DailyVolex', tasks: ['CREATE_CONTENT'] };          // linked to no Instagram account
+    const pages = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts'];
+    return readiness({ debug: { type: 'USER', scopes: pages }, accounts: [bare] }, '99', { own: true }).ready
+      && readiness({ debug: { type: 'USER', scopes: pages }, accounts: [bare] }, '99', { own: true }).page.name === 'DailyVolex'
+      && /none of the Facebook Pages/.test(readiness({ debug: { type: 'USER', scopes: pages }, accounts: [bare] }, '99').why)       // the Instagram key is held to the link, as before
+      && /not known which/.test(readiness({ debug: { type: 'USER', scopes: pages }, accounts: [bare, { ...bare, id: 'p8' }] }, '99', { own: true }).why)
+      && /pages_manage_posts/.test(readiness({ debug: { type: 'USER', scopes: ['pages_show_list'] }, accounts: [bare] }, '99', { own: true }).why)
+      && /no Facebook Page can be seen/.test(readiness({ debug: { type: 'USER', scopes: pages }, accounts: [] }, '99', { own: true }).why);
+  })());
   ok('a Page’s own credential is the Page', readiness({ debug: { type: 'PAGE' }, me: page }, '99').ready
     && !readiness({ debug: { type: 'PAGE' }, me: page }, '55').ready);
   ok('the Page is found, with its own credential, from a person’s — or is the credential itself', await (async () => {
