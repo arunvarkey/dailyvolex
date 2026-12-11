@@ -436,6 +436,15 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .tp-state.wait{background:var(--warn-bg);color:var(--warn)}
 .tp-state.new{background:var(--tp);color:#fff}
 .tp-state.unread{background:transparent;color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}
+.tp-state.trend{background:transparent;color:var(--tp);box-shadow:inset 0 0 0 1px var(--tp)}
+.today-trends{margin:1.2rem 0 .6rem;border:1px solid var(--ui-line,rgba(0,0,0,.12));border-radius:12px;padding:.2rem .9rem}
+.today-trends summary{cursor:pointer;padding:.6rem 0;font-weight:700}
+.today-trends summary span{display:block;font-weight:400;font-size:.8rem;opacity:.7}
+.today-trends p{font-size:.85rem;opacity:.8;margin:.2rem 0 .6rem}
+.today-trends ul{list-style:none;margin:0 0 .6rem;padding:0}
+.today-trends li{padding:.45rem 0;border-top:1px solid var(--ui-line,rgba(0,0,0,.08));font-size:.9rem}
+.today-trends li i{font-style:normal;font-size:.75rem;opacity:.65;margin-left:.3rem}
+.today-trends li span{display:block;font-size:.82rem;opacity:.85}
 .today-warn.today-unread{border-style:dashed}
 .tp-head{font-size:.78rem;font-weight:600;line-height:1.35;color:var(--ui-strong)}
 .tp-meta{font-size:.62rem;color:var(--ui-muted)}
@@ -1611,7 +1620,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-11-a'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-11-b'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -5665,6 +5674,22 @@ async function loadToday() {
     data = await res.json();
     data.__dir = latest.dir;
   } catch (e) {
+    data = null;
+  }
+  /* What India is talking about (data/trends.json, written by every build:
+     automation/lib/trends.mjs). The owner's eyes only: a trend is a tip,
+     and nothing is offered because of one. Shown only while it is fresh. */
+  let trends = null;
+  try {
+    const r = await fetch('data/trends.json' + bust, { cache:'no-store' });
+    if (r.ok) { const t = await r.json(); if (Date.now() - Date.parse(t.at) < 3 * 3600000) trends = t; }
+  } catch (e) { /* none yet */ }
+  const trendOn = new Map();
+  for (const t of [...(trends?.x || []), ...(trends?.google || [])])
+    for (const o of t.onOffer || []) if (!trendOn.has(o.edition + '|' + o.post)) trendOn.set(o.edition + '|' + o.post, t.name);
+  try {
+    if (!data) throw new Error('no edition');
+  } catch (e) {
     const offline = !navigator.onLine;
     body.innerHTML = `<div class="today-empty">
         ${offline ? 'No connection, and nothing saved yet.<br>It will be here once you are back online.'
@@ -6180,7 +6205,8 @@ async function loadToday() {
       <summary>
         ${slides.length ? `<img class="tp-thumb" src="${esc(slides[0])}${v}" alt="" loading="lazy">` : ''}
         <span class="tp-main">
-          <span class="tp-kick">${esc(label)}${state}</span>
+          <span class="tp-kick">${esc(label)}${state}${trendOn.has(data.id + '|' + post.id)
+            ? `<i class="tp-state trend">Trending · ${esc(trendOn.get(data.id + '|' + post.id))}</i>` : ''}</span>
           <span class="tp-head">${esc(post.headline || '')}</span>
           <span class="tp-meta">${slides.length} card${slides.length === 1 ? '' : 's'} · ${
             n > 1 ? n + ' newsrooms' : '1 source'}${
@@ -6384,6 +6410,27 @@ async function loadToday() {
         ? `<p class="today-lineup"><b>Nothing is lined up.</b> Approve a few and they go out ${esc(pace)}.</p>`
         : '';
 
+  function trendsHtml(t) {
+    if (!t) return '';
+    const said = x => x.state === 'on offer'
+        ? `On offer: “${esc((x.onOffer[0] || {}).headline || '')}”`
+      : x.state === 'reported'
+        ? `${x.newsrooms} newsroom${x.newsrooms === 1 ? ' has' : 's have'} it, but it is not on offer`
+      : x.state === 'not reported'
+        ? 'No newsroom we read has reported it, so it cannot be posted'
+      : 'Not in English, so it cannot be matched to a headline';
+    const row = x => `<li data-trend="${esc(x.state)}"><b>${esc(x.name)}</b><i>${
+      x.on === 'X' ? 'on X' : 'searched on Google'}${x.traffic ? ' · ' + esc(x.traffic) : ''}</i><span>${said(x)}</span></li>`;
+    const list = [...(t.x || []).slice(0, 10), ...(t.google || []).slice(0, 10)];
+    if (!list.length) return '';
+    const onOffer = list.filter(x => x.state === 'on offer').length;
+    return `<details class="today-trends" id="todayTrends">
+      <summary>Trending in India<span>X and Google, ${esc(freshness(t.at))} · ${onOffer} on offer · only you see this</span></summary>
+      <p>A trend is a tip, not news: a hashtag can be pushed by a campaign. A story goes out only when two newsrooms have reported it.</p>
+      <ul>${list.map(row).join('')}</ul>
+    </details>`;
+  }
+
   body.innerHTML = `
     <div class="today-head">
       <h2>${esc(editionName)}</h2>
@@ -6403,6 +6450,7 @@ async function loadToday() {
     ${breakingHtml ? `<h3 class="today-desk">Breaking<span>beside today’s edition</span></h3>${breakingHtml}` : ''}
     ${warnHtml}
     ${blocks}
+    ${trendsHtml(trends)}
     <button type="button" class="today-btn ghost" id="refreshToday">Check for a newer edition</button>
     <a class="today-link" target="_blank" rel="noopener"
        href="https://github.com/${REPO}/issues?q=is%3Aopen+label%3Aawaiting-approval">Open the approval issue on GitHub</a>

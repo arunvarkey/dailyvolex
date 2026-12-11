@@ -1,0 +1,146 @@
+/* What India is talking about — as leads, never as reports.
+ *
+ * The owner, 2026-12-11: "can we go with the trending in x app as well …
+ * i want the best". Two lists are read each time an edition is built:
+ * what is trending on X in India (getdaytrends.com/india, which publishes
+ * X's list; trends24 refuses this reader) and what India is searching for
+ * on Google (Google Trends' own feed). Each trend is held against the
+ * headlines the newsrooms published and the stories on offer, and the owner
+ * is shown, privately, which trends are on offer, which the newsrooms have
+ * but are not offered, and which no newsroom has reported at all.
+ *
+ * A trend is never a report. The hour they were first read, most of India's
+ * X trends were party hashtag campaigns, of every side: a trend can be
+ * bought, or pushed by a network of accounts. Nothing here can put a story
+ * on offer. What is printed stays what newsrooms published, with two of
+ * them behind it (docs/ARCHITECTURE.md item 25).
+ */
+
+import { keyWords } from './select.mjs';
+import { canonicalSource } from './outlets.mjs';
+
+export const TRENDS = {
+  x: { url: 'https://getdaytrends.com/india/', label: 'X' },
+  google: { url: 'https://trends.google.com/trending/rss?geo=IN', label: 'Google' },
+  top: 20,            // of each list: the rest of a list is the long tail
+};
+
+const decode = s => String(s || '')
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+  .trim();
+
+/* "#CMKamalYojana" → "CM Kamal Yojana"; "#NitinNabinInUttarakhand" →
+   "Nitin Nabin In Uttarakhand"; "#PDA_40हजार_सालाना" → "PDA 40हजार सालाना". */
+export function wordsOfTrend(name) {
+  return String(name || '').replace(/^#/, '').replace(/_/g, ' ')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .replace(/([A-Za-z])(\d)/g, '$1 $2')
+    .replace(/\s+/g, ' ').trim();
+}
+
+/* X's list for India, as getdaytrends prints it: a link to each trend's own
+   page. The page shows several hours, newest first, so the first ones are
+   now. */
+export function parseXTrends(html, top = TRENDS.top) {
+  const out = [];
+  for (const m of String(html || '').matchAll(/<a[^>]+href="[^"]*\/trend\/[^"]*"[^>]*>([^<]{2,80})<\/a>/g)) {
+    const name = decode(m[1]);
+    if (name && !out.includes(name)) out.push(name);
+    if (out.length >= top) break;
+  }
+  return out.map((name, i) => ({ name, rank: i + 1, on: 'X' }));
+}
+
+/* Google Trends' feed for India: each search, roughly how many searched,
+   and the headlines Google put beside it. */
+export function parseGoogleTrends(xml, top = TRENDS.top) {
+  const out = [];
+  for (const block of String(xml || '').match(/<item\b[\s\S]*?<\/item>/gi) || []) {
+    const name = decode((block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]);
+    if (!name || out.some(t => t.name === name)) continue;
+    const traffic = decode((block.match(/<ht:approx_traffic>([\s\S]*?)<\/ht:approx_traffic>/i) || [])[1]) || null;
+    const news = [...block.matchAll(/<ht:news_item_title>([\s\S]*?)<\/ht:news_item_title>/gi)].map(m => decode(m[1]));
+    out.push({ name, rank: out.length + 1, on: 'Google', traffic, news });
+    if (out.length >= top) break;
+  }
+  return out;
+}
+
+/* The words a headline must have for a trend to be about it. A trend in a
+   script the headlines are not written in has none, and is shown as one
+   nobody can match rather than guessed at. A single word must be a name
+   (capitalised, four letters or more): "punch" trending matches every
+   headline with a punch in it. */
+export function trendWords(name, { searched = false } = {}) {
+  const shown = wordsOfTrend(name);
+  if (/[^\x00-\x7F‘’“”–—]/.test(shown)) return null;
+  const words = [...keyWords(shown)];
+  if (!words.length) return null;
+  if (words.length === 1) {
+    // "UP Congress" is not "Congress": a trend that loses words on the way
+    // to one is too broad to hold against a headline.
+    if (shown.split(/\s+/).length > 1) return null;
+    // What people search for is typed in lower case ("bitcoin"), so a
+    // search may be a lower-case word; a trend on X must be a name.
+    if (words[0].length < 4 || (!searched && !/^[A-Z]/.test(shown))) return null;
+  }
+  return words;
+}
+
+/* Two headlines about one thing: three key words in common, or all of the
+   shorter one's. Used for the headlines Google puts beside a search. */
+function sameStory(a, b) {
+  const A = keyWords(a), B = keyWords(b);
+  let shared = 0; for (const w of A) if (B.has(w)) shared++;
+  return shared >= 3 || (shared >= 2 && shared === Math.min(A.size, B.size));
+}
+
+/* Is a headline about a trend? Every word of a short trend, or all but one
+   of a long one. */
+export function about(headline, words) {
+  if (!words || !words.length) return false;
+  const have = keyWords(headline);
+  const hits = words.filter(w => have.has(w)).length;
+  return words.length <= 2 ? hits === words.length : hits >= words.length - 1;
+}
+
+/* Each trend, against what the newsrooms published (feed items: {title,
+   source|publisher}) and what is on offer ({edition, post, headline,
+   titles: [every newsroom's headline for it]}). */
+export function matchTrends(trends, { items = [], offered = [] } = {}) {
+  return trends.map(t => {
+    const words = trendWords(t.name, { searched: t.on === 'Google' });
+    const news = t.news || [];
+    const fits = h => (words && about(h, words)) || news.some(n => sameStory(h, n));
+    const newsrooms = new Set();
+    for (const it of items)
+      if (fits(it.title)) newsrooms.add(canonicalSource(it.publisher || it.source || ''));
+    newsrooms.delete('');
+    const onOffer = offered.filter(o => [o.headline, ...(o.titles || [])].some(fits))
+      .map(o => ({ edition: o.edition, post: o.post, headline: o.headline }));
+    const state = onOffer.length ? 'on offer' : newsrooms.size ? 'reported'
+      : !words && !news.length ? 'unmatched' : 'not reported';
+    return { name: t.name, on: t.on, rank: t.rank, ...(t.traffic ? { traffic: t.traffic } : {}),
+             state, newsrooms: newsrooms.size, onOffer };
+  });
+}
+
+/* Read both lists. Either may fail; neither may stop a build. */
+export async function readTrends({ fetchImpl = fetch, agent, timeoutMs = 15000 } = {}) {
+  const get = async url => {
+    const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetchImpl(url, { signal: ctrl.signal, headers: { 'user-agent': agent || 'DailyVolex/1.0' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.text();
+    } finally { clearTimeout(timer); }
+  };
+  const errors = [];
+  let x = [], google = [];
+  try { x = parseXTrends(await get(TRENDS.x.url)); } catch (e) { errors.push(`X trends: ${e.name === 'AbortError' ? 'timed out' : e.message}`); }
+  try { google = parseGoogleTrends(await get(TRENDS.google.url)); } catch (e) { errors.push(`Google Trends: ${e.name === 'AbortError' ? 'timed out' : e.message}`); }
+  return { x, google, errors };
+}

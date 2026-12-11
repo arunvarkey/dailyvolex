@@ -152,6 +152,18 @@ const readFixture = { updated: hoursAgo(1), desks: [{ id: 'india', name: 'India'
       post: 'https://www.instagram.com/p/CCC/', at: hoursAgo(31) }] };
 writeFileSync(READ_FILE, JSON.stringify(readFixture, null, 2) + '\n');
 
+/* What India is talking about, as the build writes it (lib/trends.mjs):
+   one trend on offer, one the newsrooms have, one none has. */
+const TRENDS_FILE = join(ROOT, 'data/trends.json');
+let trendsBefore = null;
+try { trendsBefore = readFileSync(TRENDS_FILE, 'utf8'); } catch { /* none yet */ }
+const trendPost = offered[0];
+writeFileSync(TRENDS_FILE, JSON.stringify({ at: new Date(Date.now() - 20 * 60000).toISOString(), errors: [],
+  x: [{ name: '#SomethingOnOffer', on: 'X', rank: 1, state: 'on offer', newsrooms: 3,
+        onOffer: [{ edition: edition.id, post: trendPost.id, headline: trendPost.story }] },
+      { name: '#PushedByACampaign', on: 'X', rank: 2, state: 'not reported', newsrooms: 0, onOffer: [] }],
+  google: [{ name: 'epf', on: 'Google', rank: 1, traffic: '2000+', state: 'reported', newsrooms: 2, onOffer: [] }] }, null, 2) + '\n');
+
 const { server, port } = await serve(ROOT);
 const chrome = await launchChrome({ port: 9400 });
 try {
@@ -176,6 +188,20 @@ try {
   /* A round-up frame's headline with a word longer than the page is a
      line of its own: the size goes down until it fits (2026-12-11, "Ganga:
      India-Bangladesh water treaty…" was drawn off the frame's edge). */
+  /* The trends: the owner's eyes only, a tip and never a report. */
+  ok('what India is talking about is listed for the owner, each saying whether it is on offer, reported but not offered, or reported by no newsroom',
+    await until(`(() => { const t = document.getElementById('todayTrends'); if (!t) return false;
+      const li = [...t.querySelectorAll('li')].map(l => l.dataset.trend + ':' + l.querySelector('b').textContent);
+      return li.join() === 'on offer:#SomethingOnOffer,not reported:#PushedByACampaign,reported:epf'
+        && /only you see this/.test(t.querySelector('summary').textContent)
+        && /cannot be posted/.test(t.textContent) && /two newsrooms/.test(t.textContent); })()`));
+  ok('a story on offer that is trending is marked Trending, and nothing else is',
+    await js(`(() => { const marked = [...document.querySelectorAll('#todayBody .tp-state.trend')];
+      return marked.length === 1 && marked[0].closest('details').dataset.id === ${JSON.stringify(trendPost.id)}
+        && /Trending · #SomethingOnOffer/.test(marked[0].textContent); })()`));
+  ok('a trend adds nothing to what is offered',
+    await js(`document.querySelectorAll('#todayBody details.today-post[data-id]:not(.today-breaking)').length`) === offered.length);
+
   ok('a round-up headline is made small enough that its longest word fits the frame',
     await js(`(() => { const T = typeOf(), W = 640;
       const r = ruFit('Ganga: India-Bangladesh water treaty set to expire with no deal in sight', W, 1400, 128, 46, T.hw, T.display, 1.05);
@@ -741,6 +767,8 @@ try {
   if (ledgerBefore != null) writeFileSync(LEDGER_FILE, ledgerBefore);
   if (feedbackBefore != null) writeFileSync(FEEDBACK_FILE, feedbackBefore);
   else rmSync(FEEDBACK_FILE, { force: true });
+  if (trendsBefore != null) writeFileSync(TRENDS_FILE, trendsBefore);
+  else rmSync(TRENDS_FILE, { force: true });
   if (readBefore != null) writeFileSync(READ_FILE, readBefore);
   else rmSync(READ_FILE, { force: true });
   if (specialsBefore != null) writeFileSync(SPECIALS_FILE, specialsBefore);

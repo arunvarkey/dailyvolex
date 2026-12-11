@@ -1463,6 +1463,22 @@ is built, tested when it is, and written up here when it lands.
     India are in the owners' register, and a test holds every newsroom read
     directly to having its owner on record. `feeds-trial.json` is empty,
     waiting for the next candidate. Step 2 (trends as leads) is next.
+    *Step 2, built the same evening.* `lib/trends.mjs` reads X's list for
+    India (getdaytrends) and Google's searches for India, twenty of each,
+    and holds each against the headlines the feeds carried and the stories
+    on offer: a hashtag is read as its words ("#CMKamalYojana" → "CM Kamal
+    Yojana"); a trend in another script is not guessed at; a common word
+    ("punch") or a name that loses its words ("UP Congress") is not held
+    against headlines; Google's own headlines beside a search are a second
+    way to match. Every build writes `data/trends.json` (never from
+    fixtures, never when measuring, never able to stop the build), and the
+    app shows it under the day's rows as "Trending in India — only you see
+    this": each trend on offer, reported but not offered, reported by no
+    newsroom read ("so it cannot be posted"), or not in English; a row on
+    offer that is trending carries a "Trending · <trend>" mark. Not built
+    yet: moving a trending story up the list (to be measured first — a
+    campaign can trend), and Alt News's and BOOM's fact-checks named beside
+    a viral trend.
 
 ## What still grows
 

@@ -4378,6 +4378,44 @@ ok('a London paper is not filed under a Kolkata group',
 ok('the agency most mastheads take copy from is listed with who owns it now',
   ownerOf('IANS').owner === 'Adani Group');
 
+/* ══ What India is talking about (lib/trends.mjs) ══════════════════ */
+{
+  const T = await import('./lib/trends.mjs');
+  ok('a hashtag is read as the words in it',
+    T.wordsOfTrend('#CMKamalYojana') === 'CM Kamal Yojana'
+    && T.wordsOfTrend('#NitinNabinInUttarakhand') === 'Nitin Nabin In Uttarakhand');
+  ok('a trend in a script the headlines are not written in is not guessed at',
+    T.trendWords('#PDA_40हजार_सालाना') === null);
+  ok('a common word trending is not held against every headline that has it, nor a name that loses its words',
+    T.trendWords('punch') === null && T.trendWords('UP Congress') === null
+    && JSON.stringify(T.trendWords('Jinnah')) === '["jinnah"]');
+  ok('a search may be typed in lower case',
+    JSON.stringify(T.trendWords('bitcoin', { searched: true })) === '["bitcoin"]');
+  ok('X’s list is read in order, once each',
+    JSON.stringify(T.parseXTrends('<a href="/india/trend/%23CMKamalYojana/">#CMKamalYojana</a><a href="/india/trend/Jinnah/">Jinnah</a><a href="/india/trend/Jinnah/">Jinnah</a>')
+      .map(t => [t.name, t.rank, t.on])) === '[["#CMKamalYojana",1,"X"],["Jinnah",2,"X"]]');
+  const g = T.parseGoogleTrends('<rss><channel><item><title>epf</title><ht:approx_traffic>2000+</ht:approx_traffic>'
+    + '<ht:news_item><ht:news_item_title><![CDATA[EPFO raises interest rate on provident fund deposits to 8.5%]]></ht:news_item_title></ht:news_item></item></channel></rss>');
+  ok('Google’s list carries how many searched and the headlines beside it',
+    g.length === 1 && g[0].name === 'epf' && g[0].traffic === '2000+' && g[0].news.length === 1);
+  const offered = [{ edition: 'e', post: 'india-7', headline: 'Congress leader says Jinnah naman a slip of tongue; BJP hits out', titles: [] }];
+  const items = [
+    { title: 'Congress leader says Jinnah naman a slip of tongue; BJP hits out', source: 'Hindustan Times' },
+    { title: 'BJP slams Congress over Jinnah remark at rally', source: 'News18' },
+    { title: 'EPFO raises PF interest rate to 8.5% for 2026-27', source: 'Mint' }];
+  const m = T.matchTrends([{ name: 'Jinnah', on: 'X', rank: 1 }, { name: 'Glenn Phillips', on: 'X', rank: 2 },
+    { name: '#PDA_40हजार_सालाना', on: 'X', rank: 3 }, ...g], { items, offered });
+  ok('each trend says whether it is on offer, reported but not offered, reported by no newsroom read, or cannot be matched',
+    JSON.stringify(m.map(t => [t.name, t.state, t.newsrooms]))
+      === '[["Jinnah","on offer",2],["Glenn Phillips","not reported",0],["#PDA_40हजार_सालाना","unmatched",0],["epf","reported",1]]'
+    && m[0].onOffer[0].post === 'india-7', JSON.stringify(m.map(t => [t.name, t.state, t.newsrooms])));
+  ok('nothing is offered because of a trend: the stories on offer are only read',
+    offered.length === 1 && !('trending' in offered[0]));
+  const failed = await T.readTrends({ fetchImpl: async () => ({ ok: false, status: 403, text: async () => '' }) });
+  ok('a list that cannot be read is said, and stops nothing',
+    failed.x.length === 0 && failed.google.length === 0 && failed.errors.length === 2 && /HTTP 403/.test(failed.errors[0]));
+}
+
 /* ══ The feeds ════════════════════════════════════════════════════ */
 {
   const { feeds } = JSON.parse(readFileSync(join(TEST_ROOT, 'automation/feeds.json'), 'utf8'));

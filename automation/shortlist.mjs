@@ -40,6 +40,8 @@ import { footageOf } from './lib/embed.mjs';
 import { citesANewsroom, aPaidRelease } from './lib/voice.mjs';
 import { canonicalSource } from './lib/outlets.mjs';
 import { readBeat } from './lib/beat.mjs';
+import { readTrends, matchTrends } from './lib/trends.mjs';
+import { BOT_AGENT } from './lib/agent.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -250,6 +252,11 @@ async function main() {
     : await loadFromNetwork(feeds);
 
   log(`read ${items.length} items from ${feeds.length} feeds`);
+  /* What India is talking about, read beside the feeds and written down for
+     the owner's eyes only (lib/trends.mjs). Never from fixtures, never when
+     measuring, and never able to stop the build. */
+  const trendsRead = FLAG('fixtures') || FLAG('no-record') ? null
+    : readTrends({ agent: BOT_AGENT }).catch(e => ({ x: [], google: [], errors: [String(e.message || e)] }));
   for (const e of errors) log(`  ! ${e}`);
 
   if (!items.length) {
@@ -676,6 +683,7 @@ async function main() {
     log(`\nnothing cleared the bar today: ${items.length} read, `
       + `${rejected.length} refused by the editorial rules, none published.`);
     log('No edition written. This is not a failure — it is the filters doing their job.');
+    await writeTrends(trendsRead, items);
     if (process.env.GITHUB_OUTPUT)
       await (await import('node:fs/promises'))
         .appendFile(process.env.GITHUB_OUTPUT, 'empty=yes\n');
@@ -694,6 +702,7 @@ async function main() {
     }
     if (process.env.GITHUB_OUTPUT)
       await (await import('node:fs/promises')).appendFile(process.env.GITHUB_OUTPUT, 'topup=yes\n');
+    await writeTrends(trendsRead, items, [out.edition.id]);
     log(`\nadded ${out.added} to ${out.edition.id}:`);
     for (const s of stories) log(`  {${s.desk || s.section}} [${s.tier}] [${s.corroboration}] ${s.headline}`);
     return;
@@ -775,7 +784,40 @@ async function main() {
     // itself rather than only in the file.
     if (b.samples[0]) log(`        e.g. ${b.samples[0].title.slice(0, 72)}`);
   }
+  await writeTrends(trendsRead, items, [edition.id]);
   log(`\n${slot ? slot + ' ' : ''}edition ${edition.id} written to ${dir}`);
+}
+
+/* data/trends.json: each trend on X and each search on Google in India,
+   and whether it is on offer (in the editions the owner's app shows, or the
+   one just built), reported by the newsrooms read but not offered, or not
+   reported by any of them. It is the owner's to look at. Nothing in it is
+   offered, and nothing is offered because of it. */
+async function writeTrends(trendsRead, items, extra = []) {
+  if (!trendsRead) return;
+  try {
+    const got = await trendsRead;
+    const today = await readJson(join(ROOT, 'data/today.json'), {});
+    const ids = new Set([today.regular?.id, ...(today.breaking || []).map(b => b.id), ...extra].filter(Boolean));
+    const offered = [];
+    for (const id of ids) {
+      let e; try { e = await load(ROOT, id); } catch { continue; }
+      for (const sec of e?.sections || []) (sec.stories || []).forEach((st, i) => {
+        if (st.withdrawn) return;
+        offered.push({ edition: id, post: `${sec.id}-${i + 1}`, headline: st.headline || st.title || '',
+                       titles: (st.framing?.versions || []).map(v => v.title).filter(Boolean) });
+      });
+    }
+    const x = matchTrends(got.x || [], { items, offered });
+    const google = matchTrends(got.google || [], { items, offered });
+    await writeJson(join(ROOT, 'data/trends.json'), { at: new Date().toISOString(), errors: got.errors || [], x, google });
+    const n = st => [...x, ...google].filter(t => t.state === st).length;
+    log(`\ntrends: ${x.length} on X, ${google.length} on Google — ${n('on offer')} on offer, `
+      + `${n('reported')} reported but not offered, ${n('not reported')} reported by no newsroom read`
+      + `${(got.errors || []).length ? ` (${got.errors.join('; ')})` : ''}`);
+  } catch (e) {
+    log(`  ! trends were not written: ${e.message}`);
+  }
 }
 
 // Only when run as a stage: the tests import alreadyTold from here.
