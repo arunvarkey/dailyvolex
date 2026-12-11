@@ -1,0 +1,1693 @@
+{
+  "id": "2026-12-11-evening",
+  "kind": "daily",
+  "slot": "evening",
+  "builtAt": "2026-12-11T12:02:29.541Z",
+  "pool": 1781,
+  "feedErrors": [
+    "pti: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1781,
+    "published": 9,
+    "refused": 966,
+    "consideredNotChosen": 806,
+    "byRule": {
+      "older than the window": {
+        "count": 625,
+        "samples": [
+          {
+            "title": "'We don't need cowardly public figures': China celebrities urged to condemn killing of New York chef",
+            "source": "BBC News"
+          },
+          {
+            "title": "Canada has been quietly building its first ever foreign spy service, Carney says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Buyer of Princess Diana's $5.8m 'revenge dress' revealed",
+            "source": "BBC News"
+          },
+          {
+            "title": "Subject of 'real-life Truman Show' says TV hoax left him angry and embarrassed",
+            "source": "BBC News"
+          },
+          {
+            "title": "AI firms want Australia to change copyright laws - artists are crying foul",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukrainian strike on Russian city of Taganrog kills 14, authorities say",
+            "source": "BBC News"
+          },
+          {
+            "title": "New York City Mayor Mamdani apologised for response to subway attack, community leaders say",
+            "source": "BBC News"
+          },
+          {
+            "title": "FBI Director Kash Patel made unannounced Russia visit, US confirms",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 205,
+        "samples": [
+          {
+            "title": "Who is Time Person of The Year Dario Amodei?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Indonesia parliament picks agriculture minister as new vice president",
+            "source": "Reuters"
+          },
+          {
+            "title": "Morning Bid: AI, AI, AI... so who pays for it?",
+            "source": "Reuters"
+          },
+          {
+            "title": "The days of BOJ's 'magic' guidance for markets may be numbered",
+            "source": "Reuters"
+          },
+          {
+            "title": "Nvidia CEO Jensen Huang’s apology does little to calm roiling anger on Capitol Hill",
+            "source": "AP News"
+          },
+          {
+            "title": "An unknown John le Carré story featuring George Smiley has been found after 6 decades",
+            "source": "AP News"
+          },
+          {
+            "title": "‘American Pie’ — the meaning and recording behind Don McLean’s classic song",
+            "source": "AP News"
+          },
+          {
+            "title": "Sections of huge medieval church are unearthed in Sudan",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 59,
+        "samples": [
+          {
+            "title": "Watch: BBC inside court as Thomas Markle pleads not guilty",
+            "source": "BBC News"
+          },
+          {
+            "title": "Stocks slide as AI fears linger, boosting US bonds",
+            "source": "Reuters"
+          },
+          {
+            "title": "Eisenkot wins vote to become Israel’s new prime minister, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran’s 24-month Hormuz ban on ships visiting Israeli ports: What we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Will the US government shut down? Here’s what to know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Australia cyber-attacks live: Taylor accuses government of failing to protect country from ’tsunami of cyber-attacks’; Burke blames AI ‘in the hands of criminal gangs’ – latest news",
+            "source": "The Guardian"
+          },
+          {
+            "title": "NDIS cuts, no cost-of-living support and no gas tax: five key takeaways from Jim Chalmers’ Myefo 2026",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Explosion in central Kyiv provisionally classified as terrorist act – Europe live",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 17,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | India And The Sweet Irony Of Cheering Dhurandhar, Then Falling For Dar-E-Nijaat",
+            "source": "NDTV"
+          },
+          {
+            "title": "Why your hospital bill can be 30 times the cost, and no law stops it",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Banga to Paschim Banga: The history of West Bengal’s name, and the bids to rename it",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Row Over Congress Leader's 'Muslim Nations Should Cut Ties With India' Remark",
+            "source": "NDTV"
+          },
+          {
+            "title": "POJK and India’s Global Outreach: Why Gilgit Matters",
+            "source": "orfonline.org"
+          },
+          {
+            "title": "Netanyahu Out, Eisenkot In: What Israel's New PM Means For India's Strategic Interests",
+            "source": "News18"
+          },
+          {
+            "title": "Rethinking Green Transition: Start with Jobs, Not Skills",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "What GWR renationalisation means for passengers",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 15,
+        "samples": [
+          {
+            "title": "Artificial intelligence",
+            "source": "AP News"
+          },
+          {
+            "title": "Deportes",
+            "source": "AP News"
+          },
+          {
+            "title": "NHL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Reframing Morocco: Fatna’s Story",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Reko Diq lessons",
+            "source": "Dawn"
+          },
+          {
+            "title": "Taliban rigidity",
+            "source": "Dawn"
+          },
+          {
+            "title": "Green Channel restoration sought",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 12,
+        "samples": [
+          {
+            "title": "Researcher tells BBC why he wanted to expose security flaws in immigration systems",
+            "source": "BBC News"
+          },
+          {
+            "title": "Canada Saw Khalistani Terrorism As India's Problem, Not Its Own: Indian Envoy At NDTV Anviksha",
+            "source": "NDTV"
+          },
+          {
+            "title": "India's Skilled Workforce Key To Canada's Next Phase Of Growth: Expert At NDTV Anviksha",
+            "source": "NDTV"
+          },
+          {
+            "title": "FIM Hard Enduro World Championship announces Adventure World Cup for 2027 season",
+            "source": "FIM"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Protecting democracy",
+            "source": "Dawn"
+          },
+          {
+            "title": "Guardian’s Anna Isaac named British journalist of the year",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Business Leaders Chart $50 Billion Trade Roadmap For India, Canada At NDTV Anviksha",
+            "source": "NDTV"
+          },
+          {
+            "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+            "source": "Microsoft"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Mint Explainer: Can you still use WhatsApp without your SIM card from 1 January?",
+            "source": "Mint"
+          },
+          {
+            "title": "50+ Bengaluru auto drivers allegedly lured to bike taxi union office, later find rides cancelled. What happened?",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Sumita Misra? Haryana’s senior-most IAS officer exempted from pre-retirement curbs ahead of Jan 2027 exit",
+            "source": "Mint"
+          },
+          {
+            "title": "Nobel Peace Prize 2026: Meet Navanethem 'Navi' Pillay, South African jurist with Tamil roots — what was the award for?",
+            "source": "Mint"
+          },
+          {
+            "title": "Mint Explainer | IBBI eases norms for insolvency professionals. A step forward or too little?",
+            "source": "Mint"
+          },
+          {
+            "title": "‘Like lambs to the slaughter’: Rahul Gandhi cautions India Inc over 'forced listing' of Tata Sons",
+            "source": "Mint"
+          },
+          {
+            "title": "Taj Mahal marble slab collected by East India Company officer in 1816 resurfaces in UK auction: how much it fetched",
+            "source": "Mint"
+          },
+          {
+            "title": "Snowfall today in Himachal, Uttarakhand; dense fog in Kolkata, drizzle likely in Delhi: IMD weather forecast, Dec 11",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Women's quota, delimitation clears another step as 14 states ratify Bill; President's assent likely withi",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Phone seized for 4 months, no charges, no ICC probe: The curious case of former Pakistan captain Mohammad",
+            "source": "The Times of India"
+          },
+          {
+            "title": "One-second handshake, no words! Virat Kohli and Gautam Gambhir's quick meet-up ahead of Sri Lanka series",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Phone seized for 4 months, no charges, no ICC probe: The curious case of former Pakistan captain Mohammad",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Maatrubhumi' box office collection day 7: Salman Khan film earns Rs 46.40 cr worldwide; trails 'Sikandar",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Avengers: Doomsday' advance booking: Robert Downey Jr and Chris Evans starrer eyes Rs 200 crore mark; cl",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Janhvi Kapoor house trespassing case: Accused called actress 'My Wife'; her photo found on his phone wall",
+            "source": "The Times of India"
+          },
+          {
+            "title": "FDA suspends Gauri's restaurant's license: The co-owner once said, 'A fly or insect or a piece of hair..'",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "India-Canada Trade To Hit $70 Billion By 2030? Minister Outlines Plan At NDTV Anvishka",
+            "source": "NDTV"
+          },
+          {
+            "title": "The technology that could transform space travel",
+            "source": "BBC"
+          },
+          {
+            "title": "How Binary Partnerships Could Transform Science",
+            "source": "The Scientist"
+          },
+          {
+            "title": "Stocks to buy: Jefferies lists 3 alcohol stocks which may be biggest beneficiaries of Delhi’s new excise policy",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Looking to add stocks to your portfolio? Motilal Oswal bets on these 6 stocks for up to 37% upside",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Why is SanDisk stock falling? 5 key factors explained",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Negative breakout: These 5 stocks closed below their 200-DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "India’s port capacity rises to 2,818 million tonnes in 2025-26: Union Minister Sarbananda Sonowal",
+            "source": "News On AIR"
+          },
+          {
+            "title": "FM Sitharaman urges Tata dispute to be resolved internally: ‘Brand value will take a beating’",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "'Outstanding Talks': PM Modi Announces India-Czech Strategic Partnership, Sets 5-Year Trade Target",
+            "source": "News18"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Oil falls 5% after US House vote to curb Iran war, Netanyahu ouster",
+            "source": "Reuters"
+          },
+          {
+            "title": "JP Morgan CEO admits employees are tired of rushing to patch systems against AI threats",
+            "source": "Times of India"
+          },
+          {
+            "title": "Global University Foundation plans ₹2,700 crore research and healthcare hub in Hyderabad",
+            "source": "ET Government"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Vijay's Nobel 'Nap' Video Goes Viral, Sparks DMK, AIADMK Mock Fest",
+            "source": "NDTV"
+          },
+          {
+            "title": "World Chess Championship: Arjun Erigaisi shuts down rumours, says he was not part of Sindarov’s team for Gukesh match",
+            "source": "Hindustan Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 32,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 0,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 39,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 26,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Assistant professor Mukta Jain found dead amid dowry harassment allegations in Delhi",
+          "display": "Assistant professor Mukta Jain found dead amid dowry harassment allegations in Delhi",
+          "original": "Assistant professor Mukta Jain found dead amid dowry harassment allegations in Delhi",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Assistant professor Mukta Jain found dead amid dowry harassment allegations in Delhi",
+                "link": "https://www.indiatoday.in/india/video/assistant-professor-mukta-jain-death-and-dowry-harassment-case-update-ytvd-3059234-2026-12-11?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Delhi professor found dead at home, husband arrested over dowry harassment",
+                "link": "https://timesofindia.indiatimes.com/city/delhi/delhi-professor-dies-by-suicide-months-after-marriage-father-alleges-rs-2-crore-dowry-demand-by-in-laws-husband-arrested/articleshow/136645935.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · India Today",
+          "sourceNames": [
+            "Times of India",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.indiatoday.in/india/video/assistant-professor-mukta-jain-death-and-dowry-harassment-case-update-ytvd-3059234-2026-12-11?utm_source=rss",
+          "summary": "Mukta Jain, a 31-year-old assistant professor, was found dead at her matrimonial home in Nathupura.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Mukta Jain, a 31-year-old assistant professor, was found dead at her matrimonial home in Nathupura.",
+            "Her father alleged that she faced harassment over dowry demands from her husband and in-laws.",
+            "The family had reportedly spent Rs 25 lakh on her wedding, which took place in May this year."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/assistantprofessordeathcase-s0-original-sixteen-to-nine.jpg?VersionId=2gebq.XTT3QtcMDNAwJO8qeLen.b4DC3",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/city/delhi/delhi-professor-dies-by-suicide-months-after-marriage-father-alleges-rs-2-crore-dowry-demand-by-in-laws-husband-arrested/articleshow/136645935.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136647145,imgsize-2057096.cms"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/video/assistant-professor-mukta-jain-death-and-dowry-harassment-case-update-ytvd-3059234-2026-12-11?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/assistantprofessordeathcase-s0-original-sixteen-to-nine.jpg?VersionId=2gebq.XTT3QtcMDNAwJO8qeLen.b4DC3"
+            }
+          ],
+          "published": "2026-12-11T11:36:20.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 15.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/city/delhi/delhi-professor-dies-by-suicide-months-after-marriage-father-alleges-rs-2-crore-dowry-demand-by-in-laws-husband-arrested/articleshow/136645935.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136647145,imgsize-2057096.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Assistant professor Mukta Jain found dead amid dowry harassment allegations in Delhi”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "‘7 Years In Jail, ₹10 Lakh Fine’: Karnataka Passes New Cow Protection Bill Amid BJP Protests",
+          "display": "‘7 Years In Jail, ₹10 Lakh Fine’: Karnataka Passes New Cow Protection Bill Amid BJP Protests",
+          "original": "‘7 Years In Jail, ₹10 Lakh Fine’: Karnataka Passes New Cow Protection Bill Amid BJP Protests",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "‘7 Years In Jail, ₹10 Lakh Fine’: Karnataka Passes New Cow Protection Bill Amid BJP Protests",
+                "link": "https://www.news18.com/india/karnataka-passes-new-cow-protection-bill-amid-bjp-protests-repeat-offenders-face-7-years-in-jail-10-lakh-fine-ws-klt-10462954.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Karnataka passes cow protection bill amid protests while Tamil Nadu faces tiger search and political disputes",
+                "link": "https://www.indiatoday.in/india/video/karnataka-passes-cow-protection-bill-amid-protests-and-tamil-nadu-updates-ytvd-3059060-2026-12-11?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Karnataka passes cow protection bill amid protests while Tamil Nadu faces tiger search and political disputes”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Three Bills passed by Karnataka Assembly amid protests by the BJP",
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "says how many people it happened to",
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "protest"
+          ],
+          "passOn": true,
+          "link": "https://www.news18.com/india/karnataka-passes-new-cow-protection-bill-amid-bjp-protests-repeat-offenders-face-7-years-in-jail-10-lakh-fine-ws-klt-10462954.html",
+          "summary": "New legislation replaces 2020 cattle slaughter prevention law; prohibits cattle transportation for slaughter, restricts private enforcement",
+          "summaryFrom": "standfirst",
+          "details": [
+            "New legislation replaces 2020 cattle slaughter prevention law; prohibits cattle transportation for slaughter, restricts private enforcement",
+            "The Karnataka Legislative Assembly on Friday passed the Karnataka Protection of Cow and Preservation of Cattle Bill, 2026, amid protests by BJP legislators, with the Congress government defending the legislation as a stronger framework for protecting cattle."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The Bill, which repeals the Karnataka Prevention of Slaughter and Preservation of Cattle Act, 2020, introduces fresh provisions governing cattle slaughter, transportation, sale and purchase, besides prescribing stringent punishment for violations.",
+              "Defending the legislation, Chief Minister DK Shivakumar accused the BJP of politicising cow protection and questioned why the party had not brought in a nationwide ban on cow slaughter despite being in power at the Centre for three consecutive terms."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/new-1-2026-12-302523b10970d239cca6e56495cad90c-1200x800.png",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/video/karnataka-passes-cow-protection-bill-amid-protests-and-tamil-nadu-updates-ytvd-3059060-2026-12-11?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/karnatakacowbillpassed-s0-original-sixteen-to-nine.jpg?VersionId=rKgAQmGGRBTkmtKdS6zWUiWVLB26YSMD"
+            },
+            {
+              "link": "https://www.news18.com/india/karnataka-passes-new-cow-protection-bill-amid-bjp-protests-repeat-offenders-face-7-years-in-jail-10-lakh-fine-ws-klt-10462954.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/new-1-2026-12-302523b10970d239cca6e56495cad90c-1200x800.png"
+            }
+          ],
+          "published": "2026-12-11T11:40:48.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 12.9,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/karnataka-passes-new-cow-protection-bill-amid-bjp-protests-repeat-offenders-face-7-years-in-jail-10-lakh-fine-ws-klt-10462954.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/new-1-2026-12-302523b10970d239cca6e56495cad90c-1200x800.png",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘7 Years In Jail, ₹10 Lakh Fine’: Karnataka Passes New Cow Protection Bill Amid BJP Protests”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Assistant professor Mukta Jain found dead amid dowry harassment allegations in Delhi",
+          "files": [
+            "data/editions/2026-12-11-evening/india/1/slide-1.jpg",
+            "data/editions/2026-12-11-evening/india/1/slide-2.jpg",
+            "data/editions/2026-12-11-evening/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-evening/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-evening/india/1/alt.json",
+          "caption": "data/editions/2026-12-11-evening/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "‘7 Years In Jail, ₹10 Lakh Fine’: Karnataka Passes New Cow Protection Bill Amid BJP Protests",
+          "files": [
+            "data/editions/2026-12-11-evening/india/2/slide-1.jpg",
+            "data/editions/2026-12-11-evening/india/2/slide-2.jpg",
+            "data/editions/2026-12-11-evening/india/2/slide-3.jpg",
+            "data/editions/2026-12-11-evening/india/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-evening/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-evening/india/2/alt.json",
+          "caption": "data/editions/2026-12-11-evening/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "UK probes passport data breach after flaws expose Harry and Meghan records",
+          "display": "UK probes passport data breach after flaws expose Harry and Meghan records",
+          "original": "UK probes passport data breach after flaws expose Harry and Meghan records",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "UK probes passport data breach after flaws expose Harry and Meghan records",
+                "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPekRURHRIaVBHMjJ6blBKNGQ1Vms4X3gxWVQxZnR0aHNyZmVJbndvSVlnRzd5SzZLOWI2MzlyRWlnZWUxRTV3U1FXWURZa3J0dEdsdkVyWnQ2RnBOaW5YNHhJbWdjLVVVRTBQNE5qZnBSOUUtcjFhSmYtSDljS3dRZXJDNnFLNFY0VWVBVzZ3Y2EwejZCMXdkQ3pHWktNZC1jWUxpTjE3UERJNlA3dEJ3ZjNtdjJlc0RsUXNvbzVYc0hvU3Byb3RBaGt0ZFZtUQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "UK probes data breach after immigration flaws expose royals, tech leaders",
+                "link": "https://www.scmp.com/news/world/article/3377730/immigration-flaws-6-nations-exposed-passport-data-millions-including-royals",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "UK probing passport data breach after flaws expose records linked to Prince Harry and Meghan",
+                "link": "https://www.straitstimes.com/world/united-states/immigration-system-flaws-expose-passport-data-of-royals-and-business-leaders-researcher-says",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The second card says “exposed” — a verdict on the event. It is the outlet’s word."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times · South China Morning Post",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times",
+            "South China Morning Post"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "SG",
+            "HK"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPekRURHRIaVBHMjJ6blBKNGQ1Vms4X3gxWVQxZnR0aHNyZmVJbndvSVlnRzd5SzZLOWI2MzlyRWlnZWUxRTV3U1FXWURZa3J0dEdsdkVyWnQ2RnBOaW5YNHhJbWdjLVVVRTBQNE5qZnBSOUUtcjFhSmYtSDljS3dRZXJDNnFLNFY0VWVBVzZ3Y2EwejZCMXdkQ3pHWktNZC1jWUxpTjE3UERJNlA3dEJ3ZjNtdjJlc0RsUXNvbzVYc0hvU3Byb3RBaGt0ZFZtUQ?oc=5",
+          "summary": "Security flaws in systems across 6 countries exposed records linked to millions of travellers.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Security flaws in systems across 6 countries exposed records linked to millions of travellers.",
+            "The vulnerabilities, disclosed by independent security researcher Eaton Zveare on Dec 10 and since fixed, could have allowed unauthorised users to access passport, visa and travel records and, in some cases, approve or reject visa applications or alter immigration system settings, he said."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Nigeria’s immigration agency said the cyberattack referenced by Zveare occurred in 2025 during a period of system upgrades and maintenance, and that the vulnerabilities exposed by the incident had since been addressed.",
+              "Britain is “urgently investigating a potential breach of British nationals’ data from international databases”, a government spokesperson said."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPekRURHRIaVBHMjJ6blBKNGQ1Vms4X3gxWVQxZnR0aHNyZmVJbndvSVlnRzd5SzZLOWI2MzlyRWlnZWUxRTV3U1FXWURZa3J0dEdsdkVyWnQ2RnBOaW5YNHhJbWdjLVVVRTBQNE5qZnBSOUUtcjFhSmYtSDljS3dRZXJDNnFLNFY0VWVBVzZ3Y2EwejZCMXdkQ3pHWktNZC1jWUxpTjE3UERJNlA3dEJ3ZjNtdjJlc0RsUXNvbzVYc0hvU3Byb3RBaGt0ZFZtUQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/immigration-system-flaws-expose-passport-data-of-royals-and-business-leaders-researcher-says",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/world/article/3377730/immigration-flaws-6-nations-exposed-passport-data-millions-including-royals",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/28ca0041-411d-44fe-807a-8f88e169e979_01f29128.jpg?itok=iU-I6-TF&v=1796977733"
+            }
+          ],
+          "published": "2026-12-11T10:14:15.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 13.05,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/article/3377730/immigration-flaws-6-nations-exposed-passport-data-millions-including-royals",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/28ca0041-411d-44fe-807a-8f88e169e979_01f29128.jpg?itok=iU-I6-TF&v=1796977733",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UK probes passport data breach after flaws expose Harry and Meghan records”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "UN chief encouraged after Cyprus leaders agree to open more border crossings",
+          "display": "UN chief encouraged after Cyprus leaders agree to open more border crossings",
+          "original": "UN chief encouraged after Cyprus leaders agree to open more border crossings",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "UN chief encouraged after Cyprus leaders agree to open more border crossings",
+                "link": "https://www.straitstimes.com/world/europe/un-chief-encouraged-after-cyprus-leaders-agree-to-open-more-border-crossings",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "UN chief encouraged after Cyprus leaders agree to open more border crossings",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUUQ4S2dDLUhGeWpjYWVSWWxRVldqeF9NaG11VzBIZDBFXy15VnNXbFk0ZG5tWk9QWHduZjV1WjJPUHQ4ZnJzMGQ0RUNOLWdEcnVQRGwwUmhVYWxRVjNPZHp4X0NzWGlqUG1td2UzX0ROMWwyOEwtaGlSa2JRWmlCeTNyQ3JFMFJGSFJtNHNKRjcyWVZBMFM0MFVQam9oZkw0WVhqREtFMlhQWjBSek5JaVljTWdfR1ljMHE4aE1mQkZEY29aeXc?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/europe/un-chief-encouraged-after-cyprus-leaders-agree-to-open-more-border-crossings",
+          "summary": "UN Secretary-General Antonio Guterres said he was encouraged by Cyprus peace efforts after Greek and Turkish Cypriot leaders agreed to open two new border crossings and continue discussing actions to build confidence.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "UN Secretary-General Antonio Guterres said he was encouraged by Cyprus peace efforts after Greek and Turkish Cypriot leaders agreed to open two new border crossings and continue discussing actions to build confidence.",
+            "Cyprus has been divided between the Greek and Turkish Cypriot communities since a Turkish invasion in 1974 in response to a short-lived coup engineered by Greece's then military rulers."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The latest UN-backed peace talks collapsed nearly a decade ago and the two sides have tried to agree on ground rules for resuming discussions since they met Guterres on Cyprus in the summer.",
+              "On Thursday, Guterres hosted a final meeting with Greek and Turkish Cypriot leaders Nikos Christodoulides and Tufan Erhurman in New York before he steps down as UN secretary-general on December 31."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUUQ4S2dDLUhGeWpjYWVSWWxRVldqeF9NaG11VzBIZDBFXy15VnNXbFk0ZG5tWk9QWHduZjV1WjJPUHQ4ZnJzMGQ0RUNOLWdEcnVQRGwwUmhVYWxRVjNPZHp4X0NzWGlqUG1td2UzX0ROMWwyOEwtaGlSa2JRWmlCeTNyQ3JFMFJGSFJtNHNKRjcyWVZBMFM0MFVQam9oZkw0WVhqREtFMlhQWjBSek5JaVljTWdfR1ljMHE4aE1mQkZEY29aeXc?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/un-chief-encouraged-after-cyprus-leaders-agree-to-open-more-border-crossings",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T08:03:52.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/europe/un-chief-encouraged-after-cyprus-leaders-agree-to-open-more-border-crossings",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/b6948152d420926455ddc117fca15b6239d92dad9fd8c9e0ce5b2d54c2795bc6?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UN chief encouraged after Cyprus leaders agree to open more border crossings”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Iran declares fresh public holiday to save energy",
+          "display": "Iran declares fresh public holiday to save energy",
+          "original": "Iran declares fresh public holiday to save energy",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Iran declares fresh public holiday to save energy",
+                "link": "https://www.straitstimes.com/world/middle-east/iran-declares-fresh-public-holiday-to-save-energy",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Dawn",
+                "title": "Iran declares fresh public holiday to save energy",
+                "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOXBwZEttNHhqZHlYcW5HaE40ZEN1UUllWXdJNXVuWnk2SGRobzhBN2Q1UFpRcnk3aThfcUZCdVphR25teGdiOGlHNFdTRHFHaXFKWE4xRGFmSjhwbk5oY0c2cENORXdRMzFGQ2VHaGFUNkRqQnE0NmF3bzBmU1owdzVvM1EyRzFTT1Jr?oc=5",
+                "owner": "Pakistan Herald Publications",
+                "funding": "commercial",
+                "country": "PK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Straits Times · Dawn",
+          "sourceNames": [
+            "The Straits Times",
+            "Dawn"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "SPH Media Trust (government-funded)",
+            "Pakistan Herald Publications"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "SG",
+            "PK"
+          ],
+          "fundings": [
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/middle-east/iran-declares-fresh-public-holiday-to-save-energy",
+          "summary": "Dec 12 will be a public holiday, following an earlier one on Dec 9.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Dec 12 will be a public holiday, following an earlier one on Dec 9.",
+            "Iran had already declared a nationwide public holiday on Dec 9 in an effort to save resources, closing government offices and public institutions for the day.",
+            "Despite its substantial resources, Iran has long experienced shortages of natural gas, which is essential for heating systems in the country."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Similar measures to conserve energy in Iran have been rolled out in previous winters.",
+              "But the energy shortfalls have worsened since war broke out in late February with US and Israeli strikes, which hit critical infrastructure including gas facilities.",
+              "Winters are harsh in Iran, particularly in the north and the mountainous west."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/iran-declares-fresh-public-holiday-to-save-energy",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOXBwZEttNHhqZHlYcW5HaE40ZEN1UUllWXdJNXVuWnk2SGRobzhBN2Q1UFpRcnk3aThfcUZCdVphR25teGdiOGlHNFdTRHFHaXFKWE4xRGFmSjhwbk5oY0c2cENORXdRMzFGQ2VHaGFUNkRqQnE0NmF3bzBmU1owdzVvM1EyRzFTT1Jr?oc=5",
+              "source": "Dawn",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T11:31:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "Dawn: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/middle-east/iran-declares-fresh-public-holiday-to-save-energy",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/749830ddbf8357abd2d1e481c57800f0a3d7149a4bdaf64d4a7ed37ee74ffa35?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Iran declares fresh public holiday to save energy”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "UK probes passport data breach after flaws expose Harry and Meghan records",
+          "files": [
+            "data/editions/2026-12-11-evening/world/1/slide-1.jpg",
+            "data/editions/2026-12-11-evening/world/1/slide-2.jpg",
+            "data/editions/2026-12-11-evening/world/1/slide-3.jpg",
+            "data/editions/2026-12-11-evening/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-evening/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-evening/world/1/alt.json",
+          "caption": "data/editions/2026-12-11-evening/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "UN chief encouraged after Cyprus leaders agree to open more border crossings",
+          "files": [
+            "data/editions/2026-12-11-evening/world/2/slide-1.jpg",
+            "data/editions/2026-12-11-evening/world/2/slide-2.jpg",
+            "data/editions/2026-12-11-evening/world/2/slide-3.jpg",
+            "data/editions/2026-12-11-evening/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-evening/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-evening/world/2/alt.json",
+          "caption": "data/editions/2026-12-11-evening/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Iran declares fresh public holiday to save energy",
+          "files": [
+            "data/editions/2026-12-11-evening/world/3/slide-1.jpg",
+            "data/editions/2026-12-11-evening/world/3/slide-2.jpg",
+            "data/editions/2026-12-11-evening/world/3/slide-3.jpg",
+            "data/editions/2026-12-11-evening/world/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-evening/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-evening/world/3/alt.json",
+          "caption": "data/editions/2026-12-11-evening/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "Triveni Engineering to sell water business to Aakshya Infra Projects for ₹134 crore",
+          "display": "Triveni Engineering to sell water business to Aakshya Infra Projects for ₹134 crore",
+          "original": "Triveni Engineering to sell water business to Aakshya Infra Projects for ₹134 crore",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "CNBC TV18",
+                "title": "Triveni Engineering to sell water business to Aakshya Infra Projects for ₹134 crore",
+                "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOekFzUUREdkVCN2NKajk2ZExEUmFxd2NURDVJNWgtdTlyTHd1d0lJLWhDbTlISTdqX1U3d1R6LXAtZlkyeWp2ajBKQ3JNUXRRMy1oU00xM0l1WndDem5hamMtX3pVTXU1WlBHV3NHVHJRSnRjWnVlR2JiaDRQcVJOakRCOHpNdlB1Slc5ZVVqbkZQd2RiWmF6LTNyOVBqQXF0czJqVDJWZ0Z2VVBJdTNqSUhMZzN6WFdldHRPMldhMVp4Rk5CcEV1bXB4WFNEYkNPMkg5THV5ZzVPMjBtaUdvOFF5UdIB6AFBVV95cUxOOTZBajh4dXlHeGVzR3RUYU0tNE5pNGpuWkhOcV9oRFFUMWFoekJ3VGN1STlzQUc0Xy1ZWVlFdW1nRjM4UWZoejR0QTNTTDBhcXRveklBWVBGc3hIS3laUWFqY3R5VGlWQjBTSmVackdFYVdiMGtVMlNfRXJwTjByMU8yVEk4aHhHWVY5MlFYeURibXBtTnY4TlpYZjRuM2dmUmxJWnJ6WTF6Qm1CLTZQWlBrQi1uLUU3V3p5TDNQQzlJZzctWjVweXdVS3BTUzFadXAzTDFqdTJleUVHSjZ5OHJicDAzSVI0?oc=5",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "LinkedIn",
+                "title": "Triveni Engineering to sell water business to Aakshya Infra Projects for ₹134 crore - CNBC TV18",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNV0txekxrcUkzZVg3NGU2Y2hBUENMRTd4YldFYWJ3OTA0VVA5eEthSk5vNnF0UVlyZVRFRmlfNTA3THRBNDhfQjJ2U1l6Vm14cDR0REVTZDdCRUNvUzVCYW4xOVZfZFZTMURNT0tOekxic19DNEpGWmZKenVyWm42MXlxU29aWDR6b0hsSGlWY2dEczNSOVd1MEZ1OFYtSDJXQkNWU2E5bWJ2cEUweEdzcVdGV1hmRUwt?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": true,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "scanx.trade",
+                "title": "Triveni Engineering approves water business sale to Aakshya Infra for ₹133.50 crore",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZGpPUXJETVlWb0Q5SDYyNlRPLVpHQmU1RGRaQXhQUTE1NnA3NzUxZ2huUGdkQ01ETWc1R29KTk9oYlZDN2JTUHhIaXlIUUZvblNxc2dmaDBWaERqcHZ4WkxWV0hCWjZobU9wNWhTQmZpTW14el9ZVE5GeFlTa0puVEdhUE9leVdFWHRQeEl0OGd2WjlwcGZZRHlHYXNfV2ZqTUhMb0pzWVh5bURWZEVNVm1UdzhPRWI4dk0yRjd6LV9RUDJI?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "CNBC TV18 · scanx.trade",
+          "sourceNames": [
+            "CNBC TV18",
+            "scanx.trade"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "LinkedIn"
+          ],
+          "owners": [
+            "Reliance Industries"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "says how many people it happened to"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOekFzUUREdkVCN2NKajk2ZExEUmFxd2NURDVJNWgtdTlyTHd1d0lJLWhDbTlISTdqX1U3d1R6LXAtZlkyeWp2ajBKQ3JNUXRRMy1oU00xM0l1WndDem5hamMtX3pVTXU1WlBHV3NHVHJRSnRjWnVlR2JiaDRQcVJOakRCOHpNdlB1Slc5ZVVqbkZQd2RiWmF6LTNyOVBqQXF0czJqVDJWZ0Z2VVBJdTNqSUhMZzN6WFdldHRPMldhMVp4Rk5CcEV1bXB4WFNEYkNPMkg5THV5ZzVPMjBtaUdvOFF5UdIB6AFBVV95cUxOOTZBajh4dXlHeGVzR3RUYU0tNE5pNGpuWkhOcV9oRFFUMWFoekJ3VGN1STlzQUc0Xy1ZWVlFdW1nRjM4UWZoejR0QTNTTDBhcXRveklBWVBGc3hIS3laUWFqY3R5VGlWQjBTSmVackdFYVdiMGtVMlNfRXJwTjByMU8yVEk4aHhHWVY5MlFYeURibXBtTnY4TlpYZjRuM2dmUmxJWnJ6WTF6Qm1CLTZQWlBrQi1uLUU3V3p5TDNQQzlJZzctWjVweXdVS3BTUzFadXAzTDFqdTJleUVHSjZ5OHJicDAzSVI0?oc=5",
+          "summary": "The company received the first tranche of ₹30 crore on December 11, while the remaining consideration will be paid on the effective date of the proposed scheme of arrangement.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The company received the first tranche of ₹30 crore on December 11, while the remaining consideration will be paid on the effective date of the proposed scheme of arrangement.",
+            "The transaction involves the transfer of a majority of the ongoing projects, business capabilities and infrastructure relating to Triveni Engineering's water business as a going concern through a slump sale."
+          ],
+          "readFrom": "CNBC TV18",
+          "more": [
+            [
+              "The total consideration of ₹133.50 crore will be paid in two tranches, subject to adjustments in accordance with the mechanism set out in the scheme.",
+              "Triveni Engineering's water business reported total income of ₹270.77 crore in FY26, accounting for 3.53% of the company's total income of ₹7,673.07 crore during the financial year.",
+              "The company expects the transaction to take around 15-20 months to complete, subject to receipt of the necessary approvals."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNV0txekxrcUkzZVg3NGU2Y2hBUENMRTd4YldFYWJ3OTA0VVA5eEthSk5vNnF0UVlyZVRFRmlfNTA3THRBNDhfQjJ2U1l6Vm14cDR0REVTZDdCRUNvUzVCYW4xOVZfZFZTMURNT0tOekxic19DNEpGWmZKenVyWm42MXlxU29aWDR6b0hsSGlWY2dEczNSOVd1MEZ1OFYtSDJXQkNWU2E5bWJ2cEUweEdzcVdGV1hmRUwt?oc=5",
+              "source": "LinkedIn",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOekFzUUREdkVCN2NKajk2ZExEUmFxd2NURDVJNWgtdTlyTHd1d0lJLWhDbTlISTdqX1U3d1R6LXAtZlkyeWp2ajBKQ3JNUXRRMy1oU00xM0l1WndDem5hamMtX3pVTXU1WlBHV3NHVHJRSnRjWnVlR2JiaDRQcVJOakRCOHpNdlB1Slc5ZVVqbkZQd2RiWmF6LTNyOVBqQXF0czJqVDJWZ0Z2VVBJdTNqSUhMZzN6WFdldHRPMldhMVp4Rk5CcEV1bXB4WFNEYkNPMkg5THV5ZzVPMjBtaUdvOFF5UdIB6AFBVV95cUxOOTZBajh4dXlHeGVzR3RUYU0tNE5pNGpuWkhOcV9oRFFUMWFoekJ3VGN1STlzQUc0Xy1ZWVlFdW1nRjM4UWZoejR0QTNTTDBhcXRveklBWVBGc3hIS3laUWFqY3R5VGlWQjBTSmVackdFYVdiMGtVMlNfRXJwTjByMU8yVEk4aHhHWVY5MlFYeURibXBtTnY4TlpYZjRuM2dmUmxJWnJ6WTF6Qm1CLTZQWlBrQi1uLUU3V3p5TDNQQzlJZzctWjVweXdVS3BTUzFadXAzTDFqdTJleUVHSjZ5OHJicDAzSVI0?oc=5",
+              "source": "CNBC TV18",
+              "feedImage": null,
+              "article": "https://www.cnbctv18.com/market/stocks/triveni-engineering-share-price-to-sell-water-business-to-aakshya-infra-projects-for-rs-134-crore-20052965.htm"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZGpPUXJETVlWb0Q5SDYyNlRPLVpHQmU1RGRaQXhQUTE1NnA3NzUxZ2huUGdkQ01ETWc1R29KTk9oYlZDN2JTUHhIaXlIUUZvblNxc2dmaDBWaERqcHZ4WkxWV0hCWjZobU9wNWhTQmZpTW14el9ZVE5GeFlTa0puVEdhUE9leVdFWHRQeEl0OGd2WjlwcGZZRHlHYXNfV2ZqTUhMb0pzWVh5bURWZEVNVm1UdzhPRWI4dk0yRjd6LV9RUDJI?oc=5",
+              "source": "scanx.trade",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T10:53:40.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 9.2,
+          "articlePhotoError": "LinkedIn: the article declares no picture; scanx.trade: the article declares no picture",
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: CNBC TV18",
+            "license": "publisher",
+            "pageUrl": "https://www.cnbctv18.com/market/stocks/triveni-engineering-share-price-to-sell-water-business-to-aakshya-infra-projects-for-rs-134-crore-20052965.htm",
+            "query": "(the article)",
+            "url": "https://images.cnbctv18.com/uploads/2026/08/bilder-45-2026-08-946a8aaa7b1eecd639ee8d0fff072c39.jpg?im=FitAndFill,width=1200,height=675",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Triveni Engineering to sell water business to Aakshya Infra Projects for ₹134 crore”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "Triveni Engineering to sell water business to Aakshya Infra Projects for ₹134 crore",
+          "files": [
+            "data/editions/2026-12-11-evening/business/1/slide-1.jpg",
+            "data/editions/2026-12-11-evening/business/1/slide-2.jpg",
+            "data/editions/2026-12-11-evening/business/1/slide-3.jpg",
+            "data/editions/2026-12-11-evening/business/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-evening/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-evening/business/1/alt.json",
+          "caption": "data/editions/2026-12-11-evening/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Vikings' defence stifles Patriots to secure 10-9 win",
+          "display": "Vikings' defence stifles Patriots to secure 10-9 win",
+          "original": "Vikings' defence stifles Patriots to secure 10-9 win",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC Sport",
+                "title": "Vikings' defence stifles Patriots to secure 10-9 win",
+                "link": "https://www.bbc.co.uk/sport/videos/c3n0lv7d4l98o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Jordan Mason rushes for TD, Vikings survive 3 turnovers by Kirk Cousins to beat Patriots 10-9",
+                "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMGpPVEdmakNubTdsNUdzQ0l1SUg3WngtQ25YN1ZDdFRUcGJhaktNRkFZR19XRW5rVXlWVnJqQXdxQjFvQnplMC1lOW53dUxSVkplV1M2UnZ3VEhrWEZXaUM0WmRRRDZJbU12WTVsNzZETy1fTnFmVmdkdjZ0R3FINHJjVFhMOUREQnc?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · BBC Sport",
+          "sourceNames": [
+            "AP News",
+            "BBC Sport"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "GB"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/sport/videos/c3n0lv7d4l98o?at_medium=RSS&at_campaign=rss",
+          "summary": "Watch the highlights as the Minnesota Vikings' defensive effort secures a narrow 10–9 win at the New England Patriots in the NFL.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Watch the highlights as the Minnesota Vikings' defensive effort secures a narrow 10–9 win at the New England Patriots in the NFL."
+          ],
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/098b/live/d7ab31c0-f547-11f1-8195-9b194497d3ab.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMGpPVEdmakNubTdsNUdzQ0l1SUg3WngtQ25YN1ZDdFRUcGJhaktNRkFZR19XRW5rVXlWVnJqQXdxQjFvQnplMC1lOW53dUxSVkplV1M2UnZ3VEhrWEZXaUM0WmRRRDZJbU12WTVsNzZETy1fTnFmVmdkdjZ0R3FINHJjVFhMOUREQnc?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.bbc.co.uk/sport/videos/c3n0lv7d4l98o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC Sport",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/098b/live/d7ab31c0-f547-11f1-8195-9b194497d3ab.jpg"
+            }
+          ],
+          "published": "2026-12-11T11:00:14.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: BBC Sport",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/sport/videos/c3n0lv7d4l98o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/098b/live/d7ab31c0-f547-11f1-8195-9b194497d3ab.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Vikings' defence stifles Patriots to secure 10-9 win”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Nicholls, Phillips frustrate Australia as New Zealand take control in Perth Test",
+          "display": "Nicholls, Phillips frustrate Australia as New Zealand take control in Perth Test",
+          "original": "Nicholls, Phillips frustrate Australia as New Zealand take control in Perth Test",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Nicholls, Phillips frustrate Australia as New Zealand take control in Perth Test",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/henry-nicholls-glenn-phillips-frustrate-australia-as-new-zealand-take-control-in-perth-test/articleshow/136651298.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Rediff.com",
+                "title": "Perth Test: Phillips, Blundell punish Australia after Nicholls ton",
+                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxObk1ZXzdBZE5BRGtLUGpqUXRvOUI0bjNZekRiOTFrc2tnbndtYzBmUXFmOW9QQTZQRklJNFd3TXUxSV9uMHktSmZKdGhyaUJXelV2TWloMk42RnBSWlhxZGl3OUpidXhmUTBEbVVSbTZOMHFmZnY1S0MtVXZmVHo5VjZnRlFjUUdBRkVWeUctTF9BNGFsNmNHVllBQnBjWUlpOWdWQ1ppakZ0eVVVN1puMkkzR2dNd05CR2ZQMXZiX01zQdIBxwFBVV95cUxPbWEtaWJ3RUY2REZzM0Z4dU1EVWtWRW8yQ3RhbEJkSktMWUZ1LVlYaFMtVm90d0trdmR2MTBKVExwOTY3ZE1pa0pTeHExQzRLQVlhNGlJTEtGVFYyM3pDN3ExanFlTmVDdENOTGhZOEpwR0RVN2ZRd0VhZ0MwZWVoNWtJelNWOHFHTTlPbS0yTEIySGFiMzY0b05ha2RtZHlzaEo5MkkwVGJMenA1RzlPdmktY29sZXJKbXA4UDBWRk9zVHZQMk1z?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; Rediff.com reports it as somebody’s claim: “Perth Test: Phillips, Blundell punish Australia after Nicholls ton”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Rediff.com · Times of India",
+          "sourceNames": [
+            "Rediff.com",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/sports/cricket/news/henry-nicholls-glenn-phillips-frustrate-australia-as-new-zealand-take-control-in-perth-test/articleshow/136651298.cms",
+          "summary": "New Zealand took the upper hand in the first Test against Australia with a determined batting display on Day 3 at Perth Stadium.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "New Zealand took the upper hand in the first Test against Australia with a determined batting display on Day 3 at Perth Stadium."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://static.toiimg.com/photo/msid-136651366,imgsize-120822.cms",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxObk1ZXzdBZE5BRGtLUGpqUXRvOUI0bjNZekRiOTFrc2tnbndtYzBmUXFmOW9QQTZQRklJNFd3TXUxSV9uMHktSmZKdGhyaUJXelV2TWloMk42RnBSWlhxZGl3OUpidXhmUTBEbVVSbTZOMHFmZnY1S0MtVXZmVHo5VjZnRlFjUUdBRkVWeUctTF9BNGFsNmNHVllBQnBjWUlpOWdWQ1ppakZ0eVVVN1puMkkzR2dNd05CR2ZQMXZiX01zQdIBxwFBVV95cUxPbWEtaWJ3RUY2REZzM0Z4dU1EVWtWRW8yQ3RhbEJkSktMWUZ1LVlYaFMtVm90d0trdmR2MTBKVExwOTY3ZE1pa0pTeHExQzRLQVlhNGlJTEtGVFYyM3pDN3ExanFlTmVDdENOTGhZOEpwR0RVN2ZRd0VhZ0MwZWVoNWtJelNWOHFHTTlPbS0yTEIySGFiMzY0b05ha2RtZHlzaEo5MkkwVGJMenA1RzlPdmktY29sZXJKbXA4UDBWRk9zVHZQMk1z?oc=5",
+              "source": "Rediff.com",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/henry-nicholls-glenn-phillips-frustrate-australia-as-new-zealand-take-control-in-perth-test/articleshow/136651298.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136651366,imgsize-120822.cms"
+            }
+          ],
+          "published": "2026-12-11T10:40:39.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 7.8,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/henry-nicholls-glenn-phillips-frustrate-australia-as-new-zealand-take-control-in-perth-test/articleshow/136651298.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136651366,imgsize-120822.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Nicholls, Phillips frustrate Australia as New Zealand take control in Perth Test”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Vikings' defence stifles Patriots to secure 10-9 win",
+          "files": [
+            "data/editions/2026-12-11-evening/sports/1/slide-1.jpg",
+            "data/editions/2026-12-11-evening/sports/1/slide-2.jpg",
+            "data/editions/2026-12-11-evening/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-evening/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-evening/sports/1/alt.json",
+          "caption": "data/editions/2026-12-11-evening/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Nicholls, Phillips frustrate Australia as New Zealand take control in Perth Test",
+          "files": [
+            "data/editions/2026-12-11-evening/sports/2/slide-1.jpg",
+            "data/editions/2026-12-11-evening/sports/2/slide-2.jpg",
+            "data/editions/2026-12-11-evening/sports/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-evening/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-evening/sports/2/alt.json",
+          "caption": "data/editions/2026-12-11-evening/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "'I Was A Wreck': Seema Sajdeh Recalls Son Yohan Distancing Himself After Her Divorce With Sohail Khan",
+          "display": "'I Was A Wreck': Seema Sajdeh Recalls Son Yohan Distancing Himself After Her Divorce With Sohail Khan",
+          "original": "'I Was A Wreck': Seema Sajdeh Recalls Son Yohan Distancing Himself After Her Divorce With Sohail Khan",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "'I Was A Wreck': Seema Sajdeh Recalls Son Yohan Distancing Himself After Her Divorce With Sohail Khan",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxONTB0MURVMkNfMkVWcWNESHpDUDFTQnZsdHhfQnltQ2RqNGlUaVlXWkNnc21RWmZPZmZFSEJ3WFQyVTdmT2hmTDVlbTltRklDLURQUEhEZkI2WmdxSlVDbjZXQVZzVnBwdEdZRXZsOGVfZmNNSGs3WUYzaU1OdEwzbmJBQ3M1dVhTMjBKRkNjczZadHVjLUJxVUY1ZWdKaVhQMzM1OWJnUGw1TkNvLTllOVBBelE5UFVlY0ZUQ1N3UWpldFh1M09kMUZ4VkZEUkJKaEFpRNIB3AFBVV95cUxPYWhnRGhCZTc1SHU3Vi1ld0JPdFhyVE9DR1Fqa0MwRlhTVGFNVXlfX2NVQ2tWWFlLWGo3LTVDdWo3amlVMmxqYWo4a2dmNjVKMktFZmZqczZvcTQ0ckpDcWRQZVRyUExsdW1NZGhtZ003TVZZTWVvWEFkMFVMeURfcG1URzhUc0lwb0ZUejBldGFoVmtNV2U5eUdzNm1wYkQycTNqOFd6QllsY1ZhWkwtbUQ0S1NJeFhHcmRfejlLWXUxXzNMUkZ2ODk1WWh5SldMVGYzVExrRV9teU1D?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Seema Sajdeh reveals how an argument with son Yohan led to him moving out; talks about seeking therapy after divorce from Sohail Khan",
+                "link": "https://www.hindustantimes.com/entertainment/bollywood/seema-sajdeh-reveals-how-an-argument-with-son-yohan-led-to-him-moving-out-talks-about-seeking-therapy-after-divorce-from-sohail-khan-101796982904603.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Seema Sajdeh reveals how an argument with son Yohan led to him moving out; talks about seeking therapy after…”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Hindustan Times",
+          "sourceNames": [
+            "NDTV",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "instagram",
+              "by": "",
+              "url": "https://www.instagram.com/p/DLj0jZLxrsD/",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxONTB0MURVMkNfMkVWcWNESHpDUDFTQnZsdHhfQnltQ2RqNGlUaVlXWkNnc21RWmZPZmZFSEJ3WFQyVTdmT2hmTDVlbTltRklDLURQUEhEZkI2WmdxSlVDbjZXQVZzVnBwdEdZRXZsOGVfZmNNSGs3WUYzaU1OdEwzbmJBQ3M1dVhTMjBKRkNjczZadHVjLUJxVUY1ZWdKaVhQMzM1OWJnUGw1TkNvLTllOVBBelE5UFVlY0ZUQ1N3UWpldFh1M09kMUZ4VkZEUkJKaEFpRNIB3AFBVV95cUxPYWhnRGhCZTc1SHU3Vi1ld0JPdFhyVE9DR1Fqa0MwRlhTVGFNVXlfX2NVQ2tWWFlLWGo3LTVDdWo3amlVMmxqYWo4a2dmNjVKMktFZmZqczZvcTQ0ckpDcWRQZVRyUExsdW1NZGhtZ003TVZZTWVvWEFkMFVMeURfcG1URzhUc0lwb0ZUejBldGFoVmtNV2U5eUdzNm1wYkQycTNqOFd6QllsY1ZhWkwtbUQ0S1NJeFhHcmRfejlLWXUxXzNMUkZ2ODk1WWh5SldMVGYzVExrRV9teU1D?oc=5",
+          "summary": "A WiFi disagreement led to a painful rift between Seema Sajdeh and her son Yohan, who chose to live with his father, Sohail Khan.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A WiFi disagreement led to a painful rift between Seema Sajdeh and her son Yohan, who chose to live with his father, Sohail Khan.",
+            "Seema Sajdeh has spoken about how a seemingly ordinary argument over WiFi led to a painful fallout with her younger son, Yohan.",
+            "Seema admitted that she was taken aback by his decision and has found it hard to deal with the distance between them."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Seema recalled becoming concerned about the amount of time Yohan was spending on his phone.",
+              "In an attempt to put a stop to it, she switched off the WiFi at home.",
+              "Yohan did not take the decision well and threatened to pack his bags and move out."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxONTB0MURVMkNfMkVWcWNESHpDUDFTQnZsdHhfQnltQ2RqNGlUaVlXWkNnc21RWmZPZmZFSEJ3WFQyVTdmT2hmTDVlbTltRklDLURQUEhEZkI2WmdxSlVDbjZXQVZzVnBwdEdZRXZsOGVfZmNNSGs3WUYzaU1OdEwzbmJBQ3M1dVhTMjBKRkNjczZadHVjLUJxVUY1ZWdKaVhQMzM1OWJnUGw1TkNvLTllOVBBelE5UFVlY0ZUQ1N3UWpldFh1M09kMUZ4VkZEUkJKaEFpRNIB3AFBVV95cUxPYWhnRGhCZTc1SHU3Vi1ld0JPdFhyVE9DR1Fqa0MwRlhTVGFNVXlfX2NVQ2tWWFlLWGo3LTVDdWo3amlVMmxqYWo4a2dmNjVKMktFZmZqczZvcTQ0ckpDcWRQZVRyUExsdW1NZGhtZ003TVZZTWVvWEFkMFVMeURfcG1URzhUc0lwb0ZUejBldGFoVmtNV2U5eUdzNm1wYkQycTNqOFd6QllsY1ZhWkwtbUQ0S1NJeFhHcmRfejlLWXUxXzNMUkZ2ODk1WWh5SldMVGYzVExrRV9teU1D?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/bollywood/seema-sajdeh-reveals-how-an-argument-with-son-yohan-led-to-him-moving-out-talks-about-seeking-therapy-after-divorce-from-sohail-khan-101796982904603.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/11/1600x900/logo/Sohail_Seema_1796984080761_C2jN_1796984087315_1dcP_a3325711-dde6-44b1-a0db-d8d315ccb7d2_T2Ph.jpg"
+            }
+          ],
+          "published": "2026-12-11T11:03:53.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 7.65,
+          "articlePhotoError": "NDTV: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “'I Was A Wreck': Seema Sajdeh Recalls Son Yohan Distancing Himself After Her Divorce With Sohail Khan”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "'I Was A Wreck': Seema Sajdeh Recalls Son Yohan Distancing Himself After Her Divorce With Sohail Khan",
+          "files": [
+            "data/editions/2026-12-11-evening/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-11-evening/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-11-evening/entertainment/1/slide-3.jpg",
+            "data/editions/2026-12-11-evening/entertainment/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-evening/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-evening/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-11-evening/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"‘7 Years In Jail, ₹10 Lakh Fine’: Karnataka …\" — The headline keeps this as somebody’s account; India Today states it as fact: “Karnataka passes cow protection bill amid protests while Tamil Nadu faces tiger search and political disputes”.",
+    "INDIA: \"‘7 Years In Jail, ₹10 Lakh Fine’: Karnataka …\" looks like a story you already posted today (“Three Bills passed by Karnataka Assembly amid protests by the BJP”). Posting it would be a second post about the same thing.",
+    "INTERNATIONAL: \"UK probes passport data breach after flaws e…\" — The second card says “exposed” — a verdict on the event. It is the outlet’s word.",
+    "INTERNATIONAL: \"UN chief encouraged after Cyprus leaders agr…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "INTERNATIONAL: \"Iran declares fresh public holiday to save e…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "BUSINESS: also carried by LinkedIn — not counted as corroboration.",
+    "SPORTS: \"Nicholls, Phillips frustrate Australia as Ne…\" — The headline states this as fact; Rediff.com reports it as somebody’s claim: “Perth Test: Phillips, Blundell punish Australia after Nicholls ton”.",
+    "ENTERTAINMENT: \"'I Was A Wreck': Seema Sajdeh Recalls Son Yo…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Seema Sajdeh reveals how an argument with son Yohan led to him moving out; talks about seeking therapy after…”.",
+    "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "Feeds that failed: pti: HTTP 429",
+    "8 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
