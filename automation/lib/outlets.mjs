@@ -68,6 +68,11 @@ const ALIASES = {
   'print': 'theprint', 'news minute': 'the news minute', 'thenewsminute': 'the news minute',
   'quint': 'the quint', 'thequint': 'the quint',
   'tribune': 'the tribune', 'tribune india': 'the tribune', 'tribuneindia': 'the tribune',
+  // Read directly since 2026-12-11 (docs/ARCHITECTURE.md item 25).
+  // "Alt News" loses its " news" on the way in and would be "alt".
+  'alt': 'alt news', 'altnews': 'alt news',
+  'mongabay': 'mongabay india', 'india mongabay': 'mongabay india',
+  'scroll in': 'scroll', 'livelaw in': 'livelaw', 'barandbench': 'bar and bench', 'bar bench': 'bar and bench',
   'newindianexpress': 'new indian express',
   'republic world': 'republic', 'republic tv': 'republic',
   'jagran english': 'jagran', 'english jagran': 'jagran', 'dainik jagran': 'jagran',
@@ -146,6 +151,8 @@ export const OWNERS = {
   'swarajya':         { owner: 'Kovai Media',                funding: 'commercial',   country: 'IN' },
   'livelaw':          { owner: 'LiveLaw Media',              funding: 'commercial',   country: 'IN' },
   'bar and bench':    { owner: 'Bar & Bench',                funding: 'commercial',   country: 'IN' },
+  'alt news':         { owner: 'Pravda Media Foundation',    funding: 'reader',       country: 'IN' },
+  'mongabay india':   { owner: 'Mongabay (non-profit)',      funding: 'reader',       country: 'IN' },
   // The agency a great many Indian mastheads take their copy from changed
   // hands: it is inside a conglomerate now, not beside one.
   'indo asian news service': { owner: 'Adani Group',         funding: 'conglomerate', country: 'IN' },

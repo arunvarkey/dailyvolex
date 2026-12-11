@@ -1,5 +1,5 @@
 {
-  "comment": "Free, public RSS feeds, no API keys. This is a general news channel, and the mix here decides what the account is about. It used to be five crypto feeds out of nineteen — more than world news — which is why two of three top stories came out crypto. There are no dedicated crypto feeds any more: crypto reaches the account the way any other vertical does, when a general or business desk judges it worth carrying. 'topic' drives the section and the on-screen category. 'aggregator' marks a feed that republishes other outlets — the real publisher is read out of the title so it is not counted as an independent source. 'requireTopical' applies the finance gate, which belongs only on finance feeds, whose tech and lifestyle sections would otherwise leak in. 'national' marks an outlet's own India section: its editors filed the story as home news, so it goes on the India desk whatever places its headline names. 'leans' is weaker — an Indian outlet's business page, where a headline naming no place is taken to be about here. The world feeds are deliberately not all British and American: a story told by outlets in three countries is a different check from one told by three outlets in London, and the approval issue shows who told it.",
+  "comment": "Free, public RSS feeds, no API keys. This is a general news channel, and the mix here decides what the account is about. It used to be five crypto feeds out of nineteen — more than world news — which is why two of three top stories came out crypto. There are no dedicated crypto feeds any more: crypto reaches the account the way any other vertical does, when a general or business desk judges it worth carrying. 'topic' drives the section and the on-screen category. 'aggregator' marks a feed that republishes other outlets — the real publisher is read out of the title so it is not counted as an independent source. 'requireTopical' applies the finance gate, which belongs only on finance feeds, whose tech and lifestyle sections would otherwise leak in. 'national' marks an outlet's own India section: its editors filed the story as home news, so it goes on the India desk whatever places its headline names. 'leans' is weaker — an Indian outlet's business page, where a headline naming no place is taken to be about here. The world feeds are deliberately not all British and American: a story told by outlets in three countries is a different check from one told by three outlets in London, and the approval issue shows who told it. Since 2026-12-11 the newsrooms that are not owned by a conglomerate or a government are read as sources of their own (Scroll, Deccan Herald, LiveLaw, Bar and Bench, Newslaundry, Alt News, Mongabay India; The Wire and The News Minute through one Google News search each), chosen for who owns them and not for which side they take: before, they came in through a single search counted as one feed, so a story only they reported never had two newsrooms. The Tribune, The Telegraph and Article 14 refuse this reader and stay in that search. Measured first (trial-sources.yml): the India desk went from one new story to four and nothing was pushed out.",
   "feeds": [
     {
       "id": "bbc-world",
@@ -197,7 +197,73 @@
       "topic": "india",
       "weight": 1.4,
       "aggregator": true,
-      "url": "https://news.google.com/rss/search?q=(site:thewire.in+OR+site:scroll.in+OR+site:thenewsminute.com+OR+site:deccanherald.com+OR+site:tribuneindia.com)+when:12h&hl=en-IN&gl=IN&ceid=IN:en"
+      "url": "https://news.google.com/rss/search?q=(site:tribuneindia.com+OR+site:telegraphindia.com+OR+site:article-14.com)+when:12h&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "id": "scroll",
+      "name": "Scroll",
+      "topic": "india",
+      "weight": 1.3,
+      "national": true,
+      "url": "https://feeds.feedburner.com/ScrollinArticles.rss"
+    },
+    {
+      "id": "deccanherald-india",
+      "name": "Deccan Herald",
+      "topic": "india",
+      "weight": 1.3,
+      "national": true,
+      "url": "https://www.deccanherald.com/rss/india.rss"
+    },
+    {
+      "id": "livelaw",
+      "name": "LiveLaw",
+      "topic": "india",
+      "weight": 1.2,
+      "national": true,
+      "url": "https://www.livelaw.in/google_feeds.xml"
+    },
+    {
+      "id": "barandbench",
+      "name": "Bar and Bench",
+      "topic": "india",
+      "weight": 1.2,
+      "national": true,
+      "url": "https://www.barandbench.com/feed"
+    },
+    {
+      "id": "newslaundry",
+      "name": "Newslaundry",
+      "topic": "india",
+      "weight": 1.1,
+      "national": true,
+      "url": "https://www.newslaundry.com/feed"
+    },
+    {
+      "id": "altnews",
+      "name": "Alt News",
+      "topic": "india",
+      "weight": 1.1,
+      "national": true,
+      "url": "https://www.altnews.in/feed/"
+    },
+    {
+      "id": "gnews-wire",
+      "name": "Google News",
+      "topic": "india",
+      "weight": 1.3,
+      "aggregator": true,
+      "national": true,
+      "url": "https://news.google.com/rss/search?q=site:thewire.in+when:12h&hl=en-IN&gl=IN&ceid=IN:en"
+    },
+    {
+      "id": "gnews-newsminute",
+      "name": "Google News",
+      "topic": "india",
+      "weight": 1.2,
+      "aggregator": true,
+      "national": true,
+      "url": "https://news.google.com/rss/search?q=site:thenewsminute.com+when:12h&hl=en-IN&gl=IN&ceid=IN:en"
     },
     {
       "id": "thehindu-business",
@@ -413,6 +479,13 @@
       "topic": "health",
       "weight": 1.3,
       "url": "https://www.thehindu.com/sci-tech/health/feeder/default.rss"
+    },
+    {
+      "id": "mongabay-india",
+      "name": "Mongabay India",
+      "topic": "science",
+      "weight": 1.1,
+      "url": "https://india.mongabay.com/feed/"
     }
   ]
 }

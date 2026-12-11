@@ -1,14 +1,4 @@
 {
-  "comment": "Candidate feeds, NOT read by any build. The owner asked for sources beyond the big newsrooms (2026-12-11; docs/ARCHITECTURE.md item 25). trial-sources.yml builds an edition with and without these and prints the difference per desk, so they are measured before any is switched on by moving it into feeds.json. Each answered from GitHub at 12:00 UTC on 2026-12-11 (probe-sources.yml). Chosen for who owns them (reader-funded, court reporters, a fact-checker, an environment desk), not for which side they take.",
-  "feeds": [
-    {"id":"scroll","name":"Scroll","topic":"india","weight":1.3,"national":true,"url":"https://feeds.feedburner.com/ScrollinArticles.rss"},
-    {"id":"deccanherald-india","name":"Deccan Herald","topic":"india","weight":1.3,"national":true,"url":"https://www.deccanherald.com/rss/india.rss"},
-    {"id":"livelaw","name":"LiveLaw","topic":"india","weight":1.2,"national":true,"url":"https://www.livelaw.in/google_feeds.xml"},
-    {"id":"barandbench","name":"Bar and Bench","topic":"india","weight":1.2,"national":true,"url":"https://www.barandbench.com/feed"},
-    {"id":"newslaundry","name":"Newslaundry","topic":"india","weight":1.1,"national":true,"url":"https://www.newslaundry.com/feed"},
-    {"id":"altnews","name":"Alt News","topic":"india","weight":1.1,"national":true,"url":"https://www.altnews.in/feed/"},
-    {"id":"mongabay-india","name":"Mongabay India","topic":"science","weight":1.1,"url":"https://india.mongabay.com/feed/"},
-    {"id":"gnews-wire","name":"Google News","topic":"india","weight":1.3,"aggregator":true,"national":true,"url":"https://news.google.com/rss/search?q=site:thewire.in+when:12h&hl=en-IN&gl=IN&ceid=IN:en"},
-    {"id":"gnews-newsminute","name":"Google News","topic":"india","weight":1.2,"aggregator":true,"national":true,"url":"https://news.google.com/rss/search?q=site:thenewsminute.com+when:12h&hl=en-IN&gl=IN&ceid=IN:en"}
-  ]
+  "comment": "Candidate feeds, NOT read by any build. trial-sources.yml builds an edition with and without these and prints the difference per desk, so a source is measured before it is moved into feeds.json. Empty: the nine tried on 2026-12-11 were switched on that evening (docs/ARCHITECTURE.md item 25). Not readable from GitHub then: The Telegraph and The Tribune (403); BOOM's feed was a day old.",
+  "feeds": []
 }

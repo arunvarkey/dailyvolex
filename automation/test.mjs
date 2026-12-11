@@ -4390,6 +4390,22 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
     String(feeds.filter(f => f.topic === 'india').length));
   ok('an India section is only ever claimed for an Indian feed',
     feeds.filter(f => f.national).every(f => f.topic === 'india'));
+  /* 2026-12-11: the owner, "the media are biased". The newsrooms not owned
+     by a conglomerate or a government are read as sources of their own, so
+     a story only they report can have two newsrooms — and every newsroom
+     read directly has its owner on record, so two mastheads of one owner
+     still count once (docs/ARCHITECTURE.md item 25). */
+  ok('the independent newsrooms are read as feeds of their own, not through one search',
+    ['Scroll', 'Deccan Herald', 'LiveLaw', 'Bar and Bench', 'Newslaundry', 'Alt News', 'Mongabay India']
+      .every(n => feeds.some(f => f.name === n && !f.aggregator))
+    && ['thewire.in', 'thenewsminute.com'].every(site => feeds.some(f => f.aggregator && f.url.includes(`site:${site}+`)))
+    && !feeds.find(f => f.id === 'gnews-india-independent').url.includes('scroll.in'));
+  ok('every newsroom read directly has its owner on record',
+    feeds.filter(f => !f.aggregator).every(f => ownerOf(f.name).owner),
+    feeds.filter(f => !f.aggregator && !ownerOf(f.name).owner).map(f => f.name).join(', '));
+  ok('Alt News and Mongabay are known by every spelling they arrive in',
+    ['Alt News', 'altnews.in', 'AltNews'].every(n => ownerOf(n).owner === 'Pravda Media Foundation')
+    && ['Mongabay India', 'Mongabay-India', 'india.mongabay.com'].every(n => ownerOf(n).owner === 'Mongabay (non-profit)'));
   ok('every outlet read directly is one whose owner is on record', (() => {
     const unknown = feeds.filter(f => !f.aggregator && !ownerOf(f.name).owner).map(f => f.name);
     return unknown.length === 0 || (console.log('   not in the register:', unknown.join(', ')), false);

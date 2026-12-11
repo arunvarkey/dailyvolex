@@ -1456,7 +1456,13 @@ is built, tested when it is, and written up here when it lands.
     Bench, LiveLaw), a court's order in the Delhi riots conspiracy case
     (Bar and Bench, LiveLaw), a historian withdrawing from lectures after a
     campaign against him (Scroll, The Wire) — and nothing was pushed out.
-    Switched on only when the owner says yes.
+    Switched on only when the owner says yes. *Switched on the same
+    evening* ("Go ahead"): the nine are in `feeds.json`, the Google News
+    search that carried them now carries only the three that refuse this
+    reader (The Tribune, The Telegraph, Article 14), Alt News and Mongabay
+    India are in the owners' register, and a test holds every newsroom read
+    directly to having its owner on record. `feeds-trial.json` is empty,
+    waiting for the next candidate. Step 2 (trends as leads) is next.
 
 ## What still grows
 
