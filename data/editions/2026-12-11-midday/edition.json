@@ -2463,7 +2463,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Youth accused in sexual assault and murder of minor girl shot dead by police in Tiruvarur”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Youth accused in sexual assault and murder of minor girl shot dead by police in Tiruvarur”. The card carries the photograph published with the report.",
+          "withdrawn": "None of its lines says what the headline says (the police shooting); what is left is detail about children in a sexual-offence case"
         },
         {
           "headline": "India reaffirms support for Palestine, two-state solution during Egypt visit",
@@ -2579,7 +2580,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India reaffirms support for Palestine, two-state solution during Egypt visit”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India reaffirms support for Palestine, two-state solution during Egypt visit”. The card carries the photograph published with the report.",
+          "withdrawn": "A minister's own statement and courtesy meetings — government publicity, not offered"
         }
       ],
       "posts": [
@@ -2783,38 +2785,6 @@
           "cover": "data/editions/2026-12-11-midday/india/17/slide-1.jpg",
           "alts": "data/editions/2026-12-11-midday/india/17/alt.json",
           "caption": "data/editions/2026-12-11-midday/caption-india-17.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-18",
-          "story": "Youth accused in sexual assault and murder of minor girl shot dead by police in Tiruvarur",
-          "files": [
-            "data/editions/2026-12-11-midday/india/18/slide-1.jpg",
-            "data/editions/2026-12-11-midday/india/18/slide-2.jpg",
-            "data/editions/2026-12-11-midday/india/18/slide-3.jpg",
-            "data/editions/2026-12-11-midday/india/18/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-11-midday/india/18/slide-1.jpg",
-          "alts": "data/editions/2026-12-11-midday/india/18/alt.json",
-          "caption": "data/editions/2026-12-11-midday/caption-india-18.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-19",
-          "story": "India reaffirms support for Palestine, two-state solution during Egypt visit",
-          "files": [
-            "data/editions/2026-12-11-midday/india/19/slide-1.jpg",
-            "data/editions/2026-12-11-midday/india/19/slide-2.jpg",
-            "data/editions/2026-12-11-midday/india/19/slide-3.jpg",
-            "data/editions/2026-12-11-midday/india/19/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-11-midday/india/19/slide-1.jpg",
-          "alts": "data/editions/2026-12-11-midday/india/19/alt.json",
-          "caption": "data/editions/2026-12-11-midday/caption-india-19.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -3859,11 +3829,11 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.theguardian.com/world/2026/dec/11/colombia-20-farc-dissidents-killed-airstrike-camp",
-          "summary": "President Abelardo De La Espriella has overseen a clampdown on rebel groups and drug gangs since taking power.",
-          "summaryFrom": "standfirst",
+          "summary": "In a video posted on social media on Friday, De La Espriella said he had personally authorised the air strike against members of the armed group in the northwestern province of Antioquia.",
+          "summaryFrom": "article",
           "details": [
-            "President Abelardo De La Espriella has overseen a clampdown on rebel groups and drug gangs since taking power.",
-            "In a video posted on social media on Friday, De La Espriella said he had personally authorised the air strike against members of the armed group in the northwestern province of Antioquia."
+            "In a video posted on social media on Friday, De La Espriella said he had personally authorised the air strike against members of the armed group in the northwestern province of Antioquia.",
+            "President Abelardo De La Espriella has overseen a clampdown on rebel groups and drug gangs since taking power."
           ],
           "readFrom": "Al Jazeera",
           "feedImage": "https://i.guim.co.uk/img/media/c43c9b87a7d86a6c05530ef92c7d8d63fea20331/439_0_3743_2994/master/3743.jpg?width=140&quality=85&auto=format&fit=max&s=0b4c8ac79742965fd3748296f8cacdc0",
@@ -3890,7 +3860,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Colombian president says 20 Farc dissidents killed in airstrike on camp”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Colombian president says 20 Farc dissidents killed in airstrike on camp”.",
+          "revised": 1
         },
         {
           "headline": "Afghan polio vaccine drive at risk as new ban hits women",
@@ -4471,18 +4442,17 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.channelnewsasia.com/business/openai-sets-up-first-mainland-china-subsidiary-6710161",
-          "summary": "OpenAI acquired a hardware startup founded by former Apple design chief Jony Ive in a US$6.5 billion deal last year.",
+          "summary": "An OpenAI spokesperson said the unit, Aolian (Shanghai) Supply Chain Management Co Ltd, was established to support supply chain operations.",
           "summaryFrom": "article",
           "details": [
-            "OpenAI acquired a hardware startup founded by former Apple design chief Jony Ive in a US$6.5 billion deal last year.",
-            "It has also enlisted Chinese electronics manufacturer Luxshare to assemble a pocket AI device and approached Goertek, another Chinese supplier to Apple, for components, according to tech-focused publication the Information, which cited people familiar with the matter."
+            "An OpenAI spokesperson said the unit, Aolian (Shanghai) Supply Chain Management Co Ltd, was established to support supply chain operations.",
+            "OpenAI has a delicate relationship with China.",
+            "It has a long-standing policy of making its AI models and ChatGPT unavailable to users in mainland China and Hong Kong."
           ],
           "readFrom": "CNA",
           "more": [
             [
-              "An OpenAI spokesperson said the unit, Aolian (Shanghai) Supply Chain Management Co Ltd, was established to support supply chain operations.",
-              "OpenAI has a delicate relationship with China.",
-              "It has a long-standing policy of making its AI models and ChatGPT unavailable to users in mainland China and Hong Kong."
+              "OpenAI acquired a hardware startup founded by former Apple design chief Jony Ive in a US$6.5 billion deal last year."
             ]
           ],
           "feedImage": "https://dam.mediacorp.sg/image/upload/s--kI4WANDB--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-11T092647Z_1_LYNXMPEMBA0QX_RTROPTP_3_OPENAI-CHINA.JPG?itok=sqv5z_93",
@@ -4504,21 +4474,14 @@
           "tier": "notable",
           "score": 8.55,
           "addedAt": "2026-12-11T11:01:12.728Z",
-          "photo": {
-            "path": "work/photos/business/photo-business-4.jpg",
-            "credit": "Photo: CNA",
-            "license": "publisher",
-            "pageUrl": "https://www.channelnewsasia.com/business/openai-sets-up-first-mainland-china-subsidiary-6710161",
-            "query": "(the feed)",
-            "url": "https://dam.mediacorp.sg/image/upload/s--kI4WANDB--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-11T092647Z_1_LYNXMPEMBA0QX_RTROPTP_3_OPENAI-CHINA.JPG?itok=sqv5z_93",
-            "size": "830×468",
-            "edge": 830,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “OpenAI sets up first mainland China subsidiary”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “OpenAI sets up first mainland China subsidiary”.",
+          "revised": 2,
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
@@ -5900,27 +5863,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “AIIMS research grants rise by over 100%: Health Ministry”."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “AIIMS research grants rise by over 100%: Health Ministry”.",
+          "withdrawn": "A ministry's own account of its own figures, led by the state broadcaster — government publicity, not offered"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-2",
-          "story": "AIIMS research grants rise by over 100%: Health Ministry",
-          "files": [
-            "data/editions/2026-12-11-midday/science/2/slide-1.jpg",
-            "data/editions/2026-12-11-midday/science/2/slide-2.jpg",
-            "data/editions/2026-12-11-midday/science/2/slide-3.jpg",
-            "data/editions/2026-12-11-midday/science/2/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-11-midday/science/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-11-midday/science/2/alt.json",
-          "caption": "data/editions/2026-12-11-midday/caption-science-2.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -5935,12 +5882,12 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"Supreme Court questions CBI probe in Sohrabu…\" — The headline says “encounter” — the authorities’ own word for it. Every outlet carrying it uses wording like this.",
-    "INDIA: \"Youth accused in sexual assault and murder o…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Suspect in sexual assault, murder of 8-year-old shot dead in encounter with Tamil Nadu Police”.",
     "INTERNATIONAL: \"Punch the monkey dies, Japan's Ichikawa zoo …\" — The headline keeps this as somebody’s account; South China Morning Post states it as fact: “Japan’s viral baby monkey Punch dies”.",
     "INTERNATIONAL: \"Colombian president says 20 Farc dissidents …\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Colombia’s president declares 20 FARC rebels killed in gang camp strike”.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
     "BUSINESS: no photo — every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
     "BUSINESS: \"OpenAI sets up first mainland China subsidia…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "BUSINESS: no photo — no picture — the owner’s choice",
     "SPORTS: \"Bournemouth made to wait for Europa League l…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
     "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SPORTS: \"ILT20: Dubai Capitals clinch last-ball heist…\" has only ONE newsroom behind it.",
@@ -5951,13 +5898,10 @@
     "ENTERTAINMENT: Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
     "ENTERTAINMENT: \"Lady Gaga joins The Witcher 4 as bloodthirst…\" — The headline states this as fact; Times of India reports it as somebody’s claim: “Lady Gaga joins 'The Witcher 4' - WATCH”.",
     "ENTERTAINMENT: no photo — no picture — the owner’s choice",
-    "SCIENCE & HEALTH: \"AIIMS research grants rise by over 100%: Hea…\" — The headline keeps this as somebody’s account; Careers360 states it as fact: “New AIIMS institutions record 84% rise in research publications, grants more than double”.",
-    "SCIENCE & HEALTH: \"AIIMS research grants rise by over 100%: Hea…\" — The headline says 100 per cent; Careers360 says 84. Figures like this move — check which is latest.",
-    "SCIENCE & HEALTH: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: gnews-sports: HTTP 429",
-    "24 of 33 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "21 of 30 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-11T10:19:23.564Z",
+  "revisedAt": "2026-12-11T11:19:46.311Z",
   "checkedAt": "2026-12-11T10:01:07.752Z",
   "toppedAt": "2026-12-11T11:01:12.728Z"
 }
