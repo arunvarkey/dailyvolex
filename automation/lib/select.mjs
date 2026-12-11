@@ -419,7 +419,14 @@ export function isTopical(title) {
 }
 
 /* Words that carry meaning, for comparing two headlines. */
+/* A newsroom's label for the KIND of item, set in capitals at the front, is
+   not a word of the headline: "EXCLUSIVE: India market regulator probing
+   SpiceJet…" was marked to the owner as already posted, under "EXCLUSIVE:
+   Russian nuclear plant blast killed scientists…" (2026-12-11) — the label
+   was in three of the day's headlines, which is what a subject looks like. */
+const A_LABEL = /^(?:EXCLUSIVE|BREAKING|WATCH|EXPLAINED|LIVE|UPDATE|ANALYSIS|OPINION|INTERVIEW|FACT CHECK|IN PICS|VIDEO)\s*[:|–—-]\s*/i;
 export function keyWords(title) {
+  title = String(title || '').replace(A_LABEL, '');
   return new Set(
     normalise(title)
       .split(/\s+/)

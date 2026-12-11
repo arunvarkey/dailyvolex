@@ -9100,6 +9100,16 @@ ok('and the word above the headline follows the desk',
     && !S10.isSomebodysSaying('850-member Lok Sabha would resemble Chinese legislature, weaken Opposition: Kharge', 'india')
     && !S10.isSomebodysSaying('Trump says US will extend China trade truce ahead of G20 meeting with Xi in Miami', 'world')
     && S10.isSomebodysSaying('The natural landscape has changed to T20 cricket: Jonny Bairstow', 'sports'));
+  ok('a newsroom’s label at the front of a headline is not one of its words',
+    (() => {
+      const a = 'EXCLUSIVE: India market regulator probing SpiceJet over possible disclosure violations, sources say';
+      const b = 'EXCLUSIVE: Russian nuclear plant blast killed scientists behind experimental military project: documents';
+      const c = 'EXCLUSIVE: China institute accused of spy links funds research across US, Europe';
+      const d = 'Sebi probing SpiceJet over disclosure lapses, possible fund misuse';
+      const df = S10.documentFrequency([a, b, c, d, 'Spotify to lay off 400 employees', 'Ursula von der Leyen rules out third term as EU chief']);
+      return !S10.keyWords(a).has('exclusive') && !S10.sharesSubject(a, b, df) && !S10.sharesSubject(b, c, df)
+        && S10.sharesSubject(a, d, df) && S10.keyWords('Exclusive economic zone talks stall as fishing fleets clash').has('exclusive');
+    })());
   ok('a fight’s press conference, a market at one hour, a year-end list and a figure kept back are not offered on one newsroom’s word',
     S10.isJunk('Tyson Fury and Anthony Joshua trade barbs at press conference and ring walk settled with coin toss')
     && S10.isJunk('Tyson Fury wins coin toss during face-off with Anthony Joshua')
