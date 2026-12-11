@@ -1,0 +1,2498 @@
+{
+  "id": "2026-12-11-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-11T07:01:58.836Z",
+  "pool": 1780,
+  "feedErrors": [
+    "gnews-sports: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1780,
+    "published": 16,
+    "refused": 1103,
+    "consideredNotChosen": 661,
+    "byRule": {
+      "older than the window": {
+        "count": 815,
+        "samples": [
+          {
+            "title": "Subject of 'real-life Truman Show' says TV hoax left him angry and embarrassed",
+            "source": "BBC News"
+          },
+          {
+            "title": "AI firms want Australia to change copyright laws - artists are crying foul",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukrainian strike on Russian city of Taganrog kills 14, authorities say",
+            "source": "BBC News"
+          },
+          {
+            "title": "Canada has been quietly building its first ever foreign spy service, Carney says",
+            "source": "BBC News"
+          },
+          {
+            "title": "New York City Mayor Mamdani apologised for response to subway attack, community leaders say",
+            "source": "BBC News"
+          },
+          {
+            "title": "FBI Director Kash Patel made unannounced Russia visit, US confirms",
+            "source": "BBC News"
+          },
+          {
+            "title": "Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end",
+            "source": "BBC News"
+          },
+          {
+            "title": "Data of 1.7 million passengers stolen in Singapore Changi airport hack",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 175,
+        "samples": [
+          {
+            "title": "Who is Time Person of The Year Dario Amodei?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Steve Rosenberg: Putin puts on relaxed front during annual phone-in despite Ukraine losses",
+            "source": "BBC News"
+          },
+          {
+            "title": "US racks up $587 billion deficit for first two months of fiscal 2027",
+            "source": "Reuters"
+          },
+          {
+            "title": "Canada pitches stretched version of Airbus A220 jet, as key customer conserves cash",
+            "source": "Reuters"
+          },
+          {
+            "title": "Nvidia CEO Jensen Huang’s apology does little to calm roiling anger on Capitol Hill",
+            "source": "AP News"
+          },
+          {
+            "title": "How major US stock indexes fared Thursday 12/10/2026",
+            "source": "AP News"
+          },
+          {
+            "title": "‘American Pie’ — the meaning and recording behind Don McLean’s classic song",
+            "source": "AP News"
+          },
+          {
+            "title": "Jerusalem bakers struggle to keep traditional bread heritage alive",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 52,
+        "samples": [
+          {
+            "title": "Watch: Eisenkot is Israel's new PM, so what now for Netanyahu?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: BBC inside court as Thomas Markle pleads not guilty",
+            "source": "BBC News"
+          },
+          {
+            "title": "Eisenkot wins vote to become Israel’s new prime minister, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Sale of The Blade newspaper in Toledo to MediaNews Group comes weeks before looming shutdown",
+            "source": "AP News"
+          },
+          {
+            "title": "Will the US government shut down? Here’s what to know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Iran war live: Tehran closes some schools to save energy as shortages hit",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Australia cyber-attacks live: Taylor accuses government of failing to protect country from ’tsunami of cyber-attacks’; Burke blames AI ‘in the hands of criminal gangs’ – latest news",
+            "source": "The Guardian"
+          },
+          {
+            "title": "NDIS cuts, no cost-of-living support and no gas tax: five key takeaways from Jim Chalmers’ Myefo 2026",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 25,
+        "samples": [
+          {
+            "title": "NHL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Reuters World News Summary",
+            "source": "Devdiscourse"
+          },
+          {
+            "title": "Reko Diq lessons",
+            "source": "Dawn"
+          },
+          {
+            "title": "Taliban rigidity",
+            "source": "Dawn"
+          },
+          {
+            "title": "Rabi challenge",
+            "source": "Dawn"
+          },
+          {
+            "title": "Measurable or miserable?",
+            "source": "Dawn"
+          },
+          {
+            "title": "Green Channel restoration sought",
+            "source": "Dawn"
+          },
+          {
+            "title": "TRAFFIC WARDENS",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 12,
+        "samples": [
+          {
+            "title": "Why your hospital bill can be 30 times the cost, and no law stops it",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "POJK and India’s Global Outreach: Why Gilgit Matters",
+            "source": "orfonline.org"
+          },
+          {
+            "title": "Netanyahu Out, Eisenkot In: What Israel's New PM Means For India's Strategic Interests",
+            "source": "News18"
+          },
+          {
+            "title": "Should you always go to work socials?",
+            "source": "BBC News"
+          },
+          {
+            "title": "What GWR renationalisation means for passengers",
+            "source": "BBC News"
+          },
+          {
+            "title": "Atomberg Technologies IPO subscribed 45% within two hours of opening, should you subscribe?",
+            "source": "BusinessLine"
+          },
+          {
+            "title": "Column | How Hollywood got its mojo back in 2026",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Miss Diva Fashion Designer 2026 Vidhi Suthar: I want to take Sushmita Sen as my muse",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "In 2006, he survived an Iraqi blast while reporting news; in 2026 he is running an organisation to help 2",
+            "source": "The Times of India"
+          },
+          {
+            "title": "‘Deliberate weaponisation’: India condemns Pakistan at UN for blocking Afghanistan’s access to global tra",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Becker’s Hospital Review Names RWJBarnabas Health to 2026 “100 Hospitals and Health Systems with Great Orthopedic Programs\" List",
+            "source": "Newswise"
+          },
+          {
+            "title": "One-second handshake, no words! Virat Kohli and Gautam Gambhir's quick meet-up ahead of Sri Lanka series",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Avengers: Doomsday' advance booking: Robert Downey Jr and Chris Evans starrer eyes Rs 200 crore mark; cl",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Keralam 'scriptwriter' who entered Janhvi Kapoor’s Pali Hill flat 'took a bath, stayed for 90 minutes' be",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Marco Rubio says he has ‘no plans’ to quit Trump administration as 2028 presidential campaign speculation grows",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Vijay's Nobel 'Nap' Video Goes Viral, Sparks DMK, AIADMK Mock Fest",
+            "source": "NDTV"
+          },
+          {
+            "title": "World Chess Championship: Arjun Erigaisi shuts down rumours, says he was not part of Sindarov’s team for Gukesh match",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Laxman Utekar on Nana Patekar in Eetha rumours",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1951: Seventy-five years ago: Vietnam plot",
+            "source": "Dawn"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Protecting democracy",
+            "source": "Dawn"
+          },
+          {
+            "title": "NDTV Profit Live TV: Watch Live Business News, Stock Market Live TV, Free Live News Streaming",
+            "source": "NDTV Profit"
+          },
+          {
+            "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+            "source": "Microsoft"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Snowfall today in Himachal, Uttarakhand; dense fog in Kolkata, drizzle likely in Delhi: IMD weather forecast, Dec 11",
+            "source": "Mint"
+          },
+          {
+            "title": "Centre asks states to up surveillance for Nipah virus, deploys central teams to Telangana to tackle outbreak",
+            "source": "Mint"
+          },
+          {
+            "title": "Telcos push back against Trai’s AI rule plan, seek non-binding norms",
+            "source": "Mint"
+          },
+          {
+            "title": "China Widens Scope of Weapons to Hit US Satellites, Nominee Says",
+            "source": "Mint"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "How Binary Partnerships Could Transform Science",
+            "source": "The Scientist"
+          },
+          {
+            "title": "Why is SanDisk stock falling? 5 key factors explained",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Negative breakout: These 5 stocks closed below their 200-DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Modi congratulates Israel’s new Prime Minister Eisenkot, hails India’s ‘enduring friendship’",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Centre launches portal MAITRI to resolve cross-border child custody disputes online",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "'Outstanding Talks': PM Modi Announces India-Czech Strategic Partnership, Sets 5-Year Trade Target",
+            "source": "News18"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 31,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 36,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 27,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 10,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Delhi professor arrested after wife found dead seven months into marriage",
+          "display": "Delhi professor arrested after wife found dead seven months into marriage",
+          "original": "Delhi professor arrested after wife found dead seven months into marriage",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Delhi professor arrested after wife found dead seven months into marriage",
+                "link": "https://www.thehindu.com/news/cities/Delhi/delhi-professor-arrested-after-wife-found-dead-seven-months-into-marriage/article71802869.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "7 Months Into Marriage, Delhi Professor Dies By Suicide Over Rs 2 Crore Dowry",
+                "link": "https://www.ndtv.com/delhi-news/7-months-into-marriage-delhi-professor-dies-by-suicide-over-rs-2-crore-dowry-12446348#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · NDTV",
+          "sourceNames": [
+            "The Hindu",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.thehindu.com/news/cities/Delhi/delhi-professor-arrested-after-wife-found-dead-seven-months-into-marriage/article71802869.ece",
+          "summary": "Her father alleged that her husband and his family were harassing her for dowry and pressuring her for Rs 2 crore from her parental home to purchase a house in or around Sonipat.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Her father alleged that her husband and his family were harassing her for dowry and pressuring her for Rs 2 crore from her parental home to purchase a house in or around Sonipat.",
+            "Based on the complaint, the police registered a case against Rahul and an unidentified person.",
+            "The husband was arrested in connection with the case."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "“We have arrested the husband and further investigation into the matter is underway,” a senior police officer said."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/news/national/jpvxm8/article71802936.ece/alternates/LANDSCAPE_1200/iStock-1211290695.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/cities/Delhi/delhi-professor-arrested-after-wife-found-dead-seven-months-into-marriage/article71802869.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/news/national/jpvxm8/article71802936.ece/alternates/LANDSCAPE_1200/iStock-1211290695.jpg"
+            },
+            {
+              "link": "https://www.ndtv.com/delhi-news/7-months-into-marriage-delhi-professor-dies-by-suicide-over-rs-2-crore-dowry-12446348#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/xlz2r0vrr_delhi-professor-dies-by-suicide_625x300_11_December_26.jpeg?im=FitAndFill,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-12-11T06:30:14.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 16.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/cities/Delhi/delhi-professor-arrested-after-wife-found-dead-seven-months-into-marriage/article71802869.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/news/national/jpvxm8/article71802936.ece/alternates/LANDSCAPE_1200/iStock-1211290695.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi professor arrested after wife found dead seven months into marriage”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Marble Slab From Taj Mahal Taken By East India Company Officer Sells For Rs 1.2 Crore In UK",
+          "display": "Marble Slab From Taj Mahal Taken By East India Company Officer Sells For Rs 1.2 Crore In UK",
+          "original": "Marble Slab From Taj Mahal Taken By East India Company Officer Sells For Rs 1.2 Crore In UK",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Marble Slab From Taj Mahal Taken By East India Company Officer Sells For Rs 1.2 Crore In UK",
+                "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUmIzcUVfbWtweGRud1p3bEhidWdDQjltbWZ2V3FYSkp1RUx5Q0JjNVo3MUJqNWY0UHA4dFhFRVpxRXBjQW1zNGdGNU52VWlTTmVhMDF3WG5pWUhPZndtT3FjcW5tVUV5YWxWajQwZG9iSVY1OE9zWXl0NFQzMHVVR1pPRHF3X0FJQS1aVjNOUlA3YllwZUxISW82SnVpbjI4SFg4ZU9vbV9WTkZieWE1dXlXeUxWX2JXZzFDTjBR0gHGAUFVX3lxTE5Nb1F3VnZNeDMtcGRUQS1PQy12eDVtTF9LYXBDZzJ2STVTbGdaazhya21ndDBwZnkxZlMzM1BPWkFxdTJ4Sm9KNmhIVmNiV3YtUnlMUXdZTVNFaGZhTFFoZ0NKXzVMMTJseHlsQnZRLWpqTDE1b2ozSXNYMVVLWGQ0a1NlOU9JQzVJU2l2TDFjbDNGY3pSQWxBOEtLTkNwUDhaRk1tTS12cE1kZzBBaGdaX3lNRnd0UTNPbnZDaXBvV2lQZ1ZCQQ?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Taj Mahal marble slab sells for Rs 1.23 crore at auction in London",
+                "link": "https://timesofindia.indiatimes.com/world/uk/taj-mahal-marble-slab-sells-for-rs-1-23-crore-at-auction-in-london/articleshow/136637922.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · NDTV",
+          "sourceNames": [
+            "Times of India",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "says how many people it happened to",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUmIzcUVfbWtweGRud1p3bEhidWdDQjltbWZ2V3FYSkp1RUx5Q0JjNVo3MUJqNWY0UHA4dFhFRVpxRXBjQW1zNGdGNU52VWlTTmVhMDF3WG5pWUhPZndtT3FjcW5tVUV5YWxWajQwZG9iSVY1OE9zWXl0NFQzMHVVR1pPRHF3X0FJQS1aVjNOUlA3YllwZUxISW82SnVpbjI4SFg4ZU9vbV9WTkZieWE1dXlXeUxWX2JXZzFDTjBR0gHGAUFVX3lxTE5Nb1F3VnZNeDMtcGRUQS1PQy12eDVtTF9LYXBDZzJ2STVTbGdaazhya21ndDBwZnkxZlMzM1BPWkFxdTJ4Sm9KNmhIVmNiV3YtUnlMUXdZTVNFaGZhTFFoZ0NKXzVMMTJseHlsQnZRLWpqTDE1b2ozSXNYMVVLWGQ0a1NlOU9JQzVJU2l2TDFjbDNGY3pSQWxBOEtLTkNwUDhaRk1tTS12cE1kZzBBaGdaX3lNRnd0UTNPbnZDaXBvV2lQZ1ZCQQ?oc=5",
+          "summary": "During his tenure, Phipps once had to stop an English woman from picking agates out of the Taj Mahal marble with a steel fork.",
+          "summaryFrom": "article",
+          "details": [
+            "During his tenure, Phipps once had to stop an English woman from picking agates out of the Taj Mahal marble with a steel fork."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/world/uk/taj-mahal-marble-slab-sells-for-rs-1-23-crore-at-auction-in-london/articleshow/136637922.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136638602,imgsize-162616.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUmIzcUVfbWtweGRud1p3bEhidWdDQjltbWZ2V3FYSkp1RUx5Q0JjNVo3MUJqNWY0UHA4dFhFRVpxRXBjQW1zNGdGNU52VWlTTmVhMDF3WG5pWUhPZndtT3FjcW5tVUV5YWxWajQwZG9iSVY1OE9zWXl0NFQzMHVVR1pPRHF3X0FJQS1aVjNOUlA3YllwZUxISW82SnVpbjI4SFg4ZU9vbV9WTkZieWE1dXlXeUxWX2JXZzFDTjBR0gHGAUFVX3lxTE5Nb1F3VnZNeDMtcGRUQS1PQy12eDVtTF9LYXBDZzJ2STVTbGdaazhya21ndDBwZnkxZlMzM1BPWkFxdTJ4Sm9KNmhIVmNiV3YtUnlMUXdZTVNFaGZhTFFoZ0NKXzVMMTJseHlsQnZRLWpqTDE1b2ozSXNYMVVLWGQ0a1NlOU9JQzVJU2l2TDFjbDNGY3pSQWxBOEtLTkNwUDhaRk1tTS12cE1kZzBBaGdaX3lNRnd0UTNPbnZDaXBvV2lQZ1ZCQQ?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/offbeat/marble-slab-from-taj-mahal-taken-by-east-india-officer-sells-for-rs-1-2-crore-in-uk-12448417"
+            }
+          ],
+          "published": "2026-12-11T04:43:53.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.45,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/world/uk/taj-mahal-marble-slab-sells-for-rs-1-23-crore-at-auction-in-london/articleshow/136637922.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136638602,imgsize-162616.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Marble Slab From Taj Mahal Taken By East India Company Officer Sells For Rs 1.2 Crore In UK”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Karnataka BJP MLAs Stage Overnight Protest At Assembly Over Passage Of 3 Bills",
+          "display": "Karnataka BJP MLAs Stage Overnight Protest At Assembly Over Passage Of 3 Bills",
+          "original": "Karnataka BJP MLAs Stage Overnight Protest At Assembly Over Passage Of 3 Bills",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Karnataka BJP MLAs Stage Overnight Protest At Assembly Over Passage Of 3 Bills",
+                "link": "https://www.ndtv.com/india-news/karnataka-bjp-mlas-stage-overnight-protest-at-assembly-over-passage-of-3-bills-12448697#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Three Bills passed by Karnataka Assembly amid protests by the BJP",
+                "link": "https://www.thehindu.com/news/national/karnataka/three-bills-passed-by-karnataka-assembly-amid-protests-by-the-bjp/article71800623.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · NDTV",
+          "sourceNames": [
+            "The Hindu",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "protest"
+          ],
+          "link": "https://www.ndtv.com/india-news/karnataka-bjp-mlas-stage-overnight-protest-at-assembly-over-passage-of-3-bills-12448697#publisher=newsstand",
+          "summary": "The opposition legislators, led by BJP leaders, spent the night inside the Assembly premises, bringing mattresses and pillows to continue their protest against the two Bills.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The opposition legislators, led by BJP leaders, spent the night inside the Assembly premises, bringing mattresses and pillows to continue their protest against the two Bills.",
+            "Condemning the government’s move, the BJP commenced an overnight dharna in the Assembly and has decided to approach Governor Sudha Yadav to appeal against giving assent to the legislation."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "As a heated exchange between the Opposition and Treasury benches plunged the House into a din, the Assembly — through voice vote — passed the Karnataka Regulation of Use of Government Premises and Public Property Bill, 2026.",
+              "The proposed move had earlier drawn heat, seen as aimed at regulating the activities of RSS, including the use of government premises for its baithaks and and patha sanchalana.",
+              "In less than 15 minutes, the three legislations were passed without discussion and amid cacophony."
+            ]
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-12/bkqoapesj_karnataka_625x300_11_December_26.jpeg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/karnataka/three-bills-passed-by-karnataka-assembly-amid-protests-by-the-bjp/article71800623.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/hkyowf/article71801140.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-10%20at%2021.18.34.JPEG"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/karnataka-bjp-mlas-stage-overnight-protest-at-assembly-over-passage-of-3-bills-12448697#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/bkqoapesj_karnataka_625x300_11_December_26.jpeg"
+            }
+          ],
+          "published": "2026-12-11T06:33:33.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/karnataka/three-bills-passed-by-karnataka-assembly-amid-protests-by-the-bjp/article71800623.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/hkyowf/article71801140.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-10%20at%2021.18.34.JPEG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Karnataka BJP MLAs Stage Overnight Protest At Assembly Over Passage Of 3 Bills”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "CCTV captures Vandalur tiger's movement moments before being hit by tranquilliser dart",
+          "display": "CCTV captures Vandalur tiger's movement moments before being hit by tranquilliser dart",
+          "original": "CCTV captures Vandalur tiger's movement moments before being hit by tranquilliser dart",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "CCTV captures Vandalur tiger's movement moments before being hit by tranquilliser dart",
+                "link": "https://www.hindustantimes.com/india-news/cctv-captures-vandalur-tigers-movement-moments-before-being-hit-by-tranquilliser-dart-101796965466164.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Escaped tiger bolts into bushes after tranquilliser dart hit in Vandalur",
+                "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMFowWmZZSk12YnRrWjJIQWhKdTJtQU9wOXZxY3lPQ2FHb0tLNGFZUGVWNlB3dkhpZEFMeXltT3NpTUV5NkJYRlU4VkVvbzVpRmtKeUswR0pDMU1PYmFQa2M2Z2NEWmwtSjhFYVhzRmpidnpra0lNczd1cERaWUZxQlFlNHlSR1ljcG0yZ29obUUxTzdUenl2MlBxVV9hWlhJSnFaTUttZXBQXzVRUHpNQ2VfeXpseFBod1pfdW0tamjSAccBQVVfeXFMTkYza2RRZzhpeElsbzhINzFKNklsamhUQzlxSXp2aVVLcUVXYlhOb3hrTzdWa1A3U0dCMHpieWhiQjIzdGtKS0Nmd0dJcy1ibXFUdUNlcEV3Y0ZSOEV3Qzdrb19zMV8wUEtCSGNhUXVyR0RiTGhhQnBCSjhXRHJFNW54Q2VzVVVjWlhNeGQ0WmFzSkU5dzZaNzJUQ2IzTWtfU3FGTmI3bm9fU0ZuNElxOGxJT216YnBaU21ScHl5TWVYZnNiYmFhZw?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Hindustan Times",
+          "sourceNames": [
+            "The Indian Express",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "ANI",
+              "url": "https://x.com/ANI/status/2131236605491020283",
+              "page": "Hindustan Times",
+              "whose": "agency",
+              "video": true,
+              "seconds": 86,
+              "likes": 70,
+              "text": "#WATCH | Chengalpattu, Tamil Nadu: Principal Chief Conservator of Forests, Raj Kumar says, \"...The doctor also immediately reported to the control room... immediately all the ground team rushed in alo",
+              "at": "2026-12-11T03:56:17.000Z"
+            },
+            {
+              "on": "x",
+              "by": "PTI_News",
+              "url": "https://x.com/PTI_News/status/2131262252758233225",
+              "page": "Hindustan Times",
+              "whose": "agency",
+              "video": true,
+              "seconds": 15,
+              "likes": 7,
+              "text": "VIDEO | Chengalpattu, Tamil Nadu: Tiger captured on trap camera at 5:30 am just before being hit by tranquiliser dart. The tiger that escaped from Vandalur Zoo was struck by a tranquiliser dart, but t",
+              "at": "2026-12-11T05:38:12.000Z"
+            }
+          ],
+          "link": "https://www.hindustantimes.com/india-news/cctv-captures-vandalur-tigers-movement-moments-before-being-hit-by-tranquilliser-dart-101796965466164.html",
+          "summary": "The search for the escaped tiger entered its seventh day on Friday, with forest teams yet to locate the animal after tranquillising it earlier in the morning.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The search for the escaped tiger entered its seventh day on Friday, with forest teams yet to locate the animal after tranquillising it earlier in the morning.",
+            "A veterinary team administered a tranquilliser dart to the animal at around 5 am.",
+            "However, after being hit by the dart, the tiger moved away from the spot and entered a nearby thicket."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The visual shows the tiger moving through a forested area.",
+              "However, dense vegetation made it difficult for the teams to track its movements and reach the animal.",
+              "Tamil Nadu forest minister Ranjith Kumar said the tiger was tranquillised at around 5 am, while forest personnel and veterinary teams continued efforts to trace it."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/11/1600x900/logo/hjgjh_1796966953668_xDQq_1796966959566_xhoa_c8cdd3d3-3e05-45eb-a85f-ee9f9afd1db2_lgFV.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMFowWmZZSk12YnRrWjJIQWhKdTJtQU9wOXZxY3lPQ2FHb0tLNGFZUGVWNlB3dkhpZEFMeXltT3NpTUV5NkJYRlU4VkVvbzVpRmtKeUswR0pDMU1PYmFQa2M2Z2NEWmwtSjhFYVhzRmpidnpra0lNczd1cERaWUZxQlFlNHlSR1ljcG0yZ29obUUxTzdUenl2MlBxVV9hWlhJSnFaTUttZXBQXzVRUHpNQ2VfeXpseFBod1pfdW0tamjSAccBQVVfeXFMTkYza2RRZzhpeElsbzhINzFKNklsamhUQzlxSXp2aVVLcUVXYlhOb3hrTzdWa1A3U0dCMHpieWhiQjIzdGtKS0Nmd0dJcy1ibXFUdUNlcEV3Y0ZSOEV3Qzdrb19zMV8wUEtCSGNhUXVyR0RiTGhhQnBCSjhXRHJFNW54Q2VzVVVjWlhNeGQ0WmFzSkU5dzZaNzJUQ2IzTWtfU3FGTmI3bm9fU0ZuNElxOGxJT216YnBaU21ScHl5TWVYZnNiYmFhZw?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/cctv-captures-vandalur-tigers-movement-moments-before-being-hit-by-tranquilliser-dart-101796965466164.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/11/1600x900/logo/hjgjh_1796966953668_xDQq_1796966959566_xhoa_c8cdd3d3-3e05-45eb-a85f-ee9f9afd1db2_lgFV.jpg"
+            }
+          ],
+          "published": "2026-12-11T05:43:21.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "articlePhotoError": "The Indian Express: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CCTV captures Vandalur tiger's movement moments before being hit by tranquilliser dart”."
+        },
+        {
+          "headline": "Bihar children appeal to PM Modi to build a school in their Darbhanga village",
+          "display": "Bihar children appeal to PM Modi to build a school in their Darbhanga village",
+          "original": "Bihar children appeal to PM Modi to build a school in their Darbhanga village",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Bihar children appeal to PM Modi to build a school in their Darbhanga village",
+                "link": "https://timesofindia.indiatimes.com/life-style/people/we-want-to-study-please-build-a-school-in-our-village-musahar-children-from-bihars-darbhanga-make-emotional-appeal-to-pm-modi-over-lack-of-schools-in-their-region/articleshow/136601729.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Bihar govt to set up school in remote village after CM responds to children’s viral appeal",
+                "link": "https://www.hindustantimes.com/india-news/bihar-govt-to-set-up-school-in-remote-village-after-cm-responds-to-children-s-viral-appeal-101796966217109.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "viral"
+                ],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Bihar govt to set up school in remote village after CM responds to children’s viral appeal”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Khan Sir seriously injured in Bihar road accident, to be airlifted to Delhi",
+          "source": "Times of India · Hindustan Times",
+          "sourceNames": [
+            "Times of India",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://timesofindia.indiatimes.com/life-style/people/we-want-to-study-please-build-a-school-in-our-village-musahar-children-from-bihars-darbhanga-make-emotional-appeal-to-pm-modi-over-lack-of-schools-in-their-region/articleshow/136601729.cms",
+          "summary": "The authorities have identified land for school after chief minister Samrat Choudhary directed the officials to set up the facility at the earliest.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The authorities have identified land for school after chief minister Samrat Choudhary directed the officials to set up the facility at the earliest.",
+            "The district administration in Bihar’s Darbhanga has begun arrangements to set up a school and start academic activities at the earliest in the remote village of Simrahi.",
+            "This comes after a group of children from the village appealed for a school in a 44-second-long video, prompting chief minister Samrat Choudhary to intervene."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "In absence of a government-run school facility, three local youths have been teaching the children, belonging to the Musahar community of the Simrahi village, free of cost in a makeshift hut.",
+              "The village is located around 88 km east of Darbhanga district headquarters and falls under Ujua Simartoka panchayat in the flood-prone Kusheshwar Asthan East block.",
+              "The settlement lies off the Kusheshwar Asthan-Phulthoda road and is accessible through an unpaved village road."
+            ]
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136602025,imgsize-83411.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/life-style/people/we-want-to-study-please-build-a-school-in-our-village-musahar-children-from-bihars-darbhanga-make-emotional-appeal-to-pm-modi-over-lack-of-schools-in-their-region/articleshow/136601729.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136602025,imgsize-83411.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/bihar-govt-to-set-up-school-in-remote-village-after-cm-responds-to-children-s-viral-appeal-101796966217109.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/11/1600x900/logo/Bihar_school_1796967838069_Wdm3_1796967843067_odbe_7309fd0b-0a6e-4c97-9082-ef932d02044a_ZpqF.png"
+            }
+          ],
+          "published": "2026-12-11T06:42:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/life-style/people/we-want-to-study-please-build-a-school-in-our-village-musahar-children-from-bihars-darbhanga-make-emotional-appeal-to-pm-modi-over-lack-of-schools-in-their-region/articleshow/136601729.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136602025,imgsize-83411.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bihar children appeal to PM Modi to build a school in their Darbhanga village”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "‘An eye-opening experience’: Gukesh reveals secret phone call with Virat Kohli helped him in tough times",
+          "display": "‘An eye-opening experience’: Gukesh reveals secret phone call with Virat Kohli helped him in tough times",
+          "original": "‘An eye-opening experience’: Gukesh reveals secret phone call with Virat Kohli helped him in tough times",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Indian Express",
+                "title": "‘An eye-opening experience’: Gukesh reveals secret phone call with Virat Kohli helped him in tough times",
+                "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMXY5TkZiLVJPU0MxMHdJMXhNdm1GNEg3djRySGxnSHZWR1NuWG9ZZVNOaDJlTE5ZUTdNbUh3RlJIb0VDT19VaU1jLXUzNXdKaU55b09KWGFTRzV3RmlHck9ma0xsWnlrelpxWHJzY1FWMkV4WHVMWW96bDVpSEt0Q2ttdmxDNzl1VUpwZG82ZVNqbHI0Rm5vVlMyV1c5MjZJNHJhdmxXZVRGTjdOMnBVZFcwQdIBugFBVV95cUxQdjQwTW5hXzRHV0w1R3JHZERXbS1RQnhMUTg2U2Vyd19nbjd5V3JtTjdROHk4QWF6cEZ6eEZLN3FYUE1ZdzI5LVBaNmx4d0JyeUk1b0Jid3N2Z2pZaVhrNVVfQzc3VzgwdEk4OTAzSVdfdEpCTzUydUstdE9XYmc2WGkxUUVHb05aN3YyM2FyVmFBUEs5T0l6eXdkbElxSWUxN3lXb0cyQi1LUmtOdmt2NlBFV2R2V3RFM0E?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Gukesh reveals how conversation with Virat Kohli helped him fight through difficult phase",
+                "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONkpPVklKaUZXTTZGUENfelJOOW9Ob2lrRlRuRzlDMThxc3d2em52WjBsN1FvenpRODdBV3FGTEZOT0k4bVJER1NLZUxPMnlOOHZHLUt3dWpLZTlYQTM2VGVET2ZZRTN0UWJBNHJ3dHpWX2lRQkg5ZTg2enhXTUFwQzVXcU0ydC1aZVlkQlRaRHlDYkluMXdIdExFX2I1bzdhLWhQQ09Qa0plVUhRRDBoUC1CODZ1ZW1nREU2V1Vua01kMC1JX3pDdlRSMWJ3bGs?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Press Trust of India states it as fact: “Gukesh reveals how conversation with Virat Kohli helped him fight through difficult phase”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Press Trust of India",
+          "sourceNames": [
+            "The Indian Express",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMXY5TkZiLVJPU0MxMHdJMXhNdm1GNEg3djRySGxnSHZWR1NuWG9ZZVNOaDJlTE5ZUTdNbUh3RlJIb0VDT19VaU1jLXUzNXdKaU55b09KWGFTRzV3RmlHck9ma0xsWnlrelpxWHJzY1FWMkV4WHVMWW96bDVpSEt0Q2ttdmxDNzl1VUpwZG82ZVNqbHI0Rm5vVlMyV1c5MjZJNHJhdmxXZVRGTjdOMnBVZFcwQdIBugFBVV95cUxQdjQwTW5hXzRHV0w1R3JHZERXbS1RQnhMUTg2U2Vyd19nbjd5V3JtTjdROHk4QWF6cEZ6eEZLN3FYUE1ZdzI5LVBaNmx4d0JyeUk1b0Jid3N2Z2pZaVhrNVVfQzc3VzgwdEk4OTAzSVdfdEpCTzUydUstdE9XYmc2WGkxUUVHb05aN3YyM2FyVmFBUEs5T0l6eXdkbElxSWUxN3lXb0cyQi1LUmtOdmt2NlBFV2R2V3RFM0E?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMXY5TkZiLVJPU0MxMHdJMXhNdm1GNEg3djRySGxnSHZWR1NuWG9ZZVNOaDJlTE5ZUTdNbUh3RlJIb0VDT19VaU1jLXUzNXdKaU55b09KWGFTRzV3RmlHck9ma0xsWnlrelpxWHJzY1FWMkV4WHVMWW96bDVpSEt0Q2ttdmxDNzl1VUpwZG82ZVNqbHI0Rm5vVlMyV1c5MjZJNHJhdmxXZVRGTjdOMnBVZFcwQdIBugFBVV95cUxQdjQwTW5hXzRHV0w1R3JHZERXbS1RQnhMUTg2U2Vyd19nbjd5V3JtTjdROHk4QWF6cEZ6eEZLN3FYUE1ZdzI5LVBaNmx4d0JyeUk1b0Jid3N2Z2pZaVhrNVVfQzc3VzgwdEk4OTAzSVdfdEpCTzUydUstdE9XYmc2WGkxUUVHb05aN3YyM2FyVmFBUEs5T0l6eXdkbElxSWUxN3lXb0cyQi1LUmtOdmt2NlBFV2R2V3RFM0E?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null,
+              "article": "https://indianexpress.com/article/sports/chess/eye-opening-gukesh-reveals-secret-phone-call-virat-kohli-11000709/"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONkpPVklKaUZXTTZGUENfelJOOW9Ob2lrRlRuRzlDMThxc3d2em52WjBsN1FvenpRODdBV3FGTEZOT0k4bVJER1NLZUxPMnlOOHZHLUt3dWpLZTlYQTM2VGVET2ZZRTN0UWJBNHJ3dHpWX2lRQkg5ZTg2enhXTUFwQzVXcU0ydC1aZVlkQlRaRHlDYkluMXdIdExFX2I1bzdhLWhQQ09Qa0plVUhRRDBoUC1CODZ1ZW1nREU2V1Vua01kMC1JX3pDdlRSMWJ3bGs?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null,
+              "article": "https://www.ptinews.com/story/sports/gukesh-reveals-how-conversation-with-virat-kohli-helped-him-fight-through-difficult-phase/4344200"
+            }
+          ],
+          "published": "2026-12-11T04:32:42.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "articlePhotoError": "The Indian Express: HTTP 403; Press Trust of India: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘An eye-opening experience’: Gukesh reveals secret phone call with Virat Kohli helped him in tough times”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Delhi professor arrested after wife found dead seven months into marriage",
+          "files": [
+            "data/editions/2026-12-11-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-11-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-11-midday/india/1/slide-3.jpg",
+            "data/editions/2026-12-11-midday/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Marble Slab From Taj Mahal Taken By East India Company Officer Sells For Rs 1.2 Crore In UK",
+          "files": [
+            "data/editions/2026-12-11-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-11-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-11-midday/india/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Karnataka BJP MLAs Stage Overnight Protest At Assembly Over Passage Of 3 Bills",
+          "files": [
+            "data/editions/2026-12-11-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-11-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-11-midday/india/3/slide-3.jpg",
+            "data/editions/2026-12-11-midday/india/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "CCTV captures Vandalur tiger's movement moments before being hit by tranquilliser dart",
+          "files": [
+            "data/editions/2026-12-11-midday/india/4/slide-1.jpg",
+            "data/editions/2026-12-11-midday/india/4/slide-2.jpg",
+            "data/editions/2026-12-11-midday/india/4/slide-3.jpg",
+            "data/editions/2026-12-11-midday/india/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/india/4/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Bihar children appeal to PM Modi to build a school in their Darbhanga village",
+          "files": [
+            "data/editions/2026-12-11-midday/india/5/slide-1.jpg",
+            "data/editions/2026-12-11-midday/india/5/slide-2.jpg",
+            "data/editions/2026-12-11-midday/india/5/slide-3.jpg",
+            "data/editions/2026-12-11-midday/india/5/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/india/5/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "‘An eye-opening experience’: Gukesh reveals secret phone call with Virat Kohli helped him in tough times",
+          "files": [
+            "data/editions/2026-12-11-midday/india/6/slide-1.jpg",
+            "data/editions/2026-12-11-midday/india/6/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/india/6/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Netanyahu may face Oct 7 reckoning as Eisenkot lines up state probe",
+          "display": "Netanyahu may face Oct 7 reckoning as Eisenkot lines up state probe",
+          "original": "Netanyahu may face Oct 7 reckoning as Eisenkot lines up state probe",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Netanyahu may face Oct 7 reckoning as Eisenkot lines up state probe",
+                "link": "https://www.straitstimes.com/world/middle-east/netanyahu-may-face-october-7-reckoning-as-eisenkot-lines-up-state-probe",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Netanyahu may face October 7 reckoning as Eisenkot lines up state probe",
+                "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTng3SDF1LWp5WjNkbUZrYzFVT0xob0FnNGZNTzAybzF5eTRzSUJpSDVlVUd0Ymx0ZE9uZUVYZjh0M2RXc2hwU2JaQzVHRHloY0NsTHZZT2IwYm0wbm1UUXRFSDl0cjFrQ3UwVlNXUFMzVG9QcVJZM0s1dk9DVHIzN2lQNk5OcV8yN3VVMHlkckJmNzZqeEVTallhRlNqdGNEZXBUWmVrdTBubTVzTGdOOFhpNTFjNjVXRS1ZMWtKYw?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/middle-east/netanyahu-may-face-october-7-reckoning-as-eisenkot-lines-up-state-probe",
+          "summary": "Netanyahu, the country’s longest-serving premier, was forced from office on Dec 10.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Netanyahu, the country’s longest-serving premier, was forced from office on Dec 10.",
+            "Newly ousted from power in Israel, Benjamin Netanyahu could face a reckoning over the security failures leading to the Oct 7, 2023 Hamas attack as his successor moves to establish a state commission of inquiry that the former prime minister had sought to avoid.",
+            "Netanyahu has rejected blame and resisted calls from survivors and families of victims for an independent inquiry when he was in office."
+          ],
+          "readFrom": "The Straits Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTng3SDF1LWp5WjNkbUZrYzFVT0xob0FnNGZNTzAybzF5eTRzSUJpSDVlVUd0Ymx0ZE9uZUVYZjh0M2RXc2hwU2JaQzVHRHloY0NsTHZZT2IwYm0wbm1UUXRFSDl0cjFrQ3UwVlNXUFMzVG9QcVJZM0s1dk9DVHIzN2lQNk5OcV8yN3VVMHlkckJmNzZqeEVTallhRlNqdGNEZXBUWmVrdTBubTVzTGdOOFhpNTFjNjVXRS1ZMWtKYw?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/netanyahu-may-face-october-7-reckoning-as-eisenkot-lines-up-state-probe",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T04:09:51.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "articlePhotoError": "Reuters: HTTP 429",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/middle-east/netanyahu-may-face-october-7-reckoning-as-eisenkot-lines-up-state-probe",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/8de884bd28ff2a192a2c765b3aaf8c14ae1f65fca23bb902553b4c8227ddb662?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Netanyahu may face Oct 7 reckoning as Eisenkot lines up state probe”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Cyberattacks affecting unemployment claims, government pay cheques in some US states",
+          "display": "Cyberattacks affecting unemployment claims, government pay cheques in some US states",
+          "original": "Cyberattacks affecting unemployment claims, government pay cheques in some US states",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Cyberattacks affecting unemployment claims, government pay cheques in some US states",
+                "link": "https://www.straitstimes.com/world/united-states/cyberattacks-affecting-unemployment-claims-government-pay-cheques-in-some-us-states",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "AP News",
+                "title": "Cyberattacks are affecting unemployment claims and government paychecks in multiple states",
+                "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbU1uRFgtclhVam5GTUZqbXZFMWtNaWFBWVdLYm5FZ0RHcDdsczM3WERoeE5zcmVrbi14ckYzeGVYak9neWh6U29NLXItamExU2g3ZlM0RVRYN09XeUxkZGM1STktUEpWMk5tU0k1cDdpMG5jVENxTUpZRDhBS3FSck15NlVoRF94elBnNDFoUXdoMTlFUkprVFNBOWhZOUxWNmZSdV9HelVKZ3ZmR2I1Ug?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · The Straits Times",
+          "sourceNames": [
+            "AP News",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "SG"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/united-states/cyberattacks-affecting-unemployment-claims-government-pay-cheques-in-some-us-states",
+          "summary": "Some rely on the affected unemployment claims for their day-to-day expenditure.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Some rely on the affected unemployment claims for their day-to-day expenditure.",
+            "It is not clear yet exactly how many people have been impacted by the attacks, where they came from, whether they’re connected or how fast the systems might get back to normal.",
+            "Cybersecurity experts see it as a wake-up call for governments in a time when bad actors can do damage on a bigger scale and faster than ever with the help of artificial intelligence, which officials believe was used in some of these breaches."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Criminals, said Haywood Talcove, CEO at LexisNexis Risk Solutions Government, “are going to go where the weakest link is – and it’s typically government”.",
+              "That costs taxpayers, and, in the case of the attacks on unemployment systems, people depending on benefits.",
+              "Jenah Luna, of McKinney, Texas, has not been able to access the state’s website to request her unemployment payment, which should have arrived in her bank account on Dec 7 – and which she and her husband were counting on to pay utility bills."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbU1uRFgtclhVam5GTUZqbXZFMWtNaWFBWVdLYm5FZ0RHcDdsczM3WERoeE5zcmVrbi14ckYzeGVYak9neWh6U29NLXItamExU2g3ZlM0RVRYN09XeUxkZGM1STktUEpWMk5tU0k1cDdpMG5jVENxTUpZRDhBS3FSck15NlVoRF94elBnNDFoUXdoMTlFUkprVFNBOWhZOUxWNmZSdV9HelVKZ3ZmR2I1Ug?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/cyberattacks-affecting-unemployment-claims-government-pay-cheques-in-some-us-states",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T02:17:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/cyberattacks-affecting-unemployment-claims-government-pay-cheques-in-some-us-states",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/cb60ca81436e8f023ba32d6a562b05e123fa1f80a3e5290e23bb8b40f208ffd0?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Cyberattacks affecting unemployment claims, government pay cheques in some US states”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Ursula von der Leyen rules out third term as EU chief",
+          "display": "Ursula von der Leyen rules out third term as EU chief",
+          "original": "Ursula von der Leyen rules out third term as EU chief",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "DW",
+                "title": "Ursula von der Leyen rules out third term as EU chief",
+                "link": "https://www.dw.com/en/ursula-von-der-leyen-rules-out-third-term-as-eu-chief/a-80196001?maca=en-rss-en-world-4025-rdf",
+                "owner": "Government of Germany",
+                "funding": "state",
+                "country": "DE",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "EU chief Ursula von der Leyen rules out seeking third term in office",
+                "link": "https://www.straitstimes.com/world/europe/eu-chief-ursula-von-der-leyen-rules-out-seeking-third-term-in-office",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "DW · The Straits Times",
+          "sourceNames": [
+            "DW",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Germany",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "DE",
+            "SG"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.dw.com/en/ursula-von-der-leyen-rules-out-third-term-as-eu-chief/a-80196001?maca=en-rss-en-world-4025-rdf",
+          "summary": "Von der Leyen did not say what she plans to do when her current term ends in 2029, but stressed that she wanted to spend more time with family.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Von der Leyen did not say what she plans to do when her current term ends in 2029, but stressed that she wanted to spend more time with family.",
+            "Von der Leyen's current term as the European Union (EU) chief expires in October 2029, after a decade at the helm of the 27-nation bloc's top executive body.",
+            "The 68-year-old was first nominated as the president of the European Commission in 2019, becoming the first woman to hold the position."
+          ],
+          "readFrom": "DW",
+          "more": [
+            [
+              "\"I don't see them often enough,\" von der Leyen said.",
+              "She has been named the \"world's most powerful woman\" by US magazine Forbes several times.",
+              "Von der Leyen was born in a Brussels suburb, where she spent 13 years and later moved to the German state of Lower Saxony."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.dw.com/en/ursula-von-der-leyen-rules-out-third-term-as-eu-chief/a-80196001?maca=en-rss-en-world-4025-rdf",
+              "source": "DW",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/eu-chief-ursula-von-der-leyen-rules-out-seeking-third-term-in-office",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T04:01:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.95,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: DW",
+            "license": "publisher",
+            "pageUrl": "https://www.dw.com/en/ursula-von-der-leyen-rules-out-third-term-as-eu-chief/a-80196001?maca=en-rss-en-world-4025-rdf",
+            "query": "(the article)",
+            "url": "https://static.dw.com/image/80195836_6.jpg",
+            "size": "940×529",
+            "edge": 940,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ursula von der Leyen rules out third term as EU chief”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Singapore-registered vehicles with unpaid fines to be barred from leaving Malaysia",
+          "display": "Singapore-registered vehicles with unpaid fines to be barred from leaving Malaysia",
+          "original": "Singapore-registered vehicles with unpaid fines to be barred from leaving Malaysia",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "Singapore-registered vehicles with unpaid fines to be barred from leaving Malaysia",
+                "link": "https://www.scmp.com/news/asia/southeast-asia/article/3377689/singapore-registered-vehicles-unpaid-fines-be-barred-leaving-malaysia",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "CNA",
+                "title": "Foreign vehicles with unpaid traffic fines to be barred from leaving Malaysia from Jan 4",
+                "link": "https://www.channelnewsasia.com/asia/foreign-vehicles-unpaid-traffic-fines-be-barred-leaving-malaysia-jan-4-6709491",
+                "owner": "Mediacorp (Temasek, Singapore state investor)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "CNA · South China Morning Post",
+          "sourceNames": [
+            "CNA",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Mediacorp (Temasek, Singapore state investor)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "SG",
+            "HK"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/news/asia/southeast-asia/article/3377689/singapore-registered-vehicles-unpaid-fines-be-barred-leaving-malaysia",
+          "summary": "The first phase of enforcement will be implemented at Johor’s two land checkpoints with Singapore, says Malaysia’s Road Transport Department.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The first phase of enforcement will be implemented at Johor’s two land checkpoints with Singapore, says Malaysia’s Road Transport Department.",
+            "Between 2014 and September 2026, Singapore-registered vehicles incurred a total of 14,280 outstanding summonses and fines worth RM4.28 million (US$1.03 million), he said.",
+            "Traffic offences that incur summonses include speeding, beating red lights, driving in the emergency lane and using mobile phones while driving."
+          ],
+          "readFrom": "CNA",
+          "more": [
+            [
+              "The latest move comes amid Malaysia’s efforts to tighten enforcement of traffic laws involving foreign-registered vehicles through its Vehicle Entry Permit (VEP) scheme.",
+              "Malaysia began implementing the VEP scheme at its land border with Singapore on Oct 1, 2024, before commencing full enforcement on Jul 1, 2025, with motorists without valid permits facing a RM300 fine."
+            ]
+          ],
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/8c01eab4-e216-4cc6-8316-43ecad37aca7_34d8ae1c.jpg?itok=_ZTfiFoN&v=1796965295",
+          "sources": [
+            {
+              "link": "https://www.channelnewsasia.com/asia/foreign-vehicles-unpaid-traffic-fines-be-barred-leaving-malaysia-jan-4-6709491",
+              "source": "CNA",
+              "feedImage": "https://dam.mediacorp.sg/image/upload/s--26x2auD1--/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/11/jpj.jpg?itok=6mXZKy3_"
+            },
+            {
+              "link": "https://www.scmp.com/news/asia/southeast-asia/article/3377689/singapore-registered-vehicles-unpaid-fines-be-barred-leaving-malaysia",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/8c01eab4-e216-4cc6-8316-43ecad37aca7_34d8ae1c.jpg?itok=_ZTfiFoN&v=1796965295"
+            }
+          ],
+          "published": "2026-12-11T05:01:38.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: CNA",
+            "license": "publisher",
+            "pageUrl": "https://www.channelnewsasia.com/asia/foreign-vehicles-unpaid-traffic-fines-be-barred-leaving-malaysia-jan-4-6709491",
+            "query": "(the feed)",
+            "url": "https://dam.mediacorp.sg/image/upload/s--26x2auD1--/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/11/jpj.jpg?itok=6mXZKy3_",
+            "size": "830×468",
+            "edge": 830,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Singapore-registered vehicles with unpaid fines to be barred from leaving Malaysia”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Netanyahu may face Oct 7 reckoning as Eisenkot lines up state probe",
+          "files": [
+            "data/editions/2026-12-11-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-11-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-11-midday/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Cyberattacks affecting unemployment claims, government pay cheques in some US states",
+          "files": [
+            "data/editions/2026-12-11-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-11-midday/world/2/slide-2.jpg",
+            "data/editions/2026-12-11-midday/world/2/slide-3.jpg",
+            "data/editions/2026-12-11-midday/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Ursula von der Leyen rules out third term as EU chief",
+          "files": [
+            "data/editions/2026-12-11-midday/world/3/slide-1.jpg",
+            "data/editions/2026-12-11-midday/world/3/slide-2.jpg",
+            "data/editions/2026-12-11-midday/world/3/slide-3.jpg",
+            "data/editions/2026-12-11-midday/world/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/world/3/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Singapore-registered vehicles with unpaid fines to be barred from leaving Malaysia",
+          "files": [
+            "data/editions/2026-12-11-midday/world/4/slide-1.jpg",
+            "data/editions/2026-12-11-midday/world/4/slide-2.jpg",
+            "data/editions/2026-12-11-midday/world/4/slide-3.jpg",
+            "data/editions/2026-12-11-midday/world/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/world/4/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "MMG may sell up to a third of Anglo's Brazilian nickel business, source says",
+          "display": "MMG may sell up to a third of Anglo's Brazilian nickel business, source says",
+          "original": "MMG may sell up to a third of Anglo's Brazilian nickel business, source says",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "MMG may sell up to a third of Anglo's Brazilian nickel business, source says",
+                "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNN2Q0NlFPeTU0d3NiZGpWbnRFbm51OU51alcyQjNTZXZhbDZGMEF6WlhNdzRMTkd5ZmlYb0E0WmxXa1pZZmRUMl9RWm4zWFJqQWpSOF9Gc2Mza1Z6ZzdmSlJ1STMyaFNCSTc5UWtmTHZyZExRSlZPb0RaV3o4NU0yUzVTQWpBU2RORGgwYlZpVW1BWXdwdFBXRXNsQm9xNjhtTEV2bklhanktNUd3X3kwSzB1cmhuRGItYWoteW9JZWMzNGd0U0ZwYnkyVVV1d2d2b0x6MjQ5RmhGQQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Global Banking & Finance Review",
+                "title": "MMG May Sell Stake in Anglo's Brazilian Nickel Business to Satisfy EU",
+                "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMDV6MDJlcVJ3dFJxTGdZQTVSNF96bmNUX3dTSi1WMURKRXk0a0NLVkZFNUZsaXlmbVdmbXJDVEVSRjFla0gzVkxScDlmVUh2eXRYSElLMFNjeWV1YWU3VGZTa2FPNW5GUFEwZmZkeWhKeFJLMmNRUzVzWWM2dmY1THJJUG83Y2FWaVdJTThmaHpaaE5yTzJna0xDbVZGQTg?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "TradingView",
+                "title": "MMG may sell up to a third of Anglo's Brazilian nickel business, source says",
+                "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPUzAzb2VvTDU0VjBpMWpUWG1oZlZwSU0wT09tcXF0dEVxcExfRjF2ZUc2Q0I0TENjUzlGWWdpN3FoMjM5SlRiVWZETXFZUWRnMkxyYWhLZkJreWx1SEw3OW00UG1jVWpPTmJXWEgyM2ZBeXpkU1FhcGFnUFZycDJFbDBuTlhYUnAzaURBUGFaRFdCOV9HR3NlWUd2bHlwVkFHT01UTG1DQ0JPVi1nMjVhVVVDdzF4VjgxemFMT1NhRWxqRFlHNDl5bXFYRld1dmF6M3JOeHY5T0wzNXdNTVE?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": true,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Global Banking & Finance Review states it as fact: “MMG May Sell Stake in Anglo's Brazilian Nickel Business to Satisfy EU”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Global Banking & Finance Review · Reuters",
+          "sourceNames": [
+            "Global Banking & Finance Review",
+            "Reuters"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "TradingView"
+          ],
+          "owners": [
+            "Thomson Reuters (Trust Principles)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "trust"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNN2Q0NlFPeTU0d3NiZGpWbnRFbm51OU51alcyQjNTZXZhbDZGMEF6WlhNdzRMTkd5ZmlYb0E0WmxXa1pZZmRUMl9RWm4zWFJqQWpSOF9Gc2Mza1Z6ZzdmSlJ1STMyaFNCSTc5UWtmTHZyZExRSlZPb0RaV3o4NU0yUzVTQWpBU2RORGgwYlZpVW1BWXdwdFBXRXNsQm9xNjhtTEV2bklhanktNUd3X3kwSzB1cmhuRGItYWoteW9JZWMzNGd0U0ZwYnkyVVV1d2d2b0x6MjQ5RmhGQQ?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOMDV6MDJlcVJ3dFJxTGdZQTVSNF96bmNUX3dTSi1WMURKRXk0a0NLVkZFNUZsaXlmbVdmbXJDVEVSRjFla0gzVkxScDlmVUh2eXRYSElLMFNjeWV1YWU3VGZTa2FPNW5GUFEwZmZkeWhKeFJLMmNRUzVzWWM2dmY1THJJUG83Y2FWaVdJTThmaHpaaE5yTzJna0xDbVZGQTg?oc=5",
+              "source": "Global Banking & Finance Review",
+              "feedImage": null,
+              "article": "https://www.globalbankingandfinance.com/mmg-sell-up-third-anglos-brazilian-nickel-business-source/"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPUzAzb2VvTDU0VjBpMWpUWG1oZlZwSU0wT09tcXF0dEVxcExfRjF2ZUc2Q0I0TENjUzlGWWdpN3FoMjM5SlRiVWZETXFZUWRnMkxyYWhLZkJreWx1SEw3OW00UG1jVWpPTmJXWEgyM2ZBeXpkU1FhcGFnUFZycDJFbDBuTlhYUnAzaURBUGFaRFdCOV9HR3NlWUd2bHlwVkFHT01UTG1DQ0JPVi1nMjVhVVVDdzF4VjgxemFMT1NhRWxqRFlHNDl5bXFYRld1dmF6M3JOeHY5T0wzNXdNTVE?oc=5",
+              "source": "TradingView",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNN2Q0NlFPeTU0d3NiZGpWbnRFbm51OU51alcyQjNTZXZhbDZGMEF6WlhNdzRMTkd5ZmlYb0E0WmxXa1pZZmRUMl9RWm4zWFJqQWpSOF9Gc2Mza1Z6ZzdmSlJ1STMyaFNCSTc5UWtmTHZyZExRSlZPb0RaV3o4NU0yUzVTQWpBU2RORGgwYlZpVW1BWXdwdFBXRXNsQm9xNjhtTEV2bklhanktNUd3X3kwSzB1cmhuRGItYWoteW9JZWMzNGd0U0ZwYnkyVVV1d2d2b0x6MjQ5RmhGQQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T04:47:38.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 7.5,
+          "articlePhotoError": "TradingView: the article declares no picture; Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: Global Banking & Finance Review",
+            "license": "publisher",
+            "pageUrl": "https://www.globalbankingandfinance.com/mmg-sell-up-third-anglos-brazilian-nickel-business-source/",
+            "query": "(the article)",
+            "url": "https://cdn.sanity.io/images/v0gkry1w/production/a4ed84e799b5d90be0964e3e956ec03db03f3423-640x430.webp?w=1200&#38;h=630&#38;q=80&#38;fm=webp&#38;fit=crop&#38;auto=format",
+            "size": "1200×806",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “MMG may sell up to a third of Anglo's Brazilian nickel business, source says”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "MMG may sell up to a third of Anglo's Brazilian nickel business, source says",
+          "files": [
+            "data/editions/2026-12-11-midday/business/1/slide-1.jpg",
+            "data/editions/2026-12-11-midday/business/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/business/1/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Nvidia to lease, not sell, Vera Rubin AI systems to curb chip diversion to China",
+          "display": "Nvidia to lease, not sell, Vera Rubin AI systems to curb chip diversion to China",
+          "original": "Nvidia to lease, not sell, Vera Rubin AI systems to curb chip diversion to China",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "Nvidia to lease, not sell, Vera Rubin AI systems to curb chip diversion to China",
+                "link": "https://www.scmp.com/tech/big-tech/article/3377691/nvidia-lease-not-sell-vera-rubin-ai-systems-curb-chip-diversion-china",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Nvidia boss pledges overhaul of AI chip sales to stop China diversion",
+                "link": "https://www.thehindu.com/news/international/nvidia-boss-pledges-overhaul-of-ai-chip-sales-to-stop-china-diversion/article71802540.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "France 24",
+                "title": "Nvidia unveils AI chip supply overhaul to stop China diversion",
+                "link": "https://www.france24.com/en/tv-shows/a-propos/20261210-nvidia-unveils-ai-chip-supply-overhaul-to-stop-china-diversion",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "France 24 · South China Morning Post · The Hindu",
+          "sourceNames": [
+            "France 24",
+            "South China Morning Post",
+            "The Hindu"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Government of France (France Médias Monde)",
+            "Alibaba Group",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "FR",
+            "HK",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/tech/big-tech/article/3377691/nvidia-lease-not-sell-vera-rubin-ai-systems-curb-chip-diversion-china",
+          "summary": "Nvidia chief Jensen Huang pledged Thursday to overhaul how the US chip giant supplies advanced AI systems to cloud providers, saying it would retain ownership of the equipment to prevent sensitive technology being diverted to China.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Nvidia chief Jensen Huang pledged Thursday to overhaul how the US chip giant supplies advanced AI systems to cloud providers, saying it would retain ownership of the equipment to prevent sensitive technology being diverted to China."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/20976388-ddb1-43a6-8076-1e5229a59a33_a48749ae.jpg?itok=xEkwAkHF&v=1796965804",
+          "sources": [
+            {
+              "link": "https://www.france24.com/en/tv-shows/a-propos/20261210-nvidia-unveils-ai-chip-supply-overhaul-to-stop-china-diversion",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/e220958a-f4e5-11f1-9312-79671445f994/w:1024/p:16x9/EN-20261210-223113-224121-CS.jpg"
+            },
+            {
+              "link": "https://www.france24.com/en/nvidia-unveils-ai-chip-supply-overhaul-to-stop-china-diversion",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/e220958a-f4e5-11f1-9312-79671445f994/w:1024/p:16x9/EN-20261210-223113-224121-CS.jpg"
+            },
+            {
+              "link": "https://www.scmp.com/tech/big-tech/article/3377691/nvidia-lease-not-sell-vera-rubin-ai-systems-curb-chip-diversion-china",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/20976388-ddb1-43a6-8076-1e5229a59a33_a48749ae.jpg?itok=xEkwAkHF&v=1796965804"
+            },
+            {
+              "link": "https://www.thehindu.com/news/international/nvidia-boss-pledges-overhaul-of-ai-chip-sales-to-stop-china-diversion/article71802540.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/9fafrz/article71802573.ece/alternates/LANDSCAPE_1200/2026-12-10T224323Z_2104931658_RC295PAEO2UZ_RTRMADP_3_NVIDIA-CEO.JPG"
+            }
+          ],
+          "published": "2026-12-11T05:10:11.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 9.75,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/tech/big-tech/article/3377691/nvidia-lease-not-sell-vera-rubin-ai-systems-curb-chip-diversion-china",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/20976388-ddb1-43a6-8076-1e5229a59a33_a48749ae.jpg?itok=xEkwAkHF&v=1796965804",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Nvidia to lease, not sell, Vera Rubin AI systems to curb chip diversion to China”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Nvidia to lease, not sell, Vera Rubin AI systems to curb chip diversion to China",
+          "files": [
+            "data/editions/2026-12-11-midday/tech/1/slide-1.jpg",
+            "data/editions/2026-12-11-midday/tech/1/slide-2.jpg",
+            "data/editions/2026-12-11-midday/tech/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/tech/1/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Ex-NBA star Dwyane Wade’s son charged with attempted murder and animal cruelty in California",
+          "display": "Ex-NBA star Dwyane Wade’s son charged with attempted murder and animal cruelty in California",
+          "original": "Ex-NBA star Dwyane Wade’s son charged with attempted murder and animal cruelty in California",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Ex-NBA star Dwyane Wade’s son charged with attempted murder and animal cruelty in California",
+                "link": "https://www.straitstimes.com/world/united-states/ex-nba-star-dwyane-wades-son-charged-with-attempted-murder-and-animal-cruelty-in-california",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "NBA star Dwyane Wade’s son charged with attempted murder and animal cruelty in California",
+                "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUnNPbG1rZzRjV0lNVDZSV3hRQUdWdHBKVTA3czFYck1sNW9KUGVCUFBiUDI5WVRtQ1BCcV8tQUcwZDVVUlJHRDc3VXhLc0F5U3liWE9hZWxPcGU5emxhMzFnZU1hLU9qWGhoSkswVkFpeGp2VDIybmIyOTRLRjltUjFtZXpTWE9MZ3ZsOHdTaURSQWU0YlpWbjh1X3RkaEtaWFkyV3pNQ0U?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · The Straits Times",
+          "sourceNames": [
+            "AP News",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "SG"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account"
+          ],
+          "passOn": true,
+          "link": "https://www.straitstimes.com/world/united-states/ex-nba-star-dwyane-wades-son-charged-with-attempted-murder-and-animal-cruelty-in-california",
+          "summary": "He pleads not guilty to all three counts, which follow his felony domestic violence charge.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "He pleads not guilty to all three counts, which follow his felony domestic violence charge.",
+            "An indictment unsealed this week shows he now faces three more counts – felony attempted murder, felony cruelty to an animal and misdemeanour exhibiting a firearm.",
+            "During his arraignment on Dec 8, Wade pleaded not guilty to all charges."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "A pre-trial hearing is scheduled for Feb 8, the Los Angeles County District Attorney’s Office said.",
+              "Wade allegedly inflicted “great bodily injury” on the unnamed woman during the June altercation, the indictment said.",
+              "In addition, between May 1 and June 30, he is suspected of beating, torturing and tormenting an unspecified animal, the court documents show."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUnNPbG1rZzRjV0lNVDZSV3hRQUdWdHBKVTA3czFYck1sNW9KUGVCUFBiUDI5WVRtQ1BCcV8tQUcwZDVVUlJHRDc3VXhLc0F5U3liWE9hZWxPcGU5emxhMzFnZU1hLU9qWGhoSkswVkFpeGp2VDIybmIyOTRLRjltUjFtZXpTWE9MZ3ZsOHdTaURSQWU0YlpWbjh1X3RkaEtaWFkyV3pNQ0U?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/ex-nba-star-dwyane-wades-son-charged-with-attempted-murder-and-animal-cruelty-in-california",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T04:36:00.000Z",
+          "topic": "world",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.75,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/ex-nba-star-dwyane-wades-son-charged-with-attempted-murder-and-animal-cruelty-in-california",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/00f7d2e0e3bb6caf0bcf4804e5c48e42c6644a71803a68769c2f6999f4f84c6e?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Ex-NBA star Dwyane Wade’s son charged with attempted murder and animal cruelty in California”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Bournemouth made to wait for Europa League last-16 place, AC Milan cruise",
+          "display": "Bournemouth made to wait for Europa League last-16 place, AC Milan cruise",
+          "original": "Bournemouth made to wait for Europa League last-16 place, AC Milan cruise",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Bournemouth made to wait for Europa League last-16 place, AC Milan cruise",
+                "link": "https://www.hindustantimes.com/sports/football/bournemouth-made-to-wait-for-europa-league-last-16-place-ac-milan-cruise-101796954142959.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Dawn",
+                "title": "Bournemouth made to wait for Europa League last-16 place, AC Milan cruise",
+                "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5xWE9xYUdwYkFKV3hpZm00R1FLT0xrRGFZUDdPc0s3V195RFByU28xWmNhempFZFRHSE9fSUZXMmtvSUI0OHlfcQ?oc=5",
+                "owner": "Pakistan Herald Publications",
+                "funding": "commercial",
+                "country": "PK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Dawn · Hindustan Times",
+          "sourceNames": [
+            "Dawn",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Pakistan Herald Publications",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "PK",
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/sports/football/bournemouth-made-to-wait-for-europa-league-last-16-place-ac-milan-cruise-101796954142959.html",
+          "summary": "Bournemouth dropped from first to fourth in the standings, one point behind new leaders Juventus",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Bournemouth dropped from first to fourth in the standings, one point behind new leaders Juventus",
+            "Marco Rose's Cherries saw their 12-match unbeaten run ended by Hull last weekend and they slipped to a second straight home defeat to lose their 100-per cent record in their maiden European campaign.",
+            "\"We didn't show the energy we had shown in other matches,\" midfielder Lewis Cook told TNT Sports."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The English club forged ahead in only the sixth minute as Eli Kroupi jinked inside a defender and slotted home his first goal of an injury-disrupted season.",
+              "Plzen equalised just 11 minutes later when Czech Republic international Christophe Kabongo tapped into an empty net after Patrik Hrosovsky's shot hit the post.",
+              "The home team restored their lead five minutes before half-time, though, through Amine Adli's leaping header."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/11/1600x900/logo/SOCCER-EUROPA-BOU-PLZ--50_1796954198857_tLCg_1796954204852_fTxi_dbbe0c0e-e605-4d14-8930-347cb1ae21b1_tAc7.JPG",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5xWE9xYUdwYkFKV3hpZm00R1FLT0xrRGFZUDdPc0s3V195RFByU28xWmNhempFZFRHSE9fSUZXMmtvSUI0OHlfcQ?oc=5",
+              "source": "Dawn",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/sports/football/bournemouth-made-to-wait-for-europa-league-last-16-place-ac-milan-cruise-101796954142959.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/11/1600x900/logo/SOCCER-EUROPA-BOU-PLZ--50_1796954198857_tLCg_1796954204852_fTxi_dbbe0c0e-e605-4d14-8930-347cb1ae21b1_tAc7.JPG"
+            }
+          ],
+          "published": "2026-12-11T01:57:52.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 7.5,
+          "articlePhotoError": "Dawn: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Bournemouth made to wait for Europa League last-16 place, AC Milan cruise”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Ex-NBA star Dwyane Wade’s son charged with attempted murder and animal cruelty in California",
+          "files": [
+            "data/editions/2026-12-11-midday/sports/1/slide-1.jpg",
+            "data/editions/2026-12-11-midday/sports/1/slide-2.jpg",
+            "data/editions/2026-12-11-midday/sports/1/slide-3.jpg",
+            "data/editions/2026-12-11-midday/sports/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/sports/1/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Bournemouth made to wait for Europa League last-16 place, AC Milan cruise",
+          "files": [
+            "data/editions/2026-12-11-midday/sports/2/slide-1.jpg",
+            "data/editions/2026-12-11-midday/sports/2/slide-2.jpg",
+            "data/editions/2026-12-11-midday/sports/2/slide-3.jpg",
+            "data/editions/2026-12-11-midday/sports/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/sports/2/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "Shahid Kapoor says boundaries between OTT and theatres are not real, come from ‘a place of insecurity’ among actors",
+          "display": "Shahid Kapoor says boundaries between OTT and theatres are not real, come from ‘a place of insecurity’ among actors",
+          "original": "Shahid Kapoor says boundaries between OTT and theatres are not real, come from ‘a place of insecurity’ among actors",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Shahid Kapoor says boundaries between OTT and theatres are not real, come from ‘a place of insecurity’ among actors",
+                "link": "https://www.hindustantimes.com/entertainment/bollywood/shahid-kapoor-says-boundaries-between-ott-and-theatres-are-not-real-come-from-a-place-of-insecurity-among-actors-shah-rukh-khan-amitabh-bachchan-101796954878116.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Shahid Kapoor on moving between films and streaming",
+                "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/dont-think-those-boundaries-are-real-shahid-kapoor-on-moving-between-films-and-streaming/articleshow/136643508.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “Shahid Kapoor on moving between films and streaming”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Times of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/entertainment/bollywood/shahid-kapoor-says-boundaries-between-ott-and-theatres-are-not-real-come-from-a-place-of-insecurity-among-actors-shah-rukh-khan-amitabh-bachchan-101796954878116.html",
+          "summary": "Shahid Kapoor took a dim view of actors who try to imagine boundaries between OTT and cinema, saying it all stems from insecurity.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Shahid Kapoor took a dim view of actors who try to imagine boundaries between OTT and cinema, saying it all stems from insecurity.",
+            "Actor Shahid Kapoor, who has been among the many mainstream Bollywood stars to have taken the leap into streaming in the recent years, has said that the perceived boundaries between cinema and OTT do not exist and are present only because of actors' insecurities.",
+            "Shahid has been a popular and successful name in Bollywood for over two decades."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "On Thursday, while speaking at the Amazon Sambhav Summit, he addressed the differences between the two mediums.",
+              "Explaining how the filmmakers had first pitched Farzi as a film before turning it into a streaming show, he said, “I don't think those boundaries are real, I think it comes from a place of insecurity when you're not very sure of yourself.”",
+              "Shahid likened shows to marathons, revealing that he finished season 2 of Farzi about five years after first taking it up."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/11/1600x900/logo/Shahid_Kapoor_1778242458929_1778242470377_1796958132273_uOQ5_2a7dfba4-a18a-4b9b-be1d-8727133e9a79_mZz5.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/entertainment/bollywood/shahid-kapoor-says-boundaries-between-ott-and-theatres-are-not-real-come-from-a-place-of-insecurity-among-actors-shah-rukh-khan-amitabh-bachchan-101796954878116.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/11/1600x900/logo/Shahid_Kapoor_1778242458929_1778242470377_1796958132273_uOQ5_2a7dfba4-a18a-4b9b-be1d-8727133e9a79_mZz5.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/dont-think-those-boundaries-are-real-shahid-kapoor-on-moving-between-films-and-streaming/articleshow/136643508.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136643533,imgsize-553220.cms"
+            }
+          ],
+          "published": "2026-12-11T05:11:44.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 7.65,
+          "photo": {
+            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/dont-think-those-boundaries-are-real-shahid-kapoor-on-moving-between-films-and-streaming/articleshow/136643508.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136643533,imgsize-553220.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Shahid Kapoor says boundaries between OTT and theatres are not real, come from ‘a place of insecurity’ among actors”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "Shahid Kapoor says boundaries between OTT and theatres are not real, come from ‘a place of insecurity’ among actors",
+          "files": [
+            "data/editions/2026-12-11-midday/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-11-midday/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-11-midday/entertainment/1/slide-3.jpg",
+            "data/editions/2026-12-11-midday/entertainment/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "China institute accused of spy links funds research across US, Europe",
+          "display": "China institute accused of spy links funds research across US, Europe",
+          "original": "EXCLUSIVE: China institute accused of spy links funds research across US, Europe",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "EXCLUSIVE: China institute accused of spy links funds research across US, Europe",
+                "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQbWU1bTkxY1VxZm5ZR1N1dmxWdjRfc2Vyek95YkxxT3pnVXFreGlOR2ZkZTlEUm9yRTBQajNrSEd0UXJkTEg5THNoNXJUTVNQQ19NSDhQVUFldGViR0FFa252OTdiczNRYzRodmQ2N1JJSzZKck1IVGZ6ZjhRbERYb183bVRBYkdyZy1kYUQxQUM2WTVvQlNadUhLTEoyaGttaEJoYzVLYmptczFieXJsVlFteEFDZFJPWXc?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters",
+          "sourceNames": [
+            "Reuters"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQbWU1bTkxY1VxZm5ZR1N1dmxWdjRfc2Vyek95YkxxT3pnVXFreGlOR2ZkZTlEUm9yRTBQajNrSEd0UXJkTEg5THNoNXJUTVNQQ19NSDhQVUFldGViR0FFa252OTdiczNRYzRodmQ2N1JJSzZKck1IVGZ6ZjhRbERYb183bVRBYkdyZy1kYUQxQUM2WTVvQlNadUhLTEoyaGttaEJoYzVLYmptczFieXJsVlFteEFDZFJPWXc?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQbWU1bTkxY1VxZm5ZR1N1dmxWdjRfc2Vyek95YkxxT3pnVXFreGlOR2ZkZTlEUm9yRTBQajNrSEd0UXJkTEg5THNoNXJUTVNQQ19NSDhQVUFldGViR0FFa252OTdiczNRYzRodmQ2N1JJSzZKck1IVGZ6ZjhRbERYb183bVRBYkdyZy1kYUQxQUM2WTVvQlNadUhLTEoyaGttaEJoYzVLYmptczFieXJsVlFteEFDZFJPWXc?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-11T06:32:56.000Z",
+          "topic": "science",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.45,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “China institute accused of spy links funds research across US, Europe”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "China institute accused of spy links funds research across US, Europe",
+          "files": [
+            "data/editions/2026-12-11-midday/science/1/slide-1.jpg",
+            "data/editions/2026-12-11-midday/science/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-midday/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-midday/science/1/alt.json",
+          "caption": "data/editions/2026-12-11-midday/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: \"Bihar children appeal to PM Modi to build a …\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Bihar govt to set up school in remote village after CM responds to children’s viral appeal”.",
+    "INDIA: \"Bihar children appeal to PM Modi to build a …\" looks like a story you already posted today (“Khan Sir seriously injured in Bihar road accident, to be airlifted to Delhi”). Posting it would be a second post about the same thing.",
+    "INDIA: \"‘An eye-opening experience’: Gukesh reveals …\" — The headline keeps this as somebody’s account; Press Trust of India states it as fact: “Gukesh reveals how conversation with Virat Kohli helped him fight through difficult phase”.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "BUSINESS: also carried by TradingView — not counted as corroboration.",
+    "BUSINESS: \"MMG may sell up to a third of Anglo's Brazil…\" — The headline keeps this as somebody’s account; Global Banking & Finance Review states it as fact: “MMG May Sell Stake in Anglo's Brazilian Nickel Business to Satisfy EU”.",
+    "SPORTS: \"Bournemouth made to wait for Europa League l…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
+    "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "ENTERTAINMENT: \"Shahid Kapoor says boundaries between OTT an…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Shahid Kapoor on moving between films and streaming”.",
+    "SCIENCE & HEALTH: \"China institute accused of spy links funds r…\" has only ONE newsroom behind it.",
+    "SCIENCE & HEALTH: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "Feeds that failed: gnews-sports: HTTP 429",
+    "12 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
