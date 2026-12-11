@@ -1,0 +1,464 @@
+{
+  "id": "2026-12-11-breaking-1201",
+  "kind": "breaking",
+  "builtAt": "2026-12-11T12:01:00.073Z",
+  "pool": 1781,
+  "feedErrors": [
+    "indian-express: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1781,
+    "published": 1,
+    "refused": 1520,
+    "consideredNotChosen": 260,
+    "byRule": {
+      "older than the window": {
+        "count": 1428,
+        "samples": [
+          {
+            "title": "Gadi Eisenkot is Israel's new PM – how could it change the country?",
+            "source": "BBC News"
+          },
+          {
+            "title": "India-Bangladesh water treaty set to expire with no deal in sight",
+            "source": "BBC News"
+          },
+          {
+            "title": "'We don't need cowardly public figures': China celebrities urged to condemn killing of New York chef",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cyclone lashes Maldives after triggering floods in Sri Lanka",
+            "source": "BBC News"
+          },
+          {
+            "title": "Canada has been quietly building its first ever foreign spy service, Carney says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Buyer of Princess Diana's $5.8m 'revenge dress' revealed",
+            "source": "BBC News"
+          },
+          {
+            "title": "Subject of 'real-life Truman Show' says TV hoax left him angry and embarrassed",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anthony Albanese reassures Australians after high profile cyber attacks",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 59,
+        "samples": [
+          {
+            "title": "Sections of huge medieval church are unearthed in Sudan",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "In Gaza, I dream of tomatoes and baby clothes",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "What is a US government shutdown?",
+            "source": "DW"
+          },
+          {
+            "title": "Huge medieval church unearthed in Sudan after centuries",
+            "source": "France 24"
+          },
+          {
+            "title": "Bye-bye, Bibi? In Israel, a Netanyahu comeback looks harder than ever",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Netanyahu is out of power, but Israel’s top political schemer is already plotting a comeback",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Iran threats loom over ex-Trump adviser John Bolton's impending prison term",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "El Niño has devastating impact on Chile's bees and honey producers",
+            "source": "The Straits Times"
+          }
+        ]
+      },
+      "not news": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "Iran’s 24-month Hormuz ban on ships visiting Israeli ports: What we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Explosion in central Kyiv provisionally classified as terrorist act – Europe live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Passport details of Blair, Johnson, Macron and royals including Harry and Meghan reportedly exposed in hack – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Explained | Will the RBI MPC continue with more rate hikes?",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Video: Hemant Soren, with Revanth Reddy, stopped by security and made to turn back",
+            "source": "India Today"
+          },
+          {
+            "title": "Rahul Gandhi Mathura Visit Live: Rahul Gandhi visits Vrindavan's Banke Bihari temple after Mathura rally",
+            "source": "India Today"
+          },
+          {
+            "title": "Best Astrologer in India Pandit Karkacharya Explains Why the True Value of Astrology Extends Beyond Accurate Predictions",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Explained | Will the RBI MPC continue with more rate hikes?",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Artificial intelligence",
+            "source": "AP News"
+          },
+          {
+            "title": "Deportes",
+            "source": "AP News"
+          },
+          {
+            "title": "NHL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Reframing Morocco: Fatna’s Story",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Midnight Hammer shines",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Guardian’s Anna Isaac named British journalist of the year",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Juan Serrato, Baptist Health on Supply Chain Management",
+            "source": "Supply Chain Digital"
+          },
+          {
+            "title": "El Niño 2026/27: NICD strengthens preparedness for potential public health impacts",
+            "source": "NICD"
+          },
+          {
+            "title": "ICC Cricket World Cup Qualifier Playoff 2026 – Nepal vs Jersey and Namibia vs Canada",
+            "source": "Cricket World"
+          },
+          {
+            "title": "ICC Cricket World Cup Qualifier Playoff 2026 – Uganda vs Kuwait and UAE vs Italy",
+            "source": "Cricket World"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "'Jinnah ji ko naman': Congress leader pays tribute to Pakistan founder at Rahul's Mathura rally, BJP reac",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Phone seized for 4 months, no charges, no ICC probe: The curious case of former Pakistan captain Mohammad",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Phone seized for 4 months, no charges, no ICC probe: The curious case of former Pakistan captain Mohammad",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Mint Explainer: Can you still use WhatsApp without your SIM card from 1 January?",
+            "source": "Mint"
+          },
+          {
+            "title": "50+ Bengaluru auto drivers allegedly lured to bike taxi union office, later find rides cancelled. What happened?",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Sumita Misra? Haryana’s senior-most IAS officer exempted from pre-retirement curbs ahead of Jan 2027 exit",
+            "source": "Mint"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | India And The Sweet Irony Of Cheering Dhurandhar, Then Falling For Dar-E-Nijaat",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "India’s port capacity rises to 2,818 million tonnes in 2025-26: Union Minister Sarbananda Sonowal",
+            "source": "News On AIR"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 32,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 0,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 39,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 26,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Car explosion kills 4 in central Kyiv; police launch ‘terror’ probe",
+          "display": "Car explosion kills 4 in central Kyiv; police launch ‘terror’ probe",
+          "original": "Car explosion kills 4 in central Kyiv; police launch ‘terror’ probe",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Car explosion kills 4 in central Kyiv; police launch ‘terror’ probe",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3V3T3VMTHI4a1lCSjdqMmNBNk1RMzdPVG95VXE5Ynl0YklqNnlSRnIwNkx0T3ZaSjczeEhsZU5nRkFOWlhCaFRQa2dteTB4QlZqbmJEMXd6VVRaamFrZDA5Zk9UT095eWVvekFpdm5JcmdEOHdEbDdldlAyWGZxeWJpZ1h1MlBKbkowXzVqMjlHemtURHFVdFZCZDNUdm9kSHNZd3czRGVZX2o1c3pMZ3dzWDBvbndlT0dsdHRLTm9pRVF6eVE?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Four killed in Kyiv car blast, Russian strikes hit Ukraine power grid",
+                "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMU1KYk95V0tLdEVTTDZkd0wxNVJ5TUh1X2xfTnkzd21BRFNUTjZVQWt3dDZ1Smt5Vk9NMmpCZzVncndlUl9qemEtSGZmUzRIRjMwWkVFczA2cDRNaWtuaTdWVy1TMURMaXdoazBjLXRINHZIbG1RLUtYN3Bnb2MyRXJFMTFIdjJTOE54THE2NkxjUUpXSVIwazlJUnJnQQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Car explosion kills 4 in central Kyiv",
+                "link": "https://www.scmp.com/news/world/europe/article/3377767/car-explosion-kills-4-central-kyiv",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The second card says “terrorist” — a label, not a description. It is the outlet’s word."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Hindustan Times · South China Morning Post",
+          "sourceNames": [
+            "Reuters",
+            "Hindustan Times",
+            "South China Morning Post"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "HT Media / KK Birla family",
+            "Alibaba Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "IN",
+            "HK"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3V3T3VMTHI4a1lCSjdqMmNBNk1RMzdPVG95VXE5Ynl0YklqNnlSRnIwNkx0T3ZaSjczeEhsZU5nRkFOWlhCaFRQa2dteTB4QlZqbmJEMXd6VVRaamFrZDA5Zk9UT095eWVvekFpdm5JcmdEOHdEbDdldlAyWGZxeWJpZ1h1MlBKbkowXzVqMjlHemtURHFVdFZCZDNUdm9kSHNZd3czRGVZX2o1c3pMZ3dzWDBvbndlT0dsdHRLTm9pRVF6eVE?oc=5",
+          "summary": "An explosion in the centre of Kyiv on Friday left four people dead, the Ukrainian capital’s police and mayor said, in an incident that prosecutors are investigating as a “terrorist attack”.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "An explosion in the centre of Kyiv on Friday left four people dead, the Ukrainian capital’s police and mayor said, in an incident that prosecutors are investigating as a “terrorist attack”.",
+            "“Four people were killed in an explosion involving a car in the centre of Kyiv,” Mayor Vitali Klitschko said, with the police confirming the toll.",
+            "The blast shattered the windows of a nearby business centre, while police had cordoned off the area, located in a popular part of Kyiv near embassies and restaurants."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The explosion took place during a Russian air attack on the country, which has been battling a Russian invasion for nearly five years.",
+              "Shortly after the blast, a high-level air raid alert was announced over Kyiv.",
+              "There have been several attacks involving car bombs since the start of Moscow's invasion, most of them targeting officials or pro-Kremlin figures inside Russia."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbndnY3VLazZ5OElvclRPN3dSdjdZUE9KLUMyVVZBZE9UR3B0eFhEU19kTzJIVzgtWnEyQ1hxVjNGQy0zSmMxeHpMNE1KX01HR1pZRlZJRkdmWnpKOTZGY0ZidkNmWW93dUpoNlhUWWg1Ul9kR2sxYXpEUVpUVTgtMGRURTdEWUZ3dTc0RnczQ2NuZzhFRVlIT1hNMA?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMU1KYk95V0tLdEVTTDZkd0wxNVJ5TUh1X2xfTnkzd21BRFNUTjZVQWt3dDZ1Smt5Vk9NMmpCZzVncndlUl9qemEtSGZmUzRIRjMwWkVFczA2cDRNaWtuaTdWVy1TMURMaXdoazBjLXRINHZIbG1RLUtYN3Bnb2MyRXJFMTFIdjJTOE54THE2NkxjUUpXSVIwazlJUnJnQQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3V3T3VMTHI4a1lCSjdqMmNBNk1RMzdPVG95VXE5Ynl0YklqNnlSRnIwNkx0T3ZaSjczeEhsZU5nRkFOWlhCaFRQa2dteTB4QlZqbmJEMXd6VVRaamFrZDA5Zk9UT095eWVvekFpdm5JcmdEOHdEbDdldlAyWGZxeWJpZ1h1MlBKbkowXzVqMjlHemtURHFVdFZCZDNUdm9kSHNZd3czRGVZX2o1c3pMZ3dzWDBvbndlT0dsdHRLTm9pRVF6eVE?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null,
+              "article": "https://www.hindustantimes.com/world-news/car-explosion-kills-4-in-central-kyiv-police-launch-terror-probe-101796988104844.html"
+            },
+            {
+              "link": "https://www.scmp.com/news/world/europe/article/3377767/car-explosion-kills-4-central-kyiv",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/d529cee1-7852-4569-9086-dbf06e6baa48_97d6b2e8.jpg?itok=53n1D1mi&v=1796986546"
+            }
+          ],
+          "published": "2026-12-11T11:28:10.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 17.05,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/europe/article/3377767/car-explosion-kills-4-central-kyiv",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/d529cee1-7852-4569-9086-dbf06e6baa48_97d6b2e8.jpg?itok=53n1D1mi&v=1796986546",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Car explosion kills 4 in central Kyiv; police launch ‘terror’ probe”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Car explosion kills 4 in central Kyiv; police launch ‘terror’ probe",
+          "files": [
+            "data/editions/2026-12-11-breaking-1201/world/1/slide-1.jpg",
+            "data/editions/2026-12-11-breaking-1201/world/1/slide-2.jpg",
+            "data/editions/2026-12-11-breaking-1201/world/1/slide-3.jpg",
+            "data/editions/2026-12-11-breaking-1201/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-breaking-1201/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-breaking-1201/world/1/alt.json",
+          "caption": "data/editions/2026-12-11-breaking-1201/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Car explosion kills 4 in central Kyiv; polic…\" — The second card says “terrorist” — a label, not a description. It is the outlet’s word.",
+    "Feeds that failed: indian-express: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
