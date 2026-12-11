@@ -123,3 +123,76 @@ jobs:
               });
               core.info(`opened issue #${created.number}`);
             }
+
+      # The Facebook Page has a key of its own (lib/facebook.mjs), good for
+      # sixty days once extended. When it lapses the Instagram post still
+      # goes out and the Page silently gets nothing — so it is watched the
+      # same way, with its own reminder. Read here to be asked how long it
+      # lasts; nothing in this workflow can post.
+      - name: Check the Facebook key
+        id: fb
+        env:
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+        run: |
+          set +e
+          OUT=$(node automation/token-check.mjs --key FB_ACCESS_TOKEN --warn-days 14)
+          set -e
+          echo "$OUT"
+          echo "state=$(echo "$OUT" | grep '^state=' | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+          {
+            echo 'message<<EOF'
+            echo "$OUT" | grep -v '^state=' | grep -v '^days='
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the Facebook reminder
+        uses: actions/github-script@v7
+        env:
+          STATE:   ${{ steps.fb.outputs.state }}
+          MESSAGE: ${{ steps.fb.outputs.message }}
+        with:
+          script: |
+            const state = process.env.STATE;
+            const message = (process.env.MESSAGE || '').trim();
+            const LABEL = 'facebook-key-expiry';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: LABEL,
+            });
+            const existing = open[0];
+            if (state === 'ok' || state === 'skipped') {
+              if (existing) {
+                await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
+                  issue_number: existing.number, body: `✅ Sorted — ${message}` });
+                await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo,
+                  issue_number: existing.number, state: 'closed' });
+              }
+              core.info(message || 'nothing to do');
+              return;
+            }
+            if (state === 'unknown' || !state) { core.warning(`Could not check the Facebook key: ${message}`); return; }
+            const urgent = state === 'invalid';
+            const title = urgent
+              ? '🔴 Facebook key has stopped working — posts are not reaching the Page'
+              : '🟠 Facebook key expires soon';
+            const body = [
+              message.replace(/\bThe token\b/g, 'The Facebook key').replace(/\bthe token\b/g, 'the Facebook key'),
+              '',
+              '### Renew it (about five minutes, on a computer)',
+              '1. Open <https://developers.facebook.com/tools/explorer>',
+              '2. **Meta App**: dailyvolex. Tick `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`.',
+              '3. **Get Token** → **Get User Access Token** → in the Facebook window tick the **Daily Volex** Page → Continue → Save → Got it.',
+              '4. Click the small **ⓘ** beside the key → **Open in Access Token Tool** → **Extend Access Token** → copy the new key.',
+              '5. Repo → Settings → Secrets and variables → Actions → pencil beside **FB_ACCESS_TOKEN** → paste → **Update secret**.',
+              '6. Actions → **Instagram token check** → *Run workflow* to confirm; this issue closes itself.',
+              '',
+              urgent
+                ? '_Instagram is not affected: posts still go out there. Only the Facebook Page is missing them until this is renewed._'
+                : '_Posts keep going to both until it expires. Instagram is not affected either way._',
+            ].join('\n');
+            if (existing) {
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, title, body });
+              core.info(`updated issue #${existing.number}`);
+            } else {
+              const { data: created } = await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: [LABEL] });
+              core.info(`opened issue #${created.number}`);
+            }

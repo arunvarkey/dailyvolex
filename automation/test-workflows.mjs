@@ -84,7 +84,7 @@ ok('the Facebook Page has a key of its own and no step of its own: the one step 
     && secretSteps.length === 1 && /publish\.mjs --plan/.test(secretSteps[0].run || '');
 })());
 ok('no other workflow is given the Facebook key, and its check reads it and nothing more', fs.readdirSync(join(ROOT, '.github/workflows'))
-  .filter(f => !['approve.yml', 'facebook-check.yml'].includes(f))
+  .filter(f => !['approve.yml', 'facebook-check.yml', 'token-check.yml'].includes(f))
   .every(f => !/FB_ACCESS_TOKEN/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8')))
   && (fs.readFileSync(join(ROOT, '.github/workflows/facebook-check.yml'), 'utf8').match(/secrets\.FB_ACCESS_TOKEN/g) || []).length === 1);
 /* Threads is another service with a key of its own (lib/threads.mjs), so it
@@ -108,6 +108,17 @@ ok('the Threads check reads and cannot post', (() => {
 ok('no other workflow is given the Threads key', fs.readdirSync(join(ROOT, '.github/workflows'))
   .filter(f => !['approve.yml', 'threads-check.yml'].includes(f))
   .every(f => !/THREADS_/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'))));
+/* The weekly check watches the Page's key as it watches Instagram's: it asks
+   how long the key lasts and opens a reminder, and it can write to issues
+   and to nothing else. */
+ok('the weekly check is handed the Facebook key to ask how long it lasts, and cannot post or write to the repository', (() => {
+  const text = fs.readFileSync(join(ROOT, '.github/workflows/token-check.yml'), 'utf8');
+  const script = fs.readFileSync(join(ROOT, 'automation/token-check.mjs'), 'utf8');
+  return (text.match(/secrets\.FB_ACCESS_TOKEN/g) || []).length === 1 && /--key FB_ACCESS_TOKEN/.test(text)
+    && !/publish\.mjs/.test(text) && !/contents:\s*write/.test(text) && /issues: write/.test(text)
+    && /facebook-key-expiry/.test(text) && /Instagram is not affected/.test(text)
+    && !/method:\s*'POST'/.test(script) && /KEYS\.includes/.test(script);
+})());
 ok('the Facebook check reads and cannot post', (() => {
   const text = fs.readFileSync(join(ROOT, '.github/workflows/facebook-check.yml'), 'utf8');
   const script = fs.readFileSync(join(ROOT, 'automation/facebook-check.mjs'), 'utf8');

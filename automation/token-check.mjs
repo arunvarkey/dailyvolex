@@ -76,11 +76,17 @@ export async function checkToken(token, { warnDays = 21 } = {}) {
 
 async function main() {
   const warnDays = Math.max(1, parseInt(arg('warn-days', '21'), 10) || 21);
-  const token = process.env.IG_ACCESS_TOKEN;
+  /* Which key: Instagram's, unless another is named. The Facebook Page has
+     one of its own since 2026-12-11 (FB_ACCESS_TOKEN), good for sixty days
+     like any other, and a key that lapses unnoticed is the failure this
+     file exists for. Only these names are read. */
+  const KEYS = ['IG_ACCESS_TOKEN', 'FB_ACCESS_TOKEN'];
+  const key = KEYS.includes(arg('key', '')) ? arg('key', '') : 'IG_ACCESS_TOKEN';
+  const token = process.env[key];
 
   if (!token) {
     console.log('state=skipped');
-    console.log('No IG_ACCESS_TOKEN set yet — nothing to check.');
+    console.log(`No ${key} set yet — nothing to check.`);
     return 0;
   }
 
