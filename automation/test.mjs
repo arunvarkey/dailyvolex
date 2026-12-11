@@ -4402,7 +4402,10 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
   const items = [
     { title: 'Congress leader says Jinnah naman a slip of tongue; BJP hits out', source: 'Hindustan Times' },
     { title: 'BJP slams Congress over Jinnah remark at rally', source: 'News18' },
-    { title: 'EPFO raises PF interest rate to 8.5% for 2026-27', source: 'Mint' }];
+    { title: 'EPFO raises PF interest rate to 8.5% for 2026-27', source: 'Mint' },
+    // Not newsrooms: an aggregator, and Google's own list read back.
+    { title: 'Jinnah remark row: BJP and Congress trade barbs', source: 'Google News' },
+    { title: 'Glenn Phillips', source: 'Google Trends' }];
   const m = T.matchTrends([{ name: 'Jinnah', on: 'X', rank: 1 }, { name: 'Glenn Phillips', on: 'X', rank: 2 },
     { name: '#PDA_40हजार_सालाना', on: 'X', rank: 3 }, ...g], { items, offered });
   ok('each trend says whether it is on offer, reported but not offered, reported by no newsroom read, or cannot be matched',

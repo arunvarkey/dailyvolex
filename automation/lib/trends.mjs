@@ -17,7 +17,7 @@
  */
 
 import { keyWords } from './select.mjs';
-import { canonicalSource } from './outlets.mjs';
+import { canonicalSource, isRepublisher } from './outlets.mjs';
 
 export const TRENDS = {
   x: { url: 'https://getdaytrends.com/india/', label: 'X' },
@@ -116,8 +116,12 @@ export function matchTrends(trends, { items = [], offered = [] } = {}) {
     const news = t.news || [];
     const fits = h => (words && about(h, words)) || news.some(n => sameStory(h, n));
     const newsrooms = new Set();
-    for (const it of items)
-      if (fits(it.title)) newsrooms.add(canonicalSource(it.publisher || it.source || ''));
+    for (const it of items) {
+      // An aggregator, a platform or Google's own list is not a newsroom.
+      const pub = it.publisher || it.source || '';
+      if (!pub || isRepublisher(pub) || /^google/i.test(pub)) continue;
+      if (fits(it.title)) newsrooms.add(canonicalSource(pub));
+    }
     newsrooms.delete('');
     const onOffer = offered.filter(o => [o.headline, ...(o.titles || [])].some(fits))
       .map(o => ({ edition: o.edition, post: o.post, headline: o.headline }));
