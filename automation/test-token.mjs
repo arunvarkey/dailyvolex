@@ -67,6 +67,16 @@ stub(u => u.includes('debug_token') ? json({data:{is_valid:false, error:{message
 r = await checkToken('SECRETTOKEN123');
 ok('a bare token quoted in an API error is redacted', !/SECRETTOKEN123/.test(JSON.stringify(r)), JSON.stringify(r));
 
+// a Threads key is asked of Threads, not of Facebook's graph
+{ const { GRAPH_OF } = await import('./token-check.mjs');
+  const asked = [];
+  stub(u => { asked.push(u); return u.includes('debug_token') ? json({data:{is_valid:true, expires_at:days(59)}}) : json({},404); });
+  r = await checkToken('tok', { graph: GRAPH_OF.THREADS_ACCESS_TOKEN });
+  ok('a Threads key is asked of Threads and reads its days', r.state==='ok' && asked.length>0
+    && asked.every(u => u.startsWith('https://graph.threads.net/')), asked.join(' '));
+  ok('the Facebook and Instagram keys are still asked of Facebook', GRAPH_OF.IG_ACCESS_TOKEN.startsWith('https://graph.facebook.com/')
+    && GRAPH_OF.FB_ACCESS_TOKEN === GRAPH_OF.IG_ACCESS_TOKEN); }
+
 globalThis.fetch = realFetch;
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail?1:0);

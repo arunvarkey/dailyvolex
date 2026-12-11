@@ -106,7 +106,7 @@ ok('the Threads check reads and cannot post', (() => {
     && !/method:\s*'POST'|postToThreads|\bpost\(|threads_publish\b|\/threads['`]/.test(script);
 })());
 ok('no other workflow is given the Threads key', fs.readdirSync(join(ROOT, '.github/workflows'))
-  .filter(f => !['approve.yml', 'threads-check.yml'].includes(f))
+  .filter(f => !['approve.yml', 'threads-check.yml', 'token-check.yml'].includes(f))
   .every(f => !/THREADS_/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'))));
 /* The weekly check watches the Page's key as it watches Instagram's: it asks
    how long the key lasts and opens a reminder, and it can write to issues
@@ -118,6 +118,15 @@ ok('the weekly check is handed the Facebook key to ask how long it lasts, and ca
     && !/publish\.mjs/.test(text) && !/contents:\s*write/.test(text) && /issues: write/.test(text)
     && /facebook-key-expiry/.test(text) && /Instagram is not affected/.test(text)
     && !/method:\s*'POST'/.test(script) && /KEYS\.includes/.test(script);
+})());
+/* And the Threads key, asked of Threads, with a reminder of its own — the
+   key the weekly check is handed, once, and nothing it can post with. */
+ok('the weekly check is handed the Threads key to ask how long it lasts, and cannot post or write to the repository', (() => {
+  const text = fs.readFileSync(join(ROOT, '.github/workflows/token-check.yml'), 'utf8');
+  return (text.match(/secrets\.THREADS_ACCESS_TOKEN/g) || []).length === 1 && /--key THREADS_ACCESS_TOKEN/.test(text)
+    && !/secrets\.THREADS_USER_ID/.test(text)
+    && /threads-key-expiry/.test(text) && /Only Threads is missing them/.test(text)
+    && !/publish\.mjs/.test(text) && !/contents:\s*write/.test(text);
 })());
 ok('the Facebook check reads and cannot post', (() => {
   const text = fs.readFileSync(join(ROOT, '.github/workflows/facebook-check.yml'), 'utf8');

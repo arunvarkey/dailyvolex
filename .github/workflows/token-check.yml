@@ -196,3 +196,72 @@ jobs:
               const { data: created } = await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: [LABEL] });
               core.info(`opened issue #${created.number}`);
             }
+
+      # Threads has a key of its own too (THREADS_ACCESS_TOKEN, item 21),
+      # asked of Threads. Same shape, its own reminder.
+      - name: Check the Threads key
+        id: threads
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          set +e
+          OUT=$(node automation/token-check.mjs --key THREADS_ACCESS_TOKEN --warn-days 14)
+          set -e
+          echo "$OUT"
+          echo "state=$(echo "$OUT" | grep '^state=' | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+          {
+            echo 'message<<EOF'
+            echo "$OUT" | grep -v '^state=' | grep -v '^days='
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the Threads reminder
+        uses: actions/github-script@v7
+        env:
+          STATE:   ${{ steps.threads.outputs.state }}
+          MESSAGE: ${{ steps.threads.outputs.message }}
+        with:
+          script: |
+            const state = process.env.STATE;
+            const message = (process.env.MESSAGE || '').trim();
+            const LABEL = 'threads-key-expiry';
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: LABEL,
+            });
+            const existing = open[0];
+            if (state === 'ok' || state === 'skipped') {
+              if (existing) {
+                await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
+                  issue_number: existing.number, body: `✅ Sorted — ${message}` });
+                await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo,
+                  issue_number: existing.number, state: 'closed' });
+              }
+              core.info(message || 'nothing to do');
+              return;
+            }
+            if (state === 'unknown' || !state) { core.warning(`Could not check the Threads key: ${message}`); return; }
+            const urgent = state === 'invalid';
+            const title = urgent
+              ? '🔴 Threads key has stopped working — posts are not reaching Threads'
+              : '🟠 Threads key expires soon';
+            const body = [
+              message.replace(/\bThe token\b/g, 'The Threads key').replace(/\bthe token\b/g, 'the Threads key'),
+              '',
+              '### Renew it (about five minutes, on a computer)',
+              '1. Open <https://developers.facebook.com/apps> → **dailyvolex** → **Use cases**.',
+              '2. Beside **Access the Threads API** → **Customise** → the **Settings** tab.',
+              '3. At the bottom, beside **daily_volex** → **Generate Access Token** → log in to Threads → **Allow** → copy the key.',
+              '4. Repo → Settings → Secrets and variables → Actions → pencil beside **THREADS_ACCESS_TOKEN** → paste → **Update secret**.',
+              '5. Actions → **Instagram token check** → *Run workflow* to confirm; this issue closes itself.',
+              '',
+              urgent
+                ? '_Instagram is not affected: posts still go out there. Only Threads is missing them until this is renewed._'
+                : '_Posts keep going to Threads until it expires. Instagram is not affected either way._',
+            ].join('\n');
+            if (existing) {
+              await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, title, body });
+              core.info(`updated issue #${existing.number}`);
+            } else {
+              const { data: created } = await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: [LABEL] });
+              core.info(`opened issue #${created.number}`);
+            }

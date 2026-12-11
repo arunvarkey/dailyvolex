@@ -1366,6 +1366,25 @@ is built, tested when it is, and written up here when it lands.
     is the same shape (item 21). Next: the weekly key check should warn for
     this key and the Threads one as it does for Instagram's.
 
+24. **Threads switched on, and a key reaches only what is approved after it
+    (2026-12-11).** The owner made the Threads profile from Instagram, added
+    `threads_content_publish` in the app's "Access the Threads API" use case
+    (it was offered — no second app was needed), invited daily_volex as a
+    Threads Tester and accepted in the Threads app, made the key at the
+    bottom of that use case's Settings tab and saved it as
+    `THREADS_ACCESS_TOKEN`. The check said: @daily_volex, has
+    `threads_basic` and `threads_content_publish`, good for 59 days, 0 of
+    250 posts used. So the dashboard's key is already the long one: no
+    exchange step. *Found the same hour:* two posts approved at 9.30, before
+    either key was saved, went out at 11.30 and 11.45 to Instagram only —
+    the 11.45 job started after the key was saved and was still handed an
+    empty `THREADS_ACCESS_TOKEN`. A waiting run is handed the keys that
+    existed when it was approved, not when it posts. So "the next approval"
+    is the first that can reach a new service, and that is what the owner is
+    told. The weekly key check now asks Threads about the Threads key
+    (`GRAPH_OF` in `token-check.mjs`) and keeps a reminder of its own
+    (`threads-key-expiry`), with the renewal steps as the owner did them.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

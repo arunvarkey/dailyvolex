@@ -16,6 +16,11 @@
  */
 
 const GRAPH = 'https://graph.facebook.com/v21.0';
+/* Threads keys are asked of Threads, which answers the same two questions
+   (debug_token, me) in the same shape. A Threads key shown to Facebook's
+   graph is simply refused, which would read as "not usable". */
+const THREADS = 'https://graph.threads.net/v1.0';
+export const GRAPH_OF = { IG_ACCESS_TOKEN: GRAPH, FB_ACCESS_TOKEN: GRAPH, THREADS_ACCESS_TOKEN: THREADS };
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);
@@ -39,10 +44,10 @@ function redact(s, token) {
   return out;
 }
 
-export async function checkToken(token, { warnDays = 21 } = {}) {
+export async function checkToken(token, { warnDays = 21, graph = GRAPH } = {}) {
   // debug_token gives the real expiry. It accepts the token itself as the
   // inspecting credential for tokens issued by the same app.
-  const dbg = await getJson(`${GRAPH}/debug_token?input_token=${encodeURIComponent(token)}`
+  const dbg = await getJson(`${graph}/debug_token?input_token=${encodeURIComponent(token)}`
     + `&access_token=${encodeURIComponent(token)}`);
 
   if (dbg.ok && dbg.json?.data) {
@@ -65,7 +70,7 @@ export async function checkToken(token, { warnDays = 21 } = {}) {
 
   // debug_token refused. Fall back to asking whether the token works at all,
   // which at least separates "dead" from "cannot tell".
-  const me = await getJson(`${GRAPH}/me?fields=id&access_token=${encodeURIComponent(token)}`);
+  const me = await getJson(`${graph}/me?fields=id&access_token=${encodeURIComponent(token)}`);
   if (me.ok && me.json?.id)
     return { state: 'unknown', detail: 'the token works, but its expiry could not be read' };
   if (me.status === 400 || me.status === 401)
@@ -79,8 +84,9 @@ async function main() {
   /* Which key: Instagram's, unless another is named. The Facebook Page has
      one of its own since 2026-12-11 (FB_ACCESS_TOKEN), good for sixty days
      like any other, and a key that lapses unnoticed is the failure this
-     file exists for. Only these names are read. */
-  const KEYS = ['IG_ACCESS_TOKEN', 'FB_ACCESS_TOKEN'];
+     file exists for. Threads has one too (THREADS_ACCESS_TOKEN, saved the
+     same day), asked of Threads. Only these names are read. */
+  const KEYS = Object.keys(GRAPH_OF);
   const key = KEYS.includes(arg('key', '')) ? arg('key', '') : 'IG_ACCESS_TOKEN';
   const token = process.env[key];
 
@@ -92,7 +98,7 @@ async function main() {
 
   let result;
   try {
-    result = await checkToken(token, { warnDays });
+    result = await checkToken(token, { warnDays, graph: GRAPH_OF[key] });
   } catch (err) {
     // A network wobble must not raise a false alarm about the token.
     result = { state: 'unknown', detail: redact(err.message, token) };
