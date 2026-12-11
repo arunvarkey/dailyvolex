@@ -857,7 +857,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CCTV captures Vandalur tiger's movement moments before being hit by tranquilliser dart”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CCTV captures Vandalur tiger's movement moments before being hit by tranquilliser dart”.",
+          "withdrawn": "The same story is on offer, with a picture, as 'Escaped Indian tiger beats drones, elephants, tranquiliser'"
         },
         {
           "headline": "Bihar govt to set up school in remote village after CM responds to children’s viral appeal",
@@ -1759,9 +1760,9 @@
           "withdrawn": "An explainer of the scheme already on offer as 'BJP's Pre-Poll Bonanza For UP'; one event, told twice"
         },
         {
-          "headline": "‘PM Modi’s Canada Visit Will Make Ties Stronger’: Ex-Envoy Sanjay Kumar Verma Discusses Nijjar Case, Trade Deal And More",
-          "display": "‘PM Modi’s Canada Visit Will Make Ties Stronger’: Ex-Envoy Sanjay Kumar Verma Discusses Nijjar Case, Trade Deal And More",
-          "original": "‘PM Modi’s Canada Visit Will Make Ties Stronger’: Ex-Envoy Sanjay Kumar Verma Discusses Nijjar Case, Trade Deal And More",
+          "headline": "Modi’s Canada visit marks new chapter in ties as countries seek trade deal",
+          "display": "Modi’s Canada visit marks new chapter in ties as countries seek trade deal",
+          "original": "Modi’s Canada visit marks new chapter in ties as countries seek trade deal",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -1776,7 +1777,7 @@
                 "owner": "Reliance Industries",
                 "funding": "conglomerate",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -1788,7 +1789,7 @@
                 "owner": "Mediacorp (Temasek, Singapore state investor)",
                 "funding": "state",
                 "country": "SG",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -1810,7 +1811,7 @@
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "NDTV · CNA · News18",
+          "source": "CNA",
           "sourceNames": [
             "NDTV",
             "CNA",
@@ -1837,20 +1838,18 @@
           "shareReasons": [
             "it happened where the readers are"
           ],
-          "link": "https://www.news18.com/india/pm-modis-canada-visit-will-make-ties-stronger-ex-envoy-sanjay-kumar-verma-discusses-nijjar-case-trade-deal-and-more-ws-klrt-10462584.html",
+          "link": "https://www.channelnewsasia.com/asia/india-modi-canada-visit-mark-carney-trade-deal-6710086",
           "summary": "India and Canada are seeking closer cooperation on trade, energy and defence after years of diplomatic tensions, even as differences over Sikh separatism and allegations of foreign interference persist.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "India and Canada are seeking closer cooperation on trade, energy and defence after years of diplomatic tensions, even as differences over Sikh separatism and allegations of foreign interference persist.",
-            "Indian Prime Minister Narendra Modi is set to make his first bilateral visit to Canada since 2015, as the two countries rebuild relations after years of diplomatic tensions.",
-            "The two countries are seeking closer cooperation on trade, energy and defence as both face mounting tariff pressure from the United States."
+            "Indian Prime Minister Narendra Modi is set to make his first bilateral visit to Canada since 2015, as the two countries rebuild relations after years of diplomatic tensions."
           ],
           "readFrom": "CNA",
           "more": [
             [
               "Modi will visit Toronto on Friday (Dec 11) before holding talks with Canadian Prime Minister Mark Carney in Ottawa on Saturday.",
-              "High on the agenda is a proposed Comprehensive Economic Partnership Agreement (CEPA), with the two leaders expected to announce the conclusion of talks on Saturday.",
-              "India rejected the accusation, calling it absurd."
+              "High on the agenda is a proposed Comprehensive Economic Partnership Agreement (CEPA), with the two leaders expected to announce the conclusion of talks on Saturday."
             ]
           ],
           "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/PM-Modi-Carney-2026-12-86497b1c7234b58b2fe4c82e4e082245-1200x800.png",
@@ -1882,21 +1881,14 @@
           "tier": "significant",
           "score": 13.3,
           "addedAt": "2026-12-11T10:01:07.752Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-14.jpg",
-            "credit": "Photo: CNA",
-            "license": "publisher",
-            "pageUrl": "https://www.channelnewsasia.com/asia/india-modi-canada-visit-mark-carney-trade-deal-6710086",
-            "query": "(the feed)",
-            "url": "https://dam.mediacorp.sg/image/upload/s--0whuNecn--/c_crop,h_562,w_1000,x_0,y_24/fl_relative,g_south_east,l_one-cms:core:watermark:ap_data-1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/Canada_India_Modi_Visit_3_45.jpg?itok=ATDYgDbh",
-            "size": "830×468",
-            "edge": 830,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘PM Modi’s Canada Visit Will Make Ties Stronger’: Ex-Envoy Sanjay Kumar Verma Discusses Nijjar Case, Trade Deal And More”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Modi’s Canada visit marks new chapter in ties as countries seek trade deal”.",
+          "revised": 2,
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "Himachal Pradesh HC asks State to submit plan to clear around 2.60 lakh pending traffic challans",
@@ -1966,10 +1958,9 @@
           ],
           "passOn": true,
           "link": "https://www.thehindu.com/news/national/himachal-pradesh/himachal-pradesh-hc-asks-state-to-submit-plan-to-clear-around-260-lakh-pending-traffic-challans/article71803502.ece",
-          "summary": "The High Court had earlier examined the Uttar Pradesh model, which provides for closure of old challan cases without further legal proceedings",
-          "summaryFrom": "standfirst",
+          "summary": "A division Bench comprising Chief Justice G.S. Sandhawalia and Justice Jia Lal Bhardwaj was informed on Thursday (December 10, 2026) that 1,96,871 challans were pending in 11 district courts.",
+          "summaryFrom": "article",
           "details": [
-            "The High Court had earlier examined the Uttar Pradesh model, which provides for closure of old challan cases without further legal proceedings",
             "A division Bench comprising Chief Justice G.S. Sandhawalia and Justice Jia Lal Bhardwaj was informed on Thursday (December 10, 2026) that 1,96,871 challans were pending in 11 district courts.",
             "Furthermore, as of October 31, 2024, there were 39,855 pending challans in the Solan virtual court and 23,477 in the Baddi virtual court."
           ],
@@ -1977,8 +1968,7 @@
           "more": [
             [
               "The affidavit identified delays or failure in serving summons and the non-availability of physical copies of challans in courts as major reasons for the pendency.",
-              "The District and Sessions Judges suggested considering the disposal of older challans under Section 258 of the Code of Criminal Procedure (CrPC) and referring cases to pre-Lok Adalats.",
-              "During the hearing, the State Government informed the court about amendments introduced by the Centre."
+              "The District and Sessions Judges suggested considering the disposal of older challans under Section 258 of the Code of Criminal Procedure (CrPC) and referring cases to pre-Lok Adalats."
             ]
           ],
           "feedImage": "https://th-i.thgim.com/public/incoming/ntan8v/article71803510.ece/alternates/LANDSCAPE_1200/iStock-1319771938%201.jpg",
@@ -2000,21 +1990,14 @@
           "tier": "notable",
           "score": 10.5,
           "addedAt": "2026-12-11T10:01:07.752Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-15.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/national/himachal-pradesh/himachal-pradesh-hc-asks-state-to-submit-plan-to-clear-around-260-lakh-pending-traffic-challans/article71803502.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/ntan8v/article71803510.ece/alternates/LANDSCAPE_1200/iStock-1319771938%201.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Himachal Pradesh HC asks State to submit plan to clear around 2.60 lakh pending traffic challans”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Himachal Pradesh HC asks State to submit plan to clear around 2.60 lakh pending traffic challans”.",
+          "revised": 2,
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "Internally displaced persons in Manipur to get postal ballot option in Assembly polls: CEC Gyanesh Kumar",
@@ -2085,19 +2068,17 @@
           ],
           "beatPick": true,
           "link": "https://www.thehindu.com/news/national/manipur/internally-displaced-persons-in-manipur-to-get-postal-ballot-option-in-assembly-polls-cec-gyanesh-kumar/article71803425.ece",
-          "summary": "The bench is on a two-day visit to review preparations for the first assembly elections in the state since ethnic strife erupted in May 2023.",
-          "summaryFrom": "standfirst",
+          "summary": "The CEC said arrangements will be made to ensure a violence-free election is conducted in the state.",
+          "summaryFrom": "article",
           "details": [
-            "The bench is on a two-day visit to review preparations for the first assembly elections in the state since ethnic strife erupted in May 2023.",
+            "The CEC said arrangements will be made to ensure a violence-free election is conducted in the state.",
             "Every internally displaced person who is an elector in violence-hit Manipur will be allowed to exercise their right to vote in the assembly elections scheduled for early next year, Chief Election Commissioner (CEC) Gyanesh Kumar said on Friday.",
             "Such persons will be required to submit form 12D, irrespective of where they are currently staying, Kumar said."
           ],
           "readFrom": "Hindustan Times",
           "more": [
             [
-              "Filled mostly by senior citizens, persons with disabilities etc.",
-              "Form 12D is the application used to opt for a postal ballot.",
-              "The CEC said arrangements will be made to ensure a violence-free election is conducted in the state."
+              "Form 12D is the application used to opt for a postal ballot."
             ]
           ],
           "feedImage": "https://th-i.thgim.com/public/incoming/vavlnj/article71803464.ece/alternates/LANDSCAPE_1200/PTI12_11_2026_000113B.jpg",
@@ -2133,7 +2114,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Internally displaced persons in Manipur to get postal ballot option in Assembly polls: CEC Gyanesh Kumar”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Internally displaced persons in Manipur to get postal ballot option in Assembly polls: CEC Gyanesh Kumar”. The card carries the photograph published with the report.",
+          "revised": 1
         },
         {
           "headline": "Supreme Court questions CBI probe in Sohrabuddin Shaikh encounter case, reserves judgment on appeal",
@@ -2318,10 +2300,9 @@
           ],
           "link": "https://www.france24.com/en/asia-pacific/20261211-drones-darts-elephants-runaway-india-tiger-evades-capture",
           "summary": "A tiger that escaped from an Indian zoo has eluded pursuers even after being hit by a tranquiliser dart, a senior conservation officer said on Friday.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "A tiger that escaped from an Indian zoo has eluded pursuers even after being hit by a tranquiliser dart, a senior conservation officer said on Friday.",
-            "The 12-year-old male feline, known as T37, broke out of his eclosure in southern India nearly a week ago.",
             "Authorities have deployed drones, surveillance cameras, elephants, sniffer dogs and baited cages – with no success so far."
           ],
           "readFrom": "CNN",
@@ -2359,7 +2340,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Escaped Indian tiger beats drones, elephants, tranquiliser to become internet sensation”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Escaped Indian tiger beats drones, elephants, tranquiliser to become internet sensation”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -2390,22 +2372,6 @@
           "cover": "data/editions/2026-12-11-midday/india/3/slide-1.jpg",
           "alts": "data/editions/2026-12-11-midday/india/3/alt.json",
           "caption": "data/editions/2026-12-11-midday/caption-india-3.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-4",
-          "story": "CCTV captures Vandalur tiger's movement moments before being hit by tranquilliser dart",
-          "files": [
-            "data/editions/2026-12-11-midday/india/4/slide-1.jpg",
-            "data/editions/2026-12-11-midday/india/4/slide-2.jpg",
-            "data/editions/2026-12-11-midday/india/4/slide-3.jpg",
-            "data/editions/2026-12-11-midday/india/4/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-11-midday/india/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-11-midday/india/4/alt.json",
-          "caption": "data/editions/2026-12-11-midday/caption-india-4.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -2507,7 +2473,7 @@
         {
           "kind": "carousel",
           "id": "india-13",
-          "story": "‘PM Modi’s Canada Visit Will Make Ties Stronger’: Ex-Envoy Sanjay Kumar Verma Discusses Nijjar Case, Trade Deal And More",
+          "story": "Modi’s Canada visit marks new chapter in ties as countries seek trade deal",
           "files": [
             "data/editions/2026-12-11-midday/india/13/slide-1.jpg",
             "data/editions/2026-12-11-midday/india/13/slide-2.jpg",
@@ -3497,11 +3463,10 @@
           "shareReasons": [],
           "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPeG5xcEZlS2l0Tmk3NmFtME8yTmhOTnN6ek5LOE16MlZwWi1aODZsZllnV0R0NzhENjdXZy0wVkE1U3FDM3FVOWlfREVFeWRmajU1dnpEaHY5ZmtzXzh6aS1SNWs4Z3NPWlZrNWFPdzVKZzBhNDVKQ21ydE96QjFaN3JiYVR6TVhqRS1NSA?oc=5",
           "summary": "Punch the baby snow monkey, whose cuddling of a stuffed orangutan captured hearts around the world, died on Friday, a zoo near Tokyo where he lived said.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Punch the baby snow monkey, whose cuddling of a stuffed orangutan captured hearts around the world, died on Friday, a zoo near Tokyo where he lived said.",
-            "The Japanese macaque had become an international sensation this year, spawning memes and even winning over the White House with his charm and sad backstory.",
-            "Punch, a Japanese baby monkey clutching a soft toy who became a global online sensation after he was abandoned by his mother, has died."
+            "The Japanese macaque had become an international sensation this year, spawning memes and even winning over the White House with his charm and sad backstory."
           ],
           "readFrom": "CNA",
           "more": [
@@ -3555,7 +3520,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Punch the monkey dies, Japan's Ichikawa zoo says”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Punch the monkey dies, Japan's Ichikawa zoo says”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -4671,18 +4637,16 @@
             }
           ],
           "link": "https://timesofindia.indiatimes.com/sports/more-sports/wrestling/i-trust-you-will-act-vinesh-phogat-writes-to-pm-modi-sports-minister-over-haryana-wrestling-trials-delay/articleshow/136645081.cms",
-          "summary": "Vinesh Phogat urges Modi, Mandaviya to fix Haryana selection trial delays, highlighting weight-management issues and Nationals eligibility concerns.",
-          "summaryFrom": "standfirst",
+          "summary": "Double World championships medallist wrestler Vinesh Phogat has urged Prime Minister Narendra Modi and Sports Minister Mansukh Mandaviya among others to come to the aid of Haryana’s wrestlers.",
+          "summaryFrom": "article",
           "details": [
-            "Vinesh Phogat urges Modi, Mandaviya to fix Haryana selection trial delays, highlighting weight-management issues and Nationals eligibility concerns.",
             "Double World championships medallist wrestler Vinesh Phogat has urged Prime Minister Narendra Modi and Sports Minister Mansukh Mandaviya among others to come to the aid of Haryana’s wrestlers.",
-            "As a general WFI rule, medallists in each weight class will be included in the national camp and attendance at the camp is necessary for being eligible for selection trials."
+            "Ms. Phogat, who was handed a six-month suspension by the Wrestling Federation of India (WFI) on disciplinary grounds days prior to the National championships in Varanasi, scheduled from December 21 to 23, raised ‘serious concern’ about the plight of her State’s wrestlers."
           ],
           "readFrom": "The Hindu",
           "more": [
             [
-              "Ms. Phogat, who was handed a six-month suspension by the Wrestling Federation of India (WFI) on disciplinary grounds days prior to the National championships in Varanasi, scheduled from December 21 to 23, raised ‘serious concern’ about the plight of her State’s wrestlers.",
-              "Even though Ms. Phogat, who on Thursday (December 10, 2026) criticised the WFI for her suspension which effectively blocked her participation in the Nationals, pleaded with the authorities to look into the matter."
+              "As a general WFI rule, medallists in each weight class will be included in the national camp and attendance at the camp is necessary for being eligible for selection trials."
             ]
           ],
           "feedImage": "https://static.toiimg.com/photo/msid-136646000,imgsize-409149.cms",
@@ -4718,7 +4682,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “'I trust you will act': Vinesh writes to PM Modi over Haryana trials delay”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “'I trust you will act': Vinesh writes to PM Modi over Haryana trials delay”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -5162,7 +5127,6 @@
     }
   ],
   "warnings": [
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: \"Bihar govt to set up school in remote villag…\" — The headline says “viral” — written to be clicked. Times of India tells it without: “Bihar children appeal to PM Modi to build a school in their Darbhanga village”.",
     "INDIA: \"Bihar govt to set up school in remote villag…\" — The headline states this as fact; Times of India reports it as somebody’s claim: “Bihar children appeal to PM Modi to build a school in their Darbhanga village”.",
     "INDIA: \"Bihar govt to set up school in remote villag…\" looks like a story you already posted today (“Khan Sir seriously injured in Bihar road accident, to be airlifted to Delhi”). Posting it would be a second post about the same thing.",
@@ -5171,6 +5135,8 @@
     "INDIA: \"India market regulator probing SpiceJet over…\" — The headline keeps this as somebody’s account; Business Standard states it as fact: “Sebi probing SpiceJet over disclosure lapses, possible fund misuse”.",
     "INDIA: \"India market regulator probing SpiceJet over…\" looks like a story you already posted today (“EXCLUSIVE: Russian nuclear plant blast killed scientists behind experimental military project: documents”). Posting it would be a second post about the same thing.",
     "INDIA: \"Ganga: India-Bangladesh water treaty set to …\" — The headline keeps this as somebody’s account; Bloomberg.com states it as fact: “Bangladesh Seeks India Talks as Ganges Water Treaty Nears Expiry”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"Supreme Court questions CBI probe in Sohrabu…\" — The headline says “encounter” — the authorities’ own word for it. Every outlet carrying it uses wording like this.",
     "INTERNATIONAL: \"Punch the monkey dies, Japan's Ichikawa zoo …\" — The headline keeps this as somebody’s account; South China Morning Post states it as fact: “Japan’s viral baby monkey Punch dies”.",
     "BUSINESS: no photo — every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
@@ -5185,9 +5151,9 @@
     "ENTERTAINMENT: \"Lady Gaga joins The Witcher 4 as bloodthirst…\" — The headline states this as fact; Times of India reports it as somebody’s claim: “Lady Gaga joins 'The Witcher 4' - WATCH”.",
     "ENTERTAINMENT: no photo — no picture — the owner’s choice",
     "Feeds that failed: gnews-sports: HTTP 429",
-    "22 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "20 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-11T09:25:47.371Z",
+  "revisedAt": "2026-12-11T10:19:23.564Z",
   "checkedAt": "2026-12-11T09:01:07.552Z",
   "toppedAt": "2026-12-11T10:01:07.752Z"
 }
