@@ -1,0 +1,49 @@
+name: Trial new sources
+
+# Before a new source is switched on, this builds the same hour's edition
+# twice in a throwaway checkout — with today's feeds, and with today's feeds
+# plus the candidates in automation/feeds-trial.json — and prints what
+# changes on each desk (docs/ARCHITECTURE.md item 25).
+#
+# --no-record: nothing is remembered as offered. Nothing is pushed: the job
+# can only read the repository. It is given no secret and offers nothing.
+#
+# Touch .github/trial-sources-now and push.
+
+on:
+  push:
+    paths: ['.github/trial-sources-now']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build with today's feeds
+        run: |
+          node automation/shortlist.mjs --slot evening --no-record > "$RUNNER_TEMP/before.log" 2>&1 || true
+          tail -n 60 "$RUNNER_TEMP/before.log"
+          cp "data/editions/$(date -u +%Y-%m-%d)-evening/edition.json" "$RUNNER_TEMP/before.json"
+      - name: Build with the candidates added
+        run: |
+          git checkout -q -- data/ && git clean -fdq data/
+          node -e '
+            const fs = require("fs");
+            const base = JSON.parse(fs.readFileSync("automation/feeds.json", "utf8"));
+            const trial = JSON.parse(fs.readFileSync("automation/feeds-trial.json", "utf8"));
+            base.feeds.push(...trial.feeds);
+            fs.writeFileSync("automation/feeds.json", JSON.stringify(base, null, 2));
+            console.log(`feeds: ${base.feeds.length}`);'
+          node automation/shortlist.mjs --slot evening --no-record > "$RUNNER_TEMP/after.log" 2>&1 || true
+          tail -n 60 "$RUNNER_TEMP/after.log"
+          cp "data/editions/$(date -u +%Y-%m-%d)-evening/edition.json" "$RUNNER_TEMP/after.json"
+      - name: What changes
+        run: node automation/compare-editions.mjs "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json"
