@@ -1,0 +1,409 @@
+{
+  "id": "2026-12-11-breaking-0038",
+  "kind": "breaking",
+  "builtAt": "2026-12-11T00:38:26.957Z",
+  "pool": 1803,
+  "feedErrors": [
+    "india-today: HTTP 403"
+  ],
+  "refusals": {
+    "read": 1803,
+    "published": 1,
+    "refused": 1697,
+    "consideredNotChosen": 105,
+    "byRule": {
+      "older than the window": {
+        "count": 1643,
+        "samples": [
+          {
+            "title": "Buyer of Princess Diana's $5.8m 'revenge dress' revealed",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukrainian strike on Russian city of Taganrog kills 14, authorities say",
+            "source": "BBC News"
+          },
+          {
+            "title": "AI firms want Australia to change copyright laws - artists are crying foul",
+            "source": "BBC News"
+          },
+          {
+            "title": "Canada has been quietly building its first ever foreign spy service, Carney says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Subject of 'real-life Truman Show' says TV hoax left him angry and embarrassed",
+            "source": "BBC News"
+          },
+          {
+            "title": "New York City Mayor Mamdani apologised for response to subway attack, community leaders say",
+            "source": "BBC News"
+          },
+          {
+            "title": "FBI Director Kash Patel made unannounced Russia visit, US confirms",
+            "source": "BBC News"
+          },
+          {
+            "title": "Putin says conquest of east Ukraine 'inevitable' as Russians ask when war will end",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 37,
+        "samples": [
+          {
+            "title": "Nvidia CEO Jensen Huang’s apology does little to calm roiling anger on Capitol Hill",
+            "source": "AP News"
+          },
+          {
+            "title": "Kenya’s femicide crisis: When home is no longer safe",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Can Brazil’s ‘panda bonds’ in China undercut the US dollar?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "\"He'll Do Great Job\": Trump Congratulates Israel's New PM Gadi Eisenkot",
+            "source": "NDTV"
+          },
+          {
+            "title": "Lisnard casts himself as ‘antidote to extremes’ in French presidential race",
+            "source": "France 24"
+          },
+          {
+            "title": "Nvidia's Jensen Huang apologizes for security 'mistakes' in classified U.S. hearing",
+            "source": "CBC"
+          },
+          {
+            "title": "Time Person of the Year fake cover sparks Mamdani-betting mania",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Trump congratulates Israel's new PM Eisenkot",
+            "source": "The Straits Times"
+          }
+        ]
+      },
+      "not news": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Iran war live: Tehran closes some schools to save energy as shortages hit",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "World leaders welcome Eisenkot’s election as Israeli prime minister after he ousts Netanyahu in Knesset vote – live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "News in Pics | December 11, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "World reacts to Eisenkot becoming Israeli PM",
+            "source": "Arab News"
+          },
+          {
+            "title": "PM Modi Canada Visit LIVE Updates: India-Canada Trade Deal In Focus; Check 4-Nation Tour Schedule, G20 Summit",
+            "source": "News18"
+          },
+          {
+            "title": "CSA Inv XI vs ENG, 3 Days Warm-Up Match, England tour of South Africa, 2026-27 - Live Stream",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "GB vs ODK, 60th Match, Super 16 (C1 V C3), Indian Softball Cricket League 2026 - Commentary",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "Maatrubhumi and Eetha box office collection day 6 LIVE: Shraddha Kapoor film eclipses Salman Khan’s war drama",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Government asks officials to closely monitor cost of shifting Central Secretariat Library",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "PM Modi sets target to triple India-Czech trade in 5 years",
+            "source": "India Today"
+          },
+          {
+            "title": "PM Modi congratulates Eisenkot on becoming Israel's PM, calls for stronger ties with India",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Rajasthan can become USD 4 trillion economy by 2047: Piyush Goyal",
+            "source": "Daily Excelsior"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Reuters World News Summary",
+            "source": "Devdiscourse"
+          },
+          {
+            "title": "Relativity behind mercury's liquidity",
+            "source": "Chemistry World"
+          },
+          {
+            "title": "Cartoon: 11 December, 2026",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "In 2006, he survived an Iraqi blast while reporting news; in 2026 he is running an organisation to help 2",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Should you always go to work socials?",
+            "source": "BBC News"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 36,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 0,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 34,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 27,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 10,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Thomas Markle pleads not guilty in Los Angeles to child sex abuse material charges",
+          "display": "Thomas Markle pleads not guilty in Los Angeles to child sex abuse material charges",
+          "original": "Thomas Markle pleads not guilty in Los Angeles to child sex abuse material charges",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Thomas Markle pleads not guilty in Los Angeles to child sex abuse material charges",
+                "link": "https://www.straitstimes.com/world/united-states/thomas-markle-pleads-not-guilty-in-los-angeles-to-child-sex-abuse-material-charges",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Guardian",
+                "title": "Thomas Markle, Meghan’s father, pleads not guilty to child sexual abuse material charges",
+                "link": "https://www.theguardian.com/us-news/2026/dec/10/thomas-markle-meghan-plea",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Thomas Markle pleads not guilty in Los Angeles to child sexual abuse material charges",
+                "link": "https://www.scmp.com/news/world/united-states-canada/article/3377657/thomas-markle-pleads-not-guilty-los-angeles-child-sexual-abuse-material-charges",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Guardian · The Straits Times · South China Morning Post",
+          "sourceNames": [
+            "The Guardian",
+            "The Straits Times",
+            "South China Morning Post"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Scott Trust",
+            "SPH Media Trust (government-funded)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "SG",
+            "HK"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account"
+          ],
+          "passOn": true,
+          "link": "https://www.straitstimes.com/world/united-states/thomas-markle-pleads-not-guilty-in-los-angeles-to-child-sex-abuse-material-charges",
+          "summary": "The authorities had found images and books which appear to depict child sexual abuse.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The authorities had found images and books which appear to depict child sexual abuse.",
+            "Markle appeared at the arraignment in federal court in Los Angeles wearing a light-coloured jail jumpsuit and was wheeled in and out in a wheelchair.",
+            "He spoke in a shaky voice only to answer the judge’s procedural yes-or-no questions, including whether he understood the charges against him."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Markle was remanded into custody pending trial, which was scheduled to begin Feb 2.",
+              "A federal grand jury in Los Angeles indicted Markle, 82, in November on two counts of possession of child sexual abuse material.",
+              "If convicted of both charges, he could be sentenced to up to 40 years in prison, according to federal prosecutors."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.theguardian.com/us-news/2026/dec/10/thomas-markle-meghan-plea",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/06ff9b8b2315623a5d183d2719ace1c58a955e2c/127_0_3879_3105/master/3879.jpg?width=140&quality=85&auto=format&fit=max&s=d4fc8e06de8aa7ef50b772baf94d9991"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/thomas-markle-pleads-not-guilty-in-los-angeles-to-child-sex-abuse-material-charges",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/world/united-states-canada/article/3377657/thomas-markle-pleads-not-guilty-los-angeles-child-sexual-abuse-material-charges",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/8b0d1cc8-d81d-479e-be57-59866ab4f71a_384e967d.jpg?itok=LSdYbfeY&v=1796943600"
+            }
+          ],
+          "published": "2026-12-11T00:10:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.4,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/united-states-canada/article/3377657/thomas-markle-pleads-not-guilty-los-angeles-child-sexual-abuse-material-charges",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/11/8b0d1cc8-d81d-479e-be57-59866ab4f71a_384e967d.jpg?itok=LSdYbfeY&v=1796943600",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Thomas Markle pleads not guilty in Los Angeles to child sex abuse material charges”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Thomas Markle pleads not guilty in Los Angeles to child sex abuse material charges",
+          "files": [
+            "data/editions/2026-12-11-breaking-0038/world/1/slide-1.jpg",
+            "data/editions/2026-12-11-breaking-0038/world/1/slide-2.jpg",
+            "data/editions/2026-12-11-breaking-0038/world/1/slide-3.jpg",
+            "data/editions/2026-12-11-breaking-0038/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-11-breaking-0038/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-11-breaking-0038/world/1/alt.json",
+          "caption": "data/editions/2026-12-11-breaking-0038/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: india-today: HTTP 403",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
