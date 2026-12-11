@@ -83,19 +83,12 @@ for (const r of results) {
   for (const i of items.slice(0, 3)) console.log(`      · ${(i.title || '').slice(0, 110)}`);
 }
 
-console.log('\nTrend pages:\n');
-for (const [name, url] of PAGES) {
-  try {
-    const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 20000);
-    const res = await fetch(url, { signal: ctrl.signal, headers: { 'user-agent': BOT_AGENT, accept: 'text/html' } });
-    clearTimeout(timer);
-    const html = await res.text();
-    const names = [...html.matchAll(/<a[^>]+href="[^"]*(?:search\?q=|\/trend\/)[^"]*"[^>]*>([^<]{2,80})<\/a>/g)]
-      .map(m => m[1].trim()).filter(Boolean);
-    const uniq = [...new Set(names)];
-    console.log(`${res.ok ? 'OK ' : 'NO '} ${name}: HTTP ${res.status}, ${html.length} bytes, ${uniq.length} trend names`);
-    console.log(`      ${uniq.slice(0, 25).join(' · ')}`);
-  } catch (e) {
-    console.log(`NO  ${name}: ${e.name === 'AbortError' ? 'timed out' : e.message}`);
-  }
+console.log('\nWhat India is talking about, as lib/trends.mjs reads it:\n');
+{
+  const { readTrends, matchTrends } = await import('./lib/trends.mjs');
+  const got = await readTrends({ agent: BOT_AGENT });
+  for (const e of got.errors) console.log(`NO  ${e}`);
+  const items = results.flatMap(r => r.items || []);
+  for (const t of [...matchTrends(got.x, { items }), ...matchTrends(got.google, { items })])
+    console.log(`  ${t.on.padEnd(6)} ${String(t.rank).padStart(2)}  ${t.name.slice(0, 40).padEnd(40)} ${t.state}${t.newsrooms ? ' (' + t.newsrooms + ')' : ''}`);
 }
