@@ -1307,6 +1307,19 @@ is built, tested when it is, and written up here when it lands.
    quotation (two of 272 headlines, both talk). A line that said the
    first line again was taken out of another.
 
+   *The afternoon (2 to 4 pm) and the round-up.* Eighteen added; ten off —
+   mostly talk: a party's press conference, a row of quotes, a politician's
+   message, an unnamed official's account of intentions — and two
+   organisations' own releases, a social-media row, one newsroom's
+   conference, and a bombing told again beside its breaking story. One
+   headline over another newsroom's story again (a leader's criticism over
+   a party's welcome of the same scheme), and one card whose first line was
+   another newsroom's headline about another player. The round-up drew
+   "India-Bangladesh" off the edge of its frame: `ruFit` sized a headline
+   only by how many lines it took, and one long word is a line however it
+   is wrapped. It now also shrinks until every line fits, and the
+   round-up was drawn again.
+
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
    instagram". One approval now means Instagram, then the Facebook Page
@@ -1436,6 +1449,14 @@ is built, tested when it is, and written up here when it lands.
     never posted; a fact-check of a viral claim by Alt News or BOOM is a
     newsroom's report and can be. Nothing is posted that was not; the
     owner's approval is still the only way out.
+    *The first trial (13:28 UTC, trial-sources.yml, one evening build
+    with and without nine candidates):* the India desk went from one new
+    story to four — a Supreme Court stay in a dispute between a state
+    telecom company and a religious foundation (Deccan Herald, Bar and
+    Bench, LiveLaw), a court's order in the Delhi riots conspiracy case
+    (Bar and Bench, LiveLaw), a historian withdrawing from lectures after a
+    campaign against him (Scroll, The Wire) — and nothing was pushed out.
+    Switched on only when the owner says yes.
 
 ## What still grows
 
