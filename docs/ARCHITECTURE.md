@@ -1238,6 +1238,26 @@ is built, tested when it is, and written up here when it lands.
    it. The gap itself is the lesson that matters most: the reader is one
    session that restarts, and nothing stands in for it.
 
+   *The morning of 2026-12-11.* The 3 am read was lost: the reader restarted
+   and was next awake at 06:39, by which time the owner had posted one
+   story, lined up three and pressed "No details" on two — all from an
+   edition nobody had read. The three were sound, by luck. The two had no
+   second card because one newsroom's page answers 403 and the agency's is
+   not a page that says it is an article; asking again got the same. So:
+   NOTHING UNDER THE HEADLINE IS NOT OFFERED (`shortlist.mjs`; 49 of 338
+   stories had been, and the owner had said so three times) — a breaking
+   story excepted. The midday edition was read at 07:10: five off, eight
+   corrected. New by reading: a son called by the surname he shares with
+   his famous father, on cards that never give his first name — "Wade
+   allegedly inflicted…" under "Dwyane Wade's son charged"; two newsrooms
+   that disagree about WHO a headline's noun is (the professor arrested, or
+   the professor who died); an Indian state as the only word two stories
+   share, taken for a subject as a country was ("Bihar"). And one
+   correction of the reader: the day before it doubted "UK Chancellor John
+   Healey" to the owner, on what it remembered; the next morning's story
+   showed the Chancellor in Delhi. A doubt about who holds an office is
+   worth raising only with what today's reports say.
+
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
    instagram". One approval now means Instagram, then the Facebook Page

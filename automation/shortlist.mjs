@@ -600,6 +600,32 @@ async function main() {
       + (report.reasons.length ? ` (not read: ${report.reasons.slice(0, 4).join('; ')})` : '');
   }
 
+  /* Nothing under the headline is not offered.
+   *
+   * A post is a headline card and a card that says more. Where no feed
+   * carried a line and no article would open, the post was the headline and
+   * the closing card — and the owner pressed "No details" on two of those in
+   * one morning (2026-12-11): one newsroom's page refused the request, the
+   * agency's was not a page that says it is an article, and asking again
+   * got the same answer. Forty-nine of 338 stories had been offered so. The
+   * owner had said it twice before in words. A breaking story is the one
+   * exception: it is one story, offered for being now. */
+  if (!breaking) {
+    const bare = c => !secondLine(c, makeHeadline(c.lead.title).display).summary;
+    const goes = c => {
+      if (!bare(c)) return false;
+      rejected.push({ reason: 'nothing to put under the headline', title: c.lead.title, source: c.lead.source });
+      log(`  ! nothing to put under the headline — not offered: ${c.lead.title}`);
+      return true;
+    };
+    if (sections) {
+      for (const s of sections) s.clusters = s.clusters.filter(c => !goes(c));
+      // A desk left with nothing is not a desk: an edition with an empty
+      // section is not fit to offer (lib/edition.mjs, validate).
+      for (let i = sections.length - 1; i >= 0; i--) if (!sections[i].clusters.length) sections.splice(i, 1);
+    } else chosen = chosen.filter(c => !goes(c));
+  }
+
   /* Every cluster is turned into a story once, and every story that is
      offered is in `stories` — on two desks that is both of them. It used to
      be Top's three only, so the log printed three of fifteen and only those

@@ -38,6 +38,14 @@ const edition = JSON.parse(readFileSync(join(ROOT, latest.dir, 'edition.json'), 
 const ledger = JSON.parse(readFileSync(join(ROOT, 'data/ledger.json'), 'utf8')).posted || [];
 const offered = edition.sections.flatMap(s => (s.posts || []).filter(p => p.kind === 'carousel'));
 
+/* The owner pressed "No details" on two posts in one morning (2026-12-11):
+   each was a headline card and the closing card, because no feed carried a
+   line and no article would open. A story like that is not offered now
+   (shortlist.mjs) — so nothing the sample build offers is without one. */
+ok('no story is offered with nothing to put under its headline',
+  edition.sections.length > 0 && edition.sections.every(sec => (sec.stories || []).every(st => !!st.summary && (st.details || []).length > 0)),
+  edition.sections.flatMap(sec => (sec.stories || []).filter(st => !st.summary).map(st => st.display)).join(' | '));
+
 /* One post is already approved and waiting for its time — the fourth —
    so the screen has all four states to show: waiting to be decided, sent,
    held for a time, and (from the record) posted. Put back afterwards. */
