@@ -2211,7 +2211,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'My Party Made A Fool Of Me': Akhilesh's MLA Backs Delimitation Bill, Praises PM Modi And CM Yogi”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'My Party Made A Fool Of Me': Akhilesh's MLA Backs Delimitation Bill, Praises PM Modi And CM Yogi”. The card carries the photograph published with the report.",
+          "withdrawn": "An MLA's speech praising the government; its lines disagree on which Bill it was"
         },
         {
           "headline": "Veteran cinematographer Pravin Bhatt, father of filmmaker Vikram Bhatt, dies at 90",
@@ -2469,7 +2470,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “ABVP re-elects Raghuraj Tiwari as national president, Shravan Raj is new national general secretary”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “ABVP re-elects Raghuraj Tiwari as national president, Shravan Raj is new national general secretary”. The card carries the photograph published with the report.",
+          "withdrawn": "An organisation announcing its own office-bearers"
         }
       ],
       "posts": [
@@ -2585,22 +2587,6 @@
         },
         {
           "kind": "carousel",
-          "id": "india-15",
-          "story": "'My Party Made A Fool Of Me': Akhilesh's MLA Backs Delimitation Bill, Praises PM Modi And CM Yogi",
-          "files": [
-            "data/editions/2026-12-12-evening/india/15/slide-1.jpg",
-            "data/editions/2026-12-12-evening/india/15/slide-2.jpg",
-            "data/editions/2026-12-12-evening/india/15/slide-3.jpg",
-            "data/editions/2026-12-12-evening/india/15/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-12-evening/india/15/slide-1.jpg",
-          "alts": "data/editions/2026-12-12-evening/india/15/alt.json",
-          "caption": "data/editions/2026-12-12-evening/caption-india-15.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
           "id": "india-16",
           "story": "Veteran cinematographer Pravin Bhatt, father of filmmaker Vikram Bhatt, dies at 90",
           "files": [
@@ -2612,22 +2598,6 @@
           "cover": "data/editions/2026-12-12-evening/india/16/slide-1.jpg",
           "alts": "data/editions/2026-12-12-evening/india/16/alt.json",
           "caption": "data/editions/2026-12-12-evening/caption-india-16.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-17",
-          "story": "ABVP re-elects Raghuraj Tiwari as national president, Shravan Raj is new national general secretary",
-          "files": [
-            "data/editions/2026-12-12-evening/india/17/slide-1.jpg",
-            "data/editions/2026-12-12-evening/india/17/slide-2.jpg",
-            "data/editions/2026-12-12-evening/india/17/slide-3.jpg",
-            "data/editions/2026-12-12-evening/india/17/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-12-evening/india/17/slide-1.jpg",
-          "alts": "data/editions/2026-12-12-evening/india/17/alt.json",
-          "caption": "data/editions/2026-12-12-evening/caption-india-17.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -3312,9 +3282,9 @@
           "withdrawn": "One agency's feature, carried by a paper that prints it"
         },
         {
-          "headline": "Hundreds injured, many feared dead after blasts at Serbian factory",
-          "display": "Hundreds injured, many feared dead after blasts at Serbian factory",
-          "original": "Hundreds injured, many feared dead after blasts at Serbian factory",
+          "headline": "At least 7 dead and more than 1,300 injured in blasts at Serbian explosives factory",
+          "display": "At least 7 dead and more than 1,300 injured in blasts at Serbian explosives factory",
+          "original": "At least 7 dead and more than 1,300 injured in blasts at Serbian explosives factory",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -3329,7 +3299,7 @@
                 "owner": "Pakistan Herald Publications",
                 "funding": "commercial",
                 "country": "PK",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -3341,7 +3311,7 @@
                 "owner": "NPR (non-profit, member stations)",
                 "funding": "reader",
                 "country": "US",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -3365,7 +3335,7 @@
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "NPR · The Straits Times · Dawn",
+          "source": "NPR",
           "sourceNames": [
             "NPR",
             "The Straits Times",
@@ -3392,9 +3362,9 @@
           "unknownOwners": 0,
           "concentration": [],
           "shareReasons": [],
-          "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9UcHIzYzJ6enM1eFh6ME5zRTgxQVI1SW1BRC13R1d0YUw2OGc2d1hrZDF5OXhveFRwSkJaUEN5OTZtLWV6VVU0cQ?oc=5",
+          "link": "https://www.npr.org/2026/12/12/g-s1-159042/a-huge-blast-at-a-serbian-explosives-factory-causes-fatalities-and-injures-hundreds",
           "summary": "A massive explosion at an explosives factory near Serbia's capital has caused fatalities, injured more than 1,300, damaged houses and forced evacuations.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "A massive explosion at an explosives factory near Serbia's capital has caused fatalities, injured more than 1,300, damaged houses and forced evacuations.",
             "It was not immediately clear what caused the explosion.",
@@ -3446,7 +3416,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Hundreds injured, many feared dead after blasts at Serbian factory”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “At least 7 dead and more than 1,300 injured in blasts at Serbian explosives factory”. The card carries the photograph published with the report.",
+          "revised": 1
         },
         {
           "headline": "Malaysia’s China-backed US$18 billion East Coast Rail Link takes maiden trip",
@@ -3631,7 +3602,7 @@
         {
           "kind": "carousel",
           "id": "world-7",
-          "story": "Hundreds injured, many feared dead after blasts at Serbian factory",
+          "story": "At least 7 dead and more than 1,300 injured in blasts at Serbian explosives factory",
           "files": [
             "data/editions/2026-12-12-evening/world/7/slide-1.jpg",
             "data/editions/2026-12-12-evening/world/7/slide-2.jpg",
@@ -4476,7 +4447,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “‘Nobody listened, so I told MS Dhoni’: Deepak Chahar claims cricket balls exceed written weight limit and it affects swing”."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “‘Nobody listened, so I told MS Dhoni’: Deepak Chahar claims cricket balls exceed written weight limit and it affects swing”.",
+          "withdrawn": "What a player claimed on a podcast — talk, not news"
         }
       ],
       "posts": [
@@ -4524,22 +4496,6 @@
           "cover": "data/editions/2026-12-12-evening/sports/3/slide-1.jpg",
           "alts": "data/editions/2026-12-12-evening/sports/3/alt.json",
           "caption": "data/editions/2026-12-12-evening/caption-sports-3.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "sports-4",
-          "story": "‘Nobody listened, so I told MS Dhoni’: Deepak Chahar claims cricket balls exceed written weight limit and it affects swing",
-          "files": [
-            "data/editions/2026-12-12-evening/sports/4/slide-1.jpg",
-            "data/editions/2026-12-12-evening/sports/4/slide-2.jpg",
-            "data/editions/2026-12-12-evening/sports/4/slide-3.jpg",
-            "data/editions/2026-12-12-evening/sports/4/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-12-evening/sports/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-12-evening/sports/4/alt.json",
-          "caption": "data/editions/2026-12-12-evening/caption-sports-4.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -4653,17 +4609,16 @@
     "INTERNATIONAL: Only SG state-funded outlets are carrying this (CNA, The Straits Times).",
     "INTERNATIONAL: \"China summons GM, other US automakers over c…\" — Told only by Singaporean outlets (The Straits Times, CNA) — no outlet from any other country is among the sources.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: \"Hundreds injured, many feared dead after bla…\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
+    "INTERNATIONAL: \"At least 7 dead and more than 1,300 injured …\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
     "TECHNOLOGY: \"Keralam must leverage jewellery heritage, te…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: \"US imposes global export restrictions on qua…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
     "SPORTS: \"Jack Clayton breaks 44-year-old Aus record, …\" has only ONE newsroom behind it.",
     "SPORTS: \"Jack Clayton breaks 44-year-old Aus record, …\" — The headline says “historic” — a verdict on the event.",
     "SPORTS: no photo — no picture — the owner’s choice",
-    "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "14 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "12 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-12T13:19:36.255Z",
+  "revisedAt": "2026-12-12T14:24:07.871Z",
   "checkedAt": "2026-12-12T13:01:11.377Z",
   "toppedAt": "2026-12-12T14:01:16.634Z"
 }
