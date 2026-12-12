@@ -1,0 +1,473 @@
+{
+  "id": "2026-12-12-breaking-0430",
+  "kind": "breaking",
+  "builtAt": "2026-12-12T04:30:40.170Z",
+  "pool": 1950,
+  "feedErrors": [
+    "france24: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1950,
+    "published": 1,
+    "refused": 1802,
+    "consideredNotChosen": 147,
+    "byRule": {
+      "older than the window": {
+        "count": 1733,
+        "samples": [
+          {
+            "title": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
+            "source": "BBC News"
+          },
+          {
+            "title": "Zelensky condemns 'insane' Russian strike on bus as attacks kill 29 in Ukraine",
+            "source": "BBC News"
+          },
+          {
+            "title": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque",
+            "source": "BBC News"
+          },
+          {
+            "title": "Harry, Meghan and ex-PMs' passports appear to have been exposed in breach",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump congratulates new Israeli PM Eisenkot, as Netanyahu vows to fight on",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cyclone lashes Maldives after triggering floods in Sri Lanka",
+            "source": "BBC News"
+          },
+          {
+            "title": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
+            "source": "BBC News"
+          },
+          {
+            "title": "Punch, the internet-famous monkey, dies aged one at Japanese zoo",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 42,
+        "samples": [
+          {
+            "title": "Deloitte US payroll data hacked in September cyber incident",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "From deep space to the deep seas, how China is exploring new diplomatic frontiers",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "News stories for Farzana Bari",
+            "source": "Dawn"
+          },
+          {
+            "title": "Harvard professor discusses Arab uprisings, ME conflict and US role",
+            "source": "Dawn"
+          },
+          {
+            "title": "News Archives for Sp Supplements - 2026-12-12",
+            "source": "Dawn"
+          },
+          {
+            "title": "Meteor shower to light up skies tomorrow",
+            "source": "Dawn"
+          },
+          {
+            "title": "Huge mediaeval church unearthed in Sudan",
+            "source": "Dawn"
+          },
+          {
+            "title": "What next after lapse of Ganga Water Treaty?",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Quack journalists",
+            "source": "Dawn"
+          },
+          {
+            "title": "Practice vs theory",
+            "source": "Dawn"
+          },
+          {
+            "title": "A bitter reality",
+            "source": "Dawn"
+          },
+          {
+            "title": "13 die in Somalia",
+            "source": "Dawn"
+          },
+          {
+            "title": "Blood donation",
+            "source": "Dawn"
+          },
+          {
+            "title": "SPREADING AWARENESS",
+            "source": "Dawn"
+          },
+          {
+            "title": "Merit for sale",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "not news": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Milwaukee mosque shooting: What to know about gunman",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "What we know about the death of Jacky Liang Jiecai, Chinese chef killed in New York subway attack",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "PM Modi four-nation tour LIVE: Future of India-Canada partnership 'promising', says Modi at Toronto rally",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Video: Milwaukee mosque shooter live-streamed attack on social media",
+            "source": "Times of India"
+          },
+          {
+            "title": "Vandalur tiger escape LIVE: Search on for another day as sedation fails; schools shut in Chengalpattu",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Video: Khalistanis try to disrupt PM Modi's Toronto rally, chased away by crowd",
+            "source": "India Today"
+          },
+          {
+            "title": "Cricket Photos - SW vs MIE, 26th Match Pictures",
+            "source": "Cricinfo"
+          },
+          {
+            "title": "WWE SmackDown Results 12/11/26 W/ Live Updates: Seth Rollins Gets Help Against 946 - Wrestling Inc.",
+            "source": "Google News"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "US to Open Texas Port for Mexican Cattle Despite Screwworm Cases",
+            "source": "Mint"
+          },
+          {
+            "title": "US Senate passes bill to avert government shutdown hours before deadline, sending it to Trump",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi AQI drops to 214, IMD forecasts light rain and colder days ahead: Check snow prediction in Himachal, Uttarakhand",
+            "source": "Mint"
+          },
+          {
+            "title": "European airlines, including Ryanair, Wizz Air, Jet2 hit by data breach; over 575,000 customers affected",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Akram faces Inoki",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Psychology says people who struggle to choose from a restaurant menu may be experiencing mental fatigue;",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "8 Australian And New Zealand Cities Every Cricket-Loving Traveller Should Explore",
+            "source": "Outlook Traveller"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "From double-double to masala chai: PM Modi highlights Indo-Canadian bond at Toronto diaspora event",
+            "source": "The Tribune"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 28,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 0,
+    "npr-world": 10,
+    "cbc-world": 5,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 1,
+    "newslaundry": 1,
+    "altnews": 10,
+    "gnews-wire": 8,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 33,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 29,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Senate passes funding bill to avert US government shutdown",
+          "display": "Senate passes funding bill to avert US government shutdown",
+          "original": "Senate passes funding bill to avert US government shutdown",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC News",
+                "title": "Senate passes funding bill to avert US government shutdown",
+                "link": "https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "US Senate votes to avert a shutdown, advancing House stopgap bill",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZEU0Q3FYMTIzb1R1XzZvQVEtYy1YOU8wbTQ5UXN5Qkp1a04yYnc4aEllSWhTa0VKdmxzbzFvRTFHMnVDVEIzU2txUjA5Mm9hMVF1b2p0ZkxtUG5wUVNWMFdXOUFfMmphQ3U0NXZCLUpxa091VXV2WUhmNTFZNFFOLVA4bEdYVE1ITFAtUEhCekJ4TUh2X0p5bFcydHFKRmJYM3NCTDUxalVNRDRXNW9UUXh0X2h4TXBLMEhEdmt3bjJLU3oydllGNFJHdWzSAdIBQVVfeXFMT3pQWEVjZ3ppTzAxZUphVzI5WXgtMWt5RkgxR0djcmh1bGlwT3pmOFlnd0FaaU1yYWVYZTYwVlN6Y0VPR1RBNmFLQ0pNcHh6ZFpEUnJ1ZWljdFd3TDZwVmUwVWtOaWg5ZUpTOUFSNk9XdzJ0Nks3cVNSLVl4alh3bk1zc1ZJdUZSa3dkUkhYOWZZS28xMDRzTHpfRjZMaXRaaWhvQTIwRWFIaDNzSXRrZUNTbTRkeV9UMVVINmxWbzBCR3JXTmZDYldHMjBaLUFCZVpR?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Business Standard",
+                "title": "US Senate passes Bill to avert government shutdown, sends it to Trump",
+                "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNR19qU2NwQ0F4WmgzWE1JTWh0NlJudEd3aFdYN1hIdTZPaVYwdUZsV0lfV1BxSTZsYzRjOG96a25XSEZvWHJpLXRscENiZGdNWXdCNlVVLWtZdGlvQlIwbktZMlhBWVRaZnRVN3JLdmdlb1JqZkM1NTJCN0JScVV5al9rYUtkVUhJb2hXRUpvOF9NYXctNGdUb0R6aHFnMk9mbWYzcGoxNnFybnZKNFJ0ZmlMQ3VSSGRDOUVza1EyRGVkSndHRnFScFVrdS0zQdIB0wFBVV95cUxQSXU4ODdESHNQYzNXWnN5SElVY3ZaSWhzcDkwTVhfemlPalIyNmdCYjVtTkV1N2xzVkdpNUFxOEVrVDdLRVhreDFLNW82RFgzbmdRM2VhRVdWSGdXUDlMaWxVYlgyY2FOdFNGbVM0bndvb29BSHpJZ0hVcHZLV0lwamMxWnNzSHdTWUpTb19rcVJuWmxTMXM2TGRpSHBqMUxiQW1ZS0Rkd1pONzdwaC02YWp6NW5XNGhzc2FnWDUxUUtoZzNHZ3VLa1doeVpRbXM5NDJn?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "US Senate passes bill to avert government shutdown, sending it to Trump",
+                "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVk4yNTRGY0Nxdjc3SWxaLUx2RDNqZGZoTERYZEpoN2k1TjRWd1daZ3YwS3lGdWtFVjdva2I0TVVSUThqN0hWUmQzYnkzblRfVENtZVVjMjVZc2UwQnBRcndEUWtEX1hoTVlXcy11SGpJSFo0TGpyWnVCcVh2UnFrSERjV3V4dzdVVGZIbnoxUFVGZjhTbVBla084aE5kNk1NVW9pQUctUWY2cDc3U1NmM1pIR0w?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · Reuters · Business Standard",
+          "sourceNames": [
+            "BBC News",
+            "Reuters",
+            "Business Standard",
+            "Hindustan Times"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Thomson Reuters (Trust Principles)",
+            "Business Standard Pvt Ltd",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "trust",
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&at_campaign=rss",
+          "summary": "The Senate has voted in favour of spending legislation already passed by the House, sending the bill to President Trump.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Senate has voted in favour of spending legislation already passed by the House, sending the bill to President Trump.",
+            "The US Senate has voted to approve a spending package, helping avert a government shutdown ahead of the holidays.",
+            "In an 82-14 vote hours before the deadline, senators late on Friday approved legislation already passed by the House of Representatives."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "The package will fund most federal agencies until 19 March, giving lawmakers more time to negotiate a longer-term spending agreement.",
+              "President Donald Trump is now expected to sign the bill into law.",
+              "If the measure had not been passed on Friday evening, the government would have shut down at midnight."
+            ]
+          ],
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a13f/live/45ee57e0-f59b-11f1-85d6-313907e4218c.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a13f/live/45ee57e0-f59b-11f1-85d6-313907e4218c.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVk4yNTRGY0Nxdjc3SWxaLUx2RDNqZGZoTERYZEpoN2k1TjRWd1daZ3YwS3lGdWtFVjdva2I0TVVSUThqN0hWUmQzYnkzblRfVENtZVVjMjVZc2UwQnBRcndEUWtEX1hoTVlXcy11SGpJSFo0TGpyWnVCcVh2UnFrSERjV3V4dzdVVGZIbnoxUFVGZjhTbVBla084aE5kNk1NVW9pQUctUWY2cDc3U1NmM1pIR0w?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNR19qU2NwQ0F4WmgzWE1JTWh0NlJudEd3aFdYN1hIdTZPaVYwdUZsV0lfV1BxSTZsYzRjOG96a25XSEZvWHJpLXRscENiZGdNWXdCNlVVLWtZdGlvQlIwbktZMlhBWVRaZnRVN3JLdmdlb1JqZkM1NTJCN0JScVV5al9rYUtkVUhJb2hXRUpvOF9NYXctNGdUb0R6aHFnMk9mbWYzcGoxNnFybnZKNFJ0ZmlMQ3VSSGRDOUVza1EyRGVkSndHRnFScFVrdS0zQdIB0wFBVV95cUxQSXU4ODdESHNQYzNXWnN5SElVY3ZaSWhzcDkwTVhfemlPalIyNmdCYjVtTkV1N2xzVkdpNUFxOEVrVDdLRVhreDFLNW82RFgzbmdRM2VhRVdWSGdXUDlMaWxVYlgyY2FOdFNGbVM0bndvb29BSHpJZ0hVcHZLV0lwamMxWnNzSHdTWUpTb19rcVJuWmxTMXM2TGRpSHBqMUxiQW1ZS0Rkd1pONzdwaC02YWp6NW5XNGhzc2FnWDUxUUtoZzNHZ3VLa1doeVpRbXM5NDJn?oc=5",
+              "source": "Business Standard",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZEU0Q3FYMTIzb1R1XzZvQVEtYy1YOU8wbTQ5UXN5Qkp1a04yYnc4aEllSWhTa0VKdmxzbzFvRTFHMnVDVEIzU2txUjA5Mm9hMVF1b2p0ZkxtUG5wUVNWMFdXOUFfMmphQ3U0NXZCLUpxa091VXV2WUhmNTFZNFFOLVA4bEdYVE1ITFAtUEhCekJ4TUh2X0p5bFcydHFKRmJYM3NCTDUxalVNRDRXNW9UUXh0X2h4TXBLMEhEdmt3bjJLU3oydllGNFJHdWzSAdIBQVVfeXFMT3pQWEVjZ3ppTzAxZUphVzI5WXgtMWt5RkgxR0djcmh1bGlwT3pmOFlnd0FaaU1yYWVYZTYwVlN6Y0VPR1RBNmFLQ0pNcHh6ZFpEUnJ1ZWljdFd3TDZwVmUwVWtOaWg5ZUpTOUFSNk9XdzJ0Nks3cVNSLVl4alh3bk1zc1ZJdUZSa3dkUkhYOWZZS28xMDRzTHpfRjZMaXRaaWhvQTIwRWFIaDNzSXRrZUNTbTRkeV9UMVVINmxWbzBCR3JXTmZDYldHMjBaLUFCZVpR?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-12T03:54:14.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 14.85,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/a13f/live/45ee57e0-f59b-11f1-85d6-313907e4218c.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Senate passes funding bill to avert US government shutdown”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Senate passes funding bill to avert US government shutdown",
+          "files": [
+            "data/editions/2026-12-12-breaking-0430/world/1/slide-1.jpg",
+            "data/editions/2026-12-12-breaking-0430/world/1/slide-2.jpg",
+            "data/editions/2026-12-12-breaking-0430/world/1/slide-3.jpg",
+            "data/editions/2026-12-12-breaking-0430/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-12-breaking-0430/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-12-breaking-0430/world/1/alt.json",
+          "caption": "data/editions/2026-12-12-breaking-0430/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: france24: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
