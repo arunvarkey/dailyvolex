@@ -26,8 +26,34 @@ const STOP = new Set(('a an the and or but of for to in on at by with from as is
    "Federal Reserve cuts rates by 25 basis points" look like two separate
    stories — which would wreck the corroboration count that everything here
    depends on. */
+/* A people is its country, for counting words. "Belgian government
+   collapses, Premier De Wever quits amid budget spat" was on offer at 3 pm
+   on 2026-12-12 and "Belgium government collapses, PM resigns after budget
+   talks fail" was added beside it at 4; "At least 7 dead … blasts at
+   Serbian explosives factory" and "Several killed in Serbia explosions"
+   likewise — each pair one word apart, and that word the country. Not
+   "Indian" or "American": on this channel nearly every headline is one or
+   the other, and the word would join stories that only share a country. */
+const PEOPLES = {
+  afghan: 'afghanistan', armenian: 'armenia', australian: 'australia', austrian: 'austria', azerbaijani: 'azerbaijan',
+  bangladeshi: 'bangladesh', belarusian: 'belarus', belgian: 'belgium', bhutanese: 'bhutan', brazilian: 'brazil',
+  burmese: 'myanmar', cambodian: 'cambodia', canadian: 'canada', chilean: 'chile', chinese: 'china', colombian: 'colombia',
+  cuban: 'cuba', danish: 'denmark', dutch: 'netherlands', egyptian: 'egypt', emirati: 'uae', ethiopian: 'ethiopia',
+  filipino: 'philippines', finnish: 'finland', french: 'france', german: 'germany', greek: 'greece', haitian: 'haiti',
+  hungarian: 'hungary', indonesian: 'indonesia', iranian: 'iran', iraqi: 'iraq', irish: 'ireland', israeli: 'israel',
+  italian: 'italy', japanese: 'japan', jordanian: 'jordan', kenyan: 'kenya', korean: 'korea', kuwaiti: 'kuwait',
+  lankan: 'lanka', lebanese: 'lebanon', libyan: 'libya', malaysian: 'malaysia', maldivian: 'maldives', mexican: 'mexico',
+  mongolian: 'mongolia', nepali: 'nepal', nepalese: 'nepal', nigerian: 'nigeria', norwegian: 'norway', pakistani: 'pakistan',
+  peruvian: 'peru', polish: 'poland', portuguese: 'portugal', qatari: 'qatar', romanian: 'romania', russian: 'russia',
+  saudi: 'saudi', serbian: 'serbia', singaporean: 'singapore', spanish: 'spain', sudanese: 'sudan', swedish: 'sweden',
+  swiss: 'switzerland', syrian: 'syria', taiwanese: 'taiwan', thai: 'thailand', tibetan: 'tibet', turkish: 'turkey',
+  ukrainian: 'ukraine', venezuelan: 'venezuela', vietnamese: 'vietnam', yemeni: 'yemen',
+};
+const A_PEOPLE = new RegExp('\\b(' + Object.keys(PEOPLES).join('|') + ')s?\\b', 'g');
+
 function normalise(title) {
   return String(title).toLowerCase()
+    .replace(A_PEOPLE, (_, w) => PEOPLES[w])
     .replace(/(\d)([a-z])/g, '$1 $2')             // 25bps -> 25 bps
     .replace(/\bbasis points?\b/g, 'bps')
     .replace(/\bpercentage points?\b/g, 'pct')

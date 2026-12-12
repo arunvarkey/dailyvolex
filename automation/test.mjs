@@ -9249,6 +9249,18 @@ ok('and the word above the headline follows the desk',
     && !S10.publicity('Modi says new order bans single-use plastic from January')
     && !S10.publicity('10% Quota For Poor Must Come From General Category: Supreme Court'));
   // 2026-12-12: the Union's own on a trip abroad, the trip itself as the headline.
+  // 2026-12-12: a people is its country, for counting words.
+  ok('“Belgian” is Belgium and “Serbian” is Serbia, so one story under both is one story — but “Indian” stays a word of its own',
+    (() => {
+      const pairs = [['Belgium government collapses, PM resigns after budget talks fail', 'Belgian government collapses, Premier De Wever quits amid budget spat'],
+                     ['Several killed in Serbia explosions', 'At least 7 dead and more than 1,300 injured in blasts at Serbian explosives factory']];
+      const df = S10.documentFrequency(pairs.flat());
+      return pairs.every(([a, b]) => S10.sharesSubject(a, b, df) || S10.oneStoryToldTwice([a], [b], df))
+        && S10.keyWords('Russian strike on Ukrainian city').has('russia') && S10.keyWords('Russian strike on Ukrainian city').has('ukraine')
+        && S10.keyWords('Sri Lankan navy arrests fishermen').has('lanka')
+        && S10.keyWords('Indian Army rescues trekkers').has('indian') && !S10.keyWords('Indian Army rescues trekkers').has('india')
+        && !S10.keyWords('Germane question on the Thailand border').has('germany');
+    })());
   ok('a leader’s trip abroad, told as the trip, is publicity — what came of it is not',
     S10.publicity('PM Modi in Canada: ‘We Dream, We Deliver’ as India-Canada Relationship Gains Momentum')
     && S10.publicity('Modi’s Canada visit marks new chapter in ties as countries seek trade deal')

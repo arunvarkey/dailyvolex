@@ -1369,6 +1369,17 @@ is built, tested when it is, and written up here when it lands.
    something that happened or affects people keeps it. *Next:* a
    headline must be about what its lines are about — one newsroom's
    remark and another's reply are two stories.
+   At 4 pm, 8 added; 4 off — a party's possible third front read from an
+   MP's remarks, two MPs' legal notice — and two stories already on offer
+   added again: "Belgium government collapses…" beside "Belgian government
+   collapses…", and "Several killed in Serbia explosions" beside "…blasts
+   at Serbian explosives factory" (the first of each pair was kept where
+   it had the newer facts). Each pair was one word apart, and the word was
+   the country. *Built:* a people is its country when words are counted
+   (`PEOPLES` in `normalise`, select.mjs) — not "Indian" or "American",
+   which nearly every headline here is one or the other of. Measured on
+   every edition: three more pairs held to be one story, these two and two
+   withdrawn stories of the one Canada visit; none wrongly.
 
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
