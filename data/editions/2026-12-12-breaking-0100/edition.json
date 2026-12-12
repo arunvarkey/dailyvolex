@@ -1,0 +1,403 @@
+{
+  "id": "2026-12-12-breaking-0100",
+  "kind": "breaking",
+  "builtAt": "2026-12-12T01:00:39.696Z",
+  "pool": 1979,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1979,
+    "published": 1,
+    "refused": 1893,
+    "consideredNotChosen": 85,
+    "byRule": {
+      "older than the window": {
+        "count": 1852,
+        "samples": [
+          {
+            "title": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
+            "source": "BBC News"
+          },
+          {
+            "title": "Zelensky condemns 'insane' Russian strike on bus as attacks kill 29 in Ukraine",
+            "source": "BBC News"
+          },
+          {
+            "title": "Harry, Meghan and ex-PMs' passports appear to have been exposed in breach",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump congratulates new Israeli PM Eisenkot, as Netanyahu vows to fight on",
+            "source": "BBC News"
+          },
+          {
+            "title": "Eritreans flee to the mountains as military call-up intensifies",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cyclone lashes Maldives after triggering floods in Sri Lanka",
+            "source": "BBC News"
+          },
+          {
+            "title": "Children allowed to keep gold jewellery worth €28,000 found in German woods",
+            "source": "BBC News"
+          },
+          {
+            "title": "Punch, the internet-famous monkey, dies aged one at Japanese zoo",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 27,
+        "samples": [
+          {
+            "title": "Scene inside mosque moments after Milwaukee shooter stopped",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "The key questions about Andy Burnham’s meetings with Manchester City officials",
+            "source": "The Guardian"
+          },
+          {
+            "title": "USA draw rivals Sweden in FIFA Women's World Cup",
+            "source": "Dawn"
+          },
+          {
+            "title": "News Archives for Culture - 2026-12-11",
+            "source": "Dawn"
+          },
+          {
+            "title": "Behind Vinesh Phogat’s suspension, shocking abdications",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "From Chhattisgarh, B.Tech graduate ran drug network that supplied 20,000 people in US",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "A disturbingly weak Delimitation Commission",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Who was the 19-year-old Milwaukee mosque shooter armed with swastika armour",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "not news": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Iran war live: Houthi missiles target Riyadh as Yemen fighting escalates",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Tyson Fury vs Anthony Joshua LIVE: WBA Heavyweight boxing fight",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "News in Pics | December 12, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "‘Try before you buy’: China’s dog rental platforms offer pet lovers a glimpse into ownership",
+            "source": "CNA"
+          },
+          {
+            "title": "'House helps are saving Indian marriages': Man's viral video sparks debate",
+            "source": "Times of India"
+          },
+          {
+            "title": "Classical vocalist Komkali, tabla maestro Pandit Yogesh captivate audience on Day 2 of music fest in Patiala",
+            "source": "The Tribune"
+          },
+          {
+            "title": "News in Pics | December 12, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "What time are the ringwalks? All you need to know about Fury v Joshua",
+            "source": "BBC Sport"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Why Congress-SP needs to do more than just rest on ‘2024 laurels’ in Uttar Pradesh",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "AI should train students, not do their homework",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "The Guardian view on extending human embryo research: consensus is unlikely, but there is a way forward",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Government of Japan commits ¥41.08 billion/ US$260 million to CEPI to strengthen global protection against future pandemics",
+            "source": "CEPI"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Angelina Jolie tries her hand at weaving Banarasi saree in Varanasi, heads to Mumbai as part of India tri",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 27,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 7,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 13,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 34,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 29,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Police: Milwaukee shooting a ‘targeted attack on Muslim community’",
+          "display": "Police: Milwaukee shooting a ‘targeted attack on Muslim community’",
+          "original": "Police: Milwaukee shooting a ‘targeted attack on Muslim community’",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Police: Milwaukee shooting a ‘targeted attack on Muslim community’",
+                "link": "https://www.aljazeera.com/video/newsfeed/2026/12/12/police-milwaukee-shooting-a-targeted-attack-on-muslim?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "BBC News",
+                "title": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque",
+                "link": "https://www.bbc.co.uk/news/articles/cq4gnd3v81dro?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "CBC",
+                "title": "Deadly shooting at Milwaukee mosque a 'targeted attack' on Muslim community, police say",
+                "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNVDNTMkVtUi1qbldtS1lDU2V4V2tpSHRBREpBY2VGbkd5aFBOYThyTUd1X0otUkN2b3hJYmljRG03VkwxUFk4ZDJob3lFREJETnVHMTJWaFRKWlNHRlRwYUVQR29BVk1IS0R4MkpRTktkUDhSQlFtd2tINFNoUEVyWkE1a2tjZw?oc=5",
+                "owner": "Government of Canada (Crown corporation)",
+                "funding": "state",
+                "country": "CA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · Al Jazeera · CBC",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera",
+            "CBC"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar",
+            "Government of Canada (Crown corporation)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "CA"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/video/newsfeed/2026/12/12/police-milwaukee-shooting-a-targeted-attack-on-muslim?traffic_source=rss",
+          "summary": "A gunman killed one person at a mosque in Milwaukee in what police described as a targeted attack on Muslims.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A gunman killed one person at a mosque in Milwaukee in what police described as a targeted attack on Muslims.",
+            "A 19-year-old gunman wearing body armour with a swastika on it fatally shot one person dead and wounded another at an Islamic centre in the US state of Wisconsin.",
+            "The suspect emerged from a vehicle outside the Milwaukee mosque on Friday afternoon and began shooting, before he was shot dead by a \"heroic\" armed individual, said police."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "Worshippers were gathered at the Islamic Dawah Center for a prayer service when gunfire rang out.",
+              "Milwaukee Police Chief Jeffrey Norman told a news conference that the gunman had opened fire, injuring the first victim and killing the second, at about 13:15 local time (19:15 GMT).",
+              "\"By his quick and courageous actions, this individual prevented multiple casualties\", the chief added."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cq4gnd3v81dro?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/74f1/live/53fd1ac0-f5b8-11f1-a0b3-dd947cb09e37.jpg"
+            },
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/12/police-milwaukee-shooting-a-targeted-attack-on-muslim?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNVDNTMkVtUi1qbldtS1lDU2V4V2tpSHRBREpBY2VGbkd5aFBOYThyTUd1X0otUkN2b3hJYmljRG03VkwxUFk4ZDJob3lFREJETnVHMTJWaFRKWlNHRlRwYUVQR29BVk1IS0R4MkpRTktkUDhSQlFtd2tINFNoUEVyWkE1a2tjZw?oc=5",
+              "source": "CBC",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-12T00:12:08.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.35,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cq4gnd3v81dro?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/74f1/live/53fd1ac0-f5b8-11f1-a0b3-dd947cb09e37.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Police: Milwaukee shooting a ‘targeted attack on Muslim community’”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Police: Milwaukee shooting a ‘targeted attack on Muslim community’",
+          "files": [
+            "data/editions/2026-12-12-breaking-0100/world/1/slide-1.jpg",
+            "data/editions/2026-12-12-breaking-0100/world/1/slide-2.jpg",
+            "data/editions/2026-12-12-breaking-0100/world/1/slide-3.jpg",
+            "data/editions/2026-12-12-breaking-0100/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-12-breaking-0100/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-12-breaking-0100/world/1/alt.json",
+          "caption": "data/editions/2026-12-12-breaking-0100/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
