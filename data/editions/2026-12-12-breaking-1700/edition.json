@@ -1,0 +1,424 @@
+{
+  "id": "2026-12-12-breaking-1700",
+  "kind": "breaking",
+  "builtAt": "2026-12-12T17:00:30.224Z",
+  "pool": 1996,
+  "feedErrors": [
+    "france24: HTTP 403"
+  ],
+  "refusals": {
+    "read": 1996,
+    "published": 1,
+    "refused": 1827,
+    "consideredNotChosen": 168,
+    "byRule": {
+      "older than the window": {
+        "count": 1763,
+        "samples": [
+          {
+            "title": "'It's a catastrophe': Moment blast rips through Serbia explosives factory",
+            "source": "BBC News"
+          },
+          {
+            "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ex-Catalan president renews independence call after returning to Spain from exile",
+            "source": "BBC News"
+          },
+          {
+            "title": "Gotye sues Doechii over sample from Somebody That I Used To Know",
+            "source": "BBC News"
+          },
+          {
+            "title": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
+            "source": "BBC News"
+          },
+          {
+            "title": "Senate passes funding bill to avert US government shutdown",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 38,
+        "samples": [
+          {
+            "title": "Serbia explosion survivors describe waking to screams and blasts rocking homes",
+            "source": "BBC News"
+          },
+          {
+            "title": "AI upends mathematics as machines tackle problems once reserved for humans",
+            "source": "Reuters"
+          },
+          {
+            "title": "\"Reduced to zero\": Belgrade suburb in ruins after deadly explosives factory blast",
+            "source": "Reuters"
+          },
+          {
+            "title": "Arsenal vs Bournemouth: Premier League – teams, predictions, lineups",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Why are tensions between Hezbollah and Lebanon’s government escalating?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "A 116-year-old American woman is now the world’s oldest person",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Why Indian men and women migrate to different places",
+            "source": "DW"
+          },
+          {
+            "title": "‘Everything was gone’: Blasts devastate Serbian town",
+            "source": "The Straits Times"
+          }
+        ]
+      },
+      "not news": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "PODCAST: The AI debt question",
+            "source": "Reuters"
+          },
+          {
+            "title": "Death toll from strike on Houthi-run prison climbs to 57, and more Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Serbia factory blast: What we know about the disaster and its implications",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Eleven dead and 1,770 injured after huge blasts at Serbian explosives factory – live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Iran reportedly rejects US offer of humanitarian aid",
+            "source": "NHKニュース"
+          },
+          {
+            "title": "IN PHOTOS: Deadly blast at Serbian explosives factory leaves at least 11 dead, 1,600 injured",
+            "source": "CBC"
+          },
+          {
+            "title": "PM Modi four-nation tour LIVE: PM Modi describes Toronto visit as ‘outstanding’",
+            "source": "The Hindu"
+          },
+          {
+            "title": "UPSC Weekly Current Affairs Quiz (December 06 – December 12): 10 key questions with detailed answers for Prelims 2027",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "President Murmu clears 3 laws for 50% more Lok Sabha seats and 33% women’s quota: What changes before 2029 polls?",
+            "source": "Mint"
+          },
+          {
+            "title": "Bengaluru protest: What is Karnataka local employment quota bill 2024 as KRV seeks execution; why wasn't it tabled?",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Dr Rakesh Gupta? IAS officer who led ‘Beti Bachao, Beti Padhao’ is returning to Haryana as CM’s top aide",
+            "source": "Mint"
+          },
+          {
+            "title": "India plans Switzerland, Germany-style cable cars and funicular trains at 360 locations: Nitin Gadkari",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Governor calls for drug-free Telangana",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Karnataka Chief Minister inaugurates 170th anniversary of St. Paul’s High School in Belagavi",
+            "source": "The Hindu"
+          },
+          {
+            "title": "CM launches work on 1,600 MW green energy project",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "'A Friend Stabbed In Back': Congress vs RJD At NDTV Bihar Samvaad",
+            "source": "NDTV"
+          },
+          {
+            "title": "BBC's enemies 'very strong', says former boss as he urges 'reasoned debate' on funding",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "- Dawn",
+            "source": "Dawn"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 29,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 0,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 3,
+    "newslaundry": 1,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 12,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 29,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 33,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "India-US May Announce 'Substantial Completion' Of Trade Deal At G20 Leader's Summit In Miami",
+          "display": "India-US May Announce 'Substantial Completion' Of Trade Deal At G20 Leader's Summit In Miami",
+          "original": "India-US May Announce 'Substantial Completion' Of Trade Deal At G20 Leader's Summit In Miami",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "India-US May Announce 'Substantial Completion' Of Trade Deal At G20 Leader's Summit In Miami",
+                "link": "https://www.news18.com/world/india-us-may-announce-substantial-completion-of-trade-deal-at-g20-leaders-summit-in-miami-ws-rt-10464392.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Good chance of India-US trade deal announcement at G20: Senior US official",
+                "link": "https://www.indiatoday.in/india/story/good-chance-india-us-trade-deal-announcement-g20-summit-miami-senior-us-official-anna-kelly-marco-rubio-sergio-gor-modi-trump-bilateral-3060035-2026-12-12?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "India-US trade deal breakthrough likely at G20? What US officials said",
+                "link": "https://timesofindia.indiatimes.com/business/india-business/india-us-trade-deal-breakthrough-likely-at-g20-what-us-officials-said/articleshow/136684783.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Good chance of India-US trade deal announcement at G20: Senior US official”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · India Today · News18",
+          "sourceNames": [
+            "Times of India",
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.news18.com/world/india-us-may-announce-substantial-completion-of-trade-deal-at-g20-leaders-summit-in-miami-ws-rt-10464392.html",
+          "summary": "US official's remarks came a day after US Secretary of State Marco Rubio said Washington was not scheduled to announce a trade agreement with India at the upcoming G20 summit.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "US official's remarks came a day after US Secretary of State Marco Rubio said Washington was not scheduled to announce a trade agreement with India at the upcoming G20 summit.",
+            "The official said Washington had held several positive discussions with New Delhi over the past few days and was working towards finalising the text and commitments under the proposed agreement.",
+            "Rubio said significant progress had been made and the two countries were close to an agreement, although an announcement at the summit was not certain."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "Bilateral trade in goods and services between India and the US reached $241.66 billion in 2025.",
+              "The US official said there might not be trade deal announcements involving Mexico and Canada.",
+              "Trump is scheduled to host the G20 summit in Miami on December 14 and 15, with Prime Minister Narendra Modi expected to attend."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2025/10/modi-trump-2025-10-aa1759ea47c35f894ce09fd6ffe68dbf-3x2.png",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/business/india-business/india-us-trade-deal-breakthrough-likely-at-g20-what-us-officials-said/articleshow/136684783.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136684812,imgsize-1485645.cms"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/good-chance-india-us-trade-deal-announcement-g20-summit-miami-senior-us-official-anna-kelly-marco-rubio-sergio-gor-modi-trump-bilateral-3060035-2026-12-12?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/donald-trump-says-he-is-a-big-fan-of-pm-modi-125255353-16x9_0.jpg?VersionId=1NEGucG8ZR_3nV5pqaMmR6Mq7J08zIuz"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/india-us-trade-deal-nearly-final-sergio-gor-trump-announcement-miami-g20-3060037-2026-12-12?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/us-ambassador-to-india-sergio-gor-12451051-16x9_0.jpeg?VersionId=FaE9m78gUB6Q0sSiRoK1o59KNXvegZ2z"
+            },
+            {
+              "link": "https://www.news18.com/world/india-us-may-announce-substantial-completion-of-trade-deal-at-g20-leaders-summit-in-miami-ws-rt-10464392.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2025/10/modi-trump-2025-10-aa1759ea47c35f894ce09fd6ffe68dbf-3x2.png"
+            }
+          ],
+          "published": "2026-12-12T16:53:39.000Z",
+          "topic": "world",
+          "section": "india",
+          "tier": "significant",
+          "score": 12.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/business/india-business/india-us-trade-deal-breakthrough-likely-at-g20-what-us-officials-said/articleshow/136684783.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136684812,imgsize-1485645.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India-US May Announce 'Substantial Completion' Of Trade Deal At G20 Leader's Summit In Miami”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "India-US May Announce 'Substantial Completion' Of Trade Deal At G20 Leader's Summit In Miami",
+          "files": [
+            "data/editions/2026-12-12-breaking-1700/india/1/slide-1.jpg",
+            "data/editions/2026-12-12-breaking-1700/india/1/slide-2.jpg",
+            "data/editions/2026-12-12-breaking-1700/india/1/slide-3.jpg",
+            "data/editions/2026-12-12-breaking-1700/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-12-breaking-1700/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-12-breaking-1700/india/1/alt.json",
+          "caption": "data/editions/2026-12-12-breaking-1700/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"India-US May Announce 'Substantial Completio…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Good chance of India-US trade deal announcement at G20: Senior US official”.",
+    "Feeds that failed: france24: HTTP 403",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
