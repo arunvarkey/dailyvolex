@@ -161,7 +161,9 @@ const trendPost = offered[0];
 writeFileSync(TRENDS_FILE, JSON.stringify({ at: new Date(Date.now() - 20 * 60000).toISOString(), errors: [],
   x: [{ name: '#SomethingOnOffer', on: 'X', rank: 1, state: 'on offer', newsrooms: 3,
         onOffer: [{ edition: edition.id, post: trendPost.id, headline: trendPost.story }] },
-      { name: '#PushedByACampaign', on: 'X', rank: 2, state: 'not reported', newsrooms: 0, onOffer: [] }],
+      { name: '#PushedByACampaign', on: 'X', rank: 2, state: 'not reported', newsrooms: 0, onOffer: [] },
+      { name: '#TakenOffSince', on: 'X', rank: 3, state: 'on offer', newsrooms: 2,
+        onOffer: [{ edition: edition.id, post: 'india-99', headline: 'A story read and taken off' }] }],
   google: [{ name: 'epf', on: 'Google', rank: 1, traffic: '2000+', state: 'reported', newsrooms: 2, onOffer: [] }] }, null, 2) + '\n');
 
 const { server, port } = await serve(ROOT);
@@ -192,7 +194,9 @@ try {
   ok('what India is talking about is listed for the owner, each saying whether it is on offer, reported but not offered, or reported by no newsroom',
     await until(`(() => { const t = document.getElementById('todayTrends'); if (!t) return false;
       const li = [...t.querySelectorAll('li')].map(l => l.dataset.trend + ':' + l.querySelector('b').textContent);
-      return li.join() === 'on offer:#SomethingOnOffer,not reported:#PushedByACampaign,reported:epf'
+      return li.join() === 'on offer:#SomethingOnOffer,not reported:#PushedByACampaign,on offer:#TakenOffSince,reported:epf'
+        && /Was on offer, and was taken off when it was read/.test(t.querySelectorAll('li')[2].textContent)
+        && /1 on offer/.test(t.querySelector('summary').textContent)
         && /only you see this/.test(t.querySelector('summary').textContent)
         && /cannot be posted/.test(t.textContent) && /two newsrooms/.test(t.textContent); })()`));
   ok('a story on offer that is trending is marked Trending, and nothing else is',

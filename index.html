@@ -1620,7 +1620,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-11-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-12-a'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6412,8 +6412,14 @@ async function loadToday() {
 
   function trendsHtml(t) {
     if (!t) return '';
+    /* A trend is written down when the edition is built; a story read and
+       taken off after that is not on offer any more, whatever the list says.
+       (A breaking story is an edition of its own and is not checked here.) */
+    const live = o => o.edition !== data.id || posts.some(p => p.id === o.post);
     const said = x => x.state === 'on offer'
-        ? `On offer: “${esc((x.onOffer[0] || {}).headline || '')}”`
+        ? ((x.onOffer || []).some(live)
+          ? `On offer: “${esc(((x.onOffer || []).find(live) || {}).headline || '')}”`
+          : 'Was on offer, and was taken off when it was read')
       : x.state === 'reported'
         ? `${x.newsrooms} newsroom${x.newsrooms === 1 ? ' has' : 's have'} it, but it is not on offer`
       : x.state === 'not reported'
@@ -6423,7 +6429,7 @@ async function loadToday() {
       x.on === 'X' ? 'on X' : 'searched on Google'}${x.traffic ? ' · ' + esc(x.traffic) : ''}</i><span>${said(x)}</span></li>`;
     const list = [...(t.x || []).slice(0, 10), ...(t.google || []).slice(0, 10)];
     if (!list.length) return '';
-    const onOffer = list.filter(x => x.state === 'on offer').length;
+    const onOffer = list.filter(x => x.state === 'on offer' && (x.onOffer || []).some(live)).length;
     return `<details class="today-trends" id="todayTrends">
       <summary>Trending in India<span>X and Google, ${esc(freshness(t.at))} · ${onOffer} on offer · only you see this</span></summary>
       <p>A trend is a tip, not news: a hashtag can be pushed by a campaign. A story goes out only when two newsrooms have reported it.</p>
