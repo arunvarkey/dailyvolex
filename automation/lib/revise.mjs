@@ -40,11 +40,34 @@
 import { detailLinesOf, moreLinesOf, MOST_MORE } from './compose.mjs';
 import { fromTheArticle, moreFromTheArticle } from './detail.mjs';
 
-export const ASKS = ['more', 'picture', 'nopicture', 'clip', 'remove'];
+export const ASKS = ['more', 'picture', 'nopicture', 'clip', 'remove', 'reel'];
+
+/* What may follow a Reel's request: the parts to blur ("hide:top-right,
+   bottom") and whether to set the channel's mark on the film ("mark", the
+   default, or "nomark"). lib/clip.mjs says what each part is. */
+export function reelOptions(rest) {
+  const words = String(rest || '').toLowerCase();
+  const hide = (/\bhide:\s*([a-z,\s-]+)/.exec(words)?.[1] || '')
+    .split(/[,\s]+/).map(w => w.trim()).filter(Boolean);
+  return { hide, mark: !/\bno-?mark\b/.test(words) };
+}
 
 /* What the words ask for. A phone capitalises the first letter, and the
    same gate that reads `/Approve` reads these. */
 export function asked(words) {
+  /* A Reel from a post on X, by its address (2026-12-12, the owner: "when i
+     share a video link from twitter i want you to get the video and make
+     reel"). Which story it is for is found among those on offer, or named:
+     "/reel https://x.com/someone/status/123 india-3 hide:top-right". */
+  const reel = /^\s*\/reel\b\s*(\S*)(.*)$/is.exec(String(words || ''));
+  if (reel) {
+    const url = reel[1];
+    const number = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[^/\s]+\/status(?:es)?\/(\d{6,25})/i.exec(url)?.[1] || null;
+    if (!number) return { error: 'that is not the address of a post on X — share the post’s link, like “https://x.com/someone/status/123…”' };
+    const rest = reel[2] || '';
+    const post = /\b([a-z]+-\d+)\b/i.exec(rest.replace(/\bhide:\s*[a-z,\s-]+/i, ' '))?.[1]?.toLowerCase() || null;
+    return { what: 'reel', url: url.split('?')[0], number, post, ...reelOptions(rest) };
+  }
   const m = /^\s*\/(more|picture|no[-\s]?picture|clip|remove)\b\s*([A-Za-z]+-\d+|all\b)?(?:\s+(\d{1,2})\b)?/i.exec(String(words || ''));
   if (!m) return { error: 'that is not something that can be asked for here' };
   const what = m[1].toLowerCase().replace(/[-\s]/g, '');
@@ -53,8 +76,9 @@ export function asked(words) {
   // Every post at once is for more of the story only: a picture is judged
   // one at a time, by looking at it — and so is a film.
   if (post === 'all' && what !== 'more') return { error: `which post? — say it like “/${what} india-3”` };
-  // Which of the story's clips, when it is not the first that can be used.
-  if (what === 'clip') return { what, post, which: m[3] ? Number(m[3]) : null };
+  // Which of the story's clips, when it is not the first that can be used —
+  // and what to blur and whether to mark it, as for a Reel from a link.
+  if (what === 'clip') return { what, post, which: m[3] ? Number(m[3]) : null, ...reelOptions(String(words).slice(m[0].length)) };
   /* Off the list: "/remove india-3 not news", "/remove india-3 repeat".
      The owner would not have approved it anyway; taken off, it is out of
      the way, cannot be approved by a slip of "all", and the reason is kept

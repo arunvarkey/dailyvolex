@@ -437,6 +437,16 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .tp-state.new{background:var(--tp);color:#fff}
 .tp-state.unread{background:transparent;color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}
 .tp-state.trend{background:transparent;color:var(--tp);box-shadow:inset 0 0 0 1px var(--tp)}
+.today-reelbox{margin:.8rem 0 1rem;border:1px solid var(--ui-line,rgba(0,0,0,.12));border-radius:12px;padding:.2rem .9rem .6rem}
+.today-reelbox summary{cursor:pointer;padding:.6rem 0;font-weight:700}
+.today-reelbox summary span{display:block;font-weight:400;font-size:.8rem;opacity:.7}
+.today-reelbox label.rb-field{display:block;font-size:.85rem;margin:.5rem 0 .25rem;opacity:.85}
+.today-reelbox input[type=url],.today-reelbox select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:.55rem .6rem;border-radius:8px;border:1px solid var(--ui-line,rgba(0,0,0,.2));background:transparent;color:inherit}
+.today-reelbox .rb-hide{display:flex;flex-wrap:wrap;gap:.35rem;margin:.2rem 0 .4rem}
+.today-reelbox .rb-hide label{display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;padding:.3rem .55rem;border-radius:999px;border:1px solid var(--ui-line,rgba(0,0,0,.2))}
+.today-reelbox .rb-mark{display:flex;align-items:center;gap:.45rem;font-size:.88rem;margin:.5rem 0}
+.today-reelbox p{font-size:.8rem;opacity:.75;margin:.4rem 0 .2rem}
+.today-reelbox .today-btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 .today-trends{margin:1.2rem 0 .6rem;border:1px solid var(--ui-line,rgba(0,0,0,.12));border-radius:12px;padding:.2rem .9rem}
 .today-trends summary{cursor:pointer;padding:.6rem 0;font-weight:700}
 .today-trends summary span{display:block;font-weight:400;font-size:.8rem;opacity:.7}
@@ -1620,7 +1630,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-12-a'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-12-b'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6410,6 +6420,33 @@ async function loadToday() {
         ? `<p class="today-lineup"><b>Nothing is lined up.</b> Approve a few and they go out ${esc(pace)}.</p>`
         : '';
 
+  /* A Reel from a post on X, by its link (2026-12-12, the owner: "when i
+     share a video link from twitter i want you to get the video and make
+     reel … option to mask it and water mark it"). The request goes the way
+     the others do — an issue the owner submits — and is answered by the
+     workflow that changes posts (automation/clip.mjs, reelFromLink): the
+     film is put under the headline of the story on offer it is about, with
+     what is ticked blurred and the mark on it, and offered to be approved
+     by name. Nothing is posted by asking. */
+  function reelBoxHtml() {
+    const AREAS = [['top-left', 'Top left'], ['top-right', 'Top right'], ['bottom-left', 'Bottom left'],
+      ['bottom-right', 'Bottom right'], ['top', 'Top strip'], ['bottom', 'Bottom strip'], ['middle', 'Middle']];
+    const choices = posts.filter(p => p.kind !== 'correction')
+      .map(p => `<option value="${esc(p.id)}">${esc(p.id)} — ${esc(String(p.headline || '').slice(0, 60))}</option>`).join('');
+    return `<details class="today-reelbox" id="reelBox">
+      <summary>Make a Reel from a video on X<span>Paste the post’s link — the video goes under the story it is about</span></summary>
+      <label class="rb-field" for="rbLink">Link of the post on X</label>
+      <input type="url" id="rbLink" inputmode="url" autocomplete="off" placeholder="https://x.com/…/status/…">
+      <label class="rb-field" for="rbPost">Which story</label>
+      <select id="rbPost"><option value="">Find it for me</option>${choices}</select>
+      <label class="rb-field">Blur part of the video</label>
+      <div class="rb-hide">${AREAS.map(([v, l]) => `<label><input type="checkbox" value="${v}"> ${l}</label>`).join('')}</div>
+      <label class="rb-mark"><input type="checkbox" id="rbMark" checked> Put @dailyvolex on the video</label>
+      <a class="today-btn" id="rbGo" aria-disabled="true" target="_blank" rel="noopener" href="#">Make the Reel</a>
+      <p>The video is kept whole, with who filmed it named on it. If no story on offer is about it yet, nothing is made and you are told why. Nothing is posted until you approve the Reel.</p>
+    </details>`;
+  }
+
   function trendsHtml(t) {
     if (!t) return '';
     /* A trend is written down when the edition is built; a story read and
@@ -6451,6 +6488,7 @@ async function loadToday() {
     <p class="today-key" aria-label="What the colours mean"><span><i></i>Not posted</span><span><i
       class="k-lined"></i>Approved, waiting its turn</span><span><i class="k-posted"></i>Posted</span></p>
     ${lineupHtml}
+    ${reelBoxHtml()}
     ${todo.length ? '' : `<div class="today-empty">Everything in this edition has gone out.<br>
       The next one is made ${esc(nextMade)}.</div>`}
     ${breakingHtml ? `<h3 class="today-desk">Breaking<span>beside today’s edition</span></h3>${breakingHtml}` : ''}
@@ -6469,6 +6507,30 @@ async function loadToday() {
     </div>`;
 
   if (scroller) scroller.scrollTop = scrollTop;
+
+  /* The Reel box: the request is written as the owner chooses, and the
+     button only goes anywhere once the link is a post on X. */
+  {
+    const link = document.getElementById('rbLink'), go = document.getElementById('rbGo');
+    const which = document.getElementById('rbPost'), mark = document.getElementById('rbMark');
+    const box = document.getElementById('reelBox');
+    const POST_ON_X = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[^/\s]+\/status(?:es)?\/\d{6,25}/i;
+    const update = () => {
+      const url = String(link?.value || '').trim().split(/\s+/)[0].split('?')[0];
+      const ok = POST_ON_X.test(url);
+      const hide = [...(box?.querySelectorAll('.rb-hide input:checked') || [])].map(i => i.value);
+      const words = ['/reel', url, which?.value || '', hide.length ? 'hide:' + hide.join(',') : '', mark?.checked ? '' : 'nomark']
+        .filter(Boolean).join(' ');
+      if (go) {
+        go.setAttribute('aria-disabled', ok ? 'false' : 'true');
+        go.href = ok ? `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(words)}`
+          + `&body=${encodeURIComponent(`edition: ${data.id}\n\nAsked from the DailyVolex app. Nothing is posted by this.`)}` : '#';
+      }
+    };
+    box?.addEventListener('input', update);
+    box?.addEventListener('change', update);
+    update();
+  }
 
   /* Ticking several and posting them in one go: one trip to GitHub and one
      Submit, where it was a trip and a Submit for every post. The command is

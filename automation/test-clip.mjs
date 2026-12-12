@@ -122,6 +122,43 @@ if (clip) {
   ok('asked again, there is still one', again.status === 0 && read().sections.flatMap(s => s.posts).filter(p => p.id === clipId).length === 1);
 }
 
+/* ── A Reel from a post on X shared by its link (2026-12-12) ───────
+   "/reel <link>": the story it is for is found among those on offer by the
+   post's words, and the film is made with what the owner asked blurred and
+   the channel's mark on it. Here the post's words are handed over, as X
+   cannot be asked from where tests run. */
+{
+  // Put back as it was afterwards: the app's test, which runs next, uses
+  // the first posts on the list, and a Reel beside one changes its row.
+  const kept = readFileSync(file, 'utf8');
+  const e0 = read();
+  const other = e0.sections.flatMap(s => (s.posts || []).filter(p => p.kind === 'carousel').map(p => ({ post: p,
+    story: s.stories.find(st => (st.display || st.headline) === p.story) }))).find(x => x.post.id !== postId && x.story);
+  const reelId = `${other.post.id}-clip`;
+  writeFileSync(join(ROOT, 'work/reel-words.txt'), '/reel https://x.com/someone/status/2131640421122269638?s=46 hide:top-right,bottom', 'utf8');
+  const r = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/reel-words.txt', '--clip-file', 'work/test-clip.mp4',
+    '--post-text', `Watch: ${other.story.display || other.story.headline} — this is unbelievable`, '--out', 'work/revise-reel.json']);
+  const said = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'work/revise-reel.json'), 'utf8')); } catch { return {}; } })();
+  const reel = read().sections.flatMap(s => s.posts).find(p => p.id === reelId);
+  ok('a post on X shared by its link is made into a Reel for the story on offer it is about',
+    r.status === 0 && said.changed === true && said.what === 'reel' && said.post === other.post.id && !!reel && reel.of === other.post.id,
+    (r.stderr || said.said || '').slice(-300));
+  ok('with what the owner asked blurred, and the mark on the film, written down beside it',
+    JSON.stringify(reel?.clip?.hide) === '["top-right","bottom"]' && reel?.clip?.mark === true && /blurred/.test(said.said || ''));
+  if (reel) {
+    const film = measure(join(ROOT, reel.files[0]));
+    ok('and it is a Reel’s shape, as long as the clip, with its sound', film && film.w === 1080 && film.h === 1920 && Math.abs(film.seconds - 6) < 0.6 && film.sound);
+  }
+  ok('the edition is still fit to offer', validate(read()).length === 0, validate(read()).join('; '));
+  writeFileSync(join(ROOT, 'work/reel-words.txt'), '/reel https://x.com/someone/status/2131640421122269639', 'utf8');
+  const none = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/reel-words.txt', '--clip-file', 'work/test-clip.mp4',
+    '--post-text', 'Quiet afternoon by the lake with friends and cake', '--out', 'work/revise-reel.json']);
+  const no = JSON.parse(readFileSync(join(ROOT, 'work/revise-reel.json'), 'utf8'));
+  ok('a post that no story on offer is about makes nothing, and says why',
+    none.status === 0 && no.changed === false && /no story on offer is about this post/.test(no.said));
+  writeFileSync(file, kept);
+}
+
 /* ── And a post taken off the list at the owner's word ────────────
    "Remove — not news" in the app is "/remove <post> not news" here. Run on
    the last post of the fullest desk — not the one the Reel was made from —

@@ -4415,6 +4415,39 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
     && !nothingUnder({ summary: 'The court said so.', summaryFrom: 'article', details: ['The court said so.', 'It ruled on Friday.'] }));
 }
 
+/* ══ A Reel from a post on X, by its link (2026-12-12) ══════════════ */
+{
+  const R = await import('./lib/revise.mjs');
+  const C = await import('./lib/clip.mjs');
+  const S = await import('./lib/select.mjs');
+  const a = R.asked('/Reel https://x.com/someone/status/2131640421122269638?s=46&t=abc india-3 hide:top-right, bottom');
+  ok('a Reel is asked for by a post’s link, with the story named or not, and what to blur',
+    a.what === 'reel' && a.number === '2131640421122269638' && a.url === 'https://x.com/someone/status/2131640421122269638'
+    && a.post === 'india-3' && JSON.stringify(a.hide) === '["top-right","bottom"]' && a.mark === true);
+  ok('the mark can be left off, and a link that is not a post on X is said to be wrong',
+    R.asked('/reel https://twitter.com/a/status/1234567 nomark').mark === false
+    && /not the address of a post on X/.test(R.asked('/reel https://youtube.com/watch?v=1').error || ''));
+  ok('a Reel from a story’s own clip takes the same options',
+    JSON.stringify(R.asked('/clip india-3 2 hide:middle')) === '{"what":"clip","post":"india-3","which":2,"hide":["middle"],"mark":true}');
+  ok('only the parts that can be blurred are kept, once each',
+    JSON.stringify(C.hideAreas(['Top-Right', 'nonsense', 'top-right', 'bottom'])) === '["top-right","bottom"]');
+  ok('the mark goes in a corner that is not blurred',
+    C.markCorner([]) === 'bottom-right' && C.markCorner(['bottom-right']) === 'top-right'
+    && C.markCorner(['top-right', 'bottom']) === 'top-left');
+  const box = C.boxFor(1280, 720);
+  const f = C.clipFilter(box, { hide: ['top-right'], mark: true });
+  ok('each part is blurred where it is, within what the blur will take, and the mark is set last',
+    /crop=368:122:712:0,boxblur=luma_radius=40:luma_power=3:chroma_radius=29/.test(f) && /overlay=712:0/.test(f)
+    && /drawtext=.*text='@dailyvolex'/.test(f) && f.endsWith('null[clip]') && f.indexOf('boxblur') < f.indexOf('drawtext'));
+  ok('with nothing asked, the clip goes in as it was', C.clipFilter(box, {}) === '[clip0]null[clip]');
+  const offered = [{ edition: 'e', post: 'india-1', headline: 'TMC’s Abhishek alleges attack on his convoy in Kolkata’s Joka', titles: [] },
+                   { edition: 'e', post: 'world-2', headline: 'China summons GM, other US automakers over connected-vehicle security Bill', titles: [] }];
+  ok('the story a post is about is the one on offer whose headline shares most of its words',
+    C.storyForPost('YET ANOTHER LIFE THREATENING ATTACK on Abhishek Banerjee convoy in Joka, Kolkata!', offered, S.keyWords)?.post === 'india-1');
+  ok('and a post about none of them is about none of them',
+    C.storyForPost('Happy birthday to the superstar! Celebrations everywhere', offered, S.keyWords) === null);
+}
+
 /* ══ What India is talking about (lib/trends.mjs) ══════════════════ */
 {
   const T = await import('./lib/trends.mjs');
@@ -8196,7 +8229,8 @@ ok('and the word above the headline follows the desk',
   const reel = { on: 'instagram', by: '', url: 'https://www.instagram.com/reel/DAbCdEfGhIj/', whose: 'other' };
 
   ok('the owner can ask for a Reel of a post, and for a particular clip of it',
-    JSON.stringify(askedFor('/clip india-3')) === JSON.stringify({ what: 'clip', post: 'india-3', which: null })
+    // (with nothing blurred and the mark on, unless asked: 2026-12-12)
+    JSON.stringify(askedFor('/clip india-3')) === JSON.stringify({ what: 'clip', post: 'india-3', which: null, hide: [], mark: true })
     && askedFor('/Clip India-3 2').which === 2 && askedFor('/Clip India-3 2').post === 'india-3'
     && !!askedFor('/clip all').error && !!askedFor('/clip').error
     // …and the other three are as they were: a number after them is not theirs.

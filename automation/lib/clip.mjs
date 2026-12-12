@@ -111,9 +111,72 @@ export function frameQuery({ headline, kicker, credit, box }) {
   return q.toString();
 }
 
+/* Parts of the clip the owner asks to have covered (2026-12-12: "if there
+   is something I need option to mask it") — another channel's logo in a
+   corner, a caption strip burned in at the foot, a face. Each is blurred
+   where it is, so nothing is cut out of the film and nothing is put in its
+   place. As shares of the clip's own width and height. */
+export const HIDE = {
+  'top-left':     { x: 0,    y: 0,    w: 0.34, h: 0.2 },
+  'top-right':    { x: 0.66, y: 0,    w: 0.34, h: 0.2 },
+  'bottom-left':  { x: 0,    y: 0.8,  w: 0.34, h: 0.2 },
+  'bottom-right': { x: 0.66, y: 0.8,  w: 0.34, h: 0.2 },
+  top:            { x: 0,    y: 0,    w: 1,    h: 0.16 },
+  bottom:         { x: 0,    y: 0.84, w: 1,    h: 0.16 },
+  middle:         { x: 0.25, y: 0.25, w: 0.5,  h: 0.5 },
+};
+export const hideAreas = list => [...new Set((list || []).map(a => String(a).toLowerCase().trim()).filter(a => HIDE[a]))];
+
+/* The channel's own mark, set on the film itself — the frame around it
+   already carries the handle, but a clip shared on without its frame
+   should still say whose Reel it was. Small, in a corner the hidden areas
+   do not take, and never over somebody's face in the middle. */
+export const MARK = '@dailyvolex';
+export const MARK_FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
+export function markCorner(hide = []) {
+  const taken = new Set(hideAreas(hide));
+  for (const c of ['bottom-right', 'top-right', 'bottom-left', 'top-left'])
+    if (!taken.has(c) && !(c.startsWith('bottom') && taken.has('bottom')) && !(c.startsWith('top') && taken.has('top'))) return c;
+  return 'bottom-right';
+}
+
+/* The filter that takes the scaled clip ([clip0]) to what is set into the
+   frame ([clip]): each hidden area blurred in place, then the mark. */
+export function clipFilter(box, { hide = [], mark = false, font = MARK_FONT } = {}) {
+  const parts = [];
+  let at = 'clip0';
+  hideAreas(hide).forEach((name, i) => {
+    const a = HIDE[name];
+    const at0 = n => Math.round(n / 2) * 2;        // an edge may be at nought
+    const w = even(box.w * a.w), h = even(box.h * a.h), x = at0(box.w * a.x), y = at0(box.h * a.y);
+    const cw = Math.min(w, box.w - x), ch = Math.min(h, box.h - y);
+    /* Strong enough that words under it cannot be read — and within what
+       boxblur takes: a radius no more than half the area's shorter side,
+       and half that again for the colour, which is kept at half size. */
+    const side = Math.min(cw, ch);
+    const lr = Math.max(2, Math.min(Math.floor(side / 3), Math.floor(side / 2) - 1));
+    const cr = Math.max(1, Math.floor(side / 4) - 1);
+    parts.push(`[${at}]split=2[h${i}a][h${i}b]`,
+      `[h${i}b]crop=${cw}:${ch}:${x}:${y},boxblur=luma_radius=${lr}:luma_power=3:chroma_radius=${cr}:chroma_power=3[h${i}c]`,
+      `[h${i}a][h${i}c]overlay=${x}:${y}[h${i}]`);
+    at = `h${i}`;
+  });
+  if (mark) {
+    const c = markCorner(hide), size = even(Math.max(22, Math.min(40, box.w / 26))), pad = even(size * 0.8);
+    const x = c.endsWith('right') ? `w-tw-${pad}` : String(pad);
+    const y = c.startsWith('bottom') ? `h-th-${pad}` : String(pad);
+    parts.push(`[${at}]drawtext=fontfile=${font}:text='${MARK}':fontsize=${size}:fontcolor=white@0.82:`
+      + `shadowcolor=black@0.55:shadowx=2:shadowy=2:x=${x}:y=${y}[marked]`);
+    at = 'marked';
+  }
+  parts.push(`[${at}]null[clip]`);
+  return parts.join(';');
+}
+
 /* What ffmpeg is asked: the frame held still, the clip set into it at its
-   own speed and with its own sound, for as long as the clip runs. */
-export function clipArgs({ frame, clip, box, seconds, out, sound = true }) {
+   own speed and with its own sound, for as long as the clip runs — with
+   what the owner asked covered, and the mark, where asked. */
+export function clipArgs({ frame, clip, box, seconds, out, sound = true, hide = [], mark = false, font = MARK_FONT }) {
   const t = String(Math.min(CLIP_MAX, Math.max(CLIP_MIN, Number(seconds) || CLIP_MIN)));
   return [
     '-y', '-loglevel', 'error',
@@ -121,7 +184,8 @@ export function clipArgs({ frame, clip, box, seconds, out, sound = true }) {
     '-i', clip,
     ...(sound ? [] : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100']),
     '-filter_complex',
-    `[1:v]scale=${box.w}:${box.h}:flags=lanczos,setsar=1,fps=30[clip];[0:v][clip]overlay=${box.x}:${box.y}:shortest=1,format=yuv420p[film]`,
+    `[1:v]scale=${box.w}:${box.h}:flags=lanczos,setsar=1,fps=30[clip0];${clipFilter(box, { hide, mark, font })};`
+      + `[0:v][clip]overlay=${box.x}:${box.y}:shortest=1,format=yuv420p[film]`,
     '-map', '[film]', '-map', sound ? '1:a:0' : '2:a:0',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', '30',
     '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2',
@@ -135,6 +199,25 @@ export function clipArgs({ frame, clip, box, seconds, out, sound = true }) {
 export function coverArgs({ film, seconds, out }) {
   return ['-y', '-loglevel', 'error', '-ss', String(Math.min(1, (Number(seconds) || 2) / 2)), '-i', film,
     '-frames:v', '1', '-q:v', '3', out];
+}
+
+/* Which story on offer a post on X is about — the one whose headlines
+   share the most of the post's words, and at least three of them (two
+   where the headline has few). Not a guess past that: a post is not a
+   report, and a Reel goes under a newsroom's headline or is not made.
+   `offered` is [{ edition, post, headline, titles }]. */
+export function storyForPost(text, offered = [], keyWords) {
+  const mine = keyWords(String(text || ''));
+  let best = null;
+  for (const o of offered) {
+    for (const t of [o.headline, ...(o.titles || [])].filter(Boolean)) {
+      const theirs = keyWords(t);
+      let shared = 0; for (const w of theirs) if (mine.has(w)) shared++;
+      const enough = shared >= 3 || (shared >= 2 && theirs.size <= 5);
+      if (enough && (!best || shared > best.shared)) best = { ...o, shared };
+    }
+  }
+  return best;
 }
 
 /* Who filmed it, as it is printed and as the caption says it. */

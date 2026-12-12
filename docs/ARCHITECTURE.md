@@ -1516,6 +1516,31 @@ is built, tested when it is, and written up here when it lands.
     together before each picture was finished. Each is now waited for, and
     the stand-in for Meta refuses as Threads did.
 
+26. **A Reel from a post on X, by its link (2026-12-12).** The owner: "when
+    i share a video link from twitter i want you to get the video and make
+    reel i want you to make it look like the best if there is something i
+    need option to mask it and water mark it". The app's Today screen has
+    a box, "Make a Reel from a video on X": the post's link, which story it
+    is for (or "Find it for me"), parts of the video to blur (four corners,
+    a top or bottom strip, the middle) and "Put @dailyvolex on the video"
+    (on by default). It writes `/reel <link> [post] [hide:…] [nomark]` into
+    an issue the owner submits, as every other request is; the workflow
+    that changes posts (it cannot post) answers it with
+    `clip.mjs reelFromLink`: X's embed is asked whose the post is, what it
+    says and whether it holds a film; a news agency's or a newsroom's own
+    footage is refused as before; the story is the one named, or the one on
+    offer (in the editions the app shows) whose headlines share the most of
+    the post's words (`storyForPost`: three, or two of a short headline).
+    None, and nothing is made — a post is not a report, and the Reel goes
+    under a newsroom's headline or not at all. Then it is made as from a
+    story's own clip: whole, at its own speed and sound, under the headline,
+    with "Video: @handle on X". Blurring (`HIDE`, `clipFilter`) is a boxblur
+    of the area in place, strong enough that words under it cannot be read
+    and within what boxblur takes (a radius over half the area's side
+    refused to start on a real frame); the mark is drawn on the film in a
+    corner that is not blurred. `/clip <post>` takes the same options. The
+    Reel is offered by name (`<post>-clip`) and approved like any post.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

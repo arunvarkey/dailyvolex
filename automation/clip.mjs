@@ -28,7 +28,9 @@ import { find } from './lib/revise.mjs';
 import { askX } from './lib/embed.mjs';
 import { whoseIs } from './lib/footage.mjs';
 import { pickClip, pickFile, postNumber, boxFor, frameQuery, clipArgs, coverArgs, clipCaption, creditFor,
-         clipIdOf, whyNotThisClip, CLIP_MIN, CLIP_MAX } from './lib/clip.mjs';
+         clipIdOf, whyNotThisClip, hideAreas, storyForPost, CLIP_MIN, CLIP_MAX } from './lib/clip.mjs';
+import { keyWords } from './lib/select.mjs';
+import { readJson } from './lib/store.mjs';
 import { serve, renderUrl } from './render.mjs';
 
 const MOST_BYTES = 80 * 1024 * 1024;        // of the clip as it is fetched
@@ -81,7 +83,7 @@ async function fetchFile(url, to, { fetchImpl = fetch, timeoutMs = 90_000 } = {}
  * Returns { by, seconds } or { why }.
  */
 export async function buildReel(root, { number = null, clipFile = null, by = '', headline, kicker, out, cover, name = 'clip',
-                                        check = () => null, fetchImpl } = {}) {
+                                        check = () => null, fetchImpl, hide = [], mark = false } = {}) {
   const work = join(root, 'work', 'clip');
   const raw = join(work, `${name}-in.mp4`);
   if (clipFile) {
@@ -122,7 +124,7 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
   } finally { server.close(); }
 
   await mkdir(dirname(join(root, out)), { recursive: true });
-  run('ffmpeg', clipArgs({ frame, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound }));
+  run('ffmpeg', clipArgs({ frame, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark }));
   const made = measure(join(root, out));
   if (!made || made.w !== 1080 || made.h !== 1920) throw new Error('the Reel did not come out 1080×1920');
   const size = (await stat(join(root, out))).size;
@@ -150,8 +152,11 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   if ((held || []).some(e => e?.edition === id && (e.posts || []).some(p => p.id === clipId)))
     return no(`the Reel for ${post.id} is approved and lined up to go out as it is — stop it first, then ask again`);
 
-  const pick = pickClip(story, ask.which ?? null);
+  // A clip handed over — a post on X the owner shared by its link — or one
+  // of those the story's newsrooms set into their reports.
+  const pick = ask.clip ? { clip: ask.clip, at: null } : pickClip(story, ask.which ?? null);
   if (pick.why) return no(pick.why);
+  const hide = hideAreas(ask.hide), mark = ask.mark !== false;
   // Beside the cards of the post it was made from.
   const folder = dirname(post.files[0]);
   const out = `${folder}/clip.mp4`, cover = `${folder}/clip-cover.jpg`;
@@ -162,6 +167,7 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
     // Asked again now, of the post itself: a build that was not answered
     // did not know whose it was.
     check: ({ by, video, seconds }) => whyNotThisClip({ ...pick.clip, by, whose: whoseIs(by), video, seconds: seconds ?? pick.clip.seconds }),
+    hide, mark,
   });
   if (built.why) return no(built.why);
   const by = built.by, made = { seconds: built.seconds };
@@ -175,7 +181,7 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
     files: [out], cover, poster: cover, caption, alts: '',
     seconds: Math.round(made.seconds),
     // Whose it is and where it was: for the owner's screens and the record.
-    clip: { on: 'x', by, url: pick.clip.url, made: new Date(now).toISOString() },
+    clip: { on: 'x', by, url: pick.clip.url, made: new Date(now).toISOString(), ...(hide.length ? { hide } : {}), mark },
   });
   // Not a change to the story's cards — an approval of those, written
   // before this, still stands — but the page must fetch the edition afresh.
@@ -184,6 +190,59 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   const wrong = validate(await load(root, id));
   if (wrong.length) throw new Error(`the edition is not fit to offer after the change:\n  ${wrong.join('\n  ')}`);
   return { changed: true, edition: id, dir: dirFor(id), what: 'clip', post: ask.post, clip: clipId, seconds: Math.round(made.seconds),
-    said: `a Reel is made from the clip${by ? ` by @${by}` : ''} — ${Math.round(made.seconds)} seconds, with the headline under it. `
+    said: `a Reel is made from the clip${by ? ` by @${by}` : ''} — ${Math.round(made.seconds)} seconds, with the headline under it`
+      + (hide.length ? `, ${hide.join(' and ')} blurred` : '') + (mark ? ', and @dailyvolex on the film' : '') + '. '
       + `It is in the list as \`${clipId}\`: watch it with the sound on, and approve it by that name if it is right` };
+}
+
+/* A Reel from a post on X the owner shared by its link (`/reel <link>`).
+ *
+ * The post is asked of X: whose it is, what it says, whether it holds a
+ * film, and how long. A news agency's or a newsroom's own footage is
+ * refused, as from a story. Then the story it is for: the one the owner
+ * named ("/reel <link> india-3"), or the story on offer whose headlines
+ * share the most of the post's words — in the editions the owner's app
+ * shows (data/today.json). None, and nothing is made: a post is not a
+ * report, and the Reel goes under a newsroom's headline or not at all.
+ * Then it is made exactly as from a story's own clip (makeClip).
+ */
+export async function reelFromLink(root, ask, { held = [], posted = [], clipFile = null, fetchImpl, now = Date.now(), text = null } = {}) {
+  const no = said => ({ changed: false, said, what: 'reel', post: ask.post || null });
+  let by = '', words = text || '', video = true, seconds = null;
+  if (!clipFile) {
+    const a = await askX(ask.number, { ...(fetchImpl ? { fetchImpl } : {}), timeoutMs: 10_000 });
+    if (!a.answered) return no(`X did not answer for that post just now (${a.why}) — send it again in a few minutes`);
+    by = a.by || ''; words = a.text || ''; video = a.video; seconds = a.seconds ?? null;
+  }
+  const clip = { on: 'x', by, url: ask.url, video, seconds, whose: whoseIs(by) };
+  const why = clipFile ? null : whyNotThisClip(clip);
+  if (why) return no(why);
+
+  const today = await readJson(join(root, 'data/today.json'), {});
+  const ids = [today.regular?.id, ...(today.breaking || []).map(b => b.id)].filter(Boolean);
+  const editions = [];
+  for (const id of ids) { try { editions.push(await load(root, id)); } catch { /* pruned */ } }
+  const offered = editions.flatMap(e => (e.sections || []).flatMap(sec => (sec.posts || [])
+    .filter(p => p.kind === 'carousel')
+    .map(p => {
+      const st = (sec.stories || []).find(x => (x.display || x.headline) === p.story && !x.withdrawn);
+      return st ? { edition: e.id, post: p.id, headline: st.display || st.headline,
+                    titles: (st.framing?.versions || []).map(v => v.title).filter(Boolean) } : null;
+    }).filter(Boolean)));
+
+  let target = null;
+  if (ask.post) {
+    target = offered.find(o => o.post === ask.post && o.edition === today.regular?.id) || offered.find(o => o.post === ask.post);
+    if (!target) return no(`there is no post ${ask.post} on offer in the list your app shows`);
+  } else {
+    target = storyForPost(words, offered, keyWords);
+    if (!target) return no('no story on offer is about this post yet — none of the headlines in your list shares enough of its words. '
+      + 'If it is about one of them, send it again with that story’s number, like “/reel <link> india-3”. '
+      + 'If no newsroom has reported it yet, there is no headline to put under it — ask again when one is on offer');
+  }
+  const edition = editions.find(e => e.id === target.edition);
+  const done = await makeClip(root, edition, { what: 'clip', post: target.post, clip, hide: ask.hide, mark: ask.mark },
+    { held, posted, clipFile, fetchImpl, now });
+  return { ...done, what: 'reel', edition: edition.id, post: target.post,
+    said: done.changed ? `${done.said.replace(/^a Reel is made/, `a Reel is made for “${target.headline}”`)}` : done.said };
 }

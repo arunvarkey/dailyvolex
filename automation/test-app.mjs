@@ -190,6 +190,31 @@ try {
   /* A round-up frame's headline with a word longer than the page is a
      line of its own: the size goes down until it fits (2026-12-11, "Ganga:
      India-Bangladesh water treaty…" was drawn off the frame's edge). */
+  /* A Reel from a post on X, by its link (2026-12-12). */
+  ok('there is a box to make a Reel from a post on X, and it goes nowhere until a post’s link is in it',
+    await js(`(() => { const b = document.getElementById('reelBox'), go = document.getElementById('rbGo');
+      return !!b && /Make a Reel from a video on X/.test(b.querySelector('summary').textContent)
+        && go.getAttribute('aria-disabled') === 'true' && go.getAttribute('href') === '#'
+        && b.querySelectorAll('.rb-hide input').length === 7 && document.getElementById('rbMark').checked
+        && document.querySelectorAll('#rbPost option').length === ${offered.length} + 1; })()`));
+  ok('with a link, two corners ticked, the mark off and a story chosen, it asks for exactly that, from this edition, and posts nothing',
+    await js(`(() => { const b = document.getElementById('reelBox'), link = document.getElementById('rbLink');
+      link.value = 'https://x.com/someone/status/2131640421122269638?s=46&t=abc';
+      link.dispatchEvent(new Event('input', { bubbles: true }));
+      b.querySelector('.rb-hide input[value="top-right"]').checked = true;
+      b.querySelector('.rb-hide input[value="bottom"]').checked = true;
+      document.getElementById('rbMark').checked = false;
+      const sel = document.getElementById('rbPost'); sel.value = sel.options[1].value;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      const go = document.getElementById('rbGo'), u = new URL(go.href);
+      return go.getAttribute('aria-disabled') === 'false' && u.pathname.endsWith('/issues/new') && go.target === '_blank'
+        && u.searchParams.get('title') === '/reel https://x.com/someone/status/2131640421122269638 ' + sel.options[1].value + ' hide:top-right,bottom nomark'
+        && u.searchParams.get('body').includes('edition: ${edition.id}') && !u.searchParams.get('title').includes('/approve'); })()`));
+  ok('a link that is not a post on X does not make a request',
+    await js(`(() => { const link = document.getElementById('rbLink'); link.value = 'https://youtube.com/watch?v=1';
+      link.dispatchEvent(new Event('input', { bubbles: true }));
+      return document.getElementById('rbGo').getAttribute('aria-disabled') === 'true'; })()`));
+
   /* The trends: the owner's eyes only, a tip and never a report. */
   ok('what India is talking about is listed for the owner, each saying whether it is on offer, reported but not offered, or reported by no newsroom',
     await until(`(() => { const t = document.getElementById('todayTrends'); if (!t) return false;

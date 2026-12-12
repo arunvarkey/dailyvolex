@@ -1499,6 +1499,20 @@ catch (e) { ok('feedback.yml parses', false, e.message); }
     && !fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8').includes('/remove'));
   ok('a post is taken off the list by the workflow that changes posts, which cannot post',
     ['/remove', '/Remove'].every(w => (docs['revise.yml']?.jobs?.revise?.if || '').includes(`'${w}'`)));
+  /* 2026-12-12: a Reel from a post on X, by its link — asked of the
+     workflow that changes posts, which cannot post; ffmpeg fetched for it as
+     for /clip; and the edition it lands in, named by the stage, checked
+     letter by letter before it is pushed. */
+  ok('a Reel from a link is asked of the workflow that changes posts, by the owner, and cannot post', (() => {
+    const gate = docs['revise.yml']?.jobs?.revise?.if || '';
+    const text = fs.readFileSync(join(ROOT, '.github/workflows/revise.yml'), 'utf8');
+    const steps = docs['revise.yml']?.jobs?.revise?.steps || [];
+    const ff = steps.find(st => /ffmpeg/.test(st.name || ''))?.run || '';
+    const pub = steps.find(st => st.name === 'Publish the change')?.run || '';
+    return (gate.match(/'\/reel'|'\/Reel'/g) || []).length === 4 && /repository_owner/.test(gate)
+      && /\(clip\|reel\)/.test(ff) && /grep -qE '\^\[A-Za-z0-9_\.-\]\+\$'/.test(pub)
+      && !/secrets\.IG_|publish\.mjs/.test(text) && !fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8').includes('/reel');
+  })());
   ok('saying something about a post cannot post it, and cannot change it',
     !JSON.stringify(fb).includes('IG_') && !JSON.stringify(fb).includes('publish.mjs') && !JSON.stringify(fb).includes('secrets.')
     && !JSON.stringify(fb).includes('revise.mjs') && !JSON.stringify(fb).includes('render'));

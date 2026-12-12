@@ -101,9 +101,15 @@ export async function main() {
   const ask = asked(words);
   if (ask.error) return answer({ changed: false, said: ask.error, edition: id });
 
-  const edition = await load(ROOT, id);
   const held = (await readJson(join(ROOT, 'data/held.json'), { held: [] })).held || [];
   const posted = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
+  /* A Reel from a post on X by its link: which story it is for is found in
+     whichever edition the app shows, so it is not tied to the one named. */
+  if (ask.what === 'reel') {
+    const { reelFromLink } = await import('./clip.mjs');
+    return answer(await reelFromLink(ROOT, ask, { held, posted, clipFile: arg('clip-file'), text: arg('post-text') }));
+  }
+  const edition = await load(ROOT, id);
   if (ask.post === 'all') return answer(await moreOfAll(edition, { held, posted }));
   /* A Reel from the clip going round: a post of its own beside the cards,
      so none of what follows — which is about changing the cards — is asked
