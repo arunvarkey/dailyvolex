@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-12T07:27:22.351Z",
+  "at": "2026-12-12T07:55:34.351Z",
   "errors": [],
   "x": [
     {
@@ -15,7 +15,7 @@
       "on": "X",
       "rank": 2,
       "state": "reported",
-      "newsrooms": 18,
+      "newsrooms": 20,
       "onOffer": []
     },
     {
@@ -31,7 +31,7 @@
       "on": "X",
       "rank": 4,
       "state": "reported",
-      "newsrooms": 11,
+      "newsrooms": 12,
       "onOffer": []
     },
     {
@@ -134,8 +134,8 @@
       "name": "Belgrade",
       "on": "X",
       "rank": 17,
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 1,
       "onOffer": []
     },
     {
@@ -165,16 +165,16 @@
   ],
   "google": [
     {
-      "name": "ರೈಲು",
+      "name": "airport",
       "on": "Google",
       "rank": 1,
-      "traffic": "500+",
+      "traffic": "100+",
       "state": "reported",
-      "newsrooms": 1,
+      "newsrooms": 4,
       "onOffer": []
     },
     {
-      "name": "இலங்கை தேசிய கிரிக்கெட் அணி",
+      "name": "om",
       "on": "Google",
       "rank": 2,
       "traffic": "500+",
@@ -183,7 +183,7 @@
       "onOffer": []
     },
     {
-      "name": "বাস",
+      "name": "மும்பை இந்தியன்ஸ்",
       "on": "Google",
       "rank": 3,
       "traffic": "200+",
@@ -192,25 +192,31 @@
       "onOffer": []
     },
     {
-      "name": "ದಿನ ಭವಿಷ್ಯ",
+      "name": "king",
       "on": "Google",
       "rank": 4,
-      "traffic": "200+",
-      "state": "reported",
-      "newsrooms": 7,
-      "onOffer": []
+      "traffic": "1000+",
+      "state": "on offer",
+      "newsrooms": 3,
+      "onOffer": [
+        {
+          "edition": "2026-12-12-midday",
+          "post": "entertainment-1",
+          "headline": "'Maatrubhumi' box office collection day 8: Salman Khan's film nears Rs 50 Cr worldwide"
+        }
+      ]
     },
     {
-      "name": "வங்கி",
+      "name": "bhutan vs nepal a",
       "on": "Google",
       "rank": 5,
-      "traffic": "500+",
-      "state": "not reported",
-      "newsrooms": 0,
+      "traffic": "200+",
+      "state": "reported",
+      "newsrooms": 6,
       "onOffer": []
     },
     {
-      "name": "voter id card",
+      "name": "एंजेलिना जोली",
       "on": "Google",
       "rank": 6,
       "traffic": "200+",
@@ -219,16 +225,16 @@
       "onOffer": []
     },
     {
-      "name": "चिड़ियाघर",
+      "name": "ರೈಲು",
       "on": "Google",
       "rank": 7,
       "traffic": "500+",
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 1,
       "onOffer": []
     },
     {
-      "name": "വിവാഹം",
+      "name": "இலங்கை தேசிய கிரிக்கெட் அணி",
       "on": "Google",
       "rank": 8,
       "traffic": "200+",
@@ -237,21 +243,21 @@
       "onOffer": []
     },
     {
-      "name": "மு. க. ஸ்டாலின்",
+      "name": "বাস",
       "on": "Google",
       "rank": 9,
-      "traffic": "500+",
+      "traffic": "200+",
       "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "बॉक्स ऑफिस रिपोर्ट",
+      "name": "ದಿನ ಭವಿಷ್ಯ",
       "on": "Google",
       "rank": 10,
-      "traffic": "2000+",
+      "traffic": "500+",
       "state": "reported",
-      "newsrooms": 1,
+      "newsrooms": 2,
       "onOffer": []
     }
   ]
