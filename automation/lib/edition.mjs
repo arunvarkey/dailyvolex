@@ -362,8 +362,11 @@ export function validate(edition) {
     if (!s?.id) push(at, 'has no id');
     if (!s?.label) push(at, 'has no label');
     if (!Array.isArray(s?.stories) || !s.stories.length) push(at, 'has no stories');
-    // A desk whose every story was withdrawn has nothing to offer, rightly.
-    if ((!Array.isArray(s?.posts) || !s.posts.length) && !(s?.stories || []).every(st => st?.withdrawn))
+    // A desk whose every story was withdrawn has nothing to offer, rightly —
+    // and so does one whose every story was too short to draw (usable:
+    // false), which is never made into a card: on 2026-12-12 a tech desk of
+    // one such story stopped the whole midday edition being offered.
+    if ((!Array.isArray(s?.posts) || !s.posts.length) && !(s?.stories || []).every(st => st?.withdrawn || st?.usable === false))
       push(at, 'offers nothing to post');
 
     for (const story of (s?.stories || [])) {

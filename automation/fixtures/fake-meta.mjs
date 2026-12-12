@@ -27,6 +27,7 @@ const T = 'https://graph.threads.net/v1.0/';
 const TH = process.env.THREADS_ACCESS_TOKEN;
 const FB = process.env.FB_ACCESS_TOKEN || null;      // the Page's own key, where one is set
 let asked = 0;
+const finished = new Set();
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 const refuse = (message, code = 200) => json({ error: { message, code } }, 400);
 let n = 0;
@@ -47,8 +48,22 @@ globalThis.fetch = async (input, init = {}) => {
       file: params.get('video_url') || params.get('image_url') || undefined, creation: params.get('creation_id') || undefined }) + '\n');
     if (token !== TH) return refuse('Invalid OAuth access token - Cannot parse access token', 190);
     if (path === 'me') return KIND === 'thnobody' ? refuse(`Error validating access token access_token=${token}`, 190) : json({ id: 'TH1', username: 'dailyvolex' });
-    if (path === 'TH1/threads') return json({ id: `tc${++n}` });
-    if (/^tc\d+$/.test(path)) return json({ status: KIND === 'thslow' && ++asked === 1 ? 'IN_PROGRESS' : 'FINISHED' });
+    /* As Threads did on 2026-12-12: a carousel made of pictures it has not
+       finished taking is refused — "The children with IDs … are invalid,
+       nonexistent, or expired". A picture is finished once it has been
+       asked about and said FINISHED. */
+    if (path === 'TH1/threads') {
+      const kids = (params.get('children') || '').split(',').filter(Boolean);
+      const unready = kids.filter(k => !finished.has(k));
+      if (params.get('media_type') === 'CAROUSEL' && unready.length)
+        return refuse(`Invalid parameter — The children with IDs ${unready.join(',')} are invalid, nonexistent, or expired.`, 100);
+      return json({ id: `tc${++n}` });
+    }
+    if (/^tc\d+$/.test(path)) {
+      const status = KIND === 'thslow' && ++asked === 1 ? 'IN_PROGRESS' : 'FINISHED';
+      if (status === 'FINISHED') finished.add(path);
+      return json({ status });
+    }
     if (path === 'TH1/threads_publish') return KIND === 'thfails' ? refuse(`The user is not a tester for access_token=${token}`, 10) : json({ id: 'thpost1' });
     if (path === 'thpost1') return json({ id: 'thpost1', permalink: 'https://www.threads.net/@dailyvolex/post/AAA' });
     return refuse(`the fake Threads has no ${path}`, 1);

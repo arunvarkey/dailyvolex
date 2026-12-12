@@ -2220,6 +2220,22 @@ ok('an edition missing its captions is refused rather than offered', (() => {
   broken.sections[0].posts[0].caption = '';
   return validate(broken).some(w => /caption/.test(w));
 })());
+/* 2026-12-12: a tech desk of one story too short to draw had no post, and
+   the whole midday edition was refused. A desk with nothing that could be
+   drawn offers nothing, rightly; a desk that should have drawn a card and
+   did not is still refused. */
+ok('a desk whose only story was too short to draw does not stop the edition being offered', (() => {
+  const e = editionFixture();
+  e.sections.push({ id: 'tech', label: 'TECH', posts: [],
+    stories: [{ headline: 'Too short', source: 'A paper', usable: false }] });
+  return validate(e).length === 0;
+})());
+ok('…but a desk that should have had a card and has none is still refused', (() => {
+  const e = editionFixture();
+  e.sections.push({ id: 'tech', label: 'TECH', posts: [],
+    stories: [{ headline: 'A whole story', source: 'A paper', usable: true }] });
+  return validate(e).some(w => /tech: offers nothing to post/.test(w));
+})());
 ok('a carousel over ten slides is refused', (() => {
   const broken = editionFixture();
   broken.sections[0].posts[0].files = Array.from({ length: 11 }, (_, i) => `s${i}.png`);

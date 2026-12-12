@@ -1479,6 +1479,20 @@ is built, tested when it is, and written up here when it lands.
     yet: moving a trending story up the list (to be measured first — a
     campaign can trend), and Alt News's and BOOM's fact-checks named beside
     a viral trend.
+    *What it broke (2026-12-12), and what the first posts showed.* Every
+    build from 02:30 failed after choosing its stories — "log is not
+    defined": the trends step reached for a logger that lives inside
+    main(), and the tests build from fixtures, which read no trends, so
+    none had run it. No morning edition was made. It is handed the build's
+    log now, cannot throw, and is tested as a build runs it. The rebuilt
+    midday edition then could not be offered: a tech desk of one story too
+    short to draw had no post, and `validate` refused the edition — a desk
+    whose only stories were never drawable now offers nothing, rightly.
+    The owner's first approval after the keys (IMF and Nepal, 02:32) went
+    to the Facebook Page; Threads refused it — "The children with IDs …
+    are invalid, nonexistent, or expired" — because the cards were put
+    together before each picture was finished. Each is now waited for, and
+    the stand-in for Meta refuses as Threads did.
 
 ## What still grows
 

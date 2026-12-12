@@ -182,8 +182,15 @@ const toThreads = calls => calls.filter(c => c.path.startsWith('threads:'));
 {
   const r = publish('thslow', [cards], { threads: true });
   const asks = r.calls.filter(c => /^threads:tc\d+$/.test(c.path));
-  ok('a post Threads is still working on is asked about again, and then published', r.status === 0 && asks.length === 2
-    && r.receipts[0].threads?.id === 'thpost1' && r.calls.findIndex(c => c.path === 'threads:TH1/threads_publish') > r.calls.lastIndexOf(asks[1]), r.out.slice(-300));
+  const whole = r.calls.findIndex(c => c.path === 'threads:TH1/threads' && c.type === 'CAROUSEL');
+  const kids = (r.calls[whole]?.children || '').split(',');
+  ok('a picture Threads is still working on is asked about again, and then published', r.status === 0
+    && asks.filter(c => c.path === `threads:${kids[0]}`).length === 2
+    && r.receipts[0].threads?.id === 'thpost1' && r.calls.findIndex(c => c.path === 'threads:TH1/threads_publish') > r.calls.lastIndexOf(asks[asks.length - 1]), r.out.slice(-300));
+  /* 2026-12-12: the first post to Threads was refused because the cards
+     were put together before each picture was finished. */
+  ok('every picture is finished before the cards are put together', whole > 0
+    && kids.every(k => r.calls.slice(0, whole).some(c => c.path === `threads:${k}`)));
 }
 {
   const r = publish('igfails', [cards], { threads: true });

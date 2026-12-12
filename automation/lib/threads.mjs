@@ -158,6 +158,11 @@ export async function postToThreads(account, spec, { post, get, pause = ms => ne
     const children = [];
     for (const [i, url] of spec.urls.slice(0, MOST_CARDS).entries())
       children.push((await make({ media_type: 'IMAGE', is_carousel_item: 'true', image_url: url, ...alt(i) })).id);
+    /* Each picture must be finished before the cards are put together.
+       The first post that went to Threads (2026-12-12, IMF and Nepal) was
+       refused at this step — "The children with IDs … are invalid,
+       nonexistent, or expired" — because only the whole was waited for. */
+    for (const id of children) await ready(id, account, { get, pause });
     container = await make({ media_type: 'CAROUSEL', children: children.join(','), ...said });
   }
   await ready(container.id, account, { get, pause, slow: goes.kind === 'video' });
