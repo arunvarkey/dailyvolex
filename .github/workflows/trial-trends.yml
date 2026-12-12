@@ -1,10 +1,15 @@
 name: Trial trending places
 
-# Before what is trending may give a story a place, this builds the same
-# hour's edition twice in a throwaway checkout — without the trends
+# Before what is trending may give a story a place, this builds a whole
+# day's edition twice in a throwaway checkout — without the trends
 # (--no-trends) and with them — and prints what changes on each desk and
 # which stories were given a place for being talked about
 # (docs/ARCHITECTURE.md item 28).
+#
+# Both builds start from nothing offered and nothing posted, as a morning
+# edition would after a quiet night: the first trial ran in the evening,
+# when nearly everything was already on offer, and four stories were left
+# to choose from — there was nothing for a trend to change.
 #
 # --no-record: nothing is remembered as offered, and the trend list is not
 # written down. Nothing is pushed: the job can only read the repository. It
@@ -31,15 +36,23 @@ jobs:
           node-version: '22'
       - name: Build without the trends
         run: |
-          node automation/shortlist.mjs --slot evening --no-record --no-trends > "$RUNNER_TEMP/before.log" 2>&1 || true
-          tail -n 40 "$RUNNER_TEMP/before.log"
-          cp "data/editions/$(date -u +%Y-%m-%d)-evening/edition.json" "$RUNNER_TEMP/before.json"
+          printf '{"posted":[]}\n' > data/offered.json
+          printf '{"posted":[]}\n' > data/ledger.json
+          printf '{"held":[]}\n' > data/held.json
+          rm -rf "data/editions/$(date -u +%Y-%m-%d)"
+          node automation/shortlist.mjs --slot morning --no-record --no-trends > "$RUNNER_TEMP/before.log" 2>&1 || true
+          tail -n 15 "$RUNNER_TEMP/before.log"
+          cp "data/editions/$(date -u +%Y-%m-%d)/edition.json" "$RUNNER_TEMP/before.json"
       - name: Build with them
         run: |
           git checkout -q -- data/ && git clean -fdq data/
-          node automation/shortlist.mjs --slot evening --no-record > "$RUNNER_TEMP/after.log" 2>&1 || true
-          grep -A 40 '^trending:' "$RUNNER_TEMP/after.log" | head -n 60 || true
-          tail -n 40 "$RUNNER_TEMP/after.log"
-          cp "data/editions/$(date -u +%Y-%m-%d)-evening/edition.json" "$RUNNER_TEMP/after.json"
+          printf '{"posted":[]}\n' > data/offered.json
+          printf '{"posted":[]}\n' > data/ledger.json
+          printf '{"held":[]}\n' > data/held.json
+          rm -rf "data/editions/$(date -u +%Y-%m-%d)"
+          node automation/shortlist.mjs --slot morning --no-record > "$RUNNER_TEMP/after.log" 2>&1 || true
+          grep -A 40 '^trending:' "$RUNNER_TEMP/after.log" | head -n 80 || true
+          tail -n 15 "$RUNNER_TEMP/after.log"
+          cp "data/editions/$(date -u +%Y-%m-%d)/edition.json" "$RUNNER_TEMP/after.json"
       - name: What changes
         run: node automation/compare-editions.mjs "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json"
