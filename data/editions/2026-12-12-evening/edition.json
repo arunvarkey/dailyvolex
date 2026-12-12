@@ -1886,21 +1886,14 @@
           "tier": "notable",
           "score": 8.8,
           "addedAt": "2026-12-12T13:01:11.377Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-13.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/india-news/thief-injured-in-police-firing-during-escape-bid-in-assam-12454355#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2022-12/0htt5beg_india-police-generic_625x300_23_December_22.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Man injured in police firing while allegedly trying to escape from custody in Assam”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Man injured in police firing while allegedly trying to escape from custody in Assam”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "Live bullet found in passenger’s baggage at Cochin International Airport",
@@ -2622,18 +2615,13 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.straitstimes.com/world/middle-east/yemens-houthis-say-more-than-50-killed-in-air-strike-on-prison",
-          "summary": "Iran-backed militant group targets coast guard's HQ with missiles as fighting intensifies.",
-          "summaryFrom": "standfirst",
+          "summary": "On Dec 11, the Houthis issued evacuation warnings for Riyadh’s financial district and Jeddah port, after the movement and its official media reported deadly air raids on Sanaa, Hodeida and Saada, where the prison was struck.",
+          "summaryFrom": "article",
           "details": [
-            "Iran-backed militant group targets coast guard's HQ with missiles as fighting intensifies."
+            "On Dec 11, the Houthis issued evacuation warnings for Riyadh’s financial district and Jeddah port, after the movement and its official media reported deadly air raids on Sanaa, Hodeida and Saada, where the prison was struck.",
+            "The Houthis and Saudi Arabia, which supports Yemen’s internationally recognised government, have exchanged intensifying attacks with the militant group, recently hitting two skyscrapers in the heart of Riyadh, months after a four-year truce unravelled."
           ],
           "readFrom": "The Straits Times",
-          "more": [
-            [
-              "The Houthis and Saudi Arabia, which supports Yemen’s internationally recognised government, have exchanged intensifying attacks with the militant group, recently hitting two skyscrapers in the heart of Riyadh, months after a four-year truce unravelled.",
-              "On Dec 11, the Houthis issued evacuation warnings for Riyadh’s financial district and Jeddah port, after the movement and its official media reported deadly air raids on Sanaa, Hodeida and Saada, where the prison was struck."
-            ]
-          ],
           "feedImage": null,
           "sources": [
             {
@@ -2668,7 +2656,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Blasts heard in Yemen’s Aden after Houthis report Saudi strikes, 55 people killed in hit on prison”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Blasts heard in Yemen’s Aden after Houthis report Saudi strikes, 55 people killed in hit on prison”. The card carries the photograph published with the report.",
+          "revised": 1
         },
         {
           "headline": "After poll loss, Netanyahu changes X bio to ‘next PM of Israel’, vows to return",
@@ -2780,7 +2769,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “After poll loss, Netanyahu changes X bio to ‘next PM of Israel’, vows to return”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “After poll loss, Netanyahu changes X bio to ‘next PM of Israel’, vows to return”. The card carries the photograph published with the report.",
+          "withdrawn": "A politician changing his profile on X — talk, not news"
         },
         {
           "headline": "Alice 'Boss Huang' ran a Megaspeed-linked Chinese firm for months after her official departure. It didn't end well.",
@@ -2895,7 +2885,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Alice 'Boss Huang' ran a Megaspeed-linked Chinese firm for months after her official departure. It didn't end well.”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Alice 'Boss Huang' ran a Megaspeed-linked Chinese firm for months after her official departure. It didn't end well.”. The card carries the photograph published with the report.",
+          "withdrawn": "One agency's feature, carried by a paper that prints it"
         }
       ],
       "posts": [
@@ -2954,43 +2945,11 @@
           "files": [
             "data/editions/2026-12-12-evening/world/4/slide-1.jpg",
             "data/editions/2026-12-12-evening/world/4/slide-2.jpg",
-            "data/editions/2026-12-12-evening/world/4/slide-3.jpg",
-            "data/editions/2026-12-12-evening/world/4/slide-4.jpg"
+            "data/editions/2026-12-12-evening/world/4/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-12-evening/world/4/slide-1.jpg",
           "alts": "data/editions/2026-12-12-evening/world/4/alt.json",
           "caption": "data/editions/2026-12-12-evening/caption-world-4.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "world-5",
-          "story": "After poll loss, Netanyahu changes X bio to ‘next PM of Israel’, vows to return",
-          "files": [
-            "data/editions/2026-12-12-evening/world/5/slide-1.jpg",
-            "data/editions/2026-12-12-evening/world/5/slide-2.jpg",
-            "data/editions/2026-12-12-evening/world/5/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-12-evening/world/5/slide-1.jpg",
-          "alts": "data/editions/2026-12-12-evening/world/5/alt.json",
-          "caption": "data/editions/2026-12-12-evening/caption-world-5.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "world-6",
-          "story": "Alice 'Boss Huang' ran a Megaspeed-linked Chinese firm for months after her official departure. It didn't end well.",
-          "files": [
-            "data/editions/2026-12-12-evening/world/6/slide-1.jpg",
-            "data/editions/2026-12-12-evening/world/6/slide-2.jpg",
-            "data/editions/2026-12-12-evening/world/6/slide-3.jpg",
-            "data/editions/2026-12-12-evening/world/6/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-12-evening/world/6/slide-1.jpg",
-          "alts": "data/editions/2026-12-12-evening/world/6/alt.json",
-          "caption": "data/editions/2026-12-12-evening/caption-world-6.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -3301,16 +3260,14 @@
           "shareReasons": [],
           "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxON0R0TkI5WnNJU1E1YWRRX1Y1V3NLNHJEWjd5QkNhcVRoTHVrTDRBNzRjQlBFNFlJQktnd1dLWi1KVmFvVUJNR3BoZUVDQy0zNnp4QldxWnN0R1BobDZONjMwVmJWc2M2WHRBdFgzaFR3djJ6RHJFS2pIN3pLa21oVVNpcjM3azgwU2h4Ul9LR0VKRGtkckd5b2dsQms0NXZ0cTRfaC1fNm5yUkdEaXlIcVJ2cXZWdWwxTFZURGZnNXRaQktodUlneFFXUElLVVZyTDZ1aGYySlZMMU14WENJYWZhWmdjcS1KRVdVdUhKNlNDZ9IB8gFBVV95cUxON0R0TkI5WnNJU1E1YWRRX1Y1V3NLNHJEWjd5QkNhcVRoTHVrTDRBNzRjQlBFNFlJQktnd1dLWi1KVmFvVUJNR3BoZUVDQy0zNnp4QldxWnN0R1BobDZONjMwVmJWc2M2WHRBdFgzaFR3djJ6RHJFS2pIN3pLa21oVVNpcjM3azgwU2h4Ul9LR0VKRGtkckd5b2dsQms0NXZ0cTRfaC1fNm5yUkdEaXlIcVJ2cXZWdWwxTFZURGZnNXRaQktodUlneFFXUElLVVZyTDZ1aGYySlZMMU14WENJYWZhWmdjcS1KRVdVdUhKNlNDZw?oc=5",
           "summary": "The US is putting tighter limits on exports of key quantum computing technology.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "The US is putting tighter limits on exports of key quantum computing technology.",
-            "After restricting advanced Nvidia chips to China, the US government is now tightening its grip on quantum computing.",
             "The Trump administration has introduced worldwide export licensing rules for critical semiconductors, specialised software, and cooling equipment used to develop and run quantum systems."
           ],
           "readFrom": "India Today",
           "more": [
             [
-              "For those unfamiliar, quantum computers are recently drawing intense global attention because there were talks that future machines could theoretically crack the encryption that protects the internet, a risk Washington says poses a direct threat to digital security and national defence.",
               "The new measures are detailed in a 50-page notice issued by the US Commerce Department's Bureau of Industry and Security (BIS).",
               "The rule is scheduled to take effect when it is published in the Federal Register on December 15."
             ]
@@ -3330,21 +3287,14 @@
           "tier": "significant",
           "score": 9.3,
           "addedAt": "2026-12-12T13:01:11.377Z",
-          "photo": {
-            "path": "work/photos/tech/photo-tech-3.jpg",
-            "credit": "Photo: India Today",
-            "license": "publisher",
-            "pageUrl": "https://www.indiatoday.in/amp/technology/news/story/us-imposes-global-export-restrictions-on-quantum-computing-technology-over-security-fears-3059864-2026-12-12",
-            "query": "(the article)",
-            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/quantum-computer-011007933-16x9.png?VersionId=Qe4sWhWmB0LYAHx17TW4OYGVZI0W7FdQ",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “US imposes global export restrictions on quantum computing technology over security fears”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “US imposes global export restrictions on quantum computing technology over security fears”.",
+          "revised": 2,
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
@@ -3708,21 +3658,14 @@
           "score": 12.15,
           "addedAt": "2026-12-12T13:01:11.377Z",
           "articlePhotoError": "Sportstar: the article declares no picture",
-          "photo": {
-            "path": "work/photos/sports/photo-sports-4.jpg",
-            "credit": "Photo: Rediff.com",
-            "license": "publisher",
-            "pageUrl": "https://www.rediff.com/cricket/report/sri-lanka-cricket-bill-enacted-new-law-reforms-slc-governance/20261212.htm",
-            "query": "(the article)",
-            "url": "https://im.rediff.com/1200-630/cricket/2026/feb/22sri-lanka-buttler-wkt.jpg",
-            "size": "1200×630",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Sri Lanka Cricket Bill becomes law”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Sri Lanka Cricket Bill becomes law”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -3876,21 +3819,22 @@
     "INDIA: \"Jammu-Kashmir: Gondola cable car restored at…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Gondola cable car restored at Gulmarg three days after hitting snag”.",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"Man injured in police firing while allegedly…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Thief Injured In Police Firing During Escape Bid In Assam”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — every candidate failed to download (400×400, square — a badge, not a photograph; only 2 KB — furniture, not a photograph)",
     "INDIA: \"Maharashtra Saw 1,216 Farmer Suicides in Las…\" — The headline keeps this as somebody’s account; Scroll states it as fact: “Maharashtra records 1,216 farmer suicides in six months”.",
     "INDIA: no photo — every candidate failed to download (not an image (binary/octet-stream))",
     "INTERNATIONAL: Only SG state-funded outlets are carrying this (CNA, The Straits Times).",
     "INTERNATIONAL: \"China summons GM, other US automakers over c…\" — Told only by Singaporean outlets (The Straits Times, CNA) — no outlet from any other country is among the sources.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: \"After poll loss, Netanyahu changes X bio to …\" — Told only by Indian outlets (The Indian Express, NDTV) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: \"Alice 'Boss Huang' ran a Megaspeed-linked Ch…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Alice ‘Boss Huang’ ran a Megaspeed-linked Chinese firm for months after her official departure”.",
     "TECHNOLOGY: \"Keralam must leverage jewellery heritage, te…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: \"US imposes global export restrictions on qua…\" has only ONE newsroom behind it.",
+    "TECHNOLOGY: no photo — no picture — the owner’s choice",
     "SPORTS: \"Jack Clayton breaks 44-year-old Aus record, …\" has only ONE newsroom behind it.",
     "SPORTS: \"Jack Clayton breaks 44-year-old Aus record, …\" — The headline says “historic” — a verdict on the event.",
-    "14 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "SPORTS: no photo — no picture — the owner’s choice",
+    "9 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-12T12:24:52.554Z",
+  "revisedAt": "2026-12-12T13:19:36.255Z",
   "checkedAt": "2026-12-12T12:01:28.864Z",
   "toppedAt": "2026-12-12T13:01:11.377Z"
 }
