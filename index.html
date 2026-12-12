@@ -437,16 +437,66 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .tp-state.new{background:var(--tp);color:#fff}
 .tp-state.unread{background:transparent;color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}
 .tp-state.trend{background:transparent;color:var(--tp);box-shadow:inset 0 0 0 1px var(--tp)}
-.today-reelbox{margin:.8rem 0 1rem;border:1px solid var(--ui-line,rgba(0,0,0,.12));border-radius:12px;padding:.2rem .9rem .6rem}
-.today-reelbox summary{cursor:pointer;padding:.6rem 0;font-weight:700}
-.today-reelbox summary span{display:block;font-weight:400;font-size:.8rem;opacity:.7}
-.today-reelbox label.rb-field{display:block;font-size:.85rem;margin:.5rem 0 .25rem;opacity:.85}
-.today-reelbox input[type=url],.today-reelbox select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:.55rem .6rem;border-radius:8px;border:1px solid var(--ui-line,rgba(0,0,0,.2));background:transparent;color:inherit}
-.today-reelbox .rb-hide{display:flex;flex-wrap:wrap;gap:.35rem;margin:.2rem 0 .4rem}
-.today-reelbox .rb-hide label{display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;padding:.3rem .55rem;border-radius:999px;border:1px solid var(--ui-line,rgba(0,0,0,.2))}
-.today-reelbox .rb-mark{display:flex;align-items:center;gap:.45rem;font-size:.88rem;margin:.5rem 0}
-.today-reelbox p{font-size:.8rem;opacity:.75;margin:.4rem 0 .2rem}
-.today-reelbox .today-btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.today-reellink{margin:.4rem 0 .8rem}
+/* Reels page */
+.rl-intro{font-size:.86rem;color:var(--ui-muted);margin:.1rem 0 .4rem;line-height:1.45}
+.rl-step{background:var(--ui-card);border:1px solid var(--ui-border);border-radius:14px;padding:.85rem .9rem .9rem;margin:.55rem 0}
+.rl-step-h{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem}
+.rl-step-n{flex:none;width:1.55rem;height:1.55rem;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:700;color:#fff;background:var(--tp)}
+.rl-step.done .rl-step-n{background:var(--ok)}
+.rl-step-t{font-size:.95rem;font-weight:700;color:var(--ui-strong)}
+.rl-step-s{font-size:.75rem;color:var(--ui-muted);margin-left:auto}
+.rl-step input[type=url],.rl-step select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:.62rem .7rem;border-radius:10px;border:1px solid var(--ui-border);background:var(--ui-panel);color:var(--ui-text)}
+.rl-linkrow{display:flex;gap:.45rem}.rl-linkrow input{flex:1;min-width:0}
+.rl-linkrow button{flex:none;font:inherit;font-size:.88rem;font-weight:700;padding:0 .95rem;border-radius:10px;border:0;color:#fff;background:var(--tp)}
+.rl-ok{display:flex;align-items:center;gap:.45rem;font-size:.84rem;color:var(--ok);margin:.55rem 0 0}
+.rl-ok b{color:var(--ui-strong)}
+.rl-avatar{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;color:#fff;background:var(--ui-strong)}
+.rl-warn{font-size:.84rem;color:var(--warn);margin:.55rem 0 0}
+.rl-hint{font-size:.76rem;color:var(--ui-muted);margin:.45rem 0 0;line-height:1.4}
+.rl-zones{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:4px;aspect-ratio:16/9;padding:4px;border-radius:10px;background:#2a2622}
+.rl-zone{font:inherit;font-size:.7rem;font-weight:600;color:rgba(244,241,234,.75);background:rgba(244,241,234,.06);border:1px dashed rgba(244,241,234,.28);border-radius:6px;padding:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15}
+.rl-zone[aria-pressed=true]{color:#fff;background:repeating-linear-gradient(45deg,rgba(244,241,234,.32) 0 6px,rgba(244,241,234,.18) 6px 12px);border:1px solid rgba(244,241,234,.85)}
+.rl-zone[aria-pressed=true]::before{content:'✓ ';}
+.rl-zone.rl-empty{visibility:hidden}
+.rl-switch{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.8rem 0 0;font-size:.9rem;color:var(--ui-text)}
+.rl-switch input{appearance:none;-webkit-appearance:none;flex:none;width:2.7rem;height:1.6rem;border-radius:1rem;background:var(--ui-dim);position:relative;margin:0;transition:background .15s}
+.rl-switch input::after{content:'';position:absolute;top:.15rem;left:.15rem;width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.rl-switch input:checked{background:var(--ok)}
+.rl-switch input:checked::after{left:1.25rem}
+.rl-previewcard{background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:14px;padding:.9rem .6rem .7rem;margin:.55rem 0}
+.rl-previewcard .rl-step-h{padding:0 .3rem}
+.rl-stage{position:relative;width:270px;height:480px;margin:.2rem auto .5rem;border-radius:20px;overflow:hidden;box-shadow:0 0 0 6px #14110E,0 10px 28px rgba(0,0,0,.28);background:#F4F1EA}
+.rl-stage iframe{position:absolute;left:0;top:0;width:360px;height:640px;border:0;transform:scale(.75);transform-origin:0 0;pointer-events:none}
+.rl-film{position:absolute;display:flex;align-items:center;justify-content:center;background:#2a2622;color:#f4f1ea;font-size:.72rem;letter-spacing:.02em}
+.rl-film svg{width:28px;height:28px;fill:rgba(244,241,234,.85);margin-right:.35rem}
+.rl-blur{position:absolute;background:repeating-linear-gradient(45deg,rgba(244,241,234,.3) 0 5px,rgba(244,241,234,.16) 5px 10px);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);outline:1px solid rgba(244,241,234,.7);font-size:.55rem;color:#fff;display:flex;align-items:flex-start;padding:2px 4px;box-sizing:border-box}
+.rl-mark{position:absolute;font:700 10px/1 'Inter',sans-serif;color:rgba(255,255,255,.88);text-shadow:1px 1px 1px rgba(0,0,0,.55)}
+.rl-previewnote{font-size:.74rem;color:var(--ui-muted);text-align:center;margin:.6rem .4rem 0;line-height:1.4}
+.rl-go{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;box-sizing:border-box;margin:.7rem 0 .3rem;padding:.95rem 1rem;border-radius:14px;font-weight:700;font-size:1rem;color:#fff;background:var(--tp);text-decoration:none;box-shadow:0 4px 14px rgba(178,58,20,.28)}
+.rl-go svg{width:20px;height:20px;fill:#fff}
+.rl-go[aria-disabled=true]{opacity:.4;pointer-events:none;box-shadow:none}
+.rl-note{font-size:.76rem;color:var(--ui-muted);margin:.35rem .2rem .2rem;line-height:1.45;text-align:center}
+.rl-section{display:flex;align-items:baseline;justify-content:space-between;margin:1.3rem .1rem .2rem}
+.rl-section h3{font-family:'Newsreader',Georgia,serif;font-size:1.25rem;margin:0;color:var(--ui-strong)}
+.rl-section span{font-size:.78rem;color:var(--ui-muted)}
+.rl-wait{background:var(--ui-card);border:1px solid var(--ui-border);border-left:4px solid var(--warn);border-radius:12px;padding:.75rem .85rem;margin:.55rem 0;font-size:.85rem;color:var(--ui-text)}
+.rl-wait.late{border-left-color:var(--ui-muted)}
+.rl-track{display:flex;align-items:center;gap:.35rem;margin:.55rem 0 .3rem;font-size:.72rem;color:var(--ui-muted)}
+.rl-track i{flex:1;height:3px;border-radius:2px;background:var(--ui-dim)}
+.rl-track b{font-weight:600}
+.rl-track .on{color:var(--ok)}.rl-track i.on{background:var(--ok)}
+.rl-track .now{color:var(--warn)}
+.rl-wait-foot{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.35rem}
+.rl-wait-foot a{color:var(--tp);font-weight:700}
+.rl-card{background:var(--ui-card);border:1px solid var(--ui-border);border-radius:16px;padding:.8rem;margin:.6rem 0}
+.rl-card video{display:block;width:100%;max-width:300px;margin:0 auto .65rem;border-radius:12px;background:#000;aspect-ratio:9/16}
+.rl-card h4{font-family:'Newsreader',Georgia,serif;margin:.1rem 0 .45rem;font-size:1.08rem;line-height:1.25;color:var(--ui-strong)}
+.rl-chips{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .65rem}
+.rl-chips span{font-size:.72rem;padding:.2rem .5rem;border-radius:999px;background:var(--ui-tint);color:var(--ui-text)}
+.rl-card .today-btn{margin-top:.2rem}
+.rl-again{display:block;text-align:center;font-size:.82rem;font-weight:600;color:var(--tp);background:none;border:0;margin:.55rem auto 0;padding:.3rem}
+.rl-empty-card{text-align:center;font-size:.86rem;color:var(--ui-muted);padding:1.2rem .8rem;border:1px dashed var(--ui-border);border-radius:14px;margin:.5rem 0}
 .today-trends{margin:1.2rem 0 .6rem;border:1px solid var(--ui-line,rgba(0,0,0,.12));border-radius:12px;padding:.2rem .9rem}
 .today-trends summary{cursor:pointer;padding:.6rem 0;font-weight:700}
 .today-trends summary span{display:block;font-weight:400;font-size:.8rem;opacity:.7}
@@ -1291,6 +1341,12 @@ body.headless main{padding:0!important}
 <div class="today-panel" id="specialsPanel">
   <div id="specialsBody"><div class="today-empty">Loading tonight’s round-up…</div></div>
 </div>
+<!-- Reels: a Reel from a post on X — the link pasted, the Reel seen with its
+     headline before it is made and again once it is, and approved, on one
+     page (2026-12-12). -->
+<div class="today-panel" id="reelsPanel">
+  <div id="reelsBody"><div class="today-empty">Loading…</div></div>
+</div>
 <!-- Posted: the record of what went out, newest first, with how far each
      one reached once Instagram has had a day to count. -->
 <div class="today-panel" id="postedPanel">
@@ -1322,6 +1378,10 @@ body.headless main{padding:0!important}
   <button class="mob-tab" data-panel="specials">
     <svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>
     Specials
+  </button>
+  <button class="mob-tab" data-panel="reels">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4l2 5M14 4l2 5M10.5 12.5v5l4-2.5Z"/></svg>
+    Reels
   </button>
   <button class="mob-tab" data-panel="posted">
     <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
@@ -1630,7 +1690,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-12-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-12-f'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6429,22 +6489,8 @@ async function loadToday() {
      what is ticked blurred and the mark on it, and offered to be approved
      by name. Nothing is posted by asking. */
   function reelBoxHtml() {
-    const AREAS = [['top-left', 'Top left'], ['top-right', 'Top right'], ['bottom-left', 'Bottom left'],
-      ['bottom-right', 'Bottom right'], ['top', 'Top strip'], ['bottom', 'Bottom strip'], ['middle', 'Middle']];
-    const choices = posts.filter(p => p.kind !== 'correction')
-      .map(p => `<option value="${esc(p.id)}">${esc(p.id)} — ${esc(String(p.headline || '').slice(0, 60))}</option>`).join('');
-    return `<details class="today-reelbox" id="reelBox">
-      <summary>Make a Reel from a video on X<span>Paste the post’s link — the video goes under the story it is about</span></summary>
-      <label class="rb-field" for="rbLink">Link of the post on X</label>
-      <input type="url" id="rbLink" inputmode="url" autocomplete="off" placeholder="https://x.com/…/status/…">
-      <label class="rb-field" for="rbPost">Which story</label>
-      <select id="rbPost"><option value="">Find it for me</option>${choices}</select>
-      <label class="rb-field">Blur part of the video</label>
-      <div class="rb-hide">${AREAS.map(([v, l]) => `<label><input type="checkbox" value="${v}"> ${l}</label>`).join('')}</div>
-      <label class="rb-mark"><input type="checkbox" id="rbMark" checked> Put @dailyvolex on the video</label>
-      <a class="today-btn" id="rbGo" aria-disabled="true" target="_blank" rel="noopener" href="#">Make the Reel</a>
-      <p>The video is kept whole, with who filmed it named on it. If no story on offer is about it yet, nothing is made and you are told why. Nothing is posted until you approve the Reel.</p>
-    </details>`;
+    return `<button type="button" class="today-btn ghost today-reellink" id="reelBox"
+        onclick="window.dvShowPanel && window.dvShowPanel('reels')">Make a Reel from a video on X →</button>`;
   }
 
   function trendsHtml(t) {
@@ -6507,30 +6553,6 @@ async function loadToday() {
     </div>`;
 
   if (scroller) scroller.scrollTop = scrollTop;
-
-  /* The Reel box: the request is written as the owner chooses, and the
-     button only goes anywhere once the link is a post on X. */
-  {
-    const link = document.getElementById('rbLink'), go = document.getElementById('rbGo');
-    const which = document.getElementById('rbPost'), mark = document.getElementById('rbMark');
-    const box = document.getElementById('reelBox');
-    const POST_ON_X = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/[^/\s]+\/status(?:es)?\/\d{6,25}/i;
-    const update = () => {
-      const url = String(link?.value || '').trim().split(/\s+/)[0].split('?')[0];
-      const ok = POST_ON_X.test(url);
-      const hide = [...(box?.querySelectorAll('.rb-hide input:checked') || [])].map(i => i.value);
-      const words = ['/reel', url, which?.value || '', hide.length ? 'hide:' + hide.join(',') : '', mark?.checked ? '' : 'nomark']
-        .filter(Boolean).join(' ');
-      if (go) {
-        go.setAttribute('aria-disabled', ok ? 'false' : 'true');
-        go.href = ok ? `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(words)}`
-          + `&body=${encodeURIComponent(`edition: ${data.id}\n\nAsked from the DailyVolex app. Nothing is posted by this.`)}` : '#';
-      }
-    };
-    box?.addEventListener('input', update);
-    box?.addEventListener('change', update);
-    update();
-  }
 
   /* Ticking several and posting them in one go: one trip to GitHub and one
      Submit, where it was a trip and a Submit for every post. The command is
@@ -6897,6 +6919,245 @@ probeCodecs();
    Nothing here can post. As everywhere in this app, the button opens GitHub
    with the approval written out, and it is sent by the owner there.
    ═══════════════════════════════════════════════ */
+/* ── Reels: a Reel from a post on X, seen before it is posted ───────────
+ *
+ * The owner, 2026-12-12: "make a new page and i want to see the reel before
+ * i post it like it need headlines … everything should be in sync". One
+ * page: the post's link pasted; which story it goes under (or found by its
+ * words); what to blur and the mark. Before anything is made, the frame the
+ * Reel will be — drawn by the very page the Reel is made from
+ * (automation/clip-frame.html) with the story's headline and who filmed it
+ * — with the film's place, the blurred parts and the mark laid over it. The
+ * request goes the way every other does: an issue the owner submits,
+ * answered by the workflow that changes posts (clip.mjs, reelFromLink),
+ * which cannot post. Then the page keeps looking, and when the Reel is made
+ * it is here to watch with the sound on, and to approve by name. What was
+ * asked is remembered on the phone, so the page says what it is waiting
+ * for, and when a request made nothing it says where the answer is.
+ */
+const REEL_AREAS = [['top-left', 'Top left'], ['top-right', 'Top right'], ['bottom-left', 'Bottom left'],
+  ['bottom-right', 'Bottom right'], ['top', 'Top strip'], ['bottom', 'Bottom strip'], ['middle', 'Middle']];
+// As automation/lib/clip.mjs has them: shares of the film's width and height.
+const REEL_HIDE = {
+  'top-left': { x: 0, y: 0, w: .34, h: .2 }, 'top-right': { x: .66, y: 0, w: .34, h: .2 },
+  'bottom-left': { x: 0, y: .8, w: .34, h: .2 }, 'bottom-right': { x: .66, y: .8, w: .34, h: .2 },
+  top: { x: 0, y: 0, w: 1, h: .16 }, bottom: { x: 0, y: .84, w: 1, h: .16 }, middle: { x: .25, y: .25, w: .5, h: .5 } };
+const reelMarkCorner = hide => {
+  const t = new Set(hide || []);
+  for (const c of ['bottom-right', 'top-right', 'bottom-left', 'top-left'])
+    if (!t.has(c) && !(c.startsWith('bottom') && t.has('bottom')) && !(c.startsWith('top') && t.has('top'))) return c;
+  return 'bottom-right';
+};
+const REEL_LINK = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([^/\s?#]+)\/status(?:es)?\/(\d{6,25})/i;
+const reelLinkOf = text => { const m = REEL_LINK.exec(String(text || '').trim().split(/\s+/).find(w => REEL_LINK.test(w)) || '');
+  return m ? { url: `https://x.com/${m[1]}/status/${m[2]}`, handle: m[1], number: m[2] } : null; };
+let _reelsTimer = null;
+
+async function loadReels() {
+  const body = document.getElementById('reelsBody');
+  if (!body || HEADLESS) return;
+  const REPO = 'arunvarkey/dailyvolex';
+  const bust = '?t=' + Date.now();
+  const esc = v => String(v==null?'':v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const here = iso => new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(/\s+/g, ' ');
+  const getJson = async path => { try { const r = await fetch(path + bust, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+
+  // What is on offer, in the editions the Today page shows, and the Reels made.
+  const today = await getJson('data/today.json');
+  const metas = today ? [today.regular, ...(today.breaking || [])].filter(Boolean) : [];
+  const eds = (await Promise.all(metas.map(m => getJson(m.dir + '/edition.json')))).filter(Boolean);
+  const stories = [], reels = [];
+  for (const e of eds) for (const sec of (e.sections || [])) for (const p of (sec.posts || [])) {
+    if (p.kind === 'carousel') {
+      const st = (sec.stories || []).find(x => (x.display || x.headline) === p.story && !x.withdrawn);
+      if (st) stories.push({ edition: e.id, post: p.id, headline: st.display || st.headline,
+        kicker: st.category || sec.label || '', breaking: e.kind === 'breaking' });
+    }
+    if (p.kind === 'video' && p.clip) reels.push({ edition: e.id, id: p.id, of: p.of, file: p.files[0], cover: p.cover,
+      seconds: p.seconds, clip: p.clip, headline: p.story, v: e.revisedAt || e.builtAt || '' });
+  }
+  reels.sort((a, b) => Date.parse(b.clip.made || 0) - Date.parse(a.clip.made || 0));
+  const posted = new Map(), held = new Map();
+  for (const row of ((await getJson('data/ledger.json'))?.posted || [])) if (row.post) posted.set(row.edition + '|' + row.post, row);
+  for (const e of ((await getJson('data/held.json'))?.held || [])) for (const p of (e.posts || [])) held.set(e.edition + '|' + p.id, { due: p.due, runUrl: e.runUrl });
+
+  // The draft and what was asked, on the phone.
+  const DKEY = 'dv-reel-draft', AKEY = 'dv-reel-asked';
+  const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const draft = Object.assign({ link: '', post: '', hide: [], mark: true }, get(DKEY, {}));
+  const asked = get(AKEY, []).filter(a => a && Date.now() - a.at < 6 * 3600000);
+  const madeFor = a => reels.find(r => reelLinkOf(r.clip.url)?.number === reelLinkOf(a.url)?.number
+    && Date.parse(r.clip.made || 0) >= a.at - 120000);
+  const waiting = asked.filter(a => !madeFor(a));
+
+  const storyOf = post => stories.find(x => x.post === post) || null;
+  const approveUrl = (edition, words) => `https://github.com/${REPO}/issues/new`
+    + `?title=${encodeURIComponent('/approve ' + words)}`
+    + `&body=${encodeURIComponent(`edition: ${edition}\n\nApproved from the DailyVolex app.`)}`;
+
+  /* The frame as it will be: clip-frame.html draws it, as it draws the
+     Reel's; the film's place, what is blurred and the mark are laid over. A
+     film's own shape is known only once it is fetched — a wide one is shown. */
+  const preview = () => {
+    const link = reelLinkOf(draft.link), st = storyOf(draft.post);
+    const box = { x: 0, y: 230, w: 1080, h: 608 };
+    const q = new URLSearchParams({ headline: st ? st.headline : 'The headline of the story this video is about',
+      kicker: st ? String(st.kicker || '').toUpperCase() : 'FOUND FOR YOU',
+      credit: link ? `Video: @${link.handle} on X` : 'Video: @whoever on X', x: box.x, y: box.y, w: box.w, h: box.h });
+    const k = 270 / 1080, px = n => Math.round(n * k) + 'px';
+    const fx = box.x * k, fy = box.y * k, fw = box.w * k, fh = box.h * k;
+    const blurs = (draft.hide || []).filter(a => REEL_HIDE[a]).map(a => { const r = REEL_HIDE[a];
+      return `<div class="rl-blur" data-area="${a}" style="left:${Math.round(fx + r.x * fw)}px;top:${Math.round(fy + r.y * fh)}px;width:${Math.round(r.w * fw)}px;height:${Math.round(r.h * fh)}px">blurred</div>`; }).join('');
+    const c = reelMarkCorner(draft.hide);
+    const mark = draft.mark ? `<div class="rl-mark" style="${c.endsWith('right') ? `right:${Math.round(270 - fx - fw + 8)}px` : `left:${Math.round(fx + 8)}px`};${
+      c.startsWith('bottom') ? `top:${Math.round(fy + fh - 18)}px` : `top:${Math.round(fy + 8)}px`}">@dailyvolex</div>` : '';
+    return `<div class="rl-stage" id="rlStage">
+        <iframe title="The Reel's frame" src="automation/clip-frame.html?${esc(q.toString())}" loading="lazy" tabindex="-1"></iframe>
+        <div class="rl-film" style="left:${px(box.x)};top:${px(box.y)};width:${px(box.w)};height:${px(box.h)}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${link ? 'The video from @' + esc(link.handle) : 'The video'}</div>
+        ${blurs}${mark}
+      </div>`;
+  };
+
+  const goHref = () => {
+    const link = reelLinkOf(draft.link);
+    if (!link) return '';
+    const words = ['/reel', link.url, draft.post || '', (draft.hide || []).length ? 'hide:' + draft.hide.join(',') : '', draft.mark ? '' : 'nomark']
+      .filter(Boolean).join(' ');
+    const ed = storyOf(draft.post)?.edition || today?.regular?.id || '';
+    return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(words)}`
+      + `&body=${encodeURIComponent(`edition: ${ed}\n\nAsked from the DailyVolex app. Nothing is posted by this.`)}`;
+  };
+
+  const stateOf = r => {
+    const key = r.edition + '|' + r.id, done = posted.get(key), h = held.get(key);
+    if (done) return `<div class="today-done">✓ Posted${done.permalink ? ` <a target="_blank" rel="noopener" href="${esc(done.permalink)}">see it on Instagram</a>` : ''}</div>`;
+    if (h) return `<div class="today-sent"><b>Approved — goes out at ${esc(here(h.due))}.</b>${h.runUrl ? ` <a target="_blank" rel="noopener" href="${esc(h.runUrl)}">Stop it</a>` : ''}</div>`;
+    return `<a class="today-btn today-approve" data-approve="${esc(r.id)}" target="_blank" rel="noopener" href="${approveUrl(r.edition, r.id)}">Approve &amp; post this Reel</a>`;
+  };
+
+  /* The blur picker is the film itself, cut into the parts that can be
+     blurred: tap a part to blur it, tap again to leave it. */
+  const ZONES = [['top-left', 'Top left'], ['top', 'Top strip'], ['top-right', 'Top right'],
+    ['', ''], ['middle', 'Middle'], ['', ''],
+    ['bottom-left', 'Bottom left'], ['bottom', 'Bottom strip'], ['bottom-right', 'Bottom right']];
+  const render = () => {
+    const link = reelLinkOf(draft.link);
+    const typed = String(draft.link || '').trim();
+    const st = storyOf(draft.post);
+    const go = `<svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z" opacity=".25"/><path d="M10 9v6l5-3z"/></svg>`;
+    body.innerHTML = `
+      <div class="today-head"><h2>Reels</h2>
+        <button type="button" class="today-refresh" id="rlRefresh">Refresh</button></div>
+      <p class="rl-intro">Turn a video posted on X into a Reel. It goes under the headline of the story it is about, with who filmed it named — and you watch it here before anything is posted.</p>
+
+      <div id="rlForm">
+        <section class="rl-step${link ? ' done' : ''}">
+          <div class="rl-step-h"><span class="rl-step-n">${link ? '✓' : '1'}</span><span class="rl-step-t">The video</span><span class="rl-step-s">Link of the post on X</span></div>
+          <div class="rl-linkrow"><input type="url" id="rlLink" inputmode="url" autocomplete="off" placeholder="Paste the link: https://x.com/…" value="${esc(draft.link)}">
+            <button type="button" id="rlPaste">Paste</button></div>
+          ${link ? `<p class="rl-ok"><span class="rl-avatar">${esc(link.handle.slice(0, 1).toUpperCase())}</span><span>Post by <b>@${esc(link.handle)}</b> — it will say “Video: @${esc(link.handle)} on X”</span></p>`
+            : typed ? '<p class="rl-warn">That is not the link of a post on X. In X, tap <b>Share</b> on the post, then <b>Copy link</b>.</p>'
+            : '<p class="rl-hint">In X, tap <b>Share</b> on the post, then <b>Copy link</b> — and tap Paste here.</p>'}
+        </section>
+
+        <section class="rl-step${st ? ' done' : ''}">
+          <div class="rl-step-h"><span class="rl-step-n">${st ? '✓' : '2'}</span><span class="rl-step-t">The story</span><span class="rl-step-s">Its headline goes under the video</span></div>
+          <select id="rlPost"><option value="">Find it for me from the post’s words</option>${stories.map(x =>
+            `<option value="${esc(x.post)}"${x.post === draft.post ? ' selected' : ''}>${x.breaking ? 'Breaking — ' : ''}${esc(String(x.headline).slice(0, 80))}</option>`).join('')}</select>
+          <p class="rl-hint">${st ? 'Chosen by you.' : 'Left as it is, the story on offer that shares most of the post’s words is used. If none does, nothing is made and you are told why.'}</p>
+        </section>
+
+        <section class="rl-step">
+          <div class="rl-step-h"><span class="rl-step-n">3</span><span class="rl-step-t">Blur and mark</span><span class="rl-step-s">Optional</span></div>
+          <div class="rl-zones" role="group" aria-label="Parts of the video to blur">${ZONES.map(([v, l]) => v
+            ? `<button type="button" class="rl-zone" data-area="${v}" aria-pressed="${(draft.hide || []).includes(v)}">${l}</button>`
+            : '<span class="rl-zone rl-empty"></span>').join('')}</div>
+          <p class="rl-hint">Tap a part of the video to blur it — another channel’s logo in a corner, or captions along the bottom.</p>
+          <label class="rl-switch"><span>Put <b>@dailyvolex</b> on the video</span><input type="checkbox" id="rlMark"${draft.mark ? ' checked' : ''}></label>
+        </section>
+
+        <section class="rl-previewcard">
+          <div class="rl-step-h"><span class="rl-step-t">How it will look</span><span class="rl-step-s">Before it is made</span></div>
+          ${preview()}
+          <p class="rl-previewnote">The video keeps its own shape and sound, and plays whole. Once it is made, you watch the real one below.</p>
+        </section>
+
+        <a class="rl-go" id="rlGo" aria-disabled="${link ? 'false' : 'true'}" target="_blank" rel="noopener" href="${esc(goHref() || '#')}">${go}Make the Reel</a>
+        <p class="rl-note">GitHub opens with it written out — press the green <b>Create</b> there. Nothing is posted until you approve the Reel.</p>
+      </div>
+
+      ${waiting.length ? `<div class="rl-section"><h3>Being made</h3><span>${waiting.length}</span></div>` : ''}
+      ${waiting.map(a => { const mins = Math.round((Date.now() - a.at) / 60000), late = mins >= 8;
+        const search = `https://github.com/${REPO}/issues?q=${encodeURIComponent(`is:issue "/reel ${a.url}"`)}`;
+        const who = esc(reelLinkOf(a.url)?.handle || '');
+        return `<div class="rl-wait${late ? ' late' : ''}" data-waiting="${esc(a.url)}">
+          <div><b>The video from @${who}</b>${a.post && storyOf(a.post) ? ` — for “${esc(String(storyOf(a.post).headline).slice(0, 60).trim())}${String(storyOf(a.post).headline).length > 60 ? '…' : ''}”` : ''}</div>
+          <div class="rl-track"><b class="on">✓ Asked</b><i class="on"></i><b class="${late ? '' : 'now'}">${late ? 'Not made' : 'Making…'}</b><i></i><b>Ready to watch</b></div>
+          <div class="rl-wait-foot"><span>${late
+            ? `<a target="_blank" rel="noopener" href="${esc(search)}">See what GitHub said</a> — it says why`
+            : `${mins < 1 ? 'Just now' : mins + ' min ago'} · <a target="_blank" rel="noopener" href="${esc(a.href)}">Not pressed Create? Open it again</a>`}</span>
+            <button type="button" class="today-refresh" data-forget="${esc(a.url)}">Forget</button></div>
+        </div>`; }).join('')}
+
+      <div class="rl-section"><h3>Your Reels</h3><span>${reels.length ? reels.length + ' made' : 'none yet'}</span></div>
+      ${reels.length ? reels.map(r => `<div class="rl-card" data-reel="${esc(r.id)}">
+          <video controls playsinline preload="metadata" poster="${esc(r.cover)}?v=${encodeURIComponent(r.v)}" src="${esc(r.file)}?v=${encodeURIComponent(r.v)}"></video>
+          <h4>${esc(r.headline)}</h4>
+          <p class="rl-meta rl-chips"><span>Video: @${esc(r.clip.by || '?')} on X</span><span>${esc(r.seconds)} s</span>${(r.clip.hide || []).length
+            ? `<span>Blurred: ${esc(r.clip.hide.join(', '))}</span>` : ''}${r.clip.mark ? '<span>@dailyvolex on it</span>' : ''}<span>Made ${esc(here(r.clip.made))}</span></p>
+          ${stateOf(r)}
+          ${posted.get(r.edition + '|' + r.id) || held.get(r.edition + '|' + r.id) ? '' : `<button type="button" class="rl-again" data-again="${esc(r.id)}">Change it and make it again</button>`}
+        </div>`).join('') : '<div class="rl-empty-card">The Reels you make appear here, to watch with the sound on and approve.</div>'}`;
+
+    const form = document.getElementById('rlForm');
+    const save = () => { put(DKEY, draft); };
+    // While typing or pasting, the button follows the link; the rest is
+    // drawn again when the box is left (drawing it on each letter would take
+    // the keyboard away).
+    document.getElementById('rlLink').addEventListener('input', e => {
+      draft.link = e.target.value.trim(); save();
+      const go = document.getElementById('rlGo'), href = goHref();
+      go.setAttribute('aria-disabled', href ? 'false' : 'true'); go.href = href || '#';
+    });
+    document.getElementById('rlLink').addEventListener('change', e => { draft.link = e.target.value.trim(); save(); render(); });
+    document.getElementById('rlPaste').addEventListener('click', async () => {
+      try { const t = await navigator.clipboard.readText(); if (t) { draft.link = t.trim(); save(); render(); } }
+      catch (e) { const i = document.getElementById('rlLink'); i.focus(); }
+    });
+    document.getElementById('rlPost').addEventListener('change', e => { draft.post = e.target.value; save(); render(); });
+    form.querySelectorAll('.rl-zone[data-area]').forEach(b => b.addEventListener('click', () => {
+      const a = b.dataset.area, h = new Set(draft.hide || []);
+      h.has(a) ? h.delete(a) : h.add(a);
+      draft.hide = REEL_AREAS.map(([v]) => v).filter(v => h.has(v)); save(); render(); }));
+    document.getElementById('rlMark').addEventListener('change', e => { draft.mark = e.target.checked; save(); render(); });
+    document.getElementById('rlGo').addEventListener('click', () => {
+      const l = reelLinkOf(draft.link); if (!l) return;
+      const list = get(AKEY, []).filter(a => a.url !== l.url);
+      list.unshift({ url: l.url, post: draft.post || '', at: Date.now(), href: goHref() });
+      put(AKEY, list.slice(0, 12));
+      setTimeout(loadReels, 800);
+    });
+    body.querySelectorAll('[data-forget]').forEach(b => b.addEventListener('click', () => {
+      put(AKEY, get(AKEY, []).filter(a => a.url !== b.dataset.forget)); loadReels(); }));
+    // Made again with other choices: the form is filled with this one's.
+    body.querySelectorAll('[data-again]').forEach(b => b.addEventListener('click', () => {
+      const r = reels.find(x => x.id === b.dataset.again); if (!r) return;
+      draft.link = r.clip.url; draft.post = r.of; draft.hide = r.clip.hide || []; draft.mark = r.clip.mark !== false;
+      save(); render(); document.getElementById('rlForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    document.getElementById('rlRefresh').addEventListener('click', () => loadReels());
+  };
+  render();
+
+  // Kept in step while something is being made and this page is open.
+  clearTimeout(_reelsTimer);
+  if (waiting.length) _reelsTimer = setTimeout(() => {
+    if (document.getElementById('reelsPanel')?.classList.contains('mob-active')) loadReels();
+  }, 20000);
+}
+window.loadReels = loadReels;
+
 async function loadSpecials() {
   const body = document.getElementById('specialsBody');
   if (!body || HEADLESS) return;
@@ -7263,6 +7524,8 @@ async function markSpecialsTab() {
     if (posted) posted.classList.toggle('mob-active', place==='posted');
     const specials = document.getElementById('specialsPanel');
     if (specials) specials.classList.toggle('mob-active', place==='specials');
+    const reels = document.getElementById('reelsPanel');
+    if (reels) reels.classList.toggle('mob-active', place==='reels');
 
     if(panel==='style') aside.classList.add('mob-active');
     else if(panel==='content'||panel==='export') {
@@ -7274,6 +7537,8 @@ async function markSpecialsTab() {
     }
     if (place==='posted' && typeof loadPosted==='function') loadPosted();
     if (place==='specials' && typeof loadSpecials==='function') loadSpecials();
+    if (place==='reels' && typeof loadReels==='function') loadReels();
+    if (place!=='reels') document.querySelectorAll('#reelsBody video').forEach(x => { try { x.pause(); } catch (e) {} });
     // Leaving a video playing behind another page is a sound with no picture.
     if (place!=='specials') document.querySelectorAll('#specialsBody video').forEach(x => { try { x.pause(); } catch (e) {} });
     if (place!=='editor' && window.dvNewerApp) window.dvNewerApp();

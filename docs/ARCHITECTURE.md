@@ -1540,6 +1540,23 @@ is built, tested when it is, and written up here when it lands.
     refused to start on a real frame); the mark is drawn on the film in a
     corner that is not blurred. `/clip <post>` takes the same options. The
     Reel is offered by name (`<post>-clip`) and approved like any post.
+    *A page of its own, the same afternoon.* The owner: "make a new page and
+    i want to see the reel before i post it like it need headlines …
+    everything should be in sync … make that page more profesiional". The
+    app has a fifth tab, **Reels** (Today's box is now a button to it): three
+    steps in cards — the video (link, Paste, and the handle read off the
+    link: "it will say Video: @… on X"), the story (or found from the post's
+    words), blur and mark (the film drawn as the parts that can be blurred,
+    tapped on and off, and a switch for the mark); then "How it will look",
+    which is the Reel's own frame drawn by `automation/clip-frame.html` in a
+    phone outline, with the chosen headline, the credit, the film's place,
+    the blurred parts and the mark laid over; then Make the Reel. What was
+    asked is kept on the phone, so the page shows it as being made (Asked —
+    Making… — Ready to watch), looks again every twenty seconds while open,
+    and after eight minutes without a Reel points to GitHub's answer. Made
+    Reels are on the page to watch with the sound on, with who filmed it,
+    how long, what was blurred and whether it is marked, and are approved by
+    name from there — or filled back into the form to be made again.
 
 ## What still grows
 

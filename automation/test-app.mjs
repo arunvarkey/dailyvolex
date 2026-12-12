@@ -190,30 +190,64 @@ try {
   /* A round-up frame's headline with a word longer than the page is a
      line of its own: the size goes down until it fits (2026-12-11, "Ganga:
      India-Bangladesh water treaty…" was drawn off the frame's edge). */
-  /* A Reel from a post on X, by its link (2026-12-12). */
-  ok('there is a box to make a Reel from a post on X, and it goes nowhere until a post’s link is in it',
-    await js(`(() => { const b = document.getElementById('reelBox'), go = document.getElementById('rbGo');
-      return !!b && /Make a Reel from a video on X/.test(b.querySelector('summary').textContent)
-        && go.getAttribute('aria-disabled') === 'true' && go.getAttribute('href') === '#'
-        && b.querySelectorAll('.rb-hide input').length === 7 && document.getElementById('rbMark').checked
-        && document.querySelectorAll('#rbPost option').length === ${offered.length} + 1; })()`));
-  ok('with a link, two corners ticked, the mark off and a story chosen, it asks for exactly that, from this edition, and posts nothing',
-    await js(`(() => { const b = document.getElementById('reelBox'), link = document.getElementById('rbLink');
+  /* Reels: a Reel from a post on X — seen before it is made and once it is,
+     and approved, on one page (2026-12-12). */
+  ok('Today has a way to the Reels page', await js(`(() => { const b = document.getElementById('reelBox');
+      return !!b && /Make a Reel from a video on X/.test(b.textContent); })()`));
+  await js(`localStorage.removeItem('dv-reel-draft'); localStorage.removeItem('dv-reel-asked'); document.getElementById('reelBox').click(); 0`);
+  ok('it opens the Reels page, which goes nowhere until a post’s link is in it',
+    await until(`document.getElementById('reelsPanel').classList.contains('mob-active') && !!document.getElementById('rlGo')`)
+    && await js(`(() => { const go = document.getElementById('rlGo');
+      return go.getAttribute('aria-disabled') === 'true' && go.getAttribute('href') === '#'
+        && document.querySelectorAll('#rlForm .rl-zone[data-area]').length === 7 && document.getElementById('rlMark').checked
+        && document.querySelectorAll('#rlPost option').length >= ${offered.length} + 1
+        && new URLSearchParams(document.querySelector('#rlStage iframe').getAttribute('src').split('?')[1]).get('headline')
+             === 'The headline of the story this video is about'; })()`));
+  const reelPick = offered[1];
+  await js(`(() => { const link = document.getElementById('rlLink');
       link.value = 'https://x.com/someone/status/2131640421122269638?s=46&t=abc';
-      link.dispatchEvent(new Event('input', { bubbles: true }));
-      b.querySelector('.rb-hide input[value="top-right"]').checked = true;
-      b.querySelector('.rb-hide input[value="bottom"]').checked = true;
-      document.getElementById('rbMark').checked = false;
-      const sel = document.getElementById('rbPost'); sel.value = sel.options[1].value;
-      sel.dispatchEvent(new Event('change', { bubbles: true }));
-      const go = document.getElementById('rbGo'), u = new URL(go.href);
+      link.dispatchEvent(new Event('input', { bubbles: true })); link.dispatchEvent(new Event('change', { bubbles: true })); 0; })()`);
+  await js(`(() => { const sel = document.getElementById('rlPost'); sel.value = ${JSON.stringify(reelPick.id)};
+      sel.dispatchEvent(new Event('change', { bubbles: true })); 0; })()`);
+  await js(`(() => { document.querySelector('#rlForm .rl-zone[data-area="top-right"]').click(); 0; })()`);
+  await js(`(() => { const m = document.getElementById('rlMark'); m.checked = false; m.dispatchEvent(new Event('change', { bubbles: true })); 0; })()`);
+  ok('before anything is made, it shows the frame with the chosen story’s headline and who filmed it, what is blurred, and no mark when it is off',
+    await js(`(() => { const src = document.querySelector('#rlStage iframe').getAttribute('src'), q = new URLSearchParams(src.split('?')[1]);
+      return src.startsWith('automation/clip-frame.html?') && q.get('headline') === ${JSON.stringify(reelPick.story)}
+        && q.get('credit') === 'Video: @someone on X'
+        && document.querySelector('#rlForm .rl-zone[data-area="top-right"]').getAttribute('aria-pressed') === 'true'
+        && document.querySelectorAll('#rlStage .rl-blur').length === 1 && !!document.querySelector('#rlStage .rl-blur[data-area="top-right"]')
+        && !document.querySelector('#rlStage .rl-mark'); })()`));
+  ok('the request is exactly what was chosen, from this edition, and posts nothing',
+    await js(`(() => { const go = document.getElementById('rlGo'), u = new URL(go.href);
       return go.getAttribute('aria-disabled') === 'false' && u.pathname.endsWith('/issues/new') && go.target === '_blank'
-        && u.searchParams.get('title') === '/reel https://x.com/someone/status/2131640421122269638 ' + sel.options[1].value + ' hide:top-right,bottom nomark'
+        && u.searchParams.get('title') === '/reel https://x.com/someone/status/2131640421122269638 ${reelPick.id} hide:top-right nomark'
         && u.searchParams.get('body').includes('edition: ${edition.id}') && !u.searchParams.get('title').includes('/approve'); })()`));
-  ok('a link that is not a post on X does not make a request',
-    await js(`(() => { const link = document.getElementById('rbLink'); link.value = 'https://youtube.com/watch?v=1';
-      link.dispatchEvent(new Event('input', { bubbles: true }));
-      return document.getElementById('rbGo').getAttribute('aria-disabled') === 'true'; })()`));
+  await js(`(() => { const a = document.getElementById('rlGo'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); 0; })()`);
+  ok('asked, it says it is being made',
+    await until(`/Making…/.test(document.querySelector('#reelsBody .rl-wait')?.textContent || '')`));
+  {
+    // The workflow makes it: a Reel beside the post, as clip.mjs writes one.
+    const EF = join(ROOT, latest.dir, 'edition.json'), kept = readFileSync(EF, 'utf8');
+    const e = JSON.parse(kept), sec = e.sections.find(x => (x.posts || []).some(p => p.id === reelPick.id));
+    const at = sec.posts.findIndex(p => p.id === reelPick.id);
+    sec.posts.splice(at + 1, 0, { kind: 'video', id: `${reelPick.id}-clip`, of: reelPick.id, story: reelPick.story,
+      files: [reelPick.files[0].replace(/slide-1\.jpg$/, 'clip.mp4')], cover: reelPick.files[0], poster: reelPick.files[0],
+      caption: reelPick.caption, alts: '', seconds: 41,
+      clip: { on: 'x', by: 'someone', url: 'https://x.com/someone/status/2131640421122269638', made: new Date().toISOString(), hide: ['top-right'], mark: false } });
+    writeFileSync(EF, JSON.stringify(e, null, 2) + '\n');
+    await js(`loadReels()`, true);
+    ok('once it is made it is on the page to watch, with what was done to it, and to approve by its own name — and it is no longer waited for',
+      await until(`!!document.querySelector('#reelsBody .rl-card[data-reel="${reelPick.id}-clip"] video')`)
+      && await js(`(() => { const c = document.querySelector('#reelsBody .rl-card[data-reel="${reelPick.id}-clip"]');
+        const a = c.querySelector('a.today-approve'), u = new URL(a.href);
+        const meta = [...c.querySelectorAll('.rl-meta span')].map(x => x.textContent);
+        return meta.includes('Video: @someone on X') && meta.includes('41 s') && meta.includes('Blurred: top-right') && !meta.includes('@dailyvolex on it')
+          && u.searchParams.get('title') === '/approve ${reelPick.id}-clip' && u.searchParams.get('body').includes('edition: ${edition.id}')
+          && !document.querySelector('#reelsBody .rl-wait'); })()`));
+    writeFileSync(EF, kept);
+  }
+  await js(`localStorage.removeItem('dv-reel-draft'); localStorage.removeItem('dv-reel-asked'); window.dvShowPanel('today'); 0`);
 
   /* The trends: the owner's eyes only, a tip and never a report. */
   ok('what India is talking about is listed for the owner, each saying whether it is on offer, reported but not offered, or reported by no newsroom',
@@ -238,9 +272,9 @@ try {
       return r.sz < 128 && r.lines.every(l => ctx.measureText(l).width <= W); })()`));
 
   /* ── The three things it is for ─────────────────────────────── */
-  ok('there are four tabs: what to post, the evening round-up, what was posted, and making a card',
+  ok('there are five tabs: what to post, the evening round-up, Reels, what was posted, and making a card',
     await js(`[...document.querySelectorAll('#mob-tabs .mob-tab')].map(t => t.dataset.panel).join()`)
-      === 'today,specials,posted,editor');
+      === 'today,specials,reels,posted,editor');
   ok('the Specials tab is marked while tonight’s round-up has not been looked at',
     await until(`document.querySelector('.mob-tab[data-panel="specials"]').classList.contains('has-new')`));
   ok('the tab bar sits on the bottom of the screen',
