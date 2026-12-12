@@ -179,20 +179,45 @@ export function liftingTrends({ x = [], google = [] } = {}) {
   return out;
 }
 
+const fitsTrend = (t, h) => (t.words && about(h, t.words)) || (t.news || []).some(n => sameStory(h, n));
+const titlesOf = c => [c?.lead?.title, ...(c?.items || []).map(i => i?.title)].filter(Boolean);
+
 /* A story → the trends it is about, by any of its newsrooms' headlines:
    [{ name, on }]. Given to the desks (sections.mjs, sortIntoDesks). */
 export function trendingOf(lifting = []) {
   return c => {
     const lead = c?.lead?.title || '';
     if (!lead || aLeaderAtHome(lead)) return [];
-    const titles = [lead, ...(c.items || []).map(i => i?.title).filter(Boolean)];
+    const titles = titlesOf(c);
     const seen = new Set(), out = [];
     for (const t of lifting) {
-      const hit = titles.some(h => (t.words && about(h, t.words)) || t.news.some(n => sameStory(h, n)));
+      const hit = titles.some(h => fitsTrend(t, h));
       if (hit && !seen.has(t.on + '|' + t.name)) { seen.add(t.on + '|' + t.name); out.push({ name: t.name, on: t.on }); }
     }
     return out;
   };
+}
+
+/* Each trend that may lift and is not on offer, and why not — so what is
+   being missed can be measured rather than guessed at: the rules refused
+   it (which rule), one newsroom had it, it is about somebody who governs
+   here, it cleared every bar and the desk had no place left (or it was
+   offered before), or no headline read is about it at all. `ranked` is
+   what cleared the editorial rules (select.mjs, rankEligible), `rejected`
+   what they refused, `stories` what was offered. */
+export function whyNotOffered(lifting = [], { ranked = [], rejected = [], stories = [] } = {}) {
+  const out = [];
+  for (const t of lifting) {
+    if (stories.some(st => (st.trending || []).some(x => x.name === t.name && x.on === t.on))) continue;
+    const c = ranked.find(cl => titlesOf(cl).some(h => fitsTrend(t, h)));
+    const r = c ? null : rejected.find(x => x?.title && fitsTrend(t, x.title));
+    const why = c ? (aLeaderAtHome(c.lead.title) ? 'about somebody who governs here: a trend gives it no place'
+                     : (c.sources || 0) < 2 ? 'one newsroom only'
+                     : 'cleared every bar; no place left on its desk, or offered before')
+      : r ? `refused: ${r.reason}` : 'no headline read is about it';
+    out.push({ name: t.name, on: t.on, why, title: c?.lead?.title || r?.title || null });
+  }
+  return out;
 }
 
 /* Read both lists. Either may fail; neither may stop a build. */

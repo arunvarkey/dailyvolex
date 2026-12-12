@@ -489,9 +489,9 @@ export function sortIntoSections(ranked, {
  */
 export const SHARE_PLACES = 1 / 3;
 /* Of those, how many go first to a story India is talking about
-   (lib/trends.mjs): two on a desk of five or more, one on a smaller one —
-   and none on a desk of one or two, which keeps no such places at all. */
-export const trendPlaces = want => (want >= 5 ? 2 : want >= 3 ? 1 : 0);
+   (lib/trends.mjs): two on a desk of five or more, one on a desk of two to
+   four — on a desk of two, its second place — and none on a desk of one. */
+export const trendPlaces = want => (want >= 5 ? 2 : want >= 2 ? 1 : 0);
 const MONEY_TOPICS = new Set(['business', 'markets-india', 'markets-world', 'crypto']);
 const SUBJECT_TOPICS = new Set(['tech', 'science', 'health']);
 
@@ -568,9 +568,15 @@ export function sortIntoDesks(ranked, {
        is left with fewer than a third of it. */
     const front = Math.max(1, Math.ceil(want / 3));
     const keptBeat = Math.max(0, Math.min(placesFor(desk.id, want, beat), want - kept - front));
-    // …and, of the places kept for what people pass on, how many go first
-    // to what is trending.
-    const keptTrend = onTrend.length ? Math.min(kept, trendPlaces(want)) : 0;
+    /* …and, of the places kept for what people pass on, how many go first
+       to what is trending. A desk of two keeps none of those, and its
+       second place may go to a trending story instead: on India's X most
+       of what trends is cricket, and the sports desk has two places (the
+       trial of 2026-12-12). Never its first place, and never so many that
+       the front is left with less than a third. */
+    const wantTrend = onTrend.length ? trendPlaces(want) : 0;
+    const extraTrend = Math.max(0, Math.min(wantTrend - kept, want - kept - keptBeat - front));
+    const keptTrend = Math.min(wantTrend, kept + extraTrend);
 
     const consider = (strict, from = ranked, upTo = want, why = null) => {
       for (const c of from) {
@@ -618,9 +624,9 @@ export function sortIntoDesks(ranked, {
       }
     };
 
-    consider(true, ranked, want - kept - keptBeat);        // the front: what matters most
-    if (keptBeat) consider(true, onTheBeat, want - kept, 'beat');   // then the channel's beat
-    if (keptTrend) consider(true, onTrend, want - kept + keptTrend, 'trend');  // then what India is talking about
+    consider(true, ranked, want - kept - keptBeat - extraTrend);        // the front: what matters most
+    if (keptBeat) consider(true, onTheBeat, want - kept - extraTrend, 'beat');   // then the channel's beat
+    if (keptTrend) consider(true, onTrend, want - kept - extraTrend + keptTrend, 'trend');  // then what India is talking about
     consider(true, passedOn, want, 'share');               // then what people pass on
     consider(true);                               // then whatever is left, by rank
     consider(false);

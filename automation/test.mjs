@@ -4557,8 +4557,8 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
     && S.aLeaderAtHome('Ishan Kishan hits century at Chepauk') === false);
   ok('a court is not a leader', of(cl('Madras High Court orders inquiry into custodial death')).map(t => t.name).join() === 'madras high court');
 
-  ok('two places on a desk of five or more, one on a smaller one, none on a desk of one or two',
-    trendPlaces(12) === 2 && trendPlaces(5) === 2 && trendPlaces(3) === 1 && trendPlaces(2) === 0 && trendPlaces(1) === 0);
+  ok('two places on a desk of five or more, one on a desk of two to four, none on a desk of one',
+    trendPlaces(12) === 2 && trendPlaces(5) === 2 && trendPlaces(3) === 1 && trendPlaces(2) === 1 && trendPlaces(1) === 0);
 
   // A desk of six, ranked: seven stories of the day and, last, one India is talking about.
   const c = (title, extra = {}) => ({ lead: { title, topic: 'india' }, items: [{ title }], tier: 'significant', sources: 2, knownSources: 2,
@@ -4584,8 +4584,28 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
   ok('a trending story already in the front is marked, but was given no place for it',
     (() => { const out = desk(sortIntoDesks([hot, ...day], { quota: { india: 6 }, trending: of }));
              return out[0].lead.title === hot.lead.title && out[0].trending?.length === 1 && !out[0].trendPick; })());
-  ok('on a desk of two, nothing is kept for it',
-    !desk(sortIntoDesks(ranked, { quota: { india: 2 }, trending: of })).some(x => x.lead.title === hot.lead.title));
+  /* On India's X most of what trends is cricket, and the sports desk has
+     two places (the trial of 2026-12-12): its second may go to a trending
+     story, never its first; a desk of one is its lead's. */
+  ok('on a desk of two, the second place may go to it, never the first',
+    (() => { const two = desk(sortIntoDesks(ranked, { quota: { india: 2 }, trending: of }));
+             return two.length === 2 && two[0].lead.title === day[0].lead.title && two[1].lead.title === hot.lead.title && two[1].trendPick; })()
+    && !desk(sortIntoDesks(ranked, { quota: { india: 1 }, trending: of })).some(x => x.lead.title === hot.lead.title));
+  ok('a desk of five keeps the front a third of it needs, and gives the trend two places',
+    (() => { const five = desk(sortIntoDesks(ranked, { quota: { india: 5 }, trending: of }));
+             return five.length === 5 && five.slice(0, 3).map(x => x.lead.title).join() === day.slice(0, 3).map(x => x.lead.title).join()
+               && five.some(x => x.lead.title === hot.lead.title && x.trendPick); })());
+
+  const { whyNotOffered } = T;
+  const missed = whyNotOffered(lifting, {
+    stories: [{ headline: 'x', trending: [{ name: 'Serbia', on: 'X' }] }],
+    ranked: [c('Ishan Kishan hits a century at Chepauk', { sources: 1 }), c('PM Modi meets Netanyahu, discuss trade')],
+    rejected: [{ reason: 'says nothing happened', title: 'madras high court hearing on temple lamp row adjourned' }] });
+  const why = n => missed.find(m => m.name === n)?.why;
+  ok('each trend not on offer says why not — measured, not guessed',
+    !missed.some(m => m.name === 'Serbia') && why('Ishan Kishan') === 'one newsroom only'
+    && /governs here/.test(why('Netanyahu')) && why('madras high court') === 'refused: says nothing happened'
+    && why('airport') === 'no headline read is about it', JSON.stringify(missed));
   ok('a list that fails to say is no trend',
     desk(sortIntoDesks(ranked, { quota: { india: 6 }, trending: () => { throw new Error('x'); } })).length === 6);
 }

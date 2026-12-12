@@ -40,7 +40,7 @@ import { footageOf } from './lib/embed.mjs';
 import { citesANewsroom, aPaidRelease } from './lib/voice.mjs';
 import { canonicalSource } from './lib/outlets.mjs';
 import { readBeat } from './lib/beat.mjs';
-import { readTrends, matchTrends, liftingTrends, trendingOf } from './lib/trends.mjs';
+import { readTrends, matchTrends, liftingTrends, trendingOf, whyNotOffered } from './lib/trends.mjs';
 import { BOT_AGENT } from './lib/agent.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -680,6 +680,13 @@ async function main() {
       log(`\ntrending: ${hot.length} offered stor${hot.length === 1 ? 'y is' : 'ies are'} what India is talking about, `
         + `${hot.filter(st => st.trendPick).length} given a place for it`);
       for (const st of hot) log(`  ${st.trendPick ? '↑' : '·'} ${st.display || st.headline} — ${st.trending.map(t => `${t.name} (${t.on})`).join(', ')}`);
+    }
+    // …and each trend that may lift and is not on offer, and why not.
+    if (lifting.length) {
+      const missed = whyNotOffered(lifting, { stories, rejected,
+        ranked: rankEligible(items, { now: Date.now(), maxAgeHours, weights: learned }) });
+      if (missed.length) log(`trending, not offered: ${missed.length}`);
+      for (const m of missed) log(`  ✗ ${m.name} (${m.on}) — ${m.why}${m.title ? `: ${m.title.slice(0, 90)}` : ''}`);
     }
   }
 

@@ -1617,6 +1617,21 @@ is built, tested when it is, and written up here when it lands.
     (`trial-trends.yml`) builds the same hour with and without them and
     prints what changes.
 
+    *What the trial said (14:00 UK).* Run as the evening's next sitting, it
+    had four stories left to choose from — everything else was already on
+    offer — and nothing to change; so it now builds a whole day's edition
+    from nothing offered. Run so (29 stories, 15 trends that may lift),
+    nothing changed either: the one offered story that was trending, the
+    Kolkata convoy attack, was already at the front of the India desk. What
+    trended and was not offered was cricket, and the sports desk has two
+    places — the first its lead's, and none kept for sharing. So a desk of
+    two now gives its second place to a trending story where there is one
+    (`trendPlaces(2)` is 1, taken from the front, which keeps its third).
+    And each build now says, for every trend that may lift and is not on
+    offer, why not (`whyNotOffered`): the rule that refused it, one
+    newsroom only, about somebody who governs here, no place left on its
+    desk, or no headline read is about it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
