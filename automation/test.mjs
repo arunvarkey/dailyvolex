@@ -9261,6 +9261,14 @@ ok('and the word above the headline follows the desk',
         && S10.keyWords('Indian Army rescues trekkers').has('indian') && !S10.keyWords('Indian Army rescues trekkers').has('india')
         && !S10.keyWords('Germane question on the Thailand border').has('germany');
     })());
+  // 2026-12-12: a breaking story is something that has happened.
+  ok('a story every newsroom tells as what may happen is not breaking; one that happened is, and May the month is a month',
+    S10.aboutWhatMayHappen(['India-US May Announce \'Substantial Completion\' Of Trade Deal At G20 Leader\'s Summit In Miami',
+      'Good chance of India-US trade deal announcement at G20: Senior US official', 'India-US trade deal breakthrough likely at G20? What US officials said'])
+    && S10.aboutWhatMayHappen(['Russia Unlikely to Weigh Deal to End Ukraine War Until Spring, CIA Chief Says'])
+    && !S10.aboutWhatMayHappen(['Belgian government collapses, Premier De Wever resigns', 'Belgium govt may face snap polls after PM quits'])
+    && !S10.aboutWhatMayHappen(['UK sets May 7 for general election', 'Britain to vote on May 7, PM announces'])
+    && !S10.aboutWhatMayHappen([]));
   ok('a leader’s trip abroad, told as the trip, is publicity — what came of it is not',
     S10.publicity('PM Modi in Canada: ‘We Dream, We Deliver’ as India-Canada Relationship Gains Momentum')
     && S10.publicity('Modi’s Canada visit marks new chapter in ties as countries seek trade deal')

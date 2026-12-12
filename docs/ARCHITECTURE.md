@@ -1380,6 +1380,14 @@ is built, tested when it is, and written up here when it lands.
    which nearly every headline here is one or the other of. Measured on
    every edition: three more pairs held to be one story, these two and two
    withdrawn stories of the one Canada visit; none wrongly.
+   At 5 pm a breaking story, withdrawn: "India-US May Announce 'Substantial
+   Completion' Of Trade Deal At G20…", every newsroom's headline a "may",
+   a "good chance", a "likely?", from an unnamed official, a day after the
+   Secretary of State said no announcement was scheduled. *Built:* a story
+   that every one of its newsrooms tells as what may happen is not breaking
+   (`aboutWhatMayHappen`, used by the watch in shortlist.mjs). Measured on
+   all 31 breaking stories made: this one and "Russia Unlikely to Weigh
+   Deal to End Ukraine War Until Spring, CIA Chief Says", and nothing else.
 
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on

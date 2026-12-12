@@ -1639,6 +1639,19 @@ export function selectSections(items, { history = [], count = 3, perSection = 3,
 /* The desks where one newsroom on record is enough. See selectDesks. */
 export const SOLO_DESKS = new Set(['sports', 'tech', 'science']);
 
+/* A breaking story is something that has happened. When every newsroom's
+   headline for it is about what may — "India-US May Announce 'Substantial
+   Completion' Of Trade Deal At G20…", "Good chance of India-US trade deal
+   announcement at G20: Senior US official", "…breakthrough likely at G20?"
+   (raised at 17:00 on 2026-12-12) — it is a forecast, and the day's edition
+   is where it is weighed. Measured on all 31 breaking stories made: this
+   one and "Russia Unlikely to Weigh Deal to End Ukraine War Until Spring,
+   CIA Chief Says", both not news yet, and nothing else. "May" before a
+   number is the month. */
+const MAY_HAPPEN = /\b(?:could|might|may(?!\s+\d)|set to|expected to|(?:un)?likely|poised to|on track to|chance of|hints?|mulls?|weighs?|considers?|plans? to)\b|\?/i;
+export const aboutWhatMayHappen = (titles = []) =>
+  titles.filter(Boolean).length > 0 && titles.filter(Boolean).every(t => MAY_HAPPEN.test(String(t)));
+
 /* What one newsroom is NOT enough for, even there: something that has not
    happened. A result, a launch, a finding stands on one report. What a
    manager is "confident" of, what a bank's research says "may" happen, a

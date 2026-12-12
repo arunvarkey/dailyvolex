@@ -32,7 +32,7 @@ import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
 import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
-import { documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer } from './lib/select.mjs';
+import { documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer, aboutWhatMayHappen } from './lib/select.mjs';
 import { whoToRead, secondCardFor, nothingUnder } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
@@ -393,6 +393,12 @@ async function main() {
      not breaking, and the day's edition is where it is weighed. */
   if (breaking && chosen.length) {
     chosen = chosen.filter(c => {
+      /* …and about something that has happened. "India-US May Announce
+         'Substantial Completion' Of Trade Deal At G20…" was raised as
+         breaking at 17:00 on 2026-12-12, every newsroom's headline a "may",
+         a "good chance", a "likely?" (lib/select.mjs, aboutWhatMayHappen). */
+      const titles = [...new Set([c.lead.title, ...(c.items || []).map(i => i.title)].filter(Boolean))];
+      if (aboutWhatMayHappen(titles)) { log(`not breaking — about what may happen: ${c.lead.title}`); return false; }
       const again = alreadyTold(c.lead.title, history, items.map(i => i.title));
       if (again) log(`not breaking — already told as “${again}”`);
       return !again;
