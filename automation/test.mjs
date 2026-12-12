@@ -9345,6 +9345,12 @@ ok('and the word above the headline follows the desk',
     && !S10.isSomebodysSaying('WFI suspends Vinesh Phogat for six months over Paris Olympics disqualification', 'sports')
     && !S10.isSomebodysSaying('India Vs South Africa: Rain Delays Toss', 'sports')
     && !S10.isSomebodysSaying('Adam Hollioake returns to Surrey as head coach', 'sports')
+    // 2026-12-12: a quotation and then who claims or says it, on these two desks only
+    && S10.isSomebodysSaying('‘Nobody listened, so I told MS Dhoni’: Deepak Chahar claims cricket balls exceed written weight limit and it affects swing', 'sports')
+    && S10.isSomebodysSaying('\'Bajrangi Bhaijaan 2\': Kabir Khan says Salman Khan sequel needs the right story', 'entertainment')
+    && !S10.isSomebodysSaying('‘A dream come true’: PV Sindhu claims maiden World Tour Finals title', 'sports')
+    && !S10.isSomebodysSaying('‘Unbelievable night’: Mumbai claims the Ranji Trophy for a 43rd time', 'sports')
+    && !S10.isSomebodysSaying('‘No nuclear fatwa’: Araghchi says Khamenei’s assassination left Iran without nuke ban', 'world')
     && S10.isJunk('Germany’s far-right AfD now has a state government: What’s next?')
     && S10.isJunk('Thursday briefing: In one German state, the far-right AfD is now in power – what happens next?')
     && !S10.isJunk('South Korea parliament votes to impeach Supreme Court chief justice')

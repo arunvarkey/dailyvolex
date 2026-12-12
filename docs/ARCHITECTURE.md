@@ -1342,6 +1342,22 @@ is built, tested when it is, and written up here when it lands.
    is wrapped. It now also shrinks until every line fits, and the
    round-up was drawn again.
 
+   *Saturday afternoon (2026-12-12): the evening edition, 1 and 2 pm, and
+   the round-up.* The evening's 12:00 build was approved before it was
+   read — one post, kept by the owner. Read since: 8 off at 12:00 and 5
+   fixed; at 1 pm 2 off (a leader's profile on X, one agency's feature
+   carried by a paper that prints it), 2 cards' lines fixed (a fragment, a
+   line written to the reader) and 3 pictures off (a 2022 police file
+   picture, a photograph of another match, a made-up quantum padlock
+   illustration); at 2 pm 3 off (an MLA's speech praising the government,
+   whose lines disagreed on which Bill; a student body's own office-bearers;
+   a player's podcast claims) and the Serbian blast's headline changed to
+   the newsroom's that gives the toll. The round-up's eight frames fit.
+   *Built:* on the sports and entertainment desks a quotation and then who
+   "claims", "says", "admits" or "insists" it is talk (`A_QUOTE_AND_A_CLAIM`;
+   three of 2,023 headlines offered or posted, all talk) — but not a win
+   ("claims maiden title", "claims the Ranji Trophy").
+
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
    instagram". One approval now means Instagram, then the Facebook Page

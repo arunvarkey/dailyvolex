@@ -1751,11 +1751,24 @@ const CONFIDES = String.raw`(?:[Rr]eveals|[Rr]ecalls|[Oo]pens [Uu]p|[Ss]hares|[L
 const A_QUOTE_AND_A_CONFIDENCE = new RegExp(String.raw`^[‘'"“][^‘'"“”’]{12,}[’'"”]\s*:\s*(?:[A-Z][\w.'’-]+\s+){1,3}` + CONFIDES + String.raw`\b`);
 const A_NAME_CONFIDES = new RegExp(String.raw`^(?:[A-Z][\w.'’-]+\s+){1,3}(?:[Rr]eveals|[Rr]ecalls|[Oo]pens [Uu]p|[Ll]ooks [Bb]ack|[Rr]eflects)\b`);
 const A_NAME_SAYS = /^(?:[A-Z][\w.'’-]+\s+){1,3}says\s/;
+/* …and on those two desks, a quotation and then who "claims", "says",
+   "admits" or "insists" it: "‘Nobody listened, so I told MS Dhoni’: Deepak
+   Chahar claims cricket balls exceed written weight limit…" was offered as
+   SPORTS on 2026-12-12 — a podcast, carried by two newsrooms. Measured on
+   2,023 headlines offered or posted: three on these desks (that one, the
+   same podcast from the other newsroom, and "‘Bajrangi Bhaijaan 2’: Kabir
+   Khan says Salman Khan sequel needs the right story"), all three talk.
+   Elsewhere it is not used: "‘No nuclear fatwa’: Araghchi says…" is the
+   news. And in sport "claims" is as often a win — "…: Sindhu claims maiden
+   title", "…: Mumbai claims the Ranji Trophy" — and is not refused when
+   what is claimed is a prize or has a name. */
+const A_QUOTE_AND_A_CLAIM = new RegExp(String.raw`^[‘'"“][^‘'"“”’]{12,}[’'"”]\s*:\s*(?:[A-Z][\w.'’-]+\s+){1,3}`
+  + String.raw`(?:says|admits|insists|feels|believes|claims(?!\s+(?:(?:a|an|the|her|his|their|its)\s+)?(?:[A-Z]|\d|gold|silver|bronze|titles?|crown|victory|wins?|wickets?|maiden|first|second|third|record|top|spot|place|medals?|trophy|series|pole|lead)))\b`);
 export function isSomebodysSaying(title, desk = '') {
   const t = String(title || '');
   if (A_QUOTE_AND_A_CONFIDENCE.test(t)) return true;
   if (desk !== 'sports' && desk !== 'entertainment') return false;
-  if (A_QUOTE_AND_WHO.test(t) || A_NAME_CONFIDES.test(t)) return true;
+  if (A_QUOTE_AND_WHO.test(t) || A_NAME_CONFIDES.test(t) || A_QUOTE_AND_A_CLAIM.test(t)) return true;
   if (desk === 'entertainment' && (/,\s*says\s/.test(t) || A_NAME_SAYS.test(t))) return true;
   return !inTitleCase(t) && ENDS_ON_A_NAME.test(t);
 }
