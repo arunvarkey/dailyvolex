@@ -441,8 +441,10 @@ ok('an honest count is what reaches the card', (() => {
 /* A watch that runs every fifteen minutes has to find nothing almost every
    time, or it becomes a machine for manufacturing urgency. */
 
+// Each newsroom in its own words: one headline letter for letter is one
+// report whoever printed it (2026-12-12, "Count reprints once").
 const breakingItems = (hoursOld, sources) => sources.map((s, i) => ({
-  title: 'Central bank governor resigns without notice',
+  title: 'Central bank governor resigns without notice' + ['', ' today', ' on Friday', ' in a surprise move'][i % 4],
   source: s, published: Date.now() - hoursOld * 3600000, topic: 'world', weight: 1,
 }));
 
@@ -3938,8 +3940,9 @@ ok('so an India-desk story is never headed WORLD NEWS',
 
 {
   const t = Date.now();
+  // Two newsrooms, each in its own words (a reprint is one report).
   const two = (title, topic, a = 'BBC News', b = 'Reuters', extra = {}) =>
-    [a, b].map(source => ({ title, source, topic, published: t - 600000, weight: 1, ...extra }));
+    [a, b].map((source, i) => ({ title: title + (i ? ' today' : ''), source, topic, published: t - 600000, weight: 1, ...extra }));
   const items = [
     ...two('Earthquake kills 40 in northern Afghanistan', 'world'),
     ...two('Ceasefire talks resume in Geneva after months of stalemate', 'world'),
@@ -4166,8 +4169,11 @@ ok('a state outlet is flagged on its own government, not on every government',
 
 {
   const t = Date.now();
+  // Each newsroom in its own words: one headline letter for letter is one
+  // report whoever printed it (2026-12-12).
+  let k = 0;
   const mk = (title, source, topic = 'india') =>
-    ({ title, source, topic, published: t - 600000, weight: 1 });
+    ({ title: title.replace(' for ', [' for ', ' for its ', ' for the ', ' for a '][k++ % 4]), source, topic, published: t - 600000, weight: 1 });
   const jio = 'Jio sets price band for record share sale';
   const [two] = rankClusters(cluster([mk(jio, 'Moneycontrol'), mk(jio, 'The Hindu')]), { now: t });
   ok('an outlet owned by the subject does not count toward corroboration',
@@ -7792,10 +7798,22 @@ ok('and the word above the headline follows the desk',
       && own.reporting.length === 2 && own.reprints.length === 0
       && mixed.reporting.map(i => i.source).join() === 'Press Trust of India,NDTV' && mixed.reprints[0].source === 'ThePrint';
   })());
-  ok('two newsrooms with one headline and no wire between them are still two — and a few words can be anybody’s',
+  /* 2026-12-12, the owner: "Count reprints once". One long headline, letter
+     for letter, is one report whoever printed it — a few words can still be
+     anybody's. */
+  ok('two newsrooms with one headline are one report even with no wire between them — and a few words can be anybody’s',
     oneReportOnce([it('Cabinet approves a port expansion scheme for the east coast', 'The Hindu'),
-                   it('Cabinet approves a port expansion scheme for the east coast', 'NDTV')]).reporting.length === 2
+                   it('Cabinet approves a port expansion scheme for the east coast', 'NDTV')]).reporting.length === 1
     && oneReportOnce([it('Sensex ends higher', 'Press Trust of India'), it('Sensex ends higher', 'Mint')]).reporting.length === 2);
+  ok('a Reuters report on a Singapore daily’s site is Reuters’ one report, and the daily is named as carrying it', (() => {
+    const r = oneReportOnce([it('Data breach hits European airlines including Ryanair and Wizz Air', 'The Straits Times'),
+                             it('Data breach hits European airlines including Ryanair and Wizz Air', 'Reuters')]);
+    const ap = oneReportOnce([it('Appeals court rules Pentagon cannot punish senator over video', 'AP News'),
+                              it('Appeals court rules Pentagon cannot punish senator over video', 'Dawn'),
+                              it('Pentagon barred from punishing Mark Kelly, court rules', 'The Guardian')]);
+    return r.reporting.length === 1 && r.reporting[0].source === 'Reuters' && r.reprints[0].source === 'The Straits Times'
+      && ap.reporting.map(i => i.source).join() === 'AP News,The Guardian';
+  })());
   ok('so an advertisement carried on a wire’s paid service has one newsroom behind it, and says who printed it', (() => {
     const [c] = rank([{ items: [it(AD, 'Press Trust of India'), it(AD, 'TheWire.in')] }], { now });
     const [real] = rank([{ items: [it('Two killed as bus overturns near Salem', 'Press Trust of India'),
@@ -7969,12 +7987,12 @@ ok('and the word above the headline follows the desk',
     const T = 'Health Minister JP Nadda launches Swasthya Sangam digital system to strengthen allied healthcare sector';
     const now = Date.parse('2026-12-07T13:00:00Z');
     const it = (title, source) => ({ title, source, link: 'https://x.example/' + encodeURIComponent(source + title).slice(0, 60), published: now - 3600e3, topic: 'science' });
-    const [own] = rank([{ items: [it(T, 'News On AIR'), it(T + ' ', 'The Policy Edge'), it(T, 'www.pib.gov.in')] }], { now });
-    const [checked] = rank([{ items: [it(T, 'News On AIR'), it(T + ' ', 'The Hindu'), it(T + '  ', 'The Indian Express')] }], { now });
+    const [own] = rank([{ items: [it(T, 'News On AIR'), it(T + ' today', 'The Policy Edge'), it(T, 'www.pib.gov.in')] }], { now });
+    const [checked] = rank([{ items: [it(T, 'News On AIR'), it(T + ' today', 'The Hindu'), it(T + ' this week', 'The Indian Express')] }], { now });
     const [abroad] = rank([{ items: [it('British Health Minister resigns over hospital waiting lists', 'News On AIR'),
-                                     it('British Health Minister resigns over hospital waiting lists ', 'The Hindu')] }], { now });
+                                     it('British Health Minister resigns over hospital waiting lists today', 'The Hindu')] }], { now });
     const [quake] = rank([{ items: [it('Earthquake of magnitude 5.1 shakes Assam', 'News On AIR'),
-                                    it('Earthquake of magnitude 5.1 shakes Assam ', 'The Hindu')] }], { now });
+                                    it('Earthquake of magnitude 5.1 shakes Assam today', 'The Hindu')] }], { now });
     return own.sources === 1 && own.knownSources === 0 && own.conflicts.length === 1
       && checked.sources === 2
       && abroad.sources === 2 && quake.sources === 2
@@ -8577,7 +8595,7 @@ ok('and the word above the headline follows the desk',
     && !S8.isPressRelease('Honourable mention for Indian film at Cannes') && !S8.isPressRelease('Prime Minister visits flood-hit districts of Assam')
     && S8.oneReportOnce([{ title: HON, source: 'Press Trust of India' }, { title: HON.replace('\'', ''), source: 'TheWire.in' }]).reporting.length === 1
     && S8.oneReportOnce([{ title: 'Two killed as bus overturns on the highway near Salem', source: 'The Hindu' },
-      { title: 'Two killed as bus overturns on the highway near Salem', source: 'NDTV' }]).reporting.length === 2
+      { title: 'Two dead after bus overturns on Salem highway', source: 'NDTV' }]).reporting.length === 2
     && is('PM Modi visits Godrej pavilion at India Biennale') && !is('PM Modi visits flood-hit villages in Assam, announces relief'));
   ok('one publisher’s two front pages are one newsroom',
     O8.independentSources(['ESPNcricinfo', 'ESPN India']).count === 1 && O8.independentSources(['ESPNcricinfo', 'BBC Sport']).count === 2);

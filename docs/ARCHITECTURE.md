@@ -1319,10 +1319,13 @@ is built, tested when it is, and written up here when it lands.
    word for word by The Wire and The Tribune. Measured on every edition:
    19 of 235 stories had one headline between their two newsrooms, most of
    them The Straits Times printing Reuters, or two papers printing one
-   agency's copy — one report counted twice. `oneReportOnce` counts a
+   agency's copy — one report counted twice. `oneReportOnce` counted a
    reprint once only for India's wires, by design, and widening it takes
-   about a fifth of the world desk's candidates: asked of the owner, not
-   built. Built: a post whose only line is another newsroom's headline
+   about one world story in eight. Asked, the owner said "Count reprints
+   once": a long headline printed letter for letter by two sites is one
+   report now, and Reuters, AP and AFP are wires beside PTI, ANI, IANS and
+   UNI (on what was offered: India 6 of 101, World 11 of 85 would have
+   stood on one newsroom). Built: a post whose only line is another newsroom's headline
    for the same thing is not offered (`nothingUnder`; five of 294, all of
    the kind).
 

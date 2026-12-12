@@ -1049,14 +1049,17 @@ function distinctSources(cluster) {
  * having carried it (`reprints`), as aggregators are. A newsroom that
  * wrote its own headline wrote, at the least, that.
  *
- * India's wires, and not yet the world's. It is their paid services that
- * arrive looking like news, and the advertisements came in by them. The
- * same is true in principle of a Reuters report on a Singapore daily's
- * site (18 of the 32), and counting those once is the honest rule — it is
- * written down as a decision for the owner (docs, What is next), because
- * it takes a fifth of the world desk's candidates with it.
+ * India's wires, and since 2026-12-12 the world's too — and any one
+ * headline, letter for letter, whoever printed it. Measured that morning
+ * on 235 stories with two newsrooms: 19 had one headline between them —
+ * The Straits Times, Dawn or CNA printing Reuters, two Indian papers
+ * printing one agency's copy, The Wire and The Tribune printing one
+ * company's release. One report, counted twice. Asked whether to count a
+ * word-for-word reprint once, knowing it would take about one world story
+ * in eight with it, the owner said: "Count reprints once." The wire's own
+ * item is the one kept where it is among them; otherwise the first.
  */
-const A_WIRE = /^(?:press trust of india|pti|ani|ani news|ians|uni|united news of india)$/i;
+const A_WIRE = /^(?:press trust of india|pti|ani|ani news|ians|uni|united news of india|reuters|associated press|ap|ap news|afp|agence france[- ]presse)$/i;
 const letters = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 export function oneReportOnce(items = []) {
   const byTitle = new Map();
@@ -1070,9 +1073,9 @@ export function oneReportOnce(items = []) {
   }
   const reporting = [], reprints = [];
   for (const group of byTitle.values()) {
-    const first = group.find(i => A_WIRE.test(String(i?.source || '').trim()));
-    // No wire among them: two newsrooms with one headline are still two.
-    if (!first) { reporting.push(...group); continue; }
+    // The wire's own item where it is among them; otherwise the first. One
+    // headline, letter for letter, is one report whoever printed it.
+    const first = group.find(i => A_WIRE.test(String(i?.source || '').trim())) || group[0];
     reporting.push(first);
     for (const i of group) {
       if (i === first) continue;
