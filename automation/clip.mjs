@@ -28,7 +28,7 @@ import { find } from './lib/revise.mjs';
 import { askX } from './lib/embed.mjs';
 import { whoseIs } from './lib/footage.mjs';
 import { pickClip, pickFile, postNumber, boxFor, frameQuery, clipArgs, coverArgs, clipCaption, creditFor,
-         clipIdOf, whyNotThisClip, hideAreas, storyForPost, CLIP_MIN, CLIP_MAX } from './lib/clip.mjs';
+         clipIdOf, whyNotThisClip, hideAreas, storyForPost, closestStories, CLIP_MIN, CLIP_MAX } from './lib/clip.mjs';
 import { keyWords } from './lib/select.mjs';
 import { readJson } from './lib/store.mjs';
 import { serve, renderUrl } from './render.mjs';
@@ -236,9 +236,18 @@ export async function reelFromLink(root, ask, { held = [], posted = [], clipFile
     if (!target) return no(`there is no post ${ask.post} on offer in the list your app shows`);
   } else {
     target = storyForPost(words, offered, keyWords);
-    if (!target) return no('no story on offer is about this post yet — none of the headlines in your list shares enough of its words. '
-      + 'If it is about one of them, send it again with that story’s number, like “/reel <link> india-3”. '
-      + 'If no newsroom has reported it yet, there is no headline to put under it — ask again when one is on offer');
+    if (!target) {
+      // What the post says and what came closest, so the story can be
+      // picked by its number rather than guessed at.
+      const shown = String(words || '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+      const near = closestStories(words, offered, keyWords);
+      return no('no story on offer is about this post yet — none of the headlines in your list shares enough of its words. '
+        + (shown ? `The post${by ? ` by @${by}` : ''} says: “${shown.length > 160 ? shown.slice(0, 157) + '…' : shown}”. `
+                 : `The post${by ? ` by @${by}` : ''} has no words to match — choose its story yourself. `)
+        + (near.length ? `Closest on offer: ${near.map(o => `${o.post} “${o.headline}”`).join('; ')}. ` : '')
+        + 'If it is about one of them, choose that story in the Reels page (step 2) and send it again, or write “/reel <link> india-3”. '
+        + 'If no newsroom has reported it yet, there is no headline to put under it — ask again when one is on offer');
+    }
   }
   const edition = editions.find(e => e.id === target.edition);
   const done = await makeClip(root, edition, { what: 'clip', post: target.post, clip, hide: ask.hide, mark: ask.mark },

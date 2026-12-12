@@ -155,7 +155,9 @@ if (clip) {
     '--post-text', 'Quiet afternoon by the lake with friends and cake', '--out', 'work/revise-reel.json']);
   const no = JSON.parse(readFileSync(join(ROOT, 'work/revise-reel.json'), 'utf8'));
   ok('a post that no story on offer is about makes nothing, and says why',
-    none.status === 0 && no.changed === false && /no story on offer is about this post/.test(no.said));
+    none.status === 0 && no.changed === false && /no story on offer is about this post/.test(no.said)
+    // …and what the post says, so the owner can pick its story by number (2026-12-12).
+    && /says: “Quiet afternoon by the lake with friends and cake”/.test(no.said) && /Reels page/.test(no.said), no.said);
   writeFileSync(file, kept);
 }
 

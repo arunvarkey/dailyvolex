@@ -4446,6 +4446,9 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
     C.storyForPost('YET ANOTHER LIFE THREATENING ATTACK on Abhishek Banerjee convoy in Joka, Kolkata!', offered, S.keyWords)?.post === 'india-1');
   ok('and a post about none of them is about none of them',
     C.storyForPost('Happy birthday to the superstar! Celebrations everywhere', offered, S.keyWords) === null);
+  ok('when none is near enough, the nearest are named, nearest first',
+    C.closestStories('Abhishek Banerjee convoy video from Kolkata tonight', offered, S.keyWords).map(o => o.post).join() === 'india-1'
+    && C.closestStories('Happy birthday to the superstar!', offered, S.keyWords).length === 0);
 }
 
 /* ══ What India is talking about (lib/trends.mjs) ══════════════════ */

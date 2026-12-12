@@ -1604,6 +1604,14 @@ is built, tested when it is, and written up here when it lands.
     Reels are on the page to watch with the sound on, with who filmed it,
     how long, what was blurred and whether it is marked, and are approved by
     name from there — or filled back into the form to be made again.
+    *Asked twice and refused twice (2026-12-12, 23:26 and 23:30).* Each
+    time the answer was "no story on offer is about this post", with
+    nothing to say what the post said or which story came near — the
+    owner could not tell what to pick, and neither could anyone reading
+    the answer. It now quotes the post's words (or says it has none) and
+    names the three stories on offer nearest to them by number
+    (`closestStories`), and says where to choose one: the Reels page's
+    second step.
 
 27. **The Meta app is published (2026-12-12, about 13:35 UK).** Facebook
     took every post the app made and showed them only to the app's own

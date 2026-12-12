@@ -220,6 +220,25 @@ export function storyForPost(text, offered = [], keyWords) {
   return best;
 }
 
+/* The stories on offer nearest to a post's words, nearest first — said when
+   none is near enough, so the owner can pick one by its number. On
+   2026-12-12 a Reel was asked for twice from the app and twice answered
+   "no story on offer is about this post", with nothing to say what the
+   post said or what came close. */
+export function closestStories(text, offered = [], keyWords, n = 3) {
+  const mine = keyWords(String(text || ''));
+  const out = [];
+  for (const o of offered) {
+    let best = 0;
+    for (const t of [o.headline, ...(o.titles || [])].filter(Boolean)) {
+      let shared = 0; for (const w of keyWords(t)) if (mine.has(w)) shared++;
+      best = Math.max(best, shared);
+    }
+    if (best > 0) out.push({ ...o, shared: best });
+  }
+  return out.sort((a, b) => b.shared - a.shared).slice(0, n);
+}
+
 /* Who filmed it, as it is printed and as the caption says it. */
 export const creditFor = by => (by ? `Video: @${String(by).replace(/^@/, '')} on X` : 'Video: as posted on X');
 
