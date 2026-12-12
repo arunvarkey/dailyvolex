@@ -683,7 +683,7 @@ async function main() {
     log(`\nnothing cleared the bar today: ${items.length} read, `
       + `${rejected.length} refused by the editorial rules, none published.`);
     log('No edition written. This is not a failure — it is the filters doing their job.');
-    await writeTrends(trendsRead, items);
+    await writeTrends(trendsRead, items, [], { log });
     if (process.env.GITHUB_OUTPUT)
       await (await import('node:fs/promises'))
         .appendFile(process.env.GITHUB_OUTPUT, 'empty=yes\n');
@@ -702,7 +702,7 @@ async function main() {
     }
     if (process.env.GITHUB_OUTPUT)
       await (await import('node:fs/promises')).appendFile(process.env.GITHUB_OUTPUT, 'topup=yes\n');
-    await writeTrends(trendsRead, items, [out.edition.id]);
+    await writeTrends(trendsRead, items, [out.edition.id], { log });
     log(`\nadded ${out.added} to ${out.edition.id}:`);
     for (const s of stories) log(`  {${s.desk || s.section}} [${s.tier}] [${s.corroboration}] ${s.headline}`);
     return;
@@ -784,7 +784,7 @@ async function main() {
     // itself rather than only in the file.
     if (b.samples[0]) log(`        e.g. ${b.samples[0].title.slice(0, 72)}`);
   }
-  await writeTrends(trendsRead, items, [edition.id]);
+  await writeTrends(trendsRead, items, [edition.id], { log });
   log(`\n${slot ? slot + ' ' : ''}edition ${edition.id} written to ${dir}`);
 }
 
@@ -793,15 +793,21 @@ async function main() {
    one just built), reported by the newsrooms read but not offered, or not
    reported by any of them. It is the owner's to look at. Nothing in it is
    offered, and nothing is offered because of it. */
-async function writeTrends(trendsRead, items, extra = []) {
+/* It is handed the build's `log`: on 2026-12-12 it reached for one of its
+   own, which is defined inside main(), and every build from 02:30 failed
+   after choosing its stories — "log is not defined" — while the tests,
+   which build from fixtures and so never read trends, passed. Nothing in it
+   may throw: a failure is said and the build goes on. */
+export async function writeTrends(trendsRead, items, extra = [], { log = console.log, root = ROOT } = {}) {
   if (!trendsRead) return;
+  const say = (...a) => { try { log(...a); } catch { /* saying it must not fail the build either */ } };
   try {
     const got = await trendsRead;
-    const today = await readJson(join(ROOT, 'data/today.json'), {});
+    const today = await readJson(join(root, 'data/today.json'), {});
     const ids = new Set([today.regular?.id, ...(today.breaking || []).map(b => b.id), ...extra].filter(Boolean));
     const offered = [];
     for (const id of ids) {
-      let e; try { e = await load(ROOT, id); } catch { continue; }
+      let e; try { e = await load(root, id); } catch { continue; }
       for (const sec of e?.sections || []) (sec.stories || []).forEach((st, i) => {
         if (st.withdrawn) return;
         offered.push({ edition: id, post: `${sec.id}-${i + 1}`, headline: st.headline || st.title || '',
@@ -810,13 +816,13 @@ async function writeTrends(trendsRead, items, extra = []) {
     }
     const x = matchTrends(got.x || [], { items, offered });
     const google = matchTrends(got.google || [], { items, offered });
-    await writeJson(join(ROOT, 'data/trends.json'), { at: new Date().toISOString(), errors: got.errors || [], x, google });
+    await writeJson(join(root, 'data/trends.json'), { at: new Date().toISOString(), errors: got.errors || [], x, google });
     const n = st => [...x, ...google].filter(t => t.state === st).length;
-    log(`\ntrends: ${x.length} on X, ${google.length} on Google — ${n('on offer')} on offer, `
+    say(`\ntrends: ${x.length} on X, ${google.length} on Google — ${n('on offer')} on offer, `
       + `${n('reported')} reported but not offered, ${n('not reported')} reported by no newsroom read`
       + `${(got.errors || []).length ? ` (${got.errors.join('; ')})` : ''}`);
   } catch (e) {
-    log(`  ! trends were not written: ${e.message}`);
+    say(`  ! trends were not written: ${e.message}`);
   }
 }
 

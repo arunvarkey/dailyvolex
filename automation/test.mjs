@@ -4414,6 +4414,29 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
     && m[0].onOffer[0].post === 'india-7', JSON.stringify(m.map(t => [t.name, t.state, t.newsrooms])));
   ok('nothing is offered because of a trend: the stories on offer are only read',
     offered.length === 1 && !('trending' in offered[0]));
+  /* The build's own step, run as a build runs it (2026-12-12: it reached
+     for a logger it could not see, and every build from 02:30 failed after
+     choosing its stories; the sample build reads no trends, so no test
+     had ever run it). */
+  {
+    const { writeTrends } = await import('./shortlist.mjs');
+    const { mkdtemp, mkdir, readFile: rf } = await import('node:fs/promises');
+    const { tmpdir } = await import('node:os');
+    const root = await mkdtemp(join(tmpdir(), 'dv-trends-'));
+    await mkdir(join(root, 'data'), { recursive: true });
+    const said = [];
+    await writeTrends(Promise.resolve({ x: [{ name: 'Jinnah', on: 'X', rank: 1 }], google: [], errors: [] }),
+      items, [], { log: (...a) => said.push(a.join(' ')), root });
+    const written = JSON.parse(await rf(join(root, 'data/trends.json'), 'utf8'));
+    ok('a build writes the trends with its own log, and says what it found',
+      written.x[0].name === 'Jinnah' && written.x[0].state === 'reported' && said.some(l => /trends: 1 on X/.test(l)));
+    let threw = false;
+    try {
+      await writeTrends(Promise.resolve({ x: null, google: 'nonsense', errors: [] }), items, [],
+        { log: () => { throw new Error('a log that fails'); }, root });
+    } catch { threw = true; }
+    ok('nothing the trends do can fail a build — not bad lists, not a log that throws', !threw);
+  }
   const failed = await T.readTrends({ fetchImpl: async () => ({ ok: false, status: 403, text: async () => '' }) });
   ok('a list that cannot be read is said, and stops nothing',
     failed.x.length === 0 && failed.google.length === 0 && failed.errors.length === 2 && /HTTP 403/.test(failed.errors[0]));
