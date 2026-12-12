@@ -1571,7 +1571,9 @@ is built, tested when it is, and written up here when it lands.
     become visible too. The keys are unchanged, and so are the steps that
     post. Lesson: a post the API reports as made is not proof that the
     public can see it, so the first check of a new service is a look from a
-    second, logged-out account.
+    second, logged-out account. *Checked:* minutes later the owner opened the
+    12:18 Abhishek post in a private window, logged out, and it was there:
+    the caption and the carousel.
 
 ## What still grows
 
