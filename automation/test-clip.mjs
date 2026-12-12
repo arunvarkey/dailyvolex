@@ -148,7 +148,7 @@ if (clip) {
   // …and more of the story than its headline: its own lines, one by one (2026-12-12).
   ok('with the story’s own lines coming up as it plays, and how many said',
     !(other.story.details || []).filter(Boolean).length
-      || (reel?.clip?.lines >= 1 && reel.clip.lines <= 3 && /(line coming|lines coming one by one) up as it plays/.test(said.said || '')),
+      || (reel?.clip?.lines >= 1 && reel.clip.lines <= 3 && /(line coming up|lines coming up one by one) as it plays/.test(said.said || '')),
     `${reel?.clip?.lines} · ${(said.said || '').slice(0, 200)}`);
   if (reel) {
     const film = measure(join(ROOT, reel.files[0]));

@@ -218,7 +218,7 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   if (wrong.length) throw new Error(`the edition is not fit to offer after the change:\n  ${wrong.join('\n  ')}`);
   return { changed: true, edition: id, dir: dirFor(id), what: 'clip', post: ask.post, clip: clipId, seconds: Math.round(made.seconds),
     said: `a Reel is made from the clip${by ? ` by @${by}` : ''} — ${Math.round(made.seconds)} seconds, with the headline under it`
-      + (made.lines ? ` and ${made.lines === 1 ? 'the story’s line coming' : `${made.lines} of the story’s lines coming one by one`} up as it plays` : '')
+      + (made.lines ? ` and ${made.lines === 1 ? 'the story’s line coming up' : `${made.lines} of the story’s lines coming up one by one`} as it plays` : '')
       + (hide.length ? `, ${hide.join(' and ')} blurred` : '') + (mark ? ', and @dailyvolex on the film' : '') + '. '
       + `It is in the list as \`${clipId}\`: watch it with the sound on, and approve it by that name if it is right` };
 }
