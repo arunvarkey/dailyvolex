@@ -145,6 +145,11 @@ if (clip) {
     (r.stderr || said.said || '').slice(-300));
   ok('with what the owner asked blurred, and the mark on the film, written down beside it',
     JSON.stringify(reel?.clip?.hide) === '["top-right","bottom"]' && reel?.clip?.mark === true && /blurred/.test(said.said || ''));
+  // …and more of the story than its headline: its own lines, one by one (2026-12-12).
+  ok('with the story’s own lines coming up as it plays, and how many said',
+    !(other.story.details || []).filter(Boolean).length
+      || (reel?.clip?.lines >= 1 && reel.clip.lines <= 3 && /(line coming|lines coming one by one) up as it plays/.test(said.said || '')),
+    `${reel?.clip?.lines} · ${(said.said || '').slice(0, 200)}`);
   if (reel) {
     const film = measure(join(ROOT, reel.files[0]));
     ok('and it is a Reel’s shape, as long as the clip, with its sound', film && film.w === 1080 && film.h === 1920 && Math.abs(film.seconds - 6) < 0.6 && film.sound);

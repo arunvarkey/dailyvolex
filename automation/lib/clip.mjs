@@ -104,11 +104,31 @@ export function boxFor(w, h) {
   return { x: Math.floor((FRAME.w - bw) / 4) * 2, y: CLIP_TOP, w: bw, h: bh };
 }
 
-/* The address of the frame to draw under and around it (clip-frame.html). */
-export function frameQuery({ headline, kicker, credit, box }) {
+/* The address of the frame to draw under and around it (clip-frame.html):
+   the headline, who filmed it, and the story's own lines — the ones on the
+   post's second card — of which `upto` are shown; `track` draws the rule
+   under the film as a track the film fills as it plays. */
+export function frameQuery({ headline, kicker, credit, box, lines = [], upto = null, track = false }) {
   const q = new URLSearchParams({ headline: headline || '', kicker: kicker || '', credit: credit || '',
     x: String(box.x), y: String(box.y), w: String(box.w), h: String(box.h) });
+  for (const l of (lines || []).filter(Boolean).slice(0, 3)) q.append('line', String(l));
+  if (upto !== null && upto !== undefined) q.set('upto', String(upto));
+  if (track) q.set('track', '1');
   return q.toString();
+}
+
+/* When each of the story's lines comes up, as a newsroom's video story
+   tells its facts (the owner, 2026-12-12: "it needs more about the story …
+   like a media outlet story"): the first a moment after the film starts,
+   the last no later than six tenths of the way through — so all of them
+   are there for the rest of it, and on the screen of anyone who stops it —
+   and never more than four seconds apart. In seconds from the start. */
+export function linesAt(seconds, n) {
+  const T = Math.max(CLIP_MIN, Number(seconds) || CLIP_MIN), k = Math.max(0, Math.floor(n) || 0);
+  if (!k) return [];
+  const first = Math.min(1.5, T * 0.18), last = T * 0.6;
+  const step = k > 1 ? Math.min(4, Math.max(0, last - first) / (k - 1)) : 0;
+  return Array.from({ length: k }, (_, i) => Math.round((first + step * i) * 10) / 10);
 }
 
 /* Parts of the clip the owner asks to have covered (2026-12-12: "if there
@@ -175,18 +195,39 @@ export function clipFilter(box, { hide = [], mark = false, font = MARK_FONT } = 
 
 /* What ffmpeg is asked: the frame held still, the clip set into it at its
    own speed and with its own sound, for as long as the clip runs — with
-   what the owner asked covered, and the mark, where asked. */
-export function clipArgs({ frame, clip, box, seconds, out, sound = true, hide = [], mark = false, font = MARK_FONT }) {
-  const t = String(Math.min(CLIP_MAX, Math.max(CLIP_MIN, Number(seconds) || CLIP_MIN)));
+   what the owner asked covered, and the mark, where asked.
+
+   `frames` is the frame drawn once for each line of the story there is to
+   show, [{ file, at }]: the first from the start, each of the others faded
+   in over it at its time (linesAt). With `fill`, the rule under the film
+   fills from left to right as it plays. One frame and no fill is the frame
+   held still, as before. */
+export const FADE = 0.45;
+export function clipArgs({ frame, frames = null, clip, box, seconds, out, sound = true, hide = [], mark = false, font = MARK_FONT, fill = false }) {
+  const T = Math.min(CLIP_MAX, Math.max(CLIP_MIN, Number(seconds) || CLIP_MIN));
+  const t = String(T);
+  const all = (frames && frames.length ? frames : [{ file: frame, at: 0 }]).filter(f => f && f.file);
+  const n = all.length, film = n, quiet = n + 1;
+  const graph = [`[${film}:v]scale=${box.w}:${box.h}:flags=lanczos,setsar=1,fps=30[clip0]`, clipFilter(box, { hide, mark, font })];
+  let at = '0:v';
+  all.slice(1).forEach((f, i) => {
+    const k = i + 1;
+    graph.push(`[${k}:v]format=rgba,fade=t=in:st=${Number(f.at) || 0}:d=${FADE}:alpha=1[f${k}]`, `[${at}][f${k}]overlay=0:0[b${k}]`);
+    at = `b${k}`;
+  });
+  if (fill) {
+    graph.push(`color=c=0xB23A14:s=${FRAME.w}x6:r=30[bar]`,
+      `[${at}][bar]overlay=x='-${FRAME.w}+${FRAME.w}*t/${T}':y=${box.y + box.h}:eval=frame[filled]`);
+    at = 'filled';
+  }
+  graph.push(`[${at}][clip]overlay=${box.x}:${box.y}:shortest=1,format=yuv420p[film]`);
   return [
     '-y', '-loglevel', 'error',
-    '-loop', '1', '-framerate', '30', '-i', frame,
+    ...all.flatMap(f => ['-loop', '1', '-framerate', '30', '-i', f.file]),
     '-i', clip,
     ...(sound ? [] : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100']),
-    '-filter_complex',
-    `[1:v]scale=${box.w}:${box.h}:flags=lanczos,setsar=1,fps=30[clip0];${clipFilter(box, { hide, mark, font })};`
-      + `[0:v][clip]overlay=${box.x}:${box.y}:shortest=1,format=yuv420p[film]`,
-    '-map', '[film]', '-map', sound ? '1:a:0' : '2:a:0',
+    '-filter_complex', graph.join(';'),
+    '-map', '[film]', '-map', sound ? `${film}:a:0` : `${quiet}:a:0`,
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', '30',
     '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2',
     '-t', t, '-shortest', '-movflags', '+faststart',

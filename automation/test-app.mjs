@@ -218,6 +218,16 @@ try {
         && document.querySelector('#rlForm .rl-zone[data-area="top-right"]').getAttribute('aria-pressed') === 'true'
         && document.querySelectorAll('#rlStage .rl-blur').length === 1 && !!document.querySelector('#rlStage .rl-blur[data-area="top-right"]')
         && !document.querySelector('#rlStage .rl-mark'); })()`));
+  /* 2026-12-12, the owner: "it needs more about the story … like a media
+     outlet story … make sure it works that way in our app". */
+  {
+    const pickedStory = edition.sections.flatMap(s => s.stories).find(x => (x.display || x.headline) === reelPick.story);
+    const want = (pickedStory?.details || []).filter(Boolean).slice(0, 3);
+    ok('and it plays as the Reel will: the story’s own lines, coming up one by one, and the rule filling',
+      want.length > 0 && await js(`(() => { const q = new URLSearchParams(document.querySelector('#rlStage iframe').getAttribute('src').split('?')[1]);
+        return JSON.stringify(q.getAll('line')) === ${JSON.stringify(JSON.stringify(want))} && q.get('play') === '1' && q.get('track') === '1'; })()`),
+      JSON.stringify(want).slice(0, 200));
+  }
   ok('the request is exactly what was chosen, from this edition, and posts nothing',
     await js(`(() => { const go = document.getElementById('rlGo'), u = new URL(go.href);
       return go.getAttribute('aria-disabled') === 'false' && u.pathname.endsWith('/issues/new') && go.target === '_blank'

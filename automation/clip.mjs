@@ -27,7 +27,7 @@ import { attachPost, saveInPlace, validate, load, dirFor } from './lib/edition.m
 import { find } from './lib/revise.mjs';
 import { askX } from './lib/embed.mjs';
 import { whoseIs } from './lib/footage.mjs';
-import { pickClip, pickFile, postNumber, boxFor, frameQuery, clipArgs, coverArgs, clipCaption, creditFor,
+import { pickClip, pickFile, postNumber, boxFor, frameQuery, linesAt, clipArgs, coverArgs, clipCaption, creditFor,
          clipIdOf, whyNotThisClip, hideAreas, storyForPost, closestStories, CLIP_MIN, CLIP_MAX } from './lib/clip.mjs';
 import { keyWords } from './lib/select.mjs';
 import { readJson } from './lib/store.mjs';
@@ -83,7 +83,7 @@ async function fetchFile(url, to, { fetchImpl = fetch, timeoutMs = 90_000 } = {}
  * Returns { by, seconds } or { why }.
  */
 export async function buildReel(root, { number = null, clipFile = null, by = '', headline, kicker, out, cover, name = 'clip',
-                                        check = () => null, fetchImpl, hide = [], mark = false } = {}) {
+                                        check = () => null, fetchImpl, hide = [], mark = false, lines = [] } = {}) {
   const work = join(root, 'work', 'clip');
   const raw = join(work, `${name}-in.mp4`);
   if (clipFile) {
@@ -108,29 +108,53 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
   if (film.seconds < CLIP_MIN) return { why: `that clip runs ${film.seconds} seconds — a Reel is ${CLIP_MIN} at least` };
 
   const box = boxFor(film.w, film.h);
-  const frame = join(work, `${name}-frame.png`);
+  /* The frame, once with all the story's lines that fit and then once for
+     each moment a line comes up (clip-frame.html, linesAt): the headline
+     alone, then a line more each time. */
+  const said = (lines || []).map(l => String(l || '').trim()).filter(Boolean).slice(0, 3);
+  const frames = [];
+  let shown = 0;
   const { server, port } = await serve(root);
   try {
-    const q = frameQuery({ headline, kicker, credit: creditFor(by), box });
-    let drawn = null;
-    // The fonts are fetched; a frame in a fallback face is drawn again.
-    for (let tries = 0; tries < 3; tries++) {
-      drawn = await renderUrl(`http://127.0.0.1:${port}/automation/clip-frame.html?${q}`, 7 + tries, { quality: 0 });
-      if (drawn.fontsOk !== false) break;
+    const draw = async (upto, file) => {
+      const q = frameQuery({ headline, kicker, credit: creditFor(by), box, lines: said, upto, track: true });
+      let drawn = null;
+      // The fonts are fetched; a frame in a fallback face is drawn again.
+      for (let tries = 0; tries < 3; tries++) {
+        drawn = await renderUrl(`http://127.0.0.1:${port}/automation/clip-frame.html?${q}`, 7 + tries, { quality: 0 });
+        if (drawn.fontsOk !== false) break;
+      }
+      if (drawn.jsErrors?.length) throw new Error(`the frame did not draw cleanly: ${drawn.jsErrors[0]}`);
+      if (drawn.dims.w !== 1080 || drawn.dims.h !== 1920) throw new Error(`the frame is ${drawn.dims.w}×${drawn.dims.h}`);
+      if (file) await writeFile(file, drawn.bytes);
+      return drawn;
+    };
+    const whole = join(work, `${name}-frame-all.png`);
+    const all = await draw(null, whole);
+    shown = Math.min(said.length, Math.max(0, Number(all.info?.lines) || 0));
+    const times = linesAt(film.seconds, shown);
+    if (!shown) frames.push({ file: whole, at: 0 });
+    else {
+      const first = join(work, `${name}-frame-0.png`);
+      await draw(0, first);
+      frames.push({ file: first, at: 0 });
+      for (let k = 1; k < shown; k++) {
+        const f = join(work, `${name}-frame-${k}.png`);
+        await draw(k, f);
+        frames.push({ file: f, at: times[k - 1] });
+      }
+      frames.push({ file: whole, at: times[shown - 1] });
     }
-    if (drawn.jsErrors?.length) throw new Error(`the frame did not draw cleanly: ${drawn.jsErrors[0]}`);
-    if (drawn.dims.w !== 1080 || drawn.dims.h !== 1920) throw new Error(`the frame is ${drawn.dims.w}×${drawn.dims.h}`);
-    await writeFile(frame, drawn.bytes);
   } finally { server.close(); }
 
   await mkdir(dirname(join(root, out)), { recursive: true });
-  run('ffmpeg', clipArgs({ frame, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark }));
+  run('ffmpeg', clipArgs({ frames, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark, fill: true }));
   const made = measure(join(root, out));
   if (!made || made.w !== 1080 || made.h !== 1920) throw new Error('the Reel did not come out 1080×1920');
   const size = (await stat(join(root, out))).size;
   if (size > MOST_OUT) { await rm(join(root, out), { force: true }); return { why: `the Reel came out at ${Math.round(size / 1048576)} MB — too large to keep` }; }
   run('ffmpeg', coverArgs({ film: join(root, out), seconds: made.seconds, out: join(root, cover) }));
-  return { by, seconds: made.seconds, bytes: size, clip: film };
+  return { by, seconds: made.seconds, bytes: size, clip: film, lines: shown };
 }
 
 /* `ask` is what lib/revise.mjs made of the owner's words: { what: 'clip',
@@ -164,13 +188,15 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   const built = await buildReel(root, {
     number: clipFile ? null : postNumber(pick.clip.url), clipFile, by: pick.clip.by || '', name: clipId,
     headline: story.display || story.headline, kicker: story.category || section.label, out, cover, fetchImpl,
+    // What the post's second card says: the story's own lines, a newsroom's each.
+    lines: story.details || [],
     // Asked again now, of the post itself: a build that was not answered
     // did not know whose it was.
     check: ({ by, video, seconds }) => whyNotThisClip({ ...pick.clip, by, whose: whoseIs(by), video, seconds: seconds ?? pick.clip.seconds }),
     hide, mark,
   });
   if (built.why) return no(built.why);
-  const by = built.by, made = { seconds: built.seconds };
+  const by = built.by, made = { seconds: built.seconds, lines: built.lines || 0 };
 
   let words = '';
   try { words = await readFile(join(root, post.caption), 'utf8'); } catch { /* a post always has one; a Reel without is still a Reel */ }
@@ -181,7 +207,8 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
     files: [out], cover, poster: cover, caption, alts: '',
     seconds: Math.round(made.seconds),
     // Whose it is and where it was: for the owner's screens and the record.
-    clip: { on: 'x', by, url: pick.clip.url, made: new Date(now).toISOString(), ...(hide.length ? { hide } : {}), mark },
+    clip: { on: 'x', by, url: pick.clip.url, made: new Date(now).toISOString(), ...(hide.length ? { hide } : {}), mark,
+            ...(made.lines ? { lines: made.lines } : {}) },
   });
   // Not a change to the story's cards — an approval of those, written
   // before this, still stands — but the page must fetch the edition afresh.
@@ -191,6 +218,7 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   if (wrong.length) throw new Error(`the edition is not fit to offer after the change:\n  ${wrong.join('\n  ')}`);
   return { changed: true, edition: id, dir: dirFor(id), what: 'clip', post: ask.post, clip: clipId, seconds: Math.round(made.seconds),
     said: `a Reel is made from the clip${by ? ` by @${by}` : ''} — ${Math.round(made.seconds)} seconds, with the headline under it`
+      + (made.lines ? ` and ${made.lines === 1 ? 'the story’s line coming' : `${made.lines} of the story’s lines coming one by one`} up as it plays` : '')
       + (hide.length ? `, ${hide.join(' and ')} blurred` : '') + (mark ? ', and @dailyvolex on the film' : '') + '. '
       + `It is in the list as \`${clipId}\`: watch it with the sound on, and approve it by that name if it is right` };
 }

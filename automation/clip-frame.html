@@ -1,9 +1,25 @@
 <!doctype html>
 <!-- The frame a clip is set into (automation/lib/clip.mjs): the channel's
-     paper, the story's headline, and who filmed it. Drawn on a canvas and
-     read off it by automation/render.mjs, as a card is; the clip itself is
-     laid into the box by ffmpeg afterwards. Nothing here is linked from the
-     app and nothing on it is written by this channel but the credit. -->
+     paper, the story's headline, who filmed it, and the story's own lines —
+     the ones on the post's second card, each a newsroom's sentence, never
+     this channel's. Drawn on a canvas and read off it by
+     automation/render.mjs, as a card is; the clip itself is laid into the
+     box by ffmpeg afterwards. Nothing on it is written by this channel but
+     the credit.
+
+     The owner, 2026-12-12: "it needs more about the story … also should
+     look cool … like a media outlet story … make sure it works that way in
+     our app". So the lines come up one at a time while the film plays, as a
+     newsroom's video story tells its facts, and the rule under the film
+     fills as it plays. The Reel is made from one drawing per line (`upto`
+     lines shown), faded in by ffmpeg at the times lib/clip.mjs sets
+     (linesAt); the app's Reels page shows the same frame playing (`play`).
+
+     Asked with: headline, kicker, credit, x/y/w/h (the film's box), line
+     (once for each of the story's lines), upto (how many to show; all if
+     not said), track (the rule drawn as an empty track, for the film to
+     fill), play (go through them, as the app's preview does). It says what
+     it fitted in window.dvInfo: { lines, size }. -->
 <html lang="en"><head>
 <meta charset="utf-8">
 <title>Clip frame</title>
@@ -16,13 +32,16 @@
 <script>
 (async () => {
   const q = new URLSearchParams(location.search);
-  const P = { paper: '#F4F1EA', ink: '#14110E', soft: '#6A635A', accent: '#B23A14', well: '#E8E3D8' };
+  const P = { paper: '#F4F1EA', ink: '#14110E', body: '#2B2620', soft: '#6A635A', accent: '#B23A14', well: '#E8E3D8', track: '#D8D1C2' };
   const W = 1080, H = 1920, M = 80;
   const box = { x: +q.get('x') || 0, y: +q.get('y') || 230, w: +q.get('w') || 1080, h: +q.get('h') || 608 };
   const headline = q.get('headline') || '', kicker = (q.get('kicker') || '').toUpperCase(), credit = q.get('credit') || '';
+  const said = q.getAll('line').map(s => String(s).trim()).filter(Boolean).slice(0, 3);
+  const upto = q.has('upto') ? Math.max(0, +q.get('upto') || 0) : said.length;
+  const track = q.get('track') === '1', play = q.get('play') === '1';
   const cv = document.getElementById('cv'), c = cv.getContext('2d');
 
-  const wanted = ['600 80px Newsreader', '500 30px Inter', '600 30px "JetBrains Mono"'];
+  const wanted = ['600 80px Newsreader', '400 40px Newsreader', '500 30px Inter', '600 30px "JetBrains Mono"'];
   try {
     await Promise.race([Promise.all(wanted.map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 8000))]);
     await document.fonts.ready;
@@ -40,50 +59,101 @@
     return lines;
   };
 
-  c.fillStyle = P.paper; c.fillRect(0, 0, W, H);
-
-  // The handle, where every card has it.
-  c.fillStyle = P.soft; c.font = '400 34px "JetBrains Mono"'; c.textBaseline = 'alphabetic';
-  c.fillText('@dailyvolex', M - 16, 150);
-
-  // Where the clip goes, and the rule every picture on a card sits on.
-  c.fillStyle = P.well; c.fillRect(box.x, box.y, box.w, box.h);
-  c.fillStyle = P.accent; c.fillRect(0, box.y + box.h, W, 4);
-
-  // Who filmed it: directly under the film, where a caption to a picture
-  // goes — and clear of the foot of the screen, where a Reel's own caption
-  // and buttons are drawn over whatever is there.
-  const FOOT = 1580;
-  let y = box.y + box.h + 58;
-  if (credit) {
-    c.fillStyle = P.soft; c.font = '500 28px Inter'; c.fillText(credit, M, y);
-    y += 86;
-  } else y += 38;
-
-  // What the story is about, and its headline: as large as the room allows.
-  if (kicker) {
-    c.fillStyle = P.accent; c.font = '600 28px "JetBrains Mono"';
-    try { c.letterSpacing = '2px'; } catch (e) {}
-    c.fillText(kicker, M, y);
-    try { c.letterSpacing = '0px'; } catch (e) {}
-    y += 34;
-  }
-  const room = FOOT - y;
-  let size = 48, lines = [];
-  for (const s of [96, 88, 80, 72, 66, 60, 54, 48, 44, 40]) {
+  /* Where everything goes — worked out once, with every line in it, so a
+     drawing that shows two of three has them exactly where the third's
+     drawing will: nothing moves as the lines come up. */
+  const FOOT = 1580;   // below this a Reel's own caption and buttons are drawn over it
+  let top = box.y + box.h + 58;
+  const creditY = top;
+  top += credit ? 86 : 38;
+  const kickerY = top;
+  if (kicker) top += 34;
+  const room = FOOT - top;
+  // The headline: as large as the room allows — less of it where the
+  // story's lines need the rest.
+  const headRoom = said.length ? Math.round(room * 0.4) : room;
+  let size = 40, heads = [];
+  for (const s of (said.length ? [80, 76, 72, 66, 60, 56, 52, 48, 44, 40] : [96, 88, 80, 72, 66, 60, 56, 52, 48, 44, 40])) {
     const l = wrap(headline, `600 ${s}px Newsreader`, W - 2 * M);
-    if (l.length * s * 1.1 <= room) { size = s; lines = l; break; }
-    size = s; lines = l;
+    size = s; heads = l;
+    if (l.length * s * 1.1 <= headRoom) break;
   }
-  c.fillStyle = P.ink; c.font = `600 ${size}px Newsreader`;
-  y += size;
-  for (const l of lines) { if (y > FOOT + 60) break; c.fillText(l, M, y); y += Math.round(size * 1.1); }
+  const headTop = top;
+  let y = top + size + Math.round(size * 1.1) * (heads.length - 1);
+  /* The lines: whole ones only, large enough to read on a phone. All of
+     them at the largest size that takes them all; else two large rather
+     than three small (a first try set three at 32px, too small to read);
+     else as many as fit, however small it has to be. */
+  const BAR = 30;   // the rule beside each, and the space after it
+  const linesTop = y + 60;
+  const fit = s => {
+    const lead = Math.round(s * 1.3), gap = Math.round(s * 0.7);
+    let at = linesTop; const got = [];
+    for (const t of said) {
+      const l = wrap(t, `400 ${s}px Newsreader`, W - 2 * M - BAR);
+      const h = l.length * lead;
+      if (at + h > FOOT + 20) break;
+      got.push({ l, top: at, h, lead }); at += h + gap;
+    }
+    return got;
+  };
+  const LARGE = [48, 46, 44, 42, 40, 38], SMALL = [36, 34, 32];
+  let fitted = [], lineSize = 0;
+  const pick = (sizes, enough) => { for (const s of sizes) { const g = fit(s); if (g.length >= enough) { fitted = g; lineSize = s; return true; } } return false; };
+  if (said.length && !pick(LARGE, said.length) && !pick(LARGE, Math.min(2, said.length)))
+    for (const s of [...LARGE, ...SMALL]) { const g = fit(s); if (g.length > fitted.length) { fitted = g; lineSize = s; } }
+
+  const draw = (shown, filled) => {
+    c.fillStyle = P.paper; c.fillRect(0, 0, W, H);
+    // The handle, where every card has it.
+    c.fillStyle = P.soft; c.font = '400 34px "JetBrains Mono"'; c.textBaseline = 'alphabetic';
+    c.fillText('@dailyvolex', M - 16, 150);
+    // Where the clip goes, and the rule every picture on a card sits on —
+    // here a track the film fills as it plays.
+    c.fillStyle = P.well; c.fillRect(box.x, box.y, box.w, box.h);
+    c.fillStyle = track ? P.track : P.accent; c.fillRect(0, box.y + box.h, W, 6);
+    if (track && filled > 0) { c.fillStyle = P.accent; c.fillRect(0, box.y + box.h, Math.round(W * filled), 6); }
+    // Who filmed it: directly under the film, where a caption to a picture goes.
+    if (credit) { c.fillStyle = P.soft; c.font = '500 28px Inter'; c.fillText(credit, M, creditY); }
+    // What the story is about, and its headline.
+    if (kicker) {
+      c.fillStyle = P.accent; c.font = '600 28px "JetBrains Mono"';
+      try { c.letterSpacing = '2px'; } catch (e) {}
+      c.fillText(kicker, M, kickerY);
+      try { c.letterSpacing = '0px'; } catch (e) {}
+    }
+    c.fillStyle = P.ink; c.font = `600 ${size}px Newsreader`;
+    let hy = headTop + size;
+    for (const l of heads) { if (hy > FOOT + 60) break; c.fillText(l, M, hy); hy += Math.round(size * 1.1); }
+    // The story's lines, as many as are shown yet, each with its rule.
+    fitted.slice(0, shown).forEach(p => {
+      c.fillStyle = P.accent; c.fillRect(M, p.top + 6, 6, p.h - Math.round(p.lead * 0.28));
+      c.fillStyle = P.body; c.font = `400 ${lineSize}px Newsreader`;
+      p.l.forEach((t, i) => c.fillText(t, M + BAR, p.top + lineSize + i * p.lead));
+    });
+  };
+
+  draw(Math.min(upto, fitted.length), track ? 0 : 1);
 
   try { window.dvFontsOk = [...document.fonts].filter(f => /Newsreader|Inter|JetBrains/.test(f.family)).some(f => f.status === 'loaded')
         && document.fonts.check('600 80px Newsreader'); }
   catch (e) { window.dvFontsOk = null; }
-  window.dvFits = lines.length > 0 && y - Math.round(size * 1.1) <= FOOT + 60;
+  window.dvFits = heads.length > 0 && headTop + size + Math.round(size * 1.1) * (heads.length - 1) <= FOOT + 60;
+  window.dvInfo = { lines: fitted.length, size: lineSize, headline: size };
   window.dvReady = true;
+
+  /* The app's preview: the frame as the Reel plays it — the headline, then
+     each line in turn, the rule filling — and round again. */
+  if (play) {
+    const step = 1600, n = fitted.length, whole = (n + 2) * step;
+    const t0 = performance.now();
+    const tick = now => {
+      const t = (now - t0) % whole;
+      draw(Math.min(n, Math.floor(t / step)), track ? Math.min(1, t / whole) : 1);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 })();
 </script>
 </body></html>

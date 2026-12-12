@@ -8401,6 +8401,31 @@ ok('and the word above the headline follows the desk',
     && clipCaption('Headline.', 'a_witness') === 'Headline.\n\nVideo: @a_witness on X\n'
     && new URLSearchParams(frameQuery({ headline: 'Bridge gives way', kicker: 'INDIA', credit: creditFor('a_witness'), box: boxFor(1280, 720) })).get('h') === '608'
     && clipIdOf('india-3') === 'india-3-clip' && postNumber(person.url) === '1996650240127000001' && postNumber('https://x.com/a') === null);
+  /* 2026-12-12, the owner: "it needs more about the story … should look
+     cool … like a media outlet story". */
+  {
+    const C2 = await import('./lib/clip.mjs');
+    const q = new URLSearchParams(C2.frameQuery({ headline: 'Bridge gives way', kicker: 'INDIA', credit: 'Video: @a on X', box: boxFor(1280, 720),
+      lines: ['Twelve died when the bridge fell.', 'Rescuers worked through the night.', '', 'A third.', 'A fourth is never asked for.'], upto: 1, track: true }));
+    ok('the frame is asked for with the story’s lines — three at most — how many to show, and the rule as a track',
+      JSON.stringify(q.getAll('line')) === '["Twelve died when the bridge fell.","Rescuers worked through the night.","A third."]'
+      && q.get('upto') === '1' && q.get('track') === '1'
+      && !new URLSearchParams(C2.frameQuery({ headline: 'x', box: boxFor(1280, 720) })).has('upto'));
+    ok('the lines come up a moment in, all of them by six tenths of the way, never more than four seconds apart',
+      JSON.stringify(C2.linesAt(8.4, 3)) === '[1.5,3.3,5]' && JSON.stringify(C2.linesAt(60, 3)) === '[1.5,5.5,9.5]'
+      && JSON.stringify(C2.linesAt(4, 1)) === '[0.7]' && C2.linesAt(8, 0).length === 0
+      && C2.linesAt(8.4, 3).every(t => t <= 8.4 * 0.6));
+    const one = C2.clipArgs({ frame: 'f.png', clip: 'c.mp4', box: boxFor(1280, 720), seconds: 8, out: 'o.mp4' });
+    const many = C2.clipArgs({ frames: [{ file: 'f0.png', at: 0 }, { file: 'f1.png', at: 1.5 }, { file: 'f2.png', at: 3.3 }],
+      clip: 'c.mp4', box: boxFor(1280, 720), seconds: 8.4, out: 'o.mp4', fill: true, sound: false });
+    const g = many[many.indexOf('-filter_complex') + 1];
+    ok('one frame is the frame held still, as before; a frame for each line fades in over the last at its time, and the rule fills as it plays',
+      one.filter(a => a === '-i').length === 2 && !one.join(' ').includes('fade=')
+      && many.filter(a => a === '-i').length === 5 && many.join(' ').includes('-i f2.png -i c.mp4')
+      && /\[1:v\]format=rgba,fade=t=in:st=1\.5:d=0\.45:alpha=1\[f1\]/.test(g) && /\[b1\]\[f2\]overlay=0:0\[b2\]/.test(g)
+      && /color=c=0xB23A14:s=1080x6/.test(g) && /overlay=x='-1080\+1080\*t\/8\.4':y=838/.test(g)
+      && /\[3:v\]scale=1080:608/.test(g) && many.includes('4:a:0'), g);
+  }
 
   // An edition with a story, its cards, and a Reel made from a clip of it.
   const story = { headline: 'Bridge gives way in Morbi, 12 dead', display: 'Bridge gives way in Morbi, 12 dead', original: 'Bridge gives way in Morbi, 12 dead',

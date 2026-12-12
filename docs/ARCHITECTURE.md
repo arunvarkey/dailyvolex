@@ -1611,7 +1611,30 @@ is built, tested when it is, and written up here when it lands.
     the answer. It now quotes the post's words (or says it has none) and
     names the three stories on offer nearest to them by number
     (`closestStories`), and says where to choose one: the Reels page's
-    second step.
+    second step. (The post was in Arabic, about the Serbian blasts: no
+    English headline could share its words. Asked again for world-12 by
+    name, it was made.)
+    *More of the story, told as a newsroom tells a video story (the same
+    night).* The owner, on seeing it: "i need a better way to do this it
+    needs more about the story … also should look cool … like a media
+    outlet story … make sure it works that way in our app". The Reel was
+    the film and a headline over a third of the screen of empty paper. Now
+    the story's own lines — the post's second card, each a newsroom's
+    sentence, nothing reworded — come up under the headline one at a time
+    as the film plays, each with the accent rule beside it, faded in; and
+    the rule under the film is a track the film fills as it plays.
+    `clip-frame.html` draws the frame with `line`s, `upto` and `track`,
+    says how many lines it fitted (`window.dvInfo`, read back by
+    `renderUrl`), and plays them in turn with `play` — which is what the
+    Reels page's preview now shows, so what is seen before it is made is
+    what is made. `buildReel` draws one frame per line; `clipArgs` fades
+    each in at its time (`linesAt`: the first at a moment in, all of them
+    by six tenths of the way through, never more than four seconds apart)
+    and fills the rule (`fill`). Whole lines only, large enough to read: a
+    first try set three lines at 32px on the phone's screen, too small, so
+    two at 38px or more are set rather than three small. The headline is
+    smaller where there are lines (80px at most). One frame and no fill is
+    the frame held still, as before.
 
 27. **The Meta app is published (2026-12-12, about 13:35 UK).** Facebook
     took every post the app made and showed them only to the app's own

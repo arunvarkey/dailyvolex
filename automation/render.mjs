@@ -110,9 +110,12 @@ export async function renderUrl(url, index, { quality = JPEG_QUALITY } = {}) {
        without a single line in the log. */
     const imageReady = await page.evaluate('window.dvImageReady === undefined'
       + ' ? null : window.dvImageReady');
+    // What the page says it managed to fit, where it says (the Reel's frame:
+    // how many of the story's lines).
+    const info = await page.evaluate('window.dvInfo === undefined ? null : JSON.stringify(window.dvInfo)');
     page.close();
     return { bytes: Buffer.from(dataUrl.split(',')[1], 'base64'), dims: JSON.parse(dims),
-             fontsOk, imageReady, jsErrors: page.errors.slice(0, 3) };
+             fontsOk, imageReady, info: info ? JSON.parse(info) : null, jsErrors: page.errors.slice(0, 3) };
   } finally {
     await closeChrome(chrome);
   }
