@@ -1558,6 +1558,21 @@ is built, tested when it is, and written up here when it lands.
     how long, what was blurred and whether it is marked, and are approved by
     name from there — or filled back into the form to be made again.
 
+27. **The Meta app is published (2026-12-12, about 13:35 UK).** Facebook
+    took every post the app made and showed them only to the app's own
+    people: a Page post made by an app that is still "Unpublished"
+    (development mode) is seen by its admins, developers and testers, and
+    by no one else, whatever its audience says — so the owner saw them and
+    nobody else did. Meta asks for a privacy policy link before an app is
+    published. The repo serves one (`privacy/index.html`: nothing is
+    collected; deleting your data; contact on Instagram), and the owner put
+    it in App settings → Basic as both the privacy policy URL and the data
+    deletion instructions URL, then pressed Publish. Posts already made
+    become visible too. The keys are unchanged, and so are the steps that
+    post. Lesson: a post the API reports as made is not proof that the
+    public can see it, so the first check of a new service is a look from a
+    second, logged-out account.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
