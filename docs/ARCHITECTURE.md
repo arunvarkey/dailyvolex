@@ -1357,6 +1357,18 @@ is built, tested when it is, and written up here when it lands.
    "claims", "says", "admits" or "insists" it is talk (`A_QUOTE_AND_A_CLAIM`;
    three of 2,023 headlines offered or posted, all talk) — but not a win
    ("claims maiden title", "claims the Ranji Trophy").
+   At 3 pm, 7 added; 3 off — politicians trading words over Jinnah under
+   one newsroom's headline with another's lines (Imran Masood's remark,
+   Yogi Adityanath's attack: two stories as one), the Prime Minister's
+   Canada visit told as the trip, and a match preview — and 2 pictures
+   off, both file photographs from a party's rally (a lotus on the stage
+   behind a data-breach story; a campaign banner behind a policy one).
+   *Built:* the Union's own on a trip abroad, told as the trip, is
+   publicity (`UNION_ABROAD` in lib/publicity.mjs): four of 2,024
+   headlines, all the Canada visit; a pact signed, a protest, a row,
+   something that happened or affects people keeps it. *Next:* a
+   headline must be about what its lines are about — one newsroom's
+   remark and another's reply are two stories.
 
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on

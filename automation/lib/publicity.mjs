@@ -150,8 +150,28 @@ const ON_THE_RECORD = /\b(?:tells?|told|informs?|informed|submits?|assures?)\s+(
 // Another country's government is not this rule's: lib/sections.mjs knows
 // what names abroad and what names home, and is handed in so that this file
 // imports nothing. A headline that names both is India's.
+/* …and the Union's own on a trip abroad: the trip itself as the headline —
+   "PM Modi in Canada: ‘We Dream, We Deliver’ as India-Canada Relationship
+   Gains Momentum", "Modi’s Canada visit marks new chapter in ties as
+   countries seek trade deal", "PM Modi’s Canada Visit: $70 Billion Trade
+   Ambition, Energy Security & AI In Focus" (2026-12-11/12, each with two
+   newsrooms behind it, the last withdrawn by hand). Measured on 2,024
+   headlines offered or posted: these three and "PM Modi's Canada Visit:
+   Can India Reset Ties And Unlock $70 Billion Trade?", and nothing else.
+   What came of
+   a trip is not its publicity: a pact signed, something that affects
+   people, somebody questioning it, something that happened. Only abroad:
+   a visit at home is a temple visit or a rally, which the rules above
+   already know, and "PM Modi’s Tirupparankundram visit … draws criticism"
+   is about the criticism. */
+const UNION_ABROAD = new RegExp(`^${WHO_UNION}(?:[’']s)?\\s+(?:(?:[A-Z][\\w-]+\\s+){1,2}(?:[Vv]isit|[Tt]rip|[Tt]our)\\b`
+  + `|(?:visit|trip|tour)\\s+to\\b|(?:in|arrives\\s+in|lands\\s+in|reaches)\\s+[A-Z][\\w-]+(?:\\s+[A-Z][\\w-]+)?\\s*[:,–—]`
+  + `|(?:kicks\\s+off|begins|starts|embarks\\s+on)\\b[^.]{0,30}\\b(?:visit|trip|tour)\\b)`);
+const CAME_OF_IT = /\b(?:sign(?:s|ed)?|ink(?:s|ed)?|seal(?:s|ed)?|clinch(?:es|ed)?|criticis\w*|criticiz\w*|row|protest\w*|boycott\w*|black flags?)\b/i;
 export function isPublicity(title, { abroad = () => false, home = () => false } = {}) {
   const t = String(title || '').trim();
+  if (t && abroad(t) && [t, t.replace(OPENING, '')].some(o => UNION_ABROAD.test(o)))
+    return !CAME_OF_IT.test(t) && !AFFECTS_PEOPLE.test(t) && !QUESTIONED.test(t) && !SOMETHING_HAPPENED.test(t);
   if (!t || (abroad(t) && !home(t))) return false;
   // The headline as written, and without what is set before its subject:
   // either may open on the one who governs.

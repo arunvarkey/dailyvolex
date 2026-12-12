@@ -9248,6 +9248,16 @@ ok('and the word above the headline follows the desk',
     && !S10.publicity('Amit Shah links Naxal funding to urban networks, NIA files chargesheet')
     && !S10.publicity('Modi says new order bans single-use plastic from January')
     && !S10.publicity('10% Quota For Poor Must Come From General Category: Supreme Court'));
+  // 2026-12-12: the Union's own on a trip abroad, the trip itself as the headline.
+  ok('a leader’s trip abroad, told as the trip, is publicity — what came of it is not',
+    S10.publicity('PM Modi in Canada: ‘We Dream, We Deliver’ as India-Canada Relationship Gains Momentum')
+    && S10.publicity('Modi’s Canada visit marks new chapter in ties as countries seek trade deal')
+    && S10.publicity('PM Modi’s Canada Visit: $70 Billion Trade Ambition, Energy Security & AI In Focus')
+    && !S10.publicity('PM Modi’s US visit: India, US sign defence pact')
+    && !S10.publicity('PM Modi in Canada: Khalistan protesters gather outside venue')
+    && !S10.publicity('PM Modi’s Tirupparankundram visit on Babri Masjid demolition anniversary draws criticism')
+    && !S10.publicity('Carney’s India visit: Canada PM meets business leaders in Mumbai')
+    && !S10.publicity('PM Modi’s Japan visit: Tokyo blast kills 3 near venue'));
   ok('the history of a thing is not news, what a thing “poses” does not stand on one newsroom, and a screenshot is not a photograph',
     await (async () => {
       const A = await import('./lib/articleimage.mjs');
