@@ -33,7 +33,7 @@ import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs'
 import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
 import { documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer } from './lib/select.mjs';
-import { whoToRead, secondCardFor } from './lib/secondcard.mjs';
+import { whoToRead, secondCardFor, nothingUnder } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
 import { footageOf } from './lib/embed.mjs';
@@ -618,7 +618,8 @@ async function main() {
    * owner had said it twice before in words. A breaking story is the one
    * exception: it is one story, offered for being now. */
   if (!breaking) {
-    const bare = c => !secondLine(c, makeHeadline(c.lead.title).display).summary;
+    // …nor one whose only line is another newsroom's headline (nothingUnder).
+    const bare = c => nothingUnder(secondLine(c, makeHeadline(c.lead.title).display));
     const goes = c => {
       if (!bare(c)) return false;
       rejected.push({ reason: 'nothing to put under the headline', title: c.lead.title, source: c.lead.source });

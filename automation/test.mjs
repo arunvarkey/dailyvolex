@@ -4394,6 +4394,21 @@ ok('a London paper is not filed under a Kolkata group',
 ok('the agency most mastheads take copy from is listed with who owns it now',
   ownerOf('IANS').owner === 'Adani Group');
 
+/* ══ Nothing under the headline (lib/secondcard.mjs) ═══════════════ */
+{
+  const { nothingUnder } = await import('./lib/secondcard.mjs');
+  ok('a post with no line under its headline has nothing under it',
+    nothingUnder({ summary: null, details: [] }) && nothingUnder(null));
+  ok('nor has one whose only line is another newsroom’s headline (2026-12-12: a court ruling over AP’s headline for it)',
+    nothingUnder({ summary: 'Federal judge halts HUD rule that would have stripped assistance from mixed-status families',
+      summaryFrom: 'headline', details: ['Federal judge halts HUD rule that would have stripped assistance from mixed-status families'] }));
+  ok('a headline line with an article’s lines after it is a second card',
+    !nothingUnder({ summary: 'India releases seized Scotch', summaryFrom: 'headline',
+      details: ['India releases seized Scotch'], more: [['The consignment had been held since March.']] })
+    && !nothingUnder({ summary: 'The court said so.', summaryFrom: 'standfirst', details: ['The court said so.'] })
+    && !nothingUnder({ summary: 'The court said so.', summaryFrom: 'article', details: ['The court said so.', 'It ruled on Friday.'] }));
+}
+
 /* ══ What India is talking about (lib/trends.mjs) ══════════════════ */
 {
   const T = await import('./lib/trends.mjs');

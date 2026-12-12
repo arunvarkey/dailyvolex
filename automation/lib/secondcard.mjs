@@ -56,6 +56,19 @@ export const saysWhoSays = t => /\b(?:says?|said|claims?|claimed|alleges?|allege
  * article's.
  */
 export const MORE_BY_DEFAULT = 1;
+/* Is there anything under the headline? Not when there is no line at all —
+   and not when the one line is another newsroom's headline for the same
+   thing, with nothing read from an article after it: the post is then the
+   headline twice in two newsrooms' words. Measured on 294 stories
+   (2026-12-12): five were offered so, and each was withdrawn or would have
+   been — a court ruling over AP's own headline for it, two state outlets
+   that disagreed on whether there had been an offer at all. A headline line
+   with an article's lines after it is a second card and stays. */
+export function nothingUnder(card) {
+  if (!card?.summary) return true;
+  return card.summaryFrom === 'headline' && !(card.more || []).length && (card.details || []).length <= 1;
+}
+
 function withMore(card, article, headline, avoid) {
   if (!article || !card.details?.length) return card;
   const more = [];

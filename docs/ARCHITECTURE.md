@@ -1307,6 +1307,25 @@ is built, tested when it is, and written up here when it lands.
    quotation (two of 272 headlines, both talk). A line that said the
    first line again was taken out of another.
 
+   *Saturday morning (2026-12-12).* The builds were down from 02:30 to
+   07:27 (item 25). Read since: the rebuilt edition (21; 3 off, 15 fixed,
+   8 pictures off — a screenshot, iStock, a festival poster, one marked AI
+   GEN, a file picture of another outbreak, a newsroom's branded graphic, a
+   product shot, a film still), three breaking stories, and the 8:30, 10
+   and 11 am additions (26; 13 off). Mostly government publicity and talk
+   again — a minister handed a rifle, a minister's birthday call, a judge's
+   speech, a leader's speech abroad — and two kinds new with the
+   independent newsrooms: an awards evening and a company's filing printed
+   word for word by The Wire and The Tribune. Measured on every edition:
+   19 of 235 stories had one headline between their two newsrooms, most of
+   them The Straits Times printing Reuters, or two papers printing one
+   agency's copy — one report counted twice. `oneReportOnce` counts a
+   reprint once only for India's wires, by design, and widening it takes
+   about a fifth of the world desk's candidates: asked of the owner, not
+   built. Built: a post whose only line is another newsroom's headline
+   for the same thing is not offered (`nothingUnder`; five of 294, all of
+   the kind).
+
    *The afternoon (2 to 4 pm) and the round-up.* Eighteen added; ten off —
    mostly talk: a party's press conference, a row of quotes, a politician's
    message, an unnamed official's account of intentions — and two
