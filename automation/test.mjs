@@ -4546,6 +4546,9 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
       === '[{"name":"Serbia","on":"X"}]');
   ok('and by the headlines Google put beside a search',
     of(cl('Flights delayed at Bengaluru airport as fog cuts visibility')).map(t => t.name).join() === 'airport');
+  ok('but not by sharing a country or two with one of them',
+    T.trendingOf(T.liftingTrends({ google: [{ name: 'ఇషాన్ కిషన్', on: 'Google', news: ['India vs Sri Lanka: Ishan Kishan to bat at No. 4 as India face Sri Lanka in Chennai'] }] }))(
+      cl('India, Sri Lanka, their Air Forces share enduring friendship: SLAF Commander')).length === 0);
   ok('a story about somebody who governs here is given no place by a trend, whoever they are',
     of(cl('PM Modi in Canada: ‘We Dream, We Deliver’ as Netanyahu calls')).length === 0
     && of(cl('Madras High Court pulls up CM over flood relief')).length === 0
@@ -4606,6 +4609,14 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
     !missed.some(m => m.name === 'Serbia') && why('Ishan Kishan') === 'one newsroom only'
     && /governs here/.test(why('Netanyahu')) && why('madras high court') === 'refused: says nothing happened'
     && why('airport') === 'no headline read is about it', JSON.stringify(missed));
+  ok('where nothing trending cleared the bar, the place lent by the front goes back to it by rank',
+    (() => { const out = desk(sortIntoDesks(day, { quota: { india: 2 }, trending: of }));
+             const plain = desk(sortIntoDesks(day, { quota: { india: 2 } }));
+             return out.map(x => x.lead.title).join() === plain.map(x => x.lead.title).join(); })()
+    && (() => { const sharer = c('Village wins ₹5 crore lottery prize, every family gets a share', { share: 3, shareReasons: ['a figure'] });
+                const both = [...day.slice(0, 3), sharer, { ...hot, lead: { ...hot.lead }, items: hot.items }];
+                const out = desk(sortIntoDesks(both, { quota: { india: 2 }, trending: of, eligible: (x) => x !== both[4] }));
+                return out.length === 2 && out[1].lead.title === day[1].lead.title; })());
   ok('a list that fails to say is no trend',
     desk(sortIntoDesks(ranked, { quota: { india: 6 }, trending: () => { throw new Error('x'); } })).length === 6);
 }

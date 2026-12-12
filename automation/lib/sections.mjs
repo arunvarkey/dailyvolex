@@ -625,8 +625,17 @@ export function sortIntoDesks(ranked, {
     };
 
     consider(true, ranked, want - kept - keptBeat - extraTrend);        // the front: what matters most
-    if (keptBeat) consider(true, onTheBeat, want - kept - extraTrend, 'beat');   // then the channel's beat
-    if (keptTrend) consider(true, onTrend, want - kept - extraTrend + keptTrend, 'trend');  // then what India is talking about
+    /* The place the front lends to what is trending — and, where nothing
+       trending cleared the bar, back to the front by rank. (In the trial
+       of 2026-12-12 it was left for the places kept for sharing, and a
+       one-newsroom story about a footballer's son took the sports desk's
+       second place from a world title fight.) */
+    if (extraTrend) {
+      consider(true, onTrend, want - kept - keptBeat, 'trend');
+      consider(true, ranked, want - kept - keptBeat);
+    }
+    if (keptBeat) consider(true, onTheBeat, want - kept, 'beat');   // then the channel's beat
+    if (keptTrend > extraTrend) consider(true, onTrend, want - kept + keptTrend - extraTrend, 'trend');  // then what India is talking about
     consider(true, passedOn, want, 'share');               // then what people pass on
     consider(true);                               // then whatever is left, by rank
     consider(false);

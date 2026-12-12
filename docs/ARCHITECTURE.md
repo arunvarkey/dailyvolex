@@ -1632,6 +1632,22 @@ is built, tested when it is, and written up here when it lands.
     newsroom only, about somebody who governs here, no place left on its
     desk, or no headline read is about it.
 
+    *The third trial* found two faults of this change, both put right with
+    a test that fails without the fix. The place a desk of two lends to a
+    trend was, when no trending story cleared the bar, left to the places
+    kept for sharing, so a one-newsroom story about a footballer's son took
+    the sports desk's second place from a world title fight; it now goes
+    back to the front by rank. And a headline Google put beside a search
+    lifted a story on three shared words — a Telugu search for Ishan Kishan,
+    beside "India vs Sri Lanka" headlines, was held to be about the two
+    air forces' friendship; lifting now wants four words, or three that are
+    most of the shorter headline (`closeStory`). What it said of the trends
+    not offered: Ishan Kishan, Iyer, Chepauk — each in one newsroom's
+    report only, which the sports desk does not take on its own; the rest
+    match fixtures, a film, an exam paper, or nothing any newsroom read.
+    What India talked about that day and had two newsrooms behind it was
+    already on offer.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

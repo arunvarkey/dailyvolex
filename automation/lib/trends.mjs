@@ -179,7 +179,18 @@ export function liftingTrends({ x = [], google = [] } = {}) {
   return out;
 }
 
-const fitsTrend = (t, h) => (t.words && about(h, t.words)) || (t.news || []).some(n => sameStory(h, n));
+/* A headline is the one Google put beside a search when it shares four of
+   its key words with it, or three that are most of the shorter one. Looser
+   (sameStory) is enough to say what was reported; to give a story a place
+   it is not: in the trial of 2026-12-12 a search for Ishan Kishan, whose
+   headlines were about India and Sri Lanka at cricket, was held to be
+   "India, Sri Lanka, their Air Forces share enduring friendship". */
+function closeStory(a, b) {
+  const A = keyWords(a), B = keyWords(b);
+  let shared = 0; for (const w of A) if (B.has(w)) shared++;
+  return shared >= 4 || (shared >= 3 && shared >= 0.6 * Math.min(A.size, B.size));
+}
+const fitsTrend = (t, h) => (t.words && about(h, t.words)) || (t.news || []).some(n => closeStory(h, n));
 const titlesOf = c => [c?.lead?.title, ...(c?.items || []).map(i => i?.title)].filter(Boolean);
 
 /* A story → the trends it is about, by any of its newsrooms' headlines:
