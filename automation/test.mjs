@@ -4512,6 +4512,84 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
     failed.x.length === 0 && failed.google.length === 0 && failed.errors.length === 2 && /HTTP 403/.test(failed.errors[0]));
 }
 
+/* ══ A trending story given a place (lib/trends.mjs, lib/sections.mjs) ══ */
+{
+  const T = await import('./lib/trends.mjs');
+  const S = await import('./lib/select.mjs');
+  const { sortIntoDesks, trendPlaces } = await import('./lib/sections.mjs');
+  // What was trending on 2026-12-12, as read.
+  const read = {
+    x: ['#CongressLovesJINNAH', '#BiharThanksAmitShahji', '#PMModiInCanada', '#HBDSuperstarRajinikanth', '#Suriya49',
+        'MUKESH GOWDA FOR BB10 TITLE', 'FAMILY IS A BOND', 'No. 4', 'Serbia', 'Ishan Kishan', 'Netanyahu', 'punch']
+      .map((name, i) => ({ name, rank: i + 1, on: 'X' })),
+    google: [{ name: 'madras high court', on: 'Google', rank: 1, news: [] },
+             { name: 'cow', on: 'Google', rank: 2, news: [] },
+             { name: 'airport', on: 'Google', rank: 3, news: ['Bengaluru airport flights delayed as fog cuts visibility'] }],
+  };
+  const lifting = T.liftingTrends(read);
+  const names = lifting.map(t => t.name);
+  ok('no hashtag gives a story a place — a party’s, a fan club’s or a birthday’s',
+    !names.some(n => n.startsWith('#')), names.join());
+  ok('nor a phrase in capitals, nor a name with nothing of four letters in it',
+    !names.includes('MUKESH GOWDA FOR BB10 TITLE') && !names.includes('FAMILY IS A BOND') && !names.includes('No. 4'));
+  ok('a name may, and a search of two words or more',
+    names.includes('Serbia') && names.includes('Ishan Kishan') && names.includes('Netanyahu') && names.includes('madras high court'));
+  ok('a search of one word only by the headlines Google put beside it',
+    !names.includes('cow') && lifting.find(t => t.name === 'airport')?.words === null
+    && lifting.find(t => t.name === 'airport')?.news.length === 1);
+  ok('nothing read is nothing lifted', T.liftingTrends({}).length === 0 && T.liftingTrends({ x: null, google: null }).length === 0);
+
+  const of = T.trendingOf(lifting);
+  const cl = (title, more = []) => ({ lead: { title }, items: [{ title }, ...more.map(t => ({ title: t }))] });
+  ok('a story is trending by any of its newsrooms’ headlines',
+    JSON.stringify(of(cl('Blast at factory near Belgrade kills six', ['Serbia factory explosion kills six workers'])))
+      === '[{"name":"Serbia","on":"X"}]');
+  ok('and by the headlines Google put beside a search',
+    of(cl('Flights delayed at Bengaluru airport as fog cuts visibility')).map(t => t.name).join() === 'airport');
+  ok('a story about somebody who governs here is given no place by a trend, whoever they are',
+    of(cl('PM Modi in Canada: ‘We Dream, We Deliver’ as Netanyahu calls')).length === 0
+    && of(cl('Madras High Court pulls up CM over flood relief')).length === 0
+    && of(cl('Union Minister defends Serbia arms deal')).length === 0);
+  ok('but another country’s leader is not pushed on India’s X',
+    of(cl('Netanyahu says Israel will keep troops in Gaza, Prime Minister’s office says')).length === 1
+    && S.aLeaderAtHome('Netanyahu says Israel will keep troops in Gaza, Prime Minister’s office says') === false
+    && S.aLeaderAtHome('Chief Minister orders probe into stampede') === true
+    && S.aLeaderAtHome('Ishan Kishan hits century at Chepauk') === false);
+  ok('a court is not a leader', of(cl('Madras High Court orders inquiry into custodial death')).map(t => t.name).join() === 'madras high court');
+
+  ok('two places on a desk of five or more, one on a smaller one, none on a desk of one or two',
+    trendPlaces(12) === 2 && trendPlaces(5) === 2 && trendPlaces(3) === 1 && trendPlaces(2) === 0 && trendPlaces(1) === 0);
+
+  // A desk of six, ranked: seven stories of the day and, last, one India is talking about.
+  const c = (title, extra = {}) => ({ lead: { title, topic: 'india' }, items: [{ title }], tier: 'significant', sources: 2, knownSources: 2,
+    share: 0, shareReasons: [], sourceNames: ['A', 'B'], nationalFeeds: 1, ...extra });
+  const day = ['Parliament passes the insurance amendment after a late sitting', 'Navy commissions its third aircraft carrier at Kochi',
+    'Monsoon withdraws from the northwest a week early', 'Census dates announced for the first phase in March',
+    'Tunnel under the strait opens to traffic after nine years', 'Metro extends its airport line to the new terminal',
+    'Railways add winter trains to the east'].map(t => c(t));
+  const hot = c('Madras High Court orders inquiry into custodial death in Sivaganga');
+  const ranked = [...day, hot];
+  const desk = out => out.find(d => d.id === 'india').clusters;
+  const without = desk(sortIntoDesks(ranked, { quota: { india: 6 } }));
+  const withT = desk(sortIntoDesks(ranked, { quota: { india: 6 }, trending: of }));
+  ok('without trends, a story below the cut stays below it', !without.some(x => x === hot || x.lead.title === hot.lead.title));
+  ok('with them, it is given one of the places kept for what people pass on, and says so',
+    withT.some(x => x.lead.title === hot.lead.title && x.trendPick && x.trending[0].name === 'madras high court'), withT.map(x => x.lead.title).join(' | '));
+  ok('the front of the desk is the same either way',
+    withT.slice(0, 4).map(x => x.lead.title).join() === without.slice(0, 4).map(x => x.lead.title).join());
+  ok('the desk is no longer for it', withT.length === 6);
+  ok('a trending story the rules refuse is not let in by being talked about',
+    !desk(sortIntoDesks(ranked, { quota: { india: 6 }, trending: of,
+      eligible: x => x.lead.title !== hot.lead.title })).some(x => x.lead.title === hot.lead.title));
+  ok('a trending story already in the front is marked, but was given no place for it',
+    (() => { const out = desk(sortIntoDesks([hot, ...day], { quota: { india: 6 }, trending: of }));
+             return out[0].lead.title === hot.lead.title && out[0].trending?.length === 1 && !out[0].trendPick; })());
+  ok('on a desk of two, nothing is kept for it',
+    !desk(sortIntoDesks(ranked, { quota: { india: 2 }, trending: of })).some(x => x.lead.title === hot.lead.title));
+  ok('a list that fails to say is no trend',
+    desk(sortIntoDesks(ranked, { quota: { india: 6 }, trending: () => { throw new Error('x'); } })).length === 6);
+}
+
 /* ══ The feeds ════════════════════════════════════════════════════ */
 {
   const { feeds } = JSON.parse(readFileSync(join(TEST_ROOT, 'automation/feeds.json'), 'utf8'));

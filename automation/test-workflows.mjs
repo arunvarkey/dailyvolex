@@ -1543,5 +1543,18 @@ catch (e) { ok('feedback.yml parses', false, e.message); }
   })());
 }
 
+/* The trial of trending places measures and nothing else: it reads the
+   repository, is given no key, records nothing as offered and pushes
+   nothing (docs/ARCHITECTURE.md item 28). */
+{
+  const text = fs.readFileSync(join(ROOT, '.github/workflows/trial-trends.yml'), 'utf8');
+  const doc = yaml.load(text);
+  const runs = Object.values(doc?.jobs || {}).flatMap(j => j.steps || []).map(st => st.run || '').join('\n');
+  ok('the trial of trending places only reads, holds no key and offers nothing',
+    doc?.permissions?.contents === 'read' && !text.includes('secrets.') && !/git push|publish\.mjs|approve/.test(runs)
+    && (runs.match(/shortlist\.mjs[^\n]*--no-record/g) || []).length === 2 && /--no-trends/.test(runs)
+    && JSON.stringify(doc?.on?.push?.paths) === '[".github/trial-trends-now"]');
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -57,6 +57,8 @@ function storyLine(s) {
     // And which of the channel's own subjects it is on (lib/beat.mjs) — said
     // here, to the owner, and nowhere a reader sees.
     + (s.beat?.length ? `\n  _${s.beatPick ? 'given a place because it is ' : ''}on our beat: ${s.beat.join(' · ')}_` : '')
+    // And whether India is talking about it (lib/trends.mjs).
+    + (s.trending?.length ? `\n  _${s.trendPick ? 'given a place because it is ' : ''}trending: ${s.trending.map(t => `${t.name} on ${t.on}`).join(' · ')}_` : '')
     // The second edition of a day can come round to a story the first one
     // already posted. Said beside the story, where it is decided.
     + (s.followsUp ? `\n  ⚠️ _You already posted this story today: “${s.followsUp}”_` : '')

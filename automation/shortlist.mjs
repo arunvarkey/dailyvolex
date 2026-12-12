@@ -40,7 +40,7 @@ import { footageOf } from './lib/embed.mjs';
 import { citesANewsroom, aPaidRelease } from './lib/voice.mjs';
 import { canonicalSource } from './lib/outlets.mjs';
 import { readBeat } from './lib/beat.mjs';
-import { readTrends, matchTrends } from './lib/trends.mjs';
+import { readTrends, matchTrends, liftingTrends, trendingOf } from './lib/trends.mjs';
 import { BOT_AGENT } from './lib/agent.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -247,16 +247,24 @@ async function main() {
   const { feeds } = await readJson(join(HERE, 'feeds.json'), { feeds: [] });
   if (!feeds.length) throw new Error('no feeds configured');
 
+  /* What India is talking about (lib/trends.mjs), read while the feeds are:
+     it gives a trending story that cleared every bar one of the places kept
+     for what people pass on, and is written down for the owner's eyes.
+     Never from the network when building from fixtures (--trends-file gives
+     a list to build with instead), not at all with --no-trends, and never
+     able to stop the build. A build that is measuring (--no-record) uses it
+     and does not write it down. */
+  const trendsRead = FLAG('no-trends') ? null
+    : arg('trends-file', '') ? readJson(arg('trends-file', ''), { x: [], google: [] }).catch(() => ({ x: [], google: [] }))
+    : FLAG('fixtures') ? null
+    : readTrends({ agent: BOT_AGENT }).catch(e => ({ x: [], google: [], errors: [String(e.message || e)] }));
+  const trendsKept = FLAG('no-record') || FLAG('fixtures') ? null : trendsRead;
+
   const { items, errors, counts = null } = FLAG('fixtures')
     ? await loadFromFixtures(feeds)
     : await loadFromNetwork(feeds);
 
   log(`read ${items.length} items from ${feeds.length} feeds`);
-  /* What India is talking about, read beside the feeds and written down for
-     the owner's eyes only (lib/trends.mjs). Never from fixtures, never when
-     measuring, and never able to stop the build. */
-  const trendsRead = FLAG('fixtures') || FLAG('no-record') ? null
-    : readTrends({ agent: BOT_AGENT }).catch(e => ({ x: [], google: [], errors: [String(e.message || e)] }));
   for (const e of errors) log(`  ! ${e}`);
 
   if (!items.length) {
@@ -348,12 +356,20 @@ async function main() {
   const beat = FLAG('no-beat') ? null
     : readBeat(await readJson(join(HERE, 'beat.json'), null));
 
+  /* The trends that may give a story a place (lib/trends.mjs,
+     liftingTrends) — not for a breaking story, which is one story offered
+     for being now, whatever is trending. */
+  const lifting = trendsRead && !breaking ? liftingTrends(await trendsRead) : [];
+  if (lifting.length) log(`trending: ${lifting.length} of what India is talking about may give a story a place`);
+
   const sections = !sectioned ? null
     : desked
       ? selectDesks(items, { history, quota, minSources, maxAgeHours,
                              rejected, weights: learned,
                              // What the channel leads with: lib/beat.mjs.
                              beat,
+                             // What India is talking about: lib/trends.mjs.
+                             trending: lifting.length ? trendingOf(lifting) : null,
                              // One story per subject across the whole edition.
                              already: adding ? adding.sections.flatMap(s => s.stories || [])
                                .map(st => st.original || st.headline || st.display).filter(Boolean) : [] })
@@ -499,6 +515,11 @@ async function main() {
       // For the owner's screens only: nothing published says so.
       ...(c.beat?.length ? { beat: c.beat } : {}),
       ...(c.beatPick ? { beatPick: true } : {}),
+      // Trending on X or on Google in India, and whether that is what gave
+      // it its place. For the owner's screens only: nothing published says
+      // so, and nothing published is changed by it.
+      ...(c.trending?.length ? { trending: c.trending } : {}),
+      ...(c.trendPick ? { trendPick: true } : {}),
       // The clips going round that a newsroom set into its report. For the
       // owner's screens only: nothing published is made from them.
       ...(c.footage?.length ? { footage: c.footage } : {}),
@@ -651,6 +672,16 @@ async function main() {
     const more = stories.filter(st => (st.details || []).length > 1).length;
     console.log(`::notice::${readNote}; ${said} of ${stories.length} have a second card, ${more} with more than one line on it`);
   }
+  /* What is trending, of what is offered — and which were given a place for
+     it. Said where the run is read, so a trial can be compared. */
+  {
+    const hot = stories.filter(st => st.trending?.length);
+    if (hot.length) {
+      log(`\ntrending: ${hot.length} offered stor${hot.length === 1 ? 'y is' : 'ies are'} what India is talking about, `
+        + `${hot.filter(st => st.trendPick).length} given a place for it`);
+      for (const st of hot) log(`  ${st.trendPick ? '↑' : '·'} ${st.display || st.headline} — ${st.trending.map(t => `${t.name} (${t.on})`).join(', ')}`);
+    }
+  }
 
   /* The rejection log. Counts alone would only say the filters are busy; the
      titles are the point, because that is how a rule that is wrong becomes
@@ -684,7 +715,7 @@ async function main() {
     log(`\nnothing cleared the bar today: ${items.length} read, `
       + `${rejected.length} refused by the editorial rules, none published.`);
     log('No edition written. This is not a failure — it is the filters doing their job.');
-    await writeTrends(trendsRead, items, [], { log });
+    await writeTrends(trendsKept, items, [], { log });
     if (process.env.GITHUB_OUTPUT)
       await (await import('node:fs/promises'))
         .appendFile(process.env.GITHUB_OUTPUT, 'empty=yes\n');
@@ -703,7 +734,7 @@ async function main() {
     }
     if (process.env.GITHUB_OUTPUT)
       await (await import('node:fs/promises')).appendFile(process.env.GITHUB_OUTPUT, 'topup=yes\n');
-    await writeTrends(trendsRead, items, [out.edition.id], { log });
+    await writeTrends(trendsKept, items, [out.edition.id], { log });
     log(`\nadded ${out.added} to ${out.edition.id}:`);
     for (const s of stories) log(`  {${s.desk || s.section}} [${s.tier}] [${s.corroboration}] ${s.headline}`);
     return;
@@ -785,7 +816,7 @@ async function main() {
     // itself rather than only in the file.
     if (b.samples[0]) log(`        e.g. ${b.samples[0].title.slice(0, 72)}`);
   }
-  await writeTrends(trendsRead, items, [edition.id], { log });
+  await writeTrends(trendsKept, items, [edition.id], { log });
   log(`\n${slot ? slot + ' ' : ''}edition ${edition.id} written to ${dir}`);
 }
 
@@ -793,7 +824,8 @@ async function main() {
    and whether it is on offer (in the editions the owner's app shows, or the
    one just built), reported by the newsrooms read but not offered, or not
    reported by any of them. It is the owner's to look at. Nothing in it is
-   offered, and nothing is offered because of it. */
+   offered; a trend may only give a story that cleared every bar a place
+   (lib/trends.mjs, liftingTrends), and that is said on the story. */
 /* It is handed the build's `log`: on 2026-12-12 it reached for one of its
    own, which is defined inside main(), and every build from 02:30 failed
    after choosing its stories — "log is not defined" — while the tests,

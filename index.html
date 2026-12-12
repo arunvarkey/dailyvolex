@@ -1690,7 +1690,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-12-f'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-12-g'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6246,6 +6246,9 @@ async function loadToday() {
             : 'Likely to be passed on'}: ${esc(st.shareReasons.join('; '))}.</p>` : ''}
         ${(st.beat || []).length ? `<p class="today-why">${st.beatPick
             ? 'Given a place because it is on our beat' : 'On our beat'}: ${esc(st.beat.join(' · '))}.</p>` : ''}
+        ${(st.trending || []).length ? `<p class="today-why">${st.trendPick
+            ? 'Given a place because India is talking about it' : 'India is talking about it'}: ${
+            esc(st.trending.map(t => t.name + ' on ' + t.on).join(' · '))}.</p>` : ''}
         ${(st.footage || []).length ? `<p class="today-why today-footage">Footage going round: ${st.footage.map((f, fi) =>
             `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(footageWords(f))}</a>${
               canClip(f) && post.id && post.kind !== 'correction' ? ` <a class="today-clipask" data-change="clip" target="_blank" rel="noopener"
@@ -6275,7 +6278,9 @@ async function loadToday() {
       <summary>
         ${slides.length ? `<img class="tp-thumb" src="${esc(slides[0])}${v}" alt="" loading="lazy">` : ''}
         <span class="tp-main">
-          <span class="tp-kick">${esc(label)}${state}${trendOn.has(data.id + '|' + post.id)
+          <span class="tp-kick">${esc(label)}${state}${(st0.trending || []).length
+            ? `<i class="tp-state trend">Trending · ${esc(st0.trending[0].name)}</i>`
+            : trendOn.has(data.id + '|' + post.id)
             ? `<i class="tp-state trend">Trending · ${esc(trendOn.get(data.id + '|' + post.id))}</i>` : ''}</span>
           <span class="tp-head">${esc(post.headline || '')}</span>
           <span class="tp-meta">${slides.length} card${slides.length === 1 ? '' : 's'} · ${

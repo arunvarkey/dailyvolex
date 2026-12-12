@@ -12,11 +12,17 @@
  * A trend is never a report. The hour they were first read, most of India's
  * X trends were party hashtag campaigns, of every side: a trend can be
  * bought, or pushed by a network of accounts. Nothing here can put a story
- * on offer. What is printed stays what newsrooms published, with two of
- * them behind it (docs/ARCHITECTURE.md item 25).
+ * on offer that the rules would not. What is printed stays what newsrooms
+ * published, with two of them behind it (docs/ARCHITECTURE.md item 25).
+ *
+ * What a trend can do (2026-12-12, the owner: "make the news better with
+ * trending stories") is give a story that cleared every bar one of the
+ * places a desk keeps for what people pass on (lib/sections.mjs,
+ * trendPlaces) — so a story India is talking about is not left below the
+ * cut. Not every trend may: see liftingTrends.
  */
 
-import { keyWords } from './select.mjs';
+import { keyWords, aLeaderAtHome } from './select.mjs';
 import { canonicalSource, isRepublisher } from './outlets.mjs';
 
 export const TRENDS = {
@@ -130,6 +136,63 @@ export function matchTrends(trends, { items = [], offered = [] } = {}) {
     return { name: t.name, on: t.on, rank: t.rank, ...(t.traffic ? { traffic: t.traffic } : {}),
              state, newsrooms: newsrooms.size, onOffer };
   });
+}
+
+/* The trends that may give a story a place, each with what a headline must
+ * have to be about it. Measured on the first ten reads (171 trends,
+ * 2026-12-11/12) before this was written:
+ *
+ *  - A hashtag on X is a campaign — a party's ("#CongressLovesJINNAH",
+ *    "#BiharThanksAmitShahji", "#PMModiInCanada"), a fan club's
+ *    ("#Suriya49"), a birthday ("#HBDSuperstarRajinikanth"). None may.
+ *  - A phrase in capitals is a fan club's too: "MUKESH GOWDA FOR BB10
+ *    TITLE", "FAMILY IS A BOND", "JOONG DUNK OUR MELODY". None may.
+ *  - A name may — "Milwaukee", "Serbia", "Ishan Kishan", "Netanyahu" —
+ *    but not one with nothing of four letters in it: "No. 4" was held
+ *    against five newsrooms' headlines and was about none of them.
+ *  - What India searches on Google may when it is two words or more
+ *    ("madras high court", "deloitte payroll data breach"). One word
+ *    ("cow", "airport", "snow") is in too many headlines to say which —
+ *    there, only the headlines Google itself put beside the search count.
+ *
+ * And whatever the trend, a story about somebody who governs here is given
+ * no place by it (select.mjs, aLeaderAtHome). */
+const CAPITALS_PHRASE = s => /^[^a-z]*$/.test(s) && /[A-Z]{2}/.test(s) && s.trim().split(/\s+/).length >= 3;
+export function liftingTrends({ x = [], google = [] } = {}) {
+  const out = [];
+  for (const t of x || []) {
+    const name = String(t?.name || '').trim();
+    if (!name || name.startsWith('#') || CAPITALS_PHRASE(name)) continue;
+    const words = trendWords(name);
+    if (!words || !words.some(w => w.replace(/[^a-z]/g, '').length >= 4)) continue;
+    out.push({ name, on: 'X', words, news: [] });
+  }
+  for (const t of google || []) {
+    const name = String(t?.name || '').trim();
+    if (!name) continue;
+    const words = trendWords(name, { searched: true });
+    const usable = words && words.length >= 2 && words.some(w => w.replace(/[^a-z]/g, '').length >= 4) ? words : null;
+    const news = (t.news || []).filter(Boolean);
+    if (!usable && !news.length) continue;
+    out.push({ name, on: 'Google', words: usable, news });
+  }
+  return out;
+}
+
+/* A story → the trends it is about, by any of its newsrooms' headlines:
+   [{ name, on }]. Given to the desks (sections.mjs, sortIntoDesks). */
+export function trendingOf(lifting = []) {
+  return c => {
+    const lead = c?.lead?.title || '';
+    if (!lead || aLeaderAtHome(lead)) return [];
+    const titles = [lead, ...(c.items || []).map(i => i?.title).filter(Boolean)];
+    const seen = new Set(), out = [];
+    for (const t of lifting) {
+      const hit = titles.some(h => (t.words && about(h, t.words)) || t.news.some(n => sameStory(h, n)));
+      if (hit && !seen.has(t.on + '|' + t.name)) { seen.add(t.on + '|' + t.name); out.push({ name: t.name, on: t.on }); }
+    }
+    return out;
+  };
 }
 
 /* Read both lists. Either may fail; neither may stop a build. */

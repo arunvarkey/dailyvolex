@@ -21,10 +21,13 @@ for (const d of desks)
 
 const had = new Set(before.map(x => key(x.st)));
 const has = new Set(after.map(x => key(x.st)));
-console.log('\nOnly WITH the new sources:');
-for (const { desk, st } of after) if (!had.has(key(st))) console.log(`  + ${desk.padEnd(13)} ${title(st)}\n      ${srcs(st)}`);
-console.log('\nOnly WITHOUT them (pushed out):');
+const why = st => st.trending?.length ? `\n      ${st.trendPick ? 'given a place: ' : ''}trending — ${st.trending.map(t => `${t.name} (${t.on})`).join(', ')}` : '';
+console.log('\nOnly WITH the change:');
+for (const { desk, st } of after) if (!had.has(key(st))) console.log(`  + ${desk.padEnd(13)} ${title(st)}\n      ${srcs(st)}${why(st)}`);
+console.log('\nOnly WITHOUT it (pushed out):');
 for (const { desk, st } of before) if (!has.has(key(st))) console.log(`  - ${desk.padEnd(13)} ${title(st)}\n      ${srcs(st)}`);
+console.log('\nIn both, and trending:');
+for (const { desk, st } of after) if (had.has(key(st)) && st.trending?.length) console.log(`  = ${desk.padEnd(13)} ${title(st)}${why(st)}`);
 console.log('\nIn both, now also told by a new source:');
 const NEW = /^(Scroll|Deccan Herald|LiveLaw|Bar and Bench|Newslaundry|Alt News|Mongabay India|The Wire|The News Minute)$/;
 for (const { desk, st } of after) if (had.has(key(st)) && (st.framing?.versions || []).some(v => NEW.test(v.source)))

@@ -1575,6 +1575,48 @@ is built, tested when it is, and written up here when it lands.
     12:18 Abhishek post in a private window, logged out, and it was there:
     the caption and the carousel.
 
+28. **A trending story is given a place (2026-12-12).** The owner: "make
+    the news better with trending stories". *Measured first*, on the ten
+    trend lists the builds had written down (171 trends, Dec 11–12):
+    - Of the trends no newsroom read had reported, nearly all were not
+      news: fan campaigns ("MUKESH GOWDA FOR BB10 TITLE", "JOONG DUNK OUR
+      MELODY"), match fixtures, exams, weather, horoscopes, and a speech's
+      slogan ("We Dream", "We Deliver"). Two were places ("Dera Bassi",
+      "Prague"). So searching the web for what is trending would bring in
+      noise, not news, and is not built.
+    - The news that trended was already in the feeds: 68 trends matched
+      newsrooms' headlines. What was missing was a place on the desk:
+      "madras high court" (13 newsrooms), "Netanyahu" (11), "twisha
+      sharma" (8), "deloitte payroll data breach" — reported, and not
+      offered.
+    - The trends that would push the wrong stories up were plain to see:
+      every party's hashtags ("#CongressLovesJINNAH",
+      "#BiharThanksAmitShahji", "#PMModiInCanada"), birthdays, and fan
+      clubs' phrases in capitals.
+
+    *Built:* `liftingTrends` (lib/trends.mjs) keeps the trends that may
+    lift — a name on X (not a hashtag, not a phrase in capitals, something
+    of four letters in it), a search on Google of two words or more, or a
+    one-word search through the headlines Google put beside it.
+    `trendingOf` says which of them a story is about, by any of its
+    newsrooms' headlines — and none, whatever the trend, for a story about
+    somebody who governs in India (`aLeaderAtHome`: the Prime Minister, a
+    minister, a chief minister, a governor, of any party), because those
+    are the trends that are bought. In `sortIntoDesks` a trending story
+    that cleared every bar is given one of the places a desk keeps for
+    what people pass on (`trendPlaces`: two on a desk of five or more, one
+    on a desk of three or four, none on a smaller one). The front of the
+    desk, the beat's places and every rule are untouched: nothing refused
+    is let in. Every offered story that is trending says so to the owner
+    (`trending`, and `trendPick` when that gave it its place), on Today
+    and on the approval list. Nothing published says so. The lists are now
+    read while the feeds are, rather than after the desks were filled. A
+    measuring build (`--no-record`) uses them without writing them down,
+    `--no-trends` builds without them, and `--trends-file` builds from a
+    list (the sample build reads none). *Trial:* `.github/trial-trends-now`
+    (`trial-trends.yml`) builds the same hour with and without them and
+    prints what changes.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

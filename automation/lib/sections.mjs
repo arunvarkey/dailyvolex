@@ -488,6 +488,10 @@ export function sortIntoSections(ranked, {
  * no reason at all. When there are none, the places go by rank as before.
  */
 export const SHARE_PLACES = 1 / 3;
+/* Of those, how many go first to a story India is talking about
+   (lib/trends.mjs): two on a desk of five or more, one on a smaller one —
+   and none on a desk of one or two, which keeps no such places at all. */
+export const trendPlaces = want => (want >= 5 ? 2 : want >= 3 ? 1 : 0);
 const MONEY_TOPICS = new Set(['business', 'markets-india', 'markets-world', 'crypto']);
 const SUBJECT_TOPICS = new Set(['tech', 'science', 'health']);
 
@@ -511,6 +515,8 @@ export function sortIntoDesks(ranked, {
   // What the channel leads with (lib/beat.mjs), or null for a desk filled
   // by importance alone, as it was.
   beat = null,
+  // A story → the trends it is (lib/trends.mjs, trendingOf), or null.
+  trending = null,
 } = {}) {
   const df = documentFrequency([...ranked.map(c => c.lead.title), ...already]);
   const taken = new Set();
@@ -533,6 +539,19 @@ export function sortIntoDesks(ranked, {
   }
   const onTheBeat = ranked.filter(c => beatOf.has(c));
 
+  /* What India is talking about, of the stories that cleared every bar —
+     each told which trends it is. A trend is people passing a story on
+     now, so its places come out of those kept for what people pass on
+     (TREND_PLACES): the front of the desk and the beat are not touched,
+     and nothing the rules refused is let in by being talked about. */
+  const trendOf = new Map();
+  if (trending) for (const c of ranked) {
+    let names = [];
+    try { names = trending(c) || []; } catch { names = []; }
+    if (names.length) trendOf.set(c, names);
+  }
+  const onTrend = ranked.filter(c => trendOf.has(c));
+
   return DESKS.map(desk => {
     const want = Math.max(0, quota[desk.id] ?? 0);
     const chosen = [];
@@ -549,6 +568,9 @@ export function sortIntoDesks(ranked, {
        is left with fewer than a third of it. */
     const front = Math.max(1, Math.ceil(want / 3));
     const keptBeat = Math.max(0, Math.min(placesFor(desk.id, want, beat), want - kept - front));
+    // …and, of the places kept for what people pass on, how many go first
+    // to what is trending.
+    const keptTrend = onTrend.length ? Math.min(kept, trendPlaces(want)) : 0;
 
     const consider = (strict, from = ranked, upTo = want, why = null) => {
       for (const c of from) {
@@ -584,6 +606,10 @@ export function sortIntoDesks(ranked, {
           // given one of the places kept for that.
           ...(names ? { beat: names } : {}),
           ...(why === 'beat' ? { beatPick: true } : {}),
+          // Trending, whichever way it got here; and whether that is what
+          // gave it its place.
+          ...(trendOf.has(c) ? { trending: trendOf.get(c) } : {}),
+          ...(why === 'trend' ? { trendPick: true } : {}),
         });
         taken.add(c);
         elsewhere.push(c.lead.title);
@@ -594,6 +620,7 @@ export function sortIntoDesks(ranked, {
 
     consider(true, ranked, want - kept - keptBeat);        // the front: what matters most
     if (keptBeat) consider(true, onTheBeat, want - kept, 'beat');   // then the channel's beat
+    if (keptTrend) consider(true, onTrend, want - kept + keptTrend, 'trend');  // then what India is talking about
     consider(true, passedOn, want, 'share');               // then what people pass on
     consider(true);                               // then whatever is left, by rank
     consider(false);

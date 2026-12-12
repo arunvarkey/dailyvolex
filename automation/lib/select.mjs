@@ -1810,10 +1810,28 @@ export function itsOwnVoiceOn(sourceNames = [], headline = '') {
   }));
 }
 
+/* Is this about somebody who governs here — the Prime Minister, a minister,
+   a chief minister, a governor, of any party? A trend about one of them is
+   the easiest kind to buy: on 2026-12-12 "#PMModiInCanada", "We Dream" and
+   "We Deliver" trended on X for hours, and "#BiharThanksAmitShahji" beside
+   them. Such a story is offered or not by every other rule; a trend gives
+   it no place (lib/trends.mjs). Not abroad: India's X is not where another
+   country's leader is pushed. */
+const A_LEADER = /\b(?:PM|CM|Dy\.? CM|Deputy CM|Prime Minister|Chief Minister|Deputy Chief Minister|Ministers?|MoS|Governor)\b/;
+// …and these are India's wherever the story is.
+const OURS_ANYWHERE = /\b(?:Union Ministers?|Union Cabinet|MoS|CM|Chief Ministers?|Deputy CM|Dy\.? CM)\b/;
+export function aLeaderAtHome(headline) {
+  const h = String(headline || '');
+  return A_UNION_MINISTER.test(h) || OURS_ANYWHERE.test(h) || (A_LEADER.test(h) && !namesAbroad(h));
+}
+
 export function selectDesks(items, { history = [], quota = { india: 7, world: 5 },
                                      now = Date.now(), minSources = 2,
                                      maxAgeHours = 24, rejected = null,
-                                     weights = null, already = [], beat = null } = {}) {
+                                     weights = null, already = [], beat = null,
+                                     // What India is talking about (lib/trends.mjs,
+                                     // trendingOf): a story → the trends it is.
+                                     trending = null } = {}) {
   const ranked = rankEligible(items, { now, maxAgeHours, rejected, weights });
   const need = Math.max(2, minSources);
   /* Two independent newsrooms, for anything on the India, International,
@@ -1855,5 +1873,5 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
   // subject holds across the whole edition, not only across what this run
   // adds: the first time stories were added, a tunnel fire in China went in
   // beside the tunnel fire in China that was already there.
-  return sortIntoDesks(ranked, { quota, eligible, already, beat });
+  return sortIntoDesks(ranked, { quota, eligible, already, beat, trending });
 }
