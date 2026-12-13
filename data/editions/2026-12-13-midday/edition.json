@@ -791,21 +791,14 @@
           "tier": "notable",
           "score": 9.9,
           "addedAt": "2026-12-13T08:01:41.807Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-4.jpg",
-            "credit": "Photo: Deccan Herald",
-            "license": "publisher",
-            "pageUrl": "https://www.deccanherald.com/india/andhra-pradesh/woman-held-in-andhra-for-killing-son-to-claim-rs-69-crore-insurance-money-4252496",
-            "query": "(the feed)",
-            "url": "https://cf-images.assettype.com/deccanherald/2026-12-13/r1wdjb6k/iStock-899901088.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Woman held in Andhra for 'killing son' to claim Rs 6.9 crore insurance money”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Woman held in Andhra for 'killing son' to claim Rs 6.9 crore insurance money”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "Cross-border tunnel detected along International Border amid intensified search operation in J&K's Samba",
@@ -1049,7 +1042,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Vice-President, Lok Sabha Speaker, Union Ministers offer floral tributes to victims of 2001 Parliament attack”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Vice-President, Lok Sabha Speaker, Union Ministers offer floral tributes to victims of 2001 Parliament attack”. The card carries the photograph published with the report.",
+          "withdrawn": "A ceremony: those who govern laying flowers on an anniversary"
         }
       ],
       "posts": [
@@ -1113,22 +1107,6 @@
           "cover": "data/editions/2026-12-13-midday/india/4/slide-1.jpg",
           "alts": "data/editions/2026-12-13-midday/india/4/alt.json",
           "caption": "data/editions/2026-12-13-midday/caption-india-4.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-5",
-          "story": "Vice-President, Lok Sabha Speaker, Union Ministers offer floral tributes to victims of 2001 Parliament attack",
-          "files": [
-            "data/editions/2026-12-13-midday/india/5/slide-1.jpg",
-            "data/editions/2026-12-13-midday/india/5/slide-2.jpg",
-            "data/editions/2026-12-13-midday/india/5/slide-3.jpg",
-            "data/editions/2026-12-13-midday/india/5/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-midday/india/5/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-midday/india/5/alt.json",
-          "caption": "data/editions/2026-12-13-midday/caption-india-5.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -1568,7 +1546,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “French right-wing presidential hopeful Lisnard holds key campaign rally”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “French right-wing presidential hopeful Lisnard holds key campaign rally”. The card carries the photograph published with the report.",
+          "withdrawn": "A rally that had not happened yet"
         }
       ],
       "posts": [
@@ -1585,21 +1564,6 @@
           "cover": "data/editions/2026-12-13-midday/world/2/slide-1.jpg",
           "alts": "data/editions/2026-12-13-midday/world/2/alt.json",
           "caption": "data/editions/2026-12-13-midday/caption-world-2.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "world-3",
-          "story": "French right-wing presidential hopeful Lisnard holds key campaign rally",
-          "files": [
-            "data/editions/2026-12-13-midday/world/3/slide-1.jpg",
-            "data/editions/2026-12-13-midday/world/3/slide-2.jpg",
-            "data/editions/2026-12-13-midday/world/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-midday/world/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-midday/world/3/alt.json",
-          "caption": "data/editions/2026-12-13-midday/caption-world-3.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -2043,16 +2007,15 @@
   ],
   "warnings": [
     "INDIA: \"Woman held in Andhra for 'killing son' to cl…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Andhra woman gets son killed for Rs 6.9-crore insurance payout, hires his friends”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"Cross-border tunnel detected along Internati…\" — The second card says “terrorists” — a label, not a description. It is the outlet’s word.",
-    "INDIA: also carried by Deccan Herald — not counted as corroboration.",
-    "INDIA: \"Vice-President, Lok Sabha Speaker, Union Min…\" — The Hindu and Deccan Herald carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "INTERNATIONAL: \"Trump says US not considering Cuba attack 'q…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Trump downplays reports of Cuba attack planning as Havana bolsters defences”.",
     "SPORTS: \"Lopes knocks out Oliveira in 58 seconds to w…\" — The second card says “stunned” — a verdict on the event. It is the outlet’s word.",
     "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-wire: HTTP 429",
-    "9 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "6 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-13T07:24:11.347Z",
+  "revisedAt": "2026-12-13T08:23:48.298Z",
   "checkedAt": "2026-12-13T07:01:42.422Z",
   "toppedAt": "2026-12-13T08:01:41.807Z"
 }
