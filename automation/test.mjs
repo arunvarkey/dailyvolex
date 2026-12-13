@@ -4472,6 +4472,47 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
     && C.closestStories('Happy birthday to the superstar!', offered, S.keyWords).length === 0);
 }
 
+/* ══ A Reel's story looked for in the news (lib/findstory.mjs) ═════ */
+{
+  const F = await import('./lib/findstory.mjs');
+  const { whyNotFound } = await import('./shortlist.mjs');
+  // The owner's post of 2026-12-13, word for word.
+  const post = 'Social worker RTI Activist Deepak patil\'s daughter she demanded the immediate arrest of BJP MLA Prabhu Chouhan 💥💥';
+  const asks = F.searchTerms(post);
+  ok('the news is asked for a post by the words it names things by, and by each name it writes as one',
+    asks[0] === 'Activist Deepak Prabhu Chouhan' && asks.includes('Prabhu Chouhan') && asks.length <= 4, asks.join(' | '));
+  ok('not by the word a sentence starts with, nor by an acronym alone',
+    !asks.some(q => /\bSocial\b/.test(q)) && !asks.some(q => /^(BJP|MLA|RTI)$/.test(q)));
+  ok('nor by what a post says about itself, and a hashtag is read as its words',
+    F.searchTerms('BREAKING: watch this video of the flood in assam').join() === 'flood assam'
+    && F.searchTerms('Massive earthquake hits Japan. Tsunami warning for Hokkaido #JapanEarthquake')[0].includes('Hokkaido'));
+  ok('and a post in a script the newsrooms here do not write in is not looked up at all',
+    F.searchTerms('زلزال قوي يضرب اليابان').length === 0 && F.searchFeeds('زلزال قوي').length === 0);
+  const feeds = F.searchFeeds(post);
+  ok('each ask is a Google News search in India over three days, read like any feed',
+    feeds.length === asks.length && feeds.every(f => f.url.startsWith('https://news.google.com/rss/search?q=')
+      && /\+when:3d&hl=en-IN&gl=IN&ceid=IN:en$/.test(f.url) && f.aggregator && f.topic === 'india')
+    && feeds[0].url.includes('q=Activist+Deepak+Prabhu+Chouhan+'), feeds[0]?.url);
+  const found = [{ headline: 'RTI activist murder case: BJP MLA Prabhu Chauhan\'s son arrested, victim\'s family demands death penalty for him' },
+                 { headline: 'BJP MLA arrested in Uttar Pradesh after activist complaint' }];
+  ok('the post’s story is the one sharing its words — a name of it among them, however the other is spelt',
+    /Prabhu Chauhan/.test(F.storyOfPost(post, found)?.headline || ''));
+  ok('not another story that shares only the words half the news has ("BJP MLA", "activist")',
+    F.storyOfPost(post, [found[1]]) === null);
+  ok('a post that names nothing needs four words in common',
+    F.storyOfPost('flood in assam leaves villages under water', [{ headline: 'Flood in Assam: villages under water' }]) !== null
+    && F.storyOfPost('flood in assam leaves people stranded', [{ headline: 'Flood in Assam kills two' }]) === null);
+  // Why the post's story was not added, as the owner is told.
+  const ranked1 = [{ lead: { title: 'CID issues lookout circular against BJP MLA Prabhu Chauhan in RTI activist case' }, items: [], sources: 1 }];
+  ok('not added: refused by a rule, with the rule',
+    /is not one this channel offers \(talk\)/.test(whyNotFound(post, { rejected: [{ title: 'BJP MLA Prabhu Chauhan says RTI activist case is a conspiracy', reason: 'talk' }] })));
+  ok('…carried by one newsroom only', /only one newsroom has reported it so far/.test(whyNotFound(post, { ranked: ranked1 })));
+  ok('…posted already', /posted already, as “Prabhu Chauhan's son arrested in RTI activist murder case/
+    .test(whyNotFound(post, { history: [{ title: 'Prabhu Chauhan\'s son arrested in RTI activist murder case' }] })));
+  ok('…or not found at all', /none of the 40 reports/.test(whyNotFound(post, { items: Array(40).fill({}) }))
+    && /no report of it/.test(whyNotFound(post, {})));
+}
+
 /* ══ What India is talking about (lib/trends.mjs) ══════════════════ */
 {
   const T = await import('./lib/trends.mjs');

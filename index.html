@@ -1693,7 +1693,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-13-d'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-13-e'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -7249,7 +7249,7 @@ async function loadReels() {
           <div class="rl-step-h"><span class="rl-step-n">${st ? '✓' : '2'}</span><span class="rl-step-t">The story</span><span class="rl-step-s">Its headline goes under the video</span></div>
           <select id="rlPost"><option value="">Find it for me from the post’s words</option>${stories.map(x =>
             `<option value="${esc(x.post)}"${x.post === draft.post ? ' selected' : ''}>${x.breaking ? 'Breaking — ' : ''}${esc(String(x.headline).slice(0, 80))}</option>`).join('')}</select>
-          <p class="rl-hint">${st ? 'Chosen by you.' : 'Left as it is, the story on offer that shares most of the post’s words is used. If none does, nothing is made and you are told why.'}</p>
+          <p class="rl-hint">${st ? 'Chosen by you.' : 'Left as it is, the story on offer that shares most of the post’s words is used. If none is on offer, the news is searched for it: a story two newsrooms have reported is added to your list, with its cards, and the Reel is made under its headline. If none has, nothing is made and you are told why.'}</p>
         </section>
 
         <section class="rl-step">
@@ -7272,7 +7272,7 @@ async function loadReels() {
       </div>
 
       ${waiting.length ? `<div class="rl-section"><h3>Being made</h3><span>${waiting.length}</span></div>` : ''}
-      ${waiting.map(a => { const mins = Math.round((Date.now() - a.at) / 60000), late = mins >= 8;
+      ${waiting.map(a => { const mins = Math.round((Date.now() - a.at) / 60000), late = mins >= 15;
         const search = `https://github.com/${REPO}/issues?q=${encodeURIComponent(`is:issue "/reel ${a.url}"`)}`;
         const who = esc(reelLinkOf(a.url)?.handle || '');
         return `<div class="rl-wait${late ? ' late' : ''}" data-waiting="${esc(a.url)}">

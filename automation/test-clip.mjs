@@ -159,7 +159,9 @@ if (clip) {
   const reelId = `${other.post.id}-clip`;
   writeFileSync(join(ROOT, 'work/reel-words.txt'), '/reel https://x.com/someone/status/2131640421122269638?s=46 hide:top-right,bottom', 'utf8');
   const r = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/reel-words.txt', '--clip-file', 'work/test-clip.mp4',
-    '--post-text', `Watch: ${other.story.display || other.story.headline} — this is unbelievable`, '--out', 'work/revise-reel.json']);
+    // --fixtures: were the story looked for in the news, it would be in
+    // the saved search, never on the network.
+    '--post-text', `Watch: ${other.story.display || other.story.headline} — this is unbelievable`, '--out', 'work/revise-reel.json', '--fixtures']);
   const said = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'work/revise-reel.json'), 'utf8')); } catch { return {}; } })();
   const reel = read().sections.flatMap(s => s.posts).find(p => p.id === reelId);
   ok('a post on X shared by its link is made into a Reel for the story on offer it is about',
@@ -179,13 +181,51 @@ if (clip) {
   ok('the edition is still fit to offer', validate(read()).length === 0, validate(read()).join('; '));
   writeFileSync(join(ROOT, 'work/reel-words.txt'), '/reel https://x.com/someone/status/2131640421122269639', 'utf8');
   const none = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/reel-words.txt', '--clip-file', 'work/test-clip.mp4',
-    '--post-text', 'Quiet afternoon by the lake with friends and cake', '--out', 'work/revise-reel.json']);
+    '--post-text', 'Quiet afternoon by the lake with friends and cake', '--out', 'work/revise-reel.json', '--fixtures']);
   const no = JSON.parse(readFileSync(join(ROOT, 'work/revise-reel.json'), 'utf8'));
-  ok('a post that no story on offer is about makes nothing, and says why',
+  ok('a post that no story on offer is about, and the news has nothing of, makes nothing, and says why',
     none.status === 0 && no.changed === false && /no story on offer is about this post/.test(no.said)
     // …and what the post says, so the owner can pick its story by number (2026-12-12).
-    && /says: “Quiet afternoon by the lake with friends and cake”/.test(no.said) && /Reels page/.test(no.said), no.said);
+    && /says: “Quiet afternoon by the lake with friends and cake”/.test(no.said) && /Reels page/.test(no.said)
+    // …and that the news was searched too, and what came of it (2026-12-13).
+    && /The news was searched for it too/.test(no.said) && /none of the 3 reports/.test(no.said), no.said);
   writeFileSync(file, kept);
+}
+
+/* ── …and a post whose story is not on offer, found in the news ────
+   The owner, 2026-12-13: "make the app such that when i paste the link and
+   make video the video is made in our format". The post was a Karnataka
+   RTI activist's murder, which no feed read had. The search is the saved
+   one (automation/fixtures/reel-search-1.xml): two newsrooms' reports of
+   the case, and one of something else. */
+{
+  const kept = readFileSync(file, 'utf8');
+  const keptPointers = ['data/today.json', 'data/latest.json'].map(f => [f, readFileSync(join(ROOT, f), 'utf8')]);
+  const before = read();
+  writeFileSync(join(ROOT, 'work/reel-words.txt'), '/reel https://x.com/someone/status/2132090423724438003', 'utf8');
+  const r = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/reel-words.txt', '--clip-file', 'work/test-clip.mp4',
+    '--post-text', 'Social worker RTI Activist Deepak patil\'s daughter she demanded the immediate arrest of BJP MLA Prabhu Chouhan 💥💥',
+    '--out', 'work/revise-reel.json', '--fixtures']);
+  const said = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'work/revise-reel.json'), 'utf8')); } catch { return {}; } })();
+  const after = read();
+  const added = after.sections.flatMap(s => s.stories.map(st => ({ s, st })))
+    .find(x => /Prabhu Chauhan/.test(x.st.display || x.st.headline || ''));
+  const post = added && (added.s.posts || []).find(p => p.kind === 'carousel' && p.story === (added.st.display || added.st.headline));
+  const reel = post && (added.s.posts || []).find(p => p.id === `${post.id}-clip`);
+  ok('a post whose story is not on offer has it looked for in the news, and added to the list with its cards',
+    r.status === 0 && said.changed === true && said.found === true && !!added && added.st.corroboration >= 2
+    && !!post && post.files.length >= 2 && post.files.every(f => existsSync(join(ROOT, f)))
+    && after.sections.flatMap(s => s.stories).length === before.sections.flatMap(s => s.stories).length + 1,
+    (r.stderr || said.said || '').slice(-400));
+  ok('only the post’s own story is added — not the other report the search turned up',
+    after.sections.flatMap(s => s.stories).filter(st => /photographer/.test(st.display || st.headline || '')).length
+      === before.sections.flatMap(s => s.stories).filter(st => /photographer/.test(st.display || st.headline || '')).length);
+  ok('and the Reel is made under its headline, in our look, and said so',
+    !!reel && reel.of === post.id && /is added to your list as `/.test(said.said || '') && /A Reel is made from the clip/.test(said.said || '')
+    && /full screen/.test(said.said || ''), (said.said || '').slice(0, 300));
+  ok('the edition is still fit to offer, with the story found', validate(after).length === 0, validate(after).join('; '));
+  writeFileSync(file, kept);
+  for (const [f, text] of keptPointers) writeFileSync(join(ROOT, f), text);
 }
 
 /* ── And a post taken off the list at the owner's word ────────────

@@ -1867,6 +1867,45 @@ is built, tested when it is, and written up here when it lands.
     What India talked about that day and had two newsrooms behind it was
     already on offer.
 
+29. **A Reel's story found in the news (2026-12-13).** The owner sent a
+    post about a Karnataka RTI activist's murder — an MLA accused, his son
+    arrested — and was told no story on offer was about it: none of the
+    1,982 headlines read that hour was, because national feeds rarely carry
+    a state's crime story. The owner: "make the app such that when i paste
+    the link and make video the video is made in our format".
+    *Built:* when no story on offer is the post's, `/reel` asks the news
+    itself (`lib/findstory.mjs`; `automation/shortlist.mjs --find`; called
+    by `revise.mjs`, `findStory`). The post's words become up to four Google
+    News searches in India over three days: its four most telling words, the
+    words it names things by, and each name it writes as one ("Prabhu
+    Chouhan"), so that a headline spelling a name another way is still
+    found. Links, @names and what a post says about itself ("watch", "video",
+    "BREAKING") are not searched; a hashtag's words are; a post in a script
+    the newsrooms here do not write in is not looked up. What comes back is
+    weighed exactly as an hour's feeds are — two independent newsrooms,
+    talk, publicity, nothing already posted — and of what clears the bar
+    only the story whose headlines are about the post is kept
+    (`storyOfPost`: three words shared, and among them one the post names
+    something by — two where it names three things or more, because a
+    poster's capitals are not always names: "Activist" alone put "BJP MLA
+    arrested in Uttar Pradesh after activist complaint" under the murder).
+    It is added to the edition the app shows like an hourly addition, its
+    article read, its cards drawn and its caption written, and the Reel is
+    made under its headline in the full-screen look. The reply says it was
+    searched for and added, as which post; the post stays on the list
+    whether or not the Reel can be made of it. When nothing is added, the
+    owner is told why (`whyNotFound`): the rule that refused it, one
+    newsroom only, posted already, or nothing found. Two things are not
+    as an hour's build has them: what was only offered earlier does not
+    stop it (the story asked for may have been in the morning's list and
+    not the midday's), and the one-subject-per-edition check is not asked —
+    weighed against a search's few headlines, a word as common as "BJP"
+    read as rare and held an unrelated story in the edition to be the same
+    subject. The story still cannot be put in twice. Measured on a saved
+    search only: Google News cannot be reached from where this is written,
+    so the owner's link is the first live trial. The page waits fifteen
+    minutes, not eight, before saying a Reel was not made.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

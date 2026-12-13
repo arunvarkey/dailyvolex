@@ -34,6 +34,30 @@ function arg(name, fallback = null) {
   return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : fallback;
 }
 const readJson = async (p, fallback) => { try { return JSON.parse(await readFile(p, 'utf8')); } catch { return fallback; } };
+const FLAGGED = name => process.argv.includes(`--${name}`);
+
+/* The story behind a post the owner wants a Reel of, when none on offer is
+   it: looked for in the news and added to the edition the app shows, with
+   its cards and captions, exactly as an hour's news is — by the same three
+   stages, run here (automation/shortlist.mjs --find, render.mjs,
+   caption.mjs). What was found, or why nothing was, comes back. A stage
+   that fails stops the whole request: nothing half-made is published.
+   --fixtures builds from the saved search and pages (the tests). */
+async function findStory(text, editionId) {
+  const ask = join(ROOT, 'work', 'find.json'), out = join('work', 'found.json');
+  await mkdir(join(ROOT, 'work'), { recursive: true });
+  await writeFile(ask, JSON.stringify({ text }) + '\n', 'utf8');
+  const quietly = { cwd: ROOT, stdio: ['ignore', 'inherit', 'inherit'],
+    // The stages are not the workflow's steps: they say nothing to it.
+    env: { ...process.env, GITHUB_OUTPUT: '' } };
+  const fixtures = FLAGGED('fixtures') ? ['--fixtures'] : [];
+  execFileSync(process.execPath, [join(HERE, 'shortlist.mjs'), '--find', ask, '--edition', editionId, '--found-out', out, ...fixtures], quietly);
+  const found = await readJson(join(ROOT, out), null) || { why: 'the search said nothing' };
+  if (!found.headline) return found;
+  execFileSync(process.execPath, [join(HERE, 'render.mjs'), '--ratio', '4:5', '--edition', editionId], quietly);
+  execFileSync(process.execPath, [join(HERE, 'caption.mjs'), '--all', '--edition', editionId, '--in-place'], quietly);
+  return found;
+}
 
 async function answer(result) {
   const out = arg('out');
@@ -107,7 +131,8 @@ export async function main() {
      whichever edition the app shows, so it is not tied to the one named. */
   if (ask.what === 'reel') {
     const { reelFromLink } = await import('./clip.mjs');
-    return answer(await reelFromLink(ROOT, ask, { held, posted, clipFile: arg('clip-file'), text: arg('post-text') }));
+    return answer(await reelFromLink(ROOT, ask, { held, posted, clipFile: arg('clip-file'), text: arg('post-text'),
+      find: FLAGGED('no-find') ? null : (text, editionId) => findStory(text, editionId) }));
   }
   const edition = await load(ROOT, id);
   if (ask.post === 'all') return answer(await moreOfAll(edition, { held, posted }));

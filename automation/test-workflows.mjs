@@ -1516,6 +1516,19 @@ catch (e) { ok('feedback.yml parses', false, e.message); }
       && /\(clip\|reel\)/.test(ff) && /grep -qE '\^\[A-Za-z0-9_\.-\]\+\$'/.test(pub)
       && !/secrets\.IG_|publish\.mjs/.test(text) && !fs.readFileSync(join(ROOT, '.github/workflows/approve.yml'), 'utf8').includes('/reel');
   })());
+  /* 2026-12-13: a Reel whose story is not on offer has it looked for in the
+     news and added to the edition the app shows — so the record of what was
+     offered and the phone's pointers are published with the edition, and
+     the job has the time to read and draw it. Still no key, still no post. */
+  ok('a Reel’s story found in the news is published with the record of what was offered, and time is given for it', (() => {
+    const job = docs['revise.yml']?.jobs?.revise || {};
+    const pub = (job.steps || []).find(st => st.name === 'Publish the change')?.run || '';
+    const text = fs.readFileSync(join(ROOT, '.github/workflows/revise.yml'), 'utf8');
+    return /push-data\.sh "Changed at the owner's word" "data\/editions\/\$EDITION"/.test(pub)
+      && ['data/offered.json', 'data/today.json', 'data/latest.json'].every(f => pub.includes(f))
+      && !/data\/ledger\.json|data\/held\.json/.test(pub)
+      && job['timeout-minutes'] >= 20 && !/secrets\./.test(text);
+  })());
   ok('saying something about a post cannot post it, and cannot change it',
     !JSON.stringify(fb).includes('IG_') && !JSON.stringify(fb).includes('publish.mjs') && !JSON.stringify(fb).includes('secrets.')
     && !JSON.stringify(fb).includes('revise.mjs') && !JSON.stringify(fb).includes('render'));

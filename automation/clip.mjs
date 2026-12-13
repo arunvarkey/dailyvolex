@@ -275,7 +275,7 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
  * report, and the Reel goes under a newsroom's headline or not at all.
  * Then it is made exactly as from a story's own clip (makeClip).
  */
-export async function reelFromLink(root, ask, { held = [], posted = [], clipFile = null, fetchImpl, now = Date.now(), text = null } = {}) {
+export async function reelFromLink(root, ask, { held = [], posted = [], clipFile = null, fetchImpl, now = Date.now(), text = null, find = null } = {}) {
   const no = said => ({ changed: false, said, what: 'reel', post: ask.post || null });
   let by = '', words = text || '', video = true, seconds = null;
   if (!clipFile) {
@@ -287,24 +287,39 @@ export async function reelFromLink(root, ask, { held = [], posted = [], clipFile
   const why = clipFile ? null : whyNotThisClip(clip);
   if (why) return no(why);
 
-  const today = await readJson(join(root, 'data/today.json'), {});
-  const ids = [today.regular?.id, ...(today.breaking || []).map(b => b.id)].filter(Boolean);
-  const editions = [];
-  for (const id of ids) { try { editions.push(await load(root, id)); } catch { /* pruned */ } }
-  const offered = editions.flatMap(e => (e.sections || []).flatMap(sec => (sec.posts || [])
-    .filter(p => p.kind === 'carousel')
-    .map(p => {
-      const st = (sec.stories || []).find(x => (x.display || x.headline) === p.story && !x.withdrawn);
-      return st ? { edition: e.id, post: p.id, headline: st.display || st.headline,
-                    titles: (st.framing?.versions || []).map(v => v.title).filter(Boolean) } : null;
-    }).filter(Boolean)));
+  const onOffer = async () => {
+    const today = await readJson(join(root, 'data/today.json'), {});
+    const ids = [today.regular?.id, ...(today.breaking || []).map(b => b.id)].filter(Boolean);
+    const editions = [];
+    for (const id of ids) { try { editions.push(await load(root, id)); } catch { /* pruned */ } }
+    const offered = editions.flatMap(e => (e.sections || []).flatMap(sec => (sec.posts || [])
+      .filter(p => p.kind === 'carousel')
+      .map(p => {
+        const st = (sec.stories || []).find(x => (x.display || x.headline) === p.story && !x.withdrawn);
+        return st ? { edition: e.id, post: p.id, headline: st.display || st.headline,
+                      titles: (st.framing?.versions || []).map(v => v.title).filter(Boolean) } : null;
+      }).filter(Boolean)));
+    return { today, editions, offered };
+  };
+  let { today, editions, offered } = await onOffer();
 
-  let target = null;
+  let target = null, found = null;
   if (ask.post) {
     target = offered.find(o => o.post === ask.post && o.edition === today.regular?.id) || offered.find(o => o.post === ask.post);
     if (!target) return no(`there is no post ${ask.post} on offer in the list your app shows`);
   } else {
     target = storyForPost(words, offered, keyWords);
+    /* None on offer: the newsrooms are asked (lib/findstory.mjs, and
+       automation/shortlist.mjs --find). A story two of them reported, that
+       clears every rule an hour's news does, is added to the edition the
+       app shows, with its cards — and the Reel is made under its headline. */
+    if (!target && find && today.regular?.id) {
+      found = await find(words, today.regular.id);
+      if (found?.headline) {
+        ({ today, editions, offered } = await onOffer());
+        target = offered.find(o => o.edition === today.regular?.id && o.headline === found.headline) || null;
+      }
+    }
     if (!target) {
       // What the post says and what came closest, so the story can be
       // picked by its number rather than guessed at.
@@ -314,13 +329,28 @@ export async function reelFromLink(root, ask, { held = [], posted = [], clipFile
         + (shown ? `The post${by ? ` by @${by}` : ''} says: “${shown.length > 160 ? shown.slice(0, 157) + '…' : shown}”. `
                  : `The post${by ? ` by @${by}` : ''} has no words to match — choose its story yourself. `)
         + (near.length ? `Closest on offer: ${near.map(o => `${o.post} “${o.headline}”`).join('; ')}. ` : '')
+        // What the newsrooms were asked, and what came of it.
+        + (found ? `The news was searched for it too${found.searched?.length ? ` (“${found.searched[0]}”)` : ''}: `
+                   + `${found.headline ? 'its story was found but could not be added to your list' : found.why || 'nothing came back'}. ` : '')
         + 'If it is about one of them, choose that story in the Reels page (step 2) and send it again, or write “/reel <link> india-3”. '
-        + 'If no newsroom has reported it yet, there is no headline to put under it — ask again when one is on offer');
+        + (found ? 'If two newsrooms report it later, send the link again'
+                 : 'If no newsroom has reported it yet, there is no headline to put under it — ask again when one is on offer'));
     }
   }
   const edition = editions.find(e => e.id === target.edition);
   const done = await makeClip(root, edition, { what: 'clip', post: target.post, clip, hide: ask.hide, mark: ask.mark },
     { held, posted, clipFile, fetchImpl, now });
-  return { ...done, what: 'reel', edition: edition.id, post: target.post,
-    said: done.changed ? `${done.said.replace(/^a Reel is made/, `a Reel is made for “${target.headline}”`)}` : done.said };
+  // Found in the news and added: said first, so the owner knows the story
+  // is new in the list — and that it stays there whether or not a Reel came
+  // of it, as a post of its own like any other.
+  const added = found?.headline
+    ? `the story was not on offer, so the news was searched — “${target.headline}”, reported by ${found.newsrooms || 2} newsrooms, `
+      + `is added to your list as \`${target.post}\`, with its cards. ` : '';
+  if (added && !done.changed)
+    return { changed: true, what: 'reel', edition: edition.id, post: target.post, found: true,
+      said: `${added}No Reel was made of it: ${done.said}` };
+  return { ...done, what: 'reel', edition: edition.id, post: target.post, ...(added ? { found: true } : {}),
+    said: !done.changed ? done.said
+      : added ? `${added}${done.said.replace(/^a Reel is made/, 'A Reel is made')}`
+      : done.said.replace(/^a Reel is made/, `a Reel is made for “${target.headline}”`) };
 }

@@ -13,6 +13,10 @@
  *                                 [--no-record]  measure without using the day up
  *                                 [--breaking] [--min-sources 3] [--max-age 1.5]
  *                                 [--sections]   the old shape: Top, then a section each
+ *                                 [--find <file> --edition <id> [--found-out <file>]]
+ *                                                the story behind a post on X the owner wants a Reel
+ *                                                of, looked for on Google News and added to that
+ *                                                edition if it clears the bar (lib/findstory.mjs)
  *
  * --breaking is the watch mode: it looks only for a story that several
  * independent newsrooms have carried in the last hour or two, and exits
@@ -42,6 +46,7 @@ import { canonicalSource } from './lib/outlets.mjs';
 import { readBeat } from './lib/beat.mjs';
 import { readTrends, matchTrends, liftingTrends, trendingOf, whyNotOffered } from './lib/trends.mjs';
 import { BOT_AGENT } from './lib/agent.mjs';
+import { searchFeeds, searchTerms, storyOfPost } from './lib/findstory.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -143,6 +148,27 @@ const USUAL = {
 const TOP_UP = { india: 5, world: 3, business: 1, tech: 1, sports: 1, entertainment: 1, science: 1,
                  lookBackHours: '6' };
 
+/* Looking for the story behind a post the owner sent: three days back, and
+   up to six on each desk before the one that is the post's is kept. */
+const FIND_HOURS = 72;
+const FIND_PER_DESK = 6;
+
+/* Why the post's story was not added — said to the owner in the app. The
+   story may have been found and refused by a rule, carried by one newsroom
+   only, already posted, or not found at all. */
+export function whyNotFound(text, { items = [], rejected = [], ranked = [], history = [] } = {}) {
+  const refused = storyOfPost(text, rejected.map(r => ({ headline: r.title, reason: r.reason })));
+  if (refused) return `the newsrooms’ story — “${refused.headline}” — is not one this channel offers (${refused.reason})`;
+  const seen = storyOfPost(text, ranked.map(c => ({ headline: c.lead?.title, titles: (c.items || []).map(i => i.title), c })));
+  if (seen && (seen.c.sources || 0) < 2)
+    return `only one newsroom has reported it so far (“${seen.headline}”) — a story needs two`;
+  const told = storyOfPost(text, history.filter(h => h.title).map(h => ({ headline: h.title })));
+  if (told) return `it was posted already, as “${told.headline}”`;
+  if (seen) return `the newsrooms’ story — “${seen.headline}” — did not clear the bar`;
+  return items.length ? `none of the ${items.length} reports Google News has from the last three days is about it`
+    : 'Google News has no report of it in the last three days';
+}
+
 /* What is remembered as offered: a story under every newsroom's headline
    for it, not only the one that was shown. The next sitting may be led by
    another of them. */
@@ -223,28 +249,50 @@ async function main() {
   const slot = breaking ? null
     : overdue ? overdue.slot
     : SLOT_NAMES.includes(asked) ? asked : slotFor().slot;
+  /* The story behind a post the owner wants a Reel of (lib/findstory.mjs):
+     the post's words, the edition the app shows, and where to say what was
+     found. Weighed like any hour's news, on what Google News has of it. */
+  const findAsk = !breaking && arg('find', '') ? await readJson(arg('find', ''), null) : null;
+  const findText = String(findAsk?.text || '');
+  const finding = !!findAsk;
+  const foundOut = async said => {
+    if (!finding) return;
+    const out = arg('found-out', join('work', 'found.json'));
+    await (await import('node:fs/promises')).mkdir(dirname(join(ROOT, out)), { recursive: true });
+    await writeJson(join(ROOT, out), { searched: searchTerms(findText), ...said });
+  };
+  if (finding && !arg('edition', '')) throw new Error('--find needs --edition: the edition the story is added to');
   /* More through the day. An edition that exists is added to, about once an
      hour, with the newest stories that have cleared the bar since — on the
      end of each desk, so nothing already there is renamed or redrawn. The
      edition being added to; null for an ordinary build. */
   const adding = breaking ? null
+    : finding ? await load(ROOT, arg('edition', '')).catch(() => null)
     : (overdue?.topUp || FLAG('top-up'))
       ? await load(ROOT, overdue?.id || regularId({ slot })).catch(() => null)
       : null;
-  if (FLAG('top-up') && !adding) throw new Error('there is no edition to add to — build one first');
+  if ((FLAG('top-up') || finding) && !adding) throw new Error('there is no edition to add to — build one first');
   /* The evening's edition is the day's news, not yesterday's. The morning
      looks back a full day because nothing has been offered since the last
      one; the evening looks back twelve hours, to about when the morning's
      was made. What the morning offered is not offered again either way. */
   const maxAgeHours = Math.max(0.25,
     parseFloat(arg('max-age', breaking ? '2'
+      // A post the owner sent may be of a story days old.
+      : finding ? String(FIND_HOURS)
       // Adding the hour's news looks back six hours. Filling a desk the
       // edition does not have yet looks back as far as the edition did.
       : adding && DESKS.every(d =>
           (adding.sections.find(s => s.id === d.id)?.stories || []).length >= ((USUAL[slot] || USUAL.morning)[d.id] || 0))
         ? TOP_UP.lookBackHours : LOOK_BACK_HOURS[slot] || '24')) || 24);
 
-  const { feeds } = await readJson(join(HERE, 'feeds.json'), { feeds: [] });
+  const { feeds } = finding ? { feeds: searchFeeds(findText, { hours: FIND_HOURS }) }
+    : await readJson(join(HERE, 'feeds.json'), { feeds: [] });
+  if (finding && !feeds.length) {
+    await foundOut({ why: 'the post has too few words in English to look its story up by' });
+    log('nothing to look for: the post has too few words');
+    return;
+  }
   if (!feeds.length) throw new Error('no feeds configured');
 
   /* What India is talking about (lib/trends.mjs), read while the feeds are:
@@ -254,11 +302,11 @@ async function main() {
      a list to build with instead), not at all with --no-trends, and never
      able to stop the build. A build that is measuring (--no-record) uses it
      and does not write it down. */
-  const trendsRead = FLAG('no-trends') ? null
+  const trendsRead = FLAG('no-trends') || finding ? null
     : arg('trends-file', '') ? readJson(arg('trends-file', ''), { x: [], google: [] }).catch(() => ({ x: [], google: [] }))
     : FLAG('fixtures') ? null
     : readTrends({ agent: BOT_AGENT }).catch(e => ({ x: [], google: [], errors: [String(e.message || e)] }));
-  const trendsKept = FLAG('no-record') || FLAG('fixtures') ? null : trendsRead;
+  const trendsKept = FLAG('no-record') || FLAG('fixtures') || finding ? null : trendsRead;
 
   const { items, errors, counts = null } = FLAG('fixtures')
     ? await loadFromFixtures(feeds)
@@ -267,6 +315,11 @@ async function main() {
   log(`read ${items.length} items from ${feeds.length} feeds`);
   for (const e of errors) log(`  ! ${e}`);
 
+  if (!items.length && finding) {
+    await foundOut({ why: errors.length ? `Google News did not answer just now (${errors[0]})` : 'Google News has no report of it in the last three days' });
+    log('nothing found');
+    return;
+  }
   if (!items.length) {
     // Every feed failing is a real condition worth surfacing, not an empty day.
     throw new Error(`no items from any feed${errors.length ? ': ' + errors.join('; ') : ''}`);
@@ -275,7 +328,11 @@ async function main() {
   // Everything already posted, plus everything already put up for approval in
   // the last day and a half.
   const cutoff = Date.now() - OFFER_TTL_HOURS * 3600000;
-  const offered = (await loadHistory(OFFERED))
+  /* …but not, when looking for the owner's story, what was only offered:
+     a story offered this morning and not in the list the app shows now is
+     still the one asked for. What was posted, and what is in the edition,
+     still counts. */
+  const offered = finding ? [] : (await loadHistory(OFFERED))
     .filter(o => !o.offeredAt || Date.parse(o.offeredAt) >= cutoff);
   const history = [...await loadHistory(HISTORY), ...offered,
     // And everything already in the edition being added to — whatever the
@@ -342,7 +399,7 @@ async function main() {
      were raised, is brought up to what it would be. */
   const there = id => (adding?.sections?.find(s => s.id === id)?.stories || []).length;
   const usual = Object.fromEntries(DESKS.map(d =>
-    [d.id, !adding ? (whole[d.id] ?? 0)
+    [d.id, finding ? FIND_PER_DESK : !adding ? (whole[d.id] ?? 0)
       : Math.max(TOP_UP[d.id] ?? 0, (whole[d.id] ?? 0) - there(d.id))]));
   const howMany = (name) => {
     const n = parseInt(arg(name, ''), 10);
@@ -391,8 +448,12 @@ async function main() {
                              trending: lifting.length ? trendingOf(lifting) : null,
                              // The breaking stories already on offer.
                              onOffer: breakingOnOffer, dfWide,
-                             // One story per subject across the whole edition.
-                             already: adding ? adding.sections.flatMap(s => s.stories || [])
+                             // One story per subject across the whole edition —
+                             // but not when the owner's own story is looked for:
+                             // weighed against a search's few headlines, a word as
+                             // common as "BJP" reads as rare and two stories as one
+                             // subject. The story is still not put in twice (history).
+                             already: adding && !finding ? adding.sections.flatMap(s => s.stories || [])
                                .map(st => st.original || st.headline || st.display).filter(Boolean) : [] })
       : selectSections(items, { history, count, perSection, minSources, maxAgeHours,
                                 rejected, weights: learned });
@@ -404,6 +465,23 @@ async function main() {
         return selectStories(items, { history, count, minSources, maxAgeHours,
                                       weights: learned });
       })();
+
+  /* Only the owner's story, when that is what is looked for: the one whose
+     headlines are about the post (lib/findstory.mjs, storyOfPost). Every
+     other story the search turned up is left where it was found. */
+  if (finding) {
+    const of = c => ({ headline: c.lead.title, titles: (c.items || []).map(i => i.title), c });
+    const best = storyOfPost(findText, (sections || []).flatMap(s => s.clusters.map(of)));
+    if (!best) {
+      await foundOut({ why: whyNotFound(findText, { items, rejected,
+        ranked: rankEligible(items, { now: Date.now(), maxAgeHours, weights: learned }), history }) });
+      log('the post’s story did not clear the bar, or was not found');
+      return;
+    }
+    for (const s of sections) s.clusters = s.clusters.filter(c => c === best.c);
+    for (let i = sections.length - 1; i >= 0; i--) if (!sections[i].clusters.length) sections.splice(i, 1);
+    log(`the post’s story: ${best.c.lead.title} (${best.c.sources} newsrooms)`);
+  }
 
   /* Breaking, and not already told. Half an hour after "Injured tiger
      escapes from rescue centre near Chennai" was posted, the watch offered
@@ -745,6 +823,11 @@ async function main() {
   const usable = sections
     ? sections.filter(sec => sec.clusters.length).length
     : stories.length;
+  if (!usable && finding) {
+    await foundOut({ why: 'the newsrooms’ reports of it gave nothing to put under the headline' });
+    log('nothing to put under the headline');
+    return;
+  }
   if (!usable) {
     log(`\nnothing cleared the bar today: ${items.length} read, `
       + `${rejected.length} refused by the editorial rules, none published.`);
@@ -766,7 +849,12 @@ async function main() {
         title, offeredAt: new Date().toISOString(),
       })));
     }
-    if (process.env.GITHUB_OUTPUT)
+    if (finding) {
+      const st = stories[0];
+      await foundOut({ headline: st.display || st.headline, desk: st.desk || st.section, edition: out.edition.id,
+        newsrooms: st.corroboration, sources: st.sourceNames || [] });
+    }
+    if (process.env.GITHUB_OUTPUT && !finding)
       await (await import('node:fs/promises')).appendFile(process.env.GITHUB_OUTPUT, 'topup=yes\n');
     await writeTrends(trendsKept, items, [out.edition.id], { log });
     log(`\nadded ${out.added} to ${out.edition.id}:`);

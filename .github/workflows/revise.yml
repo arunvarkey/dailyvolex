@@ -70,7 +70,9 @@ jobs:
         startsWith(github.event.issue.title, '/remove') || startsWith(github.event.issue.title, '/Remove')))
 
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # A Reel whose story is looked for in the news first reads the search,
+    # the articles and draws the cards before the film is made.
+    timeout-minutes: 20
 
     steps:
       - uses: actions/checkout@v4
@@ -137,7 +139,11 @@ jobs:
         run: |
           MADE=$(node -e 'try { const r = require("./work/revise.json"); if (r.changed && r.edition) console.log(r.edition) } catch {}')
           if [ -n "$MADE" ] && printf '%s' "$MADE" | grep -qE '^[A-Za-z0-9_.-]+$'; then EDITION="$MADE"; fi
-          automation/push-data.sh "Changed at the owner's word" "data/editions/$EDITION"
+          # A Reel's story found in the news is added to the edition the app
+          # shows (automation/revise.mjs, findStory): the record of what was
+          # offered and the phone's pointers change with it.
+          automation/push-data.sh "Changed at the owner's word" "data/editions/$EDITION" \
+            data/offered.json data/today.json data/latest.json
 
       - name: List the open offers
         uses: actions/github-script@v7
