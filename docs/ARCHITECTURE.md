@@ -1905,6 +1905,23 @@ is built, tested when it is, and written up here when it lands.
     search only: Google News cannot be reached from where this is written,
     so the owner's link is the first live trial. The page waits fifteen
     minutes, not eight, before saying a Reel was not made.
+    *The first live trial (15:23 UK).* The owner's link found the Bidar
+    murder case — "court rejects the MLA's anticipatory bail", eight
+    newsrooms — added it as india-18 with its cards and made a 77-second
+    Reel, in three minutes. Two faults, neither the search's. The headline
+    chosen was News18's, cut by its feed at 107 characters mid-word
+    ("…Embezzlement Compl"); it was given another newsroom's whole headline
+    and the Reel made again. That is the third headline seen cut at 105 to
+    107 characters (two The Economic Times', "…tackle India's obes", "…at
+    least nine"); of the 2,000 headlines in the editions kept, none other of
+    that length ends mid-word. Still watched, not built: the cut word is
+    found whole only in the story's lines ("complaints"), which are read
+    after the headline is chosen. And the request's run, three minutes
+    long, pushed the edition it had checked out over the 3 pm read pushed
+    meanwhile — four withdrawals and three fixes undone, and done again.
+    push-data.sh re-stages only what a run changed, but an edition is one
+    file. *The reader's rule now:* no edition is pushed while "Change a
+    post on offer" is running; it is waited for.
 
 ## What still grows
 
