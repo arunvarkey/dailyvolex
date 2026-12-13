@@ -1729,21 +1729,14 @@
           "tier": "lead",
           "score": 15.8,
           "addedAt": "2026-12-13T10:01:16.812Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-12.jpg",
-            "credit": "Photo: India Today",
-            "license": "publisher",
-            "pageUrl": "https://www.indiatoday.in/india/kerala/story/kerala-boat-capsize-search-missing-photographer-wedding-photoshoot-ptag-3060201-2026-12-13?utm_source=rss",
-            "query": "(the feed)",
-            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/bihar-flood-053024337-16x9.jpg?VersionId=mnsyjM1G4LxXxz5dqm4Px9PrxMYOQ5Ui",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Keralam boat capsize: Search for missing photographer enters third day”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Keralam boat capsize: Search for missing photographer enters third day”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "India and Canada conclude negotiations on Comprehensive Economic Partnership Agreement with aim of taking bilateral trade to 70 billion",
@@ -1885,7 +1878,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India and Canada conclude negotiations on Comprehensive Economic Partnership Agreement with aim of taking bilateral trade to 70 billion”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India and Canada conclude negotiations on Comprehensive Economic Partnership Agreement with aim of taking bilateral trade to 70 billion”. The card carries the photograph published with the report.",
+          "withdrawn": "The India–Canada trade pact is already on offer as the 11:27 pm breaking story"
         },
         {
           "headline": "Rajnath Singh, Adityanath inaugurate military drone technology facility at IIT-Kanpur",
@@ -2032,7 +2026,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rajnath Singh, Adityanath inaugurate military drone technology facility at IIT-Kanpur”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rajnath Singh, Adityanath inaugurate military drone technology facility at IIT-Kanpur”.",
+          "withdrawn": "Two ministers opening a facility — a government's ceremony"
         },
         {
           "headline": "India secures higher FDI commitment under Canada trade pact than EFTA's $100 billion pledge",
@@ -2252,21 +2247,14 @@
           "score": 9.6,
           "addedAt": "2026-12-13T10:01:16.812Z",
           "articlePhotoError": "Press Trust of India: the article declares no picture",
-          "photo": {
-            "path": "work/photos/india/photo-india-16.jpg",
-            "credit": "Photo: BusinessLine",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindubusinessline.com/companies/william-grants-india-fy26-profit-up-twofold-to-9646cr-revenue-rises-29/article71810310.ece",
-            "query": "(the article)",
-            "url": "https://bl-i.thgim.com/public/incoming/r3n1a0/article71810325.ece/alternates/LANDSCAPE_1200/2026-10-19T133216Z_448534356_RC2D6OASD4WP_RTRMADP_3_USA-COURT-ALCOHOL.JPG",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “William Grant's India FY26 profit up twofold to ₹96.46cr, revenue rises 29%”. The card carries the photograph published with the report."
+          "backdrop": "chart",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “William Grant's India FY26 profit up twofold to ₹96.46cr, revenue rises 29%”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -2394,38 +2382,6 @@
           "cover": "data/editions/2026-12-13-midday/india/11/slide-1.jpg",
           "alts": "data/editions/2026-12-13-midday/india/11/alt.json",
           "caption": "data/editions/2026-12-13-midday/caption-india-11.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-12",
-          "story": "India and Canada conclude negotiations on Comprehensive Economic Partnership Agreement with aim of taking bilateral trade to 70 billion",
-          "files": [
-            "data/editions/2026-12-13-midday/india/12/slide-1.jpg",
-            "data/editions/2026-12-13-midday/india/12/slide-2.jpg",
-            "data/editions/2026-12-13-midday/india/12/slide-3.jpg",
-            "data/editions/2026-12-13-midday/india/12/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-midday/india/12/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-midday/india/12/alt.json",
-          "caption": "data/editions/2026-12-13-midday/caption-india-12.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-13",
-          "story": "Rajnath Singh, Adityanath inaugurate military drone technology facility at IIT-Kanpur",
-          "files": [
-            "data/editions/2026-12-13-midday/india/13/slide-1.jpg",
-            "data/editions/2026-12-13-midday/india/13/slide-2.jpg",
-            "data/editions/2026-12-13-midday/india/13/slide-3.jpg",
-            "data/editions/2026-12-13-midday/india/13/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-midday/india/13/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-midday/india/13/alt.json",
-          "caption": "data/editions/2026-12-13-midday/caption-india-13.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -3130,7 +3086,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Serbia seeks cause of blasts at explosives plant as residents sift rubble”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Serbia seeks cause of blasts at explosives plant as residents sift rubble”. The card carries the photograph published with the report.",
+          "withdrawn": "The Serbian blasts went out last night as a Reel; the search for a cause is not yet news"
         }
       ],
       "posts": [
@@ -3163,22 +3120,6 @@
           "cover": "data/editions/2026-12-13-midday/world/4/slide-1.jpg",
           "alts": "data/editions/2026-12-13-midday/world/4/alt.json",
           "caption": "data/editions/2026-12-13-midday/caption-world-4.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "world-5",
-          "story": "Serbia seeks cause of blasts at explosives plant as residents sift rubble",
-          "files": [
-            "data/editions/2026-12-13-midday/world/5/slide-1.jpg",
-            "data/editions/2026-12-13-midday/world/5/slide-2.jpg",
-            "data/editions/2026-12-13-midday/world/5/slide-3.jpg",
-            "data/editions/2026-12-13-midday/world/5/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-midday/world/5/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-midday/world/5/alt.json",
-          "caption": "data/editions/2026-12-13-midday/caption-world-5.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -4226,7 +4167,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “India's 10-year G-sec yield may ease to 7.1% by December-end, 6.75-7% by March 2027: SBI”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “India's 10-year G-sec yield may ease to 7.1% by December-end, 6.75-7% by March 2027: SBI”. The card carries the photograph published with the report.",
+          "withdrawn": "A bank's forecast — and its first line is from another story"
         }
       ],
       "posts": [
@@ -4243,21 +4185,6 @@
           "cover": "data/editions/2026-12-13-midday/business/1/slide-1.jpg",
           "alts": "data/editions/2026-12-13-midday/business/1/alt.json",
           "caption": "data/editions/2026-12-13-midday/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "business-2",
-          "story": "India's 10-year G-sec yield may ease to 7.1% by December-end, 6.75-7% by March 2027: SBI",
-          "files": [
-            "data/editions/2026-12-13-midday/business/2/slide-1.jpg",
-            "data/editions/2026-12-13-midday/business/2/slide-2.jpg",
-            "data/editions/2026-12-13-midday/business/2/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-midday/business/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-midday/business/2/alt.json",
-          "caption": "data/editions/2026-12-13-midday/caption-business-2.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -4517,26 +4444,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Collective Action, Advanced Research Key To Fighting Obesity Epidemic: Jitendra Singh”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Collective Action, Advanced Research Key To Fighting Obesity Epidemic: Jitendra Singh”. The card carries the photograph published with the report.",
+          "withdrawn": "A minister's speech at a conference"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "Collective Action, Advanced Research Key To Fighting Obesity Epidemic: Jitendra Singh",
-          "files": [
-            "data/editions/2026-12-13-midday/science/1/slide-1.jpg",
-            "data/editions/2026-12-13-midday/science/1/slide-2.jpg",
-            "data/editions/2026-12-13-midday/science/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-midday/science/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-midday/science/1/alt.json",
-          "caption": "data/editions/2026-12-13-midday/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -4544,22 +4456,17 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"Cross-border tunnel detected along Internati…\" — The second card says “terrorists” — a label, not a description. It is the outlet’s word.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"India and Canada conclude negotiations on Co…\" was shortened — it lost “Canadian dollars by 2030”.",
-    "INDIA: \"India and Canada conclude negotiations on Co…\" — The second card says “landmark” — a verdict on the event. It is the outlet’s word.",
-    "INDIA: \"India and Canada conclude negotiations on Co…\" — The headline states this as fact; News18 reports it as somebody’s claim: “India-Canada Trade Partnership: Manoj Pant Decodes The Big Economic Opportunity”.",
-    "INDIA: also carried by Press Information Bureau, ThePrint — not counted as corroboration.",
-    "INDIA: \"Rajnath Singh, Adityanath inaugurate militar…\" — Hindustan Times and ThePrint carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Trump says US not considering Cuba attack 'q…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Trump downplays reports of Cuba attack planning as Havana bolsters defences”.",
     "INTERNATIONAL: \"New law bans Japanese princess from becoming…\" — Told only by American outlets (NPR, AP News) — no outlet from any other country is among the sources.",
     "SPORTS: \"Lopes knocks out Oliveira in 58 seconds to w…\" — The second card says “stunned” — a verdict on the event. It is the outlet’s word.",
     "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "BUSINESS: no photo — no picture — the owner’s choice",
-    "BUSINESS: \"India's 10-year G-sec yield may ease to 7.1%…\" — The headline keeps this as somebody’s account; DD News states it as fact: “India, Canada to celebrate 2027 as Year of Culture”.",
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-wire: HTTP 429",
-    "18 of 24 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "12 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-13T09:24:51.287Z",
+  "revisedAt": "2026-12-13T10:24:17.706Z",
   "checkedAt": "2026-12-13T09:01:03.709Z",
   "toppedAt": "2026-12-13T10:01:16.812Z"
 }
