@@ -1455,6 +1455,17 @@ is built, tested when it is, and written up here when it lands.
    written after three — so it is counted as they come. Two pictures off:
    a company's logo on a screen of code, and a newsroom's watermarked
    picture of a church.
+   At 1 pm a breaking story, withdrawn: "Serbia mourns as factory
+   explosions death toll rises to 13" — the blasts went out as a Reel at
+   01:46, and a toll going from 11 to 13 is not breaking. The watch asks
+   whether a breaking story was told already of its leading headline only,
+   which shared two words with the Reel's; three of its other newsrooms'
+   headlines would have been held told. *Tried and not built:* asking it of
+   every headline instead, measured on all 35 breaking stories made, would
+   have stopped 9 more — 7 of them wrongly (a space telescope held to a
+   trainer aircraft, a cricketer's retirement to a veteran's death, the
+   tiger's recapture to its eighth day loose, which was the news). Left to
+   the reading. Six added at 1 pm; one picture off (a screenshot).
 
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
