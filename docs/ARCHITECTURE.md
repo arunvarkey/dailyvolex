@@ -1466,6 +1466,17 @@ is built, tested when it is, and written up here when it lands.
    trainer aircraft, a cricketer's retirement to a veteran's death, the
    tiger's recapture to its eighth day loose, which was the news). Left to
    the reading. Six added at 1 pm; one picture off (a screenshot).
+   At 2 pm, 9 added; 2 off — "Telangana Lok Adalat settles 1.95 lakh
+   cases" stood on a second newsroom whose report was Haryana's Lok Adalat
+   (the same national day, two states' counts; the picture was Haryana's),
+   and a new foreign minister's vows. One picture off (a newsroom's own
+   branded IPO graphic). The round-up's ten frames and its 30-second video,
+   the first in the full-screen look, fit. *Found:* the owner's second Reel
+   link (a Karnataka RTI activist's murder, an MLA accused) was in none of
+   the 1,982 items read that hour — national feeds carry a state's crime
+   story rarely — so a Reel request for a story the desks never saw can
+   only be refused. *Next, if the owner wants it:* a Reel request with no
+   story on offer looks for one in the newsrooms itself.
 
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
