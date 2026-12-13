@@ -1335,14 +1335,17 @@ ok('reaching the library reports the articles as read', (() => {
     /url\.pathname\.endsWith\('\.mp4'\)\) return;/.test(fs.readFileSync(join(ROOT, 'sw.js'), 'utf8')));
   ok('the page can draw every frame the round-up is made of',
     ['rucover', 'rustory', 'ruclose', 'rureel'].every(l => app.includes(`case '${l}':`))
-    && /'rucover','rustory','ruclose','rureel'\]\.includes\(v\)/.test(app));
-  ok('and no frame of it draws the ticker bar or a photograph', (() => {
-    return ['RuCover', 'RuStory', 'RuClose', 'RuReel'].every(name => {
-      const at = app.indexOf(`function draw${name}(theme)`);
+    && /'rucover','rustory','ruclose','rureel'\]\.includes\(v\)/.test(app)
+    // …and the video in the Reels' full-screen look (2026-12-13).
+    && /function drawRuReelFull\(\)/.test(app) && /if \(S\.roundup\.look==='full'\) return drawRuReelFull\(\);/.test(app)
+    && /set\('look', v => R\.look = v === 'full' \? 'full' : ''\)/.test(app));
+  ok('and no frame of it draws the ticker bar or a photograph — nor does the full-screen look, whose ground is light, not a film', (() => {
+    return ['RuCover(theme)', 'RuStory(theme)', 'RuClose(theme)', 'RuReel(theme)', 'RuReelFull()'].every(name => {
+      const at = app.indexOf(`function draw${name}`);
       if (at < 0) return false;
       const body = app.slice(at, at + app.slice(at).indexOf('\n}'));
       return !/drawTicker|drawPhoto|bgImage|drawImage/.test(body);
-    });
+    }) && !/drawImage|bgImage/.test(app.slice(app.indexOf('function ruGround('), app.indexOf('function drawRuReelFull(')));
   })());
 }
 

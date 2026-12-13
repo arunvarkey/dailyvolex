@@ -1659,6 +1659,18 @@ is built, tested when it is, and written up here when it lands.
     page's preview plays the same, on a dark ground where the film will
     be, and the film's place laid over it steps aside while the signature
     is up (the frame says so with postMessage).
+    *The round-up's video too (the same night).* The owner: "make the
+    round-up video look the same". `videoSpec` asks for `look: 'full'`, and
+    `drawRuReelFull` draws it: the DAILYVOLEX ribbon at the head of every
+    frame, the progress bars in paper colour, the date, then "Today in 30
+    seconds", each story's number and kicker in paper colour and its
+    headline in white, and the same signature to close on — with the ask
+    ("Know someone who missed the news today? Send them this.") on a paper
+    card under it. The round-up stays type and nothing else — no photograph
+    moves in it and nobody speaks — so where a Reel has its clip blurred,
+    the round-up has warm light drifting slowly across a dark ground
+    (`ruGround`, three soft glows that move with the second being drawn).
+    The round-up's still frames (the stories) keep the paper look.
 
 27. **The Meta app is published (2026-12-12, about 13:35 UK).** Facebook
     took every post the app made and showed them only to the app's own

@@ -336,6 +336,8 @@ export function videoSpec(stories, { day, theme = 'paper', handle = '@dailyvolex
     timeline: tl,
     params: {
       auto: '1', layout: 'rureel', theme, ratio: '9:16', handle, as: SURFACE,
+      // The Reels' full-screen look (the owner, 2026-12-13).
+      look: 'full',
       date: dateWords(day), seconds: String(seconds), cuts: tl.cuts.join(','),
       // The label and the headline, kept apart by a character no headline has.
       ruitem: list.map(s => `${s.category}\u001f${s.headline}`),

@@ -1692,7 +1692,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-13-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-13-c'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -3208,7 +3208,158 @@ const ruEaseOut=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
 const ruEaseIn=x=>Math.pow(Math.min(Math.max(x,0),1),3);
 const _ruLaid=new Map();
 
+/* The round-up in the Reels' full-screen look (the owner, 2026-12-13:
+   "make the round-up video look the same"). The same DAILYVOLEX ribbon at
+   the head of it, white headlines, paper-coloured numbers, bars and
+   kickers, no red on the dark, and the same signature to close on. What
+   it cannot have is the film: the round-up is type and nothing else (no
+   photograph moves in it, and nobody speaks), so under it is warm light
+   drifting slowly across a dark ground, where a Reel has its clip blurred. */
+const RU_FULL={ paper:'#F4F1EA', ink:'#14110E', white:'#FFFFFF', cream:a=>`rgba(244,241,234,${a})` };
+function ruRibbon(cx, cy, size, spacing, T) {
+  ctx.save();
+  ctx.font=`700 ${size}px '${T.mono}'`;
+  try { ctx.letterSpacing=spacing+'px'; } catch(e) {}
+  const tw=ctx.measureText('DAILYVOLEX').width, ph=Math.round(size*0.55), pv=Math.round(size*0.45);
+  const w=tw+2*ph, h=size+2*pv, r=Math.round(size*0.2), x=cx-w/2, y=cy-h/2;
+  ctx.fillStyle=RU_FULL.paper;
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); ctx.fill();
+  ctx.fillStyle=RU_FULL.ink; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('DAILYVOLEX', cx+spacing/2, cy+2);
+  ctx.restore();
+}
+function ruGround(t, W, H) {
+  const g=ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#2e211a'); g.addColorStop(0.55,'#15100d'); g.addColorStop(1,'#33231a');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // Warm light, drifting: where a Reel has its clip blurred behind it.
+  const glow=(x,y,r,c)=>{ const q=ctx.createRadialGradient(x,y,0,x,y,r); q.addColorStop(0,c); q.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=q; ctx.fillRect(0,0,W,H); };
+  glow(W*(0.3+0.12*Math.sin(t*0.21)), H*(0.28+0.06*Math.cos(t*0.17)), W*0.75, 'rgba(206,118,50,.5)');
+  glow(W*(0.75+0.1*Math.cos(t*0.15)), H*(0.72+0.07*Math.sin(t*0.19)), W*0.7, 'rgba(160,78,32,.44)');
+  glow(W*(0.5+0.2*Math.sin(t*0.11)), H*(0.5+0.1*Math.sin(t*0.13)), W*0.5, 'rgba(236,176,96,.14)');
+}
+function drawRuReelFull() {
+  const d=S.roundup, T=typeOf(), W=cv.width, H=cv.height;
+  const z=IG_SAFE['9:16'], pad=HEADLINE.gutter['9:16'];
+  const right=d.story ? W-pad : Math.round(W*(1-z.right)), maxW=right-pad;
+  const safeTop=d.story ? 250 : Math.round(H*z.top), safeBottom=Math.round(H*(1-z.bottom));
+  const t=Math.max(0, +d.t||0), cuts=d.cuts||[], n=Math.max(0, cuts.length-1);
+  const total=+d.seconds||30, intro=cuts[0] ?? total, outroAt=cuts[n] ?? total;
+  const handle=S.brand.handle || '@dailyvolex';
+  ctx.save();
+  ruGround(t, W, H);
+  ctx.textAlign='left'; ctx.textBaseline='top';
+
+  if (t<outroAt) {
+    // The head of every frame: the signature, and how far through it is.
+    ruRibbon(W/2, safeTop+10, 30, 8, T);
+    const barY=safeTop+62, gap=10, segW=n ? (maxW-gap*(n-1))/n : maxW;
+    for (let i=0;i<Math.max(n,1);i++) {
+      const x=pad+i*(segW+gap);
+      ctx.fillStyle='rgba(255,255,255,.22)'; ctx.fillRect(x, barY, segW, 6);
+      const a=n ? cuts[i] : 0, b=n ? cuts[i+1] : total;
+      const p=Math.min(Math.max((t-a)/(b-a),0),1);
+      if (p>0) { ctx.fillStyle=RU_FULL.paper; ctx.fillRect(x, barY, segW*p, 6); }
+    }
+    ctx.font=`600 24px '${T.mono}'`;
+    ctx.fillStyle=RU_FULL.cream(.8);
+    try { ctx.letterSpacing='2px'; } catch(e) {}
+    ctx.textAlign='right'; ctx.fillText((d.date||'').toUpperCase(), right, barY+26); ctx.textAlign='left';
+    try { ctx.letterSpacing='0px'; } catch(e) {}
+  }
+  const bandTop=safeTop+170, bandBottom=safeBottom-40;
+  const shade=()=>{ ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=24; ctx.shadowOffsetY=3; };
+  const plain=()=>{ ctx.shadowColor='transparent'; ctx.shadowBlur=0; ctx.shadowOffsetY=0; };
+
+  if (t<intro) {
+    const out=ruEaseIn((t-(intro-0.32))/0.32);
+    const big=fitText('Today', maxW, 300, 160, String(T.hw), T.display);
+    const sub=`in ${Math.round(total)} seconds`;
+    const subSz=fitText(sub, maxW, 124, 60, String(T.dw), T.display);
+    const blockH=40+big*1.02+subSz*1.22+18+4+56+30;
+    const y0=Math.round(H/2-blockH/2)-out*40;
+    ctx.globalAlpha=1-out;
+    ctx.font=`700 26px '${T.mono}'`; ctx.fillStyle=RU_FULL.cream(.85);
+    ctx.fillText((d.date||'').toUpperCase(), pad, y0);
+    shade();
+    ctx.font=`${T.hw} ${big}px '${T.display}'`; ctx.fillStyle=RU_FULL.white;
+    ctx.fillText('Today', pad-Math.round(big*0.03), y0+40);
+    const subY=y0+40+Math.round(big*1.02);
+    ctx.font=`${T.dw} ${subSz}px '${T.display}'`; ctx.fillStyle=RU_FULL.paper;
+    ctx.fillText(sub, pad, subY);
+    plain();
+    const ruleY=subY+Math.round(subSz*1.22)+18;
+    ctx.fillRect(pad, ruleY, 160+(maxW-160)*ruEaseOut(t/Math.max(intro-0.4,0.4)), 4);
+    ctx.font=`600 28px '${T.mono}'`; ctx.fillStyle=RU_FULL.cream(.8);
+    ctx.fillText(`${n} STOR${n===1?'Y':'IES'}`, pad, ruleY+34);
+  } else if (t<outroAt) {
+    let i=0;
+    while (i<n-1 && t>=cuts[i+1]) i++;
+    const item=d.reel[i] || { category:'', headline:'' };
+    const u=t-cuts[i], left=cuts[i+1]-t;
+    const out=ruEaseIn((0.26-left)/0.26);
+    const numSz=230, kickGap=14, kickSz=26, headGap=40, lead=1.06;
+    const headMax=(bandBottom-bandTop)-(numSz*0.98+kickGap+kickSz+headGap);
+    let laid=_ruLaid.get('full|'+i+'|'+item.headline);
+    if (!laid) { laid=ruFit(item.headline||'', maxW, headMax, 108, 52, T.hw, T.display, lead); _ruLaid.set('full|'+i+'|'+item.headline, laid); }
+    const blockH=numSz*0.98+kickGap+kickSz+headGap+laid.lines.length*laid.sz*lead;
+    const y0=Math.round(bandTop+((bandBottom-bandTop)-blockH)*0.4)-out*34;
+    const aN=ruEaseOut(u/0.4)*(1-out);
+    ctx.globalAlpha=aN;
+    ctx.font=`${T.hw} ${numSz}px '${T.display}'`; ctx.fillStyle=RU_FULL.paper;
+    ctx.fillText(String(i+1), pad-Math.round(numSz*0.03), y0+(1-ruEaseOut(u/0.4))*26);
+    const aK=ruEaseOut((u-0.08)/0.4)*(1-out);
+    const kickY=y0+numSz*0.98+kickGap;
+    ctx.globalAlpha=aK;
+    ctx.font=`700 ${kickSz}px '${T.mono}'`; ctx.fillStyle=RU_FULL.cream(.88);
+    try { ctx.letterSpacing='3px'; } catch(e) {}
+    ctx.fillText((item.category||'').toUpperCase(), pad, kickY);
+    try { ctx.letterSpacing='0px'; } catch(e) {}
+    const headY=kickY+kickSz+headGap;
+    ctx.font=`${T.hw} ${laid.sz}px '${T.display}'`; ctx.fillStyle=RU_FULL.white;
+    shade();
+    laid.lines.forEach((l,k)=>{
+      const e=ruEaseOut((u-0.16-k*0.075)/0.46);
+      ctx.globalAlpha=e*(1-out);
+      ctx.fillText(l, pad, headY+k*laid.sz*lead+(1-e)*24);
+    });
+    plain();
+  } else {
+    /* The signature, as every Reel ends on it — and the ask, on a paper
+       card, held while somebody decides whether to send it. */
+    const u=t-outroAt;
+    const e1=ruEaseOut(u/0.45), e2=ruEaseOut((u-0.25)/0.5), e3=ruEaseOut((u-0.6)/0.6);
+    const mid=Math.round(H*0.42);
+    ctx.fillStyle='rgba(0,0,0,.18)'; ctx.fillRect(0,0,W,H);
+    ctx.globalAlpha=e1;
+    ruRibbon(W/2, mid-(1-e1)*20, 64, 16, T);
+    ctx.globalAlpha=e2;
+    ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+    ctx.font=`600 28px '${T.mono}'`; ctx.fillStyle=RU_FULL.cream(.85);
+    try { ctx.letterSpacing='5px'; } catch(e) {}
+    ctx.fillText((d.promise||'').toUpperCase(), W/2+2, mid+150);
+    try { ctx.letterSpacing='0px'; } catch(e) {}
+    ctx.font=`500 46px '${T.body}'`; ctx.fillStyle=RU_FULL.cream(.92);
+    ctx.fillText(`Follow ${handle}`, W/2, mid+232);
+    ctx.textAlign='left'; ctx.textBaseline='top';
+    if (d.share) {
+      ctx.font=`${T.dw} 48px '${T.display}'`;
+      const sl=wrapLines(d.share, maxW-60).slice(0,3), lh=62, ch=sl.length*lh+48, cy=mid+330+(1-e3)*18;
+      ctx.globalAlpha=e3;
+      ctx.save(); ctx.shadowColor='rgba(0,0,0,.32)'; ctx.shadowBlur=30; ctx.shadowOffsetY=10;
+      ctx.fillStyle='rgba(244,241,234,.96)';
+      const x=pad, w=maxW, r=18;
+      ctx.beginPath(); ctx.moveTo(x+r,cy); ctx.arcTo(x+w,cy,x+w,cy+ch,r); ctx.arcTo(x+w,cy+ch,x,cy+ch,r); ctx.arcTo(x,cy+ch,x,cy,r); ctx.arcTo(x,cy,x+w,cy,r); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle=RU_FULL.ink; ctx.font=`${T.dw} 48px '${T.display}'`;
+      sl.forEach((l,k)=>ctx.fillText(l, pad+30, cy+24+k*lh));
+    }
+  }
+  ctx.restore();
+}
+
 function drawRuReel(theme) {
+  if (S.roundup.look==='full') return drawRuReelFull();
   const d=S.roundup, T=typeOf(), W=cv.width, H=cv.height;
   const z=IG_SAFE['9:16'], pad=HEADLINE.gutter['9:16'];
   /* As a story it is covered differently from a Reel: nothing runs down
@@ -5525,6 +5676,10 @@ function applyUrlStory() {
         return i < 0 ? { category:'', headline:v } : { category:v.slice(0,i).slice(0,40), headline:v.slice(i+1) }; });
       set('seconds', v => R.seconds = Math.max(5, Math.min(90, parseFloat(v) || 30)));
       set('cuts', v => R.cuts = v.split(',').map(Number).filter(Number.isFinite).slice(0,12));
+      // The full-screen look the Reels have (the owner, 2026-12-13: "make the
+      // round-up video look the same").
+      R.look = '';
+      set('look', v => R.look = v === 'full' ? 'full' : '');
       R.t = 0;
     } else R.items = ru;
   }

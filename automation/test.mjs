@@ -6053,7 +6053,9 @@ ok('and the word above the headline follows the desk',
     return each.every(d => d >= 3.4) && each[1] === Math.max(...each);
   })());
   ok('the video is drawn as a story, not as a Reel',
-    video.params.as === 'story' && video.params.layout === 'rureel' && video.params.ratio === '9:16');
+    video.params.as === 'story' && video.params.layout === 'rureel' && video.params.ratio === '9:16'
+    // …in the Reels' full-screen look (the owner, 2026-12-13: "make the round-up video look the same").
+    && video.params.look === 'full');
   ok('a headline with a bar or a comma in it survives the trip to the page',
     R.videoSpec([st('A | B, C: “D”', 'india', 9), ...chosen], { day }).params.ruitem[0] === 'INDIA\u001fA | B, C: “D”');
 
