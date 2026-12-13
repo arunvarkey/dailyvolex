@@ -1883,7 +1883,11 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
                                      weights = null, already = [], beat = null,
                                      // What India is talking about (lib/trends.mjs,
                                      // trendingOf): a story → the trends it is.
-                                     trending = null } = {}) {
+                                     trending = null,
+                                     /* The breaking stories on offer, each as every
+                                        newsroom's headline for it, and how common each
+                                        word is across all that has been offered. */
+                                     onOffer = [], dfWide = null } = {}) {
   const ranked = rankEligible(items, { now, maxAgeHours, rejected, weights });
   const need = Math.max(2, minSources);
   /* Two independent newsrooms, for anything on the India, International,
@@ -1906,6 +1910,19 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
          has to be the desk's own subject. */
       && onItsDesk(desk, c.lead.title)
       && chosenHere.filter(x => (x.sources || 0) < 2).length < Math.max(1, Math.floor((quota[desk] || 0) / 2));
+    /* …nor a breaking story already on offer, told again. On 2026-12-13 the
+       tiger's recapture and Vinesh Phogat's court day were each on offer as
+       breaking stories and were added to the midday edition an hour or six
+       later under other headlines: a breaking story is not in the edition,
+       so the rule of one story per subject never saw it. Asked of every
+       headline of both, with how common each word is taken from all that has
+       been offered — a single edition makes "Trump" or "TMC" look rare, and
+       joined stories that only shared one (measured on every edition: nine
+       caught that way, eight of them the same story told again). */
+    if (onOffer.length && dfWide) {
+      const mine = (c.items?.length ? c.items : [c.lead]).map(i => i.title).filter(Boolean);
+      if (onOffer.some(g => oneStoryToldTwice(mine, g, dfWide))) return false;
+    }
     return (c.sources >= need || solo)
       && c.knownSources >= 1
       /* Not told already — under ANY of its newsrooms' headlines. The check

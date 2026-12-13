@@ -1413,6 +1413,23 @@ is built, tested when it is, and written up here when it lands.
    remembers is not read as something happening. Measured on 2,024
    headlines offered or posted: the three headlines of that story, and
    nothing else.
+   At 9 am, 9 added to the midday; 4 off — two of them stories already on
+   offer as breaking stories, under other headlines (the tiger to stay at
+   its rescue centre, after "recaptured alive" at 03:30; Vinesh Phogat's
+   special hearing, after the court let her compete at 08:00), a star
+   praising another's film, a preview of the Trump–Xi meeting — a line
+   that was a politician's jibe with nobody named, and a product shot.
+   *Built:* a breaking story offered in the last day is not offered again
+   in an edition (`onOffer` in `selectDesks`, gathered in shortlist.mjs):
+   a breaking story is not part of an edition, so the rule of one story
+   per subject never saw it, and the looser check against all that was
+   offered missed both (one headline wrote "HC", the other "High Court").
+   It asks `oneStoryToldTwice` of every headline of both — with how common
+   each word is taken from everything offered (`dfWide`), because one
+   edition's headlines make "Trump" or "TMC" look rare: measured so on
+   every edition, 6 of the 10 it caught that way were different stories
+   sharing one such name, and 1 of 9 the wider way (a US–Vietnam trade
+   story held to the India–Canada pact).
 
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on

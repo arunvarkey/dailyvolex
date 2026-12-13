@@ -356,6 +356,25 @@ async function main() {
   const beat = FLAG('no-beat') ? null
     : readBeat(await readJson(join(HERE, 'beat.json'), null));
 
+  /* The breaking stories on offer in the last day, each as every newsroom's
+     headline for it — not offered again in an edition under another one
+     (lib/select.mjs, selectDesks). */
+  const breakingOnOffer = [];
+  if (!breaking) {
+    const { readdir } = await import('node:fs/promises');
+    const ids = (await readdir(join(ROOT, 'data', 'editions')).catch(() => [])).filter(d => /-breaking-/.test(d));
+    for (const bid of ids) {
+      let b; try { b = await load(ROOT, bid); } catch { continue; }
+      if (!b?.builtAt || Date.now() - Date.parse(b.builtAt) > 24 * 3600000) continue;
+      for (const sec of b.sections || []) for (const st of sec.stories || []) {
+        if (st.withdrawn) continue;
+        const titles = [...new Set([st.original, st.headline, ...(st.framing?.versions || []).map(v => v.title)].filter(Boolean))];
+        if (titles.length) breakingOnOffer.push(titles);
+      }
+    }
+  }
+  const dfWide = breakingOnOffer.length ? documentFrequency(history.map(h => h.title).filter(Boolean)) : null;
+
   /* The trends that may give a story a place (lib/trends.mjs,
      liftingTrends) — not for a breaking story, which is one story offered
      for being now, whatever is trending. */
@@ -370,6 +389,8 @@ async function main() {
                              beat,
                              // What India is talking about: lib/trends.mjs.
                              trending: lifting.length ? trendingOf(lifting) : null,
+                             // The breaking stories already on offer.
+                             onOffer: breakingOnOffer, dfWide,
                              // One story per subject across the whole edition.
                              already: adding ? adding.sections.flatMap(s => s.stories || [])
                                .map(st => st.original || st.headline || st.display).filter(Boolean) : [] })

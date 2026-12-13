@@ -3971,6 +3971,27 @@ ok('so an India-desk story is never headed WORLD NEWS',
     return new Set(all).size === all.length;
   })());
 
+  /* 2026-12-13: a breaking story on offer is not offered again in an
+     edition under another headline; a story that only shares a name common
+     in the news is. */
+  {
+    const pool = [...Array.from({ length: 40 }, (_, i) => ({ title: `Trump signs order number ${i} on trade tariffs` })),
+      ...Array.from({ length: 40 }, (_, i) => ({ title: `Kerala rain closes ${i} schools across districts` })),
+      { title: 'Tiger that escaped from Vandalur rescue centre safely recaptured alive' }];
+    const dfWide = documentFrequency(pool.map(p => p.title));
+    const onOffer = [['Tiger that escaped from Vandalur rescue centre safely recaptured alive', 'Escaped Vandalur tiger recaptured after eight-day search'],
+                     ['Trump signs order on Senate funding bill to avert shutdown']];
+    const later = selectDesks([
+      ...two('Recaptured Vandalur tiger will not be exhibited, to stay at rescue centre for life', 'india', 'The Hindu', 'NDTV'),
+      ...two('Trump hosts Xi for dinner at the end of the G20 summit in Miami', 'world'),
+    ], { now: t, onOffer, dfWide });
+    const offered = later.flatMap(d => d.clusters.map(c => c.lead.title));
+    ok('a breaking story on offer is not added again under another headline — and a story sharing only a common name is',
+      !offered.some(x => /tiger/i.test(x)) && offered.some(x => /Xi for dinner/.test(x))
+      && selectDesks(two('Recaptured Vandalur tiger will not be exhibited, to stay at rescue centre for life', 'india', 'The Hindu', 'NDTV'), { now: t })
+        .flatMap(d => d.clusters).length === 1, JSON.stringify(offered));
+  }
+
   const thin = selectDesks([
     ...two('Cabinet approves a port expansion scheme for the east coast', 'india', 'The Hindu', 'NDTV'),
     { title: 'Governor inaugurates new bridge over the Godavari river', source: 'The Hindu',
