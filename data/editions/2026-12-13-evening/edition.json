@@ -1,0 +1,1895 @@
+{
+  "id": "2026-12-13-evening",
+  "kind": "daily",
+  "slot": "evening",
+  "builtAt": "2026-12-13T12:02:18.223Z",
+  "pool": 1922,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it",
+    "gnews-wire: HTTP 429",
+    "gnews-entertainment: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1922,
+    "published": 11,
+    "refused": 1141,
+    "consideredNotChosen": 770,
+    "byRule": {
+      "older than the window": {
+        "count": 782,
+        "samples": [
+          {
+            "title": "500 applications and no luck: A top student's battle to find a job in China",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgium's prime minister resigns after failed budget negotiations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ex-Catalan president renews independence call after returning to Spain from exile",
+            "source": "BBC News"
+          },
+          {
+            "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
+            "source": "BBC News"
+          },
+          {
+            "title": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque",
+            "source": "BBC News"
+          },
+          {
+            "title": "Gotye sues Doechii over sample from Somebody That I Used To Know",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 211,
+        "samples": [
+          {
+            "title": "'It was never my intention to be patriarchal': Karan Johar on Kabhi Khushi Kabhie Gham at 25",
+            "source": "BBC News"
+          },
+          {
+            "title": "Judge deals blow to Trump's Washington golf course project",
+            "source": "Reuters"
+          },
+          {
+            "title": "More than just a game? Ukrainian brings defence of Kyiv's skies to computer screens",
+            "source": "Reuters"
+          },
+          {
+            "title": "For angry Gen Z, only one thing seems certain: more trouble ahead",
+            "source": "Reuters"
+          },
+          {
+            "title": "Cyber Hornet S&P 500 & Bitcoin 75/25 Strategy ETF (BBB.O)",
+            "source": "Reuters"
+          },
+          {
+            "title": "Moon Environment Technology Co Ltd (000811.SZ)",
+            "source": "Reuters"
+          },
+          {
+            "title": "OZ.V - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "Bank of America Corp (BML_pl)",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "not news": {
+        "count": 60,
+        "samples": [
+          {
+            "title": "What we know about the deadly Serbia factory blast",
+            "source": "BBC News"
+          },
+          {
+            "title": "Protest against Israel’s new government leads to arrests, and more Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Houthis say Saudi strike killed 6 children, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "LIVE: Arsenal vs Bournemouth – Premier League",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Photos: Drought and war leave Darfur struggling for survival",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Death toll rises to 13 as Serbia seeks causes of deadly blast at explosive factory – latest updates",
+            "source": "The Guardian"
+          },
+          {
+            "title": "News in Pics | December 13, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Video: Israel's Ben Gvir Sprayed With Water Cannon During Tel Aviv Protest",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 37,
+        "samples": [
+          {
+            "title": "Reuters",
+            "source": "Reuters"
+          },
+          {
+            "title": "plex.l",
+            "source": "Reuters"
+          },
+          {
+            "title": "plex.l",
+            "source": "Reuters"
+          },
+          {
+            "title": "TPR.ZY",
+            "source": "Reuters"
+          },
+          {
+            "title": "Black Bird Biotech Inc",
+            "source": "Reuters"
+          },
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "NHL Scores, News & Stats",
+            "source": "AP News"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 19,
+        "samples": [
+          {
+            "title": "PM Modi inaugurates Micron Technology’s Semiconductor plant at Sanand in Gujarat",
+            "source": "News On AIR"
+          },
+          {
+            "title": "BJP-JD (S) government in Karnataka will introduce value-based education system, says Union Minister Kumaraswamy",
+            "source": "The Hindu"
+          },
+          {
+            "title": "'Looking Forward To A Win-Win Deal': Piyush Goyal On India-US Trade Pact",
+            "source": "NDTV"
+          },
+          {
+            "title": "Expecting a win-win deal: Piyush Goyal on India-US trade agreement",
+            "source": "The Tribune"
+          },
+          {
+            "title": "“Consensus on verge of being reached on almost all issues”: Piyush Goyal on India-US trade deal",
+            "source": "The Tribune"
+          },
+          {
+            "title": "India-Canada trade pact to boost potash imports, ensure reliable supply for agriculture: Piyush Goyal",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "'Pak drones were phuljhari': Rajnath, Yogi launch India's first military drone tech hub",
+            "source": "Times of India"
+          },
+          {
+            "title": "Rajnath Singh, UP CM launch military drone technology hub at IIT Kanpur",
+            "source": "Business Standard"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Wash, iron, fold, deliver: inside the laundry industry’s second coming",
+            "source": "Mint"
+          },
+          {
+            "title": "Russia Now Has Sarmat Missile System on Combat Duty, Putin Says",
+            "source": "Mint"
+          },
+          {
+            "title": "IT system outage: What DGCA told airlines on dealing with possible disruptions — ‘Inform within two hours’",
+            "source": "Mint"
+          },
+          {
+            "title": "Yogi Adityanath launches Rani Lakshmibai Scooty Scheme ahead of UP Election 2027: Benefits, eligibility and more",
+            "source": "Mint"
+          },
+          {
+            "title": "Putin Set Out to Capture Ukraine, Now Hes Trying to Destroy It",
+            "source": "Mint"
+          },
+          {
+            "title": "Mumbai air pollution: BMC flags Pod Taxi construction in BKC, seeks temporary work halt",
+            "source": "Mint"
+          },
+          {
+            "title": "UP school holiday on December 14: Are colleges, banks, govt offices shut on Monday? All you need to know",
+            "source": "Mint"
+          },
+          {
+            "title": "He almost rejected SpaceX's offer: How Sanjeev Sharma went from Indian Railways to the US space industry",
+            "source": "Mint"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "A Hong Kong university degree should not depend on future conduct",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "What Quad’s maritime drill under its banner means for Asia-Pacific security",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "How Rs 25,000 file can unlock your phone and clean out your savings",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Knowledge Nugget | What does the UN High Seas Treaty ratified by India mean?",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Why Nigerian voters and politicians must put health funding top of the election issues",
+            "source": "The Conversation"
+          },
+          {
+            "title": "Newly Married This December? 5 Sexual Health Myths You Should Stop Believing",
+            "source": "News18"
+          },
+          {
+            "title": "Should Liverpool be concerned about a lack of goals at home?",
+            "source": "BBC Sport"
+          },
+          {
+            "title": "What Mitchell Marsh’s IPL retirement means for LSG and the league",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Beyond Trade Deal, AI And High-Tech Core To India-US Ties: Envoy To NDTV",
+            "source": "NDTV"
+          },
+          {
+            "title": "Beyond Trade Deal, AI And High-Tech Core To India-US Ties: Envoy To NDTV",
+            "source": "NDTV"
+          },
+          {
+            "title": "India-Canada Trade Deal Protects Farmers, Doesn’t Touch Dairy Products: Piyush Goyal To News18",
+            "source": "News18"
+          },
+          {
+            "title": "NDTV Profit Live TV: Watch Live Business News, Stock Market Live TV, Free Live News Streaming",
+            "source": "NDTV Profit"
+          },
+          {
+            "title": "PHASE 1 OF TICKET SALES TO ICC MEN’S CRICKET WORLD CUP 2027 OPENS ON 14 DECEMBER",
+            "source": "ICC"
+          },
+          {
+            "title": "ICC Cricket World Cup Qualifier Play-off 2026: Day 8 wrap",
+            "source": "ICC"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Defence minister Rajnath Singh launches India's first military drone technology hub at IIT Kanpur, calls",
+            "source": "The Times of India"
+          },
+          {
+            "title": "India, Canada announce 5 education and mobility agreements; joint research, dual degrees and visa facilit",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Quote of the day by Sergey Brin: “If what we are doing is not seen by some people as science fiction, it'",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Guru Randhawa gives fans a scare as he crash-lands at Delhi concert; video goes viral",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Mohit Raina's cryptic response to rumours of playing Lord Shiva in Ramayana Part 2 has fans intrigued",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Keralam health minister urges doctors to call off proposed strike from December 18",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Gambhir’s private war on cricket’s stars is foolhardy. Team India must be saved from his fury",
+            "source": "ThePrint"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet Mohit Raj: From actor and content creator to Hindutva influencer and ‘saint’",
+            "source": "Alt News"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 29,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 15,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 2,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 0,
+    "gnews-newsminute": 14,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 39,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 26,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 0,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 22,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 9,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Violent protests, arson in Udaipur after 20-year-old allegedly stabbed to death in road-rage incident",
+          "display": "Violent protests, arson in Udaipur after 20-year-old allegedly stabbed to death in road-rage incident",
+          "original": "Violent protests, arson in Udaipur after 20-year-old allegedly stabbed to death in road-rage incident",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Violent protests, arson in Udaipur after 20-year-old allegedly stabbed to death in road-rage incident",
+                "link": "https://www.hindustantimes.com/india-news/violent-protests-arson-in-udaipur-after-20-year-old-allegedly-stabbed-to-death-in-road-rage-incident-101797158252588.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "20-year-old stabbed to death in Udaipur road rage; protests erupt",
+                "link": "https://timesofindia.indiatimes.com/city/udaipur/20-year-old-stabbed-to-death-in-udaipur-road-rage-protests-erupt-markets-shut-stones-hurled/articleshow/136698912.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “20-year-old stabbed to death in Udaipur road rage; protests erupt”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Hindustan Times",
+          "sourceNames": [
+            "Times of India",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "protest"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/violent-protests-arson-in-udaipur-after-20-year-old-allegedly-stabbed-to-death-in-road-rage-incident-101797158252588.html",
+          "summary": "Rahul Gayari died at MB Hospital on Saturday after five people allegedly attacked him with knives and an iron rod following a dispute at Bekni bridge.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Rahul Gayari died at MB Hospital on Saturday after five people allegedly attacked him with knives and an iron rod following a dispute at Bekni bridge.",
+            "Police arrested four people and detained a minor on Sunday.",
+            "His family refused his body as protesters demanded punishment and demolition of the accused’s homes."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/13/1600x900/Image_1797158479272_62JP_1797158487658_1vid_37ba871b-3108-4518-ab36-0e4a89e62989_rzkB.jpg",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/city/udaipur/20-year-old-stabbed-to-death-in-udaipur-road-rage-protests-erupt-markets-shut-stones-hurled/articleshow/136698912.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136699035,imgsize-1294072.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/violent-protests-arson-in-udaipur-after-20-year-old-allegedly-stabbed-to-death-in-road-rage-incident-101797158252588.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/13/1600x900/Image_1797158479272_62JP_1797158487658_1vid_37ba871b-3108-4518-ab36-0e4a89e62989_rzkB.jpg"
+            }
+          ],
+          "published": "2026-12-13T11:12:54.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 15.65,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/city/udaipur/20-year-old-stabbed-to-death-in-udaipur-road-rage-protests-erupt-markets-shut-stones-hurled/articleshow/136698912.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136699035,imgsize-1294072.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Violent protests, arson in Udaipur after 20-year-old allegedly stabbed to death in road-rage incident”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "India-Canada trade deal will boost exports, generate employment: BJP",
+          "display": "India-Canada trade deal will boost exports, generate employment: BJP",
+          "original": "India-Canada trade deal will boost exports, generate employment: BJP",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The New Indian Express",
+                "title": "India-Canada trade deal will boost exports, generate employment: BJP",
+                "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdmFYeDRuXzBRQm1kbjBJb1VQTDAyaWQ5R01MVUQzWHY4M043SmJJUklJV2p5V0c1bUxHVHVQbmJGQlFtRE1vVnVsMDN5TDFRWUtYSUpxb0pZMHVHRTdZdTNucmFnS041TzRpOTJjTjJXUFVUbFJONzY5WTJfUFhxdm12TUNmWkdJQUY2cmxZMjMxM2VzTDJFZ1BmUEE5UkdoSGFZdzROQTZFeDdHRnJzX3hHb0IzdjZUTnI00gHIAUFVX3lxTFBlN2Nybm41SG9UcEJEZnJseWUtQTNsYlV4VEh2UGN3blFXLUZQQUdTWkJLZmxxZWlWall4bUlMd1R6VUxVTUUzcGYxcVJQSXRWUG1HdzlzczExSVFTREtfYkxGVnlMLWxZS3k5RkNDTGkxeTJLSzQ0aXUzVXBrcUQ4cVB3Q3Fpc21TRUNPQk80a3BvbjZENGM5bHFNTGctcjZBM3RpT1ZiWTlER2RKMmllcWx4U1AyWHYwS0ZqbElVdXhNSlhKWEU3?oc=5",
+                "owner": "Express Publications (Madurai)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Business Standard",
+                "title": "India-Canada trade deal to boost exports, jobs, protect farmers: BJP",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZ1BaTi1sNDV4SDhjM1RScDJiWnVuZVYwaWxIU2pYa1dwejFqc3ZLaDF1QUx6U1k5cjI3eGtSZ3g0aVctWmRGSzBrS2FZT2dFYktPRGJDb1ZJcGstaS0yaVR1VE9yRmZOWlZZbE9oU3JKeWpTaUw1TUduTjBrSm1XQU5JNTQzSzZjVE1IN25xOTZOMlJtXzFaOC1vNXZua2dpRUp6SE4yYzgzRnRoWHpXaXludEdSNzlWdzZCX0pldmF3VkNNQzE2a29UNmLSAdIBQVVfeXFMTmozd2lVYWg5NG9PUllYOHFXYVlYVTR4RkNqX0taM2Z1U2lJYnFoYjltZnZITnE0d3Q5S1NsNVg4V3E4X3VoQl9jbW13VVRjanJCYVdiQ2FLVVVZMUNPRFU3cVVNczZiYlBvX2FHQmdmemlsdF9nTFBwb19PSWV3Nk5VZVRxYkhhR2xuT1pReHQ0d3ZxNXo3eWxRUTgzcmsxWW92QjVVUUY5Yk1zLU9YNkdqMWxla3EtX2JUc2tEMGsya0cxSkl4a3p0a3A0WUxCNjdB?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The New Indian Express · Business Standard",
+          "sourceNames": [
+            "The New Indian Express",
+            "Business Standard"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Express Publications (Madurai)",
+            "Business Standard Pvt Ltd"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdmFYeDRuXzBRQm1kbjBJb1VQTDAyaWQ5R01MVUQzWHY4M043SmJJUklJV2p5V0c1bUxHVHVQbmJGQlFtRE1vVnVsMDN5TDFRWUtYSUpxb0pZMHVHRTdZdTNucmFnS041TzRpOTJjTjJXUFVUbFJONzY5WTJfUFhxdm12TUNmWkdJQUY2cmxZMjMxM2VzTDJFZ1BmUEE5UkdoSGFZdzROQTZFeDdHRnJzX3hHb0IzdjZUTnI00gHIAUFVX3lxTFBlN2Nybm41SG9UcEJEZnJseWUtQTNsYlV4VEh2UGN3blFXLUZQQUdTWkJLZmxxZWlWall4bUlMd1R6VUxVTUUzcGYxcVJQSXRWUG1HdzlzczExSVFTREtfYkxGVnlMLWxZS3k5RkNDTGkxeTJLSzQ0aXUzVXBrcUQ4cVB3Q3Fpc21TRUNPQk80a3BvbjZENGM5bHFNTGctcjZBM3RpT1ZiWTlER2RKMmllcWx4U1AyWHYwS0ZqbElVdXhNSlhKWEU3?oc=5",
+          "summary": "Addressing a press conference, BJP national spokesperson Sudhanshu Trivedi said negotiations on the agreement had concluded after nearly a decade during Prime Minister Narendra Modi's visit to Canada.",
+          "summaryFrom": "article",
+          "details": [
+            "Addressing a press conference, BJP national spokesperson Sudhanshu Trivedi said negotiations on the agreement had concluded after nearly a decade during Prime Minister Narendra Modi's visit to Canada.",
+            "He added that Indian industries, particularly labour-intensive sectors, would benefit significantly from the agreement.",
+            "Trivedi said Indian exports would get zero-duty access across 97.7% of Canada's tariff lines, covering 99.64% of trade value."
+          ],
+          "readFrom": "The New Indian Express",
+          "more": [
+            [
+              "The Rajya Sabha MP said Indian agricultural products, including dairy, apples, poultry, meat, nuts, tea, coffee, sugar, spices and honey, have been kept outside the deal, protecting farmers' interests.",
+              "Indian students represent the largest group of international students in Canada, with an estimated 3,92,810 of them studying in that country as of December 31, 2024."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdmFYeDRuXzBRQm1kbjBJb1VQTDAyaWQ5R01MVUQzWHY4M043SmJJUklJV2p5V0c1bUxHVHVQbmJGQlFtRE1vVnVsMDN5TDFRWUtYSUpxb0pZMHVHRTdZdTNucmFnS041TzRpOTJjTjJXUFVUbFJONzY5WTJfUFhxdm12TUNmWkdJQUY2cmxZMjMxM2VzTDJFZ1BmUEE5UkdoSGFZdzROQTZFeDdHRnJzX3hHb0IzdjZUTnI00gHIAUFVX3lxTFBlN2Nybm41SG9UcEJEZnJseWUtQTNsYlV4VEh2UGN3blFXLUZQQUdTWkJLZmxxZWlWall4bUlMd1R6VUxVTUUzcGYxcVJQSXRWUG1HdzlzczExSVFTREtfYkxGVnlMLWxZS3k5RkNDTGkxeTJLSzQ0aXUzVXBrcUQ4cVB3Q3Fpc21TRUNPQk80a3BvbjZENGM5bHFNTGctcjZBM3RpT1ZiWTlER2RKMmllcWx4U1AyWHYwS0ZqbElVdXhNSlhKWEU3?oc=5",
+              "source": "The New Indian Express",
+              "feedImage": null,
+              "article": "https://www.newindianexpress.com/india/2026/Dec/13/india-canada-trade-deal-will-boost-exports-generate-employment-bjp-2"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZ1BaTi1sNDV4SDhjM1RScDJiWnVuZVYwaWxIU2pYa1dwejFqc3ZLaDF1QUx6U1k5cjI3eGtSZ3g0aVctWmRGSzBrS2FZT2dFYktPRGJDb1ZJcGstaS0yaVR1VE9yRmZOWlZZbE9oU3JKeWpTaUw1TUduTjBrSm1XQU5JNTQzSzZjVE1IN25xOTZOMlJtXzFaOC1vNXZua2dpRUp6SE4yYzgzRnRoWHpXaXludEdSNzlWdzZCX0pldmF3VkNNQzE2a29UNmLSAdIBQVVfeXFMTmozd2lVYWg5NG9PUllYOHFXYVlYVTR4RkNqX0taM2Z1U2lJYnFoYjltZnZITnE0d3Q5S1NsNVg4V3E4X3VoQl9jbW13VVRjanJCYVdiQ2FLVVVZMUNPRFU3cVVNczZiYlBvX2FHQmdmemlsdF9nTFBwb19PSWV3Nk5VZVRxYkhhR2xuT1pReHQ0d3ZxNXo3eWxRUTgzcmsxWW92QjVVUUY5Yk1zLU9YNkdqMWxla3EtX2JUc2tEMGsya0cxSkl4a3p0a3A0WUxCNjdB?oc=5",
+              "source": "Business Standard",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-13T11:21:15.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 11.2,
+          "articlePhotoError": "Business Standard: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The New Indian Express",
+            "license": "publisher",
+            "pageUrl": "https://www.newindianexpress.com/india/2026/Dec/13/india-canada-trade-deal-will-boost-exports-generate-employment-bjp-2",
+            "query": "(the article)",
+            "url": "https://cf-images.assettype.com/newindianexpress%2F2026-12-13%2Ff14ot0u5%2FPM-Narendra-Modi-with-Canada-PM-Mark-Carney?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India-Canada trade deal will boost exports, generate employment: BJP”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Churches' Council Moves Supreme Court Against Madras High Court's Remarks On Christianity & Christian Institutions",
+          "display": "Churches' Council Moves Supreme Court Against Madras High Court's Remarks On Christianity & Christian Institutions",
+          "original": "Churches' Council Moves Supreme Court Against Madras High Court's Remarks On Christianity & Christian Institutions",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "LiveLaw",
+                "title": "Churches' Council Moves Supreme Court Against Madras High Court's Remarks On Christianity & Christian Institutions",
+                "link": "https://www.livelaw.in/top-stories/churches-council-moves-supreme-court-against-madras-high-courts-remarks-on-christianity-christian-institutions-562359",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Bar and Bench",
+                "title": "Churches’ body moves Supreme Court challenging Madras HC comments on Christianity and Abrahamic religions",
+                "link": "https://www.barandbench.com/news/churches-body-moves-supreme-court-challenging-madras-hc-comments-on-christianity-and-abrahamic-religions",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Live Law",
+                "title": "Churches' Council Moves Supreme Court Against Madras High Court's Remarks On Christianity & Christian...",
+                "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNbXhLZ1h2S1BvSWM0VmhVS1BOaWNSdkpBMEFmb29UdmdRZlhqSTdLX3Bpdk1RRTE0dkhBNTh4cHJpbm9oTTdHNWtyOHQzcV9xQzlsdjgwRldTWkRJTXlqZXY3OWZGRlk3ajZfYWdFTDZmVEdVVzdSQS1SSEFTSU5vQ25QaklYdm52Y1JadGpTb1EwcGJWX1d4bTdrd19lMzMwQXhuLUhlSDFtd21saFI1S1hMOVBhQkR0NnNXMjBjVE5nU1ozZ1Bvd2ZaYmZxbGYzc29FZzFJMnUxZkVFOEhGUERyYlEzdTTSAewBQVVfeXFMTUdVNzlyaTZoYzVYcXdteVlkSlZsN1FrOF9XSlMwMm92NlU0a3dFSW9mdzBqSjNJUlQ5WFV2UzIxeUdMeHdJYXM4V180RXZLM2RlLU5hV21YMEFuZU1Wam9ERnhfQXRCUHFLX1FrNDNKdW1XV08weU5wUnI2bjlTSGtSeGlvOG1CSDR6SnliSWtjZ3pzdjdRdkNpTkE1amJORlBtOU1YRWlscTVLb1pPUVR3T080MzRwOUNuUmY4N19MXzROWFBrOTV0WFBmYmVSY3ZrZFpNVWhXZmlLQnQ1Q3dabDhidnQ3cW5oRXI?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Bar and Bench states it as fact: “Churches’ body moves Supreme Court challenging Madras HC comments on Christianity and Abrahamic religions”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Live Law · LiveLaw · Bar and Bench",
+          "sourceNames": [
+            "Live Law",
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.livelaw.in/top-stories/churches-council-moves-supreme-court-against-madras-high-courts-remarks-on-christianity-christian-institutions-562359",
+          "summary": "The petitioner argued that the comments amount to hate speech against Christians in general and tend to lower the secular credentials of the judiciary.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The petitioner argued that the comments amount to hate speech against Christians in general and tend to lower the secular credentials of the judiciary."
+          ],
+          "readFrom": "LiveLaw",
+          "feedImage": "https://www.livelaw.in/h-upload/2026/01/05/644622-750x450630714-750x450600602-750x450557432-supreme-court-of-india-sc-2.webp",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNbXhLZ1h2S1BvSWM0VmhVS1BOaWNSdkpBMEFmb29UdmdRZlhqSTdLX3Bpdk1RRTE0dkhBNTh4cHJpbm9oTTdHNWtyOHQzcV9xQzlsdjgwRldTWkRJTXlqZXY3OWZGRlk3ajZfYWdFTDZmVEdVVzdSQS1SSEFTSU5vQ25QaklYdm52Y1JadGpTb1EwcGJWX1d4bTdrd19lMzMwQXhuLUhlSDFtd21saFI1S1hMOVBhQkR0NnNXMjBjVE5nU1ozZ1Bvd2ZaYmZxbGYzc29FZzFJMnUxZkVFOEhGUERyYlEzdTTSAewBQVVfeXFMTUdVNzlyaTZoYzVYcXdteVlkSlZsN1FrOF9XSlMwMm92NlU0a3dFSW9mdzBqSjNJUlQ5WFV2UzIxeUdMeHdJYXM4V180RXZLM2RlLU5hV21YMEFuZU1Wam9ERnhfQXRCUHFLX1FrNDNKdW1XV08weU5wUnI2bjlTSGtSeGlvOG1CSDR6SnliSWtjZ3pzdjdRdkNpTkE1amJORlBtOU1YRWlscTVLb1pPUVR3T080MzRwOUNuUmY4N19MXzROWFBrOTV0WFBmYmVSY3ZrZFpNVWhXZmlLQnQ1Q3dabDhidnQ3cW5oRXI?oc=5",
+              "source": "Live Law",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.livelaw.in/top-stories/churches-council-moves-supreme-court-against-madras-high-courts-remarks-on-christianity-christian-institutions-562359",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2026/01/05/644622-750x450630714-750x450600602-750x450557432-supreme-court-of-india-sc-2.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/churches-body-moves-supreme-court-challenging-madras-hc-comments-on-christianity-and-abrahamic-religions",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2025-12-31/di15ktvg/SUPREME-COURT-OF-INDIA-WEB-PAGE-1600x900-gfddd-copy.jpg"
+            }
+          ],
+          "published": "2026-12-13T09:10:55.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.55,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: Bar and Bench",
+            "license": "publisher",
+            "pageUrl": "https://www.barandbench.com/news/churches-body-moves-supreme-court-challenging-madras-hc-comments-on-christianity-and-abrahamic-religions",
+            "query": "(the feed)",
+            "url": "https://cf-images.assettype.com/barandbench/2025-12-31/di15ktvg/SUPREME-COURT-OF-INDIA-WEB-PAGE-1600x900-gfddd-copy.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Churches' Council Moves Supreme Court Against Madras High Court's Remarks On Christianity & Christian Institutions”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "‘Look In The Mirror’: Stalin Hits Back At Rahul Gandhi Over 'Betrayal' Remark After Delimitation Disagreement",
+          "display": "‘Look In The Mirror’: Stalin Hits Back At Rahul Gandhi Over 'Betrayal' Remark After Delimitation Disagreement",
+          "original": "‘Look In The Mirror’: Stalin Hits Back At Rahul Gandhi Over 'Betrayal' Remark After Delimitation Disagreement",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "‘Look In The Mirror’: Stalin Hits Back At Rahul Gandhi Over 'Betrayal' Remark After Delimitation Disagreement",
+                "link": "https://www.news18.com/india/look-in-the-mirror-stalin-hits-back-at-rahul-gandhi-over-betrayal-remark-after-delimitation-disagreement-10464978.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [
+                  "hits back"
+                ],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "'Rahul is a broken record': Stalin hits back after Congress's 'betrayal' charge",
+                "link": "https://timesofindia.indiatimes.com/india/rahul-is-a-broken-record-dmk-chief-stalin-hits-back-after-congresss-betrayal-charge/articleshow/136697142.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "hits back"
+                ],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline says “hits back” — a disagreement told as a fight. Every outlet carrying it uses wording like this."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · News18",
+          "sourceNames": [
+            "Times of India",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "the vote"
+          ],
+          "beatPick": true,
+          "link": "https://www.news18.com/india/look-in-the-mirror-stalin-hits-back-at-rahul-gandhi-over-betrayal-remark-after-delimitation-disagreement-10464978.html",
+          "summary": "MK Stalin has called Rahul Gandhi a \"broken record\" over his repeated allegations of betrayal, defending the DMK's decision to back the revised delimitation legislation.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "MK Stalin has called Rahul Gandhi a \"broken record\" over his repeated allegations of betrayal, defending the DMK's decision to back the revised delimitation legislation.",
+            "Stalin accused the Lok Sabha Leader of Opposition of repeatedly accusing the DMK of betraying Tamil Nadu, despite his party’s explanation that its decision to back the revised legislation was aimed at protecting the state’s representation in Parliament."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "In a post on X in Tamil, Stalin likened Gandhi’s remarks to a broken record and said the DMK had made its position clear.",
+              "He also questioned why the Congress leader was not seeking an explanation from Tamil Nadu Chief Minister C Joseph Vijay and his party, the Tamilaga Vettri Kazhagam (TVK).",
+              "The revised delimitation framework provides for a 50 per cent increase in Lok Sabha seats across states."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/11/4000893_1795885461334-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/india/rahul-is-a-broken-record-dmk-chief-stalin-hits-back-after-congresss-betrayal-charge/articleshow/136697142.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136697423,imgsize-759375.cms"
+            },
+            {
+              "link": "https://www.news18.com/india/look-in-the-mirror-stalin-hits-back-at-rahul-gandhi-over-betrayal-remark-after-delimitation-disagreement-10464978.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/11/4000893_1795885461334-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-13T10:51:17.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/rahul-is-a-broken-record-dmk-chief-stalin-hits-back-after-congresss-betrayal-charge/articleshow/136697142.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136697423,imgsize-759375.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Look In The Mirror’: Stalin Hits Back At Rahul Gandhi Over 'Betrayal' Remark After Delimitation Disagreement”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Mamata rejects Adhikari’s claim on her house being built on port land, shows documents",
+          "display": "Mamata rejects Adhikari’s claim on her house being built on port land, shows documents",
+          "original": "Mamata rejects Adhikari’s claim on her house being built on port land, shows documents",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Mamata rejects Adhikari’s claim on her house being built on port land, shows documents",
+                "link": "https://www.hindustantimes.com/india-news/mamata-rejects-adhikari-s-claim-on-her-house-being-built-on-port-land-shows-documents-101797162357674.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Mamata Banerjee dismisses CM's claim that her house's on port land, shows documents to media",
+                "link": "https://www.deccanherald.com/india/west-bengal/mamata-banerjee-dismisses-cms-claim-that-her-houses-on-port-land-shows-documents-to-media-4252578",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Deccan Herald",
+          "sourceNames": [
+            "Hindustan Times",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/india-news/mamata-rejects-adhikari-s-claim-on-her-house-being-built-on-port-land-shows-documents-101797162357674.html",
+          "summary": "On Saturday, CM Suvendu Adhikari told the media that Mamata Banerjee had illegally occupied the land",
+          "summaryFrom": "standfirst",
+          "details": [
+            "On Saturday, CM Suvendu Adhikari told the media that Mamata Banerjee had illegally occupied the land",
+            "Adhikari maintained his stand after Banerjee refuted him on Sunday.",
+            "He alleged that Banerjee could have prepared land records after coming to power in Bengal for the first time in 2011."
+          ],
+          "readFrom": "Hindustan Times",
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/13/1600x900/logo/Mamata-Banerjee-displays-property-and-tax-document_1797162349861_cWfq.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/mamata-rejects-adhikari-s-claim-on-her-house-being-built-on-port-land-shows-documents-101797162357674.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/13/1600x900/logo/Mamata-Banerjee-displays-property-and-tax-document_1797162349861_cWfq.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/west-bengal/mamata-banerjee-dismisses-cms-claim-that-her-houses-on-port-land-shows-documents-to-media-4252578",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2025-07-15/nrm2759e/Mamata%20Banerjee.jpg"
+            }
+          ],
+          "published": "2026-12-13T11:45:57.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.25,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: Deccan Herald",
+            "license": "publisher",
+            "pageUrl": "https://www.deccanherald.com/india/west-bengal/mamata-banerjee-dismisses-cms-claim-that-her-houses-on-port-land-shows-documents-to-media-4252578",
+            "query": "(the feed)",
+            "url": "https://cf-images.assettype.com/deccanherald/2025-07-15/nrm2759e/Mamata%20Banerjee.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mamata rejects Adhikari’s claim on her house being built on port land, shows documents”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "BJP govt in Haryana ignoring health sector, people suffering due to shortage of doctors: MP Kumari Selja",
+          "display": "BJP govt in Haryana ignoring health sector, people suffering due to shortage of doctors: MP Kumari Selja",
+          "original": "BJP govt in Haryana ignoring health sector, people suffering due to shortage of doctors: MP Kumari Selja",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "BJP govt in Haryana ignoring health sector, people suffering due to shortage of doctors: MP Kumari Selja",
+                "link": "https://www.deccanherald.com/india/haryana/bjp-govt-in-haryana-ignoring-health-sector-people-suffering-due-to-shortage-of-doctors-mp-kumari-selja-4252569",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "ThePrint",
+                "title": "BJP govt in Haryana ignoring health sector, people suffering due to shortage of doctors: Selja",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMmoza2tDRVRzMzU5UER2TGk5RW9uQVNpWE1OMGtzWThUUWtyeFZtMlRidEdfUlZvODJuMVVYMjFzV0NRbVUxbm5HcGFMU2VkWUNuSzR2V2RXSzlubDg3RnNmSm5JWXI4VkxBc21YdUh0blNvY3FscHJQaFlHTnVfazZyVnRueWRmSk5qeVp4MEdCY0diOW1iU0xoVzVRSXhja1JXcjVnQmJNRFNUWHBhWmp3cFJWMXltNTJHSjQ5QlRqZEYwS0HSAcsBQVVfeXFMTkpKSlNMODlBYTAzVExJZ1MtY2NSRFlVMUhjOFVNaWEtM2EzZUFXNGVudm13bGRnZlpCWHNxdGgwd0VUQjhyOEdRVzVGa3ktSXV6QWhoWWxmU0dsZTItYV9wMnp5aVJ3UU1CV25KTFNPaFo3V3JobDNOa3oxRS1rQ3hCdU0yY2tzR2NsQzFpaVRDeXdkN241emdpQ3psUzZ1ZkJHdHdqV2RiLWxqNHQzX3dvSFBzQ2Q1SkVUU0FuZjNyM19qXzZTSGlJQjQ?oc=5",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Deccan Herald · ThePrint",
+          "sourceNames": [
+            "Deccan Herald",
+            "ThePrint"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Printers (Mysore)",
+            "Printline Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/haryana/bjp-govt-in-haryana-ignoring-health-sector-people-suffering-due-to-shortage-of-doctors-mp-kumari-selja-4252569",
+          "summary": "Health sector crisis: Congress MP Kumari Selja criticises the BJP government in Haryana over severe doctor shortages and vacant medical posts.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Health sector crisis: Congress MP Kumari Selja criticises the BJP government in Haryana over severe doctor shortages and vacant medical posts.",
+            "Congress leader and Sirsa MP Kumari Selja on Sunday said the \"poor\" state of Haryana's healthcare system has exposed the government's claims of development and good governance.",
+            "The former Union Minister said 12 districts in Haryana do not have regular civil surgeons, while government hospitals in eight districts were functioning without regular Principal Medical Officers."
+          ],
+          "readFrom": "Deccan Herald",
+          "more": [
+            [
+              "\"The file relating to the promotion of senior officials has reportedly also been pending with the government for nearly three months,\" the Congress general secretary claimed in a statement.",
+              "Selja asked the government to disclose how many of these vacancies had been filled during the past 10 months.",
+              "All 19 samples collected from Sirsa district following the deaths of three of its residents who had recently returned from Telangana have tested negative for Nipah virus, official sources said on Saturday."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-13/o8aw40k5/92053930518506747261235826309671609570863759n.jpg",
+          "sources": [
+            {
+              "link": "https://www.deccanherald.com/india/haryana/bjp-govt-in-haryana-ignoring-health-sector-people-suffering-due-to-shortage-of-doctors-mp-kumari-selja-4252569",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-13/o8aw40k5/92053930518506747261235826309671609570863759n.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMmoza2tDRVRzMzU5UER2TGk5RW9uQVNpWE1OMGtzWThUUWtyeFZtMlRidEdfUlZvODJuMVVYMjFzV0NRbVUxbm5HcGFMU2VkWUNuSzR2V2RXSzlubDg3RnNmSm5JWXI4VkxBc21YdUh0blNvY3FscHJQaFlHTnVfazZyVnRueWRmSk5qeVp4MEdCY0diOW1iU0xoVzVRSXhja1JXcjVnQmJNRFNUWHBhWmp3cFJWMXltNTJHSjQ5QlRqZEYwS0HSAcsBQVVfeXFMTkpKSlNMODlBYTAzVExJZ1MtY2NSRFlVMUhjOFVNaWEtM2EzZUFXNGVudm13bGRnZlpCWHNxdGgwd0VUQjhyOEdRVzVGa3ktSXV6QWhoWWxmU0dsZTItYV9wMnp5aVJ3UU1CV25KTFNPaFo3V3JobDNOa3oxRS1rQ3hCdU0yY2tzR2NsQzFpaVRDeXdkN241emdpQ3psUzZ1ZkJHdHdqV2RiLWxqNHQzX3dvSFBzQ2Q1SkVUU0FuZjNyM19qXzZTSGlJQjQ?oc=5",
+              "source": "ThePrint",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-13T09:40:31.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.05,
+          "articlePhotoError": "ThePrint: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: Deccan Herald",
+            "license": "publisher",
+            "pageUrl": "https://www.deccanherald.com/india/haryana/bjp-govt-in-haryana-ignoring-health-sector-people-suffering-due-to-shortage-of-doctors-mp-kumari-selja-4252569",
+            "query": "(the feed)",
+            "url": "https://media.assettype.com/deccanherald%2F2026-12-13%2Fo8aw40k5%2F92053930518506747261235826309671609570863759n.jpg?rect=0%2C2%2C754%2C396&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “BJP govt in Haryana ignoring health sector, people suffering due to shortage of doctors: MP Kumari Selja”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "‘Who is he to decide?’: SP hits back at Imran Masood's ‘Congress may go solo’ remark if UP seat-sharing talks fail",
+          "display": "‘Who is he to decide?’: SP hits back at Imran Masood's ‘Congress may go solo’ remark if UP seat-sharing talks fail",
+          "original": "‘Who is he to decide?’: SP hits back at Imran Masood's ‘Congress may go solo’ remark if UP seat-sharing talks fail",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "‘Who is he to decide?’: SP hits back at Imran Masood's ‘Congress may go solo’ remark if UP seat-sharing talks fail",
+                "link": "https://www.hindustantimes.com/india-news/who-is-he-to-decide-sp-hits-back-at-imran-masoods-congress-may-go-solo-remark-if-up-seat-sharing-talks-fail-101797151338746.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [
+                  "hits back"
+                ],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "UP Polls 2027: Congress's Imran Masood Warns Of Going Solo If Seat-Sharing Talks Fail, SP Hits Back",
+                "link": "https://www.news18.com/india/congress-samajwadi-party-alliance-row-imran-masood-solo-contest-up-elections-2027-ws-l-10464643.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "hits back"
+                ],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline says “hits back” — a disagreement told as a fight. Every outlet carrying it uses wording like this."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · News18",
+          "sourceNames": [
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/india-news/who-is-he-to-decide-sp-hits-back-at-imran-masoods-congress-may-go-solo-remark-if-up-seat-sharing-talks-fail-101797151338746.html",
+          "summary": "SP spokesperson Fakhrul Hasan Chand described his statements as “irresponsible” and said decisions on the Congress's strategy rested with its leadership.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "SP spokesperson Fakhrul Hasan Chand described his statements as “irresponsible” and said decisions on the Congress's strategy rested with its leadership.",
+            "The Samajwadi Party (SP) on Sunday rejected Congress MP Imran Masood's suggestion that the Congress could contest the 2027 Uttar Pradesh Assembly elections on its own if seat-sharing talks with the SP fail.",
+            "The party maintained that the alliance with the Congress would remain in place."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Masood had said on Saturday that the Congress was making efforts to reach an agreement with the SP for the elections but would enter the electoral contest independently if the negotiations failed.",
+              "Rejecting reports that his party was unwilling to accept the 26 seats reportedly offered by the SP, Masood said discussions could not be confined to that number.",
+              "The Congress had initially sought 181 seats before bringing down its demand to around 120, while the SP reportedly offered 26 seats."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/13/1600x900/logo/Imraan_Masood_1784892802418_1784892809987_90eebb71-4245-43da-a845-091be68046c9_1797152240419_nTqs_d484fb18-2790-4701-9a75-a0ef6d0d2fc9_S1YC.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/who-is-he-to-decide-sp-hits-back-at-imran-masoods-congress-may-go-solo-remark-if-up-seat-sharing-talks-fail-101797151338746.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/13/1600x900/logo/Imraan_Masood_1784892802418_1784892809987_90eebb71-4245-43da-a845-091be68046c9_1797152240419_nTqs_d484fb18-2790-4701-9a75-a0ef6d0d2fc9_S1YC.jpg"
+            },
+            {
+              "link": "https://www.news18.com/india/congress-samajwadi-party-alliance-row-imran-masood-solo-contest-up-elections-2027-ws-l-10464643.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-13-Dec-2026-11-34-AM-8079-2026-12-ffae62634d3a4fcc88a8e89746542903-1200x800.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQXJrMm55d2RZczFsNnItS2lQcjJDTkVONVBBZEFyVV9DZW1TNmVIMzVDT3A0QmtYRXJWbDF1X2lLSTF6SUhXbEpXaVlWMVIwcUt3TVNkZnNTcHV6emctZnROaXhLMHVjVkdXVXlYOUdmcnpObXRBNXlTa2wzVlAzZGM2VVhQb2hVZUVVbDVycjZRRjFuTDdGWnNiSF9VNTR0NlJyV0h3eTM3aDdpaTVmVXA1RHZfX3dKbExENE9RdG16aUlqNGZ0VNIBzgFBVV95cUxObDJXZ21uanNCRFZfWkhRaVAwM2dVT2lmNlE3SHJ2NS1nS09mREtidjhna3JoY3pCRVhodVphVE5LVkROQTVpX1VJU3d1b09RZGJLSXBLaEhTZXgtOWd6azUtVXB3YTluSGdSR1dtaVZ5d1VWT0xLQjJsS2RzNGdxQWFYY0xYUHo2RHZoeC1TNUFTdnN3QVV0RUdqLUlRVGZCSmNhcGlkUS0zYjM5dVdHdjk2S3hrWjk5ZXNLalVaWG9SdnlSSUVPeVVQTVcxUQ?oc=5",
+              "source": "News18",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-13T09:15:54.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.95,
+          "photo": {
+            "path": "work/photos/india/photo-india-8.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/congress-samajwadi-party-alliance-row-imran-masood-solo-contest-up-elections-2027-ws-l-10464643.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-13-Dec-2026-11-34-AM-8079-2026-12-ffae62634d3a4fcc88a8e89746542903-1200x800.jpg",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Who is he to decide?’: SP hits back at Imran Masood's ‘Congress may go solo’ remark if UP seat-sharing talks fail”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Violent protests, arson in Udaipur after 20-year-old allegedly stabbed to death in road-rage incident",
+          "files": [
+            "data/editions/2026-12-13-evening/india/1/slide-1.jpg",
+            "data/editions/2026-12-13-evening/india/1/slide-2.jpg",
+            "data/editions/2026-12-13-evening/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-evening/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-evening/india/1/alt.json",
+          "caption": "data/editions/2026-12-13-evening/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "India-Canada trade deal will boost exports, generate employment: BJP",
+          "files": [
+            "data/editions/2026-12-13-evening/india/2/slide-1.jpg",
+            "data/editions/2026-12-13-evening/india/2/slide-2.jpg",
+            "data/editions/2026-12-13-evening/india/2/slide-3.jpg",
+            "data/editions/2026-12-13-evening/india/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-evening/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-evening/india/2/alt.json",
+          "caption": "data/editions/2026-12-13-evening/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Churches' Council Moves Supreme Court Against Madras High Court's Remarks On Christianity & Christian Institutions",
+          "files": [
+            "data/editions/2026-12-13-evening/india/3/slide-1.jpg",
+            "data/editions/2026-12-13-evening/india/3/slide-2.jpg",
+            "data/editions/2026-12-13-evening/india/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-evening/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-evening/india/3/alt.json",
+          "caption": "data/editions/2026-12-13-evening/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "‘Look In The Mirror’: Stalin Hits Back At Rahul Gandhi Over 'Betrayal' Remark After Delimitation Disagreement",
+          "files": [
+            "data/editions/2026-12-13-evening/india/4/slide-1.jpg",
+            "data/editions/2026-12-13-evening/india/4/slide-2.jpg",
+            "data/editions/2026-12-13-evening/india/4/slide-3.jpg",
+            "data/editions/2026-12-13-evening/india/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-evening/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-evening/india/4/alt.json",
+          "caption": "data/editions/2026-12-13-evening/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Mamata rejects Adhikari’s claim on her house being built on port land, shows documents",
+          "files": [
+            "data/editions/2026-12-13-evening/india/5/slide-1.jpg",
+            "data/editions/2026-12-13-evening/india/5/slide-2.jpg",
+            "data/editions/2026-12-13-evening/india/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-evening/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-evening/india/5/alt.json",
+          "caption": "data/editions/2026-12-13-evening/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "BJP govt in Haryana ignoring health sector, people suffering due to shortage of doctors: MP Kumari Selja",
+          "files": [
+            "data/editions/2026-12-13-evening/india/6/slide-1.jpg",
+            "data/editions/2026-12-13-evening/india/6/slide-2.jpg",
+            "data/editions/2026-12-13-evening/india/6/slide-3.jpg",
+            "data/editions/2026-12-13-evening/india/6/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-evening/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-evening/india/6/alt.json",
+          "caption": "data/editions/2026-12-13-evening/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "‘Who is he to decide?’: SP hits back at Imran Masood's ‘Congress may go solo’ remark if UP seat-sharing talks fail",
+          "files": [
+            "data/editions/2026-12-13-evening/india/7/slide-1.jpg",
+            "data/editions/2026-12-13-evening/india/7/slide-2.jpg",
+            "data/editions/2026-12-13-evening/india/7/slide-3.jpg",
+            "data/editions/2026-12-13-evening/india/7/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-evening/india/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-evening/india/7/alt.json",
+          "caption": "data/editions/2026-12-13-evening/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Republicans win last two House seats of midterms following Louisiana runoffs",
+          "display": "Republicans win last two House seats of midterms following Louisiana runoffs",
+          "original": "Republicans win last two House seats of midterms following Louisiana runoffs",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC News",
+                "title": "Republicans win last two House seats of midterms following Louisiana runoffs",
+                "link": "https://www.bbc.co.uk/news/articles/cky86e85y1p2o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Republicans win Louisiana runoffs to settle final balance in US House",
+                "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeHZyb1pKUjJrUFdoeE00QTgxRmxSaHJfVFBLRnRCOTAtLWdCQ3NKWU9ubnhnUUpRMzJzQlRPOVhvbUtMRVpISGFZM1NweWdGdmpITUVFVHpHdGhDOUo0eWpQanRhUWRvRHlZUWR3N2w4dkk2UVVwRjJfSkpJTXQtVHZPenZRaHBDY0t0MF9qN2VIS0x3X1VR?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Republicans win 2 Louisiana runoffs, the last US House contests of the midterms",
+                "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcGhwTzB1X0JZWXNPOTFNWkNJbGt5ejBUem5NZ2pZaEpRS0NRR0VVcVZpdWFrcU9GYnl1WktvWmcxVVlEWU5oX3JzNkw3cHhvWjlYdUt5cjZ0R29hLUZGWldxcG5qYWtQZU9WeFoyd3V5YlF5RkdLUlVBeDdQSkpHeXVGaFlMSG9qalBmSTRjd25LRlRFbzIw?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · Reuters · AP News",
+          "sourceNames": [
+            "BBC News",
+            "Reuters",
+            "AP News"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Thomson Reuters (Trust Principles)",
+            "AP (member cooperative)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "US"
+          ],
+          "fundings": [
+            "state",
+            "trust",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/cky86e85y1p2o?at_medium=RSS&at_campaign=rss",
+          "summary": "Saturday's vote was triggered after no candidate won a majority in November's midterm elections.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Saturday's vote was triggered after no candidate won a majority in November's midterm elections.",
+            "The Democrats had already secured control of the House following the national vote, with Saturday's result leaving the party with a majority of 260-175."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "The Republicans held 219 House seats before the midterms - which included one independent who voted Republican - compared to the Democrats' 214.",
+              "The Democrats also won the Senate with a majority of 56-44 after picking up a string of victories in Republican strongholds, including Texas, Ohio, and Kansas - which last elected a Democrat almost 100 years ago.",
+              "Before the 2026 midterm elections, the Republican Party held 53 seats in the Senate, while the Democrats held 45 - two seats were held by independents."
+            ]
+          ],
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d823/live/78e79aa0-f6d4-11f1-8195-9b194497d3ab.png",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cky86e85y1p2o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d823/live/78e79aa0-f6d4-11f1-8195-9b194497d3ab.png"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeHZyb1pKUjJrUFdoeE00QTgxRmxSaHJfVFBLRnRCOTAtLWdCQ3NKWU9ubnhnUUpRMzJzQlRPOVhvbUtMRVpISGFZM1NweWdGdmpITUVFVHpHdGhDOUo0eWpQanRhUWRvRHlZUWR3N2w4dkk2UVVwRjJfSkpJTXQtVHZPenZRaHBDY0t0MF9qN2VIS0x3X1VR?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOcGhwTzB1X0JZWXNPOTFNWkNJbGt5ejBUem5NZ2pZaEpRS0NRR0VVcVZpdWFrcU9GYnl1WktvWmcxVVlEWU5oX3JzNkw3cHhvWjlYdUt5cjZ0R29hLUZGWldxcG5qYWtQZU9WeFoyd3V5YlF5RkdLUlVBeDdQSkpHeXVGaFlMSG9qalBmSTRjd25LRlRFbzIw?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-13T11:33:40.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.35,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cky86e85y1p2o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/d823/live/78e79aa0-f6d4-11f1-8195-9b194497d3ab.png",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Republicans win last two House seats of midterms following Louisiana runoffs”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Republicans win last two House seats of midterms following Louisiana runoffs",
+          "files": [
+            "data/editions/2026-12-13-evening/world/1/slide-1.jpg",
+            "data/editions/2026-12-13-evening/world/1/slide-2.jpg",
+            "data/editions/2026-12-13-evening/world/1/slide-3.jpg",
+            "data/editions/2026-12-13-evening/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-evening/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-evening/world/1/alt.json",
+          "caption": "data/editions/2026-12-13-evening/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "OpenAI opens first China subsidiary despite not offering services in country",
+          "display": "OpenAI opens first China subsidiary despite not offering services in country",
+          "original": "OpenAI opens first China subsidiary despite not offering services in country",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "OpenAI opens first China subsidiary despite not offering services in country",
+                "link": "https://timesofindia.indiatimes.com/technology/tech-news/openai-opens-its-first-ever-subsidiary-in-china-a-region-where-sam-altmans-company-does-not-offer-services-and-10-months-after-it-took-pledge-to-make-in-the-us/articleshow/136699426.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India",
+          "sourceNames": [
+            "Times of India"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/technology/tech-news/openai-opens-its-first-ever-subsidiary-in-china-a-region-where-sam-altmans-company-does-not-offer-services-and-10-months-after-it-took-pledge-to-make-in-the-us/articleshow/136699426.cms",
+          "summary": "OpenAI registered its first mainland China subsidiary in Shanghai for hardware and supply-chain operations.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "OpenAI registered its first mainland China subsidiary in Shanghai for hardware and supply-chain operations.",
+            "Wholly owned by OAI International, it has registered capital of 500,000 yuan.",
+            "The move aligns with OpenAI’s US manufacturing investment plans spanning data centres, electronics, robotics and supply capacity, following its io Products acquisition and reported talks with Luxshare and Goertek."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://static.toiimg.com/photo/msid-136699457,imgsize-1657435.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/technology/tech-news/openai-opens-its-first-ever-subsidiary-in-china-a-region-where-sam-altmans-company-does-not-offer-services-and-10-months-after-it-took-pledge-to-make-in-the-us/articleshow/136699426.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136699457,imgsize-1657435.cms"
+            }
+          ],
+          "published": "2026-12-13T11:08:12.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 6.45,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/technology/tech-news/openai-opens-its-first-ever-subsidiary-in-china-a-region-where-sam-altmans-company-does-not-offer-services-and-10-months-after-it-took-pledge-to-make-in-the-us/articleshow/136699426.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136699457,imgsize-1657435.cms",
+            "size": "3000×2000",
+            "edge": 3000,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “OpenAI opens first China subsidiary despite not offering services in country”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "OpenAI opens first China subsidiary despite not offering services in country",
+          "files": [
+            "data/editions/2026-12-13-evening/tech/1/slide-1.jpg",
+            "data/editions/2026-12-13-evening/tech/1/slide-2.jpg",
+            "data/editions/2026-12-13-evening/tech/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-evening/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-evening/tech/1/alt.json",
+          "caption": "data/editions/2026-12-13-evening/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Kohli scores 56th ODI hundred, surpasses Tendulkar’s record",
+          "display": "Kohli scores 56th ODI hundred, surpasses Tendulkar’s record",
+          "original": "Kohli scores 56th ODI hundred, surpasses Tendulkar’s record",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Kohli scores 56th ODI hundred, surpasses Tendulkar’s record",
+                "link": "https://www.thehindu.com/sport/cricket/kohli-scores-56th-odi-hundred-surpasses-tendulkars-record/article71810621.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Virat Kohli breaks Tendulkar's two major records with a century against Sri Lanka",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-sri-lanka/virat-kohli-scripts-history-breaks-sachin-tendulkars-two-major-records-with-a-century-against-sri-lanka/articleshow/136699397.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Virat Kohli hits 56th hundred, breaks Tendulkar’s List A century records in SL ODI",
+                "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZy1aRVZlYkR1anItMkFpZWZ6WDZsVWRwZU02ejJJUU1KZjhWQ0N5WmdkUnE5Qlh2MWpPZkpIX3ZwbXNWallRLVFSS2ItME1xd1M2ZEt6am83YVdtY1NXTWU5MFQxbFBhcmpRSmNzVHEycHo3dElUV055bVNJTzduNEQ2cTV6NzFWV25IRDdyS0RtUWgwVVR0QXc1UUNjUGxmZGRPMzV3Q2lGRHZ3V1NjWUc4cmZMQjRNbTVuUDBTQlVfTXM?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Times of India · The Hindu",
+          "sourceNames": [
+            "The Indian Express",
+            "Times of India",
+            "The Hindu"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "Bennett, Coleman & Co",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a first, a record or a largest"
+          ],
+          "trending": [
+            {
+              "name": "Sri Lanka",
+              "on": "X"
+            }
+          ],
+          "passOn": true,
+          "link": "https://www.thehindu.com/sport/cricket/kohli-scores-56th-odi-hundred-surpasses-tendulkars-record/article71810621.ece",
+          "summary": "Virat Kohli became List A cricket’s most prolific century-maker, surpassing Sachin Tendulkar during India’s ODI against Sri Lanka.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Virat Kohli became List A cricket’s most prolific century-maker, surpassing Sachin Tendulkar during India’s ODI against Sri Lanka.",
+            "He reached the milestone in 345 innings, compared with Tendulkar’s 538, while scoring his 56th ODI hundred."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://th-i.thgim.com/public/incoming/p6yet0/article71810635.ece/alternates/LANDSCAPE_1200/PTI12_13_2026_000356A.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZy1aRVZlYkR1anItMkFpZWZ6WDZsVWRwZU02ejJJUU1KZjhWQ0N5WmdkUnE5Qlh2MWpPZkpIX3ZwbXNWallRLVFSS2ItME1xd1M2ZEt6am83YVdtY1NXTWU5MFQxbFBhcmpRSmNzVHEycHo3dElUV055bVNJTzduNEQ2cTV6NzFWV25IRDdyS0RtUWgwVVR0QXc1UUNjUGxmZGRPMzV3Q2lGRHZ3V1NjWUc4cmZMQjRNbTVuUDBTQlVfTXM?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-sri-lanka/virat-kohli-scripts-history-breaks-sachin-tendulkars-two-major-records-with-a-century-against-sri-lanka/articleshow/136699397.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136699450,imgsize-507802.cms"
+            },
+            {
+              "link": "https://www.thehindu.com/sport/cricket/kohli-scores-56th-odi-hundred-surpasses-tendulkars-record/article71810621.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/p6yet0/article71810635.ece/alternates/LANDSCAPE_1200/PTI12_13_2026_000356A.jpg"
+            }
+          ],
+          "published": "2026-12-13T11:49:53.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 10.5,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-sri-lanka/virat-kohli-scripts-history-breaks-sachin-tendulkars-two-major-records-with-a-century-against-sri-lanka/articleshow/136699397.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136699450,imgsize-507802.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Kohli scores 56th ODI hundred, surpasses Tendulkar’s record”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Kohli scores 56th ODI hundred, surpasses Tendulkar’s record",
+          "files": [
+            "data/editions/2026-12-13-evening/sports/1/slide-1.jpg",
+            "data/editions/2026-12-13-evening/sports/1/slide-2.jpg",
+            "data/editions/2026-12-13-evening/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-evening/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-evening/sports/1/alt.json",
+          "caption": "data/editions/2026-12-13-evening/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "27,710 Danish schoolchildren collected moss and lichen samples, helping scientists identify at least nine",
+          "display": "27,710 Danish schoolchildren collected moss and lichen samples, helping scientists identify at least nine",
+          "original": "27,710 Danish schoolchildren collected moss and lichen samples, helping scientists identify at least nine",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Economic Times",
+                "title": "27,710 Danish schoolchildren collected moss and lichen samples, helping scientists identify at least nine",
+                "link": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxPaHgtZjZ0cE96MGdJLXZCY01pRjdyei04aU85TlhRcWtIVzdhUTlWSzdUMXN3NTN0dFdCWDgwbFhKZ2dkTGdIekh1bDAxc3YxbU5ETjZtckFTN1J0VTkwWUNzTG5pZFVZSDUyY0J3S2VJU28xRllGZERFeDNQWWpWM2VmdWkwUmZESW4tWW9jZ0lsb0xTempLbndGamFuWWhMdmZGVkprQkdKaTZzdFduQ3ptS3RfZ1VGSE10YVQyZm5iYUV5WjQ3MnZWeFVIeGx5b01KNEdpd29jbmJmcUxuVHVyeU9WTGdHRGdvM0hqUGVuOHdWOXZRNWE5cEZzWjhJLXBfSjNCNFlMbWZqdGhHN1A5THVXWEpCWlE1UDJnLUJFbVh0S29BZFl1WlVrSXlTOFM2em1ZMnFyQ3BhLXlpci1Bb21UWGdfNlV4VUNxbmdQZXFDeklj0gHcAkFVX3lxTFBfZm1CYjVMb3dvenlINDg4RzVGZ3pZV0RyVDVsVmU2VE5VaVFTSDc2eGJ1TFgwYldMeXphTFhidTE1TlE0Um5uTUFBNmlCblNRRVpEeVdCTVMzUGVpRU5nZWJtUGVHUGFVc0lhNm16OXVaUVZKWGhvQmpVTFhlaDRneE1IWlc5UFhVby1wanVhRG9KazhTcHJlRXZ0aEJTcFpLVEFJUnRRb0hTb28xbVI1aFVzcGJLY3VPSkQtQzgtLVlQWFlNa1YtS3lXNUFkMzVSV1NPT0VxdFIzdThwVjYtNDFVWUdFcU94OFFmcXB2NGhocm9lMy1yQnpERmZxVE9ZSWZKR0t0YlRhVUFMQmFHVWI4WVdKN3hYMjFkMi1EWVJoeWtSUGVNS3pybl9WV3dDSXEzc0xpYUZVaGZicWw5Z0tzTHBDWlNRUmVXQkdPUTJHM293SGc5aTViUA?oc=5",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Economic Times",
+          "sourceNames": [
+            "The Economic Times"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxPaHgtZjZ0cE96MGdJLXZCY01pRjdyei04aU85TlhRcWtIVzdhUTlWSzdUMXN3NTN0dFdCWDgwbFhKZ2dkTGdIekh1bDAxc3YxbU5ETjZtckFTN1J0VTkwWUNzTG5pZFVZSDUyY0J3S2VJU28xRllGZERFeDNQWWpWM2VmdWkwUmZESW4tWW9jZ0lsb0xTempLbndGamFuWWhMdmZGVkprQkdKaTZzdFduQ3ptS3RfZ1VGSE10YVQyZm5iYUV5WjQ3MnZWeFVIeGx5b01KNEdpd29jbmJmcUxuVHVyeU9WTGdHRGdvM0hqUGVuOHdWOXZRNWE5cEZzWjhJLXBfSjNCNFlMbWZqdGhHN1A5THVXWEpCWlE1UDJnLUJFbVh0S29BZFl1WlVrSXlTOFM2em1ZMnFyQ3BhLXlpci1Bb21UWGdfNlV4VUNxbmdQZXFDeklj0gHcAkFVX3lxTFBfZm1CYjVMb3dvenlINDg4RzVGZ3pZV0RyVDVsVmU2VE5VaVFTSDc2eGJ1TFgwYldMeXphTFhidTE1TlE0Um5uTUFBNmlCblNRRVpEeVdCTVMzUGVpRU5nZWJtUGVHUGFVc0lhNm16OXVaUVZKWGhvQmpVTFhlaDRneE1IWlc5UFhVby1wanVhRG9KazhTcHJlRXZ0aEJTcFpLVEFJUnRRb0hTb28xbVI1aFVzcGJLY3VPSkQtQzgtLVlQWFlNa1YtS3lXNUFkMzVSV1NPT0VxdFIzdThwVjYtNDFVWUdFcU94OFFmcXB2NGhocm9lMy1yQnpERmZxVE9ZSWZKR0t0YlRhVUFMQmFHVWI4WVdKN3hYMjFkMi1EWVJoeWtSUGVNS3pybl9WV3dDSXEzc0xpYUZVaGZicWw5Z0tzTHBDWlNRUmVXQkdPUTJHM293SGc5aTViUA?oc=5",
+          "summary": "Across Denmark, schoolchildren went out to investigate some patches of moss and lichen in the parks, cemeteries and forests near their homes, and discovered samples that contained tiny tardigrades, or water bears.",
+          "summaryFrom": "article",
+          "details": [
+            "Across Denmark, schoolchildren went out to investigate some patches of moss and lichen in the parks, cemeteries and forests near their homes, and discovered samples that contained tiny tardigrades, or water bears.",
+            "The samples were studied by scientists, who found at least nine species new to science."
+          ],
+          "readFrom": "The Economic Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxPaHgtZjZ0cE96MGdJLXZCY01pRjdyei04aU85TlhRcWtIVzdhUTlWSzdUMXN3NTN0dFdCWDgwbFhKZ2dkTGdIekh1bDAxc3YxbU5ETjZtckFTN1J0VTkwWUNzTG5pZFVZSDUyY0J3S2VJU28xRllGZERFeDNQWWpWM2VmdWkwUmZESW4tWW9jZ0lsb0xTempLbndGamFuWWhMdmZGVkprQkdKaTZzdFduQ3ptS3RfZ1VGSE10YVQyZm5iYUV5WjQ3MnZWeFVIeGx5b01KNEdpd29jbmJmcUxuVHVyeU9WTGdHRGdvM0hqUGVuOHdWOXZRNWE5cEZzWjhJLXBfSjNCNFlMbWZqdGhHN1A5THVXWEpCWlE1UDJnLUJFbVh0S29BZFl1WlVrSXlTOFM2em1ZMnFyQ3BhLXlpci1Bb21UWGdfNlV4VUNxbmdQZXFDeklj0gHcAkFVX3lxTFBfZm1CYjVMb3dvenlINDg4RzVGZ3pZV0RyVDVsVmU2VE5VaVFTSDc2eGJ1TFgwYldMeXphTFhidTE1TlE0Um5uTUFBNmlCblNRRVpEeVdCTVMzUGVpRU5nZWJtUGVHUGFVc0lhNm16OXVaUVZKWGhvQmpVTFhlaDRneE1IWlc5UFhVby1wanVhRG9KazhTcHJlRXZ0aEJTcFpLVEFJUnRRb0hTb28xbVI1aFVzcGJLY3VPSkQtQzgtLVlQWFlNa1YtS3lXNUFkMzVSV1NPT0VxdFIzdThwVjYtNDFVWUdFcU94OFFmcXB2NGhocm9lMy1yQnpERmZxVE9ZSWZKR0t0YlRhVUFMQmFHVWI4WVdKN3hYMjFkMi1EWVJoeWtSUGVNS3pybl9WV3dDSXEzc0xpYUZVaGZicWw5Z0tzTHBDWlNRUmVXQkdPUTJHM293SGc5aTViUA?oc=5",
+              "source": "The Economic Times",
+              "feedImage": null,
+              "article": "https://m.economictimes.com/world/us/27710-danish-schoolchildren-collected-moss-and-lichen-samples-helping-scientists-identify-at-least-nine-tardigrade-species-new-to-science-in-a-nationwide-biodiversity-survey/articleshow/136680451.cms"
+            }
+          ],
+          "published": "2026-12-13T10:30:00.000Z",
+          "topic": "science",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.45,
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "Photo: The Economic Times",
+            "license": "publisher",
+            "pageUrl": "https://m.economictimes.com/world/us/27710-danish-schoolchildren-collected-moss-and-lichen-samples-helping-scientists-identify-at-least-nine-tardigrade-species-new-to-science-in-a-nationwide-biodiversity-survey/articleshow/136680451.cms",
+            "query": "(the article)",
+            "url": "https://img.etimg.com/thumb/msid-136680597,width-1200,height-900,imgsize-134422,overlay-economictimes/articleshow.jpg",
+            "size": "1200×900",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “27,710 Danish schoolchildren collected moss and lichen samples, helping scientists identify at least nine”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "27,710 Danish schoolchildren collected moss and lichen samples, helping scientists identify at least nine",
+          "files": [
+            "data/editions/2026-12-13-evening/science/1/slide-1.jpg",
+            "data/editions/2026-12-13-evening/science/1/slide-2.jpg",
+            "data/editions/2026-12-13-evening/science/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-evening/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-evening/science/1/alt.json",
+          "caption": "data/editions/2026-12-13-evening/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Violent protests, arson in Udaipur after 20-…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “20-year-old stabbed to death in Udaipur road rage; protests erupt”.",
+    "INDIA: \"Churches' Council Moves Supreme Court Agains…\" — The headline keeps this as somebody’s account; Bar and Bench states it as fact: “Churches’ body moves Supreme Court challenging Madras HC comments on Christianity and Abrahamic religions”.",
+    "INDIA: \"‘Look In The Mirror’: Stalin Hits Back At Ra…\" — The headline says “hits back” — a disagreement told as a fight. Every outlet carrying it uses wording like this.",
+    "INDIA: \"‘Who is he to decide?’: SP hits back at Imra…\" — The headline says “hits back” — a disagreement told as a fight. Every outlet carrying it uses wording like this.",
+    "TECHNOLOGY: \"OpenAI opens first China subsidiary despite …\" has only ONE newsroom behind it.",
+    "SCIENCE & HEALTH: \"27,710 Danish schoolchildren collected moss …\" has only ONE newsroom behind it.",
+    "Feeds that failed: newslaundry: answered, with no stories in it; gnews-wire: HTTP 429; gnews-entertainment: HTTP 429",
+    "11 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
