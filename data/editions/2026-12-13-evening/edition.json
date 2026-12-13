@@ -652,7 +652,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India-Canada trade deal will boost exports, generate employment: BJP”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India-Canada trade deal will boost exports, generate employment: BJP”. The card carries the photograph published with the report.",
+          "withdrawn": "A party's press conference on the trade deal — talk; and the deal is already on offer"
         },
         {
           "headline": "Churches' Council Moves Supreme Court Against Madras High Court's Remarks On Christianity & Christian Institutions",
@@ -762,21 +763,14 @@
           "section": "india",
           "tier": "notable",
           "score": 9.55,
-          "photo": {
-            "path": "work/photos/india/photo-india-4.jpg",
-            "credit": "Photo: Bar and Bench",
-            "license": "publisher",
-            "pageUrl": "https://www.barandbench.com/news/churches-body-moves-supreme-court-challenging-madras-hc-comments-on-christianity-and-abrahamic-religions",
-            "query": "(the feed)",
-            "url": "https://cf-images.assettype.com/barandbench/2025-12-31/di15ktvg/SUPREME-COURT-OF-INDIA-WEB-PAGE-1600x900-gfddd-copy.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Churches' Council Moves Supreme Court Against Madras High Court's Remarks On Christianity & Christian Institutions”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Churches' Council Moves Supreme Court Against Madras High Court's Remarks On Christianity & Christian Institutions”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "‘Look In The Mirror’: Stalin Hits Back At Rahul Gandhi Over 'Betrayal' Remark After Delimitation Disagreement",
@@ -898,7 +892,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Look In The Mirror’: Stalin Hits Back At Rahul Gandhi Over 'Betrayal' Remark After Delimitation Disagreement”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Look In The Mirror’: Stalin Hits Back At Rahul Gandhi Over 'Betrayal' Remark After Delimitation Disagreement”. The card carries the photograph published with the report.",
+          "withdrawn": "Politicians trading words — talk"
         },
         {
           "headline": "Mamata rejects Adhikari’s claim on her house being built on port land, shows documents",
@@ -1003,7 +998,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mamata rejects Adhikari’s claim on her house being built on port land, shows documents”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mamata rejects Adhikari’s claim on her house being built on port land, shows documents”. The card carries the photograph published with the report.",
+          "withdrawn": "A row between politicians over a claim — talk"
         },
         {
           "headline": "BJP govt in Haryana ignoring health sector, people suffering due to shortage of doctors: MP Kumari Selja",
@@ -1117,7 +1113,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “BJP govt in Haryana ignoring health sector, people suffering due to shortage of doctors: MP Kumari Selja”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “BJP govt in Haryana ignoring health sector, people suffering due to shortage of doctors: MP Kumari Selja”. The card carries the photograph published with the report.",
+          "withdrawn": "An MP's statement — talk; and its last line is from another story"
         },
         {
           "headline": "‘Who is he to decide?’: SP hits back at Imran Masood's ‘Congress may go solo’ remark if UP seat-sharing talks fail",
@@ -1239,7 +1236,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Who is he to decide?’: SP hits back at Imran Masood's ‘Congress may go solo’ remark if UP seat-sharing talks fail”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Who is he to decide?’: SP hits back at Imran Masood's ‘Congress may go solo’ remark if UP seat-sharing talks fail”. The card carries the photograph published with the report.",
+          "withdrawn": "Parties trading words over seat-sharing — talk"
         }
       ],
       "posts": [
@@ -1260,22 +1258,6 @@
         },
         {
           "kind": "carousel",
-          "id": "india-2",
-          "story": "India-Canada trade deal will boost exports, generate employment: BJP",
-          "files": [
-            "data/editions/2026-12-13-evening/india/2/slide-1.jpg",
-            "data/editions/2026-12-13-evening/india/2/slide-2.jpg",
-            "data/editions/2026-12-13-evening/india/2/slide-3.jpg",
-            "data/editions/2026-12-13-evening/india/2/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/india/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/india/2/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-india-2.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
           "id": "india-3",
           "story": "Churches' Council Moves Supreme Court Against Madras High Court's Remarks On Christianity & Christian Institutions",
           "files": [
@@ -1286,69 +1268,6 @@
           "cover": "data/editions/2026-12-13-evening/india/3/slide-1.jpg",
           "alts": "data/editions/2026-12-13-evening/india/3/alt.json",
           "caption": "data/editions/2026-12-13-evening/caption-india-3.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-4",
-          "story": "‘Look In The Mirror’: Stalin Hits Back At Rahul Gandhi Over 'Betrayal' Remark After Delimitation Disagreement",
-          "files": [
-            "data/editions/2026-12-13-evening/india/4/slide-1.jpg",
-            "data/editions/2026-12-13-evening/india/4/slide-2.jpg",
-            "data/editions/2026-12-13-evening/india/4/slide-3.jpg",
-            "data/editions/2026-12-13-evening/india/4/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/india/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/india/4/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-india-4.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-5",
-          "story": "Mamata rejects Adhikari’s claim on her house being built on port land, shows documents",
-          "files": [
-            "data/editions/2026-12-13-evening/india/5/slide-1.jpg",
-            "data/editions/2026-12-13-evening/india/5/slide-2.jpg",
-            "data/editions/2026-12-13-evening/india/5/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/india/5/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/india/5/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-india-5.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-6",
-          "story": "BJP govt in Haryana ignoring health sector, people suffering due to shortage of doctors: MP Kumari Selja",
-          "files": [
-            "data/editions/2026-12-13-evening/india/6/slide-1.jpg",
-            "data/editions/2026-12-13-evening/india/6/slide-2.jpg",
-            "data/editions/2026-12-13-evening/india/6/slide-3.jpg",
-            "data/editions/2026-12-13-evening/india/6/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/india/6/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/india/6/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-india-6.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-7",
-          "story": "‘Who is he to decide?’: SP hits back at Imran Masood's ‘Congress may go solo’ remark if UP seat-sharing talks fail",
-          "files": [
-            "data/editions/2026-12-13-evening/india/7/slide-1.jpg",
-            "data/editions/2026-12-13-evening/india/7/slide-2.jpg",
-            "data/editions/2026-12-13-evening/india/7/slide-3.jpg",
-            "data/editions/2026-12-13-evening/india/7/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/india/7/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/india/7/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-india-7.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -1583,21 +1502,14 @@
           "section": "tech",
           "tier": "notable",
           "score": 6.45,
-          "photo": {
-            "path": "work/photos/tech/photo-tech-2.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/technology/tech-news/openai-opens-its-first-ever-subsidiary-in-china-a-region-where-sam-altmans-company-does-not-offer-services-and-10-months-after-it-took-pledge-to-make-in-the-us/articleshow/136699426.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-136699457,imgsize-1657435.cms",
-            "size": "3000×2000",
-            "edge": 3000,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “OpenAI opens first China subsidiary despite not offering services in country”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “OpenAI opens first China subsidiary despite not offering services in country”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -1860,36 +1772,21 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “27,710 Danish schoolchildren collected moss and lichen samples, helping scientists identify at least nine”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “27,710 Danish schoolchildren collected moss and lichen samples, helping scientists identify at least nine”. The card carries the photograph published with the report.",
+          "withdrawn": "Its headline is cut off by its newsroom's feed"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "27,710 Danish schoolchildren collected moss and lichen samples, helping scientists identify at least nine",
-          "files": [
-            "data/editions/2026-12-13-evening/science/1/slide-1.jpg",
-            "data/editions/2026-12-13-evening/science/1/slide-2.jpg",
-            "data/editions/2026-12-13-evening/science/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/science/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/science/1/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
     "INDIA: \"Violent protests, arson in Udaipur after 20-…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “20-year-old stabbed to death in Udaipur road rage; protests erupt”.",
     "INDIA: \"Churches' Council Moves Supreme Court Agains…\" — The headline keeps this as somebody’s account; Bar and Bench states it as fact: “Churches’ body moves Supreme Court challenging Madras HC comments on Christianity and Abrahamic religions”.",
-    "INDIA: \"‘Look In The Mirror’: Stalin Hits Back At Ra…\" — The headline says “hits back” — a disagreement told as a fight. Every outlet carrying it uses wording like this.",
-    "INDIA: \"‘Who is he to decide?’: SP hits back at Imra…\" — The headline says “hits back” — a disagreement told as a fight. Every outlet carrying it uses wording like this.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"OpenAI opens first China subsidiary despite …\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: \"27,710 Danish schoolchildren collected moss …\" has only ONE newsroom behind it.",
+    "TECHNOLOGY: no photo — no picture — the owner’s choice",
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-wire: HTTP 429; gnews-entertainment: HTTP 429",
-    "11 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "3 of 5 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ],
+  "revisedAt": "2026-12-13T12:24:18.736Z"
 }
