@@ -1389,6 +1389,31 @@ is built, tested when it is, and written up here when it lands.
    all 31 breaking stories made: this one and "Russia Unlikely to Weigh
    Deal to End Ukraine War Until Spring, CIA Chief Says", and nothing else.
 
+   *Sunday morning (2026-12-13).* The morning edition (57) and its
+   additions were built from 02:30 and not read before the midday took
+   their place at 07:00; read since: the midday (7, then 5 more at 08:00 —
+   4 off: two of the Vice-President's talk to company bosses, a campaign
+   rally not yet held, a ceremony of flowers; a stock photograph off) and
+   two breaking stories (a tiger recaptured, a court letting a wrestler
+   compete). *Found reading them:* a post is numbered among its desk's
+   posts, not among its stories, and the two part when a story has no post
+   of its own — the 08:00 addition gave a story none, and the reader's own
+   list, which numbered by story, asked for "world-3" meaning one and
+   withdrew another (both were to go; the reason was put right). Checked
+   against every withdrawal since 2026-12-11: one other went to the wrong
+   story, on 2026-12-12 at 12:00 — "Rahul Gandhi Asks Crowd If PM Modi Has
+   Worked For Women…", with a reason written for a minister's joke; that
+   edition is closed and nothing wrong was posted from it. *Built:*
+   `withdraw(…, { expect })` and `dv.mjs withdraw --expect "<words of its
+   headline>"` refuse a post whose headline lacks the words meant, and the
+   command now says which headline it took. And a remembrance is publicity
+   (`REMEMBRANCE` in lib/publicity.mjs): those who govern paying or
+   offering tributes, homage or wreaths, a list of them before the verb,
+   and a place before a governor's office ("J&K LG"); the attack it
+   remembers is not read as something happening. Measured on 2,024
+   headlines offered or posted: the three headlines of that story, and
+   nothing else.
+
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
    instagram". One approval now means Instagram, then the Facebook Page

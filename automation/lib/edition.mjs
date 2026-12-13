@@ -329,7 +329,13 @@ export function attachPost(edition, sectionId, post) {
  *
  * Returns true if there was such a post to withdraw.
  */
-export function withdraw(edition, postId, why) {
+/* `expect`, where given, is words of the headline meant: a post is named
+   for its place among the desk's posts, not among its stories, and the two
+   part when a story has no post of its own — on 2026-12-13 "world-3" was
+   asked for meaning the third story on the desk, and was the fourth's post.
+   With it, a post whose headline does not have those words is refused, and
+   nothing is withdrawn. */
+export function withdraw(edition, postId, why, { expect = '' } = {}) {
   const reason = String(why || '').trim();
   if (!reason) throw new Error('a story is not withdrawn without saying why');
   for (const section of edition?.sections || []) {
@@ -338,6 +344,9 @@ export function withdraw(edition, postId, why) {
     const post = section.posts[at];
     const story = (section.stories || []).find(st => (st.display || st.headline) === post.story);
     if (!story) throw new Error(`${postId} has no story to withdraw`);
+    const words = String(expect || '').trim().toLowerCase();
+    if (words && !String(post.story || '').toLowerCase().includes(words))
+      throw new Error(`${postId} is “${post.story}”, not the story with “${expect}” in it — nothing was withdrawn`);
     story.withdrawn = reason;
     // And the reel or anything else made from the same story.
     section.posts = section.posts.filter(p => p.id !== postId && p.of !== postId && p.story !== post.story);

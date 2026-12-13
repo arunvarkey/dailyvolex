@@ -64,7 +64,8 @@ const UNION = [
 const WHO_UNION = '(?:' + UNION.join('|') + ')';
 const WHO = '(?:' + [...UNION, 'Minister' + name,
   `(?:[A-Z][\\w.]+\\s+){0,2}(?:CM|Chief Minister|Dy CM|Deputy CM|Deputy Chief Minister|Minister)${name}`,
-  'Governor' + name, '(?:L-?G|Lt\\.? Governor|Lieutenant Governor)' + name,
+  // (…with the place before the office, as a headline writes it: "J&K LG pays tributes…".)
+  '(?:[A-Z][\\w.&]+\\s+){0,2}Governor' + name, '(?:[A-Z][\\w.&]+\\s+){0,2}(?:L-?G|Lt\\.? Governor|Lieutenant Governor)' + name,
   '(?:[A-Z][\\w.]+\\s+){0,2}(?:Govt|Government|govt|government)',
 ].join('|') + ')';
 
@@ -168,8 +169,18 @@ const UNION_ABROAD = new RegExp(`^${WHO_UNION}(?:[’']s)?\\s+(?:(?:[A-Z][\\w-]+
   + `|(?:visit|trip|tour)\\s+to\\b|(?:in|arrives\\s+in|lands\\s+in|reaches)\\s+[A-Z][\\w-]+(?:\\s+[A-Z][\\w-]+)?\\s*[:,–—]`
   + `|(?:kicks\\s+off|begins|starts|embarks\\s+on)\\b[^.]{0,30}\\b(?:visit|trip|tour)\\b)`);
 const CAME_OF_IT = /\b(?:sign(?:s|ed)?|ink(?:s|ed)?|seal(?:s|ed)?|clinch(?:es|ed)?|criticis\w*|criticiz\w*|row|protest\w*|boycott\w*|black flags?)\b/i;
+/* …and a remembrance: those who govern laying flowers. "Vice-President,
+   Lok Sabha Speaker, Union Ministers offer floral tributes to victims of
+   2001 Parliament attack" was offered on 2026-12-13 with three newsrooms
+   behind it — the list of who governs ran past the comma the rule above
+   stops at, "offer" was not "pay", and the attack it remembered, 25 years
+   old, was read as something happening. A tribute is a ceremony whatever it
+   remembers: what happened is in the past, and the news, if any, is
+   elsewhere. */
+const REMEMBRANCE = new RegExp(`^${WHO}\\b[^;:]{0,90}?\\b(?:pays?|paid|offers?|offered|lays?|laid)\\s+(?:a\\s+)?(?:floral\\s+)?(?:tributes?|homage|wreaths?|respects)\\b`, 'i');
 export function isPublicity(title, { abroad = () => false, home = () => false } = {}) {
   const t = String(title || '').trim();
+  if (t && !(abroad(t) && !home(t)) && [t, t.replace(OPENING, '')].some(o => REMEMBRANCE.test(o)) && !QUESTIONED.test(t)) return true;
   if (t && abroad(t) && [t, t.replace(OPENING, '')].some(o => UNION_ABROAD.test(o)))
     return !CAME_OF_IT.test(t) && !AFFECTS_PEOPLE.test(t) && !QUESTIONED.test(t) && !SOMETHING_HAPPENED.test(t);
   if (!t || (abroad(t) && !home(t))) return false;

@@ -7159,6 +7159,13 @@ ok('and the word above the headline follows the desk',
     let threw = false; try { withdraw(make(), 'india-2', ' '); } catch { threw = true; }
     return threw && withdraw(make(), 'india-9', 'because') === false;
   })());
+  // 2026-12-13: a post's number is not its story's place on the desk.
+  ok('with the words of the headline meant, a post that is another story is refused and nothing is withdrawn', (() => {
+    const e = make(), post = e.sections[0].posts.find(p => p.id === 'india-2');
+    let threw = false; try { withdraw(e, 'india-2', 'talk', { expect: 'words in no headline here' }); } catch { threw = true; }
+    return threw && !e.sections[0].stories.some(st => st.withdrawn) && e.sections[0].posts.some(p => p.id === 'india-2')
+      && withdraw(e, 'india-2', 'talk', { expect: String(post.story).slice(2, 14).toUpperCase() }) === true;
+  })());
   ok('nothing is said to be unsure about it any more, and it is not in the evening’s round-up', (() => {
     const e = make(); e.sections[0].stories[1].corroboration = 1;
     const before = doubts(e).some(d => /Ex-SHO/.test(d));
@@ -9342,6 +9349,14 @@ ok('and the word above the headline follows the desk',
     && !S10.aboutWhatMayHappen(['Belgian government collapses, Premier De Wever resigns', 'Belgium govt may face snap polls after PM quits'])
     && !S10.aboutWhatMayHappen(['UK sets May 7 for general election', 'Britain to vote on May 7, PM announces'])
     && !S10.aboutWhatMayHappen([]));
+  // 2026-12-13: a remembrance is a ceremony, whatever it remembers.
+  ok('those who govern laying flowers is publicity — a list of them, “offer”, a place before the office — and the old attack it remembers is not news happening',
+    S10.publicity('Vice-President, Lok Sabha Speaker, Union Ministers offer floral tributes to victims of 2001 Parliament attack')
+    && S10.publicity('J&K LG pays tributes to those killed in 2001 Parliament attack')
+    && S10.publicity('PM Modi pays tribute to Parliament attack martyrs')
+    && !S10.publicity('Opposition protests as Union Minister pays tribute to Savarkar in Parliament')
+    && !S10.publicity('Three soldiers killed in Kupwara encounter, Army says')
+    && !S10.publicity('Tributes pour in as veteran actor dies at 90'));
   ok('a leader’s trip abroad, told as the trip, is publicity — what came of it is not',
     S10.publicity('PM Modi in Canada: ‘We Dream, We Deliver’ as India-Canada Relationship Gains Momentum')
     && S10.publicity('Modi’s Canada visit marks new chapter in ties as countries seek trade deal')

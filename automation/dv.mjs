@@ -541,15 +541,17 @@ async function cmdStamp() {
    ran it commits and pushes. */
 async function cmdWithdraw() {
   const { withdraw, saveInPlace } = await import('./lib/edition.mjs');
-  const id = arg('edition'), post = arg('post'), why = arg('why');
-  if (!id || !post || !why) throw new Error('usage: dv.mjs withdraw --edition <id> --post <id> --why "<reason>"');
+  const id = arg('edition'), post = arg('post'), why = arg('why'), expect = arg('expect');
+  if (!id || !post || !why) throw new Error('usage: dv.mjs withdraw --edition <id> --post <id> --why "<reason>" [--expect "<words of its headline>"]');
   const edition = await load(ROOT, id);
-  if (!withdraw(edition, post, why)) throw new Error(`${post} is not on offer in ${id}`);
+  // Which headline it is, said — and, with --expect, checked — before it goes.
+  const named = (edition.sections || []).flatMap(s => s.posts || []).find(p => p.id === post && p.kind === 'carousel');
+  if (!withdraw(edition, post, why, { expect })) throw new Error(`${post} is not on offer in ${id}`);
   // The app is told to fetch this edition afresh; the phone is not pointed
   // at it (it may not be today's).
   edition.revisedAt = new Date().toISOString();
   await saveInPlace(ROOT, edition);
-  console.log(`${post} is withdrawn from ${id}: ${why}`);
+  console.log(`${post} (“${named?.story || '?'}”) is withdrawn from ${id}: ${why}`);
 }
 
 const COMMANDS = { offer: cmdOffer, reoffer: cmdReoffer, supersede: cmdSupersede, plan: cmdPlan, withdraw: cmdWithdraw,
