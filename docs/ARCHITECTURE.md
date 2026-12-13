@@ -1442,6 +1442,19 @@ is built, tested when it is, and written up here when it lands.
    one is (`TOGETHER` in lib/publicity.mjs), and Jitendra Singh is among
    the ministers named. Measured on 2,029 headlines: these two, nothing
    else.
+   The evening edition (12:00, 11 stories): 6 off — five politicians'
+   exchanges (a party's press conference on the trade deal, a chief
+   minister answering the leader of the opposition, a former chief
+   minister answering a chief minister's claim, an MP's statement whose
+   last line was another story's, two parties over seat-sharing) and a
+   headline cut off by its feed: "…helping scientists identify at least
+   nine" (The Economic Times, 105 characters). *Watching, not built:* two
+   of the four Economic Times headlines seen in any edition stop at 105 or
+   106 characters in mid-sentence ("…to tackle India's obes"); the third is
+   169 and whole. Too few to write a rule from — The Times of India's was
+   written after three — so it is counted as they come. Two pictures off:
+   a company's logo on a screen of code, and a newsroom's watermarked
+   picture of a church.
 
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on
