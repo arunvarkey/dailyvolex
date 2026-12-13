@@ -8425,6 +8425,26 @@ ok('and the word above the headline follows the desk',
       && /\[1:v\]format=rgba,fade=t=in:st=1\.5:d=0\.45:alpha=1\[f1\]/.test(g) && /\[b1\]\[f2\]overlay=0:0\[b2\]/.test(g)
       && /color=c=0xB23A14:s=1080x6/.test(g) && /overlay=x='-1080\+1080\*t\/8\.4':y=838/.test(g)
       && /\[3:v\]scale=1080:608/.test(g) && many.includes('4:a:0'), g);
+    /* The full-screen look, chosen by the owner of four (2026-12-13). */
+    const fb = C2.boxFor(1280, 720, { look: 'full' }), ft = C2.boxFor(720, 1280, { look: 'full' });
+    ok('in the full-screen look the film sits under the signature and the headline, and a tall one leaves room for the lines',
+      fb.y === C2.FULL_TOP && fb.w === 1080 && fb.h === 608 && ft.h === C2.FULL_TALLEST && ft.w < 1080 && ft.x > 0
+      && C2.boxFor(1280, 720).y === C2.CLIP_TOP);
+    const fq = new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', only: 1 }));
+    ok('its frame is asked for by look, one card alone, or the signature',
+      fq.get('look') === 'full' && fq.get('only') === '1' && !fq.has('end')
+      && new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', end: true })).get('end') === '1');
+    const fa = C2.fullArgs({ base: 'b.png', cards: [{ file: 'c0.png', at: 1.5 }, { file: 'c1.png', at: 3.3 }], closing: 'e.png', still: 's.jpg',
+      clip: 'c.mp4', box: fb, seconds: 8.4, out: 'o.mp4', mark: true });
+    const fg = fa[fa.indexOf('-filter_complex') + 1];
+    ok('it is made as chosen: the clip blurred under all of it, each card faded in alone, the track filling, the clip sharp in its box, then the signature over a still from the middle, and the clip never cut',
+      fa.join(' ').includes('-i b.png -loop 1 -framerate 30 -i c0.png -loop 1 -framerate 30 -i c1.png -loop 1 -framerate 30 -i e.png -loop 1 -framerate 30 -i s.jpg -i c.mp4')
+      && /\[5:v\]fps=30,split=2\[cv\]\[cb\]/.test(fg) && /boxblur/.test(fg) && /\[bg\]\[0:v\]overlay=0:0\[l0\]/.test(fg)
+      && /\[1:v\]format=rgba,fade=t=in:st=1\.5/.test(fg) && /\[2:v\]format=rgba,fade=t=in:st=3\.3/.test(fg)
+      && /color=c=0xF4F1EA/.test(fg) && /min\(t,8\.4\)/.test(fg) && /\[lb\]\[clipx\]overlay=0:540/.test(fg)
+      && /tpad=stop_mode=clone:stop_duration=2/.test(fg) && /\[4:v\]fps=30,scale=270:480/.test(fg) && /\[bgend\]\[3:v\]overlay/.test(fg)
+      && /fade=t=in:st=8\.4:d=0\.5:alpha=1\[closing\]/.test(fg) && /apad=pad_dur=2/.test(fg)
+      && fa[fa.indexOf('-t') + 1] === '10.4' && /drawtext=.*@dailyvolex/.test(fg) && C2.END === 2, fg);
   }
 
   // An edition with a story, its cards, and a Reel made from a clip of it.

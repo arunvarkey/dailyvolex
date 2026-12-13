@@ -27,7 +27,7 @@ import { attachPost, saveInPlace, validate, load, dirFor } from './lib/edition.m
 import { find } from './lib/revise.mjs';
 import { askX } from './lib/embed.mjs';
 import { whoseIs } from './lib/footage.mjs';
-import { pickClip, pickFile, postNumber, boxFor, frameQuery, linesAt, clipArgs, coverArgs, clipCaption, creditFor,
+import { pickClip, pickFile, postNumber, boxFor, frameQuery, linesAt, clipArgs, fullArgs, coverArgs, clipCaption, creditFor,
          clipIdOf, whyNotThisClip, hideAreas, storyForPost, closestStories, CLIP_MIN, CLIP_MAX } from './lib/clip.mjs';
 import { keyWords } from './lib/select.mjs';
 import { readJson } from './lib/store.mjs';
@@ -83,7 +83,7 @@ async function fetchFile(url, to, { fetchImpl = fetch, timeoutMs = 90_000 } = {}
  * Returns { by, seconds } or { why }.
  */
 export async function buildReel(root, { number = null, clipFile = null, by = '', headline, kicker, out, cover, name = 'clip',
-                                        check = () => null, fetchImpl, hide = [], mark = false, lines = [] } = {}) {
+                                        check = () => null, fetchImpl, hide = [], mark = false, lines = [], look = 'full' } = {}) {
   const work = join(root, 'work', 'clip');
   const raw = join(work, `${name}-in.mp4`);
   if (clipFile) {
@@ -107,17 +107,18 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
   if (film.seconds > CLIP_MAX) return { why: `that clip runs ${Math.round(film.seconds)} seconds — a Reel is ${CLIP_MAX} at most, and a clip is not cut to fit` };
   if (film.seconds < CLIP_MIN) return { why: `that clip runs ${film.seconds} seconds — a Reel is ${CLIP_MIN} at least` };
 
-  const box = boxFor(film.w, film.h);
-  /* The frame, once with all the story's lines that fit and then once for
-     each moment a line comes up (clip-frame.html, linesAt): the headline
-     alone, then a line more each time. */
+  /* The full-screen look, which the owner chose of four (2026-12-13):
+     the frame over the blurred film, each of the story's cards alone to
+     fade in at its time (clip-frame.html, linesAt), and the signature the
+     Reel closes on (lib/clip.mjs, fullArgs). `look: 'paper'` is the frame
+     of before: the film on paper, the lines under the headline. */
+  const box = boxFor(film.w, film.h, { look });
   const said = (lines || []).map(l => String(l || '').trim()).filter(Boolean).slice(0, 3);
-  const frames = [];
-  let shown = 0;
+  let shown = 0, args = null;
   const { server, port } = await serve(root);
   try {
-    const draw = async (upto, file) => {
-      const q = frameQuery({ headline, kicker, credit: creditFor(by), box, lines: said, upto, track: true });
+    const draw = async (opts, file) => {
+      const q = frameQuery({ headline, kicker, credit: creditFor(by), box, lines: said, track: true, ...opts });
       let drawn = null;
       // The fonts are fetched; a frame in a fallback face is drawn again.
       for (let tries = 0; tries < 3; tries++) {
@@ -129,26 +130,47 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
       if (file) await writeFile(file, drawn.bytes);
       return drawn;
     };
-    const whole = join(work, `${name}-frame-all.png`);
-    const all = await draw(null, whole);
-    shown = Math.min(said.length, Math.max(0, Number(all.info?.lines) || 0));
-    const times = linesAt(film.seconds, shown);
-    if (!shown) frames.push({ file: whole, at: 0 });
-    else {
-      const first = join(work, `${name}-frame-0.png`);
-      await draw(0, first);
-      frames.push({ file: first, at: 0 });
-      for (let k = 1; k < shown; k++) {
-        const f = join(work, `${name}-frame-${k}.png`);
-        await draw(k, f);
-        frames.push({ file: f, at: times[k - 1] });
+    if (look === 'full') {
+      const base = join(work, `${name}-frame.png`), closing = join(work, `${name}-closing.png`);
+      const drawn = await draw({ look, upto: 0 }, base);
+      shown = Math.min(said.length, Math.max(0, Number(drawn.info?.lines) || 0));
+      const times = linesAt(film.seconds, shown), cards = [];
+      for (let k = 0; k < shown; k++) {
+        const f = join(work, `${name}-card-${k}.png`);
+        await draw({ look, only: k }, f);
+        cards.push({ file: f, at: times[k] });
       }
-      frames.push({ file: whole, at: times[shown - 1] });
+      await draw({ look, end: true }, closing);
+      // A picture from the middle of the clip, for under the signature.
+      const still = join(work, `${name}-still.jpg`);
+      run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(Math.round(film.seconds * 50) / 100), '-i', raw, '-frames:v', '1', '-q:v', '3', still]);
+      args = fullArgs({ base, cards, closing, still, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark });
+    } else {
+      // The frame, once with all the story's lines that fit and then once for
+      // each moment a line comes up: the headline alone, then a line more.
+      const frames = [];
+      const whole = join(work, `${name}-frame-all.png`);
+      const all = await draw({ upto: null }, whole);
+      shown = Math.min(said.length, Math.max(0, Number(all.info?.lines) || 0));
+      const times = linesAt(film.seconds, shown);
+      if (!shown) frames.push({ file: whole, at: 0 });
+      else {
+        const first = join(work, `${name}-frame-0.png`);
+        await draw({ upto: 0 }, first);
+        frames.push({ file: first, at: 0 });
+        for (let k = 1; k < shown; k++) {
+          const f = join(work, `${name}-frame-${k}.png`);
+          await draw({ upto: k }, f);
+          frames.push({ file: f, at: times[k - 1] });
+        }
+        frames.push({ file: whole, at: times[shown - 1] });
+      }
+      args = clipArgs({ frames, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark, fill: true });
     }
   } finally { server.close(); }
 
   await mkdir(dirname(join(root, out)), { recursive: true });
-  run('ffmpeg', clipArgs({ frames, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark, fill: true }));
+  run('ffmpeg', args);
   const made = measure(join(root, out));
   if (!made || made.w !== 1080 || made.h !== 1920) throw new Error('the Reel did not come out 1080×1920');
   const size = (await stat(join(root, out))).size;
@@ -217,9 +239,9 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   const wrong = validate(await load(root, id));
   if (wrong.length) throw new Error(`the edition is not fit to offer after the change:\n  ${wrong.join('\n  ')}`);
   return { changed: true, edition: id, dir: dirFor(id), what: 'clip', post: ask.post, clip: clipId, seconds: Math.round(made.seconds),
-    said: `a Reel is made from the clip${by ? ` by @${by}` : ''} — ${Math.round(made.seconds)} seconds, with the headline under it`
+    said: `a Reel is made from the clip${by ? ` by @${by}` : ''} — ${Math.round(made.seconds)} seconds, full screen, with the headline`
       + (made.lines ? ` and ${made.lines === 1 ? 'the story’s line coming up' : `${made.lines} of the story’s lines coming up one by one`} as it plays` : '')
-      + (hide.length ? `, ${hide.join(' and ')} blurred` : '') + (mark ? ', and @dailyvolex on the film' : '') + '. '
+      + (hide.length ? `, ${hide.join(' and ')} blurred` : '') + (mark ? ', @dailyvolex on the film' : '') + ', and our signature at the end. '
       + `It is in the list as \`${clipId}\`: watch it with the sound on, and approve it by that name if it is right` };
 }
 

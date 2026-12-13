@@ -470,6 +470,8 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .rl-stage iframe{position:absolute;left:0;top:0;width:360px;height:640px;border:0;transform:scale(.75);transform-origin:0 0;pointer-events:none}
 .rl-film{position:absolute;display:flex;align-items:center;justify-content:center;background:#2a2622;color:#f4f1ea;font-size:.72rem;letter-spacing:.02em}
 .rl-film svg{width:28px;height:28px;fill:rgba(244,241,234,.85);margin-right:.35rem}
+.rl-stage .rl-film,.rl-stage .rl-blur,.rl-stage .rl-mark{transition:opacity .4s}
+.rl-stage.closing .rl-film,.rl-stage.closing .rl-blur,.rl-stage.closing .rl-mark{opacity:0}
 .rl-blur{position:absolute;background:repeating-linear-gradient(45deg,rgba(244,241,234,.3) 0 5px,rgba(244,241,234,.16) 5px 10px);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);outline:1px solid rgba(244,241,234,.7);font-size:.55rem;color:#fff;display:flex;align-items:flex-start;padding:2px 4px;box-sizing:border-box}
 .rl-mark{position:absolute;font:700 10px/1 'Inter',sans-serif;color:rgba(255,255,255,.88);text-shadow:1px 1px 1px rgba(0,0,0,.55)}
 .rl-previewnote{font-size:.74rem;color:var(--ui-muted);text-align:center;margin:.6rem .4rem 0;line-height:1.4}
@@ -1690,7 +1692,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-12-h'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-13-b'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -7005,6 +7007,16 @@ async function loadReels() {
     + `?title=${encodeURIComponent('/approve ' + words)}`
     + `&body=${encodeURIComponent(`edition: ${edition}\n\nApproved from the DailyVolex app.`)}`;
 
+  /* The preview's frame says when the Reel's closing signature is up; the
+     film's place laid over it steps aside for it. */
+  if (!window.dvReelPhase) {
+    window.dvReelPhase = true;
+    window.addEventListener('message', e => {
+      const phase = e && e.data && e.data.dvReel;
+      const stage = document.getElementById('rlStage');
+      if (phase && stage) stage.classList.toggle('closing', phase === 'closing');
+    });
+  }
   /* The frame as it will be: clip-frame.html draws it, as it draws the
      Reel's — playing, as the Reel plays: the headline, then the story's
      lines one by one, the rule under the film filling. The film's place,
@@ -7012,11 +7024,13 @@ async function loadReels() {
      only once it is fetched — a wide one is shown. */
   const preview = () => {
     const link = reelLinkOf(draft.link), st = storyOf(draft.post);
-    const box = { x: 0, y: 230, w: 1080, h: 608 };
+    // The full-screen look (the owner's choice, 2026-12-13): the film lower,
+    // under the DAILYVOLEX signature and the headline (lib/clip.mjs, FULL_TOP).
+    const box = { x: 0, y: 540, w: 1080, h: 608 };
     const q = new URLSearchParams({ headline: st ? st.headline : 'The headline of the story this video is about',
       kicker: st ? String(st.kicker || '').toUpperCase() : 'FOUND FOR YOU',
       credit: link ? `Video: @${link.handle} on X` : 'Video: @whoever on X', x: box.x, y: box.y, w: box.w, h: box.h,
-      track: '1', play: '1' });
+      track: '1', play: '1', look: 'full' });
     for (const l of (st ? st.lines || [] : ['What the story’s newsrooms reported comes up here, one line at a time, as the video plays.']))
       q.append('line', l);
     const k = 270 / 1080, px = n => Math.round(n * k) + 'px';
@@ -7063,7 +7077,7 @@ async function loadReels() {
     body.innerHTML = `
       <div class="today-head"><h2>Reels</h2>
         <button type="button" class="today-refresh" id="rlRefresh">Refresh</button></div>
-      <p class="rl-intro">Turn a video posted on X into a Reel, told like a newsroom's video story: the headline under the video, then the story's facts coming up one by one as it plays, with who filmed it named. You watch it here before anything is posted.</p>
+      <p class="rl-intro">Turn a video posted on X into a Reel, told like a newsroom's video story: the video fills the screen under our DAILYVOLEX signature and the headline, the story's facts come up one by one as it plays, who filmed it is named, and it ends on our signature. You watch it here before anything is posted.</p>
 
       <div id="rlForm">
         <section class="rl-step${link ? ' done' : ''}">

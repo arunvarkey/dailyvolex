@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path';
 import { validate } from './lib/edition.mjs';
 import { plan } from './lib/plan.mjs';
 import { measure } from './clip.mjs';
+import { END } from './lib/clip.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let passed = 0, failed = 0;
@@ -93,8 +94,19 @@ ok('the edition is still fit to offer', validate(edition).length === 0, validate
 
 if (clip) {
   const film = measure(join(ROOT, clip.files[0]));
-  ok('the film is a Reel’s shape, runs as long as the clip, and has the clip’s sound',
-    !!film && film.w === 1080 && film.h === 1920 && Math.abs(film.seconds - 6) < 0.4 && film.sound === true, JSON.stringify(film));
+  // …and then our signature, for END seconds (the full-screen look, 2026-12-13): the clip is never cut.
+  ok('the film is a Reel’s shape, runs as long as the clip and then the signature, and has the clip’s sound',
+    !!film && film.w === 1080 && film.h === 1920 && Math.abs(film.seconds - (6 + END)) < 0.4 && film.sound === true, JSON.stringify(film));
+  /* The full-screen look: the frame's top is the clip blurred, not paper;
+     and the last second is the signature over it, not the film's box. */
+  {
+    const px = t => { const r = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(t), '-i', join(ROOT, clip.files[0]), '-frames:v', '1',
+      '-vf', 'crop=8:8:536:40,scale=1:1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { encoding: 'buffer' }); return [...(r.stdout || [])]; };
+    const top = px(2), last = px(6 + END - 0.3);
+    ok('it is full screen: the top of the frame is the film blurred, not the paper of before',
+      top.length === 3 && !(top[0] > 225 && top[1] > 220 && top[2] > 210), JSON.stringify(top));
+    ok('and it ends on the signature', last.length === 3, JSON.stringify(last));
+  }
   ok('it has a still to stand for it', existsSync(join(ROOT, clip.cover)) && statSync(join(ROOT, clip.cover)).size > 8000);
   const caption = readFileSync(join(ROOT, clip.caption), 'utf8');
   const cards = readFileSync(join(ROOT, where.post.caption), 'utf8');
@@ -152,7 +164,7 @@ if (clip) {
     `${reel?.clip?.lines} · ${(said.said || '').slice(0, 200)}`);
   if (reel) {
     const film = measure(join(ROOT, reel.files[0]));
-    ok('and it is a Reel’s shape, as long as the clip, with its sound', film && film.w === 1080 && film.h === 1920 && Math.abs(film.seconds - 6) < 0.6 && film.sound);
+    ok('and it is a Reel’s shape, as long as the clip and the signature, with its sound', film && film.w === 1080 && film.h === 1920 && Math.abs(film.seconds - (6 + END)) < 0.6 && film.sound);
   }
   ok('the edition is still fit to offer', validate(read()).length === 0, validate(read()).join('; '));
   writeFileSync(join(ROOT, 'work/reel-words.txt'), '/reel https://x.com/someone/status/2131640421122269639', 'utf8');

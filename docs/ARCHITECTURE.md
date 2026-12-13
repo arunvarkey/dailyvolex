@@ -1635,6 +1635,30 @@ is built, tested when it is, and written up here when it lands.
     two at 38px or more are set rather than three small. The headline is
     smaller where there are lines (80px at most). One frame and no fill is
     the frame held still, as before.
+    *A look of its own, and a signature (2026-12-13).* The owner: "Change
+    the look give me 4 best options … the whole design … our reel should
+    have a signature". Four whole designs were drawn with the Serbian clip
+    and sent — Paper, Full screen, Front page, Magazine — each with the
+    signature it would close on; the owner chose **Full screen**. Every
+    Reel is now made so (`look: 'full'`, the default; `'paper'` is kept):
+    the clip itself, blurred small and grown again and darkened, fills the
+    phone and moves under everything; over it a paper-coloured DAILYVOLEX
+    ribbon (the signature), the kicker and headline in white on a shade,
+    the clip sharp in its box lower down (`FULL_TOP` 540; a tall clip at
+    most `FULL_TALLEST` 720), a track under it that fills in paper colour as
+    it plays, who filmed it, and the story's lines on paper cards that fade
+    in one at a time. No red on the dark — the owner does not want black
+    and red. When the clip ends it is held on its last picture and the
+    signature fades in for `END` (2) seconds over a blurred still from the
+    middle of the clip (the first made ended on black, the clip's own last
+    picture): DAILYVOLEX, "THE DAY'S NEWS, HOUR BY HOUR", "Follow
+    @dailyvolex". The clip is never cut; its sound plays out, then quiet.
+    `clip-frame.html` draws it in layers on a clear canvas — the frame,
+    each card alone (`only`), the signature (`end`) — so nothing half-clear
+    is laid twice over itself; `fullArgs` puts it together. The Reels
+    page's preview plays the same, on a dark ground where the film will
+    be, and the film's place laid over it steps aside while the signature
+    is up (the frame says so with postMessage).
 
 27. **The Meta app is published (2026-12-12, about 13:35 UK).** Facebook
     took every post the app made and showed them only to the app's own

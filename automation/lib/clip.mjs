@@ -96,24 +96,35 @@ export const CLIP_TOP = 230;
 /* Not taller than leaves the headline clear of the foot of the screen,
    where a Reel's own caption and buttons are drawn over it. */
 export const TALLEST = 900;
-export function boxFor(w, h) {
+/* In the full-screen look (the owner's choice, 2026-12-13) the film sits
+   lower, under the signature and the headline, and a tall one is shorter,
+   to leave the story's lines room under it. */
+export const FULL_TOP = 540;
+export const FULL_TALLEST = 720;
+export function boxFor(w, h, { look = 'paper' } = {}) {
+  const full = look === 'full', tallest = full ? FULL_TALLEST : TALLEST;
   const ar = (Number(w) || 16) / (Number(h) || 9);
   let bw = FRAME.w, bh = even(FRAME.w / ar);
-  if (bh > TALLEST) { bh = TALLEST; bw = even(TALLEST * ar); }
+  if (bh > tallest) { bh = tallest; bw = even(tallest * ar); }
   bw = Math.min(bw, FRAME.w);
-  return { x: Math.floor((FRAME.w - bw) / 4) * 2, y: CLIP_TOP, w: bw, h: bh };
+  return { x: Math.floor((FRAME.w - bw) / 4) * 2, y: full ? FULL_TOP : CLIP_TOP, w: bw, h: bh };
 }
 
 /* The address of the frame to draw under and around it (clip-frame.html):
    the headline, who filmed it, and the story's own lines — the ones on the
    post's second card — of which `upto` are shown; `track` draws the rule
    under the film as a track the film fills as it plays. */
-export function frameQuery({ headline, kicker, credit, box, lines = [], upto = null, track = false }) {
+export function frameQuery({ headline, kicker, credit, box, lines = [], upto = null, track = false, look = null, only = null, end = false }) {
   const q = new URLSearchParams({ headline: headline || '', kicker: kicker || '', credit: credit || '',
     x: String(box.x), y: String(box.y), w: String(box.w), h: String(box.h) });
   for (const l of (lines || []).filter(Boolean).slice(0, 3)) q.append('line', String(l));
   if (upto !== null && upto !== undefined) q.set('upto', String(upto));
   if (track) q.set('track', '1');
+  // The full-screen look: the layer of one card alone (`only`), or the
+  // signature the Reel closes on (`end`).
+  if (look) q.set('look', look);
+  if (only !== null && only !== undefined) q.set('only', String(only));
+  if (end) q.set('end', '1');
   return q.toString();
 }
 
@@ -231,6 +242,64 @@ export function clipArgs({ frame, frames = null, clip, box, seconds, out, sound 
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', '30',
     '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2',
     '-t', t, '-shortest', '-movflags', '+faststart',
+    out,
+  ];
+}
+
+/* THE FULL-SCREEN LOOK, as ffmpeg makes it (the owner chose it of four,
+   2026-12-13). The clip, blurred and darkened, fills the phone and moves
+   under everything; the frame (clip-frame.html, look=full) is laid over it
+   — the signature, the headline, the film's shadow and track, who filmed
+   it — then each of the story's cards, faded in at its time; the track
+   fills in paper colour as the film plays; the clip, sharp, in its box. When
+   the clip ends it is held on its last picture and the signature fades in
+   over the blurred film for END seconds — the clip is never cut, and the
+   Reel ends on whose it is. Its sound plays out, then silence.
+
+   `base` is the frame's file; `cards` [{ file, at }] each card alone;
+   `closing` the signature's file; `still` a picture from the middle of the
+   clip, blurred under the signature — a clip's last picture is often black
+   (the first one made this way ended on a black screen). */
+export const END = 2;
+export function fullArgs({ base, cards = [], closing, still = null, clip, box, seconds, out, sound = true, hide = [], mark = false, font = MARK_FONT }) {
+  const T = Math.min(CLIP_MAX, Math.max(CLIP_MIN, Number(seconds) || CLIP_MIN));
+  const pngs = [base, ...cards.map(c => c.file), closing, ...(still ? [still] : [])];
+  const last = cards.length + 1, film = pngs.length, quiet = film + 1;
+  const W = FRAME.w, H = FRAME.h;
+  const g = [
+    `[${film}:v]fps=30,split=2[cv][cb]`,
+    // Blurred small and grown again: soft, and quick to make.
+    `[cb]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=luma_radius=16:luma_power=2:chroma_radius=10:chroma_power=2,`
+      + `eq=brightness=-0.2:saturation=1.15,scale=${W}:${H},setsar=1,tpad=stop_mode=clone:stop_duration=${END}${still ? '' : ',split=2'}[bg]${still ? '' : '[bgend]'}`,
+    ...(still ? [`[${last + 1}:v]fps=30,scale=270:480:force_original_aspect_ratio=increase,crop=270:480,`
+      + `boxblur=luma_radius=16:luma_power=2:chroma_radius=10:chroma_power=2,eq=brightness=-0.2:saturation=1.15,scale=${W}:${H},setsar=1[bgend]`] : []),
+    `[cv]scale=${box.w}:${box.h}:flags=lanczos,setsar=1[clip0]`,
+    clipFilter(box, { hide, mark, font }),
+    `[clip]tpad=stop_mode=clone:stop_duration=${END}[clipx]`,
+    `[bg][0:v]overlay=0:0[l0]`,
+  ];
+  let at = 'l0';
+  cards.forEach((c, i) => {
+    const k = i + 1;
+    g.push(`[${k}:v]format=rgba,fade=t=in:st=${Number(c.at) || 0}:d=${FADE}:alpha=1[c${k}]`, `[${at}][c${k}]overlay=0:0[l${k}]`);
+    at = `l${k}`;
+  });
+  g.push(`color=c=0xF4F1EA:s=${W}x6:r=30[bar]`,
+    `[${at}][bar]overlay=x='-${W}+${W}*min(t,${T})/${T}':y=${box.y + box.h}:eval=frame[lb]`,
+    `[lb][clipx]overlay=${box.x}:${box.y}:shortest=1[main]`,
+    `[bgend][${last}:v]overlay=0:0,format=rgba,fade=t=in:st=${T}:d=0.5:alpha=1[closing]`,
+    `[main][closing]overlay=0:0:shortest=1,format=yuv420p[film]`);
+  if (sound) g.push(`[${film}:a]apad=pad_dur=${END}[sound]`);
+  return [
+    '-y', '-loglevel', 'error',
+    ...pngs.flatMap(f => ['-loop', '1', '-framerate', '30', '-i', f]),
+    '-i', clip,
+    ...(sound ? [] : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100']),
+    '-filter_complex', g.join(';'),
+    '-map', '[film]', '-map', sound ? '[sound]' : `${quiet}:a:0`,
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', '30',
+    '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2',
+    '-t', String(Math.round((T + END) * 100) / 100), '-movflags', '+faststart',
     out,
   ];
 }

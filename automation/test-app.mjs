@@ -223,9 +223,10 @@ try {
   {
     const pickedStory = edition.sections.flatMap(s => s.stories).find(x => (x.display || x.headline) === reelPick.story);
     const want = (pickedStory?.details || []).filter(Boolean).slice(0, 3);
-    ok('and it plays as the Reel will: the story’s own lines, coming up one by one, and the rule filling',
+    ok('and it plays as the Reel will, full screen: the story’s own lines, coming up one by one, and the rule filling',
       want.length > 0 && await js(`(() => { const q = new URLSearchParams(document.querySelector('#rlStage iframe').getAttribute('src').split('?')[1]);
-        return JSON.stringify(q.getAll('line')) === ${JSON.stringify(JSON.stringify(want))} && q.get('play') === '1' && q.get('track') === '1'; })()`),
+        return JSON.stringify(q.getAll('line')) === ${JSON.stringify(JSON.stringify(want))} && q.get('play') === '1' && q.get('track') === '1'
+          && q.get('look') === 'full' && q.get('y') === '540'; })()`),
       JSON.stringify(want).slice(0, 200));
   }
   ok('the request is exactly what was chosen, from this edition, and posts nothing',
