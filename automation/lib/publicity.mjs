@@ -45,7 +45,7 @@ const MINISTRIES = ['Home', 'Defence', 'Finance', 'External Affairs', 'Health', 
 export const NAMES = ['Amit Shah', 'Rajnath Singh', 'Rajnath', 'Jaishankar', 'Sitharaman', 'Nirmala Sitharaman', 'Gadkari', 'Nitin Gadkari', 'Nadda',
   'JP Nadda', 'Vaishnaw', 'Ashwini Vaishnaw', 'Piyush Goyal', 'Dharmendra Pradhan', 'Shivraj Singh Chouhan', 'Shivraj Chouhan', 'Rijiju',
   'Kiren Rijiju', 'Hardeep Puri', 'Hardeep Singh Puri', 'Scindia', 'Mandaviya', 'Bhupender Yadav', 'Sonowal', 'Meghwal', 'Yogi Adityanath',
-  'Yogi', 'Adityanath'];
+  'Yogi', 'Adityanath', 'Jitendra Singh'];
 const name = '(?:\\s+[A-Z][\\w.’\'-]+){0,3}';
 /* Those who govern the Union — the Prime Minister and his ministers — and
    then everybody who governs anywhere: a chief minister, a governor. The
@@ -126,7 +126,13 @@ const AFFECTS_PEOPLE = new RegExp('\\b(?:' + [
 // are his; the headline's subject is who comes after the colon. And a place
 // or a label set before the subject: "In Bihar, PM Modi…", "Watch: …".
 const OPENING = /^\s*(?:(?:Watch|WATCH|Video|LIVE|Live|In pics|In Pics|Photos)\s*[:|]\s*)?(?:[‘'"“][^’'"”]{2,90}[’'"”]\s*[:,]\s*)?(?:(?:In|At)\s+[A-Z][\w .'’-]{1,30},\s*|[A-Z0-9][\w .'’-]{1,40}:\s*)?/;
-const SUBJECT_DOES = new RegExp(`^${WHO}\\b[^,;:]{0,60}?\\b${CEREMONY}\\b`, 'i');
+/* …and two or three of them together: "Rajnath Singh, Adityanath inaugurate
+   military drone technology facility at IIT-Kanpur" was offered on
+   2026-12-13 — the rule stopped at the comma between them. Only those who
+   govern may be listed: "Rajnath Singh, families of the dead attend…" is
+   not this. */
+const TOGETHER = `${WHO}(?:\\s*(?:,|&|\\band\\b)\\s*${WHO}){0,3}`;
+const SUBJECT_DOES = new RegExp(`^${TOGETHER}\\b[^,;:]{0,60}?\\b${CEREMONY}\\b`, 'i');
 // "PM Modi In Madurai Today: Temple Visit, Roadshow, Public Meeting In Focus"
 const SUBJECT_AT_EVENT = new RegExp(`^${WHO}\\b[^.]{0,70}\\b(?:road\\s?show|temple visit|public meeting|mega rally)\\b`, 'i');
 /* …and a campaign rally of theirs: "Modi At Moga Rally: BJP-SAD Alliance's

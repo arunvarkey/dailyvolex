@@ -1430,6 +1430,18 @@ is built, tested when it is, and written up here when it lands.
    every edition, 6 of the 10 it caught that way were different stories
    sharing one such name, and 1 of 9 the wider way (a US–Vietnam trade
    story held to the India–Canada pact).
+   At 10 am, 10 added; 5 off — the India–Canada pact told again (the new
+   rule did not see it: after a week of it, "Canada" and "trade" are common
+   words, and what is left in common is too little; left to the reading
+   rather than loosened), two ministers opening a facility together, a
+   minister's conference speech, a bank's forecast whose first line was
+   another story's, and the Serbian blasts again the morning after they
+   went out — and two pictures off (a Bihar flood file photograph on a
+   Kerala boat story; a whisky glass on a distiller's results). *Built:*
+   two or three who govern, listed before the ceremony, are publicity as
+   one is (`TOGETHER` in lib/publicity.mjs), and Jitendra Singh is among
+   the ministers named. Measured on 2,029 headlines: these two, nothing
+   else.
 
 21. **Threads, with every post (2026-12-10).** The owner: "i want to start
    posting on thread and facebook at the same time when we post on

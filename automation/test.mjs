@@ -9378,6 +9378,13 @@ ok('and the word above the headline follows the desk',
     && !S10.publicity('Opposition protests as Union Minister pays tribute to Savarkar in Parliament')
     && !S10.publicity('Three soldiers killed in Kupwara encounter, Army says')
     && !S10.publicity('Tributes pour in as veteran actor dies at 90'));
+  // 2026-12-13: two of them together, and a minister the list did not know.
+  ok('two who govern doing a ceremony together are publicity as one is — and a minister’s conference speech',
+    S10.publicity('Rajnath Singh, Adityanath inaugurate military drone technology facility at IIT-Kanpur')
+    && S10.publicity('Amit Shah and Yogi Adityanath launch new police headquarters in Lucknow')
+    && S10.publicity('Collective Action, Advanced Research Key To Fighting Obesity Epidemic: Jitendra Singh')
+    && !S10.publicity('Rajnath Singh, families of the dead attend memorial for crash victims')
+    && !S10.publicity('Rajnath Singh launches probe into drone crash'));
   ok('a leader’s trip abroad, told as the trip, is publicity — what came of it is not',
     S10.publicity('PM Modi in Canada: ‘We Dream, We Deliver’ as India-Canada Relationship Gains Momentum')
     && S10.publicity('Modi’s Canada visit marks new chapter in ties as countries seek trade deal')
