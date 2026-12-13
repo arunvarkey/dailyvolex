@@ -1688,7 +1688,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Telangana Lok Adalat settles 1.95 lakh cases”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Telangana Lok Adalat settles 1.95 lakh cases”. The card carries the photograph published with the report.",
+          "withdrawn": "Two different stories counted as one: the second newsroom's report is Haryana's Lok Adalat, not Telangana's, and the picture is from that one."
         },
         {
           "headline": "Amid Gurdwara Razing Controversy, Hindu Groups Demand New Temple In Gujarat",
@@ -1992,22 +1993,6 @@
           "cover": "data/editions/2026-12-13-evening/india/10/slide-1.jpg",
           "alts": "data/editions/2026-12-13-evening/india/10/alt.json",
           "caption": "data/editions/2026-12-13-evening/caption-india-10.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-11",
-          "story": "Telangana Lok Adalat settles 1.95 lakh cases",
-          "files": [
-            "data/editions/2026-12-13-evening/india/11/slide-1.jpg",
-            "data/editions/2026-12-13-evening/india/11/slide-2.jpg",
-            "data/editions/2026-12-13-evening/india/11/slide-3.jpg",
-            "data/editions/2026-12-13-evening/india/11/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/india/11/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/india/11/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-india-11.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -2557,7 +2542,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “New Israel foreign minister reaches out to world, vows to address Palestinian suffering”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “New Israel foreign minister reaches out to world, vows to address Palestinian suffering”. The card carries the photograph published with the report.",
+          "withdrawn": "Talk: a new minister's vows and pledges, not something that happened."
         },
         {
           "headline": "Israel to probe October 7 failures",
@@ -2712,22 +2698,6 @@
           "cover": "data/editions/2026-12-13-evening/world/3/slide-1.jpg",
           "alts": "data/editions/2026-12-13-evening/world/3/alt.json",
           "caption": "data/editions/2026-12-13-evening/caption-world-3.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "world-4",
-          "story": "New Israel foreign minister reaches out to world, vows to address Palestinian suffering",
-          "files": [
-            "data/editions/2026-12-13-evening/world/4/slide-1.jpg",
-            "data/editions/2026-12-13-evening/world/4/slide-2.jpg",
-            "data/editions/2026-12-13-evening/world/4/slide-3.jpg",
-            "data/editions/2026-12-13-evening/world/4/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/world/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/world/4/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-world-4.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -3665,21 +3635,14 @@
           "score": 7.5,
           "addedAt": "2026-12-13T14:01:19.209Z",
           "articlePhotoError": "Business Standard: HTTP 429",
-          "photo": {
-            "path": "work/photos/business/photo-business-2.jpg",
-            "credit": "Photo: Moneycontrol.com",
-            "license": "publisher",
-            "pageUrl": "https://www.moneycontrol.com/news/business/ipo/eight-ipos-to-open-next-week-led-by-carlsberg-india-and-svatantra-microfin-14102678.html",
-            "query": "(the article)",
-            "url": "https://images.moneycontrol.com/static-mcnews/2026/11/20261119101832_IPO-2025-New-Moneycontrol.jpg",
-            "size": "1600×899",
-            "edge": 1600,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Eight IPOs, including Carlsberg, Svatantra Microfin, to open next week”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Eight IPOs, including Carlsberg, Svatantra Microfin, to open next week”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -3717,10 +3680,11 @@
     "TECHNOLOGY: no photo — every candidate failed to download (only 10 KB — furniture, not a photograph)",
     "SPORTS: \"Rohit Sharma hits 36th ton, becomes oldest O…\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: \"Rare species of spider found in Wales for th…\" has only ONE newsroom behind it.",
+    "BUSINESS: no photo — no picture — the owner’s choice",
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-wire: HTTP 429; gnews-entertainment: HTTP 429",
-    "14 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "11 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-13T13:23:56.755Z",
+  "revisedAt": "2026-12-13T14:27:34.974Z",
   "checkedAt": "2026-12-13T13:01:50.836Z",
   "toppedAt": "2026-12-13T14:01:19.209Z"
 }
