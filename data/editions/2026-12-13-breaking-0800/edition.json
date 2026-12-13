@@ -1,0 +1,449 @@
+{
+  "id": "2026-12-13-breaking-0800",
+  "kind": "breaking",
+  "builtAt": "2026-12-13T08:00:34.525Z",
+  "pool": 1981,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1981,
+    "published": 1,
+    "refused": 1805,
+    "consideredNotChosen": 175,
+    "byRule": {
+      "older than the window": {
+        "count": 1742,
+        "samples": [
+          {
+            "title": "Volunteers give mattresses and food to those displaced by Serbian blast",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia explosion survivors describe waking to screams and blasts rocking homes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Family of slain chef Liang Jie Cai calls for unity as rallies honour him across US",
+            "source": "BBC News"
+          },
+          {
+            "title": "500 applications and no luck: A top student's battle to find a job in China",
+            "source": "BBC News"
+          },
+          {
+            "title": "'My world fell apart' - Cuban migrant deported by US to Central African Republic",
+            "source": "BBC News"
+          },
+          {
+            "title": "Escaped tiger recaptured alive in India after a week on loose",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgium's prime minister resigns after failed budget negotiations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 37,
+        "samples": [
+          {
+            "title": "What the Houthis really want",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Huckabee: Palestinians cause more violence than Israelis in the West Bank",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "\"Era Of Globalism Is Over\": JD Vance's Big Message Ahead Of G20 Summit",
+            "source": "NDTV"
+          },
+          {
+            "title": "Ukrainian steel town in dire straits as Russia's war grinds on",
+            "source": "DW"
+          },
+          {
+            "title": "Prva Iskra explosives factory plays strategic role in Serbia's defence industry",
+            "source": "France 24"
+          },
+          {
+            "title": "Prince William, new asset for Britain’s diplomacy",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Trump’s G20 to feature Putin on Zoom, dinner with Xi",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Sri Lankan President Dissanayake to be chief guest at Republic Day 2027",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "What we know about the deadly Serbia factory blast",
+            "source": "BBC News"
+          },
+          {
+            "title": "Protest against Israel’s new government leads to arrests, and more Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "PM Modi four-nation tour LIVE: PM to meet Trump, attend G20 leaders’ meeting in U.S.",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Video: Israel's Ben Gvir Sprayed With Water Cannon During Tel Aviv Protest",
+            "source": "NDTV"
+          },
+          {
+            "title": "India vs Sri Lanka 1st ODI Live Streaming: When And Where To Watch Live Telecast",
+            "source": "NDTV Sports"
+          },
+          {
+            "title": "Rare black panther cub spotted in Karnataka's Bandipur Tiger Reserve",
+            "source": "India Today"
+          },
+          {
+            "title": "IND vs SL: Rohit, Virat in focus as India kick off ODI series vs Sri Lanka",
+            "source": "Times of India"
+          },
+          {
+            "title": "Delhi High Court allows Vinesh Phogat to participate in Haryana state trials weigh-in",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "'Looking Forward To A Win-Win Deal': Piyush Goyal On India-US Trade Pact",
+            "source": "NDTV"
+          },
+          {
+            "title": "'Looking Forward To A Win-Win Deal': Piyush Goyal On India-US Trade Pact",
+            "source": "NDTV"
+          },
+          {
+            "title": "Defence Minister To Inaugurate India's First Military Drone Technology Hub At IIT Kanpur",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Guru Randhawa gives fans a scare as he crash-lands at Delhi concert; video goes viral",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Mohit Raina's cryptic response to rumours of playing Lord Shiva in Ramayana Part 2 has fans intrigued",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Quote of the day by Sergey Brin: “If what we are doing is not seen by some people as science fiction, it'",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Quote of the day by Sergey Brin: “If what we are doing is not seen by some people as science fiction, it'",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "India-Canada Trade Deal Protects Farmers, Doesn’t Touch Dairy Products: Piyush Goyal To News18",
+            "source": "News18"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "SIR: What Counts",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "UP school holiday on December 14: Are colleges, banks, govt offices shut on Monday? All you need to know",
+            "source": "Mint"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Newly Married This December? 5 Sexual Health Myths You Should Stop Believing",
+            "source": "News18"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Match Predictions: ICC Cricket World Cup Qualifier Playoff 2026 - 15th Match - Uganda vs Kuwait and 16th Match - UAE vs Italy - 13th December 2026",
+            "source": "Cricket World"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 32,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 2,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 3,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 12,
+    "gnews-newsminute": 9,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 30,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 22,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 9,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Sunday Sitting: Delhi High Court Allows Vinesh Phogat To Participate In Haryana State Wrestling Trials Amid Suspension",
+          "display": "Sunday Sitting: Delhi High Court Allows Vinesh Phogat To Participate In Haryana State Wrestling Trials Amid Suspension",
+          "original": "Sunday Sitting: Delhi High Court Allows Vinesh Phogat To Participate In Haryana State Wrestling Trials Amid Suspension",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "LiveLaw",
+                "title": "Sunday Sitting: Delhi High Court Allows Vinesh Phogat To Participate In Haryana State Wrestling Trials Amid Suspension",
+                "link": "https://www.livelaw.in/high-court/delhi-high-court/delhi-high-court-allows-vinesh-phogat-to-participate-in-haryana-state-wrestling-trials-amid-suspension-562362",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Delhi High Court allows Vinesh Phogat to participate in Haryana wrestling trials amid WFI suspension",
+                "link": "https://www.thehindu.com/news/cities/Delhi/vinesh-phogat-wfi-suspension-stay-plea-hearing-delhi-high-court/article71810111.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Delhi high court allows Vinesh Phogat to take part in Haryana wrestling trials",
+                "link": "https://www.hindustantimes.com/india-news/delhi-high-court-allows-vinesh-phogat-to-take-part-in-haryana-wrestling-trials-101797147397337.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Delhi High Court allows Vinesh Phogat to participate in Haryana wrestling trials amid WFI suspension”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times · LiveLaw",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times",
+            "LiveLaw"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family",
+            "LiveLaw Media"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.livelaw.in/high-court/delhi-high-court/delhi-high-court-allows-vinesh-phogat-to-participate-in-haryana-state-wrestling-trials-amid-suspension-562362",
+          "summary": "Delhi high court held a special sitting to hear Phogat’s petition challenging the Wrestling Federation of India’s decision to impose a six-month ban on her.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Delhi high court held a special sitting to hear Phogat’s petition challenging the Wrestling Federation of India’s decision to impose a six-month ban on her.",
+            "Justice Neena Bansal Krishna heard the matter.",
+            "The federation had announced Phogat's suspension on December 9, acting on a recommendation from its disciplinary committee."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The action followed a series of allegations raised against the wrestler through a show-cause notice issued in May.",
+              "These included an alleged failure to appear for a doping test, competing in two weight categories during the 2024 Olympic selection trials and failing to meet the weight requirement for the 50kg final at the Paris Olympics.",
+              "The last of these resulted in her disqualification from the event."
+            ]
+          ],
+          "feedImage": "https://www.livelaw.in/h-upload/2026/05/23/675856-delhi-hc-vinesh-phogat.webp",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/cities/Delhi/vinesh-phogat-wfi-suspension-stay-plea-hearing-delhi-high-court/article71810111.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/bh59lc/article71810114.ece/alternates/LANDSCAPE_1200/SPORTS%20WRESTLING%20DELHI%202026_30_05_111.jpg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/delhi-high-court-allows-vinesh-phogat-to-take-part-in-haryana-wrestling-trials-101797147397337.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/13/1600x900/vinesh_1797147494108_Ro79_1797147494226_7dVd_c203f14e-9079-497d-9dee-39eee785039d_ogXC.jpg"
+            },
+            {
+              "link": "https://www.livelaw.in/high-court/delhi-high-court/delhi-high-court-allows-vinesh-phogat-to-participate-in-haryana-state-wrestling-trials-amid-suspension-562362",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2026/05/23/675856-delhi-hc-vinesh-phogat.webp"
+            }
+          ],
+          "published": "2026-12-13T07:49:37.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/cities/Delhi/vinesh-phogat-wfi-suspension-stay-plea-hearing-delhi-high-court/article71810111.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/bh59lc/article71810114.ece/alternates/LANDSCAPE_1200/SPORTS%20WRESTLING%20DELHI%202026_30_05_111.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sunday Sitting: Delhi High Court Allows Vinesh Phogat To Participate In Haryana State Wrestling Trials Amid Suspension”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Sunday Sitting: Delhi High Court Allows Vinesh Phogat To Participate In Haryana State Wrestling Trials Amid Suspension",
+          "files": [
+            "data/editions/2026-12-13-breaking-0800/india/1/slide-1.jpg",
+            "data/editions/2026-12-13-breaking-0800/india/1/slide-2.jpg",
+            "data/editions/2026-12-13-breaking-0800/india/1/slide-3.jpg",
+            "data/editions/2026-12-13-breaking-0800/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-13-breaking-0800/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-13-breaking-0800/india/1/alt.json",
+          "caption": "data/editions/2026-12-13-breaking-0800/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Sunday Sitting: Delhi High Court Allows Vine…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Delhi High Court allows Vinesh Phogat to participate in Haryana wrestling trials amid WFI suspension”.",
+    "Feeds that failed: newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
