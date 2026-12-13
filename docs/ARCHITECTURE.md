@@ -1671,6 +1671,22 @@ is built, tested when it is, and written up here when it lands.
     the round-up has warm light drifting slowly across a dark ground
     (`ruGround`, three soft glows that move with the second being drawn).
     The round-up's still frames (the stories) keep the paper look.
+    *Each Reel in its own film's colours (2026-12-13).* The owner: "i want
+    the look custom for each video" — and, asked whether to choose a look
+    or have it match the video, "It matches the video". `filmColours`
+    reads six small pictures from across the clip; `paletteOf` finds its
+    strongest band of hue (weighted by how coloured and how bright each
+    pixel is) and makes of it a pale tint (the ribbon, the cards, the
+    closing words), a bright accent (the track as it fills, the kicker, a
+    strip down each card's edge) and a dark ink (the words on the cards).
+    Fire comes out orange, the sea blue, a pitch green. Never red — on the
+    dark it is the black and red the owner does not want — so a red film is
+    given amber; and a film with too little colour (night, smoke, a grey
+    room) keeps the paper colours. The colour it was made in is recorded on
+    the Reel (`clip.colour`, `clip.tint`) and shown on its card on the
+    Reels page; the preview there says the colours come from the video when
+    it is made, since the film is only fetched then. The round-up's video,
+    which has no film, keeps its warm light.
 
 27. **The Meta app is published (2026-12-12, about 13:35 UK).** Facebook
     took every post the app made and showed them only to the app's own

@@ -471,6 +471,7 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .rl-film{position:absolute;display:flex;align-items:center;justify-content:center;background:#2a2622;color:#f4f1ea;font-size:.72rem;letter-spacing:.02em}
 .rl-film svg{width:28px;height:28px;fill:rgba(244,241,234,.85);margin-right:.35rem}
 .rl-stage .rl-film,.rl-stage .rl-blur,.rl-stage .rl-mark{transition:opacity .4s}
+.rl-colour i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.35em;vertical-align:-.08em;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .rl-stage.closing .rl-film,.rl-stage.closing .rl-blur,.rl-stage.closing .rl-mark{opacity:0}
 .rl-blur{position:absolute;background:repeating-linear-gradient(45deg,rgba(244,241,234,.3) 0 5px,rgba(244,241,234,.16) 5px 10px);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);outline:1px solid rgba(244,241,234,.7);font-size:.55rem;color:#fff;display:flex;align-items:flex-start;padding:2px 4px;box-sizing:border-box}
 .rl-mark{position:absolute;font:700 10px/1 'Inter',sans-serif;color:rgba(255,255,255,.88);text-shadow:1px 1px 1px rgba(0,0,0,.55)}
@@ -1692,7 +1693,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-13-c'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-13-d'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -7232,7 +7233,7 @@ async function loadReels() {
     body.innerHTML = `
       <div class="today-head"><h2>Reels</h2>
         <button type="button" class="today-refresh" id="rlRefresh">Refresh</button></div>
-      <p class="rl-intro">Turn a video posted on X into a Reel, told like a newsroom's video story: the video fills the screen under our DAILYVOLEX signature and the headline, the story's facts come up one by one as it plays, who filmed it is named, and it ends on our signature. You watch it here before anything is posted.</p>
+      <p class="rl-intro">Turn a video posted on X into a Reel, told like a newsroom's video story: the video fills the screen under our DAILYVOLEX signature and the headline, the story's facts come up one by one as it plays, who filmed it is named, and it ends on our signature — all in colours taken from the video itself, so each Reel looks made for its video. You watch it here before anything is posted.</p>
 
       <div id="rlForm">
         <section class="rl-step${link ? ' done' : ''}">
@@ -7261,7 +7262,7 @@ async function loadReels() {
         </section>
 
         <section class="rl-previewcard">
-          <div class="rl-step-h"><span class="rl-step-t">How it will look</span><span class="rl-step-s">Before it is made</span></div>
+          <div class="rl-step-h"><span class="rl-step-t">How it will look</span><span class="rl-step-s">Before it is made — its colours are taken from the video when it is made</span></div>
           ${preview()}
           <p class="rl-previewnote">The video keeps its own shape and sound, and plays whole. Once it is made, you watch the real one below.</p>
         </section>
@@ -7288,7 +7289,8 @@ async function loadReels() {
           <video controls playsinline preload="metadata" poster="${esc(r.cover)}?v=${encodeURIComponent(r.v)}" src="${esc(r.file)}?v=${encodeURIComponent(r.v)}"></video>
           <h4>${esc(r.headline)}</h4>
           <p class="rl-meta rl-chips"><span>Video: @${esc(r.clip.by || '?')} on X</span><span>${esc(r.seconds)} s</span>${(r.clip.hide || []).length
-            ? `<span>Blurred: ${esc(r.clip.hide.join(', '))}</span>` : ''}${r.clip.mark ? '<span>@dailyvolex on it</span>' : ''}<span>Made ${esc(here(r.clip.made))}</span></p>
+            ? `<span>Blurred: ${esc(r.clip.hide.join(', '))}</span>` : ''}${r.clip.mark ? '<span>@dailyvolex on it</span>' : ''}${r.clip.colour
+            ? `<span class="rl-colour"><i style="background:${/^#[0-9A-F]{6}$/i.test(r.clip.tint || '') ? r.clip.tint : '#F4F1EA'}"></i>Colours from the video: ${esc(r.clip.colour)}</span>` : ''}<span>Made ${esc(here(r.clip.made))}</span></p>
           ${stateOf(r)}
           ${posted.get(r.edition + '|' + r.id) || held.get(r.edition + '|' + r.id) ? '' : `<button type="button" class="rl-again" data-again="${esc(r.id)}">Change it and make it again</button>`}
         </div>`).join('') : '<div class="rl-empty-card">The Reels you make appear here, to watch with the sound on and approve.</div>'}`;

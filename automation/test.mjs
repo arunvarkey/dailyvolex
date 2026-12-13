@@ -8428,6 +8428,29 @@ ok('and the word above the headline follows the desk',
       && /color=c=0xB23A14:s=1080x6/.test(g) && /overlay=x='-1080\+1080\*t\/8\.4':y=838/.test(g)
       && /\[3:v\]scale=1080:608/.test(g) && many.includes('4:a:0'), g);
     /* The full-screen look, chosen by the owner of four (2026-12-13). */
+    /* Each Reel in its own film's colours (the owner, 2026-12-13: "custom
+       for each video … it matches the video"). */
+    {
+      const many = (rgb, n = 200) => Array.from({ length: n }, () => rgb);
+      const fire = C2.paletteOf([...many([230, 120, 30]), ...many([20, 10, 5])]), sea = C2.paletteOf(many([30, 90, 170]));
+      const pitch = C2.paletteOf(many([40, 140, 50])), grey = C2.paletteOf(many([120, 120, 125]));
+      const red = C2.paletteOf(many([200, 20, 30])), night = C2.paletteOf(many([10, 12, 20]));
+      const isHex = v => /^#[0-9A-F]{6}$/.test(v);
+      ok('a film’s strongest colour is its Reel’s: fire orange, the sea blue, a pitch green',
+        fire.hue >= 18 && fire.hue < 45 && sea.hue >= 195 && sea.hue < 255 && sea.name === 'blue' && pitch.hue >= 90 && pitch.hue < 160 && pitch.name === 'green'
+        && [fire, sea, pitch].every(p => isHex(p.tint) && isHex(p.accent) && isHex(p.ink)), JSON.stringify({ fire, sea, pitch }));
+      ok('never red on the dark — a red film is given amber — and a film with no colour keeps the paper colours',
+        red.hue >= 18 && red.hue < 45 && JSON.stringify(grey) === JSON.stringify(C2.PAPER_COLOURS) && JSON.stringify(night) === JSON.stringify(C2.PAPER_COLOURS)
+        && JSON.stringify(C2.paletteOf([])) === JSON.stringify(C2.PAPER_COLOURS), JSON.stringify({ red, grey, night }));
+      const box = C2.boxFor(1280, 720, { look: 'full' });
+      const qc = new URLSearchParams(C2.frameQuery({ headline: 'x', box, look: 'full', colours: sea }));
+      const qp = new URLSearchParams(C2.frameQuery({ headline: 'x', box, look: 'full', colours: grey }));
+      ok('the frame is drawn in them, and the track fills in them; the paper colours are not asked for, they are the frame’s own',
+        qc.get('tint') === sea.tint && qc.get('accent') === sea.accent && qc.get('ink') === sea.ink && !qp.has('tint')
+        && !new URLSearchParams(C2.frameQuery({ headline: 'x', box, look: 'full', colours: { hue: 1, tint: 'red;x', accent: '#ABC' } })).has('tint')
+        && C2.fullArgs({ base: 'b', closing: 'e', clip: 'c', box, seconds: 6, out: 'o', accent: sea.accent }).join(' ').includes(`color=c=0x${sea.accent.slice(1)}`)
+        && C2.fullArgs({ base: 'b', closing: 'e', clip: 'c', box, seconds: 6, out: 'o', accent: 'nonsense' }).join(' ').includes('color=c=0xF4F1EA'));
+    }
     const fb = C2.boxFor(1280, 720, { look: 'full' }), ft = C2.boxFor(720, 1280, { look: 'full' });
     ok('in the full-screen look the film sits under the signature and the headline, and a tall one leaves room for the lines',
       fb.y === C2.FULL_TOP && fb.w === 1080 && fb.h === 608 && ft.h === C2.FULL_TALLEST && ft.w < 1080 && ft.x > 0

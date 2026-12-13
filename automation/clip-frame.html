@@ -76,6 +76,15 @@
   if (q.get('look') === 'full') {
     const FOOT = 1600, X = 56;
     const C = { paper: '#F4F1EA', ink: '#14110E', white: '#FFFFFF', soft: 'rgba(255,255,255,.82)' };
+    /* The film's own colours (lib/clip.mjs, paletteOf — the owner,
+       2026-12-13: "custom for each video … it matches the video"): a pale
+       tint of its strongest colour where the paper colour was, a bright one
+       for the track, a dark one for words on the cards. The paper colours
+       where none is given. */
+    const okHex = v => /^#[0-9A-F]{6}$/i.test(String(v || ''));
+    const TINT = okHex(q.get('tint')) ? q.get('tint') : C.paper, ACCENT = okHex(q.get('accent')) ? q.get('accent') : C.paper,
+          INK = okHex(q.get('ink')) ? q.get('ink') : C.ink;
+    const rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
     const only = q.has('only') ? Math.max(0, +q.get('only') || 0) : null, end = q.get('end') === '1';
     // The headline: white, between the kicker and the film, as large as fits.
     const kickY = 262, headTop = kickY + 22, headRoom = box.y - 40 - headTop;
@@ -109,8 +118,8 @@
       try { c.letterSpacing = spacing + 'px'; } catch (e) {}
       const tw = c.measureText('DAILYVOLEX').width, ph = Math.round(size * 0.55), pv = Math.round(size * 0.45);
       const w = tw + 2 * ph, h = size + 2 * pv;
-      c.fillStyle = C.paper; round(cx - w / 2, cy - h / 2, w, h, Math.round(size * 0.2)); c.fill();
-      c.fillStyle = C.ink; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = TINT; round(cx - w / 2, cy - h / 2, w, h, Math.round(size * 0.2)); c.fill();
+      c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText('DAILYVOLEX', cx + spacing / 2, cy + 2);
       c.textAlign = 'left'; c.textBaseline = 'alphabetic';
       try { c.letterSpacing = '0px'; } catch (e) {}
@@ -121,8 +130,10 @@
     };
     const card = p => {
       c.save(); c.shadowColor = 'rgba(0,0,0,.32)'; c.shadowBlur = 30; c.shadowOffsetY = 10;
-      c.fillStyle = 'rgba(244,241,234,.96)'; round(X, p.top, W - 2 * X, p.h, 18); c.fill(); c.restore();
-      c.fillStyle = C.ink; c.font = `400 ${cs}px Newsreader`;
+      c.fillStyle = rgba(TINT, .96); round(X, p.top, W - 2 * X, p.h, 18); c.fill(); c.restore();
+      // The film's colour down the card's edge.
+      if (ACCENT !== TINT) { c.save(); round(X, p.top, W - 2 * X, p.h, 18); c.clip(); c.fillStyle = ACCENT; c.fillRect(X, p.top, 10, p.h); c.restore(); }
+      c.fillStyle = INK; c.font = `400 ${cs}px Newsreader`;
       p.l.forEach((t, i) => c.fillText(t, X + PADX, p.top + PADY + cs * 0.98 + i * p.lead));
     };
     const scene = (shown, filled) => {
@@ -131,7 +142,7 @@
       g.addColorStop(0, 'rgba(0,0,0,.42)'); g.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = g; c.fillRect(0, 0, W, box.y);
       ribbon(W / 2, 130, 30, 8);
-      c.fillStyle = 'rgba(244,241,234,.88)'; c.font = '600 28px "JetBrains Mono"';
+      c.fillStyle = ACCENT !== TINT ? ACCENT : rgba(TINT, .88); c.font = '600 28px "JetBrains Mono"';
       try { c.letterSpacing = '3px'; } catch (e) {}
       if (kicker) c.fillText(kicker, X + 8, kickY);
       try { c.letterSpacing = '0px'; } catch (e) {}
@@ -141,18 +152,18 @@
       c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 60; c.shadowOffsetY = 28;
       c.fillStyle = '#100c0a'; c.fillRect(box.x, box.y, box.w, box.h); c.restore();
       c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(0, box.y + box.h, W, 6);
-      if (filled > 0) { c.fillStyle = C.paper; c.fillRect(0, box.y + box.h, Math.round(W * filled), 6); }
+      if (filled > 0) { c.fillStyle = ACCENT; c.fillRect(0, box.y + box.h, Math.round(W * filled), 6); }
       if (credit) { c.fillStyle = C.soft; c.font = '500 28px Inter'; c.fillText(credit, X + 8, box.y + box.h + 58); }
       cards.slice(0, shown).forEach(card);
     };
     const closing = () => {
       c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(0, 0, W, H);
       ribbon(W / 2, 860, 64, 16);
-      c.fillStyle = 'rgba(244,241,234,.85)'; c.font = '600 28px "JetBrains Mono"'; c.textAlign = 'center';
+      c.fillStyle = rgba(TINT, .85); c.font = '600 28px "JetBrains Mono"'; c.textAlign = 'center';
       try { c.letterSpacing = '5px'; } catch (e) {}
       c.fillText('THE DAY’S NEWS, HOUR BY HOUR', W / 2 + 2, 1010);
       try { c.letterSpacing = '0px'; } catch (e) {}
-      c.font = '500 46px Inter'; c.fillStyle = 'rgba(244,241,234,.92)'; c.fillText('Follow @dailyvolex', W / 2, 1092);
+      c.font = '500 46px Inter'; c.fillStyle = rgba(TINT, .92); c.fillText('Follow @dailyvolex', W / 2, 1092);
       c.textAlign = 'left';
     };
 
@@ -165,7 +176,7 @@
           && document.fonts.check('600 80px Newsreader'); }
     catch (e) { window.dvFontsOk = null; }
     window.dvFits = heads.length > 0;
-    window.dvInfo = { lines: cards.length, size: cs, headline: hs, look: 'full' };
+    window.dvInfo = { lines: cards.length, size: cs, headline: hs, look: 'full', tint: TINT };
     window.dvReady = true;
 
     if (play) {   // the app's preview: the headline, each card in turn, the track filling, then the signature

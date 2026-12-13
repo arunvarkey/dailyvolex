@@ -27,7 +27,7 @@ import { attachPost, saveInPlace, validate, load, dirFor } from './lib/edition.m
 import { find } from './lib/revise.mjs';
 import { askX } from './lib/embed.mjs';
 import { whoseIs } from './lib/footage.mjs';
-import { pickClip, pickFile, postNumber, boxFor, frameQuery, linesAt, clipArgs, fullArgs, coverArgs, clipCaption, creditFor,
+import { pickClip, pickFile, postNumber, boxFor, frameQuery, linesAt, clipArgs, fullArgs, paletteOf, PAPER_COLOURS, coverArgs, clipCaption, creditFor,
          clipIdOf, whyNotThisClip, hideAreas, storyForPost, closestStories, CLIP_MIN, CLIP_MAX } from './lib/clip.mjs';
 import { keyWords } from './lib/select.mjs';
 import { readJson } from './lib/store.mjs';
@@ -35,6 +35,19 @@ import { serve, renderUrl } from './render.mjs';
 
 const MOST_BYTES = 80 * 1024 * 1024;        // of the clip as it is fetched
 const MOST_OUT = 60 * 1024 * 1024;          // of the Reel as it is kept
+
+/* A film's own colours (lib/clip.mjs, paletteOf): six small pictures from
+   across it, read pixel by pixel. A film that cannot be read keeps the
+   paper colours. */
+export function filmColours(file, seconds) {
+  try {
+    const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', `fps=${(6 / Math.max(1, Number(seconds) || 6)).toFixed(4)},scale=32:18`,
+      '-frames:v', '6', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { maxBuffer: 1 << 20 });
+    const b = r.stdout || Buffer.alloc(0), px = [];
+    for (let i = 0; i + 2 < b.length; i += 3) px.push([b[i], b[i + 1], b[i + 2]]);
+    return px.length ? paletteOf(px) : { ...PAPER_COLOURS };
+  } catch { return { ...PAPER_COLOURS }; }
+}
 
 const run = (cmd, args) => {
   const r = spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
@@ -114,11 +127,13 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
      of before: the film on paper, the lines under the headline. */
   const box = boxFor(film.w, film.h, { look });
   const said = (lines || []).map(l => String(l || '').trim()).filter(Boolean).slice(0, 3);
+  // Its own colours, in the full-screen look (the owner: "custom for each video").
+  const colours = look === 'full' ? filmColours(raw, film.seconds) : { ...PAPER_COLOURS };
   let shown = 0, args = null;
   const { server, port } = await serve(root);
   try {
     const draw = async (opts, file) => {
-      const q = frameQuery({ headline, kicker, credit: creditFor(by), box, lines: said, track: true, ...opts });
+      const q = frameQuery({ headline, kicker, credit: creditFor(by), box, lines: said, track: true, colours, ...opts });
       let drawn = null;
       // The fonts are fetched; a frame in a fallback face is drawn again.
       for (let tries = 0; tries < 3; tries++) {
@@ -144,7 +159,8 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
       // A picture from the middle of the clip, for under the signature.
       const still = join(work, `${name}-still.jpg`);
       run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(Math.round(film.seconds * 50) / 100), '-i', raw, '-frames:v', '1', '-q:v', '3', still]);
-      args = fullArgs({ base, cards, closing, still, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark });
+      args = fullArgs({ base, cards, closing, still, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark,
+                        accent: colours.accent });
     } else {
       // The frame, once with all the story's lines that fit and then once for
       // each moment a line comes up: the headline alone, then a line more.
@@ -176,7 +192,7 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
   const size = (await stat(join(root, out))).size;
   if (size > MOST_OUT) { await rm(join(root, out), { force: true }); return { why: `the Reel came out at ${Math.round(size / 1048576)} MB — too large to keep` }; }
   run('ffmpeg', coverArgs({ film: join(root, out), seconds: made.seconds, out: join(root, cover) }));
-  return { by, seconds: made.seconds, bytes: size, clip: film, lines: shown };
+  return { by, seconds: made.seconds, bytes: size, clip: film, lines: shown, colours };
 }
 
 /* `ask` is what lib/revise.mjs made of the owner's words: { what: 'clip',
@@ -218,7 +234,7 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
     hide, mark,
   });
   if (built.why) return no(built.why);
-  const by = built.by, made = { seconds: built.seconds, lines: built.lines || 0 };
+  const by = built.by, made = { seconds: built.seconds, lines: built.lines || 0, colours: built.colours || null };
 
   let words = '';
   try { words = await readFile(join(root, post.caption), 'utf8'); } catch { /* a post always has one; a Reel without is still a Reel */ }
@@ -230,7 +246,9 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
     seconds: Math.round(made.seconds),
     // Whose it is and where it was: for the owner's screens and the record.
     clip: { on: 'x', by, url: pick.clip.url, made: new Date(now).toISOString(), ...(hide.length ? { hide } : {}), mark,
-            ...(made.lines ? { lines: made.lines } : {}) },
+            ...(made.lines ? { lines: made.lines } : {}),
+            // The film's own colours it was made in (paletteOf).
+            ...(made.colours?.hue !== null && made.colours?.hue !== undefined ? { colour: made.colours.name, tint: made.colours.tint } : {}) },
   });
   // Not a change to the story's cards — an approval of those, written
   // before this, still stands — but the page must fetch the edition afresh.
@@ -241,6 +259,7 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   return { changed: true, edition: id, dir: dirFor(id), what: 'clip', post: ask.post, clip: clipId, seconds: Math.round(made.seconds),
     said: `a Reel is made from the clip${by ? ` by @${by}` : ''} — ${Math.round(made.seconds)} seconds, full screen, with the headline`
       + (made.lines ? ` and ${made.lines === 1 ? 'the story’s line coming up' : `${made.lines} of the story’s lines coming up one by one`} as it plays` : '')
+      + (made.colours?.hue !== null && made.colours?.hue !== undefined ? `, in the film’s own colours (${made.colours.name})` : '')
       + (hide.length ? `, ${hide.join(' and ')} blurred` : '') + (mark ? ', @dailyvolex on the film' : '') + ', and our signature at the end. '
       + `It is in the list as \`${clipId}\`: watch it with the sound on, and approve it by that name if it is right` };
 }

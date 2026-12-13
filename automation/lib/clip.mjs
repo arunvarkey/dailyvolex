@@ -114,7 +114,7 @@ export function boxFor(w, h, { look = 'paper' } = {}) {
    the headline, who filmed it, and the story's own lines — the ones on the
    post's second card — of which `upto` are shown; `track` draws the rule
    under the film as a track the film fills as it plays. */
-export function frameQuery({ headline, kicker, credit, box, lines = [], upto = null, track = false, look = null, only = null, end = false }) {
+export function frameQuery({ headline, kicker, credit, box, lines = [], upto = null, track = false, look = null, only = null, end = false, colours = null }) {
   const q = new URLSearchParams({ headline: headline || '', kicker: kicker || '', credit: credit || '',
     x: String(box.x), y: String(box.y), w: String(box.w), h: String(box.h) });
   for (const l of (lines || []).filter(Boolean).slice(0, 3)) q.append('line', String(l));
@@ -125,6 +125,9 @@ export function frameQuery({ headline, kicker, credit, box, lines = [], upto = n
   if (look) q.set('look', look);
   if (only !== null && only !== undefined) q.set('only', String(only));
   if (end) q.set('end', '1');
+  // The film's own colours (paletteOf), where they are known.
+  if (colours?.hue !== null && colours?.hue !== undefined)
+    for (const k of ['tint', 'accent', 'ink']) if (/^#[0-9A-F]{6}$/i.test(String(colours[k] || ''))) q.set(k, colours[k]);
   return q.toString();
 }
 
@@ -261,7 +264,58 @@ export function clipArgs({ frame, frames = null, clip, box, seconds, out, sound 
    clip, blurred under the signature — a clip's last picture is often black
    (the first one made this way ended on a black screen). */
 export const END = 2;
-export function fullArgs({ base, cards = [], closing, still = null, clip, box, seconds, out, sound = true, hide = [], mark = false, font = MARK_FONT }) {
+
+/* ── Each Reel's colours, from its own film ─────────────────────────
+ *
+ * The owner, 2026-12-13: "i want the look custom for each video" — and,
+ * asked, that it should match the video: not chosen, taken from it. So the
+ * film's strongest colour — fire's orange, the sea's blue, a pitch's
+ * green — becomes the signature ribbon, the cards, the track and the
+ * kicker, a pale tint of it where the paper colour was and a bright one
+ * where the track fills. The blurred film is under everything already.
+ *
+ * Never red: on the dark ground red is the black and red the owner does
+ * not want, so a red film is given amber. A film with no colour to speak
+ * of — night, smoke, a grey room — keeps the paper colours.
+ *
+ * `pixels` is [[r, g, b], …] from a few small pictures of the film. Pure. */
+export const PAPER_COLOURS = { hue: null, name: 'paper', tint: '#F4F1EA', accent: '#F4F1EA', ink: '#14110E' };
+const hex = (h, s, l) => {
+  s /= 100; l /= 100;
+  const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  return '#' + [f(0), f(8), f(4)].map(x => Math.round(x * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+};
+const HUE_NAMES = [[18, 'amber'], [45, 'orange'], [70, 'gold'], [160, 'green'], [195, 'teal'], [255, 'blue'], [290, 'violet'], [340, 'rose'], [361, 'amber']];
+export function paletteOf(pixels = []) {
+  const bins = new Array(24).fill(0), sums = new Array(24).fill(0);
+  let weight = 0, all = 0;
+  for (const p of pixels || []) {
+    const [r, g, b] = (p || []).map(x => (Number(x) || 0) / 255);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    all++;
+    if (max < 0.18 || d < 0.08) continue;                 // too dark, or no colour
+    const sat = d / max;
+    if (sat < 0.2) continue;
+    let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h = (h * 60 + 360) % 360;
+    const w = sat * max, i = Math.floor(h / 15) % 24;
+    bins[i] += w; sums[i] += w * h; weight += w;
+  }
+  // Too little colour in it, all told, to call it the film's.
+  if (!all || weight / all < 0.06) return { ...PAPER_COLOURS };
+  // The strongest band of hue, with its neighbours.
+  let best = 0, bestW = -1;
+  for (let i = 0; i < 24; i++) { const w = bins[(i + 23) % 24] * 0.5 + bins[i] + bins[(i + 1) % 24] * 0.5; if (w > bestW) { bestW = w; best = i; } }
+  let h = bins[best] ? sums[best] / bins[best] : best * 15 + 7.5;
+  if (h < 18 || h >= 340) h = 28;                         // never red: amber
+  h = Math.round(h);
+  const name = HUE_NAMES.find(([until]) => h < until)[1];
+  return { hue: h, name, tint: hex(h, 58, 89), accent: hex(h, 64, 62), ink: hex(h, 40, 12) };
+}
+export function fullArgs({ base, cards = [], closing, still = null, clip, box, seconds, out, sound = true, hide = [], mark = false, font = MARK_FONT,
+                          accent = PAPER_COLOURS.accent }) {
+  const barColour = /^#[0-9A-F]{6}$/i.test(String(accent)) ? '0x' + String(accent).slice(1).toUpperCase() : '0xF4F1EA';
   const T = Math.min(CLIP_MAX, Math.max(CLIP_MIN, Number(seconds) || CLIP_MIN));
   const pngs = [base, ...cards.map(c => c.file), closing, ...(still ? [still] : [])];
   const last = cards.length + 1, film = pngs.length, quiet = film + 1;
@@ -284,7 +338,7 @@ export function fullArgs({ base, cards = [], closing, still = null, clip, box, s
     g.push(`[${k}:v]format=rgba,fade=t=in:st=${Number(c.at) || 0}:d=${FADE}:alpha=1[c${k}]`, `[${at}][c${k}]overlay=0:0[l${k}]`);
     at = `l${k}`;
   });
-  g.push(`color=c=0xF4F1EA:s=${W}x6:r=30[bar]`,
+  g.push(`color=c=${barColour}:s=${W}x6:r=30[bar]`,
     `[${at}][bar]overlay=x='-${W}+${W}*min(t,${T})/${T}':y=${box.y + box.h}:eval=frame[lb]`,
     `[lb][clipx]overlay=${box.x}:${box.y}:shortest=1[main]`,
     `[bgend][${last}:v]overlay=0:0,format=rgba,fade=t=in:st=${T}:d=0.5:alpha=1[closing]`,
