@@ -2161,7 +2161,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Keralam health minister urges doctors to call off proposed strike from December 18”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Keralam health minister urges doctors to call off proposed strike from December 18”. The card carries the photograph published with the report.",
+          "withdrawn": "Talk: a minister's appeal, not something that happened."
         },
         {
           "headline": "UP schools to remain closed for Guru Tegh Bahadur Shaheedi Diwas",
@@ -2259,7 +2260,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “UP schools to remain closed for Guru Tegh Bahadur Shaheedi Diwas”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “UP schools to remain closed for Guru Tegh Bahadur Shaheedi Diwas”.",
+          "withdrawn": "Two stories as one: the headline is Uttar Pradesh's school closure, its lines are Delhi's public holiday."
         },
         {
           "headline": "‘In Politics, Deadlines Are Always Pushed’: Akhilesh Yadav On Congress’s December 17 Ultimatum",
@@ -2378,12 +2380,13 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘In Politics, Deadlines Are Always Pushed’: Akhilesh Yadav On Congress’s December 17 Ultimatum”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘In Politics, Deadlines Are Always Pushed’: Akhilesh Yadav On Congress’s December 17 Ultimatum”. The card carries the photograph published with the report.",
+          "withdrawn": "Talk: a party leader's remark on another party's deadline."
         },
         {
-          "headline": "RTI Activist Murder: Bengaluru Court Rejects BJP MLA’s Bail Plea, Notes Ram Temple Funds Embezzlement Compl",
-          "display": "RTI Activist Murder: Bengaluru Court Rejects BJP MLA’s Bail Plea, Notes Ram Temple Funds Embezzlement Compl",
-          "original": "RTI Activist Murder: Bengaluru Court Rejects BJP MLA’s Bail Plea, Notes Ram Temple Funds Embezzlement Compl",
+          "headline": "Bengaluru Special Court Rejects Anticipatory Bail To BJP MLA Prabhu Chavan In RTI Activist Murder Case",
+          "display": "Bengaluru Special Court Rejects Anticipatory Bail To BJP MLA Prabhu Chavan In RTI Activist Murder Case",
+          "original": "Bengaluru Special Court Rejects Anticipatory Bail To BJP MLA Prabhu Chavan In RTI Activist Murder Case",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -2398,7 +2401,7 @@
                 "owner": "Reliance Industries",
                 "funding": "conglomerate",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": true
@@ -2422,7 +2425,7 @@
                 "owner": null,
                 "funding": "unknown",
                 "country": null,
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -2489,12 +2492,12 @@
               }
             ],
             "notes": [
-              "The headline keeps this as somebody’s account; The Indian Express states it as fact: “Karnataka MLA linked to RTI activist’s murder faces arrest as court rejects bail plea”."
+              "The headline states this as fact; News18 reports it as somebody’s claim: “RTI Activist Murder: Bengaluru Court Rejects BJP MLA’s Bail Plea, Notes Ram Temple Funds Embezzlement Compl”."
             ]
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "The New Indian Express · Bar and Bench · Dynamite News",
+          "source": "LawChakra",
           "sourceNames": [
             "The New Indian Express",
             "Bar and Bench",
@@ -2531,7 +2534,7 @@
           "beat": [
             "rights"
           ],
-          "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOckp1MlpJdTlyekk2NDQxakJrMTV3T1docmtZeEo1WEFxU0tRMXhsVVVBR3FQVzdTdFpvUVZCS3A1NWtLZUpSZmk0R2ZYQ09ZNXB3b0ZzUVpBWER1OWFtNWYtTmszVGdiUlJKQ1haQWRBbDN1Wk9LdmlOSHlRT2h3UmlLaGZFdVdMNHo2a1dfTElZdXZ0WkZDdEVWR04wbmVPajVxcjBXUWNaS2xhelJLZTFwTHY1NWJHR3JNZmgxX0R4ckN2R3FSVm9XbGJCbEdkcTZxY2haWnhmSVNBdEw3RGliUkExdGlTWnRQMzN5Z2vSAfYBQVVfeXFMTVNsRDdXOEtUR05LckxuaHcxSEx2T01idEpiWVBPNDQwa2N0ZS02QVQwYjIwWDhWNzE4c1pBd0pnWDl6Z0VUMi1iSTV2eDNId0lNaVNSeVZGbWJYd0IxTmJva0Q1WkgxWmRZcElweXY3RlZtWG1mdktDcnZydXo2ekx1QVFJQ1Jjc01ILTd2SXRKcXMwRnBobUQ0SU1UVWN5RTN5N0EzOXg5MGdSdHhjUUt2dW1WTzZsZXpvRko3cG51bUx2Vzgyb01mVmNkSWZwNG9DTFNJWmRVZmk4ekJaVktORy1JTlBoYzdsYzFfaUROWU5acGpB?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBmcjVidVhLVy10UEJOeHprZklfdlhhYW5QV1JnUF84d2wxT2RtYndBZHZYc1dQRHkzaEppc2VyR1FuN2RkV3BueldoM1ZHdGhwUTljUzN5blh3SnZxcVV1M25CWmtmWlBvZGc?oc=5",
           "summary": "Chavan has been untraceable since the murder case was registered, prompting investigators to issue a lookout circular and deploy special teams to track him down.",
           "summaryFrom": "article",
           "details": [
@@ -2580,7 +2583,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “RTI Activist Murder: Bengaluru Court Rejects BJP MLA’s Bail Plea, Notes Ram Temple Funds Embezzlement Compl”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengaluru Special Court Rejects Anticipatory Bail To BJP MLA Prabhu Chavan In RTI Activist Murder Case”.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -2712,54 +2716,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-15",
-          "story": "Keralam health minister urges doctors to call off proposed strike from December 18",
-          "files": [
-            "data/editions/2026-12-13-evening/india/15/slide-1.jpg",
-            "data/editions/2026-12-13-evening/india/15/slide-2.jpg",
-            "data/editions/2026-12-13-evening/india/15/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/india/15/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/india/15/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-india-15.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-16",
-          "story": "UP schools to remain closed for Guru Tegh Bahadur Shaheedi Diwas",
-          "files": [
-            "data/editions/2026-12-13-evening/india/16/slide-1.jpg",
-            "data/editions/2026-12-13-evening/india/16/slide-2.jpg",
-            "data/editions/2026-12-13-evening/india/16/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/india/16/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/india/16/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-india-16.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-17",
-          "story": "‘In Politics, Deadlines Are Always Pushed’: Akhilesh Yadav On Congress’s December 17 Ultimatum",
-          "files": [
-            "data/editions/2026-12-13-evening/india/17/slide-1.jpg",
-            "data/editions/2026-12-13-evening/india/17/slide-2.jpg",
-            "data/editions/2026-12-13-evening/india/17/slide-3.jpg",
-            "data/editions/2026-12-13-evening/india/17/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/india/17/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/india/17/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-india-17.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
           "id": "india-18",
-          "story": "RTI Activist Murder: Bengaluru Court Rejects BJP MLA’s Bail Plea, Notes Ram Temple Funds Embezzlement Compl",
+          "story": "Bengaluru Special Court Rejects Anticipatory Bail To BJP MLA Prabhu Chavan In RTI Activist Murder Case",
           "files": [
             "data/editions/2026-12-13-evening/india/18/slide-1.jpg",
             "data/editions/2026-12-13-evening/india/18/slide-2.jpg",
@@ -3418,9 +3376,9 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Israel to probe October 7 failures”. The card carries the photograph published with the report."
         },
         {
-          "headline": "'We're just getting started', warns Netanyahu as thousands of Israelis take to streets against Eisenkot's government",
-          "display": "'We're just getting started', warns Netanyahu as thousands of Israelis take to streets against Eisenkot's government",
-          "original": "'We're just getting started', warns Netanyahu as thousands of Israelis take to streets against Eisenkot's government",
+          "headline": "Protest against Israel's new government leads to arrests",
+          "display": "Protest against Israel's new government leads to arrests",
+          "original": "Protest against Israel's new government leads to arrests",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -3435,7 +3393,7 @@
                 "owner": "HT Media / KK Birla family",
                 "funding": "conglomerate",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": true
@@ -3459,19 +3417,19 @@
                 "owner": "NPR (non-profit, member stations)",
                 "funding": "reader",
                 "country": "US",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
               }
             ],
             "notes": [
-              "The headline keeps this as somebody’s account; NHKニュース states it as fact: “Israeli protesters rally against new government”."
+              "The headline states this as fact; Hindustan Times reports it as somebody’s claim: “'We're just getting started', warns Netanyahu as thousands of Israelis take to streets against Eisenkot's…”."
             ]
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "NHKニュース · Hindustan Times · NPR",
+          "source": "NPR",
           "sourceNames": [
             "NHKニュース",
             "Hindustan Times",
@@ -3498,7 +3456,7 @@
             "says how many people it happened to"
           ],
           "passOn": true,
-          "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPZm8wdy0xcW5kRTN0NFlkLU9tb2g1X19Hb21XNldZclhwZWRKT2tsV0ZfTkNUS2pPQnExbTVHcXM3bnJJWDRyYV9HbTZwUWZhc2NZb2hMSkJ2N3h2aEp4RTVhdTVxRDB2dUVsRThpMlNNSzQ1SzQ0YjNoLXV3eGVkcjE1THRfSWpJTWh4cXlkUFhQX2dDcFczS05uQVNPT21lcHVRZkxzY0ZnN0hRMUpDVW9EVTl0VThIYW1zNWtpU2pGZWNyUWFieHNta1J1MU1GcG9rNVZQVnc4ZlBhT3FsWGRfQjUzeDNmdUp2VUtnRHNCTlUy0gH6AUFVX3lxTE50eDlLdEhsRFR2MHhHS3YzUmRZRjRicEFrTGlMRENpTnU5QVQxbmo3cmRVRVVzMllqU1AxWHpUUVkwcFZfOWxrbUV6OV81NWhFTkk0ZFdKRV9IS2R0WnFrdXU4Z2p6eVpsN1BGWWwzakhVTXdzQUNZRXdtRDNxbXFCa3EtRFotS0QwZ3BXWlBFcG1YR1pPbWpyamZrbkVacWtEVk44bHI0QUQ2QUNidi1GSi1NekZNbHhRSVA3X3FvTWJPNGZUZU5tbUFuYnA4T2VOUmJZNlh2dFQxVDBoUDNJbUw4RjFkN1h1MjNXV2RubVBuZ0JJZjZFbEE?oc=5",
+          "link": "https://www.npr.org/2026/12/13/nx-s1-6077374/protest-against-israels-new-government",
           "summary": "Thousands of Israelis marched on the streets against Gadi Eisenkot's government on Saturday night, following a call from former Prime Minister Benjamin Netanyahu to his supporters to \"save the country\" from what he called Israel's enemies.",
           "summaryFrom": "article",
           "details": [
@@ -3552,7 +3510,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'We're just getting started', warns Netanyahu as thousands of Israelis take to streets against Eisenkot's government”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Protest against Israel's new government leads to arrests”. The card carries the photograph published with the report.",
+          "revised": 1
         },
         {
           "headline": "5 Pakistani-origin men convicted of rape offences in UK",
@@ -3630,7 +3589,6 @@
           "readFrom": "The Tribune",
           "more": [
             [
-              "The UK's Crown Prosecution Service (CPS) said it successfully prosecuted Tahir Rashid, 54, Mohammed Saleem, 46, Sucklane Shah, 46, Amjad Mahmood, 53, Itfaq Hussain, 45, and Arshad Mohammed, 55, following an investigation by Greater Manchester Police (GMP).",
               "They were convicted at Manchester Minshull Street Crown Court on Friday of a total of 39 offences which occurred between 1988 and 1991, and 2001 and 2006, and will be sentenced in April 2027."
             ]
           ],
@@ -3656,21 +3614,14 @@
           "score": 8.6,
           "addedAt": "2026-12-13T15:01:11.644Z",
           "articlePhotoError": "Press Trust of India: the article declares no picture",
-          "photo": {
-            "path": "work/photos/world/photo-world-8.jpg",
-            "credit": "Photo: The Tribune",
-            "license": "publisher",
-            "pageUrl": "https://www.tribuneindia.com/news/pakistan/5-pakistani-origin-men-convicted-of-rape-offences-in-uk-will-be-sentenced-in-april-2027/",
-            "query": "(the article)",
-            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTMxYzk2ZTkwLWY2ZWUtMTFmMS1iZjgyLTViMTFiMDUyNWMyNy5qcGc=",
-            "size": "800×533",
-            "edge": 800,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “5 Pakistani-origin men convicted of rape offences in UK”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “5 Pakistani-origin men convicted of rape offences in UK”.",
+          "revised": 2,
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "Ooh la la, France seeks to give cancan a leg up",
@@ -3735,10 +3686,9 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.straitstimes.com/world/europe/ooh-la-la-france-seeks-to-give-cancan-a-leg-up",
-          "summary": "The French cancan dance has long been considered scandalous, but 200 after its birth, this wild dance might be on the verge of official recognition.",
-          "summaryFrom": "standfirst",
+          "summary": "The French culture ministry initiated a process to have it listed as part of the country's official list of cultural heritage next year.",
+          "summaryFrom": "article",
           "details": [
-            "The French cancan dance has long been considered scandalous, but 200 after its birth, this wild dance might be on the verge of official recognition.",
             "The French culture ministry initiated a process to have it listed as part of the country's official list of cultural heritage next year."
           ],
           "feedImage": null,
@@ -3774,7 +3724,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ooh la la, France seeks to give cancan a leg up”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ooh la la, France seeks to give cancan a leg up”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -3844,7 +3795,7 @@
         {
           "kind": "carousel",
           "id": "world-6",
-          "story": "'We're just getting started', warns Netanyahu as thousands of Israelis take to streets against Eisenkot's government",
+          "story": "Protest against Israel's new government leads to arrests",
           "files": [
             "data/editions/2026-12-13-evening/world/6/slide-1.jpg",
             "data/editions/2026-12-13-evening/world/6/slide-2.jpg",
@@ -5119,27 +5070,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Amaal Mallik condemns 25-year-old folk singer Jassu Khan’s murder, urges fans to raise their voice for musicians”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Amaal Mallik condemns 25-year-old folk singer Jassu Khan’s murder, urges fans to raise their voice for musicians”. The card carries the photograph published with the report.",
+          "withdrawn": "Talk: a singer's reaction on X; the murder is the news, not the reaction."
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "entertainment-1",
-          "story": "Amaal Mallik condemns 25-year-old folk singer Jassu Khan’s murder, urges fans to raise their voice for musicians",
-          "files": [
-            "data/editions/2026-12-13-evening/entertainment/1/slide-1.jpg",
-            "data/editions/2026-12-13-evening/entertainment/1/slide-2.jpg",
-            "data/editions/2026-12-13-evening/entertainment/1/slide-3.jpg",
-            "data/editions/2026-12-13-evening/entertainment/1/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-13-evening/entertainment/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-13-evening/entertainment/1/alt.json",
-          "caption": "data/editions/2026-12-13-evening/caption-entertainment-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -5151,14 +5086,12 @@
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: \"Amid Gurdwara Razing Controversy, Hindu Grou…\" — The headline keeps this as somebody’s account; The Tribune states it as fact: “Gujarat gurdwara, temple demolition: Rahul to visit Visnagar on Monday; will meet Sikh, Hindu groups”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: also carried by ET Government — not counted as corroboration.",
-    "INDIA: \"Keralam health minister urges doctors to cal…\" — ET Government and Deccan Herald carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "INDIA: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
     "INDIA: also carried by Dailyhunt — not counted as corroboration.",
-    "INDIA: \"RTI Activist Murder: Bengaluru Court Rejects…\" — The headline keeps this as somebody’s account; The Indian Express states it as fact: “Karnataka MLA linked to RTI activist’s murder faces arrest as court rejects bail plea”.",
+    "INDIA: \"Bengaluru Special Court Rejects Anticipatory…\" — The headline states this as fact; News18 reports it as somebody’s claim: “RTI Activist Murder: Bengaluru Court Rejects BJP MLA’s Bail Plea, Notes Ram Temple Funds Embezzlement Compl”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: \"'We're just getting started', warns Netanyah…\" — The headline keeps this as somebody’s account; NHKニュース states it as fact: “Israeli protesters rally against new government”.",
+    "INTERNATIONAL: \"Protest against Israel's new government lead…\" — The headline states this as fact; Hindustan Times reports it as somebody’s claim: “'We're just getting started', warns Netanyahu as thousands of Israelis take to streets against Eisenkot's…”.",
     "INTERNATIONAL: \"5 Pakistani-origin men convicted of rape off…\" — Told only by Indian outlets (Press Trust of India, The Tribune) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"OpenAI opens first China subsidiary despite …\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"CSM Technologies wins MoSPI contract to buil…\" has only ONE newsroom behind it.",
@@ -5167,11 +5100,10 @@
     "SPORTS: \"U19 Womens Asia Cup: All-round India thrash …\" — The headline keeps this as somebody’s account; News On AIR states it as fact: “India thrash Pakistan by 99 runs in Under-19 Women’s T20 Asia Cup”.",
     "SCIENCE & HEALTH: \"Rare species of spider found in Wales for th…\" has only ONE newsroom behind it.",
     "BUSINESS: no photo — no picture — the owner’s choice",
-    "ENTERTAINMENT: \"Amaal Mallik condemns 25-year-old folk singe…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Amaal Mallik cancels Live session after 25-year-old Rajasthani folk singer Jassu Khan's murder”.",
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-wire: HTTP 429; gnews-entertainment: HTTP 429",
-    "19 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "15 of 24 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-13T15:24:00.171Z",
+  "revisedAt": "2026-12-13T15:28:27.645Z",
   "checkedAt": "2026-12-13T14:01:19.209Z",
   "toppedAt": "2026-12-13T15:24:03.072Z"
 }
