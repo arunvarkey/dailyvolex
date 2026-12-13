@@ -1693,7 +1693,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-13-e'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-13-f'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -7136,9 +7136,11 @@ async function loadReels() {
       const st = (sec.stories || []).find(x => (x.display || x.headline) === p.story && !x.withdrawn);
       if (st) stories.push({ edition: e.id, post: p.id, headline: st.display || st.headline,
         kicker: st.category || sec.label || '', breaking: e.kind === 'breaking',
-        // The story's own lines — the post's second card — which the Reel
-        // brings up one by one as it plays (automation/clip-frame.html).
-        lines: (st.details || []).filter(Boolean).slice(0, 3) });
+        // The story's own lines — its second card's, then the cards' after
+        // it — which the Reel tells one at a time as it plays
+        // (automation/clip-frame.html; eight at most, as automation/clip.mjs).
+        lines: [...new Set([...(st.details || []), ...(Array.isArray(st.more) ? st.more : []).flat()]
+          .map(l => String(l || '').trim()).filter(Boolean))].slice(0, 8) });
     }
     if (p.kind === 'video' && p.clip) reels.push({ edition: e.id, id: p.id, of: p.of, file: p.files[0], cover: p.cover,
       seconds: p.seconds, clip: p.clip, headline: p.story, v: e.revisedAt || e.builtAt || '' });
@@ -7233,7 +7235,7 @@ async function loadReels() {
     body.innerHTML = `
       <div class="today-head"><h2>Reels</h2>
         <button type="button" class="today-refresh" id="rlRefresh">Refresh</button></div>
-      <p class="rl-intro">Turn a video posted on X into a Reel, told like a newsroom's video story: the video fills the screen under our DAILYVOLEX signature and the headline, the story's facts come up one by one as it plays, who filmed it is named, and it ends on our signature — all in colours taken from the video itself, so each Reel looks made for its video. You watch it here before anything is posted.</p>
+      <p class="rl-intro">Turn a video posted on X into a Reel, told like a newsroom's video story: the video fills the screen under our DAILYVOLEX signature and the headline, the story's facts are told one after another as it plays — as many as the video has time for, from what the newsrooms reported — who filmed it is named, and it ends on our signature — all in colours taken from the video itself, so each Reel looks made for its video. You watch it here before anything is posted.</p>
 
       <div id="rlForm">
         <section class="rl-step${link ? ' done' : ''}">

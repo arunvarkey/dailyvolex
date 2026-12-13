@@ -28,8 +28,9 @@ import { find } from './lib/revise.mjs';
 import { askX } from './lib/embed.mjs';
 import { whoseIs } from './lib/footage.mjs';
 import { pickClip, pickFile, postNumber, boxFor, frameQuery, linesAt, clipArgs, fullArgs, paletteOf, PAPER_COLOURS, coverArgs, clipCaption, creditFor,
-         clipIdOf, whyNotThisClip, hideAreas, storyForPost, closestStories, CLIP_MIN, CLIP_MAX } from './lib/clip.mjs';
+         clipIdOf, whyNotThisClip, hideAreas, storyForPost, closestStories, CLIP_MIN, CLIP_MAX, factsAt, MOST_FACTS } from './lib/clip.mjs';
 import { keyWords } from './lib/select.mjs';
+import { moreLinesOf } from './lib/compose.mjs';
 import { readJson } from './lib/store.mjs';
 import { serve, renderUrl } from './render.mjs';
 
@@ -126,7 +127,7 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
      Reel closes on (lib/clip.mjs, fullArgs). `look: 'paper'` is the frame
      of before: the film on paper, the lines under the headline. */
   const box = boxFor(film.w, film.h, { look });
-  const said = (lines || []).map(l => String(l || '').trim()).filter(Boolean).slice(0, 3);
+  const said = [...new Set((lines || []).map(l => String(l || '').trim()).filter(Boolean))].slice(0, look === 'full' ? MOST_FACTS : 3);
   // Its own colours, in the full-screen look (the owner: "custom for each video").
   const colours = look === 'full' ? filmColours(raw, film.seconds) : { ...PAPER_COLOURS };
   let shown = 0, args = null;
@@ -148,12 +149,14 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
     if (look === 'full') {
       const base = join(work, `${name}-frame.png`), closing = join(work, `${name}-closing.png`);
       const drawn = await draw({ look, upto: 0 }, base);
-      shown = Math.min(said.length, Math.max(0, Number(drawn.info?.lines) || 0));
-      const times = linesAt(film.seconds, shown), cards = [];
+      // One fact at a time, as many as the film has time for (factsAt).
+      const times = factsAt(film.seconds, Math.min(said.length, Math.max(0, Number(drawn.info?.lines) || 0)));
+      shown = times.length;
+      const cards = [];
       for (let k = 0; k < shown; k++) {
         const f = join(work, `${name}-card-${k}.png`);
         await draw({ look, only: k }, f);
-        cards.push({ file: f, at: times[k] });
+        cards.push({ file: f, at: times[k].at, until: times[k].until });
       }
       await draw({ look, end: true }, closing);
       // A picture from the middle of the clip, for under the signature.
@@ -226,8 +229,9 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   const built = await buildReel(root, {
     number: clipFile ? null : postNumber(pick.clip.url), clipFile, by: pick.clip.by || '', name: clipId,
     headline: story.display || story.headline, kicker: story.category || section.label, out, cover, fetchImpl,
-    // What the post's second card says: the story's own lines, a newsroom's each.
-    lines: story.details || [],
+    // What the post's cards say: the story's own lines, a newsroom's each —
+    // its second card's, then those of the cards after it, in that order.
+    lines: [...(story.details || []), ...moreLinesOf(story).flat()],
     // Asked again now, of the post itself: a build that was not answered
     // did not know whose it was.
     check: ({ by, video, seconds }) => whyNotThisClip({ ...pick.clip, by, whose: whoseIs(by), video, seconds: seconds ?? pick.clip.seconds }),
@@ -258,7 +262,7 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   if (wrong.length) throw new Error(`the edition is not fit to offer after the change:\n  ${wrong.join('\n  ')}`);
   return { changed: true, edition: id, dir: dirFor(id), what: 'clip', post: ask.post, clip: clipId, seconds: Math.round(made.seconds),
     said: `a Reel is made from the clip${by ? ` by @${by}` : ''} — ${Math.round(made.seconds)} seconds, full screen, with the headline`
-      + (made.lines ? ` and ${made.lines === 1 ? 'the story’s line coming up' : `${made.lines} of the story’s lines coming up one by one`} as it plays` : '')
+      + (made.lines ? ` and ${made.lines === 1 ? 'the story’s line coming up' : `${made.lines} of the story’s facts, one after another,`} as it plays` : '')
       + (made.colours?.hue !== null && made.colours?.hue !== undefined ? `, in the film’s own colours (${made.colours.name})` : '')
       + (hide.length ? `, ${hide.join(' and ')} blurred` : '') + (mark ? ', @dailyvolex on the film' : '') + ', and our signature at the end. '
       + `It is in the list as \`${clipId}\`: watch it with the sound on, and approve it by that name if it is right` };

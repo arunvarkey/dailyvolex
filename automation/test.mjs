@@ -8539,6 +8539,27 @@ ok('and the word above the headline follows the desk',
       && /tpad=stop_mode=clone:stop_duration=2/.test(fg) && /\[4:v\]fps=30,scale=270:480/.test(fg) && /\[bgend\]\[3:v\]overlay/.test(fg)
       && /fade=t=in:st=8\.4:d=0\.5:alpha=1\[closing\]/.test(fg) && /apad=pad_dur=2/.test(fg)
       && fa[fa.indexOf('-t') + 1] === '10.4' && /drawtext=.*@dailyvolex/.test(fg) && C2.END === 2, fg);
+    /* 2026-12-13: "you need to add more news who he was why he was killed
+       etc" — of a 77-second Reel that told one line. The story is told one
+       fact at a time, each alone and long enough to read, as many as the
+       film has time for. */
+    const f77 = C2.factsAt(77, 8), f10 = C2.factsAt(10, 5), f30 = C2.factsAt(30, 8);
+    ok('a long film tells the story one fact at a time — eight at most, each long enough to read, the last to the end',
+      f77.length === 8 && f77[0].at === 1.5 && f77[7].until === null
+      && f77.slice(0, -1).every((f, i) => f.until === f77[i + 1].at && f.until - f.at >= C2.READ_SECONDS)
+      && C2.MOST_FACTS === 8, JSON.stringify(f77));
+    ok('a short one as many as it has time for: one for ten seconds, five for thirty, none when there are none',
+      f10.length === 1 && f10[0].until === null && f30.length === 5 && C2.factsAt(30, 3).length === 3 && C2.factsAt(40, 0).length === 0,
+      JSON.stringify([f10, f30]));
+    const fturn = C2.fullArgs({ base: 'b.png', cards: [{ file: 'c0.png', at: 1.5, until: 20 }, { file: 'c1.png', at: 20, until: null }], closing: 'e.png',
+      clip: 'c.mp4', box: fb, seconds: 40, out: 'o.mp4' });
+    const fgt = fturn[fturn.indexOf('-filter_complex') + 1];
+    ok('each fact fades out as the next takes its place, and the last stays',
+      /\[1:v\]format=rgba,fade=t=in:st=1\.5:d=0\.45:alpha=1,fade=t=out:st=19\.55:d=0\.45:alpha=1\[c1\]/.test(fgt)
+      && /\[2:v\]format=rgba,fade=t=in:st=20:d=0\.45:alpha=1\[c2\]/.test(fgt), fgt);
+    ok('the full-screen frame is given up to eight of the story’s lines; paper keeps three',
+      new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', lines: Array.from({ length: 10 }, (_, i) => `line ${i}`) })).getAll('line').length === 8
+      && new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, lines: Array.from({ length: 10 }, (_, i) => `line ${i}`) })).getAll('line').length === 3);
   }
 
   // An edition with a story, its cards, and a Reel made from a clip of it.

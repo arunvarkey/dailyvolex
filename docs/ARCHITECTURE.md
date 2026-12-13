@@ -1922,6 +1922,24 @@ is built, tested when it is, and written up here when it lands.
     push-data.sh re-stages only what a run changed, but an edition is one
     file. *The reader's rule now:* no edition is pushed while "Change a
     post on offer" is running; it is waited for.
+    *The story told, not a line of it (16:30 UK).* The owner, of that Reel:
+    "you need to add more news who he was why he was killed etc". It had
+    told one line in 77 seconds: the cards came up one under another in
+    the room under the film, three at most, and the first long line filled
+    it. *Built:* the full-screen look tells the story one fact at a time
+    (`factsAt` in lib/clip.mjs; clip-frame.html): each of the story's lines
+    alone in that place, as large as it fits there, faded out as the next
+    takes its place, each for five seconds at least, as many as the film
+    has time for and eight at most — a 10-second clip one, a 30-second five,
+    a long one eight. The lines are the post's own, its second card's and
+    then the cards' after it, so a `/more` gives the Reel more to tell; the
+    app's preview plays them the same way. For this story `/more` read one
+    more card of its report — "Deepak Patil, a former gram panchayat
+    president and once a political associate of Chavan before a bitter
+    falling out, was shot dead on the stage of a wedding reception in Aurad
+    taluk on December 2" — and its lines were put in a reader's order: who
+    he was and how he was killed, why, the court, where it stands. Nothing
+    reworded.
 
 ## What still grows
 

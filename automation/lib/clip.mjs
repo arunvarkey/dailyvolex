@@ -117,7 +117,7 @@ export function boxFor(w, h, { look = 'paper' } = {}) {
 export function frameQuery({ headline, kicker, credit, box, lines = [], upto = null, track = false, look = null, only = null, end = false, colours = null }) {
   const q = new URLSearchParams({ headline: headline || '', kicker: kicker || '', credit: credit || '',
     x: String(box.x), y: String(box.y), w: String(box.w), h: String(box.h) });
-  for (const l of (lines || []).filter(Boolean).slice(0, 3)) q.append('line', String(l));
+  for (const l of (lines || []).filter(Boolean).slice(0, look === 'full' ? MOST_FACTS : 3)) q.append('line', String(l));
   if (upto !== null && upto !== undefined) q.set('upto', String(upto));
   if (track) q.set('track', '1');
   // The full-screen look: the layer of one card alone (`only`), or the
@@ -129,6 +129,25 @@ export function frameQuery({ headline, kicker, credit, box, lines = [], upto = n
   if (colours?.hue !== null && colours?.hue !== undefined)
     for (const k of ['tint', 'accent', 'ink']) if (/^#[0-9A-F]{6}$/i.test(String(colours[k] || ''))) q.set(k, colours[k]);
   return q.toString();
+}
+
+/* The full-screen look tells the story one fact at a time (the owner,
+   2026-12-13, of a 77-second Reel that showed one line: "you need to add
+   more news who he was why he was killed etc"): each of the story's lines
+   alone under the film, long enough to be read — READ_SECONDS at least —
+   and then the next in its place; the last stays to the end. As many as
+   the film has time for, up to MOST_FACTS: a 10-second clip tells one, a
+   30-second five, a long one eight. Each is { at, until } in seconds from
+   the start; `until` is null for the last. */
+export const MOST_FACTS = 8;
+export const READ_SECONDS = 5;
+export function factsAt(seconds, n) {
+  const T = Math.max(CLIP_MIN, Number(seconds) || CLIP_MIN);
+  const first = Math.min(1.5, T * 0.18);
+  const k = Math.min(Math.max(0, Math.floor(n) || 0), MOST_FACTS, Math.max(1, Math.floor((T - first) / READ_SECONDS)));
+  if (!k) return [];
+  const span = (T - first) / k, r = x => Math.round(x * 10) / 10;
+  return Array.from({ length: k }, (_, i) => ({ at: r(first + span * i), until: i === k - 1 ? null : r(first + span * (i + 1)) }));
 }
 
 /* When each of the story's lines comes up, as a newsroom's video story
@@ -335,7 +354,10 @@ export function fullArgs({ base, cards = [], closing, still = null, clip, box, s
   let at = 'l0';
   cards.forEach((c, i) => {
     const k = i + 1;
-    g.push(`[${k}:v]format=rgba,fade=t=in:st=${Number(c.at) || 0}:d=${FADE}:alpha=1[c${k}]`, `[${at}][c${k}]overlay=0:0[l${k}]`);
+    // In at its time, and out again when the next fact takes its place.
+    const out = c.until !== null && c.until !== undefined && Number.isFinite(Number(c.until))
+      ? `,fade=t=out:st=${Math.max(0, Math.round((Number(c.until) - FADE) * 100) / 100)}:d=${FADE}:alpha=1` : '';
+    g.push(`[${k}:v]format=rgba,fade=t=in:st=${Number(c.at) || 0}:d=${FADE}:alpha=1${out}[c${k}]`, `[${at}][c${k}]overlay=0:0[l${k}]`);
     at = `l${k}`;
   });
   g.push(`color=c=${barColour}:s=${W}x6:r=30[bar]`,

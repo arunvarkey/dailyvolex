@@ -222,8 +222,11 @@ try {
      outlet story … make sure it works that way in our app". */
   {
     const pickedStory = edition.sections.flatMap(s => s.stories).find(x => (x.display || x.headline) === reelPick.story);
-    const want = (pickedStory?.details || []).filter(Boolean).slice(0, 3);
-    ok('and it plays as the Reel will, full screen: the story’s own lines, coming up one by one, and the rule filling',
+    // …told one fact at a time, its second card's lines and then the cards'
+    // after it (2026-12-13: "you need to add more news who he was why he was killed").
+    const want = [...new Set([...(pickedStory?.details || []), ...(Array.isArray(pickedStory?.more) ? pickedStory.more : []).flat()]
+      .map(l => String(l || '').trim()).filter(Boolean))].slice(0, 8);
+    ok('and it plays as the Reel will, full screen: the story’s own lines, one fact at a time, and the rule filling',
       want.length > 0 && await js(`(() => { const q = new URLSearchParams(document.querySelector('#rlStage iframe').getAttribute('src').split('?')[1]);
         return JSON.stringify(q.getAll('line')) === ${JSON.stringify(JSON.stringify(want))} && q.get('play') === '1' && q.get('track') === '1'
           && q.get('look') === 'full' && q.get('y') === '540'; })()`),

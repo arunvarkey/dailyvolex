@@ -36,7 +36,9 @@
   const W = 1080, H = 1920, M = 80;
   const box = { x: +q.get('x') || 0, y: +q.get('y') || 230, w: +q.get('w') || 1080, h: +q.get('h') || 608 };
   const headline = q.get('headline') || '', kicker = (q.get('kicker') || '').toUpperCase(), credit = q.get('credit') || '';
-  const said = q.getAll('line').map(s => String(s).trim()).filter(Boolean).slice(0, 3);
+  // Up to eight of the story's lines in the full-screen look, told one at a
+  // time; three on paper, where they stand together.
+  const said = q.getAll('line').map(s => String(s).trim()).filter(Boolean).slice(0, q.get('look') === 'full' ? 8 : 3);
   const upto = q.has('upto') ? Math.max(0, +q.get('upto') || 0) : said.length;
   const track = q.get('track') === '1', play = q.get('play') === '1';
   const cv = document.getElementById('cv'), c = cv.getContext('2d');
@@ -94,23 +96,21 @@
       hs = s; heads = l;
       if (s + Math.round(s * 1.08) * (l.length - 1) <= headRoom) break;
     }
-    // The cards: whole ones only, large enough to read; two large rather
-    // than three small.
-    const PADX = 30, PADY = 20, GAP = 16, cardsTop = box.y + box.h + 96;
-    const fitCards = s => {
-      const lead = Math.round(s * 1.26); let at = cardsTop; const got = [];
-      for (const t of said) {
-        const l = wrap(t, `400 ${s}px Newsreader`, W - 2 * X - 2 * PADX);
+    /* The cards: one fact at a time, each in the same place under the
+       film, as large as it fits there alone — and the next takes its place
+       (the owner, 2026-12-13, of a 77-second Reel that told one line:
+       "you need to add more news who he was why he was killed etc"). A
+       line too long to read there at 34px is passed over, not shrunk. */
+    const PADX = 30, PADY = 20, cardsTop = box.y + box.h + 96, room = FOOT + 30 - cardsTop;
+    const cards = [];
+    for (const t of said) {
+      for (const s of [46, 44, 42, 40, 38, 36, 34]) {
+        const lead = Math.round(s * 1.26), l = wrap(t, `400 ${s}px Newsreader`, W - 2 * X - 2 * PADX);
         const h = l.length * lead + 2 * PADY;
-        if (at + h > FOOT + 30) break;
-        got.push({ l, top: at, h, lead }); at += h + GAP;
+        if (h <= room) { cards.push({ l, top: cardsTop, h, lead, size: s }); break; }
       }
-      return got;
-    };
-    let cards = [], cs = 0;
-    const take = (sizes, enough) => { for (const s of sizes) { const g = fitCards(s); if (g.length >= enough) { cards = g; cs = s; return true; } } return false; };
-    if (said.length && !take([44, 42, 40, 38], said.length) && !take([44, 42, 40, 38], Math.min(2, said.length)) && !take([44, 42, 40], 1))
-      for (const s of [42, 40, 38, 36, 34, 32]) { const g = fitCards(s); if (g.length > cards.length) { cards = g; cs = s; } }
+    }
+    const cs = cards.length ? Math.max(...cards.map(p => p.size)) : 0;
 
     const round = (x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
     const ribbon = (cx, cy, size, spacing) => {
@@ -133,8 +133,8 @@
       c.fillStyle = rgba(TINT, .96); round(X, p.top, W - 2 * X, p.h, 18); c.fill(); c.restore();
       // The film's colour down the card's edge.
       if (ACCENT !== TINT) { c.save(); round(X, p.top, W - 2 * X, p.h, 18); c.clip(); c.fillStyle = ACCENT; c.fillRect(X, p.top, 10, p.h); c.restore(); }
-      c.fillStyle = INK; c.font = `400 ${cs}px Newsreader`;
-      p.l.forEach((t, i) => c.fillText(t, X + PADX, p.top + PADY + cs * 0.98 + i * p.lead));
+      c.fillStyle = INK; c.font = `400 ${p.size}px Newsreader`;
+      p.l.forEach((t, i) => c.fillText(t, X + PADX, p.top + PADY + p.size * 0.98 + i * p.lead));
     };
     const scene = (shown, filled) => {
       // A shade from the top, for the headline to read on.
@@ -154,7 +154,8 @@
       c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(0, box.y + box.h, W, 6);
       if (filled > 0) { c.fillStyle = ACCENT; c.fillRect(0, box.y + box.h, Math.round(W * filled), 6); }
       if (credit) { c.fillStyle = C.soft; c.font = '500 28px Inter'; c.fillText(credit, X + 8, box.y + box.h + 58); }
-      cards.slice(0, shown).forEach(card);
+      // The fact being told: the last of those shown so far, alone.
+      if (shown > 0 && cards[shown - 1]) card(cards[shown - 1]);
     };
     const closing = () => {
       c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(0, 0, W, H);
@@ -180,7 +181,7 @@
     window.dvReady = true;
 
     if (play) {   // the app's preview: the headline, each card in turn, the track filling, then the signature
-      const step = 1600, n = cards.length, run = (n + 2) * step, whole = run + 2000, t0 = performance.now();
+      const step = 2400, n = cards.length, run = (n + 1) * step, whole = run + 2000, t0 = performance.now();
       let phase = '';
       const tick = now => {
         const t = (now - t0) % whole;
