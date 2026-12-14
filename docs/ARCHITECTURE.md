@@ -2023,6 +2023,38 @@ is built, tested when it is, and written up here when it lands.
     weighed as any feed's: at 12:03 that day "Horner", "WhatsApp" and Air
     India were trending and in none of the 64 newsrooms' feeds.
 
+32. **The channel's signature on every Reel (2026-12-14).** The owner: "make
+    it more appealing … like signature so when someone sees 10 reels they
+    must know its from one channel", "an international look", "i want the
+    daily volex profile pic". Four classic looks, three international ones,
+    colour pairs, a moving "aurora" and sixteen stills were shown; the owner
+    sent the channel's Instagram picture — the night, a white DV that
+    glows, a light sweeping blue to violet to pink to orange — and chose the
+    design drawn from it, number 1 of six ("1 fix"), with calm motion: the
+    aurora sample was "too much for a news chanel". *Built:* the full-screen
+    look is now drawn in it (clip-frame.html, look=full): the picture and
+    the name top left, the kicker on the light, the headline heavy and
+    white, the film in a border of the light (`FULL_WIDEST` 1000,
+    `FULL_TOP` 640, `FULL_TALLEST` 640), each fact on a dark glass card, the
+    line under the film, and an end on the picture with "Follow
+    @dailyvolex". The motion is ffmpeg's (lib/clip.mjs, fullArgs): the
+    night over the blurred film; the light, drawn alone (`layer=sweep`),
+    rising in the first second and drifting 80px up over the whole film,
+    its foot faded so no edge shows; each fact rising 28px as it fades in;
+    the line, the light in a strip (`layer=track`), uncovered from the left
+    through an alpha mask. Nothing spins or runs on a loop. The film's own
+    colours (`paletteOf`, 2026-12-13, "custom for each video") are given
+    up: a signature is the same every time, and each Reel's own colour is
+    still its film, blurred under everything. *Measured:* a 30-second trial
+    of the RTI clip made in 146 seconds, five facts; frame by frame at a
+    change of fact, the old card was still fading as the new one came in,
+    the two over each other for a frame — so a fact now goes `GAP` 0.15s
+    before the next comes. *Found on the way:* the owner's link sent at
+    15:00 was cancelled unrun — the "Change a post" job shares the build's
+    concurrency group, GitHub keeps one waiting run a group, and the 3 pm
+    build arriving while the breaking watch ran pushed it out. Asked again
+    by hand (#271); the cause is still to be fixed.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

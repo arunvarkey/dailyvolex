@@ -94,16 +94,6 @@ ok('the edition is still fit to offer', validate(edition).length === 0, validate
 
 if (clip) {
   const film = measure(join(ROOT, clip.files[0]));
-  // …in the film's own colours, read off it (2026-12-13).
-  {
-    const { filmColours } = await import('./clip.mjs');
-    const c = filmColours(join(ROOT, clip.files[0]), 6);
-    ok('a film’s colours can be read off it, and are the paper colours or a colour of its own',
-      /^#[0-9A-F]{6}$/.test(c.tint) && /^#[0-9A-F]{6}$/.test(c.accent) && (c.hue === null || (c.hue >= 0 && c.hue < 360 && !!c.name))
-      && (clip.clip?.colour === undefined || clip.clip.colour === filmColours(join(ROOT, 'work', 'clip', `${clip.id}-in.mp4`), 6).name || typeof clip.clip.colour === 'string'),
-      JSON.stringify(c));
-    ok('a film that cannot be read keeps the paper colours', filmColours(join(ROOT, 'no-such-film.mp4'), 6).hue === null);
-  }
   // …and then our signature, for END seconds (the full-screen look, 2026-12-13): the clip is never cut.
   ok('the film is a Reel’s shape, runs as long as the clip and then the signature, and has the clip’s sound',
     !!film && film.w === 1080 && film.h === 1920 && Math.abs(film.seconds - (6 + END)) < 0.4 && film.sound === true, JSON.stringify(film));
@@ -115,7 +105,17 @@ if (clip) {
     const top = px(2), last = px(6 + END - 0.3);
     ok('it is full screen: the top of the frame is the film blurred, not the paper of before',
       top.length === 3 && !(top[0] > 225 && top[1] > 220 && top[2] > 210), JSON.stringify(top));
-    ok('and it ends on the signature', last.length === 3, JSON.stringify(last));
+    /* In the channel's signature (design 1, 2026-12-14): the film in a
+       border of the light, blue at its left; and it ends on the channel's
+       picture, whose night is violet-blue. */
+    const at = (t, x, y) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(t), '-i', join(ROOT, clip.files[0]), '-frames:v', '1',
+      '-vf', `crop=2:8:${x}:${y},scale=1:1`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { encoding: 'buffer' }); return [...(r.stdout || [])]; };
+    const { FULL_TOP, FULL_WIDEST } = await import('./lib/clip.mjs');
+    const edge = at(2, (1080 - FULL_WIDEST) / 2 - 4, FULL_TOP + 200), night = at(6 + END - 0.3, 380 + 40, 560 + 40);
+    ok('in the signature: the film sits in a border of the light, blue at its left',
+      edge.length === 3 && edge[2] > 150 && edge[2] > edge[0] + 40 && edge[2] > edge[1] + 60, JSON.stringify(edge));
+    ok('and it ends on the channel’s picture, its night violet-blue',
+      night.length === 3 && night[2] > night[0] + 15 && night[2] > night[1] + 25 && night[0] < 90, JSON.stringify(night));
   }
   ok('it has a still to stand for it', existsSync(join(ROOT, clip.cover)) && statSync(join(ROOT, clip.cover)).size > 8000);
   const caption = readFileSync(join(ROOT, clip.caption), 'utf8');

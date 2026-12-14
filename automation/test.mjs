@@ -8628,48 +8628,47 @@ ok('and the word above the headline follows the desk',
       && /color=c=0xB23A14:s=1080x6/.test(g) && /overlay=x='-1080\+1080\*t\/8\.4':y=838/.test(g)
       && /\[3:v\]scale=1080:608/.test(g) && many.includes('4:a:0'), g);
     /* The full-screen look, chosen by the owner of four (2026-12-13). */
-    /* Each Reel in its own film's colours (the owner, 2026-12-13: "custom
-       for each video … it matches the video"). */
-    {
-      const many = (rgb, n = 200) => Array.from({ length: n }, () => rgb);
-      const fire = C2.paletteOf([...many([230, 120, 30]), ...many([20, 10, 5])]), sea = C2.paletteOf(many([30, 90, 170]));
-      const pitch = C2.paletteOf(many([40, 140, 50])), grey = C2.paletteOf(many([120, 120, 125]));
-      const red = C2.paletteOf(many([200, 20, 30])), night = C2.paletteOf(many([10, 12, 20]));
-      const isHex = v => /^#[0-9A-F]{6}$/.test(v);
-      ok('a film’s strongest colour is its Reel’s: fire orange, the sea blue, a pitch green',
-        fire.hue >= 18 && fire.hue < 45 && sea.hue >= 195 && sea.hue < 255 && sea.name === 'blue' && pitch.hue >= 90 && pitch.hue < 160 && pitch.name === 'green'
-        && [fire, sea, pitch].every(p => isHex(p.tint) && isHex(p.accent) && isHex(p.ink)), JSON.stringify({ fire, sea, pitch }));
-      ok('never red on the dark — a red film is given amber — and a film with no colour keeps the paper colours',
-        red.hue >= 18 && red.hue < 45 && JSON.stringify(grey) === JSON.stringify(C2.PAPER_COLOURS) && JSON.stringify(night) === JSON.stringify(C2.PAPER_COLOURS)
-        && JSON.stringify(C2.paletteOf([])) === JSON.stringify(C2.PAPER_COLOURS), JSON.stringify({ red, grey, night }));
-      const box = C2.boxFor(1280, 720, { look: 'full' });
-      const qc = new URLSearchParams(C2.frameQuery({ headline: 'x', box, look: 'full', colours: sea }));
-      const qp = new URLSearchParams(C2.frameQuery({ headline: 'x', box, look: 'full', colours: grey }));
-      ok('the frame is drawn in them, and the track fills in them; the paper colours are not asked for, they are the frame’s own',
-        qc.get('tint') === sea.tint && qc.get('accent') === sea.accent && qc.get('ink') === sea.ink && !qp.has('tint')
-        && !new URLSearchParams(C2.frameQuery({ headline: 'x', box, look: 'full', colours: { hue: 1, tint: 'red;x', accent: '#ABC' } })).has('tint')
-        && C2.fullArgs({ base: 'b', closing: 'e', clip: 'c', box, seconds: 6, out: 'o', accent: sea.accent }).join(' ').includes(`color=c=0x${sea.accent.slice(1)}`)
-        && C2.fullArgs({ base: 'b', closing: 'e', clip: 'c', box, seconds: 6, out: 'o', accent: 'nonsense' }).join(' ').includes('color=c=0xF4F1EA'));
-    }
+    /* In the channel's signature (design 1, "Sweep", the owner's choice of
+       six, 2026-12-14): the film in a lit border, not quite the phone's
+       width; the light drifting under it all, each fact rising into place,
+       the line under the film uncovered as it plays — and the same on every
+       Reel, so nothing of a film's own colour is asked for. */
     const fb = C2.boxFor(1280, 720, { look: 'full' }), ft = C2.boxFor(720, 1280, { look: 'full' });
-    ok('in the full-screen look the film sits under the signature and the headline, and a tall one leaves room for the lines',
-      fb.y === C2.FULL_TOP && fb.w === 1080 && fb.h === 608 && ft.h === C2.FULL_TALLEST && ft.w < 1080 && ft.x > 0
-      && C2.boxFor(1280, 720).y === C2.CLIP_TOP);
+    ok('in the full-screen look the film sits under the signature and the headline, in its border, and a tall one leaves room for the facts',
+      fb.y === C2.FULL_TOP && fb.w === C2.FULL_WIDEST && fb.w === 1000 && fb.h === 562 && fb.x === 40
+      && ft.h === C2.FULL_TALLEST && ft.w < 1000 && ft.x > 40 && C2.boxFor(1280, 720).y === C2.CLIP_TOP && C2.boxFor(1280, 720).w === 1080,
+      JSON.stringify({ fb, ft }));
     const fq = new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', only: 1 }));
-    ok('its frame is asked for by look, one card alone, or the signature',
-      fq.get('look') === 'full' && fq.get('only') === '1' && !fq.has('end')
-      && new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', end: true })).get('end') === '1');
+    ok('its frame is asked for by look, one card alone, the picture it ends on, or the light or the line alone',
+      fq.get('look') === 'full' && fq.get('only') === '1' && !fq.has('end') && !fq.has('layer')
+      && new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', end: true })).get('end') === '1'
+      && new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', layer: 'sweep' })).get('layer') === 'sweep'
+      && new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', layer: 'track' })).get('layer') === 'track'
+      && !new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', layer: 'sweep;x' })).has('layer')
+      && !['tint', 'accent', 'ink'].some(k => new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', colours: { hue: 200, tint: '#AABBCC' } })).has(k)));
     const fa = C2.fullArgs({ base: 'b.png', cards: [{ file: 'c0.png', at: 1.5 }, { file: 'c1.png', at: 3.3 }], closing: 'e.png', still: 's.jpg',
       clip: 'c.mp4', box: fb, seconds: 8.4, out: 'o.mp4', mark: true });
     const fg = fa[fa.indexOf('-filter_complex') + 1];
-    ok('it is made as chosen: the clip blurred under all of it, each card faded in alone, the track filling, the clip sharp in its box, then the signature over a still from the middle, and the clip never cut',
+    ok('it is made as chosen: the clip blurred and night over it, each card rising in alone, the line filling, the clip sharp in its box, then the picture over a still from the middle, and the clip never cut',
       fa.join(' ').includes('-i b.png -loop 1 -framerate 30 -i c0.png -loop 1 -framerate 30 -i c1.png -loop 1 -framerate 30 -i e.png -loop 1 -framerate 30 -i s.jpg -i c.mp4')
-      && /\[5:v\]fps=30,split=2\[cv\]\[cb\]/.test(fg) && /boxblur/.test(fg) && /\[bg\]\[0:v\]overlay=0:0\[l0\]/.test(fg)
+      && /\[5:v\]fps=30,split=2\[cv\]\[cb\]/.test(fg) && /boxblur/.test(fg) && /drawbox=x=0:y=0:w=iw:h=ih:color=0x07051A@0\.5:t=fill/.test(fg)
+      && /\[bg\]\[0:v\]overlay=0:0\[l0\]/.test(fg)
       && /\[1:v\]format=rgba,fade=t=in:st=1\.5/.test(fg) && /\[2:v\]format=rgba,fade=t=in:st=3\.3/.test(fg)
-      && /color=c=0xF4F1EA/.test(fg) && /min\(t,8\.4\)/.test(fg) && /\[lb\]\[clipx\]overlay=0:540/.test(fg)
+      && /\[l0\]\[c1\]overlay=x=0:y='28\*pow\(1-min\(1,max\(0,\(t-1\.5\)\/0\.6\)\),2\)':eval=frame\[l1\]/.test(fg)
+      && /color=c=white:s=1000x6:r=30,format=rgba\[strip\]/.test(fg) && /\[mk0\]\[mk1\]overlay=x='-1000\+1000\*min\(t,8\.4\)\/8\.4'/.test(fg)
+      && /\[strip\]\[mask\]alphamerge\[fill\]/.test(fg) && /\[l2\]\[fill\]overlay=40:1222\[lb\]/.test(fg)
+      && /\[lb\]\[clipx\]overlay=40:640/.test(fg)
       && /tpad=stop_mode=clone:stop_duration=2/.test(fg) && /\[4:v\]fps=30,scale=270:480/.test(fg) && /\[bgend\]\[3:v\]overlay/.test(fg)
-      && /fade=t=in:st=8\.4:d=0\.5:alpha=1\[closing\]/.test(fg) && /apad=pad_dur=2/.test(fg)
+      && /fade=t=in:st=8\.4:d=0\.6:alpha=1\[closing\]/.test(fg) && /apad=pad_dur=2/.test(fg)
       && fa[fa.indexOf('-t') + 1] === '10.4' && /drawtext=.*@dailyvolex/.test(fg) && C2.END === 2, fg);
+    const fs = C2.fullArgs({ base: 'b.png', cards: [{ file: 'c0.png', at: 1.5 }], closing: 'e.png', still: 's.jpg', sweep: 'w.png', track: 'k.png',
+      clip: 'c.mp4', box: fb, seconds: 30, out: 'o.mp4' });
+    const fgs = fs[fs.indexOf('-filter_complex') + 1];
+    ok('the light rises as it starts and drifts slowly up for the whole film, and the line is the light in a strip — calm motion, nothing on a loop',
+      fs.join(' ').includes('-i s.jpg -loop 1 -framerate 30 -i w.png -loop 1 -framerate 30 -i k.png -i c.mp4')
+      && /\[4:v\]format=rgba,fade=t=in:st=0:d=1:alpha=1\[sw\]/.test(fgs) && /\[bg\]\[sw\]overlay=x=0:y='-80\*min\(t,30\)\/30':eval=frame\[bs\]/.test(fgs)
+      && /\[bs\]\[0:v\]overlay=0:0\[l0\]/.test(fgs) && /\[5:v\]crop=1000:6:40:1222,format=rgba\[strip\]/.test(fgs)
+      && /\[6:v\]fps=30,split=2/.test(fgs) && C2.RISE === 1 && C2.DRIFT === 80 && !/rotate|hue=|loop=/.test(fgs), fgs);
     /* 2026-12-13: "you need to add more news who he was why he was killed
        etc" — of a 77-second Reel that told one line. The story is told one
        fact at a time, each alone and long enough to read, as many as the
@@ -8685,8 +8684,8 @@ ok('and the word above the headline follows the desk',
     const fturn = C2.fullArgs({ base: 'b.png', cards: [{ file: 'c0.png', at: 1.5, until: 20 }, { file: 'c1.png', at: 20, until: null }], closing: 'e.png',
       clip: 'c.mp4', box: fb, seconds: 40, out: 'o.mp4' });
     const fgt = fturn[fturn.indexOf('-filter_complex') + 1];
-    ok('each fact fades out as the next takes its place, and the last stays',
-      /\[1:v\]format=rgba,fade=t=in:st=1\.5:d=0\.45:alpha=1,fade=t=out:st=19\.55:d=0\.45:alpha=1\[c1\]/.test(fgt)
+    ok('each fact fades out as the next takes its place — gone a moment before it comes, never the two over each other — and the last stays',
+      /\[1:v\]format=rgba,fade=t=in:st=1\.5:d=0\.45:alpha=1,fade=t=out:st=19\.4:d=0\.45:alpha=1\[c1\]/.test(fgt)
       && /\[2:v\]format=rgba,fade=t=in:st=20:d=0\.45:alpha=1\[c2\]/.test(fgt), fgt);
     ok('the full-screen frame is given up to eight of the story’s lines; paper keeps three',
       new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', lines: Array.from({ length: 10 }, (_, i) => `line ${i}`) })).getAll('line').length === 8

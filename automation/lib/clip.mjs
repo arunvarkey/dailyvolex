@@ -98,15 +98,18 @@ export const CLIP_TOP = 230;
 export const TALLEST = 900;
 /* In the full-screen look (the owner's choice, 2026-12-13) the film sits
    lower, under the signature and the headline, and a tall one is shorter,
-   to leave the story's lines room under it. */
-export const FULL_TOP = 540;
-export const FULL_TALLEST = 720;
+   to leave the story's facts room under it. In the signature (design 1,
+   2026-12-14) it is set in a lit border, so it is not quite the phone's
+   width: FULL_WIDEST, with the light round it. */
+export const FULL_TOP = 640;
+export const FULL_TALLEST = 640;
+export const FULL_WIDEST = 1000;
 export function boxFor(w, h, { look = 'paper' } = {}) {
-  const full = look === 'full', tallest = full ? FULL_TALLEST : TALLEST;
+  const full = look === 'full', tallest = full ? FULL_TALLEST : TALLEST, widest = full ? FULL_WIDEST : FRAME.w;
   const ar = (Number(w) || 16) / (Number(h) || 9);
-  let bw = FRAME.w, bh = even(FRAME.w / ar);
+  let bw = widest, bh = even(widest / ar);
   if (bh > tallest) { bh = tallest; bw = even(tallest * ar); }
-  bw = Math.min(bw, FRAME.w);
+  bw = Math.min(bw, widest);
   return { x: Math.floor((FRAME.w - bw) / 4) * 2, y: full ? FULL_TOP : CLIP_TOP, w: bw, h: bh };
 }
 
@@ -114,22 +117,23 @@ export function boxFor(w, h, { look = 'paper' } = {}) {
    the headline, who filmed it, and the story's own lines — the ones on the
    post's second card — of which `upto` are shown; `track` draws the rule
    under the film as a track the film fills as it plays. */
-export function frameQuery({ headline, kicker, credit, box, lines = [], upto = null, track = false, look = null, only = null, end = false, colours = null }) {
+export function frameQuery({ headline, kicker, credit, box, lines = [], upto = null, track = false, look = null, only = null, end = false, layer = null }) {
   const q = new URLSearchParams({ headline: headline || '', kicker: kicker || '', credit: credit || '',
     x: String(box.x), y: String(box.y), w: String(box.w), h: String(box.h) });
   for (const l of (lines || []).filter(Boolean).slice(0, look === 'full' ? MOST_FACTS : 3)) q.append('line', String(l));
   if (upto !== null && upto !== undefined) q.set('upto', String(upto));
   if (track) q.set('track', '1');
-  // The full-screen look: the layer of one card alone (`only`), or the
-  // signature the Reel closes on (`end`).
+  // The full-screen look: one fact's card alone (`only`), the picture the
+  // Reel ends on (`end`), or the light or the line under the film alone
+  // (`layer`: 'sweep', 'track'), each for ffmpeg to move.
   if (look) q.set('look', look);
   if (only !== null && only !== undefined) q.set('only', String(only));
   if (end) q.set('end', '1');
-  // The film's own colours (paletteOf), where they are known.
-  if (colours?.hue !== null && colours?.hue !== undefined)
-    for (const k of ['tint', 'accent', 'ink']) if (/^#[0-9A-F]{6}$/i.test(String(colours[k] || ''))) q.set(k, colours[k]);
+  if (LAYERS.includes(layer)) q.set('layer', layer);
   return q.toString();
 }
+
+export const LAYERS = ['sweep', 'track'];
 
 /* The full-screen look tells the story one fact at a time (the owner,
    2026-12-13, of a 77-second Reel that showed one line: "you need to add
@@ -269,101 +273,80 @@ export function clipArgs({ frame, frames = null, clip, box, seconds, out, sound 
 }
 
 /* THE FULL-SCREEN LOOK, as ffmpeg makes it (the owner chose it of four,
-   2026-12-13). The clip, blurred and darkened, fills the phone and moves
-   under everything; the frame (clip-frame.html, look=full) is laid over it
-   — the signature, the headline, the film's shadow and track, who filmed
-   it — then each of the story's cards, faded in at its time; the track
-   fills in paper colour as the film plays; the clip, sharp, in its box. When
-   the clip ends it is held on its last picture and the signature fades in
-   over the blurred film for END seconds — the clip is never cut, and the
-   Reel ends on whose it is. Its sound plays out, then silence.
+   2026-12-13), in the channel's signature (design 1, "Sweep", chosen of
+   six on 2026-12-14 — clip-frame.html says what it is and why).
 
-   `base` is the frame's file; `cards` [{ file, at }] each card alone;
-   `closing` the signature's file; `still` a picture from the middle of the
-   clip, blurred under the signature — a clip's last picture is often black
-   (the first one made this way ended on a black screen). */
+   The clip, blurred, darkened and given the night's colour, fills the
+   phone and moves under everything. Over it the light (`sweep`) rises in
+   the first RISE seconds and drifts slowly up, DRIFT pixels over the whole
+   film. Then the frame: the picture and name, the headline, the film's lit
+   border. Each fact's card comes in at its time, sliding up SLIDE pixels as
+   it fades in, and fades out when the next takes its place. The line under
+   the film (`track`, the light in a strip) is uncovered from the left as
+   the film plays. The clip, sharp, in its box. When the clip ends it is held
+   on its last picture and the picture the Reel ends on fades in, over a
+   still from the middle of the clip, for END seconds: the clip is never
+   cut, and the Reel ends on whose it is. Its sound plays out, then silence.
+
+   The motion is the calm kind the owner asked for of a news channel ("the
+   motion like aurora but that was too much"): nothing spins, flickers or
+   runs on a loop.
+
+   `base` is the frame's file; `cards` [{ file, at, until }] each card
+   alone; `closing` the end's file; `still` a picture from the middle of the
+   clip — a clip's last picture is often black; `sweep` and `track` the
+   light and the line's filling, each alone. */
 export const END = 2;
-
-/* ── Each Reel's colours, from its own film ─────────────────────────
- *
- * The owner, 2026-12-13: "i want the look custom for each video" — and,
- * asked, that it should match the video: not chosen, taken from it. So the
- * film's strongest colour — fire's orange, the sea's blue, a pitch's
- * green — becomes the signature ribbon, the cards, the track and the
- * kicker, a pale tint of it where the paper colour was and a bright one
- * where the track fills. The blurred film is under everything already.
- *
- * Never red: on the dark ground red is the black and red the owner does
- * not want, so a red film is given amber. A film with no colour to speak
- * of — night, smoke, a grey room — keeps the paper colours.
- *
- * `pixels` is [[r, g, b], …] from a few small pictures of the film. Pure. */
-export const PAPER_COLOURS = { hue: null, name: 'paper', tint: '#F4F1EA', accent: '#F4F1EA', ink: '#14110E' };
-const hex = (h, s, l) => {
-  s /= 100; l /= 100;
-  const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
-  const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
-  return '#' + [f(0), f(8), f(4)].map(x => Math.round(x * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
-};
-const HUE_NAMES = [[18, 'amber'], [45, 'orange'], [70, 'gold'], [160, 'green'], [195, 'teal'], [255, 'blue'], [290, 'violet'], [340, 'rose'], [361, 'amber']];
-export function paletteOf(pixels = []) {
-  const bins = new Array(24).fill(0), sums = new Array(24).fill(0);
-  let weight = 0, all = 0;
-  for (const p of pixels || []) {
-    const [r, g, b] = (p || []).map(x => (Number(x) || 0) / 255);
-    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-    all++;
-    if (max < 0.18 || d < 0.08) continue;                 // too dark, or no colour
-    const sat = d / max;
-    if (sat < 0.2) continue;
-    let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-    h = (h * 60 + 360) % 360;
-    const w = sat * max, i = Math.floor(h / 15) % 24;
-    bins[i] += w; sums[i] += w * h; weight += w;
-  }
-  // Too little colour in it, all told, to call it the film's.
-  if (!all || weight / all < 0.06) return { ...PAPER_COLOURS };
-  // The strongest band of hue, with its neighbours.
-  let best = 0, bestW = -1;
-  for (let i = 0; i < 24; i++) { const w = bins[(i + 23) % 24] * 0.5 + bins[i] + bins[(i + 1) % 24] * 0.5; if (w > bestW) { bestW = w; best = i; } }
-  let h = bins[best] ? sums[best] / bins[best] : best * 15 + 7.5;
-  if (h < 18 || h >= 340) h = 28;                         // never red: amber
-  h = Math.round(h);
-  const name = HUE_NAMES.find(([until]) => h < until)[1];
-  return { hue: h, name, tint: hex(h, 58, 89), accent: hex(h, 64, 62), ink: hex(h, 40, 12) };
-}
-export function fullArgs({ base, cards = [], closing, still = null, clip, box, seconds, out, sound = true, hide = [], mark = false, font = MARK_FONT,
-                          accent = PAPER_COLOURS.accent }) {
-  const barColour = /^#[0-9A-F]{6}$/i.test(String(accent)) ? '0x' + String(accent).slice(1).toUpperCase() : '0xF4F1EA';
+export const RISE = 1;
+export const DRIFT = 80;
+export const SLIDE = 28;
+export const SLIDE_SECONDS = 0.6;
+// A fact is gone a moment before the next comes, so that the two are never seen over each other.
+export const GAP = 0.15;
+export const TRACK_GAP = 20;
+export const TRACK_H = 6;
+// The night of the channel's picture, over the blurred film, half and half.
+export const NIGHT = '0x07051A@0.5';
+export function fullArgs({ base, cards = [], closing, still = null, sweep = null, track = null, clip, box, seconds, out, sound = true,
+                          hide = [], mark = false, font = MARK_FONT }) {
   const T = Math.min(CLIP_MAX, Math.max(CLIP_MIN, Number(seconds) || CLIP_MIN));
-  const pngs = [base, ...cards.map(c => c.file), closing, ...(still ? [still] : [])];
-  const last = cards.length + 1, film = pngs.length, quiet = film + 1;
-  const W = FRAME.w, H = FRAME.h;
+  const pngs = [base, ...cards.map(c => c.file), closing, ...(still ? [still] : []), ...(sweep ? [sweep] : []), ...(track ? [track] : [])];
+  const last = cards.length + 1, stillAt = last + 1, sweepAt = last + 1 + (still ? 1 : 0), trackAt = sweepAt + (sweep ? 1 : 0);
+  const film = pngs.length, quiet = film + 1;
+  const W = FRAME.w, H = FRAME.h, ty = box.y + box.h + TRACK_GAP;
+  // Blurred small and grown again: soft, and quick to make; then the night over it.
+  const blurred = `scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=luma_radius=16:luma_power=2:chroma_radius=10:chroma_power=2,`
+    + `eq=brightness=-0.2:saturation=1.15,drawbox=x=0:y=0:w=iw:h=ih:color=${NIGHT}:t=fill,scale=${W}:${H},setsar=1`;
   const g = [
     `[${film}:v]fps=30,split=2[cv][cb]`,
-    // Blurred small and grown again: soft, and quick to make.
-    `[cb]scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=luma_radius=16:luma_power=2:chroma_radius=10:chroma_power=2,`
-      + `eq=brightness=-0.2:saturation=1.15,scale=${W}:${H},setsar=1,tpad=stop_mode=clone:stop_duration=${END}${still ? '' : ',split=2'}[bg]${still ? '' : '[bgend]'}`,
-    ...(still ? [`[${last + 1}:v]fps=30,scale=270:480:force_original_aspect_ratio=increase,crop=270:480,`
-      + `boxblur=luma_radius=16:luma_power=2:chroma_radius=10:chroma_power=2,eq=brightness=-0.2:saturation=1.15,scale=${W}:${H},setsar=1[bgend]`] : []),
+    `[cb]${blurred},tpad=stop_mode=clone:stop_duration=${END}${still ? '' : ',split=2'}[bg]${still ? '' : '[bgend]'}`,
+    ...(still ? [`[${stillAt}:v]fps=30,${blurred}[bgend]`] : []),
     `[cv]scale=${box.w}:${box.h}:flags=lanczos,setsar=1[clip0]`,
     clipFilter(box, { hide, mark, font }),
     `[clip]tpad=stop_mode=clone:stop_duration=${END}[clipx]`,
-    `[bg][0:v]overlay=0:0[l0]`,
   ];
+  // The light: rising at the start, then drifting slowly up for the length of the film.
+  if (sweep) g.push(`[${sweepAt}:v]format=rgba,fade=t=in:st=0:d=${RISE}:alpha=1[sw]`,
+    `[bg][sw]overlay=x=0:y='-${DRIFT}*min(t,${T})/${T}':eval=frame[bs]`, `[bs][0:v]overlay=0:0[l0]`);
+  else g.push(`[bg][0:v]overlay=0:0[l0]`);
   let at = 'l0';
   cards.forEach((c, i) => {
-    const k = i + 1;
-    // In at its time, and out again when the next fact takes its place.
+    const k = i + 1, when = Number(c.at) || 0;
+    // In at its time, rising into place, and out again when the next fact takes its place.
     const out = c.until !== null && c.until !== undefined && Number.isFinite(Number(c.until))
-      ? `,fade=t=out:st=${Math.max(0, Math.round((Number(c.until) - FADE) * 100) / 100)}:d=${FADE}:alpha=1` : '';
-    g.push(`[${k}:v]format=rgba,fade=t=in:st=${Number(c.at) || 0}:d=${FADE}:alpha=1${out}[c${k}]`, `[${at}][c${k}]overlay=0:0[l${k}]`);
+      ? `,fade=t=out:st=${Math.max(0, Math.round((Number(c.until) - FADE - GAP) * 100) / 100)}:d=${FADE}:alpha=1` : '';
+    g.push(`[${k}:v]format=rgba,fade=t=in:st=${when}:d=${FADE}:alpha=1${out}[c${k}]`,
+      `[${at}][c${k}]overlay=x=0:y='${SLIDE}*pow(1-min(1,max(0,(t-${when})/${SLIDE_SECONDS})),2)':eval=frame[l${k}]`);
     at = `l${k}`;
   });
-  g.push(`color=c=${barColour}:s=${W}x6:r=30[bar]`,
-    `[${at}][bar]overlay=x='-${W}+${W}*min(t,${T})/${T}':y=${box.y + box.h}:eval=frame[lb]`,
+  // The line under the film, uncovered from the left as the film plays.
+  g.push(`color=c=black:s=${box.w}x${TRACK_H}:r=30[mk0]`, `color=c=white:s=${box.w}x${TRACK_H}:r=30[mk1]`,
+    `[mk0][mk1]overlay=x='-${box.w}+${box.w}*min(t,${T})/${T}':y=0:eval=frame,format=gray[mask]`,
+    track ? `[${trackAt}:v]crop=${box.w}:${TRACK_H}:${box.x}:${ty},format=rgba[strip]` : `color=c=white:s=${box.w}x${TRACK_H}:r=30,format=rgba[strip]`,
+    `[strip][mask]alphamerge[fill]`,
+    `[${at}][fill]overlay=${box.x}:${ty}[lb]`,
     `[lb][clipx]overlay=${box.x}:${box.y}:shortest=1[main]`,
-    `[bgend][${last}:v]overlay=0:0,format=rgba,fade=t=in:st=${T}:d=0.5:alpha=1[closing]`,
+    `[bgend][${last}:v]overlay=0:0,format=rgba,fade=t=in:st=${T}:d=0.6:alpha=1[closing]`,
     `[main][closing]overlay=0:0:shortest=1,format=yuv420p[film]`);
   if (sound) g.push(`[${film}:a]apad=pad_dur=${END}[sound]`);
   return [
