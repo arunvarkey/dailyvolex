@@ -1,0 +1,513 @@
+{
+  "id": "2026-12-14-breaking-1202",
+  "kind": "breaking",
+  "builtAt": "2026-12-14T12:02:28.515Z",
+  "pool": 2005,
+  "feedErrors": [
+    "dawn: HTTP 429"
+  ],
+  "refusals": {
+    "read": 2005,
+    "published": 1,
+    "refused": 1732,
+    "consideredNotChosen": 272,
+    "byRule": {
+      "older than the window": {
+        "count": 1635,
+        "samples": [
+          {
+            "title": "China earthquake kills 61 as rescuers search for survivors in freezing weather",
+            "source": "BBC News"
+          },
+          {
+            "title": "Burnham says he will call out Putin if he joins G20 via video",
+            "source": "BBC News"
+          },
+          {
+            "title": "Race to find survivors as dozens feared trapped in India coal mine",
+            "source": "BBC News"
+          },
+          {
+            "title": "Nigeria is world's second-deadliest conflict nation after Ukraine - report",
+            "source": "BBC News"
+          },
+          {
+            "title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump to host new Israeli PM in Florida next week",
+            "source": "BBC News"
+          },
+          {
+            "title": "India's biggest airline cancels more than 200 flights after Microsoft outage",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia explosion death toll rises to 14 as thousands still displaced",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 52,
+        "samples": [
+          {
+            "title": "King Mohammed welcomes first Israeli prime minister with Moroccan roots",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump gathers world leaders in south Florida for G20 summit",
+            "source": "Reuters"
+          },
+          {
+            "title": "Wall Street bullish on Anthropic as analysts initiate coverage after IPO",
+            "source": "Reuters"
+          },
+          {
+            "title": "Ongoing small detonations hinder access to Serbia explosives factory blast site",
+            "source": "AP News"
+          },
+          {
+            "title": "Suspicions of Russian sabotage: What caused the deadly Serbian factory blast?",
+            "source": "France 24"
+          },
+          {
+            "title": "AI and quantum computing: Is the encryption protecting our digital lives under threat?",
+            "source": "France 24"
+          },
+          {
+            "title": "With EU Inc., Europe wants to make life easier for businesses",
+            "source": "France 24"
+          },
+          {
+            "title": "IFFK 2026 | Actor Roshan Mathew on his roles in Don Palathara’s ‘Ekadesham’ and Salim Ahamed’s ‘Leftover’",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "In pictures: Lagos holds fancy pet carnival in bid for Guinness World Record",
+            "source": "BBC News"
+          },
+          {
+            "title": "Global stocks rise, euro stays near 21-month low ahead of central bank meetings",
+            "source": "Reuters"
+          },
+          {
+            "title": "Iran claims drone attack on air base in Kuwait used by the US military, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Finland and Norway call for Russian tourist visa bans as EU meets to discuss sanctions – Europe live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Britain won’t be ready for war by 2030, parliamentarians warn – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "School assembly news headlines today- December 15: Top national, sports and world news curated for you",
+            "source": "India Today"
+          },
+          {
+            "title": "In pictures: Lagos holds fancy pet carnival in bid for Guinness World Record",
+            "source": "BBC"
+          },
+          {
+            "title": "IFFK 2026 | ‘Elephants in the Fog’ movie review: A riveting drama that treats the transgender community with respect and dignity",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "NHL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Deportes",
+            "source": "AP News"
+          },
+          {
+            "title": "Serbia",
+            "source": "AP News"
+          },
+          {
+            "title": "Delimitation decoded",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Bengal mine explosion LIVE",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Bengal mine explosion LIVE",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Hyderabad gets India’s first rare earth magnet plant in Bolarum: Union Minister Kishan Reddy",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Amit Shah emphasises BJP's role in making Uttar Pradesh crime-free and stable",
+            "source": "India Today"
+          },
+          {
+            "title": "‘Election-Time Hindus’: CM Yogi Takes Dig At Rahul Gandhi, Akhilesh Yadav Over Temple Visits",
+            "source": "News18"
+          },
+          {
+            "title": "‘Congress Praised Jinnah, SP Followed’: Amit Shah Slams Opposition For Lauding Pakistan Founder",
+            "source": "News18"
+          },
+          {
+            "title": "Punjab CM launches video contest, women can win up to Rs 1 lakh weekly in each district",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "'Will clean Yamuna before seeking votes in 2029': Amit Shah",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "LiveLaw Madras High Court Weekly Roundup: December 7 to December 13, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "LiveLaw Madhya Pradesh High Court Weekly Roundup: December 7 - December 13, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "The Medicine Maker Innovation Awards 2026: #9",
+            "source": "The Medicine Maker"
+          },
+          {
+            "title": "The Medicine Maker Innovation Awards 2026: #10",
+            "source": "The Medicine Maker"
+          }
+        ]
+      },
+      "the newsrooms give different figures": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "India exports rise 10.2% in November, trade deficit widens to $33.54 billion",
+            "source": "Times of India"
+          },
+          {
+            "title": "India exports rise 10.2% in November, trade deficit widens to $33.54 billion",
+            "source": "The Times of India"
+          },
+          {
+            "title": "India's November merchandise trade deficit widens to $49.63 billion",
+            "source": "Business Standard"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | 4 Meta 'Outages' In A Year: What's Going On With The Tech Giant?",
+            "source": "NDTV"
+          },
+          {
+            "title": "Why India can’t afford to ignore its neighbours",
+            "source": "Chatham House"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Free scooty for UP girls: Check eligibility, documents required for Rani Lakshmibai Scooty Yojana",
+            "source": "Mint"
+          },
+          {
+            "title": "Was your IndiGo flight cancelled today, December 14? How to claim a refund and check the list of affected flights",
+            "source": "Mint"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Mini Mathur dismisses rumours of fued between Salman Khan and Kabir Khan after Tubelight failure, says they remain close friends",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "H Vinoth clarifies his next film with Suriya rumours",
+            "source": "Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 23,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 19,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 0,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 40,
+    "newslaundry": 1,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 18,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 29,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 24,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "Retail inflation rises to 6.17% in November",
+          "display": "Retail inflation rises to 6.17% in November",
+          "original": "Retail inflation rises to 6.17% in November",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Retail inflation rises to 6.17% in November",
+                "link": "https://www.thehindu.com/business/Economy/retail-inflation-rises-to-617-in-november/article71813746.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Retail inflation rises to 6.17% in November",
+                "link": "https://www.deccanherald.com/india/retail-inflation-rises-to-617-in-november-government-data-4253634",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "India's retail inflation breaches RBI limit for 2nd month, hits 6.17%",
+                "link": "https://timesofindia.indiatimes.com/business/india-business/cpi-inflation-rises-to-6-17-in-november-above-6-for-second-month-onion-inflation-rises-to-117-87/articleshow/136723174.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "CNBC",
+                "title": "India’s retail inflation jumps to 6.17% in November, undershooting forecasts",
+                "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE12NXJNVGhNSDNlbFdZVDlxMDhOdzhMWExsdFRZbkFyYnoyVTJpMmN4X005UlFLbzNXMGdkb2E4d0VTOEREOVVMVHdqdDdtbGxkdjNuSUdMYU9WU2RlSVlYVy1Yc2ZRUnZQVWFyVkl5Y2ExajBkSnczMThn0gF_QVVfeXFMTVhXOG04ZHc4SF9rS2VpeGJzdVdMNVpQRkJOOXF1WUJNc3Y1bzBnb2pWSDBtNFNXb2V4VzdFZDlhYVphck9lWWhiTjIwZEptOUYzeFZVYUEzRmpJbE5mazhOUVROVzVmdTNFRnVDZE9mZVBSaWVNbHdjUDQwN2s4Zw?oc=5",
+                "owner": "Comcast / NBCUniversal",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The Hindu and Deccan Herald carry the same sentence word for word — probably one agency report, so that is one source, not 2."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Times of India · CNBC",
+          "sourceNames": [
+            "The Hindu",
+            "Times of India",
+            "CNBC"
+          ],
+          "corroboration": 3,
+          "republishers": [
+            "Deccan Herald"
+          ],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co",
+            "Comcast / NBCUniversal"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.thehindu.com/business/Economy/retail-inflation-rises-to-617-in-november/article71813746.ece",
+          "summary": "Year-on-year food inflation based on the All India Consumer Food Price Index (CFPI) reached a provisional 9.04% in November 2026 over the corresponding month of the previous year.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Year-on-year food inflation based on the All India Consumer Food Price Index (CFPI) reached a provisional 9.04% in November 2026 over the corresponding month of the previous year."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://th-i.thgim.com/public/incoming/xpwrxa/article71813786.ece/alternates/LANDSCAPE_1200/TH01-STANDALONEG3HGSB5AD.3.jpg.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/business/Economy/retail-inflation-rises-to-617-in-november/article71813746.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/xpwrxa/article71813786.ece/alternates/LANDSCAPE_1200/TH01-STANDALONEG3HGSB5AD.3.jpg.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/business/india-business/cpi-inflation-rises-to-6-17-in-november-above-6-for-second-month-onion-inflation-rises-to-117-87/articleshow/136723174.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136724770,imgsize-352796.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE12NXJNVGhNSDNlbFdZVDlxMDhOdzhMWExsdFRZbkFyYnoyVTJpMmN4X005UlFLbzNXMGdkb2E4d0VTOEREOVVMVHdqdDdtbGxkdjNuSUdMYU9WU2RlSVlYVy1Yc2ZRUnZQVWFyVkl5Y2ExajBkSnczMThn0gF_QVVfeXFMTVhXOG04ZHc4SF9rS2VpeGJzdVdMNVpQRkJOOXF1WUJNc3Y1bzBnb2pWSDBtNFNXb2V4VzdFZDlhYVphck9lWWhiTjIwZEptOUYzeFZVYUEzRmpJbE5mazhOUVROVzVmdTNFRnVDZE9mZVBSaWVNbHdjUDQwN2s4Zw?oc=5",
+              "source": "CNBC",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.deccanherald.com/india/retail-inflation-rises-to-617-in-november-government-data-4253634",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-14/mybac87f/iStock-1361391451.jpg"
+            }
+          ],
+          "published": "2026-12-14T11:08:02.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 10.2,
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/business/Economy/retail-inflation-rises-to-617-in-november/article71813746.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/xpwrxa/article71813786.ece/alternates/LANDSCAPE_1200/TH01-STANDALONEG3HGSB5AD.3.jpg.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Retail inflation rises to 6.17% in November”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "Retail inflation rises to 6.17% in November",
+          "files": [
+            "data/editions/2026-12-14-breaking-1202/business/1/slide-1.jpg",
+            "data/editions/2026-12-14-breaking-1202/business/1/slide-2.jpg",
+            "data/editions/2026-12-14-breaking-1202/business/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-14-breaking-1202/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-14-breaking-1202/business/1/alt.json",
+          "caption": "data/editions/2026-12-14-breaking-1202/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "also carried by Deccan Herald — not counted as corroboration.",
+    "\"Retail inflation rises to 6.17% in November…\" — The Hindu and Deccan Herald carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "Feeds that failed: dawn: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
