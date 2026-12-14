@@ -4472,6 +4472,31 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
     && C.closestStories('Happy birthday to the superstar!', offered, S.keyWords).length === 0);
 }
 
+/* ══ The videos in every newsroom's report (lib/reading.mjs, 2026-12-14) ══ */
+{
+  const { clipsOfTheOthers, MORE_PAGES } = await import('./lib/reading.mjs');
+  const pages = {
+    'https://a.example/1': '<p>read</p><blockquote class="twitter-tweet"><a href="https://twitter.com/onlooker/status/1111111111111111111">x</a></blockquote>',
+    'https://b.example/1': '<p>other</p><blockquote class="twitter-tweet"><a href="https://x.com/witness/status/2222222222222222222">x</a></blockquote>'
+      + '<a href="https://twitter.com/onlooker/status/1111111111111111111">again</a>',
+    'https://c.example/1': '<p>nothing set in</p>',
+  };
+  const asked = [];
+  const fetchImpl = async url => { asked.push(url);
+    return pages[url] ? new Response(pages[url], { status: 200, headers: { 'content-type': 'text/html' } }) : new Response('', { status: 404 }); };
+  const jobs = [{ key: 0, tries: [
+    { link: 'https://a.example/1', source: 'A Daily' }, { link: 'https://news.google.com/rss/articles/xyz', source: 'Google News' },
+    { link: 'https://b.example/1', source: 'B Times' }, { link: 'https://c.example/1', source: 'C Herald' }, { link: 'https://d.example/1', source: 'D Post' } ] }];
+  const results = new Map([[0, { article: { link: 'https://a.example/1' }, tried: [],
+    clips: [{ on: 'x', by: 'onlooker', id: '1111111111111111111', url: 'https://x.com/onlooker/status/1111111111111111111' }] }]]);
+  const more = await clipsOfTheOthers(jobs, results, { fetchImpl });
+  ok('the other newsrooms’ reports of a story are opened for the videos set into them — not the one already read, nor an aggregator’s page, two at most',
+    MORE_PAGES === 2 && asked.join() === 'https://b.example/1,https://c.example/1'
+    && (more.get(0) || []).map(c => `${c.by}@${c.page}`).join() === 'witness@B Times', JSON.stringify([asked, [...more]]));
+  const late = await clipsOfTheOthers(jobs, results, { fetchImpl: async () => { throw new Error('reset'); } });
+  ok('and a page that will not open is passed over, never a failed build', late.size === 0);
+}
+
 /* ══ Reels made of the videos going round (autoreel.mjs, lib/xsearch.mjs) ══ */
 {
   const X = await import('./lib/xsearch.mjs');

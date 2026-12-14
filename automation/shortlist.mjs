@@ -38,7 +38,7 @@ import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topU
 import { passedOn } from './lib/share.mjs';
 import { documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer, aboutWhatMayHappen } from './lib/select.mjs';
 import { whoToRead, secondCardFor, nothingUnder } from './lib/secondcard.mjs';
-import { readStories, readingReport, pagesFromFixtures } from './lib/reading.mjs';
+import { readStories, readingReport, pagesFromFixtures, clipsOfTheOthers } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
 import { footageOf } from './lib/embed.mjs';
 import { citesANewsroom, aPaidRelease } from './lib/voice.mjs';
@@ -695,12 +695,23 @@ async function main() {
        it is found (lib/roundabout.mjs) — a few, one at a time, and never
        from fixtures, which ask nobody. --no-roundabout turns it off. */
     const find = FLAG('fixtures') || FLAG('no-roundabout') ? null : finder();
-    const results = await readStories(
-      toRead.map((c, i) => ({ key: i, tries: whoToRead(c) })),
+    const jobs = toRead.map((c, i) => ({ key: i, tries: whoToRead(c) }));
+    const results = await readStories(jobs,
       FLAG('fixtures')
         ? { fetchImpl: await pagesFromFixtures(join(HERE, 'fixtures', 'pages')) }
         // Kept for the run: the photograph is on the same page (lib/pages.mjs).
         : { cacheDir: join(ROOT, 'work', 'pages'), find });
+    /* …and the videos set into the other newsrooms' reports of each story,
+       not only the one that was read (lib/reading.mjs, clipsOfTheOthers):
+       the Reel's clip is in whichever newsroom set it in. After the reading,
+       on a budget of its own. --no-more-clips turns it off. */
+    if (!FLAG('no-more-clips')) {
+      const more = await clipsOfTheOthers(jobs, results, FLAG('fixtures')
+        ? { fetchImpl: await pagesFromFixtures(join(HERE, 'fixtures', 'pages')) }
+        : { cacheDir: join(ROOT, 'work', 'pages') });
+      for (const [k, clips] of more) { const r = results.get(k); if (r) r.clips = [...(r.clips || []), ...clips]; }
+      if (more.size) log(`posts set into the other newsrooms' reports: ${[...more.values()].flat().length} more, for ${more.size} stor${more.size === 1 ? 'y' : 'ies'}`);
+    }
     toRead.forEach((c, i) => { c.article = results.get(i)?.article || null; });
     /* What was read may show a "report" to be a company's own announcement,
        carried for a fee (lib/voice.mjs, aPaidRelease). If it is the report
@@ -726,7 +737,7 @@ async function main() {
        video (lib/embed.mjs). For the owner's screens only. A build from
        fixtures asks nobody; one that is not answered says nothing. */
     {
-      const until = Date.now() + 20_000;
+      const until = Date.now() + 30_000;
       const withClips = toRead.map((c, i) => [c, results.get(i)?.clips || []]).filter(([, clips]) => clips.length);
       await Promise.all(withClips.map(async ([c, clips]) => {
         try {

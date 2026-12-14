@@ -1989,6 +1989,19 @@ is built, tested when it is, and written up here when it lands.
     the clip. The trend search ran too: four trends asked, 83 reports, and
     one — Christian Horner, beside Vasseur's resignation — had cleared every
     bar but its desk was full.
+    *Every newsroom's report, not one (the owner, "go for 1").* A story's
+    videos were taken from the pages opened on the way to its article —
+    usually one. *Measured* (probe-footage, 14:45 UK, 40 stories, up to
+    three newsrooms' pages each): 11 had a post set into a page, 3 an X
+    video, none of them one a Reel could be made of — a chief minister's
+    own video, Zelenskyy's in the G20 story, a newsroom's own at 111 seconds
+    — whether one report was read or three. *Built all the same,* because it
+    costs no money and little time and that was one hour: after the
+    reading, on a budget of its own, two more of each story's newsrooms'
+    own pages are opened for the posts set into them (`clipsOfTheOthers`,
+    lib/reading.mjs; the pages are kept for the picture step, which asks
+    the same ones). Counted in the build's log from now on. Videos in
+    reports are rare: the free road to a Reel is the owner's own link.
 
 31. **One tap, more of each story, and the trends no newsroom read
     (2026-12-14).** The owner: "i want you to start making and publishing

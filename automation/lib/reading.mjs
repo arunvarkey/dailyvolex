@@ -108,6 +108,55 @@ export async function readStories(jobs, { fetchImpl, cacheDir = null, timeoutMs 
   return out;
 }
 
+/* The videos set into the other newsrooms' reports of each story.
+ *
+ * A story is read from the first of its newsrooms' reports that opens, and
+ * the posts set into the pages opened on the way are kept (readStory). The
+ * others' reports were not opened — and the video a Reel is made of is in
+ * whichever newsroom thought to set it in (the owner, 2026-12-14: "go for
+ * 1"). So, after the reading and on a budget of its own, each story's
+ * other newsrooms' own pages are opened — not an aggregator's, which would
+ * cost a search for the article behind it — up to `most` a story, for the
+ * posts set into them. Nothing else is taken from them. Returns key → the
+ * posts found that the reading had not, each with the newsroom it was in. */
+export const MORE_PAGES = 2;
+export async function clipsOfTheOthers(jobs, results, { fetchImpl, cacheDir = null, timeoutMs = 8000, concurrency = 6,
+                                                        budgetMs = 40_000, most = MORE_PAGES, now = () => Date.now() } = {}) {
+  const out = new Map();
+  const until = now() + budgetMs;
+  const busy = new Map();
+  const queue = [];
+  for (const job of jobs || []) {
+    const r = results?.get?.(job.key) || {};
+    const opened = new Set([r.article?.link, ...(r.tried || []).map(t => t.link)].filter(Boolean));
+    const rest = (job.tries || []).filter(t => t?.link && !opened.has(t.link) && !isRoundabout(t.link)).slice(0, most);
+    for (const t of rest) queue.push({ key: job.key, t, have: new Set((r.clips || []).map(c => c.url)) });
+  }
+  const worker = async () => {
+    for (let q = queue.shift(); q; q = queue.shift()) {
+      if (now() >= until) continue;
+      const host = hostOf(q.t.link);
+      const before = busy.get(host) || Promise.resolve();
+      let done;
+      busy.set(host, new Promise(r => { done = r; }));
+      await before;
+      let page;
+      try { page = await fetchPage(q.t.link, { ...(fetchImpl ? { fetchImpl } : {}), cacheDir, timeoutMs }); }
+      catch { page = { ok: false }; }
+      finally { done(); }
+      if (!page?.ok || isRoundabout(page.url)) continue;
+      const got = out.get(q.key) || [];
+      for (const c of clipsIn(page.html)) {
+        if (q.have.has(c.url) || got.some(x => x.url === c.url)) continue;
+        got.push({ ...c, page: q.t.source || hostOf(q.t.link) });
+      }
+      if (got.length) out.set(q.key, got);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(concurrency, queue.length)) }, worker));
+  return out;
+}
+
 /* What the run says about it afterwards: one line, and the reasons. */
 export function readingReport(results) {
   const all = [...(results?.values?.() || [])];
