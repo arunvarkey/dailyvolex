@@ -25,8 +25,8 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
 import { load, saveInPlace } from './lib/edition.mjs';
-import { pickClip, clipIdOf } from './lib/clip.mjs';
-import { searchVideos } from './lib/xsearch.mjs';
+import { clipIdOf, whyNotThisClip } from './lib/clip.mjs';
+import { searchVideos, aboutTheStory } from './lib/xsearch.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -53,9 +53,16 @@ export function candidates(edition, { searching = false } = {}) {
       const story = (sec.stories || []).find(st => (st.display || st.headline) === post.story);
       if (!story || story.withdrawn || story.autoReel) continue;
       if ((sec.posts || []).some(p => p.id === clipIdOf(post.id))) continue;
-      const own = pickClip(story);
+      /* A clip set into a report is not always of the story: on 2026-12-14
+         NPR's report of the G20 carried Zelenskyy's video of Russia's
+         attacks, and a Reel went under the summit's headline. Made without
+         being asked, a clip's own words must be about the story too
+         (lib/xsearch.mjs, aboutTheStory) — measured on every usable clip of
+         five days: four were, all of the story; three were not, none of it. */
+      const headline = story.display || story.headline || '';
+      const clip = (story.footage || []).find(f => !whyNotThisClip(f) && aboutTheStory(f.text, headline));
       const trending = !!story.trending?.length;
-      if (own.clip) out.push({ section: sec.id, post: post.id, story, clip: own.clip, trending });
+      if (clip) out.push({ section: sec.id, post: post.id, story, clip, trending });
       else if (searching && trending) out.push({ section: sec.id, post: post.id, story, search: true, trending });
     }
   }

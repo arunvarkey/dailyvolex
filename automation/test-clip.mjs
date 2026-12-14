@@ -276,7 +276,15 @@ if (clip) {
   const e = read();
   for (const s of e.sections) {
     s.posts = (s.posts || []).filter(p => p.id !== clipId);
-    for (const st of s.stories || []) delete st.autoReel;
+    for (const st of s.stories || []) {
+      delete st.autoReel;
+      /* What X says the post says — asked of nobody when built from
+         fixtures — and a clip made without being asked must be about its
+         story in its own words (autoreel.mjs). */
+      if ((st.display || st.headline) === where.post.story)
+        st.footage = (st.footage || []).map((f, i) => i ? f : { ...f, video: true, seconds: 6,
+          text: `${st.display || st.headline} — this is what it looks like right now` });
+    }
   }
   writeFileSync(file, JSON.stringify(e, null, 2) + '\n');
   const r = spawnSync(process.execPath, ['automation/autoreel.mjs', '--edition', id, '--clip-file', 'work/test-clip.mp4'],

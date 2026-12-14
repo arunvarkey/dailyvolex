@@ -1977,6 +1977,18 @@ is built, tested when it is, and written up here when it lands.
     share two of the headline's words, one a name, and be of a Reel's
     length; the Reel says "Found by searching X — check it is this story"
     in the app. Nothing is posted by any of it.
+    *The first run (13:00).* One Reel was made — and taken off: NPR had set
+    Zelenskyy's video of Russia's drone attacks into its report of the G20,
+    and the Reel put the summit's headline over the war. A clip set into a
+    report is not always of the story. *Built:* a clip made into a Reel
+    without being asked must be about the story in its own words too
+    (`aboutTheStory`, as a clip found by search is) — measured on every
+    usable clip of five days: four were, each of its story; three were not
+    (that one, and two parties' mockery videos), none of theirs. The
+    owner's own `/clip` and `/reel` are not held to it: the owner has seen
+    the clip. The trend search ran too: four trends asked, 83 reports, and
+    one — Christian Horner, beside Vasseur's resignation — had cleared every
+    bar but its desk was full.
 
 31. **One tap, more of each story, and the trends no newsroom read
     (2026-12-14).** The owner: "i want you to start making and publishing

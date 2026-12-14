@@ -4518,21 +4518,29 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
       && refused.videos.length === 0 && /402/.test(refused.why) && broke.videos.length === 0 && /did not answer/.test(broke.why));
   }
   // Which posts a Reel is made for, and in what order.
-  const st = (h, more = {}) => ({ headline: h, display: h, tier: 'notable', ...more });
-  const vid = (by, likes) => ({ on: 'x', by, url: `https://x.com/${by}/status/1`, video: true, seconds: 20, whose: 'other', likes });
+  const PLACES = { A: 'Andheri', B: 'Borivali', C: 'Churchgate', D: 'Dadar', E: 'Elphinstone', F: 'Fort', G: 'Goregaon', H: 'Hiranandani', I: 'Ivory' };
+  const hl = k => `Fire breaks out near ${PLACES[k]} station in Mumbai`;
+  const st = (k, more = {}) => ({ headline: hl(k), display: hl(k), tier: 'notable', ...more });
+  const vid = (by, likes, k) => ({ on: 'x', by, url: `https://x.com/${by}/status/1`, video: true, seconds: 20, whose: 'other', likes,
+    text: `Huge fire near ${PLACES[k]} station, Mumbai — smoke everywhere` });
   const ed = { sections: [{ id: 'india', stories: [
-      st('A', { footage: [vid('a', 5)] }),
-      st('B', { footage: [vid('b', 50)], tier: 'lead' }),
+      st('A', { footage: [vid('a', 5, 'A')] }),
+      st('B', { footage: [vid('b', 50, 'B')], tier: 'lead' }),
       st('C', { trending: [{ name: 'C', on: 'x' }] }),
-      st('D', { footage: [vid('d', 9)], withdrawn: 'talk' }),
-      st('E', { footage: [vid('e', 9)] }),
-      st('F', { footage: [{ ...vid('ani', 99), whose: 'agency' }] }),
-      st('G', { footage: [vid('g', 1)], autoReel: { at: 'x', why: 'tried' } }),
-      st('H', { footage: [vid('h', 1)], trending: [{ name: 'H', on: 'google' }] }) ],
-    posts: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((h, i) => ({ id: `india-${i + 1}`, kind: 'carousel', story: h }))
+      st('D', { footage: [vid('d', 9, 'D')], withdrawn: 'talk' }),
+      st('E', { footage: [vid('e', 9, 'E')] }),
+      st('F', { footage: [{ ...vid('ani', 99, 'F'), whose: 'agency' }] }),
+      st('G', { footage: [vid('g', 1, 'G')], autoReel: { at: 'x', why: 'tried' } }),
+      st('H', { footage: [vid('h', 1, 'H')], trending: [{ name: 'H', on: 'google' }] }),
+      // 2026-12-14: a report's clip of another story — Zelenskyy's video of
+      // Russia's attacks, set into a report of the G20.
+      st('I', { footage: [{ ...vid('ZelenskyyUa', 11178, 'I'), text: 'This past week, Russia has used around 1,740 attack drones against Ukraine' }] }) ],
+    posts: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'].map((k, i) => ({ id: `india-${i + 1}`, kind: 'carousel', story: hl(k) }))
       .concat([{ id: 'india-5-clip', kind: 'video', of: 'india-5' }]) }] };
   ok('a Reel is made for a post whose story has a video going round: trending first, then what matters most, then how far it has gone',
     A.candidates(ed).map(c => c.post).join() === 'india-8,india-2,india-1', A.candidates(ed).map(c => c.post).join());
+  ok('nor for one whose clip is of another story — its own words must be about this one',
+    !A.candidates(ed, { searching: true }).some(c => c.post === 'india-9'));
   ok('not for a story taken off, one that has its Reel, one already tried, nor a wire’s clip; X searched only for a trending story, and only with a key',
     A.candidates(ed, { searching: true }).map(c => c.post + (c.search ? '?' : '')).join() === 'india-8,india-3?,india-2,india-1'
     && A.MOST_PER_RUN === 2 && A.MOST_SEARCHES === 2, A.candidates(ed, { searching: true }).map(c => c.post).join());
