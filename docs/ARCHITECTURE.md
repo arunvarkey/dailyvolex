@@ -2092,7 +2092,14 @@ is built, tested when it is, and written up here when it lands.
     newsroom's 112 whole): of three cut headlines in the record, two had a
     whole one from another newsroom, but one of those two was a different
     article (an analysis), so swapping by rule would print the wrong story —
-    still put right by hand, still watched.
+    still put right by hand, still watched. *Then taken back for posts,
+    the same afternoon:* "i only need reels in that way the norml post was
+    fine the other way". Photo posts and the round-up's frames are on paper
+    again (render.mjs and `cardSpecs` default to it); Reels and the
+    round-up's video — a Reel — stay in the signature (`videoSpec`). The
+    night theme stays in index.html, named, for a post asked for in it; the
+    four posts drawn at night in the hour it was the default were drawn
+    again on paper.
 
 ## What still grows
 
