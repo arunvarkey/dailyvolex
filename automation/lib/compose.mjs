@@ -23,7 +23,7 @@ import { statFor, prefersStat } from './statcard.mjs';
 import { altForStory, altForCover, altForClosing } from './alttext.mjs';
 import { creditToShow } from './credit.mjs';
 
-const PAPER_THEMES = new Set(['paper', 'ivory', 'slate']);
+const PAPER_THEMES = new Set(['paper', 'ivory', 'slate', 'sweep']);
 import { standfirst, sameThing, namesAnOutlet, citesANewsroom } from './voice.mjs';
 import { marksFor, MOST_LINES } from './detail.mjs';
 

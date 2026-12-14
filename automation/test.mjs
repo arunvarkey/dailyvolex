@@ -6178,8 +6178,8 @@ ok('and the word above the headline follows the desk',
   ok('ten frames: a cover, a frame a story, and a frame that asks',
     specs.length === 10 && specs[0].kind === 'cover' && specs[9].kind === 'closing'
     && specs.slice(1, 9).every(x => x.kind === 'story'));
-  ok('every frame is the shape of a story, and on paper',
-    specs.every(x => x.params.ratio === '9:16' && x.params.theme === 'paper' && x.params.auto === '1'));
+  ok('every frame is the shape of a story, and in the channel’s signature (2026-12-14)',
+    specs.every(x => x.params.ratio === '9:16' && x.params.theme === 'sweep' && x.params.auto === '1'));
   ok('the cover says the day, how many, and which way more is',
     specs[0].params.date === 'Saturday 5 December' && specs[0].params.count === '8'
     && specs[0].params.ruitem.length === 3 && /^TAP/.test(specs[0].params.hint));

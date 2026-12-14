@@ -95,8 +95,8 @@
      stylesheet stalls the parser and the app never starts. Text falls back
      to system fonts until this arrives; document.fonts.ready redraws. -->
 <link rel="stylesheet" media="print" onload="this.media='all';this.onload=null"
-      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700;800&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700;800&display=swap"></noscript>
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Inter:wght@300;400;500;600;700;800&family=Inter+Tight:wght@600;800;900&family=Montserrat:wght@700;800&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700;800&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Inter:wght@300;400;500;600;700;800&family=Inter+Tight:wght@600;800;900&family=Montserrat:wght@700;800&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700;800&display=swap"></noscript>
 <style>
 /* ─────────────────────────────────────────────────────
    DailyVolex Pro — Content Studio UI
@@ -1454,6 +1454,24 @@ const THEMES = {
   slate:    { light:true, p:'#1D4ED8', pr:'29,78,216',
               ink:'#0F172A', soft:'#5A6577', paper:'#F1F3F7',
               a:'#1D4ED8', bg:['#F1F3F7','#E9EDF3','#E0E6EF'] },
+
+  /* ── The signature ────────────────────────────────────────────
+   * Design 1, "Sweep", the owner's choice of six (2026-12-14: "make it more
+   * appealing … like signature so when someone sees 10 reels they must know
+   * its from one channel … with every post"). Drawn from the channel's
+   * Instagram picture: the night, the white DV that glows, the light that
+   * sweeps from electric blue through violet and pink to orange.
+   *
+   * It keeps the paper's composition (`light`) — the photograph at the top,
+   * the words beneath it, so neither gives way — and sets it at night
+   * (`night`): white type, the kicker on the light, the light's own line
+   * where the picture meets the page, the channel's picture at the head of
+   * every card, and the light low across the ground. Figures in the text are
+   * picked out in the light's warm end, orange; nothing is red on the dark,
+   * which the owner does not want. Its face is the Reels' (`font`). */
+  sweep:    { light:true, night:true, font:'sweep', p:'#FF7A1A', pr:'255,122,26',
+              ink:'#FFFFFF', soft:'#B9B3D3', paper:'#07051A',
+              a:'#FF2E9A', bg:['#07051A','#0B0820','#120A30'] },
 };
 
 /* ── Typography ────────────────────────────────────────────────
@@ -1484,6 +1502,8 @@ const TYPE = {
   // a feed. Newsreader was drawn for news and holds at 124px on a card and
   // at thumbnail size in a profile grid, which is where most people see it.
   broadsheet: { display:'Newsreader',     body:'Inter', mono:'JetBrains Mono', hw:600, dw:500 },
+  // The signature's face, the Reels' own (automation/clip-frame.html).
+  sweep:      { display:'Inter Tight',    body:'Inter', mono:'Inter',          hw:900, dw:600 },
 
   /* Kept so the decision stays arguable, and still switchable with ?type=.
      Only broadsheet's family is loaded — add the font link above before
@@ -1492,7 +1512,7 @@ const TYPE = {
   wire:       { display:'Libre Franklin', body:'Inter', mono:'JetBrains Mono', hw:800, dw:600 },
   editorial:  { display:'Fraunces',       body:'Inter', mono:'JetBrains Mono', hw:700, dw:600 },
 };
-function typeOf() { return TYPE[S.type] || TYPE.broadsheet; }
+function typeOf() { const th = THEMES[S.theme]; return (th && th.font && TYPE[th.font]) || TYPE[S.type] || TYPE.broadsheet; }
 
 /* Does this theme put dark type on a light ground? */
 function isLight(theme) { return !!(theme && theme.light); }
@@ -1695,7 +1715,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-14-d'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-14-e'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -2149,8 +2169,8 @@ function drawPhotoBackdrop(theme) {
    */
   if (isLight(theme)) {
     const band = Math.round(H * (PHOTO_BAND[S.ratio] || PHOTO_BAND['4:5']));
-    ctx.fillStyle = theme.paper || '#F4F1EA';
-    ctx.fillRect(0, 0, W, H);
+    if (isNight(theme)) sigGround(W, H);
+    else { ctx.fillStyle = theme.paper || '#F4F1EA'; ctx.fillRect(0, 0, W, H); }
 
     const r = iw / ih, br = W / band;
     let sx, sy, sw, sh;
@@ -2166,6 +2186,16 @@ function drawPhotoBackdrop(theme) {
     ctx.filter = 'none';
     ctx.restore();
 
+    if (isNight(theme)) {
+      /* At night: a shade from the top, for the channel's picture and name
+         to sit on, and the light itself where the picture meets the page. */
+      const sh = ctx.createLinearGradient(0, 0, 0, Math.round(H * 0.16));
+      sh.addColorStop(0, 'rgba(7,5,26,.62)'); sh.addColorStop(1, 'rgba(7,5,26,0)');
+      ctx.fillStyle = sh; ctx.fillRect(0, 0, W, Math.round(H * 0.16));
+      ctx.save(); ctx.shadowColor = 'rgba(178,31,255,.7)'; ctx.shadowBlur = 30;
+      ctx.fillStyle = sigLight(0, W); ctx.fillRect(0, band, W, 6); ctx.restore();
+      return true;
+    }
     // A hairline where the picture meets the paper, so the edge is a decision
     // rather than wherever the photograph happened to stop.
     ctx.fillStyle = `rgba(${theme.pr},.9)`;
@@ -2288,7 +2318,8 @@ function drawBG(theme) {
      *
      * Every one of those exists to stop a black frame looking empty, and on
      * paper they only make it look busy. A broadsheet's ground is blank and
-     * that is the whole trick. */
+     * that is the whole trick. At night the ground is the signature's. */
+    if (isNight(theme)) { sigGround(cv.width, cv.height); return; }
     ctx.fillStyle = theme.paper || '#F4F1EA';
     ctx.fillRect(0,0,cv.width,cv.height);
     return;
@@ -2348,7 +2379,23 @@ function drawBranding(theme) {
   // Not on the closing card, where the handle is the headline: it was printed
   // twice, once small in the corner and once across the middle.
   // …and not on the round-up's video, whose own head carries it.
-  if (mark && S.layout !== 'follow' && S.layout !== 'rureel') {
+  if (isNight(theme) && S.layout !== 'follow' && S.layout !== 'rureel') {
+    /* At night: the channel's picture and its name, where a channel's mark
+       goes — the head of every card, as on every Reel. */
+    const s = 58, gx = HEADLINE.gutter[S.ratio] || HEADLINE.gutter['4:5'];
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18;
+    ctx.fillStyle = SIG.night; sigRound(gx, y - s/2, s, s, s*0.22); ctx.fill();
+    ctx.restore();
+    sigPicture(gx, y - s/2, s);
+    ctx.save();
+    ctx.font = `800 25px 'Montserrat'`; try { ctx.letterSpacing = '1.2px'; } catch(e) {}
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 12;
+    ctx.fillText('DAILY VOLEX', gx + s + 16, y + 1);
+    try { ctx.letterSpacing = '0px'; } catch(e) {}
+    ctx.restore();
+  } else if (mark && S.layout !== 'follow' && S.layout !== 'rureel') {
     ctx.save();
     /* Quiet, but present. At 34% over the old heavily-darkened photograph it
        read; over a photograph that is now allowed to keep its light it
@@ -2722,6 +2769,90 @@ function drawStories(theme) {
    That is the whole difference, and it is why these are separate functions
    rather than conditionals threaded through the dark ones.
    ═══════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════
+   THE SIGNATURE — what the night theme (`sweep`) draws that paper does not.
+   The same picture, light and kicker as the Reels (automation/clip-frame.html,
+   look=full), so a post and a Reel are plainly the same channel's.
+   ═══════════════════════════════════════════════ */
+const SIG = { night:'#07051A', blue:'#3A1BFF', violet:'#B21FFF', pink:'#FF2E9A', orange:'#FF7A1A' };
+function isNight(theme) { return !!(theme && theme.night); }
+// The light, from blue to orange, across a width.
+function sigLight(x0, x1) {
+  const g=ctx.createLinearGradient(x0, 0, Math.max(x1, x0+1), 0);
+  g.addColorStop(0, SIG.blue); g.addColorStop(.35, SIG.violet); g.addColorStop(.65, SIG.pink); g.addColorStop(1, SIG.orange);
+  return g;
+}
+/* What paper draws in its one accent: at night, the light across the thing
+   drawn (x0 to x1) — a rule, a number, a handle. */
+function accentFill(theme, x0, x1) { return isNight(theme) ? sigLight(x0, x1) : theme.p; }
+function sigRound(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+}
+// One curve of light: the top of a turned ellipse, thickest at its crown, glowing.
+function sigCurve(cx, cy, rx, ry, deg, width, colour, alpha, glow) {
+  ctx.save(); ctx.strokeStyle=colour; ctx.lineCap='round'; ctx.shadowColor=colour; ctx.shadowBlur=glow; ctx.shadowOffsetY=-glow*0.25;
+  for (const [from, to, w, a] of [[1.08,1.92,.3,.6],[1.15,1.85,.6,.85],[1.25,1.75,1,1]]) {
+    ctx.globalAlpha=alpha*a; ctx.lineWidth=Math.max(1, width*w);
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, deg*Math.PI/180, Math.PI*from, Math.PI*to); ctx.stroke();
+  }
+  ctx.restore();
+}
+function sigGlow(cx, cy, r, rgba0) {
+  const g=ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+  g.addColorStop(0, rgba0); g.addColorStop(1, rgba0.replace(/[\d.]+\)$/, '0)'));
+  ctx.fillStyle=g; ctx.fillRect(cx-r, cy-r, 2*r, 2*r);
+}
+// The channel's picture: the night, two curves of light, DV glowing white, the name.
+function sigPicture(x, y, s, r=0.22) {
+  ctx.save(); sigRound(x, y, s, s, s*r); ctx.clip();
+  const bg=ctx.createRadialGradient(x+.3*s, y+.25*s, 0, x+.3*s, y+.25*s, .64*s);
+  bg.addColorStop(0, '#1B0E52'); bg.addColorStop(1, SIG.night);
+  ctx.fillStyle=bg; ctx.fillRect(x, y, s, s);
+  sigGlow(x+.5*s, y+.4*s, .38*s, 'rgba(58,27,255,.62)');
+  sigCurve(x+.65*s, y+1.12*s, .95*s, .7*s, -14, Math.max(3,.035*s), SIG.pink, .9, .12*s);
+  sigCurve(x+.7*s, y+1.27*s, .9*s, .65*s, -12, Math.max(3,.05*s), SIG.orange, .85, .16*s);
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic'; ctx.fillStyle='#fff';
+  ctx.font=`800 ${Math.round(.34*s)}px 'Montserrat'`; try { ctx.letterSpacing=(-.007*s)+'px'; } catch(e) {}
+  ctx.shadowColor='rgba(120,40,255,.6)'; ctx.shadowBlur=.17*s; ctx.fillText('DV', x+s/2, y+.61*s);
+  ctx.shadowColor='rgba(160,80,255,.95)'; ctx.shadowBlur=.06*s; ctx.fillText('DV', x+s/2, y+.61*s);
+  ctx.shadowBlur=0; ctx.font=`700 ${Math.max(5, Math.round(.064*s))}px 'Montserrat'`; try { ctx.letterSpacing=(.009*s)+'px'; } catch(e) {}
+  ctx.fillText('DAILY VOLEX', x+s/2+.0045*s, y+.722*s);
+  try { ctx.letterSpacing='0px'; } catch(e) {}
+  ctx.restore();
+}
+/* The ground at night: the channel's night, blue light high on the left, and
+   two curves of light low across the foot — below where the words go, so no
+   line of type is crossed by one. `drift` lifts them (the round-up's video). */
+function sigGround(W, H, drift=0) {
+  ctx.fillStyle=SIG.night; ctx.fillRect(0, 0, W, H);
+  sigGlow(W*.28, H*.12, W*.5, 'rgba(58,27,255,.42)');
+  sigGlow(W*.85, H*.95, W*.45, 'rgba(178,31,255,.22)');
+  /* Placed by measurement: on a feed card the pink one crosses at 1341px
+     a third of the way in and 1234px at the right edge, under the foot the
+     words end on (1228px); on a story's frame, under its foot too. */
+  const k=W/1080;
+  sigCurve(W*.6, H*1.32-drift, 1150*k, H*.38, -11, 9*k, SIG.pink, .75, 80*k);
+  sigCurve(W*.65, H*1.36-drift, 1100*k, H*.38, -9, 13*k, SIG.orange, .7, 100*k);
+}
+/* The kicker: on paper, small spaced capitals in the accent; at night, the
+   same words on a pill of the light, as a Reel has it. Top-left at (x, y). */
+function kicker(theme, text, x, y, size=23) {
+  text=String(text||'');
+  ctx.save(); ctx.textAlign='left';
+  if (!isNight(theme)) {
+    ctx.font=`700 ${size}px '${typeOf().mono}'`; ctx.fillStyle=theme.p; ctx.textBaseline='top';
+    ctx.fillText(text, x, y); ctx.restore(); return;
+  }
+  if (!text.trim()) { ctx.restore(); return; }
+  ctx.font=`800 ${size-1}px 'Inter'`; try { ctx.letterSpacing='4px'; } catch(e) {}
+  const h=size+22, w=ctx.measureText(text).width-4+40;
+  ctx.fillStyle=sigLight(x, x+w); sigRound(x, y-8, w, h, h/2); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.textBaseline='middle'; ctx.fillText(text, x+20, y-8+h/2+1);
+  try { ctx.letterSpacing='0px'; } catch(e) {}
+  ctx.restore();
+}
+
 function paperGeom(theme) {
   const W=cv.width, H=cv.height;
   const pad=HEADLINE.gutter[S.ratio] || HEADLINE.gutter['4:5'];
@@ -2739,10 +2870,7 @@ function drawBreakingLight(theme) {
   // Kicker: small, spaced, in the accent. One coloured thing on the card.
   ctx.save();
   ctx.globalAlpha=tC;
-  ctx.font=`700 23px '${typeOf().mono}'`;
-  ctx.fillStyle=theme.p;
-  ctx.textAlign='left'; ctx.textBaseline='top';
-  ctx.fillText((d.category||'').toUpperCase(), pad, top);
+  kicker(theme, (d.category||'').toUpperCase(), pad, top);
   ctx.restore();
 
   /* Headline, in ink, tight.
@@ -2816,10 +2944,7 @@ function drawDetailLight(theme) {
 
   ctx.save();
   ctx.globalAlpha=tK;
-  ctx.font=`700 23px '${T.mono}'`;
-  ctx.fillStyle=theme.p;
-  ctx.textAlign='left'; ctx.textBaseline='top';
-  ctx.fillText((d.kicker||'').toUpperCase(), pad, top);
+  kicker(theme, (d.kicker||'').toUpperCase(), pad, top);
   ctx.restore();
 
   /* The running foot: the story's own headline, small, at the bottom.
@@ -2838,7 +2963,7 @@ function drawDetailLight(theme) {
     const footTop=bottom-footH;
     ctx.save();
     ctx.globalAlpha=tF;
-    ctx.fillStyle=`rgba(${theme.pr},.9)`;
+    ctx.fillStyle=isNight(theme) ? sigLight(pad, pad+56) : `rgba(${theme.pr},.9)`;
     ctx.fillRect(pad, footTop-30, 56, 3);
     ctx.font=`500 27px '${T.body}'`;
     ctx.fillStyle=softOf(theme,1);
@@ -2926,11 +3051,16 @@ function drawFollowLight(theme) {
   const top=Math.round(H*0.17);
   ctx.save();
   ctx.globalAlpha=tK;
-  ctx.font=`700 23px '${T.mono}'`;
-  ctx.fillStyle=theme.p;
-  ctx.textAlign='left'; ctx.textBaseline='top';
-  ctx.fillText('FOR MORE LIKE THIS', pad, top);
+  kicker(theme, 'FOR MORE LIKE THIS', pad, top);
   ctx.restore();
+  /* At night, the channel's picture itself, glowing, beside the kicker: the
+     card that asks to be followed shows whom. */
+  if (isNight(theme)) {
+    const s=S.ratio==='9:16'?190:160, x=W-pad-s, y=top-60;
+    ctx.save(); ctx.globalAlpha=tK; ctx.shadowColor='rgba(178,31,255,.6)'; ctx.shadowBlur=60;
+    ctx.fillStyle=SIG.night; sigRound(x, y, s, s, s*0.22); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalAlpha=tK; sigPicture(x, y, s); ctx.restore();
+  }
 
   const hSz=fitText(d.handle||'', maxW, S.ratio==='9:16'?168:150, 56, String(T.hw), T.display);
   const lead=hSz*1.02;
@@ -2941,13 +3071,13 @@ function drawFollowLight(theme) {
   ctx.textAlign='left'; ctx.textBaseline='top';
   ctx.fillStyle=inkOf(theme,1);
   ctx.fillText('Follow', pad, y1+(1-tH)*16);
-  ctx.fillStyle=theme.p;
+  ctx.fillStyle=accentFill(theme, pad, pad+ctx.measureText(d.handle||'').width);
   ctx.fillText(d.handle||'', pad, y1+lead+(1-tH)*16);
   ctx.restore();
 
   const ruleY=y1+lead*2+30;
   ctx.save();
-  ctx.fillStyle=theme.p;
+  ctx.fillStyle=accentFill(theme, pad, pad+160);
   ctx.fillRect(pad, ruleY, Math.round(160*tH), 4);
   ctx.restore();
 
@@ -3036,9 +3166,7 @@ function drawRuCover(theme) {
   ctx.textAlign='left'; ctx.textBaseline='top';
 
   // The day, where every other card says what desk it is from.
-  ctx.font=`700 23px '${T.mono}'`;
-  ctx.fillStyle=theme.p;
-  ctx.fillText((d.date||'').toUpperCase(), pad, top);
+  kicker(theme, (d.date||'').toUpperCase(), pad, top);
 
   // The title. One word at the size of the page, and what it is under it.
   const big=fitText('Today', maxW, 264, 160, String(T.hw), T.display);
@@ -3050,11 +3178,11 @@ function drawRuCover(theme) {
   // Far enough down that the tail of the y clears whatever is under it.
   const subY=top+42+Math.round(big*0.97);
   ctx.font=`${T.dw} ${subSz}px '${T.display}'`;
-  ctx.fillStyle=theme.p;
+  ctx.fillStyle=accentFill(theme, pad, pad+ctx.measureText(sub).width);
   ctx.fillText(sub, pad, subY);
 
   const ruleY=subY+Math.round(subSz*1.22)+18;
-  ctx.fillStyle=theme.p;
+  ctx.fillStyle=accentFill(theme, pad, pad+160);
   ctx.fillRect(pad, ruleY, 160, 4);
 
   // The foot: how much more there is, and which way.
@@ -3092,7 +3220,7 @@ function drawRuCover(theme) {
   let y=listTop;
   laid.forEach((lines,i)=>{
     ctx.font=`700 ${Math.round(sz*.6)}px '${T.mono}'`;
-    ctx.fillStyle=theme.p;
+    ctx.fillStyle=accentFill(theme, pad, pad+Math.round(sz*.6));
     ctx.fillText(String(i+1), pad, y+Math.round(sz*.2));
     ctx.font=`${T.dw} ${sz}px '${T.display}'`;
     ctx.fillStyle=inkOf(theme,.94);
@@ -3119,12 +3247,11 @@ function drawRuStory(theme) {
   // Its number, as large as a drop capital, and the desk beside the rule.
   const numSz=tall ? 200 : 176;
   ctx.font=`${T.hw} ${numSz}px '${T.display}'`;
-  ctx.fillStyle=theme.p;
+  ctx.fillStyle=accentFill(theme, pad, pad+ctx.measureText(String(d.n||'')).width);
   ctx.fillText(String(d.n||''), pad-Math.round(numSz*0.03), numTop);
-  const kickY=numTop+Math.round(numSz*0.98)+6;
-  ctx.font=`700 23px '${T.mono}'`;
-  ctx.fillStyle=theme.p;
-  ctx.fillText((d.category||'').toUpperCase(), pad, kickY);
+  const kickY=numTop+Math.round(numSz*0.98)+(isNight(theme)?18:6);
+  kicker(theme, (d.category||'').toUpperCase(), pad, kickY);
+  ctx.textAlign='left'; ctx.textBaseline='top';
 
   /* The line an outlet published about it, at the foot — the same place the
      text page of a post keeps its running foot, so the two pages share a
@@ -3135,7 +3262,7 @@ function drawRuStory(theme) {
     ctx.font=`500 ${fs}px '${T.body}'`;
     const fl=wrapLines(d.detail, maxW).slice(0,5);
     const fh=fl.length*flh, ft=bottom-fh;
-    ctx.fillStyle=`rgba(${theme.pr},.9)`;
+    ctx.fillStyle=isNight(theme) ? sigLight(pad, pad+56) : `rgba(${theme.pr},.9)`;
     ctx.fillRect(pad, ft-32, 56, 3);
     ctx.fillStyle=softOf(theme,1);
     fl.forEach((l,i)=>ctx.fillText(l, pad, ft+i*flh));
@@ -3156,9 +3283,8 @@ function drawRuClose(theme) {
   ctx.save();
   ctx.textAlign='left'; ctx.textBaseline='top';
 
-  ctx.font=`700 23px '${T.mono}'`;
-  ctx.fillStyle=theme.p;
-  ctx.fillText((d.kicker||'THAT WAS TODAY').toUpperCase(), pad, top);
+  kicker(theme, (d.kicker||'THAT WAS TODAY').toUpperCase(), pad, top);
+  ctx.textAlign='left'; ctx.textBaseline='top';
 
   // The two things a round-up is for, said as plainly as a headline.
   const sz=Math.min(fitText(d.save||'', maxW, 156, 70, String(T.hw), T.display),
@@ -3167,11 +3293,11 @@ function drawRuClose(theme) {
   ctx.font=`${T.hw} ${sz}px '${T.display}'`;
   ctx.fillStyle=inkOf(theme,1);
   ctx.fillText(d.save||'', pad-Math.round(sz*0.02), y1);
-  ctx.fillStyle=theme.p;
+  ctx.fillStyle=accentFill(theme, pad, pad+ctx.measureText(d.send||'').width);
   ctx.fillText(d.send||'', pad-Math.round(sz*0.02), y1+sz*1.02);
 
   const ruleY=y1+sz*2.04+34;
-  ctx.fillStyle=theme.p;
+  ctx.fillStyle=accentFill(theme, pad, pad+160);
   ctx.fillRect(pad, ruleY, 160, 4);
 
   ctx.font=`${T.dw} 52px '${T.display}'`;
@@ -3193,7 +3319,7 @@ function drawRuClose(theme) {
   ctx.fillStyle=inkOf(theme,1);
   ctx.fillText('Follow ', pad, foot-46-40);
   const fx=pad+ctx.measureText('Follow ').width;
-  ctx.fillStyle=theme.p;
+  ctx.fillStyle=accentFill(theme, fx, fx+ctx.measureText(handle).width);
   ctx.fillText(handle, fx, foot-46-40);
   ctx.restore();
 }
@@ -3248,31 +3374,45 @@ function ruGround(t, W, H) {
   glow(W*(0.75+0.1*Math.cos(t*0.15)), H*(0.72+0.07*Math.sin(t*0.19)), W*0.7, 'rgba(160,78,32,.44)');
   glow(W*(0.5+0.2*Math.sin(t*0.11)), H*(0.5+0.1*Math.sin(t*0.13)), W*0.5, 'rgba(236,176,96,.14)');
 }
-function drawRuReelFull() {
-  const d=S.roundup, T=typeOf(), W=cv.width, H=cv.height;
+/* At night (the signature, 2026-12-14) the round-up is the Reels' as they
+   are now: the channel's picture at its head, the night and its light under
+   it — the light drifting slowly up as the round-up plays, as a Reel's does
+   — numbers and bars in the light, the kicker on it, and the picture to end
+   on. Calm, as the owner asked of a news channel: nothing spins. */
+function drawRuReelFull(theme) {
+  const d=S.roundup, T=typeOf(), W=cv.width, H=cv.height, night=isNight(theme);
   const z=IG_SAFE['9:16'], pad=HEADLINE.gutter['9:16'];
   const right=d.story ? W-pad : Math.round(W*(1-z.right)), maxW=right-pad;
   const safeTop=d.story ? 250 : Math.round(H*z.top), safeBottom=Math.round(H*(1-z.bottom));
   const t=Math.max(0, +d.t||0), cuts=d.cuts||[], n=Math.max(0, cuts.length-1);
   const total=+d.seconds||30, intro=cuts[0] ?? total, outroAt=cuts[n] ?? total;
   const handle=S.brand.handle || '@dailyvolex';
+  // What paper colours at night: the light across it, or white.
+  const lit=(x0, x1)=>night ? sigLight(x0, x1) : RU_FULL.paper;
+  const pale=a=>night ? `rgba(255,255,255,${a})` : RU_FULL.cream(a);
   ctx.save();
-  ruGround(t, W, H);
+  if (night) sigGround(W, H, 100*Math.min(1, t/Math.max(total, 1)));
+  else ruGround(t, W, H);
   ctx.textAlign='left'; ctx.textBaseline='top';
 
   if (t<outroAt) {
     // The head of every frame: the signature, and how far through it is.
-    ruRibbon(W/2, safeTop+10, 30, 8, T);
+    if (night) {
+      sigPicture(pad, safeTop-26, 64);
+      ctx.save(); ctx.font=`800 28px 'Montserrat'`; try { ctx.letterSpacing='1.4px'; } catch(e) {}
+      ctx.fillStyle='#fff'; ctx.textBaseline='middle'; ctx.fillText('DAILY VOLEX', pad+82, safeTop+7);
+      try { ctx.letterSpacing='0px'; } catch(e) {} ctx.restore();
+    } else ruRibbon(W/2, safeTop+10, 30, 8, T);
     const barY=safeTop+62, gap=10, segW=n ? (maxW-gap*(n-1))/n : maxW;
     for (let i=0;i<Math.max(n,1);i++) {
       const x=pad+i*(segW+gap);
       ctx.fillStyle='rgba(255,255,255,.22)'; ctx.fillRect(x, barY, segW, 6);
       const a=n ? cuts[i] : 0, b=n ? cuts[i+1] : total;
       const p=Math.min(Math.max((t-a)/(b-a),0),1);
-      if (p>0) { ctx.fillStyle=RU_FULL.paper; ctx.fillRect(x, barY, segW*p, 6); }
+      if (p>0) { ctx.fillStyle=lit(pad, pad+maxW); ctx.fillRect(x, barY, segW*p, 6); }
     }
     ctx.font=`600 24px '${T.mono}'`;
-    ctx.fillStyle=RU_FULL.cream(.8);
+    ctx.fillStyle=pale(.8);
     try { ctx.letterSpacing='2px'; } catch(e) {}
     ctx.textAlign='right'; ctx.fillText((d.date||'').toUpperCase(), right, barY+26); ctx.textAlign='left';
     try { ctx.letterSpacing='0px'; } catch(e) {}
@@ -3289,18 +3429,20 @@ function drawRuReelFull() {
     const blockH=40+big*1.02+subSz*1.22+18+4+56+30;
     const y0=Math.round(H/2-blockH/2)-out*40;
     ctx.globalAlpha=1-out;
-    ctx.font=`700 26px '${T.mono}'`; ctx.fillStyle=RU_FULL.cream(.85);
-    ctx.fillText((d.date||'').toUpperCase(), pad, y0);
+    if (night) kicker(theme, (d.date||'').toUpperCase(), pad, y0-4, 25);
+    else { ctx.font=`700 26px '${T.mono}'`; ctx.fillStyle=RU_FULL.cream(.85); ctx.fillText((d.date||'').toUpperCase(), pad, y0); }
+    ctx.textAlign='left'; ctx.textBaseline='top';
     shade();
     ctx.font=`${T.hw} ${big}px '${T.display}'`; ctx.fillStyle=RU_FULL.white;
     ctx.fillText('Today', pad-Math.round(big*0.03), y0+40);
     const subY=y0+40+Math.round(big*1.02);
-    ctx.font=`${T.dw} ${subSz}px '${T.display}'`; ctx.fillStyle=RU_FULL.paper;
+    ctx.font=`${T.dw} ${subSz}px '${T.display}'`; ctx.fillStyle=lit(pad, pad+ctx.measureText(sub).width);
     ctx.fillText(sub, pad, subY);
     plain();
     const ruleY=subY+Math.round(subSz*1.22)+18;
+    ctx.fillStyle=lit(pad, pad+maxW);
     ctx.fillRect(pad, ruleY, 160+(maxW-160)*ruEaseOut(t/Math.max(intro-0.4,0.4)), 4);
-    ctx.font=`600 28px '${T.mono}'`; ctx.fillStyle=RU_FULL.cream(.8);
+    ctx.font=`600 28px '${T.mono}'`; ctx.fillStyle=pale(.8);
     ctx.fillText(`${n} STOR${n===1?'Y':'IES'}`, pad, ruleY+34);
   } else if (t<outroAt) {
     let i=0;
@@ -3316,15 +3458,18 @@ function drawRuReelFull() {
     const y0=Math.round(bandTop+((bandBottom-bandTop)-blockH)*0.4)-out*34;
     const aN=ruEaseOut(u/0.4)*(1-out);
     ctx.globalAlpha=aN;
-    ctx.font=`${T.hw} ${numSz}px '${T.display}'`; ctx.fillStyle=RU_FULL.paper;
+    ctx.font=`${T.hw} ${numSz}px '${T.display}'`; ctx.fillStyle=lit(pad, pad+ctx.measureText(String(i+1)).width);
     ctx.fillText(String(i+1), pad-Math.round(numSz*0.03), y0+(1-ruEaseOut(u/0.4))*26);
     const aK=ruEaseOut((u-0.08)/0.4)*(1-out);
     const kickY=y0+numSz*0.98+kickGap;
     ctx.globalAlpha=aK;
-    ctx.font=`700 ${kickSz}px '${T.mono}'`; ctx.fillStyle=RU_FULL.cream(.88);
-    try { ctx.letterSpacing='3px'; } catch(e) {}
-    ctx.fillText((item.category||'').toUpperCase(), pad, kickY);
-    try { ctx.letterSpacing='0px'; } catch(e) {}
+    if (night) { kicker(theme, (item.category||'').toUpperCase(), pad, kickY+4, 25); ctx.textAlign='left'; ctx.textBaseline='top'; }
+    else {
+      ctx.font=`700 ${kickSz}px '${T.mono}'`; ctx.fillStyle=RU_FULL.cream(.88);
+      try { ctx.letterSpacing='3px'; } catch(e) {}
+      ctx.fillText((item.category||'').toUpperCase(), pad, kickY);
+      try { ctx.letterSpacing='0px'; } catch(e) {}
+    }
     const headY=kickY+kickSz+headGap;
     ctx.font=`${T.hw} ${laid.sz}px '${T.display}'`; ctx.fillStyle=RU_FULL.white;
     shade();
@@ -3342,26 +3487,44 @@ function drawRuReelFull() {
     const mid=Math.round(H*0.42);
     ctx.fillStyle='rgba(0,0,0,.18)'; ctx.fillRect(0,0,W,H);
     ctx.globalAlpha=e1;
-    ruRibbon(W/2, mid-(1-e1)*20, 64, 16, T);
+    if (night) {
+      const ps=280, px=(W-ps)/2, py=mid-260-(1-e1)*20;
+      ctx.save(); ctx.shadowColor='rgba(178,31,255,.55)'; ctx.shadowBlur=90; ctx.fillStyle=SIG.night;
+      sigRound(px, py, ps, ps, ps*0.22); ctx.fill(); ctx.restore();
+      sigPicture(px, py, ps);
+    } else ruRibbon(W/2, mid-(1-e1)*20, 64, 16, T);
     ctx.globalAlpha=e2;
     ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-    ctx.font=`600 28px '${T.mono}'`; ctx.fillStyle=RU_FULL.cream(.85);
+    ctx.font=`600 28px '${night ? T.body : T.mono}'`; ctx.fillStyle=pale(.85);
     try { ctx.letterSpacing='5px'; } catch(e) {}
     ctx.fillText((d.promise||'').toUpperCase(), W/2+2, mid+150);
     try { ctx.letterSpacing='0px'; } catch(e) {}
-    ctx.font=`500 46px '${T.body}'`; ctx.fillStyle=RU_FULL.cream(.92);
-    ctx.fillText(`Follow ${handle}`, W/2, mid+232);
+    if (night) {
+      ctx.font=`700 46px '${T.body}'`;
+      const fl=`Follow ${handle}`, pw=ctx.measureText(fl).width+84, ph=92, bx=(W-pw)/2, by=mid+186;
+      ctx.fillStyle=sigLight(bx, bx+pw); sigRound(bx, by, pw, ph, ph/2); ctx.fill();
+      ctx.fillStyle=SIG.night; sigRound(bx+4, by+4, pw-8, ph-8, ph/2-4); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.fillText(fl, W/2, by+62);
+    } else {
+      ctx.font=`500 46px '${T.body}'`; ctx.fillStyle=RU_FULL.cream(.92);
+      ctx.fillText(`Follow ${handle}`, W/2, mid+232);
+    }
     ctx.textAlign='left'; ctx.textBaseline='top';
     if (d.share) {
       ctx.font=`${T.dw} 48px '${T.display}'`;
       const sl=wrapLines(d.share, maxW-60).slice(0,3), lh=62, ch=sl.length*lh+48, cy=mid+330+(1-e3)*18;
       ctx.globalAlpha=e3;
       ctx.save(); ctx.shadowColor='rgba(0,0,0,.32)'; ctx.shadowBlur=30; ctx.shadowOffsetY=10;
-      ctx.fillStyle='rgba(244,241,234,.96)';
-      const x=pad, w=maxW, r=18;
+      ctx.fillStyle=night ? 'rgba(7,5,26,.78)' : 'rgba(244,241,234,.96)';
+      const x=pad, w=maxW, r=night ? 28 : 18;
       ctx.beginPath(); ctx.moveTo(x+r,cy); ctx.arcTo(x+w,cy,x+w,cy+ch,r); ctx.arcTo(x+w,cy+ch,x,cy+ch,r); ctx.arcTo(x,cy+ch,x,cy,r); ctx.arcTo(x,cy,x+w,cy,r); ctx.closePath(); ctx.fill();
       ctx.restore();
-      ctx.fillStyle=RU_FULL.ink; ctx.font=`${T.dw} 48px '${T.display}'`;
+      if (night) {
+        ctx.save(); ctx.strokeStyle='rgba(255,255,255,.16)'; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.moveTo(x+r,cy); ctx.arcTo(x+w,cy,x+w,cy+ch,r); ctx.arcTo(x+w,cy+ch,x,cy+ch,r); ctx.arcTo(x,cy+ch,x,cy,r); ctx.arcTo(x,cy,x+w,cy,r); ctx.closePath(); ctx.stroke();
+        ctx.fillStyle=sigLight(pad+30, pad+170); ctx.fillRect(pad+30, cy-3, 140, 6); ctx.restore();
+      }
+      ctx.fillStyle=night ? '#fff' : RU_FULL.ink; ctx.font=`${T.dw} 48px '${T.display}'`;
       sl.forEach((l,k)=>ctx.fillText(l, pad+30, cy+24+k*lh));
     }
   }
@@ -3369,7 +3532,7 @@ function drawRuReelFull() {
 }
 
 function drawRuReel(theme) {
-  if (S.roundup.look==='full') return drawRuReelFull();
+  if (S.roundup.look==='full') return drawRuReelFull(theme);
   const d=S.roundup, T=typeOf(), W=cv.width, H=cv.height;
   const z=IG_SAFE['9:16'], pad=HEADLINE.gutter['9:16'];
   /* As a story it is covered differently from a Reel: nothing runs down
@@ -3790,10 +3953,7 @@ function drawQuoteLight(theme) {
   // The same kicker the lead card carries, so the two read as one post.
   ctx.save();
   ctx.globalAlpha=tLb;
-  ctx.font=`700 23px '${T.mono}'`;
-  ctx.fillStyle=theme.p;
-  ctx.textAlign='left'; ctx.textBaseline='top';
-  ctx.fillText((S.breaking.category||'').toUpperCase(), pad, top);
+  kicker(theme, (S.breaking.category||'').toUpperCase(), pad, top);
   ctx.restore();
 
   /* Measured first, drawn second.
@@ -3838,7 +3998,7 @@ function drawQuoteLight(theme) {
   ctx.save();
   ctx.globalAlpha=tSt;
   ctx.font=`${T.dw} ${sz}px '${T.display}'`;
-  ctx.fillStyle=theme.p;
+  ctx.fillStyle=accentFill(theme, pad, pad+ctx.measureText(d.stat||'').width);
   ctx.textAlign='left'; ctx.textBaseline='top';
   ctx.fillText(d.stat||'', pad, statY+(1-tSt)*14);
   ctx.restore();
@@ -3846,7 +4006,7 @@ function drawQuoteLight(theme) {
   // A short rule, the gesture the dark card made with a glow.
   const ruleY=statY+gapToRule;
   ctx.save();
-  ctx.globalAlpha=tLb; ctx.fillStyle=theme.p;
+  ctx.globalAlpha=tLb; ctx.fillStyle=accentFill(theme, pad, pad+92);
   ctx.fillRect(pad, ruleY, 92, 3);
   ctx.restore();
 
@@ -6934,6 +7094,18 @@ if (HEADLESS) {
     // a different graphic to the one that was asked for.
     if (window.dvWaitingForImage && !window.dvImageReady) {
       return setTimeout(ready, 150);
+    }
+    /* The signature's faces are used only on the canvas, never by the page,
+       so nothing asks for them until a card is drawn — and the first card
+       would be drawn in a fallback. They are asked for first. */
+    const th = THEMES[S.theme];
+    if (th && th.night && window.dvNightFonts !== 'in') {
+      if (window.dvNightFonts === 'loading') return;
+      window.dvNightFonts = 'loading';
+      Promise.all(["900 80px 'Inter Tight'", "600 40px 'Inter Tight'", "800 25px 'Montserrat'", "700 20px 'Montserrat'",
+                   "800 22px 'Inter'", "600 24px 'Inter'", "500 27px 'Inter'", "400 30px 'Inter'"].map(f => document.fonts.load(f)))
+        .catch(() => {}).then(() => { window.dvNightFonts = 'in'; ready(); });
+      return;
     }
     drawScene(THEMES[S.theme], false);
     // fonts.check() answers "can this be rendered", which is true even when

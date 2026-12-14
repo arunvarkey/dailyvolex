@@ -453,7 +453,7 @@ export function renderOptions() {
   const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
   return {
     layout: arg('layout', 'breaking'),
-    theme:  arg('theme', 'paper'),
+    theme:  arg('theme', 'sweep'),
     ratio:  arg('ratio', '4:5'),       // 4:5 is the largest Instagram feed size
     /* No strip along the foot.
      *

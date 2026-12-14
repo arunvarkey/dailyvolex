@@ -2055,6 +2055,31 @@ is built, tested when it is, and written up here when it lands.
     build arriving while the breaking watch ran pushed it out. Asked again
     by hand (#271); the cause is still to be fixed.
 
+33. **Every post in the signature too (2026-12-14).** Shown the Reel, the
+    owner was asked whether the photo posts and the round-up should follow,
+    and said "go ahead". *Built:* a theme, `sweep` (index.html THEMES), that
+    keeps the paper's composition — the photograph at the top, the words
+    under it, so neither gives way — and sets it at night: white type in
+    the Reels' face (`TYPE.sweep`, Inter Tight 900), the kicker on a pill of
+    the light (`kicker()`), the light itself where the picture meets the
+    page, the channel's picture and name at the head of every card
+    (`drawBranding`), the follow card with the picture glowing beside its
+    kicker, numbers, rules and the handle in the light (`accentFill`),
+    figures in the text in the light's warm end, orange. The ground
+    (`sigGround`) is the night with blue light high on the left and two
+    curves of light low across the foot — placed by measurement under the
+    line the words end on (on a feed card the pink one runs from 1341px a
+    third of the way in to 1234px at the edge; the words end at 1228px), so
+    no line of type is crossed. The round-up's frames take the theme, and
+    its video the Reels' look as it is now: the picture at its head, the
+    light drifting up as it plays, the picture to end on. It is the
+    default now (render.mjs, lib/roundup.mjs); paper is kept, named, for a
+    way back. Its faces are asked for before the first card is drawn: they
+    are used only on the canvas, never by the page, so nothing else asks
+    for them. *Checked:* three of the day's posts and the round-up drawn
+    both ways and looked at; test-cards reads the night, the light's edge
+    and the picture off a drawn card, pixel by pixel.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

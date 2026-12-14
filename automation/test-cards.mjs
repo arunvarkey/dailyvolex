@@ -28,6 +28,8 @@
  */
 
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { serve, cardUrl, renderUrl } from './render.mjs';
 import { composeStoryPost } from './lib/compose.mjs';
@@ -162,6 +164,31 @@ try {
    * page did not know by name used to be drawn as the headline card in
    * silence; one that threw would cost the evening its round-up. So each
    * is drawn here, by the real renderer, at the shape of a story. */
+  /* The signature (design 1, "Sweep", the owner's choice, 2026-12-14: "make
+     it more appealing … like signature … with every post"): the same post
+     set at night — the channel's night under the words, the light where the
+     picture meets the page, the channel's picture at the head. Read off the
+     card itself, a few pixels at a time. */
+  {
+    const night = composeStoryPost(storyWith({ path: FIXTURE, from: 'article', size: '1200×900' }), { theme: 'sweep', ratio: '4:5', label: 'WORLD' });
+    const r = await renderUrl(cardUrl(port, night[0]), 3);
+    mkdirSync(join(ROOT, 'work'), { recursive: true });
+    const f = join(ROOT, 'work', 'test-night.jpg');
+    writeFileSync(f, r.bytes);
+    const px = (x, y) => [...(spawnSync('ffmpeg', ['-v', 'error', '-i', f, '-vf', `crop=4:4:${x}:${y},scale=1:1`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+      { encoding: 'buffer' }).stdout || [])];
+    const ground = px(40, 1290), edge = px(538, 757), mark = px(94, 66);
+    ok('in the signature the card is drawn whole, in its own faces, with its photograph',
+      r.dims.w === 1080 && r.dims.h === 1350 && r.fontsOk === true && r.imageReady === true && !r.jsErrors?.length,
+      JSON.stringify({ dims: r.dims, fonts: r.fontsOk, image: r.imageReady, errors: r.jsErrors }));
+    ok('under the words is the channel’s night, not paper',
+      ground.length === 3 && ground[0] + ground[1] + ground[2] < 150 && ground[2] >= ground[0], JSON.stringify(ground));
+    ok('where the picture meets the page is the light, not a hairline of one colour',
+      edge.length === 3 && edge[0] > 150 && edge[2] > 120 && edge[1] < 110, JSON.stringify(edge));
+    ok('and the channel’s picture is at its head, its night violet-blue',
+      mark.length === 3 && mark[2] > mark[0] + 25 && mark[2] > mark[1] + 40, JSON.stringify(mark));
+  }
+
   const day = '2026-12-05';
   const stories = Array.from({ length: 8 }, (_, i) => ({
     headline: i === 3
