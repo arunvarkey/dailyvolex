@@ -2078,7 +2078,21 @@ is built, tested when it is, and written up here when it lands.
     are used only on the canvas, never by the page, so nothing else asks
     for them. *Checked:* three of the day's posts and the round-up drawn
     both ways and looked at; test-cards reads the night, the light's edge
-    and the picture off a drawn card, pixel by pixel.
+    and the picture off a drawn card, pixel by pixel. *Found on the way:*
+    the 3 pm additions, read after the switch, showed that a post drawn
+    again in part — a `/more`, a line set by hand, its lead card kept —
+    would come out half on paper and half at night. So a post keeps the
+    look it was made in (`lookFor` in render.mjs, written on the post as
+    `theme`; a post made before has none, and was paper). A picture taken
+    back off an old paper card carries the old "@dailyvolex" in its corner;
+    by hand it is softened under the new mark. And a headline came with ten
+    zero-width spaces after it ("Wall St set for muted open…") — one in
+    fifteen editions — which `tidy` now takes out. A fourth headline cut
+    mid-phrase ("…If Neeraj Chopra Won Olympic", 144 characters, the other
+    newsroom's 112 whole): of three cut headlines in the record, two had a
+    whole one from another newsroom, but one of those two was a different
+    article (an analysis), so swapping by rule would print the wrong story —
+    still put right by hand, still watched.
 
 ## What still grows
 
