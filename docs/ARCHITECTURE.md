@@ -2101,6 +2101,32 @@ is built, tested when it is, and written up here when it lands.
     four posts drawn at night in the hour it was the default were drawn
     again on paper.
 
+34. **What the line dropped is asked again (2026-12-14).** The owner's
+    link (#270) was asked for at 15:00:23 while the breaking watch ran; the
+    3 pm build arrived at 15:00:46 and the request was cancelled before it
+    began — never run, never answered. The builds, the watch, a correction
+    and a change the owner asks for share one line (`dailyvolex-daily`),
+    because an edition's file is written whole by whichever pushes last; and
+    GitHub keeps one run WAITING in a line — a third cancels it. *Measured:*
+    of the last 500 runs, 1 of 15 changes asked for was lost so; none of the
+    49 builds or 74 watches. The line stays (two runs must never write an
+    edition at once); what changes is that a request it drops is not lost.
+    *Built:* "Ask again what the line dropped" (askagain.yml), started when
+    any run in the line finishes, which reads the open issues and the
+    line's unfinished runs and lets `whatToAskAgain` (lib/askagain.mjs)
+    decide: the owner's oldest request, in the app's words, with no answer,
+    at least three minutes old and less than a day — asked again only when
+    no change is already in the line, nothing is waiting in it (joining
+    would cancel that, or be cancelled), and not in the minutes the clock
+    starts its runs; never more than twice for one request, counted by the
+    name a run asked again is given ("Asked again: #270"). It starts only
+    "Change a post on offer", which can now be asked for an issue by its
+    number: the issue is read again and must be the owner's own, open
+    request in one of the words — the gate's rules — and the answer goes to
+    it and closes it, as one just opened. Neither can post; askagain.yml
+    holds no secret. A request made as a comment on an offer is not asked
+    again (the app makes issues; the comment way is the old one).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

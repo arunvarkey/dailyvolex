@@ -1,0 +1,79 @@
+name: Ask again what the line dropped
+
+# The builds, the breaking watch, a correction and a change the owner asked
+# for wait in one line, and GitHub keeps only one run waiting in it: when a
+# third arrives, the one waiting is cancelled and never tried again. On
+# 2026-12-14 that was the owner's link, asked for as the 3 pm build began.
+#
+# So when a run in the line finishes, this looks for a request of the
+# owner's that was never answered and, when the line is clear, starts
+# "Change a post on offer" again for it — one at a time. What is asked
+# again, and when, is decided in automation/lib/askagain.mjs.
+#
+# THIS WORKFLOW CANNOT POST. It holds no secret, reads issues and runs, and
+# starts only "Change a post on offer", which cannot post either.
+
+on:
+  workflow_run:
+    workflows: ["Daily shortlist", "Breaking news watch", "Correction", "Change a post on offer"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  actions: write            # start "Change a post on offer" again
+  issues: read
+  contents: read
+
+# One look at a time; a look waiting behind another is the same look.
+concurrency:
+  group: dailyvolex-askagain
+  cancel-in-progress: false
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: See what is waiting, and what is in the line
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', per_page: 100 });
+            const runs = [], asked = [];
+            for (const workflow_id of ['daily.yml', 'watch.yml', 'correct.yml', 'revise.yml']) {
+              const { data } = await github.rest.actions.listWorkflowRuns({ ...context.repo, workflow_id, per_page: 50 });
+              for (const r of data.workflow_runs) {
+                if (r.status !== 'completed') runs.push({ workflow: r.name, status: r.status, created: r.created_at });
+                // How often each request has been asked again already.
+                if (workflow_id === 'revise.yml' && r.event === 'workflow_dispatch') asked.push(r.display_title);
+              }
+            }
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/requests.json', JSON.stringify(open.map(i => ({
+              number: i.number, title: i.title, user: i.user?.login || '', comments: i.comments,
+              created: i.created_at, pull: !!i.pull_request }))), 'utf8');
+            fs.writeFileSync('work/line.json', JSON.stringify(runs), 'utf8');
+            fs.writeFileSync('work/asked.json', JSON.stringify(asked), 'utf8');
+
+      - name: Is a request waiting that the line dropped?
+        id: decide
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: node automation/dv.mjs askagain --issues work/requests.json --runs work/line.json --asked work/asked.json --owner "$OWNER"
+
+      - name: Ask again
+        if: steps.decide.outputs.issue != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = '${{ steps.decide.outputs.issue }}';
+            if (!/^\d+$/.test(issue)) return core.setFailed('not an issue number');
+            await github.rest.actions.createWorkflowDispatch({
+              ...context.repo, workflow_id: 'revise.yml', ref: 'main', inputs: { issue } });
+            core.notice(`#${issue} was never answered — asked again`);

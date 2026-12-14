@@ -16,6 +16,7 @@
  *   node automation/dv.mjs catchup --have <listing> --runs <json>   is an edition overdue?
  *   node automation/dv.mjs roundupdue --have <listing> --runs <json>  is the evening round-up due?
  *   node automation/dv.mjs readfeed [--fill]   make the public page's feed again from the record
+ *   node automation/dv.mjs askagain --issues <json> --runs <json> --owner <login>   a request the line dropped?
  *
  * `offer` and `plan` do the deciding and write JSON; the workflows just hand
  * that JSON to the GitHub API. A workflow may contain checkout, node, one
@@ -35,6 +36,7 @@ import { readJson } from './lib/store.mjs';
 import { load, validate, posts, prune, KEEP_EDITIONS, catchUp, idsIn, regularId } from './lib/edition.mjs';
 import { approvalIssue, warningsFor, superseded, openOfferFor, breakingOffers, outOfDate } from './lib/offer.mjs';
 import { plan } from './lib/plan.mjs';
+import { whatToAskAgain } from './lib/askagain.mjs';
 import { record } from './lib/ledger.mjs';
 import { decide, sayWhen, indiaClock, GAP_MINUTES } from './lib/timing.mjs';
 import { entryFor, takenTimes, indexOf, isStale, next, claim, settled } from './lib/held.mjs';
@@ -483,6 +485,17 @@ async function cmdCatchup() {
   await output({ start: out.start ? 'yes' : 'no', slot: out.slot || '' });
 }
 
+/* A request of the owner's that the line dropped (lib/askagain.mjs): which
+   one to ask again for, if any, now. The workflow gathers the open issues
+   and the line's unfinished runs; this decides. */
+async function cmdAskAgain() {
+  const json = (path, fallback) => { try { return JSON.parse(read(path) || 'null') ?? fallback; } catch { return fallback; } };
+  const out = whatToAskAgain({ issues: json(arg('issues', 'work/requests.json'), []), runs: json(arg('runs', 'work/line.json'), []),
+    owner: arg('owner', ''), now: arg('now') ? Date.parse(arg('now')) : Date.now(), asked: json(arg('asked', 'work/asked.json'), []) });
+  console.log(out.why);
+  await output({ issue: out.issue ? String(out.issue) : '' });
+}
+
 /* Is the evening round-up due, and should whatever has just woken start its
    builder? Decided by lib/roundup.mjs; this reads the two lists it needs —
    the editions that exist, and that builder's recent runs — and says. */
@@ -558,7 +571,7 @@ const COMMANDS = { offer: cmdOffer, reoffer: cmdReoffer, supersede: cmdSupersede
                    record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
                    hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
                    release: cmdRelease, catchup: cmdCatchup, claim: cmdClaim,
-                   breaking: cmdBreaking, roundupdue: cmdRoundupDue, readfeed: cmdReadFeed };
+                   breaking: cmdBreaking, roundupdue: cmdRoundupDue, readfeed: cmdReadFeed, askagain: cmdAskAgain };
 
 async function main() {
   const name = process.argv[2];

@@ -286,6 +286,46 @@ ok('drops the trailing outlet name',
   tidy('Bitcoin tops $90,000 - Reuters') === 'Bitcoin tops $90,000');
 ok('drops a BREAKING prefix',
   tidy('BREAKING: Fed cuts rates') === 'Fed cuts rates');
+/* ── What the line dropped, asked again (2026-12-14) ── lib/askagain.mjs */
+{
+  const A = await import('./lib/askagain.mjs');
+  const req = (number, title, created, more = {}) => ({ number, title, user: 'owner', comments: 0, created, pull: false, ...more });
+  const link = req(270, '/reel https://x.com/yadavakhilesh/status/2132461830912332104', '2026-12-14T15:00:23Z');
+  const building = [{ workflow: 'Daily shortlist', status: 'in_progress', created: '2026-12-14T15:00:46Z' }];
+  const at = t => Date.parse(`2026-12-14T${t}Z`);
+  const once = A.whatToAskAgain({ issues: [link], runs: building, owner: 'owner', now: at('15:04:10') });
+  ok('the owner’s link the 3 pm build knocked out of the line is asked for again once the line is clear (#270)',
+    once.issue === 270, once.why);
+  ok('not one that was answered, nor somebody else’s, nor one that is not a request',
+    A.whatToAskAgain({ issues: [{ ...link, comments: 1 }], owner: 'owner', now: at('15:04:10') }).issue === null
+    && A.whatToAskAgain({ issues: [{ ...link, user: 'someone' }], owner: 'owner', now: at('15:04:10') }).issue === null
+    && A.whatToAskAgain({ issues: [req(9, '/approve india-3', '2026-12-14T15:00:00Z')], owner: 'owner', now: at('15:04:10') }).issue === null
+    && A.whatToAskAgain({ issues: [{ ...link, pull: true }], owner: 'owner', now: at('15:04:10') }).issue === null);
+  ok('the words as the app and a phone write them, and as the workflow’s gate lets them in',
+    A.isAsk('/more india-3') && A.isAsk('/More india-3') && A.isAsk('/nopicture world-2') && A.isAsk('/remove india-3 not news')
+    && A.isAsk('/reel https://x.com/a/status/1') && !A.isAsk('/MORE india-3') && !A.isAsk('/reels x') && !A.isAsk('more india-3'));
+  ok('not before its own run has had time to begin, and not a day later',
+    A.whatToAskAgain({ issues: [link], owner: 'owner', now: at('15:02:00') }).issue === null
+    && A.whatToAskAgain({ issues: [link], owner: 'owner', now: Date.parse('2026-12-15T15:30:00Z') }).issue === null);
+  ok('not while a change to a post is already in the line — it may be this very request’s',
+    A.whatToAskAgain({ issues: [link], owner: 'owner', now: at('15:04:10'),
+      runs: [{ workflow: 'Change a post on offer', status: 'in_progress' }] }).issue === null);
+  ok('not when a run is waiting in the line already: joining would cancel it, or be cancelled',
+    A.whatToAskAgain({ issues: [link], owner: 'owner', now: at('15:04:10'),
+      runs: [{ workflow: 'Breaking news watch', status: 'in_progress' }, { workflow: 'Daily shortlist', status: 'pending' }] }).issue === null
+    && A.whatToAskAgain({ issues: [link], owner: 'owner', now: at('15:04:10'), runs: [{ workflow: 'Daily shortlist', status: 'queued' }] }).issue === null);
+  ok('not in the minutes the clock starts its own runs, on the hour and the half hour',
+    A.whatToAskAgain({ issues: [link], owner: 'owner', now: at('16:00:30') }).issue === null
+    && A.whatToAskAgain({ issues: [link], owner: 'owner', now: at('15:29:00') }).issue === null
+    && A.whatToAskAgain({ issues: [link], owner: 'owner', now: at('15:33:00') }).issue === 270);
+  ok('the oldest first, one at a time',
+    A.whatToAskAgain({ issues: [req(275, '/more india-3', '2026-12-14T15:10:00Z'), link], owner: 'owner', now: at('15:20:00') }).issue === 270);
+  ok('and never more than twice for one request: one that cannot be answered is not asked for every time the line moves',
+    A.whatToAskAgain({ issues: [link], owner: 'owner', now: at('15:20:00'), asked: ['Asked again: #270'] }).issue === 270
+    && A.whatToAskAgain({ issues: [link], owner: 'owner', now: at('15:20:00'), asked: ['Asked again: #270', 'Asked again: #270'] }).issue === null
+    && A.whatToAskAgain({ issues: [link], owner: 'owner', now: at('15:20:00'), asked: ['Asked again: #27', 'Asked again: #2700'] }).issue === 270
+    && A.askedAgainFor('Asked again: #270') === 270 && A.askedAgainFor('/reel x') === null && A.MOST_TIMES === 2);
+}
 ok('characters that print as nothing are taken out of a headline, and no word with them (2026-12-14)',
   tidy('Wall St set for muted open as AI sector wobbles after losses\u200B\u200B\u200B') === 'Wall St set for muted open as AI sector wobbles after losses'
   && tidy('Zero\u200Dwidth \uFEFFjoin') === 'Zerowidth join');

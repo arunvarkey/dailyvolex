@@ -1,4 +1,7 @@
 name: Change a post on offer
+# Asked again, a run says for which request, so "Ask again what the line
+# dropped" can count how often it has; otherwise the issue's title, as ever.
+run-name: "${{ github.event_name == 'workflow_dispatch' && format('Asked again: #{0}', inputs.issue) || github.event.issue.title }}"
 
 # One post, changed at the owner's word before it is posted:
 #
@@ -30,6 +33,14 @@ on:
     types: [created]
   issues:
     types: [opened]
+  # Asked again by "Ask again what the line dropped" (askagain.yml): a
+  # request the line cancelled before it ran, by its issue's number. The
+  # issue is read again here and held to the same rules as one just opened.
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: The number of the owner's request to answer
+        required: true
 
 permissions:
   contents: write
@@ -68,6 +79,8 @@ jobs:
         startsWith(github.event.issue.title, '/clip') || startsWith(github.event.issue.title, '/Clip') ||
         startsWith(github.event.issue.title, '/reel') || startsWith(github.event.issue.title, '/Reel') ||
         startsWith(github.event.issue.title, '/remove') || startsWith(github.event.issue.title, '/Remove')))
+      ||
+      github.event_name == 'workflow_dispatch'
 
     runs-on: ubuntu-latest
     # A Reel whose story is looked for in the news first reads the search,
@@ -96,8 +109,22 @@ jobs:
           script: |
             const fs = require('fs');
             const byComment = context.eventName === 'issue_comment';
-            const words = byComment ? context.payload.comment.body : context.payload.issue.title;
-            const body = context.payload.issue.body || '';
+            // Asked again: the request is read from its issue, and held to
+            // the rules the gate above holds a new one to — the owner's, one
+            // of the words, and still open (an answered one is closed).
+            let issue = context.payload.issue;
+            if (context.eventName === 'workflow_dispatch') {
+              const n = String(context.payload.inputs?.issue || '');
+              if (!/^\d+$/.test(n)) return core.setFailed('that is not an issue number');
+              issue = (await github.rest.issues.get({ ...context.repo, issue_number: Number(n) })).data;
+              const t = String(issue.title || '').trim().replace(/^\/(.)/, (m, c) => '/' + c.toLowerCase());
+              if (issue.pull_request || issue.state !== 'open' || issue.user?.login !== context.repo.owner
+                  || !/^\/(more|picture|nopicture|clip|reel|remove)(\s|$)/.test(t))
+                return core.setFailed(`#${n} is not an open request of the owner's`);
+            }
+            core.setOutput('issue', String(issue.number));
+            const words = byComment ? context.payload.comment.body : issue.title;
+            const body = issue.body || '';
             // A comment is on the offer, which shows its edition in every
             // card's address; an issue from the app names it.
             const m = byComment
@@ -187,9 +214,13 @@ jobs:
               : r.changed
                 ? `✅ ${r.post && r.post !== 'all' ? `\`${r.post}\`: ` : ''}${r.said}.${r.cards ? ` It has ${r.cards} cards now.` : ''}\n\nNothing was posted — the list shows it as it is now, to approve when you are ready.`
                 : `➖ ${r.post && r.post !== 'all' ? `\`${r.post}\`: ` : ''}${r.said}.\n\nNothing was changed.`;
-            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+            // The request's own issue — asked again, it is the one named.
+            const asked = '${{ github.event.inputs.issue }}';
+            const number = Number('${{ steps.ask.outputs.issue }}') || (/^\d+$/.test(asked) ? Number(asked) : 0) || context.issue.number;
+            if (!number) return;
+            await github.rest.issues.createComment({ ...context.repo, issue_number: number, body });
             // An issue the app opened is a request, not an offer: it closes
             // when it is answered. The offer stays open.
             if ('${{ steps.ask.outputs.command }}' === 'yes')
-              await github.rest.issues.update({ ...context.repo, issue_number: context.issue.number,
+              await github.rest.issues.update({ ...context.repo, issue_number: number,
                 state: 'closed', state_reason: ok && r.changed ? 'completed' : 'not_planned' });

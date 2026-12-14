@@ -492,9 +492,10 @@ ok('a failure to start the builder cannot fail the watch', (() => {
    editions, and the evening round-up; the clock starts the watch and its
    own successor. None of them posts anything. The publisher has no trigger
    a machine can pull — tested above — and nothing anywhere tries. */
-ok('nothing starts any workflow but the builders, the watch and the clock', (() => {
+ok('nothing starts any workflow but the builders, the watch and the clock — and the asking again of a change the line dropped', (() => {
   const dir = join(ROOT, '.github/workflows');
-  const allowed = { 'watch.yml': ['daily.yml', 'roundup.yml'], 'clock.yml': [] };
+  // askagain.yml starts "Change a post on offer", which cannot post (2026-12-14).
+  const allowed = { 'watch.yml': ['daily.yml', 'roundup.yml'], 'clock.yml': [], 'askagain.yml': ['revise.yml'] };
   const filesOk = fs.readdirSync(dir).filter(f => /\.ya?ml$/.test(f)).every(f => {
     const text = fs.readFileSync(join(dir, f), 'utf8');
     const starts = text.match(/createWorkflowDispatch[\s\S]{0,200}|actions\/workflows\/[^\s'"]+\/dispatches|gh workflow run[^\n]*|createDispatchEvent/g) || [];
@@ -1442,10 +1443,15 @@ catch (e) { ok('reoffer.yml parses', false, e.message); }
   const steps = job?.steps || [];
   const runs = steps.filter(st => typeof st.run === 'string');
   ok('a post is changed only at the owner’s word', (() => {
-    // Both ways of asking name the owner, and there is no third way.
+    // Both ways of asking name the owner. The third, asking again by an
+    // issue's number (2026-12-14), can be started only by someone with
+    // write access — askagain.yml, or the owner — and the issue it names is
+    // read again and must be the owner's own, open request.
+    const text = fs.readFileSync(join(ROOT, '.github/workflows/revise.yml'), 'utf8');
     return /github\.event\.comment\.user\.login == github\.repository_owner/.test(gate)
       && /github\.event\.issue\.user\.login == github\.repository_owner/.test(gate)
-      && Object.keys(on(rev) || {}).sort().join() === 'issue_comment,issues';
+      && Object.keys(on(rev) || {}).sort().join() === 'issue_comment,issues,workflow_dispatch'
+      && /issue\.user\?\.login !== context\.repo\.owner/.test(text) && /issue\.state !== 'open'/.test(text);
   })());
   ok('by comment, only on an open approval issue',
     /issue\.state == 'open'/.test(gate) && /awaiting-approval/.test(gate));
@@ -1585,6 +1591,47 @@ catch (e) { ok('feedback.yml parses', false, e.message); }
     doc?.permissions?.contents === 'read' && !text.includes('secrets.') && !/git push|publish\.mjs|approve/.test(runs)
     && (runs.match(/shortlist\.mjs[^\n]*--no-record/g) || []).length === 2 && /--no-trends/.test(runs)
     && JSON.stringify(doc?.on?.push?.paths) === '[".github/trial-trends-now"]');
+}
+
+/* ── What the line dropped, asked again (2026-12-14) ─────────────────
+ *
+ * The builds, the watch, a correction and the owner's changes share one
+ * line, and GitHub keeps one run waiting in it: a third cancels the one
+ * waiting. The owner's link (#270) was cancelled that way at 15:00, never
+ * run, never answered. askagain.yml asks again for such a request when the
+ * line is clear; revise.yml can be asked again for an issue by its number. */
+{
+  const ask = load('askagain.yml'), rev = load('revise.yml');
+  const revText = fs.readFileSync(join(ROOT, '.github/workflows/revise.yml'), 'utf8');
+  const askText = fs.readFileSync(join(ROOT, '.github/workflows/askagain.yml'), 'utf8');
+  // The workflows in the line, read from the files themselves.
+  const inLine = fs.readdirSync(join(ROOT, '.github/workflows')).filter(f => /\.ya?ml$/.test(f)).map(f => ({ f, d: load(f) }))
+    .filter(({ d }) => JSON.stringify(d).includes('"group":"dailyvolex-daily"')).map(({ d }) => d.name).sort();
+  const { LINE } = await import('./lib/askagain.mjs');
+  ok('the line it watches is the line the files share — every workflow in it, and no other',
+    JSON.stringify(inLine) === JSON.stringify([...LINE].sort())
+    && JSON.stringify([...(ask.on?.workflow_run?.workflows || [])].sort()) === JSON.stringify([...LINE].sort())
+    && JSON.stringify(ask.on.workflow_run.types) === '["completed"]', JSON.stringify({ inLine, LINE }));
+  ok('it holds no secret, may start runs and read issues, and starts only the change to a post',
+    !/secrets\./.test(askText) && ask.permissions?.actions === 'write' && ask.permissions?.issues === 'read'
+    && ask.permissions?.contents === 'read' && !('pull-requests' in (ask.permissions || {}))
+    && (askText.match(/createWorkflowDispatch/g) || []).length === 1 && /workflow_id: 'revise\.yml'/.test(askText)
+    && !/approve|publish/i.test(askText.replace(/^#.*$/gm, '')));
+  ok('it looks in a line of its own, and decides with the helper, not in the file',
+    ask.concurrency?.group === 'dailyvolex-askagain' && ask.concurrency?.['cancel-in-progress'] === false
+    && /node automation\/dv\.mjs askagain --issues work\/requests\.json --runs work\/line\.json --asked work\/asked\.json --owner "\$OWNER"/.test(askText)
+    && /if: steps\.decide\.outputs\.issue != ''/.test(askText));
+  ok('the change to a post can be asked again by an issue’s number, and says so in its name',
+    rev.on?.workflow_dispatch?.inputs?.issue?.required === true
+    && /github\.event_name == 'workflow_dispatch'\s*$/m.test(rev.jobs.revise.if)
+    && /format\('Asked again: #\{0\}', inputs\.issue\)/.test(rev['run-name'] || '') && /github\.event\.issue\.title/.test(rev['run-name'] || ''));
+  ok('asked again, the request is read from its issue and held to the gate’s rules: open, the owner’s, one of the words',
+    /issue\.state !== 'open'/.test(revText) && /issue\.user\?\.login !== context\.repo\.owner/.test(revText)
+    && /\(more\|picture\|nopicture\|clip\|reel\|remove\)/.test(revText) && /core\.setOutput\('issue', String\(issue\.number\)\)/.test(revText));
+  ok('and the answer goes to that request, which is closed, as one just opened is',
+    /const number = Number\('\$\{\{ steps\.ask\.outputs\.issue \}\}'\)/.test(revText)
+    && /createComment\(\{ \.\.\.context\.repo, issue_number: number, body \}\)/.test(revText)
+    && /issues\.update\(\{ \.\.\.context\.repo, issue_number: number,/.test(revText) && !/issue_number: context\.issue\.number/.test(revText));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
