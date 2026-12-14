@@ -2125,7 +2125,14 @@ is built, tested when it is, and written up here when it lands.
     request in one of the words — the gate's rules — and the answer goes to
     it and closes it, as one just opened. Neither can post; askagain.yml
     holds no secret. A request made as a comment on an offer is not asked
-    again (the app makes issues; the comment way is the old one).
+    again (the app makes issues; the comment way is the old one). *Tried,
+    17:39:* a request that changes nothing (#273, `/nopicture` of a post with
+    none) ran under the edited workflow, was named for its issue, answered
+    and closed; its end started the look, which ran clean and said "no
+    request of the owner's is waiting unanswered". The way of asking again
+    by number could not be tried from here (this session may not start
+    workflows); it is held by test-workflows, and the first dropped request
+    will try it.
 
 ## What still grows
 
