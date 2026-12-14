@@ -133,6 +133,28 @@ try {
   ok('and it draws too',
      (await draw(commons[0], 3)).imageReady === true);
 
+  /* A headline with a word wider than a line, with no picture: on
+     2026-12-14 "Merriam-Webster" ran off the card. It is set smaller until
+     every line is inside the column. */
+  {
+    const long = composeStoryPost({ ...storyWith(null),
+      display: '‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word of the year',
+      headline: '‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word of the year' },
+      { theme: 'paper', ratio: '4:5', label: 'WORLD' });
+    const { launchChrome, closeChrome, openPage } = await import('./lib/cdp.mjs');
+    const chrome = await launchChrome({ port: 9391 });
+    try {
+      const page = await openPage(chrome.port, cardUrl(port, long[0]));
+      let fits = null;
+      for (let i = 0; i < 60 && fits === null; i++) {
+        await new Promise(r => setTimeout(r, 250));
+        fits = await page.evaluate('window.dvHeadFits === undefined ? null : window.dvHeadFits');
+      }
+      ok('a headline with a word as wide as a line is set smaller until every line is on the card', fits === true, String(fits));
+      await page.close?.();
+    } finally { await closeChrome(chrome); }
+  }
+
   /* ── The round-up's frames, drawn ───────────────────────────────
    *
    * Its layouts exist nowhere but in the page, and the only thing that

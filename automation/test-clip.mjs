@@ -200,7 +200,11 @@ if (clip) {
    the case, and one of something else. */
 {
   const kept = readFileSync(file, 'utf8');
-  const keptPointers = ['data/today.json', 'data/latest.json'].map(f => [f, readFileSync(join(ROOT, f), 'utf8')]);
+  const keptPointers = ['data/today.json', 'data/latest.json', 'data/ledger.json'].map(f => [f, readFileSync(join(ROOT, f), 'utf8')]);
+  /* With nothing posted: the record this runs beside is the channel's own,
+     and the story the saved search finds went out on 2026-12-13 — the
+     search then rightly says it was posted already. */
+  writeFileSync(join(ROOT, 'data/ledger.json'), JSON.stringify({ posted: [] }, null, 2) + '\n');
   const before = read();
   writeFileSync(join(ROOT, 'work/reel-words.txt'), '/reel https://x.com/someone/status/2132090423724438003', 'utf8');
   const r = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/reel-words.txt', '--clip-file', 'work/test-clip.mp4',

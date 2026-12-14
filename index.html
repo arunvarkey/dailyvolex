@@ -1693,7 +1693,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-13-f'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-14-a'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -2769,11 +2769,18 @@ function drawBreakingLight(theme) {
    * a four-word headline becoming a poster. */
   const band=bottom-(top+52);
   let sz=pic ? (S.ratio==='9:16'?136:124) : (S.ratio==='9:16'?168:148), lines=[];
+  /* …and until every line is inside the column, not only until the lines
+     fit the band: one word longer than the column is a line however it is
+     wrapped. "‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word
+     of the year" ran "Merriam-Webst" off the card on 2026-12-14, three lines
+     in a band with room for five. */
   for (; sz>=scale.floor; sz-=2) {
     ctx.font=`${weight} ${sz}px '${T.display}'`;
     lines=wrapLines(text, maxW);
-    if (lines.length*sz*scale.leading <= band) break;
+    if (lines.length*sz*scale.leading <= band && lines.every(l => ctx.measureText(l).width <= maxW)) break;
   }
+  // Said to whoever drew it, so a headline off the edge is caught (test-cards).
+  window.dvHeadFits = lines.every(l => ctx.measureText(l).width <= maxW + 1);
   ctx.save();
   ctx.globalAlpha=tH;
   ctx.font=`${weight} ${sz}px '${T.display}'`;

@@ -1941,6 +1941,20 @@ is built, tested when it is, and written up here when it lands.
     he was and how he was killed, why, the court, where it stands. Nothing
     reworded.
 
+    *Monday morning (2026-12-14).* Nothing was read overnight: the morning
+    edition and its four additions were replaced by the midday at 07:00
+    before a read. Read at 07:30: the night's two breaking stories were one
+    earthquake in Gansu (14 dead at 01:30, 39 at 05:00 — the first taken
+    off as told again); in the midday, a social-media row (two parties'
+    AI videos of each other's leaders) and an explainer of who is at the
+    G20 off, two stock pictures off (a dollar bill, the RBI's emblem), and
+    a card whose headline ran off its edge — "Merriam-Webst". The card set
+    a headline as large as fitted the band by lines alone, and one long
+    word is a line however it is wrapped. *Built:* it is set smaller until
+    every line is inside the column too (index.html; `dvHeadFits`, and a
+    test in test-cards that fails without it) — the round-up's frames were
+    put right the same way on 2026-12-12.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
