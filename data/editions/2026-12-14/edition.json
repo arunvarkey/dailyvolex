@@ -1,0 +1,3235 @@
+{
+  "id": "2026-12-14",
+  "kind": "daily",
+  "slot": "morning",
+  "builtAt": "2026-12-14T02:31:54.217Z",
+  "pool": 1949,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1949,
+    "published": 17,
+    "refused": 962,
+    "consideredNotChosen": 970,
+    "byRule": {
+      "older than the window": {
+        "count": 559,
+        "samples": [
+          {
+            "title": "500 applications and no luck: A top student's battle to find a job in China",
+            "source": "BBC News"
+          },
+          {
+            "title": "Escaped tiger recaptured alive in India after a week on loose",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgium's prime minister resigns after failed budget negotiations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ex-Catalan president renews independence call after returning to Spain from exile",
+            "source": "BBC News"
+          },
+          {
+            "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
+            "source": "BBC News"
+          },
+          {
+            "title": "One person killed in 'targeted attack on Muslim community' at Milwaukee mosque",
+            "source": "BBC News"
+          },
+          {
+            "title": "Gotye sues Doechii over sample from Somebody That I Used To Know",
+            "source": "BBC News"
+          },
+          {
+            "title": "Volunteers give mattresses and food to those displaced by Serbian blast",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 243,
+        "samples": [
+          {
+            "title": "Asia stocks bounce, eyes on central banks and Nvidia",
+            "source": "Reuters"
+          },
+          {
+            "title": "What to expect from this week's G20 summit",
+            "source": "Reuters"
+          },
+          {
+            "title": "Judge deals blow to Trump's Washington golf course project",
+            "source": "Reuters"
+          },
+          {
+            "title": "Shocked survivors rebuild after blast shatters Serbian suburb",
+            "source": "Reuters"
+          },
+          {
+            "title": "NCAA College Basketball Rankings: AP Top 25 Basketball Poll",
+            "source": "AP News"
+          },
+          {
+            "title": "Thunderstorms to bring heavy downpours, possible tornadoes to parts of Florida and south Georgia",
+            "source": "AP News"
+          },
+          {
+            "title": "NYC is on pace for its fewest murders since 1944. Liang Jiecai’s death has renewed fears over safety",
+            "source": "AP News"
+          },
+          {
+            "title": "7 year old boy recounts 73 days in ICE detention",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 56,
+        "samples": [
+          {
+            "title": "Eisenkot announces an Israeli inquiry into Oct. 7 security failures, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Here’s what to know about the deadly blasts at a Serbian explosives factory",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: Trump says US ‘may go offensive’ and ‘finish it all off’",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Bondi anniversary latest updates: Albanese defends G20 trip during Bondi anniversary; five NSW police officers receive awards for ‘exceptional bravery’",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Death toll rises to 13 as Serbia seeks causes of deadly blast at explosives factory – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "News in Pics | December 14, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Microsoft Azure Global Outage: Over 250 IndiGo Flights Cancelled, Businesses Hit. All You Need To Know",
+            "source": "NDTV"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 35,
+        "samples": [
+          {
+            "title": "Deportes",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Japan's Royal succession debate",
+            "source": "France 24"
+          },
+          {
+            "title": "Rocket money",
+            "source": "Dawn"
+          },
+          {
+            "title": "Lawyers elect new office-bearers",
+            "source": "Dawn"
+          },
+          {
+            "title": "Steady as she grows",
+            "source": "Dawn"
+          },
+          {
+            "title": "Religious scholar passes away",
+            "source": "Dawn"
+          },
+          {
+            "title": "Como end winless run",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 23,
+        "samples": [
+          {
+            "title": "IndiGo says operations ‘progressively stabilising’ after cancelling 269 flights across major cities",
+            "source": "Mint"
+          },
+          {
+            "title": "Two killed in powerful Bengal coal mine explosion; 48 workers remain trapped, rescue operation gathers pace",
+            "source": "Mint"
+          },
+          {
+            "title": "Will Indian drugmakers consider a US shift after latest policy change?",
+            "source": "Mint"
+          },
+          {
+            "title": "Kimchi, Bún Chả and Asia’s Battle for Soft Power",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Anjali Bhardwaj? Meet the RTI activist who has received fresh Delhi Police notices after a protest",
+            "source": "Mint"
+          },
+          {
+            "title": "Explained: Why has China summoned GM, other automakers over a US bill? Why connected-car technology is at the centre?",
+            "source": "Mint"
+          },
+          {
+            "title": "‘Bro chose Sanyasi over Software Engineer’: Rajasthan man quits high-paying job for spiritual journey across India",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi protest: Pensioners, govt employees from 28 states gather at Ramlila Maidan – what are their demands? Check list",
+            "source": "Mint"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "Should India's bank customers be worried about their money?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Troubled waters? What an Indo-Pacific submarine race means for China’s maritime security",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "The case for a universal Public Distribution System",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Trump-Xi Talks At G20: What The US-China Power Play Means For India",
+            "source": "News18"
+          },
+          {
+            "title": "India-Canada CEPA: What Does The Trade Deal Mean For Exporters, Farmers, MSMEs & Professionals?",
+            "source": "News18"
+          },
+          {
+            "title": "We should have bowled better despite dew, feels India skipper Gill",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Can Delimitation Escape Constitutional Scrutiny? Rethinking Judicial Review Bar Under Article 329(a)",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "The case for a universal Public Distribution System",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "Minister Gandhiraj urges Southern Railway to halt 18 express trains at Arakkonam railway station",
+            "source": "The Hindu"
+          },
+          {
+            "title": "2028 to be celebrated as India-Romania Year of Innovation, says President Murmu",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Actor Prakash Raj booked in Telangana over alleged hate speech against PM Modi, Amit Shah",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "India must develop effective counter-drone capabilities: Rajnath Singh",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "'India will remain indebted': PM Modi, Shah pay tribute to Parliament attack heroes on 25th anniversary",
+            "source": "The Times of India"
+          },
+          {
+            "title": "New technologies will bring positive changes in lives of passengers & employees, says Railways Minister Ashwini Vaishnaw",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Govt rolls out Rs 2,000 crore through TDB, makes Rs 1,000 crore available via BIRAC to boost R&D",
+            "source": "DD News"
+          },
+          {
+            "title": "CM Yogi Highlights IIT Kanpur's Role In Advancing India's Military Drone Technology",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "‘Instagram account hacked’: Bihar MLA Anant Singh on rumours about daughter’s divorce",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Anant Singh claims daughter Shivangi's Instagram account hacked amid rumours about her marriage",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Mohit Raina Addresses Rumours of Him Playing Lord Shiva in Ramayana Part 2, Teases a Surprise for Fans",
+            "source": "Sacnilk"
+          },
+          {
+            "title": "'I'm A Lesbian With No Ribs': Disha Patani Reveals The Weirdest Rumour About Herself On Koffee With Karan Season 9",
+            "source": "NDTV"
+          },
+          {
+            "title": "Mohit Raina's cryptic response to rumours of playing Lord Shiva in Ramayana Part 2 has fans intrigued",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "‘I am a Tamil, not by birth, but by death’: Rahul Gandhi’s emotional appeal",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "G20: PM Modi welcomes Apple as 'trusted partner' in India's manufacturing push during meeting with Tim Cook",
+            "source": "ET Telecom"
+          },
+          {
+            "title": "Democratic socialist Nithya Raman sworn in as Los Angeles mayor",
+            "source": "AP News"
+          },
+          {
+            "title": "Technology gives wellness and vitality a new twist",
+            "source": "Dawn"
+          },
+          {
+            "title": "Gambhir’s private war on cricket’s stars is foolhardy. Team India must be saved from his fury",
+            "source": "ThePrint"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Six Stocks To Buy Today, December 14: Apollo Tyres, Endurance Technologies, Eicher Motors, And More",
+            "source": "NDTV Profit"
+          },
+          {
+            "title": "Stocks to Watch Today: Rubicon Research, HDFC Life, Prestige Estates, Paras Healthcare, Concord Biotech,...",
+            "source": "Moneycontrol.com"
+          },
+          {
+            "title": "Got a lump sum? How fast should you invest it?",
+            "source": "Value Research"
+          },
+          {
+            "title": "What's next for mental health AI in Hong Kong?",
+            "source": "MobiHealthNews"
+          }
+        ]
+      },
+      "the newsrooms give different figures": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Eetha Worldwide Box Office Day 9: Set To Become Shraddha Kapoor’s 11th Film To Enter 100 Crore Club Globally!",
+            "source": "IMDb"
+          },
+          {
+            "title": "Eetha box office collection day 10: Shraddha Kapoor’s film sees stronger 2nd weekend, earns ₹86 crore",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Eetha BO Update: Shraddha's film earns Rs 13.5 crore on Day 10",
+            "source": "Times of India"
+          },
+          {
+            "title": "'Mayan 'BO day 11: Jayasurya's film crosses Rs 60 Cr worldwide",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: BD local bodies’ polls",
+            "source": "Dawn"
+          },
+          {
+            "title": "2026: UOW invests $2.5m in research that creates social change, benefits community - University of Wollongong - University of Wollongong",
+            "source": "UOW"
+          },
+          {
+            "title": "Merit in BBC being funded by everyone but council tax idea not 'great', director general says",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Khan Sir gets 35 stitches on forehead after 2-hour microsurgery at Gurgaon's Medanta after Bihar road acc",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet Mohit Raj: From actor and content creator to Hindutva influencer and ‘saint’",
+            "source": "Alt News"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 33,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 2,
+    "cna-asia": 15,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 19,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 2,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 28,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 22,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Asansol Coal Mine Blast: 2 Dead, Nearly 60 Still Feared Trapped; High Carbon Monoxide Levels Hamper Rescue Ops",
+          "display": "Asansol Coal Mine Blast: 2 Dead, Nearly 60 Still Feared Trapped; High Carbon Monoxide Levels Hamper Rescue Ops",
+          "original": "Asansol Coal Mine Blast: 2 Dead, Nearly 60 Still Feared Trapped; High Carbon Monoxide Levels Hamper Rescue Ops",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Asansol Coal Mine Blast: 2 Dead, Nearly 60 Still Feared Trapped; High Carbon Monoxide Levels Hamper Rescue Ops",
+                "link": "https://www.news18.com/india/west-bengal-asansol-coal-mine-blast-workers-trapped-many-missing-death-toll-ndrf-rescue-operations-ws-l-10465514.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Two dead, several trapped after explosion in a coal mine at Asansol",
+                "link": "https://www.thehindu.com/news/national/west-bengal/bengal-coal-mine-explosion-workers-trapped-updates/article71811647.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "upi",
+                "title": "2 killed, dozens feared trapped after coal mine explosion in India",
+                "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTHh4WUxmdUVFNEpZTlRBbFhMandFUWtkNGIzQ2s1STVnOXVXQ3ZLTjlEcFFCaE1CUThtNVpqeU5MaC1Nb0p4V1JRakttVHZLQWpyeHdudV9uUFZHYTZhaF9MNmNIbnRYRDM0c09xZ0pDMk12bWFkOWtRZDZtVFQ3SFBWRE1ILVllRV9JeWFjZlhyM0R6RzIyUWtsWFRsNW9Ja0hrelFlRFQxVmhMZDVHZExTdHFLN2l0QUd2ZnlOc9IBxAFBVV95cUxNck9qdVlQYmVYQU1GRnpuaGZRNGZneU8xVVJUWnJ5aF9WdDBNODdGbTk4cHZmc3hIOHQ2M3BBV3oxOF9pdWFWYUhmY1dUMEI3dmpBN0gyWnZ0cnp2VkR5VFdocUd2MFBDeGdkVW5TMUc4TXVHVjBCQ1dRN2pkT0xWQkJHYktfc2VDVTlXUlZURG1uS0NGM3NBRDBUY2U0bUNIUVlOZkxLMHpUYWo5VGw2a1E1c0ZSTndBVWpYTDJkbDJPVHYt?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "One worker dead, 48 feared trapped after explosion at coal mine in Bengal",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWXEwZzJseHpIQkpqbGJGTGlFMURfU1VhUHdEYnU2MjE0V056aW0xMmNFaFQwc0M3eGNXQWRnaXdnRjJLOEp1NkpvMk9WTHJYb1BCQ0FSUmdsRnctbDBYTUd5blVXLU5rLTZvbkZpSUJBUm5LelFoaE1SbDhHaXJDcTJFcHNRLWlqeEhNOGU3UThMU2JReXBwUmhqQVhxcm9DdGphQTNrNXZSS2psSENyVGVtS3pnSWZG?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "Worker Killed, 60 Others Feared Trapped After Coal Mine Blast In Bengal",
+                "link": "https://www.ndtv.com/india-news/at-least-60-workers-feared-trapped-after-blast-in-coal-mine-in-bengals-asansol-12458848#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Two dead, 48 feared trapped after explosion at coal mine in West Bengal",
+                "link": "https://www.deccanherald.com/india/west-bengal/two-dead-48-feared-trapped-after-explosion-at-coal-mine-in-west-bengal-4253024",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "One dead, several feared trapped after explosion in coal mine in West Bengal",
+                "link": "https://www.hindustantimes.com/india-news/coal-mine-blast-in-asansol-west-bengal-several-feared-trapped-deaths-latest-updates-101797180164177.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "At least 2 killed, 48 workers feared trapped after coal mine blast in West Bengal",
+                "link": "https://timesofindia.indiatimes.com/city/kolkata/several-feared-trapped-after-blast-in-bengals-west-burdwan-ecl-colliery-mine/articleshow/136705487.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Two dead, several trapped after explosion in a coal mine at Asansol”.",
+              "The headline says 2 killed; Press Trust of India says 1, Hindustan Times says 1. Figures like this move — check which is latest."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "upi · The Hindu · NDTV",
+          "sourceNames": [
+            "upi",
+            "The Hindu",
+            "NDTV",
+            "Times of India",
+            "Hindustan Times",
+            "India Today",
+            "News18",
+            "Press Trust of India",
+            "Deccan Herald"
+          ],
+          "corroboration": 9,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group",
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family",
+            "Living Media",
+            "Reliance Industries",
+            "PTI (newspaper cooperative)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 8,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate",
+            "cooperative"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.news18.com/india/west-bengal-asansol-coal-mine-blast-workers-trapped-many-missing-death-toll-ndrf-rescue-operations-ws-l-10465514.html",
+          "summary": "West Bengal Minister Agnimitra Paul said that rescue and relief operations are underway, but number of trapped workers is not confirmed",
+          "summaryFrom": "standfirst",
+          "details": [
+            "West Bengal Minister Agnimitra Paul said that rescue and relief operations are underway, but number of trapped workers is not confirmed",
+            "Two workers have died and several others are feared trapped after an explosion occurred inside an underground coal mine on Sunday (December 13, 2026) in the Asansol area in Pashchim Bardhaman district of West Bengal.",
+            "Commissioner of Asansol Durgapur Police Commisionerate Pranav Kumar said that rescue and relief operations were underway at the site of accident."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "“Several are trapped there after an explosion,” Raghubir Singh, a local from the Raniganj coal belt area, said.",
+              "He also claimed that several small accidents have been occurring in the mines for over a month now.",
+              "The accident has occurred at the Chinakuri coal mine number 3 in the Raniganj-Asansol coal belt."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-14-Dec-2026-07-39-AM-9358-2026-12-ef1b35c1c8618c1ceba5b0167e20da45-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTHh4WUxmdUVFNEpZTlRBbFhMandFUWtkNGIzQ2s1STVnOXVXQ3ZLTjlEcFFCaE1CUThtNVpqeU5MaC1Nb0p4V1JRakttVHZLQWpyeHdudV9uUFZHYTZhaF9MNmNIbnRYRDM0c09xZ0pDMk12bWFkOWtRZDZtVFQ3SFBWRE1ILVllRV9JeWFjZlhyM0R6RzIyUWtsWFRsNW9Ja0hrelFlRFQxVmhMZDVHZExTdHFLN2l0QUd2ZnlOc9IBxAFBVV95cUxNck9qdVlQYmVYQU1GRnpuaGZRNGZneU8xVVJUWnJ5aF9WdDBNODdGbTk4cHZmc3hIOHQ2M3BBV3oxOF9pdWFWYUhmY1dUMEI3dmpBN0gyWnZ0cnp2VkR5VFdocUd2MFBDeGdkVW5TMUc4TXVHVjBCQ1dRN2pkT0xWQkJHYktfc2VDVTlXUlZURG1uS0NGM3NBRDBUY2U0bUNIUVlOZkxLMHpUYWo5VGw2a1E1c0ZSTndBVWpYTDJkbDJPVHYt?oc=5",
+              "source": "upi",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/news/national/west-bengal/bengal-coal-mine-explosion-workers-trapped-updates/article71811647.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/yo2k8a/article71811740.ece/alternates/LANDSCAPE_1200/PTI12_13_2026_000605B.jpg"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/at-least-60-workers-feared-trapped-after-blast-in-coal-mine-in-bengals-asansol-12458848#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/fzc2rjn84_asansol-coal-mine-blast_625x300_13_December_26.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/city/kolkata/several-feared-trapped-after-blast-in-bengals-west-burdwan-ecl-colliery-mine/articleshow/136705487.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136705712,imgsize-143550.cms"
+            }
+          ],
+          "published": "2026-12-14T02:28:25.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 26.2,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/west-bengal/bengal-coal-mine-explosion-workers-trapped-updates/article71811647.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/yo2k8a/article71811740.ece/alternates/LANDSCAPE_1200/PTI12_13_2026_000605B.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Asansol Coal Mine Blast: 2 Dead, Nearly 60 Still Feared Trapped; High Carbon Monoxide Levels Hamper Rescue Ops”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Microsoft Azure global outage: IndiGo faces flight disruptions",
+          "display": "Microsoft Azure global outage: IndiGo faces flight disruptions",
+          "original": "Microsoft Azure global outage: IndiGo faces flight disruptions",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Tribune",
+                "title": "Microsoft Azure global outage: IndiGo faces flight disruptions",
+                "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORkk2NDFCXzVLN0lLUDBGSHVwZ29LaDU2aDR5NEpkb2tIdDBCV0lsdVRMYjlsbDh6ZTlRaTZfeXJYMXJnczdyUmF1eXJDOE9vZDFlV2tveFFfUXlOeXdhSGwxRWx4UzV1N1pORGpIMmpxQXQ5TmxidkszNFBvbXhFc3B1WUFjYm4xWmI4RUZmRnZ4eTNNYVBwUGp3V2N3R2pIQWlGazd0YXjSAawBQVVfeXFMTUZIYnRDZHhJX2k0RGdfVVpZbmNBOEdvTS1UM2VEb0dqcEhXZGdaZzdMSzRLcHhOT0xISVI1N0t4MEc2U1RYRGIyRDZCVGMxVzRTLUZ5UFVJZmRxN05hYXR5U1lzRVB5N0RpMTM1YWJpZHc0R2VRU3h5X0ZXMTNKUXNBQ0wtOGRTbmJleERWMUdubGFpZC1hNUNTNW5hUHVRaUd4Z1BZS3BoUlNHTA?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The New Indian Express",
+                "title": "IndiGo cancels over 260 flights across India after Microsoft Azure outage disrupts operations",
+                "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNRmdWTjdXTWxFYlBHRUxkeTdxbW9nQUc3UWg3NHVTTk9ualFia0tmQ19GdzlBakk4RzVVUlZKSVNkWlJvMGVlcnZSZFktNW1oNzA3a0N4OFgyUDhzLVo2dmpJVVVPVU1UOGRnWVlZaHRpOWZfZGRBY0tlQnpJY2ZzX2RvWG53MkwtSkFaZzdJelE5N0xibkluVWZNSmRkMDBtdVFSUTVITDRzZTVOZERPWWYyRXZkVDdDYUtiNnlrcDh2QjFNME9aanlmclJvbFRkbVVuZnJNNUR2X2Nl0gHqAUFVX3lxTFBBa1FhdDczNnJ4aGxfV2piclNkM29TeFo1NzYycmRMZVZxdnVaZk9qTlNzUzVVNEIxb0YwdHhKU1N0VWg0ZHpNbU5GendyZUNZY3lDQkFjT3Vmb1diWk1RSXhXX0docy1TWGItV05mN2JaT0kxOXA2b3QzQjNEYmRHNUhjSlhPS2J1VWdvRUM1cHc2bVRpeVh0MDNwanNQLVZ5UG1RUExGQzRWUzd6RXdyRU05SUVwZ2JmR1BxbkIyNEhQdzhkb0pueU9Bc1VURnE2T2xXdGJEQURwNVFqUGM2blpKTHJWenh0Zw?oc=5",
+                "owner": "Express Publications (Madurai)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "India's IndiGo says systems back up after Microsoft outage disrupts flights",
+                "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaXJhT0FDcFFwTU55NjFXbndhYnRQTWpCUnhhYnY2WkVWdDRFUHNWS0dqZWNBZDJOLVZhODVqZDgwcHRnWklEZ0ZudEhJTDJQdFdRSzlkZEcyXzJLZ2FyNXVyNF93dDlSTnhnd2wxYjltZHRZZkhHMkVNanlQUmVDbVFjY1JueE1JYVFHTmZrOGY2UWFFMWRlSGYwVHhZeVZ3Mzhxb1pFWXdiTC1rRTg2Skt2bWU?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "IndiGo cancels 269 flights amid global Microsoft outage, says services stabilising",
+                "link": "https://www.deccanherald.com/india/indigo-cancels-269-flights-amid-global-microsoft-outage-says-services-stabilising-4253179",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Indian Express",
+                "title": "269 IndiGo flights cancelled, several delayed amid Microsoft Azure outage",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNV0x0U2RWT3VYTHNYVkxzY1N1Z2swcU1qUVM5UU1WbUYwNGloX1lWbG1Cc3BzQVFQZ1FSd3UwTGFiR0RXRlNtMDFNRkRiRGFQdHFXdEhHT1hLUDZST0x2VWpjWU9EblJFVkVobC1SZVZmUHFFVmJCTWtHT3FGNGw1ckZDNmlxRlhtRFFqT3FQVDF5S3VPM2xXaTRkbG9aaWl0Yno2Mk03WlJBbjZrdmlXbUxKeHJxWllUcFZFZG5tNGRkWHM0YXBhaWpibGTSAdMBQVVfeXFMTy1oQkJDQ1ZWeVE0RW04U0VERGtXWTBvUzN1YWNRUkJWZ0xTMkpiME4yRVNrVmRRTkdLZFR4WndBUjl0aGZHcGhoWDlrd1hKOGY2ZDZWcENLMFoyS2tpSG5DenRYOGZONXU4RFRiWWdiWUl1YUo0aEJ1Z3AyZXZSVTdiU3N6LWw5Q2Z5eHFPbHFsc1lySTh4cVduQnp6SnlJWFp3OHZuS2NsUXhLWnFyR2ZydS00aHgwZmlCV3RSMHEtV2xvRFhtM253RFowd0YzVlhOdw?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "IndiGo cancels 268 flights across India, revises schedule as Microsoft Azure outage disrupts services",
+                "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNaWd0MjlIVzZKZzBFNHJUVW5MQnZ6eFMyV2k5OWZxeF9zQXpqTkpBZGp6eC1TX19nc0d2ajVqdlVDYUhhaTFUbVB3NFByaEJKcHhETVFzR0syZ3p2aE10RHNHVHNURnFXUnRMeHJFVnRrYjVrc190RGZkanVSLUNXN2FLNi1PVkdTWk5yUEdYTzloOThlMG5TcUhTUmMwUE1ZRlE2ajljRWpyN2xJYXVadGNleHYtc0JEM1Z4MUN0aGVzdzB0UWhlTVJRZDFrUnFMYkE5MFFETG1nREtXa1A3R2VKcXFoUU44MHZhM1Q5U3c2RUlhUElRUURIUzQ1R01MRkHSAYcCQVVfeXFMTk1nQWdTaC10aFhkSGtRMmR1ZzFOSkR2blNyMTkxdUtjRGd4dXpVZlhJMTRzdUo4TVFpNy1seEhRSnd5WElXRktlX0NuRC0tdjkzRnBtcUhoWDAwV0JsRWFiUzlPLVRERWR1RFB5M09YdEFBbUNmR3Y4MURYX3BKSDZCMkNhNFVkd0UydnA0UDNtX2t2NFlPcFE1cXBNWnBGYndFN0NfWkpUak1JZGI1UW9rQWF3Tzc4NW9EUlBGZURWdHFKc2s5TUZ4RUJTZG80SVZsS1RBcTBYTkc0cV96VzBBRW4td19lYVgtXzF6NEd2TEJSN0ltRFo2ZUhnTnhsZ1dtbTUzMzg?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Bloomberg.com",
+                "title": "India’s IndiGo Cancels Flights Amid Microsoft Services Outage",
+                "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPRjI3U0xkSndRY2tCVDUwaHFHWnJZTlJsRXlqMExuNXVsSVRKSmgzamk3bV9XdGJENnZrNkNBR1dKcWNiTGhDQ0x3akYtVkVBRVpiZEwzYm1YLWdnMEJLTEdYa3lsaG1qS3NqLVFaZ0JQMlhhalU5X1NsUmh4UTZOY29HZHZsSlpGOEVQQ1RwZXJKSDNIQTZYLWY1UlFIc2c2a015M2VIQ2E2bG1OMlVKTU1R?oc=5",
+                "owner": "Bloomberg LP",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; Reuters reports it as somebody’s claim: “India's IndiGo says systems back up after Microsoft outage disrupts flights”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Bloomberg.com · Reuters",
+          "sourceNames": [
+            "Hindustan Times",
+            "Bloomberg.com",
+            "Reuters",
+            "The New Indian Express",
+            "The Indian Express",
+            "The Tribune",
+            "Deccan Herald"
+          ],
+          "corroboration": 7,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Bloomberg LP",
+            "Thomson Reuters (Trust Principles)",
+            "Express Publications (Madurai)",
+            "Indian Express Group",
+            "The Tribune Trust",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 7,
+          "countries": [
+            "IN",
+            "US",
+            "GB"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "trending": [
+            {
+              "name": "Microsoft Azure",
+              "on": "X"
+            }
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "MoCA_GoI",
+              "url": "https://x.com/MoCA_GoI/status/2132240590784045323",
+              "page": "Hindustan Times",
+              "whose": "other",
+              "video": false,
+              "likes": 436,
+              "text": "A Microsoft Azure service disruption affecting IndiGo’s systems has led to some flights being rescheduled or cancelled. Passengers are advised to check their flight status with IndiGo before proceedin",
+              "at": "2026-12-13T22:25:46.000Z"
+            },
+            {
+              "on": "x",
+              "by": "IndiGo6E",
+              "url": "https://x.com/IndiGo6E/status/2132285873484186035",
+              "page": "Hindustan Times",
+              "whose": "other",
+              "video": false,
+              "likes": 117,
+              "text": "Important Travel Update Following the technical disruption, our systems are up and running, and our services are progressively stabilizing. Our teams are working continuously to address any remaining ",
+              "at": "2026-12-14T01:25:42.000Z"
+            },
+            {
+              "on": "x",
+              "by": "DelhiAirport",
+              "url": "https://x.com/DelhiAirport/status/2132287414815387818",
+              "page": "Hindustan Times",
+              "whose": "other",
+              "video": false,
+              "likes": 4,
+              "photos": 1,
+              "text": "Passenger Advisory issued at 07:00 hrs. For Live flight status: https://t.co/1CVJNL6Ry1 Passengers may check the list of cancelled flights: https://t.co/jAVmHlI2Oc #DelhiAirport #PassengerAdvisory #DE",
+              "at": "2026-12-14T01:31:50.000Z"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxORkk2NDFCXzVLN0lLUDBGSHVwZ29LaDU2aDR5NEpkb2tIdDBCV0lsdVRMYjlsbDh6ZTlRaTZfeXJYMXJnczdyUmF1eXJDOE9vZDFlV2tveFFfUXlOeXdhSGwxRWx4UzV1N1pORGpIMmpxQXQ5TmxidkszNFBvbXhFc3B1WUFjYm4xWmI4RUZmRnZ4eTNNYVBwUGp3V2N3R2pIQWlGazd0YXjSAawBQVVfeXFMTUZIYnRDZHhJX2k0RGdfVVpZbmNBOEdvTS1UM2VEb0dqcEhXZGdaZzdMSzRLcHhOT0xISVI1N0t4MEc2U1RYRGIyRDZCVGMxVzRTLUZ5UFVJZmRxN05hYXR5U1lzRVB5N0RpMTM1YWJpZHc0R2VRU3h5X0ZXMTNKUXNBQ0wtOGRTbmJleERWMUdubGFpZC1hNUNTNW5hUHVRaUd4Z1BZS3BoUlNHTA?oc=5",
+          "summary": "IndiGo said its systems had been restored following the technical disruption, with services gradually returning to normal.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "IndiGo said its systems had been restored following the technical disruption, with services gradually returning to normal.",
+            "“Our teams are working continuously to address any remaining issues and ensure a smooth experience for our customers,” the airline said.",
+            "At 2.03 am, IndiGo reported technical issues caused by a global Microsoft service outage, which affected some of its systems and online services."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "\"Our teams are actively working with our reservation system provider to restore normal services at the earliest,\" the airline said in a post on X.",
+              "Delhi Airport also issued a passenger advisory at 7 am on Monday, stating that IndiGo's flight operations were gradually returning to normal.",
+              "It urged passengers whose flights had earlier been confirmed as cancelled to check and reconfirm their flight status directly with the airline."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNaWd0MjlIVzZKZzBFNHJUVW5MQnZ6eFMyV2k5OWZxeF9zQXpqTkpBZGp6eC1TX19nc0d2ajVqdlVDYUhhaTFUbVB3NFByaEJKcHhETVFzR0syZ3p2aE10RHNHVHNURnFXUnRMeHJFVnRrYjVrc190RGZkanVSLUNXN2FLNi1PVkdTWk5yUEdYTzloOThlMG5TcUhTUmMwUE1ZRlE2ajljRWpyN2xJYXVadGNleHYtc0JEM1Z4MUN0aGVzdzB0UWhlTVJRZDFrUnFMYkE5MFFETG1nREtXa1A3R2VKcXFoUU44MHZhM1Q5U3c2RUlhUElRUURIUzQ1R01MRkHSAYcCQVVfeXFMTk1nQWdTaC10aFhkSGtRMmR1ZzFOSkR2blNyMTkxdUtjRGd4dXpVZlhJMTRzdUo4TVFpNy1seEhRSnd5WElXRktlX0NuRC0tdjkzRnBtcUhoWDAwV0JsRWFiUzlPLVRERWR1RFB5M09YdEFBbUNmR3Y4MURYX3BKSDZCMkNhNFVkd0UydnA0UDNtX2t2NFlPcFE1cXBNWnBGYndFN0NfWkpUak1JZGI1UW9rQWF3Tzc4NW9EUlBGZURWdHFKc2s5TUZ4RUJTZG80SVZsS1RBcTBYTkc0cV96VzBBRW4td19lYVgtXzF6NEd2TEJSN0ltRFo2ZUhnTnhsZ1dtbTUzMzg?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPRjI3U0xkSndRY2tCVDUwaHFHWnJZTlJsRXlqMExuNXVsSVRKSmgzamk3bV9XdGJENnZrNkNBR1dKcWNiTGhDQ0x3akYtVkVBRVpiZEwzYm1YLWdnMEJLTEdYa3lsaG1qS3NqLVFaZ0JQMlhhalU5X1NsUmh4UTZOY29HZHZsSlpGOEVQQ1RwZXJKSDNIQTZYLWY1UlFIc2c2a015M2VIQ2E2bG1OMlVKTU1R?oc=5",
+              "source": "Bloomberg.com",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaXJhT0FDcFFwTU55NjFXbndhYnRQTWpCUnhhYnY2WkVWdDRFUHNWS0dqZWNBZDJOLVZhODVqZDgwcHRnWklEZ0ZudEhJTDJQdFdRSzlkZEcyXzJLZ2FyNXVyNF93dDlSTnhnd2wxYjltZHRZZkhHMkVNanlQUmVDbVFjY1JueE1JYVFHTmZrOGY2UWFFMWRlSGYwVHhZeVZ3Mzhxb1pFWXdiTC1rRTg2Skt2bWU?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNRmdWTjdXTWxFYlBHRUxkeTdxbW9nQUc3UWg3NHVTTk9ualFia0tmQ19GdzlBakk4RzVVUlZKSVNkWlJvMGVlcnZSZFktNW1oNzA3a0N4OFgyUDhzLVo2dmpJVVVPVU1UOGRnWVlZaHRpOWZfZGRBY0tlQnpJY2ZzX2RvWG53MkwtSkFaZzdJelE5N0xibkluVWZNSmRkMDBtdVFSUTVITDRzZTVOZERPWWYyRXZkVDdDYUtiNnlrcDh2QjFNME9aanlmclJvbFRkbVVuZnJNNUR2X2Nl0gHqAUFVX3lxTFBBa1FhdDczNnJ4aGxfV2piclNkM29TeFo1NzYycmRMZVZxdnVaZk9qTlNzUzVVNEIxb0YwdHhKU1N0VWg0ZHpNbU5GendyZUNZY3lDQkFjT3Vmb1diWk1RSXhXX0docy1TWGItV05mN2JaT0kxOXA2b3QzQjNEYmRHNUhjSlhPS2J1VWdvRUM1cHc2bVRpeVh0MDNwanNQLVZ5UG1RUExGQzRWUzd6RXdyRU05SUVwZ2JmR1BxbkIyNEhQdzhkb0pueU9Bc1VURnE2T2xXdGJEQURwNVFqUGM2blpKTHJWenh0Zw?oc=5",
+              "source": "The New Indian Express",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-14T02:26:26.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 19.15,
+          "articlePhotoError": "Hindustan Times: the article declares no picture; Bloomberg.com: the article declares no picture; Reuters: the article declares no picture; The New Indian Express: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Microsoft Azure global outage: IndiGo faces flight disruptions”."
+        },
+        {
+          "headline": "Mobile Internet Suspended In Udaipur City For A Day After Violence",
+          "display": "Mobile Internet Suspended In Udaipur City For A Day After Violence",
+          "original": "Mobile Internet Suspended In Udaipur City For A Day After Violence",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Mobile Internet Suspended In Udaipur City For A Day After Violence",
+                "link": "https://www.ndtv.com/india-news/mobile-internet-suspended-in-udaipur-city-after-violence-12458475#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Mobile internet suspended in Udaipur city after violence",
+                "link": "https://www.deccanherald.com/india/rajasthan/mobile-internet-suspended-in-udaipur-city-after-violence-4252827",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "Violent protests rock Rajasthans Udaipur city after murder; prohibitory orders clamped, mobile internet suspended",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWktYSXhYMVZXMmpzMnhDeTVMbzlXd3NJQ2tZQmh0MUJTSlZIN05GMjBUMmRCNWFyVXJ3OTRFa0paZ0RTV1RLVzJIcF9sQlBNYnM4bXZERHMxX2lWZ3pzSnE0ZnZpMDFWNFFhUjNsNjNUMWQzV2ktRU5vX3p3Sk80bGNBdmFIT2NoWEhzUEJJSFhBTmVHYndQLTlES1R2NnUyb1VrNG1RV2VBTnNaYWxhOHpxdVpGRGJhOW1ueURjb0ItV1EtZWfSAcoBQVVfeXFMUDFBS1JYY0dYX05XeGI0REQ0ZXJ2TEY1d19jM0JwMHJGbGtpcE1Xel9yeUgwVlB4dmk0VmYxeldvYWtOOXlfTGRYVnV1YW43VGRod0MtYVlIdDRMajNiaW80N1JlOHlDR3paOHg0SU94WUZCV0JGdlNhWUxNNGNBanVOdkVTRWNKekRMV3dvT0JJc05QY1lwTC1OQ2k4N2RRZ2liSmZTOWxyX2R3Rk52TDlkSkh4Sk1kRmpNWWFIZ080V2VWNFVfYmZPdw?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "Violent protests, arson in Udaipur after 20-year-old allegedly stabbed to death in road-rage incident",
+          "source": "NDTV · The Tribune · Deccan Herald",
+          "sourceNames": [
+            "NDTV",
+            "The Tribune",
+            "Deccan Herald"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "The Tribune Trust",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "rights"
+          ],
+          "link": "https://www.ndtv.com/india-news/mobile-internet-suspended-in-udaipur-city-after-violence-12458475#publisher=newsstand",
+          "summary": "Leased line and broadband services providing internet connectivity through landline phones have been exempted from the restrictions.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Leased line and broadband services providing internet connectivity through landline phones have been exempted from the restrictions.",
+            "Udaipur Divisional Commissioner Khajan Singh issued an order suspending internet services in 12 police station areas of the city from 5 pm on Sunday to 5 pm on Monday.",
+            "Prohibitory orders under Section 163 of the Bharatiya Nagarik Suraksha Sanhita (BNSS) have also been imposed in the city."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "The officials said that the order was issued on the recommendation of the district magistrate in view of the possibility of disturbances to communal harmony and law and order following the incident in the Pratap Nagar police station area.",
+              "Violence erupted after the murder of a 20-year-old youth in a road rage incident, with protesters indulging in arson and stone pelting and forcing closure of markets.",
+              "Police resorted to lathicharge several times as the protesters turned violent."
+            ]
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-12/3zfvwla49_udaipur_625x300_13_December_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/mobile-internet-suspended-in-udaipur-city-after-violence-12458475#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/3zfvwla49_udaipur_625x300_13_December_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWktYSXhYMVZXMmpzMnhDeTVMbzlXd3NJQ2tZQmh0MUJTSlZIN05GMjBUMmRCNWFyVXJ3OTRFa0paZ0RTV1RLVzJIcF9sQlBNYnM4bXZERHMxX2lWZ3pzSnE0ZnZpMDFWNFFhUjNsNjNUMWQzV2ktRU5vX3p3Sk80bGNBdmFIT2NoWEhzUEJJSFhBTmVHYndQLTlES1R2NnUyb1VrNG1RV2VBTnNaYWxhOHpxdVpGRGJhOW1ueURjb0ItV1EtZWfSAcoBQVVfeXFMUDFBS1JYY0dYX05XeGI0REQ0ZXJ2TEY1d19jM0JwMHJGbGtpcE1Xel9yeUgwVlB4dmk0VmYxeldvYWtOOXlfTGRYVnV1YW43VGRod0MtYVlIdDRMajNiaW80N1JlOHlDR3paOHg0SU94WUZCV0JGdlNhWUxNNGNBanVOdkVTRWNKekRMV3dvT0JJc05QY1lwTC1OQ2k4N2RRZ2liSmZTOWxyX2R3Rk52TDlkSkh4Sk1kRmpNWWFIZ080V2VWNFVfYmZPdw?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/rajasthan/rahul-gayari-murder-mobile-internet-suspended-in-rajasthans-udaipur-after-violence/"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/rajasthan/mobile-internet-suspended-in-udaipur-city-after-violence-4252827",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-13/wzsde5vy/BeFunky-collage-2026-12-13T211032.526.jpg"
+            }
+          ],
+          "published": "2026-12-13T18:31:50.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.55,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/mobile-internet-suspended-in-udaipur-city-after-violence-12458475#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/3zfvwla49_udaipur_625x300_13_December_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mobile Internet Suspended In Udaipur City For A Day After Violence”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "5 Injured As Electric Taxi Loses Control, Hits Vehicles, Pedestrians In Delhi",
+          "display": "5 Injured As Electric Taxi Loses Control, Hits Vehicles, Pedestrians In Delhi",
+          "original": "5 Injured As Electric Taxi Loses Control, Hits Vehicles, Pedestrians In Delhi",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "5 Injured As Electric Taxi Loses Control, Hits Vehicles, Pedestrians In Delhi",
+                "link": "https://www.ndtv.com/india-news/electric-taxi-hits-multiple-vehicles-pedestrians-in-delhis-kalindi-kunj-5-hurt-12458980#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Electric taxi rams into multiple vehicles, pedestrians in Delhi's Kalindi Kunj; 5 injured",
+                "link": "https://www.hindustantimes.com/india-news/electric-taxi-hits-multiple-vehicles-pedestrians-in-delhis-kalindi-kunj-5-injured-101797182145665.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Hindustan Times",
+          "sourceNames": [
+            "NDTV",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "it happened where the readers are"
+          ],
+          "sharePick": true,
+          "footage": [
+            {
+              "on": "x",
+              "by": "PTI_News",
+              "url": "https://x.com/PTI_News/status/2132144498130206944",
+              "page": "Hindustan Times",
+              "whose": "agency",
+              "video": true,
+              "seconds": 44,
+              "likes": 5,
+              "text": "VIDEO | Delhi: At least five people were injured after an electric taxi allegedly went out of control and hit pedestrians in southeast Delhi's Kalindi Kunj area on Sunday, police said. Heavy police de",
+              "at": "2026-12-13T16:03:56.000Z"
+            }
+          ],
+          "passOn": true,
+          "link": "https://www.ndtv.com/india-news/electric-taxi-hits-multiple-vehicles-pedestrians-in-delhis-kalindi-kunj-5-hurt-12458980#publisher=newsstand",
+          "summary": "The injured were rushed to AIIMS Trauma Centre and a private hospital for treatment, while police detained the taxi driver for questioning.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The injured were rushed to AIIMS Trauma Centre and a private hospital for treatment, while police detained the taxi driver for questioning.",
+            "Officials said the Kalindi Kunj police station received a PCR call regarding the accident.",
+            "Police then rushed to the spot, seized the vehicle involved, and opened an investigation to ascertain the circumstances leading to the incident."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The accident triggered anger among local residents, several of whom gathered at the spot.",
+              "In view of the situation, police deployed additional personnel to prevent any law-and-order problems.",
+              "An officer said police had been adequately deployed in the area and the situation was under control."
+            ]
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-12/faov9tozo_electric-taxu-kalindi-kunj_625x300_14_December_26.jpeg",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/electric-taxi-hits-multiple-vehicles-pedestrians-in-delhis-kalindi-kunj-5-hurt-12458980#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/faov9tozo_electric-taxu-kalindi-kunj_625x300_14_December_26.jpeg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/electric-taxi-hits-multiple-vehicles-pedestrians-in-delhis-kalindi-kunj-5-injured-101797182145665.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/13/1600x900/logo/Kalindi_Kunj_1797182270681_WkAj_1797182270984_nVLy_4e5bd47a-88fc-4cec-b957-7b545910816b_kkd8.jpg"
+            }
+          ],
+          "published": "2026-12-13T18:39:52.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.85,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/electric-taxi-hits-multiple-vehicles-pedestrians-in-delhis-kalindi-kunj-5-hurt-12458980#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/faov9tozo_electric-taxu-kalindi-kunj_625x300_14_December_26.jpeg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “5 Injured As Electric Taxi Loses Control, Hits Vehicles, Pedestrians In Delhi”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "India's SpiceJet names SRGA & Co as new auditor in race to file results, raise cash",
+          "display": "India's SpiceJet names SRGA & Co as new auditor in race to file results, raise cash",
+          "original": "India's SpiceJet names SRGA & Co as new auditor in race to file results, raise cash",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "India's SpiceJet names SRGA & Co as new auditor in race to file results, raise cash",
+                "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeGdzOVhQbDNTTkpQcklCMTlHS2FSRzFkUFl2TklhekIyXzRralZSNUVQWFkyNjRZUkttU2MzZGNHZHctaEpZRkh6Mk9LbDJGbGRfVlJ1RjBFenpCN3FKbnlvdE9TRzlMT0RSalhEckpGdFY0TkpWTy1iYVZNMkZfbkZHcmlBSzVpS0Y5aXJvWTlMeVFWb1hLMVJtekNscUc2bUQxc0ZJRHZoUjlrUERNVTdxd3A2UW9pUEE?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "SpiceJet names SRGA & Co. as new auditor in race to file results, raise cash",
+                "link": "https://www.thehindu.com/business/spicejet-names-srga-co-as-new-auditor-in-race-to-file-results-raise-cash/article71811825.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Hindu",
+          "sourceNames": [
+            "Reuters",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeGdzOVhQbDNTTkpQcklCMTlHS2FSRzFkUFl2TklhekIyXzRralZSNUVQWFkyNjRZUkttU2MzZGNHZHctaEpZRkh6Mk9LbDJGbGRfVlJ1RjBFenpCN3FKbnlvdE9TRzlMT0RSalhEckpGdFY0TkpWTy1iYVZNMkZfbkZHcmlBSzVpS0Y5aXJvWTlMeVFWb1hLMVJtekNscUc2bUQxc0ZJRHZoUjlrUERNVTdxd3A2UW9pUEE?oc=5",
+          "summary": "The carrier has said the trading suspension threatens a planned fundraise of up to ₹5,500 crore that it needs to survive",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The carrier has said the trading suspension threatens a planned fundraise of up to ₹5,500 crore that it needs to survive",
+            "SpiceJet said the appointment of SRGA & Co. as statutory auditor takes effect on December 13 and will continue until the company’s next annual general meeting, subject to approval by members that the company did not specify.",
+            "SpiceJet said it had received no notice from the regulator."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "In India’s cut-throat aviation market, Kingfisher Airlines, Jet Airways and Go First have collapsed, leaving IndiGo and Air India carrying more than 90% of domestic passengers.",
+              "SpiceJet auditor Kalyaniwalla & Mistry LLP resigned on December 5, citing a persistent inability to obtain sufficient audit evidence.",
+              "It had said it was unable to give an opinion on SpiceJet’s annual financial statements or determine whether it was appropriate to prepare its accounts on a going-concern basis."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeGdzOVhQbDNTTkpQcklCMTlHS2FSRzFkUFl2TklhekIyXzRralZSNUVQWFkyNjRZUkttU2MzZGNHZHctaEpZRkh6Mk9LbDJGbGRfVlJ1RjBFenpCN3FKbnlvdE9TRzlMT0RSalhEckpGdFY0TkpWTy1iYVZNMkZfbkZHcmlBSzVpS0Y5aXJvWTlMeVFWb1hLMVJtekNscUc2bUQxc0ZJRHZoUjlrUERNVTdxd3A2UW9pUEE?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/business/spicejet-names-srga-co-as-new-auditor-in-race-to-file-results-raise-cash/article71811825.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/8hm0gd/article71811826.ece/alternates/LANDSCAPE_1200/2026-12-10T082418Z_1407995015_RC2W4PATRX8I_RTRMADP_3_SPICEJET-INDIA-MARKET.JPG"
+            }
+          ],
+          "published": "2026-12-14T01:00:47.000Z",
+          "topic": "world",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/business/spicejet-names-srga-co-as-new-auditor-in-race-to-file-results-raise-cash/article71811825.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/8hm0gd/article71811826.ece/alternates/LANDSCAPE_1200/2026-12-10T082418Z_1407995015_RC2W4PATRX8I_RTRMADP_3_SPICEJET-INDIA-MARKET.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India's SpiceJet names SRGA & Co as new auditor in race to file results, raise cash”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "RSS chief Mohan Bhagwat calls India a Hindu nation, urges social unity",
+          "display": "RSS chief Mohan Bhagwat calls India a Hindu nation, urges social unity",
+          "original": "RSS chief Mohan Bhagwat calls India a Hindu nation, urges social unity",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "RSS chief Mohan Bhagwat calls India a Hindu nation, urges social unity",
+                "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRE1LMV9LQjNKc1A2UXZOeTFqaWFvZFFGQ1hObXEtTlJfc0FENnNSZUs3ajJ6TmlKYzhfbkdMdnZ4TERHbndJaG9CeVFQS1R5b0paV3lmbG1vVEhaN2FzN09INHAwcGpVMkU0WmZyeGNOY1dSejlrcEdxbkRMbFQwR0pFRWhsbXZDX2dQNW1TWVNWLVFyckRhU29RWFJOdFo3NndCU21uX2pEdl9idXdMZ2Q3dnFQSjZ1NjNN0gHAAUFVX3lxTE1ueS05T1Jzb2JjSVN4WDZfemRrcjV4Y2xNOExfYzdOZkFzSnBxNDFtX0MzSkM4bDdZV2Z3c2piSUMzelpKQ3JWYm9IYWFXQW5IcWlMeU5nbk41RXlxVVNUWmlOdlJhc1JtTndjMFQ0X1Y5NUljdWNTXzNzdDZYODRhODYwalRwTzVWYWNVVDA2R3QtSktzQWFkWF92d3ZkWC0yR0tYQTNfRDNUQi1wcy1zU0VJWXR6ZHNHQkxOMHZrbQ?oc=5",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Need to strengthen Hindu society to make 'Hindu nation' India capable of guiding world: RSS chief Bhagwat",
+                "link": "https://www.deccanherald.com/india/bihar/need-to-strengthen-hindu-society-to-make-hindu-nation-india-capable-of-guiding-world-rss-chief-bhagwat-4252849",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · Deccan Herald",
+          "sourceNames": [
+            "India Today",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRE1LMV9LQjNKc1A2UXZOeTFqaWFvZFFGQ1hObXEtTlJfc0FENnNSZUs3ajJ6TmlKYzhfbkdMdnZ4TERHbndJaG9CeVFQS1R5b0paV3lmbG1vVEhaN2FzN09INHAwcGpVMkU0WmZyeGNOY1dSejlrcEdxbkRMbFQwR0pFRWhsbXZDX2dQNW1TWVNWLVFyckRhU29RWFJOdFo3NndCU21uX2pEdl9idXdMZ2Q3dnFQSjZ1NjNN0gHAAUFVX3lxTE1ueS05T1Jzb2JjSVN4WDZfemRrcjV4Y2xNOExfYzdOZkFzSnBxNDFtX0MzSkM4bDdZV2Z3c2piSUMzelpKQ3JWYm9IYWFXQW5IcWlMeU5nbk41RXlxVVNUWmlOdlJhc1JtTndjMFQ0X1Y5NUljdWNTXzNzdDZYODRhODYwalRwTzVWYWNVVDA2R3QtSktzQWFkWF92d3ZkWC0yR0tYQTNfRDNUQi1wcy1zU0VJWXR6ZHNHQkxOMHZrbQ?oc=5",
+          "summary": "Mohan Bhagwat addressed RSS volunteers in Muzaffarpur and called for an organised Hindu society.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Mohan Bhagwat addressed RSS volunteers in Muzaffarpur and called for an organised Hindu society.",
+            "RSS chief Mohan Bhagwat has described India as one of the world's most trusted nations, saying its culture is rooted in the welfare of all — even its enemies.",
+            "The RSS chief argued that excessive materialism and individualism had pushed the world towards destruction, while India's traditional philosophy emphasised collective welfare."
+          ],
+          "readFrom": "India Today",
+          "more": [
+            [
+              "The RSS chief said India's development depended on strengthening and organising Hindu society, adding that nation-building could not be left to the efforts of individuals alone.",
+              "Bhagwat said several countries were attempting to emulate the American way of life, but building a civilisation and culture like India's would require far greater resources.",
+              "He said the RSS had expanded over the years and its next task was to organise society and involve every individual in nation-building."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRE1LMV9LQjNKc1A2UXZOeTFqaWFvZFFGQ1hObXEtTlJfc0FENnNSZUs3ajJ6TmlKYzhfbkdMdnZ4TERHbndJaG9CeVFQS1R5b0paV3lmbG1vVEhaN2FzN09INHAwcGpVMkU0WmZyeGNOY1dSejlrcEdxbkRMbFQwR0pFRWhsbXZDX2dQNW1TWVNWLVFyckRhU29RWFJOdFo3NndCU21uX2pEdl9idXdMZ2Q3dnFQSjZ1NjNN0gHAAUFVX3lxTE1ueS05T1Jzb2JjSVN4WDZfemRrcjV4Y2xNOExfYzdOZkFzSnBxNDFtX0MzSkM4bDdZV2Z3c2piSUMzelpKQ3JWYm9IYWFXQW5IcWlMeU5nbk41RXlxVVNUWmlOdlJhc1JtTndjMFQ0X1Y5NUljdWNTXzNzdDZYODRhODYwalRwTzVWYWNVVDA2R3QtSktzQWFkWF92d3ZkWC0yR0tYQTNfRDNUQi1wcy1zU0VJWXR6ZHNHQkxOMHZrbQ?oc=5",
+              "source": "India Today",
+              "feedImage": null,
+              "article": "https://www.indiatoday.in/india/story/mohan-bhagwat-india-hindu-nation-organised-society-muzaffarpur-3060499-2026-12-14"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/mohan-bhagwat-india-hindu-nation-organised-society-muzaffarpur-3060499-2026-12-14?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/mohan-bhagwat-14544123-16x9_0.jpg?VersionId=lvsNzf.j0p3qGUu6ncqEtuvNKGQWJwmP"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/bihar/need-to-strengthen-hindu-society-to-make-hindu-nation-india-capable-of-guiding-world-rss-chief-bhagwat-4252849",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-13/6afliulb/file883h2j49n7ni0vuwf7l.jpg"
+            }
+          ],
+          "published": "2026-12-14T01:55:26.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/mohan-bhagwat-india-hindu-nation-organised-society-muzaffarpur-3060499-2026-12-14?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/mohan-bhagwat-14544123-16x9_0.jpg?VersionId=lvsNzf.j0p3qGUu6ncqEtuvNKGQWJwmP",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “RSS chief Mohan Bhagwat calls India a Hindu nation, urges social unity”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "PM Modi meets his UK counterpart Andy Burnham in Miami ahead of G20 meeting",
+          "display": "PM Modi meets his UK counterpart Andy Burnham in Miami ahead of G20 meeting",
+          "original": "PM Modi meets his UK counterpart Andy Burnham in Miami ahead of G20 meeting",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "PM Modi meets his UK counterpart Andy Burnham in Miami ahead of G20 meeting",
+                "link": "https://www.deccanherald.com/india/pm-modi-meets-his-uk-counterpart-andy-burnham-in-miami-ahead-of-g20-meeting-4253175",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "UK’s Andy Burnham arrives at G20 in Miami with AI aims, challenge to Putin",
+                "link": "https://www.scmp.com/news/world/united-states-canada/article/3377920/uks-andy-burnham-arrives-g20-miami-ai-aims-challenge-putin",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "South China Morning Post · Deccan Herald",
+          "sourceNames": [
+            "South China Morning Post",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Alibaba Group",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "HK",
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/pm-modi-meets-his-uk-counterpart-andy-burnham-in-miami-ahead-of-g20-meeting-4253175",
+          "summary": "G20 Leaders Summit: British Prime Minister Andy Burnham met Narendra Modi in Miami on Sunday, discussing the Free Trade Agreement and a potential visit to India.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "G20 Leaders Summit: British Prime Minister Andy Burnham met Narendra Modi in Miami on Sunday, discussing the Free Trade Agreement and a potential visit to India.",
+            "Following the meeting, Burnham told reporters that the two leaders shared a common understanding and had a good rapport.",
+            "Asked when he would visit India, Burnham said he had received an invitation and \"I'll be there as soon as I can\"."
+          ],
+          "readFrom": "Deccan Herald",
+          "more": [
+            [
+              "Modi arrived here Sunday afternoon to participate in the G20 Leaders' Summit hosted by US President Donald Trump."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-14/w4x7oaoc/file88w1hkh9a7cdocjcqto.jpg",
+          "sources": [
+            {
+              "link": "https://www.scmp.com/news/world/united-states-canada/article/3377920/uks-andy-burnham-arrives-g20-miami-ai-aims-challenge-putin",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/14/25516713-5d7d-4a1f-b45e-6831eb574107_0053654b.jpg?itok=UNWmNyfG&v=1797199262"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/pm-modi-meets-his-uk-counterpart-andy-burnham-in-miami-ahead-of-g20-meeting-4253175",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-14/w4x7oaoc/file88w1hkh9a7cdocjcqto.jpg"
+            }
+          ],
+          "published": "2026-12-14T01:34:27.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "photo": {
+            "path": "work/photos/india/photo-india-8.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/united-states-canada/article/3377920/uks-andy-burnham-arrives-g20-miami-ai-aims-challenge-putin",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/14/25516713-5d7d-4a1f-b45e-6831eb574107_0053654b.jpg?itok=UNWmNyfG&v=1797199262",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi meets his UK counterpart Andy Burnham in Miami ahead of G20 meeting”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Asansol Coal Mine Blast: 2 Dead, Nearly 60 Still Feared Trapped; High Carbon Monoxide Levels Hamper Rescue Ops",
+          "files": [
+            "data/editions/2026-12-14/india/1/slide-1.jpg",
+            "data/editions/2026-12-14/india/1/slide-2.jpg",
+            "data/editions/2026-12-14/india/1/slide-3.jpg",
+            "data/editions/2026-12-14/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/india/1/alt.json",
+          "caption": "data/editions/2026-12-14/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Microsoft Azure global outage: IndiGo faces flight disruptions",
+          "files": [
+            "data/editions/2026-12-14/india/2/slide-1.jpg",
+            "data/editions/2026-12-14/india/2/slide-2.jpg",
+            "data/editions/2026-12-14/india/2/slide-3.jpg",
+            "data/editions/2026-12-14/india/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/india/2/alt.json",
+          "caption": "data/editions/2026-12-14/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Mobile Internet Suspended In Udaipur City For A Day After Violence",
+          "files": [
+            "data/editions/2026-12-14/india/3/slide-1.jpg",
+            "data/editions/2026-12-14/india/3/slide-2.jpg",
+            "data/editions/2026-12-14/india/3/slide-3.jpg",
+            "data/editions/2026-12-14/india/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/india/3/alt.json",
+          "caption": "data/editions/2026-12-14/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "5 Injured As Electric Taxi Loses Control, Hits Vehicles, Pedestrians In Delhi",
+          "files": [
+            "data/editions/2026-12-14/india/4/slide-1.jpg",
+            "data/editions/2026-12-14/india/4/slide-2.jpg",
+            "data/editions/2026-12-14/india/4/slide-3.jpg",
+            "data/editions/2026-12-14/india/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/india/4/alt.json",
+          "caption": "data/editions/2026-12-14/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "India's SpiceJet names SRGA & Co as new auditor in race to file results, raise cash",
+          "files": [
+            "data/editions/2026-12-14/india/5/slide-1.jpg",
+            "data/editions/2026-12-14/india/5/slide-2.jpg",
+            "data/editions/2026-12-14/india/5/slide-3.jpg",
+            "data/editions/2026-12-14/india/5/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/india/5/alt.json",
+          "caption": "data/editions/2026-12-14/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "RSS chief Mohan Bhagwat calls India a Hindu nation, urges social unity",
+          "files": [
+            "data/editions/2026-12-14/india/6/slide-1.jpg",
+            "data/editions/2026-12-14/india/6/slide-2.jpg",
+            "data/editions/2026-12-14/india/6/slide-3.jpg",
+            "data/editions/2026-12-14/india/6/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/india/6/alt.json",
+          "caption": "data/editions/2026-12-14/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "PM Modi meets his UK counterpart Andy Burnham in Miami ahead of G20 meeting",
+          "files": [
+            "data/editions/2026-12-14/india/7/slide-1.jpg",
+            "data/editions/2026-12-14/india/7/slide-2.jpg",
+            "data/editions/2026-12-14/india/7/slide-3.jpg",
+            "data/editions/2026-12-14/india/7/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/india/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/india/7/alt.json",
+          "caption": "data/editions/2026-12-14/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Former Canadian Prime Minister Paul Martin Dies At 88",
+          "display": "Former Canadian Prime Minister Paul Martin Dies At 88",
+          "original": "Former Canadian Prime Minister Paul Martin Dies At 88",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Former Canadian Prime Minister Paul Martin Dies At 88",
+                "link": "https://www.ndtv.com/world-news/former-canadian-prime-minister-paul-martin-dies-at-88-12459608#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Economic Times",
+                "title": "Former Canadian Prime Minister Paul Martin, who helped create the G20, dies at 88",
+                "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxPODkyUFFtU0syTEFLLURWakdmakxjY0ZxUmMza2tSNHMyVzFWR0t1OTQ5Qjg2VmxlazVfZDllRnFKSnlHSHdmblpFenZNblFUQUptVl9HVTAwRjdhZ2hMbnRQTU5rRXFoVmZtNkt5TFJNekRjT0dYbzltMDBNVHZxc3pXRENnSTVVcDZ2ZU9XMnk0VnN4X3M2eEJmY3VwY0VOdm1nUDhXTW9nYmJacmxWS3dvYlk4UTA3eEw2emdBeWFPaUxnSXpKeC1mbWJ2TmNfeXYwU0EtNXloSnh4MjBKV0RLNEhsTWhEVjdWbHJldTBvZnpoaTVRNEFMYVJsbUlQeGNHcnV0WDdZSlpfYnpCd0ZaaFBUem9nOUU2QTNiTkpkZzBHbWFrYWV5Z3cxMkpiSEwwVjdiYlUzc0Zzb08tUjUzSlRFZ0MyWi1TMGltaXJhSnJWRlBRQXk0Q0tKcTDSAfsBQVVfeXFMT3lWOFJBVEFaeUlLUXNSWUEzek12UjRkVUtHdExTRDY4a0RMSGYybUNHcVpqSDh4TVdITFR5ZTlBYTNvVWZwMHRWamlSOUd0clVOaU9ESmpwXzZlZjUwclBVaFpHX2l1R1pCaUQ3eGt4a21uYVRKYk9EYU91MTJ4cTdRY0ppajBmVl9DdkYtaGJPeGhfQ0Y1RE9TNEFILUlyMl9PZnZMcVBlRVVtOUVzZWJQYmRkWmttWHgyQnQ0UHNUam5uMkZtWnVpNGNtZ2FfTFg5bmJIcUp1ZUpTM19menFkUEEtdDI1c1gtQ2RpZjdoOWVOUHJjZWZURzA?oc=5",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Former Canadian Prime Minister and G20 pioneer Paul Martin dies at 88",
+                "link": "https://www.aljazeera.com/news/2026/12/14/former-canadian-prime-minister-and-g20-pioneer-paul-martin-dies-at-88?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Guardian",
+                "title": "Paul Martin, former Canadian PM and ‘father of G20’, dies aged 88",
+                "link": "https://www.theguardian.com/world/2026/dec/14/paul-martin-former-canadia-pm-father-of-g20-dies-aged-88",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "BBC News",
+                "title": "Canada's former Prime Minister Paul Martin dies aged 88",
+                "link": "https://www.bbc.co.uk/news/articles/cwj3kdx61ln8o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Former Canadian Prime Minister Paul Martin dies at 88",
+                "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMWI2NEExMWV0V0czOVI5cGsxMTRDU1MyREZGS1BPVFFJRTdkTTh3X2cwRUQ3ajd5cklnWm9mNWNlc0JFWVg3eGdJSEdFSVR6ck1pdmJLR3hTc0pfOUZYS0JEUG9sZV9vYUY1MnJqTFhtQk9zNDM4LUJaVGhCQ0RTXzBockNaSXctbjlkOUxoeHJuY1JOM1RLOE1MOURid1E?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Paul Martin, Canada’s 21st prime minister, dies at 88",
+                "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPOTNaeDM4NjVUMzRrRDEyV2FZTzA0a0FidEdJVG1FVUZhQzZYcDFIY1lEQlhxbHg1WUQtWkVSaVYzOUQ5bjdwR2RtQzF2Z0U1QVEzSFp2Z1lhSW5hTlVGWkR4VmRQVkd5V1NpQmszcFdrZVdEcVR6OFBkMnpaQmQyVkV4V1AwZW5wOG1BSjVIZ0FXT19DbGxBdDVCWFRCYnJaNkxrQk1TU0pxWnBZdC1SRWI1aDZfMXg4cDU3M3o1b9IBxgFBVV95cUxPak1KR01HM0NabWdSaVY1OENjeUFIYjJNYkN2MVN0bHJFd0NZTUxxQW5HS3JNZmJnRm9oT2VzQkRrWEtESHFwbTg1ZTN4S3NOSmoyS3RuZXdtQUFqVEQ5bm1YVW5MU2FxSkF5b0ZQODZ2U19BeTJpWVAxbFFRd3RVaHBiaGF5SV9INUpBSXhLV2Vwa3YwcERoS2l4LU93c0I2c1RCSTIwMDlZMnp0VEp0MDJkSWx6RG9zazUtUG0yODZrN1F2Z1E?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Former Canadian Prime Minister Paul Martin dies at 88, his sons say",
+                "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxONVpVR2xRNF9SWU91LWhhZlhpVE1jOGM2R0xkU3pHTGJZS0h3QlJFWF9FOVVtbDMtMXNLYnpzT0F6OFVYU0lQQ0NEcmpRbnZLdE05UUZZcWN2T1E5ZDVxdGEtcUdOLVh4ZXROb1RnbG4tck0yWHFaT2tpUFpDV3Y0TG9GTWdjSDRQYlJSVEJEX0JKc0pOYWRaSA?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; The Guardian reports it as somebody’s claim: “Paul Martin, former Canadian PM and ‘father of G20’, dies aged 88”.",
+              "NDTV and Reuters carry the same sentence word for word — probably one agency report, so that is one source, not 2."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · Reuters · AP News",
+          "sourceNames": [
+            "BBC News",
+            "Reuters",
+            "AP News",
+            "Al Jazeera",
+            "The Guardian",
+            "The Indian Express",
+            "The Economic Times"
+          ],
+          "corroboration": 7,
+          "republishers": [
+            "The Straits Times",
+            "South China Morning Post",
+            "NDTV"
+          ],
+          "owners": [
+            "BBC (licence fee)",
+            "Thomson Reuters (Trust Principles)",
+            "AP (member cooperative)",
+            "Government of Qatar",
+            "Scott Trust",
+            "Indian Express Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 7,
+          "countries": [
+            "GB",
+            "US",
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "trust",
+            "cooperative",
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.ndtv.com/world-news/former-canadian-prime-minister-paul-martin-dies-at-88-12459608#publisher=newsstand",
+          "summary": "Prime Minister Mark Carney said Martin \"was devoted to his country and leaves an extraordinary legacy of public service\".",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Prime Minister Mark Carney said Martin \"was devoted to his country and leaves an extraordinary legacy of public service\".",
+            "Paul Martin, who served as the 21st prime minister of Canada from 2003 to 2006, has died aged 88, his family says.",
+            "Martin's three sons and his wife Sheila said their goodbyes as a family, according to a statement they released that spoke of his love for Canada."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "Martin is most known for his work on the budget, indigenous issues and the legalisation of same-sex marriage.",
+              "A member of the Liberal Party, he led a minority Parliament from 2004 to 2006.",
+              "He had also served as finance minister, where he was credited for eliminating the federal deficit and creating a budget surplus as a fiscal conservative."
+            ]
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-12/iy10h8k52_paul-martin_625x300_14_December_26.jpeg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cwj3kdx61ln8o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0443/live/49752f90-f75a-11f1-b627-5d0a472f14c5.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQMWI2NEExMWV0V0czOVI5cGsxMTRDU1MyREZGS1BPVFFJRTdkTTh3X2cwRUQ3ajd5cklnWm9mNWNlc0JFWVg3eGdJSEdFSVR6ck1pdmJLR3hTc0pfOUZYS0JEUG9sZV9vYUY1MnJqTFhtQk9zNDM4LUJaVGhCQ0RTXzBockNaSXctbjlkOUxoeHJuY1JOM1RLOE1MOURid1E?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxONVpVR2xRNF9SWU91LWhhZlhpVE1jOGM2R0xkU3pHTGJZS0h3QlJFWF9FOVVtbDMtMXNLYnpzT0F6OFVYU0lQQ0NEcmpRbnZLdE05UUZZcWN2T1E5ZDVxdGEtcUdOLVh4ZXROb1RnbG4tck0yWHFaT2tpUFpDV3Y0TG9GTWdjSDRQYlJSVEJEX0JKc0pOYWRaSA?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/14/former-canadian-prime-minister-and-g20-pioneer-paul-martin-dies-at-88?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-14T01:57:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 23.35,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cwj3kdx61ln8o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/0443/live/49752f90-f75a-11f1-b627-5d0a472f14c5.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Former Canadian Prime Minister Paul Martin Dies At 88”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Israel's Eisenkot expected to meet Trump in Florida this month, officials say",
+          "display": "Israel's Eisenkot expected to meet Trump in Florida this month, officials say",
+          "original": "Israel's Eisenkot expected to meet Trump in Florida this month, officials say",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Israel's Eisenkot expected to meet Trump in Florida this month, officials say",
+                "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZHZRajF3eml6QUxuZ2szcXRYUGFud0lLcVRyXzdUZXZ3NVVqOWFaelhRRkVVV29qTXJ2b1ZPd2tESDdCZXlnTWlwUEZlRUdtVy1OWHRQRXF0V2NsWFZCS3I4MFIxV1YyVDFPYjR1QmJxWVdGUzA4QlFwMXFqdzNrZS10Q1V1UHBGeW03NGZxYjM0YUV6S3hEQ3BtY0gtMk1uTG83SkNveWdHTTlYUkkzWDljb0M?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "France 24",
+                "title": "Israel's Eisenkot expected to meet Trump in Florida later this month",
+                "link": "https://www.france24.com/en/middle-east/20261213-israel-s-eisenkot-expected-to-meet-trump-in-florida-later-this-month",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Trump will host new Israeli PM Eisenkot for talks in Florida, officials say",
+                "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPR01xaUJkai1Vc3Z6dF9tMy1yZG5BUEhrRkZLUjdWbnZ4ZG55d25taE5lN1hBcWZzbFpJUW9VQzZVTmVQRmUzNmFxZXBZY2J4VFVGUF85dTlFczBLVVloRTNlY29PLU9wbnVwZW5iMVJIcjJNaDByX1NLM0VHdV9VWktUMGVLMVdOTEtrOEVsQjdzcmlxUjVxcHRjb2tZdw?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Trump will host new Israeli PM Eisenkot for upcoming talks in Florida",
+                "link": "https://www.straitstimes.com/world/united-states/trump-will-host-new-israeli-pm-eisenkot-for-upcoming-talks-in-florida",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Israel’s Eisenkot expected to meet Trump in Florida this month, official says",
+                "link": "https://www.scmp.com/news/world/middle-east/article/3377916/israels-eisenkot-expected-meet-trump-florida-month-official-says",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; France 24 states it as fact: “Israel's Eisenkot expected to meet Trump in Florida later this month”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · AP News · France 24",
+          "sourceNames": [
+            "Reuters",
+            "AP News",
+            "France 24",
+            "The Straits Times",
+            "South China Morning Post"
+          ],
+          "corroboration": 5,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "AP (member cooperative)",
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 5,
+          "countries": [
+            "GB",
+            "US",
+            "FR",
+            "SG",
+            "HK"
+          ],
+          "fundings": [
+            "trust",
+            "cooperative",
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZHZRajF3eml6QUxuZ2szcXRYUGFud0lLcVRyXzdUZXZ3NVVqOWFaelhRRkVVV29qTXJ2b1ZPd2tESDdCZXlnTWlwUEZlRUdtVy1OWHRQRXF0V2NsWFZCS3I4MFIxV1YyVDFPYjR1QmJxWVdGUzA4QlFwMXFqdzNrZS10Q1V1UHBGeW03NGZxYjM0YUV6S3hEQ3BtY0gtMk1uTG83SkNveWdHTTlYUkkzWDljb0M?oc=5",
+          "summary": "Israeli Prime Minister Gadi Eisenkot is expected to meet US President Donald Trump in Florida in the week after December 20, according to a senior Israeli official.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Israeli Prime Minister Gadi Eisenkot is expected to meet US President Donald Trump in Florida in the week after December 20, according to a senior Israeli official.",
+            "The meeting would be the first between Trump and Eisenkot since the former Israeli military chief of staff became prime minister on Thursday after winning parliamentary approval for a fragile minority government.",
+            "The meeting offers the leaders the chance to discuss Iran, the situation in Gaza and other issues."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Trump will take a break from his Christmas holiday to host Eisenkot for the talks at his Mar-a-Lago resort in Palm Beach, Florida.",
+              "The official who confirmed the meeting was not authorised to comment publicly and spoke on condition of the anonymity.",
+              "Eisenkot became Israel’s prime minister last week after the Knesset approved his minority government in a 58–50 confidence vote with 11 abstentions."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZHZRajF3eml6QUxuZ2szcXRYUGFud0lLcVRyXzdUZXZ3NVVqOWFaelhRRkVVV29qTXJ2b1ZPd2tESDdCZXlnTWlwUEZlRUdtVy1OWHRQRXF0V2NsWFZCS3I4MFIxV1YyVDFPYjR1QmJxWVdGUzA4QlFwMXFqdzNrZS10Q1V1UHBGeW03NGZxYjM0YUV6S3hEQ3BtY0gtMk1uTG83SkNveWdHTTlYUkkzWDljb0M?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPR01xaUJkai1Vc3Z6dF9tMy1yZG5BUEhrRkZLUjdWbnZ4ZG55d25taE5lN1hBcWZzbFpJUW9VQzZVTmVQRmUzNmFxZXBZY2J4VFVGUF85dTlFczBLVVloRTNlY29PLU9wbnVwZW5iMVJIcjJNaDByX1NLM0VHdV9VWktUMGVLMVdOTEtrOEVsQjdzcmlxUjVxcHRjb2tZdw?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.france24.com/en/middle-east/20261213-israel-s-eisenkot-expected-to-meet-trump-in-florida-later-this-month",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/af032f90-f586-11f1-bab9-efe0e62d6892/w:1024/p:16x9/AP26344572725178.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/trump-will-host-new-israeli-pm-eisenkot-for-upcoming-talks-in-florida",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-14T01:32:02.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 13.05,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/middle-east/20261213-israel-s-eisenkot-expected-to-meet-trump-in-florida-later-this-month",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/af032f90-f586-11f1-bab9-efe0e62d6892/w:1024/p:16x9/AP26344572725178.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Israel's Eisenkot expected to meet Trump in Florida this month, officials say”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "BP sells North Sea business to Serica Energy in deal worth up to $3.6 billion",
+          "display": "BP sells North Sea business to Serica Energy in deal worth up to $3.6 billion",
+          "original": "BP sells North Sea business to Serica Energy in deal worth up to $3.6 billion",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "BP sells North Sea business to Serica Energy in deal worth up to $3.6 billion",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZTF2MUI4cmFDR01hWDJNVHJUcU9VejA0ZVpIMmM5cDZfSjVCX1JobzV0ZDVwcXBoTzU2X2FVUjRLRGg4Mkw4OGJsWjV0YW56bERXQkVhT1I0ZGRTM3JZYnhLVnN6ekNydG1mckpKdDBpUzlFU2xOYmtXS045TlVSeE9uTDR3bUV2U2tDTDgtT0lBM2lwWWJ4S2l6RVd2Sk5LWkd6WURRVVB0MkdVeXJRcDU1TWMzUEp1M0x3ZFJzLVRjM3BoN09CclNlMm0?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "World Oil",
+                "title": "bp agrees to sell North Sea business to Serica Energy for up to $3.6 billion",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQU1ocjBBUFFnTVY0bzlCMG44SmtEN3kwN0FpNklUN1Y0MnEzYnRWYTc3cDE4X3ZVb0NPNFRkWkFhSnRuS2xtcmpyZWxoamlaNzhuT1hKQ21VWG9OQl9zdmt4dDJHTlVjV1VuWlVLYUlVZU5MV0d4cm5wUzhlMUpJYzNHR0RqLXl4RU9GbXdFMFBUa1A2V2FfNE12TDU1MmRjcmRqcm9IY21JTElyNVhmQVJOZXF5RmJh?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "investingLive",
+                "title": "BP sells UK North Sea business to Serica for up to $3.6 billion, ending a six-decade run",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQaGE0SWNYY0VTaWhtYTM0UVI4VU1na0ZyVUg0djE3SmhwdUpOTEctQUw2d1ZEVXljam9SMkxXbklGWkZIWk5VVnlOdFRoYlk2bHNISmZCWFNYNV9IOHRBWkdZNXQ2TDlLVURZcTVMdEk2aGlLYW5hdjJzSDg1aUVsbS1sN2xHVU1yOFU3aS1mbTV0T2dzMHhoSjFSbDlSazdkQ0xUYUVBajRHdk81OVdma2poMThVT3pEUl83cQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Investing.com",
+                "title": "BP to sell North Sea business to Serica Energy for up to $3.6 bln",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOR1hxZE5mRGN5N05hLTQ2WU9XNEVJOHl1Z2hwZHM3ME1GU2hWb1N4czhmOTRWR3B4MHEwajJ4RVo4X3R1cVhmQjhjREptV3RTOVc3U1M2T3l0OWZPSlFoOVFqQ2luejBjclQ5UkdzMVVDSHZ2NEhLUXRyY0NpaklRM2RzSkx2RmVQbVdIbUxkVW5wWGtta3Y3WnBnME82UXJQN0lfMVpISzFnMGxoaTQtVnZ0SkZaaVBFZEl4VQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": true,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "WSJ",
+                "title": "BP Agrees to Sell U.K. North Sea Business for Up to $3.6 Billion",
+                "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcHIwWG9OMldBLVU3bEgzTVkxZWtLTEJiTlBQUDRzTFB5RTN0eVFmT25DYWNvVjhEUDJ6MGdGVWtxSU5nbEdqR0dxS0JNSmlEWWZUanJsZWdHTEJqdnI4X25XRENiRWhrOUVQWTlJT1EzR1ZFVmFpUXJpN1o2X3FFN29JNkk1R3ltTmtWQTJkWmZFOUhnLVVxY0VWMjJOWW0tTWd0dVhQVXZxSEM5WWE4Sw?oc=5",
+                "owner": "News Corp",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · WSJ · World Oil",
+          "sourceNames": [
+            "Reuters",
+            "WSJ",
+            "World Oil",
+            "investingLive"
+          ],
+          "corroboration": 4,
+          "republishers": [
+            "Investing.com"
+          ],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "News Corp"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "US"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZTF2MUI4cmFDR01hWDJNVHJUcU9VejA0ZVpIMmM5cDZfSjVCX1JobzV0ZDVwcXBoTzU2X2FVUjRLRGg4Mkw4OGJsWjV0YW56bERXQkVhT1I0ZGRTM3JZYnhLVnN6ekNydG1mckpKdDBpUzlFU2xOYmtXS045TlVSeE9uTDR3bUV2U2tDTDgtT0lBM2lwWWJ4S2l6RVd2Sk5LWkd6WURRVVB0MkdVeXJRcDU1TWMzUEp1M0x3ZFJzLVRjM3BoN09CclNlMm0?oc=5",
+          "summary": "Serica will pay about $2.45 billion in base consideration at completion, subject to customary closing adjustments.",
+          "summaryFrom": "article",
+          "details": [
+            "Serica will pay about $2.45 billion in base consideration at completion, subject to customary closing adjustments.",
+            "It will also pay up to $1.15 billion in contingent payments tied to future production and project milestones.",
+            "The sale covers four producing assets in the UK North Sea: ETAP in the Central North Sea, and Glen Lyon, Clair and Clair Ridge West of Shetland."
+          ],
+          "readFrom": "World Oil",
+          "more": [
+            [
+              "The Andrew hub, which is due to cease production in Q1 2027, is excluded. bp launched the sale process for the business in July.",
+              "Decommissioning liabilities for the assets, with provisions of about $1.3 billion, will move to Serica.",
+              "The transaction includes about 296 MMboe of 2P reserves as of June 30, 2026, on a PRMS basis. bp expects its entitlement share of 2026 production from the business to be around 80,000 boed."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZTF2MUI4cmFDR01hWDJNVHJUcU9VejA0ZVpIMmM5cDZfSjVCX1JobzV0ZDVwcXBoTzU2X2FVUjRLRGg4Mkw4OGJsWjV0YW56bERXQkVhT1I0ZGRTM3JZYnhLVnN6ekNydG1mckpKdDBpUzlFU2xOYmtXS045TlVSeE9uTDR3bUV2U2tDTDgtT0lBM2lwWWJ4S2l6RVd2Sk5LWkd6WURRVVB0MkdVeXJRcDU1TWMzUEp1M0x3ZFJzLVRjM3BoN09CclNlMm0?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcHIwWG9OMldBLVU3bEgzTVkxZWtLTEJiTlBQUDRzTFB5RTN0eVFmT25DYWNvVjhEUDJ6MGdGVWtxSU5nbEdqR0dxS0JNSmlEWWZUanJsZWdHTEJqdnI4X25XRENiRWhrOUVQWTlJT1EzR1ZFVmFpUXJpN1o2X3FFN29JNkk1R3ltTmtWQTJkWmZFOUhnLVVxY0VWMjJOWW0tTWd0dVhQVXZxSEM5WWE4Sw?oc=5",
+              "source": "WSJ",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQU1ocjBBUFFnTVY0bzlCMG44SmtEN3kwN0FpNklUN1Y0MnEzYnRWYTc3cDE4X3ZVb0NPNFRkWkFhSnRuS2xtcmpyZWxoamlaNzhuT1hKQ21VWG9OQl9zdmt4dDJHTlVjV1VuWlVLYUlVZU5MV0d4cm5wUzhlMUpJYzNHR0RqLXl4RU9GbXdFMFBUa1A2V2FfNE12TDU1MmRjcmRqcm9IY21JTElyNVhmQVJOZXF5RmJh?oc=5",
+              "source": "World Oil",
+              "feedImage": null,
+              "article": "https://www.worldoil.com/news/2026/12/13/bp-agrees-to-sell-north-sea-business-to-serica-energy-for-up-to-3-6-billion/"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQaGE0SWNYY0VTaWhtYTM0UVI4VU1na0ZyVUg0djE3SmhwdUpOTEctQUw2d1ZEVXljam9SMkxXbklGWkZIWk5VVnlOdFRoYlk2bHNISmZCWFNYNV9IOHRBWkdZNXQ2TDlLVURZcTVMdEk2aGlLYW5hdjJzSDg1aUVsbS1sN2xHVU1yOFU3aS1mbTV0T2dzMHhoSjFSbDlSazdkQ0xUYUVBajRHdk81OVdma2poMThVT3pEUl83cQ?oc=5",
+              "source": "investingLive",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-14T02:12:45.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 12.35,
+          "articlePhotoError": "Reuters: the article declares no picture; WSJ: the article declares no picture; investingLive: the article declares no picture",
+          "photoSmall": "366×206",
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: World Oil",
+            "license": "publisher",
+            "pageUrl": "https://www.worldoil.com/news/2026/12/13/bp-agrees-to-sell-north-sea-business-to-serica-energy-for-up-to-3-6-billion/",
+            "query": "(the article)",
+            "url": "https://www.worldoil.com/media/9644/clair-ridge-platform-bp.jpg",
+            "size": "366×206",
+            "edge": 366,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “BP sells North Sea business to Serica Energy in deal worth up to $3.6 billion”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Australia vows to ‘stamp out’ antisemitism a year after deadly Bondi Beach shooting",
+          "display": "Australia vows to ‘stamp out’ antisemitism a year after deadly Bondi Beach shooting",
+          "original": "Australia vows to ‘stamp out’ antisemitism a year after deadly Bondi Beach shooting",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "France 24",
+                "title": "Australia vows to ‘stamp out’ antisemitism a year after deadly Bondi Beach shooting",
+                "link": "https://www.france24.com/en/asia-pacific/20261213-australia-antisemitism-deadly-bondi-beach-shooting",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Australia remembers Bondi Beach mass shooting a year after tragedy",
+                "link": "https://www.aljazeera.com/news/2026/12/14/australia-remembers-bondi-beach-mass-shooting-a-year-after-tragedy?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC News",
+                "title": "A year on from Bondi shooting, a divided Australia looks for hope",
+                "link": "https://www.bbc.co.uk/news/articles/c3dx1e4l99yno?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Australia remembers Bondi Beach mass shooting a year after tragedy”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · Al Jazeera · France 24",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera",
+            "France 24"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar",
+            "Government of France (France Médias Monde)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "FR"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.france24.com/en/asia-pacific/20261213-australia-antisemitism-deadly-bondi-beach-shooting",
+          "summary": "Australia must “stamp out” antisemitism, the acting prime minister said on Monday, a year after gunmen opened fire at a Hanukkah celebration at Sydney’s Bondi Beach, killing 16 people.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Australia must “stamp out” antisemitism, the acting prime minister said on Monday, a year after gunmen opened fire at a Hanukkah celebration at Sydney’s Bondi Beach, killing 16 people.",
+            "Flags flew at half-mast as rescuers gathered there at dawn to honour the victims of Australia’s worst mass shooting in decades.",
+            "Australians fly flags at half-mast, will hold a minute's silence nationwide and memorial service at Sydney Opera House."
+          ],
+          "readFrom": "Al Jazeera",
+          "more": [
+            [
+              "A minute’s silence will be held nationwide at 6:42pm local time (07:42 GMT) on Monday – the moment the first shots rang out."
+            ]
+          ],
+          "feedImage": "https://s.france24.com/media/display/73e29bf8-f734-11f1-945a-2733bb4eb9ba/w:1024/p:16x9/c8251e3cf35bb5c6b2614c72eef2cb07db8f544f.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c3dx1e4l99yno?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ff76/live/da07a8b0-f752-11f1-8195-9b194497d3ab.jpg"
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/14/australia-remembers-bondi-beach-mass-shooting-a-year-after-tragedy?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.france24.com/en/asia-pacific/20261213-australia-antisemitism-deadly-bondi-beach-shooting",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/73e29bf8-f734-11f1-945a-2733bb4eb9ba/w:1024/p:16x9/c8251e3cf35bb5c6b2614c72eef2cb07db8f544f.jpg"
+            }
+          ],
+          "published": "2026-12-14T00:38:55.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.35,
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c3dx1e4l99yno?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/ff76/live/da07a8b0-f752-11f1-8195-9b194497d3ab.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Australia vows to ‘stamp out’ antisemitism a year after deadly Bondi Beach shooting”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Australia’s Albanese calls for human control of AI amid major cyberattacks",
+          "display": "Australia’s Albanese calls for human control of AI amid major cyberattacks",
+          "original": "Australia’s Albanese calls for human control of AI amid major cyberattacks",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "Australia’s Albanese calls for human control of AI amid major cyberattacks",
+                "link": "https://www.scmp.com/news/asia/australasia/article/3377925/australias-albanese-calls-human-control-ai-amid-major-cyberattacks",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Australian prime minister urges human control of AI amid wave of cyberattacks",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPUlJlRjVGMTJfVVdyT2g4UnQ0X0JVRTJKLWgzLWFDSjA2Y0hEZU1UZzBNekNvX0w1VVpYdXQxbEp2Yzh2dERJMl8zd18xRThoNUJ4elh3RDZ4RzBIQWd4MEdWbUt6SnN0WEJHYWpTanVFSzBENFlMWkZsaHF2dHpnSkNuWlFiUWtZWjlfdF9FQnNZekVCRnFGcFpBU1I1RG0yNzB2RFVTSmY3N1JoZ3pHMmgxV2plVVhXVjZ2YWF2aGZzZk5P?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · South China Morning Post",
+          "sourceNames": [
+            "Reuters",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "HK"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/news/asia/australasia/article/3377925/australias-albanese-calls-human-control-ai-amid-major-cyberattacks",
+          "summary": "Australian Prime Minister Anthony Albanese said he had stressed the need to maintain human control over artificial intelligence during talks with leading AI executives, as a wave of cyberattacks targeted major local companies.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Australian Prime Minister Anthony Albanese said he had stressed the need to maintain human control over artificial intelligence during talks with leading AI executives, as a wave of cyberattacks targeted major local companies."
+          ],
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/14/56b158b2-bbae-4444-8b70-be684c196bf6_c2c82943.jpg?itok=CqtunT2F&v=1797209967",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPUlJlRjVGMTJfVVdyT2g4UnQ0X0JVRTJKLWgzLWFDSjA2Y0hEZU1UZzBNekNvX0w1VVpYdXQxbEp2Yzh2dERJMl8zd18xRThoNUJ4elh3RDZ4RzBIQWd4MEdWbUt6SnN0WEJHYWpTanVFSzBENFlMWkZsaHF2dHpnSkNuWlFiUWtZWjlfdF9FQnNZekVCRnFGcFpBU1I1RG0yNzB2RFVTSmY3N1JoZ3pHMmgxV2plVVhXVjZ2YWF2aGZzZk5P?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/asia/australasia/article/3377925/australias-albanese-calls-human-control-ai-amid-major-cyberattacks",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/14/56b158b2-bbae-4444-8b70-be684c196bf6_c2c82943.jpg?itok=CqtunT2F&v=1797209967"
+            }
+          ],
+          "published": "2026-12-14T00:59:35.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/world/photo-world-6.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/asia/australasia/article/3377925/australias-albanese-calls-human-control-ai-amid-major-cyberattacks",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/14/56b158b2-bbae-4444-8b70-be684c196bf6_c2c82943.jpg?itok=CqtunT2F&v=1797209967",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Australia’s Albanese calls for human control of AI amid major cyberattacks”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Jacky Liang’s killing spurs talk on anti-Asian violence: New York City mayor Mamdani",
+          "display": "Jacky Liang’s killing spurs talk on anti-Asian violence: New York City mayor Mamdani",
+          "original": "Jacky Liang’s killing spurs talk on anti-Asian violence: New York City mayor Mamdani",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Jacky Liang’s killing spurs talk on anti-Asian violence: New York City mayor Mamdani",
+                "link": "https://www.straitstimes.com/world/united-states/liang-killing-spurs-talk-on-anti-asian-violence-nyc-mayor-tells-nbc",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Liang killing spurs talk on anti-Asian violence, NYC mayor tells NBC",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWnZJcmtjeXo1T2VPajBvb2I4ZDc0WmV4UkM5cWV0dXBtTEIxTjVoSTdmci0yb1FjVVYzWFlJOU9iYXNkUnAyVFVxUEplV1NCT04zTXRuNVVvdTE2cURQaTdveDhPUUhuTjg0eHdGczE4NXBPd0xkOUxVLXIwY0dxSmZzamFnaGt0SlI4TkkxWjZGWGZOcEJWUXBXVGp0bVcxU09HMEs0S0ZwUnkxQ1E?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; Reuters reports it as somebody’s claim: “Liang killing spurs talk on anti-Asian violence, NYC mayor tells NBC”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "WesternLensman",
+              "url": "https://x.com/WesternLensman/status/2132117916162113560",
+              "page": "The Straits Times",
+              "whose": "other",
+              "video": true,
+              "seconds": 52,
+              "likes": 350,
+              "text": "Mamdani asked about Jacky Liang. Says Asian-Americans are \"being targeted on the basis of their ethnicity.\" No mention of which groups are doing all of the targeting. https://t.co/xFC7MJleIq",
+              "at": "2026-12-13T14:18:18.000Z"
+            }
+          ],
+          "link": "https://www.straitstimes.com/world/united-states/liang-killing-spurs-talk-on-anti-asian-violence-nyc-mayor-tells-nbc",
+          "summary": "He said there's no evidence suggesting that the attack was motivated by hatred, but it has “brought forth reckoning” for the community.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "He said there's no evidence suggesting that the attack was motivated by hatred, but it has “brought forth reckoning” for the community.",
+            "The death of a Chinese immigrant beaten by teenagers on a New York City subway has sparked a “far overdue conversation” about violence and harassment against Asian Americans, despite a lack of evidence the attack was motivated by hatred, New York City Mayor Zohran Mamdani said on Dec 13."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Speaking a day after another outpouring of grief and anger by Asian Americans in cities across the country, Mamdani said the death of 42-year-old chef Jie Cai Liang, also known as Jacky, underscored long-standing fears within communities in New York City and elsewhere in the United States.",
+              "Liang died from his injuries on Dec 4, several days after he was attacked on the way home from work.",
+              "Criminal charges have been filed against three New York City teenagers."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWnZJcmtjeXo1T2VPajBvb2I4ZDc0WmV4UkM5cWV0dXBtTEIxTjVoSTdmci0yb1FjVVYzWFlJOU9iYXNkUnAyVFVxUEplV1NCT04zTXRuNVVvdTE2cURQaTdveDhPUUhuTjg0eHdGczE4NXBPd0xkOUxVLXIwY0dxSmZzamFnaGt0SlI4TkkxWjZGWGZOcEJWUXBXVGp0bVcxU09HMEs0S0ZwUnkxQ1E?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/liang-killing-spurs-talk-on-anti-asian-violence-nyc-mayor-tells-nbc",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-14T01:11:15.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-7.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/liang-killing-spurs-talk-on-anti-asian-violence-nyc-mayor-tells-nbc",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/000b065e04a3ceb4dfb8bd5e0639b7e7582baa6041c0467f5687d6da368f4249?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Jacky Liang’s killing spurs talk on anti-Asian violence: New York City mayor Mamdani”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Democrats announce Philadelphia as pick for 2028 presidential convention",
+          "display": "Democrats announce Philadelphia as pick for 2028 presidential convention",
+          "original": "Democrats announce Philadelphia as pick for 2028 presidential convention",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Democrats announce Philadelphia as pick for 2028 presidential convention",
+                "link": "https://www.aljazeera.com/news/2026/12/14/democrats-announce-philadelphia-as-pick-for-2028-presidential-convention?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Democrats choose Philadelphia to host the party’s 2028 national convention",
+                "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQb1h0NmlnbGRSRUkzS1VfX3FOb1h6UDExdEJNZDhsbEQ2a2NYdEwtaFBSVXBjMWlBT3M5aGpqNmxvLUdfbWxqSUNRbWR0S2F6ZklBcUFWUmNvd01EZUk2Qk1zcS1xdmNXX0Q2YmdMSGVRalo2UWhyaUFtQTYwRnh2NkVTaGMwRUdxQ0dXdG5WVk4tcVRNUVdUeno0OUY3TXlVaWFXcDJkcHJRUloyb0Y0bThHZw?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Al Jazeera",
+          "sourceNames": [
+            "AP News",
+            "Al Jazeera"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "QA"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/12/14/democrats-announce-philadelphia-as-pick-for-2028-presidential-convention?traffic_source=rss",
+          "summary": "The Democratic National Committee said the 'diverse city' would represent the 'broad coalition' it hopes to build.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Democratic National Committee said the 'diverse city' would represent the 'broad coalition' it hopes to build.",
+            "The Democratic National Committee (DNC) has announced that its next national convention will be held in Philadelphia, Pennsylvania, ahead of the 2028 presidential race.",
+            "In a statement on Sunday, DNC chair Ken Martin cited Philadelphia’s importance to United States history as the site of the signing of the Declaration of Independence in 1776 and the Constitution in 1787."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQb1h0NmlnbGRSRUkzS1VfX3FOb1h6UDExdEJNZDhsbEQ2a2NYdEwtaFBSVXBjMWlBT3M5aGpqNmxvLUdfbWxqSUNRbWR0S2F6ZklBcUFWUmNvd01EZUk2Qk1zcS1xdmNXX0Q2YmdMSGVRalo2UWhyaUFtQTYwRnh2NkVTaGMwRUdxQ0dXdG5WVk4tcVRNUVdUeno0OUY3TXlVaWFXcDJkcHJRUloyb0Y0bThHZw?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/14/democrats-announce-philadelphia-as-pick-for-2028-presidential-convention?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-14T00:50:50.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-8.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/14/democrats-announce-philadelphia-as-pick-for-2028-presidential-convention?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AP26049031885989-1797209335.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Democrats announce Philadelphia as pick for 2028 presidential convention”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Former Canadian Prime Minister Paul Martin Dies At 88",
+          "files": [
+            "data/editions/2026-12-14/world/1/slide-1.jpg",
+            "data/editions/2026-12-14/world/1/slide-2.jpg",
+            "data/editions/2026-12-14/world/1/slide-3.jpg",
+            "data/editions/2026-12-14/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/world/1/alt.json",
+          "caption": "data/editions/2026-12-14/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Israel's Eisenkot expected to meet Trump in Florida this month, officials say",
+          "files": [
+            "data/editions/2026-12-14/world/2/slide-1.jpg",
+            "data/editions/2026-12-14/world/2/slide-2.jpg",
+            "data/editions/2026-12-14/world/2/slide-3.jpg",
+            "data/editions/2026-12-14/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/world/2/alt.json",
+          "caption": "data/editions/2026-12-14/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "BP sells North Sea business to Serica Energy in deal worth up to $3.6 billion",
+          "files": [
+            "data/editions/2026-12-14/world/3/slide-1.jpg",
+            "data/editions/2026-12-14/world/3/slide-2.jpg",
+            "data/editions/2026-12-14/world/3/slide-3.jpg",
+            "data/editions/2026-12-14/world/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/world/3/alt.json",
+          "caption": "data/editions/2026-12-14/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Australia vows to ‘stamp out’ antisemitism a year after deadly Bondi Beach shooting",
+          "files": [
+            "data/editions/2026-12-14/world/4/slide-1.jpg",
+            "data/editions/2026-12-14/world/4/slide-2.jpg",
+            "data/editions/2026-12-14/world/4/slide-3.jpg",
+            "data/editions/2026-12-14/world/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/world/4/alt.json",
+          "caption": "data/editions/2026-12-14/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "Australia’s Albanese calls for human control of AI amid major cyberattacks",
+          "files": [
+            "data/editions/2026-12-14/world/5/slide-1.jpg",
+            "data/editions/2026-12-14/world/5/slide-2.jpg",
+            "data/editions/2026-12-14/world/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/world/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/world/5/alt.json",
+          "caption": "data/editions/2026-12-14/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-6",
+          "story": "Jacky Liang’s killing spurs talk on anti-Asian violence: New York City mayor Mamdani",
+          "files": [
+            "data/editions/2026-12-14/world/6/slide-1.jpg",
+            "data/editions/2026-12-14/world/6/slide-2.jpg",
+            "data/editions/2026-12-14/world/6/slide-3.jpg",
+            "data/editions/2026-12-14/world/6/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/world/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/world/6/alt.json",
+          "caption": "data/editions/2026-12-14/caption-world-6.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-7",
+          "story": "Democrats announce Philadelphia as pick for 2028 presidential convention",
+          "files": [
+            "data/editions/2026-12-14/world/7/slide-1.jpg",
+            "data/editions/2026-12-14/world/7/slide-2.jpg",
+            "data/editions/2026-12-14/world/7/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/world/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/world/7/alt.json",
+          "caption": "data/editions/2026-12-14/caption-world-7.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Crystal Palace beat Manchester United 2-1 in Premier League relegation spar",
+          "display": "Crystal Palace beat Manchester United 2-1 in Premier League relegation spar",
+          "original": "Crystal Palace beat Manchester United 2-1 in Premier League relegation spar",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Crystal Palace beat Manchester United 2-1 in Premier League relegation spar",
+                "link": "https://www.aljazeera.com/sports/2026/12/13/crystal-palace-beat-manchester-united-2-1-in-premier-league-relegation-spar?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Manchester United’s relegation fears deepen with Palace defeat",
+                "link": "https://www.thehindu.com/sport/football/manchester-uniteds-relegation-fears-deepen-with-palace-defeat/article71811836.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · The Hindu",
+          "sourceNames": [
+            "Al Jazeera",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/sports/2026/12/13/crystal-palace-beat-manchester-united-2-1-in-premier-league-relegation-spar?traffic_source=rss",
+          "summary": "Jean-Philippe Mateta made the visitors pay for their missed chances, putting the home team ahead in the 35th minute and taking advantage of sluggish defending to double Palace's lead",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Jean-Philippe Mateta made the visitors pay for their missed chances, putting the home team ahead in the 35th minute and taking advantage of sluggish defending to double Palace's lead",
+            "Bryan Mbeumo pulled a goal back late on, but it was too little too late and leaves the 20-time English champions on 11 points, above rock-bottom Palace on goal difference alone.",
+            "They are short of firepower, chaotic at the back and bereft of confidence."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Thomas Frank's team had suffered the pain of recent late collapses against Chelsea and Aston Villa while United came into the match buoyed by a rare win over Coventry.",
+              "Mauricio Pochettino's men were missing a clutch of defenders and also the injured Matheus Cunha, who scored twice last week.",
+              "The visitors started brightly and Joshua Zirkzee wasted a golden opportunity to put his team ahead after a defensive blunder but his first touch was sloppy and he sliced his shot wide."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/sports/2026/12/13/crystal-palace-beat-manchester-united-2-1-in-premier-league-relegation-spar?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/sport/football/manchester-uniteds-relegation-fears-deepen-with-palace-defeat/article71811836.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/3g0qqc/article71811837.ece/alternates/LANDSCAPE_1200/2026-12-13T210326Z_1488195424_UP1EMCD1MHO2W_RTRMADP_3_SOCCER-ENGLAND-CRY-MUN.JPG"
+            }
+          ],
+          "published": "2026-12-13T21:29:51.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sport/football/manchester-uniteds-relegation-fears-deepen-with-palace-defeat/article71811836.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/3g0qqc/article71811837.ece/alternates/LANDSCAPE_1200/2026-12-13T210326Z_1488195424_UP1EMCD1MHO2W_RTRMADP_3_SOCCER-ENGLAND-CRY-MUN.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Crystal Palace beat Manchester United 2-1 in Premier League relegation spar”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Crystal Palace beat Manchester United 2-1 in Premier League relegation spar",
+          "files": [
+            "data/editions/2026-12-14/sports/1/slide-1.jpg",
+            "data/editions/2026-12-14/sports/1/slide-2.jpg",
+            "data/editions/2026-12-14/sports/1/slide-3.jpg",
+            "data/editions/2026-12-14/sports/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/sports/1/alt.json",
+          "caption": "data/editions/2026-12-14/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "'Zero A.D.' ends 'Hunger Games' reign ahead of 'Dunesday' clash",
+          "display": "'Zero A.D.' ends 'Hunger Games' reign ahead of 'Dunesday' clash",
+          "original": "'Zero A.D.' ends 'Hunger Games' reign ahead of 'Dunesday' clash",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "'Zero A.D.' ends 'Hunger Games' reign ahead of 'Dunesday' clash",
+                "link": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/box-office/zero-a-d-ends-hunger-games-reign-tops-us-box-office-ahead-of-dunesday-clash/articleshow/136710035.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Biblical drama 'Zero A.D.' topples 'Hunger Games' prequel at N. America box office",
+                "link": "https://www.hindustantimes.com/entertainment/hollywood/biblical-drama-zero-a-d-topples-hunger-games-prequel-at-n-america-box-office-101797197075881.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Boxoffice Pro",
+                "title": "Weekend Box Office: ZERO A.D.: THE BIRTH OF CHRIST Edges Out HUNGER GAMES For Top Spot",
+                "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOck1zRWdoZUVqLVJjTjBtQVFWSHUwT1RVc3pucVpETWlwTmx2ZWVRcU1TMVdxY1R0RGY2UThfMWktNUxGOW1JWjBBRGVzeXF3OW9GUmpVVGZJWUcxTjRVU0dYS3JnamhxZ0x4bkdCN1VLZWFGajRSTDd6c1JPZHl1enNra25zc1dzaUlGNFVUVzFRLVBWX1F3dmt3WE5JM2w0N0M4VDJvYmpPS3dwaWxJOE1LWQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "AP News",
+                "title": "On cusp of ‘Dunesday,’ ‘Zero A.D.’ ends No. 1 reign of ‘Hunger Games’ at box office",
+                "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPYnN2VGdEZDA5OFdzUVVHZjVHMkdCVHR0aXk1Q0tFcmhUblRUbmk5WWE5YWJlLWc0bVk3N0hHUjR6bWZCUk52aUJOR1RYSzdTaXRNaDQtaWJ5dE1lbm5ZN2hDYm9QekZISGNHZ2xET3dPVE05bVdnUG1yZHZqZUhCMWsyLWY5MFJxZWdTRWhPMFhNQW5xeFE?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Boxoffice Pro · Hindustan Times",
+          "sourceNames": [
+            "AP News",
+            "Boxoffice Pro",
+            "Hindustan Times",
+            "Times of India"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/box-office/zero-a-d-ends-hunger-games-reign-tops-us-box-office-ahead-of-dunesday-clash/articleshow/136710035.cms",
+          "summary": "Ultimately, though, both Warner Bros. and The Walt Disney Co. elected to stick with their dates, opening a small pre-\"Dunesday\" window.",
+          "summaryFrom": "article",
+          "details": [
+            "Ultimately, though, both Warner Bros. and The Walt Disney Co. elected to stick with their dates, opening a small pre-\"Dunesday\" window."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://static.toiimg.com/photo/msid-136710270,imgsize-293675.cms",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPYnN2VGdEZDA5OFdzUVVHZjVHMkdCVHR0aXk1Q0tFcmhUblRUbmk5WWE5YWJlLWc0bVk3N0hHUjR6bWZCUk52aUJOR1RYSzdTaXRNaDQtaWJ5dE1lbm5ZN2hDYm9QekZISGNHZ2xET3dPVE05bVdnUG1yZHZqZUhCMWsyLWY5MFJxZWdTRWhPMFhNQW5xeFE?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOck1zRWdoZUVqLVJjTjBtQVFWSHUwT1RVc3pucVpETWlwTmx2ZWVRcU1TMVdxY1R0RGY2UThfMWktNUxGOW1JWjBBRGVzeXF3OW9GUmpVVGZJWUcxTjRVU0dYS3JnamhxZ0x4bkdCN1VLZWFGajRSTDd6c1JPZHl1enNra25zc1dzaUlGNFVUVzFRLVBWX1F3dmt3WE5JM2w0N0M4VDJvYmpPS3dwaWxJOE1LWQ?oc=5",
+              "source": "Boxoffice Pro",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/hollywood/biblical-drama-zero-a-d-topples-hunger-games-prequel-at-n-america-box-office-101797197075881.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2025/07/20/1600x900/logo/hollywood_1753008115803_1753008127492.jpeg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/box-office/zero-a-d-ends-hunger-games-reign-tops-us-box-office-ahead-of-dunesday-clash/articleshow/136710035.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136710270,imgsize-293675.cms"
+            }
+          ],
+          "published": "2026-12-13T21:35:35.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 11.25,
+          "photo": {
+            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/box-office/zero-a-d-ends-hunger-games-reign-tops-us-box-office-ahead-of-dunesday-clash/articleshow/136710035.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136710270,imgsize-293675.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “'Zero A.D.' ends 'Hunger Games' reign ahead of 'Dunesday' clash”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "'Zero A.D.' ends 'Hunger Games' reign ahead of 'Dunesday' clash",
+          "files": [
+            "data/editions/2026-12-14/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-14/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-14/entertainment/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-14/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "Missing funds for universal health coverage",
+          "display": "Missing funds for universal health coverage",
+          "original": "Missing funds for universal health coverage",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "HEALTH",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "BusinessLine",
+                "title": "Missing funds for universal health coverage",
+                "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSWl6cDI4aTM4TXUtaW15SnpjTko4b1VHU1NJSFRIRUJfNnBTaGh4cHlZNzU1eXo5OU84TUhIS3ZJak1aZjFpMndFU18tVU0zTEpfZTV5a1NHVDZkX2VVMTBrdFZwbDV1LVFXdU10WTJmakRpd1RNY0czTGE1QVVpUlUxd0VmSHR4ODNQektqWHZkYUlDQzhpRmxTMEZ1aHRZOHpZaGJhRUh5VzV5a1oxYTZUMVJfd9IBvAFBVV95cUxQWTN1ZExOdHlrQ1BZTU1nek1RZWppTE5PeURma251UURLQUgtd2NKZGhiOTB6MGgwYXVIdFFVeE5QaEh5d1RBbmQxZjVMd254T2ZGckt6Q0RLMzVXcUlnX0tvVy1rMmVodlFFdVd2QXd6bzhsWFJUbXFUZ0F3MHFWRmRVQUVnZVVkRkhrVVpfalZmZzZiYzNsTm00TV9Va1RCbW5vTWg4bjJzTTczaTZrTGNHXzZEUnBIc2VFSw?oc=5",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BusinessLine",
+          "sourceNames": [
+            "BusinessLine"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSWl6cDI4aTM4TXUtaW15SnpjTko4b1VHU1NJSFRIRUJfNnBTaGh4cHlZNzU1eXo5OU84TUhIS3ZJak1aZjFpMndFU18tVU0zTEpfZTV5a1NHVDZkX2VVMTBrdFZwbDV1LVFXdU10WTJmakRpd1RNY0czTGE1QVVpUlUxd0VmSHR4ODNQektqWHZkYUlDQzhpRmxTMEZ1aHRZOHpZaGJhRUh5VzV5a1oxYTZUMVJfd9IBvAFBVV95cUxQWTN1ZExOdHlrQ1BZTU1nek1RZWppTE5PeURma251UURLQUgtd2NKZGhiOTB6MGgwYXVIdFFVeE5QaEh5d1RBbmQxZjVMd254T2ZGckt6Q0RLMzVXcUlnX0tvVy1rMmVodlFFdVd2QXd6bzhsWFJUbXFUZ0F3MHFWRmRVQUVnZVVkRkhrVVpfalZmZzZiYzNsTm00TV9Va1RCbW5vTWg4bjJzTTczaTZrTGNHXzZEUnBIc2VFSw?oc=5",
+          "summary": "Presented at the UHC knowledge hub high-level forum 2026, the report shows that average government health spending per person in high-income countries in 2024 was $2,814, compared with just $9 in low-income countries.",
+          "summaryFrom": "article",
+          "details": [
+            "Presented at the UHC knowledge hub high-level forum 2026, the report shows that average government health spending per person in high-income countries in 2024 was $2,814, compared with just $9 in low-income countries.",
+            "Since 2010, public spending on health has increased by about $650 per person in high-income countries, while remaining virtually unchanged in the world’s poorest countries, the report says."
+          ],
+          "readFrom": "BusinessLine",
+          "more": [
+            [
+              "The difference in public spending on health per capita now exceeds 300 to 1, far surpassing the difference in income levels between high- and low-income countries, it points out.",
+              "Without stronger public financing for health, backed by political support, the health gains achieved since 2010 could stall or reverse, the WHO says."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSWl6cDI4aTM4TXUtaW15SnpjTko4b1VHU1NJSFRIRUJfNnBTaGh4cHlZNzU1eXo5OU84TUhIS3ZJak1aZjFpMndFU18tVU0zTEpfZTV5a1NHVDZkX2VVMTBrdFZwbDV1LVFXdU10WTJmakRpd1RNY0czTGE1QVVpUlUxd0VmSHR4ODNQektqWHZkYUlDQzhpRmxTMEZ1aHRZOHpZaGJhRUh5VzV5a1oxYTZUMVJfd9IBvAFBVV95cUxQWTN1ZExOdHlrQ1BZTU1nek1RZWppTE5PeURma251UURLQUgtd2NKZGhiOTB6MGgwYXVIdFFVeE5QaEh5d1RBbmQxZjVMd254T2ZGckt6Q0RLMzVXcUlnX0tvVy1rMmVodlFFdVd2QXd6bzhsWFJUbXFUZ0F3MHFWRmRVQUVnZVVkRkhrVVpfalZmZzZiYzNsTm00TV9Va1RCbW5vTWg4bjJzTTczaTZrTGNHXzZEUnBIc2VFSw?oc=5",
+              "source": "BusinessLine",
+              "feedImage": null,
+              "article": "https://www.thehindubusinessline.com/specials/pulse/missing-funds-for-universal-health-coverage/article71807257.ece"
+            }
+          ],
+          "published": "2026-12-14T00:45:00.000Z",
+          "topic": "health",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.45,
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "Photo: BusinessLine",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindubusinessline.com/specials/pulse/missing-funds-for-universal-health-coverage/article71807257.ece",
+            "query": "(the article)",
+            "url": "https://bl-i.thgim.com/public/incoming/l22o7f/article71811734.ece/alternates/LANDSCAPE_1200/BL1412_Pulse_capsule.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Missing funds for universal health coverage”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "Missing funds for universal health coverage",
+          "files": [
+            "data/editions/2026-12-14/science/1/slide-1.jpg",
+            "data/editions/2026-12-14/science/1/slide-2.jpg",
+            "data/editions/2026-12-14/science/1/slide-3.jpg",
+            "data/editions/2026-12-14/science/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-14/science/1/alt.json",
+          "caption": "data/editions/2026-12-14/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Asansol Coal Mine Blast: 2 Dead, Nearly 60 S…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Two dead, several trapped after explosion in a coal mine at Asansol”.",
+    "INDIA: \"Asansol Coal Mine Blast: 2 Dead, Nearly 60 S…\" — The headline says 2 killed; Press Trust of India says 1, Hindustan Times says 1. Figures like this move — check which is latest.",
+    "INDIA: \"Microsoft Azure global outage: IndiGo faces …\" — The headline states this as fact; Reuters reports it as somebody’s claim: “India's IndiGo says systems back up after Microsoft outage disrupts flights”.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: \"Mobile Internet Suspended In Udaipur City Fo…\" looks like a story you already posted today (“Violent protests, arson in Udaipur after 20-year-old allegedly stabbed to death in road-rage incident”). Posting it would be a second post about the same thing.",
+    "INTERNATIONAL: also carried by The Straits Times, South China Morning Post, NDTV — not counted as corroboration.",
+    "INTERNATIONAL: \"Former Canadian Prime Minister Paul Martin D…\" — The headline states this as fact; The Guardian reports it as somebody’s claim: “Paul Martin, former Canadian PM and ‘father of G20’, dies aged 88”.",
+    "INTERNATIONAL: \"Former Canadian Prime Minister Paul Martin D…\" — NDTV and Reuters carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "INTERNATIONAL: \"Israel's Eisenkot expected to meet Trump in …\" — The headline keeps this as somebody’s account; France 24 states it as fact: “Israel's Eisenkot expected to meet Trump in Florida later this month”.",
+    "INTERNATIONAL: also carried by Investing.com — not counted as corroboration.",
+    "INTERNATIONAL: the only picture any outlet offered is 366×206 — smaller than the card, so it will look soft.",
+    "INTERNATIONAL: \"Australia vows to ‘stamp out’ antisemitism a…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Australia remembers Bondi Beach mass shooting a year after tragedy”.",
+    "INTERNATIONAL: \"Jacky Liang’s killing spurs talk on anti-Asi…\" — The headline states this as fact; Reuters reports it as somebody’s claim: “Liang killing spurs talk on anti-Asian violence, NYC mayor tells NBC”.",
+    "SCIENCE & HEALTH: \"Missing funds for universal health coverage…\" has only ONE newsroom behind it.",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
+    "16 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
