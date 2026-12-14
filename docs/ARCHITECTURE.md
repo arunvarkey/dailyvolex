@@ -1955,6 +1955,29 @@ is built, tested when it is, and written up here when it lands.
     test in test-cards that fails without it) — the round-up's frames were
     put right the same way on 2026-12-12.
 
+30. **Reels of the videos going round, made after each build (2026-12-14).**
+    The owner: "can you go to twitter and amke reels … after getting the
+    videso of trening news". *Measured first:* of 324 stories in four days'
+    editions, 14 had a newsroom's report with a video from X in it, 8 of
+    them usable (not a wire's, 3 to 90 seconds) — and none of those was a
+    story India was talking about. So two sources, the owner's choice of
+    both: *Built:* after each build (daily.yml, a step that cannot cost the
+    run) `automation/autoreel.mjs` makes the Reel of a story on offer whose
+    report carries a usable video — trending stories first, then by what
+    matters most, two a run, each story tried once (`story.autoReel`) — in
+    the full-screen look, through the very path the owner's own request
+    takes (clip.mjs, makeClip), so a wire's or a newsroom's own footage is
+    refused there as everywhere. And for a trending story with no video,
+    X itself is searched (`lib/xsearch.mjs`): the story's words, a video,
+    the last day and a half, ten posts at most — and only once the owner
+    has added an X key as the repository secret X_BEARER_TOKEN, read by
+    that one step, which searches and cannot post. X charges per post a
+    search returns (pay per use since 2026), so two searches a run at most.
+    A video found by its words is not vouched for by a newsroom: it must
+    share two of the headline's words, one a name, and be of a Reel's
+    length; the Reel says "Found by searching X — check it is this story"
+    in the app. Nothing is posted by any of it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -4472,6 +4472,72 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
     && C.closestStories('Happy birthday to the superstar!', offered, S.keyWords).length === 0);
 }
 
+/* ══ Reels made of the videos going round (autoreel.mjs, lib/xsearch.mjs) ══ */
+{
+  const X = await import('./lib/xsearch.mjs');
+  const A = await import('./autoreel.mjs');
+  const headline = 'Massive fire breaks out at Mumbai’s Bandra station, trains halted';
+  const q = X.videoQuery(headline);
+  ok('X is searched by the story’s own words, for a video, not a repost or a reply',
+    /Mumbai/.test(q) && /Bandra/.test(q) && / has:media -is:retweet -is:reply$/.test(q), q);
+  const u = new URL(X.searchUrl(q, { now: Date.parse('2026-12-14T10:00:00Z') }));
+  ok('ten posts at most, of the last day and a half, with what a video is and how long',
+    u.origin + u.pathname === 'https://api.x.com/2/tweets/search/recent' && u.searchParams.get('max_results') === '10'
+    && u.searchParams.get('start_time') === '2026-12-12T22:00:00Z' && /duration_ms/.test(u.searchParams.get('media.fields'))
+    && u.searchParams.get('expansions') === 'attachments.media_keys', u.toString());
+  ok('a post is about the story when it shares two of its words, one a name — not when it is another fire',
+    X.aboutTheStory('Huge blaze at Bandra station in Mumbai right now, trains stopped', headline)
+    && !X.aboutTheStory('Massive fire breaks out at a factory in Delhi', headline));
+  const answer = {
+    data: [
+      { id: '111', text: 'Fire at Bandra station Mumbai, see the smoke', attachments: { media_keys: ['m1'] }, public_metrics: { like_count: 40 } },
+      { id: '222', text: 'Bandra station Mumbai fire — 3 hours of footage', attachments: { media_keys: ['m2'] }, public_metrics: { like_count: 900 } },
+      { id: '333', text: 'Mumbai Bandra fire photo', attachments: { media_keys: ['m3'] }, public_metrics: { like_count: 500 } },
+      { id: '444', text: 'Fire at a Delhi factory tonight', attachments: { media_keys: ['m4'] }, public_metrics: { like_count: 5000 } },
+      { id: '555', text: 'Bandra station Mumbai, smoke everywhere', attachments: { media_keys: ['m5'] }, public_metrics: { like_count: 120 } },
+    ],
+    includes: { media: [
+      { media_key: 'm1', type: 'video', duration_ms: 24000 }, { media_key: 'm2', type: 'video', duration_ms: 10800000 },
+      { media_key: 'm3', type: 'photo' }, { media_key: 'm4', type: 'video', duration_ms: 20000 },
+      { media_key: 'm5', type: 'video', duration_ms: 31500 } ] },
+  };
+  const vids = X.videosIn(answer, headline);
+  ok('of what X returns, only videos of a Reel’s length that are about the story, most liked first, each said to be found by search',
+    vids.map(v => v.url).join() === 'https://x.com/i/status/555,https://x.com/i/status/111'
+    && vids.every(v => v.on === 'x' && v.video === true && v.found === 'search') && vids[0].seconds === 31.5,
+    JSON.stringify(vids.map(v => [v.url, v.seconds])));
+  {
+    const none = await X.searchVideos(headline, { token: '' });
+    let asked = null;
+    const got = await X.searchVideos(headline, { token: 'k', now: Date.parse('2026-12-14T10:00:00Z'),
+      fetchImpl: async (url, init) => { asked = { url, auth: init.headers.authorization }; return { ok: true, json: async () => answer }; } });
+    const refused = await X.searchVideos(headline, { token: 'k', fetchImpl: async () => ({ ok: false, status: 402 }) });
+    const broke = await X.searchVideos(headline, { token: 'k', fetchImpl: async () => { throw new Error('reset'); } });
+    ok('X is asked only with the owner’s key, and an answer that is not one is no videos and why — never a failed build',
+      none.videos.length === 0 && /no key/.test(none.why) && asked?.auth === 'Bearer k' && got.videos.length === 2 && got.read === 5
+      && refused.videos.length === 0 && /402/.test(refused.why) && broke.videos.length === 0 && /did not answer/.test(broke.why));
+  }
+  // Which posts a Reel is made for, and in what order.
+  const st = (h, more = {}) => ({ headline: h, display: h, tier: 'notable', ...more });
+  const vid = (by, likes) => ({ on: 'x', by, url: `https://x.com/${by}/status/1`, video: true, seconds: 20, whose: 'other', likes });
+  const ed = { sections: [{ id: 'india', stories: [
+      st('A', { footage: [vid('a', 5)] }),
+      st('B', { footage: [vid('b', 50)], tier: 'lead' }),
+      st('C', { trending: [{ name: 'C', on: 'x' }] }),
+      st('D', { footage: [vid('d', 9)], withdrawn: 'talk' }),
+      st('E', { footage: [vid('e', 9)] }),
+      st('F', { footage: [{ ...vid('ani', 99), whose: 'agency' }] }),
+      st('G', { footage: [vid('g', 1)], autoReel: { at: 'x', why: 'tried' } }),
+      st('H', { footage: [vid('h', 1)], trending: [{ name: 'H', on: 'google' }] }) ],
+    posts: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((h, i) => ({ id: `india-${i + 1}`, kind: 'carousel', story: h }))
+      .concat([{ id: 'india-5-clip', kind: 'video', of: 'india-5' }]) }] };
+  ok('a Reel is made for a post whose story has a video going round: trending first, then what matters most, then how far it has gone',
+    A.candidates(ed).map(c => c.post).join() === 'india-8,india-2,india-1', A.candidates(ed).map(c => c.post).join());
+  ok('not for a story taken off, one that has its Reel, one already tried, nor a wire’s clip; X searched only for a trending story, and only with a key',
+    A.candidates(ed, { searching: true }).map(c => c.post + (c.search ? '?' : '')).join() === 'india-8,india-3?,india-2,india-1'
+    && A.MOST_PER_RUN === 2 && A.MOST_SEARCHES === 2, A.candidates(ed, { searching: true }).map(c => c.post).join());
+}
+
 /* ══ A Reel's story looked for in the news (lib/findstory.mjs) ═════ */
 {
   const F = await import('./lib/findstory.mjs');

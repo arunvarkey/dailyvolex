@@ -250,6 +250,9 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
     seconds: Math.round(made.seconds),
     // Whose it is and where it was: for the owner's screens and the record.
     clip: { on: 'x', by, url: pick.clip.url, made: new Date(now).toISOString(), ...(hide.length ? { hide } : {}), mark,
+            // Found by searching X for the story's words (lib/xsearch.mjs), not
+            // set into a report by a newsroom: said to the owner beside it.
+            ...(pick.clip.found ? { found: pick.clip.found } : {}),
             ...(made.lines ? { lines: made.lines } : {}),
             // The film's own colours it was made in (paletteOf).
             ...(made.colours?.hue !== null && made.colours?.hue !== undefined ? { colour: made.colours.name, tint: made.colours.tint } : {}) },

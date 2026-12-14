@@ -268,5 +268,31 @@ if (clip) {
   })());
 }
 
+/* ── Reels made without being asked for (autoreel.mjs, 2026-12-14) ──
+   The story with a clip set into its report has its Reel made after a
+   build, once, and says so; without a key X is not searched. */
+{
+  const kept = readFileSync(file, 'utf8');
+  const e = read();
+  for (const s of e.sections) {
+    s.posts = (s.posts || []).filter(p => p.id !== clipId);
+    for (const st of s.stories || []) delete st.autoReel;
+  }
+  writeFileSync(file, JSON.stringify(e, null, 2) + '\n');
+  const r = spawnSync(process.execPath, ['automation/autoreel.mjs', '--edition', id, '--clip-file', 'work/test-clip.mp4'],
+    { cwd: ROOT, encoding: 'utf8', timeout: LIMIT, env: { ...process.env, X_BEARER_TOKEN: '' } });
+  const after = read();
+  const reel = after.sections.flatMap(s => s.posts).find(p => p.id === clipId);
+  const story = after.sections.flatMap(s => s.stories).find(st => (st.display || st.headline) === where.post.story);
+  ok('after a build, a story with a video going round has its Reel made, ready to approve, and is not tried again',
+    r.status === 0 && !!reel && reel.of === postId && story?.autoReel?.made === clipId && /X is not searched: no key/.test(r.stdout)
+    && /1 Reel\(s\) made/.test(r.stdout), (r.stderr || r.stdout || '').slice(-300));
+  const again = spawnSync(process.execPath, ['automation/autoreel.mjs', '--edition', id, '--clip-file', 'work/test-clip.mp4'],
+    { cwd: ROOT, encoding: 'utf8', timeout: LIMIT, env: { ...process.env, X_BEARER_TOKEN: '' } });
+  ok('and a second run makes nothing more', again.status === 0 && /0 Reel\(s\) made/.test(again.stdout), again.stdout.slice(-200));
+  ok('the edition is still fit to offer', validate(read()).length === 0, validate(read()).join('; '));
+  writeFileSync(file, kept);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

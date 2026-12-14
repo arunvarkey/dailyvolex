@@ -274,6 +274,20 @@ ok('a run re-stages only what it changed when main has moved', (() => {
 })(), 'its twenty-minute-old copy of the record was overwriting a newer one');
 ok('the daily job is never given the Instagram secrets',
   !JSON.stringify(docs['daily.yml']).includes('IG_'));
+/* 2026-12-14: Reels of the videos going round, made after each build. The
+   owner's X key is read by that one step, which searches and cannot post;
+   the step can fail without costing the build. */
+ok('the build makes Reels of the videos going round in one step, which alone reads the X key, cannot post, and cannot cost the run', (() => {
+  const steps = docs['daily.yml']?.jobs?.build?.steps || [];
+  const st = steps.find(x => x.name === 'Make Reels of the videos going round');
+  const keyed = steps.filter(x => JSON.stringify(x).includes('X_BEARER_TOKEN'));
+  const everywhere = fs.readdirSync(join(ROOT, '.github/workflows'))
+    .filter(f => fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8').includes('X_BEARER_TOKEN'));
+  const at = steps.indexOf(st), pub = steps.findIndex(x => x.name === 'Publish the graphic so Instagram can fetch it');
+  return !!st && st['continue-on-error'] === true && st.env?.X_BEARER_TOKEN === '${{ secrets.X_BEARER_TOKEN }}'
+    && /node automation\/autoreel\.mjs/.test(st.run) && !/publish\.mjs|approve|IG_|FB_|THREADS_/.test(JSON.stringify(st))
+    && keyed.length === 1 && everywhere.join() === 'daily.yml' && at > 0 && at < pub;
+})());
 /* The watch runs every fifteen minutes. If it could reach the account
    directly, a bad rule would post ninety-six times a day. */
 ok('the breaking watch is never given the Instagram secrets',
@@ -968,13 +982,13 @@ ok('the voice model is cached rather than fetched every run', (() => {
 })(), 'it is 63 MB and it does not change');
 ok('a reel still speaks when the neural voice cannot be fetched', (() => {
   const step = (docs['daily.yml']?.jobs?.build?.steps || [])
-    .find(st => /reel\.mjs/.test(st.run || ''));
+    .find(st => /automation\/reel\.mjs/.test(st.run || ''));
   // piper when the model arrived, espeak-ng when it did not.
   return /--voice piper/.test(step?.run || '') && /--voice espeak/.test(step?.run || '');
 })());
 ok('a reel is built where it cannot cost the run', (() => {
   const step = (docs['daily.yml']?.jobs?.build?.steps || [])
-    .find(st => /reel\.mjs/.test(st.run || ''));
+    .find(st => /automation\/reel\.mjs/.test(st.run || ''));
   // A day with no reel is a day with a carousel, which is the post that
   // matters, so an ffmpeg problem must not fail the run.
   return step?.['continue-on-error'] === true;
