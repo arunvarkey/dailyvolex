@@ -26,7 +26,9 @@ import { rankEligible } from './lib/select.mjs';
 import { makeHeadline } from './lib/headline.mjs';
 import { whoToRead } from './lib/secondcard.mjs';
 import { fetchPage, isRoundabout } from './lib/pages.mjs';
-import { clipsIn, saysFootage, embedToken } from './lib/footage.mjs';
+import { clipsIn, saysFootage, embedToken, whoseIs } from './lib/footage.mjs';
+import { aboutTheStory } from './lib/xsearch.mjs';
+import { CLIP_MIN, CLIP_MAX } from './lib/clip.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const arg = (name, fallback) => {
@@ -82,6 +84,15 @@ const clusters = rankEligible(items, { now: Date.now(), maxAgeHours: HOURS })
 console.log(`${clusters.length} stories carried by two newsrooms or more in the last ${HOURS} hours\n`);
 
 let withClip = 0, withVideo = 0, said = 0, saidAndFound = 0, pagesRead = 0, pagesTried = 0;
+/* 2026-12-14: a build reads one newsroom's report of a story — the first
+   that opens — and takes the videos set into it. Would reading every
+   newsroom's report find more a Reel could be made of? Counted both ways:
+   ready from the first report alone, and from any of them. "Ready" is what
+   a Reel made without being asked needs (autoreel.mjs): a video on X, not a
+   wire's or a newsroom's own, of a Reel's length, its own words about the
+   story. */
+let readyFirst = 0, readyAny = 0;
+const readyList = [];
 const byPlace = {}, byHost = {}, embedAnswers = { yes: 0, no: 0 };
 const refused = {};
 
@@ -89,14 +100,17 @@ for (const [n, c] of clusters.entries()) {
   const headline = makeHeadline(c.lead.title).display;
   const tries = whoToRead(c).filter(t => !isRoundabout(t.link)).slice(0, 3);
   const found = [];
+  let opened = 0;
   for (const t of tries) {
     pagesTried++;
     const page = await fetchPage(t.link);
     if (!page.ok) { refused[`${hostOf(t.link)} — ${page.error}`] = (refused[`${hostOf(t.link)} — ${page.error}`] || 0) + 1; continue; }
     pagesRead++;
+    opened++;
     for (const clip of clipsIn(page.html)) {
       if (found.some(f => f.url === clip.url)) continue;
-      found.push({ ...clip, page: hostOf(page.url || t.link) });
+      // Which report it was in: the first that opened, or another.
+      found.push({ ...clip, page: hostOf(page.url || t.link), first: opened === 1 });
     }
   }
   const footage = saysFootage(c.lead.title) || (c.items || []).some(i => saysFootage(i.title));
@@ -106,7 +120,7 @@ for (const [n, c] of clusters.entries()) {
   if (!found.length) { console.log('    no post set into them\n'); continue; }
   withClip++;
   if (footage) saidAndFound++;
-  let any = false;
+  let any = false, rFirst = false, rAny = false;
   for (const clip of found.slice(0, 8)) {
     byPlace[clip.on] = (byPlace[clip.on] || 0) + 1;
     byHost[clip.page] = (byHost[clip.page] || 0) + 1;
@@ -118,15 +132,28 @@ for (const [n, c] of clusters.entries()) {
         more = a.video ? ` · VIDEO ${a.seconds ?? '?'}s ${a.size} (${a.fileHost}; the file: ${a.reach})` : (a.photos ? ` · ${a.photos} photo(s)` : ' · words only');
         more += ` · @${a.by}${a.verified ? ' ✓' : ''} · ${a.likes ?? '?'} likes · ${a.at.slice(0, 16)}\n         “${a.text}”`;
         if (a.video) any = true;
+        const ready = a.video && whoseIs(a.by) === 'other' && Number.isFinite(a.seconds)
+          && a.seconds >= CLIP_MIN && a.seconds <= CLIP_MAX && aboutTheStory(a.text, headline);
+        if (ready) {
+          more += '  ← a Reel could be made of it';
+          rAny = true; if (clip.first) rFirst = true;
+          readyList.push(`${headline.slice(0, 70)} — @${a.by}, ${a.seconds}s, in ${clip.page}${clip.first ? '' : ' (not the first report)'}`);
+        }
       } else { embedAnswers.no++; more = ` · the embed did not answer (${a.why})`; }
     }
     console.log(`    ${clip.on.padEnd(9)} ${clip.url}  [in ${clip.page}]${more}`);
   }
   if (found.length > 8) console.log(`    … and ${found.length - 8} more`);
   if (any) withVideo++;
+  if (rFirst) readyFirst++;
+  if (rAny) readyAny++;
   console.log('');
 }
 
+console.log('── a Reel could be made of ──');
+for (const l of readyList) console.log(`  ${l}`);
+console.log(`stories with a video ready for a Reel: ${readyFirst} from the first report read, ${readyAny} from any of up to three newsrooms' reports`);
+console.log('');
 console.log('── totals ──');
 console.log(`stories: ${clusters.length} · with a post set into an article: ${withClip} · with a video on X among them: ${withVideo}`);
 console.log(`headlines that say there is something to watch: ${said} · of those, a post found: ${saidAndFound}`);
