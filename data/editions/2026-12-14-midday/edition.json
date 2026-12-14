@@ -1,0 +1,1595 @@
+{
+  "id": "2026-12-14-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-14T07:01:52.583Z",
+  "pool": 1919,
+  "feedErrors": [
+    "france24: HTTP 403",
+    "gnews-nation: HTTP 429",
+    "moneycontrol: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1919,
+    "published": 8,
+    "refused": 1181,
+    "consideredNotChosen": 730,
+    "byRule": {
+      "older than the window": {
+        "count": 886,
+        "samples": [
+          {
+            "title": "Serbia explosion death toll rises to 14 as thousands still displaced",
+            "source": "BBC News"
+          },
+          {
+            "title": "Smoke rises from site of Serbia blast as cause remains unclear",
+            "source": "BBC News"
+          },
+          {
+            "title": "A year on from Bondi shooting, a divided Australia looks for hope",
+            "source": "BBC News"
+          },
+          {
+            "title": "Israel's new foreign minister says suffering of Gazans is 'human tragedy'",
+            "source": "BBC News"
+          },
+          {
+            "title": "Journey drummer Deen Castronovo dies aged 62",
+            "source": "BBC News"
+          },
+          {
+            "title": "500 applications and no luck: A top student's battle to find a job in China",
+            "source": "BBC News"
+          },
+          {
+            "title": "Republicans win last two House seats of midterms following Louisiana runoffs",
+            "source": "BBC News"
+          },
+          {
+            "title": "'My world fell apart' - Cuban migrant deported by US to Central African Republic",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 194,
+        "samples": [
+          {
+            "title": "Packers' Tucker Kraft and Brandon Cisse get carted off the field in first quarter of game with Bills",
+            "source": "AP News"
+          },
+          {
+            "title": "Tributes at Sydney’s Bondi Beach on anniversary of Hanukkah massacre",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Forty Indian coal miners feared trapped after mine explosion",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Israeli teens confronted after spitting at Armenian monastery",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Le Pen’s curious far-right campaign in France’s far-flung Mayotte",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "7 year old boy recounts 73 days in ICE detention",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Somalia relaunches its national airline after a 35-year hiatus",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Violent political gangs in Kenya use TikTok to advertise their services",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "not news": {
+        "count": 38,
+        "samples": [
+          {
+            "title": "Watch: Bondi surf lifesavers reflect on first anniversary of shooting",
+            "source": "BBC News"
+          },
+          {
+            "title": "Asia stocks rally into rate decisions, Nvidia test",
+            "source": "Reuters"
+          },
+          {
+            "title": "Iran war live: IRGC claims Kuwait attack; Trump says US may go on offensive",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Bondi anniversary latest updates: Minns tells service antisemitism ‘can never be tolerated’; NSW governor presents Great Synagogue with book of condolences",
+            "source": "The Guardian"
+          },
+          {
+            "title": "News in Pics | December 14, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Microsoft Azure disruption LIVE: We’ve restored services following a storage outage, says Microsoft",
+            "source": "The Hindu"
+          },
+          {
+            "title": "IFFK 2026 | ‘Josephine’ movie review: A haunting tale of losing innocence",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Modi four-nation tour LIVE: Trump says U.S., India nearing trade agreement ahead of G20",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 21,
+        "samples": [
+          {
+            "title": "Sports",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Serbia",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "Volodymyr Zelenskyy",
+            "source": "AP News"
+          },
+          {
+            "title": "Detroit Lions",
+            "source": "AP News"
+          },
+          {
+            "title": "Israel",
+            "source": "AP News"
+          },
+          {
+            "title": "Buildings or deathtraps?",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "Unpaid traffic challans: Rajasthan tightens rules, vehicle services may be blocked after 120 days; check fines and rules",
+            "source": "Mint"
+          },
+          {
+            "title": "‘I love Prime Minister Modi’: Apple boss Tim Cook reacts to meeting Indian PM at 21st G20 Leaders’ Summit",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi weather today: IMD warns of very dense fog, cold-day conditions; rain likely in several states",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi air quality turns severe at 258: West Bengal’s Raiganj becomes the world’s most-polluted city",
+            "source": "Mint"
+          },
+          {
+            "title": "China earthquake: 37 killed, 88 injured after 5.8-magnitude quake hits Gansu province",
+            "source": "Mint"
+          },
+          {
+            "title": "IndiGo says operations ‘progressively stabilising’ after cancelling over 260 flights across major cities",
+            "source": "Mint"
+          },
+          {
+            "title": "Two killed in powerful Bengal coal mine explosion; 48 workers remain trapped, rescue operation gathers pace",
+            "source": "Mint"
+          },
+          {
+            "title": "Will Indian drugmakers consider a US shift after latest policy change?",
+            "source": "Mint"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Should India's bank customers be worried about their money?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Troubled waters? What an Indo-Pacific submarine race means for China’s maritime security",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Beyond Friend or Foe: Rethinking India–Pakistan Relations",
+            "source": "India's World"
+          },
+          {
+            "title": "Trump-Xi Talks At G20: What The US-China Power Play Means For India",
+            "source": "News18"
+          },
+          {
+            "title": "Should India's bank customers be worried about their money?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Should India's bank customers be worried about their money?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Why human skills and technology must go hand-in-hand in hospitality education",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Why Nigerian voters politicians must put health funding top of election issues",
+            "source": "The Week"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Indian-born Nithya Raman sworn in as Los Angeles mayor",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "CRPF jawan commits suicide near Vice President's residence in Delhi",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "PM Modi holds bilaterals with UK PM, German Chancellor - what was discussed",
+            "source": "Times of India"
+          },
+          {
+            "title": "Trump’s Florida G20 summit will have a Mar-a-Lago dinner party but some missing leaders",
+            "source": "AP News"
+          },
+          {
+            "title": "Baker Hughes to Sell Subsea and Flexibles Business to Expro in $3.5 Billion Deal",
+            "source": "WSJ"
+          },
+          {
+            "title": "Morning Bid: Fistful of central banks shoot it out with Nvidia",
+            "source": "Reuters"
+          },
+          {
+            "title": "Rohit, Kohli's incredible records against SL come crashing down after 16 years",
+            "source": "Times of India"
+          },
+          {
+            "title": "30 School Students Of Odisha Win Chance To Visit Indian Space Research Organisation",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Yogi Adityanath launches CM-Kamal portal offering women ₹20,000 aid, interest-free loans up to ₹10 lakh",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Adityanath launches portal for CM-Kamal scheme offering interest-free loans to women",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Adityanath launches portal for CM-Kamal scheme offering interest-free loans to women",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Ashwini Vaishnaw sets one-year target to phase out railway’s VIP saloon coaches",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Punjab has borne 76.7% of expenditure under Centre-state shared health schemes: Health Minister Dr Balbir Singh",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1951: Seventy-five years ago: 80 crore revenue",
+            "source": "Dawn"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: BD local bodies’ polls",
+            "source": "Dawn"
+          },
+          {
+            "title": "LiveLaw Gujarat High Court Weekly Round-Up: December 7 - December 13, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Merit in BBC being funded by everyone but council tax idea not 'great', director general says",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "How pricey parking could reshape your daily commute, and who would pay the most?",
+            "source": "Times of India"
+          },
+          {
+            "title": "Niks Technology Limited IDC recommends Rs 136 open offer",
+            "source": "Multibagg AI"
+          },
+          {
+            "title": "What's next for mental health AI in Hong Kong?",
+            "source": "MobiHealthNews"
+          },
+          {
+            "title": "Positive Breakout: These 5 stocks closed above their 200-DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "A Scottish mental health campaigner walked more than 3,200 miles across America in 100 days; his journey",
+            "source": "The Times of India"
+          },
+          {
+            "title": "‘Avengers: Doomsday’ advance booking: Robert Downey Jr and Chris Evans starrer sets record as it crosses",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Akshay Kumar takes Kareena Kapoor and Saif Ali Khan for a spin; introduces actors to daughter Nitara at e",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Disha Patani recalls being called ‘lesbian with no ribs’ as she addresses weirdest rumour on Koffee With Karan 9, fans say ‘she didn’t hesitate'",
+            "source": "Hindustan Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 31,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 0,
+    "npr-world": 10,
+    "cbc-world": 2,
+    "cna-asia": 18,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 0,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 19,
+    "newslaundry": 2,
+    "altnews": 10,
+    "gnews-wire": 6,
+    "gnews-newsminute": 12,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 0,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 27,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 22,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Supreme Court Rejects Anand Mohan's Plea To Extend Time To Surrender In IAS Officer's Murder Case",
+          "display": "Supreme Court Rejects Anand Mohan's Plea To Extend Time To Surrender In IAS Officer's Murder Case",
+          "original": "Supreme Court Rejects Anand Mohan's Plea To Extend Time To Surrender In IAS Officer's Murder Case",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "LiveLaw",
+                "title": "Supreme Court Rejects Anand Mohan's Plea To Extend Time To Surrender In IAS Officer's Murder Case",
+                "link": "https://www.livelaw.in/top-stories/supreme-court-rejects-anand-mohans-plea-to-extend-time-to-surrender-in-ias-officers-murder-case-562415",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Supreme Court refuses Anand Mohan’s plea seeking more time to surrender, asks him to return to jail first",
+                "link": "https://www.thehindu.com/news/national/supreme-court-refuses-anand-mohans-plea-seeking-more-time-to-surrender-asks-him-to-return-to-jail-first/article71813049.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "SC refuses ex-MP Anand Mohan’s plea seeking more time to surrender, asks him to return to jail first",
+                "link": "https://www.hindustantimes.com/india-news/sc-refuses-ex-mp-anand-mohan-s-plea-seeking-more-time-to-surrender-asks-him-to-return-to-jail-first-101797230874287.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Supreme Court refuses Anand Mohan’s plea seeking more time to surrender, asks him to return to jail first”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Bengaluru Special Court Rejects Anticipatory Bail To BJP MLA Prabhu Chavan In RTI Activist Murder Case (reel)",
+          "source": "The Hindu · Hindustan Times · LiveLaw",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times",
+            "LiveLaw"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family",
+            "LiveLaw Media"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.livelaw.in/top-stories/supreme-court-rejects-anand-mohans-plea-to-extend-time-to-surrender-in-ias-officers-murder-case-562415",
+          "summary": "On November 26, Supreme Court quashed the remission granted to him by the Bihar government in the 1994 murder case of then Gopalganj district magistrate G Krishnaiah.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "On November 26, Supreme Court quashed the remission granted to him by the Bihar government in the 1994 murder case of then Gopalganj district magistrate G Krishnaiah.",
+            "The top court directed him to first surrender in compliance with its earlier order and thereafter seek appropriate relief.",
+            "A bench of Justices Dipankar Datta and Sheel Nagu was hearing a request by Mohan, who sought an additional two months to return to jail, citing the serious illness of his over 100-year-old mother."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "When the counsel appearing for Mohan informed the bench about his mother’s advanced age and deteriorating health, Justice Datta said that she had already completed a century and that the situation could continue indefinitely.",
+              "When the bench asked how much additional time Mohan was seeking, his counsel requested eight weeks.",
+              "Mohan, who was then an MLA and was leading the procession, was accused of instigating the mob to attack the officer."
+            ]
+          ],
+          "feedImage": "https://www.livelaw.in/h-upload/2026/11/26/714363-750x450687170-750x450470557-anand-mohan-bihar.webp",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/supreme-court-refuses-anand-mohans-plea-seeking-more-time-to-surrender-asks-him-to-return-to-jail-first/article71813049.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/iaki7k/article71813076.ece/alternates/LANDSCAPE_1200/PTI11_28_2026_000142B.jpg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/sc-refuses-ex-mp-anand-mohan-s-plea-seeking-more-time-to-surrender-asks-him-to-return-to-jail-first-101797230874287.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2025/08/06/1600x900/logo/Untitled_design_1754465014585_1754465103581.png"
+            },
+            {
+              "link": "https://www.livelaw.in/top-stories/supreme-court-rejects-anand-mohans-plea-to-extend-time-to-surrender-in-ias-officers-murder-case-562415",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2026/11/26/714363-750x450687170-750x450470557-anand-mohan-bihar.webp"
+            }
+          ],
+          "published": "2026-12-14T06:54:12.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/supreme-court-refuses-anand-mohans-plea-seeking-more-time-to-surrender-asks-him-to-return-to-jail-first/article71813049.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/iaki7k/article71813076.ece/alternates/LANDSCAPE_1200/PTI11_28_2026_000142B.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court Rejects Anand Mohan's Plea To Extend Time To Surrender In IAS Officer's Murder Case”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "'Chameleon' Rahul Gandhi, Stalin In RSS Shorts: DMK-Congress Feud Turns Into AI War",
+          "display": "'Chameleon' Rahul Gandhi, Stalin In RSS Shorts: DMK-Congress Feud Turns Into AI War",
+          "original": "'Chameleon' Rahul Gandhi, Stalin In RSS Shorts: DMK-Congress Feud Turns Into AI War",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "'Chameleon' Rahul Gandhi, Stalin In RSS Shorts: DMK-Congress Feud Turns Into AI War",
+                "link": "https://www.news18.com/india/chameleon-rahul-stalin-in-rss-shorts-dmk-congress-feud-turns-into-ai-war-ws-l-10465879.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "AI War Shows Rahul Gandhi As Chameleon, DMK's Stalins In Khaki Shorts",
+                "link": "https://www.ndtv.com/tamil-nadu-news/ai-war-shows-rahul-gandhi-as-chameleon-dmks-mk-stalin-and-udhayanidhi-stalin-in-khaki-shorts-12460379#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Rahul as chameleon, Stalin in khaki shorts: DMK, Congress turn to AI to mock each other",
+                "link": "https://timesofindia.indiatimes.com/india/cant-find-real-shade-of-congress-dmk-targets-rahul-gandhi-with-ai-chameleon-video/articleshow/136715802.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Times of India · News18",
+          "sourceNames": [
+            "NDTV",
+            "Times of India",
+            "News18"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Bennett, Coleman & Co",
+            "Reliance Industries"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [
+            "Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it."
+          ],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "dmk_youthwing",
+              "url": "https://x.com/dmk_youthwing/status/2132091346458661147",
+              "page": "News18",
+              "whose": "other",
+              "video": true,
+              "seconds": 15,
+              "likes": 8280,
+              "text": "You can’t find the real shade of Congress. #Congress https://t.co/QzCBs9iP9Q",
+              "at": "2026-12-13T12:32:43.000Z"
+            },
+            {
+              "on": "x",
+              "by": "IYC",
+              "url": "https://x.com/IYC/status/2132311552367993235",
+              "page": "News18",
+              "whose": "other",
+              "video": true,
+              "seconds": 30,
+              "likes": 1010,
+              "text": "Good morning, traitor! Chaddi suits you well 🤡 https://t.co/DNh0XgUwFD",
+              "at": "2026-12-14T03:07:45.000Z"
+            }
+          ],
+          "link": "https://www.news18.com/india/chameleon-rahul-stalin-in-rss-shorts-dmk-congress-feud-turns-into-ai-war-ws-l-10465879.html",
+          "summary": "The immediate trigger for the confrontation is DMK's decision to support the revised delimitation legislation after initially joining the Congress and others in opposing it",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The immediate trigger for the confrontation is DMK's decision to support the revised delimitation legislation after initially joining the Congress and others in opposing it",
+            "The political war between the Congress and the Dravida Munnetra Kazhagam (DMK) has moved from Parliament to social media, with the two INDIA bloc allies trading AI-generated videos and mocking each other’s leadership amid their escalating differences."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The DMK video showed Gandhi’s face superimposed on a chameleon’s body as the creature changed colours while moving past different objects.",
+              "The youth wing accompanied the video with the caption: “You can’t find the real shade of Congress.\"",
+              "The imagery was aimed at questioning the ideological consistency of the Dravidian party, which has built much of its political identity around opposition to the RSS and its ideology."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/Rahul-Stalin-2026-12-d4371376708debf61db88ead33343113-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/tamil-nadu-news/ai-war-shows-rahul-gandhi-as-chameleon-dmks-mk-stalin-and-udhayanidhi-stalin-in-khaki-shorts-12460379#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/bynv1vz2l_mk-stalin_625x300_14_December_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/cant-find-real-shade-of-congress-dmk-targets-rahul-gandhi-with-ai-chameleon-video/articleshow/136715802.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136715862,imgsize-824264.cms"
+            },
+            {
+              "link": "https://www.news18.com/india/chameleon-rahul-stalin-in-rss-shorts-dmk-congress-feud-turns-into-ai-war-ws-l-10465879.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/Rahul-Stalin-2026-12-d4371376708debf61db88ead33343113-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-14T07:00:03.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.3,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/tamil-nadu-news/ai-war-shows-rahul-gandhi-as-chameleon-dmks-mk-stalin-and-udhayanidhi-stalin-in-khaki-shorts-12460379#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/bynv1vz2l_mk-stalin_625x300_14_December_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Chameleon' Rahul Gandhi, Stalin In RSS Shorts: DMK-Congress Feud Turns Into AI War”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Trump’s Miami G20 is changing who gets a seat at the table – and on what terms",
+          "display": "Trump’s Miami G20 is changing who gets a seat at the table – and on what terms",
+          "original": "Trump’s Miami G20 is changing who gets a seat at the table – and on what terms",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The News Minute",
+                "title": "Trump’s Miami G20 is changing who gets a seat at the table – and on what terms",
+                "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUHFxYVZvZ2xlWmprNnRoZlRmbnJPSHQ5cUVnbF9jODRrWDluQmNXWEc5UVRycHZwTDU0aUg3ZC1paGJ5elc4a0ZnV2pvNDAtMjE1elpXSFVjOUtUQXhObzRGRHFYNUlrQUwxX3QwV3VLbG1jejc4WDhIYWp2MjEzcXdGajNyZTJ2dkNod3NWT0xZMjl3cGNWSkxtLTJVdTBGZVJqWGlNTDZESDdWMlBv?oc=5",
+                "owner": "Spunklane Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "G20 Miami summit: Who’s attending, who’s not and what’s on the agenda?",
+                "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNck1maGM3dUJuN1hlWTVXQjNIc1Z1cXJpTXFRZEdKcW1EMjA0cFlROE5uM0cxRTk1SjROcmMtR040ZjZ2b0pXT1BGNjZ4TUx6Sld0bjhDZG5DNUFxTXBBQ2p2LWxGbGxHelhISUMxakE3X1k4SnliVDhJYm1vUlU2cG9MNVBGUy1YT1ZUS0NySWI2d2VkS1pxWVg0VzZ0MjQwUnRTV0otMTluZ9IBrwFBVV95cUxPZ0VacGlpeTRUdzRVQ2RiNHN3SHRtS0llNTM5MnNZVEtjTVVxTVA2TXEzeW9ZV0FjQTZhcWxhaWJncXZFS3pPVTNqOEVaWWV4S2FiV01UTk5XY0RralFGdkxYN2dMZWRBV3BQNU41aVp2anFVQVpIRXg0R095NmYtSEpnTFRfSE1LcFFXWTR2dkRHa1dTdHNJMk5BRmV0NW40clpVWkdWQ2NHaTV0d2E4?oc=5",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · The News Minute",
+          "sourceNames": [
+            "Al Jazeera",
+            "The News Minute"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Spunklane Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "USEmbassyWarsaw",
+              "url": "https://x.com/USEmbassyWarsaw/status/2115849305625919794",
+              "page": "The News Minute",
+              "whose": "other",
+              "video": false,
+              "likes": 57,
+              "photos": 2,
+              "text": "Poland is participating in the G20 2026 Miami Summit as a special elevated guest country under the U.S. Presidency. Its economic success and contributions to shared priorities like energy abundance an",
+              "at": "2026-10-29T16:52:39.000Z"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUHFxYVZvZ2xlWmprNnRoZlRmbnJPSHQ5cUVnbF9jODRrWDluQmNXWEc5UVRycHZwTDU0aUg3ZC1paGJ5elc4a0ZnV2pvNDAtMjE1elpXSFVjOUtUQXhObzRGRHFYNUlrQUwxX3QwV3VLbG1jejc4WDhIYWp2MjEzcXdGajNyZTJ2dkNod3NWT0xZMjl3cGNWSkxtLTJVdTBGZVJqWGlNTDZESDdWMlBv?oc=5",
+          "summary": "Trump hosts world leaders amid controversy over excluded countries and international institutions.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Trump hosts world leaders amid controversy over excluded countries and international institutions.",
+            "Ahead of the G20 summit at Donald Trump’s Doral golf resort near Miami on December 14 and 15, there has been as much talk about who is coming as about what leaders will discuss.",
+            "The biggest headlines have been about the exclusion of Ukraine’s president, Volodymyr Zelensky."
+          ],
+          "readFrom": "The News Minute",
+          "more": [
+            [
+              "The US president extended an invitation to the Russian president, Vladimir Putin, but foreign minister Sergey Lavrov will attend in his stead.",
+              "It’s important to note that Zelensky, while a regular attendee at G7 summits since the 2022 invasion, has only attended one G20 meeting – virtually – when he addressed the assembled leaders in Bali by video link in November 2022.",
+              "More significant will be the absence of South Africa, a founding member of the G20 and the only permanent African member."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/14/g20-miami-summit-whos-attending-whos-not-and-whats-on-the-agenda?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUHFxYVZvZ2xlWmprNnRoZlRmbnJPSHQ5cUVnbF9jODRrWDluQmNXWEc5UVRycHZwTDU0aUg3ZC1paGJ5elc4a0ZnV2pvNDAtMjE1elpXSFVjOUtUQXhObzRGRHFYNUlrQUwxX3QwV3VLbG1jejc4WDhIYWp2MjEzcXdGajNyZTJ2dkNod3NWT0xZMjl3cGNWSkxtLTJVdTBGZVJqWGlNTDZESDdWMlBv?oc=5",
+              "source": "The News Minute",
+              "feedImage": null,
+              "article": "https://www.thenewsminute.com/news/trumps-miami-g20-is-changing-who-gets-a-seat-at-the-table-and-on-what-terms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNck1maGM3dUJuN1hlWTVXQjNIc1Z1cXJpTXFRZEdKcW1EMjA0cFlROE5uM0cxRTk1SjROcmMtR040ZjZ2b0pXT1BGNjZ4TUx6Sld0bjhDZG5DNUFxTXBBQ2p2LWxGbGxHelhISUMxakE3X1k4SnliVDhJYm1vUlU2cG9MNVBGUy1YT1ZUS0NySWI2d2VkS1pxWVg0VzZ0MjQwUnRTV0otMTluZ9IBrwFBVV95cUxPZ0VacGlpeTRUdzRVQ2RiNHN3SHRtS0llNTM5MnNZVEtjTVVxTVA2TXEzeW9ZV0FjQTZhcWxhaWJncXZFS3pPVTNqOEVaWWV4S2FiV01UTk5XY0RralFGdkxYN2dMZWRBV3BQNU41aVp2anFVQVpIRXg0R095NmYtSEpnTFRfSE1LcFFXWTR2dkRHa1dTdHNJMk5BRmV0NW40clpVWkdWQ2NHaTV0d2E4?oc=5",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-14T06:51:39.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "articlePhotoError": "Al Jazeera: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/14/g20-miami-summit-whos-attending-whos-not-and-whats-on-the-agenda?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261212__E2CT8VR__v6__HighRes__UsVicePresidentJdVanceAttendsABusinessRoundtabl-1797226325.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Trump’s Miami G20 is changing who gets a seat at the table – and on what terms”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "SpiceJet appoints S R G A & Co as statutory auditor",
+          "display": "SpiceJet appoints S R G A & Co as statutory auditor",
+          "original": "SpiceJet appoints S R G A & Co as statutory auditor",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Press Trust of India",
+                "title": "SpiceJet appoints S R G A & Co as statutory auditor",
+                "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZmtXZzdmYUQ0Q3FHNnpLMXZPRzFfRjFVUWFIMkNyRUNYNUpFaGw3cHJ5OGhnWWV6SGRBYzRoY01obmViVTFCUlhHWjJNbFNtN01iMzRiUk0zbDYtRTNPV21FR3Uwc2tZM3RWXzA0ZVh1SFNENldEa3VrX09mSDJwQ2htNzZFNlpaVTJGdTZpeUk2U0UzMU9YOEVKMm0?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "SpiceJet Names New Auditor: Can It Unlock Rs 5,500 Crore Lifeline?",
+                "link": "https://www.ndtv.com/business-news/spicejet-names-new-auditor-can-it-unlock-rs-5-500-crore-lifeline-for-cash-strapped-airline-12460280#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; NDTV reports it as somebody’s claim: “SpiceJet Names New Auditor: Can It Unlock Rs 5,500 Crore Lifeline?”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Press Trust of India",
+          "sourceNames": [
+            "NDTV",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZmtXZzdmYUQ0Q3FHNnpLMXZPRzFfRjFVUWFIMkNyRUNYNUpFaGw3cHJ5OGhnWWV6SGRBYzRoY01obmViVTFCUlhHWjJNbFNtN01iMzRiUk0zbDYtRTNPV21FR3Uwc2tZM3RWXzA0ZVh1SFNENldEa3VrX09mSDJwQ2htNzZFNlpaVTJGdTZpeUk2U0UzMU9YOEVKMm0?oc=5",
+          "summary": "According to an exchange filing by SpiceJet, SRGA & Co will hold office from December 13 until the conclusion of the airline's next Annual General Meeting.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "According to an exchange filing by SpiceJet, SRGA & Co will hold office from December 13 until the conclusion of the airline's next Annual General Meeting."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/business-news/spicejet-names-new-auditor-can-it-unlock-rs-5-500-crore-lifeline-for-cash-strapped-airline-12460280#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-06/4434ujjo_spicejet_625x300_09_June_26.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZmtXZzdmYUQ0Q3FHNnpLMXZPRzFfRjFVUWFIMkNyRUNYNUpFaGw3cHJ5OGhnWWV6SGRBYzRoY01obmViVTFCUlhHWjJNbFNtN01iMzRiUk0zbDYtRTNPV21FR3Uwc2tZM3RWXzA0ZVh1SFNENldEa3VrX09mSDJwQ2htNzZFNlpaVTJGdTZpeUk2U0UzMU9YOEVKMm0?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null,
+              "article": "https://www.ptinews.com/story/business/spicejet-appoints-s-r-g-a-co-as-statutory-auditor/4352973"
+            }
+          ],
+          "published": "2026-12-14T05:07:22.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/business-news/spicejet-names-new-auditor-can-it-unlock-rs-5-500-crore-lifeline-for-cash-strapped-airline-12460280#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-06/4434ujjo_spicejet_625x300_09_June_26.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “SpiceJet appoints S R G A & Co as statutory auditor”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "'Just want him to come out alive': Families of trapped Bengal mine workers endure anxious wait",
+          "display": "'Just want him to come out alive': Families of trapped Bengal mine workers endure anxious wait",
+          "original": "'Just want him to come out alive': Families of trapped Bengal mine workers endure anxious wait",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "'Just want him to come out alive': Families of trapped Bengal mine workers endure anxious wait",
+                "link": "https://www.hindustantimes.com/india-news/we-just-want-him-to-come-out-alive-families-of-trapped-bengal-mine-workers-await-their-rescue-101797216818790.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Bengal mine blast: Rescuers race to free 58 workers as anxious families wait outside",
+                "link": "https://www.indiatoday.in/india/story/west-bengal-coal-mine-explosion-race-against-time-to-rescue-58-workers-families-allege-lapses-iaf-joins-search-operations-3060671-2026-12-14?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Bengal mine blast: Rescuers race to free 58 workers as anxious families wait outside”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · India Today",
+          "sourceNames": [
+            "Hindustan Times",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "ANI",
+              "url": "https://x.com/ANI/status/2132284904117551212",
+              "page": "Hindustan Times",
+              "whose": "agency",
+              "video": true,
+              "seconds": 22,
+              "likes": 66,
+              "text": "#WATCH | West Bengal | Family members of those trapped following an explosion at a colliery in Kulti, Asansol, get emotional as rescue efforts continue for their loved ones. https://t.co/j82rnzZS2r",
+              "at": "2026-12-14T01:21:51.000Z"
+            },
+            {
+              "on": "x",
+              "by": "PTI_News",
+              "url": "https://x.com/PTI_News/status/2132303733363274234",
+              "page": "Hindustan Times",
+              "whose": "agency",
+              "video": true,
+              "seconds": 156,
+              "likes": 35,
+              "text": "VIDEO | Asansol, West Bengal: Families of 48 workers trapped in Chinakuri colliery in Paschim Bardhaman district keep vigil through the night, anxiously awaiting news of their loved ones as rescue ope",
+              "at": "2026-12-14T02:36:40.000Z"
+            }
+          ],
+          "link": "https://www.hindustantimes.com/india-news/we-just-want-him-to-come-out-alive-families-of-trapped-bengal-mine-workers-await-their-rescue-101797216818790.html",
+          "summary": "A family member alleged people who questioned officials about the situation were driven away with sticks.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A family member alleged people who questioned officials about the situation were driven away with sticks.",
+            "Families of 48 workers trapped inside a coal mine in West Bengal's Paschim Bardhaman district spent a sleepless night outside the Chinakuri colliery in Kulti, waiting for news of their loved ones after an explosion underground on Sunday evening reportedly killed two people.",
+            "With little information about the workers' whereabouts, relatives repeatedly approached officials and rescue personnel for updates."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Several relatives were seen crying continuously and asking rescue personnel to tell them anything about their trapped loved ones, including whether there was any update on their condition.",
+              "Among those waiting was Biswajit Mahato, whose brother Sujit had reported for duty at 2pm on Sunday.",
+              "He said the family had been unable to contact him since the explosion."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/14/1600x900/logo/MixCollage-14-Dec-2026-08-36-AM-550_1797217586182_H6aK_1797217596344_onQQ_d896656b-4985-4572-ac35-2518b126ebb9_kb8N.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/we-just-want-him-to-come-out-alive-families-of-trapped-bengal-mine-workers-await-their-rescue-101797216818790.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/14/1600x900/logo/MixCollage-14-Dec-2026-08-36-AM-550_1797217586182_H6aK_1797217596344_onQQ_d896656b-4985-4572-ac35-2518b126ebb9_kb8N.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/west-bengal-coal-mine-explosion-race-against-time-to-rescue-58-workers-families-allege-lapses-iaf-joins-search-operations-3060671-2026-12-14?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/asansol-coal-mine-blast-144804108-16x9_0.png?VersionId=1ORTuxpYMe.vkyIp5OqVAo8UihkGyYPW"
+            }
+          ],
+          "published": "2026-12-14T05:56:29.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/west-bengal-coal-mine-explosion-race-against-time-to-rescue-58-workers-families-allege-lapses-iaf-joins-search-operations-3060671-2026-12-14?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/asansol-coal-mine-blast-144804108-16x9_0.png?VersionId=1ORTuxpYMe.vkyIp5OqVAo8UihkGyYPW",
+            "size": "1037×583",
+            "edge": 1037,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Just want him to come out alive': Families of trapped Bengal mine workers endure anxious wait”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Supreme Court Rejects Anand Mohan's Plea To Extend Time To Surrender In IAS Officer's Murder Case",
+          "files": [
+            "data/editions/2026-12-14-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-14-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-14-midday/india/1/slide-3.jpg",
+            "data/editions/2026-12-14-midday/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-14-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-14-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "'Chameleon' Rahul Gandhi, Stalin In RSS Shorts: DMK-Congress Feud Turns Into AI War",
+          "files": [
+            "data/editions/2026-12-14-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-14-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-14-midday/india/2/slide-3.jpg",
+            "data/editions/2026-12-14-midday/india/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-14-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-14-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Trump’s Miami G20 is changing who gets a seat at the table – and on what terms",
+          "files": [
+            "data/editions/2026-12-14-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-14-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-14-midday/india/3/slide-3.jpg",
+            "data/editions/2026-12-14-midday/india/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-14-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-14-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "SpiceJet appoints S R G A & Co as statutory auditor",
+          "files": [
+            "data/editions/2026-12-14-midday/india/4/slide-1.jpg",
+            "data/editions/2026-12-14-midday/india/4/slide-2.jpg",
+            "data/editions/2026-12-14-midday/india/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-14-midday/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-14-midday/india/4/alt.json",
+          "caption": "data/editions/2026-12-14-midday/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "'Just want him to come out alive': Families of trapped Bengal mine workers endure anxious wait",
+          "files": [
+            "data/editions/2026-12-14-midday/india/5/slide-1.jpg",
+            "data/editions/2026-12-14-midday/india/5/slide-2.jpg",
+            "data/editions/2026-12-14-midday/india/5/slide-3.jpg",
+            "data/editions/2026-12-14-midday/india/5/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14-midday/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-14-midday/india/5/alt.json",
+          "caption": "data/editions/2026-12-14-midday/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Dollar advances as traders await slew of key central bank decisions",
+          "display": "Dollar advances as traders await slew of key central bank decisions",
+          "original": "Dollar advances as traders await slew of key central bank decisions",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Dollar advances as traders await slew of key central bank decisions",
+                "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPM1ZuUGYwSEtEc3d3RUtreXp1YmpsSEZWYzUxT0p2azQ2Sm5PVWdZR3pPUmlOR3ZZMVJORGF4N3BfZXBQTWVrRmo3Zk1xeEVYQTF1WTlzTTA5WXFSYzdpLU9xUnJLTXVSUWlaUF9ObHZwVlZndm9LTDlXTmFrTlVuS1o0X3dscGZ1OEk5c1NPRHVuT29qN1ZFT1dUNkx2VkVaT1ZEOTd4SGdEdlE?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Economic Times",
+                "title": "Dollar firms as traders await slew of key central bank decisions",
+                "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-firms-as-traders-await-slew-of-key-central-bank-decisions/articleshow/136713597.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Economic Times",
+          "sourceNames": [
+            "Reuters",
+            "Economic Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPM1ZuUGYwSEtEc3d3RUtreXp1YmpsSEZWYzUxT0p2azQ2Sm5PVWdZR3pPUmlOR3ZZMVJORGF4N3BfZXBQTWVrRmo3Zk1xeEVYQTF1WTlzTTA5WXFSYzdpLU9xUnJLTXVSUWlaUF9ObHZwVlZndm9LTDlXTmFrTlVuS1o0X3dscGZ1OEk5c1NPRHVuT29qN1ZFT1dUNkx2VkVaT1ZEOTd4SGdEdlE?oc=5",
+          "summary": "The dollar held close to a 21-month peak as markets braced for key central-bank decisions.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The dollar held close to a 21-month peak as markets braced for key central-bank decisions.",
+            "Strong US activity, firm labour conditions, inflation concerns, safe-haven buying and technology investment supported the currency.",
+            "The euro and pound slipped, while the yen remained near levels prompting intervention worries."
+          ],
+          "readFrom": "Economic Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPM1ZuUGYwSEtEc3d3RUtreXp1YmpsSEZWYzUxT0p2azQ2Sm5PVWdZR3pPUmlOR3ZZMVJORGF4N3BfZXBQTWVrRmo3Zk1xeEVYQTF1WTlzTTA5WXFSYzdpLU9xUnJLTXVSUWlaUF9ObHZwVlZndm9LTDlXTmFrTlVuS1o0X3dscGZ1OEk5c1NPRHVuT29qN1ZFT1dUNkx2VkVaT1ZEOTd4SGdEdlE?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-firms-as-traders-await-slew-of-key-central-bank-decisions/articleshow/136713597.cms",
+              "source": "Economic Times",
+              "feedImage": "https://img.etimg.com/photo/msid-136713597,imgsize-175634.cms"
+            }
+          ],
+          "published": "2026-12-14T05:54:28.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Economic Times",
+            "license": "publisher",
+            "pageUrl": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-firms-as-traders-await-slew-of-key-central-bank-decisions/articleshow/136713597.cms",
+            "query": "(the feed)",
+            "url": "https://img.etimg.com/photo/msid-136713597,imgsize-175634.cms",
+            "size": "1200×900",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Dollar advances as traders await slew of key central bank decisions”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word of the year",
+          "display": "‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word of the year",
+          "original": "‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word of the year",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word of the year",
+                "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRVJLd01HbXpCQS1UXzR0VkdsVmtJbkRwc3ppTU0tY0R3U0ltNFUzYVFnXzE2X3ZRdjZSekRESU9TLXh6b0hvdEdydFlyekVpS2JyNUY0dVVuV2k1U1Q5VEpOc19aWU9tOUY4ZlJpQXBlWWlZM0l5UlFMWkRfaV81Q0l1TndMRnhpYVFFMURwbGFkbFlxZUlUX3NDX3A2d1U3ZzAwNXEtTHJMNGtqYzZQQjQ2NkNIbng3c1JfZzFxeng4N3NhaVpwSzMxb9IB0AFBVV95cUxPQ2d0ZFhSMi1GQ3JrQklUQzY0blRMTURjOVh3SUF6TDBZcGNWR3NMeC1VY295Ry03NmN4WUNobmxlM3Ftd1BQZUhqWG5uUTd5TjlmX2NPZjNfM1ExcXZ6aExSN3dnV2x3NGNLUG84bVg4ZzQ2dU9EUmFWVVBtNV9mYVgzWjhONEczcldsUGpRa1hkazhid245WVRhVkluZlc1ekcwa2twYnlYZDhZVHZ3Y1Y3ejJfUVhsVGZfb3MyekthRnZCX2hBTERoREtLN2hM?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Merriam-Webster declares ‘agency’ its word of the year",
+                "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQenJFc0NDcGRXanBoTnEtTVRsX202SktlOU5vbngxUG9xeUx6c2RkNzE3RUtoMk9UNW5JTWpMTDJwVVhvemdUNHRZT0pnV2R1anFPWnVDSTFObWFNcVpvMzNZRWctdmw1OVl4ZXNRR3FVVjliTTJHY0xua2E3cmFRTVFxT0dIZVI5eURDeExQU29jU2JvaFlJd3BoQl9PeERsREE?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Hindustan Times",
+          "sourceNames": [
+            "AP News",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRVJLd01HbXpCQS1UXzR0VkdsVmtJbkRwc3ppTU0tY0R3U0ltNFUzYVFnXzE2X3ZRdjZSekRESU9TLXh6b0hvdEdydFlyekVpS2JyNUY0dVVuV2k1U1Q5VEpOc19aWU9tOUY4ZlJpQXBlWWlZM0l5UlFMWkRfaV81Q0l1TndMRnhpYVFFMURwbGFkbFlxZUlUX3NDX3A2d1U3ZzAwNXEtTHJMNGtqYzZQQjQ2NkNIbng3c1JfZzFxeng4N3NhaVpwSzMxb9IB0AFBVV95cUxPQ2d0ZFhSMi1GQ3JrQklUQzY0blRMTURjOVh3SUF6TDBZcGNWR3NMeC1VY295Ry03NmN4WUNobmxlM3Ftd1BQZUhqWG5uUTd5TjlmX2NPZjNfM1ExcXZ6aExSN3dnV2x3NGNLUG84bVg4ZzQ2dU9EUmFWVVBtNV9mYVgzWjhONEczcldsUGpRa1hkazhid245WVRhVkluZlc1ekcwa2twYnlYZDhZVHZ3Y1Y3ejJfUVhsVGZfb3MyekthRnZCX2hBTERoREtLN2hM?oc=5",
+          "summary": "Merriam-Webster chose a word of the year aligned with those fears.",
+          "summaryFrom": "article",
+          "details": [
+            "Merriam-Webster chose a word of the year aligned with those fears.",
+            "“We are clearly living in a moment of cultural unease,” said Peter Sokolowski, a lexicographer and Merriam-Webster’s editor at large, ahead of Monday’s announcement."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "While Merriam-Webster lists multiple definitions of “agency,” the key one here is the “ability to create an effect or result through one’s actions,” and especially “the ability and freedom to exert one’s own will.”",
+              "It is a decidedly more existential word of the year than 2025’s, which was “slop” — the low-quality content produced by AI.",
+              "To select the word of the year, Sokolowski and his team review data about which words have risen in search results and usage."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQenJFc0NDcGRXanBoTnEtTVRsX202SktlOU5vbngxUG9xeUx6c2RkNzE3RUtoMk9UNW5JTWpMTDJwVVhvemdUNHRZT0pnV2R1anFPWnVDSTFObWFNcVpvMzNZRWctdmw1OVl4ZXNRR3FVVjliTTJHY0xua2E3cmFRTVFxT0dIZVI5eURDeExQU29jU2JvaFlJd3BoQl9PeERsREE?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRVJLd01HbXpCQS1UXzR0VkdsVmtJbkRwc3ppTU0tY0R3U0ltNFUzYVFnXzE2X3ZRdjZSekRESU9TLXh6b0hvdEdydFlyekVpS2JyNUY0dVVuV2k1U1Q5VEpOc19aWU9tOUY4ZlJpQXBlWWlZM0l5UlFMWkRfaV81Q0l1TndMRnhpYVFFMURwbGFkbFlxZUlUX3NDX3A2d1U3ZzAwNXEtTHJMNGtqYzZQQjQ2NkNIbng3c1JfZzFxeng4N3NhaVpwSzMxb9IB0AFBVV95cUxPQ2d0ZFhSMi1GQ3JrQklUQzY0blRMTURjOVh3SUF6TDBZcGNWR3NMeC1VY295Ry03NmN4WUNobmxlM3Ftd1BQZUhqWG5uUTd5TjlmX2NPZjNfM1ExcXZ6aExSN3dnV2x3NGNLUG84bVg4ZzQ2dU9EUmFWVVBtNV9mYVgzWjhONEczcldsUGpRa1hkazhid245WVRhVkluZlc1ekcwa2twYnlYZDhZVHZ3Y1Y3ejJfUVhsVGZfb3MyekthRnZCX2hBTERoREtLN2hM?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null,
+              "article": "https://www.hindustantimes.com/world-news/agency-replaces-slop-merriam-webster-announces-2026-word-of-the-year-101797226047999.html"
+            }
+          ],
+          "published": "2026-12-14T05:31:01.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "AP News: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word of the year”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Dollar advances as traders await slew of key central bank decisions",
+          "files": [
+            "data/editions/2026-12-14-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-14-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-14-midday/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-14-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-14-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-14-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word of the year",
+          "files": [
+            "data/editions/2026-12-14-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-14-midday/world/2/slide-2.jpg",
+            "data/editions/2026-12-14-midday/world/2/slide-3.jpg",
+            "data/editions/2026-12-14-midday/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-14-midday/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-14-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-14-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "Traders see RBI nearing end of rate hikes despite inflation concerns",
+          "display": "Traders see RBI nearing end of rate hikes despite inflation concerns",
+          "original": "Traders see RBI nearing end of rate hikes despite inflation concerns",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA MARKETS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "Business Standard",
+                "title": "Traders see RBI nearing end of rate hikes despite inflation concerns",
+                "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOb0Rfa0F2OFJlcWpZbTVwTi03UC1Fem91ZDB2LUlFNDRYUVR2Uzk5b0RNazdFRmJLNzhqbWU1b1NHaXVYOU5ydXA5UmF3YlFoVFpuQmVrNlpQalNFMy0xa1NuVEw5TXZEeDVDaXVVTUtMSXhKY0pKQWlRY1lrenB3NUdwdWV6bXBtb3hBZUtSQW51RTJ3QzdjTlRtVDVBSjUxOFgyYjlaUVJjVU9OLVhmR2pEZS1JUjZfZE5WTXYwb3QyZjNfWEhsNlZTSGItT3Vx0gHWAUFVX3lxTE5HWXlWWmtVdWo0UGs0eXhfX2ZxZW1NcEVMSHVZYXBkdXBXY1NFZEhGVlp0ZEpZX2QyX2w4RXdkS1VyWFp5X1d3MVpkTEhpUnFDSU8zNFU0ZzQweW1FUkM2cUNkYm13XzF1RENnWjFiRnRmbFltbWxjQWJXTFFJWFk2RDdJdkxfbDE2cHBCbUZTQWVoRFJjTGdPcXFxUklTT2FoU2NxRFR1YzNURzdsNkNhWjNnc2ktNi1qalo1UkFCdUgyM25Ea0dyQWh4bVlBQnJZRFc2U0E?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Economic Times",
+                "title": "India rate swaps signal traders see end to RBI’s hiking cycle",
+                "link": "https://economictimes.indiatimes.com/markets/stocks/news/india-rate-swaps-signal-traders-see-end-to-rbis-hiking-cycle/articleshow/136714051.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Business Standard · Economic Times",
+          "sourceNames": [
+            "Business Standard",
+            "Economic Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Business Standard Pvt Ltd",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOb0Rfa0F2OFJlcWpZbTVwTi03UC1Fem91ZDB2LUlFNDRYUVR2Uzk5b0RNazdFRmJLNzhqbWU1b1NHaXVYOU5ydXA5UmF3YlFoVFpuQmVrNlpQalNFMy0xa1NuVEw5TXZEeDVDaXVVTUtMSXhKY0pKQWlRY1lrenB3NUdwdWV6bXBtb3hBZUtSQW51RTJ3QzdjTlRtVDVBSjUxOFgyYjlaUVJjVU9OLVhmR2pEZS1JUjZfZE5WTXYwb3QyZjNfWEhsNlZTSGItT3Vx0gHWAUFVX3lxTE5HWXlWWmtVdWo0UGs0eXhfX2ZxZW1NcEVMSHVZYXBkdXBXY1NFZEhGVlp0ZEpZX2QyX2w4RXdkS1VyWFp5X1d3MVpkTEhpUnFDSU8zNFU0ZzQweW1FUkM2cUNkYm13XzF1RENnWjFiRnRmbFltbWxjQWJXTFFJWFk2RDdJdkxfbDE2cHBCbUZTQWVoRFJjTGdPcXFxUklTT2FoU2NxRFR1YzNURzdsNkNhWjNnc2ktNi1qalo1UkFCdUgyM25Ea0dyQWh4bVlBQnJZRFc2U0E?oc=5",
+          "summary": "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Indian traders expect that the RBI’s rate hike this month may signal a pause in tightening.",
+            "Swaps spreads inverted at some maturities, as traders anticipate borrowing costs falling when inflation eases.",
+            "RBI raised rates by half a percentage point, its biggest increase in over four years."
+          ],
+          "readFrom": "Economic Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOb0Rfa0F2OFJlcWpZbTVwTi03UC1Fem91ZDB2LUlFNDRYUVR2Uzk5b0RNazdFRmJLNzhqbWU1b1NHaXVYOU5ydXA5UmF3YlFoVFpuQmVrNlpQalNFMy0xa1NuVEw5TXZEeDVDaXVVTUtMSXhKY0pKQWlRY1lrenB3NUdwdWV6bXBtb3hBZUtSQW51RTJ3QzdjTlRtVDVBSjUxOFgyYjlaUVJjVU9OLVhmR2pEZS1JUjZfZE5WTXYwb3QyZjNfWEhsNlZTSGItT3Vx0gHWAUFVX3lxTE5HWXlWWmtVdWo0UGs0eXhfX2ZxZW1NcEVMSHVZYXBkdXBXY1NFZEhGVlp0ZEpZX2QyX2w4RXdkS1VyWFp5X1d3MVpkTEhpUnFDSU8zNFU0ZzQweW1FUkM2cUNkYm13XzF1RENnWjFiRnRmbFltbWxjQWJXTFFJWFk2RDdJdkxfbDE2cHBCbUZTQWVoRFJjTGdPcXFxUklTT2FoU2NxRFR1YzNURzdsNkNhWjNnc2ktNi1qalo1UkFCdUgyM25Ea0dyQWh4bVlBQnJZRFc2U0E?oc=5",
+              "source": "Business Standard",
+              "feedImage": null
+            },
+            {
+              "link": "https://economictimes.indiatimes.com/markets/stocks/news/india-rate-swaps-signal-traders-see-end-to-rbis-hiking-cycle/articleshow/136714051.cms",
+              "source": "Economic Times",
+              "feedImage": "https://img.etimg.com/photo/msid-136714051,imgsize-92746.cms"
+            }
+          ],
+          "published": "2026-12-14T03:02:41.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 7.5,
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: Economic Times",
+            "license": "publisher",
+            "pageUrl": "https://economictimes.indiatimes.com/markets/stocks/news/india-rate-swaps-signal-traders-see-end-to-rbis-hiking-cycle/articleshow/136714051.cms",
+            "query": "(the feed)",
+            "url": "https://img.etimg.com/photo/msid-136714051,imgsize-92746.cms",
+            "size": "1200×900",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “Traders see RBI nearing end of rate hikes despite inflation concerns”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "Traders see RBI nearing end of rate hikes despite inflation concerns",
+          "files": [
+            "data/editions/2026-12-14-midday/business/1/slide-1.jpg",
+            "data/editions/2026-12-14-midday/business/1/slide-2.jpg",
+            "data/editions/2026-12-14-midday/business/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-14-midday/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-14-midday/business/1/alt.json",
+          "caption": "data/editions/2026-12-14-midday/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": ""
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Supreme Court Rejects Anand Mohan's Plea To …\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Supreme Court refuses Anand Mohan’s plea seeking more time to surrender, asks him to return to jail first”.",
+    "INDIA: \"Supreme Court Rejects Anand Mohan's Plea To …\" looks like a story you already posted today (“Bengaluru Special Court Rejects Anticipatory Bail To BJP MLA Prabhu Chavan In RTI Activist Murder Case (reel)”). Posting it would be a second post about the same thing.",
+    "INDIA: Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
+    "INDIA: \"SpiceJet appoints S R G A & Co as statutory …\" — The headline states this as fact; NDTV reports it as somebody’s claim: “SpiceJet Names New Auditor: Can It Unlock Rs 5,500 Crore Lifeline?”.",
+    "INDIA: \"'Just want him to come out alive': Families …\" — The headline keeps this as somebody’s account; India Today states it as fact: “Bengal mine blast: Rescuers race to free 58 workers as anxious families wait outside”.",
+    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "Feeds that failed: france24: HTTP 403; gnews-nation: HTTP 429; moneycontrol: answered, with no stories in it",
+    "7 of 8 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
