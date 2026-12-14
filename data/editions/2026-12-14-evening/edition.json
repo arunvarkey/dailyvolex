@@ -1688,7 +1688,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Jinnah will be glorified if 'something goes wrong' in UP polls: Amit Shah”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Jinnah will be glorified if 'something goes wrong' in UP polls: Amit Shah”. The card carries the photograph published with the report.",
+          "withdrawn": "Talk: a minister's speech at his party's event."
         },
         {
           "headline": "Yogi Adityanath calls Rahul, Akhilesh ‘Chunavi Hindus’ for temple run ahead of UP assembly polls",
@@ -1810,7 +1811,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Yogi Adityanath calls Rahul, Akhilesh ‘Chunavi Hindus’ for temple run ahead of UP assembly polls”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Yogi Adityanath calls Rahul, Akhilesh ‘Chunavi Hindus’ for temple run ahead of UP assembly polls”. The card carries the photograph published with the report.",
+          "withdrawn": "Talk: a chief minister's jibe at the opposition, over another newsroom's analysis of temple visits."
         },
         {
           "headline": "Either spouse can seek maintenance during divorce, regardless of who files the case: HC",
@@ -1904,21 +1906,14 @@
           "tier": "notable",
           "score": 8.05,
           "addedAt": "2026-12-14T13:01:37.921Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-13.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/legal/news/either-spouse-can-seek-maintenance-during-divorce-proceedings-irrespective-of-who-filed-the-case-allahabad-hc/articleshow/136723165.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-136723425,imgsize-1341777.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Either spouse can seek maintenance during divorce, regardless of who files the case: HC”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Either spouse can seek maintenance during divorce, regardless of who files the case: HC”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -2047,40 +2042,6 @@
           "cover": "data/editions/2026-12-14-evening/india/9/slide-1.jpg",
           "alts": "data/editions/2026-12-14-evening/india/9/alt.json",
           "caption": "data/editions/2026-12-14-evening/caption-india-9.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-10",
-          "story": "Jinnah will be glorified if 'something goes wrong' in UP polls: Amit Shah",
-          "files": [
-            "data/editions/2026-12-14-evening/india/10/slide-1.jpg",
-            "data/editions/2026-12-14-evening/india/10/slide-2.jpg",
-            "data/editions/2026-12-14-evening/india/10/slide-3.jpg",
-            "data/editions/2026-12-14-evening/india/10/slide-4.jpg",
-            "data/editions/2026-12-14-evening/india/10/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-14-evening/india/10/slide-1.jpg",
-          "alts": "data/editions/2026-12-14-evening/india/10/alt.json",
-          "caption": "data/editions/2026-12-14-evening/caption-india-10.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-11",
-          "story": "Yogi Adityanath calls Rahul, Akhilesh ‘Chunavi Hindus’ for temple run ahead of UP assembly polls",
-          "files": [
-            "data/editions/2026-12-14-evening/india/11/slide-1.jpg",
-            "data/editions/2026-12-14-evening/india/11/slide-2.jpg",
-            "data/editions/2026-12-14-evening/india/11/slide-3.jpg",
-            "data/editions/2026-12-14-evening/india/11/slide-4.jpg",
-            "data/editions/2026-12-14-evening/india/11/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-14-evening/india/11/slide-1.jpg",
-          "alts": "data/editions/2026-12-14-evening/india/11/alt.json",
-          "caption": "data/editions/2026-12-14-evening/caption-india-11.txt",
           "commentOn": "",
           "commentFile": ""
         },
@@ -2720,8 +2681,8 @@
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump's Florida G20 summit begins Monday with some notable absences”. The card carries the photograph published with the report.",
           "autoReel": {
-            "at": "2026-12-14T13:06:54.254Z",
-            "made": "world-5-clip"
+            "at": "2026-12-14T13:24:43.514Z",
+            "why": "the clip set into the report is of another story (Russia’s attacks on Ukraine, not the G20)"
           }
         },
         {
@@ -2860,7 +2821,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump White House plots to run out clock on Democratic investigations, sources say”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump White House plots to run out clock on Democratic investigations, sources say”. The card carries the photograph published with the report.",
+          "withdrawn": "Unnamed sources' account of what a government plans, not something that happened."
         },
         {
           "headline": "26/11 mastermind Hafiz Saeed's party to contest local polls in Pakistan: Report",
@@ -3050,23 +3012,6 @@
         },
         {
           "kind": "carousel",
-          "id": "world-6",
-          "story": "Trump White House plots to run out clock on Democratic investigations, sources say",
-          "files": [
-            "data/editions/2026-12-14-evening/world/6/slide-1.jpg",
-            "data/editions/2026-12-14-evening/world/6/slide-2.jpg",
-            "data/editions/2026-12-14-evening/world/6/slide-3.jpg",
-            "data/editions/2026-12-14-evening/world/6/slide-4.jpg",
-            "data/editions/2026-12-14-evening/world/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-14-evening/world/6/slide-1.jpg",
-          "alts": "data/editions/2026-12-14-evening/world/6/alt.json",
-          "caption": "data/editions/2026-12-14-evening/caption-world-6.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
           "id": "world-7",
           "story": "26/11 mastermind Hafiz Saeed's party to contest local polls in Pakistan: Report",
           "files": [
@@ -3081,30 +3026,6 @@
           "caption": "data/editions/2026-12-14-evening/caption-world-7.txt",
           "commentOn": "",
           "commentFile": ""
-        },
-        {
-          "kind": "video",
-          "id": "world-5-clip",
-          "of": "world-5",
-          "story": "Trump's Florida G20 summit begins Monday with some notable absences",
-          "files": [
-            "data/editions/2026-12-14-evening/world/5/clip.mp4"
-          ],
-          "cover": "data/editions/2026-12-14-evening/world/5/clip-cover.jpg",
-          "poster": "data/editions/2026-12-14-evening/world/5/clip-cover.jpg",
-          "caption": "data/editions/2026-12-14-evening/caption-world-5-clip.txt",
-          "alts": "",
-          "seconds": 89,
-          "clip": {
-            "on": "x",
-            "by": "ZelenskyyUa",
-            "url": "https://x.com/ZelenskyyUa/status/2132047004494643363",
-            "made": "2026-12-14T13:03:05.767Z",
-            "mark": true,
-            "lines": 2,
-            "colour": "orange",
-            "tint": "#F3E1D3"
-          }
         }
       ]
     },
@@ -3355,7 +3276,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “CM-KAMAL scheme: Interest-free business loans for women in UP; total budget ₹60,000 crore: How to apply, who is eligible”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “CM-KAMAL scheme: Interest-free business loans for women in UP; total budget ₹60,000 crore: How to apply, who is eligible”. The card carries the photograph published with the report.",
+          "withdrawn": "Government publicity: a state scheme's launch and how to apply for it."
         }
       ],
       "posts": [
@@ -3371,23 +3293,6 @@
           "cover": "data/editions/2026-12-14-evening/business/1/slide-1.jpg",
           "alts": "data/editions/2026-12-14-evening/business/1/alt.json",
           "caption": "data/editions/2026-12-14-evening/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "business-2",
-          "story": "CM-KAMAL scheme: Interest-free business loans for women in UP; total budget ₹60,000 crore: How to apply, who is eligible",
-          "files": [
-            "data/editions/2026-12-14-evening/business/2/slide-1.jpg",
-            "data/editions/2026-12-14-evening/business/2/slide-2.jpg",
-            "data/editions/2026-12-14-evening/business/2/slide-3.jpg",
-            "data/editions/2026-12-14-evening/business/2/slide-4.jpg",
-            "data/editions/2026-12-14-evening/business/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-14-evening/business/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-14-evening/business/2/alt.json",
-          "caption": "data/editions/2026-12-14-evening/caption-business-2.txt",
           "commentOn": "",
           "commentFile": ""
         }
@@ -3823,21 +3728,14 @@
           "tier": "notable",
           "score": 9.45,
           "addedAt": "2026-12-14T13:01:37.921Z",
-          "photo": {
-            "path": "work/photos/entertainment/photo-entertainment-3.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/entertainment/movies/adhure-hum-adhure-tum-imran-khan-and-bhumi-pednekars-rom-com-gets-release-date/article71814122.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/entertainment/movies/725xie/article71814151.ece/alternates/LANDSCAPE_1200/Imran%20Khan%20Bhumi%20Pednekar%20and%20Gurfateh%20Pirzada%20in%20%E2%80%98Adhure%20Hum%20Adhure%20Tum%E2%80%99%20poster",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “‘Adhure Hum Adhure Tum’: Imran Khan and Bhumi Pednekar’s rom-com gets release date”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “‘Adhure Hum Adhure Tum’: Imran Khan and Bhumi Pednekar’s rom-com gets release date”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -3949,21 +3847,14 @@
           "tier": "significant",
           "score": 8.55,
           "addedAt": "2026-12-14T13:01:37.921Z",
-          "photo": {
-            "path": "work/photos/tech/photo-tech-2.jpg",
-            "credit": "Photo: Business Standard",
-            "license": "publisher",
-            "pageUrl": "https://www.business-standard.com/technology/tech-news/meta-s-whatsapp-instagram-facebook-down-as-users-report-worldwide-outage-126121400257_1.html",
-            "query": "(the article)",
-            "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/14/thumb/fitandfill/1200X628/1797225472-6593.jpg",
-            "size": "1200×628",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Meta fixes WhatsApp Cloud API, Ads Manager issues after widespread outage”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Meta fixes WhatsApp Cloud API, Ads Manager issues after widespread outage”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -3993,20 +3884,20 @@
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"IndiGo Flight Disruptions: Northern Railway …\" — The headline keeps this as somebody’s account; Times of India states it as fact: “IndiGo flight chaos: Northern Railway announces 2 special trains from Delhi; details”.",
-    "INDIA: \"Jinnah will be glorified if 'something goes …\" — The second card says “slammed” — a disagreement told as a fight. It is the outlet’s word.",
-    "INDIA: \"Yogi Adityanath calls Rahul, Akhilesh ‘Chuna…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Keeping up with UP: Akhilesh, Rahul temple visits and 2027 Uttar Pradesh assembly polls”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: also carried by Press Trust of India — not counted as corroboration.",
     "INTERNATIONAL: \"26/11 mastermind Hafiz Saeed's party to cont…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “26/11 Mastermind Hafiz Saeed's Party To Contest Punjab Polls In Pakistan”.",
     "INTERNATIONAL: \"26/11 mastermind Hafiz Saeed's party to cont…\" — Told only by Indian outlets (Hindustan Times, NDTV) — no outlet from any other country is among the sources.",
     "BUSINESS: no photo — no picture — the owner’s choice",
-    "BUSINESS: the only picture any outlet offered is 600×338 — smaller than the card, so it will look soft.",
     "ENTERTAINMENT: \"‘Adhure Hum Adhure Tum’: Imran Khan and Bhum…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Imran Khan is caught in love triangle with Bhumi Pednekar, Gurfateh Pirzada in comeback film Adhure Hum…”.",
+    "ENTERTAINMENT: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"Meta fixes WhatsApp Cloud API, Ads Manager i…\" has only ONE newsroom behind it.",
-    "18 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "TECHNOLOGY: no photo — no picture — the owner’s choice",
+    "11 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-14T13:03:05.767Z",
+  "revisedAt": "2026-12-14T13:25:00.727Z",
   "checkedAt": "2026-12-14T12:03:46.146Z",
   "toppedAt": "2026-12-14T13:01:37.921Z"
 }
