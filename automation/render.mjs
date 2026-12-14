@@ -453,7 +453,7 @@ export function renderOptions() {
   const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
   return {
     layout: arg('layout', 'breaking'),
-    theme:  arg('theme', 'sweep'),
+    theme:  arg('theme', 'paper'),
     ratio:  arg('ratio', '4:5'),       // 4:5 is the largest Instagram feed size
     /* No strip along the foot.
      *
@@ -493,7 +493,7 @@ export function renderOptions() {
    lead card's look, or a post would go out half on paper and half at night.
    A post made before the signature (2026-12-14) has no look written down,
    and was drawn on paper. Drawn whole, it takes the look of now. */
-export function lookFor(before, { keepLead = false, leadOnDisk = false, now = 'sweep' } = {}) {
+export function lookFor(before, { keepLead = false, leadOnDisk = false, now = 'paper' } = {}) {
   return keepLead && leadOnDisk && before ? (before.theme || 'paper') : now;
 }
 

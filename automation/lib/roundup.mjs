@@ -244,7 +244,7 @@ export const PROMISE = 'The day\u2019s news, hour by hour';
    with a description, which Instagram has nowhere to put on a story and
    which is kept beside the frames all the same: it is what the frame says,
    written down, for whoever needs the text of it. */
-export function cardSpecs(stories, { day, theme = 'sweep', ratio = '9:16', handle = '@dailyvolex' } = {}) {
+export function cardSpecs(stories, { day, theme = 'paper', ratio = '9:16', handle = '@dailyvolex' } = {}) {
   const date = dateWords(day);
   const n = stories.length, of = n + 2;
   const first = stories.slice(0, 3).map(s => s.headline);
@@ -327,6 +327,10 @@ export function timeline(stories, { seconds = ROUNDUP.seconds, intro = 1.8, outr
 }
 
 /* What the page is asked to draw for the video. */
+/* The round-up's video is a Reel, and a Reel is in the channel's signature;
+   its frames as Stories are a post, and a post is on paper (the owner,
+   2026-12-14: "i only need reels in that way the norml post was fine the
+   other way"). */
 export function videoSpec(stories, { day, theme = 'sweep', handle = '@dailyvolex', seconds = ROUNDUP.seconds } = {}) {
   const list = forVideo(stories);
   const tl = timeline(list, { seconds });

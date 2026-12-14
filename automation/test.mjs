@@ -6190,8 +6190,9 @@ ok('and the word above the headline follows the desk',
       && lookFor(null, { keepLead: true, leadOnDisk: false, now: 'sweep' }) === 'sweep'
       && lookFor({ id: 'india-1' }, { keepLead: true, leadOnDisk: false, now: 'sweep' }) === 'sweep');
   }
-  ok('every frame is the shape of a story, and in the channel’s signature (2026-12-14)',
-    specs.every(x => x.params.ratio === '9:16' && x.params.theme === 'sweep' && x.params.auto === '1'));
+  ok('every frame is the shape of a story, and on paper — a post is; the video, a Reel, is in the signature (2026-12-14)',
+    specs.every(x => x.params.ratio === '9:16' && x.params.theme === 'paper' && x.params.auto === '1')
+    && R.videoSpec(chosen, { day }).params.theme === 'sweep');
   ok('the cover says the day, how many, and which way more is',
     specs[0].params.date === 'Saturday 5 December' && specs[0].params.count === '8'
     && specs[0].params.ruitem.length === 3 && /^TAP/.test(specs[0].params.hint));
