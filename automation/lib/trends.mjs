@@ -193,6 +193,27 @@ function closeStory(a, b) {
 const fitsTrend = (t, h) => (t.words && about(h, t.words)) || (t.news || []).some(n => closeStory(h, n));
 const titlesOf = c => [c?.lead?.title, ...(c?.items || []).map(i => i?.title)].filter(Boolean);
 
+/* The trends to ask the news about: those that may give a story a place
+   (liftingTrends) and that no newsroom read this hour has a headline about
+   — the owner, 2026-12-14: "you are not getting the trending news". At
+   12:03 that day four of India's twenty trends on X and Google ("Horner",
+   "WhatsApp", "voter id", Air India in Hindi) were in none of the 64
+   newsrooms' feeds, so nothing about them could be offered whatever it
+   was. Each is searched on Google News in India over a day
+   (trendSearchFeed), and what comes back is weighed as any feed's items
+   are: two newsrooms, and every rule. TREND_SEARCHES at most a build. */
+export const TREND_SEARCHES = 4;
+export function trendsToSearch(lifting = [], items = [], most = TREND_SEARCHES) {
+  const newsroom = it => { const pub = it?.publisher || it?.source || ''; return pub && !isRepublisher(pub) && !/^google/i.test(pub); };
+  return (lifting || []).filter(t => t?.words && !(items || []).some(it => newsroom(it) && fitsTrend(t, it.title || '')))
+    .slice(0, Math.max(0, most));
+}
+export function trendSearchFeed(t, i = 0) {
+  const q = wordsOfTrend(t.name).trim();
+  return { id: `trend-search-${i + 1}`, name: 'Google News', topic: 'india', weight: 1.2, aggregator: true,
+           url: `https://news.google.com/rss/search?q=${encodeURIComponent(q).replace(/%20/g, '+')}+when:1d&hl=en-IN&gl=IN&ceid=IN:en` };
+}
+
 /* A story → the trends it is about, by any of its newsrooms' headlines:
    [{ name, on }]. Given to the desks (sections.mjs, sortIntoDesks). */
 export function trendingOf(lifting = []) {

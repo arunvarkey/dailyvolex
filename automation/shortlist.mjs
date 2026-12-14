@@ -44,7 +44,7 @@ import { footageOf } from './lib/embed.mjs';
 import { citesANewsroom, aPaidRelease } from './lib/voice.mjs';
 import { canonicalSource } from './lib/outlets.mjs';
 import { readBeat } from './lib/beat.mjs';
-import { readTrends, matchTrends, liftingTrends, trendingOf, whyNotOffered } from './lib/trends.mjs';
+import { readTrends, matchTrends, liftingTrends, trendingOf, whyNotOffered, trendsToSearch, trendSearchFeed } from './lib/trends.mjs';
 import { BOT_AGENT } from './lib/agent.mjs';
 import { searchFeeds, searchTerms, storyOfPost } from './lib/findstory.mjs';
 
@@ -437,6 +437,18 @@ async function main() {
      for being now, whatever is trending. */
   const lifting = trendsRead && !breaking ? liftingTrends(await trendsRead) : [];
   if (lifting.length) log(`trending: ${lifting.length} of what India is talking about may give a story a place`);
+  /* …and a trend no newsroom read this hour has a headline about is asked
+     of the news itself (lib/trends.mjs, trendsToSearch): its reports join
+     the hour's, and are weighed like them. Never from fixtures, never when
+     looking for the owner's own story, never able to stop the build. */
+  if (lifting.length && !finding && !FLAG('fixtures') && !FLAG('no-trend-search')) {
+    const asked = trendsToSearch(lifting, items);
+    if (asked.length) {
+      const got = await loadFromNetwork(asked.map(trendSearchFeed)).catch(() => ({ items: [], errors: ['the search failed'] }));
+      items.push(...got.items);
+      log(`trending, asked of the news: ${asked.map(t => t.name).join(', ')} — ${got.items.length} report(s)`);
+    }
+  }
 
   const sections = !sectioned ? null
     : desked

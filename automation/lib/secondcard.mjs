@@ -55,7 +55,7 @@ export const saysWhoSays = t => /\b(?:says?|said|claims?|claimed|alleges?|allege
  * sentences that are right are worth more than six that may not be the
  * article's.
  */
-export const MORE_BY_DEFAULT = 1;
+export const MORE_BY_DEFAULT = 2;
 /* Is there anything under the headline? Not when there is no line at all —
    and not when the one line is another newsroom's headline for the same
    thing, with nothing read from an article after it: the post is then the

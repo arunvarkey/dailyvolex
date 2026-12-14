@@ -1978,6 +1978,26 @@ is built, tested when it is, and written up here when it lands.
     length; the Reel says "Found by searching X — check it is this story"
     in the app. Nothing is posted by any of it.
 
+31. **One tap, more of each story, and the trends no newsroom read
+    (2026-12-14).** The owner: "i want you to start making and publishing
+    news by yourself"; "the news should be detailed not just headlines";
+    "you are not getting the trending news". Posting stays the owner's —
+    the reader of the stories is not allowed to approve them, and each hour
+    the reading still takes off posts a rule let through — so the owner's
+    part is made one tap. *Built:* "Post all N checked" at the top of the
+    list (index.html): every post still to decide that has been read, and
+    none still being read, as one approval the workflow spaces through the
+    day; a GitHub title holds 256 characters, so a long list takes the first
+    that fit and says so. Every story is now built with up to two cards
+    after the second where its article has that much (`MORE_BY_DEFAULT` 2
+    in lib/secondcard.mjs; it was one: 15 of 54 posts that day had no card
+    after the second). And a trend that may give a story a place, and that
+    no newsroom read this hour has a headline about, is searched on Google
+    News in India over a day — four a build (`trendsToSearch`,
+    `trendSearchFeed` in lib/trends.mjs; shortlist.mjs) — its reports
+    weighed as any feed's: at 12:03 that day "Horner", "WhatsApp" and Air
+    India were trending and in none of the 64 newsrooms' feeds.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

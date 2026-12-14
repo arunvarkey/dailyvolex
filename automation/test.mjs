@@ -4582,6 +4582,23 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
 /* ══ What India is talking about (lib/trends.mjs) ══════════════════ */
 {
   const T = await import('./lib/trends.mjs');
+  /* 2026-12-14, the owner: "you are not getting the trending news". A
+     trend no newsroom read has a headline about is asked of the news. */
+  {
+    const lift = T.liftingTrends({ x: [{ name: 'Horner', rank: 1 }, { name: 'Ferrari', rank: 2 }, { name: '#IAFAlwaysReady', rank: 3 }],
+      google: [{ name: 'deloitte payroll breach', rank: 1 }, { name: 'kerala vs assam', rank: 2 }] });
+    const items = [
+      { title: 'Ferrari team principal Fred Vasseur quits', source: 'The Hindu' },
+      { title: 'Kerala vs Assam: Kerala win by six wickets', source: 'Hindustan Times' },
+      { title: 'Horner tipped for a return', source: 'Google News' } ];
+    const asked = T.trendsToSearch(lift, items);
+    ok('a trend no newsroom read has a headline about is asked of the news — not one that is reported, nor a hashtag; four at most',
+      asked.map(t => t.name).join() === 'Horner,deloitte payroll breach' && T.TREND_SEARCHES === 4
+      && T.trendsToSearch(lift, [], 1).length === 1, asked.map(t => t.name).join());
+    const f = T.trendSearchFeed(asked[1], 1);
+    ok('as a Google News search in India over a day, read like any feed',
+      f.url === 'https://news.google.com/rss/search?q=deloitte+payroll+breach+when:1d&hl=en-IN&gl=IN&ceid=IN:en' && f.aggregator && f.topic === 'india' && f.id === 'trend-search-2', f.url);
+  }
   ok('a hashtag is read as the words in it',
     T.wordsOfTrend('#CMKamalYojana') === 'CM Kamal Yojana'
     && T.wordsOfTrend('#NitinNabinInUttarakhand') === 'Nitin Nabin In Uttarakhand');
@@ -7995,10 +8012,25 @@ ok('and the word above the headline follows the desk',
   ok('every story is built with more of its article, without being asked', (() => {
     const got = card(cluster(), H);
     const st = { headline: H, display: H, category: 'INDIA', sourceNames: ['The Hindu'], ...got };
-    return MORE_BY_DEFAULT === 1 && got.details.length === 3 && got.more.length === 1 && got.more[0].length === 3
+    return MORE_BY_DEFAULT === 2 && got.details.length === 3 && got.more.length === 1 && got.more[0].length === 3
       && !got.more[0].some(l => got.details.includes(l))
       && compose(st, { theme: 'paper', ratio: '4:5' }).map(x => x.kind).join() === 'story,detail,more,follow';
   })());
+  /* 2026-12-14, the owner: "the news should be detailed not just
+     headlines". Two cards after the second where the article has that much
+     — the story told, not glanced at. */
+  ok('a long article gives a story two cards after the second, without being asked, none repeating another', (() => {
+    const long = { ...article, paragraphs: [...article.paragraphs,
+      'A second phase would take the scheme to Kakinada and Tuticorin after 2030.',
+      'The scheme is to be paid for from the maritime development fund over four years.',
+      'Paradip handled a record 150 million tonnes of cargo in the last financial year.',
+      'Visakhapatnam port has been running at close to its full capacity since 2024.'] };
+    const got = card(cluster(long), H);
+    const all = [...got.details, ...got.more.flat()];
+    const st = { headline: H, display: H, category: 'INDIA', sourceNames: ['The Hindu'], ...got };
+    return got.more.length === 2 && new Set(all).size === all.length && all.length >= 8
+      && compose(st, { theme: 'paper', ratio: '4:5' }).map(x => x.kind).join() === 'story,detail,more,more,follow';
+  })(), JSON.stringify(card(cluster({ ...article, paragraphs: [...article.paragraphs, 'A second phase would take the scheme to Kakinada and Tuticorin after 2030.', 'The scheme is to be paid for from the maritime development fund over four years.', 'Paradip handled a record 150 million tonnes of cargo in the last financial year.', 'Visakhapatnam port has been running at close to its full capacity since 2024.'] }), H).more));
   ok('and the owner can still ask for more on top of that', (() => {
     const st = { headline: H, display: H, category: 'INDIA', sourceNames: ['The Hindu'], ...card(cluster(), H) };
     const long = { ...article, paragraphs: [...article.paragraphs,

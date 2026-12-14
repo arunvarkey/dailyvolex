@@ -655,7 +655,8 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 /* Posting everything is still posting, so it keeps the accent — outlined
    rather than filled, because it is the heavier decision and should not be
    the easiest thing on the screen to hit by accident. */
-.today-btn.today-all{color:var(--tp);border:1.5px solid var(--tp)}
+.today-btn.today-all{color:var(--tp);border:1.5px solid var(--tp);background:transparent}
+.today-allnote{font-size:.78rem;color:var(--ui-muted);margin:.35rem 0 .9rem}
 .today-done{display:flex;align-items:center;gap:.5rem;padding:.7rem .2rem;
   font-size:.86rem;font-weight:700;color:var(--ok)}
 .today-done a{margin-left:auto;color:var(--ui-muted);font-weight:500}
@@ -1694,7 +1695,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-14-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-14-c'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6540,6 +6541,24 @@ async function loadToday() {
   // A post that has been sent is not one still waiting for a decision.
   const waiting = todo.filter(x => !sentAt(x.p) && !heldAt(x.p));
   const holding = todo.filter(x => heldAt(x.p) && !lapsed(heldAt(x.p)));
+  /* Everything I have read and left on the list, in one tap (the owner,
+     2026-12-14: "i want you to start making and publishing news by
+     yourself"). Posting stays the owner's: the page cannot post, and the
+     reader of the stories is not allowed to approve them. What it can do
+     is put every checked post behind one button — not one still being
+     read — and the workflow spaces them through the day as it does any
+     approval. A GitHub title holds 256 characters, so a long list takes
+     the first that fit, and says so. */
+  const checked = waiting.filter(x => !(x.p.stories || [x.p]).some(notReadYet));
+  const unread = waiting.length - checked.length;
+  const allIds = [];
+  for (const x of checked) { if (('/approve ' + [...allIds, x.p.id].join(' ')).length > 250) break; allIds.push(x.p.id); }
+  const allWords = checked.length === posts.length && allIds.length === checked.length
+    ? 'all' + (posts.some(p => p.reel) ? ' reel' : '') : allIds.join(' ');
+  const allBtn = allIds.length > 1 ? `<a class="today-btn today-all" target="_blank" rel="noopener"
+         data-approve="${allIds.map(esc).join(' ')}" href="${approveUrl(allWords)}">Post all ${allIds.length} checked</a>
+       <p class="today-allnote">${allIds.length < checked.length ? `The first ${allIds.length} of ${checked.length} checked — tap again for the rest after. ` : ''}They go out one by one through the day, each in its turn.${
+         unread ? ` ${unread} still being read ${unread === 1 ? 'is' : 'are'} not in it.` : ''}</p>` : '';
   const desks = new Set(todo.map(x => x.p.section));
   let lastDesk = null;
   const blocks = todo.map(({ p, i }) => {
@@ -6551,11 +6570,7 @@ async function loadToday() {
     }
     return head + postHtml(p, i);
   }).join('')
-    + (waiting.length > 1 ? `<a class="today-btn ghost today-all" target="_blank" rel="noopener"
-         data-approve="${waiting.map(x => esc(x.p.id)).join(' ')}"
-         href="${approveUrl(waiting.length === posts.length
-           ? 'all' + (posts.some(p => p.reel) ? ' reel' : '')
-           : waiting.map(x => x.p.id).join(' '))}">Post all ${waiting.length}</a>` : '')
+    + allBtn
     + (gone.length ? `<h3 class="today-desk is-posted-head">Posted<span>${gone.length} from this edition</span></h3>`
         + gone.map(({ p, i }) => postHtml(p, i)).join('') : '');
 
@@ -6704,6 +6719,7 @@ async function loadToday() {
       ? ' — tick the ones you want and post them together, or open one to look first.' : ''}</p>
     <p class="today-key" aria-label="What the colours mean"><span><i></i>Not posted</span><span><i
       class="k-lined"></i>Approved, waiting its turn</span><span><i class="k-posted"></i>Posted</span></p>
+    ${allBtn}
     ${lineupHtml}
     ${reelBoxHtml()}
     ${todo.length ? '' : `<div class="today-empty">Everything in this edition has gone out.<br>

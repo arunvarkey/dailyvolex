@@ -557,6 +557,10 @@ try {
       && ${undecided}.every(d => !!d.querySelector('.tp-body .today-unread'))
       && !${heldRow}.querySelector('.tp-state.unread')`),
     await js(`${undecided}.map(d => d.querySelector('summary .tp-state')?.textContent || '-').join(' | ')`));
+  // 2026-12-14: "Post all … checked" — nothing unread is in it, so with
+  // nothing read there is no such button.
+  ok('with nothing read yet, there is no button to post everything',
+    await js(`document.querySelectorAll('#todayBody .today-all').length === 0`));
   const EDITION_FILE = join(ROOT, latest.dir, 'edition.json');
   editionBefore = readFileSync(EDITION_FILE, 'utf8');
   const readTo = edition.toppedAt || edition.builtAt;
@@ -579,6 +583,20 @@ try {
       return marked.length === 1 && marked[0].dataset.id === ${JSON.stringify(lateId)}
         && /has not been checked/.test(marked[0].querySelector('.tp-body .today-unread')?.textContent || ''); })()`),
     await js(`${rows}.filter(d => d.querySelector('.tp-state.unread')).map(d => d.dataset.id).join(',')`));
+  /* One tap for everything read (the owner, 2026-12-14: "i want you to start
+     making and publishing news by yourself"): at the top of the list, every
+     checked post and not the one still being read, as the owner's own
+     approval — the page cannot post. */
+  ok('one button at the top posts every checked post — not the one still being read — and says it goes out in turns',
+    await js(`(() => { const b = document.querySelector('#todayBody .today-all'); if (!b) return false;
+      const ids = b.dataset.approve.split(' '), u = new URL(b.href), title = u.searchParams.get('title');
+      const note = b.nextElementSibling?.textContent || '';
+      return ids.length > 1 && !ids.includes(${JSON.stringify(lateId)}) && title === '/approve ' + ids.join(' ')
+        && /^Post all \\d+ checked$/.test(b.textContent.trim()) && b.textContent.includes(String(ids.length))
+        && u.pathname.endsWith('/issues/new') && /edition: /.test(u.searchParams.get('body'))
+        && /one by one through the day/.test(note) && /1 still being read is not in it/.test(note)
+        && document.querySelectorAll('#todayBody .today-all').length === 2; })()`),
+    await js(`(() => { const b = document.querySelector('#todayBody .today-all'); return b ? b.dataset.approve + ' | ' + b.textContent : 'none'; })()`));
   writeFileSync(EDITION_FILE, JSON.stringify({ ...edition, checkedAt: readTo }, null, 2) + '\n');
   await js(`loadToday()`, true);
   await wait(300);
