@@ -733,7 +733,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Chameleon' Rahul Gandhi, Stalin In RSS Shorts: DMK-Congress Feud Turns Into AI War”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Chameleon' Rahul Gandhi, Stalin In RSS Shorts: DMK-Congress Feud Turns Into AI War”. The card carries the photograph published with the report.",
+          "withdrawn": "A social-media row: two parties trading AI videos mocking each other's leaders."
         },
         {
           "headline": "Trump’s Miami G20 is changing who gets a seat at the table – and on what terms",
@@ -869,7 +870,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Trump’s Miami G20 is changing who gets a seat at the table – and on what terms”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Trump’s Miami G20 is changing who gets a seat at the table – and on what terms”. The card carries the photograph published with the report.",
+          "withdrawn": "An explainer of who is attending the G20 and why, not a report of something that happened."
         },
         {
           "headline": "SpiceJet appoints S R G A & Co as statutory auditor",
@@ -1140,38 +1142,6 @@
         },
         {
           "kind": "carousel",
-          "id": "india-2",
-          "story": "'Chameleon' Rahul Gandhi, Stalin In RSS Shorts: DMK-Congress Feud Turns Into AI War",
-          "files": [
-            "data/editions/2026-12-14-midday/india/2/slide-1.jpg",
-            "data/editions/2026-12-14-midday/india/2/slide-2.jpg",
-            "data/editions/2026-12-14-midday/india/2/slide-3.jpg",
-            "data/editions/2026-12-14-midday/india/2/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-14-midday/india/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-14-midday/india/2/alt.json",
-          "caption": "data/editions/2026-12-14-midday/caption-india-2.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
-          "id": "india-3",
-          "story": "Trump’s Miami G20 is changing who gets a seat at the table – and on what terms",
-          "files": [
-            "data/editions/2026-12-14-midday/india/3/slide-1.jpg",
-            "data/editions/2026-12-14-midday/india/3/slide-2.jpg",
-            "data/editions/2026-12-14-midday/india/3/slide-3.jpg",
-            "data/editions/2026-12-14-midday/india/3/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-14-midday/india/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-14-midday/india/3/alt.json",
-          "caption": "data/editions/2026-12-14-midday/caption-india-3.txt",
-          "commentOn": "",
-          "commentFile": ""
-        },
-        {
-          "kind": "carousel",
           "id": "india-4",
           "story": "SpiceJet appoints S R G A & Co as statutory auditor",
           "files": [
@@ -1297,21 +1267,14 @@
           "section": "world",
           "tier": "notable",
           "score": 8.55,
-          "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
-            "credit": "Photo: Economic Times",
-            "license": "publisher",
-            "pageUrl": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-firms-as-traders-await-slew-of-key-central-bank-decisions/articleshow/136713597.cms",
-            "query": "(the feed)",
-            "url": "https://img.etimg.com/photo/msid-136713597,imgsize-175634.cms",
-            "size": "1200×900",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Dollar advances as traders await slew of key central bank decisions”. The card carries the photograph published with the report."
+          "backdrop": "chart",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Dollar advances as traders await slew of key central bank decisions”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word of the year",
@@ -1353,7 +1316,7 @@
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "AP News · Hindustan Times",
+          "source": "Hindustan Times",
           "sourceNames": [
             "AP News",
             "Hindustan Times"
@@ -1377,17 +1340,16 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRVJLd01HbXpCQS1UXzR0VkdsVmtJbkRwc3ppTU0tY0R3U0ltNFUzYVFnXzE2X3ZRdjZSekRESU9TLXh6b0hvdEdydFlyekVpS2JyNUY0dVVuV2k1U1Q5VEpOc19aWU9tOUY4ZlJpQXBlWWlZM0l5UlFMWkRfaV81Q0l1TndMRnhpYVFFMURwbGFkbFlxZUlUX3NDX3A2d1U3ZzAwNXEtTHJMNGtqYzZQQjQ2NkNIbng3c1JfZzFxeng4N3NhaVpwSzMxb9IB0AFBVV95cUxPQ2d0ZFhSMi1GQ3JrQklUQzY0blRMTURjOVh3SUF6TDBZcGNWR3NMeC1VY295Ry03NmN4WUNobmxlM3Ftd1BQZUhqWG5uUTd5TjlmX2NPZjNfM1ExcXZ6aExSN3dnV2x3NGNLUG84bVg4ZzQ2dU9EUmFWVVBtNV9mYVgzWjhONEczcldsUGpRa1hkazhid245WVRhVkluZlc1ekcwa2twYnlYZDhZVHZ3Y1Y3ejJfUVhsVGZfb3MyekthRnZCX2hBTERoREtLN2hM?oc=5",
-          "summary": "Merriam-Webster chose a word of the year aligned with those fears.",
+          "summary": "While Merriam-Webster lists multiple definitions of “agency,” the key one here is the “ability to create an effect or result through one’s actions,” and especially “the ability and freedom to exert one’s own will.”",
           "summaryFrom": "article",
           "details": [
-            "Merriam-Webster chose a word of the year aligned with those fears.",
-            "“We are clearly living in a moment of cultural unease,” said Peter Sokolowski, a lexicographer and Merriam-Webster’s editor at large, ahead of Monday’s announcement."
+            "While Merriam-Webster lists multiple definitions of “agency,” the key one here is the “ability to create an effect or result through one’s actions,” and especially “the ability and freedom to exert one’s own will.”",
+            "It is a decidedly more existential word of the year than 2025’s, which was “slop” — the low-quality content produced by AI."
           ],
           "readFrom": "Hindustan Times",
           "more": [
             [
-              "While Merriam-Webster lists multiple definitions of “agency,” the key one here is the “ability to create an effect or result through one’s actions,” and especially “the ability and freedom to exert one’s own will.”",
-              "It is a decidedly more existential word of the year than 2025’s, which was “slop” — the low-quality content produced by AI.",
+              "“We are clearly living in a moment of cultural unease,” said Peter Sokolowski, a lexicographer and Merriam-Webster’s editor at large, ahead of Monday’s announcement.",
               "To select the word of the year, Sokolowski and his team review data about which words have risen in search results and usage."
             ]
           ],
@@ -1416,7 +1378,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word of the year”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “‘Agency’ replaces ‘slop’: Merriam-Webster announces 2026 word of the year”.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -1546,21 +1509,14 @@
           "section": "business",
           "tier": "notable",
           "score": 7.5,
-          "photo": {
-            "path": "work/photos/business/photo-business-2.jpg",
-            "credit": "Photo: Economic Times",
-            "license": "publisher",
-            "pageUrl": "https://economictimes.indiatimes.com/markets/stocks/news/india-rate-swaps-signal-traders-see-end-to-rbis-hiking-cycle/articleshow/136714051.cms",
-            "query": "(the feed)",
-            "url": "https://img.etimg.com/photo/msid-136714051,imgsize-92746.cms",
-            "size": "1200×900",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “Traders see RBI nearing end of rate hikes despite inflation concerns”. The card carries the photograph published with the report."
+          "backdrop": "chart",
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “Traders see RBI nearing end of rate hikes despite inflation concerns”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -1585,11 +1541,13 @@
   "warnings": [
     "INDIA: \"Supreme Court Rejects Anand Mohan's Plea To …\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Supreme Court refuses Anand Mohan’s plea seeking more time to surrender, asks him to return to jail first”.",
     "INDIA: \"Supreme Court Rejects Anand Mohan's Plea To …\" looks like a story you already posted today (“Bengaluru Special Court Rejects Anticipatory Bail To BJP MLA Prabhu Chavan In RTI Activist Murder Case (reel)”). Posting it would be a second post about the same thing.",
-    "INDIA: Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
     "INDIA: \"SpiceJet appoints S R G A & Co as statutory …\" — The headline states this as fact; NDTV reports it as somebody’s claim: “SpiceJet Names New Auditor: Can It Unlock Rs 5,500 Crore Lifeline?”.",
     "INDIA: \"'Just want him to come out alive': Families …\" — The headline keeps this as somebody’s account; India Today states it as fact: “Bengal mine blast: Rescuers race to free 58 workers as anxious families wait outside”.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "BUSINESS: no photo — no picture — the owner’s choice",
     "Feeds that failed: france24: HTTP 403; gnews-nation: HTTP 429; moneycontrol: answered, with no stories in it",
-    "7 of 8 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "3 of 6 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ],
+  "revisedAt": "2026-12-14T07:26:32.136Z"
 }
