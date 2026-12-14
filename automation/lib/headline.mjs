@@ -151,8 +151,15 @@ const FILLER = [
   /\s*\((reuters|ap|pti|ani|bloomberg)\)\s*/gi,
 ];
 
+/* Characters that print as nothing. "Wall St set for muted open as AI
+   sector wobbles after losses" came from its feed on 2026-12-14 with ten
+   zero-width spaces after it — invisible on the card, but carried into the
+   caption and counted in every length. One headline in fifteen editions
+   had them; taking them out changes no word. */
+const INVISIBLE = /[\u200B-\u200D\u2060\uFEFF]/g;
+
 export function tidy(raw) {
-  let t = String(raw || '').replace(/\s+/g, ' ').trim();
+  let t = String(raw || '').replace(INVISIBLE, '').replace(/\s+/g, ' ').trim();
   t = t.replace(TRAILING_SOURCE, '');
   t = t.replace(TRAILING_BYLINE, '');
   t = stripLeadingSection(t);

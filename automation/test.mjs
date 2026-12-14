@@ -286,6 +286,9 @@ ok('drops the trailing outlet name',
   tidy('Bitcoin tops $90,000 - Reuters') === 'Bitcoin tops $90,000');
 ok('drops a BREAKING prefix',
   tidy('BREAKING: Fed cuts rates') === 'Fed cuts rates');
+ok('characters that print as nothing are taken out of a headline, and no word with them (2026-12-14)',
+  tidy('Wall St set for muted open as AI sector wobbles after losses\u200B\u200B\u200B') === 'Wall St set for muted open as AI sector wobbles after losses'
+  && tidy('Zero\u200Dwidth \uFEFFjoin') === 'Zerowidth join');
 
 /* The cap was 90, sized for a layout that set type at one size. The paper
    cards size the headline to its space, and 142 characters were rendered on
@@ -6178,6 +6181,15 @@ ok('and the word above the headline follows the desk',
   ok('ten frames: a cover, a frame a story, and a frame that asks',
     specs.length === 10 && specs[0].kind === 'cover' && specs[9].kind === 'closing'
     && specs.slice(1, 9).every(x => x.kind === 'story'));
+  {
+    const { lookFor } = await import('./render.mjs');
+    ok('a post keeps the look it was made in: drawn again in part, the rest is drawn as its lead card was — on paper if it was made before the signature',
+      lookFor({ id: 'india-1' }, { keepLead: true, leadOnDisk: true, now: 'sweep' }) === 'paper'
+      && lookFor({ id: 'india-1', theme: 'sweep' }, { keepLead: true, leadOnDisk: true, now: 'sweep' }) === 'sweep'
+      && lookFor({ id: 'india-1' }, { keepLead: false, leadOnDisk: true, now: 'sweep' }) === 'sweep'
+      && lookFor(null, { keepLead: true, leadOnDisk: false, now: 'sweep' }) === 'sweep'
+      && lookFor({ id: 'india-1' }, { keepLead: true, leadOnDisk: false, now: 'sweep' }) === 'sweep');
+  }
   ok('every frame is the shape of a story, and in the channel’s signature (2026-12-14)',
     specs.every(x => x.params.ratio === '9:16' && x.params.theme === 'sweep' && x.params.auto === '1'));
   ok('the cover says the day, how many, and which way more is',

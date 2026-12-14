@@ -488,13 +488,24 @@ export function renderOptions() {
  * fetch its photograph again, and a photograph fetched again is not always
  * the same photograph.
  */
+/* The look a post is drawn in. A post keeps the one it was made in: drawn
+   again in part — its lead card kept on disk — the rest is drawn in the
+   lead card's look, or a post would go out half on paper and half at night.
+   A post made before the signature (2026-12-14) has no look written down,
+   and was drawn on paper. Drawn whole, it takes the look of now. */
+export function lookFor(before, { keepLead = false, leadOnDisk = false, now = 'sweep' } = {}) {
+  return keepLead && leadOnDisk && before ? (before.theme || 'paper') : now;
+}
+
 export async function drawPost(edition, section, story, n, { port, opts, keepLead = false } = {}) {
   const outDir = join(ROOT, dirFor(edition.id));
   const dir = `${section.id}/${n}`;
   let fontWarnings = 0;
+  const before = (section.posts || []).find(p => p.id === `${section.id}-${n}`);
+  const theme = lookFor(before, { keepLead, leadOnDisk: existsSync(join(outDir, dir, 'slide-1.jpg')), now: opts.theme });
   // Every decision about every card, made in one pure call before a
   // single pixel is drawn.
-  const specs = composeStoryPost(story, { ...opts, label: section.label });
+  const specs = composeStoryPost(story, { ...opts, theme, label: section.label });
 
   await mkdir(join(outDir, dir), { recursive: true });
   const files = [];
@@ -545,6 +556,7 @@ export async function drawPost(edition, section, story, n, { port, opts, keepLea
     // the mistake finds the correction with it.
     commentOn: story?.corrects?.mediaId || '',
     commentFile: story?.corrects?.commentFile || '',
+    theme,
   });
   return { specs, files, fontWarnings };
 }
