@@ -418,21 +418,14 @@
           "section": "world",
           "tier": "notable",
           "score": 11.35,
-          "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
-            "credit": "Photo: France 24",
-            "license": "publisher",
-            "pageUrl": "https://www.france24.com/en/business/20261215-meta-fined-275-million-euros-french-watchdog-social-media-advertising-practices",
-            "query": "(the feed)",
-            "url": "https://s.france24.com/media/display/fc2552f4-cd9e-11f1-a37c-19980254bb31/w:1024/p:16x9/AFP-20261014-D39K34J-v1-HighRes-IrelandEuAiSummit.jpg",
-            "size": "1024×576",
-            "edge": 1024,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Meta Fined 275 Million Euros For Abusing Dominant Position In Online Ad Market”. The card carries the photograph published with the report."
+          "backdrop": "chart",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Meta Fined 275 Million Euros For Abusing Dominant Position In Online Ad Market”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -456,6 +449,7 @@
     }
   ],
   "warnings": [
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "no photo — no picture — the owner’s choice"
+  ],
+  "revisedAt": "2026-12-15T13:24:22.076Z"
 }
