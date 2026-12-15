@@ -708,7 +708,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India US interim trade pact safeguards farmers and sensitive sectors”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India US interim trade pact safeguards farmers and sensitive sectors”.",
+          "withdrawn": "The government's line on the deal: publicity."
         },
         {
           "headline": "Petition in Supreme Court challenges Delimitation Act: 'Not against women's quota, but 50% seat hike'",
@@ -1298,21 +1299,14 @@
           "section": "india",
           "tier": "notable",
           "score": 8.35,
-          "photo": {
-            "path": "work/photos/india/photo-india-8.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/business/markets/securities-appellate-tribunal-dismisses-spicejets-plea-against-bse-trading-suspension/article71816850.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/1frgkt/article71816863.ece/alternates/LANDSCAPE_1200/2026-12-04T113548Z_363472611_RC2X0PATVTKO_RTRMADP_3_SPICEJET-INDIA.JPG",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “Securities Appellate Tribunal dismisses SpiceJet’s plea against BSE trading suspension”. The card carries the photograph published with the report."
+          "backdrop": "chart",
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “Securities Appellate Tribunal dismisses SpiceJet’s plea against BSE trading suspension”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "\"We won't allow these observations\": Supreme Court says it will delete Madras HC comments on Christianity",
@@ -1415,21 +1409,14 @@
           "section": "india",
           "tier": "notable",
           "score": 7.8,
-          "photo": {
-            "path": "work/photos/india/photo-india-9.jpg",
-            "credit": "Photo: LiveLaw",
-            "license": "publisher",
-            "pageUrl": "https://www.livelaw.in/top-stories/supreme-court-churches-council-plea-for-expunction-of-madras-high-court-remarks-on-christianity-conversion-562587",
-            "query": "(the feed)",
-            "url": "https://www.livelaw.in/h-upload/2026/12/15/717499-madras-high-court-madurai-bench-sc.webp",
-            "size": "1500×844",
-            "edge": 1500,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “\"We won't allow these observations\": Supreme Court says it will delete Madras HC comments on Christianity”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “\"We won't allow these observations\": Supreme Court says it will delete Madras HC comments on Christianity”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -1445,23 +1432,6 @@
           "cover": "data/editions/2026-12-15-midday/india/1/slide-1.jpg",
           "alts": "data/editions/2026-12-15-midday/india/1/alt.json",
           "caption": "data/editions/2026-12-15-midday/caption-india-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-2",
-          "story": "India US interim trade pact safeguards farmers and sensitive sectors",
-          "files": [
-            "data/editions/2026-12-15-midday/india/2/slide-1.jpg",
-            "data/editions/2026-12-15-midday/india/2/slide-2.jpg",
-            "data/editions/2026-12-15-midday/india/2/slide-3.jpg",
-            "data/editions/2026-12-15-midday/india/2/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-15-midday/india/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-15-midday/india/2/alt.json",
-          "caption": "data/editions/2026-12-15-midday/caption-india-2.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -1695,12 +1665,13 @@
   ],
   "warnings": [
     "INDIA: also carried by Deccan Herald — not counted as corroboration.",
-    "INDIA: \"India US interim trade pact safeguards farme…\" — The headline states this as fact; Hindustan Times reports it as somebody’s claim: “‘Absolutely no compromise’: Piyush Goyal on farmer, MSME safeguards in India-US trade pact”.",
-    "INDIA: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
     "INDIA: \"Petition in Supreme Court challenges Delimit…\" — The headline keeps this as somebody’s account; Deccan Herald states it as fact: “Supreme Court to hear plea challenging women’s quota-linked laws, delimitation exercise on January 6”.",
     "INDIA: \"Supreme Court Quashes Mumbai Corporation Cir…\" — The headline keeps this as somebody’s account; Bar and Bench states it as fact: “Supreme Court sets aside BMC circular declaring citizens persona non grata for repeated complaints”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
     "SPORTS: \"Former AC Milan CEO Adriano Galliani elected…\" has only ONE newsroom behind it.",
     "Feeds that failed: ap-world: HTTP 429; gnews-world: HTTP 429; indian-express: HTTP 429; pti: HTTP 429; gnews-entertainment: HTTP 429",
-    "8 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "6 of 8 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ],
+  "revisedAt": "2026-12-15T07:26:35.593Z"
 }
