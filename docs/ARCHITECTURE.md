@@ -2201,6 +2201,23 @@ is built, tested when it is, and written up here when it lands.
     mark goes at its head (`markCorner`), where no card covers it. A wide
     or square film is as it was.
 
+39. **The video and the news (2026-12-15).** Shown the larger upright
+    Reel, the owner: "I think we are wasting space with this design. Let
+    it be video and the news." The signature's border, the light drifting
+    under the film and the line under it are gone from the Reel (they stay
+    on the round-up's video, which has no film). *Built:* a wide film is
+    the screen's whole width (1080 × 608 for 16:9) under the headline, the
+    facts under it; an upright one is the whole screen (1080 × 1920 for
+    9:16), and the headline, who filmed it and the facts lie over it on a
+    shade — the headline no larger than over a wide film, so more of the
+    film shows; the facts stand just clear of where Instagram writes the
+    caption; its mark at its head, level with the channel's name (lib/clip.mjs
+    `boxFor`, `MARK_TOP`; clip-frame.html). The film is laid first and the
+    frame over it (`fullArgs`); the light and the line are drawn only where
+    asked, and the Reel no longer asks. The channel's picture, name and the
+    kicker stay at the top, and it still ends on the picture and "Follow
+    @dailyvolex". Item 38's 880-tall box is replaced by this.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -1715,7 +1715,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-15-a'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-15-b'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -7392,10 +7392,10 @@ async function loadReels() {
      only once it is fetched — a wide one is shown. */
   const preview = () => {
     const link = reelLinkOf(draft.link), st = storyOf(draft.post);
-    // The full-screen look (the owner's choice, 2026-12-13), in the channel's
-    // signature (design 1, 2026-12-14): the film under the picture and the
-    // headline, in a border of the light (lib/clip.mjs, FULL_TOP, FULL_WIDEST).
-    const box = { x: 40, y: 640, w: 1000, h: 562 };
+    // The video and the news (the owner, 2026-12-15): a wide film the
+    // screen's width under the headline (lib/clip.mjs, FULL_TOP, FULL_WIDEST);
+    // an upright one is the whole screen, the words over it.
+    const box = { x: 0, y: 640, w: 1080, h: 608 };
     const q = new URLSearchParams({ headline: st ? st.headline : 'The headline of the story this video is about',
       kicker: st ? String(st.kicker || '').toUpperCase() : 'FOUND FOR YOU',
       credit: link ? `Video: @${link.handle} on X` : 'Video: @whoever on X', x: box.x, y: box.y, w: box.w, h: box.h,

@@ -105,15 +105,18 @@ if (clip) {
     const top = px(2), last = px(6 + END - 0.3);
     ok('it is full screen: the top of the frame is the film blurred, not the paper of before',
       top.length === 3 && !(top[0] > 225 && top[1] > 220 && top[2] > 210), JSON.stringify(top));
-    /* In the channel's signature (design 1, 2026-12-14): the film in a
-       border of the light, blue at its left; and it ends on the channel's
-       picture, whose night is violet-blue. */
+    /* "Let it be video and the news" (the owner, 2026-12-15): no border of
+       light round the film — a wide one runs to the screen's edges, as
+       sharp there as in the middle — and it ends on the channel's picture,
+       whose night is violet-blue. */
     const at = (t, x, y) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(t), '-i', join(ROOT, clip.files[0]), '-frames:v', '1',
       '-vf', `crop=2:8:${x}:${y},scale=1:1`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { encoding: 'buffer' }); return [...(r.stdout || [])]; };
-    const { FULL_TOP, FULL_WIDEST } = await import('./lib/clip.mjs');
-    const edge = at(2, (1080 - FULL_WIDEST) / 2 - 4, FULL_TOP + 200), night = at(6 + END - 0.3, 380 + 40, 560 + 40);
-    ok('in the signature: the film sits in a border of the light, blue at its left',
-      edge.length === 3 && edge[2] > 150 && edge[2] > edge[0] + 40 && edge[2] > edge[1] + 60, JSON.stringify(edge));
+    const src = (t, x, y) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(t), '-i', join(ROOT, 'work/test-clip.mp4'), '-frames:v', '1',
+      '-vf', `scale=1080:608,crop=2:8:${x}:${y},scale=1:1`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { encoding: 'buffer' }); return [...(r.stdout || [])]; };
+    const { FULL_TOP } = await import('./lib/clip.mjs');
+    const edge = at(2, 0, FULL_TOP + 300), film0 = src(2, 0, 300), night = at(6 + END - 0.3, 380 + 40, 560 + 40);
+    ok('the video and the news: the film runs to the screen’s edge, with no border round it',
+      edge.length === 3 && film0.length === 3 && edge.every((v, i) => Math.abs(v - film0[i]) < 40), JSON.stringify({ edge, film0 }));
     ok('and it ends on the channel’s picture, its night violet-blue',
       night.length === 3 && night[2] > night[0] + 15 && night[2] > night[1] + 25 && night[0] < 90, JSON.stringify(night));
   }

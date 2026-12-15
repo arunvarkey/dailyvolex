@@ -144,14 +144,12 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
         cards.push({ file: f, at: times[k].at, until: times[k].until });
       }
       await draw({ look, end: true }, closing);
-      // The light, and the line under the film, each alone for ffmpeg to move (fullArgs).
-      const sweep = join(work, `${name}-sweep.png`), track = join(work, `${name}-track.png`);
-      await draw({ look, layer: 'sweep' }, sweep);
-      await draw({ look, layer: 'track' }, track);
-      // A picture from the middle of the clip, for under the signature.
+      /* No light drifting under it and no line under the film: "Let it be
+         video and the news" (the owner, 2026-12-15). */
+      // A picture from the middle of the clip, for under the picture it ends on.
       const still = join(work, `${name}-still.jpg`);
       run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(Math.round(film.seconds * 50) / 100), '-i', raw, '-frames:v', '1', '-q:v', '3', still]);
-      args = fullArgs({ base, cards, closing, still, sweep, track, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark });
+      args = fullArgs({ base, cards, closing, still, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark });
     } else {
       // The frame, once with all the story's lines that fit and then once for
       // each moment a line comes up: the headline alone, then a line more.
@@ -256,7 +254,7 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   return { changed: true, edition: id, dir: dirFor(id), what: 'clip', post: ask.post, clip: clipId, seconds: Math.round(made.seconds),
     said: `a Reel is made from the clip${by ? ` by @${by}` : ''} — ${Math.round(made.seconds)} seconds, full screen, with the headline`
       + (made.lines ? ` and ${made.lines === 1 ? 'the story’s line coming up' : `${made.lines} of the story’s facts, one after another,`} as it plays` : '')
-      + (hide.length ? `, ${hide.join(' and ')} blurred` : '') + (mark ? ', @dailyvolex on the film' : '') + ', in our signature, ending on our picture. '
+      + (hide.length ? `, ${hide.join(' and ')} blurred` : '') + (mark ? ', @dailyvolex on the film' : '') + ', the video and the news, ending on our picture. '
       + `It is in the list as \`${clipId}\`${others.length ? `, beside ${others.map(o => `\`${o}\``).join(' and ')}, which is kept` : ''}: `
       + 'watch it with the sound on, and approve it by that name if it is right' };
 }

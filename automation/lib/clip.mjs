@@ -146,23 +146,27 @@ export const TALLEST = 900;
    width: FULL_WIDEST, with the light round it. */
 export const FULL_TOP = 640;
 export const FULL_TALLEST = 640;
-export const FULL_WIDEST = 1000;
-/* An upright film — a phone held upright, as most posts on X are — was a
-   third of the screen's width at that height (the owner, 2026-12-15: "The
-   2nd video needs to be a bit bigger"). It is taller, and the facts sit
-   over its foot, as a news film's words do, rather than under it, where
-   there is no room left (`over`). */
-export const FULL_UPRIGHT = 880;
+/* "I think we are wasting space with this design. Let it be video and the
+   news" (the owner, 2026-12-15). No border, no light round the film: a wide
+   film is the screen's whole width, under the headline, the facts under it;
+   an upright one — a phone held upright, as most posts on X are — is the
+   whole screen, and the headline and the facts lie over it, as a news
+   film's words do (`over`). */
+export const FULL_WIDEST = 1080;
 export const UPRIGHT_BELOW = 0.8;     // narrower than 4:5 is upright
 export function boxFor(w, h, { look = 'paper' } = {}) {
   const full = look === 'full', widest = full ? FULL_WIDEST : FRAME.w;
   const ar = (Number(w) || 16) / (Number(h) || 9);
-  const over = full && ar < UPRIGHT_BELOW;
-  const tallest = over ? FULL_UPRIGHT : full ? FULL_TALLEST : TALLEST;
+  if (full && ar < UPRIGHT_BELOW) {
+    let bw = FRAME.w, bh = even(FRAME.w / ar);
+    if (bh > FRAME.h) { bh = FRAME.h; bw = even(FRAME.h * ar); }
+    return { x: Math.floor((FRAME.w - bw) / 4) * 2, y: Math.floor((FRAME.h - bh) / 4) * 2, w: bw, h: bh, over: true };
+  }
+  const tallest = full ? FULL_TALLEST : TALLEST;
   let bw = widest, bh = even(widest / ar);
   if (bh > tallest) { bh = tallest; bw = even(tallest * ar); }
   bw = Math.min(bw, widest);
-  return { x: Math.floor((FRAME.w - bw) / 4) * 2, y: full ? FULL_TOP : CLIP_TOP, w: bw, h: bh, ...(over ? { over: true } : {}) };
+  return { x: Math.floor((FRAME.w - bw) / 4) * 2, y: full ? FULL_TOP : CLIP_TOP, w: bw, h: bh };
 }
 
 /* The address of the frame to draw under and around it (clip-frame.html):
@@ -243,8 +247,10 @@ export const hideAreas = list => [...new Set((list || []).map(a => String(a).toL
    do not take, and never over somebody's face in the middle. */
 export const MARK = '@dailyvolex';
 export const MARK_FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
-/* Over an upright film's foot lie the facts (boxFor, `over`): its mark
-   goes at its head, where nothing covers it. */
+/* Over an upright film lie the facts (boxFor, `over`): its mark goes at
+   its head, where nothing covers it — level with the channel's name, below
+   where Instagram draws its own buttons on the screen's top. */
+export const MARK_TOP = 140;
 export function markCorner(hide = [], { over = false } = {}) {
   const taken = new Set(hideAreas(hide));
   for (const c of over ? ['top-right', 'top-left', 'bottom-right', 'bottom-left'] : ['bottom-right', 'top-right', 'bottom-left', 'top-left'])
@@ -276,7 +282,7 @@ export function clipFilter(box, { hide = [], mark = false, font = MARK_FONT } = 
   if (mark) {
     const c = markCorner(hide, { over: !!box.over }), size = even(Math.max(22, Math.min(40, box.w / 26))), pad = even(size * 0.8);
     const x = c.endsWith('right') ? `w-tw-${pad}` : String(pad);
-    const y = c.startsWith('bottom') ? `h-th-${pad}` : String(pad);
+    const y = c.startsWith('bottom') ? `h-th-${pad}` : String(box.over ? Math.max(pad, MARK_TOP - box.y) : pad);
     parts.push(`[${at}]drawtext=fontfile=${font}:text='${MARK}':fontsize=${size}:fontcolor=white@0.82:`
       + `shadowcolor=black@0.55:shadowx=2:shadowy=2:x=${x}:y=${y}[marked]`);
     at = 'marked';
@@ -388,14 +394,15 @@ export function fullArgs({ base, cards = [], closing, still = null, sweep = null
     clipFilter(box, { hide, mark, font }),
     `[clip]tpad=stop_mode=clone:stop_duration=${END}[clipx]`,
   ];
-  // The light: rising at the start, then drifting slowly up for the length of the film.
+  // The light, where asked: rising at the start, then drifting slowly up for the length of the film.
   if (sweep) g.push(`[${sweepAt}:v]format=yuva420p,${HELD},fade=t=in:st=0:d=${RISE}:alpha=1[sw]`,
-    `[bg][sw]overlay=x=0:y='-${DRIFT}*min(t,${T})/${T}':eval=frame[bs]`, `[0:v]format=yuva420p,${HELD}[frame]`, `[bs][frame]overlay=0:0[l0]`);
-  else g.push(`[0:v]format=yuva420p,${HELD}[frame]`, `[bg][frame]overlay=0:0[l0]`);
-  /* The film first, then the facts over it: an upright film's lie over its
-     foot (boxFor, `over`); a wide one's are under it, and nothing changes. */
-  g.push(`[l0][clipx]overlay=${box.x}:${box.y}:shortest=1[lf]`);
-  let at = 'lf';
+    `[bg][sw]overlay=x=0:y='-${DRIFT}*min(t,${T})/${T}':eval=frame[bs]`);
+  /* The film, then the frame over it — the headline and the shade it reads
+     on lie over an upright film (boxFor, `over`); round a wide one the frame
+     is clear where the film is — then the facts. */
+  g.push(`[${sweep ? 'bs' : 'bg'}][clipx]overlay=${box.x}:${box.y}:shortest=1[lf]`,
+    `[0:v]format=yuva420p,${HELD}[frame]`, `[lf][frame]overlay=0:0[l0]`);
+  let at = 'l0';
   cards.forEach((c, i) => {
     const k = i + 1, when = Number(c.at) || 0;
     const ends = c.until !== null && c.until !== undefined && Number.isFinite(Number(c.until));
@@ -406,12 +413,15 @@ export function fullArgs({ base, cards = [], closing, still = null, sweep = null
       `[${at}][c${k}]overlay=x=0:y='${SLIDE}*pow(1-min(1,max(0,(t-${when})/${SLIDE_SECONDS})),2)':eval=frame:enable='${up}'[l${k}]`);
     at = `l${k}`;
   });
-  // The line under the film, uncovered from the left as the film plays.
-  g.push(`color=c=black:s=${box.w}x${TRACK_H}:r=30[mk0]`, `color=c=white:s=${box.w}x${TRACK_H}:r=30[mk1]`,
-    `[mk0][mk1]overlay=x='-${box.w}+${box.w}*min(t,${T})/${T}':y=0:eval=frame,format=gray[mask]`,
-    track ? `[${trackAt}:v]crop=${box.w}:${TRACK_H}:${box.x}:${ty},format=rgba,${HELD}[strip]` : `color=c=white:s=${box.w}x${TRACK_H}:r=30,format=rgba[strip]`,
-    `[strip][mask]alphamerge[fill]`,
-    `[${at}][fill]overlay=${box.x}:${ty}[main]`,
+  // The line under the film, where asked: uncovered from the left as the film plays.
+  if (track) {
+    g.push(`color=c=black:s=${box.w}x${TRACK_H}:r=30[mk0]`, `color=c=white:s=${box.w}x${TRACK_H}:r=30[mk1]`,
+      `[mk0][mk1]overlay=x='-${box.w}+${box.w}*min(t,${T})/${T}':y=0:eval=frame,format=gray[mask]`,
+      `[${trackAt}:v]crop=${box.w}:${TRACK_H}:${box.x}:${ty},format=rgba,${HELD}[strip]`,
+      `[strip][mask]alphamerge[fill]`, `[${at}][fill]overlay=${box.x}:${ty}[lt]`);
+    at = 'lt';
+  }
+  g.push(`[${at}]null[main]`,
     // The end: over a still from the middle, made once; over the film's own last picture where there is none.
     still ? `[${stillAt}:v]${blurred}[bgs]` : null,
     still ? `[bgs][${last}:v]overlay=0:0,format=yuva420p,${HELD},fade=t=in:st=${T}:d=0.6:alpha=1[closing]`

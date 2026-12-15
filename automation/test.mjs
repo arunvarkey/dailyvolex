@@ -8709,19 +8709,25 @@ ok('and the word above the headline follows the desk',
        width; the light drifting under it all, each fact rising into place,
        the line under the film uncovered as it plays — and the same on every
        Reel, so nothing of a film's own colour is asked for. */
+    /* "Let it be video and the news" (the owner, 2026-12-15): no border and
+       no light round the film. A wide one is the screen's width under the
+       headline; an upright one is the whole screen, the words over it. */
     const fb = C2.boxFor(1280, 720, { look: 'full' }), ft = C2.boxFor(720, 1280, { look: 'full' });
-    ok('in the full-screen look the film sits under the signature and the headline, in its border, and a square one leaves room for the facts',
-      fb.y === C2.FULL_TOP && fb.w === C2.FULL_WIDEST && fb.w === 1000 && fb.h === 562 && fb.x === 40 && !('over' in fb)
-      && C2.boxFor(720, 720, { look: 'full' }).h === C2.FULL_TALLEST && !C2.boxFor(1080, 1350, { look: 'full' }).over
-      && C2.boxFor(1080, 1350, { look: 'full' }).h === C2.FULL_TALLEST && C2.boxFor(1280, 720).y === C2.CLIP_TOP && C2.boxFor(1280, 720).w === 1080,
+    ok('a wide film is the screen’s whole width, under the headline; a square one leaves room for the facts under it',
+      fb.y === C2.FULL_TOP && fb.w === C2.FULL_WIDEST && fb.w === 1080 && fb.h === 608 && fb.x === 0 && !('over' in fb)
+      && C2.boxFor(720, 720, { look: 'full' }).h === C2.FULL_TALLEST && C2.boxFor(720, 720, { look: 'full' }).x === 220
+      && !C2.boxFor(1080, 1350, { look: 'full' }).over && C2.boxFor(1080, 1350, { look: 'full' }).h === C2.FULL_TALLEST
+      && C2.boxFor(1280, 720).y === C2.CLIP_TOP && C2.boxFor(1280, 720).w === 1080,
       JSON.stringify({ fb, ft }));
-    /* 2026-12-15, the owner of an upright film: "The 2nd video needs to be
-       a bit bigger". It was 360 wide; the facts now lie over its foot. */
-    ok('an upright film is taller and wider than it was, with the facts over its foot, its line and who filmed it still under it',
-      ft.over === true && ft.h === C2.FULL_UPRIGHT && ft.h === 880 && ft.w === 496 && ft.x === 292 && ft.y === C2.FULL_TOP
-      && ft.y + ft.h + 68 < 1600 && new URLSearchParams(C2.frameQuery({ headline: 'x', box: ft, look: 'full', only: 0 })).get('over') === '1'
+    ok('an upright film is the whole screen, the headline and the facts over it; one not quite so tall is the screen’s width, in the middle',
+      JSON.stringify(ft) === '{"x":0,"y":0,"w":1080,"h":1920,"over":true}'
+      && JSON.stringify(C2.boxFor(1080, 1440, { look: 'full' })) === '{"x":0,"y":240,"w":1080,"h":1440,"over":true}'
+      && C2.boxFor(400, 1000, { look: 'full' }).h === 1920 && C2.boxFor(400, 1000, { look: 'full' }).w === 768
+      && new URLSearchParams(C2.frameQuery({ headline: 'x', box: ft, look: 'full', only: 0 })).get('over') === '1'
       && !new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', only: 0 })).has('over')
-      && !C2.boxFor(720, 1280).over && C2.boxFor(720, 1280).h === 900,
+      && !C2.boxFor(720, 1280).over && C2.boxFor(720, 1280).h === 900
+      // Its mark at its head, level with the channel's name, under Instagram's own buttons.
+      && /:x=w-tw-\d+:y=140\[marked\]/.test(C2.clipFilter(ft, { mark: true })),
       JSON.stringify(ft));
     const fq = new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', only: 1 }));
     ok('its frame is asked for by look, one card alone, the picture it ends on, or the light or the line alone',
@@ -8734,26 +8740,25 @@ ok('and the word above the headline follows the desk',
     const fa = C2.fullArgs({ base: 'b.png', cards: [{ file: 'c0.png', at: 1.5 }, { file: 'c1.png', at: 3.3 }], closing: 'e.png', still: 's.jpg',
       clip: 'c.mp4', box: fb, seconds: 8.4, out: 'o.mp4', mark: true });
     const fg = fa[fa.indexOf('-filter_complex') + 1];
-    ok('it is made as chosen: the clip blurred and night over it, each card rising in alone, the line filling, the clip sharp in its box, then the picture over a still from the middle, and the clip never cut',
+    ok('it is made as chosen: the clip blurred and night over it, the clip sharp in its place, the headline over that, each card rising in alone, no line, then the picture over a still from the middle, and the clip never cut',
       fa.join(' ').includes('-i b.png -i c0.png -i c1.png -i e.png -i s.jpg -i c.mp4') && !fa.includes('-loop')
       && /\[5:v\]fps=30,split=2\[cv\]\[cb\]/.test(fg) && /boxblur/.test(fg) && /drawbox=x=0:y=0:w=iw:h=ih:color=0x07051A@0\.5:t=fill/.test(fg)
-      && /\[0:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB\[frame\]/.test(fg) && /\[bg\]\[frame\]overlay=0:0\[l0\]/.test(fg)
+      && /\[bg\]\[clipx\]overlay=0:640:shortest=1\[lf\]/.test(fg)
+      && /\[0:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB\[frame\]/.test(fg) && /\[lf\]\[frame\]overlay=0:0\[l0\]/.test(fg)
       && /\[1:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB,fade=t=in:st=1\.5/.test(fg) && /\[2:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB,fade=t=in:st=3\.3/.test(fg)
-      && /\[l0\]\[clipx\]overlay=40:640:shortest=1\[lf\]/.test(fg)
-      && /\[lf\]\[c1\]overlay=x=0:y='28\*pow\(1-min\(1,max\(0,\(t-1\.5\)\/0\.6\)\),2\)':eval=frame:enable='gte\(t,1\.5\)'\[l1\]/.test(fg)
-      && /color=c=white:s=1000x6:r=30,format=rgba\[strip\]/.test(fg) && /\[mk0\]\[mk1\]overlay=x='-1000\+1000\*min\(t,8\.4\)\/8\.4'/.test(fg)
-      && /\[strip\]\[mask\]alphamerge\[fill\]/.test(fg) && /\[l2\]\[fill\]overlay=40:1222\[main\]/.test(fg)
-      && fg.indexOf('[clipx]overlay') < fg.indexOf('[c1]overlay')
+      && /\[l0\]\[c1\]overlay=x=0:y='28\*pow\(1-min\(1,max\(0,\(t-1\.5\)\/0\.6\)\),2\)':eval=frame:enable='gte\(t,1\.5\)'\[l1\]/.test(fg)
+      && !/alphamerge|\[strip\]|\[sw\]/.test(fg) && /\[l2\]null\[main\]/.test(fg)
+      && fg.indexOf('[clipx]overlay') < fg.indexOf('[frame]overlay') && fg.indexOf('[frame]overlay') < fg.indexOf('[c1]overlay')
       && /tpad=stop_mode=clone:stop_duration=2/.test(fg) && /\[4:v\]scale=270:480/.test(fg) && /\[bgs\]\[3:v\]overlay=0:0,format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB/.test(fg)
       && /fade=t=in:st=8\.4:d=0\.6:alpha=1\[closing\]/.test(fg) && /\[main\]\[closing\]overlay=0:0:shortest=1:enable='gte\(t,8\.4\)'/.test(fg) && /apad=pad_dur=2/.test(fg)
       && fa[fa.indexOf('-t') + 1] === '10.4' && /drawtext=.*@dailyvolex/.test(fg) && C2.END === 2, fg);
     const fs = C2.fullArgs({ base: 'b.png', cards: [{ file: 'c0.png', at: 1.5 }], closing: 'e.png', still: 's.jpg', sweep: 'w.png', track: 'k.png',
       clip: 'c.mp4', box: fb, seconds: 30, out: 'o.mp4' });
     const fgs = fs[fs.indexOf('-filter_complex') + 1];
-    ok('the light rises as it starts and drifts slowly up for the whole film, and the line is the light in a strip — calm motion: nothing spins',
+    ok('the light and the line can still be asked for: the light rises and drifts slowly up, the line is the light in a strip',
       fs.join(' ').includes('-i s.jpg -i w.png -i k.png -i c.mp4')
       && /\[4:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB,fade=t=in:st=0:d=1:alpha=1\[sw\]/.test(fgs) && /\[bg\]\[sw\]overlay=x=0:y='-80\*min\(t,30\)\/30':eval=frame\[bs\]/.test(fgs)
-      && /\[bs\]\[frame\]overlay=0:0\[l0\]/.test(fgs) && /\[5:v\]crop=1000:6:40:1222,format=rgba,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB\[strip\]/.test(fgs)
+      && /\[bs\]\[clipx\]overlay=0:640:shortest=1\[lf\]/.test(fgs) && /\[5:v\]crop=1080:6:0:1268,format=rgba,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB\[strip\]/.test(fgs)
       && /\[6:v\]fps=30,split=2/.test(fgs) && C2.RISE === 1 && C2.DRIFT === 80 && !/rotate|hue=/.test(fgs), fgs);
     /* 2026-12-15: a link the owner sent ran out its twenty minutes in
        ffmpeg. Each layer that does not move is read once and held, not read

@@ -152,8 +152,15 @@
       c.fillStyle = f; c.fillRect(0, 0, W, H); c.restore();
     };
 
+    /* "Let it be video and the news" (the owner, 2026-12-15): an upright
+       film is the whole screen (lib/clip.mjs, boxFor `over`), and the
+       headline and the facts lie over it, on a shade; a wide one is the
+       screen's width, the headline over it and the facts under it. Nothing
+       else: no border, no light round the film, no line under it. */
+    const over = q.get('over') === '1';
     // The headline: white, heavy, as large as fits between the kicker and the film.
-    const kickTop = 244, headTop = 324, headRoom = box.y - 44 - headTop;
+    // Over an upright film, no larger than over a wide one: the more of the film shows.
+    const kickTop = 244, headTop = 324, headRoom = (over ? 640 : box.y) - 44 - headTop;
     let hs = 48, heads = [];
     for (const s of [80, 76, 72, 68, 64, 60, 56, 52, 48]) {
       spacing(-s * 0.022);
@@ -162,18 +169,18 @@
       if (s + Math.round(s * 1.07) * (l.length - 1) <= headRoom) break;
     }
     spacing(0);
+    const headFoot = headTop + hs + Math.round(hs * 1.07) * Math.max(0, heads.length - 1);
     /* The facts: one at a time, each in the same place under the film, as
        large as it fits there alone, and the next takes its place (the owner,
        2026-12-13: "you need to add more news who he was why he was killed
        etc"). A line too long to read there at 34px is passed over, not
        shrunk. */
-    /* Over an upright film's foot (lib/clip.mjs, boxFor `over`): the film is
-       taller, there is no room under it, and its lowest third is the least
-       of it; the card is as wide as under a wide one, its foot clear of the
-       film's edge. */
-    const over = q.get('over') === '1', overFoot = box.y + box.h - 32;
-    const PADX = 36, PADY = 30, cardsTop = box.y + box.h + 96,
-          room = over ? Math.round(box.h * 0.34) : FOOT + 30 - cardsTop;
+    /* Over an upright film, each fact's card stands on the same line, just
+       clear of where Instagram writes the caption; under a wide one, it
+       hangs under the film and who filmed it. */
+    const overFoot = FOOT - 20;
+    const PADX = 36, PADY = 30, cardsTop = box.y + box.h + 84,
+          room = over ? 440 : FOOT + 30 - cardsTop;
     const cards = [];
     for (const t of said) {
       for (const s of [44, 42, 40, 38, 36, 34]) {
@@ -198,6 +205,7 @@
       p.l.forEach((t, i) => c.fillText(t, X + PADX, p.top + PADY + Math.round(p.size * 0.95) + i * p.lead));
     };
     const frame = () => {
+      if (over) shade();
       // The picture and the name, top left, where a channel's mark goes.
       picture(56, 118, 88);
       c.fillStyle = B.white; c.font = '800 34px Montserrat'; spacing(1.4);
@@ -215,13 +223,21 @@
       c.save(); c.fillStyle = B.white; c.font = `900 ${hs}px "Inter Tight"`; spacing(-hs * 0.022);
       c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 20; c.shadowOffsetY = 2;
       heads.forEach((t, i) => c.fillText(t, X + 8, headTop + hs + i * Math.round(hs * 1.07))); c.restore(); spacing(0);
-      // The film's border, lit, and its glow; the film covers the middle.
-      c.save(); c.shadowColor = 'rgba(178,31,255,.5)'; c.shadowBlur = 60;
-      c.fillStyle = light(box.x, box.x + box.w); round(box.x - 5, box.y - 5, box.w + 10, box.h + 10, 14); c.fill(); c.restore();
-      c.fillStyle = '#0B0918'; c.fillRect(box.x, box.y, box.w, box.h);
-      // The line the film fills as it plays (layer=track is its filling).
-      c.fillStyle = 'rgba(255,255,255,.16)'; round(box.x, trackY, box.w, TRACK_H, 3); c.fill();
-      if (credit) { c.fillStyle = 'rgba(255,255,255,.72)'; c.font = '500 26px Inter'; c.fillText(credit, Math.max(box.x, X) + 4, box.y + box.h + 68); }
+      // Who filmed it: under the headline over an upright film, under a wide one.
+      if (credit) {
+        c.save(); c.fillStyle = 'rgba(255,255,255,.82)'; c.font = '500 26px Inter';
+        c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 8;
+        c.fillText(credit, X + 8, over ? headFoot + 52 : box.y + box.h + 46); c.restore();
+      }
+    };
+    // Over an upright film: a shade at its head for the headline, and at its foot for the facts.
+    const shade = () => {
+      const top = c.createLinearGradient(0, 0, 0, headFoot + 150);
+      top.addColorStop(0, 'rgba(5,4,16,.82)'); top.addColorStop(0.72, 'rgba(5,4,16,.6)'); top.addColorStop(1, 'rgba(5,4,16,0)');
+      c.fillStyle = top; c.fillRect(0, 0, W, headFoot + 150);
+      const foot = c.createLinearGradient(0, 1080, 0, H);
+      foot.addColorStop(0, 'rgba(5,4,16,0)'); foot.addColorStop(1, 'rgba(5,4,16,.72)');
+      c.fillStyle = foot; c.fillRect(0, 1080, W, H - 1080);
     };
     const filling = (part = 1) => {
       if (part <= 0) return;
@@ -246,10 +262,9 @@
 
     c.clearRect(0, 0, W, H);
     if (end) { if (play) ground(); closing(); }
-    else if (layer === 'sweep') sweep();
-    else if (layer === 'track') filling(1);
+    else if (layer === 'sweep' || layer === 'track') { /* no longer drawn: the video and the news only */ }
     else if (only !== null) { if (cards[only]) card(cards[only]); }
-    else { if (play) { ground(); sweep(); } frame(); if (!track) filling(1); if (upto > 0 && cards[Math.min(upto, cards.length) - 1]) card(cards[Math.min(upto, cards.length) - 1]); }
+    else { if (play) ground(); frame(); if (upto > 0 && cards[Math.min(upto, cards.length) - 1]) card(cards[Math.min(upto, cards.length) - 1]); }
 
     try { window.dvFontsOk = document.fonts.check('900 72px "Inter Tight"') && document.fonts.check('800 34px Montserrat') && document.fonts.check('600 40px Inter'); }
     catch (e) { window.dvFontsOk = null; }
@@ -257,15 +272,14 @@
     window.dvInfo = { lines: cards.length, size: cs, headline: hs, look: 'full' };
     window.dvReady = true;
 
-    if (play) {   // the app's preview: each fact in turn, the line filling, then the picture it ends on
+    if (play) {   // the app's preview: each fact in turn, then the picture it ends on
       const step = 2400, n = cards.length, run = (n + 1) * step, whole = run + 2400, t0 = performance.now();
       let phase = '';
       const tick = now => {
         const t = (now - t0) % whole;
         c.clearRect(0, 0, W, H); ground();
         if (t < run) {
-          c.save(); c.translate(0, -60 * t / run); sweep(); c.restore();
-          frame(); filling(track ? t / run : 1);
+          frame();
           const k = Math.min(n, Math.floor(t / step));
           if (k > 0 && cards[k - 1]) {
             const p = Math.min(1, (t - k * step) / 600);

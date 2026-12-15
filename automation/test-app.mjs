@@ -229,7 +229,7 @@ try {
     ok('and it plays as the Reel will, full screen: the story’s own lines, one fact at a time, and the rule filling',
       want.length > 0 && await js(`(() => { const q = new URLSearchParams(document.querySelector('#rlStage iframe').getAttribute('src').split('?')[1]);
         return JSON.stringify(q.getAll('line')) === ${JSON.stringify(JSON.stringify(want))} && q.get('play') === '1' && q.get('track') === '1'
-          && q.get('look') === 'full' && q.get('y') === '640' && q.get('w') === '1000'; })()`),
+          && q.get('look') === 'full' && q.get('y') === '640' && q.get('w') === '1080' && q.get('x') === '0'; })()`),
       JSON.stringify(want).slice(0, 200));
   }
   ok('the request is exactly what was chosen, from this edition, and posts nothing',
