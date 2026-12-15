@@ -1,0 +1,496 @@
+{
+  "id": "2026-12-15-breaking-0800",
+  "kind": "breaking",
+  "builtAt": "2026-12-15T08:00:45.956Z",
+  "pool": 2010,
+  "feedErrors": [
+    "moneycontrol: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2010,
+    "published": 1,
+    "refused": 1728,
+    "consideredNotChosen": 281,
+    "byRule": {
+      "older than the window": {
+        "count": 1628,
+        "samples": [
+          {
+            "title": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20",
+            "source": "BBC News"
+          },
+          {
+            "title": "US signs trade deals with Vietnam and India at G20",
+            "source": "BBC News"
+          },
+          {
+            "title": "Diplomacy and Trump branding collide at G20 summit",
+            "source": "BBC News"
+          },
+          {
+            "title": "Billionaire Warren Buffett leaves millions for longtime employees",
+            "source": "BBC News"
+          },
+          {
+            "title": "Guterres laments deepening conflict and division in farewell to United Nations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Judge throws out classified leak case against former FBI boss James Comey",
+            "source": "BBC News"
+          },
+          {
+            "title": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "First major redesign of euro banknotes revealed",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 70,
+        "samples": [
+          {
+            "title": "'Some of them I do not like', Trump on G20 leaders",
+            "source": "BBC News"
+          },
+          {
+            "title": "Colombia severs diplomatic ties with Cuba and Nicaragua",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "University’s first ‘micro-qualification’ graduates: ‘This sort of thing isn’t usually for us’",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Short-dated gilts: why savvy UK savers are flocking to government bonds",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Blizzards, freezing rain paralyse travel across central and eastern China",
+            "source": "CNA"
+          },
+          {
+            "title": "Chinese rescuers relocate 7,500 after Gansu quake as fragile rural housing draws attention",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Japan’s Sanae Takaichi and China’s Xi Jinping exchange handshake at G20 summit",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Oh deer: Australian far-right leader Pauline Hanson feeds reindeer Guinness",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "not news": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "World News in Brief: Ukraine war ‘waged against civilians’, DR Congo fighting disrupts health care, Afghanistan winter hardship",
+            "source": "The European Sting"
+          },
+          {
+            "title": "Bengal mine explosion LIVE updates: Rescuers face ‘unbearable’ heat; five personnel injured as teams push towards trapped workers",
+            "source": "The Hindu"
+          },
+          {
+            "title": "What is Uttar Pradesh’s new CM-Kamal Yojana? Eligibility, benefits and all you need to know",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Watch: Our Ramnath Goenka award-winning reports that questioned UP ‘half encounters’",
+            "source": "Newslaundry"
+          },
+          {
+            "title": "Skoda Auto Volkswagen India’s customs case: what the Bombay HC ruled and what happens next",
+            "source": "The Hindu"
+          },
+          {
+            "title": "UK unemployment rises to 4.7% as real wages stagnate – business live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Who am I? Plus today's other quizzes",
+            "source": "BBC Sport"
+          },
+          {
+            "title": "Cricket match highlights | SLW vs AUSW, 1st ODI, Australia Women tour of Sri Lanka, 2026",
+            "source": "Cricbuzz"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Kunal Walia",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Opinion",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "ptiprnews",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Technology that delivers",
+            "source": "Chevron"
+          },
+          {
+            "title": "Middle East",
+            "source": "MUFG Research"
+          },
+          {
+            "title": "Motorola Signature 27 Review",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "A technical incident disrupts FRANCE 24's broadcasts and digital platforms",
+            "source": "France 24"
+          },
+          {
+            "title": "NDTV Asks Trump How Will Trade Deal Affect Strategic Ties, India Replies",
+            "source": "NDTV"
+          },
+          {
+            "title": "LiveLaw Andhra Pradesh High Court Weekly Round-Up: December 7 - December 13, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Science|Business names Bart Becks chair to help drive next phase of growth",
+            "source": "Science|Business"
+          },
+          {
+            "title": "Science|Business names Bart Becks chair to help drive next phase of growth",
+            "source": "Science|Business"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Delhi Yamuna river cruise attracts 12k visitors in a month: How to book tickets, route, location, timings and fare",
+            "source": "Mint"
+          },
+          {
+            "title": "Not just CM-KAMAL; scooters, tablets and cash: What Yogi Adityanath is offering ahead of UP polls",
+            "source": "Mint"
+          },
+          {
+            "title": "Adani Ports, BEL among Motilal Oswal’s top 10 least attractive stocks. Do you own any?",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Opinion | India-US Trade Pact: The Real Deal Is Certainty, Not Tariffs",
+            "source": "NDTV"
+          },
+          {
+            "title": "Every Premier League club should refuse to sell players to Man Utd in January",
+            "source": "The Telegraph"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Leopards on the loose? Abhijeet Dipke alleges rumour spread to stop village visit",
+            "source": "India Today"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "MoS civil aviation Murlidhar Mohol's Pune-Bengaluru plane makes emergency landing in Kolhapur after syste",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "India, EU to sign landmark trade deal on Dec 16; poised to reshape ties",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Seyond and VITAL Technology Group Partner on Multi-Sensor Fusion for Physical AI",
+            "source": "Gasgoo"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Andhra CM launches AI-powered platform for faster, accountable governance",
+            "source": "Hindustan Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 25,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 15,
+    "newslaundry": 6,
+    "altnews": 10,
+    "gnews-wire": 38,
+    "gnews-newsminute": 10,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 0,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 24,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 23,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Andaman LG orders probe into recruit’s death during Forest Department test, announces ₹1.5 lakh aid",
+          "display": "Andaman LG orders probe into recruit’s death during Forest Department test, announces ₹1.5 lakh aid",
+          "original": "Andaman LG orders probe into recruit’s death during Forest Department test, announces ₹1.5 lakh aid",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Andaman LG orders probe into recruit’s death during Forest Department test, announces ₹1.5 lakh aid",
+                "link": "https://www.thehindu.com/news/national/andaman-and-nicobar-islands/andaman-lg-orders-probe-into-recruits-death-during-forest-department-test-announces-15-lakh-aid/article71816978.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "Andaman L-G orders probe into candidate's death during 10-km recruitment run",
+                "link": "https://www.indiatoday.in/india/andaman-and-nicobar-islands/story/andaman-forest-department-recruitment-death-l-g-dinesh-sharma-orders-enquiry-announces-rs-15-lakh-aid-questions-alleged-medical-aid-lapses-ptag-3061523-2026-12-15?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Andaman LG orders probe into death of man during Forest Dept recruitment test, announces Rs 1.5L aid",
+                "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPeGRqZlk3bG4tTjRzaWJMVnNxdzBTVEZfaU9RTmI5Q2JkVzV2ai1CSklmTEdGZk9qTWhWRHZ6R0FkVjJHSWVBNGZSdHZzbVJiMWhOOGpjMlUxQzJWYWNHRDNjSmExSmQySlJjN3ZaR1gzY1ZKcDF5YkhIbElHb2JxaXhSUnJYR204YXN4S1Z0MGlTem93VHlrbVkxUV82OWUtcFcyT2xaWXdYdW56UzVFckxUZGw0ZFpRM3V1dlU1VjJGQTdXdlpaeGI1X1NtVVFydUZyR0tfRGZuTGVU?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · India Today · Press Trust of India",
+          "sourceNames": [
+            "The Hindu",
+            "India Today",
+            "Press Trust of India"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Living Media",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "says how many people it happened to",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.thehindu.com/news/national/andaman-and-nicobar-islands/andaman-lg-orders-probe-into-recruits-death-during-forest-department-test-announces-15-lakh-aid/article71816978.ece",
+          "summary": "The 28-year-old collapsed near the finishing line during a 10-km run; the Lieutenant Governor has also ordered additional medical and safety measures for future recruitment tests",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The 28-year-old collapsed near the finishing line during a 10-km run; the Lieutenant Governor has also ordered additional medical and safety measures for future recruitment tests",
+            "Keeping the family’s financial circumstances in mind, Mr. Sharma assured them that adequate and regular income would be arranged for the deceased’s wife to ensure her dignified livelihood.",
+            "He also announced an ex gratia of ₹1.5 lakh from the Lieutenant Governor’s Relief Fund."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The Lieutenant Governor said a detailed inquiry would be conducted into the incident and accountability fixed if any negligence was established at any level, a senior official said.",
+              "Taking serious note of candidates’ safety during recruitment examinations, Mr. Sharma directed the administration to put in place adequate medical and safety arrangements for all remaining physical efficiency and endurance tests under the ongoing recruitment process."
+            ],
+            [
+              "The measures include deploying sufficient doctors, setting up drinking water and hydration centres, providing government ambulances equipped with life-saving equipment and ensuring continuous supervision by senior officials.",
+              "He also ordered the constitution of a committee to examine necessary amendments to the Recruitment Rules to make future recruitment processes safer and more systematic, the official said.",
+              "A video purportedly showing the deceased during the test went viral on social media."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/38zse6/article71817042.ece/alternates/LANDSCAPE_1200/20251203260L.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/andaman-and-nicobar-islands/andaman-lg-orders-probe-into-recruits-death-during-forest-department-test-announces-15-lakh-aid/article71816978.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/38zse6/article71817042.ece/alternates/LANDSCAPE_1200/20251203260L.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/andaman-and-nicobar-islands/story/andaman-forest-department-recruitment-death-l-g-dinesh-sharma-orders-enquiry-announces-rs-15-lakh-aid-questions-alleged-medical-aid-lapses-ptag-3061523-2026-12-15?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/andaman-govt-recruitment-test-death-090824621-16x9_1.jpg?VersionId=5pDH5mUywQKaBYghnnnYjQLHmvKqnQej"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPeGRqZlk3bG4tTjRzaWJMVnNxdzBTVEZfaU9RTmI5Q2JkVzV2ai1CSklmTEdGZk9qTWhWRHZ6R0FkVjJHSWVBNGZSdHZzbVJiMWhOOGpjMlUxQzJWYWNHRDNjSmExSmQySlJjN3ZaR1gzY1ZKcDF5YkhIbElHb2JxaXhSUnJYR204YXN4S1Z0MGlTem93VHlrbVkxUV82OWUtcFcyT2xaWXdYdW56UzVFckxUZGw0ZFpRM3V1dlU1VjJGQTdXdlpaeGI1X1NtVVFydUZyR0tfRGZuTGVU?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-15T07:34:37.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 19,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/andaman-and-nicobar-islands/andaman-lg-orders-probe-into-recruits-death-during-forest-department-test-announces-15-lakh-aid/article71816978.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/38zse6/article71817042.ece/alternates/LANDSCAPE_1200/20251203260L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Andaman LG orders probe into recruit’s death during Forest Department test, announces ₹1.5 lakh aid”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Andaman LG orders probe into recruit’s death during Forest Department test, announces ₹1.5 lakh aid",
+          "files": [
+            "data/editions/2026-12-15-breaking-0800/india/1/slide-1.jpg",
+            "data/editions/2026-12-15-breaking-0800/india/1/slide-2.jpg",
+            "data/editions/2026-12-15-breaking-0800/india/1/slide-3.jpg",
+            "data/editions/2026-12-15-breaking-0800/india/1/slide-4.jpg",
+            "data/editions/2026-12-15-breaking-0800/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-15-breaking-0800/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-15-breaking-0800/india/1/alt.json",
+          "caption": "data/editions/2026-12-15-breaking-0800/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: moneycontrol: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
