@@ -365,8 +365,19 @@ try {
           && new URL(reel.href).searchParams.get('title') === '/approve ${clipPost.id}'
           && new URL(cards.href).searchParams.get('title') === '/approve ${footagePost.id}'
           && reel.dataset.approve === '${clipPost.id}'; })()`));
-    ok('once there is one, the button offers to make it again',
-      await js(`/Make the Reel again/.test(${row}.querySelector('a.today-clipask').textContent)`));
+    /* 2026-12-15: two clips of one story can be two Reels. The clip a Reel
+       was made from offers to make that one again; another clip, a second. */
+    const footage = edition.sections.flatMap(s => s.stories).find(st => (st.display || st.headline) === footagePost.story).footage;
+    const from = footage.findIndex(f => f.url === clipPost.clip.url);
+    ok('once there is one, its clip offers to make that Reel again, and any other clip a second Reel',
+      await js(`(() => { const asks = [...${row}.querySelectorAll('a.today-clipask')];
+        const title = a => new URL(a.href).searchParams.get('title');
+        const mine = asks.find(a => title(a) === '/clip ${footagePost.id} ${from + 1}');
+        return ${from} >= 0 && !!mine && /Make that Reel again/.test(mine.textContent)
+          && asks.filter(a => a !== mine).every(a => /Make another Reel/.test(a.textContent)); })()`), `made from clip ${from + 1}`);
+    ok('each Reel can be taken off by itself, by its own name',
+      await js(`(() => { const a = ${row}.querySelector('.today-clip[data-clip="${clipPost.id}"] a.today-clipoff');
+        return !!a && new URL(a.href).searchParams.get('title') === '/remove ${clipPost.id}' && /Take this Reel off/.test(a.textContent); })()`));
   }
   ok('the hours the channel posts in are the publisher’s own, in India’s time',
     await js(`!!window.__dvTiming && /India time/.test(window.__dvTiming.HOURS || '') && window.__dvTiming.WINDOWS.length === 3`));

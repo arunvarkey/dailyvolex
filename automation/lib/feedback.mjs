@@ -53,10 +53,12 @@ const clean = s => String(s || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u0
    is known — and is fixed where it starts, not one post at a time. */
 const CHANGES = { more: 'no-details', picture: 'picture', nopicture: 'picture', remove: 'not-news' };
 function saidByAsking(words) {
-  const m = /^\s*\/(more|picture|no[-\s]?picture|remove)\b[ \t]*([A-Za-z]+-\d+)\b[ \t]*([\s\S]*)$/i.exec(String(words || ''));
+  const m = /^\s*\/(more|picture|no[-\s]?picture|remove)\b[ \t]*([A-Za-z]+-\d+(?:-clip(?:-\d+)?)?)(?![\w-])[ \t]*([\s\S]*)$/i.exec(String(words || ''));
   if (!m) return null;
   const asked = m[1].toLowerCase().replace(/[-\s]/g, '');
   const rest = clean(m[3]).replace(/\s+/g, ' ');
+  // One Reel of a story taken off says nothing of the story: it is noted, as itself.
+  if (/-clip(?:-\d+)?$/i.test(m[2])) return { post: m[2].toLowerCase(), kind: OTHER.id, note: 'Reel taken off the list', asked };
   const kind = asked === 'remove' && /\b(?:repeat|old|already)\b/i.test(rest) ? 'repeat' : CHANGES[asked];
   const note = asked === 'nopicture' ? 'asked for no picture' : asked === 'remove' ? 'taken off the list' : '';
   return { post: m[2].toLowerCase(), kind, note, asked };
@@ -69,7 +71,7 @@ function saidByAsking(words) {
 export function said(words) {
   const byAsking = saidByAsking(words);
   if (byAsking) return byAsking;
-  const m = /^\s*\/feedback\b[ \t]*([A-Za-z]+-\d+(?:-clip)?|roundup-[a-z]+)?[ \t]*([\s\S]*)$/i.exec(String(words || ''));
+  const m = /^\s*\/feedback\b[ \t]*([A-Za-z]+-\d+(?:-clip(?:-\d+)?)?|roundup-[a-z]+)?[ \t]*([\s\S]*)$/i.exec(String(words || ''));
   if (!m) return null;
   const rest = clean(m[2]).replace(/\s+/g, ' ');
   const lower = rest.toLowerCase();

@@ -8824,6 +8824,69 @@ ok('and the word above the headline follows the desk',
     return /Reel from the clip going round/.test(issue.body) && /video by @a_witness/.test(issue.body)
       && /<code>\/approve india-1-clip<\/code>/.test(issue.body) && /india\/1\/clip\.mp4/.test(issue.body);
   })());
+
+  /* 2026-12-15: two posts on X of one protest, and "Make both". The second
+     was made in the first one's place. A Reel is now known by its clip. */
+  const C3 = await import('./lib/clip.mjs');
+  const R3 = await import('./lib/revise.mjs');
+  const F3 = await import('./lib/feedback.mjs');
+  const E3 = await import('./lib/edition.mjs');
+  const two = () => { const e = make(); e.sections[0].posts.push({ ...e.sections[0].posts[2], id: 'india-1-clip-2',
+    files: [`${D}/india/1/clip-2.mp4`], cover: `${D}/india/1/clip-2-cover.jpg`, poster: `${D}/india/1/clip-2-cover.jpg`,
+    caption: `${D}/caption-india-1-clip-2.txt`, clip: { on: 'x', by: 'b_witness', url: 'https://x.com/b_witness/status/2132794875741659615' } }); return e; };
+  ok('a Reel’s name, film and still say which of the story’s Reels it is',
+    C3.clipIdOf('india-3') === 'india-3-clip' && C3.clipIdOf('india-3', 2) === 'india-3-clip-2'
+    && C3.isClipId('india-3-clip') && C3.isClipId('India-3-clip-2') && !C3.isClipId('india-3') && !C3.isClipId('india-3-clipper')
+    && JSON.stringify(C3.clipFilesOf('d/india/3', 2)) === '{"out":"d/india/3/clip-2.mp4","cover":"d/india/3/clip-2-cover.jpg"}'
+    && C3.clipFilesOf('d/india/3').out === 'd/india/3/clip.mp4');
+  ok('one clip is one clip however its link was written; two clips are two',
+    C3.sameClip('https://x.com/a/status/2132851630626554138/video/1?s=46', 'https://twitter.com/b/status/2132851630626554138')
+    && !C3.sameClip('https://x.com/a/status/2132851630626554138', 'https://x.com/a/status/2132794875741659615')
+    && !C3.sameClip(undefined, undefined) && C3.sameClip('https://example.com/v.mp4?x=1', 'https://example.com/v.mp4'));
+  ok('the same clip again is made in its own place; another is a second Reel beside it; a third is refused, saying what to take off', (() => {
+    const one = make().sections[0].posts, both = two().sections[0].posts;
+    const again = C3.reelSlot(one, 'india-1', 'https://twitter.com/x/status/1996650240127000001');
+    const second = C3.reelSlot(one, 'india-1', 'https://x.com/b_witness/status/2132794875741659615');
+    const first = C3.reelSlot(one, 'india-2', 'https://x.com/c/status/2132794875741659999');
+    const third = C3.reelSlot(both, 'india-1', 'https://x.com/c/status/2132794875741659999');
+    const secondAgain = C3.reelSlot(both, 'india-1', 'https://x.com/b_witness/status/2132794875741659615?s=46');
+    // The first taken off: a new one takes its number, not a third.
+    const gap = C3.reelSlot(both.filter(p => p.id !== 'india-1-clip'), 'india-1', 'https://x.com/c/status/2132794875741659999');
+    return person.url.includes('1996650240127000001') && again.id === 'india-1-clip' && again.again
+      && second.id === 'india-1-clip-2' && second.n === 2 && !second.again && first.id === 'india-2-clip'
+      && !third.id && /has two Reels already \(india-1-clip, india-1-clip-2\)/.test(third.why) && /“\/remove india-1-clip-2”/.test(third.why)
+      && secondAgain.id === 'india-1-clip-2' && gap.id === 'india-1-clip';
+  })(), JSON.stringify(C3.reelSlot(make().sections[0].posts, 'india-1', person.url)));
+  ok('each of two Reels is approved by its own name, and both are fit to offer and shown on the approval issue', (() => {
+    const e = two();
+    const got = w => { const p = plan(two(), w, at); return p.error ? `error: ${p.error}` : p.posts.map(x => x.id).join(); };
+    const issue = approvalIssue(e, { ...at, read: () => 'caption' });
+    const [p2] = plan(two(), '/approve india-1-clip-2', at).posts;
+    return fit(e).length === 0 && got('/approve india-1-clip-2') === 'india-1-clip-2' && got('/approve india-1-clip') === 'india-1-clip'
+      && got('/approve all') === 'india-1,india-2' && got('/approve india-1') === 'india-1'
+      && p2.urls[0].endsWith(`${D}/india/1/clip-2.mp4`) && p2.cover.endsWith(`${D}/india/1/clip-2-cover.jpg`)
+      && /<code>\/approve india-1-clip<\/code>/.test(issue.body) && /<code>\/approve india-1-clip-2<\/code>/.test(issue.body)
+      && /video by @b_witness/.test(issue.body) && /Each is a post of its own/.test(issue.body);
+  })());
+  ok('one Reel is taken off by itself — the story, its cards and its other Reel stay; withdrawing the story takes both', (() => {
+    const e = two();
+    const off = E3.takeOffReel(e, 'india-1-clip-2');
+    const left = e.sections[0].posts.map(p => p.id).join();
+    const notACard = !E3.takeOffReel(two(), 'india-1');
+    const w = two(); E3.withdraw(w, 'india-1', 'the clip was from another year');
+    return off && left === 'india-1,india-2,india-1-clip' && !e.sections[0].stories[0].withdrawn && notACard
+      && w.sections[0].posts.map(p => p.id).join() === 'india-2';
+  })());
+  ok('“/remove india-3-clip” names the Reel, not the story under it; asked of a Reel’s cards, it says how to ask',
+    JSON.stringify(R3.asked('/remove india-3-clip')) === '{"what":"remove","post":"india-3-clip","why":""}'
+    && R3.asked('/Remove India-3-clip-2 not news').post === 'india-3-clip-2'
+    && R3.asked('/remove india-3 repeat').post === 'india-3' && R3.asked('/remove india-3 repeat').why === 'old or a repeat'
+    && R3.asked('/clip india-3 2').post === 'india-3' && R3.asked('/remove india-3-clipper').post === undefined
+    && /india-3-clip is a Reel — “\/more” is asked of a post’s cards, like “\/more india-3”/.test(R3.asked('/more india-3-clip').error || ''));
+  ok('a Reel taken off is noted as itself, not as its story being not news',
+    JSON.stringify(F3.said('/remove india-3-clip-2')) === '{"post":"india-3-clip-2","kind":"other","note":"Reel taken off the list","asked":"remove"}'
+    && F3.said('/remove india-3 not news').post === 'india-3' && F3.said('/remove india-3 not news').kind === 'not-news'
+    && F3.said('/feedback india-3-clip-2 good').post === 'india-3-clip-2');
 }
 
 /* ── The same post, on the Facebook Page ──────────────────────── */

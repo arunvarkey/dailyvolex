@@ -189,6 +189,40 @@ if (clip) {
     && /says: “Quiet afternoon by the lake with friends and cake”/.test(no.said) && /Reels page/.test(no.said)
     // …and that the news was searched too, and what came of it (2026-12-13).
     && /The news was searched for it too/.test(no.said) && /none of the 3 reports/.test(no.said), no.said);
+
+  /* 2026-12-15: a second post on X of the same story, and "Make both". It
+     is a second Reel beside the first, not the first made over. */
+  const reelsOf = () => read().sections.flatMap(s => s.posts).filter(p => p.kind === 'video' && p.of === other.post.id);
+  const ask = (words, out = 'work/revise-reel.json') => {
+    writeFileSync(join(ROOT, 'work/reel-words.txt'), words, 'utf8');
+    const run = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/reel-words.txt', '--clip-file', 'work/test-clip.mp4', '--out', out]);
+    let got = {}; try { got = JSON.parse(readFileSync(join(ROOT, out), 'utf8')); } catch { /* said below */ }
+    return { run, got };
+  };
+  const firstFilm = reel ? statSync(join(ROOT, reel.files[0])).mtimeMs : 0;
+  const second = ask(`/reel https://x.com/another/status/2131640421122269700 ${other.post.id}`);
+  const after2 = reelsOf();
+  const r2 = after2.find(p => p.id === `${reelId}-2`);
+  ok('a second clip of the same story is a second Reel beside the first, which is kept as it was',
+    second.run.status === 0 && second.got.changed === true && after2.length === 2 && !!r2
+    && r2.files[0].endsWith('/clip-2.mp4') && r2.cover.endsWith('/clip-2-cover.jpg') && existsSync(join(ROOT, r2.files[0]))
+    && r2.caption.endsWith(`caption-${reelId}-2.txt`) && existsSync(join(ROOT, r2.caption))
+    && after2.find(p => p.id === reelId)?.clip?.url === 'https://x.com/someone/status/2131640421122269638'
+    && statSync(join(ROOT, reel.files[0])).mtimeMs === firstFilm
+    && new RegExp(`in the list as \`${reelId}-2\`, beside \`${reelId}\`, which is kept`).test(second.got.said || ''),
+    (second.run.stderr || second.got.said || '').slice(-300));
+  ok('and the edition with both is fit to offer', validate(read()).length === 0, validate(read()).join('; '));
+  const third = ask(`/reel https://x.com/third/status/2131640421122269701 ${other.post.id}`);
+  ok('a third is refused, saying which to take off, and nothing is made',
+    third.run.status === 0 && third.got.changed === false && /has two Reels already/.test(third.got.said || '')
+    && new RegExp(`/remove ${reelId}-2`).test(third.got.said || '') && reelsOf().length === 2, third.got.said);
+  const off = ask(`/remove ${reelId}-2`);
+  const e2 = read(), left = reelsOf();
+  ok('“/remove” of one Reel takes that one off, and the story, its cards and the other Reel stay',
+    off.run.status === 0 && off.got.changed === true && left.length === 1 && left[0].id === reelId
+    && e2.sections.flatMap(s => s.posts).some(p => p.id === other.post.id && p.kind === 'carousel')
+    && !e2.sections.flatMap(s => s.stories).find(st => (st.display || st.headline) === other.post.story)?.withdrawn
+    && /cards it was made from are still on offer/.test(off.got.said || ''), (off.run.stderr || off.got.said || '').slice(-300));
   writeFileSync(file, kept);
 }
 

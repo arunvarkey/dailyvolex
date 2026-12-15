@@ -68,11 +68,16 @@ export function asked(words) {
     const post = /\b([a-z]+-\d+)\b/i.exec(rest.replace(/\bhide:\s*[a-z,\s-]+/i, ' '))?.[1]?.toLowerCase() || null;
     return { what: 'reel', url: url.split('?')[0], number, post, ...reelOptions(rest) };
   }
-  const m = /^\s*\/(more|picture|no[-\s]?picture|clip|remove)\b\s*([A-Za-z]+-\d+|all\b)?(?:\s+(\d{1,2})\b)?/i.exec(String(words || ''));
+  /* A Reel is named too ("india-3-clip", "india-3-clip-2"), so that one of
+     them can be taken off by itself. Read as "india-3", the story under it
+     would have gone with it. */
+  const m = /^\s*\/(more|picture|no[-\s]?picture|clip|remove)\b\s*([A-Za-z]+-\d+(?:-clip(?:-\d+)?)?(?![\w-])|all\b)?(?:\s+(\d{1,2})\b)?/i.exec(String(words || ''));
   if (!m) return { error: 'that is not something that can be asked for here' };
   const what = m[1].toLowerCase().replace(/[-\s]/g, '');
   if (!m[2]) return { error: `which post? — say it like “/${what} india-3”` };
   const post = m[2].toLowerCase();
+  if (/-clip(?:-\d+)?$/.test(post) && what !== 'remove')
+    return { error: `${post} is a Reel — “/${what}” is asked of a post’s cards, like “/${what} ${post.replace(/-clip(?:-\d+)?$/, '')}”` };
   // Every post at once is for more of the story only: a picture is judged
   // one at a time, by looking at it — and so is a film.
   if (post === 'all' && what !== 'more') return { error: `which post? — say it like “/${what} india-3”` };

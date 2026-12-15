@@ -311,6 +311,18 @@ export function attachPost(edition, sectionId, post) {
   return section;
 }
 
+/* Take one Reel off offer, and nothing else: its story and cards stay, and
+   so does any other Reel of it. True if it was there. */
+export function takeOffReel(edition, clipId) {
+  for (const section of edition?.sections || []) {
+    const at = (section.posts || []).findIndex(p => p.id === clipId && p.kind === 'video' && p.of);
+    if (at < 0) continue;
+    section.posts.splice(at, 1);
+    return true;
+  }
+  return false;
+}
+
 /* Take a story off offer.
  *
  * An edition is offered to the owner the moment it is built, and what is

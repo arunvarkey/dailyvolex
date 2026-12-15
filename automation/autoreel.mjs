@@ -25,7 +25,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
 import { load, saveInPlace } from './lib/edition.mjs';
-import { clipIdOf, whyNotThisClip } from './lib/clip.mjs';
+import { whyNotThisClip } from './lib/clip.mjs';
 import { searchVideos, aboutTheStory } from './lib/xsearch.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -52,7 +52,8 @@ export function candidates(edition, { searching = false } = {}) {
       if (post.kind !== 'carousel') continue;
       const story = (sec.stories || []).find(st => (st.display || st.headline) === post.story);
       if (!story || story.withdrawn || story.autoReel) continue;
-      if ((sec.posts || []).some(p => p.id === clipIdOf(post.id))) continue;
+      // A Reel of it already, of any clip: one made unasked is enough.
+      if ((sec.posts || []).some(p => p.kind === 'video' && p.of === post.id)) continue;
       /* A clip set into a report is not always of the story: on 2026-12-14
          NPR's report of the G20 carried Zelenskyy's video of Russia's
          attacks, and a Reel went under the summit's headline. Made without

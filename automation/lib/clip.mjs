@@ -27,14 +27,57 @@
  * withdrawn (lib/edition.mjs), and is recorded as itself: a Reel going out
  * does not say the story's cards have.
  *
+ * TWO OF ONE STORY. On 2026-12-15 the owner sent two posts on X of the same
+ * protest and asked for a Reel of both. The second was made in the first
+ * one's place, and the first was lost. A Reel is now known by the clip it
+ * was made from: the same clip asked for again is made again in its place;
+ * another clip is a second Reel beside it ("india-3-clip-2", its film
+ * clip-2.mp4), up to MOST_REELS. Past that it is refused, saying which to
+ * take off — nothing the owner has watched is replaced unasked.
+ *
  * Pure. What to make and how, or why not; automation/clip.mjs does it.
  */
 
 export const CLIP_MIN = 3;
 export const CLIP_MAX = 90;
 export const FRAME = { w: 1080, h: 1920 };
+export const MOST_REELS = 2;
 
-export const clipIdOf = postId => `${postId}-clip`;
+export const clipIdOf = (postId, n = 1) => n > 1 ? `${postId}-clip-${n}` : `${postId}-clip`;
+// "india-3-clip", "india-3-clip-2": a Reel's own name, not its story's.
+export const isClipId = id => /^[a-z]+-\d+-clip(?:-\d+)?$/i.test(String(id || ''));
+// Where its film and cover are, beside the cards of the post it was made from.
+export const clipFilesOf = (folder, n = 1) => n > 1
+  ? { out: `${folder}/clip-${n}.mp4`, cover: `${folder}/clip-${n}-cover.jpg` }
+  : { out: `${folder}/clip.mp4`, cover: `${folder}/clip-cover.jpg` };
+
+/* One clip, however its link was written: a post on X by its number (the
+   name in the address can be anyone's, and x.com and twitter.com are one). */
+export function sameClip(a, b) {
+  const na = postNumber(a), nb = postNumber(b);
+  if (na || nb) return na === nb;
+  const plain = u => String(u || '').split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
+  return !!plain(a) && plain(a) === plain(b);
+}
+
+/* Which Reel of a post a new one from `url` is: { n, id } — the one made
+   from the same clip, made again in its place, or the first number free —
+   or { why } when the post has its most already. `posts` is the section's. */
+export function reelSlot(posts, postId, url) {
+  const reels = (posts || []).filter(p => p?.kind === 'video' && p.of === postId);
+  const same = reels.find(p => sameClip(p.clip?.url, url));
+  const numberOf = id => Number(/-clip-(\d+)$/.exec(id)?.[1] || 1);
+  if (same) return { n: numberOf(same.id), id: same.id, again: true };
+  if (reels.length >= MOST_REELS) {
+    const ids = reels.map(p => p.id);
+    return { why: `${postId} has ${MOST_REELS === 2 ? 'two' : MOST_REELS} Reels already (${ids.join(', ')}) — `
+      + `take one off with “/remove ${ids[ids.length - 1]}” and send it again` };
+  }
+  const taken = new Set(reels.map(p => numberOf(p.id)));
+  let n = 1;
+  while (taken.has(n)) n++;
+  return { n, id: clipIdOf(postId, n), again: false };
+}
 
 const PLACE = { x: 'X', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
 

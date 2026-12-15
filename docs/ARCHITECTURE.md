@@ -2168,6 +2168,25 @@ is built, tested when it is, and written up here when it lands.
     picture (PSNR 48 dB against the old, frame by frame). The job's limit is
     thirty minutes now, for a Reel whose story must first be found.
 
+37. **Two Reels of one story (2026-12-15).** The owner sent two posts on
+    X of the same protest at the Chhattisgarh Assembly and, asked, said
+    "Make both". The second was made, under the same name, in the first
+    one's place: a post had one Reel, and a Reel was known only by the post
+    it was made from. The first, watched and liked, was gone. *Also found:*
+    "/remove india-3-clip" was read as "/remove india-3" — the story and
+    its cards would have been taken off with it — and noted as "not news".
+    *Built:* a Reel is known by its clip (`reelSlot`, `sameClip` in
+    lib/clip.mjs, a post on X by its number). The same clip asked for again
+    is made again in its own place; another clip is a second Reel beside
+    it, `india-3-clip-2` with `clip-2.mp4`, kept apart in the app, the
+    approval issue and the record; a third is refused, saying which to take
+    off — nothing the owner has watched is replaced unasked. "/remove
+    india-3-clip-2" takes that Reel off and nothing else (`takeOffReel`),
+    noted as itself; withdrawing the story still takes every Reel of it.
+    Each Reel in the app has its own "Take this Reel off". The Reel made
+    unasked after a build (autoreel) is still one at most, and not made
+    where the owner already has one.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

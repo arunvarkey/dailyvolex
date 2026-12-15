@@ -28,7 +28,7 @@ import { find } from './lib/revise.mjs';
 import { askX } from './lib/embed.mjs';
 import { whoseIs } from './lib/footage.mjs';
 import { pickClip, pickFile, postNumber, boxFor, frameQuery, linesAt, clipArgs, fullArgs, coverArgs, clipCaption, creditFor,
-         clipIdOf, whyNotThisClip, hideAreas, storyForPost, closestStories, CLIP_MIN, CLIP_MAX, factsAt, MOST_FACTS } from './lib/clip.mjs';
+         reelSlot, clipFilesOf, whyNotThisClip, hideAreas, storyForPost, closestStories, CLIP_MIN, CLIP_MAX, factsAt, MOST_FACTS } from './lib/clip.mjs';
 import { keyWords } from './lib/select.mjs';
 import { moreLinesOf } from './lib/compose.mjs';
 import { readJson } from './lib/store.mjs';
@@ -200,20 +200,24 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   const at = find(edition, ask.post);
   if (!at) return no(`there is no post ${ask.post} on offer in ${id}`);
   const { section, post, story } = at;
-  const clipId = clipIdOf(post.id);
-  if ((posted || []).some(r => r.edition === id && r.post === clipId)) return no(`the Reel for ${post.id} has already gone out`);
-  if ((held || []).some(e => e?.edition === id && (e.posts || []).some(p => p.id === clipId)))
-    return no(`the Reel for ${post.id} is approved and lined up to go out as it is — stop it first, then ask again`);
 
   // A clip handed over — a post on X the owner shared by its link — or one
   // of those the story's newsrooms set into their reports.
   const pick = ask.clip ? { clip: ask.clip, at: null } : pickClip(story, ask.which ?? null);
   if (pick.why) return no(pick.why);
+  /* Which of the post's Reels it is (lib/clip.mjs, reelSlot): the same clip
+     again is made in its own place, another is a Reel beside it. */
+  const slot = reelSlot(section.posts, post.id, pick.clip.url);
+  if (slot.why) return no(slot.why);
+  const clipId = slot.id;
+  if ((posted || []).some(r => r.edition === id && r.post === clipId)) return no(`that Reel of ${post.id} (${clipId}) has already gone out`);
+  if ((held || []).some(e => e?.edition === id && (e.posts || []).some(p => p.id === clipId)))
+    return no(`that Reel of ${post.id} (${clipId}) is approved and lined up to go out as it is — stop it first, then ask again`);
   const hide = hideAreas(ask.hide), mark = ask.mark !== false;
   // Beside the cards of the post it was made from.
-  const folder = dirname(post.files[0]);
-  const out = `${folder}/clip.mp4`, cover = `${folder}/clip-cover.jpg`;
+  const { out, cover } = clipFilesOf(dirname(post.files[0]), slot.n);
   const caption = `${dirname(post.caption)}/caption-${clipId}.txt`;
+  const others = section.posts.filter(p => p.kind === 'video' && p.of === post.id && p.id !== clipId).map(p => p.id);
   const built = await buildReel(root, {
     number: clipFile ? null : postNumber(pick.clip.url), clipFile, by: pick.clip.by || '', name: clipId,
     headline: story.display || story.headline, kicker: story.category || section.label, out, cover, fetchImpl,
@@ -253,7 +257,8 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
     said: `a Reel is made from the clip${by ? ` by @${by}` : ''} — ${Math.round(made.seconds)} seconds, full screen, with the headline`
       + (made.lines ? ` and ${made.lines === 1 ? 'the story’s line coming up' : `${made.lines} of the story’s facts, one after another,`} as it plays` : '')
       + (hide.length ? `, ${hide.join(' and ')} blurred` : '') + (mark ? ', @dailyvolex on the film' : '') + ', in our signature, ending on our picture. '
-      + `It is in the list as \`${clipId}\`: watch it with the sound on, and approve it by that name if it is right` };
+      + `It is in the list as \`${clipId}\`${others.length ? `, beside ${others.map(o => `\`${o}\``).join(' and ')}, which is kept` : ''}: `
+      + 'watch it with the sound on, and approve it by that name if it is right' };
 }
 
 /* A Reel from a post on X the owner shared by its link (`/reel <link>`).

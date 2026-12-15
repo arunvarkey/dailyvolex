@@ -18,7 +18,8 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
-import { load, saveInPlace, validate, dirFor, withdraw } from './lib/edition.mjs';
+import { load, saveInPlace, validate, dirFor, withdraw, takeOffReel } from './lib/edition.mjs';
+import { isClipId } from './lib/clip.mjs';
 import { asked, find, whyNot, addMore, passPicture, noPicture, stamp, whoToRead } from './lib/revise.mjs';
 import { readStory, readStories, pagesFromFixtures } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
@@ -143,6 +144,21 @@ export async function main() {
   if (ask.what === 'clip') {
     const { makeClip } = await import('./clip.mjs');
     return answer(await makeClip(ROOT, edition, ask, { held, posted, clipFile: arg('clip-file') }));
+  }
+  /* One Reel taken off ("/remove india-3-clip-2"): the cards it was made
+     from, and any other Reel of them, stay as they are. */
+  if (ask.what === 'remove' && isClipId(ask.post)) {
+    const gone = (posted || []).some(r => r.edition === id && r.post === ask.post);
+    const lined = (held || []).some(e => e?.edition === id && (e.posts || []).some(p => p.id === ask.post));
+    const why = gone ? `${ask.post} has already gone out — what was posted is not changed`
+      : lined ? `${ask.post} is approved and lined up to go out as it is — stop it first, then ask again`
+      : !takeOffReel(edition, ask.post) ? `there is no Reel ${ask.post} on offer in ${id}` : null;
+    if (why) return answer({ changed: false, said: why, edition: id, ...ask });
+    edition.revisedAt = new Date().toISOString();
+    await saveInPlace(ROOT, edition);
+    const wrong = validate(await load(ROOT, id));
+    if (wrong.length) throw new Error(`the edition is not fit to offer after the change:\n  ${wrong.join('\n  ')}`);
+    return answer({ changed: true, said: 'that Reel is taken off the list — the cards it was made from are still on offer', edition: id, dir: dirFor(id), ...ask });
   }
   const no = whyNot(edition, ask.post, { held, posted });
   if (no) return answer({ changed: false, said: no, edition: id, ...ask });

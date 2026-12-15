@@ -13,7 +13,8 @@ run-name: "${{ github.event_name == 'workflow_dispatch' && format('Asked again: 
 #                        going round — a post of its own, on offer beside
 #                        the cards, and posted only when approved by name
 #   /remove india-3      off the list: the owner would not post it. With
-#                        "not news" or "repeat" after it, that is why
+#                        "not news" or "repeat" after it, that is why.
+#                        "/remove india-3-clip-2" takes off that Reel only
 #
 # Asked the two ways an approval is: a comment on the open approval issue,
 # or an issue the owner opens with those words as its title — which is what
