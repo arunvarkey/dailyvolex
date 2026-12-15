@@ -1,0 +1,1706 @@
+{
+  "id": "2026-12-15-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-15T07:02:01.218Z",
+  "pool": 1853,
+  "feedErrors": [
+    "ap-world: HTTP 429",
+    "gnews-world: HTTP 429",
+    "indian-express: HTTP 429",
+    "pti: HTTP 429",
+    "gnews-entertainment: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1853,
+    "published": 9,
+    "refused": 1137,
+    "consideredNotChosen": 707,
+    "byRule": {
+      "older than the window": {
+        "count": 882,
+        "samples": [
+          {
+            "title": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "In the absence of answers, rumours swirl over deadly Serbian explosion",
+            "source": "BBC News"
+          },
+          {
+            "title": "Russia confirms Christmas and New Year ceasefires in Ukraine",
+            "source": "BBC News"
+          },
+          {
+            "title": "China earthquake kills 61 as rescuers search for survivors in freezing weather",
+            "source": "BBC News"
+          },
+          {
+            "title": "Nigeria is world's second-deadliest conflict nation after Ukraine - report",
+            "source": "BBC News"
+          },
+          {
+            "title": "Race to find survivors as dozens feared trapped in India coal mine",
+            "source": "BBC News"
+          },
+          {
+            "title": "Satellite images reveal scale of Serbia blast damage",
+            "source": "BBC News"
+          },
+          {
+            "title": "Japanese choose 'storm' as nation's word of the year",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 160,
+        "samples": [
+          {
+            "title": "Diplomacy and Trump branding collide at G20 summit",
+            "source": "BBC News"
+          },
+          {
+            "title": "Judge throws out classified leak case against former FBI boss James Comey",
+            "source": "BBC News"
+          },
+          {
+            "title": "Gold drifts higher, US inflation data on radar",
+            "source": "Reuters"
+          },
+          {
+            "title": "Chipotle to remove nonstick cooking surface after online backlash",
+            "source": "Reuters"
+          },
+          {
+            "title": "Gold, golf and a grilling for Putin: Takeaways from Trump's G20 summit in Florida",
+            "source": "Reuters"
+          },
+          {
+            "title": "Colombia severs diplomatic ties with Cuba and Nicaragua",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "IPL vs PSL: Last-minute player withdrawals, late signings, schedules, draft",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Going days without food: Inside South Sudan’s hunger crisis",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 35,
+        "samples": [
+          {
+            "title": "Iran war live: Qatari ship hit in Hormuz; Houthi missile downed near Riyadh",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Burnham begins push for G20 deal on AI but says getting US and China onboard will be ‘challenge’",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Mexican influencer shot dead during Facebook live stream",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "US, India sign trade deal on G20 summit sidelines",
+            "source": "Dawn"
+          },
+          {
+            "title": "Bengal mine explosion LIVE updates: Five rescue personnel injured as teams push towards trapped workers",
+            "source": "The Hindu"
+          },
+          {
+            "title": "IFFK 2026 | ‘Fjord’ movie review: Cristian Mungiu’s film is dressed up as a balanced take, but clearly takes a side",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India-US Trade Deal: Key Highlights, Tariff Relief and Sectors Likely to Benefit",
+            "source": "Kotak Neo"
+          },
+          {
+            "title": "JKBOSE 10th Result 2026 Out: How to download scorecards using roll number at jkbose.jk.gov.in",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 21,
+        "samples": [
+          {
+            "title": "Congress’s BJP complex",
+            "source": "Dawn"
+          },
+          {
+            "title": "What’s going on?",
+            "source": "Dawn"
+          },
+          {
+            "title": "Hydro diplomacy",
+            "source": "Dawn"
+          },
+          {
+            "title": "Questionable choice",
+            "source": "Dawn"
+          },
+          {
+            "title": "Cartoon: 15 December, 2026",
+            "source": "Dawn"
+          },
+          {
+            "title": "Youth in despair",
+            "source": "Dawn"
+          },
+          {
+            "title": "Culture in adversity",
+            "source": "Dawn"
+          },
+          {
+            "title": "Bike-sharing project launched formally",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "Trump approval holds near career low, Americans see a divided nation, Reuters/Ipsos poll finds",
+            "source": "Reuters"
+          },
+          {
+            "title": "Israeli forces arrest Al Jazeera correspondent in occupied West Bank",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Fanfare for Karamanlis",
+            "source": "Dawn"
+          },
+          {
+            "title": "NDTV Asks Trump How Will Trade Deal Affect Strategic Ties, India Replies",
+            "source": "NDTV"
+          },
+          {
+            "title": "News On AIR | December 15, 2026 10:05 AM",
+            "source": "News On AIR"
+          },
+          {
+            "title": "LiveLaw Andhra Pradesh High Court Weekly Round-Up: December 7 - December 13, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "LiveLaw Rajasthan High Court Weekly Round-Up: December 7 - December 13, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Science|Business names Bart Becks chair to help drive next phase of growth",
+            "source": "Science|Business"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Not just CM-KAMAL; scooters, tablets and cash: What Yogi Adityanath is offering ahead of UP polls",
+            "source": "Mint"
+          },
+          {
+            "title": "‘You cannot simply shut them down’: Congress MLA tells Tukaram Mundhe amid Maharashtra FDA’s crackdown on eateries",
+            "source": "Mint"
+          },
+          {
+            "title": "Retired couple sells 3,000 sqft house to choose cruise ships as their home, spends 1,000 days at sea",
+            "source": "Mint"
+          },
+          {
+            "title": "CM Kamal Yojana LIVE: Registration forms open now; you can apply online with Aadhaar, Voter ID, other documents",
+            "source": "Mint"
+          },
+          {
+            "title": "NASA, US Energy Department, Patent Office among 80 govt bodies hit by AI-powered cyberattacks",
+            "source": "Mint"
+          },
+          {
+            "title": "IMD today weather forecast, December 15: Delhi may drop to 7°C; cold wave, dense fog and rain in these states",
+            "source": "Mint"
+          },
+          {
+            "title": "AirTrunk to prioritize states offering certainty on land, power and approvals",
+            "source": "Mint"
+          },
+          {
+            "title": "Adani Ports, BEL among Motilal Oswal’s top 10 least attractive stocks. Do you own any?",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "How Cold War guardrails can help the US and China contain AI risks",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Will Almonds, American Wine Get Cheaper? What India-US Trade Deal Means For Your Pocket",
+            "source": "News18"
+          },
+          {
+            "title": "Why No Expert Can Speak for All of Science",
+            "source": "Medscape"
+          },
+          {
+            "title": "From crisis response to prevention: Rethinking mental health support on campuses",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Your dashcam should capture more than the road. These five GPS-enabled 4K models try to",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "India-US trade deal: Textiles, gems, marine exports to gain; energy, aircraft and GPUs among key US impor",
+            "source": "The Times of India"
+          },
+          {
+            "title": "‘More striking than terror cases’: Siya Goyal, Chetan Chaudhary planned to chop off Ketan Agarwal's hands",
+            "source": "The Times of India"
+          },
+          {
+            "title": "A Texas woman agreed to buy her business partner's 50% stake for just $1 in 2023 and later refused to tak",
+            "source": "The Times of India"
+          },
+          {
+            "title": "\"A decade-old curriculum cannot prepare students for tomorrow's economy”: Chancellor, Pratap University",
+            "source": "ET Education"
+          },
+          {
+            "title": "'My visa is gone': India's medal hopeful Nihal Sarin faces uncertainity over World Rapid & Blitz particip",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "After US, Canada & EU, India’s next trade targets are GCC, South Africa, Mexico, Eurasia: Piyush Goyal",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "India’s Space Economy Set for a Massive Leap to USD 40–45 billion as Private Sector Rewrites Growth Story: Dr. Jitendra Singh",
+            "source": "Press Information Bureau"
+          },
+          {
+            "title": "Health Minister launches ‘Tamil Nadu Rare Blood Donor Registry’",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Health Minister launches ‘Tamil Nadu Rare Blood Donor Registry’",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Latham & Watkins Advises Business Integration Partners on Senior Secured Refinancing",
+            "source": "Legal Desire"
+          },
+          {
+            "title": "Seyond and VITAL Technology Group Partner on Multi-Sensor Fusion for Physical AI",
+            "source": "Gasgoo"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "In rare move, Australia's central bank pares gold reserves as others buy",
+            "source": "Reuters"
+          },
+          {
+            "title": "Anthropic signs 15-year lease for another Australian data centre",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Leopards on the loose? Abhijeet Dipke alleges rumour spread to stop village visit",
+            "source": "India Today"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Negative Breakout: These 7 stocks closed below their 200-DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 32,
+    "reuters-world": 40,
+    "ap-world": 0,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 0,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 0,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 0,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 13,
+    "newslaundry": 4,
+    "altnews": 10,
+    "gnews-wire": 29,
+    "gnews-newsminute": 8,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 24,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 0,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 23,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Pune-Bengaluru Flight Carrying Union Minister Murlidhar Mohol Makes Emergency Landing",
+          "display": "Pune-Bengaluru Flight Carrying Union Minister Murlidhar Mohol Makes Emergency Landing",
+          "original": "Pune-Bengaluru Flight Carrying Union Minister Murlidhar Mohol Makes Emergency Landing",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Pune-Bengaluru Flight Carrying Union Minister Murlidhar Mohol Makes Emergency Landing",
+                "link": "https://www.ndtv.com/india-news/pune-bengaluru-flight-carrying-union-minister-murlidhar-mohol-makes-emergency-landing-12465646#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Plane carrying Union Minister Murlidhar Mohol makes emergency landing in Kolhapur after glitch",
+                "link": "https://www.thehindu.com/news/national/maharashtra/plane-carrying-union-minister-murlidhar-mohol-makes-emergency-landing-in-kolhapur-after-glitch/article71816886.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Plane carrying Union minister Murlidhar Mohol makes emergency landing in Kolhapur after glitch",
+                "link": "https://www.deccanherald.com/india/maharashtra/plane-carrying-union-minister-murlidhar-mohol-makes-emergency-landing-in-kolhapur-after-glitch-4254727",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Aircraft carrying union minister Murlidhar Mohol makes emergency landing at Maharashtra’s Kolhapur airport",
+                "link": "https://www.hindustantimes.com/india-news/aircraft-carrying-union-minister-murlidhar-mohol-makes-emergency-landing-at-maharashtra-s-kolhapur-airport-101797315704164.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Union minister's plane makes emergency landing in Kolhapur",
+                "link": "https://timesofindia.indiatimes.com/city/kolhapur/mos-civil-aviation-murlidhar-mohols-pune-bengaluru-plane-makes-emergency-landing-in-kolhapur-after-system-overheats/articleshow/136748325.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · NDTV · Times of India",
+          "sourceNames": [
+            "The Hindu",
+            "NDTV",
+            "Times of India",
+            "Hindustan Times"
+          ],
+          "corroboration": 4,
+          "republishers": [
+            "Deccan Herald"
+          ],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group",
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.ndtv.com/india-news/pune-bengaluru-flight-carrying-union-minister-murlidhar-mohol-makes-emergency-landing-12465646#publisher=newsstand",
+          "summary": "Mohol's Bengaluru trip was cancelled after his chartered aircraft made an emergency landing in Kolhapur.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Mohol's Bengaluru trip was cancelled after his chartered aircraft made an emergency landing in Kolhapur.",
+            "Murlidhar Mohol flew from Pune to Bengaluru's airport ceremony with three others and two pilots.",
+            "Mohol said the aircraft system overheated, prompting its pilot to land in Kolhapur around 9.10am."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://c.ndtvimg.com/2019-11/0i533eh8_murlidhar-mohol-_625x300_23_November_19.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/maharashtra/plane-carrying-union-minister-murlidhar-mohol-makes-emergency-landing-in-kolhapur-after-glitch/article71816886.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/aa3t5w/article71816907.ece/alternates/LANDSCAPE_1200/20250712104L.jpg"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/pune-bengaluru-flight-carrying-union-minister-murlidhar-mohol-makes-emergency-landing-12465646#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2019-11/0i533eh8_murlidhar-mohol-_625x300_23_November_19.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/city/kolhapur/mos-civil-aviation-murlidhar-mohols-pune-bengaluru-plane-makes-emergency-landing-in-kolhapur-after-system-overheats/articleshow/136748325.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136748491,imgsize-83955.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/aircraft-carrying-union-minister-murlidhar-mohol-makes-emergency-landing-at-maharashtra-s-kolhapur-airport-101797315704164.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/15/1600x900/PTI12-14-2026-000223B-0_1797315976222_9UKX_1797315993138_ZtLz_3563a0a6-e1b8-48e0-8681-ac454c94d604_Xt2C.jpg"
+            }
+          ],
+          "published": "2026-12-15T06:46:46.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 12.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/maharashtra/plane-carrying-union-minister-murlidhar-mohol-makes-emergency-landing-in-kolhapur-after-glitch/article71816886.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/aa3t5w/article71816907.ece/alternates/LANDSCAPE_1200/20250712104L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Pune-Bengaluru Flight Carrying Union Minister Murlidhar Mohol Makes Emergency Landing”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "India US interim trade pact safeguards farmers and sensitive sectors",
+          "display": "India US interim trade pact safeguards farmers and sensitive sectors",
+          "original": "India US interim trade pact safeguards farmers and sensitive sectors",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "India US interim trade pact safeguards farmers and sensitive sectors",
+                "link": "https://www.indiatoday.in/india/video/india-us-interim-trade-agreement-protects-sensitive-domestic-sectors-ytvd-3061467-2026-12-15?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "‘Absolutely no compromise’: Piyush Goyal on farmer, MSME safeguards in India-US trade pact",
+                "link": "https://www.hindustantimes.com/india-news/absolutely-no-compromise-piyush-goyal-on-farmer-msme-safeguards-in-india-us-trade-pact-protected-item-list-101797301478838.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; Hindustan Times reports it as somebody’s claim: “‘Absolutely no compromise’: Piyush Goyal on farmer, MSME safeguards in India-US trade pact”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · India Today",
+          "sourceNames": [
+            "Hindustan Times",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "protest"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "PiyushGoyal",
+              "url": "https://x.com/PiyushGoyal/status/2132673913302008124",
+              "page": "Hindustan Times",
+              "whose": "other",
+              "video": true,
+              "seconds": 133,
+              "likes": 12746,
+              "text": "❌ NO entry for GM Food Products ❌ NO entry for cereals (Rice, Wheat etc.) ❌ NO entry for millets (Bajra, Jowar etc.) ❌ NO entry for corn/maize ❌ NO entry for soyabean ❌ NO entry for poultry and a lot ",
+              "at": "2026-12-15T03:07:38.000Z"
+            }
+          ],
+          "link": "https://www.indiatoday.in/india/video/india-us-interim-trade-agreement-protects-sensitive-domestic-sectors-ytvd-3061467-2026-12-15?utm_source=rss",
+          "summary": "Piyush Goyal said the agreement safeguards India's cultural identity, including its handicrafts and handlooms.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Piyush Goyal said the agreement safeguards India's cultural identity, including its handicrafts and handlooms.",
+            "The deal will also open up opportunities for farmers, fishermen, workers, traditional craftsmen and startups, he added.",
+            "The Union minister said the agreement would create opportunities across several sectors while protecting domestic interests wherever required."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Poultry meat, maize, corn and soybean were among the other products he listed as sectors that would not be opened up or receive preferential access under the pact.",
+              "The pact is not yet signed or operational."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/indiaustradepact-s0-original_1-sixteen-to-nine.jpg?VersionId=ZCQN2s_E6E0hLznCZ_1U0pmy9mAaWWoj",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/absolutely-no-compromise-piyush-goyal-on-farmer-msme-safeguards-in-india-us-trade-pact-protected-item-list-101797301478838.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/15/1600x900/AP12-15-2026-000029B-0_1797301919293_9wgZ_1797301944337_DmCr_fb3185c4-53bd-4907-ac05-eb3acb4d66ff_iVBn.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/video/india-us-interim-trade-agreement-protects-sensitive-domestic-sectors-ytvd-3061467-2026-12-15?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/indiaustradepact-s0-original_1-sixteen-to-nine.jpg?VersionId=ZCQN2s_E6E0hLznCZ_1U0pmy9mAaWWoj"
+            }
+          ],
+          "published": "2026-12-15T04:43:01.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 11.35,
+          "photoError": "every candidate failed to download (not an image (application/octet-stream, image/webp))",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India US interim trade pact safeguards farmers and sensitive sectors”."
+        },
+        {
+          "headline": "Petition in Supreme Court challenges Delimitation Act: 'Not against women's quota, but 50% seat hike'",
+          "display": "Petition in Supreme Court challenges Delimitation Act: 'Not against women's quota, but 50% seat hike'",
+          "original": "Petition in Supreme Court challenges Delimitation Act: 'Not against women's quota, but 50% seat hike'",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Petition in Supreme Court challenges Delimitation Act: 'Not against women's quota, but 50% seat hike'",
+                "link": "https://www.hindustantimes.com/india-news/supreme-court-petition-questions-compulsory-expansion-of-lok-sabha-assemblies-for-women-quota-delimitation-101797308531194.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Supreme Court to hear plea challenging women’s quota-linked laws, delimitation exercise on January 6",
+                "link": "https://www.deccanherald.com/india/supreme-court-to-hear-plea-challenging-womens-quota-linked-laws-delimitation-exercise-on-january-6-4254713",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "Supreme Court To Hear Petition Over 50% Seat Hike Linked To Women's Quota",
+                "link": "https://www.ndtv.com/india-news/supreme-court-to-hear-petition-over-50-lok-sabha-seat-hike-linked-to-womens-quota-12465830#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Deccan Herald states it as fact: “Supreme Court to hear plea challenging women’s quota-linked laws, delimitation exercise on January 6”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Hindustan Times · Deccan Herald",
+          "sourceNames": [
+            "NDTV",
+            "Hindustan Times",
+            "Deccan Herald"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "HT Media / KK Birla family",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "the vote"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/supreme-court-petition-questions-compulsory-expansion-of-lok-sabha-assemblies-for-women-quota-delimitation-101797308531194.html",
+          "summary": "The petition will likely be mentioned before a bench headed by Chief Justice of India Surya Kant on Tuesday.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The petition will likely be mentioned before a bench headed by Chief Justice of India Surya Kant on Tuesday.",
+            "According to the petitioner, the provisions of the Delimitation Act do not merely alter the numerical strength of legislative bodies but also adversely affect the constitutional guarantee of “equal and effective participation” of citizens in the democratic process."
+          ],
+          "readFrom": "Hindustan Times",
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/15/1600x900/supreme_court_1797308633709_U0ya_1797308633865_ewkH_65b68ce7-bf93-4086-bc05-1522ad81945d_M9AP.jpg",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/supreme-court-to-hear-petition-over-50-lok-sabha-seat-hike-linked-to-womens-quota-12465830#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2024-06/78c91mcc_lok-sabha-generic-ians_625x300_06_June_24.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/supreme-court-petition-questions-compulsory-expansion-of-lok-sabha-assemblies-for-women-quota-delimitation-101797308531194.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/15/1600x900/supreme_court_1797308633709_U0ya_1797308633865_ewkH_65b68ce7-bf93-4086-bc05-1522ad81945d_M9AP.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/supreme-court-to-hear-plea-challenging-womens-quota-linked-laws-delimitation-exercise-on-january-6-4254713",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-13/1319k57t/file808g5u4my8410myv18zo.jpg"
+            }
+          ],
+          "published": "2026-12-15T06:52:16.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.3,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/supreme-court-to-hear-petition-over-50-lok-sabha-seat-hike-linked-to-womens-quota-12465830#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2024-06/78c91mcc_lok-sabha-generic-ians_625x300_06_June_24.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Petition in Supreme Court challenges Delimitation Act: 'Not against women's quota, but 50% seat hike'”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Prior acquaintance with woman does not give man right to use physical force against her: Allahabad High Court",
+          "display": "Prior acquaintance with woman does not give man right to use physical force against her: Allahabad High Court",
+          "original": "Prior acquaintance with woman does not give man right to use physical force against her: Allahabad High Court",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Prior acquaintance with woman does not give man right to use physical force against her: Allahabad High Court",
+                "link": "https://www.thehindu.com/news/national/uttar-pradesh/prior-acquaintance-with-woman-does-not-give-man-right-to-use-physical-force-against-her-allahabad-high-court/article71816722.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Prior acquaintance with woman doesn't give man right to use physical force against her: Allahabad HC",
+                "link": "https://www.deccanherald.com/india/uttar-pradesh/prior-acquaintance-with-woman-doesnt-give-man-right-to-use-physical-force-against-her-allahabad-hc-4254644",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Deccan Herald",
+          "sourceNames": [
+            "The Hindu",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/uttar-pradesh/prior-acquaintance-with-woman-does-not-give-man-right-to-use-physical-force-against-her-allahabad-high-court/article71816722.ece",
+          "summary": "The Lucknow Bench upheld a man’s conviction for molestation, saying friendship or acquaintance does not amount to consent to criminal force against a woman",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Lucknow Bench upheld a man’s conviction for molestation, saying friendship or acquaintance does not amount to consent to criminal force against a woman",
+            "The Lucknow Bench of the High Court held that forcibly holding a woman’s hand and attempting to make her sit on a motorcycle against her wishes constitute an offence of molestation.",
+            "According to the prosecution, on January 18, 2008, the victim was returning home from school."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Justice Pramod Kumar Srivastava dismissed a criminal revision petition filed by Satendra Kumar Tiwari, alias Dabbu, challenging the concurrent findings of the trial court and the appellate court convicting him of the offence.",
+              "The accused stopped her and asked her to sit on his motorcycle.",
+              "Despite her refusal and attempt to move ahead, he allegedly blocked her way again, caught hold of her hand and tried to force her to sit on the motorcycle."
+            ],
+            [
+              "When she raised an alarm and people began gathering, he allegedly pushed her, causing her to fall on the road, and fled.",
+              "The trial court convicted the accused under Section 354 of the Indian Penal Code (IPC) on January 23, 2010, and sentenced him to one year’s imprisonment and a fine of ₹500.",
+              "He was acquitted of the charge under Section 506 of the IPC relating to criminal intimidation."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/ejf8dr/article71816823.ece/alternates/LANDSCAPE_1200/iStock-1571009508.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/uttar-pradesh/prior-acquaintance-with-woman-does-not-give-man-right-to-use-physical-force-against-her-allahabad-high-court/article71816722.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/ejf8dr/article71816823.ece/alternates/LANDSCAPE_1200/iStock-1571009508.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/uttar-pradesh/prior-acquaintance-with-woman-doesnt-give-man-right-to-use-physical-force-against-her-allahabad-hc-4254644",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-10-07/mc59cfqa/deccanherald_import_sites_dh_files_article_images_2020_05_19_Allahabad%20High%20Court-680896871-1573266415.avif"
+            }
+          ],
+          "published": "2026-12-15T06:26:11.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/uttar-pradesh/prior-acquaintance-with-woman-does-not-give-man-right-to-use-physical-force-against-her-allahabad-high-court/article71816722.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/ejf8dr/article71816823.ece/alternates/LANDSCAPE_1200/iStock-1571009508.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Prior acquaintance with woman does not give man right to use physical force against her: Allahabad High Court”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Supreme Court Quashes Mumbai Corporation Circulars Declaring 4 RTI Applicants 'Persona Non Grata' For Filing Repeated Applications",
+          "display": "Supreme Court Quashes Mumbai Corporation Circulars Declaring 4 RTI Applicants 'Persona Non Grata' For Filing Repeated Applications",
+          "original": "Supreme Court Quashes Mumbai Corporation Circulars Declaring 4 RTI Applicants 'Persona Non Grata' For Filing Repeated Applications",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "LiveLaw",
+                "title": "Supreme Court Quashes Mumbai Corporation Circulars Declaring 4 RTI Applicants 'Persona Non Grata' For Filing Repeated Applications",
+                "link": "https://www.livelaw.in/top-stories/supreme-court-quashes-mumbai-corporation-circulars-declaring-4-rti-applicants-persona-non-grata-for-filing-repeated-applications-562588",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Bar and Bench",
+                "title": "Supreme Court sets aside BMC circular declaring citizens persona non grata for repeated complaints",
+                "link": "https://www.barandbench.com/news/litigation/supreme-court-sets-aside-bmc-circular-declaring-citizens-persona-non-grata-for-repeated-complaints",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Bar and Bench states it as fact: “Supreme Court sets aside BMC circular declaring citizens persona non grata for repeated complaints”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "LiveLaw · Bar and Bench",
+          "sourceNames": [
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "rights"
+          ],
+          "beatPick": true,
+          "footage": [
+            {
+              "on": "x",
+              "by": "barandbench",
+              "url": "https://x.com/barandbench/status/2132706948047065147",
+              "page": "Bar and Bench",
+              "whose": "newsroom",
+              "video": false,
+              "likes": 18,
+              "photos": 1,
+              "text": "Supreme Court sets aside BMC circular declaring citizens ‘persona non grata’ for raising repeated complaints against municipal officials. The Court held that the circular was contrary to the RTI Act a",
+              "at": "2026-12-15T05:18:54.000Z"
+            }
+          ],
+          "link": "https://www.livelaw.in/top-stories/supreme-court-quashes-mumbai-corporation-circulars-declaring-4-rti-applicants-persona-non-grata-for-filing-repeated-applications-562588",
+          "summary": "The Court observed that the BMC circulars were contrary to the Right to Information Act.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Court observed that the BMC circulars were contrary to the Right to Information Act."
+          ],
+          "readFrom": "LiveLaw",
+          "feedImage": "https://www.livelaw.in/h-upload/2025/02/14/586778-750x450445565-1600x960399266-rti-and-sc.webp",
+          "sources": [
+            {
+              "link": "https://www.livelaw.in/top-stories/supreme-court-quashes-mumbai-corporation-circulars-declaring-4-rti-applicants-persona-non-grata-for-filing-repeated-applications-562588",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2025/02/14/586778-750x450445565-1600x960399266-rti-and-sc.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/litigation/supreme-court-sets-aside-bmc-circular-declaring-citizens-persona-non-grata-for-repeated-complaints",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2021-05/da46db8d-0cf5-47fc-85c4-0e8e6df32206/WhatsApp_Image_2021_05_06_at_5_46_49_PM.jpeg"
+            }
+          ],
+          "published": "2026-12-15T06:31:15.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.2,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: Bar and Bench",
+            "license": "publisher",
+            "pageUrl": "https://www.barandbench.com/news/litigation/supreme-court-sets-aside-bmc-circular-declaring-citizens-persona-non-grata-for-repeated-complaints",
+            "query": "(the feed)",
+            "url": "https://cf-images.assettype.com/barandbench/2021-05/da46db8d-0cf5-47fc-85c4-0e8e6df32206/WhatsApp_Image_2021_05_06_at_5_46_49_PM.jpeg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court Quashes Mumbai Corporation Circulars Declaring 4 RTI Applicants 'Persona Non Grata' For Filing Repeated Applications”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "SC Initiates Contempt Proceedings Against Tamil Nadu DGP, 13 Others Over Deepathoon Order",
+          "display": "SC Initiates Contempt Proceedings Against Tamil Nadu DGP, 13 Others Over Deepathoon Order",
+          "original": "SC Initiates Contempt Proceedings Against Tamil Nadu DGP, 13 Others Over Deepathoon Order",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "SC Initiates Contempt Proceedings Against Tamil Nadu DGP, 13 Others Over Deepathoon Order",
+                "link": "https://www.news18.com/india/sc-initiates-contempt-proceedings-against-tamil-nadu-dgp-13-others-over-deepathoon-order-ws-l-10467510.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "SC files contempt case against Tamil Nadu top cop, 13 others in Deepathoon matter",
+                "link": "https://www.indiatoday.in/india/law-news/story/supreme-court-contempt-case-tamil-nadu-dgp-13-officials-deepathoon-deepam-3061505-2026-12-15?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.news18.com/india/sc-initiates-contempt-proceedings-against-tamil-nadu-dgp-13-others-over-deepathoon-order-ws-l-10467510.html",
+          "summary": "The contempt proceedings were initiated on Monday in pursuance of an order passed by the apex court on November 27.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The contempt proceedings were initiated on Monday in pursuance of an order passed by the apex court on November 27.",
+            "A bench comprising Justices Aravind Kumar and VM Pancholi is scheduled to hear the matter on Tuesday.",
+            "The officials named in the proceedings include senior bureaucrats, police officers, temple administrators and members of the temple’s board of trustees."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The list also includes temple trust chairman V Shanmugasundaram and trustees C Rajapandian, K Azhagappan, K Regina Devi and K Chitra.",
+              "The contempt proceedings stem from the dispute over the lighting of the traditional Karthigai Deepam at the Deepathoon on Thiruparankundram hill.",
+              "On November 20, the Supreme Court had permitted the ceremonial lamp to be lit at the stone pillar as a one-time measure."
+            ],
+            [
+              "The traditional Karthigai Deepam was subsequently lit at the Deepathoon on November 28 in the presence of two former High Court judges appointed by the Supreme Court.",
+              "Justice S Vaidyanathan, former Chief Justice of the Meghalaya High Court, and Justice V Parthiban, former judge of the Madras High Court, oversaw the proceedings.",
+              "The ceremony was conducted after rituals at the Arulmigu Subramaniaswamy temple, with the ceremonial vessel installed atop the stone pillar."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/11/Deepathoon-row-2026-11-e4d63d6b34d2f65993b9577b2989cf4b-1200x800.png",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/law-news/story/supreme-court-contempt-case-tamil-nadu-dgp-13-officials-deepathoon-deepam-3061505-2026-12-15?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/the-ceremonial-karthigai-deepam-was-lit-at-the-deepathoon-atop-the-thirupparankundram-hill--amid-hei-155901975-16x9_0.jpg?VersionId=3oQqeuJ3G_QNgnlWFlU1gHvM0vPM4Xmi"
+            },
+            {
+              "link": "https://www.news18.com/india/sc-initiates-contempt-proceedings-against-tamil-nadu-dgp-13-others-over-deepathoon-order-ws-l-10467510.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/11/Deepathoon-row-2026-11-e4d63d6b34d2f65993b9577b2989cf4b-1200x800.png"
+            }
+          ],
+          "published": "2026-12-15T05:50:03.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/law-news/story/supreme-court-contempt-case-tamil-nadu-dgp-13-officials-deepathoon-deepam-3061505-2026-12-15?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/the-ceremonial-karthigai-deepam-was-lit-at-the-deepathoon-atop-the-thirupparankundram-hill--amid-hei-155901975-16x9_0.jpg?VersionId=3oQqeuJ3G_QNgnlWFlU1gHvM0vPM4Xmi",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “SC Initiates Contempt Proceedings Against Tamil Nadu DGP, 13 Others Over Deepathoon Order”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Securities Appellate Tribunal dismisses SpiceJet’s plea against BSE trading suspension",
+          "display": "Securities Appellate Tribunal dismisses SpiceJet’s plea against BSE trading suspension",
+          "original": "Securities Appellate Tribunal dismisses SpiceJet’s plea against BSE trading suspension",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA MARKETS",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Securities Appellate Tribunal dismisses SpiceJet’s plea against BSE trading suspension",
+                "link": "https://www.thehindu.com/business/markets/securities-appellate-tribunal-dismisses-spicejets-plea-against-bse-trading-suspension/article71816850.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Bar and Bench",
+                "title": "SAT dismisses SpiceJet plea against BSE trading suspension",
+                "link": "https://www.barandbench.com/news/litigation/sat-dismisses-spicejet-plea-against-bse-trading-suspension",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Bar and Bench · The Hindu",
+          "sourceNames": [
+            "Bar and Bench",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bar & Bench",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/business/markets/securities-appellate-tribunal-dismisses-spicejets-plea-against-bse-trading-suspension/article71816850.ece",
+          "summary": "SAT dismisses SpiceJet appeal; BSE trading suspension remains amid FY26 delay, losses, audit concerns, and extended flight pause.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "SAT dismisses SpiceJet appeal; BSE trading suspension remains amid FY26 delay, losses, audit concerns, and extended flight pause.",
+            "The Securities Appellate Tribunal (SAT) has dismissed SpiceJet’s appeal challenging the Bombay Stock Exchange’s decision to suspend trading in the airline’s shares.",
+            "The BSE had suspended trading in SpiceJet shares on December 10 for “penal reasons”, after the airline delayed filing its financial results for the financial year 2025-26."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "SpiceJet eventually declared its FY26 results on December 6, reporting a standalone loss of approximately ₹1,843 crore.",
+              "Separately, SpiceJet has extended the temporary suspension of flight operations by seven days, until December 18.",
+              "The airline had initially announced a six-day pause in scheduled flight operations, which it subsequently extended by another week."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/1frgkt/article71816863.ece/alternates/LANDSCAPE_1200/2026-12-04T113548Z_363472611_RC2X0PATVTKO_RTRMADP_3_SPICEJET-INDIA.JPG",
+          "sources": [
+            {
+              "link": "https://www.barandbench.com/news/litigation/sat-dismisses-spicejet-plea-against-bse-trading-suspension",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/import/2016/04/Screen-Shot-2016-04-09-at-3.10.43-pm-450x241.png"
+            },
+            {
+              "link": "https://www.thehindu.com/business/markets/securities-appellate-tribunal-dismisses-spicejets-plea-against-bse-trading-suspension/article71816850.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/1frgkt/article71816863.ece/alternates/LANDSCAPE_1200/2026-12-04T113548Z_363472611_RC2X0PATVTKO_RTRMADP_3_SPICEJET-INDIA.JPG"
+            }
+          ],
+          "published": "2026-12-15T06:36:19.000Z",
+          "topic": "business",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "photo": {
+            "path": "work/photos/india/photo-india-8.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/business/markets/securities-appellate-tribunal-dismisses-spicejets-plea-against-bse-trading-suspension/article71816850.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/1frgkt/article71816863.ece/alternates/LANDSCAPE_1200/2026-12-04T113548Z_363472611_RC2X0PATVTKO_RTRMADP_3_SPICEJET-INDIA.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “Securities Appellate Tribunal dismisses SpiceJet’s plea against BSE trading suspension”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "\"We won't allow these observations\": Supreme Court says it will delete Madras HC comments on Christianity",
+          "display": "\"We won't allow these observations\": Supreme Court says it will delete Madras HC comments on Christianity",
+          "original": "\"We won't allow these observations\": Supreme Court says it will delete Madras HC comments on Christianity",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Bar and Bench",
+                "title": "\"We won't allow these observations\": Supreme Court says it will delete Madras HC comments on Christianity",
+                "link": "https://www.barandbench.com/news/litigation/we-wont-allow-these-observations-supreme-court-says-it-will-delete-madras-hc-comments-on-christianity",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "LiveLaw",
+                "title": "Will Erase Madras High Court's General Comments About Christianity, Says Supreme Court",
+                "link": "https://www.livelaw.in/top-stories/supreme-court-churches-council-plea-for-expunction-of-madras-high-court-remarks-on-christianity-conversion-562587",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "LiveLaw · Bar and Bench",
+          "sourceNames": [
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "barandbench",
+              "url": "https://x.com/barandbench/status/2132717731384590720",
+              "page": "Bar and Bench",
+              "whose": "newsroom",
+              "video": false,
+              "likes": 86,
+              "photos": 1,
+              "text": "#BREAKING \"We won't allow these observations to stand\": #SupremeCourt on Madras High Court remarks concerning Christianity and Abrahamic religions. Court says general remarks about religion are unnece",
+              "at": "2026-12-15T06:01:45.000Z"
+            }
+          ],
+          "link": "https://www.barandbench.com/news/litigation/we-wont-allow-these-observations-supreme-court-says-it-will-delete-madras-hc-comments-on-christianity",
+          "summary": "\"General comments about religion are not necessary when the FCRA registration of a particular institution is being dealt with,\" the Court commented.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "\"General comments about religion are not necessary when the FCRA registration of a particular institution is being dealt with,\" the Court commented.",
+            "The senior counsel clarified that the petitioner was not concerned with the party's FCRA registration before the High Court and was aggrieved by the offensive comments."
+          ],
+          "readFrom": "LiveLaw",
+          "feedImage": "https://cf-images.assettype.com/barandbench/2026-12-14/hy754wld/1000716457.png",
+          "sources": [
+            {
+              "link": "https://www.livelaw.in/top-stories/supreme-court-churches-council-plea-for-expunction-of-madras-high-court-remarks-on-christianity-conversion-562587",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2026/12/15/717499-madras-high-court-madurai-bench-sc.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/litigation/we-wont-allow-these-observations-supreme-court-says-it-will-delete-madras-hc-comments-on-christianity",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2026-12-14/hy754wld/1000716457.png"
+            }
+          ],
+          "published": "2026-12-15T06:24:23.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-9.jpg",
+            "credit": "Photo: LiveLaw",
+            "license": "publisher",
+            "pageUrl": "https://www.livelaw.in/top-stories/supreme-court-churches-council-plea-for-expunction-of-madras-high-court-remarks-on-christianity-conversion-562587",
+            "query": "(the feed)",
+            "url": "https://www.livelaw.in/h-upload/2026/12/15/717499-madras-high-court-madurai-bench-sc.webp",
+            "size": "1500×844",
+            "edge": 1500,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “\"We won't allow these observations\": Supreme Court says it will delete Madras HC comments on Christianity”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Pune-Bengaluru Flight Carrying Union Minister Murlidhar Mohol Makes Emergency Landing",
+          "files": [
+            "data/editions/2026-12-15-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-15-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-15-midday/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-15-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-15-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-15-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "India US interim trade pact safeguards farmers and sensitive sectors",
+          "files": [
+            "data/editions/2026-12-15-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-15-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-15-midday/india/2/slide-3.jpg",
+            "data/editions/2026-12-15-midday/india/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-15-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-15-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-15-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Petition in Supreme Court challenges Delimitation Act: 'Not against women's quota, but 50% seat hike'",
+          "files": [
+            "data/editions/2026-12-15-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-15-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-15-midday/india/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-15-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-15-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-15-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Prior acquaintance with woman does not give man right to use physical force against her: Allahabad High Court",
+          "files": [
+            "data/editions/2026-12-15-midday/india/4/slide-1.jpg",
+            "data/editions/2026-12-15-midday/india/4/slide-2.jpg",
+            "data/editions/2026-12-15-midday/india/4/slide-3.jpg",
+            "data/editions/2026-12-15-midday/india/4/slide-4.jpg",
+            "data/editions/2026-12-15-midday/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-15-midday/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-15-midday/india/4/alt.json",
+          "caption": "data/editions/2026-12-15-midday/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Supreme Court Quashes Mumbai Corporation Circulars Declaring 4 RTI Applicants 'Persona Non Grata' For Filing Repeated Applications",
+          "files": [
+            "data/editions/2026-12-15-midday/india/5/slide-1.jpg",
+            "data/editions/2026-12-15-midday/india/5/slide-2.jpg",
+            "data/editions/2026-12-15-midday/india/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-15-midday/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-15-midday/india/5/alt.json",
+          "caption": "data/editions/2026-12-15-midday/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "SC Initiates Contempt Proceedings Against Tamil Nadu DGP, 13 Others Over Deepathoon Order",
+          "files": [
+            "data/editions/2026-12-15-midday/india/6/slide-1.jpg",
+            "data/editions/2026-12-15-midday/india/6/slide-2.jpg",
+            "data/editions/2026-12-15-midday/india/6/slide-3.jpg",
+            "data/editions/2026-12-15-midday/india/6/slide-4.jpg",
+            "data/editions/2026-12-15-midday/india/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-15-midday/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-15-midday/india/6/alt.json",
+          "caption": "data/editions/2026-12-15-midday/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "Securities Appellate Tribunal dismisses SpiceJet’s plea against BSE trading suspension",
+          "files": [
+            "data/editions/2026-12-15-midday/india/7/slide-1.jpg",
+            "data/editions/2026-12-15-midday/india/7/slide-2.jpg",
+            "data/editions/2026-12-15-midday/india/7/slide-3.jpg",
+            "data/editions/2026-12-15-midday/india/7/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-15-midday/india/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-15-midday/india/7/alt.json",
+          "caption": "data/editions/2026-12-15-midday/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-8",
+          "story": "\"We won't allow these observations\": Supreme Court says it will delete Madras HC comments on Christianity",
+          "files": [
+            "data/editions/2026-12-15-midday/india/8/slide-1.jpg",
+            "data/editions/2026-12-15-midday/india/8/slide-2.jpg",
+            "data/editions/2026-12-15-midday/india/8/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-15-midday/india/8/slide-1.jpg",
+          "alts": "data/editions/2026-12-15-midday/india/8/alt.json",
+          "caption": "data/editions/2026-12-15-midday/caption-india-8.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Former AC Milan CEO Adriano Galliani elected president of Italian soccer at 82",
+          "display": "Former AC Milan CEO Adriano Galliani elected president of Italian soccer at 82",
+          "original": "Former AC Milan CEO Adriano Galliani elected president of Italian soccer at 82",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Former AC Milan CEO Adriano Galliani elected president of Italian soccer at 82",
+                "link": "https://www.thehindu.com/sport/football/former-ac-milan-ceo-adriano-galliani-elected-president-of-italian-soccer-at-82/article71816605.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu",
+          "sourceNames": [
+            "The Hindu"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.thehindu.com/sport/football/former-ac-milan-ceo-adriano-galliani-elected-president-of-italian-soccer-at-82/article71816605.ece",
+          "summary": "Adriano Galliani said at a news conference he will serve just two years in office and not seek re-election",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Adriano Galliani said at a news conference he will serve just two years in office and not seek re-election",
+            "Galliani won a clear election victory over Giovanni Malagò, who served as president for just a few months after leading the organization of the successful 2026 Milan Cortina Olympics.",
+            "A third straight failure to qualify for a men's World Cup led to two changes of its presidency since that penalty shootout loss in March to Bosnia-Herzegovina."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Galliani got 61.9% of the votes against 35.7% for Malagò, who was formally stripped of the office because of an irregularity in his election.",
+              "Malagò replaced Gabriele Gravina, who resigned after four-time champion Italy again failed to qualify for the World Cup.",
+              "Gravina is still a vice president of European soccer body UEFA."
+            ],
+            [
+              "Galliani also is a member of the Italian Senate representing the Forza Italia party Berlusconi created.",
+              "As Milan's top executive during former Italian prime minister Berlusconi's ownership of the club from 1986-2017, Galliani oversaw an era of domination in Serie A and Europe with five European Cup or Champions Leagues titles.",
+              "Galliani most recently ran his hometown club Monza from 2018 until leaving last year."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/7udu5b/article71816611.ece/alternates/LANDSCAPE_1200/2026-12-14T155048Z_1678181682_RC2R7PAMRD00_RTRMADP_3_SOCCER-ITALY-FIGC.JPG",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/sport/football/former-ac-milan-ceo-adriano-galliani-elected-president-of-italian-soccer-at-82/article71816605.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/7udu5b/article71816611.ece/alternates/LANDSCAPE_1200/2026-12-14T155048Z_1678181682_RC2R7PAMRD00_RTRMADP_3_SOCCER-ITALY-FIGC.JPG"
+            }
+          ],
+          "published": "2026-12-15T05:06:42.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 6.6,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sport/football/former-ac-milan-ceo-adriano-galliani-elected-president-of-italian-soccer-at-82/article71816605.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/7udu5b/article71816611.ece/alternates/LANDSCAPE_1200/2026-12-14T155048Z_1678181682_RC2R7PAMRD00_RTRMADP_3_SOCCER-ITALY-FIGC.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Former AC Milan CEO Adriano Galliani elected president of Italian soccer at 82”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Former AC Milan CEO Adriano Galliani elected president of Italian soccer at 82",
+          "files": [
+            "data/editions/2026-12-15-midday/sports/1/slide-1.jpg",
+            "data/editions/2026-12-15-midday/sports/1/slide-2.jpg",
+            "data/editions/2026-12-15-midday/sports/1/slide-3.jpg",
+            "data/editions/2026-12-15-midday/sports/1/slide-4.jpg",
+            "data/editions/2026-12-15-midday/sports/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-15-midday/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-15-midday/sports/1/alt.json",
+          "caption": "data/editions/2026-12-15-midday/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: also carried by Deccan Herald — not counted as corroboration.",
+    "INDIA: \"India US interim trade pact safeguards farme…\" — The headline states this as fact; Hindustan Times reports it as somebody’s claim: “‘Absolutely no compromise’: Piyush Goyal on farmer, MSME safeguards in India-US trade pact”.",
+    "INDIA: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
+    "INDIA: \"Petition in Supreme Court challenges Delimit…\" — The headline keeps this as somebody’s account; Deccan Herald states it as fact: “Supreme Court to hear plea challenging women’s quota-linked laws, delimitation exercise on January 6”.",
+    "INDIA: \"Supreme Court Quashes Mumbai Corporation Cir…\" — The headline keeps this as somebody’s account; Bar and Bench states it as fact: “Supreme Court sets aside BMC circular declaring citizens persona non grata for repeated complaints”.",
+    "SPORTS: \"Former AC Milan CEO Adriano Galliani elected…\" has only ONE newsroom behind it.",
+    "Feeds that failed: ap-world: HTTP 429; gnews-world: HTTP 429; indian-express: HTTP 429; pti: HTTP 429; gnews-entertainment: HTTP 429",
+    "8 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
