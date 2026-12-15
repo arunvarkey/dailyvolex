@@ -2134,6 +2134,24 @@ is built, tested when it is, and written up here when it lands.
     workflows); it is held by test-workflows, and the first dropped request
     will try it.
 
+35. **A line cut in the middle of a word (2026-12-15).** Three second cards
+    that day ended where a feed had cut them, with no mark: "…against
+    Congress leader Mallika" (under "…Mallikarjun Kharge…"), "…a Public
+    Interest Litigation challengi" (under "Plea Challenging…"), "…refused to
+    interfere with an o". `standfirst` had said such a cut "cannot be told
+    apart from here" — alone it cannot, but beside the headline it can.
+    *Measured:* of 1,341 lines in the record, a rule that refuses a line
+    with no closing mark whose last word is a letter that is no word, or the
+    start of a longer word in the headline, found exactly those, and nothing
+    else. *Built:* `cutMidWord` (lib/voice.mjs), used where the first line
+    is chosen (`standfirst`, given the headline) and again where every line
+    is drawn (`detailLinesOf`, `moreLinesOf`); a word the headline only adds
+    an ending to ("India" under "Indian", "protest" under "protesters") is
+    whole, and stays. *Also that day, by hand:* of about 100 posts read, 29
+    were politicians' or officials' talk, or a government's own line — the
+    trade deal and the G20 brought "X says" from every side — and were
+    withdrawn; the owner has been asked whether to build a rule for it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

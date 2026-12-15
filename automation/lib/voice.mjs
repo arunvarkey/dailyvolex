@@ -121,8 +121,38 @@ export function firstSentence(text, { min = 40, max = 240 } = {}) {
  * cannot end anything. A feed that truncates mid-word with no mark at all
  * cannot be told apart from here, which is why the unterminated case is held
  * to a shorter length than a feed's cut-off point tends to be. */
+/* A line a feed cut off in the middle of a word, with no mark to say so.
+ *
+ * On its own it cannot be told from a line that ends without a full stop —
+ * which is how a newspaper sets a standfirst. Beside the headline it can:
+ * the feed stopped in the middle of a word the headline has whole. On
+ * 2026-12-15 three second cards were cut so: "…against Congress leader
+ * Mallika" under "…Mallikarjun Kharge…", "…a Public Interest Litigation
+ * challengi" under "Plea Challenging…", and "…refused to interfere with an
+ * o". Of 1,341 lines in the record, these were all it found.
+ *
+ * The last word is a letter that is not a word ("o"), or the start of a
+ * longer word in the headline — unless what the headline adds is only an
+ * ending ("India" under "Indian", "protest" under "protesters"), which makes
+ * it a whole word of its own. */
+const WHOLE_BUT_FOR = /^(?:s|es|ed|d|er|ers|n|an|ian|ns|ly|al|ic|ing|ings|ism|ist|ists)$/;
+export function cutMidWord(line, headline = '') {
+  const t = String(line || '').trim();
+  if (!t || /[.!?…"”’'):;\]]$/.test(t)) return false;
+  const last = (t.split(/\s+/).pop() || '').replace(/[^A-Za-z]/g, '');
+  if (!last) return false;
+  if (last.length === 1) return !/^[aAI]$/.test(last);
+  const l = last.toLowerCase();
+  if (l.length < 3) return false;
+  const words = String(headline || '').split(/[^A-Za-z]+/).filter(Boolean).map(w => w.toLowerCase());
+  if (words.includes(l)) return false;
+  return words.some(w => w.length > l.length && w.startsWith(l) && !WHOLE_BUT_FOR.test(w.slice(l.length)));
+}
+
 const LEANS_AS_A_FIRST_LINE = /^(?:["“‘'(]?\S+\s+){1,5}(?:also\b|(?:added|adds)(?:\s+that\b|,))/;
-export function standfirst(text, { min = 40, max = 240 } = {}) {
+export function standfirst(text, { min = 40, max = 240, headline = '' } = {}) {
+  // Cut off in the middle of a word the headline has whole (cutMidWord).
+  if (headline && cutMidWord(plainText(text), headline)) return '';
   /* A standfirst that opens "It underscored…" is leaning on the headline
      above it — its own newsroom's, which is not always the one on the card.
      "It underscored the uncertainty among military leaders…" was the whole

@@ -2065,6 +2065,24 @@ ok('the cover lists the headlines it is a cover for', (() => {
   const MEA = '‘Unrest’ in Bangladesh is linked to developments that are “internal” to that country, says MEA spokesperson Randhir Jaiswal';
 
   ok('a standfirst is a line, with or without a full stop', standfirst(MEA) === MEA);
+  /* Cut off in the middle of a word the headline has whole (2026-12-15):
+     three second cards that day, and every one of them in 1,341 lines. */
+  {
+    const { cutMidWord } = await import('./lib/voice.mjs');
+    const kharge = "'Poisonous Snake' Remark: Delhi Court Rejects Plea Against Mallikarjun Kharge For Alleged Hate Speech Targeting PM Modi, BJP & RSS";
+    const cut1 = 'A Delhi Court on Tuesday dismissed a plea seeking criminal action against Congress leader Mallika';
+    ok('a line a feed cut in the middle of a word is refused: the headline has the word whole, or it ends on a letter that is no word',
+      cutMidWord(cut1, kharge)
+      && cutMidWord('The Punjab & Haryana High Court dismissed as withdrawn a Public Interest Litigation challengi', 'Plea Challenging Delimitation Bills Withdrawn From Punjab & Haryana High Court')
+      && cutMidWord('The Karnataka High Court has refused to interfere with an o', 'Karnataka High Court Upholds Penalty On Cop')
+      && standfirst(cut1, { headline: kharge }) === '' && standfirst(cut1) === cut1);
+    ok('but not a standfirst that ends on a whole word, nor one whose last word the headline only adds an ending to',
+      !cutMidWord('Spicules are narrow jets of magnetised plasma ejected from the chromosphere, a layer above the sun’s visible surface', 'IIA study finds why jet-like structures in the sun’s atmosphere often appear to spin rapidly')
+      && !cutMidWord('The decision was welcomed by exporters across India', 'Indian exporters welcome the deal')
+      && !cutMidWord('Farmers staged a protest', 'Farmers protesters burn effigies')
+      && !cutMidWord('It makes him one of the highest-paid players ever in the T20 franchise world', 'Marsh signs record USD 8.4 million deal')
+      && !cutMidWord('The court ruled that it was a', 'Anything') && !cutMidWord('A line that ends well.', 'A line that ends wellness'));
+  }
   ok('but not one that trails off',
      standfirst('Officials said the blast happened during a routine test at the facility and that…') === '');
   ok('nor one the feed cut off on a word that ends nothing',

@@ -24,7 +24,7 @@ import { altForStory, altForCover, altForClosing } from './alttext.mjs';
 import { creditToShow } from './credit.mjs';
 
 const PAPER_THEMES = new Set(['paper', 'ivory', 'slate', 'sweep']);
-import { standfirst, sameThing, namesAnOutlet, citesANewsroom } from './voice.mjs';
+import { standfirst, sameThing, namesAnOutlet, citesANewsroom, cutMidWord } from './voice.mjs';
 import { marksFor, MOST_LINES } from './detail.mjs';
 
 /* What goes behind this card when there is no photograph. */
@@ -271,7 +271,7 @@ export function secondLineOf(story) {
    * edition, or from a correction, that never went through the choosing. */
   const names = story?.sourceNames?.length ? story.sourceNames
     : String(story?.source || '').split('·');
-  const sentence = standfirst(story?.summary);
+  const sentence = standfirst(story?.summary, { headline });
   if (!sentence || namesAnOutlet(sentence, names)) return '';
   // Nor one that names a newsroom that did not carry it: "…, Xinhua
   // reported" is an agency's name on the card all the same.
@@ -301,6 +301,8 @@ export function detailLinesOf(story) {
     const line = String(raw || '').trim();
     if (!line || out.length >= MOST_LINES) continue;
     if (namesAnOutlet(line, names) || citesANewsroom(line)) continue;
+    // Not one a feed cut off in the middle of a word (lib/voice.mjs).
+    if (cutMidWord(line, headline)) continue;
     if (sameThing(line, headline) || out.some(l => l === line || sameThing(l, line))) continue;
     out.push(line);
   }
@@ -331,7 +333,7 @@ export function moreLinesOf(story) {
     for (const raw of (Array.isArray(card) ? card : [])) {
       const line = String(raw || '').trim();
       if (!line || out.length >= MOST_LINES) continue;
-      if (namesAnOutlet(line, names) || citesANewsroom(line)) continue;
+      if (namesAnOutlet(line, names) || citesANewsroom(line) || cutMidWord(line, headline)) continue;
       if (sameThing(line, headline) || said.some(l => l === line || sameThing(l, line))) continue;
       out.push(line);
       said.push(line);
