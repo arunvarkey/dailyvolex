@@ -4515,7 +4515,12 @@ ok('the agency most mastheads take copy from is listed with who owns it now',
     JSON.stringify(C.hideAreas(['Top-Right', 'nonsense', 'top-right', 'bottom'])) === '["top-right","bottom"]');
   ok('the mark goes in a corner that is not blurred',
     C.markCorner([]) === 'bottom-right' && C.markCorner(['bottom-right']) === 'top-right'
-    && C.markCorner(['top-right', 'bottom']) === 'top-left');
+    && C.markCorner(['top-right', 'bottom']) === 'top-left'
+    // An upright film's foot has the facts over it: its mark is at its head.
+    && C.markCorner([], { over: true }) === 'top-right' && C.markCorner(['top-right'], { over: true }) === 'top-left'
+    && C.markCorner(['top'], { over: true }) === 'bottom-right'
+    && /drawtext=.*:x=w-tw-\d+:y=\d+\[marked\]/.test(C.clipFilter(C.boxFor(720, 1280, { look: 'full' }), { mark: true }))
+    && /drawtext=.*:x=w-tw-\d+:y=h-th-\d+\[marked\]/.test(C.clipFilter(C.boxFor(1280, 720, { look: 'full' }), { mark: true })));
   const box = C.boxFor(1280, 720);
   const f = C.clipFilter(box, { hide: ['top-right'], mark: true });
   ok('each part is blurred where it is, within what the blur will take, and the mark is set last',
@@ -8705,10 +8710,19 @@ ok('and the word above the headline follows the desk',
        the line under the film uncovered as it plays — and the same on every
        Reel, so nothing of a film's own colour is asked for. */
     const fb = C2.boxFor(1280, 720, { look: 'full' }), ft = C2.boxFor(720, 1280, { look: 'full' });
-    ok('in the full-screen look the film sits under the signature and the headline, in its border, and a tall one leaves room for the facts',
-      fb.y === C2.FULL_TOP && fb.w === C2.FULL_WIDEST && fb.w === 1000 && fb.h === 562 && fb.x === 40
-      && ft.h === C2.FULL_TALLEST && ft.w < 1000 && ft.x > 40 && C2.boxFor(1280, 720).y === C2.CLIP_TOP && C2.boxFor(1280, 720).w === 1080,
+    ok('in the full-screen look the film sits under the signature and the headline, in its border, and a square one leaves room for the facts',
+      fb.y === C2.FULL_TOP && fb.w === C2.FULL_WIDEST && fb.w === 1000 && fb.h === 562 && fb.x === 40 && !('over' in fb)
+      && C2.boxFor(720, 720, { look: 'full' }).h === C2.FULL_TALLEST && !C2.boxFor(1080, 1350, { look: 'full' }).over
+      && C2.boxFor(1080, 1350, { look: 'full' }).h === C2.FULL_TALLEST && C2.boxFor(1280, 720).y === C2.CLIP_TOP && C2.boxFor(1280, 720).w === 1080,
       JSON.stringify({ fb, ft }));
+    /* 2026-12-15, the owner of an upright film: "The 2nd video needs to be
+       a bit bigger". It was 360 wide; the facts now lie over its foot. */
+    ok('an upright film is taller and wider than it was, with the facts over its foot, its line and who filmed it still under it',
+      ft.over === true && ft.h === C2.FULL_UPRIGHT && ft.h === 880 && ft.w === 496 && ft.x === 292 && ft.y === C2.FULL_TOP
+      && ft.y + ft.h + 68 < 1600 && new URLSearchParams(C2.frameQuery({ headline: 'x', box: ft, look: 'full', only: 0 })).get('over') === '1'
+      && !new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', only: 0 })).has('over')
+      && !C2.boxFor(720, 1280).over && C2.boxFor(720, 1280).h === 900,
+      JSON.stringify(ft));
     const fq = new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', only: 1 }));
     ok('its frame is asked for by look, one card alone, the picture it ends on, or the light or the line alone',
       fq.get('look') === 'full' && fq.get('only') === '1' && !fq.has('end') && !fq.has('layer')
@@ -8725,10 +8739,11 @@ ok('and the word above the headline follows the desk',
       && /\[5:v\]fps=30,split=2\[cv\]\[cb\]/.test(fg) && /boxblur/.test(fg) && /drawbox=x=0:y=0:w=iw:h=ih:color=0x07051A@0\.5:t=fill/.test(fg)
       && /\[0:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB\[frame\]/.test(fg) && /\[bg\]\[frame\]overlay=0:0\[l0\]/.test(fg)
       && /\[1:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB,fade=t=in:st=1\.5/.test(fg) && /\[2:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB,fade=t=in:st=3\.3/.test(fg)
-      && /\[l0\]\[c1\]overlay=x=0:y='28\*pow\(1-min\(1,max\(0,\(t-1\.5\)\/0\.6\)\),2\)':eval=frame:enable='gte\(t,1\.5\)'\[l1\]/.test(fg)
+      && /\[l0\]\[clipx\]overlay=40:640:shortest=1\[lf\]/.test(fg)
+      && /\[lf\]\[c1\]overlay=x=0:y='28\*pow\(1-min\(1,max\(0,\(t-1\.5\)\/0\.6\)\),2\)':eval=frame:enable='gte\(t,1\.5\)'\[l1\]/.test(fg)
       && /color=c=white:s=1000x6:r=30,format=rgba\[strip\]/.test(fg) && /\[mk0\]\[mk1\]overlay=x='-1000\+1000\*min\(t,8\.4\)\/8\.4'/.test(fg)
-      && /\[strip\]\[mask\]alphamerge\[fill\]/.test(fg) && /\[l2\]\[fill\]overlay=40:1222\[lb\]/.test(fg)
-      && /\[lb\]\[clipx\]overlay=40:640/.test(fg)
+      && /\[strip\]\[mask\]alphamerge\[fill\]/.test(fg) && /\[l2\]\[fill\]overlay=40:1222\[main\]/.test(fg)
+      && fg.indexOf('[clipx]overlay') < fg.indexOf('[c1]overlay')
       && /tpad=stop_mode=clone:stop_duration=2/.test(fg) && /\[4:v\]scale=270:480/.test(fg) && /\[bgs\]\[3:v\]overlay=0:0,format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB/.test(fg)
       && /fade=t=in:st=8\.4:d=0\.6:alpha=1\[closing\]/.test(fg) && /\[main\]\[closing\]overlay=0:0:shortest=1:enable='gte\(t,8\.4\)'/.test(fg) && /apad=pad_dur=2/.test(fg)
       && fa[fa.indexOf('-t') + 1] === '10.4' && /drawtext=.*@dailyvolex/.test(fg) && C2.END === 2, fg);

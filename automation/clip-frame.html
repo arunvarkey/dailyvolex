@@ -167,13 +167,19 @@
        2026-12-13: "you need to add more news who he was why he was killed
        etc"). A line too long to read there at 34px is passed over, not
        shrunk. */
-    const PADX = 36, PADY = 30, cardsTop = box.y + box.h + 96, room = FOOT + 30 - cardsTop;
+    /* Over an upright film's foot (lib/clip.mjs, boxFor `over`): the film is
+       taller, there is no room under it, and its lowest third is the least
+       of it; the card is as wide as under a wide one, its foot clear of the
+       film's edge. */
+    const over = q.get('over') === '1', overFoot = box.y + box.h - 32;
+    const PADX = 36, PADY = 30, cardsTop = box.y + box.h + 96,
+          room = over ? Math.round(box.h * 0.34) : FOOT + 30 - cardsTop;
     const cards = [];
     for (const t of said) {
       for (const s of [44, 42, 40, 38, 36, 34]) {
         const lead = Math.round(s * 1.32), l = wrap(t, `600 ${s}px Inter`, W - 2 * X - 2 * PADX);
         const h = 2 * PADY + (l.length - 1) * lead + Math.round(s * 1.2);
-        if (h <= room) { cards.push({ l, top: cardsTop, h, lead, size: s }); break; }
+        if (h <= room) { cards.push({ l, top: over ? overFoot - h : cardsTop, h, lead, size: s }); break; }
       }
     }
     const cs = cards.length ? Math.max(...cards.map(p => p.size)) : 0;

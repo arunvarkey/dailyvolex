@@ -2187,6 +2187,20 @@ is built, tested when it is, and written up here when it lands.
     unasked after a build (autoreel) is still one at most, and not made
     where the owner already has one.
 
+38. **An upright film, larger (2026-12-15).** Shown both Reels, the owner:
+    "The 2nd video needs to be a bit bigger" — the film shot on a phone held
+    upright, which was 360 by 640 in the middle of the screen, a third of
+    its width. It could not grow where it was: the facts need their room
+    under the film, and the foot of the screen is Instagram's own. *Built:*
+    a film narrower than 4:5 is 880 tall (496 wide for 9:16, 38% larger
+    each way), and the facts lie over its foot, as a news film's words do —
+    the card as wide as ever, its foot 32 px above the film's edge, no
+    taller than a third of the film (`over`, lib/clip.mjs `boxFor`;
+    clip-frame.html). The film is now laid before the facts (`fullArgs`),
+    which changes nothing for a wide one, whose facts are under it. Its
+    mark goes at its head (`markCorner`), where no card covers it. A wide
+    or square film is as it was.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

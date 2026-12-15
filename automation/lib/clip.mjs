@@ -147,13 +147,22 @@ export const TALLEST = 900;
 export const FULL_TOP = 640;
 export const FULL_TALLEST = 640;
 export const FULL_WIDEST = 1000;
+/* An upright film — a phone held upright, as most posts on X are — was a
+   third of the screen's width at that height (the owner, 2026-12-15: "The
+   2nd video needs to be a bit bigger"). It is taller, and the facts sit
+   over its foot, as a news film's words do, rather than under it, where
+   there is no room left (`over`). */
+export const FULL_UPRIGHT = 880;
+export const UPRIGHT_BELOW = 0.8;     // narrower than 4:5 is upright
 export function boxFor(w, h, { look = 'paper' } = {}) {
-  const full = look === 'full', tallest = full ? FULL_TALLEST : TALLEST, widest = full ? FULL_WIDEST : FRAME.w;
+  const full = look === 'full', widest = full ? FULL_WIDEST : FRAME.w;
   const ar = (Number(w) || 16) / (Number(h) || 9);
+  const over = full && ar < UPRIGHT_BELOW;
+  const tallest = over ? FULL_UPRIGHT : full ? FULL_TALLEST : TALLEST;
   let bw = widest, bh = even(widest / ar);
   if (bh > tallest) { bh = tallest; bw = even(tallest * ar); }
   bw = Math.min(bw, widest);
-  return { x: Math.floor((FRAME.w - bw) / 4) * 2, y: full ? FULL_TOP : CLIP_TOP, w: bw, h: bh };
+  return { x: Math.floor((FRAME.w - bw) / 4) * 2, y: full ? FULL_TOP : CLIP_TOP, w: bw, h: bh, ...(over ? { over: true } : {}) };
 }
 
 /* The address of the frame to draw under and around it (clip-frame.html):
@@ -163,6 +172,7 @@ export function boxFor(w, h, { look = 'paper' } = {}) {
 export function frameQuery({ headline, kicker, credit, box, lines = [], upto = null, track = false, look = null, only = null, end = false, layer = null }) {
   const q = new URLSearchParams({ headline: headline || '', kicker: kicker || '', credit: credit || '',
     x: String(box.x), y: String(box.y), w: String(box.w), h: String(box.h) });
+  if (box.over) q.set('over', '1');
   for (const l of (lines || []).filter(Boolean).slice(0, look === 'full' ? MOST_FACTS : 3)) q.append('line', String(l));
   if (upto !== null && upto !== undefined) q.set('upto', String(upto));
   if (track) q.set('track', '1');
@@ -233,9 +243,11 @@ export const hideAreas = list => [...new Set((list || []).map(a => String(a).toL
    do not take, and never over somebody's face in the middle. */
 export const MARK = '@dailyvolex';
 export const MARK_FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
-export function markCorner(hide = []) {
+/* Over an upright film's foot lie the facts (boxFor, `over`): its mark
+   goes at its head, where nothing covers it. */
+export function markCorner(hide = [], { over = false } = {}) {
   const taken = new Set(hideAreas(hide));
-  for (const c of ['bottom-right', 'top-right', 'bottom-left', 'top-left'])
+  for (const c of over ? ['top-right', 'top-left', 'bottom-right', 'bottom-left'] : ['bottom-right', 'top-right', 'bottom-left', 'top-left'])
     if (!taken.has(c) && !(c.startsWith('bottom') && taken.has('bottom')) && !(c.startsWith('top') && taken.has('top'))) return c;
   return 'bottom-right';
 }
@@ -262,7 +274,7 @@ export function clipFilter(box, { hide = [], mark = false, font = MARK_FONT } = 
     at = `h${i}`;
   });
   if (mark) {
-    const c = markCorner(hide), size = even(Math.max(22, Math.min(40, box.w / 26))), pad = even(size * 0.8);
+    const c = markCorner(hide, { over: !!box.over }), size = even(Math.max(22, Math.min(40, box.w / 26))), pad = even(size * 0.8);
     const x = c.endsWith('right') ? `w-tw-${pad}` : String(pad);
     const y = c.startsWith('bottom') ? `h-th-${pad}` : String(pad);
     parts.push(`[${at}]drawtext=fontfile=${font}:text='${MARK}':fontsize=${size}:fontcolor=white@0.82:`
@@ -380,7 +392,10 @@ export function fullArgs({ base, cards = [], closing, still = null, sweep = null
   if (sweep) g.push(`[${sweepAt}:v]format=yuva420p,${HELD},fade=t=in:st=0:d=${RISE}:alpha=1[sw]`,
     `[bg][sw]overlay=x=0:y='-${DRIFT}*min(t,${T})/${T}':eval=frame[bs]`, `[0:v]format=yuva420p,${HELD}[frame]`, `[bs][frame]overlay=0:0[l0]`);
   else g.push(`[0:v]format=yuva420p,${HELD}[frame]`, `[bg][frame]overlay=0:0[l0]`);
-  let at = 'l0';
+  /* The film first, then the facts over it: an upright film's lie over its
+     foot (boxFor, `over`); a wide one's are under it, and nothing changes. */
+  g.push(`[l0][clipx]overlay=${box.x}:${box.y}:shortest=1[lf]`);
+  let at = 'lf';
   cards.forEach((c, i) => {
     const k = i + 1, when = Number(c.at) || 0;
     const ends = c.until !== null && c.until !== undefined && Number.isFinite(Number(c.until));
@@ -396,8 +411,7 @@ export function fullArgs({ base, cards = [], closing, still = null, sweep = null
     `[mk0][mk1]overlay=x='-${box.w}+${box.w}*min(t,${T})/${T}':y=0:eval=frame,format=gray[mask]`,
     track ? `[${trackAt}:v]crop=${box.w}:${TRACK_H}:${box.x}:${ty},format=rgba,${HELD}[strip]` : `color=c=white:s=${box.w}x${TRACK_H}:r=30,format=rgba[strip]`,
     `[strip][mask]alphamerge[fill]`,
-    `[${at}][fill]overlay=${box.x}:${ty}[lb]`,
-    `[lb][clipx]overlay=${box.x}:${box.y}:shortest=1[main]`,
+    `[${at}][fill]overlay=${box.x}:${ty}[main]`,
     // The end: over a still from the middle, made once; over the film's own last picture where there is none.
     still ? `[${stillAt}:v]${blurred}[bgs]` : null,
     still ? `[bgs][${last}:v]overlay=0:0,format=yuva420p,${HELD},fade=t=in:st=${T}:d=0.6:alpha=1[closing]`
