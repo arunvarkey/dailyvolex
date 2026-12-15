@@ -1649,7 +1649,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Plea Challenging Delimitation Bills Withdrawn From Punjab & Haryana High Court”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Plea Challenging Delimitation Bills Withdrawn From Punjab & Haryana High Court”. The card carries the photograph published with the report.",
+          "withdrawn": "A plea withdrawn, and its lines are cut off or out of context."
         },
         {
           "headline": "Man falls backwards on moving escalator at Goa airport, CISF jawan rushes to rescue",
@@ -1791,7 +1792,8 @@
           "autoReel": {
             "at": "2026-12-15T08:05:14.640Z",
             "made": "india-11-clip"
-          }
+          },
+          "withdrawn": "The force's own publicity: a video it posted of its own officer."
         },
         {
           "headline": "CISF seizes over 400 tonnes of coal in Jharkhand",
@@ -1930,7 +1932,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CISF seizes over 400 tonnes of coal in Jharkhand”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CISF seizes over 400 tonnes of coal in Jharkhand”. The card carries the photograph published with the report.",
+          "withdrawn": "From the force's own release, in two papers of one owner."
         }
       ],
       "posts": [
@@ -2068,77 +2071,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-10",
-          "story": "Plea Challenging Delimitation Bills Withdrawn From Punjab & Haryana High Court",
-          "files": [
-            "data/editions/2026-12-15-midday/india/10/slide-1.jpg",
-            "data/editions/2026-12-15-midday/india/10/slide-2.jpg",
-            "data/editions/2026-12-15-midday/india/10/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-15-midday/india/10/slide-1.jpg",
-          "alts": "data/editions/2026-12-15-midday/india/10/alt.json",
-          "caption": "data/editions/2026-12-15-midday/caption-india-10.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-11",
-          "story": "Man falls backwards on moving escalator at Goa airport, CISF jawan rushes to rescue",
-          "files": [
-            "data/editions/2026-12-15-midday/india/11/slide-1.jpg",
-            "data/editions/2026-12-15-midday/india/11/slide-2.jpg",
-            "data/editions/2026-12-15-midday/india/11/slide-3.jpg",
-            "data/editions/2026-12-15-midday/india/11/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-15-midday/india/11/slide-1.jpg",
-          "alts": "data/editions/2026-12-15-midday/india/11/alt.json",
-          "caption": "data/editions/2026-12-15-midday/caption-india-11.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-12",
-          "story": "CISF seizes over 400 tonnes of coal in Jharkhand",
-          "files": [
-            "data/editions/2026-12-15-midday/india/12/slide-1.jpg",
-            "data/editions/2026-12-15-midday/india/12/slide-2.jpg",
-            "data/editions/2026-12-15-midday/india/12/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-15-midday/india/12/slide-1.jpg",
-          "alts": "data/editions/2026-12-15-midday/india/12/alt.json",
-          "caption": "data/editions/2026-12-15-midday/caption-india-12.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "india-11-clip",
-          "of": "india-11",
-          "story": "Man falls backwards on moving escalator at Goa airport, CISF jawan rushes to rescue",
-          "files": [
-            "data/editions/2026-12-15-midday/india/11/clip.mp4"
-          ],
-          "cover": "data/editions/2026-12-15-midday/india/11/clip-cover.jpg",
-          "poster": "data/editions/2026-12-15-midday/india/11/clip-cover.jpg",
-          "caption": "data/editions/2026-12-15-midday/caption-india-11-clip.txt",
-          "alts": "",
-          "seconds": 26,
-          "clip": {
-            "on": "x",
-            "by": "CISFHQrs",
-            "url": "https://x.com/CISFHQrs/status/2132678185804583054",
-            "made": "2026-12-15T08:03:39.580Z",
-            "mark": true,
-            "lines": 4
-          }
         }
       ]
     },
@@ -2532,7 +2464,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Aid group criticizes G20 for ignoring conflict proliferation”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Aid group criticizes G20 for ignoring conflict proliferation”. The card carries the photograph published with the report.",
+          "withdrawn": "One side's criticism."
         },
         {
           "headline": "Colombia seeks to extradite suspects to US over alleged plot to kill president",
@@ -2676,24 +2609,6 @@
           "cover": "data/editions/2026-12-15-midday/world/2/slide-1.jpg",
           "alts": "data/editions/2026-12-15-midday/world/2/alt.json",
           "caption": "data/editions/2026-12-15-midday/caption-world-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-3",
-          "story": "Aid group criticizes G20 for ignoring conflict proliferation",
-          "files": [
-            "data/editions/2026-12-15-midday/world/3/slide-1.jpg",
-            "data/editions/2026-12-15-midday/world/3/slide-2.jpg",
-            "data/editions/2026-12-15-midday/world/3/slide-3.jpg",
-            "data/editions/2026-12-15-midday/world/3/slide-4.jpg",
-            "data/editions/2026-12-15-midday/world/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-15-midday/world/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-15-midday/world/3/alt.json",
-          "caption": "data/editions/2026-12-15-midday/caption-world-3.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -2947,21 +2862,14 @@
           "score": 14.45,
           "addedAt": "2026-12-15T08:02:20.107Z",
           "articlePhotoError": "scanx.trade: the article declares no picture; Multibagg AI: the article declares no picture; NDTV Profit: the article declares no picture",
-          "photo": {
-            "path": "work/photos/sports/photo-sports-3.jpg",
-            "credit": "Photo: Business Standard",
-            "license": "publisher",
-            "pageUrl": "https://www.business-standard.com/companies/news/tvs-motor-invest-500-crore-times-cricket-llp-rcb-stake-126121500552_1.html",
-            "query": "(the article)",
-            "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2024-05/19/thumb/fitandfill/1200X628/1716060163-3405.jpg",
-            "size": "1200×628",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “TVS Motor to acquire stake in RCB via ₹500 cr investment in Times Cricket”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “TVS Motor to acquire stake in RCB via ₹500 cr investment in Times Cricket”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -3110,27 +3018,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Gold prices climb with US inflation data in focus”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Gold prices climb with US inflation data in focus”. The card carries the photograph published with the report.",
+          "withdrawn": "Its two reports disagree on which way gold moved (climb, and subdued)."
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "business-1",
-          "story": "Gold prices climb with US inflation data in focus",
-          "files": [
-            "data/editions/2026-12-15-midday/business/1/slide-1.jpg",
-            "data/editions/2026-12-15-midday/business/1/slide-2.jpg",
-            "data/editions/2026-12-15-midday/business/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-15-midday/business/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-15-midday/business/1/alt.json",
-          "caption": "data/editions/2026-12-15-midday/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "entertainment",
@@ -3306,14 +3198,14 @@
     "INDIA: \"Supreme Court Quashes Mumbai Corporation Cir…\" — The headline keeps this as somebody’s account; Bar and Bench states it as fact: “Supreme Court sets aside BMC circular declaring citizens persona non grata for repeated complaints”.",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no picture — the owner’s choice",
-    "INDIA: also carried by Magzter — not counted as corroboration.",
     "INTERNATIONAL: \"Colombia seeks to extradite suspects to US o…\" — The second card says “terrorist” — a label, not a description. It is the outlet’s word.",
     "INTERNATIONAL: \"Colombia seeks to extradite suspects to US o…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Colombia plans to extradite four suspects to US over plot against president”.",
     "SPORTS: \"Former AC Milan CEO Adriano Galliani elected…\" has only ONE newsroom behind it.",
+    "SPORTS: no photo — no picture — the owner’s choice",
     "Feeds that failed: ap-world: HTTP 429; gnews-world: HTTP 429; indian-express: HTTP 429; pti: HTTP 429; gnews-entertainment: HTTP 429",
-    "17 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "11 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-15T08:03:39.580Z",
+  "revisedAt": "2026-12-15T08:24:45.022Z",
   "checkedAt": "2026-12-15T07:02:01.218Z",
   "toppedAt": "2026-12-15T08:02:20.107Z"
 }
