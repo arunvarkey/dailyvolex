@@ -307,6 +307,14 @@ export const TRACK_GAP = 20;
 export const TRACK_H = 6;
 // The night of the channel's picture, over the blurred film, half and half.
 export const NIGHT = '0x07051A@0.5';
+/* Made fast enough for a ninety-second film (2026-12-15): a link the owner
+   sent ran out its twenty minutes still in ffmpeg. Measured on an
+   88-second film: 353 seconds as first built. A layer that does not move
+   was being read from its file again for every frame, and every card was
+   laid over every frame, seen or not. Now each layer is read once and held
+   (HELD: format, then loop), and a card is laid over only while it is up
+   (`enable`), the picture the Reel ends on only at the end. */
+const HELD = 'loop=loop=-1:size=1:start=0,setpts=N/30/TB';
 export function fullArgs({ base, cards = [], closing, still = null, sweep = null, track = null, clip, box, seconds, out, sound = true,
                           hide = [], mark = false, font = MARK_FONT }) {
   const T = Math.min(CLIP_MAX, Math.max(CLIP_MIN, Number(seconds) || CLIP_MIN));
@@ -314,47 +322,51 @@ export function fullArgs({ base, cards = [], closing, still = null, sweep = null
   const last = cards.length + 1, stillAt = last + 1, sweepAt = last + 1 + (still ? 1 : 0), trackAt = sweepAt + (sweep ? 1 : 0);
   const film = pngs.length, quiet = film + 1;
   const W = FRAME.w, H = FRAME.h, ty = box.y + box.h + TRACK_GAP;
+  const r2 = x => Math.round(x * 100) / 100;
   // Blurred small and grown again: soft, and quick to make; then the night over it.
   const blurred = `scale=270:480:force_original_aspect_ratio=increase,crop=270:480,boxblur=luma_radius=16:luma_power=2:chroma_radius=10:chroma_power=2,`
     + `eq=brightness=-0.2:saturation=1.15,drawbox=x=0:y=0:w=iw:h=ih:color=${NIGHT}:t=fill,scale=${W}:${H},setsar=1`;
   const g = [
     `[${film}:v]fps=30,split=2[cv][cb]`,
     `[cb]${blurred},tpad=stop_mode=clone:stop_duration=${END}${still ? '' : ',split=2'}[bg]${still ? '' : '[bgend]'}`,
-    ...(still ? [`[${stillAt}:v]fps=30,${blurred}[bgend]`] : []),
     `[cv]scale=${box.w}:${box.h}:flags=lanczos,setsar=1[clip0]`,
     clipFilter(box, { hide, mark, font }),
     `[clip]tpad=stop_mode=clone:stop_duration=${END}[clipx]`,
   ];
   // The light: rising at the start, then drifting slowly up for the length of the film.
-  if (sweep) g.push(`[${sweepAt}:v]format=rgba,fade=t=in:st=0:d=${RISE}:alpha=1[sw]`,
-    `[bg][sw]overlay=x=0:y='-${DRIFT}*min(t,${T})/${T}':eval=frame[bs]`, `[bs][0:v]overlay=0:0[l0]`);
-  else g.push(`[bg][0:v]overlay=0:0[l0]`);
+  if (sweep) g.push(`[${sweepAt}:v]format=yuva420p,${HELD},fade=t=in:st=0:d=${RISE}:alpha=1[sw]`,
+    `[bg][sw]overlay=x=0:y='-${DRIFT}*min(t,${T})/${T}':eval=frame[bs]`, `[0:v]format=yuva420p,${HELD}[frame]`, `[bs][frame]overlay=0:0[l0]`);
+  else g.push(`[0:v]format=yuva420p,${HELD}[frame]`, `[bg][frame]overlay=0:0[l0]`);
   let at = 'l0';
   cards.forEach((c, i) => {
     const k = i + 1, when = Number(c.at) || 0;
+    const ends = c.until !== null && c.until !== undefined && Number.isFinite(Number(c.until));
     // In at its time, rising into place, and out again when the next fact takes its place.
-    const out = c.until !== null && c.until !== undefined && Number.isFinite(Number(c.until))
-      ? `,fade=t=out:st=${Math.max(0, Math.round((Number(c.until) - FADE - GAP) * 100) / 100)}:d=${FADE}:alpha=1` : '';
-    g.push(`[${k}:v]format=rgba,fade=t=in:st=${when}:d=${FADE}:alpha=1${out}[c${k}]`,
-      `[${at}][c${k}]overlay=x=0:y='${SLIDE}*pow(1-min(1,max(0,(t-${when})/${SLIDE_SECONDS})),2)':eval=frame[l${k}]`);
+    const out = ends ? `,fade=t=out:st=${Math.max(0, r2(Number(c.until) - FADE - GAP))}:d=${FADE}:alpha=1` : '';
+    const up = ends ? `between(t,${when},${r2(Number(c.until))})` : `gte(t,${when})`;
+    g.push(`[${k}:v]format=yuva420p,${HELD},fade=t=in:st=${when}:d=${FADE}:alpha=1${out}[c${k}]`,
+      `[${at}][c${k}]overlay=x=0:y='${SLIDE}*pow(1-min(1,max(0,(t-${when})/${SLIDE_SECONDS})),2)':eval=frame:enable='${up}'[l${k}]`);
     at = `l${k}`;
   });
   // The line under the film, uncovered from the left as the film plays.
   g.push(`color=c=black:s=${box.w}x${TRACK_H}:r=30[mk0]`, `color=c=white:s=${box.w}x${TRACK_H}:r=30[mk1]`,
     `[mk0][mk1]overlay=x='-${box.w}+${box.w}*min(t,${T})/${T}':y=0:eval=frame,format=gray[mask]`,
-    track ? `[${trackAt}:v]crop=${box.w}:${TRACK_H}:${box.x}:${ty},format=rgba[strip]` : `color=c=white:s=${box.w}x${TRACK_H}:r=30,format=rgba[strip]`,
+    track ? `[${trackAt}:v]crop=${box.w}:${TRACK_H}:${box.x}:${ty},format=rgba,${HELD}[strip]` : `color=c=white:s=${box.w}x${TRACK_H}:r=30,format=rgba[strip]`,
     `[strip][mask]alphamerge[fill]`,
     `[${at}][fill]overlay=${box.x}:${ty}[lb]`,
     `[lb][clipx]overlay=${box.x}:${box.y}:shortest=1[main]`,
-    `[bgend][${last}:v]overlay=0:0,format=rgba,fade=t=in:st=${T}:d=0.6:alpha=1[closing]`,
-    `[main][closing]overlay=0:0:shortest=1,format=yuv420p[film]`);
+    // The end: over a still from the middle, made once; over the film's own last picture where there is none.
+    still ? `[${stillAt}:v]${blurred}[bgs]` : null,
+    still ? `[bgs][${last}:v]overlay=0:0,format=yuva420p,${HELD},fade=t=in:st=${T}:d=0.6:alpha=1[closing]`
+          : `[bgend][${last}:v]overlay=0:0,format=rgba,fade=t=in:st=${T}:d=0.6:alpha=1[closing]`,
+    `[main][closing]overlay=0:0:shortest=1:enable='gte(t,${T})',format=yuv420p[film]`);
   if (sound) g.push(`[${film}:a]apad=pad_dur=${END}[sound]`);
   return [
     '-y', '-loglevel', 'error',
-    ...pngs.flatMap(f => ['-loop', '1', '-framerate', '30', '-i', f]),
+    ...pngs.flatMap(f => ['-i', f]),
     '-i', clip,
     ...(sound ? [] : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100']),
-    '-filter_complex', g.join(';'),
+    '-filter_complex', g.filter(Boolean).join(';'),
     '-map', '[film]', '-map', sound ? '[sound]' : `${quiet}:a:0`,
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', '30',
     '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2',

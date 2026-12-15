@@ -2152,6 +2152,22 @@ is built, tested when it is, and written up here when it lands.
     trade deal and the G20 brought "X says" from every side — and were
     withdrawn; the owner has been asked whether to build a rule for it.
 
+36. **A Reel three times faster to make (2026-12-15).** The owner's second
+    link that evening (#288) ran out its twenty minutes with ffmpeg still
+    running; nothing was answered but "could not be done". *Measured:* an
+    88-second film in the signature took 353 seconds to encode here. A
+    layer that does not move — the frame, each fact's card, the light, the
+    line, the end — was given to ffmpeg as an image looped at thirty frames
+    a second, so it was read from its file again for every frame, and every
+    card and the end were laid over every frame whether up or not. The
+    encoder's speed was not it (veryfast saved fifteen seconds). *Built:*
+    each still layer is read once, made the overlay's own format once, and
+    held (`HELD`: loop, setpts); a card is laid over only between its time
+    and the next's (`enable`), the end only from the film's end; the end's
+    blurred still is made once. 111 seconds for the same film, the same
+    picture (PSNR 48 dB against the old, frame by frame). The job's limit is
+    thirty minutes now, for a Reel whose story must first be found.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

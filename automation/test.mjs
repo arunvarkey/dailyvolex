@@ -8721,25 +8721,32 @@ ok('and the word above the headline follows the desk',
       clip: 'c.mp4', box: fb, seconds: 8.4, out: 'o.mp4', mark: true });
     const fg = fa[fa.indexOf('-filter_complex') + 1];
     ok('it is made as chosen: the clip blurred and night over it, each card rising in alone, the line filling, the clip sharp in its box, then the picture over a still from the middle, and the clip never cut',
-      fa.join(' ').includes('-i b.png -loop 1 -framerate 30 -i c0.png -loop 1 -framerate 30 -i c1.png -loop 1 -framerate 30 -i e.png -loop 1 -framerate 30 -i s.jpg -i c.mp4')
+      fa.join(' ').includes('-i b.png -i c0.png -i c1.png -i e.png -i s.jpg -i c.mp4') && !fa.includes('-loop')
       && /\[5:v\]fps=30,split=2\[cv\]\[cb\]/.test(fg) && /boxblur/.test(fg) && /drawbox=x=0:y=0:w=iw:h=ih:color=0x07051A@0\.5:t=fill/.test(fg)
-      && /\[bg\]\[0:v\]overlay=0:0\[l0\]/.test(fg)
-      && /\[1:v\]format=rgba,fade=t=in:st=1\.5/.test(fg) && /\[2:v\]format=rgba,fade=t=in:st=3\.3/.test(fg)
-      && /\[l0\]\[c1\]overlay=x=0:y='28\*pow\(1-min\(1,max\(0,\(t-1\.5\)\/0\.6\)\),2\)':eval=frame\[l1\]/.test(fg)
+      && /\[0:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB\[frame\]/.test(fg) && /\[bg\]\[frame\]overlay=0:0\[l0\]/.test(fg)
+      && /\[1:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB,fade=t=in:st=1\.5/.test(fg) && /\[2:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB,fade=t=in:st=3\.3/.test(fg)
+      && /\[l0\]\[c1\]overlay=x=0:y='28\*pow\(1-min\(1,max\(0,\(t-1\.5\)\/0\.6\)\),2\)':eval=frame:enable='gte\(t,1\.5\)'\[l1\]/.test(fg)
       && /color=c=white:s=1000x6:r=30,format=rgba\[strip\]/.test(fg) && /\[mk0\]\[mk1\]overlay=x='-1000\+1000\*min\(t,8\.4\)\/8\.4'/.test(fg)
       && /\[strip\]\[mask\]alphamerge\[fill\]/.test(fg) && /\[l2\]\[fill\]overlay=40:1222\[lb\]/.test(fg)
       && /\[lb\]\[clipx\]overlay=40:640/.test(fg)
-      && /tpad=stop_mode=clone:stop_duration=2/.test(fg) && /\[4:v\]fps=30,scale=270:480/.test(fg) && /\[bgend\]\[3:v\]overlay/.test(fg)
-      && /fade=t=in:st=8\.4:d=0\.6:alpha=1\[closing\]/.test(fg) && /apad=pad_dur=2/.test(fg)
+      && /tpad=stop_mode=clone:stop_duration=2/.test(fg) && /\[4:v\]scale=270:480/.test(fg) && /\[bgs\]\[3:v\]overlay=0:0,format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB/.test(fg)
+      && /fade=t=in:st=8\.4:d=0\.6:alpha=1\[closing\]/.test(fg) && /\[main\]\[closing\]overlay=0:0:shortest=1:enable='gte\(t,8\.4\)'/.test(fg) && /apad=pad_dur=2/.test(fg)
       && fa[fa.indexOf('-t') + 1] === '10.4' && /drawtext=.*@dailyvolex/.test(fg) && C2.END === 2, fg);
     const fs = C2.fullArgs({ base: 'b.png', cards: [{ file: 'c0.png', at: 1.5 }], closing: 'e.png', still: 's.jpg', sweep: 'w.png', track: 'k.png',
       clip: 'c.mp4', box: fb, seconds: 30, out: 'o.mp4' });
     const fgs = fs[fs.indexOf('-filter_complex') + 1];
-    ok('the light rises as it starts and drifts slowly up for the whole film, and the line is the light in a strip — calm motion, nothing on a loop',
-      fs.join(' ').includes('-i s.jpg -loop 1 -framerate 30 -i w.png -loop 1 -framerate 30 -i k.png -i c.mp4')
-      && /\[4:v\]format=rgba,fade=t=in:st=0:d=1:alpha=1\[sw\]/.test(fgs) && /\[bg\]\[sw\]overlay=x=0:y='-80\*min\(t,30\)\/30':eval=frame\[bs\]/.test(fgs)
-      && /\[bs\]\[0:v\]overlay=0:0\[l0\]/.test(fgs) && /\[5:v\]crop=1000:6:40:1222,format=rgba\[strip\]/.test(fgs)
-      && /\[6:v\]fps=30,split=2/.test(fgs) && C2.RISE === 1 && C2.DRIFT === 80 && !/rotate|hue=|loop=/.test(fgs), fgs);
+    ok('the light rises as it starts and drifts slowly up for the whole film, and the line is the light in a strip — calm motion: nothing spins',
+      fs.join(' ').includes('-i s.jpg -i w.png -i k.png -i c.mp4')
+      && /\[4:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB,fade=t=in:st=0:d=1:alpha=1\[sw\]/.test(fgs) && /\[bg\]\[sw\]overlay=x=0:y='-80\*min\(t,30\)\/30':eval=frame\[bs\]/.test(fgs)
+      && /\[bs\]\[frame\]overlay=0:0\[l0\]/.test(fgs) && /\[5:v\]crop=1000:6:40:1222,format=rgba,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB\[strip\]/.test(fgs)
+      && /\[6:v\]fps=30,split=2/.test(fgs) && C2.RISE === 1 && C2.DRIFT === 80 && !/rotate|hue=/.test(fgs), fgs);
+    /* 2026-12-15: a link the owner sent ran out its twenty minutes in
+       ffmpeg. Each layer that does not move is read once and held, not read
+       from its file again for every frame (353 seconds for an 88-second
+       film became 111), and a card is laid over the film only while it is up. */
+    ok('each still layer is read once and held, and a card is laid over only while it is up',
+      !fs.includes('-loop') && (fgs.match(/loop=loop=-1:size=1:start=0,setpts=N\/30\/TB/g) || []).length === 5
+      && !/fps=30,scale=270:480/.test(fgs), fgs);
     /* 2026-12-13: "you need to add more news who he was why he was killed
        etc" — of a 77-second Reel that told one line. The story is told one
        fact at a time, each alone and long enough to read, as many as the
@@ -8756,8 +8763,9 @@ ok('and the word above the headline follows the desk',
       clip: 'c.mp4', box: fb, seconds: 40, out: 'o.mp4' });
     const fgt = fturn[fturn.indexOf('-filter_complex') + 1];
     ok('each fact fades out as the next takes its place — gone a moment before it comes, never the two over each other — and the last stays',
-      /\[1:v\]format=rgba,fade=t=in:st=1\.5:d=0\.45:alpha=1,fade=t=out:st=19\.4:d=0\.45:alpha=1\[c1\]/.test(fgt)
-      && /\[2:v\]format=rgba,fade=t=in:st=20:d=0\.45:alpha=1\[c2\]/.test(fgt), fgt);
+      new RegExp('\\[1:v\\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\\/30\\/TB,fade=t=in:st=1\\.5:d=0\\.45:alpha=1,fade=t=out:st=19\\.4:d=0\\.45:alpha=1\\[c1\\]').test(fgt)
+      && /\[2:v\]format=yuva420p,loop=loop=-1:size=1:start=0,setpts=N\/30\/TB,fade=t=in:st=20:d=0\.45:alpha=1\[c2\]/.test(fgt)
+      && /enable='between\(t,1\.5,20\)'\[l1\]/.test(fgt) && /enable='gte\(t,20\)'\[l2\]/.test(fgt), fgt);
     ok('the full-screen frame is given up to eight of the story’s lines; paper keeps three',
       new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, look: 'full', lines: Array.from({ length: 10 }, (_, i) => `line ${i}`) })).getAll('line').length === 8
       && new URLSearchParams(C2.frameQuery({ headline: 'x', box: fb, lines: Array.from({ length: 10 }, (_, i) => `line ${i}`) })).getAll('line').length === 3);

@@ -85,7 +85,9 @@ jobs:
     runs-on: ubuntu-latest
     # A Reel whose story is looked for in the news first reads the search,
     # the articles and draws the cards before the film is made.
-    timeout-minutes: 20
+    # …and a Reel of a ninety-second film: one ran out at twenty minutes on
+    # 2026-12-15, before the making was made three times faster.
+    timeout-minutes: 30
 
     steps:
       - uses: actions/checkout@v4
