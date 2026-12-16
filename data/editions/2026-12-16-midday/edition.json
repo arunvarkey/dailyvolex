@@ -3109,7 +3109,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mohali Congress Chief Kamal Kishore Sharma Shot Dead In Chandigarh”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mohali Congress Chief Kamal Kishore Sharma Shot Dead In Chandigarh”. The card carries the photograph published with the report.",
+          "withdrawn": "its lines were written before his death and say his condition was not known"
         },
         {
           "headline": "Supreme Court refuses to stay Azam Khan's conviction in dual PAN cards case",
@@ -3334,7 +3335,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India-US trade deal: Food processing and labour-intensive exports set to gain”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India-US trade deal: Food processing and labour-intensive exports set to gain”. The card carries the photograph published with the report.",
+          "withdrawn": "an exporters' body's talk; the second report is about the EU deal"
         },
         {
           "headline": "TMC moves 21 fresh disqualification petitions against rebel MPs, Kirti Azad",
@@ -3473,7 +3475,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “TMC moves 21 fresh disqualification petitions against rebel MPs, Kirti Azad”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “TMC moves 21 fresh disqualification petitions against rebel MPs, Kirti Azad”. The card carries the photograph published with the report.",
+          "withdrawn": "one party's case against its rebels"
         },
         {
           "headline": "Absence of end valve led to Guruvayur gas explosion, says Home Minister Chennithala citing report",
@@ -3589,7 +3592,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Absence of end valve led to Guruvayur gas explosion, says Home Minister Chennithala citing report”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Absence of end valve led to Guruvayur gas explosion, says Home Minister Chennithala citing report”. The card carries the photograph published with the report.",
+          "withdrawn": "a minister's account of a report, with his accusations against a company"
         }
       ],
       "posts": [
@@ -3823,22 +3827,6 @@
         },
         {
           "kind": "carousel",
-          "id": "india-22",
-          "story": "Mohali Congress Chief Kamal Kishore Sharma Shot Dead In Chandigarh",
-          "files": [
-            "data/editions/2026-12-16-midday/india/22/slide-1.jpg",
-            "data/editions/2026-12-16-midday/india/22/slide-2.jpg",
-            "data/editions/2026-12-16-midday/india/22/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/india/22/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/india/22/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-india-22.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-23",
           "story": "Supreme Court refuses to stay Azam Khan's conviction in dual PAN cards case",
           "files": [
@@ -3849,60 +3837,6 @@
           "cover": "data/editions/2026-12-16-midday/india/23/slide-1.jpg",
           "alts": "data/editions/2026-12-16-midday/india/23/alt.json",
           "caption": "data/editions/2026-12-16-midday/caption-india-23.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-24",
-          "story": "India-US trade deal: Food processing and labour-intensive exports set to gain",
-          "files": [
-            "data/editions/2026-12-16-midday/india/24/slide-1.jpg",
-            "data/editions/2026-12-16-midday/india/24/slide-2.jpg",
-            "data/editions/2026-12-16-midday/india/24/slide-3.jpg",
-            "data/editions/2026-12-16-midday/india/24/slide-4.jpg",
-            "data/editions/2026-12-16-midday/india/24/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/india/24/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/india/24/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-india-24.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-25",
-          "story": "TMC moves 21 fresh disqualification petitions against rebel MPs, Kirti Azad",
-          "files": [
-            "data/editions/2026-12-16-midday/india/25/slide-1.jpg",
-            "data/editions/2026-12-16-midday/india/25/slide-2.jpg",
-            "data/editions/2026-12-16-midday/india/25/slide-3.jpg",
-            "data/editions/2026-12-16-midday/india/25/slide-4.jpg",
-            "data/editions/2026-12-16-midday/india/25/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/india/25/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/india/25/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-india-25.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-26",
-          "story": "Absence of end valve led to Guruvayur gas explosion, says Home Minister Chennithala citing report",
-          "files": [
-            "data/editions/2026-12-16-midday/india/26/slide-1.jpg",
-            "data/editions/2026-12-16-midday/india/26/slide-2.jpg",
-            "data/editions/2026-12-16-midday/india/26/slide-3.jpg",
-            "data/editions/2026-12-16-midday/india/26/slide-4.jpg",
-            "data/editions/2026-12-16-midday/india/26/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/india/26/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/india/26/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-india-26.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -5210,7 +5144,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says ‘there’s no corruption from me’ when asked about hosting G20 at his resort”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says ‘there’s no corruption from me’ when asked about hosting G20 at his resort”. The card carries the photograph published with the report.",
+          "withdrawn": "a politician's talk"
         },
         {
           "headline": "China's economy limps towards year-end as trade risks mount",
@@ -5324,7 +5259,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China's economy limps towards year-end as trade risks mount”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China's economy limps towards year-end as trade risks mount”. The card carries the photograph published with the report.",
+          "withdrawn": "one newsroom; the second report is about Europe's economy"
         }
       ],
       "posts": [
@@ -5409,42 +5345,6 @@
           "cover": "data/editions/2026-12-16-midday/world/8/slide-1.jpg",
           "alts": "data/editions/2026-12-16-midday/world/8/alt.json",
           "caption": "data/editions/2026-12-16-midday/caption-world-8.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-10",
-          "story": "Trump says ‘there’s no corruption from me’ when asked about hosting G20 at his resort",
-          "files": [
-            "data/editions/2026-12-16-midday/world/10/slide-1.jpg",
-            "data/editions/2026-12-16-midday/world/10/slide-2.jpg",
-            "data/editions/2026-12-16-midday/world/10/slide-3.jpg",
-            "data/editions/2026-12-16-midday/world/10/slide-4.jpg",
-            "data/editions/2026-12-16-midday/world/10/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/world/10/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/world/10/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-world-10.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-11",
-          "story": "China's economy limps towards year-end as trade risks mount",
-          "files": [
-            "data/editions/2026-12-16-midday/world/11/slide-1.jpg",
-            "data/editions/2026-12-16-midday/world/11/slide-2.jpg",
-            "data/editions/2026-12-16-midday/world/11/slide-3.jpg",
-            "data/editions/2026-12-16-midday/world/11/slide-4.jpg",
-            "data/editions/2026-12-16-midday/world/11/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/world/11/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/world/11/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-world-11.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -6804,21 +6704,14 @@
           "tier": "notable",
           "score": 9.35,
           "addedAt": "2026-12-16T11:02:14.685Z",
-          "photo": {
-            "path": "work/photos/business/photo-business-3.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/business/Industry/tata-motors-to-invest-4000-crore-in-new-sanand-plant/article71822080.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/r4irb2/article71822132.ece/alternates/LANDSCAPE_1200/IMG_tata1_2_1_DPE9E03L.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Tata Motors to invest ₹4,000 crore in new Sanand plant”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Tata Motors to invest ₹4,000 crore in new Sanand plant”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -7147,7 +7040,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Google CEO Sundar Pichai on advice he takes from Gemini before he meets other CEOs”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Google CEO Sundar Pichai on advice he takes from Gemini before he meets other CEOs”. The card carries the photograph published with the report.",
+          "withdrawn": "one newsroom; a chief executive's talk about his habits"
         }
       ],
       "posts": [
@@ -7165,22 +7059,6 @@
           "cover": "data/editions/2026-12-16-midday/tech/1/slide-1.jpg",
           "alts": "data/editions/2026-12-16-midday/tech/1/alt.json",
           "caption": "data/editions/2026-12-16-midday/caption-tech-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "tech-3",
-          "story": "Google CEO Sundar Pichai on advice he takes from Gemini before he meets other CEOs",
-          "files": [
-            "data/editions/2026-12-16-midday/tech/3/slide-1.jpg",
-            "data/editions/2026-12-16-midday/tech/3/slide-2.jpg",
-            "data/editions/2026-12-16-midday/tech/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/tech/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/tech/3/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-tech-3.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -7266,7 +7144,7 @@
           ],
           "link": "https://www.hindustantimes.com/entertainment/hollywood/robert-downey-jr-celebrates-hollywood-walk-of-fame-honour-with-push-ups-praises-son-indio-falconer-during-rare-joint-appearance-101797404312345.html",
           "summary": "The 61-year-old was honoured at a ceremony held on December 15 on Hollywood Boulevard in Los Angeles, ahead of his return to the Marvel Cinematic Universe in ‘Avengers: Doomsday’ as the antagonist",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "The 61-year-old was honoured at a ceremony held on December 15 on Hollywood Boulevard in Los Angeles, ahead of his return to the Marvel Cinematic Universe in ‘Avengers: Doomsday’ as the antagonist",
             "Oscar-winning actor Robert Downey Jr assembled his gang of Marvel superheroes as he received the 2,866th star on the Hollywood Walk of Fame, recognising his contribution to the film industry over a career spanning more than five decades.",
@@ -7276,8 +7154,7 @@
           "more": [
             [
               "Downey Jr kicked off his speech by saying \"Keep it down, daddy’s about to talk\", before dropping down to do push-ups on top of his newly unveiled star.",
-              "In his speech, the actor joked about how people were free to come and \"step on\" his good name for nothing.",
-              "Downey Jr credited Susan with helping him \"reclaim my ambition\" and turn his life around."
+              "In his speech, the actor joked about how people were free to come and \"step on\" his good name for nothing."
             ],
             [
               "Foster, who directed Downey in the 1995 film Home for the Holidays, praised his ability to reinvent himself, describing him as \"magnetic and heartbreaking\".",
@@ -7318,7 +7195,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Robert Downey Jr celebrates Hollywood Walk of Fame honour with push-ups, praises son Indio Falconer during rare joint appearance”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Robert Downey Jr celebrates Hollywood Walk of Fame honour with push-ups, praises son Indio Falconer during rare joint appearance”. The card carries the photograph published with the report.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -7358,13 +7236,11 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"India-US trade deal: Food processing and lab…\" — The second card says “major boost” — a verdict on the event. It is the outlet’s word.",
     "INTERNATIONAL: \"Russia and Ukraine say they've exchanged 500…\" — Told only by American outlets (NPR, AP News) — no outlet from any other country is among the sources.",
     "INTERNATIONAL: \"Russia and Ukraine say they've exchanged 500…\" looks like a story you already posted today (“Ukraine, Russia to hold largest-ever prisoner swap over next two days”). Posting it would be a second post about the same thing.",
     "INTERNATIONAL: \"Burnham floats US$191 fee on all UK househol…\" — The second card says “so-called” — a label, not a description. It is the outlet’s word.",
     "INTERNATIONAL: \"Bangladesh steps up security ahead of ex-PM …\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Temporary Walls, Sandbags: Bangladesh Boosts Security Before Sheikh Hasina's Planned Return”.",
     "INTERNATIONAL: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
-    "INTERNATIONAL: \"Trump says ‘there’s no corruption from me’ w…\" — The headline keeps this as somebody’s account; The Indian Express states it as fact: “‘There’s no corruption from me’: Trump when asked about hosting G20 at his Florida resort”.",
     "SPORTS: \"'I suffered a lot' - Khelif wins on boxing r…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Algeria’s Olympic boxing champ Khelif wins first fight as a pro”.",
     "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SPORTS: \"IPL 2027: Ben Stokes’ experience and charact…\" — The headline keeps this as somebody’s account; Cricbuzz states it as fact: “IPL 2027 Auction: KKR sign Ben Stokes for INR 14 Cr”.",
@@ -7372,14 +7248,14 @@
     "SCIENCE & HEALTH: no photo — no picture — the owner’s choice",
     "SCIENCE & HEALTH: \"A new fish species adds to a northeastern ri…\" has only ONE newsroom behind it.",
     "BUSINESS: no photo — no picture — the owner’s choice",
+    "BUSINESS: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"Telangana oocyte racket probe: ₹6.71 crore t…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Rs 6.71 Crore Transactions: Telangana Human Egg Trafficking Probe Widens”.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
-    "TECHNOLOGY: \"Google CEO Sundar Pichai on advice he takes …\" has only ONE newsroom behind it.",
     "ENTERTAINMENT: \"Robert Downey Jr celebrates Hollywood Walk o…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Robert Downey Jr honoured with star on Hollywood Walk of Fame”.",
     "Feeds that failed: gnews-nation: HTTP 429; moneycontrol: answered, with no stories in it",
-    "24 of 38 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "16 of 31 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-16T11:02:14.685Z",
-  "revisedAt": "2026-12-16T10:24:35.378Z",
+  "revisedAt": "2026-12-16T11:24:32.080Z",
   "checkedAt": "2026-12-16T10:02:05.986Z"
 }
