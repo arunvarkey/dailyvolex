@@ -121,6 +121,9 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
     // "Sources:" line that used to sit between them is gone.
     const headline = entry.display || entry.headline;
     lines.push(headline);
+    // The line in our own words, where the post has one (lib/ours.mjs),
+    // straight under the headline: it is what the post is about, said by us.
+    if (entry.ours) lines.push('', entry.ours);
     /* The second line, when the post has one.
      *
      * The caption was the headline and then straight to "send it to

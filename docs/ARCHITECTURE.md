@@ -2218,6 +2218,31 @@ is built, tested when it is, and written up here when it lands.
     kicker stay at the top, and it still ends on the picture and "Follow
     @dailyvolex". Item 38's 880-tall box is replaced by this.
 
+40. **A line in our own words (2026-12-16).** Meta shows less of, and
+    stops paying, an account whose posts are mostly other people's work
+    lightly changed (its announcement of March 2026). Every line on our
+    cards is a newsroom's, word for word. The owner: "Yes start writing our
+    own line make sure everything is credible". *Built:* `story.ours`, one
+    sentence written for the post by whoever reads it, set first on its
+    second card in the accent colour, the newsrooms' lines under it as they
+    were published, and under the headline in the caption
+    (`composeDetail`, `buildCaption`, the card's `ours`). `lib/ours.mjs`
+    refuses a line that says what the newsrooms did not: a figure or a name
+    not in the story's own text, a word that takes a side or shouts, a
+    quotation, a question, more than one sentence, the channel speaking of
+    itself, or a newsroom's own line again. `automation/ours.mjs` sets it
+    and draws the post again, the picture kept; a post gone out or lined up
+    is not changed. Written in each read, for each post kept. *Also that
+    day:* "every reel link i sent you we need to post immediately" — a
+    Reel's button in the app approves it with `now`, so it goes out the
+    minute it is approved, not at the next good hour. It is still the
+    owner's own approval: nothing here posts by itself, and a way that did
+    would be a way for anyone who can write to the repository to post.
+    *Found:* "Measure what was posted" measured nothing — "(#10) Application
+    does not have permission for this action" for all 50 posts: the
+    Instagram key lacks the insights permission, so what reached people is
+    not known to the ranking. The key is the owner's to renew.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -9975,5 +9975,49 @@ ok('and the word above the headline follows the desk',
     TH.redact('refused for access_token=ABCDEFGHIJ and again ABCDEFGHIJ', 'ABCDEFGHIJ') === 'refused for access_token=*** and again ***');
 }
 
+/* ══ A line in our own words (2026-12-16) ═══════════════════════════
+   The owner: "Yes start writing our own line make sure everything is
+   credible". One sentence, first on the second card and under the headline
+   in the caption; refused when it says what the newsrooms did not. */
+{
+  const O = await import('./lib/ours.mjs');
+  const story = {
+    display: 'Rescue goes on at Bengal coal mine after blast', headline: 'Rescue goes on at Bengal coal mine after blast',
+    category: 'INDIA', tier: 'lead', corroboration: 2, summaryFrom: 'article',
+    summary: 'The explosion occurred on Sunday at the Chinakuri No 3 colliery in the Sodepur area when the second shift was underway.',
+    framing: { versions: [{ source: 'NDTV', title: 'Bengal Coal Mine Tragedy Updates: 18 Dead, 40 Trapped As Rescuers Battle Methane Gas' }] },
+    details: ['The explosion occurred on Sunday at the Chinakuri No 3 colliery in the Sodepur area when the second shift was underway.'],
+    more: [['The mine is owned by state-run Eastern Coalfields, a subsidiary of Coal India.', 'Of the 18 bodies, eight have been recovered, the company said.']],
+  };
+  const good = 'Rescuers are still searching for 40 miners after Sunday’s blast at the Chinakuri colliery, where 18 have died.';
+  ok('a plain sentence made only of what the newsrooms reported is accepted',
+    O.whyNotOurs(good, story).length === 0, O.whyNotOurs(good, story).join('; '));
+  const said = l => O.whyNotOurs(l, story).join('; ');
+  ok('a figure the reports do not have is refused, and named',
+    /45 is not in the story's own reports/.test(said('Rescuers are still searching for 45 miners after the blast at the Chinakuri colliery.')));
+  ok('a name the reports do not have is refused, and named',
+    /Asansol is not named in the story's own reports/.test(said('Rescuers are still searching for 40 miners after the blast in Asansol at the colliery.')));
+  ok('a line that takes a side or shouts, quotes, asks, runs on, or speaks for the channel is refused',
+    /“shocking” takes a side/.test(said('A shocking blast at the Chinakuri colliery has left 18 dead and 40 still trapped.'))
+    && /quotes somebody/.test(said('The company said “eight have been recovered” after the blast at the Chinakuri colliery.'))
+    && /asks or exclaims/.test(said('Will the 40 miners still trapped at the Chinakuri colliery be found in time?'))
+    && /more than one sentence/.test(said('Eighteen have died at the Chinakuri colliery. Rescuers are still searching for 40.'))
+    && /speaks for the channel/.test(said('We are following the search for 40 miners still trapped at the Chinakuri colliery.')));
+  ok('a newsroom’s own line is not ours, and a line too short to say anything is refused',
+    /newsrooms' own lines/.test(said('The mine is owned by state-run Eastern Coalfields, a subsidiary of Coal India.'))
+    && /too short/.test(said('Eighteen dead.')) && /full stop/.test(said('Rescuers are still searching for 40 miners at the Chinakuri colliery')));
+  const withOurs = { ...story, ours: good };
+  const cards = composeStoryPost(withOurs, { theme: 'paper', ratio: '4:5' });
+  const detail = cards.find(c => c.kind === 'detail');
+  const cap = buildCaption({ kind: 'story', ...withOurs });
+  ok('it is set first on the second card, apart from the newsrooms’ lines, and said in the card’s description',
+    detail?.params?.ours === good && !String(detail.params.detail).includes(good) && detail.alt.includes(good + ' The explosion'));
+  ok('and it is under the headline in the caption, before the newsrooms’ lines',
+    cap.indexOf(good) > cap.indexOf(story.display) && cap.indexOf(good) < cap.indexOf('The explosion occurred'), cap.slice(0, 300));
+  ok('a post without one is as it was',
+    !('ours' in (composeStoryPost(story, { theme: 'paper', ratio: '4:5' }).find(c => c.kind === 'detail')?.params || {}))
+    && !buildCaption({ kind: 'story', ...story }).includes('Rescuers are still'));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

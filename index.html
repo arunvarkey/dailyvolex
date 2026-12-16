@@ -1715,7 +1715,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-15-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-16-a'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -2987,7 +2987,11 @@ function drawDetailLight(theme) {
   /* More than one sentence now, and each is its own paragraph: they are
      whole sentences that different reports published, set one under the
      other with air between, not run together as if one hand wrote them. */
-  const paras=String(d.text||'').split('\n').map(p=>p.trim()).filter(Boolean);
+  /* First, where the post has one, a line in the channel's own words
+     (lib/ours.mjs), set in the accent: the newsrooms' own lines follow it,
+     as they were published. */
+  const ours=String(d.ours||'').trim();
+  const paras=[...(ours?[ours]:[]), ...String(d.text||'').split('\n').map(p=>p.trim()).filter(Boolean)];
   const gap=0.5;                              // between paragraphs, in lines
   let sz=cap, laid=[];
   const deep=()=>(laid.reduce((a,l)=>a+l.length,0)+Math.max(0,laid.length-1)*gap)*sz*lead;
@@ -3008,13 +3012,14 @@ function drawDetailLight(theme) {
     /* The dates and figures, in the accent. They are found again here by
        their own text, a whole word at a time, so nothing is coloured that
        is only part of a longer number or of a word. */
-    const hot=detailMarks(paras[pi], d.marks||[]);
+    const mine=!!ours && pi===0;
+    const hot=mine ? [] : detailMarks(paras[pi], d.marks||[]);
     let at=0;
     for (const line of lines) {
       let x=pad;
       for (const word of line.split(' ')) {
         const a=at, b=at+word.length;
-        ctx.fillStyle=hot.some(r=>a<r[1] && b>r[0]) ? theme.p : ink;
+        ctx.fillStyle=(mine || hot.some(r=>a<r[1] && b>r[0])) ? theme.p : ink;
         ctx.fillText(word, x, y);
         x+=ctx.measureText(word+' ').width;
         at=b+1;
@@ -3741,7 +3746,7 @@ function drawDetail(theme) {
   let sz=S.ratio==='9:16'?104:92, lines=[];
   for (; sz>=34; sz-=2) {
     ctx.font=`500 ${sz}px 'Space Grotesk'`;
-    lines=wrapLines(String(d.text||'').replace(/\s*\n\s*/g,' '), maxW);
+    lines=wrapLines(String((d.ours ? d.ours+' ' : '')+(d.text||'')).replace(/\s*\n\s*/g,' '), maxW);
     if (lines.length*sz*1.28 <= band) break;
   }
   const lineH=sz*1.28;
@@ -5802,6 +5807,9 @@ function applyUrlStory() {
   set('kicker',  v => S.detail.kicker  = v.slice(0,40));
   // Up to three sentences now, a line each, and what is picked out in them.
   set('detail',  v => S.detail.text    = v.slice(0,760));
+  // The line in the channel's own words, first and set apart (lib/ours.mjs).
+  S.detail.ours = '';
+  set('ours',    v => S.detail.ours    = v.slice(0,220));
   S.detail.marks = q.getAll('mark').filter(Boolean).slice(0,6).map(v => v.slice(0,40));
   // A rendered card carries only what it is given. This function runs only
   // for one, so the studio's sample text is cleared first — otherwise the
@@ -6458,6 +6466,12 @@ async function loadToday() {
     if (sent) return `<div class="today-sent"><b>Opened on GitHub.</b> Press the green <b>Create</b> button there
         if you have not — that is what sends it. This will say when it goes out a minute or two after.
         <a data-approve="${esc(post.id)}" target="_blank" rel="noopener" href="${approveUrl(what)}">Open it again</a></div>`;
+    /* A Reel the owner asked for goes out the minute it is approved: "time
+       is money every reel link i sent you we need to post immediately"
+       (2026-12-16). Its one button says so, and approves it with `now`. */
+    if (post.isClip) return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
+       href="${approveUrl(what + ' now')}">Post the Reel now</a>
+      <p class="today-whennote">Goes out the minute you press Create on GitHub — no waiting for the morning.</p>`;
     const go = wouldGo([post.id]);
     const when = !go ? ''
       : go.held ? `Goes out at <b>${esc(bothClocks(go.first.due))}</b>, ${esc(T.fromNow(go.first.due))} —
@@ -7430,7 +7444,8 @@ async function loadReels() {
     const key = r.edition + '|' + r.id, done = posted.get(key), h = held.get(key);
     if (done) return `<div class="today-done">✓ Posted${done.permalink ? ` <a target="_blank" rel="noopener" href="${esc(done.permalink)}">see it on Instagram</a>` : ''}</div>`;
     if (h) return `<div class="today-sent"><b>Approved — goes out at ${esc(here(h.due))}.</b>${h.runUrl ? ` <a target="_blank" rel="noopener" href="${esc(h.runUrl)}">Stop it</a>` : ''}</div>`;
-    return `<a class="today-btn today-approve" data-approve="${esc(r.id)}" target="_blank" rel="noopener" href="${approveUrl(r.edition, r.id)}">Approve &amp; post this Reel</a>`;
+    // Out the minute it is approved, not at the next good hour (2026-12-16).
+    return `<a class="today-btn today-approve" data-approve="${esc(r.id)}" target="_blank" rel="noopener" href="${approveUrl(r.edition, r.id + ' now')}">Post this Reel now</a>`;
   };
 
   /* The blur picker is the film itself, cut into the parts that can be

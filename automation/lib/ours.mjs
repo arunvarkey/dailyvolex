@@ -1,0 +1,77 @@
+/* A line in the channel's own words, on a post.
+ *
+ * The owner, 2026-12-16, after Meta's rule that an account whose posts are
+ * mostly other people's work, lightly changed, is shown less and not paid:
+ * "Yes start writing our own line make sure everything is credible". So a
+ * post may carry one sentence written for it (story.ours), set first on its
+ * second card and under the headline in its caption. The newsrooms' own
+ * lines stay as they were published, word for word; this one is ours.
+ *
+ * CREDIBLE means it says nothing the newsrooms did not. It is written from
+ * the post's own lines, by whoever read them, and refused here when:
+ *   - a figure in it is not in the story's own text (the headline, its
+ *     other newsrooms' headlines, its lines) — an invented or misremembered
+ *     number is the likeliest way for a summary to be wrong;
+ *   - a name in it is not there either — the next likeliest;
+ *   - it takes a side or raises its voice (words an opinion is made of);
+ *   - it is a quotation, or one of the newsrooms' own lines again — then it
+ *     is not ours;
+ *   - it is not one plain sentence of a readable length.
+ * Pure: what is wrong with a line, or nothing.
+ */
+
+export const OURS_MIN = 40;
+export const OURS_MAX = 180;
+
+// Words a summary that takes a side, or shouts, is made of.
+const LOADED = /\b(?:should|must|shocking(?:ly)?|outrageous|disgrace(?:ful)?|brutal|slams?|destroy(?:s|ed)?|epic|finally|sadly|thankfully|unfortunately|amazing|stunning|massive|huge|historic|landmark|bombshell|explosive|shameful|heroic|evil|corrupt|deserve[sd]?|clearly|obviously|of course)\b/i;
+// Names that may start a sentence or stand without being in the story.
+const PLAIN = new Set(['A', 'An', 'The', 'In', 'On', 'At', 'Of', 'For', 'As', 'By', 'It', 'Its', 'This', 'That', 'These', 'Those',
+  'After', 'Before', 'With', 'Without', 'From', 'Over', 'Under', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+  'Ten', 'One', 'Police', 'Court', 'Government', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
+
+const flat = s => String(s || '').normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+
+/* Everything the newsrooms said about the story, as one text. */
+export function storyText(story) {
+  return flat([
+    story?.display, story?.headline, story?.original, story?.summary,
+    ...(story?.framing?.versions || []).map(v => v?.title),
+    ...(story?.details || []),
+    ...(story?.more || []).flat(),
+  ].filter(Boolean).join(' \n '));
+}
+
+// Figures as they would be compared: "1,456" and "1456" are one; "₹4.63" is "4.63".
+const figures = s => (flat(s).match(/\d[\d,]*(?:\.\d+)?/g) || []).map(n => n.replace(/,/g, ''));
+
+/* What is wrong with a line of ours for this story: a list of reasons, empty
+   when there is nothing. */
+export function whyNotOurs(line, story) {
+  const why = [];
+  const text = flat(line);
+  const pool = storyText(story);
+  if (!text) return ['there is no line'];
+  if (text.length < OURS_MIN) why.push(`it is too short to say anything (${text.length} characters, ${OURS_MIN} at least)`);
+  if (text.length > OURS_MAX) why.push(`it is too long for one plain sentence (${text.length} characters, ${OURS_MAX} at most)`);
+  if (!/[.]$/.test(text)) why.push('it does not end as a sentence does, with a full stop');
+  if (/[!?]/.test(text)) why.push('it asks or exclaims; a summary states');
+  if (/[“”"]|(?:^|\s)'|'(?:\s|$)/.test(text)) why.push('it quotes somebody; a quotation is not our own words');
+  if ((text.match(/[.](?=\s+[A-Z])/g) || []).length) why.push('it is more than one sentence');
+  const loaded = text.match(LOADED);
+  if (loaded) why.push(`“${loaded[0]}” takes a side or raises the voice`);
+  if (/\b(?:[Ww]e|[Oo]urs?|[Uu]s)\b|\bI\b/.test(text)) why.push('it speaks for the channel; it should speak about the story');
+  // Every figure in it is one the newsrooms printed.
+  const theirs = new Set(figures(pool));
+  const strayFigures = figures(text).filter(n => !theirs.has(n));
+  if (strayFigures.length) why.push(`${strayFigures.join(', ')} ${strayFigures.length === 1 ? 'is' : 'are'} not in the story's own reports`);
+  // Every name in it is one they printed: a capitalised word not at the start.
+  const words = text.replace(/[.,;:()]/g, ' ').split(/\s+/).filter(Boolean);
+  const strayNames = [...new Set(words.map(w => w.replace(/'s$/, '')).filter(w => /^[A-Z][a-zA-Z'-]+$/.test(w) && !PLAIN.has(w)
+    && !new RegExp(`\\b${w.replace(/[-']/g, m => '\\' + m)}`, 'i').test(pool)))];
+  if (strayNames.length) why.push(`${strayNames.join(', ')} ${strayNames.length === 1 ? 'is' : 'are'} not named in the story's own reports`);
+  // Ours, not theirs again.
+  const lower = text.toLowerCase().replace(/[.]$/, '');
+  if (lower.length >= OURS_MIN && pool.toLowerCase().includes(lower)) why.push('it is one of the newsrooms\' own lines, not ours');
+  return why;
+}

@@ -257,7 +257,8 @@ try {
         const a = c.querySelector('a.today-approve'), u = new URL(a.href);
         const meta = [...c.querySelectorAll('.rl-meta span')].map(x => x.textContent);
         return meta.includes('Video: @someone on X') && meta.includes('41 s') && meta.includes('Blurred: top-right') && !meta.includes('@dailyvolex on it')
-          && u.searchParams.get('title') === '/approve ${reelPick.id}-clip' && u.searchParams.get('body').includes('edition: ${edition.id}')
+          && u.searchParams.get('title') === '/approve ${reelPick.id}-clip now' && /Post this Reel now/.test(a.textContent)
+          && u.searchParams.get('body').includes('edition: ${edition.id}')
           && !document.querySelector('#reelsBody .rl-wait'); })()`));
     writeFileSync(EF, kept);
   }
@@ -361,8 +362,9 @@ try {
       await js(`(() => { const row = ${row};
         const reel = row.querySelector('.today-clip a.today-approve');
         const cards = [...row.querySelectorAll('a.today-approve')].find(a => !a.closest('.today-clip'));
-        return !!reel && !!cards && /the Reel/.test(reel.textContent)
-          && new URL(reel.href).searchParams.get('title') === '/approve ${clipPost.id}'
+        // A Reel goes out the minute it is approved (2026-12-16): its button says so.
+        return !!reel && !!cards && /Post the Reel now/.test(reel.textContent)
+          && new URL(reel.href).searchParams.get('title') === '/approve ${clipPost.id} now'
           && new URL(cards.href).searchParams.get('title') === '/approve ${footagePost.id}'
           && reel.dataset.approve === '${clipPost.id}'; })()`));
     /* 2026-12-15: two clips of one story can be two Reels. The clip a Reel

@@ -377,6 +377,9 @@ export function composeDetail(story, opts = {}) {
         kicker: story.category || opts.label || 'NEWS',
         // A paragraph a line: each is a sentence somebody published whole.
         detail: lines.join('\n'),
+        // And first, set apart, a line in the channel's own words, where the
+        // post has one (lib/ours.mjs: checked against these lines).
+        ...(story.ours ? { ours: story.ours } : {}),
         // The dates and figures in them, to be picked out in the accent.
         ...(marks.length ? { mark: marks } : {}),
         bg: story.backdrop || opts.bg || 'editorial',
@@ -390,7 +393,7 @@ export function composeDetail(story, opts = {}) {
       },
       // What is on the card and nothing about where it came from: the line,
       // and the headline it sits under.
-      alt: `A text card from ${opts.handle || '@dailyvolex'}. It reads: “${sentence}”`
+      alt: `A text card from ${opts.handle || '@dailyvolex'}. It reads: “${story.ours ? story.ours + ' ' : ''}${sentence}”`
          + ` Underneath, in small type, the headline: “${headline}”.`,
     };
   }
