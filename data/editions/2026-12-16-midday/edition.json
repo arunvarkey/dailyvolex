@@ -1,0 +1,2799 @@
+{
+  "id": "2026-12-16-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-16T07:02:32.399Z",
+  "pool": 2048,
+  "feedErrors": [
+    "gnews-nation: HTTP 429",
+    "moneycontrol: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2048,
+    "published": 17,
+    "refused": 1226,
+    "consideredNotChosen": 805,
+    "byRule": {
+      "older than the window": {
+        "count": 908,
+        "samples": [
+          {
+            "title": "Point at which humans can no longer keep pace with AI has begun, Anthropic says",
+            "source": "BBC News"
+          },
+          {
+            "title": "AfD premier plans office to organise 'remigration' from eastern German state",
+            "source": "BBC News"
+          },
+          {
+            "title": "Seeing Leonardo da Vinci's Last Supper to get easier - but more expensive",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump agrees to answer questions under oath in BBC defamation lawsuit",
+            "source": "BBC News"
+          },
+          {
+            "title": "Israel and EU's top diplomats promise to repair strained relations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Oklahoma town reels after police force quits following violent traffic stop",
+            "source": "BBC News"
+          },
+          {
+            "title": "Europe votes for programme to send astronauts to space without Nasa or SpaceX",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgium confirms raids on houses linked to DR Congo president",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 204,
+        "samples": [
+          {
+            "title": "G20 exposes rifts between Trump and allies on Russia",
+            "source": "BBC News"
+          },
+          {
+            "title": "Doomsday for Doomsday: Critics pan Marvel's Avengers reunion",
+            "source": "BBC News"
+          },
+          {
+            "title": "Democrats gear up for confrontation with Trump over pardons, corruption",
+            "source": "Reuters"
+          },
+          {
+            "title": "How major US stock indexes fared Tuesday 12/15/2026",
+            "source": "AP News"
+          },
+          {
+            "title": "Why Europe’s protected areas are increasingly at risk of wildfire",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Richard Coles, vicar and broadcaster – podcast",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World Leaders Look Past Donald Trump At G20 Summit That Put Him At Centre",
+            "source": "NDTV"
+          },
+          {
+            "title": "'I'm Not Corrupt': Trump's Angry Outburst At G20",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "not news": {
+        "count": 57,
+        "samples": [
+          {
+            "title": "Stocks fall again on Wall Street as Big Tech remains unsteady",
+            "source": "AP News"
+          },
+          {
+            "title": "Movie Review: A plea for the Avengers to stop assembling after the overstuffed ‘Doomsday’",
+            "source": "AP News"
+          },
+          {
+            "title": "IPL auction 2027 live: Player draft, PSL signings, withdrawals,",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Iran war live: Tehran moves to ‘break’ US blockade as orders go out",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Australia cyber-attacks: what we know so far about the wave of data breaches",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Watch: G20 exposes rifts between Trump and allies on Russia",
+            "source": "BBC"
+          },
+          {
+            "title": "News in Pics | December 16, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "French far-right party to attend Holocaust survivor’s tribute, defying family's wishes",
+            "source": "France 24"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 22,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Benjamin Netanyahu",
+            "source": "AP News"
+          },
+          {
+            "title": "Serbia",
+            "source": "AP News"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "An unravelling dispensation",
+            "source": "Dawn"
+          },
+          {
+            "title": "ETF trading simplified",
+            "source": "Dawn"
+          },
+          {
+            "title": "Fascism’s enablers",
+            "source": "Dawn"
+          },
+          {
+            "title": "Family planning’s blind spot",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "Samoa name squad for ICC Women's U19 T20 World Cup",
+            "source": "ICC"
+          },
+          {
+            "title": "Data For India is launching a Glossary",
+            "source": "Data For India"
+          },
+          {
+            "title": "News On AIR | December 16, 2026 12:01 PM",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Formula 1 launches Sim Racing India Open 2026 in partnership with Mumbai Falcons",
+            "source": "Formula 1"
+          },
+          {
+            "title": "Government to propose £150 fee on all households to fund BBC",
+            "source": "BBC News"
+          },
+          {
+            "title": "University of Maryland School of Medicine Awarded $31 Million to Study Bone Fracture Treatments",
+            "source": "Maryland School of Medicine"
+          },
+          {
+            "title": "Vanderbilt Health awarded funding to study feeding earlier versus later in mechanically ventilated adults with sepsis",
+            "source": "Vanderbilt Health News"
+          },
+          {
+            "title": "England cricket tour of South Africa: Venues, dates and squads with three Test matches and three one-day internationals live on Sky Sports",
+            "source": "Sky Sports"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "The FDA just approved a blood test that can look for cancer in healthy people. Should you get one?",
+            "source": "AP News"
+          },
+          {
+            "title": "How Australia and China can take economic collaboration to next level",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "India-US trade deal: What does it mean for the economy?",
+            "source": "Forbes India"
+          },
+          {
+            "title": "India-Canada CEPA explained: What the trade agreement means for Indian businesses, workers and states",
+            "source": "DD India"
+          },
+          {
+            "title": "India, EU To Sign Landmark Free Trade Agreement Today: What The ‘Mother Of All Deals’ Means For India",
+            "source": "News18"
+          },
+          {
+            "title": "India-US trade deal: What does it mean for the economy?",
+            "source": "Forbes India"
+          },
+          {
+            "title": "Toward a just circular economy - Eco-Business",
+            "source": "Google News"
+          },
+          {
+            "title": "What Pax Silica Means for the Philippines - Tricontinental: Institute for Social Research",
+            "source": "Google News"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "After UK, New Zealand asks citizens to ensure three days' worth of food, cash, essential supplies: Here's why",
+            "source": "Mint"
+          },
+          {
+            "title": "Fake job postings, sign-up bonuses: What OpenAI, Anthropic’s findings reveal about Russia’s military recruitment drive",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi AQI turns hazardous at 358; air equals 9.3 cigarettes a day as Ghazipur tops India's pollution chart",
+            "source": "Mint"
+          },
+          {
+            "title": "UK’s Sainsbury’s becomes latest victim of cyberattack, says customer data exposed but payment card numbers unaccessed",
+            "source": "Mint"
+          },
+          {
+            "title": "Dense fog likely in Delhi today, cold wave grips parts of north India; J&K and Himachal Pradesh may see rain: IMD",
+            "source": "Mint"
+          },
+          {
+            "title": "India's engineering students face a Claude-created problem as placements suffer",
+            "source": "Mint"
+          },
+          {
+            "title": "Nvidia plunges 50% from high as Huang scrutiny lingers over firm",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "\"Very Fruitful Conversation\": PM Modi Reshares Giorgia Meloni's \"Strong Bond\" X Post",
+            "source": "NDTV"
+          },
+          {
+            "title": "President Murmu to offer prayers at Meenakshi Amman Temple in TN's Madurai",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Delhi CM Rekha launches six health schemes",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Adityanath claims UP SIR shrunk Hindu votes. Data does not bear this out",
+            "source": "Scroll"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "US prosecutors refile child sex contact charges against ‘West Wing’ actor Timothy Busfield",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "STMicro to buy Almae laser chip technology capacity",
+            "source": "Reuters"
+          },
+          {
+            "title": "SRH Squad IPL Auction 2027: Shai Hope, Shimron Hetmyer join Sunrisers Hyderabad",
+            "source": "The Economic Times"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "India's current account deficit may hit 1.7% of GDP in FY27, crude could offer relief",
+            "source": "Times of India"
+          },
+          {
+            "title": "Negative Breakout: These 8 stocks closed below their 200-DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Rahul Mishra partners with Phenomenal AI to accelerate business growth",
+            "source": "Adgully"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "22-year-old cancer patient holds her own wedding and funeral before death; her emotional promise to her m",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 31,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 5,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 0,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 12,
+    "newslaundry": 1,
+    "altnews": 10,
+    "gnews-wire": 20,
+    "gnews-newsminute": 10,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 0,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 21,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 16,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "No Birth Record Of CJP's Saurav Das Traced In Puducherry: Passport Office Tells Delhi HC",
+          "display": "No Birth Record Of CJP's Saurav Das Traced In Puducherry: Passport Office Tells Delhi HC",
+          "original": "No Birth Record Of CJP's Saurav Das Traced In Puducherry: Passport Office Tells Delhi HC",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "No Birth Record Of CJP's Saurav Das Traced In Puducherry: Passport Office Tells Delhi HC",
+                "link": "https://www.news18.com/india/no-birth-record-of-cjps-saurav-das-traced-in-puducherry-passport-office-tells-delhi-hc-ws-bl-10469180.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "‘Couldn't verify Saurav Das' father's details’: Passport office tells Delhi HC",
+                "link": "https://timesofindia.indiatimes.com/city/delhi/could-not-verify-existence-of-father-passport-office-tells-delhi-high-court-flags-discrepancies-in-saurav-das-records/articleshow/136779707.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Fresh trouble for Saurav Das as Chennai passport office flags 'contradictory' birthplace details",
+                "link": "https://www.hindustantimes.com/india-news/fresh-trouble-for-cjps-saurav-das-over-passport-as-chennai-office-files-affidavit-in-delhi-high-court-101797399755192.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "trouble for"
+                ],
+                "claim": true
+              },
+              {
+                "source": "LiveLaw",
+                "title": "No Birth Record Of CJP's Saurav Das Found In Puducherry, Parentage Details Inconsistent: Passport Office Tells Delhi High Court",
+                "link": "https://www.livelaw.in/high-court/delhi-high-court/no-birth-record-of-cjps-saurav-das-found-in-puducherry-parentage-details-inconsistent-passport-office-tells-delhi-high-court-562772",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "Mumbai Police Summon CJP Founder Abhijeet Dipke Over Shivaji Park Protest",
+          "source": "Times of India · Hindustan Times · News18",
+          "sourceNames": [
+            "Times of India",
+            "Hindustan Times",
+            "News18",
+            "LiveLaw"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family",
+            "Reliance Industries",
+            "LiveLaw Media"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.news18.com/india/no-birth-record-of-cjps-saurav-das-traced-in-puducherry-passport-office-tells-delhi-hc-ws-bl-10469180.html",
+          "summary": "The Passport Office told Delhi high court it could not verify Saurav Das’s named father.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Passport Office told Delhi high court it could not verify Saurav Das’s named father.",
+            "It cited inconsistent parental details and birthplaces, including Puducherry and Delhi in earlier submitted records.",
+            "Das challenged being stopped while travelling to London for university talks about the Cockroach Movement."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/09/e26642abe5afa5427cc0c75804ee2484_0_1789072762600-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/city/delhi/could-not-verify-existence-of-father-passport-office-tells-delhi-high-court-flags-discrepancies-in-saurav-das-records/articleshow/136779707.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136779833,imgsize-94103.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/fresh-trouble-for-cjps-saurav-das-over-passport-as-chennai-office-files-affidavit-in-delhi-high-court-101797399755192.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/16/1600x900/ANI-20261129089-0_1797400377755_MAVi_1797400392067_fWGH_5e53ce7c-a09a-4b1e-acc1-476964b9c878_DFnp.jpg"
+            },
+            {
+              "link": "https://www.news18.com/india/no-birth-record-of-cjps-saurav-das-traced-in-puducherry-passport-office-tells-delhi-hc-ws-bl-10469180.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/09/e26642abe5afa5427cc0c75804ee2484_0_1789072762600-1200x800.jpg"
+            },
+            {
+              "link": "https://www.livelaw.in/high-court/delhi-high-court/no-birth-record-of-cjps-saurav-das-found-in-puducherry-parentage-details-inconsistent-passport-office-tells-delhi-high-court-562772",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2026/11/25/714169-delhi-hc-with-saurav-da.webp"
+            }
+          ],
+          "published": "2026-12-16T06:28:44.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 11.25,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/city/delhi/could-not-verify-existence-of-father-passport-office-tells-delhi-high-court-flags-discrepancies-in-saurav-das-records/articleshow/136779707.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136779833,imgsize-94103.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “No Birth Record Of CJP's Saurav Das Traced In Puducherry: Passport Office Tells Delhi HC”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Madras High Court grants bail to TVK MLA C Arul Vignesh accused of sexual harassment",
+          "display": "Madras High Court grants bail to TVK MLA C Arul Vignesh accused of sexual harassment",
+          "original": "Madras High Court grants bail to TVK MLA C Arul Vignesh accused of sexual harassment",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Bar and Bench",
+                "title": "Madras High Court grants bail to TVK MLA C Arul Vignesh accused of sexual harassment",
+                "link": "https://www.barandbench.com/news/madras-high-court-grants-bail-to-tvk-mla-c-arul-vignesh-accused-of-sexual-harassment",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "District Collector sexual harassment case: Madras High Court grants bail to TVK MLA",
+                "link": "https://www.thehindu.com/news/national/tamil-nadu/district-collector-sexual-harassment-case-madras-high-court-grants-bail-to-tvk-mla/article71820990.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "LiveLaw",
+                "title": "Madras High Court Grants Bail To TVK MLA In Sexual Harassment Case, Asks Him To Stay Out Of Constituency For 8 Weeks",
+                "link": "https://www.livelaw.in/high-court/madras-high-court/madras-high-court-tvk-mla-sexual-harassment-case-bail-granted-562768",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “District Collector sexual harassment case: Madras High Court grants bail to TVK MLA”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "'Betrayal Of Divine Trust': P&H High Court Refuses To Suspend Gurmeet Ram Rahim's 20-Year Sentence In Rape Cases",
+          "source": "The Hindu · LiveLaw · Bar and Bench",
+          "sourceNames": [
+            "The Hindu",
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.barandbench.com/news/madras-high-court-grants-bail-to-tvk-mla-c-arul-vignesh-accused-of-sexual-harassment",
+          "summary": "The Court also directed the MLA to stay in Tiruppur for eight weeks as a condition for his release on bail.",
+          "summaryFrom": "article",
+          "details": [
+            "The Court also directed the MLA to stay in Tiruppur for eight weeks as a condition for his release on bail."
+          ],
+          "readFrom": "Bar and Bench",
+          "more": [
+            [
+              "A formal complaint was also submitted by the officer the same month.",
+              "Vignesh was arrested on November 27 after public outcry and mounting pressure on the TVK-led government to take action against him.",
+              "Recently, the Madras High Court had also criticised the insensitive media coverage of the matter and issued restrictions on reporting about the case to protect the victim's identity."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/barandbench/import/2019/11/Madras-High-Court-3.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/tamil-nadu/district-collector-sexual-harassment-case-madras-high-court-grants-bail-to-tvk-mla/article71820990.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/jsm92z/article71821288.ece/alternates/LANDSCAPE_1200/THVGN_6-12-2011_6-26-11_02_MADRASHIGHCOURT_VG.JPG"
+            },
+            {
+              "link": "https://www.livelaw.in/high-court/madras-high-court/madras-high-court-tvk-mla-sexual-harassment-case-bail-granted-562768",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2023/03/03/461808-madras-high-court-04.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/madras-high-court-grants-bail-to-tvk-mla-c-arul-vignesh-accused-of-sexual-harassment",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/import/2019/11/Madras-High-Court-3.jpg"
+            }
+          ],
+          "published": "2026-12-16T06:28:55.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/tamil-nadu/district-collector-sexual-harassment-case-madras-high-court-grants-bail-to-tvk-mla/article71820990.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/jsm92z/article71821288.ece/alternates/LANDSCAPE_1200/THVGN_6-12-2011_6-26-11_02_MADRASHIGHCOURT_VG.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Madras High Court grants bail to TVK MLA C Arul Vignesh accused of sexual harassment”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Darjeeling: Gorkha activist calls for bandh from today",
+          "display": "Darjeeling: Gorkha activist calls for bandh from today",
+          "original": "Darjeeling: Gorkha activist calls for bandh from today",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Indian Express",
+                "title": "Darjeeling: Gorkha activist calls for bandh from today",
+                "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVVM3ak4xcm1Db1JtN19MeVY4eU00MW9aaG91ak51cUdES0s2SlJSdWtYTTFCS1l2VXRzSldhVzhIbWh3X1MtU1l5S1hJeFJSRXJGYnhJbFI5RVJQS0NTcTdFMzZjdU85UzRzUVU0blhZZ3BBcXE3RUZUMzVjd2YwRXRiWlVLTkl2LXgzNEpQMnQ2b1BqSG5jSjN1RzZkY3FzLU43bkhB0gGsAUFVX3lxTE50UGVxUFlMTlNfS3RkeW1jYmUyRm9sRTg0dEN2enJLMVQ3bmptMkpNbEtnUHpKWmVNSDYtY3Bsbm45aERvZWJnc3VQV1pDRzJ0dG9EWXhzNC1IOVpKOVl6Q1BZcXRBNEFPY1JvRF9abm0xaXl1ZEo3T29KdW1yLXVSVnBab1RPbFR1TlVKdXZoMDFlSU5acFVxLW5iQ0NVUWZNS0NjdE5ENlhRYkk?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Gorkhaland activist on 15-day hunger strike calls indefinite bandh in Darjeeling; BJP opposes",
+                "link": "https://www.thehindu.com/news/national/gorkhaland-activist-on-15-day-hunger-strike-calls-indefinite-bandh-in-darjeeling-bjp-opposes/article71821324.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Gorkhaland activist on 15-day hunger strike calls indefinite bandh in Darjeeling; BJP opposes”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · The Indian Express",
+          "sourceNames": [
+            "The Hindu",
+            "The Indian Express"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Indian Express Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it changes something for the reader",
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "rights",
+            "protest"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVVM3ak4xcm1Db1JtN19MeVY4eU00MW9aaG91ak51cUdES0s2SlJSdWtYTTFCS1l2VXRzSldhVzhIbWh3X1MtU1l5S1hJeFJSRXJGYnhJbFI5RVJQS0NTcTdFMzZjdU85UzRzUVU0blhZZ3BBcXE3RUZUMzVjd2YwRXRiWlVLTkl2LXgzNEpQMnQ2b1BqSG5jSjN1RzZkY3FzLU43bkhB0gGsAUFVX3lxTE50UGVxUFlMTlNfS3RkeW1jYmUyRm9sRTg0dEN2enJLMVQ3bmptMkpNbEtnUHpKWmVNSDYtY3Bsbm45aERvZWJnc3VQV1pDRzJ0dG9EWXhzNC1IOVpKOVl6Q1BZcXRBNEFPY1JvRF9abm0xaXl1ZEo3T29KdW1yLXVSVnBab1RPbFR1TlVKdXZoMDFlSU5acFVxLW5iQ0NVUWZNS0NjdE5ENlhRYkk?oc=5",
+          "summary": "The shutdown has brought the BJP's long-standing promise of a permanent political solution to the centre of the political debate in the hills, with the party opposing the very form of agitation",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The shutdown has brought the BJP's long-standing promise of a permanent political solution to the centre of the political debate in the hills, with the party opposing the very form of agitation",
+            "Gorkhaland activist Bikram Adi Rai, who has been observing an indefinite hunger strike for the last two weeks, has called an indefinite shutdown in the Darjeeling hills from 6 am on Wednesday to press for a separate state, despite opposition from the ruling BJP in West Bengal."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The shutdown, coinciding with the peak tourist season, is the first indefinite strike in the hills since the 104-day agitation spearheaded by the Gorkha Janmukti Morcha (GJM) in 2017.",
+              "The GJM, now an ally of the ruling BJP, had then led the movement, demanding Gorkhaland.",
+              "Mr. Rai has alleged that despite repeated assurances of progress on the permanent political solution, the BJP has \"failed to take the people of the hills into confidence about the nature and outcome of the ongoing discussions\"."
+            ],
+            [
+              "Mr. Rai, convenor of the Gorkhaland Naulo Sangharsha Samiti (GNSS), announced the bandh on Tuesday (December 15, 2026) after a 24-hour ultimatum to a drafting committee on the permanent political solution and BJP representatives expired without a response that he considered unsatisfactory.",
+              "Ambulances, emergency medical services and functioning educational institutions have been exempted, Mr. Rai said.",
+              "BJP leaders have termed Mr. Rai's hunger strike premature, maintaining that the consultation process is underway."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/gorkhaland-activist-on-15-day-hunger-strike-calls-indefinite-bandh-in-darjeeling-bjp-opposes/article71821324.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/st01qc/article71821368.ece/alternates/LANDSCAPE_1200/Screenshot%202479.png"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVVM3ak4xcm1Db1JtN19MeVY4eU00MW9aaG91ak51cUdES0s2SlJSdWtYTTFCS1l2VXRzSldhVzhIbWh3X1MtU1l5S1hJeFJSRXJGYnhJbFI5RVJQS0NTcTdFMzZjdU85UzRzUVU0blhZZ3BBcXE3RUZUMzVjd2YwRXRiWlVLTkl2LXgzNEpQMnQ2b1BqSG5jSjN1RzZkY3FzLU43bkhB0gGsAUFVX3lxTE50UGVxUFlMTlNfS3RkeW1jYmUyRm9sRTg0dEN2enJLMVQ3bmptMkpNbEtnUHpKWmVNSDYtY3Bsbm45aERvZWJnc3VQV1pDRzJ0dG9EWXhzNC1IOVpKOVl6Q1BZcXRBNEFPY1JvRF9abm0xaXl1ZEo3T29KdW1yLXVSVnBab1RPbFR1TlVKdXZoMDFlSU5acFVxLW5iQ0NVUWZNS0NjdE5ENlhRYkk?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-16T06:43:11.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/gorkhaland-activist-on-15-day-hunger-strike-calls-indefinite-bandh-in-darjeeling-bjp-opposes/article71821324.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/st01qc/article71821368.ece/alternates/LANDSCAPE_1200/Screenshot%202479.png",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Darjeeling: Gorkha activist calls for bandh from today”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Congress objects to 'Goa Congress Party' name, seeks urgent EC hearing",
+          "display": "Congress objects to 'Goa Congress Party' name, seeks urgent EC hearing",
+          "original": "Congress objects to 'Goa Congress Party' name, seeks urgent EC hearing",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Congress objects to 'Goa Congress Party' name, seeks urgent EC hearing",
+                "link": "https://www.indiatoday.in/india/story/goa-congress-party-registration-gpcc-eci-hearing-name-dispute-ptag-3062190-2026-12-16?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Congress objects to registration of 'Goa Congress Party' ahead of Assembly polls, seeks ECI hearing",
+                "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPLW1oRThkb2lBeWx2bmVmeVhyVWtjSTdoeGxkWW5Oci1HSHFvQ0FuNUQ1bG9TOUdCNzdWNFBHVzIxZExYTFp2alVpUzNieGU0OVZ0U3phV3FRUm9JOWRWM2lDSEFONGFGcVBHT2FWMzVnb3pFY2pta3NGbjBlRHYzbXJpT0g3VGY3Z1NzV1hiRy1lWE5NZGt1ZWJPTkVrcFlsVGVfc0pZSDNXQkZMSVktZmFNMmx3OXFsMDZ6ckpyU2ZTaE1vc3NONW00eWlINVNjMWFlSUM2bTU0eGUyRnNLcDln?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · Press Trust of India",
+          "sourceNames": [
+            "India Today",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.indiatoday.in/india/story/goa-congress-party-registration-gpcc-eci-hearing-name-dispute-ptag-3062190-2026-12-16?utm_source=rss",
+          "summary": "The GPCC has sought an urgent hearing before the Election Commission of India (ECI).",
+          "summaryFrom": "article",
+          "details": [
+            "The GPCC has sought an urgent hearing before the Election Commission of India (ECI).",
+            "Assembly elections in BJP-ruled Goa are due before March next year.",
+            "The Congress, the main Opposition party in Goa, said it had submitted a representation to the ECI on July 11, objecting to the proposed registration."
+          ],
+          "readFrom": "India Today",
+          "more": [
+            [
+              "On September 29, the High Court directed the ECI to consider the objections and issue a hearing notice before deciding on the proposed party's registration under Section 29A of the Representation of the People Act, 1951.",
+              "It also claimed that reports suggested the registration of the 'Goa Congress Party' was in its final stage."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/the-congress-said-it-has-approached-ec-and-objected-to-the-proposed-registration-on-the-grounds-that-164317329-16x9_0.png?VersionId=VVpzZgW4KRtAW_0dB1FonyEplR2aOTUh",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/story/goa-congress-party-registration-gpcc-eci-hearing-name-dispute-ptag-3062190-2026-12-16?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/the-congress-said-it-has-approached-ec-and-objected-to-the-proposed-registration-on-the-grounds-that-164317329-16x9_0.png?VersionId=VVpzZgW4KRtAW_0dB1FonyEplR2aOTUh"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPLW1oRThkb2lBeWx2bmVmeVhyVWtjSTdoeGxkWW5Oci1HSHFvQ0FuNUQ1bG9TOUdCNzdWNFBHVzIxZExYTFp2alVpUzNieGU0OVZ0U3phV3FRUm9JOWRWM2lDSEFONGFGcVBHT2FWMzVnb3pFY2pta3NGbjBlRHYzbXJpT0g3VGY3Z1NzV1hiRy1lWE5NZGt1ZWJPTkVrcFlsVGVfc0pZSDNXQkZMSVktZmFNMmx3OXFsMDZ6ckpyU2ZTaE1vc3NONW00eWlINVNjMWFlSUM2bTU0eGUyRnNLcDln?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-16T06:43:25.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/goa-congress-party-registration-gpcc-eci-hearing-name-dispute-ptag-3062190-2026-12-16?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/the-congress-said-it-has-approached-ec-and-objected-to-the-proposed-registration-on-the-grounds-that-164317329-16x9_0.png?VersionId=VVpzZgW4KRtAW_0dB1FonyEplR2aOTUh",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Congress objects to 'Goa Congress Party' name, seeks urgent EC hearing”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "All eyes on ‘mother of all deals’ as PM Modi heads to Brussels",
+          "display": "All eyes on ‘mother of all deals’ as PM Modi heads to Brussels",
+          "original": "All eyes on ‘mother of all deals’ as PM Modi heads to Brussels",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Tribune",
+                "title": "All eyes on ‘mother of all deals’ as PM Modi heads to Brussels",
+                "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcTNLWWJpNkhWYWlwTGduRVVkbWZPWUUtZTliTkdxNEFQZ1ZyRGZzdDlVMGVVZXhmVExYb01zY0R6V0FqNFAxa0VDWTU5Mi1ydzhYS1RWSTVVUmFuNWxiNkVzVkh6LURPY3RFbHNPbi1QWjJrNUhEMlpLS3QyUEg3MUZLMkhTT0tnQXN5TlNDZTNjTHpIaTk3SHNFRHNMSk5IWkJR0gGnAUFVX3lxTE52RzVKOGRQd0ZnMDBaMHZrTW1oUkt6aXJVdXJfTHVrbWstU0Z0cXJjcGlKdXFOTmJCVnhsNWZ5Um4tUWF4NC1JeWdHZ2xtQXBYNko3RndoQS1zc1dmcUJfRXo3V1kxaV8yZC02V2pmZmg0dHlIUktKRjNpM1dSeEZ3X0p3UVpTLU5hYlh1S2t3ZmJXMkpPVVNYaFNpcXlXQlV2T0NyNXBZ?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "'Strategic, Reliable Partner': EU Looks To India As PM Modi Heads To Brussels For FTA Signing",
+                "link": "https://www.news18.com/world/strategic-reliable-partner-eu-looks-to-india-as-pm-modi-heads-to-brussels-for-fta-signing-ws-lt-10469020.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "News18 · The Tribune",
+          "sourceNames": [
+            "News18",
+            "The Tribune"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Reliance Industries",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcTNLWWJpNkhWYWlwTGduRVVkbWZPWUUtZTliTkdxNEFQZ1ZyRGZzdDlVMGVVZXhmVExYb01zY0R6V0FqNFAxa0VDWTU5Mi1ydzhYS1RWSTVVUmFuNWxiNkVzVkh6LURPY3RFbHNPbi1QWjJrNUhEMlpLS3QyUEg3MUZLMkhTT0tnQXN5TlNDZTNjTHpIaTk3SHNFRHNMSk5IWkJR0gGnAUFVX3lxTE52RzVKOGRQd0ZnMDBaMHZrTW1oUkt6aXJVdXJfTHVrbWstU0Z0cXJjcGlKdXFOTmJCVnhsNWZ5Um4tUWF4NC1JeWdHZ2xtQXBYNko3RndoQS1zc1dmcUJfRXo3V1kxaV8yZC02V2pmZmg0dHlIUktKRjNpM1dSeEZ3X0p3UVpTLU5hYlh1S2t3ZmJXMkpPVVNYaFNpcXlXQlV2T0NyNXBZ?oc=5",
+          "summary": "Last week, European Commission President Ursula von der Leyen had confirmed that the agreement would be signed during Modi’s visit to Brussels, describing it as “fantastic”.",
+          "summaryFrom": "article",
+          "details": [
+            "Last week, European Commission President Ursula von der Leyen had confirmed that the agreement would be signed during Modi’s visit to Brussels, describing it as “fantastic”.",
+            "The EU Council had authorised the signing and provisional application of the pact on December 9, clearing the way for its formalisation.",
+            "The pact, whose negotiations were launched in 2007, suspended in 2013 and revived in 2022."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "The agreement is expected to open up the 27-nation European market to Indian exporters on preferential terms while giving European businesses greater access to India.",
+              "It covers an economic relationship worth around 180 billion euros annually, making it the largest trade agreement concluded by either side.",
+              "The EU will fully liberalise 91.4 per cent of its imports from India, with partial tariff concessions taking the coverage to nearly 99 per cent."
+            ],
+            [
+              "Indian exporters in labour-intensive sectors such as textiles, apparel, leather, footwear, marine products, gems and jewellery are expected to gain from lower or eliminated duties.",
+              "The agreement will also create opportunities for Indian services providers and improve provisions for business mobility.",
+              "European manufacturers, meanwhile, are set to benefit from lower Indian duties on automobiles, machinery, pharmaceuticals and chemicals."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.news18.com/world/strategic-reliable-partner-eu-looks-to-india-as-pm-modi-heads-to-brussels-for-fta-signing-ws-lt-10469020.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/246f77d7904c0c4d7cf515135e86e8bd_0_1797390926934-1200x800.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcTNLWWJpNkhWYWlwTGduRVVkbWZPWUUtZTliTkdxNEFQZ1ZyRGZzdDlVMGVVZXhmVExYb01zY0R6V0FqNFAxa0VDWTU5Mi1ydzhYS1RWSTVVUmFuNWxiNkVzVkh6LURPY3RFbHNPbi1QWjJrNUhEMlpLS3QyUEg3MUZLMkhTT0tnQXN5TlNDZTNjTHpIaTk3SHNFRHNMSk5IWkJR0gGnAUFVX3lxTE52RzVKOGRQd0ZnMDBaMHZrTW1oUkt6aXJVdXJfTHVrbWstU0Z0cXJjcGlKdXFOTmJCVnhsNWZ5Um4tUWF4NC1JeWdHZ2xtQXBYNko3RndoQS1zc1dmcUJfRXo3V1kxaV8yZC02V2pmZmg0dHlIUktKRjNpM1dSeEZ3X0p3UVpTLU5hYlh1S2t3ZmJXMkpPVVNYaFNpcXlXQlV2T0NyNXBZ?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/india/all-eyes-on-mother-of-all-deals-as-pm-modi-heads-to-brussels/"
+            }
+          ],
+          "published": "2026-12-16T06:05:26.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/world/strategic-reliable-partner-eu-looks-to-india-as-pm-modi-heads-to-brussels-for-fta-signing-ws-lt-10469020.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/246f77d7904c0c4d7cf515135e86e8bd_0_1797390926934-1200x800.jpg",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “All eyes on ‘mother of all deals’ as PM Modi heads to Brussels”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "ED Conducts Searches Against Subhash Chandra, Essel Group",
+          "display": "ED Conducts Searches Against Subhash Chandra, Essel Group",
+          "original": "ED Conducts Searches Against Subhash Chandra, Essel Group",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "ED Conducts Searches Against Subhash Chandra, Essel Group",
+                "link": "https://www.news18.com/india/ed-conducts-searches-against-subhash-chandra-essel-group-ws-l-10469392.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "ED conducts searches against Subhash Chandra, Essel Group in Delhi, Mumbai",
+                "link": "https://www.deccanherald.com/india/ed-conducts-searches-against-subhash-chandra-essel-group-in-delhi-mumbai-4256053",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "News18 · Deccan Herald",
+          "sourceNames": [
+            "News18",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Reliance Industries",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.news18.com/india/ed-conducts-searches-against-subhash-chandra-essel-group-ws-l-10469392.html",
+          "summary": "The Enforcement Directorate searched premises linked to Essel Group promoter Subhash Chandra in Delhi and Mumbai in a money laundering probe involving an alleged loan fraud.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Enforcement Directorate searched premises linked to Essel Group promoter Subhash Chandra in Delhi and Mumbai in a money laundering probe involving an alleged loan fraud.",
+            "A total of 17 premises in the two metro cities, including Chandra’s house in the national capital, are being covered as part of the action.",
+            "Officials said Chandra is present at his Delhi home."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The action is linked to a case registered under the Prevention of Money Laundering Act (PMLA) by the central agency in November in connection with an alleged loan fraud that caused a Rs 1,322 crore loss to Life Insurance Corporation Housing Finance Limited (LICHFL).",
+              "Chandra is alleged to have inflated his net worth to avail loans from LICHFL and then defaulted on them.",
+              "The ED case was filed taking cognisance of a CBI FIR."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/08/subhash-chandra-2026-08-bc7324e28460e8da304f8ea1aa44c750-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://www.news18.com/india/ed-conducts-searches-against-subhash-chandra-essel-group-ws-l-10469392.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/08/subhash-chandra-2026-08-bc7324e28460e8da304f8ea1aa44c750-1200x800.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/ed-conducts-searches-against-subhash-chandra-essel-group-in-delhi-mumbai-4256053",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2024-01/77d65d4a-958b-456a-901e-8fc9fb9681b2/481733.gif"
+            }
+          ],
+          "published": "2026-12-16T06:39:16.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/ed-conducts-searches-against-subhash-chandra-essel-group-ws-l-10469392.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/08/subhash-chandra-2026-08-bc7324e28460e8da304f8ea1aa44c750-1200x800.jpg",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “ED Conducts Searches Against Subhash Chandra, Essel Group”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Supreme Court Dismisses Fresh Challenge To 42nd Amendment Inserting 'Secular' & 'Socialist' In Constitution's Preamble",
+          "display": "Supreme Court Dismisses Fresh Challenge To 42nd Amendment Inserting 'Secular' & 'Socialist' In Constitution's Preamble",
+          "original": "Supreme Court Dismisses Fresh Challenge To 42nd Amendment Inserting 'Secular' & 'Socialist' In Constitution's Preamble",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "LiveLaw",
+                "title": "Supreme Court Dismisses Fresh Challenge To 42nd Amendment Inserting 'Secular' & 'Socialist' In Constitution's Preamble",
+                "link": "https://www.livelaw.in/top-stories/supreme-court-dismisses-fresh-challenge-to-42nd-amendment-inserting-secular-socialist-in-constitutions-preamble-562779",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Bar and Bench",
+                "title": "Supreme Court rejects petition challenging insertion of 'secular', 'socialist' to Constitution's Preamble",
+                "link": "https://www.barandbench.com/news/litigation/supreme-court-rejects-petition-challenging-insertion-of-secular-socialist-to-constitutions-preamble",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "LiveLaw · Bar and Bench",
+          "sourceNames": [
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "barandbench",
+              "url": "https://x.com/barandbench/status/2133077822663258411",
+              "page": "Bar and Bench",
+              "whose": "newsroom",
+              "video": false,
+              "likes": 7,
+              "photos": 1,
+              "text": "Supreme Court dismisses a fresh petition challenging the amendment of the Preamble to the Constitution through the 42nd Constitutional Amendment Act, 1976 The Bench of CJI Surya Kant, Justice Joymalya",
+              "at": "2026-12-16T05:52:38.000Z"
+            }
+          ],
+          "link": "https://www.livelaw.in/top-stories/supreme-court-dismisses-fresh-challenge-to-42nd-amendment-inserting-secular-socialist-in-constitutions-preamble-562779",
+          "summary": "The Court noted that a similar challenge was earlier dismissed.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Court noted that a similar challenge was earlier dismissed."
+          ],
+          "readFrom": "LiveLaw",
+          "feedImage": "https://www.livelaw.in/h-upload/2024/07/10/548886-preamble.webp",
+          "sources": [
+            {
+              "link": "https://www.livelaw.in/top-stories/supreme-court-dismisses-fresh-challenge-to-42nd-amendment-inserting-secular-socialist-in-constitutions-preamble-562779",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2024/07/10/548886-preamble.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/litigation/supreme-court-rejects-petition-challenging-insertion-of-secular-socialist-to-constitutions-preamble",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2023-11/e89118c5-87d7-48f6-884d-b13dc32de2b6/Constitution_of_India__.jpg"
+            }
+          ],
+          "published": "2026-12-16T06:25:35.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.2,
+          "photo": {
+            "path": "work/photos/india/photo-india-8.jpg",
+            "credit": "Photo: Bar and Bench",
+            "license": "publisher",
+            "pageUrl": "https://www.barandbench.com/news/litigation/supreme-court-rejects-petition-challenging-insertion-of-secular-socialist-to-constitutions-preamble",
+            "query": "(the feed)",
+            "url": "https://cf-images.assettype.com/barandbench/2023-11/e89118c5-87d7-48f6-884d-b13dc32de2b6/Constitution_of_India__.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court Dismisses Fresh Challenge To 42nd Amendment Inserting 'Secular' & 'Socialist' In Constitution's Preamble”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "RCI-qualified teachers for disabled children need not clear TET: Supreme Court",
+          "display": "RCI-qualified teachers for disabled children need not clear TET: Supreme Court",
+          "original": "RCI-qualified teachers for disabled children need not clear TET: Supreme Court",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Bar and Bench",
+                "title": "RCI-qualified teachers for disabled children need not clear TET: Supreme Court",
+                "link": "https://www.barandbench.com/news/litigation/rci-qualified-teachers-for-disabled-children-need-not-clear-tet-supreme-court",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "LiveLaw",
+                "title": "TET Not Mandatory For Special Educators With RCI Qualifications : Supreme Court",
+                "link": "https://www.livelaw.in/top-stories/tet-not-mandatory-for-special-educators-with-rci-qualifications-supreme-court-562771",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "LiveLaw · Bar and Bench",
+          "sourceNames": [
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "barandbench",
+              "url": "https://x.com/barandbench/status/2133068163311141210",
+              "page": "Bar and Bench",
+              "whose": "newsroom",
+              "video": false,
+              "likes": 10,
+              "photos": 1,
+              "text": "BREAKING: Supreme Court rules that the general Teacher Eligibility Test (TET) is NOT mandatory for appointment of special educators possessing the requisite Rehabilitation Council of India (RCI) quali",
+              "at": "2026-12-16T05:14:15.000Z"
+            }
+          ],
+          "link": "https://www.barandbench.com/news/litigation/rci-qualified-teachers-for-disabled-children-need-not-clear-tet-supreme-court",
+          "summary": "The Supreme Court on Wednesday ruled that special educators for children with disabilities who have the required qualifications recognised by the Rehabilitation",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Supreme Court on Wednesday ruled that special educators for children with disabilities who have the required qualifications recognised by the Rehabilitation",
+            "A Bench of Justices Dipankar Datta and Sheel Nagu held that the qualifications prescribed by the RCI are sufficient and that clearing the general TET cannot be made an additional compulsory requirement for their appointment."
+          ],
+          "readFrom": "Bar and Bench",
+          "more": [
+            [
+              "\"We hasten to clarify that mere participation in or pendency of recruitment proceedings shall not, by itself, constitute a ground for exemption from the applicability of this order,\" added the Court.",
+              "The case before the top court dates back to 2016, when a petition was filed on behalf of trained special educators who complained that they were being employed on a contractual basis without job security."
+            ],
+            [
+              "The petitioners sought the creation of permanent posts and appointment of an adequate number of special educators to ensure free and compulsory education for children with disabilities.",
+              "In October 2021, the Supreme Court directed the Central government to prescribe pupil-teacher ratios for special schools and separate norms for special educators in regular schools.",
+              "On November 17, 2026, the Supreme Court reserved its decision on the question while dealing with the recruitment of special educators in Madhya Pradesh."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/barandbench/2022-08/4c7b1946-e552-4f8f-838c-87b05a2157a9/3.jpg",
+          "sources": [
+            {
+              "link": "https://www.livelaw.in/top-stories/tet-not-mandatory-for-special-educators-with-rci-qualifications-supreme-court-562771",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2024/04/08/532812-classroom-sc.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/litigation/rci-qualified-teachers-for-disabled-children-need-not-clear-tet-supreme-court",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2022-08/4c7b1946-e552-4f8f-838c-87b05a2157a9/3.jpg"
+            }
+          ],
+          "published": "2026-12-16T05:47:04.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.2,
+          "photo": {
+            "path": "work/photos/india/photo-india-9.jpg",
+            "credit": "Photo: LiveLaw",
+            "license": "publisher",
+            "pageUrl": "https://www.livelaw.in/top-stories/tet-not-mandatory-for-special-educators-with-rci-qualifications-supreme-court-562771",
+            "query": "(the feed)",
+            "url": "https://www.livelaw.in/h-upload/2024/04/08/532812-classroom-sc.webp",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “RCI-qualified teachers for disabled children need not clear TET: Supreme Court”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Winter Session: Govt May Push Bills On Removal Of Jailed PMs And Chief Ministers, FCRA",
+          "display": "Winter Session: Govt May Push Bills On Removal Of Jailed PMs And Chief Ministers, FCRA",
+          "original": "Winter Session: Govt May Push Bills On Removal Of Jailed PMs And Chief Ministers, FCRA",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Winter Session: Govt May Push Bills On Removal Of Jailed PMs And Chief Ministers, FCRA",
+                "link": "https://www.news18.com/india/winter-session-govt-may-push-bills-on-removal-of-jailed-pms-and-chief-minister-fcra-ws-l-10469319.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Bill on removal of jailed PMs, Chief Ministers likely during Winter Session",
+                "link": "https://www.indiatoday.in/india/story/government-likely-to-bring-bill-on-removal-of-jailed-prime-minister-chief-ministers-during-winter-session-3062265-2026-12-16?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Bill on removal of jailed PMs, Chief Ministers likely during Winter Session”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.news18.com/india/winter-session-govt-may-push-bills-on-removal-of-jailed-pms-and-chief-minister-fcra-ws-l-10469319.html",
+          "summary": "Sources said that if the committees’ reports are ready, the Bills could be presented in Parliament during the Winter Session",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Sources said that if the committees’ reports are ready, the Bills could be presented in Parliament during the Winter Session",
+            "Both Bills are currently being examined by separate Joint Parliamentary Committees (JPCs).",
+            "Of the two, the 130th Amendment Bill is a priority for the government, which has argued that the practice of elected representatives continuing to run governments and sign official files while in jail must stop."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The issue has acquired political significance in the context of former Delhi chief minister Arvind Kejriwal, who continued to discharge certain official functions while in custody in the excise policy case.",
+              "The proposed law provides for the removal of the prime minister, chief ministers and ministers if they are arrested and remain in custody for 30 consecutive days in connection with an offence punishable with imprisonment of five years or more."
+            ],
+            [
+              "The mechanism is based on the duration of detention rather than a conviction.",
+              "This is at the heart of the Opposition’s objections.",
+              "The legislation was referred to a JPC after its introduction in Parliament in August 2025."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/11/ani_20261127074254_1795781886758-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/story/government-likely-to-bring-bill-on-removal-of-jailed-prime-minister-chief-ministers-during-winter-session-3062265-2026-12-16?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/winter-session-parliament-161628767-16x9_1.jpg?VersionId=2S4Q2tt0PuXGYAwmLNRoIf04CzrrpPDP"
+            },
+            {
+              "link": "https://www.news18.com/india/winter-session-govt-may-push-bills-on-removal-of-jailed-pms-and-chief-minister-fcra-ws-l-10469319.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/11/ani_20261127074254_1795781886758-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-16T06:34:18.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-10.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/government-likely-to-bring-bill-on-removal-of-jailed-prime-minister-chief-ministers-during-winter-session-3062265-2026-12-16?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/winter-session-parliament-161628767-16x9_1.jpg?VersionId=2S4Q2tt0PuXGYAwmLNRoIf04CzrrpPDP",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Winter Session: Govt May Push Bills On Removal Of Jailed PMs And Chief Ministers, FCRA”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "No Birth Record Of CJP's Saurav Das Traced In Puducherry: Passport Office Tells Delhi HC",
+          "files": [
+            "data/editions/2026-12-16-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-16-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-16-midday/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Madras High Court grants bail to TVK MLA C Arul Vignesh accused of sexual harassment",
+          "files": [
+            "data/editions/2026-12-16-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-16-midday/india/2/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Darjeeling: Gorkha activist calls for bandh from today",
+          "files": [
+            "data/editions/2026-12-16-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-16-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-16-midday/india/3/slide-3.jpg",
+            "data/editions/2026-12-16-midday/india/3/slide-4.jpg",
+            "data/editions/2026-12-16-midday/india/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Congress objects to 'Goa Congress Party' name, seeks urgent EC hearing",
+          "files": [
+            "data/editions/2026-12-16-midday/india/4/slide-1.jpg",
+            "data/editions/2026-12-16-midday/india/4/slide-2.jpg",
+            "data/editions/2026-12-16-midday/india/4/slide-3.jpg",
+            "data/editions/2026-12-16-midday/india/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/india/4/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "All eyes on ‘mother of all deals’ as PM Modi heads to Brussels",
+          "files": [
+            "data/editions/2026-12-16-midday/india/5/slide-1.jpg",
+            "data/editions/2026-12-16-midday/india/5/slide-2.jpg",
+            "data/editions/2026-12-16-midday/india/5/slide-3.jpg",
+            "data/editions/2026-12-16-midday/india/5/slide-4.jpg",
+            "data/editions/2026-12-16-midday/india/5/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/india/5/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "ED Conducts Searches Against Subhash Chandra, Essel Group",
+          "files": [
+            "data/editions/2026-12-16-midday/india/6/slide-1.jpg",
+            "data/editions/2026-12-16-midday/india/6/slide-2.jpg",
+            "data/editions/2026-12-16-midday/india/6/slide-3.jpg",
+            "data/editions/2026-12-16-midday/india/6/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/india/6/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "Supreme Court Dismisses Fresh Challenge To 42nd Amendment Inserting 'Secular' & 'Socialist' In Constitution's Preamble",
+          "files": [
+            "data/editions/2026-12-16-midday/india/7/slide-1.jpg",
+            "data/editions/2026-12-16-midday/india/7/slide-2.jpg",
+            "data/editions/2026-12-16-midday/india/7/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/india/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/india/7/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-8",
+          "story": "RCI-qualified teachers for disabled children need not clear TET: Supreme Court",
+          "files": [
+            "data/editions/2026-12-16-midday/india/8/slide-1.jpg",
+            "data/editions/2026-12-16-midday/india/8/slide-2.jpg",
+            "data/editions/2026-12-16-midday/india/8/slide-3.jpg",
+            "data/editions/2026-12-16-midday/india/8/slide-4.jpg",
+            "data/editions/2026-12-16-midday/india/8/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/india/8/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/india/8/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-india-8.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-9",
+          "story": "Winter Session: Govt May Push Bills On Removal Of Jailed PMs And Chief Ministers, FCRA",
+          "files": [
+            "data/editions/2026-12-16-midday/india/9/slide-1.jpg",
+            "data/editions/2026-12-16-midday/india/9/slide-2.jpg",
+            "data/editions/2026-12-16-midday/india/9/slide-3.jpg",
+            "data/editions/2026-12-16-midday/india/9/slide-4.jpg",
+            "data/editions/2026-12-16-midday/india/9/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/india/9/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/india/9/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-india-9.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Australia investigates wave of cyberattacks as Albanese urges AI safeguards",
+          "display": "Australia investigates wave of cyberattacks as Albanese urges AI safeguards",
+          "original": "Australia investigates wave of cyberattacks as Albanese urges AI safeguards",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Australia investigates wave of cyberattacks as Albanese urges AI safeguards",
+                "link": "https://www.aljazeera.com/news/2026/12/16/australia-investigates-wave-of-cyberattacks-as-albanese-urges-ai-safeguards?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Australia probes criminal links to cyberattacks, PM Albanese urges AI safeguards",
+                "link": "https://www.thehindu.com/sci-tech/technology/australia-probes-criminal-links-to-cyberattacks-pm-albanese-urges-ai-safeguards/article71820828.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "‘Criminal elements’ behind wave of Australian cyberattacks, Albanese says",
+                "link": "https://www.scmp.com/news/asia/australasia/article/3378232/criminal-elements-behind-wave-australian-cyberattacks-albanese-says",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · South China Morning Post · The Hindu",
+          "sourceNames": [
+            "Al Jazeera",
+            "South China Morning Post",
+            "The Hindu"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Alibaba Group",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "QA",
+            "HK",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/12/16/australia-investigates-wave-of-cyberattacks-as-albanese-urges-ai-safeguards?traffic_source=rss",
+          "summary": "The attacks have forced Woolworths, Australia’s biggest grocer, to suspend online shopping services for more than a week, with no indication of when they will resume",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The attacks have forced Woolworths, Australia’s biggest grocer, to suspend online shopping services for more than a week, with no indication of when they will resume",
+            "The cyberattacks have disrupted operations at Australian businesses during the crucial Christmas shopping period, raising concerns about the economic impact, with the government and cybersecurity experts warning that advances in AI are intensifying the threat."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "“We think that the investigations that are taking place in Australia are about criminal elements, but our position is that there needs to be guardrails,” Mr. Albanese told reporters on the sidelines of the G20 summit in Florida.",
+              "U.S. President Donald Trump rejected global regulation of AI during the summit, although he said he would discuss potential safeguards with Chinese President Xi Jinping at a private dinner on Tuesday evening."
+            ],
+            [
+              "China and the U.S. are the world’s two leading AI powers, competing to develop increasingly sophisticated technology.",
+              "Asked whether Australia would seek safeguards from Beijing following reports that Chinese open-weight AI models may have been used in cyberattacks, Mr. Albanese said it was important to differentiate between the Chinese government and the AI models developed in China."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/16/australia-investigates-wave-of-cyberattacks-as-albanese-urges-ai-safeguards?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/asia/australasia/article/3378232/criminal-elements-behind-wave-australian-cyberattacks-albanese-says",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/16/961570a5-3eac-49ca-a6e8-d654fc7fd06d_5303a9c3.jpg?itok=RCOHzFTw&v=1797383366"
+            },
+            {
+              "link": "https://www.thehindu.com/sci-tech/technology/australia-probes-criminal-links-to-cyberattacks-pm-albanese-urges-ai-safeguards/article71820828.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/55j1n6/article71820833.ece/alternates/LANDSCAPE_1200/New_Zealand_Australia_Supermarket_Hack_12317.jpg"
+            }
+          ],
+          "published": "2026-12-16T06:40:21.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.9,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/asia/australasia/article/3378232/criminal-elements-behind-wave-australian-cyberattacks-albanese-says",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/16/961570a5-3eac-49ca-a6e8-d654fc7fd06d_5303a9c3.jpg?itok=RCOHzFTw&v=1797383366",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Australia investigates wave of cyberattacks as Albanese urges AI safeguards”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Zelenskiy says he would be willing to step down if Russia ends the war",
+          "display": "Zelenskiy says he would be willing to step down if Russia ends the war",
+          "original": "EXCLUSIVE: Zelenskiy says he would be willing to step down if Russia ends the war",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "EXCLUSIVE: Zelenskiy says he would be willing to step down if Russia ends the war",
+                "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdHFIRElraVBzOFRBeG5DNmdZNUZKeS1ScEhTaXB6N05lanN5ZXBncW52R1RoWTNOZmw0SUhDWEFSRUlHOHA3dk52NkRPYW5wUXVDSF9tcUx5XzNpd3FWTzF6M3kyQkdGYlpDNkNhTFRHSG1mNXlqRGQ5MmppaDAxbmZwTFpPRk9uYzgyTEJVTEVKM09JdE4yWnJyQWRLZUZ4NEU5bGVqVm9hQQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Ukraine’s Zelensky ready to step down if Russia stops the war",
+                "link": "https://www.straitstimes.com/world/europe/ukraines-zelensky-ready-to-step-down-if-russia-stops-the-war",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "France 24",
+                "title": "Zelensky says he is ready to step down if Russia ends the war",
+                "link": "https://www.france24.com/en/europe/20261215-zelensky-says-he-is-ready-to-step-down-if-russia-ends-the-war",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Straits Times states it as fact: “Ukraine’s Zelensky ready to step down if Russia stops the war”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · France 24 · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "France 24",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "FR",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "ZelenskyyUa",
+              "url": "https://x.com/ZelenskyyUa/status/2132941811324993910",
+              "page": "The Straits Times",
+              "whose": "other",
+              "video": false,
+              "likes": 8577,
+              "photos": 6,
+              "text": "At a time when American envoys Steve Witkoff and Jared Kushner are headed to our borders to support the prisoner exchange and give a greater boost to humanitarian efforts, the Russians are launching b",
+              "at": "2026-12-15T20:52:10.000Z"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdHFIRElraVBzOFRBeG5DNmdZNUZKeS1ScEhTaXB6N05lanN5ZXBncW52R1RoWTNOZmw0SUhDWEFSRUlHOHA3dk52NkRPYW5wUXVDSF9tcUx5XzNpd3FWTzF6M3kyQkdGYlpDNkNhTFRHSG1mNXlqRGQ5MmppaDAxbmZwTFpPRk9uYzgyTEJVTEVKM09JdE4yWnJyQWRLZUZ4NEU5bGVqVm9hQQ?oc=5",
+          "summary": "Zelensky’s five-year term officially ended in 2024, but Ukraine’s martial law forbids holding elections during wartime.",
+          "summaryFrom": "article",
+          "details": [
+            "Zelensky’s five-year term officially ended in 2024, but Ukraine’s martial law forbids holding elections during wartime.",
+            "Polls have found that Ukrainians do not want elections in wartime."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Putin, addressing a G20 leaders’ summit in Miami on Dec 14 via video link, said that Ukraine needed a legitimate government before any peace treaty could be signed in their conflict, which began with Russia’s full-scale invasion of Ukraine in February 2022.",
+              "Organising a vote would be extremely difficult because much of Ukraine’s territory is occupied and its population displaced."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdHFIRElraVBzOFRBeG5DNmdZNUZKeS1ScEhTaXB6N05lanN5ZXBncW52R1RoWTNOZmw0SUhDWEFSRUlHOHA3dk52NkRPYW5wUXVDSF9tcUx5XzNpd3FWTzF6M3kyQkdGYlpDNkNhTFRHSG1mNXlqRGQ5MmppaDAxbmZwTFpPRk9uYzgyTEJVTEVKM09JdE4yWnJyQWRLZUZ4NEU5bGVqVm9hQQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.france24.com/en/europe/20261215-zelensky-says-he-is-ready-to-step-down-if-russia-ends-the-war",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/eaa95fce-f8c9-11f1-9b43-c96e65c7c051/w:1024/p:16x9/2026-12-15T191711Z-416147303-RC2G8PADOJCP-RTRMADP-3-UKRAINE-CRISIS-ZELENSKIY.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/ukraines-zelensky-ready-to-step-down-if-russia-stops-the-war",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-16T02:35:52.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.75,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/europe/20261215-zelensky-says-he-is-ready-to-step-down-if-russia-ends-the-war",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/eaa95fce-f8c9-11f1-9b43-c96e65c7c051/w:1024/p:16x9/2026-12-15T191711Z-416147303-RC2G8PADOJCP-RTRMADP-3-UKRAINE-CRISIS-ZELENSKIY.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Zelenskiy says he would be willing to step down if Russia ends the war”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Firms linked to US-blacklisted Inspur shipped $4 billion in servers to ByteDance, records show",
+          "display": "Firms linked to US-blacklisted Inspur shipped $4 billion in servers to ByteDance, records show",
+          "original": "EXCLUSIVE: Firms linked to US-blacklisted Inspur shipped $4 billion in servers to ByteDance, records show",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "EXCLUSIVE: Firms linked to US-blacklisted Inspur shipped $4 billion in servers to ByteDance, records show",
+                "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaEJPNzhkaF9XWFFDQXQ0R1JBcDZPS0tudV9JOGZpcTJlLXRRb21jM1lmYWRsbFlXR1UxZUlFZjQ3czhnR3ZFOTFTdHdXQUdfMFVBQW56R1UySXJlNDJGVXk0cXBpcXhXWnQ5UFNhODJiOXhfRDB1SXNBdFByZHZhaENCanVJWE9nMFlMUThfMFNoSXFFMzdjdFNEX1dvREJWX3BtMkJ0dXVXX19JZHBBSEFTeGVmNUo3UlN4OEViZw?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Firms linked to US-blacklisted Inspur shipped $4 billion in servers to ByteDance, records show",
+                "link": "https://www.straitstimes.com/world/united-states/firms-linked-to-us-blacklisted-inspur-shipped-4-billion-in-servers-to-bytedance-records-show",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaEJPNzhkaF9XWFFDQXQ0R1JBcDZPS0tudV9JOGZpcTJlLXRRb21jM1lmYWRsbFlXR1UxZUlFZjQ3czhnR3ZFOTFTdHdXQUdfMFVBQW56R1UySXJlNDJGVXk0cXBpcXhXWnQ5UFNhODJiOXhfRDB1SXNBdFByZHZhaENCanVJWE9nMFlMUThfMFNoSXFFMzdjdFNEX1dvREJWX3BtMkJ0dXVXX19JZHBBSEFTeGVmNUo3UlN4OEViZw?oc=5",
+          "summary": "Inspur’s affiliates and companies with ownership ties continued supplying advanced equipment to China.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Inspur’s affiliates and companies with ownership ties continued supplying advanced equipment to China.",
+            "Most shipments took place in 2024 and 2025."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Washington blacklisted Inspur, one of China’s largest server makers, in 2023 to restrict its access to US technology over concerns about its role in China’s military modernisation.",
+              "US export licence approvals for companies linked to blacklisted entities could face scrutiny when US Commerce Secretary Howard Lutnick testifies on Dec 17, amid Nvidia’s disclosures of weaknesses in its compliance with US rules."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaEJPNzhkaF9XWFFDQXQ0R1JBcDZPS0tudV9JOGZpcTJlLXRRb21jM1lmYWRsbFlXR1UxZUlFZjQ3czhnR3ZFOTFTdHdXQUdfMFVBQW56R1UySXJlNDJGVXk0cXBpcXhXWnQ5UFNhODJiOXhfRDB1SXNBdFByZHZhaENCanVJWE9nMFlMUThfMFNoSXFFMzdjdFNEX1dvREJWX3BtMkJ0dXVXX19JZHBBSEFTeGVmNUo3UlN4OEViZw?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/firms-linked-to-us-blacklisted-inspur-shipped-4-billion-in-servers-to-bytedance-records-show",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-16T06:24:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.35,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/firms-linked-to-us-blacklisted-inspur-shipped-4-billion-in-servers-to-bytedance-records-show",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/341d800b24f51fa9c399bc20d1032bd595c15aec49180f0e8aa0215d635d8c6d?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Firms linked to US-blacklisted Inspur shipped $4 billion in servers to ByteDance, records show”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "G20 takeaways: A win for Russia, a warm welcome for Xi and little progress on AI",
+          "display": "G20 takeaways: A win for Russia, a warm welcome for Xi and little progress on AI",
+          "original": "G20 takeaways: A win for Russia, a warm welcome for Xi and little progress on AI",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "G20 takeaways: A win for Russia, a warm welcome for Xi and little progress on AI",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQU25kOXJEV2YzV2xzRGxqOVZBWjFIWUwyOE10VXo3TzdSY3JMMlRyOTRtZUNTTElmX0Z3amptdm4ybFhwaUZUeHh3SDFFbU9KVWg3UWl2cHRhU3ZsdzdKdTdpQ2lNVGEzaUpPYVR0RFdtd2R5c1pSNTk5RHNLX0EwNHpicENOaUxUYXlCbGtvcFF5dmFuck1ZQk1nYWJ4WDd5RnVFbGRxUXdFczNycFE?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Business Standard",
+                "title": "G20 takeaways: Russia's win, Xi's warm welcome and little progress on AI",
+                "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOQzYwQW5pZS1mRlZmSHR4cjFjSGxYekg3YlhpeVIyN2hYX2p0QzBVdXloR2hEdlh2LXlKaDVzdzNJTWFucDk0ZThCMmF3RS1FS19GTnJVSGdZUkgtUVNZdm9PZ05yQ2FPV1oyRElZbTVRTFV1aWV1SGVHM1M1SHlibU5IeHFDWENfdG5Xa2hvQVMzbzFiQ2tzbU45MlhrNEpPd3NpbC1UMUpXSTRCVlhBSjd6ei1oU3E1VEdhQ1RMT21kVThQck1oaTA3QzBJeTU50gHWAUFVX3lxTE9KS2J1TDhuamRRUGxJd2VyMVBpQW1VM3VLUXYzNVVyRHpNbDZFeDJDVlEtMllxSGVVR3Y4LWxEMk9QZXRZT1NNSERRZmJuSnNsLXI1dFNOS2REOXNHVmxsdjR1RzUwOUlmYjYyR3cwUHJGbWVEa3ZtMjBocWtGZk5keWM3TFhGYUtUWTZPZEI4TDlhZVpoUk5lbkh1SGxfS0VyYlZBQmJKZEM0N3JQM0FYMnhUckJCT0xUZ0xXSFcyWWl6UDdzbVoyWTM2WnBnV0NraHUwN3c?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Business Standard",
+          "sourceNames": [
+            "Reuters",
+            "Business Standard"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Business Standard Pvt Ltd"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQU25kOXJEV2YzV2xzRGxqOVZBWjFIWUwyOE10VXo3TzdSY3JMMlRyOTRtZUNTTElmX0Z3amptdm4ybFhwaUZUeHh3SDFFbU9KVWg3UWl2cHRhU3ZsdzdKdTdpQ2lNVGEzaUpPYVR0RFdtd2R5c1pSNTk5RHNLX0EwNHpicENOaUxUYXlCbGtvcFF5dmFuck1ZQk1nYWJ4WDd5RnVFbGRxUXdFczNycFE?oc=5",
+          "summary": "Russia took a diplomatic battering at this week's summit, but the Kremlin may be able to count it as a propaganda win",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Russia took a diplomatic battering at this week's summit, but the Kremlin may be able to count it as a propaganda win",
+            "US President Donald Trump hosted world leaders at his Florida golf resort for a second day on Tuesday, discussing artificial ??intelligence before meeting Chinese President Xi Jinping over dinner, their fourth meeting this year.",
+            "President Vladimir Putin did not travel to Florida but, at Trump's invitation, got something Moscow has long craved: a direct platform before the world's leading economies."
+          ],
+          "readFrom": "Business Standard",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQU25kOXJEV2YzV2xzRGxqOVZBWjFIWUwyOE10VXo3TzdSY3JMMlRyOTRtZUNTTElmX0Z3amptdm4ybFhwaUZUeHh3SDFFbU9KVWg3UWl2cHRhU3ZsdzdKdTdpQ2lNVGEzaUpPYVR0RFdtd2R5c1pSNTk5RHNLX0EwNHpicENOaUxUYXlCbGtvcFF5dmFuck1ZQk1nYWJ4WDd5RnVFbGRxUXdFczNycFE?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOQzYwQW5pZS1mRlZmSHR4cjFjSGxYekg3YlhpeVIyN2hYX2p0QzBVdXloR2hEdlh2LXlKaDVzdzNJTWFucDk0ZThCMmF3RS1FS19GTnJVSGdZUkgtUVNZdm9PZ05yQ2FPV1oyRElZbTVRTFV1aWV1SGVHM1M1SHlibU5IeHFDWENfdG5Xa2hvQVMzbzFiQ2tzbU45MlhrNEpPd3NpbC1UMUpXSTRCVlhBSjd6ei1oU3E1VEdhQ1RMT21kVThQck1oaTA3QzBJeTU50gHWAUFVX3lxTE9KS2J1TDhuamRRUGxJd2VyMVBpQW1VM3VLUXYzNVVyRHpNbDZFeDJDVlEtMllxSGVVR3Y4LWxEMk9QZXRZT1NNSERRZmJuSnNsLXI1dFNOS2REOXNHVmxsdjR1RzUwOUlmYjYyR3cwUHJGbWVEa3ZtMjBocWtGZk5keWM3TFhGYUtUWTZPZEI4TDlhZVpoUk5lbkh1SGxfS0VyYlZBQmJKZEM0N3JQM0FYMnhUckJCT0xUZ0xXSFcyWWl6UDdzbVoyWTM2WnBnV0NraHUwN3c?oc=5",
+              "source": "Business Standard",
+              "feedImage": null,
+              "article": "https://www.business-standard.com/world-news/g20-takeaways-russia-s-win-xi-s-warm-welcome-and-little-progress-on-ai-126121600125_1.html"
+            }
+          ],
+          "published": "2026-12-16T05:17:22.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: Business Standard",
+            "license": "publisher",
+            "pageUrl": "https://www.business-standard.com/world-news/g20-takeaways-russia-s-win-xi-s-warm-welcome-and-little-progress-on-ai-126121600125_1.html",
+            "query": "(the article)",
+            "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/16/thumb/fitandfill/1200X628/1797389619-2989.jpg",
+            "size": "1200×628",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “G20 takeaways: A win for Russia, a warm welcome for Xi and little progress on AI”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
+          "display": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
+          "original": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NPR",
+                "title": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
+                "link": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
+                "owner": "NPR (non-profit, member stations)",
+                "funding": "reader",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "AP News",
+                "title": "Russia and Ukraine say they've exchanged 500 prisoners from each side in the first stage of a swap",
+                "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOcTRXUDJhNmJSZHJCMXpRQkdwcjlrU3BBLWdjdXR4YjVzVFFtVDZ0NmhsVWhtRUdmaTZqOHF1eTV1MHFLdFM5eVFGdm9vM0QtTlQwUVBtRnlLZUpMNFRVWVVNNWRqYThkUTQ1N2VaTTRySWtwZlVPZXBfc0drT0ljWHlqWTBINFRIdVp3eWdMb3R0TFBLT2ptOWZuaFBYN19SLWc?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "Told only by American outlets (NPR, AP News) — no outlet from any other country is among the sources."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Ukraine, Russia to hold largest-ever prisoner swap over next two days",
+          "source": "AP News · NPR",
+          "sourceNames": [
+            "AP News",
+            "NPR"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "NPR (non-profit, member stations)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US"
+          ],
+          "fundings": [
+            "cooperative",
+            "reader"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
+          "summary": "The deal for the exchange came in the latest round of talks involving Russia, Ukraine and U.S. envoys in Abu Dhabi in November.",
+          "summaryFrom": "article",
+          "details": [
+            "The deal for the exchange came in the latest round of talks involving Russia, Ukraine and U.S. envoys in Abu Dhabi in November.",
+            "Its details were announced Dec. 11 after a call between Trump and Russian President Vladimir Putin.",
+            "Trump said his call with Putin finalized the exchange that will allow 3,404 prisoners — half from Russia and half from Ukraine — to return home."
+          ],
+          "readFrom": "NPR",
+          "more": [
+            [
+              "Trump's efforts to end the war so far have failed to yield a breakthrough, but both sides have engaged in a number of swaps over the past two years, as well as the repatriation of the bodies of soldiers killed in action.",
+              "Another former POW, Anatolii Ziornushko, 55, said he spent two years and two months in Russian captivity with a leg wound from the fighting in eastern Ukraine.",
+              "He said he plans to get treatment after returning home, where his wife, daughter and uncle are waiting for him."
+            ]
+          ],
+          "feedImage": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2000x1333+0+0/resize/2000x1333!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F1c%2F4b%2F750927b5432a8b1f5ed6e55c0f35%2Fap26349578843642.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOcTRXUDJhNmJSZHJCMXpRQkdwcjlrU3BBLWdjdXR4YjVzVFFtVDZ0NmhsVWhtRUdmaTZqOHF1eTV1MHFLdFM5eVFGdm9vM0QtTlQwUVBtRnlLZUpMNFRVWVVNNWRqYThkUTQ1N2VaTTRySWtwZlVPZXBfc0drT0ljWHlqWTBINFRIdVp3eWdMb3R0TFBLT2ptOWZuaFBYN19SLWc?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
+              "source": "NPR",
+              "feedImage": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2000x1333+0+0/resize/2000x1333!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F1c%2F4b%2F750927b5432a8b1f5ed6e55c0f35%2Fap26349578843642.jpg"
+            }
+          ],
+          "published": "2026-12-16T06:48:18.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/world/photo-world-6.jpg",
+            "credit": "Photo: NPR",
+            "license": "publisher",
+            "pageUrl": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
+            "query": "(the feed)",
+            "url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2000x1333+0+0/resize/2000x1333!/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F1c%2F4b%2F750927b5432a8b1f5ed6e55c0f35%2Fap26349578843642.jpg",
+            "size": "2000×1333",
+            "edge": 2000,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Russia and Ukraine say they've exchanged 500 prisoners from each side”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "US fires 2 air traffic controllers who left early on night of deadly LaGuardia crash",
+          "display": "US fires 2 air traffic controllers who left early on night of deadly LaGuardia crash",
+          "original": "US fires 2 air traffic controllers who left early on night of deadly LaGuardia crash",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "US fires 2 air traffic controllers who left early on night of deadly LaGuardia crash",
+                "link": "https://www.scmp.com/news/world/united-states-canada/article/3378242/us-fires-2-air-traffic-controllers-who-left-early-night-deadly-laguardia-crash",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "US fires six air traffic controllers for timecard fraud, including two in New York after deadly crash",
+                "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUC04QWRCSG5DakhqMTctV1BLbWRSQzBtdE1OamNYQzJmWnpqWmp4MlVLRHR4Z1VqNVc4VEp4VFlfbWhSdnhuc2RjcEV6a2RodXU0aTV3c21sQmg2Smw1OExGWFRaUHhoN3h2MGRqVGg5WlRzUjhQeTU1dUcyLVZlTlhXdDFZUjJLWm9pYUhaNTJCeTJNOF9uTk9ieEJlU0d3?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · South China Morning Post",
+          "sourceNames": [
+            "Reuters",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "HK"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/news/world/united-states-canada/article/3378242/us-fires-2-air-traffic-controllers-who-left-early-night-deadly-laguardia-crash",
+          "summary": "Two air traffic controllers have been fired for leaving the tower at New York’s LaGuardia Airport an hour early on the night that an Air Canada jet smashed into a fire truck crossing the runway, killing both pilots.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Two air traffic controllers have been fired for leaving the tower at New York’s LaGuardia Airport an hour early on the night that an Air Canada jet smashed into a fire truck crossing the runway, killing both pilots."
+          ],
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/16/e3a4368f-fe30-4977-bdd4-0a13a5b10d02_79f993b6.jpg?itok=A-APB6vn&v=1797390167",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUC04QWRCSG5DakhqMTctV1BLbWRSQzBtdE1OamNYQzJmWnpqWmp4MlVLRHR4Z1VqNVc4VEp4VFlfbWhSdnhuc2RjcEV6a2RodXU0aTV3c21sQmg2Smw1OExGWFRaUHhoN3h2MGRqVGg5WlRzUjhQeTU1dUcyLVZlTlhXdDFZUjJLWm9pYUhaNTJCeTJNOF9uTk9ieEJlU0d3?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/world/united-states-canada/article/3378242/us-fires-2-air-traffic-controllers-who-left-early-night-deadly-laguardia-crash",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/16/e3a4368f-fe30-4977-bdd4-0a13a5b10d02_79f993b6.jpg?itok=A-APB6vn&v=1797390167"
+            }
+          ],
+          "published": "2026-12-16T03:23:06.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "photo": {
+            "path": "work/photos/world/photo-world-7.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/united-states-canada/article/3378242/us-fires-2-air-traffic-controllers-who-left-early-night-deadly-laguardia-crash",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/16/e3a4368f-fe30-4977-bdd4-0a13a5b10d02_79f993b6.jpg?itok=A-APB6vn&v=1797390167",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US fires 2 air traffic controllers who left early on night of deadly LaGuardia crash”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Australia investigates wave of cyberattacks as Albanese urges AI safeguards",
+          "files": [
+            "data/editions/2026-12-16-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-16-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-16-midday/world/1/slide-3.jpg",
+            "data/editions/2026-12-16-midday/world/1/slide-4.jpg",
+            "data/editions/2026-12-16-midday/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Zelenskiy says he would be willing to step down if Russia ends the war",
+          "files": [
+            "data/editions/2026-12-16-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-16-midday/world/2/slide-2.jpg",
+            "data/editions/2026-12-16-midday/world/2/slide-3.jpg",
+            "data/editions/2026-12-16-midday/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Firms linked to US-blacklisted Inspur shipped $4 billion in servers to ByteDance, records show",
+          "files": [
+            "data/editions/2026-12-16-midday/world/3/slide-1.jpg",
+            "data/editions/2026-12-16-midday/world/3/slide-2.jpg",
+            "data/editions/2026-12-16-midday/world/3/slide-3.jpg",
+            "data/editions/2026-12-16-midday/world/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/world/3/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "G20 takeaways: A win for Russia, a warm welcome for Xi and little progress on AI",
+          "files": [
+            "data/editions/2026-12-16-midday/world/4/slide-1.jpg",
+            "data/editions/2026-12-16-midday/world/4/slide-2.jpg",
+            "data/editions/2026-12-16-midday/world/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/world/4/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
+          "files": [
+            "data/editions/2026-12-16-midday/world/5/slide-1.jpg",
+            "data/editions/2026-12-16-midday/world/5/slide-2.jpg",
+            "data/editions/2026-12-16-midday/world/5/slide-3.jpg",
+            "data/editions/2026-12-16-midday/world/5/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/world/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/world/5/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-6",
+          "story": "US fires 2 air traffic controllers who left early on night of deadly LaGuardia crash",
+          "files": [
+            "data/editions/2026-12-16-midday/world/6/slide-1.jpg",
+            "data/editions/2026-12-16-midday/world/6/slide-2.jpg",
+            "data/editions/2026-12-16-midday/world/6/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/world/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/world/6/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-world-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "IPL teams to sport retro jerseys to mark 20 years",
+          "display": "IPL teams to sport retro jerseys to mark 20 years",
+          "original": "IPL teams to sport retro jerseys to mark 20 years",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "IPL teams to sport retro jerseys to mark 20 years",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOR3F4Xy1DNzF6WUxiQ01VOVVuMmlJX3kteFU5ZTEwYy1qVEdyNUJ1Smd5bFlvcTJHZmpQcFN0T2FsZ2RXbXozTXVfSzNhdTFUUXI5Y0pSSUlvWXNzel9xLW1JeEVHLXEtZDhKN2RTR2w5Qk4zelhrZE5KaVd4QVp1WVMzcFlOSTAxemtoa1lnZFlYdDlsLXRKZWVIYldNTjF5Q0FKeTY3dlhIb1ZsdHfSAbMBQVVfeXFMTjZ0eGhkekFOUnlJVWwyb0tyMDNMQXZBcGtIcndMcnpRem9paGFreUkxQWtONS1EVTN5SVlVLWYwZUdXZWd2QVgwMS1SVHhXbjlvSjMwZ250MlVWcllOSEV5N09XbXZhQWxoMVZhUC1ubmlHcUJ3ODBqLXJnVldhSzBTaXpZcVF2Q0NiMDhMUzBQU2MxWHM3U2xWbV9lN01qc01uY2pOSjg3MVJqQmh6U1lMSlE?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "IPL 2027: Retro jerseys, home-and-away kits mooted for 20th season",
+                "link": "https://www.thehindu.com/sport/cricket/retro-jerseys-home-and-away-kits-mooted-for-ipls-20th-season/article71820998.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOR3F4Xy1DNzF6WUxiQ01VOVVuMmlJX3kteFU5ZTEwYy1qVEdyNUJ1Smd5bFlvcTJHZmpQcFN0T2FsZ2RXbXozTXVfSzNhdTFUUXI5Y0pSSUlvWXNzel9xLW1JeEVHLXEtZDhKN2RTR2w5Qk4zelhrZE5KaVd4QVp1WVMzcFlOSTAxemtoa1lnZFlYdDlsLXRKZWVIYldNTjF5Q0FKeTY3dlhIb1ZsdHfSAbMBQVVfeXFMTjZ0eGhkekFOUnlJVWwyb0tyMDNMQXZBcGtIcndMcnpRem9paGFreUkxQWtONS1EVTN5SVlVLWYwZUdXZWd2QVgwMS1SVHhXbjlvSjMwZ250MlVWcllOSEV5N09XbXZhQWxoMVZhUC1ubmlHcUJ3ODBqLXJnVldhSzBTaXpZcVF2Q0NiMDhMUzBQU2MxWHM3U2xWbV9lN01qc01uY2pOSjg3MVJqQmh6U1lMSlE?oc=5",
+          "summary": "At a meeting with the ten franchise officials on Tuesday, a day before the IPL mini-auction, it was suggested that teams sport home and away jerseys throughout the season in line with leading football tournaments.",
+          "summaryFrom": "article",
+          "details": [
+            "At a meeting with the ten franchise officials on Tuesday, a day before the IPL mini-auction, it was suggested that teams sport home and away jerseys throughout the season in line with leading football tournaments.",
+            "Teams like RCB, Gujarat Titans and Rajasthan Royals have experimented with different jerseys for select matches to promote a social message through their sponsors.",
+            "Doing so throughout the edition may encourage teams to keep the practice."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "For teams like Mumbai Indians, Chennai Super Kings, Kolkata Knight Riders, Royal Challengers Bengaluru, Delhi Capitals, Punjab Kings and Rajasthan Royals who have been there since the inception, older fans may relish getting a taste of nostalgia.",
+              "For the Gen Z generation, watching KKR play in black and gold again or Mumbai Indians in sky blue stripes may act as a dash of novelty.",
+              "The current sponsors would understandably get placement on the retro jerseys."
+            ],
+            [
+              "Mass activation celebrating 20 years of IPL would be seen in the lead-up to IPL 2027 which begins on March 27.",
+              "A documentary capturing the league's treasured moments will also be released."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/sport/cricket/retro-jerseys-home-and-away-kits-mooted-for-ipls-20th-season/article71820998.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/sport/cricket/ibi60l/article71821006.ece/alternates/LANDSCAPE_1200/IPLauction.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOR3F4Xy1DNzF6WUxiQ01VOVVuMmlJX3kteFU5ZTEwYy1qVEdyNUJ1Smd5bFlvcTJHZmpQcFN0T2FsZ2RXbXozTXVfSzNhdTFUUXI5Y0pSSUlvWXNzel9xLW1JeEVHLXEtZDhKN2RTR2w5Qk4zelhrZE5KaVd4QVp1WVMzcFlOSTAxemtoa1lnZFlYdDlsLXRKZWVIYldNTjF5Q0FKeTY3dlhIb1ZsdHfSAbMBQVVfeXFMTjZ0eGhkekFOUnlJVWwyb0tyMDNMQXZBcGtIcndMcnpRem9paGFreUkxQWtONS1EVTN5SVlVLWYwZUdXZWd2QVgwMS1SVHhXbjlvSjMwZ250MlVWcllOSEV5N09XbXZhQWxoMVZhUC1ubmlHcUJ3ODBqLXJnVldhSzBTaXpZcVF2Q0NiMDhMUzBQU2MxWHM3U2xWbV9lN01qc01uY2pOSjg3MVJqQmh6U1lMSlE?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null,
+              "article": "https://www.hindustantimes.com/cricket/ipl-teams-to-sport-retro-jerseys-to-mark-20-years-101797398173520.html"
+            }
+          ],
+          "published": "2026-12-16T05:22:17.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.9,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sport/cricket/retro-jerseys-home-and-away-kits-mooted-for-ipls-20th-season/article71820998.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/sport/cricket/ibi60l/article71821006.ece/alternates/LANDSCAPE_1200/IPLauction.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “IPL teams to sport retro jerseys to mark 20 years”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "IPL teams to sport retro jerseys to mark 20 years",
+          "files": [
+            "data/editions/2026-12-16-midday/sports/1/slide-1.jpg",
+            "data/editions/2026-12-16-midday/sports/1/slide-2.jpg",
+            "data/editions/2026-12-16-midday/sports/1/slide-3.jpg",
+            "data/editions/2026-12-16-midday/sports/1/slide-4.jpg",
+            "data/editions/2026-12-16-midday/sports/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/sports/1/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "Climate justice must begin with the rights of children",
+          "display": "Climate justice must begin with the rights of children",
+          "original": "Climate justice must begin with the rights of children",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Climate justice must begin with the rights of children",
+                "link": "https://www.thehindu.com/opinion/lead/climate-justice-must-begin-with-the-rights-of-children/article71819044.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu",
+          "sourceNames": [
+            "The Hindu"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.thehindu.com/opinion/lead/climate-justice-must-begin-with-the-rights-of-children/article71819044.ece",
+          "summary": "For India’s children, climate change is already here, constraining their opportunities to learn and grow",
+          "summaryFrom": "standfirst",
+          "details": [
+            "For India’s children, climate change is already here, constraining their opportunities to learn and grow",
+            "“Inheriting the climate: child rights, intergenerational equity and climate justice in India” was the theme of this year’s national conference organised by the National Human Rights Commission, on December 10, 2026, to mark Human Rights Day."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "India ranked 26 out of 163 countries in UNICEF’s Children’s Climate Risk Index (2021).",
+              "Children born in 2020 are projected to experience two to seven times more extreme weather events in their lifetime than those born in 1960.",
+              "Between 2016 and 2021, India recorded 6.7 million child displacements due to weather events."
+            ],
+            [
+              "Behind each of these numbers is a child whose need for care, health, nutrition, education, and a sense of security are disrupted."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/ghghhf/article71819060.ece/alternates/LANDSCAPE_1200/vjkvg-summer%201.JPG",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/opinion/lead/climate-justice-must-begin-with-the-rights-of-children/article71819044.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/ghghhf/article71819060.ece/alternates/LANDSCAPE_1200/vjkvg-summer%201.JPG"
+            }
+          ],
+          "published": "2026-12-16T04:12:52.000Z",
+          "topic": "tech",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.15,
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/opinion/lead/climate-justice-must-begin-with-the-rights-of-children/article71819044.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/ghghhf/article71819060.ece/alternates/LANDSCAPE_1200/vjkvg-summer%201.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Climate justice must begin with the rights of children”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "Climate justice must begin with the rights of children",
+          "files": [
+            "data/editions/2026-12-16-midday/science/1/slide-1.jpg",
+            "data/editions/2026-12-16-midday/science/1/slide-2.jpg",
+            "data/editions/2026-12-16-midday/science/1/slide-3.jpg",
+            "data/editions/2026-12-16-midday/science/1/slide-4.jpg",
+            "data/editions/2026-12-16-midday/science/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-midday/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-midday/science/1/alt.json",
+          "caption": "data/editions/2026-12-16-midday/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"No Birth Record Of CJP's Saurav Das Traced I…\" looks like a story you already posted today (“Mumbai Police Summon CJP Founder Abhijeet Dipke Over Shivaji Park Protest”). Posting it would be a second post about the same thing.",
+    "INDIA: \"Madras High Court grants bail to TVK MLA C A…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “District Collector sexual harassment case: Madras High Court grants bail to TVK MLA”.",
+    "INDIA: \"Madras High Court grants bail to TVK MLA C A…\" looks like a story you already posted today (“'Betrayal Of Divine Trust': P&H High Court Refuses To Suspend Gurmeet Ram Rahim's 20-Year Sentence In Rape Cases”). Posting it would be a second post about the same thing.",
+    "INDIA: \"Darjeeling: Gorkha activist calls for bandh …\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Gorkhaland activist on 15-day hunger strike calls indefinite bandh in Darjeeling; BJP opposes”.",
+    "INDIA: \"Winter Session: Govt May Push Bills On Remov…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Bill on removal of jailed PMs, Chief Ministers likely during Winter Session”.",
+    "INTERNATIONAL: \"Zelenskiy says he would be willing to step d…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Ukraine’s Zelensky ready to step down if Russia stops the war”.",
+    "INTERNATIONAL: \"Russia and Ukraine say they've exchanged 500…\" — Told only by American outlets (NPR, AP News) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: \"Russia and Ukraine say they've exchanged 500…\" looks like a story you already posted today (“Ukraine, Russia to hold largest-ever prisoner swap over next two days”). Posting it would be a second post about the same thing.",
+    "SCIENCE & HEALTH: \"Climate justice must begin with the rights o…\" has only ONE newsroom behind it.",
+    "Feeds that failed: gnews-nation: HTTP 429; moneycontrol: answered, with no stories in it",
+    "17 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
