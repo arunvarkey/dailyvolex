@@ -2794,21 +2794,14 @@
           "tier": "lead",
           "score": 17.7,
           "addedAt": "2026-12-16T16:02:40.917Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-20.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/india-news/in-big-assam-mystery-man-found-dead-with-rs-1-5-crore-cheque-in-pocket-12473824#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2022-11/oot8t25k_police-generic_625x300_07_November_22.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Man Found Dead Near Guwahati Railway Station, Police Recover Rs 1.5 Crore Cheque From Pocket”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Man Found Dead Near Guwahati Railway Station, Police Recover Rs 1.5 Crore Cheque From Pocket”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "'WILL RUN' plate lands jailed actor Darshan's son in legal trouble",
@@ -3062,7 +3055,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “RTI cannot be used to access sensitive prosecution records during pending trial: Supreme Court”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “RTI cannot be used to access sensitive prosecution records during pending trial: Supreme Court”. The card carries the photograph published with the report.",
+          "withdrawn": "the second report is about another case: one newsroom"
         },
         {
           "headline": "Bengal CM Adhikari announces education reforms, says students will get tabs instead of mobiles",
@@ -3182,7 +3176,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengal CM Adhikari announces education reforms, says students will get tabs instead of mobiles”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengal CM Adhikari announces education reforms, says students will get tabs instead of mobiles”. The card carries the photograph published with the report.",
+          "withdrawn": "a chief minister's announcements and attacks: a politician's talk"
         }
       ],
       "posts": [
@@ -3411,42 +3406,6 @@
           "cover": "data/editions/2026-12-16-evening/india/20/slide-1.jpg",
           "alts": "data/editions/2026-12-16-evening/india/20/alt.json",
           "caption": "data/editions/2026-12-16-evening/caption-india-20.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-21",
-          "story": "RTI cannot be used to access sensitive prosecution records during pending trial: Supreme Court",
-          "files": [
-            "data/editions/2026-12-16-evening/india/21/slide-1.jpg",
-            "data/editions/2026-12-16-evening/india/21/slide-2.jpg",
-            "data/editions/2026-12-16-evening/india/21/slide-3.jpg",
-            "data/editions/2026-12-16-evening/india/21/slide-4.jpg",
-            "data/editions/2026-12-16-evening/india/21/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-evening/india/21/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-evening/india/21/alt.json",
-          "caption": "data/editions/2026-12-16-evening/caption-india-21.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-22",
-          "story": "Bengal CM Adhikari announces education reforms, says students will get tabs instead of mobiles",
-          "files": [
-            "data/editions/2026-12-16-evening/india/22/slide-1.jpg",
-            "data/editions/2026-12-16-evening/india/22/slide-2.jpg",
-            "data/editions/2026-12-16-evening/india/22/slide-3.jpg",
-            "data/editions/2026-12-16-evening/india/22/slide-4.jpg",
-            "data/editions/2026-12-16-evening/india/22/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-evening/india/22/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-evening/india/22/alt.json",
-          "caption": "data/editions/2026-12-16-evening/caption-india-22.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -4311,7 +4270,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Erdogan says Turkey in talks with Indonesia, Russia over defences that it aims to offload”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Erdogan says Turkey in talks with Indonesia, Russia over defences that it aims to offload”. The card carries the photograph published with the report.",
+          "withdrawn": "a politician's talk"
         },
         {
           "headline": "Israeli military ‘inadvertently’ fires on UN facility in southern Syria",
@@ -4430,21 +4390,14 @@
           "score": 8.55,
           "addedAt": "2026-12-16T16:02:40.917Z",
           "articlePhotoError": "Reuters: the article declares no picture",
-          "photo": {
-            "path": "work/photos/world/photo-world-9.jpg",
-            "credit": "Photo: Al Jazeera",
-            "license": "publisher",
-            "pageUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/16/israeli-military-inadvertently-fires-on-un-facility-in-southern-syria-2?traffic_source=rss",
-            "query": "(the article)",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1797435726.jpg?resize=1920%2C1080&quality=80",
-            "size": "1920×1080",
-            "edge": 1920,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Israeli military ‘inadvertently’ fires on UN facility in southern Syria”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Israeli military ‘inadvertently’ fires on UN facility in southern Syria”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         }
       ],
       "posts": [
@@ -4480,22 +4433,6 @@
           "cover": "data/editions/2026-12-16-evening/world/4/slide-1.jpg",
           "alts": "data/editions/2026-12-16-evening/world/4/alt.json",
           "caption": "data/editions/2026-12-16-evening/caption-world-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-7",
-          "story": "Erdogan says Turkey in talks with Indonesia, Russia over defences that it aims to offload",
-          "files": [
-            "data/editions/2026-12-16-evening/world/7/slide-1.jpg",
-            "data/editions/2026-12-16-evening/world/7/slide-2.jpg",
-            "data/editions/2026-12-16-evening/world/7/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-evening/world/7/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-evening/world/7/alt.json",
-          "caption": "data/editions/2026-12-16-evening/caption-world-7.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -4960,7 +4897,7 @@
           "shareReasons": [],
           "link": "https://www.theguardian.com/business/2026/dec/16/the-range-homebase-and-wilko-hit-by-cybersecurity-incident",
           "summary": "The parent company of the High Street retailers said an unauthorised third party accessed its systems.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "The parent company of the High Street retailers said an unauthorised third party accessed its systems.",
             "The personal information affected depends on which retailer customers shopped with, but includes names, address, and some card payment details.",
@@ -4970,8 +4907,7 @@
           "more": [
             [
               "CDS Superstores apologised for the breach and \"for the concern it may cause\".",
-              "It said it \"immediately shut down the affected systems and blocked the unauthorised access\" and brought in cyber security specialists to investigate after it discovered the breach.",
-              "Below are personal details which the parent company said may have been compromised."
+              "It said it \"immediately shut down the affected systems and blocked the unauthorised access\" and brought in cyber security specialists to investigate after it discovered the breach."
             ],
             [
               "CDS said stored passwords were encrypted but despite the encryption protection, it has advised customers to change passwords as soon as possible as a precautionary measure.",
@@ -4997,21 +4933,14 @@
           "tier": "notable",
           "score": 8.4,
           "addedAt": "2026-12-16T16:02:40.917Z",
-          "photo": {
-            "path": "work/photos/business/photo-business-5.jpg",
-            "credit": "Photo: BBC News",
-            "license": "publisher",
-            "pageUrl": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_medium=RSS&at_campaign=rss",
-            "query": "(the feed)",
-            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/6c3c/live/eae80360-f936-11f1-a6e4-e9bb739c70df.jpg",
-            "size": "1024×575",
-            "edge": 1024,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “The Range, Homebase and Wilko hit by ‘cybersecurity incident’”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “The Range, Homebase and Wilko hit by ‘cybersecurity incident’”.",
+          "revised": 2,
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
@@ -6373,20 +6302,22 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"Delhi HC seeks stand of CJP legal head Ratna…\" looks like a story you already posted today (“No Birth Record Of CJP's Saurav Das Traced In Puducherry: Passport Office Tells Delhi HC”). Posting it would be a second post about the same thing.",
     "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"'WILL RUN' plate lands jailed actor Darshan'…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Jailed Kannada actor Darshan's son rides bike with ‘Will Run’ plate, under Bengaluru Police scrutiny”.",
-    "INDIA: \"RTI cannot be used to access sensitive prose…\" looks like a story you already posted today (“Supreme Court Dismisses Fresh Challenge To 42nd Amendment Inserting 'Secular' & 'Socialist' In Constitution's Preamble”). Posting it would be a second post about the same thing.",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: \"Israeli military ‘inadvertently’ fires on UN…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Israeli military strike kills two UN peacekeepers at a UN facility in Syria, Israeli media reports”.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "BUSINESS: \"Woolworths says online shopping won’t return…\" — The second card says “exposed” — a verdict on the event. It is the outlet’s word.",
     "BUSINESS: \"Woolworths says online shopping won’t return…\" — The headline keeps this as somebody’s account; Reuters states it as fact: “Cyberattack-hit Woolworths won't resume online shopping until New Year”.",
+    "BUSINESS: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"Nvidia chips worth US$200 million found in s…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
     "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SCIENCE & HEALTH: \"Health board fined more than £100,000 over c…\" has only ONE newsroom behind it.",
     "Feeds that failed: gnews-nation: HTTP 429; pti: HTTP 429; newslaundry: answered, with no stories in it",
-    "21 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "15 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-16T15:25:03.439Z",
+  "revisedAt": "2026-12-16T16:24:35.522Z",
   "checkedAt": "2026-12-16T15:02:39.983Z",
   "toppedAt": "2026-12-16T16:02:40.917Z"
 }
