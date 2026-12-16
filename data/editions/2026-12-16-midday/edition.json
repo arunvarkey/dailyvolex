@@ -2128,7 +2128,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “BMWs, chocolates, wines & more: What could get cheaper in India after EU trade deal”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “BMWs, chocolates, wines & more: What could get cheaper in India after EU trade deal”. The card carries the photograph published with the report.",
+          "withdrawn": "a guess at what may get cheaper, before the deal is signed"
         },
         {
           "headline": "Vijay Diwas: 55 years on, memories of fallen comrades remain etched in veteran’s heart",
@@ -2253,7 +2254,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Vijay Diwas: 55 years on, memories of fallen comrades remain etched in veteran’s heart”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Vijay Diwas: 55 years on, memories of fallen comrades remain etched in veteran’s heart”. The card carries the photograph published with the report.",
+          "withdrawn": "a feature, from one newsroom; its first line is a page's code"
         },
         {
           "headline": "J&K Woman Called For 'Job Interview' At 5-Star Delhi Hotel, Then Raped",
@@ -2360,21 +2362,14 @@
           "tier": "notable",
           "score": 8.8,
           "addedAt": "2026-12-16T09:01:38.589Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-17.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/india-news/jammu-and-kashmir-woman-called-for-job-interview-at-5-star-delhi-hotel-then-raped-12471214#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-11/uu0ej4dc_delhi-police-generic_625x300_20_November_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “J&K Woman Called For 'Job Interview' At 5-Star Delhi Hotel, Then Raped”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “J&K Woman Called For 'Job Interview' At 5-Star Delhi Hotel, Then Raped”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "My priority is to address people's problems, not political gains: HD Kumaraswamy",
@@ -2493,7 +2488,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “My priority is to address people's problems, not political gains: HD Kumaraswamy”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “My priority is to address people's problems, not political gains: HD Kumaraswamy”. The card carries the photograph published with the report.",
+          "withdrawn": "a politician's talk"
         }
       ],
       "posts": [
@@ -2655,40 +2651,6 @@
         },
         {
           "kind": "carousel",
-          "id": "india-14",
-          "story": "BMWs, chocolates, wines & more: What could get cheaper in India after EU trade deal",
-          "files": [
-            "data/editions/2026-12-16-midday/india/14/slide-1.jpg",
-            "data/editions/2026-12-16-midday/india/14/slide-2.jpg",
-            "data/editions/2026-12-16-midday/india/14/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/india/14/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/india/14/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-india-14.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-15",
-          "story": "Vijay Diwas: 55 years on, memories of fallen comrades remain etched in veteran’s heart",
-          "files": [
-            "data/editions/2026-12-16-midday/india/15/slide-1.jpg",
-            "data/editions/2026-12-16-midday/india/15/slide-2.jpg",
-            "data/editions/2026-12-16-midday/india/15/slide-3.jpg",
-            "data/editions/2026-12-16-midday/india/15/slide-4.jpg",
-            "data/editions/2026-12-16-midday/india/15/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/india/15/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/india/15/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-india-15.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-16",
           "story": "J&K Woman Called For 'Job Interview' At 5-Star Delhi Hotel, Then Raped",
           "files": [
@@ -2701,24 +2663,6 @@
           "cover": "data/editions/2026-12-16-midday/india/16/slide-1.jpg",
           "alts": "data/editions/2026-12-16-midday/india/16/alt.json",
           "caption": "data/editions/2026-12-16-midday/caption-india-16.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-17",
-          "story": "My priority is to address people's problems, not political gains: HD Kumaraswamy",
-          "files": [
-            "data/editions/2026-12-16-midday/india/17/slide-1.jpg",
-            "data/editions/2026-12-16-midday/india/17/slide-2.jpg",
-            "data/editions/2026-12-16-midday/india/17/slide-3.jpg",
-            "data/editions/2026-12-16-midday/india/17/slide-4.jpg",
-            "data/editions/2026-12-16-midday/india/17/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/india/17/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/india/17/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-india-17.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -3668,7 +3612,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says ‘friendship’ with Putin helped avert ‘WW3’ after leaked UK memo calls ties ‘blocker’ to Ukraine peace”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says ‘friendship’ with Putin helped avert ‘WW3’ after leaked UK memo calls ties ‘blocker’ to Ukraine peace”.",
+          "withdrawn": "a politician's talk"
         }
       ],
       "posts": [
@@ -3736,24 +3681,6 @@
           "cover": "data/editions/2026-12-16-midday/world/6/slide-1.jpg",
           "alts": "data/editions/2026-12-16-midday/world/6/alt.json",
           "caption": "data/editions/2026-12-16-midday/caption-world-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-7",
-          "story": "Trump says ‘friendship’ with Putin helped avert ‘WW3’ after leaked UK memo calls ties ‘blocker’ to Ukraine peace",
-          "files": [
-            "data/editions/2026-12-16-midday/world/7/slide-1.jpg",
-            "data/editions/2026-12-16-midday/world/7/slide-2.jpg",
-            "data/editions/2026-12-16-midday/world/7/slide-3.jpg",
-            "data/editions/2026-12-16-midday/world/7/slide-4.jpg",
-            "data/editions/2026-12-16-midday/world/7/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/world/7/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/world/7/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-world-7.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -4484,7 +4411,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “From classrooms to research labs: IIT Roorkee alumni pledge ₹20 crore for future generations”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “From classrooms to research labs: IIT Roorkee alumni pledge ₹20 crore for future generations”. The card carries the photograph published with the report.",
+          "withdrawn": "an institute's own press release, from one newsroom; one line is about another institute"
         }
       ],
       "posts": [
@@ -4501,24 +4429,6 @@
           "cover": "data/editions/2026-12-16-midday/science/2/slide-1.jpg",
           "alts": "data/editions/2026-12-16-midday/science/2/alt.json",
           "caption": "data/editions/2026-12-16-midday/caption-science-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "science-3",
-          "story": "From classrooms to research labs: IIT Roorkee alumni pledge ₹20 crore for future generations",
-          "files": [
-            "data/editions/2026-12-16-midday/science/3/slide-1.jpg",
-            "data/editions/2026-12-16-midday/science/3/slide-2.jpg",
-            "data/editions/2026-12-16-midday/science/3/slide-3.jpg",
-            "data/editions/2026-12-16-midday/science/3/slide-4.jpg",
-            "data/editions/2026-12-16-midday/science/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-16-midday/science/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-16-midday/science/3/alt.json",
-          "caption": "data/editions/2026-12-16-midday/caption-science-3.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -4727,7 +4637,7 @@
           "passOn": true,
           "link": "https://www.thehindu.com/news/national/telangana/telangana-oocyte-racket-probe-671-crore-transactions-traced-associate-accused-of-helping-prime-suspect-escape/article71819774.ece",
           "summary": "Malkajgiri Commissioner of Police B Sumathi said the investigation was progressing on multiple fronts, with a particular focus on financial transactions, digital evidence and suspected intermediaries involved in the alleged racket.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Malkajgiri Commissioner of Police B Sumathi said the investigation was progressing on multiple fronts, with a particular focus on financial transactions, digital evidence and suspected intermediaries involved in the alleged racket.",
             "Investigators probing the illegal oocyte donor recruitment and human trafficking network have traced around ₹6.71 crore in financial transactions between an arrested associate and absconding accused Gedela Surya Kiran over five years."
@@ -4736,8 +4646,7 @@
           "more": [
             [
               "In the Saroornagar police station cases, Telukuntla Sridhar, arrested on December 7, was taken into police custody for two days on December 12 and 13 for questioning about his financial dealings with Surya Kiran, a director of Sadguru Healthcare Services Pvt.",
-              "Verification of the HDFC Bank accounts of Sridhar at Hitech City and Surya Kiran at Jubilee Hills revealed around 18 transactions amounting to ₹6.71 crore over five years, police said.",
-              "During the meeting, Sridhar advised Surya Kiran to evade arrest."
+              "Verification of the HDFC Bank accounts of Sridhar at Hitech City and Surya Kiran at Jubilee Hills revealed around 18 transactions amounting to ₹6.71 crore over five years, police said."
             ],
             [
               "The investigation found that Sridhar had provided substantial financial assistance to Surya Kiran despite being aware of the illegal oocyte recruitment activities.",
@@ -4764,21 +4673,14 @@
           "tier": "notable",
           "score": 9.8,
           "addedAt": "2026-12-16T09:01:38.589Z",
-          "photo": {
-            "path": "work/photos/tech/photo-tech-2.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/india-news/rs-6-71-crore-transactions-telangana-human-egg-trafficking-probe-widens-12471613#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2019-04/h5v7nfl8_ivf-generic_625x300_13_April_19.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Telangana oocyte racket probe: ₹6.71 crore transactions traced; associate accused of helping prime suspect escape”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Telangana oocyte racket probe: ₹6.71 crore transactions traced; associate accused of helping prime suspect escape”.",
+          "revised": 2,
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
@@ -4813,25 +4715,21 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"Delhi SIR: Supreme Court extends enumeration…\" — The headline keeps this as somebody’s account; LiveLaw states it as fact: “Delhi SIR | Supreme Court Asks ECI To Extend Deadline To Submit Enumeration Forms To December 31, Final…”.",
     "INDIA: no photo — no picture — the owner’s choice",
-    "INDIA: \"BMWs, chocolates, wines & more: What could g…\" — The headline states this as fact; News18 reports it as somebody’s claim: “India-EU Trade Deal: From Mercedes-Benz Cars To Olive Oil, What Could Get Cheaper?”.",
-    "INDIA: \"Vijay Diwas: 55 years on, memories of fallen…\" — The headline keeps this as somebody’s account; Manorama Yearbook states it as fact: “India marks 55th anniversary of Vijay Diwas”.",
     "INDIA: \"J&K Woman Called For 'Job Interview' At 5-St…\" — The headline keeps this as somebody’s account; News18 states it as fact: “30-Year-Old Woman From Srinagar Raped At Delhi Hotel On Pretext Of Job Interview, Businessman Arrested”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Russia and Ukraine say they've exchanged 500…\" — Told only by American outlets (NPR, AP News) — no outlet from any other country is among the sources.",
     "INTERNATIONAL: \"Russia and Ukraine say they've exchanged 500…\" looks like a story you already posted today (“Ukraine, Russia to hold largest-ever prisoner swap over next two days”). Posting it would be a second post about the same thing.",
     "INTERNATIONAL: \"Burnham floats US$191 fee on all UK househol…\" — The second card says “so-called” — a label, not a description. It is the outlet’s word.",
-    "INTERNATIONAL: \"Trump says ‘friendship’ with Putin helped av…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Trump defends ‘friendship’ with Putin after UK envoy’s leaked memo calls it a ‘blocker’ to Ukraine peace”.",
-    "INTERNATIONAL: \"Trump says ‘friendship’ with Putin helped av…\" — Told only by Indian outlets (The Indian Express, Hindustan Times) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SPORTS: \"'I suffered a lot' - Khelif wins on boxing r…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Algeria’s Olympic boxing champ Khelif wins first fight as a pro”.",
     "SCIENCE & HEALTH: \"Gaganyaan: ISRO conducts new test to validat…\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: no photo — no picture — the owner’s choice",
-    "SCIENCE & HEALTH: \"From classrooms to research labs: IIT Roorke…\" has only ONE newsroom behind it.",
     "BUSINESS: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"Telangana oocyte racket probe: ₹6.71 crore t…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Rs 6.71 Crore Transactions: Telangana Human Egg Trafficking Probe Widens”.",
+    "TECHNOLOGY: no photo — no picture — the owner’s choice",
     "Feeds that failed: gnews-nation: HTTP 429; moneycontrol: answered, with no stories in it",
-    "18 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "12 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-16T09:01:38.589Z",
-  "revisedAt": "2026-12-16T08:08:48.819Z",
+  "revisedAt": "2026-12-16T09:24:25.847Z",
   "checkedAt": "2026-12-16T08:02:18.657Z"
 }
