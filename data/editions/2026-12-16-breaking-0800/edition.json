@@ -1,0 +1,493 @@
+{
+  "id": "2026-12-16-breaking-0800",
+  "kind": "breaking",
+  "builtAt": "2026-12-16T08:00:35.406Z",
+  "pool": 2023,
+  "feedErrors": [],
+  "refusals": {
+    "read": 2023,
+    "published": 1,
+    "refused": 1713,
+    "consideredNotChosen": 309,
+    "byRule": {
+      "older than the window": {
+        "count": 1629,
+        "samples": [
+          {
+            "title": "Trump closes G20 summit saying Putin wants a deal, but Zelensky does not",
+            "source": "BBC News"
+          },
+          {
+            "title": "G20 exposes rifts between Trump and allies on Russia",
+            "source": "BBC News"
+          },
+          {
+            "title": "Russia and Ukraine begin largest prisoner exchange of the war",
+            "source": "BBC News"
+          },
+          {
+            "title": "Point at which humans can no longer keep pace with AI has begun, Anthropic says",
+            "source": "BBC News"
+          },
+          {
+            "title": "AfD premier plans office to organise 'remigration' from eastern German state",
+            "source": "BBC News"
+          },
+          {
+            "title": "Seeing Leonardo da Vinci's Last Supper to get easier - but more expensive",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump agrees to answer questions under oath in BBC defamation lawsuit",
+            "source": "BBC News"
+          },
+          {
+            "title": "Israel and EU's top diplomats promise to repair strained relations",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 49,
+        "samples": [
+          {
+            "title": "NCAA College Basketball Rankings: AP Top 25 Basketball Poll",
+            "source": "AP News"
+          },
+          {
+            "title": "Nvidia CEO Jensen Huang acknowledges more affairs: NYT",
+            "source": "France 24"
+          },
+          {
+            "title": "How smuggling Nvidia chips into China actually works",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Russian FM Lavrov hails ‘friendly’ G20 dinner conversations with US officials",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Philippines’ Sara Duterte ‘at peace’ ahead of impeachment verdict",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Nearly 6,000 complaints of human rights violations went unheard in Andhra Pradesh for two years: IJR",
+            "source": "The Hindu"
+          },
+          {
+            "title": "President, PM Modi, Rajnath Singh pay homage to 1971 war heroes on Vijay Diwas",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Andhra Pradesh data centres designed for clean air: Lokesh on MIT study of pollution seen from space",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "Australia cyber-attacks: what we know so far about the wave of data breaches",
+            "source": "The Guardian"
+          },
+          {
+            "title": "French far-right party to attend Holocaust survivor’s tribute, defying family's wishes",
+            "source": "France 24"
+          },
+          {
+            "title": "PM Modi four-nation tour LIVE: PM heads to Brussels after concluding U.S. visit",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Bengal mine explosion LIVE updates: Death toll rises to 18; families allege lack of clarity on rescue operations",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Telangana SAFE initiates action against 140 medical shops over illegal sale of abortion kits",
+            "source": "The Hindu"
+          },
+          {
+            "title": "‘Fruitful Conversation’: PM Modi Reacts To Giorgia Meloni’s ‘Strong Bond’ Post From G20 Summit",
+            "source": "News18"
+          },
+          {
+            "title": "Asansol Coal Mine Blast Live Updates: 18 Bodies Recovered From Mine As Rescue Ops Continue, Indian Army Joins Efforts",
+            "source": "News18"
+          },
+          {
+            "title": "Bengal mine explosion LIVE updates: Death toll rises to 18; families allege lack of clarity on rescue operations",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "G20 Doral Declaration",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "UP Zamindari Abolition Act",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Credibila Launches Next-Gen Website",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Law",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Middle East",
+            "source": "MUFG Research"
+          },
+          {
+            "title": "When will IPL 2027 start?",
+            "source": "Olympics"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Should AI be shaped by faith?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Burnham unsure if UK should rejoin EU given unpredictable change in Europe",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Analysis-China Enters 2027 With Upper Hand as US Trade Tensions Rumble On",
+            "source": "U.S. News & World Report"
+          },
+          {
+            "title": "Opinion: Opinion | The Right Cancels In Kolkata, The Left In Kerala. What's The Difference?",
+            "source": "NDTV"
+          },
+          {
+            "title": "Knowledge Nugget | What does the UN High Seas Treaty ratified by India mean?",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Rethinking Apparel Supply Chains: Why Agility, Supplier Partnerships & Technology Matter",
+            "source": "Logistics Insider"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "News On AIR | December 16, 2026 12:01 PM",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Sonu Sood Named PETA India’s Person of the Year 2026",
+            "source": "PETA India"
+          },
+          {
+            "title": "Government to propose £150 fee on all households to fund BBC",
+            "source": "BBC News"
+          },
+          {
+            "title": "Government to propose £150 fee on all households to fund BBC",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Ekta Kapoor office firing: Police seize bike allegedly used in firing, Bishnoi gang claims responsibility",
+            "source": "Mint"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Rentomojo, UltraTech Cement among 5 stocks on Motilal Oswal's radar. Check target price",
+            "source": "Economic Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 31,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 5,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 29,
+    "newslaundry": 2,
+    "altnews": 10,
+    "gnews-wire": 32,
+    "gnews-newsminute": 13,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 20,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 21,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Pathirana becomes most expensive player in IPL auction history",
+          "display": "Pathirana becomes most expensive player in IPL auction history",
+          "original": "Pathirana becomes most expensive player in IPL auction history",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "ESPNcricinfo",
+                "title": "Pathirana becomes most expensive player in IPL auction history",
+                "link": "https://www.cricinfo.com/ci/content/story/1567177.html?ex_cid=OTC-RSS",
+                "owner": "The Walt Disney Company (ESPN)",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Gulf News",
+                "title": "His mother once burnt his cricket bat, now Matheesha Pathirana is the most expensive player in IPL history",
+                "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZGRidEJHdjY1OUVMTDNITXBUWHV1SkFvWmRlU2VhZ2pyUHJ2bTFSYVEweFFGSTM3NnVtS1F6TWNTbXJDaVB4R1dta0VSZ1dDM1RHeHc3ZExLQ2tjck8yYmlzVlhSQ0JJZjRwblJ2UXJkRHY5VE5tRkFBc3cyMzhTUFY5dTFhUUxTNWIwUEJHa2NoN1h1RnVhMGVxeVZvN0hrZUJTLWpjMjJFQ0RwallNTE1melh3MW41X1ZmVlZGTF9nRjlZNjRKWXBYTTVoRHNhXzlPdFNsS3FaYXFNS2tvSDktVnBvRzA4ejVod9IBggJBVV95cUxOV1ZCT3JuSUlzSTQ4RlFfNTBtX2pBYVZJZTg4aTRZd3FhaUJlN0d0WmlBTDZReFlMUk5ubnZVSUE3X2d6aU5aZVdBLUpDdWtFeVk2MW14MnY3UzJEVkdBSTczZlE4dnpHcy1hZTF5UXJyMzZLSWMwc3h2d0R0RXZOdDVVVkQydzNhMnk1QnA5YnlLSkJkTm5UZnhPRk9LNFhLMkdueDFuSWpsTjIwWnNhcGxHZmp4YWRmeUFWcFQ1VG1oZjZZNC13V3BHREZkcXZEcUYzYXZZZnp2WllDS2sxdUZuZ0J6cFN2d1FRV2xDWmRYeldjUTVYMVR0TDZaREJnS2c?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Matheesa Pathirana becomes most expensive signing in IPL history as Mumbai Indians bag him for ₹28 crore",
+                "link": "https://www.thehindu.com/sport/cricket/ipl-auction-2027-matheesa-pathirana-mumbai-indians-record-bid-most-expensive/article71821527.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ANI News",
+                "title": "Matheesha Pathirana becomes most expensive player in IPL history with Rs 28 crore deal with MI",
+                "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNNk16dEFZZDdUWWxRVjY3MGZtR3pDd2VJUG83M2VoQnB6aHM5ZW9Db0tKVlV3eFpCdlBGQlVERm15cS1mZTdiVUxWaFRncHExZ2xZR2JzMEdtMlF2eDJTQnNkNlN1QXdoaVd5QmNqQmFveU5oT3JBbWVrUndESERLU01vbTBSb3VrQ0NWWkpUQkwwMVFLTk9WRFl0QnMzYTE3eERxU0V2MHYzN1VHMlBBSXdnMG5jTUx5a1VsdjVQQmN6ek1SbDFLbUJFRW14bVFUOHlFd3RuU05OYXdaUnZuSWNpUDlZVDg?oc=5",
+                "owner": "ANI Media Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Yahoo Sports",
+                "title": "Most expensive IPL players ever: Full year-by-year list as Matheesha Pathirana leads with ₹28 crore record",
+                "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSDYyUUZmSUJVMUFaYlJsY05jeFhQd1ZDNlJ6dEdRTXBrMERQVjc3NVd5X19rUm1uaGZ1djZsdzE4SWtfOGlNNnlzcGptNy1uWXd4UmdoQS1LcDVWUGR1eUJRanZSQkotSmRiUWtRdUV6QXJtNG1BTlo1RDN1ZHNsck5kS3lRZFRIUk9OQUZqOEJ3UQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ESPNcricinfo · The Hindu · Yahoo Sports",
+          "sourceNames": [
+            "ESPNcricinfo",
+            "The Hindu",
+            "Yahoo Sports",
+            "Gulf News",
+            "ANI News"
+          ],
+          "corroboration": 5,
+          "republishers": [],
+          "owners": [
+            "The Walt Disney Company (ESPN)",
+            "The Hindu Group (family-held)",
+            "ANI Media Pvt Ltd"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.cricinfo.com/ci/content/story/1567177.html?ex_cid=OTC-RSS",
+          "summary": "The 23-year-old, bought by Kolkata Knight Riders (KKR) for ₹18 crore last time, surpassed Indian wicketkeeping batter Rishabh Pant’s record",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The 23-year-old, bought by Kolkata Knight Riders (KKR) for ₹18 crore last time, surpassed Indian wicketkeeping batter Rishabh Pant’s record",
+            "His price is ₹1 crore more than what Lucknow Super Giants spent to secure Pant’s services a couple of years ago.",
+            "Chennai Super Kings (CSK) opened the bidding at ₹2 crore and Punjab Kings joined in."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "CSK dropped out at ₹6.6 crore, with MI entering at ₹6.8 crore.",
+              "Punjab Kings bowed out at ₹22.50 crore, only for Delhi Capitals to step in at ₹22.75 crore.",
+              "The discussions at the tables grew longer with every bid, but MI went for broke."
+            ],
+            [
+              "The remaining ₹10 crore will go to the IPL Welfare Fund.",
+              "A right-arm slinger from Kandy in the mould of compatriot Lasith Malinga, Pathirana can at his best be lethal in the death overs, with dipping yorkers and well-disguised slower balls.",
+              "KKR could not avail his services beyond a solitary match in IPL 2026, in which he bowled just eight deliveries."
+            ]
+          ],
+          "feedImage": "http://p.imgci.com/db/PICTURES/CMS/417000/417082.jpg",
+          "sources": [
+            {
+              "link": "https://www.cricinfo.com/ci/content/story/1567177.html?ex_cid=OTC-RSS",
+              "source": "ESPNcricinfo",
+              "feedImage": "http://p.imgci.com/db/PICTURES/CMS/417000/417082.jpg"
+            },
+            {
+              "link": "https://www.thehindu.com/sport/cricket/ipl-auction-2027-matheesa-pathirana-mumbai-indians-record-bid-most-expensive/article71821527.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/p8zgjn/article71821532.ece/alternates/LANDSCAPE_1200/IMG_TH20-PATHIRANA_2_1_5AFSELEF.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSDYyUUZmSUJVMUFaYlJsY05jeFhQd1ZDNlJ6dEdRTXBrMERQVjc3NVd5X19rUm1uaGZ1djZsdzE4SWtfOGlNNnlzcGptNy1uWXd4UmdoQS1LcDVWUGR1eUJRanZSQkotSmRiUWtRdUV6QXJtNG1BTlo1RDN1ZHNsck5kS3lRZFRIUk9OQUZqOEJ3UQ?oc=5",
+              "source": "Yahoo Sports",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZGRidEJHdjY1OUVMTDNITXBUWHV1SkFvWmRlU2VhZ2pyUHJ2bTFSYVEweFFGSTM3NnVtS1F6TWNTbXJDaVB4R1dta0VSZ1dDM1RHeHc3ZExLQ2tjck8yYmlzVlhSQ0JJZjRwblJ2UXJkRHY5VE5tRkFBc3cyMzhTUFY5dTFhUUxTNWIwUEJHa2NoN1h1RnVhMGVxeVZvN0hrZUJTLWpjMjJFQ0RwallNTE1melh3MW41X1ZmVlZGTF9nRjlZNjRKWXBYTTVoRHNhXzlPdFNsS3FaYXFNS2tvSDktVnBvRzA4ejVod9IBggJBVV95cUxOV1ZCT3JuSUlzSTQ4RlFfNTBtX2pBYVZJZTg4aTRZd3FhaUJlN0d0WmlBTDZReFlMUk5ubnZVSUE3X2d6aU5aZVdBLUpDdWtFeVk2MW14MnY3UzJEVkdBSTczZlE4dnpHcy1hZTF5UXJyMzZLSWMwc3h2d0R0RXZOdDVVVkQydzNhMnk1QnA5YnlLSkJkTm5UZnhPRk9LNFhLMkdueDFuSWpsTjIwWnNhcGxHZmp4YWRmeUFWcFQ1VG1oZjZZNC13V3BHREZkcXZEcUYzYXZZZnp2WllDS2sxdUZuZ0J6cFN2d1FRV2xDWmRYeldjUTVYMVR0TDZaREJnS2c?oc=5",
+              "source": "Gulf News",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-16T07:53:16.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 12.6,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: ESPNcricinfo",
+            "license": "publisher",
+            "pageUrl": "https://www.cricinfo.com/ci/content/story/1567177.html?ex_cid=OTC-RSS",
+            "query": "(the feed)",
+            "url": "http://p.imgci.com/db/PICTURES/CMS/417000/417082.jpg",
+            "size": "1400×933",
+            "edge": 1400,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Pathirana becomes most expensive player in IPL auction history”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Pathirana becomes most expensive player in IPL auction history",
+          "files": [
+            "data/editions/2026-12-16-breaking-0800/sports/1/slide-1.jpg",
+            "data/editions/2026-12-16-breaking-0800/sports/1/slide-2.jpg",
+            "data/editions/2026-12-16-breaking-0800/sports/1/slide-3.jpg",
+            "data/editions/2026-12-16-breaking-0800/sports/1/slide-4.jpg",
+            "data/editions/2026-12-16-breaking-0800/sports/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-breaking-0800/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-breaking-0800/sports/1/alt.json",
+          "caption": "data/editions/2026-12-16-breaking-0800/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
