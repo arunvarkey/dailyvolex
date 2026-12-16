@@ -1,0 +1,1890 @@
+{
+  "id": "2026-12-16-evening",
+  "kind": "daily",
+  "slot": "evening",
+  "builtAt": "2026-12-16T12:02:30.593Z",
+  "pool": 2099,
+  "feedErrors": [
+    "gnews-nation: HTTP 429",
+    "pti: HTTP 429",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2099,
+    "published": 10,
+    "refused": 1130,
+    "consideredNotChosen": 959,
+    "byRule": {
+      "older than the window": {
+        "count": 708,
+        "samples": [
+          {
+            "title": "Russia and Ukraine begin largest prisoner exchange of the war",
+            "source": "BBC News"
+          },
+          {
+            "title": "Point at which humans can no longer keep pace with AI has begun, Anthropic says",
+            "source": "BBC News"
+          },
+          {
+            "title": "AfD premier plans office to organise 'remigration' from eastern German state",
+            "source": "BBC News"
+          },
+          {
+            "title": "Seeing Leonardo da Vinci's Last Supper to get easier - but more expensive",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump agrees to answer questions under oath in BBC defamation lawsuit",
+            "source": "BBC News"
+          },
+          {
+            "title": "Israel and EU's top diplomats promise to repair strained relations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Oklahoma town reels after police force quits following violent traffic stop",
+            "source": "BBC News"
+          },
+          {
+            "title": "Europe votes for programme to send astronauts to space without Nasa or SpaceX",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 264,
+        "samples": [
+          {
+            "title": "G20 exposes rifts between Trump and allies on Russia",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Agonising wait' for families of miners trapped in India's West Bengal",
+            "source": "BBC News"
+          },
+          {
+            "title": "Avengers Doomsday: Reviews pan Marvel's hyped reunion",
+            "source": "BBC News"
+          },
+          {
+            "title": "In Belarus, US envoys hail Ukraine-Russia prisoner swap as progress toward peace",
+            "source": "Reuters"
+          },
+          {
+            "title": "UK's Burnham highlights risks to financial system to underline cyber threat",
+            "source": "Reuters"
+          },
+          {
+            "title": "Goldman Sachs expects Hormuz disruption to spur global energy investment",
+            "source": "Reuters"
+          },
+          {
+            "title": "Genocide is Israel’s crime, not Netanyahu’s alone",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Thousands gather in Thailand for Queen Mother Sirikit’s funeral",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 69,
+        "samples": [
+          {
+            "title": "European shares slip as defence stocks drag; eyes on ECB rate decision, key data",
+            "source": "Reuters"
+          },
+          {
+            "title": "World stocks fall after losses in major technology stocks deepen on Wall St",
+            "source": "AP News"
+          },
+          {
+            "title": "Australia cyber-attacks: what we know so far about the wave of data breaches",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Zelenskyy arrives in Paris for Ukraine talks with Macron – Europe live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Tommy Robinson being sentenced for harassing journalists – live updates",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Louise Haigh to face Alex Burghart at PMQs – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "School assembly news headlines today- December 17: Top national, sports and world news curated for you",
+            "source": "India Today"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 20,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Benjamin Netanyahu",
+            "source": "AP News"
+          },
+          {
+            "title": "France",
+            "source": "AP News"
+          },
+          {
+            "title": "Serbia",
+            "source": "AP News"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "G20 Doral Declaration",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "2026 LiveLaw (SC) 1305",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "2026 LiveLaw (SC )1304",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "Samoa name squad for ICC Women's U19 T20 World Cup",
+            "source": "ICC"
+          },
+          {
+            "title": "Government to propose £150 fee on all households to fund BBC",
+            "source": "BBC News"
+          },
+          {
+            "title": "At CES 2027, Dassault Systèmes Brings the Science of Beauty to Life with Virtual Twins",
+            "source": "Dassault Systèmes"
+          },
+          {
+            "title": "ESA and Canada renew partnership in space science and technology",
+            "source": "ESA"
+          },
+          {
+            "title": "Osborne Clarke Poland advised Hedepy on the acquisition of Mental Health Helpline",
+            "source": "Osborne Clarke"
+          },
+          {
+            "title": "Vera Health Includes American Society of Clinical Oncology Guidelines",
+            "source": "Vera Health"
+          },
+          {
+            "title": "England cricket tour of South Africa: Venues, dates and squads with three Test matches and three one-day internationals live on Sky Sports",
+            "source": "Sky Sports"
+          },
+          {
+            "title": "ICC Cricket World Cup Qualifier Playoff 2026: Match 21 and 22 Predictions – December 17",
+            "source": "Cricket World"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "Who was Kamal Kishore Sharma? Mohali Congress President shot dead outside party office in Chandigarh; Know what happened",
+            "source": "Mint"
+          },
+          {
+            "title": "Bombay HC permits producer Gauri Khan co-owned Torii restaurant to withdraw plea challenging FDA action",
+            "source": "Mint"
+          },
+          {
+            "title": "CM Kamal Yojana: UP withholds salaries of 30 employees over registration delays, suspends village panchayat officer",
+            "source": "Mint"
+          },
+          {
+            "title": "Ekta Kapoor office firing: Police seize bike allegedly used by suspects, Bishnoi gang claims responsibility|What we know",
+            "source": "Mint"
+          },
+          {
+            "title": "After UK, New Zealand asks citizens to ensure three days' worth of food, cash, essential supplies: Here's why",
+            "source": "Mint"
+          },
+          {
+            "title": "Fake job postings, sign-up bonuses: What OpenAI, Anthropic’s findings reveal about Russia’s military recruitment drive",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi AQI turns hazardous at 358; air equals 9.3 cigarettes a day as Ghazipur tops India's pollution chart",
+            "source": "Mint"
+          },
+          {
+            "title": "UK’s Sainsbury’s becomes latest victim of cyberattack, says customer data exposed but payment card numbers unaccessed",
+            "source": "Mint"
+          }
+        ]
+      },
+      "the newsrooms give different figures": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "Rs 19.75 cr! Siddharth Joon becomes most expensive uncapped player in IPL history",
+            "source": "Times of India"
+          },
+          {
+            "title": "Siddharth Joon breaks IPL auction record for most expensive uncapped player",
+            "source": "ESPNcricinfo"
+          },
+          {
+            "title": "Matheesa Pathirana becomes most expensive signing in IPL history as Mumbai Indians bag him for ₹28 crore",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Rs 19.75 cr! Siddharth Joon becomes most expensive uncapped player in IPL history",
+            "source": "Times of India"
+          },
+          {
+            "title": "Baker becomes IPL's most expensive England player & Stokes returns",
+            "source": "BBC Sport"
+          },
+          {
+            "title": "Siddharth Joon Becomes IPL's Most Expensive Uncapped Player with ₹19.75 Crore LSG Bid",
+            "source": "Open Magazine"
+          },
+          {
+            "title": "IPL 2027: Siddharth Joon becomes most expensive uncapped buy at Rs 19.75 cr",
+            "source": "Business Standard"
+          },
+          {
+            "title": "Tom Curran Sold to RCB for ₹2 Crore at IPL Auction 2027",
+            "source": "Cricket Addictor"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Should AI be shaped by faith?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Burnham unsure if UK should rejoin EU given unpredictable change in Europe",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Why the UN should seriously consider Pakistan’s proposal for a counterterrorism working group on Afghanistan",
+            "source": "Dawn"
+          },
+          {
+            "title": "Opinion: Why Pak, Turkey's Anti-India Agenda At OIC Must Be Called Out",
+            "source": "NDTV"
+          },
+          {
+            "title": "The EU–India trade breakthrough should now be followed by maritime cooperation",
+            "source": "CEPS"
+          },
+          {
+            "title": "Should Law Address Sexual Assault On Men? Supreme Court Flags Gap, Seeks Centre's View",
+            "source": "News18"
+          },
+          {
+            "title": "India-US trade deal: What does it mean for the economy?",
+            "source": "Forbes India"
+          },
+          {
+            "title": "Bridging PR and cyber research with Blake Thompson Heuer",
+            "source": "Cisco Talos Blog"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "'How To Deal With Sexual Assault By Man On Man?': Supreme Court Asks Centre On Plea For Gender-Neutral Rape Law",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Tiger Shroff’s ‘Hitman: Ek Andekhi Love Story’ to arrive in theatres a week early",
+            "source": "Telegraph India"
+          },
+          {
+            "title": "STMicroelectronics strikes multibillion-dollar Amazon deal for AI data centre laser chips",
+            "source": "Reuters"
+          },
+          {
+            "title": "South Korea says North Korea has launched an unidentified projectile toward the sea",
+            "source": "AP News"
+          },
+          {
+            "title": "Every UK Household To Pay For BBC Under PM Burnham's New Funding Plan",
+            "source": "NDTV"
+          },
+          {
+            "title": "US prosecutors refile child sex contact charges against ‘West Wing’ actor Timothy Busfield",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Bhutan Certified Malaria-Free By World Health Organisation After Six Decades Of Relentless Fight",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "How will judges reach a decision in Philippine VP Duterte's impeachment trial?",
+            "source": "Reuters"
+          },
+          {
+            "title": "Poland's finance ministry warns adopting euro could disrupt economy",
+            "source": "Euronews"
+          },
+          {
+            "title": "Rentomojo, UltraTech Cement among 5 stocks on Motilal Oswal's radar. Check target price",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Negative Breakout: These 8 stocks closed below their 200-DMAs",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Match Predictions: Womens National Cricket League 2026 - Australian Capital Territory Women vs New South Wales Breakers Women - December 17th",
+            "source": "Cricket World"
+          },
+          {
+            "title": "Avengers Doomsday box office prediction: Despite bad reviews, Marvel film set for record ₹125 crore opening, better than Dhurandhar, Baahubali, KGF",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Outgoing Ohio governor DeWine says after midterms both major parties must figure out 'who they are'",
+            "source": "AP News"
+          },
+          {
+            "title": "Rajnath Singh credits Adityanath with changing Uttar Pradesh’s image, tackling criminal networks",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Union Minister Jyotiraditya Scindia defends trade deals and highlights India's economic growth",
+            "source": "India Today"
+          },
+          {
+            "title": "Adityanath claims UP SIR shrunk Hindu votes. Data does not bear this out",
+            "source": "Scroll"
+          },
+          {
+            "title": "Delhi CM Rekha Gupta launches six health initiatives to strengthen preventive healthcare",
+            "source": "News On AIR"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "‘Purely fake news’: Sergio Gor rejects reports of Marco Rubio quitting Trump admin for 2028 presidential",
+            "source": "The Times of India"
+          },
+          {
+            "title": "IPL 2027 auction: 2,033% hike! From Rs 30 lakh to Rs 6.40 crore, former India U-19 captain Uday Saharan h",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Avengers: Doomsday' advance booking: Robert Downey Jr and Chris Evans starrer hits Rs 250 crore in India",
+            "source": "The Times of India"
+          },
+          {
+            "title": "LSG IPL Squad 2027: Lucknow Super Giants full players list with prices, complete list of players bought a",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Meet one of world’s toughest trade negotiators - and he’s from India",
+            "source": "Times of India"
+          },
+          {
+            "title": "Introducing AI @ Work",
+            "source": "MIT Technology Review"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "\"I Did Buy Her A House\": Nagarjuna On Tabu Rumours On Chiranjeevi's Netflix Talk Show",
+            "source": "NDTV"
+          },
+          {
+            "title": "Ruhani Sharma shuts down rumours of her dating married Aakasamlo Oka Tara director Pavan Sadineni",
+            "source": "Hindustan Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 30,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 5,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 0,
+    "pti": 0,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 40,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 19,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 21,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 20,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 10,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "FDA approves first blood test to detect over 50 cancers – but caveats about its effectiveness remain",
+          "display": "FDA approves first blood test to detect over 50 cancers – but caveats about its effectiveness remain",
+          "original": "FDA approves first blood test to detect over 50 cancers – but caveats about its effectiveness remain",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The News Minute",
+                "title": "FDA approves first blood test to detect over 50 cancers – but caveats about its effectiveness remain",
+                "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOTGY1OFJCajB4YUVTa2MybjAwel9ObFoyS09Ja0lYbUNMZ1RtVlYwWXVpVHJqS3c5TEFncDd2RGN0ZUhQSHZzOTI0b0h6b1pDcHNueTZ2SkJUZjR0RVFlY2R5eWxpek9IckxSdEpHamM4T2hyX3JjTmtza3RqbmlrZGRYNFJVd0lZQnJ0NXhhT1pRNDUtLXNKR2QtRUlJOHA2UG5jSkJmeFcwQmhYNk1Xd0pWS0ljeHVDbk9ESjBncDJKb3g2TWNNYlhtaFp3Zw?oc=5",
+                "owner": "Spunklane Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "US FDA approves blood test that can look for cancer in healthy people",
+                "link": "https://www.straitstimes.com/world/united-states/us-fda-approves-blood-test-that-can-look-for-cancer-in-healthy-people",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Straits Times · The News Minute",
+          "sourceNames": [
+            "The Straits Times",
+            "The News Minute"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "SPH Media Trust (government-funded)",
+            "Spunklane Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "SG",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOTGY1OFJCajB4YUVTa2MybjAwel9ObFoyS09Ja0lYbUNMZ1RtVlYwWXVpVHJqS3c5TEFncDd2RGN0ZUhQSHZzOTI0b0h6b1pDcHNueTZ2SkJUZjR0RVFlY2R5eWxpek9IckxSdEpHamM4T2hyX3JjTmtza3RqbmlrZGRYNFJVd0lZQnJ0NXhhT1pRNDUtLXNKR2QtRUlJOHA2UG5jSkJmeFcwQmhYNk1Xd0pWS0ljeHVDbk9ESjBncDJKb3g2TWNNYlhtaFp3Zw?oc=5",
+          "summary": "It is the first blood test for many cancers in healthy adults aged 50 and over.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "It is the first blood test for many cancers in healthy adults aged 50 and over.",
+            "The US Food and Drug Administration (FDA) on Dec 15 approved a blood test that looks for a wide array of cancers.",
+            "It is the first test of its kind to be cleared by US regulators."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The test, known as Galleri, is among the highest profile in a booming industry that is transforming how many Americans learn about their health.",
+              "But many cancer specialists have serious doubts about the test and warn that it has not been proven to benefit patients.",
+              "No study has shown that the test can reduce cancer deaths."
+            ],
+            [
+              "The test’s maker, Grail, has been selling it in the United States since 2021 under a regulatory loophole that permits sales of certain tests without review.",
+              "Galleri looks in the blood for minuscule shards of DNA shed by cancer cells.",
+              "According to the company, the test can find about 100 types of cancer, most of which do not have standard screenings."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.straitstimes.com/world/united-states/us-fda-approves-blood-test-that-can-look-for-cancer-in-healthy-people",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOTGY1OFJCajB4YUVTa2MybjAwel9ObFoyS09Ja0lYbUNMZ1RtVlYwWXVpVHJqS3c5TEFncDd2RGN0ZUhQSHZzOTI0b0h6b1pDcHNueTZ2SkJUZjR0RVFlY2R5eWxpek9IckxSdEpHamM4T2hyX3JjTmtza3RqbmlrZGRYNFJVd0lZQnJ0NXhhT1pRNDUtLXNKR2QtRUlJOHA2UG5jSkJmeFcwQmhYNk1Xd0pWS0ljeHVDbk9ESjBncDJKb3g2TWNNYlhtaFp3Zw?oc=5",
+              "source": "The News Minute",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-16T11:26:43.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 11.2,
+          "articlePhotoError": "The News Minute: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/us-fda-approves-blood-test-that-can-look-for-cancer-in-healthy-people",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/0a8c8f26f790e49e770c020439102e3d1a1b255c02e3619b49daa9d6e6e011d6?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “FDA approves first blood test to detect over 50 cancers – but caveats about its effectiveness remain”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Supreme Court seeks fresh affidavit on steps to make Aadhaar, e-KYC accessible for visually impaired",
+          "display": "Supreme Court seeks fresh affidavit on steps to make Aadhaar, e-KYC accessible for visually impaired",
+          "original": "Supreme Court seeks fresh affidavit on steps to make Aadhaar, e-KYC accessible for visually impaired",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Supreme Court seeks fresh affidavit on steps to make Aadhaar, e-KYC accessible for visually impaired",
+                "link": "https://www.thehindu.com/news/national/supreme-court-seeks-fresh-affidavit-on-steps-to-make-aadhaar-e-kyc-accessible-for-visually-impaired/article71822169.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "SC seeks fresh affidavit on steps to make Aadhaar, e-KYC accessible for visually impaired",
+                "link": "https://www.hindustantimes.com/india-news/sc-seeks-fresh-affidavit-on-steps-to-make-aadhaar-e-kyc-accessible-for-visually-impaired-101797414492276.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "Supreme Court Dismisses Fresh Challenge To 42nd Amendment Inserting 'Secular' & 'Socialist' In Constitution's Preamble",
+          "source": "The Hindu · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/supreme-court-seeks-fresh-affidavit-on-steps-to-make-aadhaar-e-kyc-accessible-for-visually-impaired/article71822169.ece",
+          "summary": "A Bench of Justices J.B. Pardiwala and K. Vinod Chandran said that the affidavit filed is not satisfactory.",
+          "summaryFrom": "article",
+          "details": [
+            "A Bench of Justices J.B. Pardiwala and K. Vinod Chandran said that the affidavit filed is not satisfactory.",
+            "It observed that there was a substantial gap between the issuance of regulatory directions and their actual implementation by banks and other service providers.",
+            "The Bench was hearing an application filed by advocate Amar Jain, highlighting difficulties faced by visually impaired persons in independently completing digital KYC and accessing various online services despite the court’s earlier directions."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The Bench said the government must explain how it proposed to ensure that every direction issued by the court was implemented in letter and spirit, rather than remaining confined to official circulars.",
+              "The Bench also stressed that visually impaired persons should not be forced to depend on others for completing authentication procedures and that authorities must devise practical technological solutions."
+            ],
+            [
+              "On a request made by Mr. Jain, the Bench directed all respondents to file their affidavits in an accessible format after subjecting them to the Optical Character Recognition (OCR) process, which enables screen-reading software to read the documents aloud.",
+              "The court directed the Reserve Bank of India (RBI), the Securities and Exchange Board of India (SEBI) and the Insurance Regulatory and Development Authority of India (IRDAI) to file their respective affidavits before the next hearing."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/brlnvk/article71088164.ece/alternates/LANDSCAPE_1200/vbk-stock-law-judgment-court-ruling-courtroom-iStock-1168013916.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/supreme-court-seeks-fresh-affidavit-on-steps-to-make-aadhaar-e-kyc-accessible-for-visually-impaired/article71822169.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/brlnvk/article71088164.ece/alternates/LANDSCAPE_1200/vbk-stock-law-judgment-court-ruling-courtroom-iStock-1168013916.jpg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/sc-seeks-fresh-affidavit-on-steps-to-make-aadhaar-e-kyc-accessible-for-visually-impaired-101797414492276.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2025/06/30/1600x900/logo/ht-generic_india1_1751287243850_1751287256749.jpg"
+            }
+          ],
+          "published": "2026-12-16T11:30:17.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/supreme-court-seeks-fresh-affidavit-on-steps-to-make-aadhaar-e-kyc-accessible-for-visually-impaired/article71822169.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/brlnvk/article71088164.ece/alternates/LANDSCAPE_1200/vbk-stock-law-judgment-court-ruling-courtroom-iStock-1168013916.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court seeks fresh affidavit on steps to make Aadhaar, e-KYC accessible for visually impaired”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Security cover has become status symbol, someday court needs to lay down guidelines: Supreme Court",
+          "display": "Security cover has become status symbol, someday court needs to lay down guidelines: Supreme Court",
+          "original": "Security cover has become status symbol, someday court needs to lay down guidelines: Supreme Court",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Security cover has become status symbol, someday court needs to lay down guidelines: Supreme Court",
+                "link": "https://www.deccanherald.com/india/west-bengal/security-cover-has-become-status-symbol-someday-court-needs-to-lay-down-guidelines-supreme-court-4256187",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Security cover a status symbol for politicians, says SC on Abhishek Banerjee plea",
+                "link": "https://www.hindustantimes.com/india-news/security-cover-a-status-symbol-for-politicians-says-sc-on-abhishek-banerjee-plea-101797406721562.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "RCI-qualified teachers for disabled children need not clear TET: Supreme Court",
+          "source": "Hindustan Times · Deccan Herald",
+          "sourceNames": [
+            "Hindustan Times",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/west-bengal/security-cover-has-become-status-symbol-someday-court-needs-to-lay-down-guidelines-supreme-court-4256187",
+          "summary": "The court made the remarks while hearing Banerjee’s petition challenging a November 17 Calcutta High Court order that asked the West Bengal government to conduct a fresh threat assessment after his security cover was lowered from Z+ to X.",
+          "summaryFrom": "article",
+          "details": [
+            "The court made the remarks while hearing Banerjee’s petition challenging a November 17 Calcutta High Court order that asked the West Bengal government to conduct a fresh threat assessment after his security cover was lowered from Z+ to X.",
+            "The bench said it would revive proceedings before the high court and ask state authorities to submit a report on the threat assessment.",
+            "The court observed that the high court would be best placed to deal with the situation."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Senior lawyers Shyam Divan and Shoeb Alam, appearing for Banerjee, submitted photographs and visuals alleging that a mob attacked Banerjee’s convoy with stones and sticks in his Diamond Harbour constituency after the November 17 order.",
+              "Divan argued that an order by the Supreme Court would boost public confidence in the judicial process as Banerjee apprehended a serious threat to his life and sought urgent orders."
+            ],
+            [
+              "The bench adjourned the matter until Thursday because the West Bengal government was not represented in court."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-16/2aaj7gq6/deccanherald2026-12-142gmu54hlinsets.avif",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/security-cover-a-status-symbol-for-politicians-says-sc-on-abhishek-banerjee-plea-101797406721562.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/16/1600x900/logo/Trinamool-Congress-MP-and-national-general-secreta_1797406714400_DOo3.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/west-bengal/security-cover-has-become-status-symbol-someday-court-needs-to-lay-down-guidelines-supreme-court-4256187",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-16/2aaj7gq6/deccanherald2026-12-142gmu54hlinsets.avif"
+            }
+          ],
+          "published": "2026-12-16T08:58:12.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: Deccan Herald",
+            "license": "publisher",
+            "pageUrl": "https://www.deccanherald.com/india/west-bengal/security-cover-has-become-status-symbol-someday-court-needs-to-lay-down-guidelines-supreme-court-4256187",
+            "query": "(the feed)",
+            "url": "https://cf-images.assettype.com/deccanherald/2026-12-16/2aaj7gq6/deccanherald2026-12-142gmu54hlinsets.avif",
+            "size": "900×506",
+            "edge": 900,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Security cover has become status symbol, someday court needs to lay down guidelines: Supreme Court”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Kerala High Court Paves Way For Release Of 'Anali' Web Series Allegedly Based On Koodathayi Murder Case",
+          "display": "Kerala High Court Paves Way For Release Of 'Anali' Web Series Allegedly Based On Koodathayi Murder Case",
+          "original": "Kerala High Court Paves Way For Release Of 'Anali' Web Series Allegedly Based On Koodathayi Murder Case",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "LiveLaw",
+                "title": "Kerala High Court Paves Way For Release Of 'Anali' Web Series Allegedly Based On Koodathayi Murder Case",
+                "link": "https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-anali-web-series-hotstar-release-koodathayi-murder-jolly-joseph-562835",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Bar and Bench",
+                "title": "Kerala High Court clears release of Koodathayi killings-inspired web series 'Anali' on JioHotstar",
+                "link": "https://www.barandbench.com/news/litigation/kerala-high-court-clears-release-of-koodathayi-killings-inspired-web-series-anali-on-jiohotstar",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Bar and Bench states it as fact: “Kerala High Court clears release of Koodathayi killings-inspired web series 'Anali' on JioHotstar”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "LiveLaw · Bar and Bench",
+          "sourceNames": [
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-anali-web-series-hotstar-release-koodathayi-murder-jolly-joseph-562835",
+          "summary": "Court said that accused Jolly Joseph can pursue her remedies after release, if she is portrayed as the actual perpetrator of the crime.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Court said that accused Jolly Joseph can pursue her remedies after release, if she is portrayed as the actual perpetrator of the crime.",
+            "The trial under progress before the Additional District Court (Special Court for Trial for Maradu Cases), Kozhikode.",
+            "The Munsiff Court granted a temporary injunction in her favour and later, dismissed Jiostar's application to vacate the order."
+          ],
+          "readFrom": "LiveLaw",
+          "feedImage": "https://www.livelaw.in/h-upload/2026/12/16/717716-anali-webseries.webp",
+          "sources": [
+            {
+              "link": "https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-anali-web-series-hotstar-release-koodathayi-murder-jolly-joseph-562835",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2026/12/16/717716-anali-webseries.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/litigation/kerala-high-court-clears-release-of-koodathayi-killings-inspired-web-series-anali-on-jiohotstar",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2026-03-23/7nowym9w/ViewPoint-MIddle-Single-Image-copy.jpg"
+            }
+          ],
+          "published": "2026-12-16T10:37:59.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.2,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: LiveLaw",
+            "license": "publisher",
+            "pageUrl": "https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-anali-web-series-hotstar-release-koodathayi-murder-jolly-joseph-562835",
+            "query": "(the feed)",
+            "url": "https://www.livelaw.in/h-upload/2026/12/16/717716-anali-webseries.webp",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Kerala High Court Paves Way For Release Of 'Anali' Web Series Allegedly Based On Koodathayi Murder Case”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "SCAORA writes to CJI, says more AoRs should be considered for Senior Advocate designation",
+          "display": "SCAORA writes to CJI, says more AoRs should be considered for Senior Advocate designation",
+          "original": "SCAORA writes to CJI, says more AoRs should be considered for Senior Advocate designation",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Bar and Bench",
+                "title": "SCAORA writes to CJI, says more AoRs should be considered for Senior Advocate designation",
+                "link": "https://www.barandbench.com/news/scaora-writes-to-cji-says-more-aors-should-be-considered-for-senior-advocate-designation",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "LiveLaw",
+                "title": "SCAORA Urges CJI To Consider More Advocates For Senior Designation, Seeks Weightage For 25-Year AORs & Women",
+                "link": "https://www.livelaw.in/top-stories/scaora-urges-cji-to-consider-more-advocates-for-senior-designation-seeks-weightage-for-25-year-aors-women-562839",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "LiveLaw · Bar and Bench",
+          "sourceNames": [
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.barandbench.com/news/scaora-writes-to-cji-says-more-aors-should-be-considered-for-senior-advocate-designation",
+          "summary": "The Supreme Court Advocates-on-Record Association (SCAORA) on Wednesday wrote to Chief Justice of India (CJI) Surya Kant saying more advocates-on-record (AoRs)",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Supreme Court Advocates-on-Record Association (SCAORA) on Wednesday wrote to Chief Justice of India (CJI) Surya Kant saying more advocates-on-record (AoRs)",
+            "In a representation dated December 16, the Association sought greater consideration for AoRs with more than 25 years of practice before the Supreme Court and women advocates with over 20 years of standing.",
+            "The representation comes amid the Supreme Court's ongoing process to designate Senior Advocates."
+          ],
+          "readFrom": "Bar and Bench",
+          "more": [
+            [
+              "The Court has received 357 applications for the ongoing designation exercise after extending the application deadline.",
+              "However, only a few out of the same 357 are likely to make the cut.",
+              "The Association argued that the designation process should recognise contributions beyond reported judgments and prominent courtroom appearances."
+            ],
+            [
+              "\"A strong Senior Bar must reflect the diversity of experience, practice and professional contribution within the legal fraternity,\" said the representation.",
+              "SCAORA said AoRs who handle drafting, pleadings, procedural compliance and case management play an important role in Supreme Court litigation.",
+              "The bar body has sought appropriate weightage for their experience and institutional contribution."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/barandbench/2025-05-02/lnsjklwm/27.jpg",
+          "sources": [
+            {
+              "link": "https://www.livelaw.in/top-stories/scaora-urges-cji-to-consider-more-advocates-for-senior-designation-seeks-weightage-for-25-year-aors-women-562839",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2024/11/30/573840-scaora-sc.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/scaora-writes-to-cji-says-more-aors-should-be-considered-for-senior-advocate-designation",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2025-05-02/lnsjklwm/27.jpg"
+            }
+          ],
+          "published": "2026-12-16T10:46:46.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: LiveLaw",
+            "license": "publisher",
+            "pageUrl": "https://www.livelaw.in/top-stories/scaora-urges-cji-to-consider-more-advocates-for-senior-designation-seeks-weightage-for-25-year-aors-women-562839",
+            "query": "(the feed)",
+            "url": "https://www.livelaw.in/h-upload/2024/11/30/573840-scaora-sc.webp",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “SCAORA writes to CJI, says more AoRs should be considered for Senior Advocate designation”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "FDA approves first blood test to detect over 50 cancers – but caveats about its effectiveness remain",
+          "files": [
+            "data/editions/2026-12-16-evening/india/1/slide-1.jpg",
+            "data/editions/2026-12-16-evening/india/1/slide-2.jpg",
+            "data/editions/2026-12-16-evening/india/1/slide-3.jpg",
+            "data/editions/2026-12-16-evening/india/1/slide-4.jpg",
+            "data/editions/2026-12-16-evening/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-evening/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-evening/india/1/alt.json",
+          "caption": "data/editions/2026-12-16-evening/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Supreme Court seeks fresh affidavit on steps to make Aadhaar, e-KYC accessible for visually impaired",
+          "files": [
+            "data/editions/2026-12-16-evening/india/2/slide-1.jpg",
+            "data/editions/2026-12-16-evening/india/2/slide-2.jpg",
+            "data/editions/2026-12-16-evening/india/2/slide-3.jpg",
+            "data/editions/2026-12-16-evening/india/2/slide-4.jpg",
+            "data/editions/2026-12-16-evening/india/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-evening/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-evening/india/2/alt.json",
+          "caption": "data/editions/2026-12-16-evening/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Security cover has become status symbol, someday court needs to lay down guidelines: Supreme Court",
+          "files": [
+            "data/editions/2026-12-16-evening/india/3/slide-1.jpg",
+            "data/editions/2026-12-16-evening/india/3/slide-2.jpg",
+            "data/editions/2026-12-16-evening/india/3/slide-3.jpg",
+            "data/editions/2026-12-16-evening/india/3/slide-4.jpg",
+            "data/editions/2026-12-16-evening/india/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-evening/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-evening/india/3/alt.json",
+          "caption": "data/editions/2026-12-16-evening/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Kerala High Court Paves Way For Release Of 'Anali' Web Series Allegedly Based On Koodathayi Murder Case",
+          "files": [
+            "data/editions/2026-12-16-evening/india/4/slide-1.jpg",
+            "data/editions/2026-12-16-evening/india/4/slide-2.jpg",
+            "data/editions/2026-12-16-evening/india/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-evening/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-evening/india/4/alt.json",
+          "caption": "data/editions/2026-12-16-evening/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "SCAORA writes to CJI, says more AoRs should be considered for Senior Advocate designation",
+          "files": [
+            "data/editions/2026-12-16-evening/india/5/slide-1.jpg",
+            "data/editions/2026-12-16-evening/india/5/slide-2.jpg",
+            "data/editions/2026-12-16-evening/india/5/slide-3.jpg",
+            "data/editions/2026-12-16-evening/india/5/slide-4.jpg",
+            "data/editions/2026-12-16-evening/india/5/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-evening/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-evening/india/5/alt.json",
+          "caption": "data/editions/2026-12-16-evening/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "Woolworths says online shopping won’t return until 2027 as court injunction granted over ‘potentially impacted data’",
+          "display": "Woolworths says online shopping won’t return until 2027 as court injunction granted over ‘potentially impacted data’",
+          "original": "Woolworths says online shopping won’t return until 2027 as court injunction granted over ‘potentially impacted data’",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Guardian",
+                "title": "Woolworths says online shopping won’t return until 2027 as court injunction granted over ‘potentially impacted data’",
+                "link": "https://www.theguardian.com/business/2026/dec/16/woolworths-says-online-shopping-wont-return-until-2027-after-cyber-attacks",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "France 24",
+                "title": "Australian Woolworths says cyberattack-hit online shopping won’t be fixed until 2027",
+                "link": "https://www.france24.com/en/asia-pacific/20261216-australian-woolworths-says-cyberattack-hit-online-shopping-won-t-be-fixed-until-2027",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Cyberattack-hit Woolworths won't resume online shopping until New Year",
+                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQS0xMbmM4bHdiOU9oR0NnS3lYdVJnZzRoVjZMazhyZzJNRVd4UFRkak5LRl9zcGxGeUltMFV5ZHlaYUpBdWV2bWNCTE1KNVJZeEhsWTlnUTE2VmVvbWxXaXBUMFdOTHhDYzg4M2liRktIRTVsWXBmZ1Fsb0M5QkI4N3M2RGhpeTNVTXhyaTdBUDQ5WjRQcjFoWEJtYXdocTUtT29rNkJac3RMWGFtRmNiQUdVTFFxZkU5cFpSU0pIZzVOdw?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The second card says “exposed” — a verdict on the event. It is the outlet’s word.",
+              "The headline keeps this as somebody’s account; Reuters states it as fact: “Cyberattack-hit Woolworths won't resume online shopping until New Year”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Guardian · France 24",
+          "sourceNames": [
+            "Reuters",
+            "The Guardian",
+            "France 24"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Scott Trust",
+            "Government of France (France Médias Monde)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "FR"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.theguardian.com/business/2026/dec/16/woolworths-says-online-shopping-wont-return-until-2027-after-cyber-attacks",
+          "summary": "Australia's Woolworths on Wednesday said its online shopping services would not resume until the new year after the retail giant suffered a cyberattack early December that exposed its database containing 14 million customer records.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Australia's Woolworths on Wednesday said its online shopping services would not resume until the new year after the retail giant suffered a cyberattack early December that exposed its database containing 14 million customer records.",
+            "The hack has disrupted supplies of fresh produce ahead of the holiday season."
+          ],
+          "feedImage": "https://i.guim.co.uk/img/media/256c4dfcbe775b3d33b97e2f0120ad6bd311b898/361_0_5993_4796/master/5993.jpg?width=140&quality=85&auto=format&fit=max&s=75bb73f363fd9cb78a3ba7267f4cf54d",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQS0xMbmM4bHdiOU9oR0NnS3lYdVJnZzRoVjZMazhyZzJNRVd4UFRkak5LRl9zcGxGeUltMFV5ZHlaYUpBdWV2bWNCTE1KNVJZeEhsWTlnUTE2VmVvbWxXaXBUMFdOTHhDYzg4M2liRktIRTVsWXBmZ1Fsb0M5QkI4N3M2RGhpeTNVTXhyaTdBUDQ5WjRQcjFoWEJtYXdocTUtT29rNkJac3RMWGFtRmNiQUdVTFFxZkU5cFpSU0pIZzVOdw?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/business/2026/dec/16/woolworths-says-online-shopping-wont-return-until-2027-after-cyber-attacks",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/256c4dfcbe775b3d33b97e2f0120ad6bd311b898/361_0_5993_4796/master/5993.jpg?width=140&quality=85&auto=format&fit=max&s=75bb73f363fd9cb78a3ba7267f4cf54d"
+            },
+            {
+              "link": "https://www.france24.com/en/asia-pacific/20261216-australian-woolworths-says-cyberattack-hit-online-shopping-won-t-be-fixed-until-2027",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/29662926-f91b-11f1-9e82-c96e65c7c051/w:1024/p:16x9/631a7de454a3a639371ad352106d863abf02fb41.jpg"
+            }
+          ],
+          "published": "2026-12-16T11:02:10.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 10.05,
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/asia-pacific/20261216-australian-woolworths-says-cyberattack-hit-online-shopping-won-t-be-fixed-until-2027",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/29662926-f91b-11f1-9e82-c96e65c7c051/w:1024/p:16x9/631a7de454a3a639371ad352106d863abf02fb41.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Woolworths says online shopping won’t return until 2027 as court injunction granted over ‘potentially impacted data’”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Kourtney Kardashian Barker’s gummy supplements brand sold for reported $1bn",
+          "display": "Kourtney Kardashian Barker’s gummy supplements brand sold for reported $1bn",
+          "original": "Kourtney Kardashian Barker’s gummy supplements brand sold for reported $1bn",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Guardian",
+                "title": "Kourtney Kardashian Barker’s gummy supplements brand sold for reported $1bn",
+                "link": "https://www.theguardian.com/business/2026/dec/16/kourtney-kardashian-barker-gummy-supplements-brand-lemme-sold-for-1bn",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC News",
+                "title": "Kourtney Kardashian Barker's Lemme supplement brand sold in reported $1bn deal",
+                "link": "https://www.bbc.co.uk/news/articles/c3ewve4eqdrdo?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "footage": [
+            {
+              "on": "instagram",
+              "by": "",
+              "url": "https://www.instagram.com/reel/CifphmlJDDR/",
+              "page": "The Guardian",
+              "whose": "other"
+            }
+          ],
+          "passOn": true,
+          "link": "https://www.theguardian.com/business/2026/dec/16/kourtney-kardashian-barker-gummy-supplements-brand-lemme-sold-for-1bn",
+          "summary": "Lemme, co-founded by the reality star four years ago, produces wellness and dietary supplements for women.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Lemme, co-founded by the reality star four years ago, produces wellness and dietary supplements for women.",
+            "Kourtney Kardashian Barker's Lemme vitamin and supplement brand is being bought by German rival the Quality Group (TQG).",
+            "Lemme was co-founded by reality TV personality and businesswoman Kardashian Barker in 2022 with public relations executive Simon Huck and entrepreneur Nir Liberboim."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "The firm has grown rapidly since it was launched just over four years ago, helped by Kardashian Barker's celebrity status boosting its profile.",
+              "Like her younger sisters Kim and Khloé, Kardashian Barker is hugely popular on social media, with more than than 200 million followers on Instagram alone.",
+              "Lemme promotes itself as a science-backed brand, highlighting its advisory team and chief medical officer, Dr Kathleen Valenton, to counter scepticism around celebrity-endorsed supplements."
+            ],
+            [
+              "\"Lemme has built an exceptional brand with strong consumer loyalty and impressive growth,\" said TQG chief executive Heikki Takala.",
+              "Under the deal, all three co-founders will remain involved in the business, with Kardashian Barker continuing to lead creative development and product innovation, while Huck and Liberboim will stay on as co-CEOs.",
+              "TQG develops and markets supplements through a number of brands, including ESN, More Nutrition and RAW Nutrition."
+            ]
+          ],
+          "feedImage": "https://i.guim.co.uk/img/media/85a38a1b0a421ab53972a6dfb341461f91f84722/744_0_2109_1688/master/2109.jpg?width=140&quality=85&auto=format&fit=max&s=f65dc0389732ccef3ead9907c65d6426",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c3ewve4eqdrdo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c0b2/live/a351f390-f921-11f1-8195-9b194497d3ab.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/business/2026/dec/16/kourtney-kardashian-barker-gummy-supplements-brand-lemme-sold-for-1bn",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/85a38a1b0a421ab53972a6dfb341461f91f84722/744_0_2109_1688/master/2109.jpg?width=140&quality=85&auto=format&fit=max&s=f65dc0389732ccef3ead9907c65d6426"
+            }
+          ],
+          "published": "2026-12-16T11:31:58.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 9.2,
+          "photo": {
+            "path": "work/photos/business/photo-business-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c3ewve4eqdrdo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/c0b2/live/a351f390-f921-11f1-8195-9b194497d3ab.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Kourtney Kardashian Barker’s gummy supplements brand sold for reported $1bn”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "Woolworths says online shopping won’t return until 2027 as court injunction granted over ‘potentially impacted data’",
+          "files": [
+            "data/editions/2026-12-16-evening/business/1/slide-1.jpg",
+            "data/editions/2026-12-16-evening/business/1/slide-2.jpg",
+            "data/editions/2026-12-16-evening/business/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-evening/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-evening/business/1/alt.json",
+          "caption": "data/editions/2026-12-16-evening/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "business-2",
+          "story": "Kourtney Kardashian Barker’s gummy supplements brand sold for reported $1bn",
+          "files": [
+            "data/editions/2026-12-16-evening/business/2/slide-1.jpg",
+            "data/editions/2026-12-16-evening/business/2/slide-2.jpg",
+            "data/editions/2026-12-16-evening/business/2/slide-3.jpg",
+            "data/editions/2026-12-16-evening/business/2/slide-4.jpg",
+            "data/editions/2026-12-16-evening/business/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-evening/business/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-evening/business/2/alt.json",
+          "caption": "data/editions/2026-12-16-evening/caption-business-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Nvidia chips worth US$200 million found in stolen big-rig trucks in US",
+          "display": "Nvidia chips worth US$200 million found in stolen big-rig trucks in US",
+          "original": "Nvidia chips worth US$200 million found in stolen big-rig trucks in US",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Nvidia chips worth US$200 million found in stolen big-rig trucks in US",
+                "link": "https://www.straitstimes.com/world/united-states/nvidia-chips-worth-us200-million-found-in-stolen-big-rig-trucks",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Straits Times",
+          "sourceNames": [
+            "The Straits Times"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "SG"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://www.straitstimes.com/world/united-states/nvidia-chips-worth-us200-million-found-in-stolen-big-rig-trucks",
+          "summary": "Two people were arrested as part of the investigation by multiple law enforcement agencies.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Two people were arrested as part of the investigation by multiple law enforcement agencies.",
+            "The investigation started in Ontario on Dec 9 when police in that city responded to a report about a stolen truck."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Nvidia is in the midst of intense scrutiny related to the possible smuggling of its chips to China, while there is no indication that the chips recovered in California are related to that scandal."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.straitstimes.com/world/united-states/nvidia-chips-worth-us200-million-found-in-stolen-big-rig-trucks",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-16T03:00:00.000Z",
+          "topic": "world",
+          "section": "tech",
+          "tier": "notable",
+          "score": 6.35,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/nvidia-chips-worth-us200-million-found-in-stolen-big-rig-trucks",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/56505b599337d674120b8fe3c3a215e1ef0402f264b4b04349979aea06e6858c?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Nvidia chips worth US$200 million found in stolen big-rig trucks in US”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Nvidia chips worth US$200 million found in stolen big-rig trucks in US",
+          "files": [
+            "data/editions/2026-12-16-evening/tech/1/slide-1.jpg",
+            "data/editions/2026-12-16-evening/tech/1/slide-2.jpg",
+            "data/editions/2026-12-16-evening/tech/1/slide-3.jpg",
+            "data/editions/2026-12-16-evening/tech/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-evening/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-evening/tech/1/alt.json",
+          "caption": "data/editions/2026-12-16-evening/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Doors closed forever for players breaching IPL contracts, says BCCI secretary",
+          "display": "Doors closed forever for players breaching IPL contracts, says BCCI secretary",
+          "original": "Doors closed forever for players breaching IPL contracts, says BCCI secretary",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Doors closed forever for players breaching IPL contracts, says BCCI secretary",
+                "link": "https://www.thehindu.com/sport/cricket/doors-closed-forever-for-players-breaching-ipl-contracts-says-bcci-secretary/article71822072.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "ESPNcricinfo",
+                "title": "'Doors to IPL and BCCI closed forever' - BCCI secretary on Jansen, Marsh, Livingstone",
+                "link": "https://www.cricinfo.com/ci/content/story/1567273.html?ex_cid=OTC-RSS",
+                "owner": "The Walt Disney Company (ESPN)",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Cricinfo · The Hindu",
+          "sourceNames": [
+            "Cricinfo",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Walt Disney Company (ESPN)",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.thehindu.com/sport/cricket/doors-closed-forever-for-players-breaching-ipl-contracts-says-bcci-secretary/article71822072.ece",
+          "summary": "\"Those who have breached their contracts or withdrawn at the last moment will not be allowed to participate in future IPLs,\" Devajit Saikia says",
+          "summaryFrom": "standfirst",
+          "details": [
+            "\"Those who have breached their contracts or withdrawn at the last moment will not be allowed to participate in future IPLs,\" Devajit Saikia says",
+            "In the wake of the “retirement” spree, Devajit Saikia, the Board of Control for Cricket in India (BCCI) secretary and legal counsel, did not directly mention the Pakistan Super League or its promoters in his chat with the reporters.",
+            "On the sidelines of the IPL auction, Saikia spoke with reporters to clarify the BCCI’s stance."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The BCCI’s reaction to this kind of thing is very clear.",
+              "For the last 20 years, it has had a glorious journey.",
+              "Those players who have withdrawn at the last moment, creating minor problems or hiccups for their respective teams, will face the consequences."
+            ],
+            [
+              "The players who have withdrawn have violated their contract with the franchises, not with the BCCI."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/uw3bs2/article71822212.ece/alternates/LANDSCAPE_1200/PTI08_09_2026_000247B.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOcUJRZUhiR1ZYOGYyT0w2aGk3c3hoZm5GR1dqRE5nTnhFVGpPb0ZfeEQtd04yY2doUnQ4OWVyVzlWRl9sT3BDN2JfcDNEZGVIMUxZQ3JqR2szeTFPMkFZNnBxSXN6Z2RwWTdCSXR5Q0Q1VkJQTkItaHJISTZSUDJBbDFtWERrMEVDeGl6TkJKMldnNmVjdkhUbTZUYzZEWVo2NGJSb21CdmJpazJsanRGOU9nR3g2QThjQUNJclNXTXp0bkxVa3B6bGl1UWVleXBJbW04RDFR0gHnAUFVX3lxTE1pR1lxU3loU0FxVnNjOHplX0RvMGJha2JxZF93Q0lEN2RETHRHYndUQ3hhcEF5ZURvemhIdVNySlJhWmtjV0VpYUFDM3doZldRU0d5ZU5NYUNsa3Fxa0FDbF9WTzZlZ0NVUV9CRFZQUU0xRm5CQ25PMFo1bW1mSk8yQkJBVmRob0swT18zTWpqTXU2R2QwcnBhczQxd3dVUzg1ZGRGTG9JLUtjX05INWg1ZVNHdWhJZUt1bHMtdWd4NmFjYjN0ekdobklCSEhKQWppWkRQQzl4Yi1KZG14UUJQb215UEpYNA?oc=5",
+              "source": "Cricinfo",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.cricinfo.com/ci/content/story/1567273.html?ex_cid=OTC-RSS",
+              "source": "ESPNcricinfo",
+              "feedImage": "http://p.imgci.com/db/PICTURES/CMS/394600/394695.jpg"
+            },
+            {
+              "link": "https://www.thehindu.com/sport/cricket/doors-closed-forever-for-players-breaching-ipl-contracts-says-bcci-secretary/article71822072.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/uw3bs2/article71822212.ece/alternates/LANDSCAPE_1200/PTI08_09_2026_000247B.jpg"
+            }
+          ],
+          "published": "2026-12-16T10:55:05.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: ESPNcricinfo",
+            "license": "publisher",
+            "pageUrl": "https://www.cricinfo.com/ci/content/story/1567273.html?ex_cid=OTC-RSS",
+            "query": "(the feed)",
+            "url": "http://p.imgci.com/db/PICTURES/CMS/394600/394695.jpg",
+            "size": "1400×933",
+            "edge": 1400,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Doors closed forever for players breaching IPL contracts, says BCCI secretary”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Rohit Sharma scripts history, becomes first opener to smash 600 international sixes",
+          "display": "Rohit Sharma scripts history, becomes first opener to smash 600 international sixes",
+          "original": "Rohit Sharma scripts history, becomes first opener to smash 600 international sixes",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Rohit Sharma scripts history, becomes first opener to smash 600 international sixes",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-sri-lanka/rohit-sharma-scripts-history-becomes-first-opener-to-smash-600-international-sixes/articleshow/136785806.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Mathrubhumi English",
+                "title": "Rohit Sharma hits 600 sixes as opener, surpasses Chris Gayle",
+                "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPekJzdjkyR0RSRnVCeVhZcE9jV3ljY0VaaUpBN3k4ZWQ0MldlLUxOM0dEQkxBNTh1MW42MFdZd1dWLVp2VHQxajgyLUdFVGtQTVl0NzEtYnBSZEtnVzhRZGt3cDJoQ202b201bGlfdUNNeUVoSElnTzVhVlpHb0ZPM1NvcjMtRjc3dE5WUGNNUlBsVlVENDdLbVdibGhvYWdMWm5Sc2pRTm94TXZ0b0ZuZXdYZHZkZ1RHaFVyYlFDNXE1VTM3Z2RINEtLdkVQMDlsUjZTeE1WS3RDUVo10gHiAUFVX3lxTE1Ba202LXRLM0xDd1cydU5hWmNtS1RsbTJSc0lhdDJTbmpUSUdPZFI0RFRUTWJLck9UTF9HZjdhZHZGSGJxSEVsQlkyejlaQlFaaVlKdUs2VG51amVsVWVaTWtZb05lVnRHSEU0N0VTdV9jR3BXdC1mbFp0RTRzTUNsVUY2Wk5nUUU5bjEzVU9DczhFYXJjc05BZGhSTWVqOGprMFZrVTNlVFFnUnNVT2U2b293OUpVbE1vN2RrSTZCaFFUcWdVZFI0WWNDbHNJVWNpa1BVclluYVF4VEd4MzB0ZXc?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Mathrubhumi English",
+          "sourceNames": [
+            "Times of India",
+            "Mathrubhumi English"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "rohit sharma stats",
+              "on": "Google"
+            }
+          ],
+          "trendPick": true,
+          "link": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-sri-lanka/rohit-sharma-scripts-history-becomes-first-opener-to-smash-600-international-sixes/articleshow/136785806.cms",
+          "summary": "Rohit Sharma struck his 37th ODI century against Sri Lanka in Bengaluru, reaching the milestone in just 72 balls.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Rohit Sharma struck his 37th ODI century against Sri Lanka in Bengaluru, reaching the milestone in just 72 balls.",
+            "The innings also made him the first opener in international cricket to hit 600 sixes, well ahead of Chris Gayle’s 529 and Martin Guptill’s 352.",
+            "Rohit Sharma produced a sensational batting display against Sri Lanka in the second ODI at the M. Chinnaswamy Stadium in Bengaluru on Wednesday, achieving multiple milestones in a memorable outing."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://static.toiimg.com/photo/msid-136786100,imgsize-470296.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-sri-lanka/rohit-sharma-scripts-history-becomes-first-opener-to-smash-600-international-sixes/articleshow/136785806.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136786100,imgsize-470296.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPekJzdjkyR0RSRnVCeVhZcE9jV3ljY0VaaUpBN3k4ZWQ0MldlLUxOM0dEQkxBNTh1MW42MFdZd1dWLVp2VHQxajgyLUdFVGtQTVl0NzEtYnBSZEtnVzhRZGt3cDJoQ202b201bGlfdUNNeUVoSElnTzVhVlpHb0ZPM1NvcjMtRjc3dE5WUGNNUlBsVlVENDdLbVdibGhvYWdMWm5Sc2pRTm94TXZ0b0ZuZXdYZHZkZ1RHaFVyYlFDNXE1VTM3Z2RINEtLdkVQMDlsUjZTeE1WS3RDUVo10gHiAUFVX3lxTE1Ba202LXRLM0xDd1cydU5hWmNtS1RsbTJSc0lhdDJTbmpUSUdPZFI0RFRUTWJLck9UTF9HZjdhZHZGSGJxSEVsQlkyejlaQlFaaVlKdUs2VG51amVsVWVaTWtZb05lVnRHSEU0N0VTdV9jR3BXdC1mbFp0RTRzTUNsVUY2Wk5nUUU5bjEzVU9DczhFYXJjc05BZGhSTWVqOGprMFZrVTNlVFFnUnNVT2U2b293OUpVbE1vN2RrSTZCaFFUcWdVZFI0WWNDbHNJVWNpa1BVclluYVF4VEd4MzB0ZXc?oc=5",
+              "source": "Mathrubhumi English",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-16T11:17:07.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 7.95,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/india-vs-sri-lanka/rohit-sharma-scripts-history-becomes-first-opener-to-smash-600-international-sixes/articleshow/136785806.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136786100,imgsize-470296.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Rohit Sharma scripts history, becomes first opener to smash 600 international sixes”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Doors closed forever for players breaching IPL contracts, says BCCI secretary",
+          "files": [
+            "data/editions/2026-12-16-evening/sports/1/slide-1.jpg",
+            "data/editions/2026-12-16-evening/sports/1/slide-2.jpg",
+            "data/editions/2026-12-16-evening/sports/1/slide-3.jpg",
+            "data/editions/2026-12-16-evening/sports/1/slide-4.jpg",
+            "data/editions/2026-12-16-evening/sports/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-evening/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-evening/sports/1/alt.json",
+          "caption": "data/editions/2026-12-16-evening/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Rohit Sharma scripts history, becomes first opener to smash 600 international sixes",
+          "files": [
+            "data/editions/2026-12-16-evening/sports/2/slide-1.jpg",
+            "data/editions/2026-12-16-evening/sports/2/slide-2.jpg",
+            "data/editions/2026-12-16-evening/sports/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16-evening/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-16-evening/sports/2/alt.json",
+          "caption": "data/editions/2026-12-16-evening/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Supreme Court seeks fresh affidavit on steps…\" looks like a story you already posted today (“Supreme Court Dismisses Fresh Challenge To 42nd Amendment Inserting 'Secular' & 'Socialist' In Constitution's Preamble”). Posting it would be a second post about the same thing.",
+    "INDIA: \"Security cover has become status symbol, som…\" looks like a story you already posted today (“RCI-qualified teachers for disabled children need not clear TET: Supreme Court”). Posting it would be a second post about the same thing.",
+    "INDIA: \"Kerala High Court Paves Way For Release Of '…\" — The headline keeps this as somebody’s account; Bar and Bench states it as fact: “Kerala High Court clears release of Koodathayi killings-inspired web series 'Anali' on JioHotstar”.",
+    "BUSINESS: \"Woolworths says online shopping won’t return…\" — The second card says “exposed” — a verdict on the event. It is the outlet’s word.",
+    "BUSINESS: \"Woolworths says online shopping won’t return…\" — The headline keeps this as somebody’s account; Reuters states it as fact: “Cyberattack-hit Woolworths won't resume online shopping until New Year”.",
+    "TECHNOLOGY: \"Nvidia chips worth US$200 million found in s…\" has only ONE newsroom behind it.",
+    "Feeds that failed: gnews-nation: HTTP 429; pti: HTTP 429; newslaundry: answered, with no stories in it",
+    "10 of 10 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
