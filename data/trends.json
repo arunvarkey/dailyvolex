@@ -1,78 +1,91 @@
 {
-  "at": "2026-12-16T08:02:19.425Z",
+  "at": "2026-12-16T09:01:39.545Z",
   "errors": [],
   "x": [
     {
-      "name": "#IPLAuction2027",
+      "name": "#IPLAuction",
       "on": "X",
       "rank": 1,
       "state": "on offer",
-      "newsrooms": 46,
+      "newsrooms": 26,
+      "onOffer": [
+        {
+          "edition": "2026-12-16-breaking-0800",
+          "post": "sports-1",
+          "headline": "Pathirana becomes most expensive player in IPL auction history"
+        }
+      ]
+    },
+    {
+      "name": "Pathirana",
+      "on": "X",
+      "rank": 2,
+      "state": "on offer",
+      "newsrooms": 11,
+      "onOffer": [
+        {
+          "edition": "2026-12-16-breaking-0800",
+          "post": "sports-1",
+          "headline": "Pathirana becomes most expensive player in IPL auction history"
+        }
+      ]
+    },
+    {
+      "name": "Mumbai Indians",
+      "on": "X",
+      "rank": 3,
+      "state": "on offer",
+      "newsrooms": 8,
+      "onOffer": [
+        {
+          "edition": "2026-12-16-breaking-0800",
+          "post": "sports-1",
+          "headline": "Pathirana becomes most expensive player in IPL auction history"
+        }
+      ]
+    },
+    {
+      "name": "#IPL2027",
+      "on": "X",
+      "rank": 4,
+      "state": "on offer",
+      "newsrooms": 25,
       "onOffer": [
         {
           "edition": "2026-12-16-midday",
           "post": "sports-1",
           "headline": "IPL teams to sport retro jerseys to mark 20 years"
-        },
-        {
-          "edition": "2026-12-16-breaking-0800",
-          "post": "sports-1",
-          "headline": "Pathirana becomes most expensive player in IPL auction history"
         }
       ]
     },
     {
       "name": "Ben Stokes",
       "on": "X",
-      "rank": 2,
+      "rank": 5,
       "state": "reported",
-      "newsrooms": 8,
+      "newsrooms": 5,
       "onOffer": []
     },
     {
       "name": "#VijayDiwas",
       "on": "X",
-      "rank": 3,
-      "state": "reported",
-      "newsrooms": 8,
-      "onOffer": []
-    },
-    {
-      "name": "Pathirana",
-      "on": "X",
-      "rank": 4,
+      "rank": 6,
       "state": "on offer",
-      "newsrooms": 8,
+      "newsrooms": 5,
       "onOffer": [
         {
-          "edition": "2026-12-16-breaking-0800",
-          "post": "sports-1",
-          "headline": "Pathirana becomes most expensive player in IPL auction history"
+          "edition": "2026-12-16-midday",
+          "post": "india-15",
+          "headline": "Vijay Diwas: 55 years on, memories of fallen comrades remain etched in veteran’s heart"
         }
       ]
     },
     {
       "name": "#1971Genocide",
       "on": "X",
-      "rank": 5,
+      "rank": 7,
       "state": "not reported",
       "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "nathan smith",
-      "on": "X",
-      "rank": 6,
-      "state": "reported",
-      "newsrooms": 3,
-      "onOffer": []
-    },
-    {
-      "name": "Shai Hope",
-      "on": "X",
-      "rank": 7,
-      "state": "reported",
-      "newsrooms": 4,
       "onOffer": []
     },
     {
@@ -84,61 +97,55 @@
       "onOffer": []
     },
     {
-      "name": "Avesh Khan",
+      "name": "Tushar Deshpande",
       "on": "X",
       "rank": 9,
+      "state": "reported",
+      "newsrooms": 6,
+      "onOffer": []
+    },
+    {
+      "name": "nathan smith",
+      "on": "X",
+      "rank": 10,
+      "state": "reported",
+      "newsrooms": 2,
+      "onOffer": []
+    },
+    {
+      "name": "Shai Hope",
+      "on": "X",
+      "rank": 11,
+      "state": "reported",
+      "newsrooms": 2,
+      "onOffer": []
+    },
+    {
+      "name": "Avesh Khan",
+      "on": "X",
+      "rank": 12,
+      "state": "reported",
+      "newsrooms": 10,
+      "onOffer": []
+    },
+    {
+      "name": "Nitish Rana",
+      "on": "X",
+      "rank": 13,
       "state": "reported",
       "newsrooms": 8,
       "onOffer": []
     },
     {
-      "name": "Shimron Hetmyer",
-      "on": "X",
-      "rank": 10,
-      "state": "reported",
-      "newsrooms": 15,
-      "onOffer": []
-    },
-    {
-      "name": "#IPL2027",
-      "on": "X",
-      "rank": 11,
-      "state": "on offer",
-      "newsrooms": 38,
-      "onOffer": [
-        {
-          "edition": "2026-12-16-midday",
-          "post": "sports-1",
-          "headline": "IPL teams to sport retro jerseys to mark 20 years"
-        }
-      ]
-    },
-    {
-      "name": "भारतीय सेना",
-      "on": "X",
-      "rank": 12,
-      "state": "unmatched",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "Jai Hind",
-      "on": "X",
-      "rank": 13,
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "steal",
+      "name": "Arshdeep",
       "on": "X",
       "rank": 14,
-      "state": "unmatched",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 9,
       "onOffer": []
     },
     {
-      "name": "14 Cr",
+      "name": "28 Cr",
       "on": "X",
       "rank": 15,
       "state": "unmatched",
@@ -146,90 +153,99 @@
       "onOffer": []
     },
     {
-      "name": "devon conway",
+      "name": "Trent Boult",
       "on": "X",
       "rank": 16,
       "state": "reported",
-      "newsrooms": 9,
+      "newsrooms": 2,
       "onOffer": []
     },
     {
-      "name": "Sunrisers Hyderabad",
+      "name": "मुंबई इंडियंस",
       "on": "X",
       "rank": 17,
-      "state": "reported",
-      "newsrooms": 9,
-      "onOffer": []
-    },
-    {
-      "name": "Kolkata Knight Riders",
-      "on": "X",
-      "rank": 18,
-      "state": "reported",
-      "newsrooms": 3,
-      "onOffer": []
-    },
-    {
-      "name": "2 Cr",
-      "on": "X",
-      "rank": 19,
       "state": "unmatched",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "Deepak Hooda",
+      "name": "Shimron Hetmyer",
+      "on": "X",
+      "rank": 18,
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "Deepak Chahar",
+      "on": "X",
+      "rank": 19,
+      "state": "reported",
+      "newsrooms": 2,
+      "onOffer": []
+    },
+    {
+      "name": "भारतीय सेना",
       "on": "X",
       "rank": 20,
-      "state": "not reported",
+      "state": "unmatched",
       "newsrooms": 0,
       "onOffer": []
     }
   ],
   "google": [
     {
-      "name": "india national cricket team vs sri lanka national cricket team players",
+      "name": "icc",
       "on": "Google",
       "rank": 1,
-      "traffic": "5000+",
+      "traffic": "10000+",
       "state": "reported",
-      "newsrooms": 6,
+      "newsrooms": 3,
       "onOffer": []
     },
     {
-      "name": "bhutan vs bahrain",
+      "name": "shafali verma",
       "on": "Google",
       "rank": 2,
-      "traffic": "500+",
+      "traffic": "2000+",
       "state": "reported",
-      "newsrooms": 4,
+      "newsrooms": 1,
       "onOffer": []
     },
     {
-      "name": "prema rawat",
+      "name": "bbl live",
       "on": "Google",
       "rank": 3,
+      "traffic": "200+",
+      "state": "reported",
+      "newsrooms": 1,
+      "onOffer": []
+    },
+    {
+      "name": "icc ranking",
+      "on": "Google",
+      "rank": 4,
+      "traffic": "500+",
+      "state": "reported",
+      "newsrooms": 1,
+      "onOffer": []
+    },
+    {
+      "name": "ভারত বনাম শ্রীলঙ্কা",
+      "on": "Google",
+      "rank": 5,
       "traffic": "200+",
       "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "नीलामी",
+      "name": "विकल्प तिवारी",
       "on": "Google",
-      "rank": 4,
-      "traffic": "2000+",
-      "state": "reported",
-      "newsrooms": 37,
-      "onOffer": []
-    },
-    {
-      "name": "lsg",
-      "on": "Google",
-      "rank": 5,
+      "rank": 6,
       "traffic": "200+",
       "state": "on offer",
-      "newsrooms": 7,
+      "newsrooms": 25,
       "onOffer": [
         {
           "edition": "2026-12-16-midday",
@@ -239,16 +255,7 @@
       ]
     },
     {
-      "name": "india vs south africa",
-      "on": "Google",
-      "rank": 6,
-      "traffic": "50000+",
-      "state": "reported",
-      "newsrooms": 6,
-      "onOffer": []
-    },
-    {
-      "name": "વાહન",
+      "name": "భారత్ వర్సెస్ శ్రీలంక",
       "on": "Google",
       "rank": 7,
       "traffic": "200+",
@@ -257,30 +264,30 @@
       "onOffer": []
     },
     {
-      "name": "vaibhav suryavanshi ipl price 2027",
+      "name": "west indies women vs pakistan women's national cricket team",
       "on": "Google",
       "rank": 8,
-      "traffic": "200+",
+      "traffic": "20000+",
       "state": "reported",
-      "newsrooms": 39,
+      "newsrooms": 4,
       "onOffer": []
     },
     {
-      "name": "സൗദി അറേബ്യ",
+      "name": "india national cricket team",
       "on": "Google",
       "rank": 9,
-      "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
+      "traffic": "5000+",
+      "state": "reported",
+      "newsrooms": 10,
       "onOffer": []
     },
     {
-      "name": "ముక్కా శ్రావణి",
+      "name": "sports",
       "on": "Google",
       "rank": 10,
-      "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
+      "traffic": "2000+",
+      "state": "reported",
+      "newsrooms": 6,
       "onOffer": []
     }
   ]
