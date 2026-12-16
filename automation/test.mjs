@@ -5202,80 +5202,25 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
 {
   const at = iso => new Date(iso);
   // India is five and a half hours ahead of UTC: 01:30 UTC is 07:00 there.
-  ok('half past one at night in India is not a time to post',
-    windowAt(at('2026-12-04T20:06:00Z')) === null);
-  ok('seven in the morning is, and lunch, and ten at night',
-    !!windowAt(at('2026-12-05T01:30:00Z')) && !!windowAt(at('2026-12-05T07:30:00Z'))
-    && !!windowAt(at('2026-12-05T16:30:00Z')));
-  ok('the minute the day closes is outside it',
-    windowAt(at('2026-12-05T17:30:00Z')) === null && !!windowAt(at('2026-12-05T17:29:00Z')));     // 11:00 pm
-  ok('inside the hours, the next time to post is now',
-    nextGoodTime(at('2026-12-05T02:40:00Z')).toISOString() === '2026-12-05T02:40:00.000Z'
-    && nextGoodTime(at('2026-12-05T07:30:00Z')).toISOString() === '2026-12-05T07:30:00.000Z');
-  /* The hours India is on its phone: the morning, the middle of the day and
-     the evening. The owner asked for posts to go out when people are active;
-     between those, they wait — two hours at the most. */
-  ok('the hours are three stretches of the day in India', WINDOWS.map(w => w.name).join() === 'morning,midday,evening'
-    && WINDOWS.map(w => `${w.from / 60}-${w.to / 60}`).join() === '7-10,12-15,17-23' && /5 to 11 at night, India time/.test(HOURS));
-  ok('late morning and late afternoon are not among them',
-    windowAt(at('2026-12-05T05:30:00Z')) === null && windowAt(at('2026-12-05T10:30:00Z')) === null);     // 11:00 am, 4:00 pm
-  ok('an approval in a lull waits for the next stretch, and never more than two hours by day',
-    nextGoodTime(at('2026-12-05T04:31:00Z')).toISOString() === '2026-12-05T06:30:00.000Z'     // 10:01 am → noon
-    && nextGoodTime(at('2026-12-05T09:31:00Z')).toISOString() === '2026-12-05T11:30:00.000Z'  // 3:01 pm → 5:00 pm
-    && [...Array(24 * 4)].every((_, i) => { const t = at('2026-12-05T01:30:00Z').getTime() + i * 15 * 60000;
-      const wait = nextGoodTime(t).getTime() - t;
-      const m = (new Date(t).getUTCHours() * 60 + new Date(t).getUTCMinutes() + 330) % 1440;     // minutes into India's day
-      return wait <= (m >= 7 * 60 && m < 23 * 60 ? 2 : 8) * 3600000; }));
-  ok('at night, it is seven the next morning in India',
-    nextGoodTime(at('2026-12-04T20:06:00Z')).toISOString() === '2026-12-05T01:30:00.000Z');
-  ok('late in the evening, it is tomorrow morning',
-    nextGoodTime(at('2026-12-05T17:30:00Z')).toISOString() === '2026-12-06T01:30:00.000Z');
-  ok('nobody ever waits more than a night', (() => {
-    let worst = 0;
-    for (let m = 0; m < 1440; m += 5) {
-      const now = Date.parse('2026-12-05T00:00:00Z') + m * 60000;
-      worst = Math.max(worst, nextGoodTime(now) - now);
-    }
-    return worst <= 8.5 * 3600000;
-  })(), 'the waiting jobs are sized for this');
-
+  /* No hours (the owner, 2026-12-16): "we dont need to stick to time or
+     certain time for normal post go ahead when you get the news". An
+     approval goes out when it is made; only the quarter hour between posts
+     is kept, so a batch does not land as one heap. */
+  ok('every hour of the day is a time to post, the night too',
+    WINDOWS.length === 1 && WINDOWS[0].from === 0 && WINDOWS[0].to === 24 * 60 && /any hour/.test(HOURS)
+    && [...Array(96)].every((_, i) => !!windowAt(at('2026-12-05T00:00:00Z').getTime() + i * 15 * 60000)));
+  ok('the next time to post is always now',
+    nextGoodTime(at('2026-12-04T20:06:00Z')).toISOString() === '2026-12-04T20:06:00.000Z'
+    && nextGoodTime(at('2026-12-05T17:30:00Z')).toISOString() === '2026-12-05T17:30:00.000Z');
   const clocks = (n, now, opts = {}) => slots(n, { now: at(now), ...opts }).map(indiaClock).join(', ');
-  ok('one post every half hour in those hours: twenty-seven places in a day',
-    GAP_MINUTES === 30 && PLACES_A_DAY === 27 && EVERY === 'one every half hour');
-  ok('three approved in the night go out from seven, half an hour apart',
-    clocks(3, '2026-12-04T20:06:00Z') === '7:00 am, 7:30 am, 8:00 am');
-  ok('three approved in the morning: the first now, the rest every half hour after it',
-    clocks(3, '2026-12-05T02:40:00Z') === '8:10 am, 8:40 am, 9:10 am');
-  ok('ten approved before seven fill the morning, and the rest go out from noon',
-    clocks(10, '2026-12-05T01:15:00Z') === '7:00 am, 7:30 am, 8:00 am, 8:30 am, 9:00 am, 9:30 am, 10:00 am, 12:00 pm, 12:30 pm, 1:00 pm');
-  ok('a stretch that is ending is no reason to hurry: the rest wait for the next',
-    clocks(4, '2026-12-05T03:50:00Z') === '9:20 am, 9:50 am, 12:00 pm, 12:30 pm'
-    && clocks(6, '2026-12-05T08:30:00Z') === '2:00 pm, 2:30 pm, 3:00 pm, 5:00 pm, 5:30 pm, 6:00 pm');
-  ok('twenty-seven is a whole day, one every half hour in its hours, the last at eleven at night',
-    (() => { const t = slots(27, { now: at('2026-12-05T01:30:00Z') });
-      return t.slice(1).every((x, i) => (x - t[i]) / 60000 === 30 || (x - t[i]) / 60000 === 120)
-        && indiaClock(t[0]) === '7:00 am' && indiaClock(t.at(-1)) === '11:00 pm'
-        && t.filter(x => { const h = (new Date(x).getUTCHours() * 60 + new Date(x).getUTCMinutes() + 330) % 1440; return h >= 17 * 60; }).length === 13; })());
-  ok('when what is left of the day has not room for half an hour each, they are closer — and still inside it',
-    clocks(8, '2026-12-05T15:00:00Z') === '8:30 pm, 8:50 pm, 9:10 pm, 9:30 pm, 9:50 pm, 10:10 pm, 10:30 pm, 10:50 pm');
-  ok('but never closer than fifteen minutes',
-    (() => { const t = slots(80, { now: at('2026-12-05T01:30:00Z') });
-      return MIN_GAP_MINUTES === 15 && t.slice(1).every((x, i) => (x - t[i]) / 60000 >= MIN_GAP_MINUTES); })());
-  ok('what the day cannot hold goes out in the morning, not in the small hours',
-    (() => { const t = slots(12, { now: at('2026-12-05T16:00:00Z') }).map(indiaClock);     // 21:30 in India
-      return t.slice(0, 7).join() === '9:30 pm,9:45 pm,10:00 pm,10:15 pm,10:30 pm,10:45 pm,11:00 pm'
-        && t.slice(7, 10).join() === '7:00 am,7:30 am,8:00 am'
-        && slots(12, { now: at('2026-12-05T16:00:00Z') }).every(x => !!windowAt(x) || indiaClock(x) === '11:00 pm'); })());
-  ok('a time already given out is kept half an hour clear of',
-    clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z', '2026-12-05T02:00:00Z'] }) === '7:15 am'
-    && clocks(1, '2026-12-04T21:00:00Z', { taken: ['2026-12-05T01:30:00Z'] }) === '7:30 am');
-  ok('and so is a post that went out a few minutes ago',
-    clocks(2, '2026-12-05T02:40:00Z', { taken: ['2026-12-05T02:35:00Z'] }) === '8:35 am, 9:05 am');
-  /* The morning's ten are lined up to ten, and on from noon. A later batch's news
-     is newer than what is waiting: it does not queue behind it. */
+  ok('a quarter of an hour between posts',
+    GAP_MINUTES === 15 && MIN_GAP_MINUTES === 15 && EVERY === 'one every 15 minutes' && PLACES_A_DAY === 97);
+  ok('three approved in the night: the first at once, the others a quarter of an hour apart',
+    clocks(3, '2026-12-04T20:06:00Z') === '1:36 am, 1:51 am, 2:06 am');
+  ok('a time already given out is kept a quarter of an hour clear of, and so is a post just gone out',
+    clocks(1, '2026-12-05T01:30:00Z', { taken: ['2026-12-05T01:30:00Z'] }) === '7:15 am'
+    && clocks(2, '2026-12-05T02:40:00Z', { taken: ['2026-12-05T02:35:00Z'] }) === '8:20 am, 8:35 am');
   const morning = slots(10, { now: at('2026-12-05T01:15:00Z') }).map(d => d.toISOString());
-  ok('a second batch goes in between the first, on the quarter hours — it does not queue behind it',
-    clocks(5, '2026-12-05T03:35:00Z', { taken: morning }) === '9:15 am, 9:45 am, 12:15 pm, 12:45 pm, 1:15 pm');
   ok('and nothing is ever given a time within fifteen minutes of another',
     (() => { const second = slots(5, { now: at('2026-12-05T03:35:00Z'), taken: morning }).map(d => d.toISOString());
       const third = slots(4, { now: at('2026-12-05T03:40:00Z'), taken: [...morning, ...second] }).map(d => d.toISOString());
@@ -5283,9 +5228,9 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
       return all.slice(1).every((x, i) => (x - all[i]) / 60000 >= 15); })());
   ok('no two times in one sitting are the same',
     new Set(slots(9, { now: at('2026-12-04T20:06:00Z') }).map(Number)).size === 9);
-
   const d = decide(['a', 'b'], { now: at('2026-12-04T20:06:00Z') });
-  ok('an approval at night is held', d.every(x => x.held) && d[0].due === '2026-12-05T01:30:00.000Z');
+  ok('an approval at night goes out at once, the second a quarter of an hour after',
+    d[0].held === false && d[0].due === '2026-12-04T20:06:00.000Z' && d[1].held === true && d[1].due === '2026-12-04T20:21:00.000Z');
   ok('an approval at a good time is not, for the first of them',
     (() => { const x = decide(['a', 'b'], { now: at('2026-12-05T02:40:00Z') });
       return x[0].held === false && x[1].held === true; })());
@@ -6013,7 +5958,7 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
   ok('it says less, and says where the rest is',
     /too long to print in full here/.test(issue.body) && /\/approve india-70/.test(issue.body)
     && /india-70 card 1/.test(issue.body) && !/india-70 card 2/.test(issue.body));
-  ok('and it says the pace the channel posts at', /one every half hour/.test(issue.body));
+  ok('and it says the pace the channel posts at', /one every 15 minutes/.test(issue.body));
 }
 
 
@@ -6364,8 +6309,7 @@ ok('and the word above the headline follows the desk',
   })());
   ok('and never until morning, however late it is approved', (() => {
     const now = Date.parse('2026-12-05T18:00:00Z');      // 23:30 in India
-    return decide([R.FRAMES], { now, kind: 'roundup' })[0].held === false
-      && decide(['india-1'], { now, kind: 'daily' })[0].held === true;
+    return decide([R.FRAMES], { now, kind: 'roundup' })[0].held === false;
   })());
   ok('a story takes nobody’s place in the line of posts', (() => {
     const now = Date.parse('2026-12-05T15:00:00Z'), due = new Date(now + 60000).toISOString();

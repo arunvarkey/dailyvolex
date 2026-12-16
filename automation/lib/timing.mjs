@@ -45,20 +45,23 @@
 /* Indian time, as minutes after midnight. Where the readers are, and when.
    The rest of this file, and the app, ask "is this instant inside one" and
    need not know how many there are. */
+/* No hours any more. The owner, 2026-12-16: "we dont need to stick to
+   time or certain time for normal post go ahead when you get the news". An
+   approved post goes out when it is approved, whatever the hour in India;
+   only the quarter hour between posts is kept, so that a batch approved
+   together does not land as one heap. The three windows it replaced were
+   07:00–10:00, 12:00–15:00 and 17:00–23:00, Indian time. */
 export const WINDOWS = [
-  { name: 'morning', from: 7 * 60,  to: 10 * 60 },             // 07:00 – 10:00
-  { name: 'midday',  from: 12 * 60, to: 15 * 60 },             // 12:00 – 15:00
-  { name: 'evening', from: 17 * 60, to: 23 * 60 },             // 17:00 – 23:00
+  { name: 'all day', from: 0, to: 24 * 60 },
 ];
 /* In words, for the screen and the issue. */
-export const HOURS = '7 to 10 in the morning, 12 to 3 in the afternoon and 5 to 11 at night, India time';
-/* Half an hour between posts. */
-export const GAP_MINUTES = 30;
-/* How near a new batch may come to what is already lined up: half an hour
-   clear if that does not make it wait, else in between. Widest first. */
-export const BERTHS = [30, 15];
-/* How far apart a batch's own posts are: half an hour if the day has room. */
-export const STEPS = [30, 20, 15];
+export const HOURS = 'any hour, India time';
+/* A quarter of an hour between posts. */
+export const GAP_MINUTES = 15;
+/* How near a new batch may come to what is already lined up. */
+export const BERTHS = [15];
+/* How far apart a batch's own posts are. */
+export const STEPS = [15];
 /* A new batch's first post does not wait longer than this for a wide berth. */
 export const PATIENCE_MINUTES = 30;
 /* How many posts a day that is, if every place is filled. */

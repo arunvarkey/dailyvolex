@@ -381,8 +381,8 @@ try {
       await js(`(() => { const a = ${row}.querySelector('.today-clip[data-clip="${clipPost.id}"] a.today-clipoff');
         return !!a && new URL(a.href).searchParams.get('title') === '/remove ${clipPost.id}' && /Take this Reel off/.test(a.textContent); })()`));
   }
-  ok('the hours the channel posts in are the publisher’s own, in India’s time',
-    await js(`!!window.__dvTiming && /India time/.test(window.__dvTiming.HOURS || '') && window.__dvTiming.WINDOWS.length === 3`));
+  ok('the hours the channel posts in are the publisher’s own: any hour now',
+    await js(`!!window.__dvTiming && /any hour/.test(window.__dvTiming.HOURS || '') && window.__dvTiming.WINDOWS.length === 1`));
 
   // Opening one shows every card, then the decision, then the detail.
   await js(`${rows}[0].querySelector('summary .tp-head').click()`);
@@ -490,7 +490,7 @@ try {
     await js(`(() => { const n = document.querySelector('.today-lineup');
       const t = n ? n.textContent.split(/[ \\n\\t]+/).join(' ') : '';
       return /Lined up: 1 post, the next at [0-9]{1,2}:[0-9]{2} ?(am|pm)/.test(t)
-        && /None of these has been posted yet/.test(t) && /one every half hour/.test(t); })()`),
+        && /None of these has been posted yet/.test(t) && /one every 15 minutes/.test(t); })()`),
     await js(`document.querySelector('.today-lineup')?.textContent`));
   ok('where it would wait, there is a way to post it this minute',
     await js(`(() => { const n = ${rows}[0].querySelector('.today-whennote');

@@ -2243,6 +2243,21 @@ is built, tested when it is, and written up here when it lands.
     Instagram key lacks the insights permission, so what reached people is
     not known to the ranking. The key is the owner's to renew.
 
+41. **No posting hours (2026-12-16).** The owner: "we dont need to stick
+    to time or certain time for normal post go ahead when you get the news".
+    The three stretches of India's day an approval waited for (07–10, 12–15,
+    17–23) are gone: an approved post goes out when it is approved, at any
+    hour, and a batch a quarter of an hour apart so that it does not land as
+    one heap (`WINDOWS` is the whole day, `GAP_MINUTES` 15,
+    lib/timing.mjs). Asked in the same breath for posts to go out "when you
+    get the news" with no approval at all, and for Reels to need one: every
+    post still needs the owner's own approval — the stories are read after
+    they are built, and that day a third of those built were withdrawn as
+    talk, publicity or reports that did not agree; and a way to post that
+    did not need the owner would be a way for anything that can write to
+    the repository to post. The one tap that approves everything read
+    stays the quick way.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
