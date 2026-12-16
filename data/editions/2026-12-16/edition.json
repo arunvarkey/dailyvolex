@@ -1,0 +1,3061 @@
+{
+  "id": "2026-12-16",
+  "kind": "daily",
+  "slot": "morning",
+  "builtAt": "2026-12-16T02:31:59.859Z",
+  "pool": 2011,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it",
+    "gnews-sports: HTTP 429"
+  ],
+  "refusals": {
+    "read": 2011,
+    "published": 17,
+    "refused": 868,
+    "consideredNotChosen": 1126,
+    "byRule": {
+      "older than the window": {
+        "count": 399,
+        "samples": [
+          {
+            "title": "Diplomacy and Trump branding collide at G20 summit",
+            "source": "BBC News"
+          },
+          {
+            "title": "How India became the world's 'protest capital'",
+            "source": "BBC News"
+          },
+          {
+            "title": "A schoolboy killed a girl, then was acquitted on grounds of insanity. Now her mum is suing",
+            "source": "BBC News"
+          },
+          {
+            "title": "Will the Nvidia scandal help rival chip makers?",
+            "source": "BBC News"
+          },
+          {
+            "title": "In pictures: Lagos holds pet carnival in bid for Guinness World Record",
+            "source": "BBC News"
+          },
+          {
+            "title": "Morocco appoints first ambassador to Israel to deepen ties",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Goons for hire: gangs using TikTok to advertise services to Kenyan politicians",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Somalia’s national airline takes off again 35 years after outbreak of civil war",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 292,
+        "samples": [
+          {
+            "title": "G20 exposes rifts between Trump and allies on Russia",
+            "source": "BBC News"
+          },
+          {
+            "title": "Seeing Leonardo da Vinci's Last Supper to get easier - but more expensive",
+            "source": "BBC News"
+          },
+          {
+            "title": "Massive search operation after mine explosion in West Bengal",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Some of them I do not like': Trump on G20 leaders",
+            "source": "BBC News"
+          },
+          {
+            "title": "Democrats gear up for confrontation with Trump over pardons, corruption",
+            "source": "Reuters"
+          },
+          {
+            "title": "US soldier testifies Polymarket wagers on Maduro's ouster were bets on his own life",
+            "source": "Reuters"
+          },
+          {
+            "title": "Jaguars QB Trevor Lawrence doing 'everything in his power' to play amid concussion protocol",
+            "source": "AP News"
+          },
+          {
+            "title": "Think 'Barbenheimer' was big? 'Dunesday' may produce the biggest moviegoing weekend ever",
+            "source": "AP News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 62,
+        "samples": [
+          {
+            "title": "Watch: Crowds cross border in major Ukraine-Russia prisoner swap",
+            "source": "BBC News"
+          },
+          {
+            "title": "Saudi Arabia intercepts Houthi missile and drones headed for Riyadh, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Stocks fall again on Wall Street as Big Tech remains unsteady",
+            "source": "AP News"
+          },
+          {
+            "title": "Movie Review: A plea for the Avengers to stop assembling after the overstuffed ‘Doomsday’",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: Tehran moves to ‘break’ US blockade as orders go out",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Far-right AfD leader to set up ‘remigration’ unit in Saxony-Anhalt – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "News in Pics | December 16, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Trump, Xi Jinping hold talks after G20 Summit; AI safeguards, oil deal on agenda",
+            "source": "The Economic Times"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 29,
+        "samples": [
+          {
+            "title": "Benjamin Netanyahu",
+            "source": "AP News"
+          },
+          {
+            "title": "France",
+            "source": "AP News"
+          },
+          {
+            "title": "Donald Trump",
+            "source": "AP News"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Tuesday's The World",
+            "source": "Sky News"
+          },
+          {
+            "title": "ETF trading simplified",
+            "source": "Dawn"
+          },
+          {
+            "title": "Lesson from China",
+            "source": "Dawn"
+          },
+          {
+            "title": "10 booked for triple murder",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 19,
+        "samples": [
+          {
+            "title": "Delhi AQI turns hazardous at 358; air equals 9.3 cigarettes a day as Ghazipur tops India's pollution chart",
+            "source": "Mint"
+          },
+          {
+            "title": "UK’s Sainsbury’s becomes latest victim of cyberattack, says customer data exposed but payment card numbers unaccessed",
+            "source": "Mint"
+          },
+          {
+            "title": "Dense fog likely in Delhi today, cold wave grips parts of north India; J&K and Himachal Pradesh may see rain: IMD",
+            "source": "Mint"
+          },
+          {
+            "title": "India's engineering students face a Claude-created problem as placements suffer",
+            "source": "Mint"
+          },
+          {
+            "title": "Putin Tells Aides He’ll Take All of Ukraine’s Donbas by June",
+            "source": "Mint"
+          },
+          {
+            "title": "Explained: Why is US tightening quantum and semiconductor tech export control but plans to exempt India from curbs?",
+            "source": "Mint"
+          },
+          {
+            "title": "New Year 2027 resolutions: These 3 habits are top of Americans’ 2027 quit list - check details; what's on your list?",
+            "source": "Mint"
+          },
+          {
+            "title": "India Post takes Gen Z on a postman’s beat",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 18,
+        "samples": [
+          {
+            "title": "Trump agrees to answer questions under oath in BBC defamation lawsuit",
+            "source": "BBC News"
+          },
+          {
+            "title": "Guardian Essential poll: Australians end 2026 pessimistic, with more than half worried about AI and affording basics",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Samoa name squad for ICC Women's U19 T20 World Cup",
+            "source": "ICC"
+          },
+          {
+            "title": "A technical incident disrupts FRANCE 24's broadcasts and digital platforms",
+            "source": "France 24"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: LoC in peace",
+            "source": "Dawn"
+          },
+          {
+            "title": "LiveLaw High Courts Daily Highlights: December 15, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "LiveLaw Daily | Ram Rahim | Umar Khalid | Air India Crash | Congress Kerala | Myntra & More",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "The Guardian view on Andy Burnham’s 10-year plan: taking back control of the cost of living",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 15,
+        "samples": [
+          {
+            "title": "The FDA just approved a blood test that can look for cancer in healthy people. Should you get one?",
+            "source": "AP News"
+          },
+          {
+            "title": "How Australia and China can take economic collaboration to next level",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "How far can Britain’s ‘pragmatic engagement’ with China go before security concerns bite?",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "What the India-US trade deal means for Indian businesses; ixigo to acquire controlling stake in Yatra Online",
+            "source": "YourStory.com"
+          },
+          {
+            "title": "What the repo rate hike means for India Inc",
+            "source": "BusinessLine"
+          },
+          {
+            "title": "India, EU To Sign Landmark Free Trade Agreement Today: What The ‘Mother Of All Deals’ Means For India",
+            "source": "News18"
+          },
+          {
+            "title": "India-EU Trade Deal: What Modi’s Brussels Visit Means For Indian Businesses And Protected Sectors",
+            "source": "News18"
+          },
+          {
+            "title": "India–US Trade Deal: What Does 17% Tariff Mean For Exporters, Farmers & Jobs?",
+            "source": "News18"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 12,
+        "samples": [
+          {
+            "title": "'100 GW Nuclear Power By 2047': PM Modi Invites G20 Nations To Join India's Nuclear Push",
+            "source": "News18"
+          },
+          {
+            "title": "'Develop New Sources': PM Modi's Big Push To Secure Critical Mineral Supplies At G20",
+            "source": "News18"
+          },
+          {
+            "title": "'Develop New Sources': PM Modi's Big Push To Secure Critical Mineral Supplies At G20",
+            "source": "News18"
+          },
+          {
+            "title": "Delhi CM Rekha launches six health schemes",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Adityanath claims UP SIR shrunk Hindu votes. Data does not bear this out",
+            "source": "Scroll"
+          },
+          {
+            "title": "India-US trade deal: $500 bn purchase plan an intent, not binding commitment, says Piyush Goyal",
+            "source": "Mint"
+          },
+          {
+            "title": "Tamil Nadu CM Vijay inaugurates 100th music festival of Music Academy",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Tamil Nadu CM Vijay inaugurates 100th music festival of Music Academy",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "'A concrete action plan': PM Modi, Albanese and Carney agree to deepen AI and semiconductor ties at Miami",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Supreme Court To Hear Plea Challenging Delimitation Law On Jan 6, Says 'Judicial Review Over Constitution ...",
+            "source": "Live Law"
+          },
+          {
+            "title": "Oscars 2027 shortlist: India's 'Ramayana', 'Gondhal', 'Angh' fail to make cut; 'We Were Here' advances wi",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Avengers: Doomsday' advance booking: Robert Downey Jr and Chris Evans starrer hits Rs 250 crore in India",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Kareena Kapoor Khan's comment on Alia Bhatt's black and silver gown photos draws backlash after Sara Ali",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Anil Kapoor's bald villain look from 'King' trailer reminds us of Shakaal, Kancha Cheena, Lajja Shankar P",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Ram Gopal Varma reviews 'King' trailer, says Shah Rukh Khan, Abhishek Bachchan, Anil Kapoor never looked",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "India, Australia and Canada agree on action plan to boost cooperation in AI and semiconductor innovation",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Anil Kapoor's Bald Villain To Suhana Khan's 'Infinity Gauntlet': What You Saw And Missed In SRK's King Trailer",
+            "source": "NDTV"
+          },
+          {
+            "title": "EXCLUSIVE: Zelenskiy says he would be willing to step down if Russia ends the war",
+            "source": "Reuters"
+          },
+          {
+            "title": "Trump says he’s open to AI guardrail talks but rejects establishing broad global regulation",
+            "source": "AP News"
+          },
+          {
+            "title": "Nvidia provided Oracle's $15.7 billion equipment financing, Semafor reports",
+            "source": "Reuters"
+          },
+          {
+            "title": "Europe takes €260m step towards becoming independent space power",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Meet the supermarket bargain hunters doing Christmas dinner for under £20",
+            "source": "BBC News"
+          },
+          {
+            "title": "Meet Siriphone: Taking action for youth mental health and safer learning environments in Laos",
+            "source": "UNESCO"
+          },
+          {
+            "title": "Meet your health age: Apple Health app adds Longevity tab and health age score",
+            "source": "Telegraph India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "10 fastest wealth creating smallcap multibagger stocks that delivered up to 99% return CAGR in 5 years. Do you own any?",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Negative Breakout: These 7 stocks closed below their 200-DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Chiranjeevi teases Nagarjuna over Tabu rumours on Megaverse; actor admits he bought Ninne Pelladatha co-star a home",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Chiranjeevi teases Nagarjuna over Tabu rumours on Megaverse; actor admits he bought Ninne Pelladatha co-star a home",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "a price still moving": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Stock markets end lower on elevated domestic inflation, weak global trends",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Stock markets pare early gains on elevated domestic inflation reading, weak global trends",
+            "source": "The Hindu"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 30,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 8,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 19,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 1,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 1,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 22,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 16,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Vandalur zoo’s seven-year-old white tiger Nilavan dies",
+          "display": "Vandalur zoo’s seven-year-old white tiger Nilavan dies",
+          "original": "Vandalur zoo’s seven-year-old white tiger Nilavan dies",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Vandalur zoo’s seven-year-old white tiger Nilavan dies",
+                "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZUxwMUl4c1BZamF5YV8yOFZkbHRMRDVWZ1RlM0NGbFRNSUJOejQyOVJLZ2F6N2k2MEVJTDZ5Y2NjNVpRTmZBUjAzZmIyT2FVUzZSSmEydmlhT3RSaEN0NmprN21qa0JudEhQVkJQamF2WWR6VVRWUGEtdWNWZWJRZk9nb2l2Mm56Rk9FVW5pRzYwNGxaUGNPdTJkaTNJSS1RY0w3MG9DQmpLR2R3M1lqWHppVUE2RFBxVFHSAcABQVVfeXFMUFdhalVvUmJxSnFUbGNlVVQtVW5YUUZ4YVRORlIyQzFHV09OQTNrZDNkOUthb2dzNDEyRW83U1ZIcjN1RXFrdmdTbk1Fdzcwa2VIY3VzTDcxVEpNSGVUYTg4OGJJWVZielF3N1p0MFQ3SUlMbjNYWV9pTU9iTUpPOE84V0Zxd01LOWs5VVZWeGx3MGExcUJxSlZpeXgtd2dFQW9Ua3A1LVROUml0SzVPS1daX1JldTVvZ3BLOUZ6eW9j?oc=5",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NewsBytes",
+                "title": "Vandalur zoo's white tiger Nilavan dies after prolonged illness",
+                "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQR3puaEw3bTZTWTFfZG40TUNsYzFjaXJDXzBDa21ZVlQxSjZMRmI3bDhOaWRVM3lHUHV5WlI3MFRSVkNiNEZIbUlYM1BXUzlseHVqVXBqVmNpRXMzcDlubnhxcnVkNEFreGhBUHN1cGI0dExFakp6QUVtR3VPOF9rTm1janFTZXNhc3NUVWVhTjNzQjlOZ2FjbUV3dXA2c0RwV1lFYUE5VTFMdzg?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hans India",
+                "title": "TN: Seven-year-old white tiger Nilavan dies at Chennai’s Vandalur zoo",
+                "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPMnlXUWFfcXJqQy1JM0VfVVpSOWZoenBLdUU0SFRYck16eFRyX0J5TDBEV0VjYnVVMF9KamJvRmk5eUxrN01UQUNEU0VJR2NRU2praUFZT1ZyQ0NFLThvOGRFZlhSZlJnNHdyYTR4RmlFV0RUR0RxRklCdlV2UGhMOEd1VTJqeXo0RGs3UFZuUkNMNVFveFVKNk9GNUhFUmtqTTkyR1FCSk9rZGNmcnhfVW5TZEzSAboBQVVfeXFMT0lkMWZSbGhCQW9LRDJveGlpclpLSWZCLW9OZzVyTGpYaWZkaHVXOTZGbl8xNEpQN1FnV2tUeFhtOFpESTgwcFZhaFZRVHdYZXFXbHlCa19PYlkwWGxBM3hVV0I5Q2hjU2EtV1VaMUluS2E2UnRPMjFwOUZ0YUd5RDFQSU1BTmN3Sk5TM050a0lidW9ybzZyVW9PVnZ4T09iUDFna25JNmZYUDFUTHM0SnJKVk1zM3p2TmlR?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Week",
+                "title": "Vandalur’s double blow: As T37 returns, white tiger Nilavan dies",
+                "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRHdQbVdOWlJCSFZmQjc0eHdZRzVkeDhfampkZU8wUzlPVzdnWTZheUxmWF9mUXhGNkxNRVNhSzdDLVRRZ2VDNGlKdmJXOERBTFhqQTU0RHJUSHdTU1J1Qk9YaUw0bXJjZmE3MXIyVVlKQ3E2SjBqS2Y1MjltYno0UkhXLWpmaHRxWV9PaVZrSmxFUC1Qd0MyY3YzVVVrcjNQTV9tM09aMDlpS0ViY0F1NNIBtgFBVV95cUxPd2Q2QlhyYWFFbWtsNXZtZllzbExXd3RKNGR1T1V5VWE2UmVaVzFKVzU3eFdMc3NJeWJuUEpoYXdFYXN2Uzl2b2lnQ3BkUDBNQWdYd2prbEV3Yko5VFdzMW9qRW5MeWE5ZFR5Q0Exd2lTdTJSdTlFaU9CVmZ1UFRXNHdkemZKV0hIRkNfdWdhNjJ0TkRQMXlUbTh6X3d6bWQ5dmVOQll0Tm1vc3hxMFF6WU1GRGdjUQ?oc=5",
+                "owner": "Malayala Manorama Co",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ETV Bharat",
+                "title": "Tamil Nadu: 7-Year-Old White Tiger 'Nilavan' Dies At Vandalur Zoo; Number Of Big Cats Falls To Six",
+                "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOVXRVNmFyTjcteFEtMkVWTk1SVlVMUjg0Q2Y1dGctZ1U5RUpTdjBBRko2c2l5TVZZU3ZvRnVIWm1ZWHJLTTZOb3ptZ0h5d2NFVHZfcUNLano4LWo2NXl3Mzh4ejlOTmtPNnZwbC1LNE5YU09DT21QYkNUUUdzdGN3UGMzbkdKMGsyeENFSDctNFRkdFhVOV9tOFQybDk1N2VFZEtBWEhEYjhOWnBkdklsMWZ2Y3Uwc1NLUFFORjN5WkJfUEl4X2pTTmFDWEdGUdIB0wFBVV95cUxPYU1NQXhTNnpNQm5QMDhkaXVfaUdLNTQzZENMWm5IMmZDRGxILWphaHo3bFBua3c0V0hYN3hMR3FsZ0ZSRXp3cmI5MGFhMGprZkt5VmVuM0NwLXJralBiS0tkd1dOcnhPN2JMNFh1NDBocFFHVTg5TmdOSVJyOHhrVXdDVjlWQzBpZU1rbVJ4ZTB6cm9GVzZWZHVlOTJrNEx4RUR5ejR3bDAtdVh6b1VWa0YxLVhMMmt1LXpEMTUwejkxRjZITUQtUDNWY0gza2d0N3NN?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Erithazhal News",
+                "title": "Vandalur Zoo White Tiger Dies",
+                "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5qVTJjcE5hSXRQU2l0c2Jqa19MUURhaS1GVjkxRXpzMEFuQWszMVZNdDRkeWxycm5tWi1kcEhNYVRHVjFLYTlkVVZSNmZTX3k0c1ZF?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The South First",
+                "title": "Seven-year-old white tiger dies of kidney ailment at Vandalur zoo after two months of treatment",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObWlDUU5UeEVEY0VJWnByVmc1eE9JSHlMcE9Ca0czVmtyc1BUVHBnT3E5aUpmZTlzLWV4SHFMMmFISzF0d0p3ak9vbk1ES2h4M1l0RzNYdFVZTkY5V1ZwOW4wRm9ranpERHo5ZnE2TEd4R1NFWTJ3LWNVQ2hERmVjUXhsYVd3VGpXRnh3d01BYXdsc3BNT0FpWEdwTnhfckZsNllNcWlXVVB4V2JFTWVCOUJSd2JTdXhQb1AtaFpsUDQ1OV9NTE9LU3g1dG0?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "DT Next",
+                "title": "Seven-year-old white tiger Nilavan dies at Vandalur Zoo",
+                "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcFZrUHhNcTdVWkQ5SHktcWtncVUtVUNTSlBxV2xOYXQzTk9KLV82dlJVbEMwMTVYM0dlV25XOE1FSlR4VXpseThkSGczYUI1eWxTUjdEbmZLN0tMQm9jak03ZWVBQkk2NFhKZzhTOFVGMzljTEhqeU1nVFRsdnpGZ2p6bm9qU29PUkg0LU92ek9TSEx5NXV30gGkAUFVX3lxTFBwdVJub1QyTEhkM1BoMXdoLWZqUG5rWEcySWdfVDJ5NjNOTTBkcWMyOHZNSG02YjhDQU9meFk3c19PU0sxaHlZUXh2VjRXNy1rN2p3SUNvckZDQ0VUcXFoSEVCRFBQRDEtNVBMVE4teTdLdHVyZWVwRm5kX2NzMU8tcWFQYzlhLWZBZEJxZHByNHJXZ25yUnZ3YVhtSm9KQ0w5UGRU?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; The Hans India reports it as somebody’s claim: “TN: Seven-year-old white tiger Nilavan dies at Chennai’s Vandalur zoo”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ETV Bharat · The Hindu · The South First",
+          "sourceNames": [
+            "ETV Bharat",
+            "The Hindu",
+            "The South First",
+            "The Week",
+            "The Hans India",
+            "NewsBytes",
+            "DT Next",
+            "Erithazhal News"
+          ],
+          "corroboration": 8,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Malayala Manorama Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 6,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "trending": [
+            {
+              "name": "arignar anna zoological park",
+              "on": "Google"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZUxwMUl4c1BZamF5YV8yOFZkbHRMRDVWZ1RlM0NGbFRNSUJOejQyOVJLZ2F6N2k2MEVJTDZ5Y2NjNVpRTmZBUjAzZmIyT2FVUzZSSmEydmlhT3RSaEN0NmprN21qa0JudEhQVkJQamF2WWR6VVRWUGEtdWNWZWJRZk9nb2l2Mm56Rk9FVW5pRzYwNGxaUGNPdTJkaTNJSS1RY0w3MG9DQmpLR2R3M1lqWHppVUE2RFBxVFHSAcABQVVfeXFMUFdhalVvUmJxSnFUbGNlVVQtVW5YUUZ4YVRORlIyQzFHV09OQTNrZDNkOUthb2dzNDEyRW83U1ZIcjN1RXFrdmdTbk1Fdzcwa2VIY3VzTDcxVEpNSGVUYTg4OGJJWVZielF3N1p0MFQ3SUlMbjNYWV9pTU9iTUpPOE84V0Zxd01LOWs5VVZWeGx3MGExcUJxSlZpeXgtd2dFQW9Ua3A1LVROUml0SzVPS1daX1JldTVvZ3BLOUZ6eW9j?oc=5",
+          "summary": "In a press release issued on Tuesday, the zoo authorities said Nilavan, born to Aarthi and Aadithya at the zoo on September 18, 2019, had been under continuous veterinary treatment and close observation.",
+          "summaryFrom": "article",
+          "details": [
+            "In a press release issued on Tuesday, the zoo authorities said Nilavan, born to Aarthi and Aadithya at the zoo on September 18, 2019, had been under continuous veterinary treatment and close observation.",
+            "He had also stopped eating for more than 10 days.",
+            "Despite sustained medical care, his condition gradually deteriorated, and he died at 12.30 p.m. on Monday due to multiple organ dysfunction and Disseminated Intravascular Coagulation (DIC), a serious condition affecting blood clotting."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Nilavan was one of the major attractions of the zoo’s white tiger enclosure and was popular among visitors for his distinctive appearance and behaviour."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOVXRVNmFyTjcteFEtMkVWTk1SVlVMUjg0Q2Y1dGctZ1U5RUpTdjBBRko2c2l5TVZZU3ZvRnVIWm1ZWHJLTTZOb3ptZ0h5d2NFVHZfcUNLano4LWo2NXl3Mzh4ejlOTmtPNnZwbC1LNE5YU09DT21QYkNUUUdzdGN3UGMzbkdKMGsyeENFSDctNFRkdFhVOV9tOFQybDk1N2VFZEtBWEhEYjhOWnBkdklsMWZ2Y3Uwc1NLUFFORjN5WkJfUEl4X2pTTmFDWEdGUdIB0wFBVV95cUxPYU1NQXhTNnpNQm5QMDhkaXVfaUdLNTQzZENMWm5IMmZDRGxILWphaHo3bFBua3c0V0hYN3hMR3FsZ0ZSRXp3cmI5MGFhMGprZkt5VmVuM0NwLXJralBiS0tkd1dOcnhPN2JMNFh1NDBocFFHVTg5TmdOSVJyOHhrVXdDVjlWQzBpZU1rbVJ4ZTB6cm9GVzZWZHVlOTJrNEx4RUR5ejR3bDAtdVh6b1VWa0YxLVhMMmt1LXpEMTUwejkxRjZITUQtUDNWY0gza2d0N3NN?oc=5",
+              "source": "ETV Bharat",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZUxwMUl4c1BZamF5YV8yOFZkbHRMRDVWZ1RlM0NGbFRNSUJOejQyOVJLZ2F6N2k2MEVJTDZ5Y2NjNVpRTmZBUjAzZmIyT2FVUzZSSmEydmlhT3RSaEN0NmprN21qa0JudEhQVkJQamF2WWR6VVRWUGEtdWNWZWJRZk9nb2l2Mm56Rk9FVW5pRzYwNGxaUGNPdTJkaTNJSS1RY0w3MG9DQmpLR2R3M1lqWHppVUE2RFBxVFHSAcABQVVfeXFMUFdhalVvUmJxSnFUbGNlVVQtVW5YUUZ4YVRORlIyQzFHV09OQTNrZDNkOUthb2dzNDEyRW83U1ZIcjN1RXFrdmdTbk1Fdzcwa2VIY3VzTDcxVEpNSGVUYTg4OGJJWVZielF3N1p0MFQ3SUlMbjNYWV9pTU9iTUpPOE84V0Zxd01LOWs5VVZWeGx3MGExcUJxSlZpeXgtd2dFQW9Ua3A1LVROUml0SzVPS1daX1JldTVvZ3BLOUZ6eW9j?oc=5",
+              "source": "The Hindu",
+              "feedImage": null,
+              "article": "https://www.thehindu.com/news/cities/chennai/vandalur-zoos-seven-year-old-white-tiger-nilavan-dies/article71818469.ece"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObWlDUU5UeEVEY0VJWnByVmc1eE9JSHlMcE9Ca0czVmtyc1BUVHBnT3E5aUpmZTlzLWV4SHFMMmFISzF0d0p3ak9vbk1ES2h4M1l0RzNYdFVZTkY5V1ZwOW4wRm9ranpERHo5ZnE2TEd4R1NFWTJ3LWNVQ2hERmVjUXhsYVd3VGpXRnh3d01BYXdsc3BNT0FpWEdwTnhfckZsNllNcWlXVVB4V2JFTWVCOUJSd2JTdXhQb1AtaFpsUDQ1OV9NTE9LU3g1dG0?oc=5",
+              "source": "The South First",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRHdQbVdOWlJCSFZmQjc0eHdZRzVkeDhfampkZU8wUzlPVzdnWTZheUxmWF9mUXhGNkxNRVNhSzdDLVRRZ2VDNGlKdmJXOERBTFhqQTU0RHJUSHdTU1J1Qk9YaUw0bXJjZmE3MXIyVVlKQ3E2SjBqS2Y1MjltYno0UkhXLWpmaHRxWV9PaVZrSmxFUC1Qd0MyY3YzVVVrcjNQTV9tM09aMDlpS0ViY0F1NNIBtgFBVV95cUxPd2Q2QlhyYWFFbWtsNXZtZllzbExXd3RKNGR1T1V5VWE2UmVaVzFKVzU3eFdMc3NJeWJuUEpoYXdFYXN2Uzl2b2lnQ3BkUDBNQWdYd2prbEV3Yko5VFdzMW9qRW5MeWE5ZFR5Q0Exd2lTdTJSdTlFaU9CVmZ1UFRXNHdkemZKV0hIRkNfdWdhNjJ0TkRQMXlUbTh6X3d6bWQ5dmVOQll0Tm1vc3hxMFF6WU1GRGdjUQ?oc=5",
+              "source": "The Week",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-15T19:24:20.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 16.45,
+          "articlePhotoError": "ETV Bharat: the article declares no picture; The South First: the article declares no picture; The Week: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/cities/chennai/vandalur-zoos-seven-year-old-white-tiger-nilavan-dies/article71818469.ece",
+            "query": "(the article)",
+            "url": "https://th-i.thgim.com/public/news/cities/chennai/ytctcf/article71818483.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-15%20at%206.55.03%20PM.jpeg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Vandalur zoo’s seven-year-old white tiger Nilavan dies”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Bengal mine explosion HIGHLIGHTS: Army joins rescue operations at Asansol coal mine accident site; death toll rises to five",
+          "display": "Bengal mine explosion HIGHLIGHTS: Army joins rescue operations at Asansol coal mine accident site; death toll rises to five",
+          "original": "Bengal mine explosion HIGHLIGHTS: Army joins rescue operations at Asansol coal mine accident site; death toll rises to five",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Bengal mine explosion HIGHLIGHTS: Army joins rescue operations at Asansol coal mine accident site; death toll rises to five",
+                "link": "https://www.thehindu.com/news/national/west-bengal/west-bengal-asansol-coal-mine-explosion-workers-trapped-rescue-operations-live-updates-december-15-2026/article71816419.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Bengal mine blast: Toll rises to five, toxic gases hamper rescue operations",
+                "link": "https://www.deccanherald.com/india/west-bengal/bengal-mine-blast-toll-rises-to-five-toxic-gases-hamper-rescue-operations-4255508",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Deccan Herald",
+          "sourceNames": [
+            "The Hindu",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a rescue, a release or a recovery",
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "the_hindu",
+              "url": "https://x.com/threadless/status/2132706951255744767",
+              "page": "The Hindu",
+              "whose": "newsroom",
+              "video": true,
+              "seconds": 22,
+              "likes": 266,
+              "text": "JUST IN | Families of missing workers at the Asansol coal mine accident site refuse to accept food and water from the West Bengal Civil Defence team, alleging negligence on the part of the government.",
+              "at": "2026-12-15T05:18:55.000Z"
+            },
+            {
+              "on": "x",
+              "by": "threadless",
+              "url": "https://x.com/threadless/status/2132689251792015804",
+              "page": "The Hindu",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "threadless",
+              "url": "https://x.com/threadless/status/2132683913411940473",
+              "page": "The Hindu",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "Iran_in_India",
+              "url": "https://x.com/threadless/status/2132806102119252367",
+              "page": "The Hindu",
+              "whose": "other",
+              "video": false,
+              "likes": 531,
+              "photos": 1,
+              "text": "We extend our heartfelt condolences to the Government and people of India over the tragic coal mine accident in West Bengal. We express our deepest sympathy to the families of the victims and wish a s",
+              "at": "2026-12-15T11:52:55.000Z"
+            }
+          ],
+          "passOn": true,
+          "link": "https://www.thehindu.com/news/national/west-bengal/west-bengal-asansol-coal-mine-explosion-workers-trapped-rescue-operations-live-updates-december-15-2026/article71816419.ece",
+          "summary": "Almost 57 miners are feared to be trapped and five people have died.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Almost 57 miners are feared to be trapped and five people have died.",
+            "Chinakuri: The death toll in the blast-hit Chinakuri coal mine in West Bengal's Kulti has increased to five after the NDRF team spotted four more bodies inside the mine, Chief Minister Suvendu Adhikari said on Tuesday.",
+            "He said Indian Army would join the rescue operation overnight, while a team of experts from Australia was expected to arrive on Wednesday."
+          ],
+          "readFrom": "Deccan Herald",
+          "more": [
+            [
+              "At least 53 more miners are still feared trapped after a blast in the mines on Sunday.",
+              "Rescuers have advanced nearly 1.2 km inside the mine.",
+              "However, the trapped workers are still out of reach."
+            ],
+            [
+              "With the suspected accident site is about 2.2 km from the entrance, the rescuers are finding the final stretch extremely difficult to negotiate, as multiple sections collapsed and they are being forced to brave through debris and hazardous gases.",
+              "Some of the rescuers fell sick after inhaling methane and carbon monoxide.",
+              "With efforts to clear the obstruction proving difficult, the rescuers began exploring an alternative passage."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/west-bengal/west-bengal-asansol-coal-mine-explosion-workers-trapped-rescue-operations-live-updates-december-15-2026/article71816419.ece",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOSlFqdVVOMDRQaDFCZ3UxdzJmaE12VnZUTkloZTVZcmZLNllFcC00aFlxaGZLdmM5UE9PLWF4T0x2MGxpT093blUxRngzQ3YzV2NRR0xvYlpiNnF3enJSTTYycUpGZWNFQ3hpX2VpTmplNVJGOVlIVnJiUEh6MVVLZW1kOEcxeFRwRVZvWUI3dm9UVmczWjltdi1SeG94RV9MTGlDSlk3ekdxZFJPajgta3Q3SUh4QkNYRk5XcEw0UGphNmNySGFzd2FrempqZHVPZHlDdzBaclM1N1h0bUR6U050Ykc0UHMzY2tRaDNFeFNIeVlxRXNaVkxPbWRxNUVJNkdETA?oc=5",
+              "source": "The Hindu",
+              "feedImage": null,
+              "article": "https://www.thehindu.com/news/national/west-bengal/west-bengal-asansol-coal-mine-explosion-workers-trapped-rescue-operations-live-updates-december-15-2026/article71816419.ece"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/west-bengal/bengal-mine-blast-toll-rises-to-five-toxic-gases-hamper-rescue-operations-4255508",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-15/1x8856oy/file88wu3lkker7zph0baq.jpg"
+            }
+          ],
+          "published": "2026-12-15T22:04:31.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 16.3,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: Deccan Herald",
+            "license": "publisher",
+            "pageUrl": "https://www.deccanherald.com/india/west-bengal/bengal-mine-blast-toll-rises-to-five-toxic-gases-hamper-rescue-operations-4255508",
+            "query": "(the feed)",
+            "url": "https://cf-images.assettype.com/deccanherald/2026-12-15/1x8856oy/file88wu3lkker7zph0baq.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengal mine explosion HIGHLIGHTS: Army joins rescue operations at Asansol coal mine accident site; death toll rises to five”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "India-US Trade Deal Explained: Brian Fonseca On Russian Oil, Tariffs & China Challenge",
+          "display": "India-US Trade Deal Explained: Brian Fonseca On Russian Oil, Tariffs & China Challenge",
+          "original": "India-US Trade Deal Explained: Brian Fonseca On Russian Oil, Tariffs & China Challenge",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "India-US Trade Deal Explained: Brian Fonseca On Russian Oil, Tariffs & China Challenge",
+                "link": "https://www.news18.com/videos/india/india-us-trade-deal-explained-brian-fonseca-on-russian-oil-tariffs-china-challenge-news18-10468887.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "BusinessLine",
+                "title": "India-US trade deal explained: Tariffs on Indian exports and key categories",
+                "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPUGRBbHRGbTF5YnVSYmtLMWp2MUkzbnUyMW9fbkFCdGN6MGpvemxLWnlBU0lRNmdHWU1TYUhMMFBGN0hiNUNodU84dXRYVTF0Mkpvc0FpWFQxOWw1R2VlV3RJUjNHQ0VacFJNOGVaTVplQkdPWnZqcENoVXRSOVF2SjN4OWZCTkdkeUIyMVZCd0pRSkhCZjhwQWVIcENaT056LW4zLWNjUmlna2xhSEJ1RnNZZVJITHlNMEpsZ2g2enlqZHl1QXF0Y05udFNsY0ZSNUxpM1o2bTQwWGdFdzZMWG9Xc9IB6gFBVV95cUxPZEs2cjk3V0RDS0xYbkljNWdPQk90UEpUXzZWajBiRTQtdUVGS0h6QW40allfSk84bDlHeXJ6SGpFMXdFSnhrMXZfZzJHelB4bjNaZHNkSlVwRzlXMVVqSXFROFVKOWd4VnloUmxnZWYzWG5ZT196eEVhVjVRNW05eWFVT3ZpWGx5bHVkR25jLUx3N2NNTFFZSTF4cHhjak5WUnRISjBKT2hvWk5oY2NGWU1GZklvOGNRZWtGejVGc3N0MnlZV2Ytd3lGUUhFc3I0aExxbUw4NmxJM2ZPX0tCTElINENVbkFudnc?oc=5",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Mint",
+                "title": "India-US trade deal: Which dairy, farm products are protected and which Indian exports get better US market access?",
+                "link": "https://www.livemint.com/news/india/indiaus-trade-deal-which-farm-products-are-protected-and-which-indian-exports-get-better-us-market-access-11797330911355.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; BusinessLine states it as fact: “India-US trade deal explained: Tariffs on Indian exports and key categories”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BusinessLine · News18 · Mint",
+          "sourceNames": [
+            "BusinessLine",
+            "News18",
+            "Mint"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Reliance Industries",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.news18.com/videos/india/india-us-trade-deal-explained-brian-fonseca-on-russian-oil-tariffs-china-challenge-news18-10468887.html",
+          "summary": "India's relatively lower tariff rate compared with several competing economies would offer exporters a competitive advantage and support sustained growth over the coming years.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "India's relatively lower tariff rate compared with several competing economies would offer exporters a competitive advantage and support sustained growth over the coming years."
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1797364921_ed4c8921-42d8-489a-837c-03db258659b9-1200x720.jpeg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPUGRBbHRGbTF5YnVSYmtLMWp2MUkzbnUyMW9fbkFCdGN6MGpvemxLWnlBU0lRNmdHWU1TYUhMMFBGN0hiNUNodU84dXRYVTF0Mkpvc0FpWFQxOWw1R2VlV3RJUjNHQ0VacFJNOGVaTVplQkdPWnZqcENoVXRSOVF2SjN4OWZCTkdkeUIyMVZCd0pRSkhCZjhwQWVIcENaT056LW4zLWNjUmlna2xhSEJ1RnNZZVJITHlNMEpsZ2g2enlqZHl1QXF0Y05udFNsY0ZSNUxpM1o2bTQwWGdFdzZMWG9Xc9IB6gFBVV95cUxPZEs2cjk3V0RDS0xYbkljNWdPQk90UEpUXzZWajBiRTQtdUVGS0h6QW40allfSk84bDlHeXJ6SGpFMXdFSnhrMXZfZzJHelB4bjNaZHNkSlVwRzlXMVVqSXFROFVKOWd4VnloUmxnZWYzWG5ZT196eEVhVjVRNW05eWFVT3ZpWGx5bHVkR25jLUx3N2NNTFFZSTF4cHhjak5WUnRISjBKT2hvWk5oY2NGWU1GZklvOGNRZWtGejVGc3N0MnlZV2Ytd3lGUUhFc3I0aExxbUw4NmxJM2ZPX0tCTElINENVbkFudnc?oc=5",
+              "source": "BusinessLine",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.news18.com/videos/india/india-us-trade-deal-explained-brian-fonseca-on-russian-oil-tariffs-china-challenge-news18-10468887.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1797364921_ed4c8921-42d8-489a-837c-03db258659b9-1200x720.jpeg"
+            },
+            {
+              "link": "https://www.livemint.com/news/india/indiaus-trade-deal-which-farm-products-are-protected-and-which-indian-exports-get-better-us-market-access-11797330911355.html",
+              "source": "Mint",
+              "feedImage": "https://www.livemint.com/lm-img/img/2026/12/15/1600x900/logo/AP12-15-2026-RPT029B-0_1797332948398_uSsi_1797332962093_gdOy_ed5c9b16-4dbc-46dc-9f27-81ae9ca9f9ff_4Tfw.jpg"
+            }
+          ],
+          "published": "2026-12-16T00:32:46.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 12.7,
+          "articlePhotoError": "BusinessLine: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/videos/india/india-us-trade-deal-explained-brian-fonseca-on-russian-oil-tariffs-china-challenge-news18-10468887.html",
+            "query": "(the article)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/1797364921_ed4c8921-42d8-489a-837c-03db258659b9.jpeg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India-US Trade Deal Explained: Brian Fonseca On Russian Oil, Tariffs & China Challenge”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Even declared foreigners deserve release on humanitarian grounds: Supreme Court",
+          "display": "Even declared foreigners deserve release on humanitarian grounds: Supreme Court",
+          "original": "Even declared foreigners deserve release on humanitarian grounds: Supreme Court",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Even declared foreigners deserve release on humanitarian grounds: Supreme Court",
+                "link": "https://www.hindustantimes.com/india-news/even-declared-foreigners-deserve-release-on-humanitarian-grounds-supreme-court-101797385577564.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "LiveLaw",
+                "title": "'Foreigners Act Proceedings Don't Bar Humanitarian Relief': Supreme Court Orders Release Of Ailing Woman From Detention Camp",
+                "link": "https://www.livelaw.in/top-stories/foreigners-act-proceedings-dont-bar-humanitarian-relief-supreme-court-orders-release-of-ailing-woman-from-detention-camp-562702",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · LiveLaw",
+          "sourceNames": [
+            "Hindustan Times",
+            "LiveLaw"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "LiveLaw Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/even-declared-foreigners-deserve-release-on-humanitarian-grounds-supreme-court-101797385577564.html",
+          "summary": "Supreme Court ordered the immediate release of a 60-year-old woman lodged in Assam’s Matia detention camp for over 1.5 years after she was declared a foreigner",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Supreme Court ordered the immediate release of a 60-year-old woman lodged in Assam’s Matia detention camp for over 1.5 years after she was declared a foreigner",
+            "The apex court underscored that courts must have due regard to the individual circumstances of those in detention, particularly when their continued confinement is likely to aggravate their medical condition or subject them to undue hardship."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Distinguishing between the adjudication of a person’s legal status and the consideration of their humanitarian needs, the court stressed that the former should not impede the granting of relief on medical grounds.",
+              "“The pendency of proceedings concerning the legal status of an individual ought not to preclude consideration of genuine humanitarian concerns, particularly when such concerns are substantiated by medical records,” it maintained.",
+              "Advocate Fuzail Ahmad Ayyubi represented the woman."
+            ],
+            [
+              "The woman, who has been lodged in the Matia detention camp in Assam’s Goalpara district since May 16, 2025, suffers from cataract in both eyes, hypertension, osteoporosis and recurrent fever.",
+              "Medical reports issued by government hospitals on October 13 and 14 this year also advised further investigations and specialised ophthalmic treatment for her.",
+              "Contesting the proceedings, the woman claimed to be an Indian citizen by birth."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/16/1600x900/logo/New-Delhi--Feb-05--ANI---A-view-of-the-Supreme-Cou_1708109292666_1797386214981_sCpt_9466873d-0bd1-460d-a04c-e071b473f63d_pMMK.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/even-declared-foreigners-deserve-release-on-humanitarian-grounds-supreme-court-101797385577564.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/16/1600x900/logo/New-Delhi--Feb-05--ANI---A-view-of-the-Supreme-Cou_1708109292666_1797386214981_sCpt_9466873d-0bd1-460d-a04c-e071b473f63d_pMMK.jpg"
+            },
+            {
+              "link": "https://www.livelaw.in/top-stories/foreigners-act-proceedings-dont-bar-humanitarian-relief-supreme-court-orders-release-of-ailing-woman-from-detention-camp-562702",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2026/09/08/698991-644622-750x450630714-750x450600602-750x450557432-supreme-court-of-india-sc-2.webp"
+            }
+          ],
+          "published": "2026-12-16T02:03:10.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photoSmall": "750×450",
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: LiveLaw",
+            "license": "publisher",
+            "pageUrl": "https://www.livelaw.in/top-stories/foreigners-act-proceedings-dont-bar-humanitarian-relief-supreme-court-orders-release-of-ailing-woman-from-detention-camp-562702",
+            "query": "(the feed)",
+            "url": "https://www.livelaw.in/h-upload/2026/09/08/698991-644622-750x450630714-750x450600602-750x450557432-supreme-court-of-india-sc-2.webp",
+            "size": "750×450",
+            "edge": 750,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Even declared foreigners deserve release on humanitarian grounds: Supreme Court”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "B.Tech Student Dies After Jumping From Hostel's 7th Floor In UP: Cops",
+          "display": "B.Tech Student Dies After Jumping From Hostel's 7th Floor In UP: Cops",
+          "original": "B.Tech Student Dies After Jumping From Hostel's 7th Floor In UP: Cops",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "B.Tech Student Dies After Jumping From Hostel's 7th Floor In UP: Cops",
+                "link": "https://www.ndtv.com/india-news/b-tech-student-dies-after-jumping-from-hostels-7th-floor-in-ups-dadri-cops-12469710#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "BTech Student At Greater Noida's Bennett University Dies After Jumping From Hostel's 7th Floor",
+                "link": "https://www.news18.com/india/btech-student-at-greater-noidas-bennett-university-dies-after-jumping-from-hostels-7th-floor-ws-l-10468871.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · News18",
+          "sourceNames": [
+            "NDTV",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "students"
+          ],
+          "beatPick": true,
+          "link": "https://www.ndtv.com/india-news/b-tech-student-dies-after-jumping-from-hostels-7th-floor-in-ups-dadri-cops-12469710#publisher=newsstand",
+          "summary": "According to Noida Police, the student was a resident of Indira Nagar in Bulandshahr and sustained severe injuries after jumping from the hostel's seventh floor.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "According to Noida Police, the student was a resident of Indira Nagar in Bulandshahr and sustained severe injuries after jumping from the hostel's seventh floor.",
+            "The deceased, identified as Anant Vats, was pursuing Computer Science and was a resident of Indira Nagar in Bulandshahr, Uttar Pradesh.",
+            "According to Noida Police, information about the incident was received at Dadri Police Station."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The university administration rushed Vats to a hospital, where doctors declared him dead during treatment.",
+              "Police said the student’s family had been informed and an inquest had been conducted.",
+              "The circumstances leading to the student’s fall remain unclear."
+            ],
+            [
+              "Police have not revealed whether it was an accident or whether he jumped intentionally.",
+              "The cause of the incident is yet to be established, and further details are awaited."
+            ]
+          ],
+          "feedImage": "https://c.ndtvimg.com/2024-07/oia0qjtg_police-generic_625x300_30_July_24.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/b-tech-student-dies-after-jumping-from-hostels-7th-floor-in-ups-dadri-cops-12469710#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2024-07/oia0qjtg_police-generic_625x300_30_July_24.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://www.news18.com/india/btech-student-at-greater-noidas-bennett-university-dies-after-jumping-from-hostels-7th-floor-ws-l-10468871.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/03/Untitled-design-2026-03-11T144156.703-2026-03-2c9776381943bd2669bcd8a1cb03fbaf-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-15T20:05:30.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.05,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/b-tech-student-dies-after-jumping-from-hostels-7th-floor-in-ups-dadri-cops-12469710#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2024-07/oia0qjtg_police-generic_625x300_30_July_24.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “B.Tech Student Dies After Jumping From Hostel's 7th Floor In UP: Cops”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "PM Modi leaves for Brussels after concluding US visit",
+          "display": "PM Modi leaves for Brussels after concluding US visit",
+          "original": "PM Modi leaves for Brussels after concluding US visit",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "PM Modi leaves for Brussels after concluding US visit",
+                "link": "https://www.deccanherald.com/india/pm-modi-leaves-for-brussels-after-concluding-us-visit-4255879",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Modi wraps up US visit, heads to Brussels for last leg of international tour",
+                "link": "https://www.hindustantimes.com/india-news/modi-wraps-up-us-visit-heads-to-brussels-for-last-leg-of-international-tour-101797377026209.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The second card says “landmark” — a verdict on the event. It is the outlet’s word."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Deccan Herald",
+          "sourceNames": [
+            "Hindustan Times",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "MEAIndia",
+              "url": "https://x.com/MEAIndia/status/2132976368640000220",
+              "page": "Deccan Herald",
+              "whose": "other",
+              "video": false,
+              "likes": 606,
+              "photos": 1,
+              "text": "After successfully concluding his engagements at the #G20 Leaders’ Summit and meetings with world leaders, PM @narendramodi departs from Miami, USA, for the last leg of his visit, Belgium. https://t.c",
+              "at": "2026-12-15T23:09:29.000Z"
+            }
+          ],
+          "link": "https://www.deccanherald.com/india/pm-modi-leaves-for-brussels-after-concluding-us-visit-4255879",
+          "summary": "PM Narendra Modi arrived in the US from Ottawa after finalising a landmark trade deal with Canada to expand market access and reduce tariffs on key products.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "PM Narendra Modi arrived in the US from Ottawa after finalising a landmark trade deal with Canada to expand market access and reduce tariffs on key products.",
+            "Commerce Minister Piyush Goyal and US Trade Representative Jamieson Greer signed the \"substantial conclusion in the negotiations for an interim bilateral trade agreement\" on Monday in the presence of Prime Minister Modi and President Donald Trump."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "PM Modi described the joint statement on the interim bilateral trade agreement as \"very important\" and scripted a new history between India and the US.",
+              "During the G20 deliberations, Modi put forth three proposals: G20 DEEP, G20 FAIR and G20 FAST.",
+              "The first proposal dealt with creating a voluntary digital platform for G20 nations to share best practices for reform, the second focused on making international credit ratings more transparent and the third was an initiative to make cross-border remittances faster."
+            ],
+            [
+              "On the margins of the G20 leaders' meeting, Modi also held separate bilateral meetings with German Chancellor Friedrich Merz and British Prime Minister Andy Burnham.",
+              "Modi also reviewed the progress of the Australia-Canada-India Technology Initiative Partnership (ACITI) with his counterparts Anthony Albanese and Mark Carney in Miami.",
+              "The three leaders reaffirmed their commitment to strengthening cooperation under the ACITI, launched in November 2025 in Johannesburg."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-15/e58qdqyo/HZnasmrWQAAdHO.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/modi-wraps-up-us-visit-heads-to-brussels-for-last-leg-of-international-tour-101797377026209.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/15/1600x900/logo/G20-SUMMIT--109_1797377207017_4q1a_1797377225362_L08v_21983524-fe31-4ca2-8cda-3f11c45496a1_K1oF.JPG"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/pm-modi-leaves-for-brussels-after-concluding-us-visit-4255879",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-15/e58qdqyo/HZnasmrWQAAdHO.jpg"
+            }
+          ],
+          "published": "2026-12-15T23:46:39.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: Deccan Herald",
+            "license": "publisher",
+            "pageUrl": "https://www.deccanherald.com/india/pm-modi-leaves-for-brussels-after-concluding-us-visit-4255879",
+            "query": "(the feed)",
+            "url": "https://media.assettype.com/deccanherald%2F2026-12-15%2Fe58qdqyo%2FHZnasmrWQAAdHO.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+            "size": "1200×674",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi leaves for Brussels after concluding US visit”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Vandalur zoo’s seven-year-old white tiger Nilavan dies",
+          "files": [
+            "data/editions/2026-12-16/india/1/slide-1.jpg",
+            "data/editions/2026-12-16/india/1/slide-2.jpg",
+            "data/editions/2026-12-16/india/1/slide-3.jpg",
+            "data/editions/2026-12-16/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/india/1/alt.json",
+          "caption": "data/editions/2026-12-16/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Bengal mine explosion HIGHLIGHTS: Army joins rescue operations at Asansol coal mine accident site; death toll rises to five",
+          "files": [
+            "data/editions/2026-12-16/india/2/slide-1.jpg",
+            "data/editions/2026-12-16/india/2/slide-2.jpg",
+            "data/editions/2026-12-16/india/2/slide-3.jpg",
+            "data/editions/2026-12-16/india/2/slide-4.jpg",
+            "data/editions/2026-12-16/india/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/india/2/alt.json",
+          "caption": "data/editions/2026-12-16/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "India-US Trade Deal Explained: Brian Fonseca On Russian Oil, Tariffs & China Challenge",
+          "files": [
+            "data/editions/2026-12-16/india/3/slide-1.jpg",
+            "data/editions/2026-12-16/india/3/slide-2.jpg",
+            "data/editions/2026-12-16/india/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/india/3/alt.json",
+          "caption": "data/editions/2026-12-16/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Even declared foreigners deserve release on humanitarian grounds: Supreme Court",
+          "files": [
+            "data/editions/2026-12-16/india/4/slide-1.jpg",
+            "data/editions/2026-12-16/india/4/slide-2.jpg",
+            "data/editions/2026-12-16/india/4/slide-3.jpg",
+            "data/editions/2026-12-16/india/4/slide-4.jpg",
+            "data/editions/2026-12-16/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/india/4/alt.json",
+          "caption": "data/editions/2026-12-16/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "B.Tech Student Dies After Jumping From Hostel's 7th Floor In UP: Cops",
+          "files": [
+            "data/editions/2026-12-16/india/5/slide-1.jpg",
+            "data/editions/2026-12-16/india/5/slide-2.jpg",
+            "data/editions/2026-12-16/india/5/slide-3.jpg",
+            "data/editions/2026-12-16/india/5/slide-4.jpg",
+            "data/editions/2026-12-16/india/5/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/india/5/alt.json",
+          "caption": "data/editions/2026-12-16/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "PM Modi leaves for Brussels after concluding US visit",
+          "files": [
+            "data/editions/2026-12-16/india/6/slide-1.jpg",
+            "data/editions/2026-12-16/india/6/slide-2.jpg",
+            "data/editions/2026-12-16/india/6/slide-3.jpg",
+            "data/editions/2026-12-16/india/6/slide-4.jpg",
+            "data/editions/2026-12-16/india/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/india/6/alt.json",
+          "caption": "data/editions/2026-12-16/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "UN decries Haiti raids that killed nearly 300 people",
+          "display": "UN decries Haiti raids that killed nearly 300 people",
+          "original": "UN decries Haiti raids that killed nearly 300 people",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC News",
+                "title": "UN decries Haiti raids that killed nearly 300 people",
+                "link": "https://www.bbc.co.uk/news/articles/cqly40gg0jglo?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Guardian",
+                "title": "Nearly 300 killed in security operation against Haitian gangs in Carrefour",
+                "link": "https://www.theguardian.com/world/2026/dec/15/security-operation-against-haitian-gangs-kills-hundreds-carrefour",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "Told only by British outlets (BBC News, The Guardian) — no outlet from any other country is among the sources."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · The Guardian",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://www.bbc.co.uk/news/articles/cqly40gg0jglo?at_medium=RSS&at_campaign=rss",
+          "summary": "The UN's human rights chief condemns the country's powerful gangs but calls for an investigation into the tactics used to combat them.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The UN's human rights chief condemns the country's powerful gangs but calls for an investigation into the tactics used to combat them.",
+            "The UN has expressed grave concern over the killing of nearly 300 people in Haiti during a security operation against criminal gangs earlier this month.",
+            "UN human rights chief Volker Türk \"lamented the continuing grave humanitarian situation\" in the country."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "Haitian forces have intensified efforts against gangs controlling large areas of the country.",
+              "Their operations coincided with the arrival of extra troops from El Salvador.",
+              "Haiti is the poorest country in the Americas and has been at the mercy of powerful gangs for years."
+            ],
+            [
+              "The UN human rights chief said they had reportedly \"coerced and forcibly recruited residents, including children, to engage security forces or erect barricades in the streets\", as well as preventing residents from leaving areas targeted by the security operation.",
+              "Some people had been reportedly shot while trying to find food and drinking water, he said."
+            ]
+          ],
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f87c/live/f3e54fe0-f8a5-11f1-8663-919d455a81d5.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cqly40gg0jglo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f87c/live/f3e54fe0-f8a5-11f1-8663-919d455a81d5.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/15/security-operation-against-haitian-gangs-kills-hundreds-carrefour",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/6d16b408d15c9e10b80530605b9be9a1fb032de4/125_0_3319_2655/master/3319.jpg?width=140&quality=85&auto=format&fit=max&s=9d65466506a33814e674bb12aa4d2c7c"
+            }
+          ],
+          "published": "2026-12-15T17:32:27.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 15.9,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cqly40gg0jglo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/f87c/live/f3e54fe0-f8a5-11f1-8663-919d455a81d5.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UN decries Haiti raids that killed nearly 300 people”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Baloch Rebels Kill 10 Civilians, Soldier In Pak's Balochistan: Army",
+          "display": "Baloch Rebels Kill 10 Civilians, Soldier In Pak's Balochistan: Army",
+          "original": "Baloch Rebels Kill 10 Civilians, Soldier In Pak's Balochistan: Army",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Baloch Rebels Kill 10 Civilians, Soldier In Pak's Balochistan: Army",
+                "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMHVWSEVRdjdaSUh5eTYxRFd6RmI4SjJ5MDZLODFXZ245ZVZHTU55NmViYkhLTHhreFA5ejU5MldGbTdmLTlITE1ZUHRzOUZMZUNhS3pvQnBnOEdJN2lHOWlSaEthMDJ3NUV4OE50OFpOdDZGbDRTczdEZUVkT2F0UGJaVHJfMFhPRDBKdmhPS3doZTBMaEZObEZnMTdPcGxvZEx6cGtPazDSAbABQVVfeXFMTUNxMXhJWXdyUnZqYTJINFpGU2pHcEZabDQ4dmZsTDViN3Z6M0FjNlBtZFVrcEN0T2lvM1FfdW04RTZyeVAxSnVlZWdxZWxxWmJzRy1fdndVSVl4LTlSTlN5el9ISUFIa3hDUHJLajJqQ2tmNFBYSVo1NGxuZFJnYUc2U293c3E2d1didVN6bkhvaFZGVlV1LTlWQ0pPWkk2ektLc3VObE5lR25aZmVYeWc?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Separatists attack highway in Pakistan’s Balochistan, killing 10 civilians",
+                "link": "https://www.aljazeera.com/news/2026/12/16/separatists-attack-highway-in-pakistans-balochistan-killing-10-civilians?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Separatist militants kill 10 civilians, soldier in Pakistan days after Barrick mine attack, army says",
+                "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOYWtvM1NaVms5enFuYTBSVGJ3NThSTk9vY24zWEhZcU9tbnkwVmRHMjZaSmo1OVRlaVlvVk9JWmZXQVdlVmxSUWVMMXpaSnV0dkt5eUpteEE4V3RFakRrQ0xlSElrRjBVUTl1M1A5NGx3M0owYmlUdVZEM2RNZThoYUFlaG80VjlKM1NWOWJnN2QyeTN2ZkpnQVZyRmVKMGdvX09vU2FLbjZTLTEzUWR6TGlTX0Fwdk5zZnJlZXp1Q2xVN21NR1M4OFJPTGJsNDA?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Separatists attack highway in Pakistan’s Balochistan, killing 10 civilians”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · NDTV",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "NDTV"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "Adani Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMHVWSEVRdjdaSUh5eTYxRFd6RmI4SjJ5MDZLODFXZ245ZVZHTU55NmViYkhLTHhreFA5ejU5MldGbTdmLTlITE1ZUHRzOUZMZUNhS3pvQnBnOEdJN2lHOWlSaEthMDJ3NUV4OE50OFpOdDZGbDRTczdEZUVkT2F0UGJaVHJfMFhPRDBKdmhPS3doZTBMaEZObEZnMTdPcGxvZEx6cGtPazDSAbABQVVfeXFMTUNxMXhJWXdyUnZqYTJINFpGU2pHcEZabDQ4dmZsTDViN3Z6M0FjNlBtZFVrcEN0T2lvM1FfdW04RTZyeVAxSnVlZWdxZWxxWmJzRy1fdndVSVl4LTlSTlN5el9ISUFIa3hDUHJLajJqQ2tmNFBYSVo1NGxuZFJnYUc2U293c3E2d1didVN6bkhvaFZGVlV1LTlWQ0pPWkk2ektLc3VObE5lR25aZmVYeWc?oc=5",
+          "summary": "The Pakistan military said militants attacked local residents and traffic on a coastal highway and that security forces repulsed the attack.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Pakistan military said militants attacked local residents and traffic on a coastal highway and that security forces repulsed the attack.",
+            "Separatists have opened fire on vehicles on a coastal highway in Pakistan’s Balochistan province, killing at least 10 civilians and wounding three others, according to the military."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOYWtvM1NaVms5enFuYTBSVGJ3NThSTk9vY24zWEhZcU9tbnkwVmRHMjZaSmo1OVRlaVlvVk9JWmZXQVdlVmxSUWVMMXpaSnV0dkt5eUpteEE4V3RFakRrQ0xlSElrRjBVUTl1M1A5NGx3M0owYmlUdVZEM2RNZThoYUFlaG80VjlKM1NWOWJnN2QyeTN2ZkpnQVZyRmVKMGdvX09vU2FLbjZTLTEzUWR6TGlTX0Fwdk5zZnJlZXp1Q2xVN21NR1M4OFJPTGJsNDA?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/16/separatists-attack-highway-in-pakistans-balochistan-killing-10-civilians?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMHVWSEVRdjdaSUh5eTYxRFd6RmI4SjJ5MDZLODFXZ245ZVZHTU55NmViYkhLTHhreFA5ejU5MldGbTdmLTlITE1ZUHRzOUZMZUNhS3pvQnBnOEdJN2lHOWlSaEthMDJ3NUV4OE50OFpOdDZGbDRTczdEZUVkT2F0UGJaVHJfMFhPRDBKdmhPS3doZTBMaEZObEZnMTdPcGxvZEx6cGtPazDSAbABQVVfeXFMTUNxMXhJWXdyUnZqYTJINFpGU2pHcEZabDQ4dmZsTDViN3Z6M0FjNlBtZFVrcEN0T2lvM1FfdW04RTZyeVAxSnVlZWdxZWxxWmJzRy1fdndVSVl4LTlSTlN5el9ISUFIa3hDUHJLajJqQ2tmNFBYSVo1NGxuZFJnYUc2U293c3E2d1didVN6bkhvaFZGVlV1LTlWQ0pPWkk2ektLc3VObE5lR25aZmVYeWc?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/baloch-rebels-kill-10-civilians-soldier-in-paks-balochistan-army-12470213"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/baloch-rebels-kill-10-civilians-soldier-in-paks-balochistan-army-12470213#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/ky1wwg37o_baloch-rebels-attack-balochistan_625x300_16_December_26.jpeg"
+            }
+          ],
+          "published": "2026-12-16T01:56:16.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/world-news/baloch-rebels-kill-10-civilians-soldier-in-paks-balochistan-army-12470213#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/ky1wwg37o_baloch-rebels-attack-balochistan_625x300_16_December_26.jpeg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Baloch Rebels Kill 10 Civilians, Soldier In Pak's Balochistan: Army”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "In New Zealand, 16-year wait ends as man faces 29 manslaughter charges for mine blast",
+          "display": "In New Zealand, 16-year wait ends as man faces 29 manslaughter charges for mine blast",
+          "original": "In New Zealand, 16-year wait ends as man faces 29 manslaughter charges for mine blast",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "In New Zealand, 16-year wait ends as man faces 29 manslaughter charges for mine blast",
+                "link": "https://www.scmp.com/news/asia/australasia/article/3378235/new-zealand-16-year-wait-ends-man-faces-29-manslaughter-charges-mine-blast",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Man faces 29 manslaughter charges over 2010 New Zealand mining disaster",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNOXFpTGp2ckJBQnlycUJoZmZFRlNMaklzRUEwRmVyNVNXT2NtSDBOd3Zjdk5McFQ0Y3V2N0padTZMVHRzRElnV1ZxWmlmNTROZGxyNHhaRHhKUnM3MVJHVmJxRFhPV19SQzBoSUY4UmdJWHJuWnp0bVRZS29DQUY5U0lreklYanRSTzV3RUlneTd4dWdYZUQtcnhQTEpDYnRsdmpRT1J5RlZiNU03Z0ZjNnBKVUVqdE9vaE96eERUYVdzOWY0?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · South China Morning Post",
+          "sourceNames": [
+            "Reuters",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "HK"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/news/asia/australasia/article/3378235/new-zealand-16-year-wait-ends-man-faces-29-manslaughter-charges-mine-blast",
+          "summary": "New Zealand police said on Wednesday that a man would be extradited from overseas to face 29 counts of manslaughter for a deadly coal mine explosion for which no one has faced criminal charges in the 16 years since it occurred.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "New Zealand police said on Wednesday that a man would be extradited from overseas to face 29 counts of manslaughter for a deadly coal mine explosion for which no one has faced criminal charges in the 16 years since it occurred."
+          ],
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/16/0d1adc66-e010-4f8a-acf1-3f92574807d1_ab274703.jpg?itok=PeNtEPSP&v=1797385675",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNOXFpTGp2ckJBQnlycUJoZmZFRlNMaklzRUEwRmVyNVNXT2NtSDBOd3Zjdk5McFQ0Y3V2N0padTZMVHRzRElnV1ZxWmlmNTROZGxyNHhaRHhKUnM3MVJHVmJxRFhPV19SQzBoSUY4UmdJWHJuWnp0bVRZS29DQUY5U0lreklYanRSTzV3RUlneTd4dWdYZUQtcnhQTEpDYnRsdmpRT1J5RlZiNU03Z0ZjNnBKVUVqdE9vaE96eERUYVdzOWY0?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/asia/australasia/article/3378235/new-zealand-16-year-wait-ends-man-faces-29-manslaughter-charges-mine-blast",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/16/0d1adc66-e010-4f8a-acf1-3f92574807d1_ab274703.jpg?itok=PeNtEPSP&v=1797385675"
+            }
+          ],
+          "published": "2026-12-16T01:48:05.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/asia/australasia/article/3378235/new-zealand-16-year-wait-ends-man-faces-29-manslaughter-charges-mine-blast",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/16/0d1adc66-e010-4f8a-acf1-3f92574807d1_ab274703.jpg?itok=PeNtEPSP&v=1797385675",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “In New Zealand, 16-year wait ends as man faces 29 manslaughter charges for mine blast”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Trump says Turkiye will receive F-35 warplanes 'quickly'",
+          "display": "Trump says Turkiye will receive F-35 warplanes 'quickly'",
+          "original": "Trump says Turkiye will receive F-35 warplanes 'quickly'",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Dawn",
+                "title": "Trump says Turkiye will receive F-35 warplanes 'quickly'",
+                "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5DR3ZVbldqTGdZdURhVWxSeEV6TnB4TXc5T1ZuT1hpUU1uZzljMXFfNl9hNktzVmd4R0R4UjBOUDZBLTJ2cGxVag?oc=5",
+                "owner": "Pakistan Herald Publications",
+                "funding": "commercial",
+                "country": "PK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Trump says Erdogan’s Turkiye to finally get F-35s. What changed at G20?",
+                "link": "https://www.aljazeera.com/news/2026/12/15/trump-says-erdogans-turkiye-to-finally-get-f-35s-what-changed-at-g20?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · Dawn",
+          "sourceNames": [
+            "Al Jazeera",
+            "Dawn"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Pakistan Herald Publications"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "PK"
+          ],
+          "fundings": [
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "Trump",
+              "on": "X"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5DR3ZVbldqTGdZdURhVWxSeEV6TnB4TXc5T1ZuT1hpUU1uZzljMXFfNl9hNktzVmd4R0R4UjBOUDZBLTJ2cGxVag?oc=5",
+          "summary": "Reversing a decision from his first term, Trump says at the G20 that Ankara will get F-35s and F-16s 'quickly'.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Reversing a decision from his first term, Trump says at the G20 that Ankara will get F-35s and F-16s 'quickly'."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/15/trump-says-erdogans-turkiye-to-finally-get-f-35s-what-changed-at-g20?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5DR3ZVbldqTGdZdURhVWxSeEV6TnB4TXc5T1ZuT1hpUU1uZzljMXFfNl9hNktzVmd4R0R4UjBOUDZBLTJ2cGxVag?oc=5",
+              "source": "Dawn",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-15T22:23:41.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.1,
+          "articlePhotoError": "Dawn: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/15/trump-says-erdogans-turkiye-to-finally-get-f-35s-what-changed-at-g20?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261215__E2JF2T3__v4__HighRes__TopshotUsPoliticsDiplomacyG20-1-1797354682.jpg?resize=1920%2C1313",
+            "size": "1920×1313",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says Turkiye will receive F-35 warplanes 'quickly'”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "UK describes Trump as more ‘angry bird’ than ‘lame duck’ in leaked memo, Times reports",
+          "display": "UK describes Trump as more ‘angry bird’ than ‘lame duck’ in leaked memo, Times reports",
+          "original": "UK describes Trump as more ‘angry bird’ than ‘lame duck’ in leaked memo, Times reports",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "UK describes Trump as more ‘angry bird’ than ‘lame duck’ in leaked memo, Times reports",
+                "link": "https://www.straitstimes.com/world/united-states/uk-described-trump-as-more-angry-bird-than-lame-duck-in-memo-the-times-reports",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "UK described Trump as 'more 'angry bird' than 'lame duck'' in memo, the Times reports",
+                "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWG54Y2EwNWhnVk8yLUhaWkUtQk5DZ0h2cmRRQWFFb28tMU84Ykx4RHNDTndLd0lzSHpPTFhKOWtFZ3BtVGhvUlh0SkJtTnVJSzA3WWlDckRVMkF0WFEyVG1SWnNzelVFbDhsemkxb0kzcmxqQ0pjZ2EwSWRyLUp2SXNOTHNreExaQXhMcm94VWxwZlhWQzE0UTNQTkREajE2T0o4eDltSWhrT29sTEhF?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "Trump",
+              "on": "X"
+            }
+          ],
+          "trendPick": true,
+          "link": "https://www.straitstimes.com/world/united-states/uk-described-trump-as-more-angry-bird-than-lame-duck-in-memo-the-times-reports",
+          "summary": "Downing Street said Burnham had confidence in his ambassador and that the leak would be investigated.",
+          "summaryFrom": "article",
+          "details": [
+            "Downing Street said Burnham had confidence in his ambassador and that the leak would be investigated.",
+            "Trump handed hardliner Stephen Miller one of the most powerful jobs in Washington after Republicans lost control of Congress."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The G20 summit has heightened diplomatic importance for Burnham, with Britain due to take on the presidency of the G20 and the British leader seeking to keep Trump onside as he pursues a global agreement on AI regulation."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWG54Y2EwNWhnVk8yLUhaWkUtQk5DZ0h2cmRRQWFFb28tMU84Ykx4RHNDTndLd0lzSHpPTFhKOWtFZ3BtVGhvUlh0SkJtTnVJSzA3WWlDckRVMkF0WFEyVG1SWnNzelVFbDhsemkxb0kzcmxqQ0pjZ2EwSWRyLUp2SXNOTHNreExaQXhMcm94VWxwZlhWQzE0UTNQTkREajE2T0o4eDltSWhrT29sTEhF?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/uk-described-trump-as-more-angry-bird-than-lame-duck-in-memo-the-times-reports",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-15T17:05:07.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-6.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/uk-described-trump-as-more-angry-bird-than-lame-duck-in-memo-the-times-reports",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/0d99d7e0be0584647f7dd4996d10578183b134f9d5ca64d7d2f623e0151589ba?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UK describes Trump as more ‘angry bird’ than ‘lame duck’ in leaked memo, Times reports”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Trump tells G20 press conference: ‘I’m not a corrupt person’",
+          "display": "Trump tells G20 press conference: ‘I’m not a corrupt person’",
+          "original": "Trump tells G20 press conference: ‘I’m not a corrupt person’",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Trump tells G20 press conference: ‘I’m not a corrupt person’",
+                "link": "https://www.straitstimes.com/world/united-states/trump-tells-g20-press-conference-im-not-a-corrupt-person",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Trump clashes with CNN's Kaitlan Collins at G20 press conference, calls her 'corrupt'",
+                "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNbkRxMVVkSFZveUxZdkxZYWVaU2plcHJKMmhKSVBCZ21US3ozQnVnN0Q0TFY2YVNqdkVFQUxKd3FKZk5VMVBkZGx5RG1jUDd6WHNFb1ZSLUx4TmdDRmc0V0ZPc2NvNXpNYTJEXzNtRVpFMmozcVFNNkc1T0M5Q0FPZzhpbFhrc0RhVmZKa1B1LXBJdmJOWDdkZm9OT3MyUnBmR25ZZzdGM3ZXVUJoVkxycU5hcGhEbnJvNHhvalhPUWlxT0tfRVlVV3N2a3d6OVhyZUg0dzhab3RYb3Q4SXA3aHlYYTFYTXPSAewBQVVfeXFMUGRzalB3RWR6eVR1YmxmZWpPTGVOQ21NT19ZdDhRdUhUTnJxd1pNZnFCdnZNMnBUQW1xTDBVbllBQVR6WWcySGtjV0RFaHdKRmlYanRtNlJzVDhkSmxZLVQ0VU55OW5mR2NjM053cXVvNDFhclpVZmdycWpubGladWh6VzlTYUVYS01tZzNLTVNIYm4zQnBDNDAzWkpPWTBZM2ptZ2VRcm1Da0c4WjJITlk0aVBpNUNWVmxzLXI0b29mTi1OS1NoMVBiOXYtZ1VlNkFJSm5HbVNTYkVIdml0bEFNSXFTUGtPTVFwbWs?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · The Straits Times",
+          "sourceNames": [
+            "Hindustan Times",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "Trump",
+              "on": "X"
+            }
+          ],
+          "trendPick": true,
+          "link": "https://www.straitstimes.com/world/united-states/trump-tells-g20-press-conference-im-not-a-corrupt-person",
+          "summary": "US President Donald Trump told reporters on Dec 15 that he was “not a corrupt person,” in a testy exchange with a journalist after hosting G20 leaders for a glitzy summit in Miami.",
+          "summaryFrom": "article",
+          "details": [
+            "US President Donald Trump told reporters on Dec 15 that he was “not a corrupt person,” in a testy exchange with a journalist after hosting G20 leaders for a glitzy summit in Miami.",
+            "“You’re a crooked reporter,” the US leader said."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Trump’s comments came after his Republican Party lost control of Congress in November’s mid-term elections.",
+              "The Democratic Party’s triumph will grant its members the power to block Trump’s agenda and investigate alleged corruption for the last two years of his presidency.",
+              "Democrats have already unveiled plans for wide-ranging investigations into Trump officials and his business interests when they take control of Congress in January."
+            ],
+            [
+              "Ahead of the mid-term elections, a Gallup poll showed nearly 90% of Americans believe there is widespread government corruption in the United States.",
+              "Asked about voter worries on this issue, Trump tried to pin the blame on Democrats."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNbkRxMVVkSFZveUxZdkxZYWVaU2plcHJKMmhKSVBCZ21US3ozQnVnN0Q0TFY2YVNqdkVFQUxKd3FKZk5VMVBkZGx5RG1jUDd6WHNFb1ZSLUx4TmdDRmc0V0ZPc2NvNXpNYTJEXzNtRVpFMmozcVFNNkc1T0M5Q0FPZzhpbFhrc0RhVmZKa1B1LXBJdmJOWDdkZm9OT3MyUnBmR25ZZzdGM3ZXVUJoVkxycU5hcGhEbnJvNHhvalhPUWlxT0tfRVlVV3N2a3d6OVhyZUg0dzhab3RYb3Q4SXA3aHlYYTFYTXPSAewBQVVfeXFMUGRzalB3RWR6eVR1YmxmZWpPTGVOQ21NT19ZdDhRdUhUTnJxd1pNZnFCdnZNMnBUQW1xTDBVbllBQVR6WWcySGtjV0RFaHdKRmlYanRtNlJzVDhkSmxZLVQ0VU55OW5mR2NjM053cXVvNDFhclpVZmdycWpubGladWh6VzlTYUVYS01tZzNLTVNIYm4zQnBDNDAzWkpPWTBZM2ptZ2VRcm1Da0c4WjJITlk0aVBpNUNWVmxzLXI0b29mTi1OS1NoMVBiOXYtZ1VlNkFJSm5HbVNTYkVIdml0bEFNSXFTUGtPTVFwbWs?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/trump-tells-g20-press-conference-im-not-a-corrupt-person",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-16T00:48:45.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-7.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/trump-tells-g20-press-conference-im-not-a-corrupt-person",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/88336afecca7a48679bddfc6a825eae4bec69a7af0100be4ee0691fbcf072e30?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump tells G20 press conference: ‘I’m not a corrupt person’”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "UN decries Haiti raids that killed nearly 300 people",
+          "files": [
+            "data/editions/2026-12-16/world/1/slide-1.jpg",
+            "data/editions/2026-12-16/world/1/slide-2.jpg",
+            "data/editions/2026-12-16/world/1/slide-3.jpg",
+            "data/editions/2026-12-16/world/1/slide-4.jpg",
+            "data/editions/2026-12-16/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/world/1/alt.json",
+          "caption": "data/editions/2026-12-16/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Baloch Rebels Kill 10 Civilians, Soldier In Pak's Balochistan: Army",
+          "files": [
+            "data/editions/2026-12-16/world/2/slide-1.jpg",
+            "data/editions/2026-12-16/world/2/slide-2.jpg",
+            "data/editions/2026-12-16/world/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/world/2/alt.json",
+          "caption": "data/editions/2026-12-16/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "In New Zealand, 16-year wait ends as man faces 29 manslaughter charges for mine blast",
+          "files": [
+            "data/editions/2026-12-16/world/3/slide-1.jpg",
+            "data/editions/2026-12-16/world/3/slide-2.jpg",
+            "data/editions/2026-12-16/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/world/3/alt.json",
+          "caption": "data/editions/2026-12-16/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Trump says Turkiye will receive F-35 warplanes 'quickly'",
+          "files": [
+            "data/editions/2026-12-16/world/4/slide-1.jpg",
+            "data/editions/2026-12-16/world/4/slide-2.jpg",
+            "data/editions/2026-12-16/world/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/world/4/alt.json",
+          "caption": "data/editions/2026-12-16/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "UK describes Trump as more ‘angry bird’ than ‘lame duck’ in leaked memo, Times reports",
+          "files": [
+            "data/editions/2026-12-16/world/5/slide-1.jpg",
+            "data/editions/2026-12-16/world/5/slide-2.jpg",
+            "data/editions/2026-12-16/world/5/slide-3.jpg",
+            "data/editions/2026-12-16/world/5/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/world/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/world/5/alt.json",
+          "caption": "data/editions/2026-12-16/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-6",
+          "story": "Trump tells G20 press conference: ‘I’m not a corrupt person’",
+          "files": [
+            "data/editions/2026-12-16/world/6/slide-1.jpg",
+            "data/editions/2026-12-16/world/6/slide-2.jpg",
+            "data/editions/2026-12-16/world/6/slide-3.jpg",
+            "data/editions/2026-12-16/world/6/slide-4.jpg",
+            "data/editions/2026-12-16/world/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/world/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/world/6/alt.json",
+          "caption": "data/editions/2026-12-16/caption-world-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "RBI mandates two operating models for Business Correspondents, asks banks to realign networks",
+          "display": "RBI mandates two operating models for Business Correspondents, asks banks to realign networks",
+          "original": "RBI mandates two operating models for Business Correspondents, asks banks to realign networks",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA MARKETS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "bfsi.economictimes.indiatimes.com",
+                "title": "RBI mandates two operating models for Business Correspondents, asks banks to realign networks",
+                "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOVGUySFFTYU5BSkVJbVdHcjM5SERkSHd4QUJJUk94QVMyZkMyTlRtdFVWcnFmM0J1VWk3b3lLbWtXSDI2Q0U5WEVWVDJtbTBKNE1tSi0yam9jbHZiWXdjVEZfcTZiU04zWXpyUjQ1dDk3LV9NU292YjhsUGptT3dvR1c5WVZKYnZXd1NEemVZd2o1RF96bG5TRVJXdThMaDY0b2JzWFJ6OTBqYnFUNE1ONGh2T0ZPRlo0ejBMOVV2UVZrdjQ4UVhVNGpkWFFmLUFEdmNfZW9PNXFSbGoxSnlDaUVsaXBwd1ls0gHuAUFVX3lxTFBaZDZTRlVtRUo2em1DcGZyc2JOTHZBRUxUV2IyV0stRjRzc2lPZzBESHR2LTdQREpXM3ZDZWtYY0JnclpFbGM1WTA1S2tLcFVONmRrbm5qQW1heFpVS1pJN0QtclZPSlp6ZjlWUF9NRUc4XzZIaEhZNnc0Q2VHVU9aZjQtejJrZEVoQXBEZEZTTmlDWlplMXZHUGJZVTZ1QjhydVNoVkRpMC1HSkVUTFl5Z0ozdDUxRTliZG9HS2xsMXV3WWpFRDdSVVBjaGlPQzhHbWZwYlFZVmNfZUtpYlRodjZaSVNEOHM0QVBiTEE?oc=5",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Mint",
+                "title": "RBI allows banks more flexibility in what business correspondents can do",
+                "link": "https://www.livemint.com/news/rbi-allows-banks-more-flexibility-in-what-business-correspondents-can-do-11797347126566.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Mint · bfsi.economictimes.indiatimes.com",
+          "sourceNames": [
+            "Mint",
+            "bfsi.economictimes.indiatimes.com"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOVGUySFFTYU5BSkVJbVdHcjM5SERkSHd4QUJJUk94QVMyZkMyTlRtdFVWcnFmM0J1VWk3b3lLbWtXSDI2Q0U5WEVWVDJtbTBKNE1tSi0yam9jbHZiWXdjVEZfcTZiU04zWXpyUjQ1dDk3LV9NU292YjhsUGptT3dvR1c5WVZKYnZXd1NEemVZd2o1RF96bG5TRVJXdThMaDY0b2JzWFJ6OTBqYnFUNE1ONGh2T0ZPRlo0ejBMOVV2UVZrdjQ4UVhVNGpkWFFmLUFEdmNfZW9PNXFSbGoxSnlDaUVsaXBwd1ls0gHuAUFVX3lxTFBaZDZTRlVtRUo2em1DcGZyc2JOTHZBRUxUV2IyV0stRjRzc2lPZzBESHR2LTdQREpXM3ZDZWtYY0JnclpFbGM1WTA1S2tLcFVONmRrbm5qQW1heFpVS1pJN0QtclZPSlp6ZjlWUF9NRUc4XzZIaEhZNnc0Q2VHVU9aZjQtejJrZEVoQXBEZEZTTmlDWlplMXZHUGJZVTZ1QjhydVNoVkRpMC1HSkVUTFl5Z0ozdDUxRTliZG9HS2xsMXV3WWpFRDdSVVBjaGlPQzhHbWZwYlFZVmNfZUtpYlRodjZaSVNEOHM0QVBiTEE?oc=5",
+          "summary": "The RBI had introduced two categories of business correspondents: business correspondent-banking outlet (BC-BO), and business correspondent-banking touchpoint.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The RBI had introduced two categories of business correspondents: business correspondent-banking outlet (BC-BO), and business correspondent-banking touchpoint.",
+            "On Tuesday, RBI said that it rejected demands by lenders to allow certain BCs to work as both.",
+            "The Reserve Bank of India (RBI) on Tuesday allowed banks more flexibility in the nature of services business correspondents can provide, saying that services listed in the guidelines are only indicative."
+          ],
+          "readFrom": "Mint",
+          "more": [
+            [
+              "In April, RBI had reviewed the business correspondent framework for banks and released draft amendments for public consultation.",
+              "On Tuesday, it released the final amendments, which will become applicable from 1 April 2027.",
+              "Business correspondents (BCs) are individuals or legal entities that lenders use to deliver banking services in far-flung areas."
+            ],
+            [
+              "“The list of services to be delivered by BC-BO is now indicative and can be decided by the banks themselves,” RBI said.",
+              "“BC-BT are now additionally allowed to facilitate opening of accounts, updation of KYC (know-your-customer), and enrolment for social security schemes,” the RBI said.",
+              "RBI also allowed banks to choose the payment structure for BCs operating as BC-BT."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.livemint.com/news/rbi-allows-banks-more-flexibility-in-what-business-correspondents-can-do-11797347126566.html",
+              "source": "Mint",
+              "feedImage": "https://www.livemint.com/lm-img/img/2026/12/15/1600x900/logo/INDIA-CENBANK-LIQUIDITY-0_1797347257408_onwp_1797347280155_7top_4f6f3df9-fb8a-435e-a6cb-69f07083cbee_paWv.JPG"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOVGUySFFTYU5BSkVJbVdHcjM5SERkSHd4QUJJUk94QVMyZkMyTlRtdFVWcnFmM0J1VWk3b3lLbWtXSDI2Q0U5WEVWVDJtbTBKNE1tSi0yam9jbHZiWXdjVEZfcTZiU04zWXpyUjQ1dDk3LV9NU292YjhsUGptT3dvR1c5WVZKYnZXd1NEemVZd2o1RF96bG5TRVJXdThMaDY0b2JzWFJ6OTBqYnFUNE1ONGh2T0ZPRlo0ejBMOVV2UVZrdjQ4UVhVNGpkWFFmLUFEdmNfZW9PNXFSbGoxSnlDaUVsaXBwd1ls0gHuAUFVX3lxTFBaZDZTRlVtRUo2em1DcGZyc2JOTHZBRUxUV2IyV0stRjRzc2lPZzBESHR2LTdQREpXM3ZDZWtYY0JnclpFbGM1WTA1S2tLcFVONmRrbm5qQW1heFpVS1pJN0QtclZPSlp6ZjlWUF9NRUc4XzZIaEhZNnc0Q2VHVU9aZjQtejJrZEVoQXBEZEZTTmlDWlplMXZHUGJZVTZ1QjhydVNoVkRpMC1HSkVUTFl5Z0ozdDUxRTliZG9HS2xsMXV3WWpFRDdSVVBjaGlPQzhHbWZwYlFZVmNfZUtpYlRodjZaSVNEOHM0QVBiTEE?oc=5",
+              "source": "bfsi.economictimes.indiatimes.com",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-15T17:50:30.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 7.05,
+          "articlePhotoError": "bfsi.economictimes.indiatimes.com: the article declares no picture",
+          "photoSmall": "600×338",
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: Mint",
+            "license": "publisher",
+            "pageUrl": "https://www.livemint.com/news/rbi-allows-banks-more-flexibility-in-what-business-correspondents-can-do-11797347126566.html",
+            "query": "(the article)",
+            "url": "https://www.livemint.com/lm-img/img/2026/12/15/600x338/INDIA-CENBANK-LIQUIDITY-0_1797347257408_onwp_1797347280155_7top_4f6f3df9-fb8a-435e-a6cb-69f07083cbee_paWv.JPG",
+            "size": "600×338",
+            "edge": 600,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “RBI mandates two operating models for Business Correspondents, asks banks to realign networks”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "RBI mandates two operating models for Business Correspondents, asks banks to realign networks",
+          "files": [
+            "data/editions/2026-12-16/business/1/slide-1.jpg",
+            "data/editions/2026-12-16/business/1/slide-2.jpg",
+            "data/editions/2026-12-16/business/1/slide-3.jpg",
+            "data/editions/2026-12-16/business/1/slide-4.jpg",
+            "data/editions/2026-12-16/business/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/business/1/alt.json",
+          "caption": "data/editions/2026-12-16/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Trump ‘totally rejects’ global AI rules, favours US-China approach",
+          "display": "Trump ‘totally rejects’ global AI rules, favours US-China approach",
+          "original": "Trump ‘totally rejects’ global AI rules, favours US-China approach",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "France 24",
+                "title": "Trump ‘totally rejects’ global AI rules, favours US-China approach",
+                "link": "https://www.france24.com/en/technology/20261216-trump-totally-rejects-global-ai-rules-favours-us-china-approach",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Trump, Xi and Europeans differ over global AI rules",
+                "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb081NWRjeV9RZzBUT0tiRU12Q0hoc1V6Zm5Qd3NXOEdPdkhoQkRwUERncXdQUEptQTFiTWdsdDlSQ19zRVMxOV9hLTJLdHpPb3ROREpZZkNfMEZSaXlJdnB6bGVfa01rUWRmdVozdjVhNmdUc25ST3d1MUYyUV9aNElHdG0xSUVXTUU2Uk8xUURkS2V6UzV1QU8yUnVtdjAyRXMwNjNn?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Reuters states it as fact: “Trump, Xi and Europeans differ over global AI rules”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · France 24",
+          "sourceNames": [
+            "Reuters",
+            "France 24"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of France (France Médias Monde)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "FR"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "Trump",
+              "on": "X"
+            }
+          ],
+          "link": "https://www.france24.com/en/technology/20261216-trump-totally-rejects-global-ai-rules-favours-us-china-approach",
+          "summary": "US President Donald Trump on Tuesday rejected calls for international regulation of artificial intelligence, arguing that Washington and Beijing should take the lead in setting any safeguards.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "US President Donald Trump on Tuesday rejected calls for international regulation of artificial intelligence, arguing that Washington and Beijing should take the lead in setting any safeguards.",
+            "His position puts him at odds with other G20 leaders, who are warning that the technology is advancing faster than efforts to control its risks."
+          ],
+          "feedImage": "https://s.france24.com/media/display/290db234-f8dd-11f1-9d28-dda51d11c6f2/w:1024/p:16x9/bad52f8349385bf18efa3a8a7b3516c4fbd8d181.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb081NWRjeV9RZzBUT0tiRU12Q0hoc1V6Zm5Qd3NXOEdPdkhoQkRwUERncXdQUEptQTFiTWdsdDlSQ19zRVMxOV9hLTJLdHpPb3ROREpZZkNfMEZSaXlJdnB6bGVfa01rUWRmdVozdjVhNmdUc25ST3d1MUYyUV9aNElHdG0xSUVXTUU2Uk8xUURkS2V6UzV1QU8yUnVtdjAyRXMwNjNn?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.france24.com/en/technology/20261216-trump-totally-rejects-global-ai-rules-favours-us-china-approach",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/290db234-f8dd-11f1-9d28-dda51d11c6f2/w:1024/p:16x9/bad52f8349385bf18efa3a8a7b3516c4fbd8d181.jpg"
+            }
+          ],
+          "published": "2026-12-16T00:54:53.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "significant",
+          "score": 11.55,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/technology/20261216-trump-totally-rejects-global-ai-rules-favours-us-china-approach",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/290db234-f8dd-11f1-9d28-dda51d11c6f2/w:1024/p:16x9/bad52f8349385bf18efa3a8a7b3516c4fbd8d181.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Trump ‘totally rejects’ global AI rules, favours US-China approach”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Trump ‘totally rejects’ global AI rules, favours US-China approach",
+          "files": [
+            "data/editions/2026-12-16/tech/1/slide-1.jpg",
+            "data/editions/2026-12-16/tech/1/slide-2.jpg",
+            "data/editions/2026-12-16/tech/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/tech/1/alt.json",
+          "caption": "data/editions/2026-12-16/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Pat Cummins to miss Adelaide Test with Steve Smith to assume Australia captaincy",
+          "display": "Pat Cummins to miss Adelaide Test with Steve Smith to assume Australia captaincy",
+          "original": "Pat Cummins to miss Adelaide Test with Steve Smith to assume Australia captaincy",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Guardian",
+                "title": "Pat Cummins to miss Adelaide Test with Steve Smith to assume Australia captaincy",
+                "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZFdCU1h4b2FFZE8zVEpEb3c2UmhHZHhfQmEyRXk5N1Rsc3B4cUdGRlNwWjRQdmRNdkVSN3dzY0dJM1FHeXR4dGV2aVNPOWV4R2ZBaWJtSThoV0dDT3NGOU50NmFGZnRjWjZXai1SeWIyWmN0NVprLUtTMDhLMnF1VXNhS1o1aEwxUzQ3aThtX3F2QlRGVkdDTElMMllBNllzVGxXa0lfUXRZdw?oc=5",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ESPNcricinfo",
+                "title": "Cummins ruled out of Adelaide Test, Smith to captain",
+                "link": "https://www.cricinfo.com/ci/content/story/1567154.html?ex_cid=OTC-RSS",
+                "owner": "The Walt Disney Company (ESPN)",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "cricket.com.au",
+                "title": "Smith to skipper, Cummins out of second Test with injury",
+                "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVzNMWEVaWlYyUk5PX0UtcUhESXRDcXpCNUJLLUdXOHJTUENQNU4ycmpheGFrSkVIZEJ2eXNPSFZGQTNOR2RwUF9aZU1aNXphbEFLcF9nVVI4Q0ZWbWhTaVJEUkNVc21YcHNJUThuU2RwUXBjVllqell6XzlGb0d5TEZ1cURkLVI4VkkwQzd6aUdnUVM2TW9ROVlKUU9TbTFqdDdXbWFlb3NVLVpo?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ESPNcricinfo · The Guardian · cricket.com.au",
+          "sourceNames": [
+            "ESPNcricinfo",
+            "The Guardian",
+            "cricket.com.au"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Walt Disney Company (ESPN)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "GB"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZFdCU1h4b2FFZE8zVEpEb3c2UmhHZHhfQmEyRXk5N1Rsc3B4cUdGRlNwWjRQdmRNdkVSN3dzY0dJM1FHeXR4dGV2aVNPOWV4R2ZBaWJtSThoV0dDT3NGOU50NmFGZnRjWjZXai1SeWIyWmN0NVprLUtTMDhLMnF1VXNhS1o1aEwxUzQ3aThtX3F2QlRGVkdDTElMMllBNllzVGxXa0lfUXRZdw?oc=5",
+          "summary": "Cummins picked up a shoulder injury during the first Test in Perth but is confident of being fit for Boxing Day",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Cummins picked up a shoulder injury during the first Test in Perth but is confident of being fit for Boxing Day",
+            "Cummins faced the media on Wednesday and revealed he would sit out the match in Adelaide, which starts on Thursday, amid Australia’s hectic schedule of Tests over the coming weeks and months.",
+            "“As of last night, I had a little scan,” Cummins said."
+          ],
+          "readFrom": "The Guardian",
+          "more": [
+            [
+              "Australia’s top seven will be unchanged for the second Test at Adelaide Oval, with a decision to be made on the make up of the bowling attack after a net session later on Wednesday, when Scott Boland and Mitchell Starc will bowl for the first time since the series opener in Perth.",
+              "Cummins said Josh Hazlewood, who sat out the first Test, is fit and raring to go if selected, with Michael Neser also in the mix.",
+              "An away Ashes series starting in June concludes Australia’s busy 14-Test schedule."
+            ],
+            [
+              "Spinner Corey Rocchiccioli is also missing after fracturing his finger during his Test debut in Perth, leaving Matt Kuhnemann and Mitch Swepson in line to play their first Test in Australia.",
+              "“They’re both different skill sets,” Cummins said of the spin pair.",
+              "Australia move on from Adelaide to Melbourne to play a second Test in two weeks on Boxing Day, before concluding the series in Sydney in the new year."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.cricinfo.com/ci/content/story/1567154.html?ex_cid=OTC-RSS",
+              "source": "ESPNcricinfo",
+              "feedImage": "http://p.imgci.com/db/PICTURES/CMS/426400/426415.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZFdCU1h4b2FFZE8zVEpEb3c2UmhHZHhfQmEyRXk5N1Rsc3B4cUdGRlNwWjRQdmRNdkVSN3dzY0dJM1FHeXR4dGV2aVNPOWV4R2ZBaWJtSThoV0dDT3NGOU50NmFGZnRjWjZXai1SeWIyWmN0NVprLUtTMDhLMnF1VXNhS1o1aEwxUzQ3aThtX3F2QlRGVkdDTElMMllBNllzVGxXa0lfUXRZdw?oc=5",
+              "source": "The Guardian",
+              "feedImage": null,
+              "article": "https://www.theguardian.com/sport/2026/dec/16/pat-cummins-miss-adelaide-test-steve-smith-australia-captain"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVzNMWEVaWlYyUk5PX0UtcUhESXRDcXpCNUJLLUdXOHJTUENQNU4ycmpheGFrSkVIZEJ2eXNPSFZGQTNOR2RwUF9aZU1aNXphbEFLcF9nVVI4Q0ZWbWhTaVJEUkNVc21YcHNJUThuU2RwUXBjVllqell6XzlGb0d5TEZ1cURkLVI4VkkwQzd6aUdnUVM2TW9ROVlKUU9TbTFqdDdXbWFlb3NVLVpo?oc=5",
+              "source": "cricket.com.au",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-16T00:46:00.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 9.6,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: ESPNcricinfo",
+            "license": "publisher",
+            "pageUrl": "https://www.cricinfo.com/ci/content/story/1567154.html?ex_cid=OTC-RSS",
+            "query": "(the feed)",
+            "url": "http://p.imgci.com/db/PICTURES/CMS/426400/426415.jpg",
+            "size": "1400×933",
+            "edge": 1400,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Pat Cummins to miss Adelaide Test with Steve Smith to assume Australia captaincy”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Hockey not in list of 38 sports for Brisbane 2032; cricket, surfing to seek later entry",
+          "display": "Hockey not in list of 38 sports for Brisbane 2032; cricket, surfing to seek later entry",
+          "original": "Hockey not in list of 38 sports for Brisbane 2032; cricket, surfing to seek later entry",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "The New Indian Express",
+                "title": "Hockey not in list of 38 sports for Brisbane 2032; cricket, surfing to seek later entry",
+                "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOTzBxUnRSVUJmWU1nTklTOEp1RVc5YjFFbWhQV0gwbE5QYTR2S3VqeFVTaC1JNDdEejNOY0RRZDVJaWM3Z1U4WW9pZWd5NWV3LWYzZDFMY0JrNXdHQk92Uk9UdW9XRDhQV2xBWVpxQTZndUF4a1NZZHgyUXZrUnlkWS1qSnZRQjZVVWp0R3V0TmVtOHZQUmdsVjdDVENyRXRNQTlQUHFuN2Z6SW1Tc0Fyd250MmhDSzJhdjM5NmEwNGg5WUxCSkwtbm8wYlJFbUNFdUdNX0VEZmd5WDRoclBvODhR0gHvAUFVX3lxTE5pMmpYc0t1ZGtJSHptcjZ4TEt5aXl2SXN2eHZhZ1lmQlpnRDdsZ0JSSVBEWnZOdU9vTmtreTdxeXpYUzhicndYRWlaR3NvWDlRMndldVp3a2pscU9qS3daMnk5MmQ1SlZDd2N5NGVSb0hxMkgta29OcWE1akkwaG9ZRU1JdGYxZlo3ZXBGbTF1NzgxMmRwTjNLcDJmUnJ3NU1YUGVPRlJxTTN6dU9PU3pQQzNaNy16VVNVcnE0dlJWanFZSDRKTldIQmZ1ZWFXakw0R2xFa3ZUQ0NFSzlUbDRwSENpMk14UWNFeEZib1VZ?oc=5",
+                "owner": "Express Publications (Madurai)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Hockey, cricket missing from initial IOC list for 2032 Brisbane Olympics",
+                "link": "https://www.thehindu.com/sport/hockey-cricket-missing-from-initial-ioc-list-for-2032-brisbane-olympics/article71819587.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV Profit",
+                "title": "Big Setback For India? Cricket, Hockey Miss IOC's First Brisbane 2032 Olympics List",
+                "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQlF6dWRGd1E4RGxVeDNuLWFheEJLM3VkdFllQ1YxcHlLM0N0N0l0UVd6aFBYNFkyRTBLTy02c2FZNF91cGxRWVpKNFJ2dmFZQ2tPdUs2TzZESTcyaWJ2Z3RsMDA4N0xSa050aEJibTFJSFdzWExHcWpkejhVNGU1V3hqRzlwTUJrNE0xQlhZamJBU3VRd050OXd4enowMU1PbHV1bWFkcjNqZEs2YUxERGwyaDFXejNtODRGZ0NRMXA?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "big setback"
+                ],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · The New Indian Express · NDTV Profit",
+          "sourceNames": [
+            "The Hindu",
+            "The New Indian Express",
+            "NDTV Profit"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Express Publications (Madurai)",
+            "Adani Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOTzBxUnRSVUJmWU1nTklTOEp1RVc5YjFFbWhQV0gwbE5QYTR2S3VqeFVTaC1JNDdEejNOY0RRZDVJaWM3Z1U4WW9pZWd5NWV3LWYzZDFMY0JrNXdHQk92Uk9UdW9XRDhQV2xBWVpxQTZndUF4a1NZZHgyUXZrUnlkWS1qSnZRQjZVVWp0R3V0TmVtOHZQUmdsVjdDVENyRXRNQTlQUHFuN2Z6SW1Tc0Fyd250MmhDSzJhdjM5NmEwNGg5WUxCSkwtbm8wYlJFbUNFdUdNX0VEZmd5WDRoclBvODhR0gHvAUFVX3lxTE5pMmpYc0t1ZGtJSHptcjZ4TEt5aXl2SXN2eHZhZ1lmQlpnRDdsZ0JSSVBEWnZOdU9vTmtreTdxeXpYUzhicndYRWlaR3NvWDlRMndldVp3a2pscU9qS3daMnk5MmQ1SlZDd2N5NGVSb0hxMkgta29OcWE1akkwaG9ZRU1JdGYxZlo3ZXBGbTF1NzgxMmRwTjNLcDJmUnJ3NU1YUGVPRlJxTTN6dU9PU3pQQzNaNy16VVNVcnE0dlJWanFZSDRKTldIQmZ1ZWFXakw0R2xFa3ZUQ0NFSzlUbDRwSENpMk14UWNFeEZib1VZ?oc=5",
+          "summary": "The International Olympic Committee announced the first 38 of 47 disciplines to be included for the 2032 edition",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The International Olympic Committee announced the first 38 of 47 disciplines to be included for the 2032 edition",
+            "The remaining will be finalised from a list of 18 disciplines, divided into two groups of nine each — the incumbent and candidate lists — with a final decision on the full 2032 roster to be taken during the 147th IOC Session in Punta Cana, Dominican Republic, in April.",
+            "Modern pentathlon, part of the Olympic programme in every edition since 1912, has also been placed alongside it."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Hockey is one of the core sports of the Olympics programme and has been consistently part of the quadrennial event since 1928 after being first included in 1908, but it has been kept in the incumbent disciplines’ list.",
+              "“The proposed programme reflects the IOC’s Fit for the Future ambition to further increase the appeal of the Olympic Games while better managing the scale, cost and operational complexity of the Olympic Games,” the statement added."
+            ],
+            [
+              "The new evaluation process, initiated by IOC president Kirsty Coventry, aims to balance the relevance, appeal, feasibility and sustainability of the Olympic programme and ensure the Olympic Games continue to evolve.",
+              "As per the IOC, the 38 initial recommendations were assessed against three criteria: global appeal (60% of overall score), cost and operational complexity (20%) and athlete participation (20%), in collaboration with the international federations."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/sport/hockey-cricket-missing-from-initial-ioc-list-for-2032-brisbane-olympics/article71819587.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/mlgbfd/article71819779.ece/alternates/LANDSCAPE_1200/2026-12-14T084537Z_1998929647_RC2K7PANVOCR_RTRMADP_3_OLYMPICS-IOC.JPG"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPV0FweE44NFpERWwzYjdnWGFGNW84cXZlRHdQSnM1Y2RHcF9aY2JDSE9OOXpXeEpRZjF1QUJqLVZCbjlBdFR2YTdYODBkUmJTZHdYMXk1T2x1N1djenBXNjVnY1NxUGhwOVplQXF6NWI3RGRaV0N0ZFlnLWxhc213Zlp0c013VHIwZ3hPNDZpbjVpUmxUeWZ4YlI3enFFQVdkdFFNMGFIRDg0ZlFvZzVTUks4VHFpdEhteHdPczRaWdIBxgFBVV95cUxNbTE1Q3BFMU1iSWhLREM0MFJ5Wk5QcWxpOGs2djh6N2g2a1dPeDdyeDBNalp0SWVtRW1yVkd1SFQ3OGNxeGZkUDBlNnB2cDM4Mnk3UlF6eEZNeHA4bWhvQU1Td1ZSOFU2T2pmUGU2Z1JNWVZZVnJjamdHZGhYSnFHX0IydDh3bGxoSExsQVg3d2xTdzV5aEtUa0xXZUNyV0dJQnhqNUNrTmh6Wkt4dUhlNHVGOEQwdnZfOE4zMml5ME05WWtoZ2c?oc=5",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOTzBxUnRSVUJmWU1nTklTOEp1RVc5YjFFbWhQV0gwbE5QYTR2S3VqeFVTaC1JNDdEejNOY0RRZDVJaWM3Z1U4WW9pZWd5NWV3LWYzZDFMY0JrNXdHQk92Uk9UdW9XRDhQV2xBWVpxQTZndUF4a1NZZHgyUXZrUnlkWS1qSnZRQjZVVWp0R3V0TmVtOHZQUmdsVjdDVENyRXRNQTlQUHFuN2Z6SW1Tc0Fyd250MmhDSzJhdjM5NmEwNGg5WUxCSkwtbm8wYlJFbUNFdUdNX0VEZmd5WDRoclBvODhR0gHvAUFVX3lxTE5pMmpYc0t1ZGtJSHptcjZ4TEt5aXl2SXN2eHZhZ1lmQlpnRDdsZ0JSSVBEWnZOdU9vTmtreTdxeXpYUzhicndYRWlaR3NvWDlRMndldVp3a2pscU9qS3daMnk5MmQ1SlZDd2N5NGVSb0hxMkgta29OcWE1akkwaG9ZRU1JdGYxZlo3ZXBGbTF1NzgxMmRwTjNLcDJmUnJ3NU1YUGVPRlJxTTN6dU9PU3pQQzNaNy16VVNVcnE0dlJWanFZSDRKTldIQmZ1ZWFXakw0R2xFa3ZUQ0NFSzlUbDRwSENpMk14UWNFeEZib1VZ?oc=5",
+              "source": "The New Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQlF6dWRGd1E4RGxVeDNuLWFheEJLM3VkdFllQ1YxcHlLM0N0N0l0UVd6aFBYNFkyRTBLTy02c2FZNF91cGxRWVpKNFJ2dmFZQ2tPdUs2TzZESTcyaWJ2Z3RsMDA4N0xSa050aEJibTFJSFdzWExHcWpkejhVNGU1V3hqRzlwTUJrNE0xQlhZamJBU3VRd050OXd4enowMU1PbHV1bWFkcjNqZEs2YUxERGwyaDFXejNtODRGZ0NRMXA?oc=5",
+              "source": "NDTV Profit",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-15T18:33:49.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.85,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sport/hockey-cricket-missing-from-initial-ioc-list-for-2032-brisbane-olympics/article71819587.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/mlgbfd/article71819779.ece/alternates/LANDSCAPE_1200/2026-12-14T084537Z_1998929647_RC2K7PANVOCR_RTRMADP_3_OLYMPICS-IOC.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Hockey not in list of 38 sports for Brisbane 2032; cricket, surfing to seek later entry”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Pat Cummins to miss Adelaide Test with Steve Smith to assume Australia captaincy",
+          "files": [
+            "data/editions/2026-12-16/sports/1/slide-1.jpg",
+            "data/editions/2026-12-16/sports/1/slide-2.jpg",
+            "data/editions/2026-12-16/sports/1/slide-3.jpg",
+            "data/editions/2026-12-16/sports/1/slide-4.jpg",
+            "data/editions/2026-12-16/sports/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/sports/1/alt.json",
+          "caption": "data/editions/2026-12-16/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Hockey not in list of 38 sports for Brisbane 2032; cricket, surfing to seek later entry",
+          "files": [
+            "data/editions/2026-12-16/sports/2/slide-1.jpg",
+            "data/editions/2026-12-16/sports/2/slide-2.jpg",
+            "data/editions/2026-12-16/sports/2/slide-3.jpg",
+            "data/editions/2026-12-16/sports/2/slide-4.jpg",
+            "data/editions/2026-12-16/sports/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/sports/2/alt.json",
+          "caption": "data/editions/2026-12-16/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "Shraddha Kapoor is over the moon as Kiara Advani calls her performance phenomenal and Eetha a ‘beautifully made film’",
+          "display": "Shraddha Kapoor is over the moon as Kiara Advani calls her performance phenomenal and Eetha a ‘beautifully made film’",
+          "original": "Shraddha Kapoor is over the moon as Kiara Advani calls her performance phenomenal and Eetha a ‘beautifully made film’",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Shraddha Kapoor is over the moon as Kiara Advani calls her performance phenomenal and Eetha a ‘beautifully made film’",
+                "link": "https://www.hindustantimes.com/entertainment/bollywood/shraddha-kapoor-is-over-the-moon-as-kiara-advani-calls-her-performance-phenomenal-and-eetha-a-beautifully-made-film-101797299911809.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Bollywood Hungama",
+                "title": "Kiara Advani calls Shraddha Kapoor “phenomenal” after watching Eetha; actor responds, “Hits different coming from a woman I admire”",
+                "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPX3FST1dtX0d4OVBSUFQxdXdmcW9PdGNwYWZLcFhPcmpoei1EZXRZNGxNZjZpeEhOa2hjY0F6ZGR2ZmFRLXl0djV6LUV4RmgxbExGM2QxWmtmT2lWT0Nab2tCa3YyVHhORjNuSnJpLWgtZ2o4QjlydS0wcXQwbWlQazNyUEY2amFJQmhnZkFjaUdCVWRHa2RPdFJxcVRqcktwUktIWTZvN1FueHBPN2tYZUp1d1ZaaDdMVzJfQVlUSzVSODlCeDdFY1drVUlVSncxLTF6dWE3dzNwR3VyeU1CWlZKaXNWU3hTMTNiS01XbFRqRFVMMWphQU9USG9BQmRIVUFv0gGIAkFVX3lxTE5EVEpNUURvd3F2bEt2Y2tjLWFvcFVaMklCbV8zOHJRWDR1cllrcTBXLXJFNkdGQmZWU0NqdlZMU1N1Q0lOVlBEUUloWG5CUUNsdnAzTVpOSjRuRmllQXZiQzA3aUF5QjhMd1dlcjBDY083aUxTSjdvdkpsdUZLR3pfU1dINWNrT2dwUnJqNzQyOEVjdm5PYkgxUkozZmFnYUlvamZQTWdRTDU0UUJoYW9reDQ2Z1VtWGJETHRXSm1qWER0WVo1WW5IdXEwVjdvU2d5QWVJVlo0VHhQaTBFc2UyQ0w4Z1loRTM1NDA1b01INEJUek1IWmh0ZnhYZ2RaSWtmRklXV3FEbQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Bollywood Hungama · Hindustan Times",
+          "sourceNames": [
+            "Bollywood Hungama",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/entertainment/bollywood/shraddha-kapoor-is-over-the-moon-as-kiara-advani-calls-her-performance-phenomenal-and-eetha-a-beautifully-made-film-101797299911809.html",
+          "summary": "Kiara Advani called Shraddha Kapoor phenomenal in Laxman Utekar’s musical drama Eetha, joining several celebrities who have praised the actor.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Kiara Advani called Shraddha Kapoor phenomenal in Laxman Utekar’s musical drama Eetha, joining several celebrities who have praised the actor.",
+            "After Mrunal Thakur, Aneet Padda and Nitanshi Goel, actor Kiara Advani has now joined the list.",
+            "Kiara recently shared her review of the film, calling Shraddha 'phenomenal'."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Earlier, Aneet Padda had also praised Shraddha's performance.",
+              "Helmed by Laxman Utekar, Eetha stars Shraddha Kapoor in the titular role of Tamasha and Lavani artist Vithabai Narayangaonkar.",
+              "The film also features Randeep Hooda, Mohammed Zeeshan Ayyub, Siddharth Jadhav, Ishtiyak Khan and Anant Joshi."
+            ],
+            [
+              "The musical drama draws inspiration from incidents documented in the Marathi book Tamasha: Vithabaichya Ayushyacha.",
+              "Upon its release, Shraddha's performance received mixed reviews.",
+              "While some viewers called it her career-best performance, others criticised her dialogue delivery."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/15/1600x900/logo/Kiara_Eetha_1797300271571_matq_1797300278402_Z8cs_ce1b0677-be82-4788-a3a3-9d03fb2dc22f_8iHQ.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPX3FST1dtX0d4OVBSUFQxdXdmcW9PdGNwYWZLcFhPcmpoei1EZXRZNGxNZjZpeEhOa2hjY0F6ZGR2ZmFRLXl0djV6LUV4RmgxbExGM2QxWmtmT2lWT0Nab2tCa3YyVHhORjNuSnJpLWgtZ2o4QjlydS0wcXQwbWlQazNyUEY2amFJQmhnZkFjaUdCVWRHa2RPdFJxcVRqcktwUktIWTZvN1FueHBPN2tYZUp1d1ZaaDdMVzJfQVlUSzVSODlCeDdFY1drVUlVSncxLTF6dWE3dzNwR3VyeU1CWlZKaXNWU3hTMTNiS01XbFRqRFVMMWphQU9USG9BQmRIVUFv0gGIAkFVX3lxTE5EVEpNUURvd3F2bEt2Y2tjLWFvcFVaMklCbV8zOHJRWDR1cllrcTBXLXJFNkdGQmZWU0NqdlZMU1N1Q0lOVlBEUUloWG5CUUNsdnAzTVpOSjRuRmllQXZiQzA3aUF5QjhMd1dlcjBDY083aUxTSjdvdkpsdUZLR3pfU1dINWNrT2dwUnJqNzQyOEVjdm5PYkgxUkozZmFnYUlvamZQTWdRTDU0UUJoYW9reDQ2Z1VtWGJETHRXSm1qWER0WVo1WW5IdXEwVjdvU2d5QWVJVlo0VHhQaTBFc2UyQ0w4Z1loRTM1NDA1b01INEJUek1IWmh0ZnhYZ2RaSWtmRklXV3FEbQ?oc=5",
+              "source": "Bollywood Hungama",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/bollywood/shraddha-kapoor-is-over-the-moon-as-kiara-advani-calls-her-performance-phenomenal-and-eetha-a-beautifully-made-film-101797299911809.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/15/1600x900/logo/Kiara_Eetha_1797300271571_matq_1797300278402_Z8cs_ce1b0677-be82-4788-a3a3-9d03fb2dc22f_8iHQ.jpg"
+            }
+          ],
+          "published": "2026-12-15T05:37:03.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 6.525,
+          "articlePhotoError": "Bollywood Hungama: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Shraddha Kapoor is over the moon as Kiara Advani calls her performance phenomenal and Eetha a ‘beautifully made film’”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "Shraddha Kapoor is over the moon as Kiara Advani calls her performance phenomenal and Eetha a ‘beautifully made film’",
+          "files": [
+            "data/editions/2026-12-16/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-16/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-16/entertainment/1/slide-3.jpg",
+            "data/editions/2026-12-16/entertainment/1/slide-4.jpg",
+            "data/editions/2026-12-16/entertainment/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-16/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-16/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-16/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Vandalur zoo’s seven-year-old white tiger Ni…\" — The headline states this as fact; The Hans India reports it as somebody’s claim: “TN: Seven-year-old white tiger Nilavan dies at Chennai’s Vandalur zoo”.",
+    "INDIA: \"India-US Trade Deal Explained: Brian Fonseca…\" — The headline keeps this as somebody’s account; BusinessLine states it as fact: “India-US trade deal explained: Tariffs on Indian exports and key categories”.",
+    "INDIA: the only picture any outlet offered is 750×450 — smaller than the card, so it will look soft.",
+    "INDIA: \"PM Modi leaves for Brussels after concluding…\" — The second card says “landmark” — a verdict on the event. It is the outlet’s word.",
+    "INTERNATIONAL: \"UN decries Haiti raids that killed nearly 30…\" — Told only by British outlets (BBC News, The Guardian) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: \"Baloch Rebels Kill 10 Civilians, Soldier In …\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Separatists attack highway in Pakistan’s Balochistan, killing 10 civilians”.",
+    "BUSINESS: the only picture any outlet offered is 600×338 — smaller than the card, so it will look soft.",
+    "TECHNOLOGY: \"Trump ‘totally rejects’ global AI rules, fav…\" — The headline keeps this as somebody’s account; Reuters states it as fact: “Trump, Xi and Europeans differ over global AI rules”.",
+    "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "Feeds that failed: newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it; gnews-sports: HTTP 429",
+    "16 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
