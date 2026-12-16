@@ -9963,5 +9963,39 @@ ok('and the word above the headline follows the desk',
     && !buildCaption({ kind: 'story', ...story }).includes('Rescuers are still'));
 }
 
+/* ══ A reporter's Reel (2026-12-16) ══════════════════════════════════
+   "if you can make a reel like a professional reporter go for it": a film,
+   a voice telling the story over it in our words, each sentence on the
+   screen while it is said, the film's own sound low under it. */
+{
+  const N = await import('./lib/narrate.mjs');
+  const C4 = await import('./lib/clip.mjs');
+  const t = N.sentenceTimes([4, 5.5, 3]);
+  ok('each sentence is on from when it is said until the next begins, after a moment of the film alone',
+    JSON.stringify(t) === JSON.stringify([{ at: 0.8, until: 5.15 }, { at: 5.15, until: 11 }, { at: 11, until: null }])
+    && N.narrationSeconds([4, 5.5, 3]) === 14 && N.LEAD_IN === 0.8 && N.BREATH === 0.35, JSON.stringify(t));
+  const j = N.joinArgs(['a.wav', 'b.wav'], 'v.wav');
+  ok('the sentences are joined in order with a breath between, after the lead-in',
+    j.join(' ').includes('-i a.wav -i b.wav') && /aevalsrc=0:d=0\.8/.test(j.join(' ')) && /\[s0\]\[v0\]\[b0\]\[v1\]concat=n=4:v=0:a=1\[out\]/.test(j.join(' '))
+    && j[j.length - 1] === 'v.wav');
+  ok('the script is a sentence a line, and no more than six',
+    JSON.stringify(N.scriptLines(' One.  \n\n Two  words.\n')) === '["One.","Two words."]' && N.scriptLines('a\nb\nc\nd\ne\nf\ng').length === 6);
+  const box = C4.boxFor(1280, 720, { look: 'full' });
+  const va = C4.fullArgs({ base: 'b.png', cards: [], closing: 'e.png', still: 's.jpg', clip: 'c.mp4', box, seconds: 20, out: 'o.mp4', voice: 'v.wav' });
+  const vg = va[va.indexOf('-filter_complex') + 1];
+  ok('the voice is the sound, the film’s own kept under it, low',
+    va.join(' ').includes('-i c.mp4 -i v.wav') && new RegExp(`\\[3:a\\]volume=${C4.BED},apad=pad_dur=2\\[bed\\]`).test(vg)
+    && /\[4:a\]aformat=sample_rates=44100:channel_layouts=stereo,apad\[vo\]/.test(vg)
+    && /\[bed\]\[vo\]amix=inputs=2:duration=first:dropout_transition=0:normalize=0\[sound\]/.test(vg) && va[va.indexOf('-map', va.indexOf('-map') + 1) + 1] === '[sound]', vg);
+  const vq = C4.fullArgs({ base: 'b.png', cards: [], closing: 'e.png', still: 's.jpg', clip: 'c.mp4', box, seconds: 20, out: 'o.mp4', voice: 'v.wav', sound: false });
+  const vqg = vq[vq.indexOf('-filter_complex') + 1];
+  ok('a silent film has silence under the voice, and a Reel without a voice is as it was',
+    vq.join(' ').includes('-i c.mp4 -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -i v.wav') && /\[4:a\]anull\[bed\]/.test(vqg) && /\[5:a\]aformat/.test(vqg)
+    && !/amix/.test(C4.fullArgs({ base: 'b.png', cards: [], closing: 'e.png', clip: 'c.mp4', box, seconds: 20, out: 'o.mp4' }).join(' ')));
+  const O2 = await import('./lib/ours.mjs');
+  ok('a sentence may begin with a word that is nobody’s name',
+    O2.whyNotOurs('Their demands, the protesters say, are linked to quota and land.', { display: 'Tribal protesters storm Chhattisgarh Assembly over demands linked to quota, land' }).length === 0);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

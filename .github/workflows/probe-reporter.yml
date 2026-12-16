@@ -1,0 +1,74 @@
+name: Trial of a reporter's Reel
+
+# The owner, 2026-12-16: "if you can make a reel like a professional
+# reporter go for it". A film from the place, a voice telling the story over
+# it in the channel's own words, each sentence on the screen while it is
+# said, the film's own sound low under it (automation/reporter.mjs). The
+# voice is a neural model that cannot be fetched from where the code is
+# written, so the trial is made here, in two voices, for the owner to judge.
+#
+# NOTHING IS OFFERED AND NOTHING CAN BE POSTED. No edition is touched; this
+# workflow is given no Instagram, Facebook or Threads secret. What it pushes
+# is trial/reporter/: the films, their stills, and a note of what each is.
+#
+# Touch .github/probe-reporter-now and push. Its lines say what to make:
+#   edition: 2026-12-15-evening
+#   post: india-3
+#   clip: https://x.com/someone/status/123
+#   script: trial/reporter/script-chhattisgarh.txt
+
+on:
+  push:
+    paths: ['.github/probe-reporter-now']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dailyvolex-trial-reporter
+  cancel-in-progress: false
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: ffmpeg and the voice
+        run: |
+          if ! ffmpeg -version >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          pip install --quiet piper-tts
+          mkdir -p ~/.cache/piper
+          HF=https://huggingface.co/rhasspy/piper-voices/resolve/main/en
+          for v in en_GB/cori/high/en_GB-cori-high en_US/ryan/high/en_US-ryan-high en_GB/alba/medium/en_GB-alba-medium; do
+            f=~/.cache/piper/$(basename "$v")
+            curl -fsSL -o "$f.onnx" "$HF/$v.onnx" || rm -f "$f.onnx"
+            curl -fsSL -o "$f.onnx.json" "$HF/$v.onnx.json" || rm -f "$f.onnx" "$f.onnx.json"
+          done
+          ls -la ~/.cache/piper
+      # The words go to the script as arguments, never through a shell as a
+      # command; the clip is checked to be a post on X.
+      - name: Make the trial
+        run: |
+          get() { sed -n "s/^$1: *//p" .github/probe-reporter-now | tail -n 1; }
+          ED="$(get edition)"; POST="$(get post)"; SCRIPT="$(get script)"
+          CLIP="$(get clip | sed -n 's/^\(https:\/\/\(x\|twitter\)\.com\/[A-Za-z0-9_]*\/status\/[0-9]*\).*$/\1/p')"
+          [ -n "$ED" ] && [ -n "$POST" ] && [ -n "$CLIP" ] && [ -n "$SCRIPT" ] || { echo "the request is incomplete"; exit 1; }
+          made=0
+          for name in en_GB-cori-high en_US-ryan-high en_GB-alba-medium; do
+            m="$HOME/.cache/piper/$name.onnx"
+            [ -s "$m" ] || continue
+            node automation/reporter.mjs --edition "$ED" --post "$POST" --clip "$CLIP" --script "$SCRIPT" --voice "$m" --name "$name" && made=$((made+1))
+            [ "$made" -ge 2 ] && break
+          done
+          [ "$made" -gt 0 ] || { echo "no voice could be had"; exit 1; }
+      - name: Keep it where it can be watched
+        run: automation/push-data.sh "A trial reporter's Reel — not on offer" "trial/reporter"

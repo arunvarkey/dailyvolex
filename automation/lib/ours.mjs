@@ -28,7 +28,11 @@ const LOADED = /\b(?:should|must|shocking(?:ly)?|outrageous|disgrace(?:ful)?|bru
 // Names that may start a sentence or stand without being in the story.
 const PLAIN = new Set(['A', 'An', 'The', 'In', 'On', 'At', 'Of', 'For', 'As', 'By', 'It', 'Its', 'This', 'That', 'These', 'Those',
   'After', 'Before', 'With', 'Without', 'From', 'Over', 'Under', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
-  'Ten', 'One', 'Police', 'Court', 'Government', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
+  'Ten', 'One', 'Police', 'Court', 'Government', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday',
+  // Words a sentence starts with that are nobody's name.
+  'They', 'Their', 'Them', 'He', 'His', 'Him', 'She', 'Her', 'There', 'Here', 'When', 'While', 'But', 'And', 'Also', 'So', 'Yet',
+  'Some', 'Many', 'More', 'Most', 'All', 'Both', 'Each', 'Every', 'No', 'Not', 'Now', 'Still', 'Later', 'Earlier', 'Since', 'Until',
+  'If', 'Who', 'What', 'Where', 'Why', 'How', 'Which', 'Officials', 'Authorities', 'Rescuers', 'Residents', 'People']);
 
 const flat = s => String(s || '').normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 

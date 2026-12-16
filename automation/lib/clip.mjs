@@ -376,8 +376,9 @@ export const NIGHT = '0x07051A@0.5';
    (HELD: format, then loop), and a card is laid over only while it is up
    (`enable`), the picture the Reel ends on only at the end. */
 const HELD = 'loop=loop=-1:size=1:start=0,setpts=N/30/TB';
+export const BED = 0.15;     // the film's own sound under a voice: there, and not in its way
 export function fullArgs({ base, cards = [], closing, still = null, sweep = null, track = null, clip, box, seconds, out, sound = true,
-                          hide = [], mark = false, font = MARK_FONT }) {
+                          hide = [], mark = false, font = MARK_FONT, voice = null }) {
   const T = Math.min(CLIP_MAX, Math.max(CLIP_MIN, Number(seconds) || CLIP_MIN));
   const pngs = [base, ...cards.map(c => c.file), closing, ...(still ? [still] : []), ...(sweep ? [sweep] : []), ...(track ? [track] : [])];
   const last = cards.length + 1, stillAt = last + 1, sweepAt = last + 1 + (still ? 1 : 0), trackAt = sweepAt + (sweep ? 1 : 0);
@@ -427,14 +428,23 @@ export function fullArgs({ base, cards = [], closing, still = null, sweep = null
     still ? `[bgs][${last}:v]overlay=0:0,format=yuva420p,${HELD},fade=t=in:st=${T}:d=0.6:alpha=1[closing]`
           : `[bgend][${last}:v]overlay=0:0,format=rgba,fade=t=in:st=${T}:d=0.6:alpha=1[closing]`,
     `[main][closing]overlay=0:0:shortest=1:enable='gte(t,${T})',format=yuv420p[film]`);
-  if (sound) g.push(`[${film}:a]apad=pad_dur=${END}[sound]`);
+  /* A reporter's voice, where there is one (automation/reporter.mjs): it is
+     the sound, and the film's own is kept under it, low — what a newsroom's
+     film report does with the sound of the place. Without a film sound,
+     silence is under it. */
+  const voiceAt = quiet + (sound ? 0 : 1);
+  if (voice) g.push(sound ? `[${film}:a]volume=${BED},apad=pad_dur=${END}[bed]` : `[${quiet}:a]anull[bed]`,
+    `[${voiceAt}:a]aformat=sample_rates=44100:channel_layouts=stereo,apad[vo]`,
+    `[bed][vo]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[sound]`);
+  else if (sound) g.push(`[${film}:a]apad=pad_dur=${END}[sound]`);
   return [
     '-y', '-loglevel', 'error',
     ...pngs.flatMap(f => ['-i', f]),
     '-i', clip,
     ...(sound ? [] : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100']),
+    ...(voice ? ['-i', voice] : []),
     '-filter_complex', g.filter(Boolean).join(';'),
-    '-map', '[film]', '-map', sound ? '[sound]' : `${quiet}:a:0`,
+    '-map', '[film]', '-map', (sound || voice) ? '[sound]' : `${quiet}:a:0`,
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', '30',
     '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2',
     '-t', String(Math.round((T + END) * 100) / 100), '-movflags', '+faststart',

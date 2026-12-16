@@ -1634,5 +1634,14 @@ catch (e) { ok('feedback.yml parses', false, e.message); }
     && /issues\.update\(\{ \.\.\.context\.repo, issue_number: number,/.test(revText) && !/issue_number: context\.issue\.number/.test(revText));
 }
 
+/* The reporter's trial makes a film and nothing else: no secret of the
+   accounts is given to it, and it pushes only its own folder. */
+{
+  const y = fs.readFileSync(join(ROOT, '.github/workflows/probe-reporter.yml'), 'utf8');
+  ok('the reporter’s trial is given no account’s key and pushes only trial/reporter',
+    !/secrets\./.test(y) && /push-data\.sh "A trial reporter's Reel — not on offer" "trial\/reporter"/.test(y)
+    && /paths: \['\.github\/probe-reporter-now'\]/.test(y) && !/publish\.mjs|approve/.test(y));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

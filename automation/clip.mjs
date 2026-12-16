@@ -84,7 +84,8 @@ async function fetchFile(url, to, { fetchImpl = fetch, timeoutMs = 90_000 } = {}
  * Returns { by, seconds } or { why }.
  */
 export async function buildReel(root, { number = null, clipFile = null, by = '', headline, kicker, out, cover, name = 'clip',
-                                        check = () => null, fetchImpl, hide = [], mark = false, lines = [], look = 'full' } = {}) {
+                                        check = () => null, fetchImpl, hide = [], mark = false, lines = [], look = 'full',
+                                        voice = null, cardTimes = null, credit = null } = {}) {
   const work = join(root, 'work', 'clip');
   const raw = join(work, `${name}-in.mp4`);
   if (clipFile) {
@@ -119,7 +120,7 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
   const { server, port } = await serve(root);
   try {
     const draw = async (opts, file) => {
-      const q = frameQuery({ headline, kicker, credit: creditFor(by), box, lines: said, track: true, ...opts });
+      const q = frameQuery({ headline, kicker, credit: credit ?? creditFor(by), box, lines: said, track: true, ...opts });
       let drawn = null;
       // The fonts are fetched; a frame in a fallback face is drawn again.
       for (let tries = 0; tries < 3; tries++) {
@@ -135,7 +136,10 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
       const base = join(work, `${name}-frame.png`), closing = join(work, `${name}-closing.png`);
       const drawn = await draw({ look, upto: 0 }, base);
       // One fact at a time, as many as the film has time for (factsAt).
-      const times = factsAt(film.seconds, Math.min(said.length, Math.max(0, Number(drawn.info?.lines) || 0)));
+      /* A reporter's Reel (automation/reporter.mjs) puts each sentence up
+         while it is spoken: its times are the voice's own. */
+      const fits = Math.min(said.length, Math.max(0, Number(drawn.info?.lines) || 0));
+      const times = cardTimes ? cardTimes.slice(0, fits) : factsAt(film.seconds, fits);
       shown = times.length;
       const cards = [];
       for (let k = 0; k < shown; k++) {
@@ -149,7 +153,7 @@ export async function buildReel(root, { number = null, clipFile = null, by = '',
       // A picture from the middle of the clip, for under the picture it ends on.
       const still = join(work, `${name}-still.jpg`);
       run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(Math.round(film.seconds * 50) / 100), '-i', raw, '-frames:v', '1', '-q:v', '3', still]);
-      args = fullArgs({ base, cards, closing, still, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark });
+      args = fullArgs({ base, cards, closing, still, clip: raw, box, seconds: film.seconds, out: join(root, out), sound: film.sound, hide, mark, voice: voice ? join(root, voice) : null });
     } else {
       // The frame, once with all the story's lines that fit and then once for
       // each moment a line comes up: the headline alone, then a line more.

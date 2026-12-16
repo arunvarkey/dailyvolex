@@ -2258,6 +2258,22 @@ is built, tested when it is, and written up here when it lands.
     the repository to post. The one tap that approves everything read
     stays the quick way.
 
+42. **A reporter's Reel, on trial (2026-12-16).** "if you can make a reel
+    like a professional reporter go for it". The Reel built before — a
+    still photograph, a slow zoom, a synthetic voice — the owner had judged
+    "looks like AI" (daily.yml, where it stays off). This one has real film
+    under it: a film from X, a voice telling the story over it in the
+    channel's own words, each sentence on the screen while it is said, the
+    film's own sound kept under it at 15% (`fullArgs` `voice`, `BED`;
+    `buildReel` `cardTimes`; lib/narrate.mjs). Every sentence of the script
+    is checked as our own line is (lib/ours.mjs) before a word is spoken.
+    The voice is a neural model (piper) that cannot be fetched from where
+    the code is written, so the trial is made by "Trial of a reporter's
+    Reel" (probe-reporter.yml, on a push of .github/probe-reporter-now), in
+    two voices, into trial/reporter/ — nothing offered, no account's key.
+    Whether it becomes a Reel the owner can ask for is the owner's
+    judgement of the trial.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
