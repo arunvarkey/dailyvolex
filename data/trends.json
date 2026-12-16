@@ -1,14 +1,19 @@
 {
-  "at": "2026-12-16T09:01:39.545Z",
+  "at": "2026-12-16T10:02:06.833Z",
   "errors": [],
   "x": [
     {
-      "name": "#IPLAuction",
+      "name": "#IPLAuction2027",
       "on": "X",
       "rank": 1,
       "state": "on offer",
-      "newsrooms": 26,
+      "newsrooms": 27,
       "onOffer": [
+        {
+          "edition": "2026-12-16-midday",
+          "post": "sports-1",
+          "headline": "IPL teams to sport retro jerseys to mark 20 years"
+        },
         {
           "edition": "2026-12-16-breaking-0800",
           "post": "sports-1",
@@ -21,7 +26,7 @@
       "on": "X",
       "rank": 2,
       "state": "on offer",
-      "newsrooms": 11,
+      "newsrooms": 7,
       "onOffer": [
         {
           "edition": "2026-12-16-breaking-0800",
@@ -35,7 +40,7 @@
       "on": "X",
       "rank": 3,
       "state": "on offer",
-      "newsrooms": 8,
+      "newsrooms": 2,
       "onOffer": [
         {
           "edition": "2026-12-16-breaking-0800",
@@ -59,9 +64,17 @@
       ]
     },
     {
-      "name": "Ben Stokes",
+      "name": "#1971Genocide",
       "on": "X",
       "rank": 5,
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "Ben Stokes",
+      "on": "X",
+      "rank": 6,
       "state": "reported",
       "newsrooms": 5,
       "onOffer": []
@@ -69,23 +82,9 @@
     {
       "name": "#VijayDiwas",
       "on": "X",
-      "rank": 6,
-      "state": "on offer",
-      "newsrooms": 5,
-      "onOffer": [
-        {
-          "edition": "2026-12-16-midday",
-          "post": "india-15",
-          "headline": "Vijay Diwas: 55 years on, memories of fallen comrades remain etched in veteran’s heart"
-        }
-      ]
-    },
-    {
-      "name": "#1971Genocide",
-      "on": "X",
       "rank": 7,
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 5,
       "onOffer": []
     },
     {
@@ -101,11 +100,11 @@
       "on": "X",
       "rank": 9,
       "state": "reported",
-      "newsrooms": 6,
+      "newsrooms": 11,
       "onOffer": []
     },
     {
-      "name": "nathan smith",
+      "name": "Prashant Veer",
       "on": "X",
       "rank": 10,
       "state": "reported",
@@ -113,11 +112,11 @@
       "onOffer": []
     },
     {
-      "name": "Shai Hope",
+      "name": "nathan smith",
       "on": "X",
       "rank": 11,
       "state": "reported",
-      "newsrooms": 2,
+      "newsrooms": 1,
       "onOffer": []
     },
     {
@@ -125,59 +124,65 @@
       "on": "X",
       "rank": 12,
       "state": "reported",
-      "newsrooms": 10,
-      "onOffer": []
-    },
-    {
-      "name": "Nitish Rana",
-      "on": "X",
-      "rank": 13,
-      "state": "reported",
-      "newsrooms": 8,
-      "onOffer": []
-    },
-    {
-      "name": "Arshdeep",
-      "on": "X",
-      "rank": 14,
-      "state": "reported",
-      "newsrooms": 9,
-      "onOffer": []
-    },
-    {
-      "name": "28 Cr",
-      "on": "X",
-      "rank": 15,
-      "state": "unmatched",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "Trent Boult",
-      "on": "X",
-      "rank": 16,
-      "state": "reported",
-      "newsrooms": 2,
+      "newsrooms": 1,
       "onOffer": []
     },
     {
       "name": "मुंबई इंडियंस",
       "on": "X",
-      "rank": 17,
+      "rank": 13,
       "state": "unmatched",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "Shimron Hetmyer",
+      "name": "Uday Saharan",
       "on": "X",
-      "rank": 18,
-      "state": "not reported",
-      "newsrooms": 0,
+      "rank": 14,
+      "state": "reported",
+      "newsrooms": 3,
       "onOffer": []
     },
     {
-      "name": "Deepak Chahar",
+      "name": "28 CRORE",
+      "on": "X",
+      "rank": 15,
+      "state": "on offer",
+      "newsrooms": 4,
+      "onOffer": [
+        {
+          "edition": "2026-12-16-breaking-0800",
+          "post": "sports-1",
+          "headline": "Pathirana becomes most expensive player in IPL auction history"
+        }
+      ]
+    },
+    {
+      "name": "Shai Hope",
+      "on": "X",
+      "rank": 16,
+      "state": "reported",
+      "newsrooms": 1,
+      "onOffer": []
+    },
+    {
+      "name": "Sonny Baker",
+      "on": "X",
+      "rank": 17,
+      "state": "reported",
+      "newsrooms": 3,
+      "onOffer": []
+    },
+    {
+      "name": "Nehal Wadhera",
+      "on": "X",
+      "rank": 18,
+      "state": "reported",
+      "newsrooms": 1,
+      "onOffer": []
+    },
+    {
+      "name": "Shahrukh Khan",
       "on": "X",
       "rank": 19,
       "state": "reported",
@@ -185,77 +190,71 @@
       "onOffer": []
     },
     {
-      "name": "भारतीय सेना",
+      "name": "Vikalp Tiwari",
       "on": "X",
       "rank": 20,
-      "state": "unmatched",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 6,
       "onOffer": []
     }
   ],
   "google": [
     {
-      "name": "icc",
+      "name": "dpl",
       "on": "Google",
       "rank": 1,
-      "traffic": "10000+",
-      "state": "reported",
-      "newsrooms": 3,
-      "onOffer": []
-    },
-    {
-      "name": "shafali verma",
-      "on": "Google",
-      "rank": 2,
-      "traffic": "2000+",
-      "state": "reported",
-      "newsrooms": 1,
-      "onOffer": []
-    },
-    {
-      "name": "bbl live",
-      "on": "Google",
-      "rank": 3,
-      "traffic": "200+",
-      "state": "reported",
-      "newsrooms": 1,
-      "onOffer": []
-    },
-    {
-      "name": "icc ranking",
-      "on": "Google",
-      "rank": 4,
-      "traffic": "500+",
-      "state": "reported",
-      "newsrooms": 1,
-      "onOffer": []
-    },
-    {
-      "name": "ভারত বনাম শ্রীলঙ্কা",
-      "on": "Google",
-      "rank": 5,
       "traffic": "200+",
       "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "विकल्प तिवारी",
+      "name": "ప్రసాదం",
+      "on": "Google",
+      "rank": 2,
+      "traffic": "200+",
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "సర్పంచి",
+      "on": "Google",
+      "rank": 3,
+      "traffic": "200+",
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "taarak mehta ka ooltah chashmah",
+      "on": "Google",
+      "rank": 4,
+      "traffic": "200+",
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "ఆది పినిశెట్టి",
+      "on": "Google",
+      "rank": 5,
+      "traffic": "500+",
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "இந்திய உச்ச நீதிமன்றம்",
       "on": "Google",
       "rank": 6,
       "traffic": "200+",
-      "state": "on offer",
-      "newsrooms": 25,
-      "onOffer": [
-        {
-          "edition": "2026-12-16-midday",
-          "post": "sports-1",
-          "headline": "IPL teams to sport retro jerseys to mark 20 years"
-        }
-      ]
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
     },
     {
-      "name": "భారత్ వర్సెస్ శ్రీలంక",
+      "name": "उदय सहारन",
       "on": "Google",
       "rank": 7,
       "traffic": "200+",
@@ -264,30 +263,36 @@
       "onOffer": []
     },
     {
-      "name": "west indies women vs pakistan women's national cricket team",
+      "name": "siddharth joon",
       "on": "Google",
       "rank": 8,
-      "traffic": "20000+",
-      "state": "reported",
-      "newsrooms": 4,
-      "onOffer": []
+      "traffic": "200000+",
+      "state": "on offer",
+      "newsrooms": 15,
+      "onOffer": [
+        {
+          "edition": "2026-12-16-breaking-0800",
+          "post": "sports-1",
+          "headline": "Pathirana becomes most expensive player in IPL auction history"
+        }
+      ]
     },
     {
-      "name": "india national cricket team",
+      "name": "rohit sharma",
       "on": "Google",
       "rank": 9,
-      "traffic": "5000+",
+      "traffic": "100000+",
       "state": "reported",
-      "newsrooms": 10,
+      "newsrooms": 5,
       "onOffer": []
     },
     {
-      "name": "sports",
+      "name": "david baker",
       "on": "Google",
       "rank": 10,
-      "traffic": "2000+",
+      "traffic": "1000+",
       "state": "reported",
-      "newsrooms": 6,
+      "newsrooms": 1,
       "onOffer": []
     }
   ]
