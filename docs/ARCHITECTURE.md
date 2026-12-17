@@ -2295,6 +2295,24 @@ is built, tested when it is, and written up here when it lands.
     checked before the news is searched: the story already read is the
     surer one, and the quicker.
 
+44. **Lead with the institution that matters (2026-12-17).** The Kolkata
+    fire was offered under "Major Fire Breaks Out At Shipping Corporation
+    Of India Building In Kolkata". Two other newsrooms' headlines said the
+    building houses the Bengal CEO office, which is the state's Chief
+    Electoral Officer, the Election Commission's office in the state. The
+    owner: "the main point is chief election commission office so make
+    sure we highlight things like that". On every read, when one
+    newsroom's headline names the important public body involved (the
+    election office, the Election Commission, a court, parliament, the
+    central bank) and the chosen headline does not, the post is retitled
+    to that newsroom's own headline (set-lines2.mjs --headline), and our
+    line says it plainly.
+    It is named correctly. The state's Chief Electoral Officer is not the
+    Chief Election Commissioner in Delhi, and "CEO" alone reads as a
+    company boss. We say only what is shown: the owner asked whether
+    evidence was being burnt, and nobody had shown that, so the Reel
+    shows the true fact that makes people curious and hints at nothing.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
