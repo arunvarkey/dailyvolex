@@ -2737,7 +2737,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “18 more bodies located in the Chinakuri mine, death toll rises to 36”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “18 more bodies located in the Chinakuri mine, death toll rises to 36”. The card carries the photograph published with the report.",
+          "ours": "The death toll from the Chinakuri mine explosion has risen to 36, and rescuers still have about 720 metres of gas-filled passage to cover.",
+          "revised": 1
         },
         {
           "headline": "Kamal Kishore Sharma Death: Cops Recover Car Used In Shooting, Main Accused Identified",
@@ -2807,22 +2809,16 @@
           "passOn": true,
           "link": "https://www.news18.com/india/kamal-kishore-sharma-death-cops-recover-car-used-in-shooting-main-accused-identified-ws-l-10472230.html",
           "summary": "Chandigarh Police have recovered the car believed to have been used in the shooting of Mohali District Congress chief Kamal Kishore Sharma outside the Punjab Congress Bhawan.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Chandigarh Police have recovered the car believed to have been used in the shooting of Mohali District Congress chief Kamal Kishore Sharma outside the Punjab Congress Bhawan.",
-            "According to sources, CCTV footage showed a white Alto with a Punjab taxi registration number, with two suspects inside.",
             "The attack took place at around 3.20 pm, as he was leaving a meeting of senior party leaders."
           ],
           "readFrom": "News18",
           "more": [
             [
-              "Senior Superintendent of Police (SSP) Kanwardeep Kaur said, “Police investigation is underway.\"",
-              "The killing of a senior party leader in broad daylight, just outside the state Congress headquarters, has shocked party workers.",
-              "On Thursday, the Chandigarh Congress held a candlelight march to pay tribute to Sharma."
-            ],
-            [
               "Police are now trying to trace the two suspects seen in the CCTV footage.",
-              "Further details about the investigation are awaited."
+              "On Thursday, the Chandigarh Congress held a candlelight march to pay tribute to Sharma."
             ]
           ],
           "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/kamalkishoreshooting-2026-12-a6bb1f11a34c0b3bd98d915ddfac8a33-1200x800.jpg",
@@ -2844,21 +2840,15 @@
           "tier": "lead",
           "score": 16,
           "addedAt": "2026-12-17T16:02:04.703Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-20.jpg",
-            "credit": "Photo: News18",
-            "license": "publisher",
-            "pageUrl": "https://www.news18.com/india/kamal-kishore-sharma-death-cops-recover-car-used-in-shooting-main-accused-identified-ws-l-10472230.html",
-            "query": "(the feed)",
-            "url": "https://images.news18.com/ibnlive/uploads/2026/12/kamalkishoreshooting-2026-12-a6bb1f11a34c0b3bd98d915ddfac8a33-1200x800.jpg",
-            "size": "1200×800",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Kamal Kishore Sharma Death: Cops Recover Car Used In Shooting, Main Accused Identified”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Kamal Kishore Sharma Death: Cops Recover Car Used In Shooting, Main Accused Identified”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "ours": "Police have recovered the car believed to have been used to shoot Mohali Congress chief Kamal Kishore Sharma."
         },
         {
           "headline": "Govt cuts windfall tax on diesel exports to 50 paise per litre, removes levy on ATF exports",
@@ -2969,21 +2959,15 @@
           "score": 8.5,
           "addedAt": "2026-12-17T16:02:04.703Z",
           "articlePhotoError": "Dawn: HTTP 429",
-          "photo": {
-            "path": "work/photos/india/photo-india-21.jpg",
-            "credit": "Photo: The Tribune",
-            "license": "publisher",
-            "pageUrl": "https://www.tribuneindia.com/news/business/govt-cuts-windfall-tax-on-diesel-exports-to-50-paise-per-litre-removes-levy-on-atf-exports/",
-            "query": "(the article)",
-            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTM3NmM5MzQwLWZhMzEtMTFmMS04MjUyLTExN2QzZTZmNDUwOC5qcGc=",
-            "size": "800×600",
-            "edge": 800,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Govt cuts windfall tax on diesel exports to 50 paise per litre, removes levy on ATF exports”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Govt cuts windfall tax on diesel exports to 50 paise per litre, removes levy on ATF exports”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "India cut its windfall tax on diesel exports by Rs 7.50 to 50 paise a litre and dropped it on jet fuel exports."
         },
         {
           "headline": "Assam To Bring New Land Policy Within 10 Days: Himanta Sarma",
@@ -3096,7 +3080,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Assam To Bring New Land Policy Within 10 Days: Himanta Sarma”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Assam To Bring New Land Policy Within 10 Days: Himanta Sarma”. The card carries the photograph published with the report.",
+          "withdrawn": "A Chief Minister's talk about a policy still to come."
         }
       ],
       "posts": [
@@ -3210,8 +3195,7 @@
             "data/editions/2026-12-17-evening/india/19/slide-1.jpg",
             "data/editions/2026-12-17-evening/india/19/slide-2.jpg",
             "data/editions/2026-12-17-evening/india/19/slide-3.jpg",
-            "data/editions/2026-12-17-evening/india/19/slide-4.jpg",
-            "data/editions/2026-12-17-evening/india/19/slide-5.jpg"
+            "data/editions/2026-12-17-evening/india/19/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-17-evening/india/19/slide-1.jpg",
           "alts": "data/editions/2026-12-17-evening/india/19/alt.json",
@@ -3234,23 +3218,6 @@
           "cover": "data/editions/2026-12-17-evening/india/20/slide-1.jpg",
           "alts": "data/editions/2026-12-17-evening/india/20/alt.json",
           "caption": "data/editions/2026-12-17-evening/caption-india-20.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-21",
-          "story": "Assam To Bring New Land Policy Within 10 Days: Himanta Sarma",
-          "files": [
-            "data/editions/2026-12-17-evening/india/21/slide-1.jpg",
-            "data/editions/2026-12-17-evening/india/21/slide-2.jpg",
-            "data/editions/2026-12-17-evening/india/21/slide-3.jpg",
-            "data/editions/2026-12-17-evening/india/21/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-evening/india/21/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-evening/india/21/alt.json",
-          "caption": "data/editions/2026-12-17-evening/caption-india-21.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -3922,21 +3889,15 @@
           "tier": "notable",
           "score": 8.25,
           "addedAt": "2026-12-17T16:02:04.703Z",
-          "photo": {
-            "path": "work/photos/world/photo-world-7.jpg",
-            "credit": "Photo: Economic Times",
-            "license": "publisher",
-            "pageUrl": "https://economictimes.indiatimes.com/markets/us-stocks/news/accenture-reports-19-44-billion-quarterly-revenue-beats-estimates-on-consulting-demand/articleshow/136820568.cms",
-            "query": "(the feed)",
-            "url": "https://img.etimg.com/photo/msid-136820568,imgsize-173118.cms",
-            "size": "1200×900",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Accenture beats quarterly estimates on consulting demand”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Accenture beats quarterly estimates on consulting demand”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "Accenture's consulting revenue rose 5% to $9.82 billion, ahead of what analysts expected."
         }
       ],
       "posts": [
@@ -4328,9 +4289,9 @@
           "withdrawn": "An analysis from one newsroom."
         },
         {
-          "headline": "India’s men’s team reaches semi",
-          "display": "India’s men’s team reaches semi",
-          "original": "India’s men’s team reaches semi",
+          "headline": "World team squash: Indian men reach semifinals, assured of medal",
+          "display": "World team squash: Indian men reach semifinals, assured of medal",
+          "original": "World team squash: Indian men reach semifinals, assured of medal",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -4345,7 +4306,7 @@
                 "owner": "Government of India",
                 "funding": "state",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -4357,7 +4318,7 @@
                 "owner": "The Hindu Group (family-held)",
                 "funding": "commercial",
                 "country": "IN",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -4381,7 +4342,7 @@
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "olympics.com · News On AIR · The Hindu",
+          "source": "The Hindu",
           "sourceNames": [
             "olympics.com",
             "News On AIR",
@@ -4406,25 +4367,18 @@
           "shareReasons": [
             "it happened where the readers are"
           ],
-          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNcDR1a0FGZmR1cWpPZ0ljM0JFbmdhTnppX2VLYjJRREF6Rk95N3FkUHhzdlZPQ0xxNHJIZEswbXFaaDUwdlI3bUZoNG42VFRqOU9xdE5Odjdjb0xvWVJlalp0NUhCUjZvUjRWbTlMdmhlNk01TDZWNFBvOEJWV2k5X3JLWThmTE9UalFpRS1XZGxyWkhBUVZ0VlJEU1BRaWVRMTA4WWM0S2E5ajFPTDBPcXBtRFBTNmNZUkNnTFVtWUE0NHlqMS1FODRHcVk1enBNV2VBcQ?oc=5",
+          "link": "https://www.thehindu.com/sport/world-team-squash-indian-men-reach-semifinals-assured-of-medal/article71827729.ece",
           "summary": "Ramit Tandon takes out Nicolas Mueller before Abhay Singh wraps it up with a win over Dimitri Steinmann in the quarterfinals against fourth-seeded Switzerland",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Ramit Tandon takes out Nicolas Mueller before Abhay Singh wraps it up with a win over Dimitri Steinmann in the quarterfinals against fourth-seeded Switzerland",
-            "The fifth-seeded Indian men’s team made history in Cheongju, South Korea, on Thursday by beating fourth-seeded Switzerland 2-0 to reach the semifinals of the World team squash championships for the first time.",
             "India, assured of a medal, will take on second-seeded France for a place in the final."
           ],
           "readFrom": "The Hindu",
           "more": [
             [
               "India’s previous best was a sixth-place finish in 1971.",
-              "Earlier, the Indian women’s team beat Germany 2-0 in the classification round for places 9–16.",
-              "Akanksha Salunkhe defeated Maya Weishar 8-11, 11-8, 12-10, 11-8, while Joshna Chinappa got the better of Saskia Beinhard 15-13, 12-10, 14-12."
-            ],
-            [
-              "India’s head coach, Harinderpal Singh, was ecstatic.",
-              "Having represented India as a player in three editions of the World team championships (2011, 2013 and 2017), Harinder knew the significance of the victory.",
-              "Harinder acknowledged that the semifinal against France would be very difficult but added, “we will do our best.”"
+              "Earlier, the Indian women’s team beat Germany 2-0 in the classification round for places 9–16."
             ]
           ],
           "feedImage": null,
@@ -4465,7 +4419,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “India’s men’s team reaches semi”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “World team squash: Indian men reach semifinals, assured of medal”. The card carries the photograph published with the report.",
+          "revised": 2,
+          "ours": "India's men beat Switzerland 2-0 to reach the world team squash semifinals for the first time, and face France next."
         }
       ],
       "posts": [
@@ -4488,13 +4444,12 @@
         {
           "kind": "carousel",
           "id": "sports-4",
-          "story": "India’s men’s team reaches semi",
+          "story": "World team squash: Indian men reach semifinals, assured of medal",
           "files": [
             "data/editions/2026-12-17-evening/sports/4/slide-1.jpg",
             "data/editions/2026-12-17-evening/sports/4/slide-2.jpg",
             "data/editions/2026-12-17-evening/sports/4/slide-3.jpg",
-            "data/editions/2026-12-17-evening/sports/4/slide-4.jpg",
-            "data/editions/2026-12-17-evening/sports/4/slide-5.jpg"
+            "data/editions/2026-12-17-evening/sports/4/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-17-evening/sports/4/slide-1.jpg",
           "alts": "data/editions/2026-12-17-evening/sports/4/alt.json",
@@ -4979,7 +4934,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “'Athimanoharam' trailer: Mohanlal starrer promises a different cop story”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “'Athimanoharam' trailer: Mohanlal starrer promises a different cop story”. The card carries the photograph published with the report.",
+          "withdrawn": "Film publicity: a trailer."
         }
       ],
       "posts": [
@@ -5014,24 +4970,6 @@
           "cover": "data/editions/2026-12-17-evening/entertainment/3/slide-1.jpg",
           "alts": "data/editions/2026-12-17-evening/entertainment/3/alt.json",
           "caption": "data/editions/2026-12-17-evening/caption-entertainment-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "entertainment-4",
-          "story": "'Athimanoharam' trailer: Mohanlal starrer promises a different cop story",
-          "files": [
-            "data/editions/2026-12-17-evening/entertainment/4/slide-1.jpg",
-            "data/editions/2026-12-17-evening/entertainment/4/slide-2.jpg",
-            "data/editions/2026-12-17-evening/entertainment/4/slide-3.jpg",
-            "data/editions/2026-12-17-evening/entertainment/4/slide-4.jpg",
-            "data/editions/2026-12-17-evening/entertainment/4/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-evening/entertainment/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-evening/entertainment/4/alt.json",
-          "caption": "data/editions/2026-12-17-evening/caption-entertainment-4.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -5417,23 +5355,25 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"Supreme Court bans construction in entire 10…\" — The headline states this as fact; Deccan Herald reports it as somebody’s claim: “No construction in any Ganga floodplain zone, Supreme Court tells 11 States”.",
     "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Djibouti says 19 rescued, 7 missing after oi…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Seven missing after fire breaks out on tanker off Djibouti's coast”.",
     "INTERNATIONAL: \"Ginette Kolinka: Macron leads tribute to Hol…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Far right defies family as France honours Holocaust survivor Ginette Kolinka”.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "SPORTS: \"Cristiano Ronaldo equals almost 90-year reco…\" has only ONE newsroom behind it.",
     "ENTERTAINMENT: \"Actor Poojitha Jonnalagadda dies at age 50, …\" — The headline keeps this as somebody’s account; Gulf News states it as fact: “Telugu actress Poojitha Jonnalagadda dies at 50; son shares heartfelt tribute”.",
     "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "ENTERTAINMENT: \"'Athimanoharam' trailer: Mohanlal starrer pr…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Athimanoharam trailer: Mohanlal is a quirky cop who lands in trouble in Tharun Moorthy's film, fans catch…”.",
     "TECHNOLOGY: \"EU announces record $2bn fine against TikTok…\" — The second card says “landmark” — a verdict on the event. It is the outlet’s word.",
     "TECHNOLOGY: \"EU announces record $2bn fine against TikTok…\" — The headline keeps this as somebody’s account; Reuters states it as fact: “TikTok fined record $2 billion by EU over harmful addictive designs”.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: no photo — every candidate failed to download (only 9 KB — furniture, not a photograph)",
     "Feeds that failed: indian-express: HTTP 429; gnews-nation: HTTP 429",
-    "11 of 22 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "6 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-17T15:25:34.279Z",
+  "revisedAt": "2026-12-17T16:25:39.212Z",
   "checkedAt": "2026-12-17T15:02:40.510Z",
   "toppedAt": "2026-12-17T16:02:04.703Z"
 }
