@@ -2643,7 +2643,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “One killed as BSF foils infiltration bid along India-Pakistan border in Ferozepur”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “One killed as BSF foils infiltration bid along India-Pakistan border in Ferozepur”. The card carries the photograph published with the report.",
+          "ours": "An armed intruder was killed after opening fire on a BSF patrol at the border in Ferozepur district.",
+          "revised": 1
         },
         {
           "headline": "Ludhiana cop kills wife, his friend with AK-47 after finding them together",
@@ -2738,21 +2740,15 @@
           "score": 15.5,
           "addedAt": "2026-12-17T10:02:12.335Z",
           "articlePhotoError": "The Indian Express: HTTP 403",
-          "photo": {
-            "path": "work/photos/india/photo-india-19.jpg",
-            "credit": "Photo: The Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/city/ludhiana/punjab-police-constable-kills-wife-her-male-friend-with-ak-47-at-ludhiana-police-lines-quarters/articleshow/136809761.cms",
-            "query": "(the article)",
-            "url": "https://static.toiimg.com/thumb/msid-136809891,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ludhiana cop kills wife, his friend with AK-47 after finding them together”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ludhiana cop kills wife, his friend with AK-47 after finding them together”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "A police constable in Ludhiana is accused of shooting dead his wife and her friend before fleeing."
         },
         {
           "headline": "Vijay’s Porur property row: DMK leader A. Raja alleges NOC raised Tamil Nadu CM’s land value to ₹200 crore; demands his resignation",
@@ -2876,7 +2872,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Vijay’s Porur property row: DMK leader A. Raja alleges NOC raised Tamil Nadu CM’s land value to ₹200 crore; demands his resignation”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Vijay’s Porur property row: DMK leader A. Raja alleges NOC raised Tamil Nadu CM’s land value to ₹200 crore; demands his resignation”. The card carries the photograph published with the report.",
+          "withdrawn": "A party leader's allegation, one side."
         },
         {
           "headline": "CAT 2026 final answer key: Check expected release date and other details",
@@ -2994,7 +2991,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CAT 2026 final answer key: Check expected release date and other details”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CAT 2026 final answer key: Check expected release date and other details”. The card carries the photograph published with the report.",
+          "withdrawn": "A preview, from one newsroom group."
         }
       ],
       "posts": [
@@ -3184,39 +3182,6 @@
           "cover": "data/editions/2026-12-17-midday/india/18/slide-1.jpg",
           "alts": "data/editions/2026-12-17-midday/india/18/alt.json",
           "caption": "data/editions/2026-12-17-midday/caption-india-18.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-19",
-          "story": "Vijay’s Porur property row: DMK leader A. Raja alleges NOC raised Tamil Nadu CM’s land value to ₹200 crore; demands his resignation",
-          "files": [
-            "data/editions/2026-12-17-midday/india/19/slide-1.jpg",
-            "data/editions/2026-12-17-midday/india/19/slide-2.jpg",
-            "data/editions/2026-12-17-midday/india/19/slide-3.jpg",
-            "data/editions/2026-12-17-midday/india/19/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-midday/india/19/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-midday/india/19/alt.json",
-          "caption": "data/editions/2026-12-17-midday/caption-india-19.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-20",
-          "story": "CAT 2026 final answer key: Check expected release date and other details",
-          "files": [
-            "data/editions/2026-12-17-midday/india/20/slide-1.jpg",
-            "data/editions/2026-12-17-midday/india/20/slide-2.jpg",
-            "data/editions/2026-12-17-midday/india/20/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-midday/india/20/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-midday/india/20/alt.json",
-          "caption": "data/editions/2026-12-17-midday/caption-india-20.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -4404,12 +4369,13 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “AI Flags Errors In 500 Research Papers Including Nobel Winner's, He Responds”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “AI Flags Errors In 500 Research Papers Including Nobel Winner's, He Responds”. The card carries the photograph published with the report.",
+          "withdrawn": "A startup's unverified claims, one newsroom group."
         },
         {
-          "headline": "Philippines votes to impeach Vice President Sara Duterte",
-          "display": "Philippines votes to impeach Vice President Sara Duterte",
-          "original": "Philippines votes to impeach Vice President Sara Duterte",
+          "headline": "Senate votes to oust Philippine Vice President Duterte from office",
+          "display": "Senate votes to oust Philippine Vice President Duterte from office",
+          "original": "Senate votes to oust Philippine Vice President Duterte from office",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -4424,7 +4390,7 @@
                 "owner": "Government of Qatar",
                 "funding": "state",
                 "country": "QA",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -4436,17 +4402,19 @@
                 "owner": "Mediacorp (Temasek, Singapore state investor)",
                 "funding": "state",
                 "country": "SG",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
               }
             ],
-            "notes": []
+            "notes": [
+              "The second card says “stunning” — a verdict on the event. It is the outlet’s word."
+            ]
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "Al Jazeera · CNA",
+          "source": "CNA",
           "sourceNames": [
             "Al Jazeera",
             "CNA"
@@ -4468,13 +4436,12 @@
           "unknownOwners": 0,
           "concentration": [],
           "shareReasons": [],
-          "link": "https://www.aljazeera.com/video/newsfeed/2026/12/17/philippines-votes-to-impeach-vice-president-sara-duterte?traffic_source=rss",
-          "summary": "The verdict potentially ends Sara Duterte's bid to become the country's next president in 2028.",
-          "summaryFrom": "standfirst",
+          "link": "https://www.channelnewsasia.com/asia/philippine-vice-president-sara-duterte-impeachment-trial-6722386",
+          "summary": "The Senate impeachment court reached the threshold of 14 guilty votes against her on a charge of holding unexplained wealth, capping a stunning fall from power for Duterte.",
+          "summaryFrom": "article",
           "details": [
-            "The verdict potentially ends Sara Duterte's bid to become the country's next president in 2028.",
-            "The Philippine Senate voted on Thursday (Dec 17) to oust Vice President Sara Duterte and permanently bar her from public office, dealing a fatal blow to her 2028 presidential ambitions.",
-            "The Senate impeachment court reached the threshold of 14 guilty votes against her on a charge of holding unexplained wealth, capping a stunning fall from power for Duterte."
+            "The Senate impeachment court reached the threshold of 14 guilty votes against her on a charge of holding unexplained wealth, capping a stunning fall from power for Duterte.",
+            "The verdict potentially ends Sara Duterte's bid to become the country's next president in 2028."
           ],
           "readFrom": "CNA",
           "more": [
@@ -4482,9 +4449,6 @@
               "A total of 15 guilty votes were reached, with one senator abstaining and four declaring her not guilty.",
               "Duterte was alleged to have had at least 817 million pesos (US$12.8 million) from investments she and her spouse were not allowed to take part in, something the vice president denied under oath.",
               "In casting his guilty vote, Senator Francis Escudero, the trial's presiding officer, cited the \"magnitude and recurrences\" of discrepancies in Duterte's financial filings."
-            ],
-            [
-              "Senator Bong Go, a longtime Duterte ally, insisted the punishment did not fit the alleged crime and that \"bad faith has not been established\"."
             ]
           ],
           "feedImage": null,
@@ -4511,21 +4475,15 @@
           "tier": "notable",
           "score": 8.4,
           "addedAt": "2026-12-17T10:02:12.335Z",
-          "photo": {
-            "path": "work/photos/world/photo-world-12.jpg",
-            "credit": "Photo: CNA",
-            "license": "publisher",
-            "pageUrl": "https://www.channelnewsasia.com/asia/philippine-vice-president-sara-duterte-impeachment-trial-6722386",
-            "query": "(the feed)",
-            "url": "https://dam.mediacorp.sg/image/upload/s--gt2uoDgS--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-17T092710Z_1_LYNXNPEMBG0TY_RTROPTP_3_PHILIPPINES-POLITICS.JPG?itok=_bjg26mY",
-            "size": "830×468",
-            "edge": 830,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Philippines votes to impeach Vice President Sara Duterte”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Senate votes to oust Philippine Vice President Duterte from office”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 5,
+          "ours": "The Philippine Senate found Sara Duterte guilty by 15 votes, removing her from office and barring her for life."
         }
       ],
       "posts": [
@@ -4666,32 +4624,13 @@
         },
         {
           "kind": "carousel",
-          "id": "world-10",
-          "story": "AI Flags Errors In 500 Research Papers Including Nobel Winner's, He Responds",
-          "files": [
-            "data/editions/2026-12-17-midday/world/10/slide-1.jpg",
-            "data/editions/2026-12-17-midday/world/10/slide-2.jpg",
-            "data/editions/2026-12-17-midday/world/10/slide-3.jpg",
-            "data/editions/2026-12-17-midday/world/10/slide-4.jpg",
-            "data/editions/2026-12-17-midday/world/10/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-midday/world/10/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-midday/world/10/alt.json",
-          "caption": "data/editions/2026-12-17-midday/caption-world-10.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-11",
-          "story": "Philippines votes to impeach Vice President Sara Duterte",
+          "story": "Senate votes to oust Philippine Vice President Duterte from office",
           "files": [
             "data/editions/2026-12-17-midday/world/11/slide-1.jpg",
             "data/editions/2026-12-17-midday/world/11/slide-2.jpg",
             "data/editions/2026-12-17-midday/world/11/slide-3.jpg",
-            "data/editions/2026-12-17-midday/world/11/slide-4.jpg",
-            "data/editions/2026-12-17-midday/world/11/slide-5.jpg"
+            "data/editions/2026-12-17-midday/world/11/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-17-midday/world/11/slide-1.jpg",
           "alts": "data/editions/2026-12-17-midday/world/11/alt.json",
@@ -5507,7 +5446,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Ireland to host India women for first time in 21 years in landmark 2027 series”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Ireland to host India women for first time in 21 years in landmark 2027 series”. The card carries the photograph published with the report.",
+          "withdrawn": "One newsroom group."
         }
       ],
       "posts": [
@@ -5525,24 +5465,6 @@
           "cover": "data/editions/2026-12-17-midday/sports/1/slide-1.jpg",
           "alts": "data/editions/2026-12-17-midday/sports/1/alt.json",
           "caption": "data/editions/2026-12-17-midday/caption-sports-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "sports-3",
-          "story": "Ireland to host India women for first time in 21 years in landmark 2027 series",
-          "files": [
-            "data/editions/2026-12-17-midday/sports/3/slide-1.jpg",
-            "data/editions/2026-12-17-midday/sports/3/slide-2.jpg",
-            "data/editions/2026-12-17-midday/sports/3/slide-3.jpg",
-            "data/editions/2026-12-17-midday/sports/3/slide-4.jpg",
-            "data/editions/2026-12-17-midday/sports/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-midday/sports/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-midday/sports/3/alt.json",
-          "caption": "data/editions/2026-12-17-midday/caption-sports-3.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -5822,28 +5744,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Zydus Keytruda biosimilar FYB206 gets Health Canada review, decision due in 2027”."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Zydus Keytruda biosimilar FYB206 gets Health Canada review, decision due in 2027”.",
+          "withdrawn": "Company news from one newsroom."
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-3",
-          "story": "Zydus Keytruda biosimilar FYB206 gets Health Canada review, decision due in 2027",
-          "files": [
-            "data/editions/2026-12-17-midday/science/3/slide-1.jpg",
-            "data/editions/2026-12-17-midday/science/3/slide-2.jpg",
-            "data/editions/2026-12-17-midday/science/3/slide-3.jpg",
-            "data/editions/2026-12-17-midday/science/3/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-midday/science/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-midday/science/3/alt.json",
-          "caption": "data/editions/2026-12-17-midday/caption-science-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "entertainment",
@@ -5987,51 +5892,11 @@
           "autoReel": {
             "at": "2026-12-17T10:03:46.667Z",
             "made": "entertainment-1-clip"
-          }
+          },
+          "withdrawn": "Celebrity fluff, one newsroom group."
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "entertainment-1",
-          "story": "Anupam Kher pens sweet note for Salman Khan, calls him generous after jokingly reprimanding him at Kolkata Film Festival",
-          "files": [
-            "data/editions/2026-12-17-midday/entertainment/1/slide-1.jpg",
-            "data/editions/2026-12-17-midday/entertainment/1/slide-2.jpg",
-            "data/editions/2026-12-17-midday/entertainment/1/slide-3.jpg",
-            "data/editions/2026-12-17-midday/entertainment/1/slide-4.jpg",
-            "data/editions/2026-12-17-midday/entertainment/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-midday/entertainment/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-midday/entertainment/1/alt.json",
-          "caption": "data/editions/2026-12-17-midday/caption-entertainment-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "entertainment-1-clip",
-          "of": "entertainment-1",
-          "story": "Anupam Kher pens sweet note for Salman Khan, calls him generous after jokingly reprimanding him at Kolkata Film Festival",
-          "files": [
-            "data/editions/2026-12-17-midday/entertainment/1/clip.mp4"
-          ],
-          "cover": "data/editions/2026-12-17-midday/entertainment/1/clip-cover.jpg",
-          "poster": "data/editions/2026-12-17-midday/entertainment/1/clip-cover.jpg",
-          "caption": "data/editions/2026-12-17-midday/caption-entertainment-1-clip.txt",
-          "alts": "",
-          "seconds": 26,
-          "clip": {
-            "on": "x",
-            "by": "VishalRC007",
-            "url": "https://x.com/VishalRC007/status/2133191874244686227",
-            "made": "2026-12-17T10:03:28.487Z",
-            "mark": true,
-            "lines": 4
-          }
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -6048,17 +5913,16 @@
     "INDIA: \"Five women ‘forced to do sit-ups for collect…\" — The headline keeps this as somebody’s account; News18 states it as fact: “Video Of 5 Women Made To Do Sit-Ups For Collecting Wood Goes Viral, Madhya Pradesh CM Orders Probe”.",
     "INDIA: \"Supreme Court refuses to stall release of Ne…\" — The headline keeps this as somebody’s account; Deccan Herald states it as fact: “Supreme Court again refuses to urgently list plea for stay on release of documentary on Sukesh Chandrashekhar”.",
     "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: the only picture any outlet offered is 620×349 — smaller than the card, so it will look soft.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"New Zealand mayor apologises for threat to k…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “New Zealand mayor to undergo conflict resolution training after threat to kill journalist”.",
-    "SPORTS: \"Ireland to host India women for first time i…\" — The headline says “landmark” — a verdict on the event. Sportstar tells it without: “Ireland to host India after 21 years for multi-format women’s series”.",
-    "SCIENCE & HEALTH: \"Zydus Keytruda biosimilar FYB206 gets Health…\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: no photo — every candidate failed to download (only 11 KB — furniture, not a photograph)",
-    "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: \"Senate votes to oust Philippine Vice Preside…\" — The second card says “stunning” — a verdict on the event. It is the outlet’s word.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "Feeds that failed: reuters-world: HTTP 429; gnews-india: HTTP 429; gnews-wire: HTTP 429; gnews-entertainment: HTTP 429",
-    "18 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "12 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-17T10:03:28.487Z",
+  "revisedAt": "2026-12-17T10:25:12.016Z",
   "checkedAt": "2026-12-17T09:02:33.979Z",
   "toppedAt": "2026-12-17T10:02:12.335Z"
 }
