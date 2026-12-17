@@ -1,0 +1,2147 @@
+{
+  "id": "2026-12-17-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-17T07:02:15.677Z",
+  "pool": 1931,
+  "feedErrors": [
+    "reuters-world: HTTP 429",
+    "gnews-india: HTTP 429",
+    "gnews-wire: HTTP 429",
+    "gnews-entertainment: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1931,
+    "published": 12,
+    "refused": 1212,
+    "consideredNotChosen": 707,
+    "byRule": {
+      "older than the window": {
+        "count": 943,
+        "samples": [
+          {
+            "title": "US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap",
+            "source": "BBC News"
+          },
+          {
+            "title": "France's National Rally criticised over plan to attend tribute to Auschwitz survivor",
+            "source": "BBC News"
+          },
+          {
+            "title": "US immigration agent charged in Alex Pretti's death continues to avoid arrest",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba says it is releasing more than 700 prisoners ahead of Christmas",
+            "source": "BBC News"
+          },
+          {
+            "title": "Florida couple charged after pet raccoon kills baby at nursery",
+            "source": "BBC News"
+          },
+          {
+            "title": "Former Ohio missionary jailed for 33 years for child sexual abuse in Haiti",
+            "source": "BBC News"
+          },
+          {
+            "title": "Five dead after eating anthrax-infected hippo meat in Kenya",
+            "source": "BBC News"
+          },
+          {
+            "title": "US prosecutors re-file child sex abuse charges against actor Timothy Busfield",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 151,
+        "samples": [
+          {
+            "title": "US Supreme Court to review E Jean Carroll judgement against Trump",
+            "source": "BBC News"
+          },
+          {
+            "title": "Former Bachelor Australia star pleads guilty to strangling wife",
+            "source": "BBC News"
+          },
+          {
+            "title": "Two catchy songs, one familiar tune and a $10m dispute",
+            "source": "BBC News"
+          },
+          {
+            "title": "Vulnerable girls groomed by Russia to poison soldiers in Ukraine",
+            "source": "BBC News"
+          },
+          {
+            "title": "California police chase uncovers more than $200M worth of stolen Nvidia chips",
+            "source": "AP News"
+          },
+          {
+            "title": "How major US stock indexes fared Wednesday 12/16/2026",
+            "source": "AP News"
+          },
+          {
+            "title": "Tunisia is in revolt again, but this time it is different",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Trump vetoes Epstein Bill minutes before midnight deadline",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 43,
+        "samples": [
+          {
+            "title": "Trump is in the midst of a lengthy holiday stay in Florida. The White House says it's no vacation",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: Houthi attack on Saudi power plant causes limited outage",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Australians urged to only ‘buy what you need’ and resist panic-buying amid ‘challenging’ shortages – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Australia cyber-attacks: what we know so far about the wave of data breaches",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "News in Pics | December 17, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "What you need to know about the new India-US trade deal",
+            "source": "CNA"
+          },
+          {
+            "title": "Panellists stress need for practical, hands-on contextual learning with a futuristic approach",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 19,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "France",
+            "source": "AP News"
+          },
+          {
+            "title": "Coronavirus disease (COVID-19)",
+            "source": "World Health Organization (WHO)"
+          },
+          {
+            "title": "Car loans rise to Rs417bn",
+            "source": "Dawn"
+          },
+          {
+            "title": "Water treaties under siege",
+            "source": "Dawn"
+          },
+          {
+            "title": "Between SBP and IMF",
+            "source": "Dawn"
+          },
+          {
+            "title": "Crypto oversight",
+            "source": "Dawn"
+          },
+          {
+            "title": "Facilitating patients",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 17,
+        "samples": [
+          {
+            "title": "Ethics panel recommends censure and $600K fine for Democratic Rep. Henry Cuellar",
+            "source": "AP News"
+          },
+          {
+            "title": "Collegium recommends 7 advocates, 3 judicial officers for elevation as Punjab & Haryana High Court judges",
+            "source": "Bar and Bench"
+          },
+          {
+            "title": "SC Collegium recommends 10 names for elevation as Punjab and Haryana High Court judges",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Supreme Court Collegium Recommends 7 Advocates, 3 Judicial Officers As Judges Of Punjab & Haryana High Court",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Supreme Court Collegium Recommends Appointment Of Judicial Officer As Judge Of Jharkhand High Court",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Supreme Court Collegium Recommends Appointment Of Two Women Advocates As Judges Of Patna High Court",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Supreme Court Collegium Recommends Appointment Of Two Judicial Officers As Judges Of Gauhati High Court",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Supreme Court Collegium Recommends Appointment Of Two Judicial Officers As Judges Of Uttarakhand High Court",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 12,
+        "samples": [
+          {
+            "title": "BBC Verify breaks down CCTV footage showing moments before deadly New York subway attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+            "source": "NDTV"
+          },
+          {
+            "title": "Wife of Dawn’s Editor North passes away",
+            "source": "Dawn"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1951: Seventy-five years ago: 3 new ministers",
+            "source": "Dawn"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Waterlogging & salinity",
+            "source": "Dawn"
+          },
+          {
+            "title": "The Hindu Sustainability Dialogues ends with call to make education equitable and accessible",
+            "source": "The Hindu"
+          },
+          {
+            "title": "New BBC £150 licence fee plan for every household set out by culture secretary",
+            "source": "BBC News"
+          },
+          {
+            "title": "Inside the Rigorous Process Behind Business Today’s Best CEO Awards",
+            "source": "Business Today"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Punjab CM Maryam inaugurates Pera body cam project",
+            "source": "Dawn"
+          },
+          {
+            "title": "President Murmu to attend 73rd Annual Art Festival, Kalakshetra Foundation's 90th anniversary in Chennai",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "‘Samajhne wale samajh jaate hain’: Piyush Goyal’s Raj Kapoor reference in dig at Opposition over India’s trade deals",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "'They Could Never Negotiate Robust Deals': Piyush Goyal Takes Aim At Congress Over FTAs",
+            "source": "News18"
+          },
+          {
+            "title": "'Congress Never Had Courage': Piyush Goyal Hails India-EU FTA, Says Modi Govt 'Not Wary Of Trade Deals'",
+            "source": "News18"
+          },
+          {
+            "title": "Batting on front foot on CBAM; Investment Protection Agreement in final stages: Piyush Goyal",
+            "source": "The Tribune"
+          },
+          {
+            "title": "India, EU investment protection pact talks at advanced stage; decision may come soon: Piyush Goyal",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "“India-EU FTA will set roadmap to double bilateral trade in next 5 years”: Piyush Goyal",
+            "source": "The Tribune"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Who is Taskeen Ahmad Dar? Anantnag teenager with disability scores 466/500 in JKBOSE Class 10 exams",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Wing Commander Rethish Abraham (retd)? Former IAF VVIP fleet pilot joins Vonnue to build AI solutions for defence",
+            "source": "Mint"
+          },
+          {
+            "title": "India-EU FTA: Agra footwear, Tirupur textiles, Andhra shrimp exporters among biggest beneficiaries",
+            "source": "Mint"
+          },
+          {
+            "title": "Trump signals possible easing of US chip curbs on China, says Xi open to AI safeguards",
+            "source": "Mint"
+          },
+          {
+            "title": "Cold Day conditions, dense fog likely to prevail in UP, Bihar as winter tightens grip in North India: Full IMD alert",
+            "source": "Mint"
+          },
+          {
+            "title": "Rs 1.17 lakh crore wipeout! TCS, Adani Green, among top 10 biggest wealth eroders in 5 years",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Aviation safety reform bill based on DC midair collision passes House, heads to President Trump",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Asian shares advance, led by tech stocks after Wall Street rallies to its best day in weeks",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "4 states sue AI companies to require safety measures before release of ‘high-risk’ models",
+            "source": "AP News"
+          },
+          {
+            "title": "Liverpool youngsters thrill as Nyoni solo goal caps win over Bournemouth in English League Cup",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "The Spin | Why Temba Bavuma’s Proteas can end England’s dominance in South Africa",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "How much cash should you keep on hand in case of a major cyberattack? Here's what some suggest",
+            "source": "CBC"
+          },
+          {
+            "title": "How the escaped tiger’s evasive tactics can shape coexistence and conservation",
+            "source": "Scroll"
+          },
+          {
+            "title": "Building India's Inference Economy: The case for domestic token factories",
+            "source": "Moneycontrol.com"
+          },
+          {
+            "title": "Urmila Sathyanarayanan on why going back to the basics matters in dance",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "A Manchester entrepreneur started importing doormats and built a profitable business; he later paid £1.5",
+            "source": "The Times of India"
+          },
+          {
+            "title": "An Australian couple built a property and business portfolio worth more than A$30 million; a family dispu",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Ruhani Sharma slams rumours linking her to ‘Aakasamlo Oka Tara’ director",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "ADB, China partner on policy reforms, environmental protection",
+            "source": "GovMedia"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 28,
+    "reuters-world": 0,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 5,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 0,
+    "hindustan-times": 40,
+    "india-today": 19,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 19,
+    "newslaundry": 2,
+    "altnews": 10,
+    "gnews-wire": 0,
+    "gnews-newsminute": 10,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 15,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 0,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 23,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Indian-origin man shoots wife, teen daughter dead in California, dies by suicide",
+          "display": "Indian-origin man shoots wife, teen daughter dead in California, dies by suicide",
+          "original": "Indian-origin man shoots wife, teen daughter dead in California, dies by suicide",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Indian Express",
+                "title": "Indian-origin man shoots wife, teen daughter dead in California, dies by suicide",
+                "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTVh5STNwLS0zVFo2ZDRsWE55UGYyU0tXcF9vRjljSmxlcFd4WUdoaFQ3WVktLXNnT2plckxhNkd6dnFVSVdqMmdpTXhhTzdLaVpKaVVOVXdHNVhjMlM4cTNnYzc5UDNjRXRUQ0ZJZDBsMnAwSWlHc2t4ZE1QVW9pNGNRY0tMbWFZSHhTTmlTcjZDNlpvdUhXZDgtNl9taUwzbF9KOFZEZHZTSTBjS043YjRWQUPSAbsBQVVfeXFMTWdDYVdzbjgyam9sS1E4YXFJNjkyUXhOeWQ0Qm44UVNoV2JoRENQTDFlZFVNN05URmlENlJFWlVEZmY3R2FrOTAyRDN4TVlQZDJJY1pKNThTalI5czJrSUtxUWRTUEd0bmVTb09hUnZGUEJNQW1wQ2ZKLXNIMEhZR1oxUzhSbHowRDRoc0J6TVlucTlPal9QcHgyU2ZXQVBNUlFoelN2TEtVUzN6cUdaRDYzVThiVUJBM05IRQ?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "Debt-Ridden Indian-Origin Man Kills Wife, Daughter, Then Shoots Self In US",
+                "link": "https://www.ndtv.com/world-news/debt-ridden-indian-origin-man-kills-wife-daughter-then-shoots-self-in-us-12476142#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · NDTV",
+          "sourceNames": [
+            "The Indian Express",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTVh5STNwLS0zVFo2ZDRsWE55UGYyU0tXcF9vRjljSmxlcFd4WUdoaFQ3WVktLXNnT2plckxhNkd6dnFVSVdqMmdpTXhhTzdLaVpKaVVOVXdHNVhjMlM4cTNnYzc5UDNjRXRUQ0ZJZDBsMnAwSWlHc2t4ZE1QVW9pNGNRY0tMbWFZSHhTTmlTcjZDNlpvdUhXZDgtNl9taUwzbF9KOFZEZHZTSTBjS043YjRWQUPSAbsBQVVfeXFMTWdDYVdzbjgyam9sS1E4YXFJNjkyUXhOeWQ0Qm44UVNoV2JoRENQTDFlZFVNN05URmlENlJFWlVEZmY3R2FrOTAyRDN4TVlQZDJJY1pKNThTalI5czJrSUtxUWRTUEd0bmVTb09hUnZGUEJNQW1wQ2ZKLXNIMEhZR1oxUzhSbHowRDRoc0J6TVlucTlPal9QcHgyU2ZXQVBNUlFoelN2TEtVUzN6cUdaRDYzVThiVUJBM05IRQ?oc=5",
+          "summary": "Santa Clara County property records showed the family stopped making payments on their home in June and were in default on their mortgage.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Santa Clara County property records showed the family stopped making payments on their home in June and were in default on their mortgage."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTVh5STNwLS0zVFo2ZDRsWE55UGYyU0tXcF9vRjljSmxlcFd4WUdoaFQ3WVktLXNnT2plckxhNkd6dnFVSVdqMmdpTXhhTzdLaVpKaVVOVXdHNVhjMlM4cTNnYzc5UDNjRXRUQ0ZJZDBsMnAwSWlHc2t4ZE1QVW9pNGNRY0tMbWFZSHhTTmlTcjZDNlpvdUhXZDgtNl9taUwzbF9KOFZEZHZTSTBjS043YjRWQUPSAbsBQVVfeXFMTWdDYVdzbjgyam9sS1E4YXFJNjkyUXhOeWQ0Qm44UVNoV2JoRENQTDFlZFVNN05URmlENlJFWlVEZmY3R2FrOTAyRDN4TVlQZDJJY1pKNThTalI5czJrSUtxUWRTUEd0bmVTb09hUnZGUEJNQW1wQ2ZKLXNIMEhZR1oxUzhSbHowRDRoc0J6TVlucTlPal9QcHgyU2ZXQVBNUlFoelN2TEtVUzN6cUdaRDYzVThiVUJBM05IRQ?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null,
+              "article": "https://indianexpress.com/article/world/indian-origin-man-shoots-wife-daughter-california-murder-suicide-11009543/"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/debt-ridden-indian-origin-man-kills-wife-daughter-then-shoots-self-in-us-12476142#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/xms5wkid1_deb-family_625x300_17_December_26.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-12-17T06:54:19.000Z",
+          "topic": "world",
+          "section": "india",
+          "tier": "lead",
+          "score": 15.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/world-news/debt-ridden-indian-origin-man-kills-wife-daughter-then-shoots-self-in-us-12476142#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/xms5wkid1_deb-family_625x300_17_December_26.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Indian-origin man shoots wife, teen daughter dead in California, dies by suicide”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Congress raises concerns over India-European Union Free Trade Agreement",
+          "display": "Congress raises concerns over India-European Union Free Trade Agreement",
+          "original": "Congress raises concerns over India-European Union Free Trade Agreement",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Congress raises concerns over India-European Union Free Trade Agreement",
+                "link": "https://www.thehindu.com/news/national/congress-raises-concerns-over-india-european-union-free-trade-agreement/article71825660.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "India-European Union free trade agreement: How imported luxury cars could become cheaper",
+                "link": "https://www.hindustantimes.com/india-news/indiaeuropean-union-free-trade-agreement-how-imported-luxury-cars-could-become-cheaper-101797476934691.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "Jairam_Ramesh",
+              "url": "https://x.com/Jairam_Ramesh/status/2133400216946831569",
+              "page": "The Hindu",
+              "whose": "other",
+              "video": false,
+              "likes": 182,
+              "text": "The India-EU Free Trade Agreement was first announced by the PM in New Delhi on Jan 27,2026. Yesterday it was officially signed in his presence in Brussels. The concerns raised by the Indian National ",
+              "at": "2026-12-17T03:13:43.000Z"
+            }
+          ],
+          "link": "https://www.thehindu.com/news/national/congress-raises-concerns-over-india-european-union-free-trade-agreement/article71825660.ece",
+          "summary": "Up to 100,000 European cars a year will be allowed in at lower import duties once the agreement takes effect",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Up to 100,000 European cars a year will be allowed in at lower import duties once the agreement takes effect",
+            "Imported European luxury cars could become cheaper in India over the coming decade.",
+            "The quota will rise to 160,000 by the 10th year, and electric vehicles will get concessions only from the fifth year."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The agreement, signed in the presence of Prime Minister Narendra Modi, European Commission President Ursula von der Leyen and European Council President António Costa, came after nearly two decades of negotiations.",
+              "India levies import duties of up to 110% on completely built units (CBUs).",
+              "The commerce ministry said the duties will come down over a 10-year glide path."
+            ],
+            [
+              "Cars priced below €15,000 — roughly ₹15 lakh — are excluded.",
+              "The quota is mostly for large-engine petrol and diesel cars and high-priced EVs, while small-engine cars and mid- and low-priced EVs remain protected, the ministry said in a presentation on the deal.",
+              "The ministry said the later start gives domestic manufacturers lead time."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/9332n8/article71825673.ece/alternates/LANDSCAPE_1200/CONGRESS%20JAIRAM%20PC%20DPCC%2017.JPG",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/congress-raises-concerns-over-india-european-union-free-trade-agreement/article71825660.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/9332n8/article71825673.ece/alternates/LANDSCAPE_1200/CONGRESS%20JAIRAM%20PC%20DPCC%2017.JPG"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/indiaeuropean-union-free-trade-agreement-how-imported-luxury-cars-could-become-cheaper-101797476934691.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/17/1600x900/logo/The-signing-of-the-free-trade-agreement-in-Brussel_1797476926353_P6fz.jpg"
+            }
+          ],
+          "published": "2026-12-17T04:48:09.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 11.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/congress-raises-concerns-over-india-european-union-free-trade-agreement/article71825660.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/9332n8/article71825673.ece/alternates/LANDSCAPE_1200/CONGRESS%20JAIRAM%20PC%20DPCC%2017.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Congress raises concerns over India-European Union Free Trade Agreement”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Sanjay Nishad’s party workers clash with UP police amid protest over SC status demand for fishermen",
+          "display": "Sanjay Nishad’s party workers clash with UP police amid protest over SC status demand for fishermen",
+          "original": "Sanjay Nishad’s party workers clash with UP police amid protest over SC status demand for fishermen",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Sanjay Nishad’s party workers clash with UP police amid protest over SC status demand for fishermen",
+                "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPTl9RcmdFaEF4WWc3Y2pYYjhDdGp6SEdQZjlaVFNaa3hNZmJya2xONG5FNjFWM1JuZFFxaGktN1FaaXhGVnlqbDRJT1dwd2RUWG1faEdDZDlxZ2VsdVdDTkxVaFBxWlRXdFBpSVFwckVBSG04VmlydjhRTnNFNEN1U1V3ZDhkcENrdFhYSGVYeFYzMzBjTDJEZjhIU3JuQ3JQNU1OVFlYZzhxbElqeWRucWZlRGQ2VVRwc0l1a1ZfTWYyVENTR3dDQWNVSk9sdVpjWktCbjVZN0VtUERNUGE3V0ZUTTduU19DdWIwYzhxdG1zbkkx0gH6AUFVX3lxTFAwWXlIX3BtWkpzal9WUFFfNERVODBLY1AxUDg4ZWZMakI1V24tNlFCMUFBcHNjYWZXanFnYXQ1a3pxY0RIWmVpV2lXdm40U2ZsMjBkMk9BcW1md3ZHWDZETnppNVNVRjBDLWg5QUE2VER5R3E0aXBKbkhJb2lyWEp2cVY3eGdUS2dKbFVDYklEWFlRWmpRSjExeWlrN1RMWGFlWnd6OHktZVRpZmZGWVZLcXBBN0RSb2pjYUFjZUZ6eGZRUDBpRmVaNVdGRXR6bnV3VmNrNzFiX1ZzWDRrMVVJOFdiTDN2Qnd5alV2YUNDdzNNZWpXNU5CYlE?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Nishad Party chief Sanjay Nishad, supporters stage protest in Lucknow",
+                "link": "https://www.thehindu.com/news/national/uttar-pradesh/nishad-party-chief-sanjay-nishad-supporters-stage-protest-in-lucknow/article71825805.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Nishad Party chief Sanjay Nishad, supporters stage protest in Lucknow”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "protest"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPTl9RcmdFaEF4WWc3Y2pYYjhDdGp6SEdQZjlaVFNaa3hNZmJya2xONG5FNjFWM1JuZFFxaGktN1FaaXhGVnlqbDRJT1dwd2RUWG1faEdDZDlxZ2VsdVdDTkxVaFBxWlRXdFBpSVFwckVBSG04VmlydjhRTnNFNEN1U1V3ZDhkcENrdFhYSGVYeFYzMzBjTDJEZjhIU3JuQ3JQNU1OVFlYZzhxbElqeWRucWZlRGQ2VVRwc0l1a1ZfTWYyVENTR3dDQWNVSk9sdVpjWktCbjVZN0VtUERNUGE3V0ZUTTduU19DdWIwYzhxdG1zbkkx0gH6AUFVX3lxTFAwWXlIX3BtWkpzal9WUFFfNERVODBLY1AxUDg4ZWZMakI1V24tNlFCMUFBcHNjYWZXanFnYXQ1a3pxY0RIWmVpV2lXdm40U2ZsMjBkMk9BcW1md3ZHWDZETnppNVNVRjBDLWg5QUE2VER5R3E0aXBKbkhJb2lyWEp2cVY3eGdUS2dKbFVDYklEWFlRWmpRSjExeWlrN1RMWGFlWnd6OHktZVRpZmZGWVZLcXBBN0RSb2pjYUFjZUZ6eGZRUDBpRmVaNVdGRXR6bnV3VmNrNzFiX1ZzWDRrMVVJOFdiTDN2Qnd5alV2YUNDdzNNZWpXNU5CYlE?oc=5",
+          "summary": "Party workers attempted to break through police barricades as they marched towards the Assembly; Nishad Party president Sanjay Nishad was seen climbing a fire truck and mobilising supporters",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Party workers attempted to break through police barricades as they marched towards the Assembly; Nishad Party president Sanjay Nishad was seen climbing a fire truck and mobilising supporters",
+            "Uttar Pradesh Fisheries Minister and Nishad Party president Sanjay Nishad, along with his supporters, marched towards the State Assembly in Lucknow on Thursday (December 17, 2026), demanding Scheduled Caste (SC) reservation for the Nishad community."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The Congress had called the protest a drama in view of the upcoming Assembly polls to mislead the Nishad community.",
+              "The Nishad Party has historically demanded Scheduled Caste status and reservation benefits for communities such as Nishad, Mallah, Kewat, Bind and Kashyap, arguing that their socio-economic conditions and traditional occupations warrant such recognition.",
+              "The party joined hands with the BJP, seeking to pursue its demand through political representation and engagement with the ruling establishment."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/uttar-pradesh/nishad-party-chief-sanjay-nishad-supporters-stage-protest-in-lucknow/article71825805.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/news/national/ao88l8/article71825977.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-17%20at%2011.59.30.jpeg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPTl9RcmdFaEF4WWc3Y2pYYjhDdGp6SEdQZjlaVFNaa3hNZmJya2xONG5FNjFWM1JuZFFxaGktN1FaaXhGVnlqbDRJT1dwd2RUWG1faEdDZDlxZ2VsdVdDTkxVaFBxWlRXdFBpSVFwckVBSG04VmlydjhRTnNFNEN1U1V3ZDhkcENrdFhYSGVYeFYzMzBjTDJEZjhIU3JuQ3JQNU1OVFlYZzhxbElqeWRucWZlRGQ2VVRwc0l1a1ZfTWYyVENTR3dDQWNVSk9sdVpjWktCbjVZN0VtUERNUGE3V0ZUTTduU19DdWIwYzhxdG1zbkkx0gH6AUFVX3lxTFAwWXlIX3BtWkpzal9WUFFfNERVODBLY1AxUDg4ZWZMakI1V24tNlFCMUFBcHNjYWZXanFnYXQ1a3pxY0RIWmVpV2lXdm40U2ZsMjBkMk9BcW1md3ZHWDZETnppNVNVRjBDLWg5QUE2VER5R3E0aXBKbkhJb2lyWEp2cVY3eGdUS2dKbFVDYklEWFlRWmpRSjExeWlrN1RMWGFlWnd6OHktZVRpZmZGWVZLcXBBN0RSb2pjYUFjZUZ6eGZRUDBpRmVaNVdGRXR6bnV3VmNrNzFiX1ZzWDRrMVVJOFdiTDN2Qnd5alV2YUNDdzNNZWpXNU5CYlE?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-17T06:32:02.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/uttar-pradesh/nishad-party-chief-sanjay-nishad-supporters-stage-protest-in-lucknow/article71825805.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/news/national/ao88l8/article71825977.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-17%20at%2011.59.30.jpeg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sanjay Nishad’s party workers clash with UP police amid protest over SC status demand for fishermen”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Keralam: Cooperative, Home departments decide joint probe into frauds in societies",
+          "display": "Keralam: Cooperative, Home departments decide joint probe into frauds in societies",
+          "original": "Keralam: Cooperative, Home departments decide joint probe into frauds in societies",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Keralam: Cooperative, Home departments decide joint probe into frauds in societies",
+                "link": "https://www.hindustantimes.com/india-news/keralam-cooperative-home-departments-decide-joint-probe-into-frauds-in-societies-101797477903793.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Keralam orders joint probe into fraud in 251 cooperative societies",
+                "link": "https://www.indiatoday.in/india/kerala/story/kerala-cooperative-society-fraud-joint-investigation-251-cases-ptag-3062949-2026-12-17?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Keralam orders joint probe into fraud in 251 cooperative societies”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · India Today",
+          "sourceNames": [
+            "Hindustan Times",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/keralam-cooperative-home-departments-decide-joint-probe-into-frauds-in-societies-101797477903793.html",
+          "summary": "Thiruvananthapuram, The Keralam government has decided to take stringent action against frauds in cooperative societies, with the Cooperative Vigilance and the Home Department jointly investigating such cases.",
+          "summaryFrom": "article",
+          "details": [
+            "Thiruvananthapuram, The Keralam government has decided to take stringent action against frauds in cooperative societies, with the Cooperative Vigilance and the Home Department jointly investigating such cases.",
+            "Cooperation Minister M Liju issued a statement on Wednesday following a meeting he attended with state Home Minister Ramesh Chennithala, at which the decision was taken.",
+            "Though frauds had already been detected in 251 societies, there were shortcomings, including in the filing of charge sheets, it said."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Officials concerned have been directed to prepare an action plan within a week on the investigations and follow-up measures to be taken in such cases, it said.",
+              "According to the statement, the meeting noted that investigations into irregularities and major frauds in cooperative societies were not being conducted properly.",
+              "Home Secretary K R Jyothilal, State Police Chief Ravada Chandrasekhar, ADGP P Vijayan and Crime Branch IG Ajitha Beegum were among those who attended the meeting."
+            ],
+            [
+              "A committee comprising Cooperation Secretary Abdul Nasser, Cooperative Registrar Anu S Nair, Vigilance chief Manoj Abraham and ADGP H Venkatesh has been tasked with preparing an action plan within a week, the statement said.",
+              "Another meeting will be convened based on the committee's report to decide on further action."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2025/06/30/1600x900/logo/ht-generic_india1_1751287243850_1751287256749.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/keralam-cooperative-home-departments-decide-joint-probe-into-frauds-in-societies-101797477903793.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2025/06/30/1600x900/logo/ht-generic_india1_1751287243850_1751287256749.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/kerala/story/kerala-cooperative-society-fraud-joint-investigation-251-cases-ptag-3062949-2026-12-17?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/minister-m-liju-130317443-16x9.png?VersionId=ar0R49VcHRKFJ7UXwcFypmXRZ8QyslG."
+            }
+          ],
+          "published": "2026-12-17T05:14:56.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/kerala/story/kerala-cooperative-society-fraud-joint-investigation-251-cases-ptag-3062949-2026-12-17?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/minister-m-liju-130317443-16x9.png?VersionId=ar0R49VcHRKFJ7UXwcFypmXRZ8QyslG.",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Keralam: Cooperative, Home departments decide joint probe into frauds in societies”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Supreme Court Asks BCI, NLU Consortium To Frame Policy On Mental Health Needs Of Law Students",
+          "display": "Supreme Court Asks BCI, NLU Consortium To Frame Policy On Mental Health Needs Of Law Students",
+          "original": "Supreme Court Asks BCI, NLU Consortium To Frame Policy On Mental Health Needs Of Law Students",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "LiveLaw",
+                "title": "Supreme Court Asks BCI, NLU Consortium To Frame Policy On Mental Health Needs Of Law Students",
+                "link": "https://www.livelaw.in/top-stories/supreme-court-asks-bci-nlu-consortium-to-frame-policy-on-mental-health-needs-of-law-students-562953",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Bar and Bench",
+                "title": "Supreme Court asks BCI to consider framing menstrual leave policy for law students",
+                "link": "https://www.barandbench.com/news/litigation/supreme-court-asks-bci-to-consider-framing-menstrual-leave-policy-for-law-students",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Live Law",
+                "title": "Supreme Court Asks BCI, NLU Consortium To Frame Policy On Mental Health Needs Of Law Students",
+                "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOOHZHYl9sZzJNU2RuZHFzaWVKVS1IcUJLZ2hvVWlhLTBrclM1b1RjYUhaT1RuOXg1emhUWVk3Z1kyMFE4U256RFJVN1M5RVFXcURXblBEX180dVhvMnk3TWJOM21qRFphSG05OEZlNnNONUR5Y0pjU1kxMU05US1ZNV9iYW12S0x2NlZjUk9vMFdHTDJ6aWlvb0RGZW8zTGxIRERITjhqdnJoZ2c2Z3NSVFFkUUVUekM1c0VqWXo2bVh6a19PSk5VcW9sNC1kTlXSAdQBQVVfeXFMTkhEd0h5cnFGWEpkLVN0WDcxb0JKcXNVb1I2ZTdpZ19NQzg5Y01RdEZUaTBSZkc5ZmY0bTItQ1NaTW9LLWFoLXJSOTExTzh6SFR0MzYwUnpYX2JoVm12WWV6Ym1US0tlV0U1VU1MeV9jQ3VqMzNBSlNEVjNwQTdtVUpkUXo4TVRkTFlsd3BNSmRBRlpWTlROVnNxQXRLMzAzTjBuRlVUeURYeTdTbTVxTXFnN0VZTGtlTXIzOFp3SUJXamNDaVNQeXIzamxYNTM3cXA4SE8?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "LiveLaw and Live Law carry the same sentence word for word — probably one agency report, so that is one source, not 2."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Security cover has become status symbol, someday court needs to lay down guidelines: Supreme Court",
+          "source": "LiveLaw · Bar and Bench",
+          "sourceNames": [
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "Live Law"
+          ],
+          "owners": [
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "students"
+          ],
+          "beatPick": true,
+          "footage": [
+            {
+              "on": "x",
+              "by": "barandbench",
+              "url": "https://x.com/barandbench/status/2133433120750006539",
+              "page": "Bar and Bench",
+              "whose": "newsroom",
+              "video": false,
+              "likes": 16,
+              "photos": 1,
+              "text": "BREAKING : Supreme Court rules that its July 21 order granting one-time relief to undergraduate law students facing attendance shortages cannot be extended to an LL.M. student governed by her universi",
+              "at": "2026-12-17T05:24:27.000Z"
+            }
+          ],
+          "link": "https://www.livelaw.in/top-stories/supreme-court-asks-bci-nlu-consortium-to-frame-policy-on-mental-health-needs-of-law-students-562953",
+          "summary": "Degree Programme Regulations, 2020, prescribes a minimum attendance requirement of 75% in each subject for eligibility to appear in the end-semester examination.",
+          "summaryFrom": "article",
+          "details": [
+            "Degree Programme Regulations, 2020, prescribes a minimum attendance requirement of 75% in each subject for eligibility to appear in the end-semester examination."
+          ],
+          "readFrom": "LiveLaw",
+          "feedImage": "https://www.livelaw.in/h-upload/2026/12/17/717934-nlu-consortium-sc.webp",
+          "sources": [
+            {
+              "link": "https://www.livelaw.in/top-stories/supreme-court-asks-bci-nlu-consortium-to-frame-policy-on-mental-health-needs-of-law-students-562953",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2026/12/17/717934-nlu-consortium-sc.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/litigation/supreme-court-asks-bci-to-consider-framing-menstrual-leave-policy-for-law-students",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2024-07/901eb34d-7e66-4604-b196-f1886437c1be/20.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOOHZHYl9sZzJNU2RuZHFzaWVKVS1IcUJLZ2hvVWlhLTBrclM1b1RjYUhaT1RuOXg1emhUWVk3Z1kyMFE4U256RFJVN1M5RVFXcURXblBEX180dVhvMnk3TWJOM21qRFphSG05OEZlNnNONUR5Y0pjU1kxMU05US1ZNV9iYW12S0x2NlZjUk9vMFdHTDJ6aWlvb0RGZW8zTGxIRERITjhqdnJoZ2c2Z3NSVFFkUUVUekM1c0VqWXo2bVh6a19PSk5VcW9sNC1kTlXSAdQBQVVfeXFMTkhEd0h5cnFGWEpkLVN0WDcxb0JKcXNVb1I2ZTdpZ19NQzg5Y01RdEZUaTBSZkc5ZmY0bTItQ1NaTW9LLWFoLXJSOTExTzh6SFR0MzYwUnpYX2JoVm12WWV6Ym1US0tlV0U1VU1MeV9jQ3VqMzNBSlNEVjNwQTdtVUpkUXo4TVRkTFlsd3BNSmRBRlpWTlROVnNxQXRLMzAzTjBuRlVUeURYeTdTbTVxTXFnN0VZTGtlTXIzOFp3SUJXamNDaVNQeXIzamxYNTM3cXA4SE8?oc=5",
+              "source": "Live Law",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-17T06:59:44.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: LiveLaw",
+            "license": "publisher",
+            "pageUrl": "https://www.livelaw.in/top-stories/supreme-court-asks-bci-nlu-consortium-to-frame-policy-on-mental-health-needs-of-law-students-562953",
+            "query": "(the feed)",
+            "url": "https://www.livelaw.in/h-upload/2026/12/17/717934-nlu-consortium-sc.webp",
+            "size": "1500×844",
+            "edge": 1500,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court Asks BCI, NLU Consortium To Frame Policy On Mental Health Needs Of Law Students”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "250 MGD raw water shortage in Delhi; CM Rekha Gupta seeks help, says expedite dam projects",
+          "display": "250 MGD raw water shortage in Delhi; CM Rekha Gupta seeks help, says expedite dam projects",
+          "original": "250 MGD raw water shortage in Delhi; CM Rekha Gupta seeks help, says expedite dam projects",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Indian Express",
+                "title": "250 MGD raw water shortage in Delhi; CM Rekha Gupta seeks help, says expedite dam projects",
+                "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWVpHZFo1STRwT25aR3JqSktpd3ZlTHJCVWtrTEkwRlRNTmdtX01kZHZueXJKcEZSQ2x3Si1ud1dDTTNGdzkxa25KSVdPOWR4c2dvWjR1akJ5VS1hbmFUTzk0WVJVQUY1VjFFZ2dnWU1hYVZURlVNRXpoel9henNMcEY1eVJqQWhBaVpPUV9pZ0IwN0h1enZpZlpybl9YQW8wUnNnNkRMQU9RaFBIeUFoWEtKTG9nSHU0ZTc0Sl95SdIBxgFBVV95cUxNN0xtamhGQXVEQVl3SWF6Y2tWY0J0Z2ZENDZmeW1lUjFGOFpodk9yQVpRSER1NFFOQ1RXWHFZZ3Ytc2ZnMkotajhkM0ZaQjZNVm9JTWYzYzJubjRPenN0azlfM3hQV1E1RWQtQndRRS0tNE51bThBX2tWbkhSRFJJOE1CeVdTb2dia1JibjJPNWE1OHlNX0xwZXc5M0ZqZ1BTY19sZGxwQUV2SmdHdDNDM3dERlV0TG1kcWMtVnNXdE1nR3JMOGc?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Tribune",
+                "title": "Delhi seeks more water allocation, pushes for faster dam projects",
+                "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVGYyRE5wZzJrQmxSZnU4M1hSb0RNazExR2NxemNNNmJtTER6RmxYWmRaclVncWpYUDVuNkh2ZUlBMnVQWHp0QjJtaUF6a3k1MXNrTjVjLXlNckFQdjJwUUJGMDhzN0lST0RxQnVKeC1oeWVGOVJfWUxpbTZMcGVOOEtGUVBYaFo1S0haTnlMbEIwN19RUDFZUEVMbWJ5N210RW53VkdIYzbSAawBQVVfeXFMTXU4bjVkYUswODhybFlWSUlyM2RzT3ltRFpJUWJ2bjBUMzlCbFBYNnBDcVRWYkFPdXpYZElwdXNBa1h3VEhxa2RsYmdla1FrbEFIT3gtZ1owNGVNZ2hkV0Z4QTBRMGFPbDJDeXJJQ05TbklWNzZZM0tKNEJqaWR0RTFqQ29NZUlMMGVPeDdGVElmWHNfQXRkZFZwazI0dk96QXhrc0lnbGhGU1dXMw?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Tribune states it as fact: “Delhi seeks more water allocation, pushes for faster dam projects”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · The Tribune",
+          "sourceNames": [
+            "The Indian Express",
+            "The Tribune"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWVpHZFo1STRwT25aR3JqSktpd3ZlTHJCVWtrTEkwRlRNTmdtX01kZHZueXJKcEZSQ2x3Si1ud1dDTTNGdzkxa25KSVdPOWR4c2dvWjR1akJ5VS1hbmFUTzk0WVJVQUY1VjFFZ2dnWU1hYVZURlVNRXpoel9henNMcEY1eVJqQWhBaVpPUV9pZ0IwN0h1enZpZlpybl9YQW8wUnNnNkRMQU9RaFBIeUFoWEtKTG9nSHU0ZTc0Sl95SdIBxgFBVV95cUxNN0xtamhGQXVEQVl3SWF6Y2tWY0J0Z2ZENDZmeW1lUjFGOFpodk9yQVpRSER1NFFOQ1RXWHFZZ3Ytc2ZnMkotajhkM0ZaQjZNVm9JTWYzYzJubjRPenN0azlfM3hQV1E1RWQtQndRRS0tNE51bThBX2tWbkhSRFJJOE1CeVdTb2dia1JibjJPNWE1OHlNX0xwZXc5M0ZqZ1BTY19sZGxwQUV2SmdHdDNDM3dERlV0TG1kcWMtVnNXdE1nR3JMOGc?oc=5",
+          "summary": "The Chief Minister urged the authorities to take all possible measures to accelerate their implementation and ensure they are completed within the stipulated timelines, preferably ahead of schedule.",
+          "summaryFrom": "article",
+          "details": [
+            "The Chief Minister urged the authorities to take all possible measures to accelerate their implementation and ensure they are completed within the stipulated timelines, preferably ahead of schedule.",
+            "Delhi has already contributed towards the projects, including Rs 8.10 crore as seed money for Kishau Dam, Rs 34.64 crore towards the water component of Lakhwar Dam and Rs 214.84 crore for Renukaji Dam."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "CM Rekha Gupta on Wednesday sought enhanced water allocation for the national capital, which is facing a shortfall of around 250 million gallons per day (MGD) of raw water, and urged the Centre and neighbouring states to expedite key dam projects and resolve pending inter-state water issues.",
+              "The Detailed Project Report for Kishau Dam is currently under appraisal by the Central Water Commission, while an MoU for the project was signed by all basin states on September 15, 2026."
+            ],
+            [
+              "Gupta also sought the operationalisation of the memorandum of understanding signed between Delhi and Himachal Pradesh on December 20, 2019, for additional water supply to the national capital.",
+              "Under the agreement, Himachal Pradesh had committed to supplying 368 cusecs of water between November and February and 268 cusecs between March and June every year.",
+              "Himachal Pradesh has also expressed its willingness to supply around 0.3385 billion cubic metres of surplus water annually to Delhi."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWVpHZFo1STRwT25aR3JqSktpd3ZlTHJCVWtrTEkwRlRNTmdtX01kZHZueXJKcEZSQ2x3Si1ud1dDTTNGdzkxa25KSVdPOWR4c2dvWjR1akJ5VS1hbmFUTzk0WVJVQUY1VjFFZ2dnWU1hYVZURlVNRXpoel9henNMcEY1eVJqQWhBaVpPUV9pZ0IwN0h1enZpZlpybl9YQW8wUnNnNkRMQU9RaFBIeUFoWEtKTG9nSHU0ZTc0Sl95SdIBxgFBVV95cUxNN0xtamhGQXVEQVl3SWF6Y2tWY0J0Z2ZENDZmeW1lUjFGOFpodk9yQVpRSER1NFFOQ1RXWHFZZ3Ytc2ZnMkotajhkM0ZaQjZNVm9JTWYzYzJubjRPenN0azlfM3hQV1E1RWQtQndRRS0tNE51bThBX2tWbkhSRFJJOE1CeVdTb2dia1JibjJPNWE1OHlNX0xwZXc5M0ZqZ1BTY19sZGxwQUV2SmdHdDNDM3dERlV0TG1kcWMtVnNXdE1nR3JMOGc?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null,
+              "article": "https://indianexpress.com/article/cities/delhi/delhi-cm-rekha-gupta-seeks-additional-water-expedite-dam-projects-11009563/"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNVGYyRE5wZzJrQmxSZnU4M1hSb0RNazExR2NxemNNNmJtTER6RmxYWmRaclVncWpYUDVuNkh2ZUlBMnVQWHp0QjJtaUF6a3k1MXNrTjVjLXlNckFQdjJwUUJGMDhzN0lST0RxQnVKeC1oeWVGOVJfWUxpbTZMcGVOOEtGUVBYaFo1S0haTnlMbEIwN19RUDFZUEVMbWJ5N210RW53VkdIYzbSAawBQVVfeXFMTXU4bjVkYUswODhybFlWSUlyM2RzT3ltRFpJUWJ2bjBUMzlCbFBYNnBDcVRWYkFPdXpYZElwdXNBa1h3VEhxa2RsYmdla1FrbEFIT3gtZ1owNGVNZ2hkV0Z4QTBRMGFPbDJDeXJJQ05TbklWNzZZM0tKNEJqaWR0RTFqQ29NZUlMMGVPeDdGVElmWHNfQXRkZFZwazI0dk96QXhrc0lnbGhGU1dXMw?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/delhi/delhi-seeks-more-water-allocation-pushes-for-faster-dam-projects/"
+            }
+          ],
+          "published": "2026-12-17T06:51:30.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.4,
+          "articlePhotoError": "The Indian Express: HTTP 403",
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: The Tribune",
+            "license": "publisher",
+            "pageUrl": "https://www.tribuneindia.com/news/delhi/delhi-seeks-more-water-allocation-pushes-for-faster-dam-projects/",
+            "query": "(the article)",
+            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTlhMTlkYTQwLWY5YWQtMTFmMS04MjUyLTExN2QzZTZmNDUwOC5qcGc=",
+            "size": "800×533",
+            "edge": 800,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “250 MGD raw water shortage in Delhi; CM Rekha Gupta seeks help, says expedite dam projects”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Indian-origin man shoots wife, teen daughter dead in California, dies by suicide",
+          "files": [
+            "data/editions/2026-12-17-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-17-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-17-midday/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Congress raises concerns over India-European Union Free Trade Agreement",
+          "files": [
+            "data/editions/2026-12-17-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-17-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-17-midday/india/2/slide-3.jpg",
+            "data/editions/2026-12-17-midday/india/2/slide-4.jpg",
+            "data/editions/2026-12-17-midday/india/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Sanjay Nishad’s party workers clash with UP police amid protest over SC status demand for fishermen",
+          "files": [
+            "data/editions/2026-12-17-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-17-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-17-midday/india/3/slide-3.jpg",
+            "data/editions/2026-12-17-midday/india/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Keralam: Cooperative, Home departments decide joint probe into frauds in societies",
+          "files": [
+            "data/editions/2026-12-17-midday/india/4/slide-1.jpg",
+            "data/editions/2026-12-17-midday/india/4/slide-2.jpg",
+            "data/editions/2026-12-17-midday/india/4/slide-3.jpg",
+            "data/editions/2026-12-17-midday/india/4/slide-4.jpg",
+            "data/editions/2026-12-17-midday/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/india/4/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Supreme Court Asks BCI, NLU Consortium To Frame Policy On Mental Health Needs Of Law Students",
+          "files": [
+            "data/editions/2026-12-17-midday/india/5/slide-1.jpg",
+            "data/editions/2026-12-17-midday/india/5/slide-2.jpg",
+            "data/editions/2026-12-17-midday/india/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/india/5/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "250 MGD raw water shortage in Delhi; CM Rekha Gupta seeks help, says expedite dam projects",
+          "files": [
+            "data/editions/2026-12-17-midday/india/6/slide-1.jpg",
+            "data/editions/2026-12-17-midday/india/6/slide-2.jpg",
+            "data/editions/2026-12-17-midday/india/6/slide-3.jpg",
+            "data/editions/2026-12-17-midday/india/6/slide-4.jpg",
+            "data/editions/2026-12-17-midday/india/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/india/6/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "US House approves short-term extension of controversial spy authority",
+          "display": "US House approves short-term extension of controversial spy authority",
+          "original": "US House approves short-term extension of controversial spy authority",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "US House approves short-term extension of controversial spy authority",
+                "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTnRZdUpuOEZjbDhkUjJJa2N5YTNBblVtY3ZSel9uc0EzZk4zVmRubjZabDZOeFlQUEpVdzFaZ0cwdWxfdWlfekEtMlFrbHFveTdrNm5aeEtvOE1ZUFFZNWE0VGg4X3hvZUVDWENjMDlwMFQ5NkxZQW5oRUpfcktWTXd5SlE0aklPbWJnX3JUNmdKUWpDQ1g4MGgzTjBjX2h3NU14Mzc5MkhBc2JibkRqbFJfRG1GTEg1RnlSeGdxNzNfb2M4ZTNhNC1ZZWJTNmVBNmg3QVN0d9IB3AFBVV95cUxNQnRsM2tadzJiTk13UGl5bFFWYXl3MWxnOGhrSHJsR29aRzhRS2hyVEZoaUZJSU1JamRtM3I0NUdJMzlIZFNDOHc3OUtyS2N3YkNhODM4UWFvRmpvMmFjYjNQZkhvUkNlV2J0TEdPbV93Yi11VndSX2ZSQVVkSUppTVRjSnQ3b0J6RlRpWmc4OVlhNXF2WURscWNPYTB5VzBoUTFyY2lhbzRTR0drMnFiZW8tRWluM1A4TUV0MDVmUFZpbXZScW56Vl9od0xtNXQ3Z0hINWtScFF1eERj?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "US House backs short-term extension of surveillance program",
+                "link": "https://www.straitstimes.com/world/us-house-backs-short-term-extension-of-surveillance-program",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "House approves short-term extension of divisive national security surveillance measure",
+                "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSFlqYTY4OTl1YmVJZkV3VGVHaEprWE1TNXVCUnFCOXd0YmlmOTRPZl91bGtldEZCV2YxZXNXQWRGeFk1QTVHSkZ1bll3bFdGSXEwU0Zjd3Izd0FxeWVPenZVNEFHVGEycUJYQVR4Tk0zX3BUZS1nY2hCaTVDZ0RLQ1RmcG16N2J3bTJzUXhTQQ?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Hindustan Times · The Straits Times",
+          "sourceNames": [
+            "AP News",
+            "Hindustan Times",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "HT Media / KK Birla family",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "US",
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTnRZdUpuOEZjbDhkUjJJa2N5YTNBblVtY3ZSel9uc0EzZk4zVmRubjZabDZOeFlQUEpVdzFaZ0cwdWxfdWlfekEtMlFrbHFveTdrNm5aeEtvOE1ZUFFZNWE0VGg4X3hvZUVDWENjMDlwMFQ5NkxZQW5oRUpfcktWTXd5SlE0aklPbWJnX3JUNmdKUWpDQ1g4MGgzTjBjX2h3NU14Mzc5MkhBc2JibkRqbFJfRG1GTEg1RnlSeGdxNzNfb2M4ZTNhNC1ZZWJTNmVBNmg3QVN0d9IB3AFBVV95cUxNQnRsM2tadzJiTk13UGl5bFFWYXl3MWxnOGhrSHJsR29aRzhRS2hyVEZoaUZJSU1JamRtM3I0NUdJMzlIZFNDOHc3OUtyS2N3YkNhODM4UWFvRmpvMmFjYjNQZkhvUkNlV2J0TEdPbV93Yi11VndSX2ZSQVVkSUppTVRjSnQ3b0J6RlRpWmc4OVlhNXF2WURscWNPYTB5VzBoUTFyY2lhbzRTR0drMnFiZW8tRWluM1A4TUV0MDVmUFZpbXZScW56Vl9od0xtNXQ3Z0hINWtScFF1eERj?oc=5",
+          "summary": "The US House of Representatives voted on Wednesday to extend a divisive foreign intelligence surveillance program until June 2027, after the chamber's leaders reached a bipartisan agreement to allow time to reform the law.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The US House of Representatives voted on Wednesday to extend a divisive foreign intelligence surveillance program until June 2027, after the chamber's leaders reached a bipartisan agreement to allow time to reform the law.",
+            "The law allows authorities to gather communications from foreign targets overseas and search that data, including for information about Americans who may have been in contact with them."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The ability to look for information about Americans had prompted harsh criticism from privacy advocates on both the left and right, dimming prospects for the renewal of the surveillance program before the House adjourns for the year.",
+              "Urged on by the Trump administration, lawmakers have been trying to extend Section 702 for months.",
+              "The House rejected a three-year extension as recently as this week."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQSFlqYTY4OTl1YmVJZkV3VGVHaEprWE1TNXVCUnFCOXd0YmlmOTRPZl91bGtldEZCV2YxZXNXQWRGeFk1QTVHSkZ1bll3bFdGSXEwU0Zjd3Izd0FxeWVPenZVNEFHVGEycUJYQVR4Tk0zX3BUZS1nY2hCaTVDZ0RLQ1RmcG16N2J3bTJzUXhTQQ?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTnRZdUpuOEZjbDhkUjJJa2N5YTNBblVtY3ZSel9uc0EzZk4zVmRubjZabDZOeFlQUEpVdzFaZ0cwdWxfdWlfekEtMlFrbHFveTdrNm5aeEtvOE1ZUFFZNWE0VGg4X3hvZUVDWENjMDlwMFQ5NkxZQW5oRUpfcktWTXd5SlE0aklPbWJnX3JUNmdKUWpDQ1g4MGgzTjBjX2h3NU14Mzc5MkhBc2JibkRqbFJfRG1GTEg1RnlSeGdxNzNfb2M4ZTNhNC1ZZWJTNmVBNmg3QVN0d9IB3AFBVV95cUxNQnRsM2tadzJiTk13UGl5bFFWYXl3MWxnOGhrSHJsR29aRzhRS2hyVEZoaUZJSU1JamRtM3I0NUdJMzlIZFNDOHc3OUtyS2N3YkNhODM4UWFvRmpvMmFjYjNQZkhvUkNlV2J0TEdPbV93Yi11VndSX2ZSQVVkSUppTVRjSnQ3b0J6RlRpWmc4OVlhNXF2WURscWNPYTB5VzBoUTFyY2lhbzRTR0drMnFiZW8tRWluM1A4TUV0MDVmUFZpbXZScW56Vl9od0xtNXQ3Z0hINWtScFF1eERj?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/us-house-backs-short-term-extension-of-surveillance-program",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-17T06:19:19.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "articlePhotoError": "AP News: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/us-house-backs-short-term-extension-of-surveillance-program",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/a9ad5377952ffa64e0ea16254e969bacdf8faf2aacb93031d371d249705f59c5?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US House approves short-term extension of controversial spy authority”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Security Council continues to be in deadlock over next UN chief",
+          "display": "Security Council continues to be in deadlock over next UN chief",
+          "original": "Security Council continues to be in deadlock over next UN chief",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "DW",
+                "title": "Security Council continues to be in deadlock over next UN chief",
+                "link": "https://www.dw.com/en/security-council-continues-to-be-in-deadlock-over-next-un-chief/a-80246496?maca=en-rss-en-world-4025-rdf",
+                "owner": "Government of Germany",
+                "funding": "state",
+                "country": "DE",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Security Council fails to break deadlock over next UN secretary-general",
+                "link": "https://www.aljazeera.com/news/2026/12/17/security-council-fails-to-break-deadlock-over-next-un-secretary-general?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · DW",
+          "sourceNames": [
+            "Al Jazeera",
+            "DW"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Government of Germany"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "DE"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.dw.com/en/security-council-continues-to-be-in-deadlock-over-next-un-chief/a-80246496?maca=en-rss-en-world-4025-rdf",
+          "summary": "The UN Security Council could not agree on a candidate to lead the United Nations for an 11th time.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The UN Security Council could not agree on a candidate to lead the United Nations for an 11th time.",
+            "The clock is ticking for Council members to prevent a vacuum as Secretary-General Antonio Guterres leaves in two weeks.",
+            "On Wednesday, an 11th round of informal voting showed major powers of the 15-member council still being out of sync in deciding who would be the next face to lead the UN."
+          ],
+          "readFrom": "DW",
+          "more": [
+            [
+              "The world body has until December 31 to make a decision and avoid a power vacuum.",
+              "It could go for a 12th try, but Friday marks the last day of business before Christmas and New Year holidays.",
+              "The \"straw poll\" — used to take a quick assessment of the viability of the candidate — is secret, making it impossible to determine how the countries voted."
+            ],
+            [
+              "None of the seven candidates in the run have secured the backing of Britain, China, France, Russia and the United States, the five veto-wielding permanent members of the Council.",
+              "Nusseibeh was next with eight positive votes, reports said.",
+              "There is pressure on the UN to choose a woman as the body has not been led by a woman in its 81-year history."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/17/security-council-fails-to-break-deadlock-over-next-un-secretary-general?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.dw.com/en/security-council-continues-to-be-in-deadlock-over-next-un-chief/a-80246496?maca=en-rss-en-world-4025-rdf",
+              "source": "DW",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-17T03:41:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/17/security-council-fails-to-break-deadlock-over-next-un-secretary-general?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2011/08/201183192527283734_20.jpeg?resize=1200%2C675",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Security Council continues to be in deadlock over next UN chief”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Trump administration ending temporary deportation protections for Sudanese nationals",
+          "display": "Trump administration ending temporary deportation protections for Sudanese nationals",
+          "original": "Trump administration ending temporary deportation protections for Sudanese nationals",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Press Trust of India",
+                "title": "Trump administration ending temporary deportation protections for Sudanese nationals",
+                "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNblRJYURaVDZxa3o5LTc1djB5Q2tQSWhHdjd5Tjh5RWllZUVnUUZzRFlhTW9ncGRtc1pSMVhEcDFPSlBMOUtacmplUVBINkVZWXF3QmVpOTV2bUY3ZGZOUzJyazZROW5kYXNXWkxKSEFtbXhCZlRnLVAyUDJPRFk5Nl9mWHdnSzN6WGRETjZsd0VtVnhCM1VvYmRuaFJXaEY3WE1UMG9YdldmM2RaODlUYjBtajlpRVZqd01FbW11bmhpa0pwZFJVMXBCVjdIUTM1c2c?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "CBC",
+                "title": "Trump administration ending deportation protection for Sudanese nationals in U.S.",
+                "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1fajVpWWVNdkhvRDAxWEdvRWFTZ1ExQ05IZWtPbXY0T1JPUENramFKc0dCTmk3TmNJZTRvajMxZWJJX1NkT3lxalZuODB3QXo4VG5zMjhta0RVeUpsYTBLMnhWT0pDdmVHNlRZRFh1WFg0eWZXV09TenBR?oc=5",
+                "owner": "Government of Canada (Crown corporation)",
+                "funding": "state",
+                "country": "CA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "CBC · Press Trust of India",
+          "sourceNames": [
+            "CBC",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Canada (Crown corporation)",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "CA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "amnestyusa",
+              "url": "https://x.com/amnestyusa/status/2133324310798336193",
+              "page": "CBC",
+              "whose": "other",
+              "video": false,
+              "likes": 58,
+              "text": "The Trump administration’s decision to end TPS for Sudanese nationals is unconscionable. Amnesty has documented horrific atrocities, including war crimes, sexual violence and widespread attacks on civ",
+              "at": "2026-12-16T22:12:05.000Z"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNblRJYURaVDZxa3o5LTc1djB5Q2tQSWhHdjd5Tjh5RWllZUVnUUZzRFlhTW9ncGRtc1pSMVhEcDFPSlBMOUtacmplUVBINkVZWXF3QmVpOTV2bUY3ZGZOUzJyazZROW5kYXNXWkxKSEFtbXhCZlRnLVAyUDJPRFk5Nl9mWHdnSzN6WGRETjZsd0VtVnhCM1VvYmRuaFJXaEY3WE1UMG9YdldmM2RaODlUYjBtajlpRVZqd01FbW11bmhpa0pwZFJVMXBCVjdIUTM1c2c?oc=5",
+          "summary": "The U.S. Department of Homeland Security (DHS) said on Wednesday that it was terminating temporary protected status (TPS) for Sudan, effective on Feb. 16, 2027.",
+          "summaryFrom": "article",
+          "details": [
+            "The U.S. Department of Homeland Security (DHS) said on Wednesday that it was terminating temporary protected status (TPS) for Sudan, effective on Feb. 16, 2027.",
+            "\"TPS was designed to be temporary, but has instead come to be used as a de facto amnesty program,\" Homeland Security Secretary Markwayne Mullin said in a written statement."
+          ],
+          "readFrom": "CBC",
+          "more": [
+            [
+              "TPS designation allows foreign nationals who are already in the United States to live and work in the country without fear of deportation when conditions in their home countries are deemed too dangerous.",
+              "Countries can be designated for TPS due to armed conflict or natural disasters, such as earthquakes, among other reasons."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1fajVpWWVNdkhvRDAxWEdvRWFTZ1ExQ05IZWtPbXY0T1JPUENramFKc0dCTmk3TmNJZTRvajMxZWJJX1NkT3lxalZuODB3QXo4VG5zMjhta0RVeUpsYTBLMnhWT0pDdmVHNlRZRFh1WFg0eWZXV09TenBR?oc=5",
+              "source": "CBC",
+              "feedImage": null,
+              "article": "https://www.cbc.ca/news/world/trump-administration-tps-sudan-9.7464914"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNblRJYURaVDZxa3o5LTc1djB5Q2tQSWhHdjd5Tjh5RWllZUVnUUZzRFlhTW9ncGRtc1pSMVhEcDFPSlBMOUtacmplUVBINkVZWXF3QmVpOTV2bUY3ZGZOUzJyazZROW5kYXNXWkxKSEFtbXhCZlRnLVAyUDJPRFk5Nl9mWHdnSzN6WGRETjZsd0VtVnhCM1VvYmRuaFJXaEY3WE1UMG9YdldmM2RaODlUYjBtajlpRVZqd01FbW11bmhpa0pwZFJVMXBCVjdIUTM1c2c?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null,
+              "article": "https://www.ptinews.com/story/international/trump-administration-ending-temporary-deportation-protections-for-sudanese-nationals/4364468"
+            }
+          ],
+          "published": "2026-12-17T03:13:35.000Z",
+          "topic": "india",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.1,
+          "articlePhotoError": "Press Trust of India: the article declares no picture",
+          "photoSmall": "620×349",
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: CBC",
+            "license": "publisher",
+            "pageUrl": "https://www.cbc.ca/news/world/trump-administration-tps-sudan-9.7464914",
+            "query": "(the article)",
+            "url": "https://i.cbc.ca/ais/a5f1061b-6ece-4456-ae3c-853eb621c3cc,1797469177386/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C5500%2C3093%29%3BResize%3D620",
+            "size": "620×349",
+            "edge": 620,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump administration ending temporary deportation protections for Sudanese nationals”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "US National Park Service will now allow guns in visitor centres, other public building areas",
+          "display": "US National Park Service will now allow guns in visitor centres, other public building areas",
+          "original": "US National Park Service will now allow guns in visitor centres, other public building areas",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "US National Park Service will now allow guns in visitor centres, other public building areas",
+                "link": "https://www.straitstimes.com/world/united-states/us-national-park-service-will-now-allow-guns-in-visitor-centres-other-public-building-areas",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "National Park Service will now allow guns in visitor centers, other public building areas",
+                "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQmN2VXBrcDh6VkdYVXJtczhTWDlPRFJTUlhLeVJSSG1KX2NRa2t4QS1QcTFsSUQ5amRpZzZDVFpTVGx4bVlnaEFYY042eF80SXBVdmhnRG9uanpPQmV3aXZLYldyMnVWQlVBTW96X2tBS1pZNmgxWW1pRG85cUkyd2l2aHMtYjJ5M3B4QUFB?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · The Straits Times",
+          "sourceNames": [
+            "AP News",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "SG"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/united-states/us-national-park-service-will-now-allow-guns-in-visitor-centres-other-public-building-areas",
+          "summary": "Some parks advocates called on the service to reconsider the change and criticised the roll-out.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Some parks advocates called on the service to reconsider the change and criticised the roll-out.",
+            "The service said the change takes effect immediately and will bring its policies into alignment with an opinion issued earlier in 2026 by the US Department of Justice’s Office of Legal Counsel.",
+            "It represents a new expansion of gun rights in national parks, where firearms possession was generally not allowed until a 2010 law change that allowed guns in parks and refuges as long as they were allowed by state law."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The change raises questions about implementation as well as conflicting laws and regulations, said Emily Thompson, executive director of the Coalition to Protect America’s National Parks.",
+              "The park service said park visitors must continue to follow all applicable federal, state and local firearms laws, including any permit requirements.",
+              "Visitors are still not allowed to use or discharge a firearm in a national park unless specifically authorised by law, the park service said."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQmN2VXBrcDh6VkdYVXJtczhTWDlPRFJTUlhLeVJSSG1KX2NRa2t4QS1QcTFsSUQ5amRpZzZDVFpTVGx4bVlnaEFYY042eF80SXBVdmhnRG9uanpPQmV3aXZLYldyMnVWQlVBTW96X2tBS1pZNmgxWW1pRG85cUkyd2l2aHMtYjJ5M3B4QUFB?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/us-national-park-service-will-now-allow-guns-in-visitor-centres-other-public-building-areas",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-17T00:15:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "AP News: HTTP 429",
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/us-national-park-service-will-now-allow-guns-in-visitor-centres-other-public-building-areas",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/20b838718db9a83498ead3cbf21e87f461e03645f5b0c70b2ff06e6fb768620f?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US National Park Service will now allow guns in visitor centres, other public building areas”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "US House approves short-term extension of controversial spy authority",
+          "files": [
+            "data/editions/2026-12-17-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-17-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-17-midday/world/1/slide-3.jpg",
+            "data/editions/2026-12-17-midday/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Security Council continues to be in deadlock over next UN chief",
+          "files": [
+            "data/editions/2026-12-17-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-17-midday/world/2/slide-2.jpg",
+            "data/editions/2026-12-17-midday/world/2/slide-3.jpg",
+            "data/editions/2026-12-17-midday/world/2/slide-4.jpg",
+            "data/editions/2026-12-17-midday/world/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Trump administration ending temporary deportation protections for Sudanese nationals",
+          "files": [
+            "data/editions/2026-12-17-midday/world/3/slide-1.jpg",
+            "data/editions/2026-12-17-midday/world/3/slide-2.jpg",
+            "data/editions/2026-12-17-midday/world/3/slide-3.jpg",
+            "data/editions/2026-12-17-midday/world/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/world/3/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "US National Park Service will now allow guns in visitor centres, other public building areas",
+          "files": [
+            "data/editions/2026-12-17-midday/world/4/slide-1.jpg",
+            "data/editions/2026-12-17-midday/world/4/slide-2.jpg",
+            "data/editions/2026-12-17-midday/world/4/slide-3.jpg",
+            "data/editions/2026-12-17-midday/world/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/world/4/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+          "display": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+          "original": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC News",
+                "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+                "link": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV",
+                "title": "US Trade Secretary Lutnick To Face Hostile Senate Seeking Answers On Nvidia",
+                "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOWkdkWHFFd09DdXZHNEpzTU5XVXpJOUJVdmhuVE5SNzJkMTlrSm1rR1ZFS09nbWh3MVJ0T1pfTktaemU0NmQwMlR0dV9CRTFzUkgzQks1NF9aVjV4VHhhM3JLZlFWZ25ham1YZURLLTdEbGR3M2NiSngyZHNaa0ZYZnVwNXBnb2tWOVlDc3B0d0ZvVHg0VjByWVp3X0pyc3l4Nk5NZFBtWUJPM3ZUMEoyUVpIUkxhcUXSAb8BQVVfeXFMTjBXV3ZVN1RkVE5wUGw2enlTUV8yVFRJUW9QV0JXNWN4dUpBRW9DMjlycUNaaEhETzNQQmZUZnl1dWpVTGR2bG9PU2l4eDR2UnF6NW85UTBsQ3NBWjBnM0h3anJ1LUJobTNYb3NmaC1WdTNCV2podTFSRXduY0tkUkVMZk9YaGZ6dFhOektGSGVNaTVfcGF0a1A1emx3MC1ZZ08xS3FNTHcza2pwZlQzVlBQRjd3UVpNUWtoQkl2OE0?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; NDTV states it as fact: “US Trade Secretary Lutnick To Face Hostile Senate Seeking Answers On Nvidia”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · BBC News",
+          "sourceNames": [
+            "NDTV",
+            "BBC News"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "GB"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
+          "summary": "Senators are expected to press Lutnick, a close Trump ally, on when his department first became aware that Nvidia's advanced chips were reaching China.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Senators are expected to press Lutnick, a close Trump ally, on when his department first became aware that Nvidia's advanced chips were reaching China.",
+            "US Commerce Secretary Howard Lutnick will head to Capitol Hill on Thursday for what is expected to be a gruelling hearing on his department's potentially significant role in the ongoing Nvidia scandal.",
+            "Senators are unlikely to give Lutnick, a close ally of President Donald Trump, an easy time."
+          ],
+          "readFrom": "BBC News",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2f1a/live/0af01aa0-f7cd-11f1-9602-df1e2a6c7f07.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOWkdkWHFFd09DdXZHNEpzTU5XVXpJOUJVdmhuVE5SNzJkMTlrSm1rR1ZFS09nbWh3MVJ0T1pfTktaemU0NmQwMlR0dV9CRTFzUkgzQks1NF9aVjV4VHhhM3JLZlFWZ25ham1YZURLLTdEbGR3M2NiSngyZHNaa0ZYZnVwNXBnb2tWOVlDc3B0d0ZvVHg0VjByWVp3X0pyc3l4Nk5NZFBtWUJPM3ZUMEoyUVpIUkxhcUXSAb8BQVVfeXFMTjBXV3ZVN1RkVE5wUGw2enlTUV8yVFRJUW9QV0JXNWN4dUpBRW9DMjlycUNaaEhETzNQQmZUZnl1dWpVTGR2bG9PU2l4eDR2UnF6NW85UTBsQ3NBWjBnM0h3anJ1LUJobTNYb3NmaC1WdTNCV2podTFSRXduY0tkUkVMZk9YaGZ6dFhOektGSGVNaTVfcGF0a1A1emx3MC1ZZ08xS3FNTHcza2pwZlQzVlBQRjd3UVpNUWtoQkl2OE0?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2f1a/live/0af01aa0-f7cd-11f1-9602-df1e2a6c7f07.jpg"
+            }
+          ],
+          "published": "2026-12-17T05:59:39.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 8.4,
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/2f1a/live/0af01aa0-f7cd-11f1-9602-df1e2a6c7f07.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “The key questions US Commerce Secretary Lutnick could face over Nvidia scandal”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Canada to introduce 14-day visa processing for selected business visitors from India",
+          "display": "Canada to introduce 14-day visa processing for selected business visitors from India",
+          "original": "Canada to introduce 14-day visa processing for selected business visitors from India",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Canada to introduce 14-day visa processing for selected business visitors from India",
+                "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVzVWNFlmX0hzVzVHN0R4bVRyZTJUQnNBa00tT0hWZ0lFaTNvc2RrbWdDaGJHbC01RjFIV0ljMUtZYzJQeHFqQ2swTW56R1lzYkxYTTUxWG1OR1VlSFhvRkpBWEdkVFBuVFlEdG1oY1ZBZmVwWEgwMFlTYVBETTVTZlpibk1rQ2NVZkI1M2IxS1piSFRTbmRBUWVXdjdPRnA4SGJCNlVVZzdWWmRzSE1MVWljdHdFY1lWSkdpZlp2UTlDUDVZUHVMZk9NX3U1S3J3ZHF6NTVrRdIB3AFBVV95cUxQVWlZWHh2V21tLWVxWXM5WUhKYm10SkRiUEFGUDZ4bEpxLV83NGhMTFg4ME1TWkF2TU14b0N0OGpnUFZvRS1SWFlCNFVaWXg4Z2NxeXBsUWVRUmlDbVlPTkFTcmZROHhLSmVvNXNjYWV3TUVKc3ZuSDRpSlp5QXBESi1hdVFmV2FUOG1jaTlLNlF4cGlQanM2Q1lON2lQQXpSWnVFQzRkLXNHdXBFRmRlaUQxRk80UzYxSHpsR3A1WEVrUWdhcFR4ek91UlpDRENrOUxLcXp5NlFOVE1G?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "TechGig",
+                "title": "Canada plans 14-day fast-track visa processing for select Indian business visitors",
+                "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQQWM1M053VmxxZkRBS2dSTUl1bVY5LVlEN1VEU21kdXJzVEpvcWRnUFJySTFKdnNrb3R3bDVqZHpuU0RVUUZ1YlJXRi1vMUJHcXhJRzhVbnFJaDZKZzBham1DME0zU0pnRjBYN2NHZVRDalBBVnRvVXptb3VKV0ZWYWNIczl6Zlg0X0ZSOVV4T0RXalFrWDdicWczYXBnV0NKRlM0SmZWNW81d1hidXIzb1ltdzJGZ3VoZFdFWmdLWjRmQ1NnOWd2MG9sSlVlVl83dGFGQzE2OHd4aFdvNXZneVBwNXRrVnd5eC1sZlJ5V1RraU1DMkEzMUxwSkVxQU9K0gHKAUFVX3lxTE5aU1lqNFhseHBZaUtrWWJQcGFmbWJaMG9NczFkbWQ4Y1FvYmNCWk1YaUdoTG5iU01FOElTd0h6NVRTQmJIbWVLQnp0UUg2TktIbm5VQ1MzaXVPcHlLTWV0LVVjWTk1YldFWFFzN3Rlb3JuWmRucFlRQTJQZEx4YmNmeml3eEE2RHJyWHZpdjVpX2dOZ1lCQTRDenJwMEEzR05JdzBwb3p3aWpIaW1Wd1NqLUNkbkRpWm9Qc0ZRN0U1TW1Eb25sTS1iUHc?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · TechGig",
+          "sourceNames": [
+            "Hindustan Times",
+            "TechGig"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVzVWNFlmX0hzVzVHN0R4bVRyZTJUQnNBa00tT0hWZ0lFaTNvc2RrbWdDaGJHbC01RjFIV0ljMUtZYzJQeHFqQ2swTW56R1lzYkxYTTUxWG1OR1VlSFhvRkpBWEdkVFBuVFlEdG1oY1ZBZmVwWEgwMFlTYVBETTVTZlpibk1rQ2NVZkI1M2IxS1piSFRTbmRBUWVXdjdPRnA4SGJCNlVVZzdWWmRzSE1MVWljdHdFY1lWSkdpZlp2UTlDUDVZUHVMZk9NX3U1S3J3ZHF6NTVrRdIB3AFBVV95cUxQVWlZWHh2V21tLWVxWXM5WUhKYm10SkRiUEFGUDZ4bEpxLV83NGhMTFg4ME1TWkF2TU14b0N0OGpnUFZvRS1SWFlCNFVaWXg4Z2NxeXBsUWVRUmlDbVlPTkFTcmZROHhLSmVvNXNjYWV3TUVKc3ZuSDRpSlp5QXBESi1hdVFmV2FUOG1jaTlLNlF4cGlQanM2Q1lON2lQQXpSWnVFQzRkLXNHdXBFRmRlaUQxRk80UzYxSHpsR3A1WEVrUWdhcFR4ek91UlpDRENrOUxLcXp5NlFOVE1G?oc=5",
+          "summary": "Canada will begin selecting companies in 2027 for a pilot to ease business travel from India.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Canada will begin selecting companies in 2027 for a pilot to ease business travel from India.",
+            "The India Trusted Business Visitors Pilot, announced by Immigration, Refugees and Citizenship Canada (IRCC), aims to facilitate business travel, strengthen trade and investment ties and improve mobility for eligible employees travelling between India and Canada.",
+            "The programme will cover both Indian citizens and foreign nationals who live and work in India."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Under the programme, eligible business visitors will be able to stay in Canada for up to six months without a work permit, provided they meet the country's regular visitor visa and admissibility requirements.",
+              "They will not be allowed to enter the Canadian labour market.",
+              "According to the official programme details published by the Canadian government, selected businesses are expected to have strong financial standing, transparent governance structures and a record of respecting employee rights."
+            ],
+            [
+              "IRCC and Global Affairs Canada will identify companies for participation based on four criteria: their reputation, the scale of their business dealings with Canada, the economic benefits they bring to the country and their compliance with immigration rules.",
+              "The government will assess whether their activities support Canadian priorities, including investment in key industries, employment for Canadian workers and partnerships with Canadian businesses.",
+              "The selection will take place in phases."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQVzVWNFlmX0hzVzVHN0R4bVRyZTJUQnNBa00tT0hWZ0lFaTNvc2RrbWdDaGJHbC01RjFIV0ljMUtZYzJQeHFqQ2swTW56R1lzYkxYTTUxWG1OR1VlSFhvRkpBWEdkVFBuVFlEdG1oY1ZBZmVwWEgwMFlTYVBETTVTZlpibk1rQ2NVZkI1M2IxS1piSFRTbmRBUWVXdjdPRnA4SGJCNlVVZzdWWmRzSE1MVWljdHdFY1lWSkdpZlp2UTlDUDVZUHVMZk9NX3U1S3J3ZHF6NTVrRdIB3AFBVV95cUxQVWlZWHh2V21tLWVxWXM5WUhKYm10SkRiUEFGUDZ4bEpxLV83NGhMTFg4ME1TWkF2TU14b0N0OGpnUFZvRS1SWFlCNFVaWXg4Z2NxeXBsUWVRUmlDbVlPTkFTcmZROHhLSmVvNXNjYWV3TUVKc3ZuSDRpSlp5QXBESi1hdVFmV2FUOG1jaTlLNlF4cGlQanM2Q1lON2lQQXpSWnVFQzRkLXNHdXBFRmRlaUQxRk80UzYxSHpsR3A1WEVrUWdhcFR4ek91UlpDRENrOUxLcXp5NlFOVE1G?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null,
+              "article": "https://www.hindustantimes.com/nri/canada-to-introduce-14-day-visa-processing-for-selected-business-visitors-from-india-101797484573399.html"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQQWM1M053VmxxZkRBS2dSTUl1bVY5LVlEN1VEU21kdXJzVEpvcWRnUFJySTFKdnNrb3R3bDVqZHpuU0RVUUZ1YlJXRi1vMUJHcXhJRzhVbnFJaDZKZzBham1DME0zU0pnRjBYN2NHZVRDalBBVnRvVXptb3VKV0ZWYWNIczl6Zlg0X0ZSOVV4T0RXalFrWDdicWczYXBnV0NKRlM0SmZWNW81d1hidXIzb1ltdzJGZ3VoZFdFWmdLWjRmQ1NnOWd2MG9sSlVlVl83dGFGQzE2OHd4aFdvNXZneVBwNXRrVnd5eC1sZlJ5V1RraU1DMkEzMUxwSkVxQU9K0gHKAUFVX3lxTE5aU1lqNFhseHBZaUtrWWJQcGFmbWJaMG9NczFkbWQ4Y1FvYmNCWk1YaUdoTG5iU01FOElTd0h6NVRTQmJIbWVLQnp0UUg2TktIbm5VQ1MzaXVPcHlLTWV0LVVjWTk1YldFWFFzN3Rlb3JuWmRucFlRQTJQZEx4YmNmeml3eEE2RHJyWHZpdjVpX2dOZ1lCQTRDenJwMEEzR05JdzBwb3p3aWpIaW1Wd1NqLUNkbkRpWm9Qc0ZRN0U1TW1Eb25sTS1iUHc?oc=5",
+              "source": "TechGig",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-17T06:22:27.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 8.2,
+          "articlePhotoError": "Hindustan Times: the article declares no picture; TechGig: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Canada to introduce 14-day visa processing for selected business visitors from India”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+          "files": [
+            "data/editions/2026-12-17-midday/business/1/slide-1.jpg",
+            "data/editions/2026-12-17-midday/business/1/slide-2.jpg",
+            "data/editions/2026-12-17-midday/business/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/business/1/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "business-2",
+          "story": "Canada to introduce 14-day visa processing for selected business visitors from India",
+          "files": [
+            "data/editions/2026-12-17-midday/business/2/slide-1.jpg",
+            "data/editions/2026-12-17-midday/business/2/slide-2.jpg",
+            "data/editions/2026-12-17-midday/business/2/slide-3.jpg",
+            "data/editions/2026-12-17-midday/business/2/slide-4.jpg",
+            "data/editions/2026-12-17-midday/business/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-midday/business/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-midday/business/2/alt.json",
+          "caption": "data/editions/2026-12-17-midday/caption-business-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Sanjay Nishad’s party workers clash with UP …\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Nishad Party chief Sanjay Nishad, supporters stage protest in Lucknow”.",
+    "INDIA: \"Keralam: Cooperative, Home departments decid…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Keralam orders joint probe into fraud in 251 cooperative societies”.",
+    "INDIA: also carried by Live Law — not counted as corroboration.",
+    "INDIA: \"Supreme Court Asks BCI, NLU Consortium To Fr…\" — LiveLaw and Live Law carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "INDIA: \"Supreme Court Asks BCI, NLU Consortium To Fr…\" looks like a story you already posted today (“Security cover has become status symbol, someday court needs to lay down guidelines: Supreme Court”). Posting it would be a second post about the same thing.",
+    "INDIA: \"250 MGD raw water shortage in Delhi; CM Rekh…\" — The headline keeps this as somebody’s account; The Tribune states it as fact: “Delhi seeks more water allocation, pushes for faster dam projects”.",
+    "INTERNATIONAL: the only picture any outlet offered is 620×349 — smaller than the card, so it will look soft.",
+    "BUSINESS: \"The key questions US Commerce Secretary Lutn…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “US Trade Secretary Lutnick To Face Hostile Senate Seeking Answers On Nvidia”.",
+    "BUSINESS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "Feeds that failed: reuters-world: HTTP 429; gnews-india: HTTP 429; gnews-wire: HTTP 429; gnews-entertainment: HTTP 429",
+    "11 of 12 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
