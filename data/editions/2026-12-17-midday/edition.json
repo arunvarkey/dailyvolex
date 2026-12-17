@@ -2995,9 +2995,9 @@
           "withdrawn": "A preview, from one newsroom group."
         },
         {
-          "headline": "Major Fire Breaks Out At Shipping Corporation Of India Building In Kolkata, Several Feared Trapped",
-          "display": "Major Fire Breaks Out At Shipping Corporation Of India Building In Kolkata, Several Feared Trapped",
-          "original": "Major Fire Breaks Out At Shipping Corporation Of India Building In Kolkata, Several Feared Trapped",
+          "headline": "Major fire breaks out at building housing Bengal CEO office, several feared trapped",
+          "display": "Major fire breaks out at building housing Bengal CEO office, several feared trapped",
+          "original": "Major fire breaks out at building housing Bengal CEO office, several feared trapped",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -3012,7 +3012,7 @@
                 "owner": "Adani Group",
                 "funding": "conglomerate",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -3024,7 +3024,7 @@
                 "owner": "The Hindu Group (family-held)",
                 "funding": "commercial",
                 "country": "IN",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -3042,11 +3042,13 @@
                 "claim": false
               }
             ],
-            "notes": []
+            "notes": [
+              "The Hindu and Press Trust of India carry the same sentence word for word — probably one agency report, so that is one source, not 2."
+            ]
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "Press Trust of India · NDTV Profit",
+          "source": "The Hindu",
           "sourceNames": [
             "Press Trust of India",
             "NDTV Profit"
@@ -3086,9 +3088,9 @@
               "at": "2026-12-17T05:31:45.000Z"
             }
           ],
-          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPb1VGdDVMVzZlVzdRdXZCQmtJMVY1VTc4WUp4TllMLWlFQUVDdk9FM2QwMFAzZE9JbFBhdXR4a0JjUDhjTWJIeHcycjhtMFNVR25pcEY2RkZodFg3MmNGWmtpUVU0bC1ySzVsSzhzMXNpcnVoc2txQmdfRnBjVWVXclVUUVBac1dmQ1ZNa2l3OUVyY0ZQejZYbXJwaHowdHdydWlvdTVYUXZYREtLTmpMdU11MmN6Y0VGY3dJQUVSVDZxUzZfWWU4YWlTSndyMDN0cjloYnN3?oc=5",
+          "link": "https://www.thehindu.com/news/cities/kolkata/major-fire-breaks-out-at-building-housing-bengal-ceo-office/article71825756.ece",
           "summary": "Three people, including a woman, have been evacuated so far, while fire services personnel were making efforts to rescue others believed to be stranded on the higher floors",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Three people, including a woman, have been evacuated so far, while fire services personnel were making efforts to rescue others believed to be stranded on the higher floors",
             "Thick black smoke was seen billowing from the affected floors as firefighters deployed ladders to facilitate the evacuation of those trapped inside.",
@@ -3133,9 +3135,10 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Major Fire Breaks Out At Shipping Corporation Of India Building In Kolkata, Several Feared Trapped”. The card carries the photograph published with the report.",
-          "ours": "A major fire hit the Shipping Corporation of India building in Kolkata, where ladders could not reach the top floors.",
-          "revised": 1
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Major fire breaks out at building housing Bengal CEO office, several feared trapped”. The card carries the photograph published with the report.",
+          "ours": "The fire hit the Shipping Corporation of India building in Kolkata, which also houses the state's election office.",
+          "revised": 3,
+          "more": []
         }
       ],
       "posts": [
@@ -3332,7 +3335,7 @@
         {
           "kind": "carousel",
           "id": "india-21",
-          "story": "Major Fire Breaks Out At Shipping Corporation Of India Building In Kolkata, Several Feared Trapped",
+          "story": "Major fire breaks out at building housing Bengal CEO office, several feared trapped",
           "files": [
             "data/editions/2026-12-17-midday/india/21/slide-1.jpg",
             "data/editions/2026-12-17-midday/india/21/slide-2.jpg",
@@ -6096,6 +6099,7 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: also carried by The Hindu — not counted as corroboration.",
+    "INDIA: \"Major fire breaks out at building housing Be…\" — The Hindu and Press Trust of India carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "INTERNATIONAL: the only picture any outlet offered is 620×349 — smaller than the card, so it will look soft.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"New Zealand mayor apologises for threat to k…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “New Zealand mayor to undergo conflict resolution training after threat to kill journalist”.",
@@ -6104,7 +6108,7 @@
     "Feeds that failed: reuters-world: HTTP 429; gnews-india: HTTP 429; gnews-wire: HTTP 429; gnews-entertainment: HTTP 429",
     "13 of 22 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-17T10:32:45.977Z",
+  "revisedAt": "2026-12-17T10:48:10.353Z",
   "checkedAt": "2026-12-17T10:31:38.749Z",
   "toppedAt": "2026-12-17T10:31:38.749Z"
 }
