@@ -1,0 +1,1495 @@
+{
+  "id": "2026-12-17-evening",
+  "kind": "daily",
+  "slot": "evening",
+  "builtAt": "2026-12-17T12:02:31.366Z",
+  "pool": 2078,
+  "feedErrors": [
+    "indian-express: HTTP 429",
+    "gnews-nation: HTTP 429"
+  ],
+  "refusals": {
+    "read": 2078,
+    "published": 8,
+    "refused": 1143,
+    "consideredNotChosen": 927,
+    "byRule": {
+      "older than the window": {
+        "count": 737,
+        "samples": [
+          {
+            "title": "US Supreme Court to review E Jean Carroll judgement against Trump",
+            "source": "BBC News"
+          },
+          {
+            "title": "US immigration agent charged in Alex Pretti's death continues to avoid arrest",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba says it is releasing more than 700 prisoners ahead of Christmas",
+            "source": "BBC News"
+          },
+          {
+            "title": "BBC Verify breaks down CCTV footage showing moments before deadly New York subway attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "'They give us joy' - Millions of migrating monarch butterflies arrive in Mexico",
+            "source": "BBC News"
+          },
+          {
+            "title": "G20 exposes rifts between Trump and allies on Russia",
+            "source": "BBC News"
+          },
+          {
+            "title": "They built a $200m migrant bail empire - now they face disturbing allegations of abuse",
+            "source": "BBC News"
+          },
+          {
+            "title": "Avengers Doomsday: Reviews pan Marvel's hyped reunion",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 238,
+        "samples": [
+          {
+            "title": "Former Bachelor Australia star pleads guilty to strangling wife",
+            "source": "BBC News"
+          },
+          {
+            "title": "Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress",
+            "source": "BBC News"
+          },
+          {
+            "title": "Two catchy songs, one familiar tune and a $10m dispute",
+            "source": "BBC News"
+          },
+          {
+            "title": "Vulnerable girls groomed by Russia to poison soldiers in Ukraine",
+            "source": "BBC News"
+          },
+          {
+            "title": "Morning Bid: Four central banks, three growth scares, but few nervous doves",
+            "source": "Reuters"
+          },
+          {
+            "title": "Chinese companies hunt for access to AI chips in cat-and-mouse game with US",
+            "source": "Reuters"
+          },
+          {
+            "title": "China's welfare crackdown risks squeezing the consumers it needs",
+            "source": "Reuters"
+          },
+          {
+            "title": "California police chase uncovers more than $200M worth of stolen Nvidia chips",
+            "source": "AP News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 71,
+        "samples": [
+          {
+            "title": "Watch: Moment Trump's Epstein files veto comes minutes before deadline",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump is in the midst of a lengthy holiday stay in Florida. The White House says it's no vacation",
+            "source": "AP News"
+          },
+          {
+            "title": "Trump vetoes Epstein files bill: What happens next?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Gaza live: Severe storms continue to batter Gaza amid Israeli blockade",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Australians urged to only ‘buy what you need’ and resist panic-buying amid ‘challenging’ shortages – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Australia cyber-attacks: what we know so far about the wave of data breaches",
+            "source": "The Guardian"
+          },
+          {
+            "title": "EU formalises 22nd sanctions package against Russia as Zelenskyy visits Brussels – Europe live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Burnham to address Commons after launching his 10-year plan – UK politics live",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 38,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Oklahoma",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "AP News",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "Crime",
+            "source": "AP News"
+          },
+          {
+            "title": "College sports",
+            "source": "AP News"
+          },
+          {
+            "title": "Soccer",
+            "source": "AP News"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "India-EU trade deal: What the 'mother of all deals' means",
+            "source": "BBC"
+          },
+          {
+            "title": "Analysis-Coal Mine Deaths Rise in India as More Private Operators Enter Sector",
+            "source": "U.S. News & World Report"
+          },
+          {
+            "title": "How much cash should you keep on hand in case of a major cyberattack? Here's what some suggest",
+            "source": "CBC"
+          },
+          {
+            "title": "Situationer: Crypto before clarity — what new FBR move means",
+            "source": "Dawn"
+          },
+          {
+            "title": "Opinion: India's Trade Deal Hat-Trick Comes With A Challenge",
+            "source": "NDTV"
+          },
+          {
+            "title": "India-EU trade deal: What the 'mother of all deals' means",
+            "source": "BBC"
+          },
+          {
+            "title": "Palliative care insurance in India: Lessons from South Africa",
+            "source": "India Development Review"
+          },
+          {
+            "title": "Simple Blood Test For Many Cancers Gets US FDA Nod: What Is Galleri, What Does It Mean For India?",
+            "source": "News18"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+            "source": "NDTV"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1951: Seventy-five years ago: 3 new ministers",
+            "source": "Dawn"
+          },
+          {
+            "title": "News stories for Dawn Staff Correspondent",
+            "source": "Dawn"
+          },
+          {
+            "title": "Apple launches new repair options in India",
+            "source": "Apple"
+          },
+          {
+            "title": "designboom readers mark 2026: meet the technology winners voted by our community",
+            "source": "Designboom"
+          },
+          {
+            "title": "NEW RESEARCH TechMarketView Energy & Utilities Predictions 2027",
+            "source": "TechMarketView"
+          },
+          {
+            "title": "Carter Center Opens Applications for the 2027-2028 Rosalynn Carter Fellows for Mental Health Journalism",
+            "source": "The Carter Center"
+          },
+          {
+            "title": "ICC Cricket World Cup Qualifier Play-off 2026: Day 11 wrap",
+            "source": "ICC"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Meet Chitra Banerjee Divakaruni: ‘Palace of Illusions’ author joins Beyoncé, Kamala Harris on two major US lists",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Gaurav Srivastava? How did a discredited FBI informant insert himself into US-Iran talks? Revealed",
+            "source": "Mint"
+          },
+          {
+            "title": "Vedanta-Odisha bauxite row: Firm seeks time to resolve issue through talks",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Satheesh Reddy? Former DRDO chief behind Mission Shakti elected AIAA Fellow, only the second Indian in 90 years",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Taskeen Ahmad Dar? Anantnag teenager with disability scores 466/500 in JKBOSE Class 10 exams",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Wing Commander Rethish Abraham (retd)? Former IAF VVIP fleet pilot joins Vonnue to build AI solutions for defence",
+            "source": "Mint"
+          },
+          {
+            "title": "India-EU FTA: Agra footwear, Tirupur textiles, Andhra shrimp exporters among biggest beneficiaries",
+            "source": "Mint"
+          },
+          {
+            "title": "Trump signals possible easing of US chip curbs on China, says Xi open to AI safeguards",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "India concludes three major trade agreements in 6 days, says Piyush Goyal",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Batting on front foot on CBAM; Investment Protection Agreement in final stages: Piyush Goyal",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Amit Shah Outlines Three-Year Roadmap to Make India Drug-Free by 2029",
+            "source": "News On AIR"
+          },
+          {
+            "title": "India-EU trade deal to provide preferential access for Made-in-India products: I&B Minister Ashwini Vaishnaw",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Will not allow driverless cars in India as long as I am the minister: Nitin Gadkari",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "President Murmu to attend 73rd Annual Art Festival, Kalakshetra Foundation's 90th anniversary in Chennai",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Piyush Goyal Hails PM Modi Over India-EU FTA, Says Partnership Rests On 'Trust, Friendship, Shared Prosperity'",
+            "source": "News18"
+          },
+          {
+            "title": "CM Shivakumar inaugurates ‘Ksheera Sambhrama’, says opposition should not politicise cow protection issue",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "AI Could Change Everything. Is Pakistan Ready?",
+            "source": "Dawn"
+          },
+          {
+            "title": "SC Collegium recommends appointment of judges in seven High Courts",
+            "source": "The Hindu"
+          },
+          {
+            "title": "SC Collegium recommends 10 names for elevation as Punjab and Haryana High Court judges",
+            "source": "The Tribune"
+          },
+          {
+            "title": "From HDFC Bank to Groww: Jefferies bets on these 10 stocks for 2027",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Negative Breakout: These 6 stocks closed below their 200-DMAs",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Match Predictions: ICC Cricket World Cup Qualifier Playoff 2026 - Nepal vs Namibia - Uganda vs UAE - 18th December 2026",
+            "source": "Cricket World"
+          }
+        ]
+      },
+      "the newsrooms give different figures": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "CM Vijay hands over government cars to Tamil Nadu MLAs",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Tamil Nadu chief minister Vijay hands over new SUVs to 70 MLAs as part of ₹15-crore initiative",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Free Scorpios For Tamil Nadu MLAs? CM Vijay's Rs 16-Crore Red-Car Rollout Sparks DMK Backlash",
+            "source": "News18"
+          },
+          {
+            "title": "SUV push start: In a first, Tamil Nadu CM Vijay hands over keys of red Scorpios to 123 MLAs",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Tamil Nadu CM Vijay gives 123 Mahindra Scorpios to MLAs; DMK, Left parties opt out",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "'Desperate to get it': Sunil Gavaskar explains why Rohit Sharma's place in Team India should never be que",
+            "source": "The Times of India"
+          },
+          {
+            "title": "20-year-old Florida man arrested for building an $88 million investment empire through fraud, duping 80 i",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet Siriphone: Taking action for youth mental health and safer",
+            "source": "UNESCO"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Microsoft 365 outage: Company confirms some users facing multiple login errors",
+            "source": "Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 28,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 0,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 0,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 40,
+    "newslaundry": 4,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 19,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 35,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 16,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 16,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Gauri Lankesh murder case: Bengaluru court allows 11 accused to stay at their homes",
+          "display": "Gauri Lankesh murder case: Bengaluru court allows 11 accused to stay at their homes",
+          "original": "Gauri Lankesh murder case: Bengaluru court allows 11 accused to stay at their homes",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Gauri Lankesh murder case: Bengaluru court allows 11 accused to stay at their homes",
+                "link": "https://www.indiatoday.in/india/law-news/story/gauri-lankesh-murder-case-bengaluru-court-allows-11-accused-stay-at-homes-3063394-2026-12-17?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "LiveLaw",
+                "title": "Gauri Lankesh Murder Case : Court Permits 11 Accused To Stay At Home",
+                "link": "https://www.livelaw.in/news-updates/accused-gauri-lankesh-murder-permitted-stay-with-family-members-563034",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Bar and Bench",
+                "title": "Gauri Lankesh murder: Bengaluru court allows 11 accused to stay at their homes",
+                "link": "https://www.barandbench.com/news/litigation/gauri-lankesh-murder-bengaluru-court-allows-11-accused-to-stay-at-their-homes",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "Kerala High Court Paves Way For Release Of 'Anali' Web Series Allegedly Based On Koodathayi Murder Case",
+          "source": "India Today · LiveLaw · Bar and Bench",
+          "sourceNames": [
+            "India Today",
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.indiatoday.in/india/law-news/story/gauri-lankesh-murder-case-bengaluru-court-allows-11-accused-stay-at-homes-3063394-2026-12-17?utm_source=rss",
+          "summary": "The 11 accused were previously out on bail, but barred from leaving the court's jurisdiction without permission.",
+          "summaryFrom": "article",
+          "details": [
+            "The 11 accused were previously out on bail, but barred from leaving the court's jurisdiction without permission.",
+            "The order was passed by Principal City Civil and Sessions Judge Ravindra Hegde, allowing applications filed by five Maharashtra-based and six Karnataka-based accused.",
+            "It has permitted the accused to stay at their respective places of residence until the next hearing."
+          ],
+          "readFrom": "India Today",
+          "more": [
+            [
+              "The accused covered by the order are Amola Khale, Parashuram Ashok Wagmore, Ganesh Miskin, Amith Ramachandra Baddi, Amit Degwekar, Rajesh D Bangera, N Mohan Nayak, Vasudev Bhagwan Suryavanshi, Manohar Dundeppa Yadave, K T Naveen Kumar and Rushikesh Devadikar.",
+              "The court has scheduled the next phase of the trial from January 11 to January 14, 2027, and directed the accused to remain present.",
+              "The prosecution has cited 532 witnesses in the case, of whom 221 have been examined so far."
+            ],
+            [
+              "The latest order is a relaxation of the accused's geographical restrictions and not a fresh grant of bail.",
+              "Earlier, the Karnataka High Court granted bail to N Mohan Nayak in December 2023, citing the delay in the trial.",
+              "Subsequently, more accused secured bail from the High Court and the trial court."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/activist-journalist-gauri-lankesh-195929172-16x9.jpeg?VersionId=9o7.0DOK39twc7b3y7sypaflcH.hyHWL",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/law-news/story/gauri-lankesh-murder-case-bengaluru-court-allows-11-accused-stay-at-homes-3063394-2026-12-17?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/activist-journalist-gauri-lankesh-195929172-16x9.jpeg?VersionId=9o7.0DOK39twc7b3y7sypaflcH.hyHWL"
+            },
+            {
+              "link": "https://www.livelaw.in/news-updates/accused-gauri-lankesh-murder-permitted-stay-with-family-members-563034",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/images/gauri-lankesh.jpg"
+            },
+            {
+              "link": "https://www.barandbench.com/news/litigation/gauri-lankesh-murder-bengaluru-court-allows-11-accused-to-stay-at-their-homes",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2025-01-10/rskap5xd/DELHI-WEB-PAGE-1600x900.jpg"
+            }
+          ],
+          "published": "2026-12-17T11:50:54.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/law-news/story/gauri-lankesh-murder-case-bengaluru-court-allows-11-accused-stay-at-homes-3063394-2026-12-17?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/activist-journalist-gauri-lankesh-195929172-16x9.jpeg?VersionId=9o7.0DOK39twc7b3y7sypaflcH.hyHWL",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Gauri Lankesh murder case: Bengaluru court allows 11 accused to stay at their homes”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Don't rush rescue op: Australian tunnel expert assesses challenges at Bengal mine",
+          "display": "Don't rush rescue op: Australian tunnel expert assesses challenges at Bengal mine",
+          "original": "Don't rush rescue op: Australian tunnel expert assesses challenges at Bengal mine",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Don't rush rescue op: Australian tunnel expert assesses challenges at Bengal mine",
+                "link": "https://www.indiatoday.in/india/story/west-bengal-asansol-mine-rescue-arnold-dix-warns-against-rushing-operation-3063380-2026-12-17?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "Who Is Arnold Dix? Australian Tunnel Expert Roped In For Asansol Mine Rescue In West Bengal",
+                "link": "https://www.news18.com/india/who-is-tunnel-expert-arnold-dix-assisting-west-bengal-mine-rescue-ws-l-10471169.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a rescue, a release or a recovery",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.indiatoday.in/india/story/west-bengal-asansol-mine-rescue-arnold-dix-warns-against-rushing-operation-3063380-2026-12-17?utm_source=rss",
+          "summary": "Who is Arnold Dix? Know about the Australian tunnelling expert who helped rescue 41 workers in Uttarakhand's Silkyara tunnel and has joined the Chinakuri mine rescue in Bengal.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Who is Arnold Dix? Know about the Australian tunnelling expert who helped rescue 41 workers in Uttarakhand's Silkyara tunnel and has joined the Chinakuri mine rescue in Bengal.",
+            "Dix, popularly known as the ‘Tunnel Guy’, is an internationally recognised expert in tunnelling, underground infrastructure, mine safety and complex rescue operations.",
+            "He came into the spotlight in India in November 2023 when he played a key role in the operation to rescue 41 workers trapped inside the Silkyara-Barkot tunnel in Uttarakhand."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "Before proceeding to the disaster site in Kulti, Paschim Bardhaman district, he received a scientific and engineering briefing and met Union Coal and Mines Minister G Kishan Reddy and other officials.",
+              "His deployment comes as rescue operations at Chinakuri face serious challenges, including hazardous gas accumulation, damaged underground passages, ventilation problems and the risk of further explosions or collapses.",
+              "Speaking about the situation, Dix described the mine as a particularly sensitive and challenging site."
+            ],
+            [
+              "Dix’s professional background is unusual, combining geology, engineering, law and disaster investigation.",
+              "According to his profile published by Monash University, he has built a career at the intersection of science, engineering and justice, with particular expertise in underground infrastructure and environmental risk.",
+              "The Australian Tunnelling Society says Dix grew up in the shadow of Australia’s Snowy Mountains hydroelectric project, where his fascination with tunnels began."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/arnold-dix-172900749-16x9_0.png?VersionId=gWAd9CBY48eMCTehLjeeIM_w3cSzd0Bq",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/story/west-bengal-asansol-mine-rescue-arnold-dix-warns-against-rushing-operation-3063380-2026-12-17?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/arnold-dix-172900749-16x9_0.png?VersionId=gWAd9CBY48eMCTehLjeeIM_w3cSzd0Bq"
+            },
+            {
+              "link": "https://www.news18.com/india/who-is-tunnel-expert-arnold-dix-assisting-west-bengal-mine-rescue-ws-l-10471169.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-17-Dec-2026-12-34-PM-460-2026-12-f36a6496c0ba17fafbf240962b4bca57-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-17T11:54:07.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/west-bengal-asansol-mine-rescue-arnold-dix-warns-against-rushing-operation-3063380-2026-12-17?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/arnold-dix-172900749-16x9_0.png?VersionId=gWAd9CBY48eMCTehLjeeIM_w3cSzd0Bq",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Don't rush rescue op: Australian tunnel expert assesses challenges at Bengal mine”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "BJP, Akali fast-track seat-sharing talks as Badal meets Patil ahead of Punjab election",
+          "display": "BJP, Akali fast-track seat-sharing talks as Badal meets Patil ahead of Punjab election",
+          "original": "BJP, Akali fast-track seat-sharing talks as Badal meets Patil ahead of Punjab election",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Tribune",
+                "title": "BJP, Akali fast-track seat-sharing talks as Badal meets Patil ahead of Punjab election",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObXNrRVZGbEZVUXo3OFFyZnNpRFdEZVZKdXdIRlRvUElGTHI2cXc4LW5WaXJkSE4xdEpkVUd5TWh3X0FILXBWekhrRFdlSm52VGRqUkh3NG1Mc3U0dWp0T2htWjg2ejRudGsxdjA4a2dQVnBzV0NtYUNPaU5uWWlGWDJvZXhYUjRob1FBRTd3QXFMTWg3OFU2bEpYbklmcU9YdWo5QjVHRmdGbEtxS3VHUFIybDFZeUNpZExlblRkZ1ZuREJHNlHSAcoBQVVfeXFMUHlsclBaNmQ1cTdDblB5eHppeDZLV3lJOUdHS3N0aThvTWp6QTlZcE96dEJVVHBWN21FYjlKVkJ3RnlHN0FnMWN5eWlIYmlGZEp1Rmp3bzJjOG1WMTNoSVFCaXpjQy1pRjhqakF5ZFlFblpiQUk4d01WWWIxaXZyaVV6ZXcyblFNMlRSN25UTnBuZGpyRkpVSlZYTmpzLXI2MnNqZm1BY3FHSTNjWWFmOHc4UVZWbzg4RkdzWndtTXdiR0pWQkZlVElSZw?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Badal meets Shah to discuss seat-sharing for Punjab Assembly polls",
+                "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPb1lBOWE4N2xhVTdlYjhMb09IdG9BbFc5UFB3TzRRLTRaVFRMUnNHUkxLbGNjTzJ2STFtemtmdENOcFpybmlqMUp3NDl1bTNZMWdqU0FITW1zeGhua01GOGxYMGpCTE1MRnp0ZGd4dndKbnFkMmhTNE92RDZ3WUNFN3pEeU4wY0ZRdFVLNmwwak5MSUJodWdMaDE1bk1sS1AyMUtEUC1kVDhadzVhaUxnaHE5RQ?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Press Trust of India · The Tribune",
+          "sourceNames": [
+            "Press Trust of India",
+            "The Tribune"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "PTI (newspaper cooperative)",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObXNrRVZGbEZVUXo3OFFyZnNpRFdEZVZKdXdIRlRvUElGTHI2cXc4LW5WaXJkSE4xdEpkVUd5TWh3X0FILXBWekhrRFdlSm52VGRqUkh3NG1Mc3U0dWp0T2htWjg2ejRudGsxdjA4a2dQVnBzV0NtYUNPaU5uWWlGWDJvZXhYUjRob1FBRTd3QXFMTWg3OFU2bEpYbklmcU9YdWo5QjVHRmdGbEtxS3VHUFIybDFZeUNpZExlblRkZ1ZuREJHNlHSAcoBQVVfeXFMUHlsclBaNmQ1cTdDblB5eHppeDZLV3lJOUdHS3N0aThvTWp6QTlZcE96dEJVVHBWN21FYjlKVkJ3RnlHN0FnMWN5eWlIYmlGZEp1Rmp3bzJjOG1WMTNoSVFCaXpjQy1pRjhqakF5ZFlFblpiQUk4d01WWWIxaXZyaVV6ZXcyblFNMlRSN25UTnBuZGpyRkpVSlZYTmpzLXI2MnNqZm1BY3FHSTNjWWFmOHc4UVZWbzg4RkdzWndtTXdiR0pWQkZlVElSZw?oc=5",
+          "summary": "Sukhbir had met Union Home Minister Amit Shah last night to discuss the broad contours of the alliance and seat-sharing for the 117-member Assembly.",
+          "summaryFrom": "article",
+          "details": [
+            "Sukhbir had met Union Home Minister Amit Shah last night to discuss the broad contours of the alliance and seat-sharing for the 117-member Assembly.",
+            "The Akali Dal will also seek tickets for Prem Singh Chandumajra and Bibi Jagir Kaur, who returned to the party fold from the Akali Dal (Punar Surjit)."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "The final seat-sharing arrangement will be declared by the partners after BJP national executive meeting in Delhi on December 19 and 20.",
+              "Patil later described today’s meeting with Badal as a courtesy visit."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPb1lBOWE4N2xhVTdlYjhMb09IdG9BbFc5UFB3TzRRLTRaVFRMUnNHUkxLbGNjTzJ2STFtemtmdENOcFpybmlqMUp3NDl1bTNZMWdqU0FITW1zeGhua01GOGxYMGpCTE1MRnp0ZGd4dndKbnFkMmhTNE92RDZ3WUNFN3pEeU4wY0ZRdFVLNmwwak5MSUJodWdMaDE1bk1sS1AyMUtEUC1kVDhadzVhaUxnaHE5RQ?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObXNrRVZGbEZVUXo3OFFyZnNpRFdEZVZKdXdIRlRvUElGTHI2cXc4LW5WaXJkSE4xdEpkVUd5TWh3X0FILXBWekhrRFdlSm52VGRqUkh3NG1Mc3U0dWp0T2htWjg2ejRudGsxdjA4a2dQVnBzV0NtYUNPaU5uWWlGWDJvZXhYUjRob1FBRTd3QXFMTWg3OFU2bEpYbklmcU9YdWo5QjVHRmdGbEtxS3VHUFIybDFZeUNpZExlblRkZ1ZuREJHNlHSAcoBQVVfeXFMUHlsclBaNmQ1cTdDblB5eHppeDZLV3lJOUdHS3N0aThvTWp6QTlZcE96dEJVVHBWN21FYjlKVkJ3RnlHN0FnMWN5eWlIYmlGZEp1Rmp3bzJjOG1WMTNoSVFCaXpjQy1pRjhqakF5ZFlFblpiQUk4d01WWWIxaXZyaVV6ZXcyblFNMlRSN25UTnBuZGpyRkpVSlZYTmpzLXI2MnNqZm1BY3FHSTNjWWFmOHc4UVZWbzg4RkdzWndtTXdiR0pWQkZlVElSZw?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/punjab/bjp-akali-fast-track-seat-sharing-talks-as-badal-meets-patil-ahead-of-punjab-election/"
+            }
+          ],
+          "published": "2026-12-17T11:47:10.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "articlePhotoError": "Press Trust of India: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Tribune",
+            "license": "publisher",
+            "pageUrl": "https://www.tribuneindia.com/news/punjab/bjp-akali-fast-track-seat-sharing-talks-as-badal-meets-patil-ahead-of-punjab-election/",
+            "query": "(the article)",
+            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTljODQ4NTIwLWZhMGYtMTFmMS04MjUyLTExN2QzZTZmNDUwOC5qcGc=",
+            "size": "800×660",
+            "edge": 800,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “BJP, Akali fast-track seat-sharing talks as Badal meets Patil ahead of Punjab election”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "'Rajendra Pal Gautam Facing Attacks Because He Is Dalit': Rahul Gandhi On Jinnah Row",
+          "display": "'Rajendra Pal Gautam Facing Attacks Because He Is Dalit': Rahul Gandhi On Jinnah Row",
+          "original": "'Rajendra Pal Gautam Facing Attacks Because He Is Dalit': Rahul Gandhi On Jinnah Row",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "'Rajendra Pal Gautam Facing Attacks Because He Is Dalit': Rahul Gandhi On Jinnah Row",
+                "link": "https://www.news18.com/india/rajendra-pal-gautam-facing-attacks-because-he-is-dalit-rahul-gandhi-on-jinnah-row-10471843.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Rahul Gandhi challenges opposition unity and comments on Rajendra Pal Gautam controversy",
+                "link": "https://www.indiatoday.in/india/video/rahul-gandhi-questions-opposition-unity-and-addresses-rajendra-pal-gautam-controversy-ytvd-3063334-2026-12-17?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Rahul Gandhi challenges opposition unity and comments on Rajendra Pal Gautam controversy”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "rights"
+          ],
+          "link": "https://www.news18.com/india/rajendra-pal-gautam-facing-attacks-because-he-is-dalit-rahul-gandhi-on-jinnah-row-10471843.html",
+          "summary": "Rahul Gandhi said veteran BJP leader L K Adavni visited Jinnah's tomb in Pakistan and yet the party made him its Prime Ministerial candidate for 2029 Lok Sabha election.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Rahul Gandhi said veteran BJP leader L K Adavni visited Jinnah's tomb in Pakistan and yet the party made him its Prime Ministerial candidate for 2029 Lok Sabha election."
+          ],
+          "readFrom": "News18",
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/11/4398075_1796037843640-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/video/rahul-gandhi-questions-opposition-unity-and-addresses-rajendra-pal-gautam-controversy-ytvd-3063334-2026-12-17?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/rahulgandhiquestionsopposition-s0-original-sixteen-to-nine.jpg?VersionId=Pmm05M5yWaUOpEU3GSD8QEdD0qBFeuvV"
+            },
+            {
+              "link": "https://www.news18.com/india/rajendra-pal-gautam-facing-attacks-because-he-is-dalit-rahul-gandhi-on-jinnah-row-10471843.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/11/4398075_1796037843640-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-17T11:47:02.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/rajendra-pal-gautam-facing-attacks-because-he-is-dalit-rahul-gandhi-on-jinnah-row-10471843.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/11/4398075_1796037843640-1200x800.jpg",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Rajendra Pal Gautam Facing Attacks Because He Is Dalit': Rahul Gandhi On Jinnah Row”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Rajinikanth warns fan against political posters",
+          "display": "Rajinikanth warns fan against political posters",
+          "original": "Rajinikanth warns fan against political posters",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Rajinikanth warns fan against political posters",
+                "link": "https://timesofindia.indiatimes.com/entertainment/tamil/movies/news/rajinikanth-warns-fan-against-political-posters-asks-him-to-remove-them-we-have-moved-away-from-politics/articleshow/136815374.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "Superstar Rajinikanth’s Strong Message To Fans: No Political Posters, No Misleading Claims",
+                "link": "https://www.news18.com/videos/breaking-news/superstar-rajinikanth-s-strong-message-to-fans-no-political-posters-no-misleading-claims-news18-10471555.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "News18 · Times of India",
+          "sourceNames": [
+            "News18",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Reliance Industries",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://timesofindia.indiatimes.com/entertainment/tamil/movies/news/rajinikanth-warns-fan-against-political-posters-asks-him-to-remove-them-we-have-moved-away-from-politics/articleshow/136815374.cms",
+          "summary": "Superstar Rajinikanth has reiterated that he has stepped away from politics and warned fans against using his image to create political messaging or misleading impressions.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Superstar Rajinikanth has reiterated that he has stepped away from politics and warned fans against using his image to create political messaging or misleading impressions.",
+            "Actor Rajinikanth has made it clear that he does not want his name or image to be used in political campaigns.",
+            "The superstar recently contacted a fan club office-bearer over a poster featuring him alongside Prime Minister Narendra Modi and former Tamil Nadu Chief Minister MK Stalin."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://static.toiimg.com/photo/msid-136815395,imgsize-98251.cms",
+          "sources": [
+            {
+              "link": "https://www.news18.com/videos/breaking-news/superstar-rajinikanth-s-strong-message-to-fans-no-political-posters-no-misleading-claims-news18-10471555.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1797497236_8237c4cc-ebc6-4320-8ae9-8cb4c6f431bb-1200x720.jpeg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/entertainment/tamil/movies/news/rajinikanth-warns-fan-against-political-posters-asks-him-to-remove-them-we-have-moved-away-from-politics/articleshow/136815374.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136815395,imgsize-98251.cms"
+            }
+          ],
+          "published": "2026-12-17T09:02:26.000Z",
+          "topic": "entertainment",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.9,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/tamil/movies/news/rajinikanth-warns-fan-against-political-posters-asks-him-to-remove-them-we-have-moved-away-from-politics/articleshow/136815374.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136815395,imgsize-98251.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Rajinikanth warns fan against political posters”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Chris Evans shares the hardest part of returning to ‘Avengers: Doomsday’: ‘There’s not much to hide…’",
+          "display": "Chris Evans shares the hardest part of returning to ‘Avengers: Doomsday’: ‘There’s not much to hide…’",
+          "original": "Chris Evans shares the hardest part of returning to ‘Avengers: Doomsday’: ‘There’s not much to hide…’",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": false,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Times of India",
+                "title": "Chris Evans shares the hardest part of returning to ‘Avengers: Doomsday’: ‘There’s not much to hide…’",
+                "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPY0JZM3FSWUNSWTVMLXdQUzBGNmYxWC04TjFHbnM4UGd3dDVIVnBmMzNkTjVHV1JMd2t2cVo1UWZ0VHdYRFVyMlNaWU5uYXRjOG9xd0NTWWpLQzlWenFFWnRjM2xkc0M3bkxEZmlfWlVlbjF1YW53b0hxLXVvR1hCSkxPUlJBbFAwZ0lmNXAyaWxMN1BETVotbU1OYUNUZFRWMlZiY29ybGluUnVYWFBiRHFLWUlWVG5uOHBRZnhlNnZfeEhPdFE0aWRlU3BRSC10Y3hzZkRlQ2Q4eUZGLWFfZ1NxeXVfZWRPWTBzZkJjSndQZmdjUUQtVlp0MV9GS3A5VERXdWpRRm9rdUlQekQzMkVsMEU0OUU1MGY3ZtIBogJBVV95cUxOUFBvTjdnMFJwallkSUs2TlpWeFRsUWZWZG9JVTBrQlBlbEFXWDN1WXRMbFZPQ3c2Mm8zel90LUIxOEczeURsVmF0ejQ4VnJoaHBBRUNKVkdENW9FdDB0N3ZZRVdlTXdRMTJoUlFpZTNYUGY2OTRLN1g2bkF2cnY0NzRpQ0Q5NmtZZlM2aWdQM2FZVGtCaWFvcEhDM2E5dmlyOXZ3Z2tyYjZUdnRZVEJWSktPS2hjRDQ2SG51Tm1IN2FkYmY0d2s0NE1Uc285aUJyMEZaT2xRakpsQm1CbnM1SjRiTVE2R2JWNzZCZmNWMk9tcnpJYmFDTmVaUXQ5VWNfcTF1VlJWcXJpWERMU05MT2FJLVpwcm9MeUhNbjdzUGV6Zw?oc=5",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Tempo.co English",
+                "title": "Chris Evans Reveals Challenge of Returning for 'Avengers: Doomsday'",
+                "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOd2JYRFdfRVdTZmpFWVBNVk9BaGpZVi1SNzNvakk2S2k0Y295dGRJQ3padS1VdFNnaUNRQTc5VWhtOXc4ZzQwNzd1V0ZQbGEtcUNaMEd4Yk1BWnhSVEEwa0hHZmpSb1Itby1Cd08tWXFVWW9QX28yR0IwODRWNEV1dEVEeGNjWHhocENHUFFSZzlfWVpCUnF4ZTdfcU16Zw?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Tempo.co English · The Times of India",
+          "sourceNames": [
+            "Tempo.co English",
+            "The Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPY0JZM3FSWUNSWTVMLXdQUzBGNmYxWC04TjFHbnM4UGd3dDVIVnBmMzNkTjVHV1JMd2t2cVo1UWZ0VHdYRFVyMlNaWU5uYXRjOG9xd0NTWWpLQzlWenFFWnRjM2xkc0M3bkxEZmlfWlVlbjF1YW53b0hxLXVvR1hCSkxPUlJBbFAwZ0lmNXAyaWxMN1BETVotbU1OYUNUZFRWMlZiY29ybGluUnVYWFBiRHFLWUlWVG5uOHBRZnhlNnZfeEhPdFE0aWRlU3BRSC10Y3hzZkRlQ2Q4eUZGLWFfZ1NxeXVfZWRPWTBzZkJjSndQZmdjUUQtVlp0MV9GS3A5VERXdWpRRm9rdUlQekQzMkVsMEU0OUU1MGY3ZtIBogJBVV95cUxOUFBvTjdnMFJwallkSUs2TlpWeFRsUWZWZG9JVTBrQlBlbEFXWDN1WXRMbFZPQ3c2Mm8zel90LUIxOEczeURsVmF0ejQ4VnJoaHBBRUNKVkdENW9FdDB0N3ZZRVdlTXdRMTJoUlFpZTNYUGY2OTRLN1g2bkF2cnY0NzRpQ0Q5NmtZZlM2aWdQM2FZVGtCaWFvcEhDM2E5dmlyOXZ3Z2tyYjZUdnRZVEJWSktPS2hjRDQ2SG51Tm1IN2FkYmY0d2s0NE1Uc285aUJyMEZaT2xRakpsQm1CbnM1SjRiTVE2R2JWNzZCZmNWMk9tcnpJYmFDTmVaUXQ5VWNfcTF1VlJWcXJpWERMU05MT2FJLVpwcm9MeUhNbjdzUGV6Zw?oc=5",
+          "summary": "Endgame in 2019. During one of his recent appearances while promoting ‘Avengers: Doomsday,' the star opened up about returning to the franchise after almost seven years.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Endgame in 2019. During one of his recent appearances while promoting ‘Avengers: Doomsday,' the star opened up about returning to the franchise after almost seven years.",
+            "Chris Evans last reprised his role as Steve Rogers in the MCU when he appeared in Avengers: Endgame in 2019."
+          ],
+          "readFrom": "The Times of India",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOd2JYRFdfRVdTZmpFWVBNVk9BaGpZVi1SNzNvakk2S2k0Y295dGRJQ3padS1VdFNnaUNRQTc5VWhtOXc4ZzQwNzd1V0ZQbGEtcUNaMEd4Yk1BWnhSVEEwa0hHZmpSb1Itby1Cd08tWXFVWW9QX28yR0IwODRWNEV1dEVEeGNjWHhocENHUFFSZzlfWVpCUnF4ZTdfcU16Zw?oc=5",
+              "source": "Tempo.co English",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPY0JZM3FSWUNSWTVMLXdQUzBGNmYxWC04TjFHbnM4UGd3dDVIVnBmMzNkTjVHV1JMd2t2cVo1UWZ0VHdYRFVyMlNaWU5uYXRjOG9xd0NTWWpLQzlWenFFWnRjM2xkc0M3bkxEZmlfWlVlbjF1YW53b0hxLXVvR1hCSkxPUlJBbFAwZ0lmNXAyaWxMN1BETVotbU1OYUNUZFRWMlZiY29ybGluUnVYWFBiRHFLWUlWVG5uOHBRZnhlNnZfeEhPdFE0aWRlU3BRSC10Y3hzZkRlQ2Q4eUZGLWFfZ1NxeXVfZWRPWTBzZkJjSndQZmdjUUQtVlp0MV9GS3A5VERXdWpRRm9rdUlQekQzMkVsMEU0OUU1MGY3ZtIBogJBVV95cUxOUFBvTjdnMFJwallkSUs2TlpWeFRsUWZWZG9JVTBrQlBlbEFXWDN1WXRMbFZPQ3c2Mm8zel90LUIxOEczeURsVmF0ejQ4VnJoaHBBRUNKVkdENW9FdDB0N3ZZRVdlTXdRMTJoUlFpZTNYUGY2OTRLN1g2bkF2cnY0NzRpQ0Q5NmtZZlM2aWdQM2FZVGtCaWFvcEhDM2E5dmlyOXZ3Z2tyYjZUdnRZVEJWSktPS2hjRDQ2SG51Tm1IN2FkYmY0d2s0NE1Uc285aUJyMEZaT2xRakpsQm1CbnM1SjRiTVE2R2JWNzZCZmNWMk9tcnpJYmFDTmVaUXQ5VWNfcTF1VlJWcXJpWERMU05MT2FJLVpwcm9MeUhNbjdzUGV6Zw?oc=5",
+              "source": "The Times of India",
+              "feedImage": null,
+              "article": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/chris-evans-shares-the-hardest-part-of-returning-to-avengers-doomsday-theres-not-much-to-hide/articleshow/136808459.cms"
+            }
+          ],
+          "published": "2026-12-17T09:56:54.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.9
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Gauri Lankesh murder case: Bengaluru court allows 11 accused to stay at their homes",
+          "files": [
+            "data/editions/2026-12-17-evening/india/1/slide-1.jpg",
+            "data/editions/2026-12-17-evening/india/1/slide-2.jpg",
+            "data/editions/2026-12-17-evening/india/1/slide-3.jpg",
+            "data/editions/2026-12-17-evening/india/1/slide-4.jpg",
+            "data/editions/2026-12-17-evening/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-evening/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-evening/india/1/alt.json",
+          "caption": "data/editions/2026-12-17-evening/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Don't rush rescue op: Australian tunnel expert assesses challenges at Bengal mine",
+          "files": [
+            "data/editions/2026-12-17-evening/india/2/slide-1.jpg",
+            "data/editions/2026-12-17-evening/india/2/slide-2.jpg",
+            "data/editions/2026-12-17-evening/india/2/slide-3.jpg",
+            "data/editions/2026-12-17-evening/india/2/slide-4.jpg",
+            "data/editions/2026-12-17-evening/india/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-evening/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-evening/india/2/alt.json",
+          "caption": "data/editions/2026-12-17-evening/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "BJP, Akali fast-track seat-sharing talks as Badal meets Patil ahead of Punjab election",
+          "files": [
+            "data/editions/2026-12-17-evening/india/3/slide-1.jpg",
+            "data/editions/2026-12-17-evening/india/3/slide-2.jpg",
+            "data/editions/2026-12-17-evening/india/3/slide-3.jpg",
+            "data/editions/2026-12-17-evening/india/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-evening/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-evening/india/3/alt.json",
+          "caption": "data/editions/2026-12-17-evening/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "'Rajendra Pal Gautam Facing Attacks Because He Is Dalit': Rahul Gandhi On Jinnah Row",
+          "files": [
+            "data/editions/2026-12-17-evening/india/4/slide-1.jpg",
+            "data/editions/2026-12-17-evening/india/4/slide-2.jpg",
+            "data/editions/2026-12-17-evening/india/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-evening/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-evening/india/4/alt.json",
+          "caption": "data/editions/2026-12-17-evening/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Rajinikanth warns fan against political posters",
+          "files": [
+            "data/editions/2026-12-17-evening/india/5/slide-1.jpg",
+            "data/editions/2026-12-17-evening/india/5/slide-2.jpg",
+            "data/editions/2026-12-17-evening/india/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-evening/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-evening/india/5/alt.json",
+          "caption": "data/editions/2026-12-17-evening/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Djibouti says 19 rescued, 7 missing after oil tanker catches fire",
+          "display": "Djibouti says 19 rescued, 7 missing after oil tanker catches fire",
+          "original": "Djibouti says 19 rescued, 7 missing after oil tanker catches fire",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Djibouti says 19 rescued, 7 missing after oil tanker catches fire",
+                "link": "https://www.straitstimes.com/world/middle-east/djibouti-says-19-rescued-from-tanker-off-its-coast-search-for-7-continues",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "BBC News",
+                "title": "Seven missing after fire breaks out on tanker off Djibouti's coast",
+                "link": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; BBC News states it as fact: “Seven missing after fire breaks out on tanker off Djibouti's coast”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · The Straits Times",
+          "sourceNames": [
+            "BBC News",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/middle-east/djibouti-says-19-rescued-from-tanker-off-its-coast-search-for-7-continues",
+          "summary": "Djibouti said on Thursday that 19 people had been rescued from an oil tanker that caught fire in the Gulf of Aden, while 7 were still missing.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Djibouti said on Thursday that 19 people had been rescued from an oil tanker that caught fire in the Gulf of Aden, while 7 were still missing.",
+            "India's shipping minister, Sarbananda Sonowal, said in a post on X that two Indian nationals were among those missing."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The United Kingdom Maritime Trade Operations said on Wednesday it had received a report that a tanker had sunk off the coast of Djibouti after being struck by an unknown projectile, causing major damage and multiple casualties."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7882/live/15c92730-fa09-11f1-b462-6bbda1ac84cb.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/djibouti-says-19-rescued-from-tanker-off-its-coast-search-for-7-continues",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-17T11:22:57.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.85,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c5n4eeg3eej3o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/7882/live/15c92730-fa09-11f1-b462-6bbda1ac84cb.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Djibouti says 19 rescued, 7 missing after oil tanker catches fire”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Djibouti says 19 rescued, 7 missing after oil tanker catches fire",
+          "files": [
+            "data/editions/2026-12-17-evening/world/1/slide-1.jpg",
+            "data/editions/2026-12-17-evening/world/1/slide-2.jpg",
+            "data/editions/2026-12-17-evening/world/1/slide-3.jpg",
+            "data/editions/2026-12-17-evening/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-evening/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-evening/world/1/alt.json",
+          "caption": "data/editions/2026-12-17-evening/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Cristiano Ronaldo equals almost 90-year record for most headed goals by player",
+          "display": "Cristiano Ronaldo equals almost 90-year record for most headed goals by player",
+          "original": "Cristiano Ronaldo equals almost 90-year record for most headed goals by player",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Cristiano Ronaldo equals almost 90-year record for most headed goals by player",
+                "link": "https://timesofindia.indiatimes.com/sports/football/top-stories/cristiano-ronaldo-scripts-history-matches-almost-90-year-world-record-for-most-headed-goals-in-football-with-brace-in-al-nassr-win/articleshow/136818440.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India",
+          "sourceNames": [
+            "Times of India"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a first, a record or a largest"
+          ],
+          "passOn": true,
+          "link": "https://timesofindia.indiatimes.com/sports/football/top-stories/cristiano-ronaldo-scripts-history-matches-almost-90-year-world-record-for-most-headed-goals-in-football-with-brace-in-al-nassr-win/articleshow/136818440.cms",
+          "summary": "Cristiano Ronaldo scored twice in Al-Nassr’s 4-2 Roshn Saudi League victory over Al-Fayha on Wednesday, reaching 991 career goals and equalling Celtic legend Jimmy McGrory’s 89-year record of 162 official headed goals.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Cristiano Ronaldo scored twice in Al-Nassr’s 4-2 Roshn Saudi League victory over Al-Fayha on Wednesday, reaching 991 career goals and equalling Celtic legend Jimmy McGrory’s 89-year record of 162 official headed goals.",
+            "Confirmed by VAR in the 66th minute, the strike leaves the 41-year-old one header away from holding the all-time aerial scoring mark outright ahead of Sunday’s Saudi Super Cup."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://static.toiimg.com/photo/msid-136819387,imgsize-654590.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/football/top-stories/cristiano-ronaldo-scripts-history-matches-almost-90-year-world-record-for-most-headed-goals-in-football-with-brace-in-al-nassr-win/articleshow/136818440.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136819387,imgsize-654590.cms"
+            }
+          ],
+          "published": "2026-12-17T11:20:46.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 6.9,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/football/top-stories/cristiano-ronaldo-scripts-history-matches-almost-90-year-world-record-for-most-headed-goals-in-football-with-brace-in-al-nassr-win/articleshow/136818440.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136819387,imgsize-654590.cms",
+            "size": "2093×1522",
+            "edge": 2093,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Cristiano Ronaldo equals almost 90-year record for most headed goals by player”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Cristiano Ronaldo equals almost 90-year record for most headed goals by player",
+          "files": [
+            "data/editions/2026-12-17-evening/sports/1/slide-1.jpg",
+            "data/editions/2026-12-17-evening/sports/1/slide-2.jpg",
+            "data/editions/2026-12-17-evening/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-17-evening/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-17-evening/sports/1/alt.json",
+          "caption": "data/editions/2026-12-17-evening/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Gauri Lankesh murder case: Bengaluru court a…\" looks like a story you already posted today (“Kerala High Court Paves Way For Release Of 'Anali' Web Series Allegedly Based On Koodathayi Murder Case”). Posting it would be a second post about the same thing.",
+    "INDIA: \"'Rajendra Pal Gautam Facing Attacks Because …\" — The headline keeps this as somebody’s account; India Today states it as fact: “Rahul Gandhi challenges opposition unity and comments on Rajendra Pal Gautam controversy”.",
+    "INTERNATIONAL: \"Djibouti says 19 rescued, 7 missing after oi…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Seven missing after fire breaks out on tanker off Djibouti's coast”.",
+    "SPORTS: \"Cristiano Ronaldo equals almost 90-year reco…\" has only ONE newsroom behind it.",
+    "Feeds that failed: indian-express: HTTP 429; gnews-nation: HTTP 429",
+    "7 of 8 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
