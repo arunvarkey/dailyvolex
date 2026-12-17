@@ -327,9 +327,9 @@
       "label": "WORLD",
       "stories": [
         {
-          "headline": "'Terrible for Republicans': Trump vetoes Epstein files Bill minutes before deadline",
-          "display": "'Terrible for Republicans': Trump vetoes Epstein files Bill minutes before deadline",
-          "original": "'Terrible for Republicans': Trump vetoes Epstein files Bill minutes before deadline",
+          "headline": "Trump vetoes new bill requiring release of Epstein files",
+          "display": "Trump vetoes new bill requiring release of Epstein files",
+          "original": "Trump vetoes new bill requiring release of Epstein files",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -344,7 +344,7 @@
                 "owner": "Bennett, Coleman & Co",
                 "funding": "conglomerate",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": true
@@ -368,7 +368,7 @@
                 "owner": "Thomson Reuters (Trust Principles)",
                 "funding": "trust",
                 "country": "GB",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -423,12 +423,13 @@
               }
             ],
             "notes": [
-              "The headline keeps this as somebody’s account; Business Standard states it as fact: “Trump vetoes Bill to compel US Justice dept to release more Epstein files”."
+              "The headline states this as fact; Times of India reports it as somebody’s claim: “'Terrible for Republicans': Trump vetoes Epstein files Bill minutes before deadline”.",
+              "Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2."
             ]
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "BBC News · Reuters · AP News",
+          "source": "Reuters",
           "sourceNames": [
             "BBC News",
             "Reuters",
@@ -465,9 +466,9 @@
           "unknownOwners": 0,
           "concentration": [],
           "shareReasons": [],
-          "link": "https://timesofindia.indiatimes.com/world/us/terrible-for-republicans-trump-vetoes-epstein-files-bill-minutes-before-deadline-house-to-challenge-it/articleshow/136809816.cms",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNGJ5NzVXNXB3bmw5RTA1a1pyUGRMODBtTWFValJnSGgwQlByM1p0bkJVWDVWd0VpWnJ6U2FZQ2phU3A4TTlzUXZjX0VOcXZMcHdPc2FrSUx4eTk5VGlhQXZDQV9ZTWdYTW5tbGZxTlFKWm45SWFfaUZRQkFEd1ZDLXBhY1BSV1MyWHBmY1dVLUF3Y1R4WVRNSzllT1I3NlB5UDRacjhHREc0UQ?oc=5",
           "summary": "The bill would have become a law compelling his administration to release more files connected to the late sex offender.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "The bill would have become a law compelling his administration to release more files connected to the late sex offender.",
             "No reason for the veto, announced just 20 minutes before the bill was set to become law, was immediately given.",
@@ -482,7 +483,6 @@
             ],
             [
               "Congress can still override the veto, which had overwhelming bipartisan support.",
-              "Ahead of the deadline, the US president had given little indication on whether he would sign or not, although earlier in December he described it as a \"lot of time wasted\" and that \"Congress has better things to do\".",
               "The justice department has repeatedly said that any Epstein-related documents that have been withheld were due to concerns over exposing victims' identities and violating attorney-client privilege."
             ]
           ],
@@ -528,14 +528,16 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'Terrible for Republicans': Trump vetoes Epstein files Bill minutes before deadline”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump vetoes new bill requiring release of Epstein files”. The card carries the photograph published with the report.",
+          "revised": 2,
+          "ours": "Trump vetoed a bill to release more Epstein files 20 minutes before it would have become law."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "'Terrible for Republicans': Trump vetoes Epstein files Bill minutes before deadline",
+          "story": "Trump vetoes new bill requiring release of Epstein files",
           "files": [
             "data/editions/2026-12-17-breaking-0531/world/1/slide-1.jpg",
             "data/editions/2026-12-17-breaking-0531/world/1/slide-2.jpg",
@@ -555,8 +557,10 @@
   ],
   "warnings": [
     "also carried by The Straits Times — not counted as corroboration.",
-    "\"'Terrible for Republicans': Trump vetoes Eps…\" — The headline keeps this as somebody’s account; Business Standard states it as fact: “Trump vetoes Bill to compel US Justice dept to release more Epstein files”.",
+    "\"Trump vetoes new bill requiring release of E…\" — The headline states this as fact; Times of India reports it as somebody’s claim: “'Terrible for Republicans': Trump vetoes Epstein files Bill minutes before deadline”.",
+    "\"Trump vetoes new bill requiring release of E…\" — Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "Feeds that failed: gnews-nation: HTTP 429; newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+  ],
+  "revisedAt": "2026-12-17T07:38:11.679Z"
 }

@@ -558,7 +558,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Indian-origin man shoots wife, teen daughter dead in California, dies by suicide”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Indian-origin man shoots wife, teen daughter dead in California, dies by suicide”. The card carries the photograph published with the report.",
+          "ours": "An Indian-origin man shot his wife and teenage daughter dead in California before killing himself.",
+          "revised": 1
         },
         {
           "headline": "Congress raises concerns over India-European Union Free Trade Agreement",
@@ -690,7 +692,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Congress raises concerns over India-European Union Free Trade Agreement”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Congress raises concerns over India-European Union Free Trade Agreement”. The card carries the photograph published with the report.",
+          "withdrawn": "A party's talk; the second newsroom tells a different story."
         },
         {
           "headline": "Sanjay Nishad’s party workers clash with UP police amid protest over SC status demand for fishermen",
@@ -763,7 +766,7 @@
           ],
           "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPTl9RcmdFaEF4WWc3Y2pYYjhDdGp6SEdQZjlaVFNaa3hNZmJya2xONG5FNjFWM1JuZFFxaGktN1FaaXhGVnlqbDRJT1dwd2RUWG1faEdDZDlxZ2VsdVdDTkxVaFBxWlRXdFBpSVFwckVBSG04VmlydjhRTnNFNEN1U1V3ZDhkcENrdFhYSGVYeFYzMzBjTDJEZjhIU3JuQ3JQNU1OVFlYZzhxbElqeWRucWZlRGQ2VVRwc0l1a1ZfTWYyVENTR3dDQWNVSk9sdVpjWktCbjVZN0VtUERNUGE3V0ZUTTduU19DdWIwYzhxdG1zbkkx0gH6AUFVX3lxTFAwWXlIX3BtWkpzal9WUFFfNERVODBLY1AxUDg4ZWZMakI1V24tNlFCMUFBcHNjYWZXanFnYXQ1a3pxY0RIWmVpV2lXdm40U2ZsMjBkMk9BcW1md3ZHWDZETnppNVNVRjBDLWg5QUE2VER5R3E0aXBKbkhJb2lyWEp2cVY3eGdUS2dKbFVDYklEWFlRWmpRSjExeWlrN1RMWGFlWnd6OHktZVRpZmZGWVZLcXBBN0RSb2pjYUFjZUZ6eGZRUDBpRmVaNVdGRXR6bnV3VmNrNzFiX1ZzWDRrMVVJOFdiTDN2Qnd5alV2YUNDdzNNZWpXNU5CYlE?oc=5",
           "summary": "Party workers attempted to break through police barricades as they marched towards the Assembly; Nishad Party president Sanjay Nishad was seen climbing a fire truck and mobilising supporters",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Party workers attempted to break through police barricades as they marched towards the Assembly; Nishad Party president Sanjay Nishad was seen climbing a fire truck and mobilising supporters",
             "Uttar Pradesh Fisheries Minister and Nishad Party president Sanjay Nishad, along with his supporters, marched towards the State Assembly in Lucknow on Thursday (December 17, 2026), demanding Scheduled Caste (SC) reservation for the Nishad community."
@@ -771,7 +774,6 @@
           "readFrom": "The Hindu",
           "more": [
             [
-              "The Congress had called the protest a drama in view of the upcoming Assembly polls to mislead the Nishad community.",
               "The Nishad Party has historically demanded Scheduled Caste status and reservation benefits for communities such as Nishad, Mallah, Kewat, Bind and Kashyap, arguing that their socio-economic conditions and traditional occupations warrant such recognition.",
               "The party joined hands with the BJP, seeking to pursue its demand through political representation and engagement with the ruling establishment."
             ]
@@ -808,7 +810,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sanjay Nishad’s party workers clash with UP police amid protest over SC status demand for fishermen”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sanjay Nishad’s party workers clash with UP police amid protest over SC status demand for fishermen”. The card carries the photograph published with the report.",
+          "revised": 2,
+          "ours": "Nishad Party workers, led by a UP minister, tried to break police barricades in Lucknow over SC status for fishermen."
         },
         {
           "headline": "Keralam: Cooperative, Home departments decide joint probe into frauds in societies",
@@ -914,21 +918,15 @@
           "section": "india",
           "tier": "notable",
           "score": 8.65,
-          "photo": {
-            "path": "work/photos/india/photo-india-5.jpg",
-            "credit": "Photo: India Today",
-            "license": "publisher",
-            "pageUrl": "https://www.indiatoday.in/india/kerala/story/kerala-cooperative-society-fraud-joint-investigation-251-cases-ptag-3062949-2026-12-17?utm_source=rss",
-            "query": "(the feed)",
-            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/minister-m-liju-130317443-16x9.png?VersionId=ar0R49VcHRKFJ7UXwcFypmXRZ8QyslG.",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Keralam: Cooperative, Home departments decide joint probe into frauds in societies”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Keralam: Cooperative, Home departments decide joint probe into frauds in societies”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "Keralam will investigate frauds found in 251 cooperative societies, with vigilance and police working together."
         },
         {
           "headline": "Supreme Court Asks BCI, NLU Consortium To Frame Policy On Mental Health Needs Of Law Students",
@@ -1071,7 +1069,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court Asks BCI, NLU Consortium To Frame Policy On Mental Health Needs Of Law Students”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court Asks BCI, NLU Consortium To Frame Policy On Mental Health Needs Of Law Students”. The card carries the photograph published with the report.",
+          "withdrawn": "The second newsroom tells a different story."
         },
         {
           "headline": "250 MGD raw water shortage in Delhi; CM Rekha Gupta seeks help, says expedite dam projects",
@@ -1191,7 +1190,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “250 MGD raw water shortage in Delhi; CM Rekha Gupta seeks help, says expedite dam projects”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “250 MGD raw water shortage in Delhi; CM Rekha Gupta seeks help, says expedite dam projects”. The card carries the photograph published with the report.",
+          "withdrawn": "A Chief Minister's appeal, talk."
         }
       ],
       "posts": [
@@ -1207,24 +1207,6 @@
           "cover": "data/editions/2026-12-17-midday/india/1/slide-1.jpg",
           "alts": "data/editions/2026-12-17-midday/india/1/alt.json",
           "caption": "data/editions/2026-12-17-midday/caption-india-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-2",
-          "story": "Congress raises concerns over India-European Union Free Trade Agreement",
-          "files": [
-            "data/editions/2026-12-17-midday/india/2/slide-1.jpg",
-            "data/editions/2026-12-17-midday/india/2/slide-2.jpg",
-            "data/editions/2026-12-17-midday/india/2/slide-3.jpg",
-            "data/editions/2026-12-17-midday/india/2/slide-4.jpg",
-            "data/editions/2026-12-17-midday/india/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-midday/india/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-midday/india/2/alt.json",
-          "caption": "data/editions/2026-12-17-midday/caption-india-2.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -1260,40 +1242,6 @@
           "cover": "data/editions/2026-12-17-midday/india/4/slide-1.jpg",
           "alts": "data/editions/2026-12-17-midday/india/4/alt.json",
           "caption": "data/editions/2026-12-17-midday/caption-india-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-5",
-          "story": "Supreme Court Asks BCI, NLU Consortium To Frame Policy On Mental Health Needs Of Law Students",
-          "files": [
-            "data/editions/2026-12-17-midday/india/5/slide-1.jpg",
-            "data/editions/2026-12-17-midday/india/5/slide-2.jpg",
-            "data/editions/2026-12-17-midday/india/5/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-midday/india/5/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-midday/india/5/alt.json",
-          "caption": "data/editions/2026-12-17-midday/caption-india-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-6",
-          "story": "250 MGD raw water shortage in Delhi; CM Rekha Gupta seeks help, says expedite dam projects",
-          "files": [
-            "data/editions/2026-12-17-midday/india/6/slide-1.jpg",
-            "data/editions/2026-12-17-midday/india/6/slide-2.jpg",
-            "data/editions/2026-12-17-midday/india/6/slide-3.jpg",
-            "data/editions/2026-12-17-midday/india/6/slide-4.jpg",
-            "data/editions/2026-12-17-midday/india/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-midday/india/6/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-midday/india/6/alt.json",
-          "caption": "data/editions/2026-12-17-midday/caption-india-6.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -1436,7 +1384,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US House approves short-term extension of controversial spy authority”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US House approves short-term extension of controversial spy authority”. The card carries the photograph published with the report.",
+          "ours": "The US House voted to extend a foreign surveillance law until June 2027 to give time for reform.",
+          "revised": 1
         },
         {
           "headline": "Security Council continues to be in deadlock over next UN chief",
@@ -1502,7 +1452,7 @@
           "shareReasons": [],
           "link": "https://www.dw.com/en/security-council-continues-to-be-in-deadlock-over-next-un-chief/a-80246496?maca=en-rss-en-world-4025-rdf",
           "summary": "The UN Security Council could not agree on a candidate to lead the United Nations for an 11th time.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "The UN Security Council could not agree on a candidate to lead the United Nations for an 11th time.",
             "The clock is ticking for Council members to prevent a vacuum as Secretary-General Antonio Guterres leaves in two weeks.",
@@ -1517,7 +1467,6 @@
             ],
             [
               "None of the seven candidates in the run have secured the backing of Britain, China, France, Russia and the United States, the five veto-wielding permanent members of the Council.",
-              "Nusseibeh was next with eight positive votes, reports said.",
               "There is pressure on the UN to choose a woman as the body has not been led by a woman in its 81-year history."
             ]
           ],
@@ -1553,7 +1502,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Security Council continues to be in deadlock over next UN chief”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Security Council continues to be in deadlock over next UN chief”. The card carries the photograph published with the report.",
+          "revised": 2,
+          "ours": "The UN Security Council failed for an 11th time to agree on the next Secretary-General, with two weeks left."
         },
         {
           "headline": "Trump administration ending temporary deportation protections for Sudanese nationals",
@@ -1635,8 +1586,7 @@
           "summary": "The U.S. Department of Homeland Security (DHS) said on Wednesday that it was terminating temporary protected status (TPS) for Sudan, effective on Feb. 16, 2027.",
           "summaryFrom": "article",
           "details": [
-            "The U.S. Department of Homeland Security (DHS) said on Wednesday that it was terminating temporary protected status (TPS) for Sudan, effective on Feb. 16, 2027.",
-            "\"TPS was designed to be temporary, but has instead come to be used as a de facto amnesty program,\" Homeland Security Secretary Markwayne Mullin said in a written statement."
+            "The U.S. Department of Homeland Security (DHS) said on Wednesday that it was terminating temporary protected status (TPS) for Sudan, effective on Feb. 16, 2027."
           ],
           "readFrom": "CBC",
           "more": [
@@ -1681,7 +1631,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump administration ending temporary deportation protections for Sudanese nationals”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump administration ending temporary deportation protections for Sudanese nationals”. The card carries the photograph published with the report.",
+          "revised": 2,
+          "ours": "Sudanese nationals will lose their protection from deportation in 2027, when their temporary status ends."
         },
         {
           "headline": "US National Park Service will now allow guns in visitor centres, other public building areas",
@@ -1747,17 +1699,15 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.straitstimes.com/world/united-states/us-national-park-service-will-now-allow-guns-in-visitor-centres-other-public-building-areas",
-          "summary": "Some parks advocates called on the service to reconsider the change and criticised the roll-out.",
-          "summaryFrom": "standfirst",
+          "summary": "The service said the change takes effect immediately and will bring its policies into alignment with an opinion issued earlier in 2026 by the US Department of Justice’s Office of Legal Counsel.",
+          "summaryFrom": "article",
           "details": [
-            "Some parks advocates called on the service to reconsider the change and criticised the roll-out.",
             "The service said the change takes effect immediately and will bring its policies into alignment with an opinion issued earlier in 2026 by the US Department of Justice’s Office of Legal Counsel.",
             "It represents a new expansion of gun rights in national parks, where firearms possession was generally not allowed until a 2010 law change that allowed guns in parks and refuges as long as they were allowed by state law."
           ],
           "readFrom": "The Straits Times",
           "more": [
             [
-              "The change raises questions about implementation as well as conflicting laws and regulations, said Emily Thompson, executive director of the Coalition to Protect America’s National Parks.",
               "The park service said park visitors must continue to follow all applicable federal, state and local firearms laws, including any permit requirements.",
               "Visitors are still not allowed to use or discharge a firearm in a national park unless specifically authorised by law, the park service said."
             ]
@@ -1795,7 +1745,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US National Park Service will now allow guns in visitor centres, other public building areas”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US National Park Service will now allow guns in visitor centres, other public building areas”. The card carries the photograph published with the report.",
+          "revised": 2,
+          "ours": "Visitors to US national parks may now carry guns inside visitor centres if state and federal laws allow it."
         }
       ],
       "posts": [
@@ -1980,7 +1932,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “The key questions US Commerce Secretary Lutnick could face over Nvidia scandal”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “The key questions US Commerce Secretary Lutnick could face over Nvidia scandal”. The card carries the photograph published with the report.",
+          "withdrawn": "A preview of a hearing."
         },
         {
           "headline": "Canada to introduce 14-day visa processing for selected business visitors from India",
@@ -2090,58 +2043,20 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Canada to introduce 14-day visa processing for selected business visitors from India”."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Canada to introduce 14-day visa processing for selected business visitors from India”.",
+          "withdrawn": "Only one newsroom group."
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "business-1",
-          "story": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
-          "files": [
-            "data/editions/2026-12-17-midday/business/1/slide-1.jpg",
-            "data/editions/2026-12-17-midday/business/1/slide-2.jpg",
-            "data/editions/2026-12-17-midday/business/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-midday/business/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-midday/business/1/alt.json",
-          "caption": "data/editions/2026-12-17-midday/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "business-2",
-          "story": "Canada to introduce 14-day visa processing for selected business visitors from India",
-          "files": [
-            "data/editions/2026-12-17-midday/business/2/slide-1.jpg",
-            "data/editions/2026-12-17-midday/business/2/slide-2.jpg",
-            "data/editions/2026-12-17-midday/business/2/slide-3.jpg",
-            "data/editions/2026-12-17-midday/business/2/slide-4.jpg",
-            "data/editions/2026-12-17-midday/business/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-17-midday/business/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-17-midday/business/2/alt.json",
-          "caption": "data/editions/2026-12-17-midday/caption-business-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
     "INDIA: \"Sanjay Nishad’s party workers clash with UP …\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Nishad Party chief Sanjay Nishad, supporters stage protest in Lucknow”.",
     "INDIA: \"Keralam: Cooperative, Home departments decid…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Keralam orders joint probe into fraud in 251 cooperative societies”.",
-    "INDIA: also carried by Live Law — not counted as corroboration.",
-    "INDIA: \"Supreme Court Asks BCI, NLU Consortium To Fr…\" — LiveLaw and Live Law carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "INDIA: \"Supreme Court Asks BCI, NLU Consortium To Fr…\" looks like a story you already posted today (“Security cover has become status symbol, someday court needs to lay down guidelines: Supreme Court”). Posting it would be a second post about the same thing.",
-    "INDIA: \"250 MGD raw water shortage in Delhi; CM Rekh…\" — The headline keeps this as somebody’s account; The Tribune states it as fact: “Delhi seeks more water allocation, pushes for faster dam projects”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: the only picture any outlet offered is 620×349 — smaller than the card, so it will look soft.",
-    "BUSINESS: \"The key questions US Commerce Secretary Lutn…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “US Trade Secretary Lutnick To Face Hostile Senate Seeking Answers On Nvidia”.",
-    "BUSINESS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: reuters-world: HTTP 429; gnews-india: HTTP 429; gnews-wire: HTTP 429; gnews-entertainment: HTTP 429",
-    "11 of 12 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "6 of 7 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ],
+  "revisedAt": "2026-12-17T07:39:11.242Z"
 }
