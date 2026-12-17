@@ -8841,6 +8841,31 @@ ok('and the word above the headline follows the desk',
     return off && left === 'india-1,india-2,india-1-clip' && !e.sections[0].stories[0].withdrawn && notACard
       && w.sections[0].posts.map(p => p.id).join() === 'india-2';
   })());
+  /* 2026-12-17: the Kolkata fire's film came at 9:26, its story in the
+     morning's list (not posted) and the app showing the midday one. */
+  ok('a story from an earlier list today is carried to the end of its desk in the list shown, and withdrawn where it was', (() => {
+    const from = make(), to = make(); to.id = '2026-12-07-roundabout';
+    to.sections[0].stories.push({ ...story, display: 'Third', headline: 'Third' });
+    const before = JSON.stringify([from, to]);
+    const c = E3.carryInto(to, from, 'india-2', { now: new Date('2026-12-17T10:31:00Z') });
+    const sec = c.edition.sections[0], st = sec.stories[c.n - 1], left = c.from.sections[0];
+    return c.post === 'india-4' && c.section === 'india' && c.n === 4 && st.display === other.display
+      && st.carriedFrom === '2026-12-07-evening india-2' && !st.withdrawn && st.addedAt === '2026-12-17T10:31:00.000Z'
+      && c.edition.toppedAt === '2026-12-17T10:31:00.000Z'
+      // Nothing already in the list shown is moved; the cards are drawn by the caller.
+      && sec.stories.slice(0, 3).map(s => s.display).join('|') === to.sections[0].stories.map(s => s.display).join('|')
+      && sec.posts.length === to.sections[0].posts.length
+      && left.stories.find(s => s.display === other.display)?.withdrawn === 'Carried into 2026-12-07-roundabout as india-4'
+      && !left.posts.some(p => p.id === 'india-2') && left.posts.some(p => p.id === 'india-1')
+      && JSON.stringify([from, to]) === before;
+  })());
+  ok('a post not on offer in that list is not carried, and says so', (() => {
+    const gone = make(); E3.withdraw(gone, 'india-2', 'talk');
+    const no = f => { try { f(); return ''; } catch (e) { return e.message; } };
+    return /no post india-9 in 2026-12-07-evening/.test(no(() => E3.carryInto(make(), make(), 'india-9')))
+      && /no post india-2/.test(no(() => E3.carryInto(make(), gone, 'india-2')))
+      && /no post india-1-clip/.test(no(() => E3.carryInto(make(), make(), 'india-1-clip')));
+  })());
   ok('“/remove india-3-clip” names the Reel, not the story under it; asked of a Reel’s cards, it says how to ask',
     JSON.stringify(R3.asked('/remove india-3-clip')) === '{"what":"remove","post":"india-3-clip","why":""}'
     && R3.asked('/Remove India-3-clip-2 not news').post === 'india-3-clip-2'

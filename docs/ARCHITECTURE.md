@@ -2274,6 +2274,27 @@ is built, tested when it is, and written up here when it lands.
     Whether it becomes a Reel the owner can ask for is the owner's
     judgement of the trial.
 
+43. **A Reel link finds its story in today's earlier lists (2026-12-17).**
+    At 9:26 the owner shared a film of the Kolkata fire. The fire was in
+    that morning's list, not posted, but the app showed the midday list,
+    so the answer was "no story on offer is about this post". The news
+    search did not help either: it searched for the words of the post,
+    which were about an older fire, and Google News did not answer. The
+    owner: "This is news the person who gives the first reel is the
+    winner". The Reel was made an hour late, by hand.
+    Now, when no story in the list shown matches, today's other lists
+    (regular and breaking, never the round-up) are searched by the same
+    word match (`earlierToday`, clip.mjs). A post there that is not
+    withdrawn, posted or lined up is carried to the end of its desk in
+    the list shown (`carryInto`, lib/edition.mjs), so nothing there is
+    renumbered and a lined-up approval still means what it meant. Its
+    cards are redrawn from the picture already on its own first card,
+    not looked up again, so a picture taken off stays off. Its copy in
+    the earlier list is withdrawn, saying where it went, so it is never
+    offered twice, and revise.yml publishes that list too. This is
+    checked before the news is searched: the story already read is the
+    surer one, and the quicker.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

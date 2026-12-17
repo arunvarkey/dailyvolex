@@ -169,10 +169,16 @@ jobs:
         run: |
           MADE=$(node -e 'try { const r = require("./work/revise.json"); if (r.changed && r.edition) console.log(r.edition) } catch {}')
           if [ -n "$MADE" ] && printf '%s' "$MADE" | grep -qE '^[A-Za-z0-9_.-]+$'; then EDITION="$MADE"; fi
+          # A Reel's story carried from an earlier list of today is withdrawn
+          # there (lib/edition.mjs, carryInto): that list is published too,
+          # checked letter by letter as the other is.
+          FROM=$(node -e 'try { const r = require("./work/revise.json"); if (r.changed && r.carriedFrom) console.log(r.carriedFrom) } catch {}')
+          ALSO=()
+          if [ -n "$FROM" ] && printf '%s' "$FROM" | grep -qE '^[A-Za-z0-9_.-]+$'; then ALSO=("data/editions/$FROM"); fi
           # A Reel's story found in the news is added to the edition the app
           # shows (automation/revise.mjs, findStory): the record of what was
           # offered and the phone's pointers change with it.
-          automation/push-data.sh "Changed at the owner's word" "data/editions/$EDITION" \
+          automation/push-data.sh "Changed at the owner's word" "data/editions/$EDITION" "${ALSO[@]}" \
             data/offered.json data/today.json data/latest.json
 
       - name: List the open offers

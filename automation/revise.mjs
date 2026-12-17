@@ -15,10 +15,11 @@
  */
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
-import { load, saveInPlace, validate, dirFor, withdraw, takeOffReel } from './lib/edition.mjs';
+import { load, saveInPlace, validate, dirFor, withdraw, takeOffReel, carryInto } from './lib/edition.mjs';
 import { isClipId } from './lib/clip.mjs';
 import { asked, find, whyNot, addMore, passPicture, noPicture, stamp, whoToRead } from './lib/revise.mjs';
 import { readStory, readStories, pagesFromFixtures } from './lib/reading.mjs';
@@ -58,6 +59,37 @@ async function findStory(text, editionId) {
   execFileSync(process.execPath, [join(HERE, 'render.mjs'), '--ratio', '4:5', '--edition', editionId], quietly);
   execFileSync(process.execPath, [join(HERE, 'caption.mjs'), '--all', '--edition', editionId, '--in-place'], quietly);
   return found;
+}
+
+/* A story from an earlier list of today, carried into the list the app
+   shows for its Reel (lib/edition.mjs, carryInto): its cards drawn again
+   in the new place from the picture already on its own first card — not
+   looked up again — and both lists saved, captioned and checked. */
+async function carryStory(fromId, postId, toId) {
+  const from = await load(ROOT, fromId), to = await load(ROOT, toId);
+  const was = find(from, postId);
+  const c = carryInto(to, from, postId);
+  const section = c.edition.sections.find(s => s.id === c.section);
+  const story = section.stories[c.n - 1];
+  const lead = was.post.files?.[0] ? join(ROOT, was.post.files[0]) : null;
+  if (story.photo && lead && existsSync(lead)) {
+    const path = `work/photos/${c.section}/carried-${fromId}-${postId}.jpg`;
+    await mkdir(join(ROOT, 'work/photos', c.section), { recursive: true });
+    execFileSync('convert', [lead, '-crop', '1080x756+0+0', '+repage', '-quality', '95', join(ROOT, path)]);
+    story.photo = { ...story.photo, path };
+  } else delete story.photo;
+  stamp(c.edition, story);
+  const { server, port } = await serve(ROOT);
+  try { await drawPost(c.edition, section, story, c.n, { port, opts: renderOptions() }); }
+  finally { server.close(); }
+  await saveInPlace(ROOT, c.edition);
+  await saveInPlace(ROOT, c.from);
+  for (const e of [toId, fromId]) {
+    execFileSync(process.execPath, [join(HERE, 'caption.mjs'), '--all', '--edition', e, '--in-place'], { stdio: 'ignore' });
+    const wrong = validate(await load(ROOT, e));
+    if (wrong.length) throw new Error(`${e} is not fit to offer after the carry:\n  ${wrong.join('\n  ')}`);
+  }
+  return { post: c.post, from: fromId };
 }
 
 async function answer(result) {
@@ -133,7 +165,8 @@ export async function main() {
   if (ask.what === 'reel') {
     const { reelFromLink } = await import('./clip.mjs');
     return answer(await reelFromLink(ROOT, ask, { held, posted, clipFile: arg('clip-file'), text: arg('post-text'),
-      find: FLAGGED('no-find') ? null : (text, editionId) => findStory(text, editionId) }));
+      find: FLAGGED('no-find') ? null : (text, editionId) => findStory(text, editionId),
+      carry: (fromId, postId, toId) => carryStory(fromId, postId, toId) }));
   }
   const edition = await load(ROOT, id);
   if (ask.post === 'all') return answer(await moreOfAll(edition, { held, posted }));

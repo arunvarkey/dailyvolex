@@ -12,7 +12,7 @@
  *   node automation/test-clip.mjs
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, cpSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -266,6 +266,61 @@ if (clip) {
     && /full screen/.test(said.said || ''), (said.said || '').slice(0, 300));
   ok('the edition is still fit to offer, with the story found', validate(after).length === 0, validate(after).join('; '));
   writeFileSync(file, kept);
+  for (const [f, text] of keptPointers) writeFileSync(join(ROOT, f), text);
+}
+
+/* ── …and a post whose story is in an earlier list of today ────────
+   2026-12-17: the Kolkata fire's film came at 9:26; the fire was in that
+   morning's list, not posted, and the app showed the midday one. "This is
+   news — the person who gives the first reel is the winner." Here the
+   earlier list is the sample copied under another name of the same day,
+   and the list shown has lost its last story on one desk. */
+{
+  const kept = readFileSync(file, 'utf8');
+  const keptPointers = ['data/today.json', 'data/latest.json', 'data/ledger.json'].map(f => [f, readFileSync(join(ROOT, f), 'utf8')]);
+  writeFileSync(join(ROOT, 'data/ledger.json'), JSON.stringify({ posted: [] }, null, 2) + '\n');
+  const day = id.slice(0, 10);
+  // A name of the same day that no real list has: the real lists may sit beside the sample.
+  const earlierId = `${day}-earlier-test`;
+  rmSync(join(ROOT, 'data/editions', earlierId), { recursive: true, force: true });
+  cpSync(join(ROOT, 'data/editions', id), join(ROOT, 'data/editions', earlierId), { recursive: true });
+  writeFileSync(join(ROOT, 'data/editions', earlierId, 'edition.json'),
+    kept.split(`editions/${id}/`).join(`editions/${earlierId}/`).replace(`"id": "${id}"`, `"id": "${earlierId}"`));
+  // The list shown without the last story of a desk whose last story has cards and no Reel.
+  const shown = read();
+  const sec = shown.sections.find(s => { const st = s.stories[s.stories.length - 1];
+    const p = (s.posts || []).find(x => x.id === `${s.id}-${s.stories.length}` && x.kind === 'carousel');
+    return st && !st.withdrawn && p && p.story === (st.display || st.headline) && !(s.posts || []).some(x => x.of === p.id); });
+  ok('the sample has a desk whose last story has its cards', !!sec);
+  if (sec) {
+    const n = sec.stories.length, postAt = `${sec.id}-${n}`;
+    const st = sec.stories.pop();
+    sec.posts = sec.posts.filter(p => p.id !== postAt);
+    writeFileSync(file, JSON.stringify(shown, null, 2) + '\n');
+    writeFileSync(join(ROOT, 'work/reel-words.txt'), '/reel https://x.com/someone/status/2133475749445218335', 'utf8');
+    const r = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/reel-words.txt', '--clip-file', 'work/test-clip.mp4',
+      '--post-text', `Just now: ${st.display || st.headline}`, '--out', 'work/revise-reel.json', '--fixtures']);
+    const said = (() => { try { return JSON.parse(readFileSync(join(ROOT, 'work/revise-reel.json'), 'utf8')); } catch { return {}; } })();
+    const after = read(), there = JSON.parse(readFileSync(join(ROOT, 'data/editions', earlierId, 'edition.json'), 'utf8'));
+    const s2 = after.sections.find(s => s.id === sec.id);
+    const back = s2.stories[n - 1], cards = (s2.posts || []).find(p => p.id === postAt && p.kind === 'carousel');
+    const reel = (s2.posts || []).find(p => p.id === `${postAt}-clip`);
+    ok('a post whose story is in an earlier list of today has it carried into the list shown, with its cards, and the Reel made',
+      r.status === 0 && said.changed === true && said.post === postAt && said.carriedFrom === earlierId && !said.found
+      && back?.carriedFrom === `${earlierId} ${postAt}` && !!cards && cards.files.length >= 2
+      && cards.files.every(f => f.includes(`editions/${id}/`) && existsSync(join(ROOT, f)))
+      && !!reel && reel.of === postAt && existsSync(join(ROOT, reel.files[0])),
+      (r.stderr || said.said || '').slice(-400));
+    ok('and it is withdrawn from the earlier list, saying where it went, so it is never offered twice',
+      there.sections.find(s => s.id === sec.id)?.stories[n - 1]?.withdrawn === `Carried into ${id} as ${postAt}`
+      && !there.sections.find(s => s.id === sec.id).posts.some(p => p.id === postAt));
+    ok('the owner is told where it came from', /was in an earlier list today \(`[a-z]+-\d+`, not posted\), so it is carried into your list as `/.test(said.said || '')
+      && /A Reel is made from the clip/.test(said.said || ''), (said.said || '').slice(0, 300));
+    ok('both lists are fit to offer', validate(after).length === 0 && validate(there).length === 0,
+      [...validate(after), ...validate(there)].join('; '));
+  }
+  writeFileSync(file, kept);
+  rmSync(join(ROOT, 'data/editions', earlierId), { recursive: true, force: true });
   for (const [f, text] of keptPointers) writeFileSync(join(ROOT, f), text);
 }
 

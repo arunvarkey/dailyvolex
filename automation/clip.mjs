@@ -20,11 +20,11 @@
  * is broken.
  */
 
-import { readFile, writeFile, mkdir, stat, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, stat, rm, readdir } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { attachPost, saveInPlace, validate, load, dirFor } from './lib/edition.mjs';
-import { find } from './lib/revise.mjs';
+import { find, whyNot } from './lib/revise.mjs';
 import { askX } from './lib/embed.mjs';
 import { whoseIs } from './lib/footage.mjs';
 import { pickClip, pickFile, postNumber, boxFor, frameQuery, linesAt, clipArgs, fullArgs, coverArgs, clipCaption, creditFor,
@@ -263,6 +263,31 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
       + 'watch it with the sound on, and approve it by that name if it is right' };
 }
 
+/* Today's other lists — the regular ones the app no longer shows, and any
+   breaking story that has dropped off it — as what each still offers:
+   posts that are neither withdrawn, gone out nor lined up. Not the
+   round-up or a correction: they are not added to. `shown` are the ids
+   the app shows, which are looked at already. */
+export async function earlierToday(root, today, shown = [], { held = [], posted = [] } = {}) {
+  const day = String(today?.regular?.id || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return [];
+  let names = [];
+  try { names = await readdir(join(root, 'data/editions')); } catch { return []; }
+  const out = [];
+  for (const id of names.filter(n => n.startsWith(day) && !shown.includes(n)).sort()) {
+    let e; try { e = await load(root, id); } catch { continue; }
+    if (e.kind !== 'daily' && e.kind !== 'breaking') continue;
+    for (const sec of e.sections || []) for (const p of sec.posts || []) {
+      if (p.kind !== 'carousel') continue;
+      const st = (sec.stories || []).find(x => (x.display || x.headline) === p.story && !x.withdrawn);
+      if (!st || whyNot(e, p.id, { held, posted })) continue;
+      out.push({ edition: e.id, post: p.id, headline: st.display || st.headline,
+        titles: (st.framing?.versions || []).map(v => v.title).filter(Boolean) });
+    }
+  }
+  return out;
+}
+
 /* A Reel from a post on X the owner shared by its link (`/reel <link>`).
  *
  * The post is asked of X: whose it is, what it says, whether it holds a
@@ -274,7 +299,7 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
  * report, and the Reel goes under a newsroom's headline or not at all.
  * Then it is made exactly as from a story's own clip (makeClip).
  */
-export async function reelFromLink(root, ask, { held = [], posted = [], clipFile = null, fetchImpl, now = Date.now(), text = null, find = null } = {}) {
+export async function reelFromLink(root, ask, { held = [], posted = [], clipFile = null, fetchImpl, now = Date.now(), text = null, find = null, carry = null } = {}) {
   const no = said => ({ changed: false, said, what: 'reel', post: ask.post || null });
   let by = '', words = text || '', video = true, seconds = null;
   if (!clipFile) {
@@ -302,12 +327,25 @@ export async function reelFromLink(root, ask, { held = [], posted = [], clipFile
   };
   let { today, editions, offered } = await onOffer();
 
-  let target = null, found = null;
+  let target = null, found = null, carried = null;
   if (ask.post) {
     target = offered.find(o => o.post === ask.post && o.edition === today.regular?.id) || offered.find(o => o.post === ask.post);
     if (!target) return no(`there is no post ${ask.post} on offer in the list your app shows`);
   } else {
     target = storyForPost(words, offered, keyWords);
+    /* None in the list the app shows: today's earlier lists, before the
+       news is searched (2026-12-17 — the Kolkata fire was in the morning's
+       list, not posted, when its film came at 9:26). A post there that has
+       not gone out and is not lined up is carried into the list shown. */
+    if (!target && carry && today.regular?.id) {
+      const earlier = await earlierToday(root, today, editions.map(e => e.id), { held, posted });
+      const hit = storyForPost(words, earlier, keyWords);
+      if (hit) {
+        carried = { ...(await carry(hit.edition, hit.post, today.regular.id)), was: hit.post };
+        ({ today, editions, offered } = await onOffer());
+        target = offered.find(o => o.edition === today.regular?.id && o.post === carried.post) || null;
+      }
+    }
     /* None on offer: the newsrooms are asked (lib/findstory.mjs, and
        automation/shortlist.mjs --find). A story two of them reported, that
        clears every rule an hour's news does, is added to the edition the
@@ -344,11 +382,15 @@ export async function reelFromLink(root, ask, { held = [], posted = [], clipFile
   // of it, as a post of its own like any other.
   const added = found?.headline
     ? `the story was not on offer, so the news was searched — “${target.headline}”, reported by ${found.newsrooms || 2} newsrooms, `
-      + `is added to your list as \`${target.post}\`, with its cards. ` : '';
+      + `is added to your list as \`${target.post}\`, with its cards. `
+    : carried ? `“${target.headline}” was in an earlier list today (\`${carried.was}\`, not posted), so it is carried into your list `
+      + `as \`${target.post}\`, with its cards. ` : '';
+  // Which earlier list it left, so the workflow publishes that one too.
+  const from = carried ? { carriedFrom: carried.from } : {};
   if (added && !done.changed)
-    return { changed: true, what: 'reel', edition: edition.id, post: target.post, found: true,
+    return { changed: true, what: 'reel', edition: edition.id, post: target.post, ...(found?.headline ? { found: true } : from),
       said: `${added}No Reel was made of it: ${done.said}` };
-  return { ...done, what: 'reel', edition: edition.id, post: target.post, ...(added ? { found: true } : {}),
+  return { ...done, what: 'reel', edition: edition.id, post: target.post, ...(found?.headline ? { found: true } : from),
     said: !done.changed ? done.said
       : added ? `${added}${done.said.replace(/^a Reel is made/, 'A Reel is made')}`
       : done.said.replace(/^a Reel is made/, `a Reel is made for “${target.headline}”`) };

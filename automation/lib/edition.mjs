@@ -311,6 +311,33 @@ export function attachPost(edition, sectionId, post) {
   return section;
 }
 
+/* A story from an earlier list of the same day, carried into the list the
+ * app shows. On 2026-12-17 the owner shared a film of the Kolkata fire for
+ * a Reel at 9:26: the fire was in that morning's list, not posted, but the
+ * app showed the midday list, so "no story on offer is about this post".
+ * "This is news — the person who gives the first reel is the winner."
+ *
+ * The story is added on the END of its desk in `to` (topUp: nothing there
+ * is renumbered), marked with where it came from, and withdrawn from `from`
+ * saying where it went, so it is never offered twice. Its cards are not
+ * drawn here. Pure: both editions come back new.
+ */
+export function carryInto(to, from, postId, { now = new Date() } = {}) {
+  const section = (from?.sections || []).find(s => (s.posts || []).some(p => p.id === postId && p.kind === 'carousel'));
+  if (!section) throw new Error(`there is no post ${postId} in ${from?.id || 'that list'}`);
+  const post = section.posts.find(p => p.id === postId && p.kind === 'carousel');
+  const story = (section.stories || []).find(st => (st.display || st.headline) === post.story);
+  if (!story || story.withdrawn) throw new Error(`${postId} is not on offer in ${from.id}`);
+  const copy = JSON.parse(JSON.stringify(story));
+  delete copy.withdrawn;
+  copy.carriedFrom = `${from.id} ${postId}`;
+  const { edition } = topUp(to, [{ id: section.id, label: section.label, stories: [copy] }], { now });
+  const n = edition.sections.find(s => s.id === section.id).stories.length;
+  const left = JSON.parse(JSON.stringify(from));
+  withdraw(left, postId, `Carried into ${to.id} as ${section.id}-${n}`);
+  return { edition, from: left, section: section.id, n, post: `${section.id}-${n}` };
+}
+
 /* Take one Reel off offer, and nothing else: its story and cards stay, and
    so does any other Reel of it. True if it was there. */
 export function takeOffReel(edition, clipId) {
