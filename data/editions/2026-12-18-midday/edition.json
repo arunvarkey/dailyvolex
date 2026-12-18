@@ -1499,7 +1499,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Judge releases 15-year-old girl arrested after NYC subway beating that killed Liang Jiecai”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Judge releases 15-year-old girl arrested after NYC subway beating that killed Liang Jiecai”. The card carries the photograph published with the report.",
+          "ours": "A Brooklyn judge sent the 15-year-old girl charged after the subway killing of chef Jacky Liang home to her mother.",
+          "revised": 1
         },
         {
           "headline": "Move High Court: Supreme Court on request for probe into fire at office of West Bengal's Chief Electoral Officer",
@@ -1593,21 +1595,15 @@
           "tier": "significant",
           "score": 11.2,
           "addedAt": "2026-12-18T08:32:06.877Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-10.jpg",
-            "credit": "Photo: LiveLaw",
-            "license": "publisher",
-            "pageUrl": "https://www.livelaw.in/top-stories/west-bengal-ceo-office-fire-supreme-court-refuses-prashant-bhushans-oral-plea-seeking-inquiry-asks-him-to-move-high-court-563160",
-            "query": "(the feed)",
-            "url": "https://www.livelaw.in/h-upload/2026/12/18/718167-bengal-ceo-office-fire-and-sc.webp",
-            "size": "1500×844",
-            "edge": 1500,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Move High Court: Supreme Court on request for probe into fire at office of West Bengal's Chief Electoral Officer”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Move High Court: Supreme Court on request for probe into fire at office of West Bengal's Chief Electoral Officer”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "The Supreme Court asked Prashant Bhushan to file a petition in the High Court in Calcutta for an inquiry into the fire at the Chief Electoral Officer's office."
         },
         {
           "headline": "Supreme Court agrees to hear plea challenging UGC panel’s terms of reference on equity regulations",
@@ -1748,7 +1744,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court agrees to hear plea challenging UGC panel’s terms of reference on equity regulations”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court agrees to hear plea challenging UGC panel’s terms of reference on equity regulations”. The card carries the photograph published with the report.",
+          "withdrawn": "A plea the court has only agreed to hear."
         }
       ],
       "posts": [
@@ -1870,24 +1867,6 @@
           "cover": "data/editions/2026-12-18-midday/india/9/slide-1.jpg",
           "alts": "data/editions/2026-12-18-midday/india/9/alt.json",
           "caption": "data/editions/2026-12-18-midday/caption-india-9.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-10",
-          "story": "Supreme Court agrees to hear plea challenging UGC panel’s terms of reference on equity regulations",
-          "files": [
-            "data/editions/2026-12-18-midday/india/10/slide-1.jpg",
-            "data/editions/2026-12-18-midday/india/10/slide-2.jpg",
-            "data/editions/2026-12-18-midday/india/10/slide-3.jpg",
-            "data/editions/2026-12-18-midday/india/10/slide-4.jpg",
-            "data/editions/2026-12-18-midday/india/10/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-midday/india/10/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-midday/india/10/alt.json",
-          "caption": "data/editions/2026-12-18-midday/caption-india-10.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -2385,7 +2364,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Elizabeth Holmes seeks to overturn fraud conviction saying evidence was concealed”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Elizabeth Holmes seeks to overturn fraud conviction saying evidence was concealed”. The card carries the photograph published with the report.",
+          "withdrawn": "One side's motion, just filed."
         },
         {
           "headline": "Ukraine strikes Russian bridge to Crimea, Moscow-installed official says",
@@ -2521,7 +2501,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ukraine strikes Russian bridge to Crimea, Moscow-installed official says”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ukraine strikes Russian bridge to Crimea, Moscow-installed official says”. The card carries the photograph published with the report.",
+          "withdrawn": "One side's claim, not yet confirmed."
         },
         {
           "headline": "Yen firms as BOJ delivers expected hike, dollar eyes best run since 2023",
@@ -2627,63 +2608,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Yen firms as BOJ delivers expected hike, dollar eyes best run since 2023”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Yen firms as BOJ delivers expected hike, dollar eyes best run since 2023”. The card carries the photograph published with the report.",
+          "withdrawn": "Lines written before the rate decision; stale."
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "world-4",
-          "story": "Elizabeth Holmes seeks to overturn fraud conviction saying evidence was concealed",
-          "files": [
-            "data/editions/2026-12-18-midday/world/4/slide-1.jpg",
-            "data/editions/2026-12-18-midday/world/4/slide-2.jpg",
-            "data/editions/2026-12-18-midday/world/4/slide-3.jpg",
-            "data/editions/2026-12-18-midday/world/4/slide-4.jpg",
-            "data/editions/2026-12-18-midday/world/4/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-midday/world/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-midday/world/4/alt.json",
-          "caption": "data/editions/2026-12-18-midday/caption-world-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-5",
-          "story": "Ukraine strikes Russian bridge to Crimea, Moscow-installed official says",
-          "files": [
-            "data/editions/2026-12-18-midday/world/5/slide-1.jpg",
-            "data/editions/2026-12-18-midday/world/5/slide-2.jpg",
-            "data/editions/2026-12-18-midday/world/5/slide-3.jpg",
-            "data/editions/2026-12-18-midday/world/5/slide-4.jpg",
-            "data/editions/2026-12-18-midday/world/5/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-midday/world/5/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-midday/world/5/alt.json",
-          "caption": "data/editions/2026-12-18-midday/caption-world-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-6",
-          "story": "Yen firms as BOJ delivers expected hike, dollar eyes best run since 2023",
-          "files": [
-            "data/editions/2026-12-18-midday/world/6/slide-1.jpg",
-            "data/editions/2026-12-18-midday/world/6/slide-2.jpg",
-            "data/editions/2026-12-18-midday/world/6/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-midday/world/6/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-midday/world/6/alt.json",
-          "caption": "data/editions/2026-12-18-midday/caption-world-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "business",
@@ -2884,7 +2813,7 @@
           "passOn": true,
           "link": "https://www.thehindu.com/business/Industry/mercedes-benz-cuts-imported-car-prices-by-upto-65-lakh-following-indiaeu-fta/article71830338.ece",
           "summary": "Revised prices will be effective from Friday (December 18, 2026), subject to future adjustments based on prevailing forex and market conditions",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Revised prices will be effective from Friday (December 18, 2026), subject to future adjustments based on prevailing forex and market conditions",
             "Mercedes-Benz India has announced significant price reductions in the range of ₹7.5 lakh to ₹65 lakh across eligible Completely Built Unit (CBU) models to extend anticipated benefits associated with the India–EU Free Trade Agreement to its customers."
@@ -2896,7 +2825,6 @@
               "“While the stronger rupee supports the current price reductions, any future depreciation could necessitate upward price revisions,” the company added."
             ],
             [
-              "“The signing of the India–EU Free Trade Agreement (FTA) marks an important milestone in the economic partnership between India and Europe,” said Santosh Iyer, Managing Director & CEO, Mercedes-Benz India.",
               "Only 10% of the sales volume of the company will be eligible for FTA benefits as over 90% of models are being manufactured in India."
             ]
           ],
@@ -2929,21 +2857,15 @@
           "tier": "notable",
           "score": 12.75,
           "addedAt": "2026-12-18T08:32:06.877Z",
-          "photo": {
-            "path": "work/photos/business/photo-business-3.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/business/Industry/mercedes-benz-cuts-imported-car-prices-by-upto-65-lakh-following-indiaeu-fta/article71830338.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/anwhzl/article71830369.ece/alternates/LANDSCAPE_1200/2026-12-15T143338Z_879093210_RC2C8PAWEZZA_RTRMADP_3_INDIA-TRADE-DEAL.JPG",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Mercedes-Benz cuts imported car prices by up to ₹65 lakh following India–EU FTA”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Mercedes-Benz cuts imported car prices by up to ₹65 lakh following India–EU FTA”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 4,
+          "ours": "Mercedes-Benz India cut prices of its imported cars by ₹7.5 lakh to ₹65 lakh from Friday, after the India–EU trade deal."
         }
       ],
       "posts": [
@@ -3160,27 +3082,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “India, Russia plan to move beyond trade to factories, technology”."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “India, Russia plan to move beyond trade to factories, technology”.",
+          "withdrawn": "One newsroom."
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "tech-2",
-          "story": "India, Russia plan to move beyond trade to factories, technology",
-          "files": [
-            "data/editions/2026-12-18-midday/tech/2/slide-1.jpg",
-            "data/editions/2026-12-18-midday/tech/2/slide-2.jpg",
-            "data/editions/2026-12-18-midday/tech/2/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-midday/tech/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-midday/tech/2/alt.json",
-          "caption": "data/editions/2026-12-18-midday/caption-tech-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "sports",
@@ -3429,21 +3335,15 @@
           "score": 9.75,
           "addedAt": "2026-12-18T08:32:06.877Z",
           "articlePhotoError": "AP News: the article declares no picture; Press Trust of India: the article declares no picture; The Hindu: the article declares no picture",
-          "photo": {
-            "path": "work/photos/sports/photo-sports-3.jpg",
-            "credit": "Photo: Al Jazeera",
-            "license": "publisher",
-            "pageUrl": "https://www.aljazeera.com/sports/2026/12/18/fifa-world-cup-2030-2034-netflix-broadcasting-rights-united-states-fox?traffic_source=rss",
-            "query": "(the article)",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-11-25T190543Z_154700131_MT1USATODAY30447159_RTRMADP_3_NFL-GREEN-BAY-PACKERS-AT-LOS-ANGELES-RAMS-1797019889.jpg?resize=1920%2C1440",
-            "size": "1920×1440",
-            "edge": 1920,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “FIFA confirms Netflix wins US broadcasting rights for 2030, 2034 World Cups”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “FIFA confirms Netflix wins US broadcasting rights for 2030, 2034 World Cups”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "Netflix will show the 2030 and 2034 men's World Cups in the US after a bid of up to $4 billion."
         }
       ],
       "posts": [
@@ -3493,18 +3393,18 @@
     "INDIA: \"SIR forms 'used to serve kachori' in Varanas…\" — The headline keeps this as somebody’s account; News18 states it as fact: “Filled SIR Voter Forms Now Plates For Kachori-Jalebi! SP Prods ECI As Initial Findings Flag 3 Varanasi…”.",
     "INDIA: \"Move High Court: Supreme Court on request fo…\" — The headline keeps this as somebody’s account; LiveLaw states it as fact: “West Bengal CEO Office Fire : Supreme Court Refuses Prashant Bhushan's Oral Plea Seeking Inquiry, Asks Him…”.",
     "INDIA: \"Move High Court: Supreme Court on request fo…\" looks like a story you already posted today (“Major fire breaks out at building housing Bengal CEO office, several feared trapped”). Posting it would be a second post about the same thing.",
-    "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "BUSINESS: \"Gold set for second weekly fall as Fed rate …\" looks like a story you already posted today (“Gold rebounds from two-week low as markets assess Fed rate outlook”). Posting it would be a second post about the same thing.",
     "BUSINESS: no photo — no picture — the owner’s choice",
-    "TECHNOLOGY: \"India, Russia plan to move beyond trade to f…\" has only ONE newsroom behind it.",
-    "TECHNOLOGY: no photo — every candidate failed to download (only 1 KB — furniture, not a photograph)",
+    "BUSINESS: no photo — no picture — the owner’s choice",
     "SPORTS: \"Everton crush Fleetwood Town’s League Cup dr…\" has only ONE newsroom behind it.",
     "SPORTS: also carried by Press Trust of India, The Hindu — not counted as corroboration.",
     "SPORTS: \"FIFA confirms Netflix wins US broadcasting r…\" looks like a story you already posted today (“Supreme Court refuses to stall release of Netflix documentary on alleged conman Sukesh Chandrashekhar”). Posting it would be a second post about the same thing.",
+    "SPORTS: no photo — no picture — the owner’s choice",
     "Feeds that failed: newslaundry: answered, with no stories in it",
-    "12 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "5 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-18T07:27:34.738Z",
+  "revisedAt": "2026-12-18T09:25:43.812Z",
   "toppedAt": "2026-12-18T08:32:06.877Z",
   "checkedAt": "2026-12-18T07:26:44.393Z"
 }
