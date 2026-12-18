@@ -703,7 +703,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Tejas Mk1A fighter jets get IAF clearance, five aircraft may join fleet by year-end”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Tejas Mk1A fighter jets get IAF clearance, five aircraft may join fleet by year-end”. The card carries the photograph published with the report.",
+          "ours": "The Indian Air Force has cleared the Tejas Mk1A for induction, and the first five jets may arrive by the end of December.",
+          "revised": 1
         },
         {
           "headline": "Amit Shah Meets Sharad Pawar At His Residence In Mumbai",
@@ -874,7 +876,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Amit Shah Meets Sharad Pawar At His Residence In Mumbai”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Amit Shah Meets Sharad Pawar At His Residence In Mumbai”. The card carries the photograph published with the report.",
+          "withdrawn": "Politicians meeting; party news."
         },
         {
           "headline": "Canada has committed to $250 billion FDI in India over 15 years as part of trade deal: Goyal",
@@ -996,12 +999,13 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Canada has committed to $250 billion FDI in India over 15 years as part of trade deal: Goyal”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Canada has committed to $250 billion FDI in India over 15 years as part of trade deal: Goyal”. The card carries the photograph published with the report.",
+          "withdrawn": "A ruling-party minister's claim of success."
         },
         {
-          "headline": "Don’t deny welfare benefits to voters deleted in SIR, Supreme Court tells West Bengal government",
-          "display": "Don’t deny welfare benefits to voters deleted in SIR, Supreme Court tells West Bengal government",
-          "original": "Don’t deny welfare benefits to voters deleted in SIR, Supreme Court tells West Bengal government",
+          "headline": "Supreme Court asks Bengal govt to revisit orders denying welfare benefits to voters excluded from SIR rolls",
+          "display": "Supreme Court asks Bengal govt to revisit orders denying welfare benefits to voters excluded from SIR rolls",
+          "original": "Supreme Court asks Bengal govt to revisit orders denying welfare benefits to voters excluded from SIR rolls",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -1016,7 +1020,7 @@
                 "owner": "The Hindu Group (family-held)",
                 "funding": "commercial",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": true
@@ -1040,7 +1044,7 @@
                 "owner": "HT Media / KK Birla family",
                 "funding": "conglomerate",
                 "country": "IN",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -1059,12 +1063,12 @@
               }
             ],
             "notes": [
-              "The headline keeps this as somebody’s account; Scroll states it as fact: “SC asks Bengal to reconsider denying welfare benefits to voters deleted during SIR”."
+              "The headline states this as fact; The Hindu reports it as somebody’s claim: “Don’t deny welfare benefits to voters deleted in SIR, Supreme Court tells West Bengal government”."
             ]
           },
           "conflicts": [],
           "followsUp": "SIR forms 'used to serve kachori' in Varanasi; 3 election officials asked to explain",
-          "source": "The Hindu · Hindustan Times · Live Law",
+          "source": "Hindustan Times",
           "sourceNames": [
             "The Hindu",
             "Hindustan Times",
@@ -1090,23 +1094,17 @@
           "unknownOwners": 1,
           "concentration": [],
           "shareReasons": [],
-          "link": "https://www.thehindu.com/news/national/west-bengal/supreme-court-asks-bengal-government-to-revisit-policy-on-welfare-benefits-for-voters-deleted-during-sir/article71830678.ece",
+          "link": "https://www.hindustantimes.com/india-news/sc-asks-bengal-govt-to-revisit-orders-denying-welfare-benefits-to-voters-excluded-from-sir-rolls-101797586163631.html",
           "summary": "State welfare essential to right to life and dignity, says Supreme Court, tells Solicitor General to ‘advise’ State government to “revisit their policy decisions”",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "State welfare essential to right to life and dignity, says Supreme Court, tells Solicitor General to ‘advise’ State government to “revisit their policy decisions”",
-            "“We have no doubt in our minds that social security measures are essential to a person’s life, and therefore are a part of Article 21 rights,” Justice Joymalya Bagchi, part of the three-judge Bench headed by Chief Justice of India Surya Kant, observed orally.",
-            "Mr. Mehta, who represented the State, agreed there was no dispute about that."
+            "“We have no doubt in our minds that social security measures are essential to a person’s life, and therefore are a part of Article 21 rights,” Justice Joymalya Bagchi, part of the three-judge Bench headed by Chief Justice of India Surya Kant, observed orally."
           ],
           "readFrom": "The Hindu",
           "more": [
             [
               "“While citizenship, as such, is governed by a distinct statutory framework, the consequences that flow from its recognition or denial inevitably implicate the individual’s sense of identity and status within society,” the court had noted in May 2026.",
-              "Initially, the Bench said observations made on the floor of the House did not amount to “actionable proceedings” in courts unless they translated into deprivation of rights on the ground.",
-              "“But there is… there is deprivation,” Mr. Bhushan pointed out."
-            ],
-            [
-              "Mr. Mehta sought further time to file an affidavit on Mr. Bose’s application against the State tying up SIR exclusions to denial of welfare benefits.",
               "“You advise the State to revisit their policy decisions in the light of what we have held in the Bihar SIR case,” Chief Justice Kant addressed the law officer, scheduling the hearing on January 4, 2027."
             ]
           ],
@@ -1152,7 +1150,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Don’t deny welfare benefits to voters deleted in SIR, Supreme Court tells West Bengal government”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court asks Bengal govt to revisit orders denying welfare benefits to voters excluded from SIR rolls”. The card carries the photograph published with the report.",
+          "revised": 2,
+          "ours": "The Supreme Court asked the West Bengal government to rethink denying welfare benefits to voters removed from the rolls in the SIR."
         },
         {
           "headline": "Omar Abdullah alleges BJP plot to destabilise J&K govt, gets 'will take us 5 mins' retort",
@@ -1308,7 +1308,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Omar Abdullah alleges BJP plot to destabilise J&K govt, gets 'will take us 5 mins' retort”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Omar Abdullah alleges BJP plot to destabilise J&K govt, gets 'will take us 5 mins' retort”. The card carries the photograph published with the report.",
+          "withdrawn": "A politician's allegation and a retort, talk."
         },
         {
           "headline": "India proposes airport slot shake-up to help new airlines as Adani eyes entry",
@@ -1426,7 +1427,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India proposes airport slot shake-up to help new airlines as Adani eyes entry”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India proposes airport slot shake-up to help new airlines as Adani eyes entry”. The card carries the photograph published with the report.",
+          "withdrawn": "A proposal, not yet decided."
         },
         {
           "headline": "Biting cold grips Kashmir resorts as Gulmarg temperature drops to -11.2°C",
@@ -1543,12 +1545,14 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Biting cold grips Kashmir resorts as Gulmarg temperature drops to -11.2°C”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Biting cold grips Kashmir resorts as Gulmarg temperature drops to -11.2°C”. The card carries the photograph published with the report.",
+          "ours": "Gulmarg recorded minus 11.2°C as a cold wave gripped Kashmir.",
+          "revised": 1
         },
         {
-          "headline": "Jharkhand minister Deepak Birua passes away, CM Soren remembers ‘dedicated grassroots leader’",
-          "display": "Jharkhand minister Deepak Birua passes away, CM Soren remembers ‘dedicated grassroots leader’",
-          "original": "Jharkhand minister Deepak Birua passes away, CM Soren remembers ‘dedicated grassroots leader’",
+          "headline": "Jharkhand minister Deepak Birua dies at Mumbai hospital",
+          "display": "Jharkhand minister Deepak Birua dies at Mumbai hospital",
+          "original": "Jharkhand minister Deepak Birua dies at Mumbai hospital",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -1563,7 +1567,7 @@
                 "owner": "HT Media / KK Birla family",
                 "funding": "conglomerate",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": true
@@ -1575,19 +1579,19 @@
                 "owner": "PTI (newspaper cooperative)",
                 "funding": "cooperative",
                 "country": "IN",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
               }
             ],
             "notes": [
-              "The headline keeps this as somebody’s account; Press Trust of India states it as fact: “Jharkhand minister Deepak Birua dies at Mumbai hospital”."
+              "The headline states this as fact; Hindustan Times reports it as somebody’s claim: “Jharkhand minister Deepak Birua passes away, CM Soren remembers ‘dedicated grassroots leader’”."
             ]
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "Hindustan Times · Press Trust of India",
+          "source": "Press Trust of India",
           "sourceNames": [
             "Hindustan Times",
             "Press Trust of India"
@@ -1624,12 +1628,11 @@
               "at": "2026-12-18T08:37:38.000Z"
             }
           ],
-          "link": "https://www.hindustantimes.com/india-news/jharkhand-minister-deepak-birua-dies-while-undergoing-treatment-at-mumbai-hospital-says-cm-soren-101797584556236.html",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVjZfNzk1cGlZMTd0VFJiYVAwQ3h3NU5UX3dWd1EtcnZ2cHd5eWpYREg1amtZT0t4WEhXQVh6T09JRnpXOTZIQUxGdzNtekJud3NSQnBOQTllUm95aWFUQWRuZGpGaVZabWgwdm5PY2pKMFFCZEFrcVd1aHNFSlpyemlyaHJDNFRFTW9rUzMwSHgzMlBDYll2S0lCRUFKQmgtMFE?oc=5",
           "summary": "Birua was airlifted to Mumbai on Thursday, after he was hospitalised at a private hospital in Ranchi following stomach-related complications on Wednesday.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Birua was airlifted to Mumbai on Thursday, after he was hospitalised at a private hospital in Ranchi following stomach-related complications on Wednesday.",
-            "Jharkhand transport minister and senior Jharkhand Mukti Morcha (JMM) leader Deepak Birua died on Friday while receiving treatment at a Mumbai hospital.",
             "Birua was a second-term minister and a fourth-consecutive-term member of the Jharkhand Assembly, representing Chaibasa in West Singhbhum district."
           ],
           "readFrom": "Hindustan Times",
@@ -1657,7 +1660,10 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Jharkhand minister Deepak Birua passes away, CM Soren remembers ‘dedicated grassroots leader’”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Jharkhand minister Deepak Birua dies at Mumbai hospital”.",
+          "more": [],
+          "revised": 2,
+          "ours": "Deepak Birua, Jharkhand's transport minister, died on Friday at a hospital in Mumbai."
         },
         {
           "headline": "Be unapologetic Hindus: Himanta Sarma's message as he warns of demographic change",
@@ -1775,7 +1781,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Be unapologetic Hindus: Himanta Sarma's message as he warns of demographic change”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Be unapologetic Hindus: Himanta Sarma's message as he warns of demographic change”. The card carries the photograph published with the report.",
+          "withdrawn": "A Chief Minister's talk."
         },
         {
           "headline": "Ravi Shankar Prasad, Tejasvi Surya inducted into BJP's national executive committee",
@@ -1893,7 +1900,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ravi Shankar Prasad, Tejasvi Surya inducted into BJP's national executive committee”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ravi Shankar Prasad, Tejasvi Surya inducted into BJP's national executive committee”. The card carries the photograph published with the report.",
+          "withdrawn": "Party news: appointments inside a party."
         },
         {
           "headline": "Wild elephant attack claims four lives in Kodagu",
@@ -2011,7 +2019,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Wild elephant attack claims four lives in Kodagu”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Wild elephant attack claims four lives in Kodagu”. The card carries the photograph published with the report.",
+          "ours": "A wild elephant attack has killed four people in Kodagu.",
+          "revised": 1
         },
         {
           "headline": "Kerala High Court Directs State To Rename Mental Health Centres As 'Regional Institute Of Mind And Behavioural Sciences'",
@@ -2103,21 +2113,15 @@
           "section": "india",
           "tier": "notable",
           "score": 8.2,
-          "photo": {
-            "path": "work/photos/india/photo-india-13.jpg",
-            "credit": "Photo: LiveLaw",
-            "license": "publisher",
-            "pageUrl": "https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-mental-health-centre-regional-institute-of-mind-and-behavioural-sciences-563234",
-            "query": "(the feed)",
-            "url": "https://www.livelaw.in/h-upload/2023/07/24/482650-mental-health.webp",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Kerala High Court Directs State To Rename Mental Health Centres As 'Regional Institute Of Mind And Behavioural Sciences'”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Kerala High Court Directs State To Rename Mental Health Centres As 'Regional Institute Of Mind And Behavioural Sciences'”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "The Kerala High Court told the state to rename its mental health centres as Regional Institutes of Mind and Behavioural Sciences."
         }
       ],
       "posts": [
@@ -2141,90 +2145,17 @@
         },
         {
           "kind": "carousel",
-          "id": "india-2",
-          "story": "Amit Shah Meets Sharad Pawar At His Residence In Mumbai",
-          "files": [
-            "data/editions/2026-12-18-evening/india/2/slide-1.jpg",
-            "data/editions/2026-12-18-evening/india/2/slide-2.jpg",
-            "data/editions/2026-12-18-evening/india/2/slide-3.jpg",
-            "data/editions/2026-12-18-evening/india/2/slide-4.jpg",
-            "data/editions/2026-12-18-evening/india/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-evening/india/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-evening/india/2/alt.json",
-          "caption": "data/editions/2026-12-18-evening/caption-india-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-3",
-          "story": "Canada has committed to $250 billion FDI in India over 15 years as part of trade deal: Goyal",
-          "files": [
-            "data/editions/2026-12-18-evening/india/3/slide-1.jpg",
-            "data/editions/2026-12-18-evening/india/3/slide-2.jpg",
-            "data/editions/2026-12-18-evening/india/3/slide-3.jpg",
-            "data/editions/2026-12-18-evening/india/3/slide-4.jpg",
-            "data/editions/2026-12-18-evening/india/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-evening/india/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-evening/india/3/alt.json",
-          "caption": "data/editions/2026-12-18-evening/caption-india-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-4",
-          "story": "Don’t deny welfare benefits to voters deleted in SIR, Supreme Court tells West Bengal government",
+          "story": "Supreme Court asks Bengal govt to revisit orders denying welfare benefits to voters excluded from SIR rolls",
           "files": [
             "data/editions/2026-12-18-evening/india/4/slide-1.jpg",
             "data/editions/2026-12-18-evening/india/4/slide-2.jpg",
             "data/editions/2026-12-18-evening/india/4/slide-3.jpg",
-            "data/editions/2026-12-18-evening/india/4/slide-4.jpg",
-            "data/editions/2026-12-18-evening/india/4/slide-5.jpg"
+            "data/editions/2026-12-18-evening/india/4/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-18-evening/india/4/slide-1.jpg",
           "alts": "data/editions/2026-12-18-evening/india/4/alt.json",
           "caption": "data/editions/2026-12-18-evening/caption-india-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-5",
-          "story": "Omar Abdullah alleges BJP plot to destabilise J&K govt, gets 'will take us 5 mins' retort",
-          "files": [
-            "data/editions/2026-12-18-evening/india/5/slide-1.jpg",
-            "data/editions/2026-12-18-evening/india/5/slide-2.jpg",
-            "data/editions/2026-12-18-evening/india/5/slide-3.jpg",
-            "data/editions/2026-12-18-evening/india/5/slide-4.jpg",
-            "data/editions/2026-12-18-evening/india/5/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-evening/india/5/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-evening/india/5/alt.json",
-          "caption": "data/editions/2026-12-18-evening/caption-india-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-6",
-          "story": "India proposes airport slot shake-up to help new airlines as Adani eyes entry",
-          "files": [
-            "data/editions/2026-12-18-evening/india/6/slide-1.jpg",
-            "data/editions/2026-12-18-evening/india/6/slide-2.jpg",
-            "data/editions/2026-12-18-evening/india/6/slide-3.jpg",
-            "data/editions/2026-12-18-evening/india/6/slide-4.jpg",
-            "data/editions/2026-12-18-evening/india/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-evening/india/6/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-evening/india/6/alt.json",
-          "caption": "data/editions/2026-12-18-evening/caption-india-6.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -2247,7 +2178,7 @@
         {
           "kind": "carousel",
           "id": "india-8",
-          "story": "Jharkhand minister Deepak Birua passes away, CM Soren remembers ‘dedicated grassroots leader’",
+          "story": "Jharkhand minister Deepak Birua dies at Mumbai hospital",
           "files": [
             "data/editions/2026-12-18-evening/india/8/slide-1.jpg",
             "data/editions/2026-12-18-evening/india/8/slide-2.jpg",
@@ -2256,42 +2187,6 @@
           "cover": "data/editions/2026-12-18-evening/india/8/slide-1.jpg",
           "alts": "data/editions/2026-12-18-evening/india/8/alt.json",
           "caption": "data/editions/2026-12-18-evening/caption-india-8.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-9",
-          "story": "Be unapologetic Hindus: Himanta Sarma's message as he warns of demographic change",
-          "files": [
-            "data/editions/2026-12-18-evening/india/9/slide-1.jpg",
-            "data/editions/2026-12-18-evening/india/9/slide-2.jpg",
-            "data/editions/2026-12-18-evening/india/9/slide-3.jpg",
-            "data/editions/2026-12-18-evening/india/9/slide-4.jpg",
-            "data/editions/2026-12-18-evening/india/9/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-evening/india/9/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-evening/india/9/alt.json",
-          "caption": "data/editions/2026-12-18-evening/caption-india-9.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-10",
-          "story": "Ravi Shankar Prasad, Tejasvi Surya inducted into BJP's national executive committee",
-          "files": [
-            "data/editions/2026-12-18-evening/india/10/slide-1.jpg",
-            "data/editions/2026-12-18-evening/india/10/slide-2.jpg",
-            "data/editions/2026-12-18-evening/india/10/slide-3.jpg",
-            "data/editions/2026-12-18-evening/india/10/slide-4.jpg",
-            "data/editions/2026-12-18-evening/india/10/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-evening/india/10/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-evening/india/10/alt.json",
-          "caption": "data/editions/2026-12-18-evening/caption-india-10.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -2471,7 +2366,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fourteen migrants, including children, drown off Italy's Lampedusa”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fourteen migrants, including children, drown off Italy's Lampedusa”. The card carries the photograph published with the report.",
+          "ours": "Fourteen migrants, including children, drowned off Lampedusa in Italy.",
+          "revised": 1
         },
         {
           "headline": "Japan announces biggest military buildup since World War Two amid a 'world of wars'",
@@ -2582,7 +2479,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Japan announces biggest military buildup since World War Two amid a 'world of wars'”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Japan announces biggest military buildup since World War Two amid a 'world of wars'”. The card carries the photograph published with the report.",
+          "ours": "Japan's five-year defence plan of 66.3 trillion yen is its biggest military buildup since World War Two.",
+          "revised": 1
         },
         {
           "headline": "Facebook-owner Meta’s legal challenge against Britain’s media regulator fails",
@@ -2685,21 +2584,15 @@
           "tier": "notable",
           "score": 8.55,
           "articlePhotoError": "Reuters: the article declares no picture",
-          "photo": {
-            "path": "work/photos/world/photo-world-4.jpg",
-            "credit": "Photo: The Straits Times",
-            "license": "publisher",
-            "pageUrl": "https://www.straitstimes.com/world/europe/facebook-owner-metas-legal-challenge-against-britains-media-regulator-fails",
-            "query": "(the article)",
-            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/a440d4b16ad2272af220e4209778dc46b161eeb38697500ca460fedc4c60cce4?t=og",
-            "size": "1200×630",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Facebook-owner Meta’s legal challenge against Britain’s media regulator fails”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Facebook-owner Meta’s legal challenge against Britain’s media regulator fails”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "Meta has lost its legal challenge against Britain's media regulator."
         },
         {
           "headline": "Jewish Australians still at risk after Bondi attacks, inquiry finds",
@@ -2807,7 +2700,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Jewish Australians still at risk after Bondi attacks, inquiry finds”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Jewish Australians still at risk after Bondi attacks, inquiry finds”. The card carries the photograph published with the report.",
+          "ours": "An inquiry found Jewish Australians are still at risk after the Bondi attacks.",
+          "revised": 1
         },
         {
           "headline": "Canada deports 167 foreign nationals over suspected extortion links",
@@ -2875,21 +2770,16 @@
           "shareReasons": [],
           "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdnBzWFF5V2hHdHV0UmhBWFUtLTBmLWJxZnY0bWF6Q1RLZTZtUTR6dzA2aEprN0UyRUtPQkJkVENzTkFBaDdyamx1M2VsLXZVekx2cFNual9fVnJGa0VGNjZKTklUaGNmR0RZTFJsVE5zSFBxWVNoaEdVeVJyUkJSRlNMd1N4MVBNYlBOY2NGTkJYY2RKNnZQNThwLUF0MDgzZ2o1UGMxM3ZxVkFn0gGzAUFVX3lxTE9HZHdXSEtfc3VMb2hURmV6SHMtQnFkRm5tb0Jjem5lZGpqa1E1Vk5yR2NUb2NZZ29OQm5vWGdtSDk2WmpwSkk1QmNHb2xLazdLZ3JxZlBzWDE3R0tqejZ0d0NsSEU0cng1RGFGZVlFSzVIUjdTUzlpWTFhQUNyLUhXQkptUHNjWklkVFJ1YWt1YzV0UG8zTDFkQnNZNDA3Z0NlbTFqdklhcmdzYV9oQWZTYXBz?oc=5",
           "summary": "The Canadian government has deported five more Punjabi men over their suspected links to extortion-related activities, taking the total number of individuals removed from the country under its nationwide anti-extortion drive to 167.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
-            "The Canadian government has deported five more Punjabi men over their suspected links to extortion-related activities, taking the total number of individuals removed from the country under its nationwide anti-extortion drive to 167.",
-            "The Canada Border Services Agency (CBSA) has released the names and photographs of the five men, identified as Gurbakshkaran Singh, Jashandeep Singh, Ekamjot Singh, Kawanmeet Singh and Sukhdeep Singh."
+            "The Canadian government has deported five more Punjabi men over their suspected links to extortion-related activities, taking the total number of individuals removed from the country under its nationwide anti-extortion drive to 167."
           ],
           "readFrom": "The Tribune",
           "more": [
             [
               "The latest action is part of Canada’s intensified crackdown on organised crime and extortion networks, particularly in areas witnessing a spate of threats, shootings and extortion demands targeting members of the South Asian community.",
-              "The development comes only few days after Prime Minister Narendra Modi’s visit to Canada.",
-              "According to the CBSA, its enforcement teams had issued 245 removal orders and deported 167 individuals linked to extortion-related activities as of November 26, 2026."
-            ],
-            [
+              "According to the CBSA, its enforcement teams had issued 245 removal orders and deported 167 individuals linked to extortion-related activities as of November 26, 2026.",
               "The Pacific region accounted for the highest number of removals, with 94 individuals deported against 119 removal orders.",
-              "The Prairie region, which includes Alberta and other provinces, recorded 35 removals against 55 orders, while the Greater Toronto Area reported 38 removals against 71 orders.",
               "The agency has not disclosed details of the individual cases or specified the alleged roles of the five newly identified men."
             ]
           ],
@@ -2914,21 +2804,15 @@
           "tier": "notable",
           "score": 8.1,
           "articlePhotoError": "The Indian Express: HTTP 403",
-          "photo": {
-            "path": "work/photos/world/photo-world-6.jpg",
-            "credit": "Photo: The Tribune",
-            "license": "publisher",
-            "pageUrl": "https://www.tribuneindia.com/news/punjab/canada-deports-5-more-punjabis-over-suspected-extortion-links-167-removed-so-far/",
-            "query": "(the article)",
-            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTVjNjRlMmYwLWZhOTYtMTFmMS04MjUyLTExN2QzZTZmNDUwOC5qcGc=",
-            "size": "800×196",
-            "edge": 800,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Canada deports 167 foreign nationals over suspected extortion links”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Canada deports 167 foreign nationals over suspected extortion links”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "ours": "Canada has deported 167 people over suspected links to extortion, including five more Punjabi men."
         }
       ],
       "posts": [
@@ -3008,8 +2892,7 @@
             "data/editions/2026-12-18-evening/world/5/slide-1.jpg",
             "data/editions/2026-12-18-evening/world/5/slide-2.jpg",
             "data/editions/2026-12-18-evening/world/5/slide-3.jpg",
-            "data/editions/2026-12-18-evening/world/5/slide-4.jpg",
-            "data/editions/2026-12-18-evening/world/5/slide-5.jpg"
+            "data/editions/2026-12-18-evening/world/5/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-18-evening/world/5/slide-1.jpg",
           "alts": "data/editions/2026-12-18-evening/world/5/alt.json",
@@ -3161,21 +3044,15 @@
           "section": "sports",
           "tier": "notable",
           "score": 11.7,
-          "photo": {
-            "path": "work/photos/sports/photo-sports-2.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/sport/cricket/sc-extends-tenure-of-bcci-office-bearers-whose-terms-are-expiring/article71830902.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/6ykapf/article71830940.ece/alternates/LANDSCAPE_1200/PTI08_09_2026_000268A.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “SC extends tenure of BCCI office bearers whose terms are expiring, till further orders”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “SC extends tenure of BCCI office bearers whose terms are expiring, till further orders”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "The Supreme Court extended the terms of BCCI office bearers that are ending, until further orders."
         },
         {
           "headline": "Mukul Choudhary eager to build on his IPl breakthrough and bring greater consistency to his performances for Rajasthan",
@@ -3267,7 +3144,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Mukul Choudhary eager to build on his IPl breakthrough and bring greater consistency to his performances for Rajasthan”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Mukul Choudhary eager to build on his IPl breakthrough and bring greater consistency to his performances for Rajasthan”. The card carries the photograph published with the report.",
+          "withdrawn": "A player's talk, one newsroom."
         }
       ],
       "posts": [
@@ -3285,23 +3163,6 @@
           "cover": "data/editions/2026-12-18-evening/sports/1/slide-1.jpg",
           "alts": "data/editions/2026-12-18-evening/sports/1/alt.json",
           "caption": "data/editions/2026-12-18-evening/caption-sports-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "sports-2",
-          "story": "Mukul Choudhary eager to build on his IPl breakthrough and bring greater consistency to his performances for Rajasthan",
-          "files": [
-            "data/editions/2026-12-18-evening/sports/2/slide-1.jpg",
-            "data/editions/2026-12-18-evening/sports/2/slide-2.jpg",
-            "data/editions/2026-12-18-evening/sports/2/slide-3.jpg",
-            "data/editions/2026-12-18-evening/sports/2/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-18-evening/sports/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-18-evening/sports/2/alt.json",
-          "caption": "data/editions/2026-12-18-evening/caption-sports-2.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -3415,21 +3276,15 @@
           "section": "entertainment",
           "tier": "notable",
           "score": 8.45,
-          "photo": {
-            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/avengers-doomsday-hit-by-1-077-million-ticket-refunds-in-china-as-box-office-estimates-fall-by-nearly-50-per-cent-due-to-poor-reviews/articleshow/136850003.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-136850833,imgsize-716140.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “'Avengers: Doomsday' hit by 1.077 million ticket refunds in China due to poor reviews”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “'Avengers: Doomsday' hit by 1.077 million ticket refunds in China due to poor reviews”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "Avengers: Doomsday saw 1.077 million tickets refunded in China after poor reviews."
         }
       ],
       "posts": [
@@ -3456,17 +3311,21 @@
   ],
   "warnings": [
     "INDIA: also carried by Inshorts — not counted as corroboration.",
-    "INDIA: \"Don’t deny welfare benefits to voters delete…\" — The headline keeps this as somebody’s account; Scroll states it as fact: “SC asks Bengal to reconsider denying welfare benefits to voters deleted during SIR”.",
-    "INDIA: \"Don’t deny welfare benefits to voters delete…\" looks like a story you already posted today (“SIR forms 'used to serve kachori' in Varanasi; 3 election officials asked to explain”). Posting it would be a second post about the same thing.",
-    "INDIA: Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
-    "INDIA: \"Jharkhand minister Deepak Birua passes away,…\" — The headline keeps this as somebody’s account; Press Trust of India states it as fact: “Jharkhand minister Deepak Birua dies at Mumbai hospital”.",
+    "INDIA: \"Supreme Court asks Bengal govt to revisit or…\" — The headline states this as fact; The Hindu reports it as somebody’s claim: “Don’t deny welfare benefits to voters deleted in SIR, Supreme Court tells West Bengal government”.",
+    "INDIA: \"Supreme Court asks Bengal govt to revisit or…\" looks like a story you already posted today (“SIR forms 'used to serve kachori' in Varanasi; 3 election officials asked to explain”). Posting it would be a second post about the same thing.",
+    "INDIA: \"Jharkhand minister Deepak Birua dies at Mumb…\" — The headline states this as fact; Hindustan Times reports it as somebody’s claim: “Jharkhand minister Deepak Birua passes away, CM Soren remembers ‘dedicated grassroots leader’”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: \"Wild elephant attack claims four lives in Ko…\" — The headline keeps this as somebody’s account; Deccan Herald states it as fact: “Four killed in wild elephant attack in Kodagu's Biluru, tension grips village”.",
     "INDIA: \"Kerala High Court Directs State To Rename Me…\" — The headline keeps this as somebody’s account; Bar and Bench states it as fact: “Kerala High Court directs State to rename mental health centres as Regional Institutes of Mind and…”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Japan announces biggest military buildup sin…\" — The headline keeps this as somebody’s account; Reuters states it as fact: “Japan's biggest postwar military buildup reaches factories and homes”.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Canada deports 167 foreign nationals over su…\" — Told only by Indian outlets (The Indian Express, The Tribune) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "SPORTS: \"SC extends tenure of BCCI office bearers who…\" looks like a story you already posted today (“Move High Court: Supreme Court on request for probe into fire at office of West Bengal's Chief Electoral Officer”). Posting it would be a second post about the same thing.",
-    "SPORTS: \"Mukul Choudhary eager to build on his IPl br…\" has only ONE newsroom behind it.",
-    "19 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "SPORTS: no photo — no picture — the owner’s choice",
+    "ENTERTAINMENT: no photo — no picture — the owner’s choice",
+    "7 of 13 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ],
+  "revisedAt": "2026-12-18T13:27:59.493Z"
 }
