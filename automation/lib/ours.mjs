@@ -26,7 +26,7 @@ export const OURS_MAX = 180;
 // Words a summary that takes a side, or shouts, is made of.
 const LOADED = /\b(?:should|must|shocking(?:ly)?|outrageous|disgrace(?:ful)?|brutal|slams?|destroy(?:s|ed)?|epic|finally|sadly|thankfully|unfortunately|amazing|stunning|massive|huge|historic|landmark|bombshell|explosive|shameful|heroic|evil|corrupt|deserve[sd]?|clearly|obviously|of course)\b/i;
 // Names that may start a sentence or stand without being in the story.
-const PLAIN = new Set(['A', 'An', 'The', 'In', 'On', 'At', 'Of', 'For', 'As', 'By', 'It', 'Its', 'This', 'That', 'These', 'Those',
+export const PLAIN = new Set(['A', 'An', 'The', 'In', 'On', 'At', 'Of', 'For', 'As', 'By', 'It', 'Its', 'This', 'That', 'These', 'Those',
   'After', 'Before', 'With', 'Without', 'From', 'Over', 'Under', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
   'Ten', 'One', 'Police', 'Court', 'Government', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday',
   // Words a sentence starts with that are nobody's name.

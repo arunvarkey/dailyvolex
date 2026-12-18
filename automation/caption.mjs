@@ -17,49 +17,20 @@ import { correctionCaption } from './correct.mjs';
 import { writeFile } from 'node:fs/promises';
 import { load, save, dirFor, attachPost, saveInPlace } from './lib/edition.mjs';
 import { secondLineOf, detailLinesOf } from './lib/compose.mjs';
+import { tagLine } from './lib/tags.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 
-/* Hashtags say where the story is and what it is about, in that order.
+/* Hashtags: the story's own names and places, and where it is — five at
+ * most (lib/tags.mjs).
  *
  * They used to follow the feed a story arrived on, so an India story read
  * from a world feed was tagged #worldnews, and every post carried eight of
- * them led by #breakingnews — on stories that were not breaking. A handful
- * that are true of the post is what gets it shown to somebody looking for
- * that subject; a long generic string is what a spam account posts.
- *
- * A crypto tag set on a general news post advertised a crypto channel; a
- * crypto story that earns its place here is business news and is tagged so. */
-const BASE_TAGS = '#dailyvolex #news';
-const DESK_TAGS = {
-  india: '#india #indianews',
-  world: '#worldnews #international',
-};
-const SUBJECT_TAGS = {
-  crypto:          '#business #markets',
-  'markets-india': '#sensex #nifty #business',
-  'markets-world': '#markets #economy',
-  business:        '#business #economy',
-  tech:            '#technology #ai',
-  science:         '#science #research',
-  health:          '#health #publichealth',
-  sports:          '#sports #cricket',
-  entertainment:   '#entertainment #cinema',
-};
-// A story filed before there were desks: the feed it came from still says
-// which side of the border it is on.
-const DESK_OF_TOPIC = { india: 'india', 'markets-india': 'india', world: 'world' };
-
-function tagsFor(stories) {
-  const desks = new Set(), subjects = new Set();
-  for (const s of stories) {
-    const desk = s.desk || DESK_OF_TOPIC[s.topic];
-    if (DESK_TAGS[desk]) desks.add(DESK_TAGS[desk]);
-    if (SUBJECT_TAGS[s.topic]) subjects.add(SUBJECT_TAGS[s.topic]);
-  }
-  return [BASE_TAGS, ...desks, ...subjects].join(' ');
-}
+ * them led by #breakingnews — on stories that were not breaking. Then every
+ * post carried the same four, "#dailyvolex #news #india #indianews", which
+ * sit on millions of posts a day and find nobody (2026-12-18). */
+const tagsFor = stories => tagLine(stories);
 
 /* Asking the reader something, where it is decent to.
  *

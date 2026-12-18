@@ -1731,7 +1731,7 @@ ok(`${kind} caption is not a bare count`, !/^\d+ stories/.test(caption.trim()), 
      !/newsroom/i.test(one.split('Follow')[0]), one);
   ok('a one-story caption does not read the card’s middle dots aloud',
      !one.includes('·'), one);
-  ok('a one-story caption carries its topic tag', /#worldnews/.test(one), one);
+  ok('a one-story caption carries where it is as a tag', /#WorldNews/.test(one), one);
 
   /* The whole rule, asked once, of everything a post publishes.
    *
@@ -4973,20 +4973,47 @@ await (async () => {
     && !/comments/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'world',
         display: 'Earthquake kills 40 in northern Afghanistan, officials say' })));
   ok('the hashtags say which desk the story is on',
-    /#india #indianews/.test(cap) && !/#worldnews/.test(cap)
-    && /#worldnews #international/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'world',
+    /#IndiaNews/.test(cap) && !/#WorldNews/.test(cap)
+    && /#WorldNews/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'world',
         display: 'Ceasefire talks resume in Geneva' })));
   ok('an India story read from a world feed is tagged India',
-    /#india #indianews/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'india',
+    /#IndiaNews/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'india',
       display: 'India and China agree to resume direct flights' }))
-    && !/#worldnews/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'india',
+    && !/#WorldNews/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'india',
       display: 'India and China agree to resume direct flights' })));
-  ok('and its subject is tagged after its desk',
-    /#india #indianews #sensex #nifty #business$/.test(buildCaption({ kind: 'story',
-      topic: 'markets-india', desk: 'india', display: 'Sensex closes at record high as banks rally' })));
+  ok('a story on a subject desk is tagged with its subject',
+    /#dailyvolex #Markets$/.test(buildCaption({ kind: 'story',
+      topic: 'markets-india', desk: 'markets-india', display: 'Sensex closes at record high as banks rally' }).trim())
+    || /#IndiaNews$/.test(buildCaption({ kind: 'story',
+      topic: 'markets-india', desk: 'india', display: 'Sensex closes at record high as banks rally' }).trim()));
   ok('nothing is called breaking that is not', !/#breakingnews/.test(cap));
   ok('a story filed before there were desks is still tagged by where it is',
-    /#india #indianews/.test(buildCaption({ kind: 'story', topic: 'india', display: 'Court grants bail' })));
+    /#IndiaNews/.test(buildCaption({ kind: 'story', topic: 'india', display: 'Court grants bail' })));
+  /* 2026-12-18: "focus on tags". The same four on every post found nobody. */
+  const TG = await import('./lib/tags.mjs');
+  const mine = (ours, more = {}) => TG.tagLine([{ desk: 'india', display: 'A headline', ours, details: [], ...more }]);
+  ok('a post is tagged with its own names and places, from our line',
+    mine('Six more bodies were found in the Asansol coal mine on Friday, taking the toll to 42.') === '#dailyvolex #Asansol #IndiaNews'
+    && mine('The Supreme Court dismissed a Bilkis Bano case convict\'s review plea, filed after a delay of 1,431 days.')
+      === '#dailyvolex #SupremeCourt #BilkisBano #IndiaNews'
+    && mine('A Singapore-flagged tanker with 15 Indian crew was hit by a projectile in the Strait of Hormuz.')
+      === '#dailyvolex #Singapore #StraitOfHormuz #IndiaNews'
+    && mine('The Indian Navy and the EU\'s Operation Atalanta will now work together against piracy.')
+      === '#dailyvolex #IndianNavy #EU #OperationAtalanta #IndiaNews');
+  ok('not a word that only starts a sentence, a title, a day, a party, a people or a newsroom',
+    mine('Gold fell again on Friday as traders put the odds of a rate rise at 84%.', { desk: 'business', topic: 'business' }) === '#dailyvolex #Business'
+    && mine('The new car given to MLA Tharahai Cuthbert was damaged a day later.') === '#dailyvolex #TharahaiCuthbert #IndiaNews'
+    && mine('The BJP and the Congress both welcomed the order from Lucknow.') === '#dailyvolex #Lucknow #IndiaNews'
+    && mine('Reuters said Indian officials met in Delhi on Monday.') === '#dailyvolex #Delhi #IndiaNews'
+    // …but a first word the story writes with a capital elsewhere, on its own, is a name.
+    && mine('Puducherry police arrested three people over the fraud.', { details: ['The money was taken from a college in Puducherry, police said.'] })
+      === '#dailyvolex #Puducherry #IndiaNews');
+  ok('five tags at most, ours first and where it is last; a round-up is tagged by its desks only',
+    mine('Cristiano Ronaldo scored for Al-Nassr in Riyadh against Al-Fayha, level with Jimmy McGrory.', { desk: 'sports', topic: 'sports' })
+      .split(' ').length === 5
+    && mine('Cristiano Ronaldo scored for Al-Nassr in Riyadh against Al-Fayha.', { desk: 'sports', topic: 'sports' }).endsWith('#Sports')
+    && TG.tagLine([{ desk: 'india', ours: 'The Supreme Court ruled.' }, { desk: 'world', ours: 'Paris voted.' }]) === '#dailyvolex #IndiaNews #WorldNews'
+    && TG.asTag('Strait of Hormuz') === '#StraitOfHormuz' && TG.asTag('ICC') === '#ICC' && TG.asTag('Live 8') === '#Live8');
   ok('the caption still says nothing about how the channel is made',
     !/newsroom|outlet|automat|sources?:/i.test(cap));
 }

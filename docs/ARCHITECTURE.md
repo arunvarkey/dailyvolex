@@ -2335,6 +2335,26 @@ is built, tested when it is, and written up here when it lands.
     a government's claim of success or its attack on opponents is withdrawn,
     whichever party governs.
 
+46. **Tags from the story, not the same four (2026-12-18).** "focus on
+    tags… make everything viral". Every post carried "#dailyvolex #news
+    #india #indianews", tags that sit on millions of posts a day and find
+    nobody. Somebody who follows or searches #Asansol, #BilkisBano or
+    #StraitOfHormuz is looking for exactly that story. lib/tags.mjs now
+    reads the names and places in our own line: it is ours, in sentence
+    case, and checked so that every name in it is in the reports. The tag
+    line is ours, up to three of the story's own, and where it is or what
+    it is about (#IndiaNews, #WorldNews, #Business, #Sports…), five at
+    most: Instagram reads no more than five.
+    Not a tag:
+    - a party's name, since we speak for no party;
+    - a newsroom's name, since no outlet is named on anything published;
+    - a title ("MLA Tharahai Cuthbert" is #TharahaiCuthbert);
+    - a people by itself ("#Indian"), though "Indian Navy" is a name;
+    - a day, a month, or a word that only starts a sentence. A first word
+      is a name only when the story writes it with a capital on its own
+      somewhere else: "Gold fell" is not a name, "Puducherry police" is.
+    Measured on the 72 stories of 17–18 December before it was used.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
