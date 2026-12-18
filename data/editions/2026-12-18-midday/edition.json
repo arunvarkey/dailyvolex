@@ -1,0 +1,1968 @@
+{
+  "id": "2026-12-18-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-18T07:02:26.569Z",
+  "pool": 1984,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1984,
+    "published": 11,
+    "refused": 1220,
+    "consideredNotChosen": 753,
+    "byRule": {
+      "older than the window": {
+        "count": 935,
+        "samples": [
+          {
+            "title": "Five countries first to receive cash from UN loss and damage climate fund",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sara Duterte ousted as Philippines vice-president and banned from politics",
+            "source": "BBC News"
+          },
+          {
+            "title": "At least 13 killed by mudslide in Peruvian Andes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sicily to offer €500 a month to stop young people leaving",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump saying Ukraine doesn't want peace deal is 'nonsense', Zelensky says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Teacher fined for taping children's mouths in Swedish preschool class",
+            "source": "BBC News"
+          },
+          {
+            "title": "Pilots were warned of bad weather before fatal Florida jet crash",
+            "source": "BBC News"
+          },
+          {
+            "title": "Mitch McConnell portrait unveiled as veteran US senator leaves politics",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 167,
+        "samples": [
+          {
+            "title": "'Chaos phase of cyber-security is here' - how one AI tool is supercharging hacking",
+            "source": "BBC News"
+          },
+          {
+            "title": "Tragedy of a social media moderator in Spain and her family's fight for justice",
+            "source": "BBC News"
+          },
+          {
+            "title": "Amazon versus Walmart – the race for faster delivery",
+            "source": "BBC News"
+          },
+          {
+            "title": "UK dealmaking at highest since 2021 on multibillion-dollar foreign takeovers",
+            "source": "Reuters"
+          },
+          {
+            "title": "Cuba bolsters defenses as US military surveillance intensifies",
+            "source": "Reuters"
+          },
+          {
+            "title": "How major US stock indexes fared Thursday 12/17/2026",
+            "source": "AP News"
+          },
+          {
+            "title": "JD Vance is wrong about the NHS",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Beyond the journey: Why migrants matter for MENA’s development",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 42,
+        "samples": [
+          {
+            "title": "Israel advances approval for more settler homes in the West Bank, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Luigi Mangione to be sentenced for killing US health chief: What to expect",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Iran war live: Eight oil tankers hit in Hormuz in record single-day toll",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Why Howard Lutnick is testifying to US Congress about Nvidia – 5 key takeaways",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Bengal mine explosion LIVE updates: Death toll rises to 42, PM Modi holds meeting with top officials",
+            "source": "The Hindu"
+          },
+          {
+            "title": "IFFK 2026 | ‘La Bola Negra’ movie review: Powerful queer drama that pulses with life, poetry and the voices of the silenced across generations",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Stock Market LIVE Updates, Sensex Today: Sensex, Nifty Trade Flat As Traders Assess High Energy Prices",
+            "source": "NDTV"
+          },
+          {
+            "title": "Watch: Suspected Houthi attack sets tanker ablaze off Djibouti; 2 Indians missing",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 20,
+        "samples": [
+          {
+            "title": "Jeffrey Epstein",
+            "source": "AP News"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Textile exports rise 7.21pc",
+            "source": "Dawn"
+          },
+          {
+            "title": "Going hungry",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "State Bank governor stresses reforms for foreign direct investment",
+            "source": "Dawn"
+          },
+          {
+            "title": "Three trade deals will propel economy to new heights, says PM Modi",
+            "source": "The Hindu"
+          },
+          {
+            "title": "‘Will Take Economy To New Heights’: PM Modi Hails 3 Trade Deals, Says They’ll Open New Opportunities For Youth",
+            "source": "News18"
+          },
+          {
+            "title": "Will take economy to new heights: PM Modi hails 3 trade deals with US, EU, Canada",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Three trade deals with US, EU, Canada will propel economy to new heights: PM Modi",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Three trade deals to take India's economy to new heights, create opportunities for youth: PM Modi",
+            "source": "DD India"
+          },
+          {
+            "title": "Three trade deals with US, EU, Canada to propel Indian economy to new heights: PM Modi",
+            "source": "The New Indian Express"
+          },
+          {
+            "title": "Three trade deals will propel economy to new heights, says PM Modi",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Can AI Break the Locks Protecting Your Data?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "US Congressional watchdog recommends dismissing allegations against Congresswoman Ilhan Omar",
+            "source": "Dawn"
+          },
+          {
+            "title": "Supreme Court Collegium recommends ASG K.M. Nataraj as top court judge",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Collegium recommends appointment of ASG KM Nataraj as Supreme Court judge",
+            "source": "Bar and Bench"
+          },
+          {
+            "title": "SC Collegium Recommends Appointment Of Additional Solicitor General KM Nataraj As Supreme Court Judge",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Collegium recommends appointment of ASG KM Nataraj as Supreme Court judge",
+            "source": "Bar and Bench"
+          },
+          {
+            "title": "Anjali Labtech IPO opens today: Why brokerages recommend subscribing",
+            "source": "Business Standard"
+          },
+          {
+            "title": "Can AI Break the Locks Protecting Your Data?",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Analysis: Trump faces onslaught from Congress in preview of what's to come",
+            "source": "BBC News"
+          },
+          {
+            "title": "How much can a stadium change in 50 years?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Opinion: Opinion: Three Mega Deals In One Week: The World Says Yes to India",
+            "source": "NDTV"
+          },
+          {
+            "title": "How soon should your blood pressure return to normal after starting medication?",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "China has tested a satellite that can fire at missiles from Earth: Why this matters",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "FTAs open doors. Investment should lead the way",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Opinion: Three Mega Deals In One Week: The World Says Yes to India",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Miki quits",
+            "source": "Dawn"
+          },
+          {
+            "title": "India Today Roundtable discusses Telangana's past, present and future prospects",
+            "source": "India Today"
+          },
+          {
+            "title": "\"Murders, Drugs Everywhere, But Only Punjab Blamed\": Bhagwant Mann To NDTV",
+            "source": "NDTV"
+          },
+          {
+            "title": "2026 LiveLaw (SC) | M/S BAJAJ HINDUSTHAN LIMITED & ANOTHER VERSUS UNION OF INDIA & ORS. (with connected matters)",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "New chemistry strategy from Scripps Research opens access to hard-to-make chiral 3D molecules for drug discovery",
+            "source": "Scripps Research"
+          },
+          {
+            "title": "ICC ANNOUNCES THREE EAST ASIA-PACIFIC PATHWAY EVENTS FOR 2027",
+            "source": "ICC"
+          },
+          {
+            "title": "AQIF FINED FOR BREACHING ICC CODE OF CONDUCT",
+            "source": "ICC"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Expert warns of fresh explosion risk without gas, fire assessment as rescue teams advance inside Chinakuri mine",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Judge releases the 15-year-old girl arrested after the NYC subway beating that killed Liang Jiecai",
+            "source": "AP News"
+          },
+          {
+            "title": "Australian inquiry on antisemitism finds no intelligence failures before Bondi Hanukkah shooting",
+            "source": "AP News"
+          },
+          {
+            "title": "Pakistan, China agree to deepen bilateral maritime cooperation",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Arkansas Supreme Court suspends chief justice amid fallout from tampered bar exam scandal",
+            "source": "AP News"
+          },
+          {
+            "title": "Chinese chipmaker Rayson soars 52% in Hong Kong debut after raising US$129 million",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Peru declares 90-day health emergency over dengue",
+            "source": "AFP.com"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Defence HQ Conclave: India needs whole-of-nation approach to tackle emerging security challenges, says Lt",
+            "source": "The Times of India"
+          },
+          {
+            "title": "ED raids residences of several AAP leaders in Punjab; party claims political vendetta ahead of 2027 polls",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Friday OTT releases (December 18, 2026): ‘Ray Gunn’, ‘Love, Scam Aur Dhokha: The Sukesh Chandrashekhar St",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "PTI seeks proof of life for ‘missing’ KP leaders",
+            "source": "Dawn"
+          },
+          {
+            "title": "Attack on Guru Randhawa’s residence, video goes viral",
+            "source": "The Siasat Daily"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Trump faces major rebuff as Congress overrides veto on Epstein Transparency Act II: What happens next? Explained",
+            "source": "Mint"
+          },
+          {
+            "title": "US House defies Trump with 415-5 vote to override his Epstein files bill veto: What happens next?",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a price still moving": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Oil heads for 5% weekly gain as Middle East tanker attacks reboot risk premium",
+            "source": "Reuters"
+          },
+          {
+            "title": "Oil slips but Middle East tanker attacks reboot risk premium",
+            "source": "Economic Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 29,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 2,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 14,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 9,
+    "gnews-newsminute": 7,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 22,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 17,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "13 trekkers lose their way in forest, rescued near Karnataka-Goa border",
+          "display": "13 trekkers lose their way in forest, rescued near Karnataka-Goa border",
+          "original": "13 trekkers lose their way in forest, rescued near Karnataka-Goa border",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "13 trekkers lose their way in forest, rescued near Karnataka-Goa border",
+                "link": "https://www.thehindu.com/news/national/karnataka/13-trekkers-lose-their-way-in-forest-rescued-near-karnataka-goa-border/article71829967.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "13 youth rescued from forest on Karnataka-Goa border",
+                "link": "https://www.deccanherald.com/india/karnataka/13-youth-rescued-from-forest-on-karnataka-goa-border-4258632",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Deccan Herald",
+          "sourceNames": [
+            "The Hindu",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a rescue, a release or a recovery",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.thehindu.com/news/national/karnataka/13-trekkers-lose-their-way-in-forest-rescued-near-karnataka-goa-border/article71829967.ece",
+          "summary": "Forest Department warns young people to stay away from wildlife areas",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Forest Department warns young people to stay away from wildlife areas",
+            "Officials of the Forest Departments of Karnataka and Goa rescued 13 trekkers lost in a Goan forest on December 17 evening.",
+            "The rescue effort that began on December 16, met with success after 24 hours."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The group of 13 young men, who walked to the Jalavane waterfall, lost their way in the Mhadei Wildlife Sanctuary in Goa.",
+              "Their family members contacted officials in the Forest Department in Khanapur.",
+              "The Forest Department has prohibited entry to the Jalavane forest as it is deep inside a wildlife sanctuary and wild animals frequent the Jalavane waterfall, which lies in the midst of the Karnataka-Goa tiger corridor."
+            ],
+            [
+              "The group consisted of four youths from various villages in the taluk, and nine others from Belagavi city and surrounding areas.",
+              "They had entered the dense forest along the Karnataka-Goa border on December 16 morning on six motorcycles, passing through the Delta Resort.",
+              "The group, which included seven minors, had ventured into the forest to visit the Jalavane waterfall, which is situated on a steep slope, located 12 kilometres from Delta Resort."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/duq19b/article71830096.ece/alternates/LANDSCAPE_1200/No-proposal-forGN4GDE15L.3.jpg.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/karnataka/13-trekkers-lose-their-way-in-forest-rescued-near-karnataka-goa-border/article71829967.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/duq19b/article71830096.ece/alternates/LANDSCAPE_1200/No-proposal-forGN4GDE15L.3.jpg.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/karnataka/13-youth-rescued-from-forest-on-karnataka-goa-border-4258632",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-18/0d6ir827/istockphoto-1960900117-612x612.jpg"
+            }
+          ],
+          "published": "2026-12-18T06:36:22.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/karnataka/13-trekkers-lose-their-way-in-forest-rescued-near-karnataka-goa-border/article71829967.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/duq19b/article71830096.ece/alternates/LANDSCAPE_1200/No-proposal-forGN4GDE15L.3.jpg.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “13 trekkers lose their way in forest, rescued near Karnataka-Goa border”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Meghalaya: Tribal panel flags slow progress of Eklavya schools, lack of power in over 800 schools",
+          "display": "Meghalaya: Tribal panel flags slow progress of Eklavya schools, lack of power in over 800 schools",
+          "original": "Meghalaya: Tribal panel flags slow progress of Eklavya schools, lack of power in over 800 schools",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Press Trust of India",
+                "title": "Meghalaya: Tribal panel flags slow progress of Eklavya schools, lack of power in over 800 schools",
+                "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcFhRT2RDRWFJYU45M2hFUzk2Q3I2MTktakRTZHU2T1pkQVdtblRTN2dFdExIMDBWUGVSTmVpdXdDODZiTTNiQ0ctSVp0V1BuU2xlbWlkYVhrOGJlSjJqVGdDU3RZX2I0by05anFXSnJhdHE5bXhKOW9qbGRkUWx1RzVqS0FqSGRsYy0zcDVncko5V0hiOUVMSENlbUVlRC1HZVNEb3g2aEs0dXlLUlhnaThsMmdZWEh6cXRKVjZpY0p1bmtMc0FMeU5fVDZQcEJ6bmNJc0VFQ2lFQQ?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Tribal panel flags slow progress, lack of electricity in over 800 Eklavya schools in Meghalaya",
+                "link": "https://www.thehindu.com/news/national/meghalaya/tribal-panel-flags-slow-progress-lack-of-electricity-in-over-800-eklavya-schools-in-meghalaya/article71829877.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Tribal panel flags slow progress, lack of electricity in over 800 Eklavya schools in Meghalaya”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Press Trust of India",
+          "sourceNames": [
+            "The Hindu",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcFhRT2RDRWFJYU45M2hFUzk2Q3I2MTktakRTZHU2T1pkQVdtblRTN2dFdExIMDBWUGVSTmVpdXdDODZiTTNiQ0ctSVp0V1BuU2xlbWlkYVhrOGJlSjJqVGdDU3RZX2I0by05anFXSnJhdHE5bXhKOW9qbGRkUWx1RzVqS0FqSGRsYy0zcDVncko5V0hiOUVMSENlbUVlRC1HZVNEb3g2aEs0dXlLUlhnaThsMmdZWEh6cXRKVjZpY0p1bmtMc0FMeU5fVDZQcEJ6bmNJc0VFQ2lFQQ?oc=5",
+          "summary": "NCST warns Meghalaya on slow Eklavya School progress and electricity gaps in 800+ schools, urging accelerated completion by 2028.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "NCST warns Meghalaya on slow Eklavya School progress and electricity gaps in 800+ schools, urging accelerated completion by 2028.",
+            "The National Commission for Scheduled Tribes (NCST) has asked the Meghalaya government to expedite the construction of Eklavya Model Residential Schools and improve electricity connectivity in more than 800 schools."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "NCST member Jatothu Hussain expressed concern over the slow progress of the residential school projects, pointing out that only four of the 38 sanctioned Eklavya Model Residential Schools had been completed in the last eight years.",
+              "He said these issues were discussed at a State-level review meeting with Chief Secretary Sampath Kumar in Shillong on Wednesday (December 16, 2026).",
+              "The NCST member also noted improvements in rural road connectivity despite the State's difficult hilly terrain."
+            ],
+            [
+              "The meeting reviewed the implementation of various central government welfare schemes, particularly those related to rural infrastructure, road connectivity, education and access to basic amenities.",
+              "Mr. Hussain described the review as constructive, saying interactions with government officials, Autonomous District Councils and public representatives had highlighted the progress made in implementing development initiatives."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/meghalaya/tribal-panel-flags-slow-progress-lack-of-electricity-in-over-800-eklavya-schools-in-meghalaya/article71829877.ece",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcFhRT2RDRWFJYU45M2hFUzk2Q3I2MTktakRTZHU2T1pkQVdtblRTN2dFdExIMDBWUGVSTmVpdXdDODZiTTNiQ0ctSVp0V1BuU2xlbWlkYVhrOGJlSjJqVGdDU3RZX2I0by05anFXSnJhdHE5bXhKOW9qbGRkUWx1RzVqS0FqSGRsYy0zcDVncko5V0hiOUVMSENlbUVlRC1HZVNEb3g2aEs0dXlLUlhnaThsMmdZWEh6cXRKVjZpY0p1bmtMc0FMeU5fVDZQcEJ6bmNJc0VFQ2lFQQ?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null,
+              "article": "https://www.ptinews.com/story/national/meghalaya-tribal-panel-flags-slow-progress-of-eklavya-schools-lack-of-power-in-over-800-schools/4366187"
+            }
+          ],
+          "published": "2026-12-18T06:47:53.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "articlePhotoError": "The Hindu: the article declares no picture; Press Trust of India: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Meghalaya: Tribal panel flags slow progress of Eklavya schools, lack of power in over 800 schools”."
+        },
+        {
+          "headline": "Inflation reaching 'monstrous levels', 'event-jeevi' PM serving US interests: Congress",
+          "display": "Inflation reaching 'monstrous levels', 'event-jeevi' PM serving US interests: Congress",
+          "original": "Inflation reaching 'monstrous levels', 'event-jeevi' PM serving US interests: Congress",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Inflation reaching 'monstrous levels', 'event-jeevi' PM serving US interests: Congress",
+                "link": "https://www.deccanherald.com/india/inflation-reaching-monstrous-levels-event-jeevi-pm-serving-us-interests-congress-4258898",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Inflation reaching ‘monstrous levels’, ‘event-jeevi’ PM serving U.S. interests: Congress",
+                "link": "https://www.thehindu.com/news/national/inflation-reaching-monstrous-levels-event-jeevi-pm-serving-us-interests-congress/article71829807.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Inflation reaching 'monstrous levels', 'event-jeevi' PM serving US interests: Cong",
+                "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdWdGblA3Qk9Fa1A5WHVXRnFFcDZ1eGZXOVQ2a3JwTnktcXFrS3VZS1BKQU1hazRONG5MTkN0cEE3WVp5OHltVEplLUVwTElwVUE4WXlsYjlsazlIYzR5N0o3WVFzakpPREhEZ2tKTFNWc2V3TXBjVkdaRHlpaTA5U291LWkyM2NJOWVtbXBnbjNscG9WSE9WSlhvLV85Mms2YVpmN09TcUZUby1tNTF0ajhXQnZWa0FNS1ZhNktSbjQ?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Press Trust of India",
+          "sourceNames": [
+            "The Hindu",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "Deccan Herald"
+          ],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "cost of living"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "Jairam_Ramesh",
+              "url": "https://x.com/Jairam_Ramesh/status/2133760413888348569",
+              "page": "The Hindu",
+              "whose": "other",
+              "video": false,
+              "likes": 216,
+              "photos": 1,
+              "text": "मोदी सरकार की बनाई महंगाई आपका न्यू ईयर हैप्पी नहीं होने देगी! महंगाई पहले ही आम लोगों की कमर तोड़ रही है। अब खबर है कि नए साल में भी कीमतों में 10 प्रतिशत तक की बढ़ोतरी होने जा रही है। गरीब और मध्यमव",
+              "at": "2026-12-18T03:05:00.000Z"
+            }
+          ],
+          "link": "https://www.deccanherald.com/india/inflation-reaching-monstrous-levels-event-jeevi-pm-serving-us-interests-congress-4258898",
+          "summary": "The Congress leader said the inflation created by the Modi government will ensure the New Year will be anything but happy",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Congress leader said the inflation created by the Modi government will ensure the New Year will be anything but happy",
+            "The Congress on Friday (December 18, 2026) claimed that inflation and unemployment are assuming \"monstrous proportions\" while a \"compromised\" Prime Minister Narendra Modi is busy \"serving the interests\" of the U.S. and his crony capitalist friends."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Congress general secretary in-charge communications Jairam Ramesh shared on X a media report which stated that the rising costs of raw materials and components are now directly impacting the pockets of ordinary consumers — a trend expected to intensify in the new year.",
+              "In other words, no essential item used by the common person will be spared from the onslaught of inflation, Mr. Ramesh said."
+            ],
+            [
+              "The entire nation is now looking with hopeful anticipation toward the people of Uttar Pradesh, Punjab, Uttarakhand, Goa, and Manipur to deliver a mandate against inflation, the Congress general secretary said.",
+              "Earlier this week, the Congress had said Prime Minister Narendra Modi does not care about the pain of Indian families as he is \"busy counting MPs and touring abroad, orchestrating headlines which reveal little and conceal much\"."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-18/kylz4hgd/file86qmnhd5hz7nxhwimvq.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/inflation-reaching-monstrous-levels-event-jeevi-pm-serving-us-interests-congress/article71829807.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/esdl8o/article71829829.ece/alternates/LANDSCAPE_1200/Nearby_Shape-wiGEGGUDF8Q.3.jpg.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdWdGblA3Qk9Fa1A5WHVXRnFFcDZ1eGZXOVQ2a3JwTnktcXFrS3VZS1BKQU1hazRONG5MTkN0cEE3WVp5OHltVEplLUVwTElwVUE4WXlsYjlsazlIYzR5N0o3WVFzakpPREhEZ2tKTFNWc2V3TXBjVkdaRHlpaTA5U291LWkyM2NJOWVtbXBnbjNscG9WSE9WSlhvLV85Mms2YVpmN09TcUZUby1tNTF0ajhXQnZWa0FNS1ZhNktSbjQ?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.deccanherald.com/india/inflation-reaching-monstrous-levels-event-jeevi-pm-serving-us-interests-congress-4258898",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-18/kylz4hgd/file86qmnhd5hz7nxhwimvq.jpg"
+            }
+          ],
+          "published": "2026-12-18T06:37:30.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/inflation-reaching-monstrous-levels-event-jeevi-pm-serving-us-interests-congress/article71829807.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/esdl8o/article71829829.ece/alternates/LANDSCAPE_1200/Nearby_Shape-wiGEGGUDF8Q.3.jpg.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Inflation reaching 'monstrous levels', 'event-jeevi' PM serving US interests: Congress”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Bengal coal mine explosion: PM Modi holds review meeting with top officials",
+          "display": "Bengal coal mine explosion: PM Modi holds review meeting with top officials",
+          "original": "Bengal coal mine explosion: PM Modi holds review meeting with top officials",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Bengal coal mine explosion: PM Modi holds review meeting with top officials",
+                "link": "https://www.thehindu.com/news/national/bengal-coal-mine-explosion-pm-modi-review-meeting-asansol-on-december-18-2026/article71829706.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "PM Modi Holds Meeting At Delhi Airport On Bengal Mine Tragedy After 4-Nation Tour",
+                "link": "https://www.ndtv.com/india-news/pm-modi-holds-meeting-at-airport-on-asansol-bengal-mine-tragedy-after-4-nation-tour-12480987#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · NDTV",
+          "sourceNames": [
+            "The Hindu",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/bengal-coal-mine-explosion-pm-modi-review-meeting-asansol-on-december-18-2026/article71829706.ece",
+          "summary": "At least 36 people have died in the tragedy after an explosion struck the Chinakuri No. 3 underground mine in the Kulti area near Asansol on Sunday evening.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "At least 36 people have died in the tragedy after an explosion struck the Chinakuri No. 3 underground mine in the Kulti area near Asansol on Sunday evening.",
+            "Union Home Minister Amit Shah and other top officials also attended the meeting.",
+            "West Bengal Chief Minister Suvendu Adhikari and Union Coal Minister G. Kishan Reddy joined the meeting virtually."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Reflecting on the gravity of the situation and the need to attach utmost priority to the matter, Mr. Modi convened the review meeting at the airport itself, immediately after landing.",
+              "He interacted with different stakeholders involved in the operations.",
+              "Mr. Modi also appreciated the prompt action taken by the State Government and the effective coordination among the agencies involved."
+            ],
+            [
+              "The Prime Minister further directed that all efforts be made to rescue the trapped workers and to also ensure that bodies of the deceased workers must be retrieved with dignity.",
+              "Expressing deep concern for the affected families going through a period of anxiety, Mr. Modi enquired about their welfare.",
+              "He directed the officials to keep the families informed regularly about the progress of the rescue operation."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/s6qgmf/article71829709.ece/alternates/LANDSCAPE_1200/TH17-Shrabana-SGDHGUSLO8.3.jpg.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/bengal-coal-mine-explosion-pm-modi-review-meeting-asansol-on-december-18-2026/article71829706.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/s6qgmf/article71829709.ece/alternates/LANDSCAPE_1200/TH17-Shrabana-SGDHGUSLO8.3.jpg.jpg"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/pm-modi-holds-meeting-at-airport-on-asansol-bengal-mine-tragedy-after-4-nation-tour-12480987#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/kudd58n0e_modi-asansol_625x300_18_December_26.jpeg"
+            }
+          ],
+          "published": "2026-12-18T04:49:17.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/bengal-coal-mine-explosion-pm-modi-review-meeting-asansol-on-december-18-2026/article71829706.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/s6qgmf/article71829709.ece/alternates/LANDSCAPE_1200/TH17-Shrabana-SGDHGUSLO8.3.jpg.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengal coal mine explosion: PM Modi holds review meeting with top officials”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Mumbai court declares Mehul Choksi ‘fugitive economic offender’ in PNB fraud case",
+          "display": "Mumbai court declares Mehul Choksi ‘fugitive economic offender’ in PNB fraud case",
+          "original": "Mumbai court declares Mehul Choksi ‘fugitive economic offender’ in PNB fraud case",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Mumbai court declares Mehul Choksi ‘fugitive economic offender’ in PNB fraud case",
+                "link": "https://www.hindustantimes.com/india-news/mumbai-court-declares-mehul-choksi-as-fugitive-economic-offender-in-punjab-national-bank-fraud-case-101797575263782.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Mehul Choksi declared fugitive economic offender in Rs 14,000-crore PNB scam",
+                "link": "https://www.indiatoday.in/india/law-news/story/mehul-choksi-declared-fugitive-economic-offender-mumbai-special-court-3063945-2026-12-18?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Mehul Choksi declared fugitive economic offender in Rs 14,000-crore PNB scam”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · India Today",
+          "sourceNames": [
+            "Hindustan Times",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/mumbai-court-declares-mehul-choksi-as-fugitive-economic-offender-in-punjab-national-bank-fraud-case-101797575263782.html",
+          "summary": "ED argued that Choksi fled India in January 2018 under suspicious circumstances and did not join the probe despite repeated summons.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "ED argued that Choksi fled India in January 2018 under suspicious circumstances and did not join the probe despite repeated summons.",
+            "With this, the federal financial crimes agency is now empowered to confiscate Choksi's assets worldwide and prevent him from pursuing civil proceedings in any Indian court unless he returns to the country.",
+            "A detailed order of the court is awaited."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Choksi's lawyer Vijay Aggarwal said his client is in a prison in Antwerp following a request from the Indian authorities and cannot return to the country for a probe.",
+              "Introduced by the government in 2018 to deter economic offenders from evading the law by remaining outside the jurisdiction of Indian courts, the fugitive tag empowers authorities to confiscate the proceeds of crime and assets in cases where the amount involved is above ₹100 crore."
+            ],
+            [
+              "The law also bars a declared fugitive economic offender from filing or defending civil claims in Indian courts.",
+              "Earlier, another key accused in the PNB fraud case, Nirav Modi, and absconding liquor baron Vijay Mallya were declared FEOs.",
+              "The agency also flagged a non-bailable warrant issued against him, the people added."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/18/1600x900/logo/mehul_choksi_1797575572741_CFYR_1797575572843_lhzy_b52ea05b-cc4e-4774-948a-d75b6e2a325b_1gu7.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/mumbai-court-declares-mehul-choksi-as-fugitive-economic-offender-in-punjab-national-bank-fraud-case-101797575263782.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/18/1600x900/logo/mehul_choksi_1797575572741_CFYR_1797575572843_lhzy_b52ea05b-cc4e-4774-948a-d75b6e2a325b_1gu7.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/law-news/story/mehul-choksi-declared-fugitive-economic-offender-mumbai-special-court-3063945-2026-12-18?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/mehul-choksi-241721975-16x9.png?VersionId=kVZStwpIfZxq28.kAsUAGFB1FsE6ejt_"
+            }
+          ],
+          "published": "2026-12-18T06:44:23.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/law-news/story/mehul-choksi-declared-fugitive-economic-offender-mumbai-special-court-3063945-2026-12-18?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/mehul-choksi-241721975-16x9.png?VersionId=kVZStwpIfZxq28.kAsUAGFB1FsE6ejt_",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mumbai court declares Mehul Choksi ‘fugitive economic offender’ in PNB fraud case”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "13 trekkers lose their way in forest, rescued near Karnataka-Goa border",
+          "files": [
+            "data/editions/2026-12-18-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-18-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-18-midday/india/1/slide-3.jpg",
+            "data/editions/2026-12-18-midday/india/1/slide-4.jpg",
+            "data/editions/2026-12-18-midday/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-18-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Meghalaya: Tribal panel flags slow progress of Eklavya schools, lack of power in over 800 schools",
+          "files": [
+            "data/editions/2026-12-18-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-18-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-18-midday/india/2/slide-3.jpg",
+            "data/editions/2026-12-18-midday/india/2/slide-4.jpg",
+            "data/editions/2026-12-18-midday/india/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-18-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Inflation reaching 'monstrous levels', 'event-jeevi' PM serving US interests: Congress",
+          "files": [
+            "data/editions/2026-12-18-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-18-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-18-midday/india/3/slide-3.jpg",
+            "data/editions/2026-12-18-midday/india/3/slide-4.jpg",
+            "data/editions/2026-12-18-midday/india/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-18-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Bengal coal mine explosion: PM Modi holds review meeting with top officials",
+          "files": [
+            "data/editions/2026-12-18-midday/india/4/slide-1.jpg",
+            "data/editions/2026-12-18-midday/india/4/slide-2.jpg",
+            "data/editions/2026-12-18-midday/india/4/slide-3.jpg",
+            "data/editions/2026-12-18-midday/india/4/slide-4.jpg",
+            "data/editions/2026-12-18-midday/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-midday/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-midday/india/4/alt.json",
+          "caption": "data/editions/2026-12-18-midday/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Mumbai court declares Mehul Choksi ‘fugitive economic offender’ in PNB fraud case",
+          "files": [
+            "data/editions/2026-12-18-midday/india/5/slide-1.jpg",
+            "data/editions/2026-12-18-midday/india/5/slide-2.jpg",
+            "data/editions/2026-12-18-midday/india/5/slide-3.jpg",
+            "data/editions/2026-12-18-midday/india/5/slide-4.jpg",
+            "data/editions/2026-12-18-midday/india/5/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-midday/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-midday/india/5/alt.json",
+          "caption": "data/editions/2026-12-18-midday/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "US in early talks to send oil to China for refining, energy secretary says",
+          "display": "US in early talks to send oil to China for refining, energy secretary says",
+          "original": "US in early talks to send oil to China for refining, energy secretary says",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "US in early talks to send oil to China for refining, energy secretary says",
+                "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ0hCM3FCR0VCbkdvWTBDbkNqUkVJMURLM1JSTU5peGt2ZjR0MXUtZWJyZHVaQW5VTE9uLWdNNGc0S1ZZQkVRel9pSnFQYkdnSkZUSjdYS3lfSUt1d1NObnIxQVU0X3dRMDAwa2tFMHJxVFctSjl4b1UyQkxwQ1dTbjM2NzNPVnZsZnN1Y3pBR3hhcy14aDhmcWtjb3hDY2hZLVlqbm1admJUNTFlRk1WbFF3?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Energy Connects",
+                "title": "China Oil Deal Would Only Involve Private Business, Energy Secretary Says",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxONTdGTkk1ZHYxZFlFM201MlFNWEc4NVRVd01RZ1JaOFJwSUZJbWk5amU5dlBPeGp2Tkl5X1BaOVdrZ2k1R2VQeXhBaURnandZVjEyWFpMRlIySV81N3dBckczd0pEQlBSazBzMTBBdmwwQmxlYzg1YlpSOWdfZ1hFbmFpZU1XMzkwT25DZ2RiV0RLdHpscWI3WDB5S1RJd29JOEtSXzZCdXNTcWhpazl2ZTY5bU1rMWNZUkpuc0tXTGx4VDluZmc?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Energy Connects",
+          "sourceNames": [
+            "Reuters",
+            "Energy Connects"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "trust"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ0hCM3FCR0VCbkdvWTBDbkNqUkVJMURLM1JSTU5peGt2ZjR0MXUtZWJyZHVaQW5VTE9uLWdNNGc0S1ZZQkVRel9pSnFQYkdnSkZUSjdYS3lfSUt1d1NObnIxQVU0X3dRMDAwa2tFMHJxVFctSjl4b1UyQkxwQ1dTbjM2NzNPVnZsZnN1Y3pBR3hhcy14aDhmcWtjb3hDY2hZLVlqbm1admJUNTFlRk1WbFF3?oc=5",
+          "summary": "China Oil Deal Would Only Involve Private Business, Energy Secretary Says",
+          "summaryFrom": "headline",
+          "details": [
+            "China Oil Deal Would Only Involve Private Business, Energy Secretary Says"
+          ],
+          "readFrom": "Energy Connects",
+          "more": [
+            [
+              "Trump’s China proposal faces significant political and commercial hurdles.",
+              "Market participants have expressed skepticism a deal with China would help provide immediate relief to fuel markets.",
+              "Shipping US crude to the Asian nation involves long voyages at a time when tanker rates are elevated and supplies of Middle Eastern crude are once again robust."
+            ],
+            [
+              "Details on the matter have been scant since President Donald Trump first broached it earlier this week.",
+              "During the opening session of the Group of 20 leader summit in Florida, he said he was working on a deal with China to send US oil to the country for refining.",
+              "Global markets have struggled with a shortage of fuels such as gasoline and diesel after the Iran war disrupted Middle Eastern exports and Ukraine stepped up attacks on Russian refineries."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZ0hCM3FCR0VCbkdvWTBDbkNqUkVJMURLM1JSTU5peGt2ZjR0MXUtZWJyZHVaQW5VTE9uLWdNNGc0S1ZZQkVRel9pSnFQYkdnSkZUSjdYS3lfSUt1d1NObnIxQVU0X3dRMDAwa2tFMHJxVFctSjl4b1UyQkxwQ1dTbjM2NzNPVnZsZnN1Y3pBR3hhcy14aDhmcWtjb3hDY2hZLVlqbm1admJUNTFlRk1WbFF3?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxONTdGTkk1ZHYxZFlFM201MlFNWEc4NVRVd01RZ1JaOFJwSUZJbWk5amU5dlBPeGp2Tkl5X1BaOVdrZ2k1R2VQeXhBaURnandZVjEyWFpMRlIySV81N3dBckczd0pEQlBSazBzMTBBdmwwQmxlYzg1YlpSOWdfZ1hFbmFpZU1XMzkwT25DZ2RiV0RLdHpscWI3WDB5S1RJd29JOEtSXzZCdXNTcWhpazl2ZTY5bU1rMWNZUkpuc0tXTGx4VDluZmc?oc=5",
+              "source": "Energy Connects",
+              "feedImage": null,
+              "article": "https://www.energyconnects.com/news/oil/2026/december/china-oil-deal-would-only-involve-private-business-energy-secretary-says/"
+            }
+          ],
+          "published": "2026-12-18T05:18:46.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Energy Connects",
+            "license": "publisher",
+            "pageUrl": "https://www.energyconnects.com/news/oil/2026/december/china-oil-deal-would-only-involve-private-business-energy-secretary-says/",
+            "query": "(the article)",
+            "url": "https://www.energyconnects.com/media/k2rcror0/bloombergmedia_tq779gt96osg00_18-12-2026_05-00-04_639331488000000000.jpg?width=1200&height=628&v=1dd8eaca52271c0",
+            "size": "1200×628",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US in early talks to send oil to China for refining, energy secretary says”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Washington sues over Trump administration efforts to ease approval process for president’s projects",
+          "display": "Washington sues over Trump administration efforts to ease approval process for president’s projects",
+          "original": "Washington sues over Trump administration efforts to ease approval process for president’s projects",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Washington sues over Trump administration efforts to ease approval process for president’s projects",
+                "link": "https://www.straitstimes.com/world/united-states/washington-sues-over-trump-administration-efforts-to-ease-approval-process-for-presidents-projects",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "DC sues over Trump administration efforts to ease approval process for president’s projects",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOamQwYWFDekJHZkpQdG04S3lXWmttemNQQS1YY0d3LWVjdTdBb2R3Vmt2RG5SUTdsWkFUTDZMOVI5c0xDbGZUZVl2R01aVXR0eHVqQXdMQlpxVmtFQVRaV2RzazZ0ay1OQnZXZHM4SmxRVjVDbFlVZlo5NklRcEVQRWxNTmFoY2F6SUJaLWhpeW0wSlo0RF9fRTBNVHJ0ZVRVdjdiSEF0VnhqQ3h4VHc?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · The Straits Times",
+          "sourceNames": [
+            "AP News",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "SG"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/united-states/washington-sues-over-trump-administration-efforts-to-ease-approval-process-for-presidents-projects",
+          "summary": "The projects include East Potomac Park, the Tidal Basin and the Lincoln Memorial Promenade.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The projects include East Potomac Park, the Tidal Basin and the Lincoln Memorial Promenade.",
+            "Washington, DC, on Dec 17 challenged the Trump administration’s efforts to push through a series of construction project approvals outside the normal process.",
+            "The commission and the National Park Service must follow federal law, as well as the commission’s own rules and procedures, before taking final votes on these projects, the lawsuit said."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "In failing to do so, it says, the commission and NPS are illegally depriving DC, its designated leaders and its residents of a voice in the approval of projects that will have significant impacts on the District.",
+              "Ex officio member of the commission and District of Columbia Council Chair Phil Mendelson also joined the lawsuit.",
+              "Schwalb is seeking a temporary restraining order to block a Dec 31 vote on a number of projects and make the commission follow its own processes."
+            ],
+            [
+              "Attempts to reach the Interior Department, National Park Service and National Capital Planning Commission were unsuccessful."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOamQwYWFDekJHZkpQdG04S3lXWmttemNQQS1YY0d3LWVjdTdBb2R3Vmt2RG5SUTdsWkFUTDZMOVI5c0xDbGZUZVl2R01aVXR0eHVqQXdMQlpxVmtFQVRaV2RzazZ0ay1OQnZXZHM4SmxRVjVDbFlVZlo5NklRcEVQRWxNTmFoY2F6SUJaLWhpeW0wSlo0RF9fRTBNVHJ0ZVRVdjdiSEF0VnhqQ3h4VHc?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/washington-sues-over-trump-administration-efforts-to-ease-approval-process-for-presidents-projects",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-18T04:30:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/washington-sues-over-trump-administration-efforts-to-ease-approval-process-for-presidents-projects",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/bcc3dfc0fb27446baab950f1e945e1e8c5c5231bd0bfb5c36c4079718f1e82e7?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Washington sues over Trump administration efforts to ease approval process for president’s projects”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "ICE plans Christmas crackdown in Texas before Democrats take office",
+          "display": "ICE plans Christmas crackdown in Texas before Democrats take office",
+          "original": "EXCLUSIVE: ICE plans Christmas crackdown in Texas before Democrats take office",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "EXCLUSIVE: ICE plans Christmas crackdown in Texas before Democrats take office",
+                "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNYUp4QjVGODNNWkhmbExqYzBYMmZOVFhYcTJvZE9MZ09GVW13NVdyWGhTOXdScXhBMGhIdDRoV1c5WnlBRS1vVU9iN2Nobk1HckVud2xYNTBHUE0zUFhpVVQxV2ppTGJqVGUtREpLWnlMbk1zRnJ3d3JfcWdNR244Tkd6STBPRnNXSklDUGpWUlJLNjZZZEItbWJTVzFVdzdtX2tzQnNHVEJpQQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "ICE plans Christmas crackdown in Texas before Democrats take office",
+                "link": "https://www.straitstimes.com/world/united-states/ice-plans-christmas-crackdown-in-texas-before-democrats-take-office",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNYUp4QjVGODNNWkhmbExqYzBYMmZOVFhYcTJvZE9MZ09GVW13NVdyWGhTOXdScXhBMGhIdDRoV1c5WnlBRS1vVU9iN2Nobk1HckVud2xYNTBHUE0zUFhpVVQxV2ppTGJqVGUtREpLWnlMbk1zRnJ3d3JfcWdNR244Tkd6STBPRnNXSklDUGpWUlJLNjZZZEItbWJTVzFVdzdtX2tzQnNHVEJpQQ?oc=5",
+          "summary": "Democrats have vowed to limit state cooperation with the agency when they take office in January.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Democrats have vowed to limit state cooperation with the agency when they take office in January.",
+            "Republicans in state and local government have largely supported ICE raids in the past."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "A Department of Homeland Security official said ICE was already preparing for Texas to scale back cooperation, and ICE could compensate by increasing its own field operations.",
+              "“We just have to adjust our resources,” the official said."
+            ],
+            [
+              "After an ICE officer shot and injured Jose Marcos Izaguirre on Dec 4 in San Antonio, at least the third shooting by a federal immigration agent in the state since July, incoming governor Gina Hinojosa, elected in November, vowed to protect Texans from “reckless, dangerous and violent ICE raids”.",
+              "ICE said at the time that agents stopped a vehicle and a man in the country illegally then tried to flee on foot.",
+              "The man struggled with one agent before being shot, ICE said."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNYUp4QjVGODNNWkhmbExqYzBYMmZOVFhYcTJvZE9MZ09GVW13NVdyWGhTOXdScXhBMGhIdDRoV1c5WnlBRS1vVU9iN2Nobk1HckVud2xYNTBHUE0zUFhpVVQxV2ppTGJqVGUtREpLWnlMbk1zRnJ3d3JfcWdNR244Tkd6STBPRnNXSklDUGpWUlJLNjZZZEItbWJTVzFVdzdtX2tzQnNHVEJpQQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/ice-plans-christmas-crackdown-in-texas-before-democrats-take-office",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-17T21:55:12.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/ice-plans-christmas-crackdown-in-texas-before-democrats-take-office",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/3219377ac6b409d03f01643461a69b13a30da2ced96e1f22dcdbfaf5852a1519?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “ICE plans Christmas crackdown in Texas before Democrats take office”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "US in early talks to send oil to China for refining, energy secretary says",
+          "files": [
+            "data/editions/2026-12-18-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-18-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-18-midday/world/1/slide-3.jpg",
+            "data/editions/2026-12-18-midday/world/1/slide-4.jpg",
+            "data/editions/2026-12-18-midday/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-18-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Washington sues over Trump administration efforts to ease approval process for president’s projects",
+          "files": [
+            "data/editions/2026-12-18-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-18-midday/world/2/slide-2.jpg",
+            "data/editions/2026-12-18-midday/world/2/slide-3.jpg",
+            "data/editions/2026-12-18-midday/world/2/slide-4.jpg",
+            "data/editions/2026-12-18-midday/world/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-midday/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-18-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "ICE plans Christmas crackdown in Texas before Democrats take office",
+          "files": [
+            "data/editions/2026-12-18-midday/world/3/slide-1.jpg",
+            "data/editions/2026-12-18-midday/world/3/slide-2.jpg",
+            "data/editions/2026-12-18-midday/world/3/slide-3.jpg",
+            "data/editions/2026-12-18-midday/world/3/slide-4.jpg",
+            "data/editions/2026-12-18-midday/world/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-midday/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-midday/world/3/alt.json",
+          "caption": "data/editions/2026-12-18-midday/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "Gold set for second weekly fall as Fed rate concerns loom",
+          "display": "Gold set for second weekly fall as Fed rate concerns loom",
+          "original": "Gold set for second weekly fall as Fed rate concerns loom",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Gold set for second weekly fall as Fed rate concerns loom",
+                "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Economic Times",
+                "title": "Gold poised for second weekly fall as Fed rate concerns loom",
+                "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-poised-for-second-weekly-fall-as-fed-rate-concerns-loom/articleshow/136837354.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "Gold rebounds from two-week low as markets assess Fed rate outlook",
+          "source": "Reuters · Economic Times",
+          "sourceNames": [
+            "Reuters",
+            "Economic Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
+          "summary": "Gold fell Friday, extending weekly losses as inflation raised expectations for more Federal Reserve rate hikes.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Gold fell Friday, extending weekly losses as inflation raised expectations for more Federal Reserve rate hikes.",
+            "Spot prices declined as traders put the odds of a January US increase at 84% after jobless claims fell.",
+            "Beth Hammack backed tightening, while claims data suggested payrolls could rebound after November’s surprise drop."
+          ],
+          "readFrom": "Economic Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeUh4SGdqRjJuanZJczF1eUVYcllTbmRRdk9qREZDeTJOSWoxNWM2QlV1aHFpMHY4S2FaYmtnR2l3MEFxNWFiSnFPWElDdFJob29YWFlyQmZOZnhiOG9BOVRjVGNnX2g2ZktybnVZZ0NqaFpEaE1OcUUtWVdZeWhHaDc4R1JPTmdGeXlRNzlPYi1odzh6UlQwZ3k0cEpUazUwTTRR?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-poised-for-second-weekly-fall-as-fed-rate-concerns-loom/articleshow/136837354.cms",
+              "source": "Economic Times",
+              "feedImage": "https://img.etimg.com/photo/msid-136837354,imgsize-118430.cms"
+            }
+          ],
+          "published": "2026-12-18T05:08:29.000Z",
+          "topic": "world",
+          "section": "business",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: Economic Times",
+            "license": "publisher",
+            "pageUrl": "https://economictimes.indiatimes.com/markets/commodities/news/gold-poised-for-second-weekly-fall-as-fed-rate-concerns-loom/articleshow/136837354.cms",
+            "query": "(the feed)",
+            "url": "https://img.etimg.com/photo/msid-136837354,imgsize-118430.cms",
+            "size": "1200×900",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Gold set for second weekly fall as Fed rate concerns loom”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "Gold set for second weekly fall as Fed rate concerns loom",
+          "files": [
+            "data/editions/2026-12-18-midday/business/1/slide-1.jpg",
+            "data/editions/2026-12-18-midday/business/1/slide-2.jpg",
+            "data/editions/2026-12-18-midday/business/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-midday/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-midday/business/1/alt.json",
+          "caption": "data/editions/2026-12-18-midday/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
+          "display": "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
+          "original": "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC News",
+                "title": "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
+                "link": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News",
+          "sourceNames": [
+            "BBC News"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&at_campaign=rss",
+          "summary": "The US commerce secretary said senators were citing \"fake news\" while one Republican told him: \"You're hurting your country.\"",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The US commerce secretary said senators were citing \"fake news\" while one Republican told him: \"You're hurting your country.\"",
+            "Howard Lutnick pushed back on allegations that he was too slow to blacklist Megaspeed, a Singaporean company suspected in the US of funnelling Nvidia chips to China, during a three-hour Senate Banking Committee hearing.",
+            "He acknowledged that chip \"smuggling happens\", but insisted he had worked to close loopholes and deflected blame onto other officials."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "Nvidia's advanced chips have become crucial to the global race to develop artificial intelligence.",
+              "The company's most sophisticated chips have been barred from sale to China since late 2022 as Beijing and Washington began to vie for global dominance in AI technology.",
+              "There were fears the chips could have military uses."
+            ],
+            [
+              "Nvidia has faced mounting scrutiny since reports emerged in October of Jensen Huang's affair with Alice Huang.",
+              "Jensen Huang acknowledged during his own congressional testimony that Nvidia chips reached China, but insisted they were not diverted by the company nor its direct customers."
+            ]
+          ],
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4e7a/live/e6a0d660-fa3f-11f1-9bf3-3358e77b22d3.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4e7a/live/e6a0d660-fa3f-11f1-9bf3-3358e77b22d3.jpg"
+            }
+          ],
+          "published": "2026-12-17T23:22:33.000Z",
+          "topic": "world",
+          "section": "tech",
+          "tier": "notable",
+          "score": 6.6,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c5dj11rl8jz9o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/4e7a/live/e6a0d660-fa3f-11f1-9bf3-3358e77b22d3.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "US commerce secretary rejects blame for Nvidia chips going to China in fiery hearing",
+          "files": [
+            "data/editions/2026-12-18-midday/tech/1/slide-1.jpg",
+            "data/editions/2026-12-18-midday/tech/1/slide-2.jpg",
+            "data/editions/2026-12-18-midday/tech/1/slide-3.jpg",
+            "data/editions/2026-12-18-midday/tech/1/slide-4.jpg",
+            "data/editions/2026-12-18-midday/tech/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-midday/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-midday/tech/1/alt.json",
+          "caption": "data/editions/2026-12-18-midday/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Everton crush Fleetwood Town’s League Cup dream to reach semifinals",
+          "display": "Everton crush Fleetwood Town’s League Cup dream to reach semifinals",
+          "original": "Everton crush Fleetwood Town’s League Cup dream to reach semifinals",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Everton crush Fleetwood Town’s League Cup dream to reach semifinals",
+                "link": "https://www.aljazeera.com/sports/2026/12/18/everton-league-cup-fleetwood-town-semifinals-barry-tarkowski?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera",
+          "sourceNames": [
+            "Al Jazeera"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "QA"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/sports/2026/12/18/everton-league-cup-fleetwood-town-semifinals-barry-tarkowski?traffic_source=rss",
+          "summary": "Everton will face Man City in the last four as they seek to end a trophy drought stretching back more than 30 years.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Everton will face Man City in the last four as they seek to end a trophy drought stretching back more than 30 years.",
+            "Fourth-tier Fleetwood Town’s League Cup adventure ended in emphatic fashion when they went down 4-0 at home to Premier League club Everton in the quarterfinals on Thursday.",
+            "Two goals from Thierno Barry and one each by James Tarkowski and Tyrique George eased Everton to their first victory in six games in all competitions."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/sports/2026/12/18/everton-league-cup-fleetwood-town-semifinals-barry-tarkowski?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-18T06:21:35.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 6.9,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/sports/2026/12/18/everton-league-cup-fleetwood-town-semifinals-barry-tarkowski?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/GettyImages-2310410650-1797573235.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Everton crush Fleetwood Town’s League Cup dream to reach semifinals”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Everton crush Fleetwood Town’s League Cup dream to reach semifinals",
+          "files": [
+            "data/editions/2026-12-18-midday/sports/1/slide-1.jpg",
+            "data/editions/2026-12-18-midday/sports/1/slide-2.jpg",
+            "data/editions/2026-12-18-midday/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-midday/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-midday/sports/1/alt.json",
+          "caption": "data/editions/2026-12-18-midday/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Meghalaya: Tribal panel flags slow progress …\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Tribal panel flags slow progress, lack of electricity in over 800 Eklavya schools in Meghalaya”.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: also carried by Deccan Herald — not counted as corroboration.",
+    "INDIA: \"Mumbai court declares Mehul Choksi ‘fugitive…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Mehul Choksi declared fugitive economic offender in Rs 14,000-crore PNB scam”.",
+    "BUSINESS: \"Gold set for second weekly fall as Fed rate …\" looks like a story you already posted today (“Gold rebounds from two-week low as markets assess Fed rate outlook”). Posting it would be a second post about the same thing.",
+    "TECHNOLOGY: \"US commerce secretary rejects blame for Nvid…\" has only ONE newsroom behind it.",
+    "SPORTS: \"Everton crush Fleetwood Town’s League Cup dr…\" has only ONE newsroom behind it.",
+    "Feeds that failed: newslaundry: answered, with no stories in it",
+    "10 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
