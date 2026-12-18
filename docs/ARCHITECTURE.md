@@ -2313,6 +2313,28 @@ is built, tested when it is, and written up here when it lands.
     evidence was being burnt, and nobody had shown that, so the Reel
     shows the true fact that makes people curious and hints at nothing.
 
+45. **We do not speak for the ruling party (2026-12-18).** "I have told you
+    many times we dont speak for the rulinv party." Two posts were offered
+    that morning, and the first went out: "'India all out to nab every
+    fugitive': Amit Shah after deportation of Jahnvi Malik…" and "'Don't
+    Mislead Farmers': Piyush Goyal Fact Checks Rahul Gandhi…". The
+    publicity rule (lib/publicity.mjs) missed both, for three reasons:
+    - a story was the government's only when *every* newsroom told it so,
+      and one of the three told the deportation plainly;
+    - "deport" counts as something that affects people, so the minister's
+      words before it were read as an announcement;
+    - the apostrophe in "Don't" ended the quote early, so the headline was
+      not seen as a quote at all.
+    Now a story is the government's when most of its newsrooms tell it so
+    (`mostlyPublicity`). A Union minister's own words, set before his name,
+    are his voice unless the words themselves change something ("'GST on
+    medicines cut to 5%': FM" stays). Rebuttals of opponents count as
+    attacks ("fact-checks", "rebuts", "hits back", "counters", "debunks").
+    Measured on 876 headlines in every stored list and the record of what
+    was posted: exactly these two change, nothing else. When I read a list,
+    a government's claim of success or its attack on opponents is withdrawn,
+    whichever party governs.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

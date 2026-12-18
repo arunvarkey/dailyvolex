@@ -104,7 +104,7 @@ const SPEAKS = '(?:says|said|asserts?|reiterates?|credits|claims?|vows|assures?|
   + 'links?\\b(?=[^,;:]*$)|describes?|outlines?|underlines?|underscores?|stresses|emphasi[sz]es|bats\\s+for|pitches\\s+for|'
   + 'takes?\\s+(?:a\\s+)?(?:\\w+\\s+)?(?:dig|jibe|swipe|potshot|aim))';
 /* …or an attack on an opponent, from those who govern the Union. */
-const ATTACKS = '(?:slams?|attacks?|targets?|hits\\s+out|lashes\\s+out|mocks?|blames?|accuses?|tears\\s+into|rips\\s+into)';
+const ATTACKS = '(?:slams?|attacks?|targets?|hits\\s+out|hits\\s+back|lashes\\s+out|mocks?|blames?|accuses?|tears\\s+into|rips\\s+into|fact[- ]?checks?|rebuts?|counters?|debunks?)';
 /* A ceremony somebody else has made an issue of is that issue's news:
    "PM Modi To Visit Madurai Temple Today, Opposition Questions Timing". */
 const QUESTIONED = new RegExp('\\b(?:Opposition|Oppn|oppn|Congress|INDIA bloc|critics?|activists?|court|Court|SC|HC)\\b[^.]{0,40}\\b(?:question|slam|criticis|criticiz|object|protest|boycott|walk\\s?out|challeng)'
@@ -125,7 +125,7 @@ const AFFECTS_PEOPLE = new RegExp('\\b(?:' + [
 // "‘Vote theft here too’: PM Modi inaugurates…" — the words quoted first
 // are his; the headline's subject is who comes after the colon. And a place
 // or a label set before the subject: "In Bihar, PM Modi…", "Watch: …".
-const OPENING = /^\s*(?:(?:Watch|WATCH|Video|LIVE|Live|In pics|In Pics|Photos)\s*[:|]\s*)?(?:[‘'"“][^’'"”]{2,90}[’'"”]\s*[:,]\s*)?(?:(?:In|At)\s+[A-Z][\w .'’-]{1,30},\s*|[A-Z0-9][\w .'’-]{1,40}:\s*)?/;
+const OPENING = /^\s*(?:(?:Watch|WATCH|Video|LIVE|Live|In pics|In Pics|Photos)\s*[:|]\s*)?(?:[‘'"“](?:[^’'"”]|[’'](?=[A-Za-z])){2,90}[’'"”]\s*[:,]\s*)?(?:(?:In|At)\s+[A-Z][\w .'’-]{1,30},\s*|[A-Z0-9][\w .'’-]{1,40}:\s*)?/;
 /* …and two or three of them together: "Rajnath Singh, Adityanath inaugurate
    military drone technology facility at IIT-Kanpur" was offered on
    2026-12-13 — the rule stopped at the comma between them. Only those who
@@ -150,7 +150,7 @@ const UNION_ATTACKS = new RegExp(`^${WHO_UNION}\\b[^,;:]{0,25}?\\b${ATTACKS}\\b`
    minister named after a fact ("Escaped tiger spotted…: Forest Minister")
    is that fact's source, and it stays. */
 const SAID_BY = new RegExp(`(?:,|:|\\bsays|\\bsaid)\\s*${WHO_UNION}\\s*(?:(?:[Aa]t|[Ii]n|[Oo]n|[Dd]uring)\\s+[^,;:]{2,40}|(?:tells|asks|urges|reminds)\\s+[^,;:]{2,40})?$`);
-const QUOTE_THEN_WHO = new RegExp(`^\\s*[‘'"“][^’'"”]{2,90}[’'"”]\\s*[:,]\\s*${WHO_UNION}\\b`);
+const QUOTE_THEN_WHO = new RegExp(`^\\s*[‘'"“](?:[^’'"”]|[’'](?=[A-Za-z])){2,90}[’'"”]\\s*[:,]\\s*${WHO_UNION}\\b`);
 /* What is said to a court or a House is on the record, and is news. */
 const ON_THE_RECORD = /\b(?:tells?|told|informs?|informed|submits?|assures?)\s+(?:the\s+)?(?:SC|HC|Supreme Court|High Court|court|Court|NGT|tribunal|Parliament|Lok Sabha|Rajya Sabha|House|Assembly|panel)\b|\bin\s+(?:the\s+)?(?:SC|HC|Supreme Court|High Court|Parliament|Lok Sabha|Rajya Sabha)\b/;
 
@@ -200,5 +200,9 @@ export function isPublicity(title, { abroad = () => false, home = () => false } 
   const theirs = any(SUBJECT_SPEAKS) || any(UNION_ATTACKS) || SAID_BY.test(t) || QUOTE_THEN_WHO.test(t);
   // ("the world order" is not an order anybody gave.)
   const said = t.replace(/\b(?:world|global|international|rules[- ]based|new|old)\s+order\b/gi, '');
-  return theirs && !AFFECTS_PEOPLE.test(said) && !QUESTIONED.test(t) && !ON_THE_RECORD.test(t);
+  // A Union minister's own words set before his name are his voice, whatever
+  // fact follows them: only words in the quote itself make it an announcement.
+  const quote = QUOTE_THEN_WHO.test(t) ? (t.match(/^\s*[‘'"“]((?:[^’'"”]|[’'](?=[A-Za-z])){2,90})[’'"”]/) || [])[1] || '' : null;
+  const rhetoric = quote !== null && !AFFECTS_PEOPLE.test(quote);
+  return ((theirs && !AFFECTS_PEOPLE.test(said)) || rhetoric) && !QUESTIONED.test(t) && !ON_THE_RECORD.test(t);
 }

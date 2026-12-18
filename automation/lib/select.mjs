@@ -1460,7 +1460,10 @@ export function rankEligible(items, { now = Date.now(), maxAgeHours = 24,
       if (rejected) for (const i of c.items) rejected.push({ reason: 'the newsrooms give different figures', title: i.title, source: i.source });
       continue;
     }
-    if (c.items.every(i => publicity(i.title))) {
+    /* Most of its newsrooms telling it as the government's own voice is
+       enough (2026-12-18, "we dont speak for the ruling party"): the Rohtak
+       fugitives were Amit Shah's words in two headlines of three. */
+    if (mostlyPublicity(c.items.map(i => i.title))) {
       if (rejected) for (const i of c.items) rejected.push({ reason: 'a government’s publicity', title: i.title, source: i.source });
       continue;
     }
@@ -1469,6 +1472,7 @@ export function rankEligible(items, { now = Date.now(), maxAgeHours = 24,
   return rankClusters(stories, { now, weights });
 }
 export const publicity = title => isPublicity(title, { abroad: namesAbroad, home: namesHome });
+export const mostlyPublicity = titles => { const all = (titles || []).filter(Boolean); return all.length > 0 && all.filter(publicity).length * 2 > all.length; };
 
 const A_PRICE = /\b(?:oil|crude|brent|gold|silver|copper|prices?|shares?|stocks?|equities|sensex|nifty|rupee|dollar|yen|euro|pound|bitcoin|crypto|yields?|bonds?|index|indices|markets?|futures)\b/i;
 const GOES_UP = /\b(?:rises?|rose|climbs?|climbed|gains?|gained|jumps?|jumped|surges?|surged|rall(?:y|ies|ied)|rebounds?|rebounded|higher|advances?|soars?|soared|extends?\s+(?:gains|rally|rise))\b/i;

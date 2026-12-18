@@ -9672,6 +9672,29 @@ ok('and the word above the headline follows the desk',
     && !S10.publicity('Amit Shah links Naxal funding to urban networks, NIA files chargesheet')
     && !S10.publicity('Modi says new order bans single-use plastic from January')
     && !S10.publicity('10% Quota For Poor Must Come From General Category: Supreme Court'));
+  /* 2026-12-18: "I have told you many times we dont speak for the rulinv
+     party". A Union minister's rebuttal of the opposition, and his own words
+     set before a fact, were offered; the first went out. */
+  ok('a Union minister’s own words before his name are his voice, whatever fact follows — an apostrophe in them included',
+    S10.publicity('\'India all out to nab every fugitive\': Amit Shah after deportation of Jahnvi Malik, Kunal Mahajan in Rohtak dhaba shootout')
+    && S10.publicity('\'India Is All Out To Nab Every Fugitive\': Amit Shah After Rohtak Shootout Accused Jahnvi Malik Brought Back From Azerbaijan')
+    && S10.publicity('\'Don\'t Mislead Farmers\': Piyush Goyal Fact Checks Rahul Gandhi Over Claims That Trade Deals Hurt Agri Sector')
+    // …but words that change something are an announcement, and the fact told plainly stays.
+    && !S10.publicity('\'GST on medicines cut to 5%\': FM Sitharaman')
+    && !S10.publicity('Jahnvi Malik, who lured gangster before Rohtak dhaba shootout, deported to India'));
+  ok('a Union minister rebutting an opponent is an attack too: fact-checks, rebuts, hits back, counters, debunks',
+    S10.publicity('Piyush Goyal fact-checks Rahul Gandhi on farm sector claims')
+    && S10.publicity('Amit Shah hits back at Kharge over remarks on Ambedkar')
+    && S10.publicity('Nirmala Sitharaman rebuts Congress on inflation figures')
+    && S10.publicity('Ashwini Vaishnaw debunks Opposition claim on railway safety')
+    && !S10.publicity('Karnataka CM hits back at Centre over drought funds'));          // a State against the Union is a contest
+  ok('a story is the government’s voice when most of its newsrooms tell it so, not only when all of them do',
+    S10.mostlyPublicity(['\'India all out to nab every fugitive\': Amit Shah after deportation of Jahnvi Malik, Kunal Mahajan in Rohtak dhaba shootout',
+      'Jahnvi Malik, who lured gangster before Rohtak dhaba shootout, deported to India',
+      '\'India Is All Out To Nab Every Fugitive\': Amit Shah After Rohtak Shootout Accused Jahnvi Malik Brought Back From Azerbaijan'])
+    && !S10.mostlyPublicity(['\'India all out to nab every fugitive\': Amit Shah after deportation of Jahnvi Malik',
+      'Jahnvi Malik, who lured gangster before Rohtak dhaba shootout, deported to India'])
+    && !S10.mostlyPublicity([]) && S10.mostlyPublicity(['PM to inaugurate The India Biennale’26 on 7th December']));
   // 2026-12-12: the Union's own on a trip abroad, the trip itself as the headline.
   // 2026-12-12: a people is its country, for counting words.
   ok('“Belgian” is Belgium and “Serbian” is Serbia, so one story under both is one story — but “Indian” stays a word of its own',
