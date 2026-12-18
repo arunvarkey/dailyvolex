@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T07:02:27.083Z",
+  "at": "2026-12-18T07:30:33.770Z",
   "errors": [],
   "x": [
     {
@@ -7,7 +7,7 @@
       "on": "X",
       "rank": 1,
       "state": "reported",
-      "newsrooms": 11,
+      "newsrooms": 10,
       "onOffer": []
     },
     {
@@ -23,7 +23,7 @@
       "on": "X",
       "rank": 3,
       "state": "reported",
-      "newsrooms": 18,
+      "newsrooms": 7,
       "onOffer": []
     },
     {
@@ -142,9 +142,15 @@
       "name": "Asansol",
       "on": "X",
       "rank": 18,
-      "state": "reported",
-      "newsrooms": 6,
-      "onOffer": []
+      "state": "on offer",
+      "newsrooms": 7,
+      "onOffer": [
+        {
+          "edition": "2026-12-18-midday",
+          "post": "india-6",
+          "headline": "Bengal Coal Mine Tragedy Death Count Rises To 42, Many Workers Still Trapped"
+        }
+      ]
     },
     {
       "name": "5 Days",
@@ -165,61 +171,61 @@
   ],
   "google": [
     {
-      "name": "भारतीय रिज़र्व बैंक",
+      "name": "madras high court",
       "on": "Google",
       "rank": 1,
-      "traffic": "500+",
-      "state": "unmatched",
+      "traffic": "1000+",
+      "state": "reported",
+      "newsrooms": 7,
+      "onOffer": []
+    },
+    {
+      "name": "philippines vs thailand",
+      "on": "Google",
+      "rank": 2,
+      "traffic": "200+",
+      "state": "reported",
+      "newsrooms": 6,
+      "onOffer": []
+    },
+    {
+      "name": "scott mctominay napoli",
+      "on": "Google",
+      "rank": 3,
+      "traffic": "200+",
+      "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "పే కమిషన్",
-      "on": "Google",
-      "rank": 2,
-      "traffic": "500+",
-      "state": "reported",
-      "newsrooms": 1,
-      "onOffer": []
-    },
-    {
-      "name": "km nataraj",
-      "on": "Google",
-      "rank": 3,
-      "traffic": "200+",
-      "state": "reported",
-      "newsrooms": 5,
-      "onOffer": []
-    },
-    {
-      "name": "red",
+      "name": "pawan khera",
       "on": "Google",
       "rank": 4,
       "traffic": "200+",
       "state": "reported",
-      "newsrooms": 3,
+      "newsrooms": 11,
       "onOffer": []
     },
     {
-      "name": "குழந்தை",
+      "name": "om operation mole 2026",
       "on": "Google",
       "rank": 5,
-      "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
+      "traffic": "500+",
+      "state": "reported",
+      "newsrooms": 2,
       "onOffer": []
     },
     {
-      "name": "ఇల్లు ఇల్లాలు పిల్లలు",
+      "name": "golmaal 5 trailer",
       "on": "Google",
       "rank": 6,
-      "traffic": "200+",
+      "traffic": "500+",
       "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "amritsar",
+      "name": "km nataraj",
       "on": "Google",
       "rank": 7,
       "traffic": "500+",
@@ -228,30 +234,30 @@
       "onOffer": []
     },
     {
-      "name": "रॉबिन मिंज",
+      "name": "పే కమిషన్",
       "on": "Google",
       "rank": 8,
-      "traffic": "200+",
+      "traffic": "500+",
       "state": "reported",
-      "newsrooms": 7,
+      "newsrooms": 1,
       "onOffer": []
     },
     {
-      "name": "நமச்சிவாயம்",
+      "name": "भारतीय रिज़र्व बैंक",
       "on": "Google",
       "rank": 9,
-      "traffic": "200+",
-      "state": "not reported",
+      "traffic": "500+",
+      "state": "unmatched",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "खेळाडू",
+      "name": "குழந்தை",
       "on": "Google",
       "rank": 10,
       "traffic": "200+",
-      "state": "reported",
-      "newsrooms": 8,
+      "state": "not reported",
+      "newsrooms": 0,
       "onOffer": []
     }
   ]
