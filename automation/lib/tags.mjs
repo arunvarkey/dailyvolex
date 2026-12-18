@@ -39,7 +39,8 @@ const NOT_NAMES = new Set([...PLAIN, 'January', 'February', 'March', 'April', 'M
   'Prime Minister', 'Chief Minister', 'Minister', 'President', 'Governor', 'Deputy', 'Union', 'State', 'Centre', 'Govt', 'Mr', 'Ms', 'Dr',
   'High Court', 'Court', 'Police', 'Army', 'Twenty', 'Hundred', 'Thousand', 'Million', 'Billion', 'Lakh', 'Crore', 'I', 'We', 'You',
   'Our', 'Your', 'My', 'Former', 'New', 'Old', 'North', 'South', 'East', 'West', 'Senior', 'Top', 'Fourth', 'Fifth', 'Second', 'Third',
-  'First', 'Last', 'Next', 'House', 'Senate', 'Rs', 'MLAs', 'MPs']);
+  'First', 'Last', 'Next', 'House', 'Senate', 'Rs', 'MLAs', 'MPs', 'Today', 'Yesterday', 'Tomorrow', 'Everyone', 'Nobody', 'Experts',
+  'Children', 'Women', 'Men', 'Students', 'Farmers', 'Workers', 'Doctors', 'Teachers', 'Voters']);
 // A people by itself is not a story's name ("#Indian"), though it may begin one ("Indian Navy").
 const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 'French', 'British', 'American', 'Americans', 'Pakistani',
   'Russian', 'Ukrainian', 'Venezuelan', 'Yemeni', 'Japanese', 'Iranian', 'Afghan', 'Bangladeshi', 'Nepali', 'Nepalese', 'European',
@@ -67,7 +68,8 @@ export function namesIn(sentence, text = '') {
   const out = [];
   const elsewhere = w => new RegExp(`[\\p{Ll},]\\s+${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:'s)?(?=\\s+[\\p{Ll}\\d]|[,.;:)]|$)`, 'u').test(text);
   for (const s of flat(sentence).split(/(?<=[.!?])\s+/)) {
-    const words = s.replace(/[,;:()"“”]/g, ' ').split(/\s+/).filter(Boolean);
+    // A comma, a colon or a bracket ends a name: "Deepak Birua, Jharkhand's minister" is two.
+    const words = s.replace(/[,;:()"“”]/g, ' | ').split(/\s+/).filter(Boolean);
     let run = [];
     const close = () => {
       while (run.length && JOIN.has(run[run.length - 1])) run.pop();
@@ -79,7 +81,9 @@ export function namesIn(sentence, text = '') {
       let w = raw.replace(/[.!?]+$/, '').replace(/'s$/, '');
       w = w.replace(/^([A-Z][\p{L}]+)-\p{Ll}[\p{L}-]*$/u, '$1');
       const first = i === 0;
-      if (word(w) && !(first && (NOT_NAMES.has(w) || (!/^[A-Z]{2,}/.test(w) && !word(words[1] || '') && !elsewhere(w))))) {
+      // "Japan's five-year plan": a possessive is somebody's, so a name.
+      const owns = /'s$/.test(raw);
+      if (word(w) && !(first && (NOT_NAMES.has(w) || (!/^[A-Z]{2,}/.test(w) && !owns && !word(words[1] || '') && !elsewhere(w))))) {
         run.push(w);
       } else if (run.length && JOIN.has(w)) run.push(w);
       else if (run.length === 1 && /^\d{1,3}$/.test(w)) run.push(w);

@@ -5014,6 +5014,12 @@ await (async () => {
     && mine('Cristiano Ronaldo scored for Al-Nassr in Riyadh against Al-Fayha.', { desk: 'sports', topic: 'sports' }).endsWith('#Sports')
     && TG.tagLine([{ desk: 'india', ours: 'The Supreme Court ruled.' }, { desk: 'world', ours: 'Paris voted.' }]) === '#dailyvolex #IndiaNews #WorldNews'
     && TG.asTag('Strait of Hormuz') === '#StraitOfHormuz' && TG.asTag('ICC') === '#ICC' && TG.asTag('Live 8') === '#Live8');
+  ok('a sentence that opens on somebody\'s is a name; one that opens on today\'s is not',
+    mine('Japan\'s five-year defence plan is its biggest military buildup since World War Two.', { desk: 'world' })
+      === '#dailyvolex #Japan #WorldWarTwo #WorldNews'
+    && mine('Today\'s cold wave closed schools in Srinagar.') === '#dailyvolex #Srinagar #IndiaNews'
+    && mine('Deepak Birua, Jharkhand\'s transport minister, died on Friday at a hospital in Mumbai.')
+      === '#dailyvolex #DeepakBirua #Jharkhand #Mumbai #IndiaNews');
   ok('the caption still says nothing about how the channel is made',
     !/newsroom|outlet|automat|sources?:/i.test(cap));
 }
