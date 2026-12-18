@@ -1,0 +1,560 @@
+{
+  "id": "2026-12-18-breaking-1101",
+  "kind": "breaking",
+  "builtAt": "2026-12-18T11:01:55.252Z",
+  "pool": 1845,
+  "feedErrors": [
+    "ap-world: HTTP 429",
+    "indian-express: HTTP 429",
+    "gnews-wire: HTTP 429",
+    "gnews-entertainment: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1845,
+    "published": 1,
+    "refused": 1600,
+    "consideredNotChosen": 244,
+    "byRule": {
+      "older than the window": {
+        "count": 1512,
+        "samples": [
+          {
+            "title": "Extra counter-terror resources could not have prevented Bondi attack, antisemitism inquiry says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Luigi Mangione faces up to life in prison at Friday sentencing",
+            "source": "BBC News"
+          },
+          {
+            "title": "We have never seen this many cyber-attacks. This is why they're happening",
+            "source": "BBC News"
+          },
+          {
+            "title": "Elizabeth Holmes seeks to overturn fraud conviction saying evidence was concealed",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anthropic unveils hundreds of potential biological AI discoveries",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sara Duterte: Ex-Philippines vice-president says she accepts impeachment conviction",
+            "source": "BBC News"
+          },
+          {
+            "title": "Board of Peace and Cairo sign deal to train new Gaza police force in Egypt",
+            "source": "BBC News"
+          },
+          {
+            "title": "Police sent to HQ of Spain's far-right Vox party in EU fraud inquiry",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 43,
+        "samples": [
+          {
+            "title": "AI eating into earnings, OnlyFans creators sound alarm",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "As data centers boom in Brazil, some Brazilians worry about climate impacts",
+            "source": "NPR"
+          },
+          {
+            "title": "G20 puts spotlight on Sun Ning, the long-serving interpreter behind China’s Xi Jinping",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Government constitutes high-level committee to ascertain causes of the Asansol mine blast",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Rajasthan in 2026: Aiming for green growth amid a weak monsoon",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Migrant Workers Thrashed With Belt For Storing Eggs In Fridge In Gujarat",
+            "source": "NDTV"
+          },
+          {
+            "title": "Inspired by his mother at 6, Harpal Singh now maintains 25 forest waterholes",
+            "source": "Times of India"
+          },
+          {
+            "title": "India’s Quantum–Atomic Energy Nexus: Science, Industry, and Strategic Choices",
+            "source": "orfonline.org"
+          }
+        ]
+      },
+      "not news": {
+        "count": 18,
+        "samples": [
+          {
+            "title": "UK plans to abolish 700-year-old House of Lords: What happens next?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Burnham says he will ‘work closely’ with the king over Lords reform – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Bengal mine explosion LIVE updates: Centre forms high-level panel to probe Chinakuri coal mine blast, toll hits 42",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Explained | What does India’s association with Europe’s Horizon Europe programme mean?",
+            "source": "The Hindu"
+          },
+          {
+            "title": "After Manipur unit backs Kuki-Zo groups’ U.T. demand, ABVAP chief distances Adivasi outfit from remarks",
+            "source": "The Hindu"
+          },
+          {
+            "title": "'Unfounded & incorrect': CSA breaks silence on Marco Jansen's reported PSL NOC snub",
+            "source": "Times of India"
+          },
+          {
+            "title": "EXPLAINED | China and Sri Lanka are getting closer at sea. Should India be worried?",
+            "source": "Open Magazine"
+          },
+          {
+            "title": "Explained | What does India’s association with Europe’s Horizon Europe programme mean?",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "How long can US hold out in Hormuz as Iran pushes back against blockade?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Opinion: India Has The West Where It Wants It. But There's A Catch",
+            "source": "NDTV"
+          },
+          {
+            "title": "India’s 3 BIG Trade Deals Explained: What The US, EU & Canada Agreements Mean For India",
+            "source": "News18"
+          },
+          {
+            "title": "Lawyer to share business lessons from legal and retail ventures",
+            "source": "Maryland Daily Record"
+          },
+          {
+            "title": "Schools are rethinking use of technology in schools, limiting screen time",
+            "source": "NPR"
+          },
+          {
+            "title": "Column | 5 easy, science-backed ways to improve your health without dieting",
+            "source": "The Washington Post"
+          },
+          {
+            "title": "Column | 5 easy, science-backed ways to improve your health without dieting",
+            "source": "The Washington Post"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "2026 LiveLaw (SC) 1325",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "2026 LiveLaw (SC) 1324",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "2026 LiveLaw (SC) 1323",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "2026 LiveLaw (SC) 1322",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "2026 LiveLaw (SC) 1321",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "2026 LiveLaw (SC) 1320",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Digital twin technology",
+            "source": "INSIGHTS IAS"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "India had received FDI commitment of $250 billion from Canada: Piyush Goyal",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India had received FDI commitment of $250 billion from Canada: Piyush Goyal",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India's interests fully protected in trade deal with US: Piyush Goyal",
+            "source": "Business Standard"
+          },
+          {
+            "title": "India, Canada will soon work on linking UPI with Canadian payment system: Piyush Goyal",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "India's interests fully protected in trade deal with US: Piyush Goyal",
+            "source": "Business Standard"
+          },
+          {
+            "title": "Minister Bharath inaugurates 10 ventilators at Kurnool Government General Hospital",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India-EU FTA opens up new opportunities across sectors: PM Modi",
+            "source": "DD India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Keep Innovators in America Act: New US Senate bill targets OPT protection, green card relief for Indian students",
+            "source": "Mint"
+          },
+          {
+            "title": "Christmas-New Year travel boost: Thiruvananthapuram airport adds extra flights to Hyderabad, Mumbai — check schedule",
+            "source": "Mint"
+          },
+          {
+            "title": "Parliament winter session begins on December 21: What to expect? List of bills likely to be tabled",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "NDTV Impact: 4 'Ghost' Colleges Lose Recognition In Madhya Pradesh",
+            "source": "NDTV"
+          },
+          {
+            "title": "Girlfriend choosing my new eyes, says blind BBC journalist after rare surgery",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "YouTube’s child safety push could disrupt reach, earnings of some creators",
+            "source": "Mint"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 22,
+    "reuters-world": 40,
+    "ap-world": 0,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 3,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 0,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 18,
+    "newslaundry": 2,
+    "altnews": 10,
+    "gnews-wire": 0,
+    "gnews-newsminute": 11,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 22,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 0,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 18,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Marco Jansen PSL row: Cricket South Africa says it never received NOC request, calls claims factually incorrect",
+          "display": "Marco Jansen PSL row: Cricket South Africa says it never received NOC request, calls claims factually incorrect",
+          "original": "Marco Jansen PSL row: Cricket South Africa says it never received NOC request, calls claims factually incorrect",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Livemint",
+                "title": "Marco Jansen PSL row: Cricket South Africa says it never received NOC request, calls claims factually incorrect",
+                "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPQjlRTHA0NG9fa01KSG4xdGY4anJpa0ItWlBMOVRTOWthYkd2ZFhvcXdhYkFhOEM0ckh6a3dNSUU4X3Zvem5HaVdMci1qbUtKbFRfaXdqTnVjd2hpdmxua19vaHZDTnRzdU5WM1NBSDdIdW9hcXF4MjNpa3JoWDc5N3BGNWpzREllSDJKdThqWDJzNzUxSHNuYS1ReDZWeE82Q1Bsb2JJbExhMWhJblc5WTFyLTFWRjNlWENNeEtia3VSYTBoQXQwaU9zbXlxUmlfNDYwdEFteWt0OUN4aXBWSERld2dFb05aZEdYNFVtWm1icVFJSHdLUnVESFBrUVZlOFdMbdIBigJBVV95cUxQYzl6ZmNscDRBTV9NRk12TW9JemctdG00UkpyaGxSb05QVHNTdVpNQUNsVGMxU3lWTDlYcDU0MVpLT29TYkl6a0hNYmtqbU5YT3ZIMnNTSW1ac1NlMm1UamY0SVdKY0RaOU9nT0tkUWxWTmxTeWVxWnBZeEY1WUlBRHJIaDZmRW13Z1VYZzZYVUc0MlpKa2V0N1JkaXh5bmxmbFhGd25XQzNoRFRwd1FtZFJWdTBJTWoxMGRmX0FXYTdwcWp6OFN2dWZNMDdRTXp2X0dqNW5KNUt3Z3lWQkR5bFg3cXBWWFB0S2hEMU1MY29nVGVfUmZCUHNOWWZMUm01MkVqUkVMcloyZw?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV Sports",
+                "title": "Marco Jansen's Pakistan Super League Move Hits NOC Roadblock? Cricket South Africa Issues Statement",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdVhxYU1fUDR0TTYzdG5aUklodFRuaDRHaWlBVnF2Ykp4Rlo2bk5Ea19CR3lkenJfakp5QzlsSF9hSU5kQjVwU05xZzhYMUM4UlhUaHFWYkZENy1uU2pmS2c3TnJiUVA1MzlDZ0FKR3NNTHJrZGVhRkgwQmVWXy1KWWpuME9TcUFoUEc0TzhUNW14R0VrRE0wZDFvVWpsa25VcElKeEU2U1M4UVRSU1AzS3kyWWFSb2diUXFzcVUteHY0WU1rRFRuNldPX1VhRGdZbGhicg?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Telangana Today",
+                "title": "Marco Jansen did not seek NOC for PSL, says Cricket South Africa",
+                "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQR2k3d053c1E1VnJfclBEU2FMQjFCMnVpV2ZtWFR6dnFDVEdKYWdUZUN6Rk9nU3BxZ1JHQnFxNXlfWEJiMXZxd0xpVm8ydDZoQzQ2dW5WWTBCM3FfNDFEOVh0bWxkOEV3dEkycmYtTUx0cEM2dUZaMmJYaGxxbWh1aGxOVmZEeFctaXRtemRWV3JDSEVt?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Sportstar",
+                "title": "Cricket South Africa denies receiving NOC request for Marco Jansen to play in PSL",
+                "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOGRBczNWMHoydUFRMFhDSU5qQ3NhVjFrX3ZJU2lSUEdMMWd4d0FBbjI4Sk9wOFJvTmNBcHJuVTRvX3NIblZ5ek9RakNKUDhLMnZpa3k0Tm5oYUdldEZiVjVxNDFCeTJKMDhrYnA1Xy01V2dfQ3pYMHhJRHdiSzRyVTR1RkRXTG1iOG8tcmtMZkFTLTRhMmh6clNhaWdEUWEwOVpBY0pZd2NpOEQ5Vi1PdGdiZ2tOcVlyT3Q2dkoyeWhXd0x6U3hTMDlyRldFcnpOYUdmOUtBT0nSAd8BQVVfeXFMUHlHYndaQjJabklhTEh6OVlJanZKZUxmQUE0bFlwRm5iYjk1TDgzS04wbHhFTllyTE1sczI1YWVjQ0JxLXg3dW8wcWhMVTdSS2l6X3d1cGxUTXVxVmdkTEwwUjRUcVRsMFBvYUdraGRKaXNBZG00b1Z6WTU2QzhUeWVxbHlteDVrdk1ob2gtdWM3dnFkVUdxdUJJbW1CcWRLSDRiMzFIQzVRbjZENHAwQjBucW4xT2FGcDh5RS1pOHNHWXNWenpZbmNybXA4bk1mRUl1cU0tNV9BNkRBZ3A3WQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Outlook India",
+                "title": "No NOC Received! Cricket South Africa Quashes Reports Of Marco Jansen Seeking Permission For PSL",
+                "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPcEtBd0pwb0ZSbVZ5RnhXTkJzREpITzZ5bFBUb1l4eldKX0UwRXFRSmZYZTVtSGdHM2d3cWNCUEs1Y0FIM2Q2RVM4T1FmVnlPNVpSaVVBQ2p3M3p2WFhzS0NoOUswa1NEVWFNR0xsRC1OS19hMDlldXkyeHN3ZTdzbUpnV2I2enMweElEMVJuMlZ2VXh3Y2Jfb1ZScFRReG9leWRGWEFzdXdjclR0MVJvX1dRLVB5SHVyRExzanR5NXkyY2VxZ1BDUkdoVFdGOVhBQW1vdGRsS3k3ejN2M2VfdFBlZzlTbGt00gH2AUFVX3lxTE4zYWxKOVB2X3B4dEZLSTJPUGZVdVhkb1AxY2h2Zk9mQ2dqSEdHRUdGY3NBcG9mMGdOX1RpWFpYRnFlVWo3bUpGVmZ4Q1lpVDBRc0tuWWZlNUc3eGNPMTNnR1MzaDdSV2Zfa19JSGY1ZjVrVjRFcm5OeFYtaWdkMW10VVBnaHdwQmktZDY4bUotS0ZnVXRLNDZuXzlGV212ZjVveGVPUTliSlhUWmNvSy1yMVF0OGZnc0VNbEstT1R5dW1nTWJ0aXZRZHhVZEJ5NGM0NU5TMXFmajl4cjRpdmxIUDlic2ZmaUF6dFJsdnV5YU1KbUpydw?oc=5",
+                "owner": "Rajan Raheja Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "Marco Jansen never sought NOC to play in the PSL, Cricket South Africa clarifies",
+                "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNSGotX1JVNk1tMjdCdmVnUXJreFRIUnRIUGhUQjY1YkE4ZVZDNjhsY1hSb0hLdE5zNFRCZGJ2UmUwa2pieVBZV1hiOVdBbkx5SUEtVW92YVNoU0Z5MDdOQ3BGWnduczdNMzdVal9xZHlYbDYxSVFXZmNLTzliS0UzWXUxcVptcGowRE11dHJjRU4wTHFIc1I2aFZuLVZreDMwYjJoU1F5WlZtX2VEQXkyWHBJUXJFZEJuS2VreHVZTDVJWmNkbzNz0gHMAUFVX3lxTE5xRGR3ZWJBWmJQR0lvQ3haNE8xR25GYTg0V2JsWjVRQlJBX1lkZUJmYVIzZUVhaHRVUDl2dEE5RlNXRWlKckVCSmJtOHpTM2h4YU5BSlBReko2VjE2bFlSTXJfRTA3bjFTV2kxZ01yeXF6ZjRvUzFRV1JuYnlTZ0x1ZXNiZm80aDU1Mm1DeExEbzd4MkhMUHpvU0x3YV9id2Z1b2NVMVlvSVhKQk1zNGJ5eDBKR2pJb245TXVaYm1VSWxkaEduTi1ubm1RSQ?oc=5",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; NDTV Sports states it as fact: “Marco Jansen's Pakistan Super League Move Hits NOC Roadblock? Cricket South Africa Issues Statement”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · Sportstar · Telangana Today",
+          "sourceNames": [
+            "India Today",
+            "Sportstar",
+            "Telangana Today",
+            "Livemint",
+            "NDTV Sports",
+            "Outlook India"
+          ],
+          "corroboration": 6,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "HT Media / KK Birla family",
+            "Adani Group",
+            "Rajan Raheja Group"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "ProteasMenCSA",
+              "url": "https://x.com/ProteasMenCSA/status/2133856948139245835",
+              "page": "Livemint",
+              "whose": "other",
+              "video": false,
+              "likes": 4057,
+              "text": "Cricket South Africa (CSA) has noted unfounded and factually incorrect allegations made in relation to the refusal to issue a No Objection Certificate for Marco Jansen. CSA can confirm that it has not",
+              "at": "2026-12-18T09:28:36.000Z"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPQjlRTHA0NG9fa01KSG4xdGY4anJpa0ItWlBMOVRTOWthYkd2ZFhvcXdhYkFhOEM0ckh6a3dNSUU4X3Zvem5HaVdMci1qbUtKbFRfaXdqTnVjd2hpdmxua19vaHZDTnRzdU5WM1NBSDdIdW9hcXF4MjNpa3JoWDc5N3BGNWpzREllSDJKdThqWDJzNzUxSHNuYS1ReDZWeE82Q1Bsb2JJbExhMWhJblc5WTFyLTFWRjNlWENNeEtia3VSYTBoQXQwaU9zbXlxUmlfNDYwdEFteWt0OUN4aXBWSERld2dFb05aZEdYNFVtWm1icVFJSHdLUnVESFBrUVZlOFdMbdIBigJBVV95cUxQYzl6ZmNscDRBTV9NRk12TW9JemctdG00UkpyaGxSb05QVHNTdVpNQUNsVGMxU3lWTDlYcDU0MVpLT29TYkl6a0hNYmtqbU5YT3ZIMnNTSW1ac1NlMm1UamY0SVdKY0RaOU9nT0tkUWxWTmxTeWVxWnBZeEY1WUlBRHJIaDZmRW13Z1VYZzZYVUc0MlpKa2V0N1JkaXh5bmxmbFhGd25XQzNoRFRwd1FtZFJWdTBJTWoxMGRmX0FXYTdwcWp6OFN2dWZNMDdRTXp2X0dqNW5KNUt3Z3lWQkR5bFg3cXBWWFB0S2hEMU1MY29nVGVfUmZCUHNOWWZMUm01MkVqUkVMcloyZw?oc=5",
+          "summary": "The board's point is that it could not have turned down a request that was never made.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The board's point is that it could not have turned down a request that was never made.",
+            "Cricket South Africa (CSA) has said it has not received any request for a No Objection Certificate (NOC) that would allow all-rounder Marco Jansen to play in the Pakistan Super League (PSL).",
+            "The board dismissed reports that it had refused to clear him as \"unfounded and factually incorrect\"."
+          ],
+          "readFrom": "Livemint",
+          "more": [
+            [
+              "CSA addressed the reports in a statement on Friday, December 18, which was also posted on the Proteas men's team's official X account.",
+              "\"Cricket South Africa (CSA) has noted unfounded and factually incorrect allegations made in relation to the refusal to issue a No Objection Certificate for Marco Jansen,\" the statement said."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNSGotX1JVNk1tMjdCdmVnUXJreFRIUnRIUGhUQjY1YkE4ZVZDNjhsY1hSb0hLdE5zNFRCZGJ2UmUwa2pieVBZV1hiOVdBbkx5SUEtVW92YVNoU0Z5MDdOQ3BGWnduczdNMzdVal9xZHlYbDYxSVFXZmNLTzliS0UzWXUxcVptcGowRE11dHJjRU4wTHFIc1I2aFZuLVZreDMwYjJoU1F5WlZtX2VEQXkyWHBJUXJFZEJuS2VreHVZTDVJWmNkbzNz0gHMAUFVX3lxTE5xRGR3ZWJBWmJQR0lvQ3haNE8xR25GYTg0V2JsWjVRQlJBX1lkZUJmYVIzZUVhaHRVUDl2dEE5RlNXRWlKckVCSmJtOHpTM2h4YU5BSlBReko2VjE2bFlSTXJfRTA3bjFTV2kxZ01yeXF6ZjRvUzFRV1JuYnlTZ0x1ZXNiZm80aDU1Mm1DeExEbzd4MkhMUHpvU0x3YV9id2Z1b2NVMVlvSVhKQk1zNGJ5eDBKR2pJb245TXVaYm1VSWxkaEduTi1ubm1RSQ?oc=5",
+              "source": "India Today",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOGRBczNWMHoydUFRMFhDSU5qQ3NhVjFrX3ZJU2lSUEdMMWd4d0FBbjI4Sk9wOFJvTmNBcHJuVTRvX3NIblZ5ek9RakNKUDhLMnZpa3k0Tm5oYUdldEZiVjVxNDFCeTJKMDhrYnA1Xy01V2dfQ3pYMHhJRHdiSzRyVTR1RkRXTG1iOG8tcmtMZkFTLTRhMmh6clNhaWdEUWEwOVpBY0pZd2NpOEQ5Vi1PdGdiZ2tOcVlyT3Q2dkoyeWhXd0x6U3hTMDlyRldFcnpOYUdmOUtBT0nSAd8BQVVfeXFMUHlHYndaQjJabklhTEh6OVlJanZKZUxmQUE0bFlwRm5iYjk1TDgzS04wbHhFTllyTE1sczI1YWVjQ0JxLXg3dW8wcWhMVTdSS2l6X3d1cGxUTXVxVmdkTEwwUjRUcVRsMFBvYUdraGRKaXNBZG00b1Z6WTU2QzhUeWVxbHlteDVrdk1ob2gtdWM3dnFkVUdxdUJJbW1CcWRLSDRiMzFIQzVRbjZENHAwQjBucW4xT2FGcDh5RS1pOHNHWXNWenpZbmNybXA4bk1mRUl1cU0tNV9BNkRBZ3A3WQ?oc=5",
+              "source": "Sportstar",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQR2k3d053c1E1VnJfclBEU2FMQjFCMnVpV2ZtWFR6dnFDVEdKYWdUZUN6Rk9nU3BxZ1JHQnFxNXlfWEJiMXZxd0xpVm8ydDZoQzQ2dW5WWTBCM3FfNDFEOVh0bWxkOEV3dEkycmYtTUx0cEM2dUZaMmJYaGxxbWh1aGxOVmZEeFctaXRtemRWV3JDSEVt?oc=5",
+              "source": "Telangana Today",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPQjlRTHA0NG9fa01KSG4xdGY4anJpa0ItWlBMOVRTOWthYkd2ZFhvcXdhYkFhOEM0ckh6a3dNSUU4X3Zvem5HaVdMci1qbUtKbFRfaXdqTnVjd2hpdmxua19vaHZDTnRzdU5WM1NBSDdIdW9hcXF4MjNpa3JoWDc5N3BGNWpzREllSDJKdThqWDJzNzUxSHNuYS1ReDZWeE82Q1Bsb2JJbExhMWhJblc5WTFyLTFWRjNlWENNeEtia3VSYTBoQXQwaU9zbXlxUmlfNDYwdEFteWt0OUN4aXBWSERld2dFb05aZEdYNFVtWm1icVFJSHdLUnVESFBrUVZlOFdMbdIBigJBVV95cUxQYzl6ZmNscDRBTV9NRk12TW9JemctdG00UkpyaGxSb05QVHNTdVpNQUNsVGMxU3lWTDlYcDU0MVpLT29TYkl6a0hNYmtqbU5YT3ZIMnNTSW1ac1NlMm1UamY0SVdKY0RaOU9nT0tkUWxWTmxTeWVxWnBZeEY1WUlBRHJIaDZmRW13Z1VYZzZYVUc0MlpKa2V0N1JkaXh5bmxmbFhGd25XQzNoRFRwd1FtZFJWdTBJTWoxMGRmX0FXYTdwcWp6OFN2dWZNMDdRTXp2X0dqNW5KNUt3Z3lWQkR5bFg3cXBWWFB0S2hEMU1MY29nVGVfUmZCUHNOWWZMUm01MkVqUkVMcloyZw?oc=5",
+              "source": "Livemint",
+              "feedImage": null,
+              "article": "https://www.livemint.com/sports/cricket-news/marco-jansen-psl-row-cricket-south-africa-says-it-never-received-noc-request-calls-claims-factually-incorrect-11797591057260.html"
+            }
+          ],
+          "published": "2026-12-18T10:55:26.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 13.8,
+          "articlePhotoError": "India Today: HTTP 429; Sportstar: the article declares no picture; Telangana Today: the article declares no picture",
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: Livemint",
+            "license": "publisher",
+            "pageUrl": "https://www.livemint.com/sports/cricket-news/marco-jansen-psl-row-cricket-south-africa-says-it-never-received-noc-request-calls-claims-factually-incorrect-11797591057260.html",
+            "query": "(the article)",
+            "url": "https://www.livemint.com/lm-img/img/2026/12/18/1600x900/CRICKET-RSA-AUS-TEST-53_1797591090069_JATq_1797591098306_5kIt_26174a31-9261-4dbe-a162-1e3608f0ca28_Xg3i.jpg",
+            "size": "1600×900",
+            "edge": 1600,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Marco Jansen PSL row: Cricket South Africa says it never received NOC request, calls claims factually incorrect”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Marco Jansen PSL row: Cricket South Africa says it never received NOC request, calls claims factually incorrect",
+          "files": [
+            "data/editions/2026-12-18-breaking-1101/sports/1/slide-1.jpg",
+            "data/editions/2026-12-18-breaking-1101/sports/1/slide-2.jpg",
+            "data/editions/2026-12-18-breaking-1101/sports/1/slide-3.jpg",
+            "data/editions/2026-12-18-breaking-1101/sports/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-18-breaking-1101/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-18-breaking-1101/sports/1/alt.json",
+          "caption": "data/editions/2026-12-18-breaking-1101/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Marco Jansen PSL row: Cricket South Africa s…\" — The headline keeps this as somebody’s account; NDTV Sports states it as fact: “Marco Jansen's Pakistan Super League Move Hits NOC Roadblock? Cricket South Africa Issues Statement”.",
+    "Feeds that failed: ap-world: HTTP 429; indian-express: HTTP 429; gnews-wire: HTTP 429; gnews-entertainment: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}

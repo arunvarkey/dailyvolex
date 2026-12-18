@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-18T10:32:04.717Z",
+  "at": "2026-12-18T11:01:55.893Z",
   "errors": [],
   "x": [
     {
@@ -15,7 +15,7 @@
       "on": "X",
       "rank": 2,
       "state": "on offer",
-      "newsrooms": 6,
+      "newsrooms": 1,
       "onOffer": [
         {
           "edition": "2026-12-18-midday",
@@ -29,15 +29,15 @@
       "on": "X",
       "rank": 3,
       "state": "reported",
-      "newsrooms": 3,
+      "newsrooms": 2,
       "onOffer": []
     },
     {
       "name": "Suhana",
       "on": "X",
       "rank": 4,
-      "state": "reported",
-      "newsrooms": 13,
+      "state": "not reported",
+      "newsrooms": 0,
       "onOffer": []
     },
     {
@@ -92,8 +92,8 @@
       "name": "Abram",
       "on": "X",
       "rank": 11,
-      "state": "reported",
-      "newsrooms": 3,
+      "state": "not reported",
+      "newsrooms": 0,
       "onOffer": []
     },
     {
@@ -140,8 +140,8 @@
       "name": "Rangbaaz",
       "on": "X",
       "rank": 17,
-      "state": "reported",
-      "newsrooms": 3,
+      "state": "not reported",
+      "newsrooms": 0,
       "onOffer": []
     },
     {
@@ -171,16 +171,16 @@
   ],
   "google": [
     {
-      "name": "neet",
+      "name": "ചലച്ചിത്രമേള",
       "on": "Google",
       "rank": 1,
-      "traffic": "500+",
-      "state": "reported",
-      "newsrooms": 1,
+      "traffic": "200+",
+      "state": "not reported",
+      "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "brad pitt",
+      "name": "ಗಂಗಾ",
       "on": "Google",
       "rank": 2,
       "traffic": "200+",
@@ -189,7 +189,7 @@
       "onOffer": []
     },
     {
-      "name": "paul walter",
+      "name": "marvel avengers secret wars",
       "on": "Google",
       "rank": 3,
       "traffic": "1000+",
@@ -198,43 +198,49 @@
       "onOffer": []
     },
     {
-      "name": "বেতন",
+      "name": "gst",
       "on": "Google",
       "rank": 4,
+      "traffic": "5000+",
+      "state": "on offer",
+      "newsrooms": 6,
+      "onOffer": [
+        {
+          "edition": "2026-12-18-midday",
+          "post": "india-19",
+          "headline": "All-party meeting on Dec 20 ahead of Parliament's Winter Session"
+        }
+      ]
+    },
+    {
+      "name": "நக்கீரன்",
+      "on": "Google",
+      "rank": 5,
       "traffic": "200+",
       "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "consortium",
-      "on": "Google",
-      "rank": 5,
-      "traffic": "2000+",
-      "state": "reported",
-      "newsrooms": 3,
-      "onOffer": []
-    },
-    {
-      "name": "പവന് ഖേര",
+      "name": "नीतू सिंह",
       "on": "Google",
       "rank": 6,
       "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "clat result 2027",
-      "on": "Google",
-      "rank": 7,
-      "traffic": "5000+",
       "state": "reported",
       "newsrooms": 1,
       "onOffer": []
     },
     {
-      "name": "ఇందిరమ్మ ఇళ్ల పథకం",
+      "name": "neet",
+      "on": "Google",
+      "rank": 7,
+      "traffic": "500+",
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "brad pitt",
       "on": "Google",
       "rank": 8,
       "traffic": "500+",
@@ -243,19 +249,19 @@
       "onOffer": []
     },
     {
-      "name": "মহুয়া মৈত্র",
+      "name": "paul walter",
       "on": "Google",
       "rank": 9,
-      "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
+      "traffic": "1000+",
+      "state": "reported",
+      "newsrooms": 7,
       "onOffer": []
     },
     {
-      "name": "indw vs banw",
+      "name": "বেতন",
       "on": "Google",
       "rank": 10,
-      "traffic": "200+",
+      "traffic": "500+",
       "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
