@@ -1356,7 +1356,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Gurugram: Property dealer killed after being attacked by group in Rs 50 lakh dispute”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Gurugram: Property dealer killed after being attacked by group in Rs 50 lakh dispute”.",
+          "ours": "A property dealer, Vishal, died after a group attacked him at a farmhouse in Gurugram's Kadarpur village over a ₹50 lakh dispute, and police have registered a murder case.",
+          "revised": 1
         },
         {
           "headline": "Journalists allegedly attacked, threatened by Minister Keerthana’s supporters outside Srivilliputhur temple",
@@ -1477,7 +1479,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Journalists allegedly attacked, threatened by Minister Keerthana’s supporters outside Srivilliputhur temple”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Journalists allegedly attacked, threatened by Minister Keerthana’s supporters outside Srivilliputhur temple”. The card carries the photograph published with the report.",
+          "withdrawn": "One side: a complaint just filed, the police are investigating"
         },
         {
           "headline": "Bank of Maharashtra reports cybersecurity incident, says details assessment underway",
@@ -1584,7 +1587,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bank of Maharashtra reports cybersecurity incident, says details assessment underway”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bank of Maharashtra reports cybersecurity incident, says details assessment underway”.",
+          "ours": "State-owned Bank of Maharashtra has reported a cybersecurity incident and says it does not expect a material impact on its operations.",
+          "revised": 1
         },
         {
           "headline": "'Target Temples, Railway Tracks': Chilling Chats Surface In Terror Case",
@@ -1706,7 +1711,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Target Temples, Railway Tracks': Chilling Chats Surface In Terror Case”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Target Temples, Railway Tracks': Chilling Chats Surface In Terror Case”. The card carries the photograph published with the report.",
+          "withdrawn": "Police claims about arrests made on 10 December"
         },
         {
           "headline": "SJM welcomes India’s trade deals, says they signal a vision of a new India",
@@ -1830,7 +1836,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “SJM welcomes India’s trade deals, says they signal a vision of a new India”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “SJM welcomes India’s trade deals, says they signal a vision of a new India”. The card carries the photograph published with the report.",
+          "withdrawn": "Publicity: a group welcoming the government's trade deals"
         }
       ],
       "posts": [
@@ -1889,24 +1896,6 @@
         },
         {
           "kind": "carousel",
-          "id": "india-8",
-          "story": "Journalists allegedly attacked, threatened by Minister Keerthana’s supporters outside Srivilliputhur temple",
-          "files": [
-            "data/editions/2026-12-19-evening/india/8/slide-1.jpg",
-            "data/editions/2026-12-19-evening/india/8/slide-2.jpg",
-            "data/editions/2026-12-19-evening/india/8/slide-3.jpg",
-            "data/editions/2026-12-19-evening/india/8/slide-4.jpg",
-            "data/editions/2026-12-19-evening/india/8/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-19-evening/india/8/slide-1.jpg",
-          "alts": "data/editions/2026-12-19-evening/india/8/alt.json",
-          "caption": "data/editions/2026-12-19-evening/caption-india-8.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-9",
           "story": "Bank of Maharashtra reports cybersecurity incident, says details assessment underway",
           "files": [
@@ -1917,42 +1906,6 @@
           "cover": "data/editions/2026-12-19-evening/india/9/slide-1.jpg",
           "alts": "data/editions/2026-12-19-evening/india/9/alt.json",
           "caption": "data/editions/2026-12-19-evening/caption-india-9.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-10",
-          "story": "'Target Temples, Railway Tracks': Chilling Chats Surface In Terror Case",
-          "files": [
-            "data/editions/2026-12-19-evening/india/10/slide-1.jpg",
-            "data/editions/2026-12-19-evening/india/10/slide-2.jpg",
-            "data/editions/2026-12-19-evening/india/10/slide-3.jpg",
-            "data/editions/2026-12-19-evening/india/10/slide-4.jpg",
-            "data/editions/2026-12-19-evening/india/10/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-19-evening/india/10/slide-1.jpg",
-          "alts": "data/editions/2026-12-19-evening/india/10/alt.json",
-          "caption": "data/editions/2026-12-19-evening/caption-india-10.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-11",
-          "story": "SJM welcomes India’s trade deals, says they signal a vision of a new India",
-          "files": [
-            "data/editions/2026-12-19-evening/india/11/slide-1.jpg",
-            "data/editions/2026-12-19-evening/india/11/slide-2.jpg",
-            "data/editions/2026-12-19-evening/india/11/slide-3.jpg",
-            "data/editions/2026-12-19-evening/india/11/slide-4.jpg",
-            "data/editions/2026-12-19-evening/india/11/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-19-evening/india/11/slide-1.jpg",
-          "alts": "data/editions/2026-12-19-evening/india/11/alt.json",
-          "caption": "data/editions/2026-12-19-evening/caption-india-11.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -2446,9 +2399,9 @@
           "revised": 1
         },
         {
-          "headline": "Death toll in migrant shipwreck off Italy rises to 19, including 9 children",
-          "display": "Death toll in migrant shipwreck off Italy rises to 19, including 9 children",
-          "original": "Death toll in migrant shipwreck off Italy rises to 19, including 9 children",
+          "headline": "Italy death toll in migrant shipwreck rises to 17, all women and children",
+          "display": "Italy death toll in migrant shipwreck rises to 17, all women and children",
+          "original": "Italy death toll in migrant shipwreck rises to 17, all women and children",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -2463,7 +2416,7 @@
                 "owner": "AP (member cooperative)",
                 "funding": "cooperative",
                 "country": "US",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -2475,7 +2428,7 @@
                 "owner": "Alibaba Group",
                 "funding": "conglomerate",
                 "country": "HK",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
@@ -2485,7 +2438,7 @@
           },
           "conflicts": [],
           "followsUp": "Fourteen migrants, including children, drown off Italy's Lampedusa",
-          "source": "AP News · South China Morning Post",
+          "source": "South China Morning Post",
           "sourceNames": [
             "AP News",
             "South China Morning Post"
@@ -2508,9 +2461,9 @@
           "unknownOwners": 0,
           "concentration": [],
           "shareReasons": [],
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxObG9NMmVPN3llTkg2NWNGWVFmWkRRYnR0M2U1UHpkcHpSbkJnZGlBdldNNlNYRXR2ZkhQdllCS1pxb254NG9HMFZWdTNsM245UXdsd3Q2XzRxRVdqZmVoVWRWUWJXUlVWelNHU2pVdHJ0TktRQ0tQazhmUDVWRDRUMEZLOWZrMFByd3llTzVqblh5Q3FKYUM1UDlsUmtjTWZwYzF2bEJRbjY?oc=5",
+          "link": "https://www.scmp.com/news/world/europe/article/3378721/italy-death-toll-migrant-shipwreck-rises-17-all-women-and-children",
           "summary": "Italian firefighters recovered two more bodies on Saturday after a rubber dinghy hit rocks and sank the previous day off Italy’s Lampedusa island, raising the death toll to 17 migrants, all women and children.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Italian firefighters recovered two more bodies on Saturday after a rubber dinghy hit rocks and sank the previous day off Italy’s Lampedusa island, raising the death toll to 17 migrants, all women and children.",
             "Nine women and eight children died, while 32 people were rescued."
@@ -2548,11 +2501,13 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Death toll in migrant shipwreck off Italy rises to 19, including 9 children”. The card carries the photograph published with the report.",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Italy death toll in migrant shipwreck rises to 17, all women and children”. The card carries the photograph published with the report.",
           "moving": {
-            "at": "2026-12-19T15:03:56.382Z",
+            "at": "2026-12-19T15:25:48.856Z",
             "made": "world-5-moving"
-          }
+          },
+          "revised": 2,
+          "ours": "The death toll from a dinghy that sank off Italy's Lampedusa island has risen to 17, all women and children, and 32 people were rescued."
         },
         {
           "headline": "Fresh nationwide protests in France, thousands of police officers deployed",
@@ -2654,25 +2609,19 @@
           "addedAt": "2026-12-19T15:02:28.398Z",
           "articlePhotoError": "France 24: HTTP 403; France 24: HTTP 403; Times of India: HTTP 403",
           "photoSmall": "704×396",
-          "photo": {
-            "path": "work/photos/world/photo-world-7.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/world/europe/watch-shops-boarded-up-in-paris-as-france-prepares-for-fresh-protests-possible-looting-70000-police-deployed/articleshow/136874525.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-136874790,imgsize-13686186.cms",
-            "size": "704×396",
-            "edge": 704,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fresh nationwide protests in France, thousands of police officers deployed”. The card carries the photograph published with the report.",
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fresh nationwide protests in France, thousands of police officers deployed”.",
           "moving": {
             "at": "2026-12-19T15:03:56.382Z",
             "made": "world-6-moving"
-          }
+          },
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "France deployed 70,000 police officers as fresh protests, which began with student demands, spread into cost-of-living unrest, with marches banned in parts of Paris and Marseille."
         },
         {
           "headline": "Ukraine says it hit oil refinery in southern Russia while three injured in drone attacks",
@@ -2808,7 +2757,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ukraine says it hit oil refinery in southern Russia while three injured in drone attacks”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ukraine says it hit oil refinery in southern Russia while three injured in drone attacks”. The card carries the photograph published with the report.",
+          "withdrawn": "One side's claim, and the second report is about a different attack"
         }
       ],
       "posts": [
@@ -2870,7 +2820,7 @@
         {
           "kind": "carousel",
           "id": "world-5",
-          "story": "Death toll in migrant shipwreck off Italy rises to 19, including 9 children",
+          "story": "Italy death toll in migrant shipwreck rises to 17, all women and children",
           "files": [
             "data/editions/2026-12-19-evening/world/5/slide-1.jpg",
             "data/editions/2026-12-19-evening/world/5/slide-2.jpg",
@@ -2900,27 +2850,10 @@
           "theme": "paper"
         },
         {
-          "kind": "carousel",
-          "id": "world-7",
-          "story": "Ukraine says it hit oil refinery in southern Russia while three injured in drone attacks",
-          "files": [
-            "data/editions/2026-12-19-evening/world/7/slide-1.jpg",
-            "data/editions/2026-12-19-evening/world/7/slide-2.jpg",
-            "data/editions/2026-12-19-evening/world/7/slide-3.jpg",
-            "data/editions/2026-12-19-evening/world/7/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-19-evening/world/7/slide-1.jpg",
-          "alts": "data/editions/2026-12-19-evening/world/7/alt.json",
-          "caption": "data/editions/2026-12-19-evening/caption-world-7.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
           "kind": "video",
           "id": "world-5-moving",
           "of": "world-5",
-          "story": "Death toll in migrant shipwreck off Italy rises to 19, including 9 children",
+          "story": "Italy death toll in migrant shipwreck rises to 17, all women and children",
           "files": [
             "data/editions/2026-12-19-evening/world/5/moving.mp4"
           ],
@@ -2928,35 +2861,14 @@
           "poster": "data/editions/2026-12-19-evening/world/5/moving-cover.jpg",
           "caption": "data/editions/2026-12-19-evening/caption-world-5-moving.txt",
           "alts": "",
-          "seconds": 19,
+          "seconds": 16,
           "motion": {
-            "made": "2026-12-19T15:03:56.382Z",
-            "script": "Italian firefighters recovered two more bodies on Saturday after a rubber dinghy hit rocks and sank the previous day off Italy’s Lampedusa island, raising the death toll to 17 migrants, all women and children.",
-            "headline": "Death toll in migrant shipwreck off Italy rises to 19, including 9 children",
+            "made": "2026-12-19T15:25:48.856Z",
+            "script": "The death toll from a dinghy that sank off Italy's Lampedusa island has risen to 17, all women and children, and 32 people were rescued.",
+            "headline": "Italy death toll in migrant shipwreck rises to 17, all women and children",
             "figures": [
-              "19",
-              "9"
+              "17"
             ]
-          }
-        },
-        {
-          "kind": "video",
-          "id": "world-6-moving",
-          "of": "world-6",
-          "story": "Fresh nationwide protests in France, thousands of police officers deployed",
-          "files": [
-            "data/editions/2026-12-19-evening/world/6/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-19-evening/world/6/moving-cover.jpg",
-          "poster": "data/editions/2026-12-19-evening/world/6/moving-cover.jpg",
-          "caption": "data/editions/2026-12-19-evening/caption-world-6-moving.txt",
-          "alts": "",
-          "seconds": 11,
-          "motion": {
-            "made": "2026-12-19T15:03:56.382Z",
-            "script": "France has deployed 70,000 police officers ahead of Saturday protests, seeking to prevent renewed violence and looting.",
-            "headline": "Fresh nationwide protests in France, thousands of police officers deployed",
-            "figures": []
           }
         }
       ]
@@ -3541,21 +3453,15 @@
           "score": 15.3,
           "addedAt": "2026-12-19T15:02:28.398Z",
           "articlePhotoError": "Football365: the article declares no picture; Sky Sports: the article declares no picture; theScore: the article declares no picture",
-          "photo": {
-            "path": "work/photos/sports/photo-sports-5.jpg",
-            "credit": "Photo: CNA",
-            "license": "publisher",
-            "pageUrl": "https://www.channelnewsasia.com/sport/barnes-inspires-newcastle-4-1-win-brentford-after-kelleher-sees-red-6727221",
-            "query": "(the article)",
-            "url": "https://dam.mediacorp.sg/image/upload/s--lbQLNfEq--/c_fill,g_auto,h_676,w_1200/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/v1/one-cms/core/2026-12-19T143803Z_1_LYNXMPEMBI0BX_RTROPTP_3_SOCCER-ENGLAND-BRE-NEW.JPG?itok=5x0kz_KD",
-            "size": "1200×676",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Barnes inspires Newcastle to 4-1 win at Brentford after Kelleher sees red”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Barnes inspires Newcastle to 4-1 win at Brentford after Kelleher sees red”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "Harvey Barnes scored twice as Newcastle beat 10-man Brentford 4-1 after goalkeeper Caoimhin Kelleher was sent off."
         }
       ],
       "posts": [
@@ -3784,22 +3690,19 @@
     "INDIA: no photo — every candidate failed to download (400×400, square — a badge, not a photograph; only 2 KB — furniture, not a photograph)",
     "INDIA: \"Bank of Maharashtra reports cybersecurity in…\" — The headline keeps this as somebody’s account; ANI News states it as fact: “Bank of Maharashtra reports cybersecurity incident, sees no major impact on operations”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"'Target Temples, Railway Tracks': Chilling C…\" — The second card says “regime” — a label, not a description. It is the outlet’s word.",
-    "INDIA: \"'Target Temples, Railway Tracks': Chilling C…\" — The headline keeps this as somebody’s account; News18 states it as fact: “Gujarat ATS Arrests 3 Terror Suspects, Chats Reveal Plan To Attack Temples, Railway Tracks”.",
-    "INDIA: \"SJM welcomes India’s trade deals, says they …\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Swadeshi Jagran Manch welcomes India’s trade deals with EU, Canada and U.S.”.",
-    "INDIA: \"SJM welcomes India’s trade deals, says they …\" looks like a story you already posted today (“Nvidia board consulted U.S. national security officials before Jensen Huang's return”). Posting it would be a second post about the same thing.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
-    "INTERNATIONAL: \"Death toll in migrant shipwreck off Italy ri…\" looks like a story you already posted today (“Fourteen migrants, including children, drown off Italy's Lampedusa”). Posting it would be a second post about the same thing.",
+    "INTERNATIONAL: \"Italy death toll in migrant shipwreck rises …\" looks like a story you already posted today (“Fourteen migrants, including children, drown off Italy's Lampedusa”). Posting it would be a second post about the same thing.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: the only picture any outlet offered is 704×396 — smaller than the card, so it will look soft.",
-    "INTERNATIONAL: \"Ukraine says it hit oil refinery in southern…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Russia kills one, injures three in attacks on Ukraine’s Zaporizhzhia”.",
     "SPORTS: also carried by Cyprus Mail — not counted as corroboration.",
     "SPORTS: \"Barnes inspires Newcastle to 4-1 win at Bren…\" — CNA and Cyprus Mail carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "SPORTS: no photo — no picture — the owner’s choice",
     "SCIENCE & HEALTH: \"New scorpion species found surviving at near…\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: no photo — no picture — the owner’s choice",
     "Feeds that failed: france24: answered, with no stories in it; dawn: HTTP 429; gnews-science: HTTP 429",
-    "8 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "2 of 10 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-19T15:03:56.382Z",
+  "revisedAt": "2026-12-19T15:25:48.856Z",
   "checkedAt": "2026-12-19T13:55:49.689Z",
   "toppedAt": "2026-12-19T15:02:28.398Z"
 }
