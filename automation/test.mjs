@@ -5033,12 +5033,24 @@ await (async () => {
     && mine('He was a member of the Jharkhand Assembly.') === '#dailyvolex #JharkhandAssembly #IndiaNews'
     // A people is no tag (#Somali, #Sudanese, #Iraqi): a story is about some of them, not all.
     && mine('The US cleared the way to deport Somali refugees from Minnesota.', { desk: 'world' }) === '#dailyvolex #US #Minnesota #WorldNews');
+  /* 2026-12-19: our line on the Gurgaon killing named the nine-year-old, and her name became a tag. */
+  ok('a child is never a tag, an adult named with an age is',
+    mine('Manya died in Gurgaon after a man attacked her.', { details: ['Nine-year-old Manya died Friday after the attack.'] })
+      === '#dailyvolex #Gurgaon #IndiaNews'
+    && mine('Riya was hurt in Pune.', { details: ['Riya, 15, was taken to hospital.'] }) === '#dailyvolex #Pune #IndiaNews'
+    && mine('Police arrested Manchavilakam Jayan in Neyyattinkara.', { details: ['The accused was identified as Manchavilakam Jayan (59), a native of Kollayil.'] })
+      === '#dailyvolex #ManchavilakamJayan #Neyyattinkara #IndiaNews'
+    && mine('A split name keeps only its names: the Consortium of National Law Universities ruled.')
+      === '#dailyvolex #NationalLawUniversities #IndiaNews');
   ok('a title splits a name: the person is kept, the post before it is not',
     mine('He met US President Donald Trump at the summit.', { desk: 'world' }) === '#dailyvolex #US #DonaldTrump #WorldNews'
     && mine('It was attended by Prime Minister Narendra Modi and Home Minister Amit Shah.') === '#dailyvolex #NarendraModi #AmitShah #IndiaNews'
     && mine('The order was passed by US District Judge Margaret Garnett.', { desk: 'world' }) === '#dailyvolex #MargaretGarnett #WorldNews'
     && mine('The US Justice Department charged him in Ohio.', { desk: 'world' }) === '#dailyvolex #USJusticeDepartment #Ohio #WorldNews'
     && mine('He spoke with the South Korean leader in Seoul.', { desk: 'world' }) === '#dailyvolex #Seoul #WorldNews'
+    && mine('Defender Mathias Laborda scored in Vancouver.', { desk: 'sports', topic: 'sports' }) === '#dailyvolex #MathiasLaborda #Vancouver #Sports'
+    && mine('The order came from then-Homeland Security Secretary Kristi Noem and Commerce Secretary Howard Lutnick.', { desk: 'world' })
+      === '#dailyvolex #KristiNoem #HowardLutnick #WorldNews'
     && mine('A ruling by a Division Bench of the Kerala High Court kept him out.') === '#dailyvolex #DivisionBench #KeralaHighCourt #IndiaNews');
   ok('the caption still says nothing about how the channel is made',
     !/newsroom|outlet|automat|sources?:/i.test(cap));

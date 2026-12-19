@@ -39,7 +39,7 @@ const NOT_NAMES = new Set([...PLAIN, 'January', 'February', 'March', 'April', 'M
   'Prime Minister', 'Chief Minister', 'Minister', 'President', 'Governor', 'Deputy', 'Union', 'State', 'Centre', 'Govt', 'Mr', 'Ms', 'Dr',
   'High Court', 'Court', 'Police', 'Army', 'Twenty', 'Hundred', 'Thousand', 'Million', 'Billion', 'Lakh', 'Crore', 'I', 'We', 'You',
   'Our', 'Your', 'My', 'Former', 'New', 'Old', 'North', 'South', 'East', 'West', 'Senior', 'Top', 'Fourth', 'Fifth', 'Second', 'Third',
-  'First', 'Last', 'Next', 'House', 'Senate', 'Assembly', 'Parliament', 'Cabinet', 'Opposition', 'Rs', 'MLAs', 'MPs', 'Today', 'Yesterday', 'Tomorrow', 'Everyone', 'Nobody', 'Experts',
+  'First', 'Last', 'Next', 'Says', 'Said', 'House', 'Senate', 'Assembly', 'Parliament', 'Cabinet', 'Opposition', 'Rs', 'MLAs', 'MPs', 'Today', 'Yesterday', 'Tomorrow', 'Everyone', 'Nobody', 'Experts',
   'Children', 'Women', 'Men', 'Students', 'Farmers', 'Workers', 'Doctors', 'Teachers', 'Voters']);
 // A people by itself is not a story's name ("#Indian"), though it may begin one ("Indian Navy").
 const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 'French', 'British', 'American', 'Americans', 'Pakistani',
@@ -51,7 +51,8 @@ const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 
   'Swedish', 'Norwegian', 'Greek', 'Cuban', 'Cubans', 'Haitian', 'Colombian', 'Argentine', 'Chilean', 'Peruvian', 'Kashmiri', 'Kashmiris']);
 // A title before a name is not part of it: "MLA Tharahai Cuthbert" is #TharahaiCuthbert.
 const TITLES = new Set(['MLA', 'MP', 'President', 'Senator', 'Justice', 'Judge', 'Minister', 'Mayor', 'Governor', 'Dr', 'Mr', 'Ms',
-  'Mrs', 'Sir', 'Comedian', 'Actor', 'Producer', 'Director', 'General', 'Gen', 'Colonel', 'Captain', 'Professor', 'Prof', 'Chief']);
+  'Mrs', 'Sir', 'Comedian', 'Actor', 'Producer', 'Director', 'General', 'Gen', 'Colonel', 'Captain', 'Professor', 'Prof', 'Chief',
+  'Secretary', 'Ambassador', 'Envoy', 'Spokesperson', 'Defender', 'Midfielder', 'Striker', 'Goalkeeper', 'Batter', 'Bowler', 'Coach']);
 const OUTLETS = /^(?:The\s+)?(?:Hindu|Indian Express|Hindustan Times|Times of India|NDTV|India Today|News18|Deccan Herald|Tribune|Reuters|AP|AFP|PTI|ANI|IANS|BBC|CNN|Al Jazeera|Guardian|Straits Times|CNA|LiveLaw|Live Law|Bar and Bench|Scroll|Mint|Livemint|Economic Times|Business Standard|Moneycontrol|Firstpost|Wion|DW|France 24|South China Morning Post|SCMP|Dawn|Sportstar|ESPNcricinfo|Cricbuzz|Mongabay)$/i;
 // The few words that join the parts of one name: "Strait of Hormuz", "Bank of America".
 // "the" joins only after one of them: "Anne of the Thousand Days".
@@ -64,7 +65,8 @@ const PLACE_START = new Set(['New', 'North', 'South', 'East', 'West', 'Old']);
 const POST_WORDS = new Set(['Prime', 'Home', 'Lieutenant', 'District', 'Sessions', 'Principal', 'Additional', 'Union', 'Deputy',
   'Foreign', 'Finance', 'Defence', 'Defense', 'External', 'Affairs', 'Coal', 'Shipping', 'Cooperation', 'Parliamentary', 'Commerce',
   'Education', 'Health', 'Railway', 'Railways', 'Interior', 'Labour', 'Law', 'Agriculture', 'Revenue', 'Power', 'Energy', 'Civil',
-  'Former', 'Vice', 'Assistant', 'Associate', 'Attorney', 'Solicitor', 'Inspector', 'Superintendent', 'Sub', 'Station']);
+  'Former', 'Vice', 'Assistant', 'Associate', 'Attorney', 'Solicitor', 'Inspector', 'Superintendent', 'Sub', 'Station',
+  'Security', 'Treasury', 'Transport', 'Housing', 'Trade', 'Industry', 'Culture', 'Environment', 'Information', 'Communications']);
 // A title before one of these names an office, not a person: "Justice Department".
 const OFFICES = new Set(['Department', 'Ministry', 'Court', 'Committee', 'Commission', 'Office', 'Council', 'Bench', 'League', 'Party']);
 
@@ -143,6 +145,22 @@ function sentencesOf(story) {
   return lines.filter(l => !isTitleCase(l)).slice(0, story.ours ? 1 : 2);
 }
 
+/* A child is never a tag. A name the story gives with an age under 18
+   ("Nine-year-old Manya", "Manya, 9,", "Manya (9)") is left out, whatever
+   our line says (2026-12-19). */
+const UNDER18 = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+  'fourteen', 'fifteen', 'sixteen', 'seventeen'];
+const young = a => (/^\d+$/.test(a) ? Number(a) < 18 : UNDER18.includes(a.toLowerCase()));
+export function aChild(name, text) {
+  const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return flat(name).split(' ').some(w => {
+    const n = esc(w);
+    const before = new RegExp(`\\b(\\d{1,2}|[a-z]+)-year-old\\s+(?:(?:girl|boy|child|daughter|son|student|minor)\\s+)?${n}\\b`, 'gi');
+    const after = new RegExp(`\\b${n}\\s*(?:,\\s*|\\(\\s*)(\\d{1,2})\\s*[,)]`, 'g');
+    return [...text.matchAll(before), ...text.matchAll(after)].some(m => young(m[1]));
+  });
+}
+
 /* Up to MOST_OWN tags of the story's own. */
 export function ownTags(story) {
   const seen = new Set(), out = [];
@@ -151,10 +169,12 @@ export function ownTags(story) {
   const text = [...(story.framing?.versions || []).map(v => v.title), story.original, story.headline, story.summary,
     ...(story.details || []), ...(story.more || []).flat()].filter(Boolean).map(l => flat(l).replace(/[.!?]?$/, '.')).join(' ');
   // A joined name too long for a tag is its parts: "Division Bench of the
-  // Kerala High Court" is #DivisionBench and #KeralaHighCourt.
-  const fit = name => (asTag(name) || !/\s(?:of|the)\s/.test(name) ? [name] : name.split(/\s+(?:of\s+the|of|the)\s+/));
+  // Kerala High Court" is #DivisionBench and #KeralaHighCourt. A part of one
+  // word is no name by itself ("Consortium of National Law Universities").
+  const fit = name => (asTag(name) || !/\s(?:of|the)\s/.test(name) ? [name]
+    : name.split(/\s+(?:of\s+the|of|the)\s+/).filter(p => /\s/.test(p) || /^[A-Z]{2,}$/.test(p)));
   for (const name of sentencesOf(story).flatMap(l => namesIn(l, text)).flatMap(fit)) {
-    if (NOT_NAMES.has(name) || PARTIES.has(name) || OUTLETS.test(name)) continue;
+    if (NOT_NAMES.has(name) || PARTIES.has(name) || OUTLETS.test(name) || aChild(name, text)) continue;
     if (name.split(' ').every(w => NOT_NAMES.has(w) || joins(w))) continue;
     const tag = asTag(name);
     if (!tag || seen.has(tag.toLowerCase())) continue;

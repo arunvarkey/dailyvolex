@@ -2369,6 +2369,15 @@ is built, tested when it is, and written up here when it lands.
     for the better. "Assembly", "Parliament", "Cabinet" and "Opposition"
     alone name no story (#Assembly), though "Jharkhand Assembly" does; nor
     does a people (#Somali, #Sudanese, #Iraqi): a story is about some of them.
+    A child is never a tag (19 December: our line on the Gurgaon killing
+    named the nine-year-old, and her name became #Manya). A name the story
+    gives with an age under 18 — "Nine-year-old Manya", "Riya, 15,",
+    "Leo (16)" — is left out whatever our line says; our line names no
+    child either. The cost is a famous teenager's tag (a 15-year-old
+    cricketer), which is the right way round. A split joined name keeps
+    only its parts of two words or more (#Consortium is no tag). A role
+    before a name goes with it: #DefenderMathiasLaborda is #MathiasLaborda,
+    "Homeland Security Secretary Kristi Noem" is #KristiNoem.
 
 ## What still grows
 
