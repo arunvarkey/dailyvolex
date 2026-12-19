@@ -8842,6 +8842,15 @@ ok('and the word above the headline follows the desk',
       // The cards' own plan is as it always was: no cover, no `of`.
       && !('cover' in plan(make(), '/approve india-1', at).posts[0]) && !('of' in plan(make(), '/approve india-1', at).posts[0]);
   })());
+  ok('a moving Reel read by a model\'s voice goes out marked for Instagram\'s AI label; a clip\'s Reel and the cards do not', (() => {
+    const ed = make();
+    ed.sections[0].posts.push({ kind: 'video', id: 'india-1-moving', of: 'india-1', story: story.display, files: [`${D}/india/1/moving.mp4`],
+      cover: `${D}/india/1/moving-cover.jpg`, poster: `${D}/india/1/moving-cover.jpg`, caption: `${D}/caption-india-1-moving.txt`, alts: '',
+      seconds: 22, motion: { voice: 'onyx', script: 'x', headline: story.display } });
+    const got = plan(ed, '/approve india-1 india-1-clip india-1-moving', at).posts;
+    const by = id => got.find(p => p.id === id) || {};
+    return by('india-1-moving').ai === true && !('ai' in by('india-1-clip')) && !('ai' in by('india-1'));
+  })());
   ok('a Reel of a story that was withdrawn after it was offered is not posted, and withdrawing takes the Reel with it', (() => {
     const now = make();
     const had = takeBack(now, 'india-1', 'the clip was from another year');
@@ -10161,7 +10170,7 @@ ok('and the word above the headline follows the desk',
     { ...story, display: 'D', tier: 'lead', withdrawn: 'no' }, { ...story, display: 'E', tier: 'lead', photo: null, noPhoto: true },
     { ...story, display: 'F', tier: 'lead', moving: { why: 'tried' } }, { ...story, display: 'G', tier: 'lead' }],
     [{ kind: 'video', id: 'india-7-moving', of: 'india-7', motion: {} }])] };
-  ok('the big stories with a picture of their own get one, best first, two a run, none past the day\'s four',
+  ok('the big stories with a picture of their own get one, best first, three a run at most, none past the day\'s four',
     JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2"]'
     && MO.candidates(ed, { room: 1 }).length === 1 && MO.candidates(ed, { room: 0 }).length === 0
     && MO.candidates({ ...ed, kind: 'breaking' }).map(c => c.post).includes('india-1'));
@@ -10205,6 +10214,80 @@ ok('and the word above the headline follows the desk',
   ok('the music is a 16-bit stereo WAV at 44.1 kHz',
     w.toString('ascii', 0, 4) === 'RIFF' && w.toString('ascii', 8, 12) === 'WAVE' && w.readUInt16LE(22) === 2
     && w.readUInt32LE(24) === 44100 && w.readUInt16LE(34) === 16 && w.length === 44 + 44100 * 4);
+
+  /* 2026-12-19, the voice built in ("Use Onyx"), several pictures ("always
+     try to get more pictures or videos") and music for the story's mood
+     ("the music I did not feel was matching"). */
+  const noLine = { ...story, display: 'H', tier: 'lead', ours: undefined, details: ['A newsroom line of its own.'] };
+  const edV = { id: '2026-12-19', kind: 'daily', sections: [sec([{ ...story, display: 'C', tier: 'lead' }, noLine])] };
+  ok('with a voice, only a story read and given our own line gets a Reel — a voice reads aloud what it is given',
+    JSON.stringify(MO.candidates(edV, { voice: 'onyx' }).map(c => c.post)) === '["india-1"]'
+    && MO.candidates(edV).length === 2);
+  const madeV = { ...made, motion: { ...made.motion, voice: 'onyx', pictures: [{ url: 'https://a/1.jpg' }, { url: 'https://b/2.jpg', pageUrl: 'https://b/story' }] } };
+  const oneV = st => ({ id: 'E1', sections: [sec([st], [madeV])] });
+  ok('a Reel made before the voice is made again with it; one with it is left; one with a picture since passed over is made again',
+    MO.stale(one({ ...story, display: 'A' }), { voice: 'onyx' })[0]?.again === true
+    && MO.stale(oneV({ ...story, display: 'A' }), { voice: 'onyx' }).length === 0
+    && MO.stale(oneV({ ...story, display: 'A', photoPassed: ['https://b/2.jpg'] }), { voice: 'onyx' })[0]?.again === true
+    && MO.stale(one({ ...story, display: 'A', ours: undefined, details: [story.ours] }), { voice: 'onyx' }).length === 0);
+  const vt3 = MO.voicedTimeline(story, { head: 2.6, line: 14, pictures: 3 });
+  const lens = vt3.cuts.map((c, i) => (vt3.cuts[i + 1]?.at ?? vt3.endAt) - c.at);
+  ok('with three pictures the Reel opens on the story\'s own, cuts as the line starts, shows each before any comes back, and no shot is a flash',
+    vt3.cuts[0].at === 0 && vt3.cuts[0].pic === 0 && vt3.cuts[1].at === vt3.hookEnd
+    && JSON.stringify(vt3.cuts.slice(0, 3).map(c => c.pic)) === '[0,1,2]'
+    && vt3.cuts.slice(2).every(c => vt3.captions.some(k => k.at === c.at))
+    && lens.every(l => l >= MO.SHOT_LEAST - 1e-9) && vt3.shots.length === vt3.cuts.length
+    && new Set(vt3.cuts.map(c => c.move)).size >= 3, JSON.stringify(vt3.cuts));
+  const vt1 = MO.voicedTimeline(story, { head: 2.6, line: 14, pictures: 1 });
+  ok('with one picture it is cut into different framings of itself, held longer',
+    vt1.cuts.every(c => c.pic === 0) && vt1.cuts.length >= 3 && vt1.cuts[2].at - vt1.cuts[1].at > vt3.cuts[2].at - vt3.cuts[1].at
+    && new Set(vt1.cuts.map(c => c.move)).size === vt1.cuts.length, JSON.stringify(vt1.cuts));
+  const ramp = Uint8Array.from({ length: 72 }, (_, i) => 255 - (i % 9) * 20);
+  const ramp2 = Uint8Array.from(ramp, x => Math.min(255, x + 7));
+  const rev = Uint8Array.from({ length: 72 }, (_, i) => (i % 9) * 20);
+  ok('the same photograph brightened is the same; a different one is not',
+    MO.hamming(MO.dhash(ramp), MO.dhash(ramp2)) === 0 && MO.hamming(MO.dhash(ramp), MO.dhash(rev)) === 64);
+  const pic = (url, hash, width = 1200, height = 800) => ({ url, hash, width, height });
+  const hA = MO.dhash(ramp), hB = MO.dhash(rev), hC = hA.map((b, i) => (i % 2 ? 1 - b : b));
+  const kept = MO.distinctPictures([pic('own', hA), pic('same-agency-frame', hA.map((b, i) => (i < 3 ? 1 - b : b))),
+    pic('small', hB, 500, 300), pic('other', hB), pic('third', hC), pic('fourth', hC.map(b => 1 - b)), pic('fifth', hA.map((b, i) => (i % 3 ? b : 1 - b)))]);
+  ok('pictures kept: the story\'s own first, the same frame from another newsroom once, nothing small, four at most',
+    JSON.stringify(kept.map(k => k.url)) === '["own","other","third","fourth"]', JSON.stringify(kept.map(k => k.url)));
+
+  const MD = await import('./lib/mood.mjs');
+  const moods = [
+    ['Ecuador floods kill 11, 12 missing amid El Nino storms', 'world', 'grief'],
+    ['Luigi Mangione gets more than 35 years in prison in the killing of UnitedHealthcare\'s Brian Thompson', 'world', 'justice'],
+    ['Gauhati HC orders ₹2 lakh compensation to woman, son illegally detained for 33 days', 'india', 'justice'],
+    ['Japan approves major defence spending boost in response to \'strong sense of crisis\'', 'world', 'conflict'],
+    ['Former Zimbabwe captain Graeme Cremer retires from all forms of cricket at 40', 'sports', 'sport'],
+    ['Fresh nationwide protests in France, thousands of police officers deployed', 'world', 'alarm'],
+    ['France passes 2027 budget, Macron’s last, ahead of presidential vote', 'world', 'economy'],
+    ['CLAT 2027 candidates flag final answer key errors', 'india', 'serious'],
+    ['New scorpion species found surviving at nearly 4,000m in Chile\'s Atacama Desert', 'science', 'science'],
+    ['Cricketer dies after being struck on the head', 'sports', 'grief'],
+  ];
+  const wrongMood = moods.filter(([h, d, m]) => MD.moodOf({ display: h }, d) !== m);
+  ok('each story is given the mood its own words say: a sentence for a killing is a court\'s, floods that kill grieve, a game\'s word off the sports desk is not a game',
+    !wrongMood.length, JSON.stringify(wrongMood.map(([h, d]) => [h.slice(0, 30), MD.moodOf({ display: h }, d)])));
+  const fl = { display: 'Ecuador floods kill 11, 12 missing amid El Nino storms' };
+  const t1 = MD.trackFor(fl, 'grief'), t2 = MD.trackFor(fl, 'grief', { used: [t1] });
+  ok('the piece is one of its mood\'s, the same every time for a story, and not one already under another Reel today',
+    MD.MOODS.grief.tracks.includes(t1) && MD.trackFor(fl, 'grief') === t1 && t2 !== t1 && MD.MOODS.grief.tracks.includes(t2)
+    && Object.values(MD.MOODS).every(m => m.tracks.length >= 4 && m.gain > 0 && m.gain <= 0.7)
+    && MD.MOODS.grief.fx === 0
+    && MD.trackUrl('Contemporary/space explorers') === 'https://archive.org/download/KevinMacLeod/Contemporary/space%20explorers.mp3');
+
+  const AI = await import('./lib/articleimage.mjs');
+  const page = `<meta property="og:image" content="https://n.com/a.jpg"><meta name="twitter:image" content="https://n.com/b.jpg">
+    <meta content="/c.jpg" property="og:image"><meta property="og:image" content="https://n.com/logo.png">
+    <script type="application/ld+json">{"@type":"NewsArticle","image":[{"url":"https://n.com/d.jpg"},"https://n.com/a.jpg"],"publisher":{"logo":{"url":"https://n.com/brand.png"}}}</script>
+    <figure><img src="https://n.com/e-320.jpg" srcset="https://n.com/e-480.jpg 480w, https://n.com/e-1200.jpg 1200w"><figcaption>Rescuers at work</figcaption></figure>
+    <figure><img src="https://n.com/related.jpg"></figure>
+    <figure><img data-src="https://n.com/f.jpg" src="data:image/gif;base64,R0"><figcaption>f</figcaption></figure>`;
+  ok('every photograph a page declares or sets in a captioned figure, each once, the widest of a srcset, never its logo or a related story\'s thumbnail',
+    JSON.stringify(AI.imagesFrom(page, 'https://n.com/world/story-1')) === JSON.stringify(['https://n.com/a.jpg', 'https://n.com/b.jpg', 'https://n.com/c.jpg', 'https://n.com/d.jpg', 'https://n.com/e-1200.jpg', 'https://n.com/f.jpg']),
+    JSON.stringify(AI.imagesFrom(page, 'https://n.com/world/story-1')));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Public-domain music for the trial of the moving Reel with a voice
- * (automation/voice-trial.mjs). freepd.com, the first choice, closed in 2025;
+/* Public-domain music: what the Internet Archive has, to choose from
+ * (the moving Reels' pieces are named in lib/mood.mjs). freepd.com, the first choice, closed in 2025;
  * the Internet Archive keeps music under a public-domain or CC0 licence and
  * says so of each item, so nothing taken from here needs a name on a post.
  *

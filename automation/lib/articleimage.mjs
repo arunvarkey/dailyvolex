@@ -176,6 +176,70 @@ export function imageUrlFrom(html, pageUrl) {
   return null;
 }
 
+/* Every photograph a page declares or sets into its story, for a moving Reel
+ * that cuts between pictures (the owner, 2026-12-19: "always try to get more
+ * pictures or videos").
+ *
+ * Its og:image and twitter:image (a page may name several), the images in
+ * its structured data, and the photographs inside the story's own <figure>s
+ * that carry a caption — a <figure> with a <figcaption> is a newsroom
+ * showing a picture of what it is reporting; a related story's thumbnail is
+ * a link in a list, not a captioned figure. Of a srcset, the widest. Each
+ * absolute, without a newsroom's mark where it can be asked for without
+ * (withoutItsMark), never furniture, each once, in that order. Pure. */
+const ALL_META = [
+  /<meta[^>]+(?:property|name)=["'](?:og:image(?::url)?|twitter:image(?::src)?)["'][^>]+content=["']([^"']+)["']/gi,
+  /<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image(?::url)?|twitter:image(?::src)?)["']/gi,
+];
+const FIGURE = /<figure\b[^>]*>([\s\S]*?)<\/figure>/gi;
+function widest(srcset) {
+  let best = null, bw = -1;
+  for (const part of String(srcset || '').split(/,\s+(?=\S)/)) {
+    const [u, w] = part.trim().split(/\s+/);
+    const n = parseInt(w, 10) || 0;
+    if (u && n >= bw) { best = u; bw = n; }
+  }
+  return best;
+}
+export function imagesFrom(html, pageUrl, { most = 12 } = {}) {
+  const text = String(html || '');
+  const out = [];
+  const add = raw => {
+    const cleaned = String(raw || '').trim().replace(/&amp;/g, '&');
+    if (!cleaned || /^data:/i.test(cleaned) || out.length >= most) return;
+    let abs;
+    try { abs = new URL(cleaned, pageUrl).toString(); } catch { return; }
+    if (!/^https?:/i.test(abs)) return;
+    abs = withoutItsMark(abs);
+    if (!isFurniture(abs) && !out.includes(abs)) out.push(abs);
+  };
+  for (const re of ALL_META) for (const m of text.matchAll(re)) add(m[1]);
+  for (const raw of imageUrlsFromLd(text)) add(raw);
+  for (const m of text.matchAll(FIGURE)) {
+    const fig = m[1];
+    if (!/<figcaption\b/i.test(fig)) continue;
+    const img = fig.match(/<img\b[^>]*>/i)?.[0] || fig.match(/<source\b[^>]*>/i)?.[0];
+    if (!img) continue;
+    const attr = name => img.match(new RegExp(`\\s${name}=["']([^"']+)["']`, 'i'))?.[1];
+    add(widest(attr('srcset') || attr('data-srcset')) || attr('data-src') || attr('data-lazy-src') || attr('src'));
+  }
+  return out;
+}
+
+/* The same, for an article by its address: fetched as imageFromArticle
+   fetches (or read from the copy already kept), all its pictures, with the
+   credit and the page each came from. Never throws. */
+export async function imagesFromArticle(link, { source = '', fetchImpl = fetch, timeoutMs = 8000, cacheDir = null } = {}) {
+  if (!link || !/^https?:/i.test(link)) return [];
+  try {
+    const page = await fetchPage(link, { fetchImpl, timeoutMs, ...(cacheDir ? { cacheDir } : {}) });
+    if (!page.ok) return [];
+    const credit = creditFor(source, link);
+    return imagesFrom(page.html.slice(0, 400_000), page.url || link)
+      .map(url => ({ url, credit, licence: 'publisher', pageUrl: link }));
+  } catch { return []; }
+}
+
 /* The outlet's name, for the credit line. Falls back to the host, because a
    picture whose source cannot be named does not go on a card. */
 export function creditFor(source, pageUrl) {

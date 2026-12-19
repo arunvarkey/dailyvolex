@@ -1,18 +1,23 @@
-/* A moving news Reel: the story's own photograph, its headline, the figure
- * that matters counting up in the first second, its line as big captions
- * word by word, music and sound made here, and an end that loops.
+/* A moving news Reel: the story's own photographs, its headline, the figure
+ * that matters counting up in the first second, a voice reading it, its line
+ * as big captions word by word, music for what the story is, and an end
+ * that loops.
  *
  * The owner, 2026-12-19, after looking at the Daily Mail's Reels: "can we do
  * something like that … think like the best director … the news should also
- * have captions … Music and captions only" — no voice, so nothing a viewer
- * hears was synthesised to sound like a person, and Instagram's AI label is
- * not needed. Three samples were made and watched first; this is them,
- * built in.
+ * have captions". First music and captions only; then, the same day, "there
+ * was no person telling anything about it … AI voice with label": three
+ * rounds of samples, and the owner chose the voice ("Use Onyx"). The voice
+ * is an open model's, made on the builder; a Reel with it goes to Instagram
+ * with the AI label (publish.mjs). "The music I did not feel was matching
+ * … always try to get more pictures or videos": the music is chosen for the
+ * story's mood (lib/mood.mjs), and the Reel cuts between up to four
+ * different photographs of the story from its newsrooms.
  *
  * Nothing is invented. Every word on the screen is the headline, our own
  * line (story.ours, checked by lib/ours.mjs) or a newsroom's own line; the
  * figure is one of the headline's, with the words around it, word for word.
- * The picture is the story's own, moved, never generated.
+ * The pictures are the story's own newsrooms', moved, never generated.
  *
  * Pure: what goes on the screen and when. automation/motion.mjs draws it
  * (automation/motion-frame.html) and scores it (lib/score.mjs).
@@ -23,7 +28,7 @@ export const HALF = BEAT / 2;
 export const HOOK = 3.0;               // the figure's moment: five beats
 export const HOOK_PLAIN = 2.4;         // with no figure, the headline's: four
 export const END_BEATS = 4;            // "Send this to someone · Follow"
-export const MOST_PER_RUN = 2;         // a build is not held up
+export const MOST_PER_RUN = 3;         // a run of the Moving Reels job
 export const MOST_PER_DAY = 4;         // the big stories, not every story
 export const BIG = ['lead', 'significant'];
 
@@ -139,7 +144,7 @@ export function timeline(story) {
    its letters, and a little more where the voice stops at a comma or a
    full stop. `head` and `line` are the two readings' lengths in seconds. */
 export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4;
-export function voicedTimeline(story, { head, line }) {
+export function voicedTimeline(story, { head, line, pictures = 1 }) {
   const nums = hookOf(story);
   const hookEnd = r3(Math.max(nums.length ? 2.4 : 1.8, LEAD + head + GAP));
   const ps = pieces(scriptOf(story));
@@ -153,11 +158,63 @@ export function voicedTimeline(story, { head, line }) {
     return c;
   });
   const endAt = r3(hookEnd + line + TAIL);
-  return {
+  const tl = {
     beat: BEAT, numberAt: nums.length ? LEAD : null, countEnd: nums.length ? LEAD + 0.7 : null, hookEnd, captions,
-    shots: [0, hookEnd, r3(hookEnd + line / 2)], endAt, total: r3(endAt + END_SECONDS),
-    voice: { headAt: LEAD, lineAt: hookEnd },
+    endAt, total: r3(endAt + END_SECONDS), voice: { headAt: LEAD, lineAt: hookEnd },
   };
+  tl.cuts = shotPlan(tl, pictures);
+  tl.shots = tl.cuts.map(c => c.at);
+  return tl;
+}
+
+/* The shots of a voiced Reel (the owner, 2026-12-19: "always try to get more
+   pictures or videos"). The first holds the story's own photograph through
+   the headline; after it, a cut each time a caption starts once the shot
+   has run long enough — sooner when there are more pictures to show — and
+   never so near the end that a shot is a flash. The pictures are taken in
+   turn, the story's own first, so each is seen before any comes back; one
+   picture is cut into different framings of itself. Each shot moves: in,
+   across, out, up, back. Pure. */
+export const SHOT = 3.2, SHOT_ONE = 4.4, SHOT_LEAST = 2.2;
+const MOVES = ['in', 'across', 'out', 'rise', 'back'];
+export function shotPlan(tl, pictures = 1) {
+  const n = Math.max(1, Math.floor(pictures) || 1), aim = n > 1 ? SHOT : SHOT_ONE;
+  const cuts = [{ at: 0, pic: 0, move: 'in' }];
+  const push = at => cuts.push({ at: r3(at), pic: cuts.length % n, move: MOVES[cuts.length % MOVES.length] });
+  if (tl.endAt - tl.hookEnd >= SHOT_LEAST) push(tl.hookEnd);
+  for (const c of tl.captions || []) {
+    const last = cuts[cuts.length - 1].at;
+    if (c.at - last >= aim && tl.endAt - c.at >= SHOT_LEAST) push(c.at);
+  }
+  return cuts;
+}
+
+/* Two pictures that are one photograph — the same agency frame on two
+   newsrooms' pages, cropped or sized differently — have nearly the same
+   difference hash: 64 bits, each saying whether a pixel of the picture
+   shrunk to 9×8 in grey is brighter than the one to its right. `grey` is
+   those 72 bytes. Pure. */
+export function dhash(grey) {
+  const bits = [];
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits.push(grey[y * 9 + x] > grey[y * 9 + x + 1] ? 1 : 0);
+  return bits;
+}
+export const hamming = (a, b) => a.reduce((n, bit, i) => n + (bit !== b[i] ? 1 : 0), 0);
+export const SAME_PHOTO = 12;           // of 64 bits: the same photograph
+
+/* Which of the pictures found to keep, in the order found: big enough to fill
+   the frame, not one already kept, four at most. Each is {url, width,
+   height, hash}. Pure. */
+export const MOST_PICTURES = 4, LEAST_EDGE = 700;
+export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
+  const kept = [];
+  for (const p of found) {
+    if (kept.length >= most) break;
+    if (!p || !p.hash || Math.max(p.width || 0, p.height || 0) < LEAST_EDGE || (p.width || 0) < 480) continue;
+    if (kept.some(k => k.url === p.url || hamming(k.hash, p.hash) <= SAME_PHOTO)) continue;
+    kept.push(p);
+  }
+  return kept;
 }
 
 /* How the figures sit on their card: side by side when both are short. */
@@ -168,8 +225,13 @@ export const isMoving = p => p?.kind === 'video' && !!p.motion;
 
 /* The posts that should have one, best first: a breaking story, or a lead or
    significant one, with a picture of its own, not taken off, with no moving
-   Reel yet and not tried. `room` is how many more today may have. Pure. */
-export function candidates(edition, { room = MOST_PER_DAY } = {}) {
+   Reel yet and not tried. `room` is how many more today may have.
+
+   With a voice, only a story whose own line has been written (story.ours):
+   a voice reads what it is given aloud, and what it reads is checked first
+   — a story read and kept has its line, one taken off never gets a Reel.
+   Pure. */
+export function candidates(edition, { room = MOST_PER_DAY, voice = null } = {}) {
   const out = [], tier = { lead: 0, significant: 1 };
   const breaking = edition?.kind === 'breaking';
   for (const sec of edition?.sections || []) {
@@ -178,7 +240,7 @@ export function candidates(edition, { room = MOST_PER_DAY } = {}) {
       const story = (sec.stories || []).find(st => (st.display || st.headline) === post.story);
       if (!story || story.withdrawn || story.moving || story.noPhoto || !story.photo) continue;
       if (!breaking && !BIG.includes(story.tier)) continue;
-      if (!scriptOf(story)) continue;
+      if (!scriptOf(story) || (voice && !String(story.ours || '').trim())) continue;
       if ((sec.posts || []).some(p => isMoving(p) && p.of === post.id)) continue;
       out.push({ section: sec.id, post: post.id, story, rank: breaking ? -1 : tier[story.tier] });
     }
@@ -188,8 +250,10 @@ export function candidates(edition, { room = MOST_PER_DAY } = {}) {
 
 /* The moving Reels that are no longer right: their story was taken off or
    lost its picture (taken off with them), or its line has changed since —
-   our own line written after the build — (made again). Pure. */
-export function stale(edition, { held = [], posted = [] } = {}) {
+   our own line written after the build — or one of its pictures has since
+   been passed over, or it was made without the voice the Reels now have
+   (made again). Held and posted ones are left as they are. Pure. */
+export function stale(edition, { held = [], posted = [], voice = null } = {}) {
   const out = [];
   const gone = id => (posted || []).some(r => r.edition === edition.id && r.post === id)
     || (held || []).some(e => e?.edition === edition.id && (e.posts || []).some(p => p.id === id));
@@ -198,8 +262,11 @@ export function stale(edition, { held = [], posted = [] } = {}) {
       if (!isMoving(p) || gone(p.id)) continue;
       const post = (sec.posts || []).find(x => x.id === p.of);
       const story = post && (sec.stories || []).find(st => (st.display || st.headline) === post.story);
+      const passed = new Set(story?.photoPassed || []);
       if (!story || story.withdrawn || story.noPhoto || !story.photo) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
-      else if (p.motion.script !== scriptOf(story) || p.motion.headline !== (story.display || story.headline))
+      else if (p.motion.script !== scriptOf(story) || p.motion.headline !== (story.display || story.headline)
+        || (p.motion.pictures || []).some(x => passed.has(x.url) || passed.has(x.pageUrl))
+        || (voice && p.motion.voice !== voice && String(story.ours || '').trim()))
         out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
     }
   }
@@ -207,12 +274,12 @@ export function stale(edition, { held = [], posted = [] } = {}) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { desk, photo, timeline: tl = null }) {
+export function spec(story, { desk, photo, photos = null, timeline: tl = null }) {
   const nums = hookOf(story);
   return {
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
-    numbers: nums, stack: stacked(nums), photo, focusY: 0.42,
+    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], focusY: 0.42,
     timeline: tl || timeline(story),
   };
 }

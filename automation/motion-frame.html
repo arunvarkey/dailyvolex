@@ -7,7 +7,7 @@
 <script>
 /* A moving news Reel, one frame at a time (automation/motion.mjs draws it,
    lib/motion.mjs says what and when): the figure in the first second, the
-   headline held at the top, the story's own picture re-framed on the beat,
+   headline held at the top, the story's own pictures re-framed and cut between,
    big captions word by word, and an end that loops back into the start.
    The owner, 2026-12-19: "Music and captions only". */
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
@@ -15,7 +15,7 @@ const W = 1080, H = 1920, PAD = 72;
 const PAPER = '#F4F1EA', INK = '#16130F', RUST = '#B94D29', SOFT = 'rgba(22,19,15,0.7)';
 const SERIF = "'Newsreader'", SANS = "'Inter'", MONO = "'JetBrains Mono'";
 const PHOTO_Y = 600, PHOTO_H = 660;
-let S = null, TL = null, IMG = null, HEAD = null;
+let S = null, TL = null, IMGS = [], HEAD = null;
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
@@ -52,23 +52,54 @@ function round(x, y, w, h, r) {
 
 /* Three shots made from the one picture, cut on the beat: in, across, out.
    The last moments return to the first frame, so the loop is seamless. */
-function shot(t) {
+function shot3(t) {
   const [a, b, c] = TL.shots, end = TL.total;
-  if (t < b) { const p = easeIO(t / b); return { zoom: 1.0 + 0.10 * p, fx: 0.5, fy: S.focusY ?? 0.42 }; }
-  if (t < c) { const p = easeIO((t - b) / (c - b)); return { zoom: 1.16, fx: 0.15 + 0.7 * p, fy: S.focusY ?? 0.42 }; }
+  if (t < b) { const p = easeIO(t / b); return { img: IMGS[0], zoom: 1.0 + 0.10 * p, fx: 0.5, fy: S.focusY ?? 0.42 }; }
+  if (t < c) { const p = easeIO((t - b) / (c - b)); return { img: IMGS[0], zoom: 1.16, fx: 0.15 + 0.7 * p, fy: S.focusY ?? 0.42 }; }
   const back2 = clamp((t - (end - 0.5)) / 0.5);
   const p = easeIO((t - c) / (end - 0.5 - c));
-  return { zoom: (1.22 - 0.18 * p) * (1 - back2) + 1.0 * back2, fx: 0.5, fy: (0.3 + 0.12 * p) * (1 - back2) + (S.focusY ?? 0.42) * back2 };
+  return { img: IMGS[0], zoom: (1.22 - 0.18 * p) * (1 - back2) + 1.0 * back2, fx: 0.5, fy: (0.3 + 0.12 * p) * (1 - back2) + (S.focusY ?? 0.42) * back2 };
+}
+
+/* With a voice: the shots lib/motion.mjs planned (shotPlan) — a picture and a
+   move each, cut where a caption starts. A cut to another picture dissolves
+   in a fifth of a second; the last half second goes back to the first
+   frame, so the loop is seamless. */
+const XF = 0.2;
+function framing(cut, p) {
+  const f = S.focusY ?? 0.42, e = easeIO(p), img = IMGS[cut.pic % IMGS.length];
+  switch (cut.move) {
+    case 'across': return { img, zoom: 1.16, fx: 0.15 + 0.7 * e, fy: f };
+    case 'out': return { img, zoom: 1.22 - 0.18 * e, fx: 0.5, fy: 0.3 + (f - 0.3) * e };
+    case 'rise': return { img, zoom: 1.14, fx: 0.5, fy: 0.7 - 0.4 * e };
+    case 'back': return { img, zoom: 1.16, fx: 0.85 - 0.7 * e, fy: f };
+    default: return { img, zoom: 1.0 + 0.12 * e, fx: 0.5, fy: f };
+  }
+}
+function shots(t) {
+  const cuts = TL.cuts;
+  let i = 0;
+  while (i + 1 < cuts.length && cuts[i + 1].at <= t) i++;
+  const end = i + 1 < cuts.length ? cuts[i + 1].at : TL.total;
+  const now = framing(cuts[i], (t - cuts[i].at) / Math.max(0.01, end - cuts[i].at));
+  const layers = [];
+  if (i > 0 && t - cuts[i].at < XF && cuts[i - 1].pic !== cuts[i].pic)
+    layers.push({ ...framing(cuts[i - 1], 1), a: 1 }, { ...now, a: (t - cuts[i].at) / XF });
+  else layers.push({ ...now, a: 1 });
+  const home = clamp((t - (TL.total - 0.5)) / 0.5);
+  if (home > 0) layers.push({ ...framing(cuts[0], 0), a: home });
+  return layers;
 }
 
 function drawPhoto(t) {
-  const s = shot(t);
+  const layers = TL.cuts ? shots(t) : [{ ...shot3(t), a: 1 }];
+  const base = layers[layers.length - 1].a >= 1 ? layers[layers.length - 1] : layers[0];
   ctx.save(); ctx.beginPath(); ctx.rect(0, PHOTO_Y + PHOTO_H, W, H); ctx.clip();
   ctx.filter = 'blur(36px) brightness(0.48)';
-  cover(IMG, -80, PHOTO_Y + PHOTO_H - 80, W + 160, H - PHOTO_Y - PHOTO_H + 160, 1.2, 0.5, 0.5);
+  cover(base.img, -80, PHOTO_Y + PHOTO_H - 80, W + 160, H - PHOTO_Y - PHOTO_H + 160, 1.2, 0.5, 0.5);
   ctx.restore();
   ctx.save(); ctx.beginPath(); ctx.rect(0, PHOTO_Y, W, PHOTO_H); ctx.clip();
-  cover(IMG, 0, PHOTO_Y, W, PHOTO_H, s.zoom, s.fx, s.fy);
+  for (const l of layers) { ctx.globalAlpha = clamp(l.a); cover(l.img, 0, PHOTO_Y, W, PHOTO_H, l.zoom, l.fx, l.fy); }
   ctx.restore();
   ctx.fillStyle = RUST; ctx.fillRect(0, PHOTO_Y - 8, W, 8);
 }
@@ -213,7 +244,8 @@ function draw(t) {
 
 window.dvLoad = async (spec) => {
   S = spec; TL = spec.timeline;
-  IMG = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = spec.photo; });
+  const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  IMGS = await Promise.all((spec.photos && spec.photos.length ? spec.photos : [spec.photo]).map(load));
   const faces = ['700 40px Newsreader', '500 40px Newsreader', '700 40px Inter', '800 40px Inter', '600 40px "JetBrains Mono"'];
   await Promise.all(faces.map(f => document.fonts.load(f))); await document.fonts.ready;
   HEAD = fit(S.headline, 700, SERIF, [74, 68, 64, 60, 56, 52], W - 2 * PAD, 330, 1.1);

@@ -1,0 +1,82 @@
+name: Moving Reels
+
+# Moving Reels with a voice (automation/motion.mjs). The owner, 2026-12-19:
+# "AI voice with label … Use Onyx … the music I did not feel was matching …
+# always try to get more pictures or videos".
+#
+# Started by every push that changes a list — the reads, where our own line
+# is written; a build's own push does not start it — and by hand. It plans
+# first and stops there when there is nothing to do. A voice reads aloud what
+# it is given, so only a story read and given our own line gets a Reel.
+#
+# The voice (Chatterbox, an open model, after a reference that is itself a
+# model's voice), the music (Kevin MacLeod's, from the Internet Archive, CC0)
+# and the other newsrooms' pictures are fetched here. Each Reel is made in
+# work/, then put into the NEWEST copy of its list — fetched again just
+# before, so nothing changed while it was being made is undone — and pushed.
+#
+# NOTHING IS POSTED. This workflow holds no Instagram, Facebook or Threads key.
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/editions/**/edition.json', '.github/motion-now']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dailyvolex-motion
+  cancel-in-progress: false
+
+jobs:
+  motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: What today's lists need
+        id: plan
+        run: node automation/motion.mjs --plan
+      - name: Keep the voice and the music between runs
+        if: steps.plan.outputs.make == 'yes'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            work/voice
+            work/music
+          key: motion-v1-${{ hashFiles('automation/lib/mood.mjs', 'automation/voice-setup.sh') }}
+          restore-keys: motion-v1-
+      - name: ffmpeg and the voice
+        if: steps.plan.outputs.make == 'yes'
+        run: automation/voice-setup.sh
+      - name: Make them
+        if: steps.plan.outputs.make == 'yes'
+        timeout-minutes: 30
+        env:
+          DV_SAY: python3 automation/lib/chatterbox_say.py work/voice
+          DV_NET: '1'
+        run: node automation/motion.mjs --make
+      - name: Put them in the newest lists
+        if: steps.plan.outputs.work == 'yes'
+        run: |
+          git config user.name "dailyvolex-bot"
+          git config user.email "noreply@github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node automation/motion.mjs --attach
+            git add -A data/editions
+            if git diff --cached --quiet; then echo "nothing to put in"; exit 0; fi
+            git commit -q -m "Moving Reel with a voice"
+            if git push -q origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep $((i * 4))
+          done
+          echo "could not push" >&2
+          exit 1

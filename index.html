@@ -1715,7 +1715,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-19-a'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-19-b'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6495,12 +6495,14 @@ async function loadToday() {
     // Taken off by itself — the cards stay — while it can still be.
     const canOff = !(doneC || sentAt(mine) || heldAt(mine));
     return `<div class="today-reel today-clip" data-clip="${esc(c.id)}">
-        <p class="tp-changehead">${c.motion ? 'Moving Reel — music and captions' : 'Reel from the clip going round'}</p>
+        <p class="tp-changehead">${c.motion ? (c.motion.voice ? 'Moving Reel — AI voice, music and captions' : 'Moving Reel — music and captions') : 'Reel from the clip going round'}</p>
         <video src="${esc(c.files[0])}${v}" controls playsinline preload="metadata"
                poster="${esc(c.cover || '')}${v}"></video>
         <p class="today-reelnote">${c.seconds ? esc(String(c.seconds)) + 's' : 'A Reel'}${
           c.clip && c.clip.by ? ` · video by @${esc(c.clip.by)}` : ''}${
-          c.motion ? ' · the story’s own picture, its figure, its line as captions, our music' : ''}. Watch it with the sound on before you approve.
+          c.motion ? (c.motion.voice
+            ? ` · read by an AI voice (Instagram shows its AI label) · ${(c.motion.pictures || []).length || 1} picture${(c.motion.pictures || []).length > 1 ? 's' : ''} of the story · music for its mood`
+            : ' · the story’s own picture, its figure, its line as captions, our music') : ''}. Watch it with the sound on before you approve.
           It is a post of its own: approving the cards does not post it.</p>
         ${actionHtml(mine, doneC, doneC ? 0 : sentAt(mine))}
         ${canOff ? `<a class="today-btn ghost today-clipoff" data-change="remove" target="_blank" rel="noopener"

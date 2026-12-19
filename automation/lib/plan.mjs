@@ -209,6 +209,9 @@ export function plan(edition, comment, {
         ? `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${p.cover}` : p.cover } : {}),
       // Where it goes, when that is not the feed: the round-up is Stories.
       ...(p.as ? { as: p.as } : {}),
+      /* A moving Reel read by a voice made by a model (the owner, 2026-12-19:
+         "AI voice with label"): Instagram is told, and labels it. */
+      ...(p.motion?.voice ? { ai: true } : {}),
       // Pinned to the approved commit. What posts has to be what the issue
       // showed: the breaking watch rewrites the working files every fifteen
       // minutes, so approving an hour-old issue used to publish a different

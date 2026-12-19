@@ -202,10 +202,15 @@ async function reachable(url) {
  * in the caption instead, and the plan never offers a reel without the
  * carousel that carries the descriptions.
  */
-async function publishReel(userId, token, { video, cover, caption }) {
+async function publishReel(userId, token, { video, cover, caption, ai = false }) {
   return videoContainer(userId, token, video, {
     media_type: 'REELS',
     caption,
+    /* Said when the Reel is made, as Instagram asks (its Content Publishing
+       API, June 2026: is_ai_generated on the container puts its "AI info"
+       label on the post): a moving Reel read by a model's voice. The owner
+       asked for the label (2026-12-19, "AI voice with label"). */
+    ...(ai ? { is_ai_generated: 'true' } : {}),
     // Also on the profile grid, not only in the Reels tab. A news channel's
     // profile reading as empty because everything went to a separate tab
     // helps nobody.
@@ -359,7 +364,7 @@ async function loadCaption(file, fallback = '') {
 
 /* Publish exactly one post: a carousel, a single image, or a reel. */
 async function publishOne(spec, { userId, token, dryRun }) {
-  const { id, kind, urls, caption, alts = [], commentOn, commentText, section, cover } = spec;
+  const { id, kind, urls, caption, alts = [], commentOn, commentText, section, cover, ai = false } = spec;
   const asStory = spec.as === 'story';
   // A story's reel, or the round-up's video: both are one file, and a Reel
   // to Instagram.
@@ -404,7 +409,7 @@ async function publishOne(spec, { userId, token, dryRun }) {
 
   let container;
   if (video) {
-    container = await publishReel(userId, token, { video, cover, caption });
+    container = await publishReel(userId, token, { video, cover, caption, ai });
   } else if (images.length === 1) {
     console.log('creating media container…');
     container = await graph(`${userId}/media`, {
@@ -553,6 +558,8 @@ async function specsFromPlan(file) {
       cover: p.cover || '',
       // Where it goes, when that is not the feed.
       as: p.as || '',
+      // A voice made by a model: Instagram's AI label (publishReel).
+      ai: p.ai === true,
     });
   }
   return out;

@@ -151,22 +151,8 @@ jobs:
             const issue = require(`${process.env.GITHUB_WORKSPACE}/work/issue.json`);
             await github.rest.issues.create({ ...context.repo, ...issue });
 
-      # A moving Reel of the breaking story (automation/motion.mjs: its own
-      # picture, its figure, its line as captions, music made here). Made
-      # AFTER the cards are offered, so a breaking story is never held up by
-      # it — the first to post wins — and pushed on its own commit. Nothing
-      # is posted. Never required.
-      - name: Make a moving Reel of the breaking story
-        if: steps.look.outputs.found == 'yes'
-        continue-on-error: true
-        timeout-minutes: 8
-        run: |
-          if ! ffmpeg -version >/dev/null 2>&1; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends ffmpeg
-          fi
-          node automation/motion.mjs
-          automation/push-data.sh "Moving Reel for the breaking story"
+      # The breaking story's moving Reel is made by its own job once the story
+      # is read and given our line (.github/workflows/motion.yml).
 
       # ── The public page ──────────────────────────────────────────
       # The page readers are sent to is made from the record of what went

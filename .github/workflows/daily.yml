@@ -141,23 +141,8 @@ jobs:
           fi
           node automation/autoreel.mjs
 
-      # Moving Reels of the biggest stories (automation/motion.mjs; the owner,
-      # 2026-12-19, after the Daily Mail's: "Music and captions only"): the
-      # story's own picture moving on the beat, its figure counting up in the
-      # first second, its line as big captions word by word, and music made
-      # here from nothing, so nobody can claim it. No voice. Two at most a
-      # run, four a day. Nothing is posted: each is in the list, to be
-      # watched with the sound on and approved by name. Never required.
-      - name: Make moving Reels of the biggest stories
-        if: steps.pick.outputs.empty != 'yes'
-        continue-on-error: true
-        timeout-minutes: 10
-        run: |
-          if ! ffmpeg -version >/dev/null 2>&1; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq --no-install-recommends ffmpeg
-          fi
-          node automation/motion.mjs
+      # Moving Reels are made by their own job after the list is read
+      # (.github/workflows/motion.yml): a voice reads only what has been read.
 
       # The history keeps every edition regardless — an approved post has to
       # stay fetchable from the commit it was pinned to — but a fresh

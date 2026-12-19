@@ -37,7 +37,7 @@ const ok = (name, cond, detail = '') => {
 const load = f => yaml.load(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'));
 const docs = {};
 for (const f of ['daily.yml', 'approve.yml', 'token-check.yml', 'watch.yml',
-                 'correct.yml', 'insights.yml', 'roundup.yml']) {
+                 'correct.yml', 'insights.yml', 'roundup.yml', 'motion.yml', 'probe-voice.yml']) {
   try { docs[f] = load(f); ok(`${f} parses`, true); }
   catch (e) { ok(`${f} parses`, false, e.message); }
 }
@@ -288,24 +288,34 @@ ok('the build makes Reels of the videos going round in one step, which alone rea
     && /node automation\/autoreel\.mjs/.test(st.run) && !/publish\.mjs|approve|IG_|FB_|THREADS_/.test(JSON.stringify(st))
     && keyed.length === 1 && everywhere.join() === 'daily.yml' && at > 0 && at < pub;
 })());
-/* 2026-12-19: moving Reels, music and captions. Made after the captions
-   in a build and after the offer in the watch — a breaking story is never
-   held up by one — never posting, and never able to cost the run. */
-ok('the build makes moving Reels after the captions and before the push, can fail without cost, and holds no key', (() => {
-  const steps = docs['daily.yml']?.jobs?.build?.steps || [];
-  const st = steps.find(x => x.name === 'Make moving Reels of the biggest stories');
-  const at = steps.indexOf(st), cap = steps.findIndex(x => /caption\.mjs --all/.test(x.run || ''));
-  const pub = steps.findIndex(x => x.name === 'Publish the graphic so Instagram can fetch it');
-  return !!st && st['continue-on-error'] === true && /node automation\/motion\.mjs/.test(st.run) && !st.env
-    && !/publish\.mjs|approve|IG_|FB_|THREADS_|X_BEARER/.test(JSON.stringify(st)) && at > cap && at < pub;
+/* 2026-12-19: moving Reels with a voice ("Use Onyx"), made by their own job
+   after a list is read, never by a build or the watch — a voice reads only
+   what has been read — never posting, holding no key, and putting each Reel
+   into the newest copy of its list so nothing changed meanwhile is undone. */
+ok('moving Reels are made by their own job, started by a push that changes a list, and by hand', (() => {
+  const doc = docs['motion.yml'], on = doc?.on || doc?.true || {};
+  const paths = on.push?.paths || [];
+  return !!doc && paths.includes('data/editions/**/edition.json') && 'workflow_dispatch' in on
+    && doc.concurrency?.group === 'dailyvolex-motion' && doc.concurrency['cancel-in-progress'] === false;
 })());
-ok('the watch makes the breaking story\'s moving Reel only after it has asked for approval, and pushes it on its own', (() => {
-  const steps = docs['watch.yml']?.jobs?.watch?.steps || [];
-  const st = steps.find(x => x.name === 'Make a moving Reel of the breaking story');
-  const at = steps.indexOf(st), ask = steps.findIndex(x => x.name === 'Ask for approval');
-  return !!st && st['continue-on-error'] === true && st.if === "steps.look.outputs.found == 'yes'"
-    && /node automation\/motion\.mjs/.test(st.run) && /push-data\.sh "Moving Reel/.test(st.run)
-    && !/publish\.mjs|IG_|FB_|THREADS_|X_BEARER/.test(JSON.stringify(st)) && at > ask;
+ok('the job plans first, and fetches the voice only when there is a Reel to make', (() => {
+  const steps = docs['motion.yml']?.jobs?.motion?.steps || [];
+  const plan = steps.findIndex(x => /motion\.mjs --plan/.test(x.run || ''));
+  const setup = steps.find(x => /voice-setup\.sh/.test(x.run || '')), make = steps.find(x => /motion\.mjs --make/.test(x.run || ''));
+  return plan >= 0 && plan < steps.indexOf(setup) && setup.if === "steps.plan.outputs.make == 'yes'"
+    && make.if === "steps.plan.outputs.make == 'yes'" && make.env?.DV_SAY && make.env?.DV_NET === '1';
+})());
+ok('each Reel is put into the newest copy of its list: main fetched again just before, every time it tries', (() => {
+  const steps = docs['motion.yml']?.jobs?.motion?.steps || [];
+  const st = steps.find(x => /motion\.mjs --attach/.test(x.run || ''));
+  const run = st?.run || '';
+  return !!st && /for i in/.test(run) && run.indexOf('git reset -q --hard origin/main') < run.indexOf('motion.mjs --attach')
+    && run.indexOf('git fetch') < run.indexOf('git reset') && /git commit -q -m "Moving Reel/.test(run) && !/--force|-f\b/.test(run);
+})());
+ok('the moving Reels job and its trial hold no key and post nothing; the build and the watch no longer make them', (() => {
+  const both = JSON.stringify(docs['motion.yml']) + JSON.stringify(docs['probe-voice.yml']);
+  return !/publish\.mjs|approve|IG_|FB_|THREADS_|X_BEARER|secrets\./.test(both)
+    && !/motion\.mjs/.test(JSON.stringify(docs['daily.yml'])) && !/motion\.mjs/.test(JSON.stringify(docs['watch.yml']));
 })());
 /* The watch runs every fifteen minutes. If it could reach the account
    directly, a bad rule would post ninety-six times a day. */
@@ -367,8 +377,13 @@ ok('every workflow publishes through the retrying push helper', (() => {
     .flatMap(d => Object.values(d?.jobs || {}))
     .flatMap(j => j.steps || [])
     .map(st => st.run).filter(r => typeof r === 'string');
-  const pushes = runs.filter(r => /git push/.test(r));
-  // No workflow may call git push directly any more.
+  /* No workflow may call git push directly — except where the run's change
+     is made again on the newest main each time it tries (the moving Reels
+     job: re-parenting a changed list onto a newer one, as the helper does,
+     would put back the copy it started from). */
+  const redoes = r => /for i in/.test(r) && /git fetch -q origin main && git reset -q --hard origin\/main/.test(r)
+    && r.indexOf('git reset') < r.indexOf('git push');
+  const pushes = runs.filter(r => /git push/.test(r) && !redoes(r));
   return pushes.length === 0 && runs.some(r => /push-data\.sh/.test(r));
 })(), 'a bare `git push` loses the run when main moved underneath it');
 

@@ -2418,6 +2418,53 @@ is built, tested when it is, and written up here when it lands.
     that strip is cut off before the picture moves (the first carried Reel
     showed @dailyvolex on the floodwater).
 
+48. **Moving Reels with a voice, music for the story, several pictures
+    (2026-12-19).** Lesson 47 lasted an afternoon. The owner: "I did not
+    like the music and there was no person telling anything about it … AI
+    voice with label … like ElevenLabs". Three rounds of samples, each
+    made on the builder (nothing here can reach the models, the music or
+    the newsrooms) and watched before anything changed: Kokoro voices (too
+    flat), then Chatterbox reading with expression after a reference that is
+    itself a model's voice, so no real person is copied. The owner chose
+    "Use Onyx" and, of the music, "I did not feel it was matching … always
+    try to get more pictures or videos". So:
+    - **The voice** reads the headline over the figure, then our line and
+      the first newsroom line that adds to it (reportOf), the captions
+      timed to it. A voice reads aloud whatever it is given, so a Reel is
+      made only for a story that has been read and given our own line —
+      never at the build, never for a story taken off. It goes to Instagram
+      with `is_ai_generated` (its "AI info" label; publish.mjs, carried by
+      plan.mjs as `ai`). Facebook and Threads take no such flag.
+    - **The music is chosen for the story** (lib/mood.mjs): grief,
+      justice, conflict, alarm, hope, economy, science, sport or serious,
+      from its own words in that order — a sentence for a killing is a
+      court's story before a death's; "final" off the sports desk is an
+      answer key's or a budget's, not a game's. Measured on the day's 57
+      read stories before it went in. Six of Kevin MacLeod's pieces a mood
+      (the Internet Archive, CC0). Grief opens softly, with no hit or
+      whoosh; the rest open on the music's weight. Round two had put a
+      thriller's sting under floods that killed eleven people.
+    - **Up to four pictures**: the story's own, then every one its
+      newsrooms' feeds and articles declare or set in a captioned figure
+      (articleimage.imagesFrom), the same agency frame kept once
+      (difference hash), nothing small, nothing passed over, no mark asked
+      for in the address. The Reel cuts as a caption starts, every three
+      seconds or so, each picture seen before any comes back; one picture
+      is cut into framings of itself. A picture that should not be in a
+      Reel is passed over with `motion.mjs --drop` and the Reel is made
+      again without it.
+    - **Its own job** (.github/workflows/motion.yml), started by every push
+      that changes a list (mine — a build's own push starts nothing). It
+      plans first and stops when there is nothing to do; Reels made before
+      the voice are made again with it. Each is made in work/ and then put
+      into the NEWEST copy of its list, fetched again just before and again
+      on every retry: push-data.sh re-parents a run's changed files onto a
+      newer main, which for a list is putting back the copy the run started
+      from — twenty minutes of anyone's corrections undone. The test that
+      forbids a bare `git push` allows exactly this loop and no other.
+    - Samples go out the same way they are made: `motion.mjs --trial`
+      (probe-voice.yml), into trial/voice/, offered nowhere.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
