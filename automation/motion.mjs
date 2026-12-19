@@ -4,14 +4,15 @@
  * photographs, cut between in time with the voice.
  *
  * lib/motion.mjs says what goes on the screen and when, lib/mood.mjs which
- * music, automation/motion-frame.html draws each frame in the same headless
+ * mood, lib/newsbed.mjs makes the music — one news sound, its intensity
+ * set by the mood — automation/motion-frame.html draws each frame in the same headless
  * Chrome the cards are drawn in. The Reel is put beside the story's cards as
  * a video post of its own (`india-3-moving`), to be watched with the sound
  * on and approved by name. NOTHING IS POSTED.
  *
  * The voice is Onyx (the owner, 2026-12-19: "Use Onyx"), said by Chatterbox,
  * an open model, after a reference that is itself a model's voice (Kokoro's
- * am_onyx), so no real person is copied. It, the music and the other
+ * am_onyx), so no real person is copied. It and the other
  * newsrooms' pages can only be had on the builder, so the Reels are made
  * there, by .github/workflows/motion.yml, after each push that changes a
  * list. A voice reads aloud what it is given, so only a story that has been
@@ -20,7 +21,7 @@
  *   node automation/motion.mjs --plan          what today's lists need; nothing fetched
  *   node automation/motion.mjs --make          make it, into work/motion/ (DV_SAY says
  *        lines aloud: "python3 automation/lib/chatterbox_say.py <reference dir>";
- *        DV_NET=1 lets it fetch the other pictures and the music)
+ *        DV_NET=1 lets it fetch the other pictures)
  *   node automation/motion.mjs --attach        put what was made into the NEWEST copy
  *        of each list — read again just before, so nothing changed meanwhile
  *        is undone — and take off the Reels of stories taken off
@@ -44,7 +45,8 @@ import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate } from './lib/edition.mjs';
 import { candidates, stale, spec as specOf, movingIdOf, isMoving, scriptOf, reportOf, voicedTimeline,
   distinctPictures, dhash, isVideoPage, LEAD, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
-import { moodOf, trackFor, trackUrl, trackFileName, MOODS } from './lib/mood.mjs';
+import { moodOf } from './lib/mood.mjs';
+import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
 import { downloadImage } from './lib/imagery.mjs';
@@ -53,9 +55,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const FPS = 30;
 export const VOICE = 'onyx';
+const SOUND = 'news bed';      // what motion.music starts with: the channel's sound (lib/newsbed.mjs)
 const WORK = join(ROOT, 'work/motion');
 const MADE = join(WORK, 'made.json');
-const MUSIC = join(ROOT, 'work/music');
 const arg = (name, fallback = null) => {
   const i = process.argv.indexOf(`--${name}`);
   return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : fallback;
@@ -111,7 +113,7 @@ export async function plan(now = Date.now()) {
   for (const id of await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
-    for (const s of stale(edition, { held, posted, voice: VOICE }))
+    for (const s of stale(edition, { held, posted, voice: VOICE, sound: SOUND }))
       (s.off ? off : make).push(s.off ? { edition: id, id: s.id } : { edition: id, post: s.of, again: true });
   }
   for (const id of await lists(now)) {
@@ -238,66 +240,23 @@ async function picturesFor(edition, story, post, key) {
 
 /* ---- the sound ---- */
 
-/* Where a track has its weight: the first half-second as loud as `share` of
-   its loudest, so the Reel opens on the music's impact rather than its
-   intro — and still with room to play the whole Reel from there. */
-function impactAt(file, seconds, share = 0.75) {
-  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], { maxBuffer: 1 << 28 });
-  const pcm = new Int16Array(r.stdout.buffer, r.stdout.byteOffset, Math.floor(r.stdout.length / 2));
-  const win = 4000, rms = [];
-  for (let i = 0; i + win <= pcm.length; i += win) { let e = 0; for (let j = i; j < i + win; j++) e += pcm[j] * pcm[j]; rms.push(Math.sqrt(e / win)); }
-  if (!rms.length) return 0;
-  const top = Math.max(...rms), len = rms.length * 0.5;
-  const at = Math.max(0, rms.findIndex(x => x >= share * top)) * 0.5;
-  return Math.max(0, Math.min(at - 0.25, len - seconds - 0.5));
-}
-
-/* The piece for a mood, fetched once and kept (work/music is kept between
-   runs); if it cannot be had, the mood's next. */
-async function musicFor(story, mood, used) {
-  const list = MOODS[mood].tracks;
-  const first = trackFor(story, mood, { used });
-  for (const t of [first, ...list.filter(x => x !== first)]) {
-    const file = join(MUSIC, trackFileName(t));
-    try { if ((await stat(file)).size > 100_000) return { track: t, file }; } catch {}
-    if (!NET) continue;
-    try {
-      const r = await fetch(trackUrl(t), { headers: { 'user-agent': 'news-reels/1.0' }, signal: AbortSignal.timeout(120000) });
-      if (!r.ok) { say(`  music: ${t} — ${r.status}`); continue; }
-      await mkdir(MUSIC, { recursive: true });
-      await writeFile(file, Buffer.from(await r.arrayBuffer()));
-      return { track: t, file };
-    } catch (e) { say(`  music: ${t} — ${e.message}`); }
-  }
-  return null;
-}
-
-/* The voice at its places, the music under it — from its impact, at the
-   mood's level, ducking when the voice speaks — and the mood's sound
-   effects (none for grief), to one track. */
-async function mix({ head, line, tl, music, mood, into, key }) {
+/* The voice at its places, and under it the news bed (lib/newsbed.mjs):
+   from the first frame, a few dB under the voice and dipping further while
+   it speaks — "keep the bed under the voice, and dip it" — to one track.
+   The bed carries its own opening hit and its own end; nothing else is laid
+   over it. */
+async function mix({ head, line, tl, variant, into, key }) {
   const voice = join(WORK, `${key}-voice.wav`);
   const a = Math.round(LEAD * 1000), b = Math.round(tl.voice.lineAt * 1000);
   ffOk(['-i', head, '-i', line, '-filter_complex',
     `[0]adelay=${a}|${a}[a];[1]adelay=${b}|${b}[b];[a][b]amix=inputs=2:normalize=0,aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:${tl.total}[v]`,
     '-map', '[v]', voice]);
-  const m = MOODS[mood];
-  const fx = join(WORK, `${key}-fx.wav`);
-  if (m.fx > 0) await writeFile(fx, wav(score(tl, { music: false })));
-  const ins = ['-i', voice];
-  let graph;
-  if (music) {
-    const from = impactAt(music.file, tl.total, m.from);
-    ins.push('-ss', from.toFixed(2), '-stream_loop', '-1', '-i', music.file);
-    // Grief comes in softly; the rest on the music's weight.
-    graph = `[1]atrim=0:${tl.total},asetpts=N/SR/TB,aformat=sample_rates=44100:channel_layouts=stereo,volume=${m.gain},`
-      + `afade=t=in:st=0:d=${mood === 'grief' ? 1.2 : 0.05},afade=t=out:st=${(tl.total - 1.2).toFixed(2)}:d=1.2[m];`
-      + '[0]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=250[duck];';
-    if (m.fx > 0) { ins.push('-i', fx); graph += `[2]volume=${m.fx}[f];[duck][v2][f]amix=inputs=3:normalize=0:duration=first[mix]`; }
-    else graph += '[duck][v2]amix=inputs=2:normalize=0:duration=first[mix]';
-  } else if (m.fx > 0) { ins.push('-i', fx); graph = `[1]volume=${m.fx}[f];[0][f]amix=inputs=2:normalize=0:duration=first[mix]`; }
-  else graph = '[0]anull[mix]';
-  ffOk([...ins, '-filter_complex', graph, '-map', '[mix]', '-t', String(tl.total), into]);
+  const music = join(WORK, `${key}-bed.wav`);
+  await writeFile(music, wav(bed(tl.total, variant, { endAt: tl.endAt })));
+  ffOk(['-i', voice, '-i', music, '-filter_complex',
+    `[1]aformat=sample_rates=44100:channel_layouts=stereo,volume=${VARIANTS[variant]?.level ?? 1}[m];`
+    + '[0]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.02:ratio=4:attack=15:release=300[duck];'
+    + '[duck][v2]amix=inputs=2:normalize=0:duration=first[mix]', '-map', '[mix]', '-t', String(tl.total), into]);
 }
 
 /* Say every line of every Reel at once: the model loads once. */
@@ -395,7 +354,7 @@ async function makeAll(jobs, outDir) {
   const secs = await sayAll(ready.flatMap(r => [
     { text: r.story.display || r.story.headline, voice: VOICE, out: r.head },
     { text: reportOf(r.story), voice: VOICE, out: r.line }]));
-  const made = [], used = [];
+  const made = [];
   const { server, port } = await serve(ROOT);
   const chrome = await launchChrome({ port: 9361 });
   try {
@@ -403,10 +362,9 @@ async function makeAll(jobs, outDir) {
       try {
         const tl = voicedTimeline(r.view, { head: secs[r.head], line: secs[r.line], pictures: r.pics.length });
         const mood = moodOf(r.story, r.section.id);
-        const music = await musicFor(r.story, mood, used);
-        if (music) used.push(music.track);
+        const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
         const audio = join(WORK, `${r.key}-mix.wav`);
-        await mix({ head: r.head, line: r.line, tl, music, mood, into: audio, key: r.key });
+        await mix({ head: r.head, line: r.line, tl, variant, into: audio, key: r.key });
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
         const s = specOf(r.view, { desk: r.story.category || r.section.label, photo: web[0], photos: web, timeline: tl });
         const dir = outDir(r);
@@ -414,12 +372,12 @@ async function makeAll(jobs, outDir) {
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio });
         made.push({
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
-          seconds, mood, music: music?.track || null, pictures: r.pics.length,
+          seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, mood, music: music?.track || null,
+                    voice: VOICE, mood, music: `news bed, ${variant}`,
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl })) },
         });
-        say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, ${music?.track || 'no music'}`);
+        say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}`);
       } catch (e) { say(`  ${r.post.id}: not made — ${e.message}`); }
     }
   } finally { await closeChrome(chrome); server.close(); }
@@ -537,7 +495,7 @@ export async function main() {
     const out = join(ROOT, 'trial/voice');
     await mkdir(out, { recursive: true });
     const made = await makeAll(jobs, r => ({ root: out, film: join(out, `${r.key}-${VOICE}.mp4`), cover: join(out, `${r.key}-${VOICE}.jpg`) }));
-    const lines = made.map(m => `- ${basename(m.film)} — “${m.story}”: voice ${VOICE}, mood ${m.mood}, music “${m.music || 'none'}” (Kevin MacLeod, archive.org, CC0), ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${m.motion.pictures.map((x, i) => `\n  - picture ${i}: ${x.url}`).join('')}`);
+    const lines = made.map(m => `- ${basename(m.film)} — “${m.story}”: voice ${VOICE}, mood ${m.mood}, music: our ${m.music}, ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${m.motion.pictures.map((x, i) => `\n  - picture ${i}: ${x.url}`).join('')}`);
     await writeFile(join(out, 'NOTE.md'), `# A trial — not on offer, cannot be posted\n\n${lines.join('\n')}\n`);
     lines.forEach(l => say(l));
     return;

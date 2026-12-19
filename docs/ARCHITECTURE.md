@@ -2465,6 +2465,30 @@ is built, tested when it is, and written up here when it lands.
     - Samples go out the same way they are made: `motion.mjs --trial`
       (probe-voice.yml), into trial/voice/, offered nowhere.
 
+49. **News music is a signature, not a soundtrack (2026-12-19).** The film
+    cues of lesson 48, a different one for each mood and started at its
+    loudest, lasted an evening. The owner: "You have no idea how music
+    works with news … I think you should learn". What those who write and
+    study it say (Slate on network news music; CBS News on "newsic"; the
+    production libraries' own guidance): news music is a steady pulse — a
+    repeated note, a ticking figure, like a clock or a teletype, a little
+    faster than a resting heart, steady because steadiness reads as
+    reliable — over low, tight, machine-like strings; no tune competing
+    with the voice and no swells; a bed a few dB under the voice that dips
+    when it speaks; one clear downbeat to open and a clean end; and the
+    same sound every time, the channel's own, with only its intensity
+    changed — more motion for breaking news, steadier for reporting,
+    sparse for loss. So lib/newsbed.mjs: one palette in D minor (D major for
+    a game or good news) made here from sines, saws and noise, in four
+    intensities — urgent (124 bpm, ticks on every 16th), standard (112,
+    on 8ths), sombre (72, no tick, a slow low heartbeat, a dark pad, no
+    opening hit), light (120, major). The mood (lib/mood.mjs) only picks the
+    intensity. Measured before it went in: the first pad was louder than the
+    bass and the beat blurred (1.2 times louder on the beat than off it);
+    the pad was brought under the pulse (2.1 times). It sits about 5 dB
+    under the voice between phrases and about 10 dB under while the voice
+    speaks. A voiced Reel under anything else is made again (stale: `sound`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

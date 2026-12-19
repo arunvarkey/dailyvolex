@@ -10230,6 +10230,10 @@ ok('and the word above the headline follows the desk',
     && MO.stale(oneV({ ...story, display: 'A' }), { voice: 'onyx' }).length === 0
     && MO.stale(oneV({ ...story, display: 'A', photoPassed: ['https://b/2.jpg'] }), { voice: 'onyx' })[0]?.again === true
     && MO.stale(one({ ...story, display: 'A', ours: undefined, details: [story.ours] }), { voice: 'onyx' }).length === 0);
+  const madeFilm = { ...madeV, motion: { ...madeV.motion, music: 'Soundtrack/For the Fallen' } }, madeBed = { ...madeV, motion: { ...madeV.motion, music: 'news bed, sombre' } };
+  ok('a voiced Reel under a film cue is made again under the news bed; one under the bed is left',
+    MO.stale({ id: 'E1', sections: [sec([{ ...story, display: 'A' }], [madeFilm])] }, { voice: 'onyx', sound: 'news bed' })[0]?.again === true
+    && MO.stale({ id: 'E1', sections: [sec([{ ...story, display: 'A' }], [madeBed])] }, { voice: 'onyx', sound: 'news bed' }).length === 0);
   const vt3 = MO.voicedTimeline(story, { head: 2.6, line: 14, pictures: 3 });
   const lens = vt3.cuts.map((c, i) => (vt3.cuts[i + 1]?.at ?? vt3.endAt) - c.at);
   ok('with three pictures the Reel opens on the story\'s own, cuts as the line starts, shows each before any comes back, and no shot is a flash',
@@ -10285,13 +10289,30 @@ ok('and the word above the headline follows the desk',
   const wrongMood = moods.filter(([h, d, m]) => MD.moodOf({ display: h }, d) !== m);
   ok('each story is given the mood its own words say: a sentence for a killing is a court\'s, floods that kill grieve, a game\'s word off the sports desk is not a game',
     !wrongMood.length, JSON.stringify(wrongMood.map(([h, d]) => [h.slice(0, 30), MD.moodOf({ display: h }, d)])));
-  const fl = { display: 'Ecuador floods kill 11, 12 missing amid El Nino storms' };
-  const t1 = MD.trackFor(fl, 'grief'), t2 = MD.trackFor(fl, 'grief', { used: [t1] });
-  ok('the piece is one of its mood\'s, the same every time for a story, and not one already under another Reel today',
-    MD.MOODS.grief.tracks.includes(t1) && MD.trackFor(fl, 'grief') === t1 && t2 !== t1 && MD.MOODS.grief.tracks.includes(t2)
-    && Object.values(MD.MOODS).every(m => m.tracks.length >= 4 && m.gain > 0 && m.gain <= 0.7)
-    && MD.MOODS.grief.fx === 0
-    && MD.trackUrl('Contemporary/space explorers') === 'https://archive.org/download/KevinMacLeod/Contemporary/space%20explorers.mp3');
+  /* The news bed (2026-12-19, "You have no idea how music works with news …
+     I think you should learn"): one sound, a steady pulse under the voice,
+     its intensity set by the mood. */
+  const NB = await import('./lib/newsbed.mjs');
+  const env = (b, from, to) => { let e = 0; const i0 = Math.round(from * SC.RATE), i1 = Math.round(to * SC.RATE); for (let i = i0; i < i1; i++) e += b.left[i] * b.left[i]; return Math.sqrt(e / Math.max(1, i1 - i0)); };
+  const std = NB.bed(20, 'standard', { endAt: 17.6 }), std2 = NB.bed(20, 'standard', { endAt: 17.6 }), som = NB.bed(20, 'sombre', { endAt: 17.6 });
+  let pk = 0; for (const b of [std, som, NB.bed(20, 'urgent'), NB.bed(20, 'light')]) for (let i = 0; i < b.left.length; i++) pk = Math.max(pk, Math.abs(b.left[i]), Math.abs(b.right[i]));
+  ok('the news bed runs exactly as long as the Reel, never clips, and is the same every time',
+    Math.abs(std.seconds - 20) < 1e-6 && pk <= 0.851 && std.rate === SC.RATE && std.left.every((x, i) => x === std2.left[i]), String(pk));
+  // The pulse: at 112 bpm the bass is on every eighth note (0.268 s) — loud on it, quiet just before the next.
+  const eighth = 60 / 112 / 2, on = [], off = [];
+  for (let k = 8; k < 40; k++) { on.push(env(std, k * eighth + 0.01, k * eighth + 0.05)); off.push(env(std, (k + 1) * eighth - 0.05, (k + 1) * eighth - 0.01)); }
+  const mean = xs => xs.reduce((x, y) => x + y, 0) / xs.length;
+  ok('it pulses steadily, on the beat, like a clock — not a tune that swells',
+    mean(on) > 1.5 * mean(off) && Math.max(...on) < 2.5 * Math.min(...on), JSON.stringify({ on: mean(on), off: mean(off) }));
+  ok('it opens on one clear hit — except for a death, where it comes in softly — and lets go at the end card',
+    env(std, 0, 0.3) > 3 * env(som, 0, 0.3) && env(std, 0, 0.3) > env(std, 5, 5.3)
+    && env(std, 19.4, 20) < 0.3 * env(std, 8, 9));
+  ok('one sound, its intensity from the mood: deaths sombre, games and good news light, war and alarm and breaking news urgent, the rest standard',
+    NB.variantFor('grief') === 'sombre' && NB.variantFor('grief', { breaking: true }) === 'sombre' && NB.variantFor('sport') === 'light'
+    && NB.variantFor('hope') === 'light' && NB.variantFor('conflict') === 'urgent' && NB.variantFor('alarm') === 'urgent'
+    && NB.variantFor('justice') === 'standard' && NB.variantFor('justice', { breaking: true }) === 'urgent'
+    && NB.variantFor('economy') === 'standard' && NB.variantFor('serious') === 'standard'
+    && NB.VARIANTS.urgent.bpm > NB.VARIANTS.standard.bpm && NB.VARIANTS.standard.bpm > NB.VARIANTS.sombre.bpm && NB.VARIANTS.sombre.tick === 0);
 
   const AI = await import('./lib/articleimage.mjs');
   const page = `<meta property="og:image" content="https://n.com/a.jpg"><meta name="twitter:image" content="https://n.com/b.jpg">

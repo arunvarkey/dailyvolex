@@ -1715,7 +1715,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-19-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-19-c'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6501,7 +6501,7 @@ async function loadToday() {
         <p class="today-reelnote">${c.seconds ? esc(String(c.seconds)) + 's' : 'A Reel'}${
           c.clip && c.clip.by ? ` · video by @${esc(c.clip.by)}` : ''}${
           c.motion ? (c.motion.voice
-            ? ` · read by an AI voice (Instagram shows its AI label) · ${(c.motion.pictures || []).length || 1} picture${(c.motion.pictures || []).length > 1 ? 's' : ''} of the story · music for its mood`
+            ? ` · read by an AI voice (Instagram shows its AI label) · ${(c.motion.pictures || []).length || 1} picture${(c.motion.pictures || []).length > 1 ? 's' : ''} of the story · our news sound under the voice`
             : ' · the story’s own picture, its figure, its line as captions, our music') : ''}. Watch it with the sound on before you approve.
           It is a post of its own: approving the cards does not post it.</p>
         ${actionHtml(mine, doneC, doneC ? 0 : sentAt(mine))}

@@ -285,9 +285,9 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null } = {}) 
 /* The moving Reels that are no longer right: their story was taken off or
    lost its picture (taken off with them), or its line has changed since —
    our own line written after the build — or one of its pictures has since
-   been passed over, or it was made without the voice the Reels now have
-   (made again). Held and posted ones are left as they are. Pure. */
-export function stale(edition, { held = [], posted = [], voice = null } = {}) {
+   been passed over, or it was made without the voice the Reels now have,
+   or under music that is not the channel's sound (made again). Held and posted ones are left as they are. Pure. */
+export function stale(edition, { held = [], posted = [], voice = null, sound = null } = {}) {
   const out = [];
   const gone = id => (posted || []).some(r => r.edition === edition.id && r.post === id)
     || (held || []).some(e => e?.edition === edition.id && (e.posts || []).some(p => p.id === id));
@@ -300,7 +300,8 @@ export function stale(edition, { held = [], posted = [], voice = null } = {}) {
       if (!story || story.withdrawn || story.noPhoto || !story.photo) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
       else if (p.motion.script !== scriptOf(story) || p.motion.headline !== (story.display || story.headline)
         || (p.motion.pictures || []).some(x => passed.has(x.url) || passed.has(x.pageUrl))
-        || (voice && p.motion.voice !== voice && String(story.ours || '').trim()))
+        || (voice && p.motion.voice !== voice && String(story.ours || '').trim())
+        || (sound && p.motion.voice && !String(p.motion.music || '').startsWith(sound)))
         out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
     }
   }

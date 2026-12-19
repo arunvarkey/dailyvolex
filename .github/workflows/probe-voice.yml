@@ -35,14 +35,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Keep the voice and the music between runs
+      - name: Keep the voice between runs
         uses: actions/cache@v4
         with:
           path: |
             ~/.cache/pip
             work/voice
-            work/music
-          key: motion-v1-${{ hashFiles('automation/lib/mood.mjs', 'automation/voice-setup.sh') }}
+          key: motion-v1-${{ hashFiles('automation/voice-setup.sh') }}
           restore-keys: motion-v1-
       - name: ffmpeg and the voice
         run: automation/voice-setup.sh

@@ -10,8 +10,8 @@ name: Moving Reels
 # it is given, so only a story read and given our own line gets a Reel.
 #
 # The voice (Chatterbox, an open model, after a reference that is itself a
-# model's voice), the music (Kevin MacLeod's, from the Internet Archive, CC0)
-# and the other newsrooms' pictures are fetched here. Each Reel is made in
+# model's voice) and the other newsrooms' pictures are fetched here; the
+# music is the channel's own news bed, made here (lib/newsbed.mjs). Each Reel is made in
 # work/, then put into the NEWEST copy of its list — fetched again just
 # before, so nothing changed while it was being made is undone — and pushed.
 #
@@ -44,15 +44,14 @@ jobs:
       - name: What today's lists need
         id: plan
         run: node automation/motion.mjs --plan
-      - name: Keep the voice and the music between runs
+      - name: Keep the voice between runs
         if: steps.plan.outputs.make == 'yes'
         uses: actions/cache@v4
         with:
           path: |
             ~/.cache/pip
             work/voice
-            work/music
-          key: motion-v1-${{ hashFiles('automation/lib/mood.mjs', 'automation/voice-setup.sh') }}
+          key: motion-v1-${{ hashFiles('automation/voice-setup.sh') }}
           restore-keys: motion-v1-
       - name: ffmpeg and the voice
         if: steps.plan.outputs.make == 'yes'

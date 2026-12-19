@@ -1,78 +1,16 @@
-/* The music under a moving Reel, chosen for what the story is.
+/* The mood of a story, from its own words: grief, justice, conflict, alarm,
+ * hope, economy, science, sport or serious. It sets how intense the news
+ * bed under a moving Reel is (lib/newsbed.mjs, variantFor) — not which
+ * music: the sound is the channel's, the same every time.
  *
- * The owner, 2026-12-19, of the second voice trial: "the music I did not
- * feel was matching — needs a bit more work". The trial gave three stories
- * three tense film cues in turn, so floods that killed eleven people ran
- * under a thriller's sting. A story of deaths wants something that grieves;
- * a sentence handed down wants something deliberate; a defence budget wants
- * weight; a match won wants drive.
- *
- * So each story is given a mood from its own words, and each mood has a
- * few pieces that fit it. All are Kevin MacLeod's, from his collection on
- * the Internet Archive (item "KevinMacLeod"), which is marked CC0 — nothing
- * to credit on a post. Chosen by their titles and the folder they are filed
- * in, then by ear (the owner's).
- *
- * The mood also says how the music comes in. Grief does not open on a hit:
- * no sting, no whoosh, and the music starts from where it swells rather than
- * where it is loudest. The rest open on the music's weight, with the hit.
+ * History (2026-12-19). First each mood had its own film cues (Kevin
+ * MacLeod's, CC0), and the owner: "the music I did not feel was matching",
+ * then, of the cues chosen by mood, "You have no idea how music works with
+ * news … I think you should learn". News music is a signature, not a
+ * soundtrack; the mood only says how much motion it has.
  *
  * Pure.
  */
-
-export const ITEM = 'KevinMacLeod';
-
-/* For each mood: the pieces (folder/title, as the archive files them), how
-   loud the sound effects sit (0: none), where the music starts (the first
-   half-second as loud as this share of its loudest) and how loud it is
-   under the voice. */
-export const MOODS = {
-  grief: {
-    tracks: ['Soundtrack/Stages of Grief', 'Contemporary/Heartbreaking', 'Contemporary/Loss',
-      'Soundtrack/Lamentation', 'Soundtrack/For the Fallen', 'Contemporary/Wounded'],
-    fx: 0, from: 0.5, gain: 0.5,
-  },
-  justice: {
-    tracks: ['Soundtrack/Investigations', 'Soundtrack/Deliberate Thought', 'Soundtrack/Unanswered Questions',
-      'Soundtrack/Smoking Gun', 'Soundtrack/Plans in Motion', 'Soundtrack/Machinations'],
-    fx: 0.45, from: 0.75, gain: 0.55,
-  },
-  conflict: {
-    tracks: ['Soundtrack/Impending Boom', 'Soundtrack/Crisis', 'Soundtrack/Weight of Responsibility',
-      'Soundtrack/Failing Defense', 'Soundtrack/Tectonic', 'Soundtrack/Darkening Developments'],
-    fx: 0.45, from: 0.75, gain: 0.55,
-  },
-  alarm: {
-    tracks: ['Soundtrack/Nerves', 'Soundtrack/Crisis', 'Soundtrack/Interloper',
-      'Soundtrack/Long Note Three', 'Soundtrack/Ominous Intro', 'Soundtrack/Darkening Developments'],
-    fx: 0.4, from: 0.7, gain: 0.55,
-  },
-  hope: {
-    tracks: ['Soundtrack/Lasting Hope', 'Contemporary/Eternal Hope', 'Contemporary/Heartwarming',
-      'Soundtrack/Touching Moments One - Pulse', 'Contemporary/Daybreak', 'Contemporary/Reaching Out'],
-    fx: 0.2, from: 0.6, gain: 0.5,
-  },
-  economy: {
-    tracks: ['Modern/Decisions', 'Modern/Finding the Balance', 'Modern/Rising',
-      'Electronica/Thinking Out Loud', 'Electronica/Overriding Concern', 'Soundtrack/Deliberate Thought'],
-    fx: 0.35, from: 0.7, gain: 0.5,
-  },
-  science: {
-    tracks: ['Electronica/Shiny Tech', 'Contemporary/space explorers', 'Soundtrack/Stratosphere',
-      'Soundtrack/At Launch', 'Soundtrack/Frozen Star', 'Soundtrack/Earth Prelude'],
-    fx: 0.35, from: 0.7, gain: 0.5,
-  },
-  sport: {
-    tracks: ['Soundtrack/Movement Proposition', 'Soundtrack/Rising Game', 'Soundtrack/Exciting Trailer',
-      'Soundtrack/Achilles', 'Soundtrack/Action', 'Soundtrack/Power Restored'],
-    fx: 0.5, from: 0.8, gain: 0.6,
-  },
-  serious: {
-    tracks: ['Soundtrack/Weight of Responsibility', 'Soundtrack/Deliberate Thought', 'Modern/Decisions',
-      'Soundtrack/Investigations', 'Soundtrack/Rumination', 'Soundtrack/Unanswered Questions'],
-    fx: 0.4, from: 0.75, gain: 0.55,
-  },
-};
 
 const COURT = /\b(?:courts?|judges?|jailed|jail|prison|sentenc\w*|convict\w*|verdict|acquit\w*|bail|trial|guilty|tribunal|compensation|lawsuit|ruling|ruled)\b/i;
 const COURT_SHORT = /\b(?:HC|SC)\b/;   // "Gauhati HC orders…" — capitals only
@@ -107,23 +45,3 @@ export function moodOf(story, desk = '') {
   if (/science|tech/.test(d) || SCIENCE.test(text)) return 'science';
   return 'serious';
 }
-
-const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
-
-/* The piece for a story: one of its mood's, the same every time it is made
-   for the same headline, and not one already under another of today's
-   Reels while its mood has others. `used` is the pieces already used. */
-export function trackFor(story, mood, { used = [] } = {}) {
-  const list = (MOODS[mood] || MOODS.serious).tracks;
-  const start = hash(story?.display || story?.headline || '') % list.length;
-  const taken = new Set(used);
-  for (let i = 0; i < list.length; i++) {
-    const t = list[(start + i) % list.length];
-    if (!taken.has(t)) return t;
-  }
-  return list[start];
-}
-
-/* The archive's address of a piece, and a file name for it. */
-export const trackUrl = t => `https://archive.org/download/${ITEM}/${t.split('/').map(encodeURIComponent).join('/')}.mp3`;
-export const trackFileName = t => `${t.replace(/[^A-Za-z0-9]+/g, '_')}.mp3`;
