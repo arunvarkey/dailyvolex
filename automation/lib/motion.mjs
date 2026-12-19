@@ -217,6 +217,17 @@ export function photoName(url) {
   return name.length >= 10 && !/^(?:image|photo|default|picture|img)[-_]?\d*$/.test(name) ? name : '';
 }
 
+/* A newsroom's video page: its pictures are frames of its newscast — a
+   ticker, a presenter, its channel's mark (2026-12-19: France 24's
+   "/en/video/…japan-overhauls-defence-strategy…" gave Japan's Reel a frame
+   of its bulletin). Of 287 stories in the lists kept, 12 had such a page
+   among their newsrooms; none had its picture on a card. Pure. */
+export function isVideoPage(url) {
+  let path = '', host = '';
+  try { const u = new URL(String(url)); path = u.pathname; host = u.hostname; } catch { return false; }
+  return /(?:^|\.)(?:youtube\.com|youtu\.be)$/i.test(host) || /\/(?:videos?|watch|tv|live-?tv|clips?)(?:\/|$)/i.test(path);
+}
+
 /* Which of the pictures found to keep, in the order found: big enough to fill
    the frame, not one already kept — by its name, or by its look whole or in
    its middle square (a crop of the same frame) — four at most. Each is {url,

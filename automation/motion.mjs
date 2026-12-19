@@ -43,7 +43,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate } from './lib/edition.mjs';
 import { candidates, stale, spec as specOf, movingIdOf, isMoving, scriptOf, reportOf, voicedTimeline,
-  distinctPictures, dhash, LEAD, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
+  distinctPictures, dhash, isVideoPage, LEAD, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
 import { moodOf, trackFor, trackUrl, trackFileName, MOODS } from './lib/mood.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
@@ -210,6 +210,7 @@ async function picturesFor(edition, story, post, key) {
     if (st !== story && st.photo?.url) others.add(st.photo.url);
   const groups = [];
   for (const c of story.sources?.length ? story.sources : [{ link: story.link, source: story.source, feedImage: story.feedImage }]) {
+    if (isVideoPage(c.link) || isVideoPage(c.article)) continue;      // frames of a newscast
     if (c.feedImage && !isFurniture(c.feedImage)) groups.push({ tries: [...biggerVariants(c.feedImage), c.feedImage], pageUrl: c.link || null });
     for (const im of await imagesFromArticle(c.article || c.link, { source: c.source || story.source }))
       groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: im.pageUrl });

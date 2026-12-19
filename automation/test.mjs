@@ -10263,6 +10263,12 @@ ok('and the word above the headline follows the desk',
     && JSON.stringify(MO.distinctPictures([pic('own', hA), { ...pic('https://n.com/x/AP26353032830893.jpg', hB) },
       { ...pic('https://m.com/y/AP26353032830893.jpg', hC) }]).map(k => k.url)) === '["own","https://n.com/x/AP26353032830893.jpg"]');
 
+  ok('a newsroom\'s video page gives no pictures: they are frames of its newscast',
+    MO.isVideoPage('https://www.france24.com/en/video/20261218-japan-overhauls-defence-strategy')
+    && MO.isVideoPage('https://www.youtube.com/watch?v=abcdefghijk') && MO.isVideoPage('https://www.ndtv.com/video/news/x-123')
+    && !MO.isVideoPage('https://www.bbc.co.uk/news/articles/c804w4evprzko') && !MO.isVideoPage('https://www.thehindu.com/news/tvk-leader-says')
+    && !MO.isVideoPage('not a url'));
+
   const MD = await import('./lib/mood.mjs');
   const moods = [
     ['Ecuador floods kill 11, 12 missing amid El Nino storms', 'world', 'grief'],
