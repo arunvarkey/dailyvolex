@@ -2488,6 +2488,10 @@ is built, tested when it is, and written up here when it lands.
     the pad was brought under the pulse (2.1 times). It sits about 5 dB
     under the voice between phrases and about 10 dB under while the voice
     speaks. A voiced Reel under anything else is made again (stale: `sound`).
+    The owner, on hearing it: "Music is better now". Then: "the captions
+    need to be either down or … visible enough to see the pictures" — the
+    captions moved under the picture, above the bottom fifth Instagram
+    covers with its own caption and buttons.
 
 ## What still grows
 
