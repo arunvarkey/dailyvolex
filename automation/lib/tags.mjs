@@ -39,7 +39,7 @@ const NOT_NAMES = new Set([...PLAIN, 'January', 'February', 'March', 'April', 'M
   'Prime Minister', 'Chief Minister', 'Minister', 'President', 'Governor', 'Deputy', 'Union', 'State', 'Centre', 'Govt', 'Mr', 'Ms', 'Dr',
   'High Court', 'Court', 'Police', 'Army', 'Twenty', 'Hundred', 'Thousand', 'Million', 'Billion', 'Lakh', 'Crore', 'I', 'We', 'You',
   'Our', 'Your', 'My', 'Former', 'New', 'Old', 'North', 'South', 'East', 'West', 'Senior', 'Top', 'Fourth', 'Fifth', 'Second', 'Third',
-  'First', 'Last', 'Next', 'House', 'Senate', 'Rs', 'MLAs', 'MPs', 'Today', 'Yesterday', 'Tomorrow', 'Everyone', 'Nobody', 'Experts',
+  'First', 'Last', 'Next', 'House', 'Senate', 'Assembly', 'Parliament', 'Cabinet', 'Opposition', 'Rs', 'MLAs', 'MPs', 'Today', 'Yesterday', 'Tomorrow', 'Everyone', 'Nobody', 'Experts',
   'Children', 'Women', 'Men', 'Students', 'Farmers', 'Workers', 'Doctors', 'Teachers', 'Voters']);
 // A people by itself is not a story's name ("#Indian"), though it may begin one ("Indian Navy").
 const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 'French', 'British', 'American', 'Americans', 'Pakistani',

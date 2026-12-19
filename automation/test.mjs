@@ -5027,7 +5027,10 @@ await (async () => {
     && mine('New Zealand beat South Africa by six wickets.', { desk: 'sports', topic: 'sports' }) === '#dailyvolex #NewZealand #SouthAfrica #Sports'
     && mine('Geneviève Bujold, the star of Anne of the Thousand Days, died in Los Angeles.', { desk: 'entertainment', topic: 'entertainment' })
       === '#dailyvolex #GenevièveBujold #AnneOfTheThousandDays #LosAngeles #Entertainment'
-    && mine('Crowds gathered for New Year in Sydney.', { desk: 'world' }) === '#dailyvolex #Sydney #WorldNews');
+    && mine('Crowds gathered for New Year in Sydney.', { desk: 'world' }) === '#dailyvolex #Sydney #WorldNews'
+    // A house by itself names no story; a state's does.
+    && mine('Protesters forced their way into the Assembly in Raipur.') === '#dailyvolex #Raipur #IndiaNews'
+    && mine('He was a member of the Jharkhand Assembly.') === '#dailyvolex #JharkhandAssembly #IndiaNews');
   ok('a title splits a name: the person is kept, the post before it is not',
     mine('He met US President Donald Trump at the summit.', { desk: 'world' }) === '#dailyvolex #US #DonaldTrump #WorldNews'
     && mine('It was attended by Prime Minister Narendra Modi and Home Minister Amit Shah.') === '#dailyvolex #NarendraModi #AmitShah #IndiaNews'

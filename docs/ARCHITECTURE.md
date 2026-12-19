@@ -2366,7 +2366,8 @@ is built, tested when it is, and written up here when it lands.
     are dropped with the title, but a title before an office is the
     office's name (#USJusticeDepartment). Measured on 1,022 lines of every
     list kept: 81 change, every one checked; seven live posts change, all
-    for the better.
+    for the better. "Assembly", "Parliament", "Cabinet" and "Opposition"
+    alone name no story (#Assembly), though "Jharkhand Assembly" does.
 
 ## What still grows
 
