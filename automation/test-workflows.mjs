@@ -288,6 +288,25 @@ ok('the build makes Reels of the videos going round in one step, which alone rea
     && /node automation\/autoreel\.mjs/.test(st.run) && !/publish\.mjs|approve|IG_|FB_|THREADS_/.test(JSON.stringify(st))
     && keyed.length === 1 && everywhere.join() === 'daily.yml' && at > 0 && at < pub;
 })());
+/* 2026-12-19: moving Reels, music and captions. Made after the captions
+   in a build and after the offer in the watch — a breaking story is never
+   held up by one — never posting, and never able to cost the run. */
+ok('the build makes moving Reels after the captions and before the push, can fail without cost, and holds no key', (() => {
+  const steps = docs['daily.yml']?.jobs?.build?.steps || [];
+  const st = steps.find(x => x.name === 'Make moving Reels of the biggest stories');
+  const at = steps.indexOf(st), cap = steps.findIndex(x => /caption\.mjs --all/.test(x.run || ''));
+  const pub = steps.findIndex(x => x.name === 'Publish the graphic so Instagram can fetch it');
+  return !!st && st['continue-on-error'] === true && /node automation\/motion\.mjs/.test(st.run) && !st.env
+    && !/publish\.mjs|approve|IG_|FB_|THREADS_|X_BEARER/.test(JSON.stringify(st)) && at > cap && at < pub;
+})());
+ok('the watch makes the breaking story\'s moving Reel only after it has asked for approval, and pushes it on its own', (() => {
+  const steps = docs['watch.yml']?.jobs?.watch?.steps || [];
+  const st = steps.find(x => x.name === 'Make a moving Reel of the breaking story');
+  const at = steps.indexOf(st), ask = steps.findIndex(x => x.name === 'Ask for approval');
+  return !!st && st['continue-on-error'] === true && st.if === "steps.look.outputs.found == 'yes'"
+    && /node automation\/motion\.mjs/.test(st.run) && /push-data\.sh "Moving Reel/.test(st.run)
+    && !/publish\.mjs|IG_|FB_|THREADS_|X_BEARER/.test(JSON.stringify(st)) && at > ask;
+})());
 /* The watch runs every fifteen minutes. If it could reach the account
    directly, a bad rule would post ninety-six times a day. */
 ok('the breaking watch is never given the Instagram secrets',

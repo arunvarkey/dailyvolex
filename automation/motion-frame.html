@@ -1,0 +1,225 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Inter:wght@600;700;800&family=JetBrains+Mono:wght@600&display=swap">
+<style>html,body{margin:0;background:#F4F1EA}canvas{display:block}</style>
+</head><body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+/* A moving news Reel, one frame at a time (automation/motion.mjs draws it,
+   lib/motion.mjs says what and when): the figure in the first second, the
+   headline held at the top, the story's own picture re-framed on the beat,
+   big captions word by word, and an end that loops back into the start.
+   The owner, 2026-12-19: "Music and captions only". */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const W = 1080, H = 1920, PAD = 72;
+const PAPER = '#F4F1EA', INK = '#16130F', RUST = '#B94D29', SOFT = 'rgba(22,19,15,0.7)';
+const SERIF = "'Newsreader'", SANS = "'Inter'", MONO = "'JetBrains Mono'";
+const PHOTO_Y = 600, PHOTO_H = 660;
+let S = null, TL = null, IMG = null, HEAD = null;
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+function wrap(text, font, max) {
+  ctx.font = font;
+  const words = String(text).split(/\s+/).filter(Boolean), lines = [];
+  let cur = [];
+  for (const w of words) {
+    if (cur.length && ctx.measureText([...cur, w].join(' ')).width > max) { lines.push(cur); cur = [w]; } else cur.push(w);
+  }
+  if (cur.length) lines.push(cur);
+  return lines;
+}
+function fit(text, weight, family, sizes, max, room, lh) {
+  for (const s of sizes) {
+    const font = `${weight} ${s}px ${family}`, lines = wrap(text, font, max);
+    if (lines.length * s * lh <= room) return { font, size: s, lines, lh };
+  }
+  const s = sizes[sizes.length - 1], font = `${weight} ${s}px ${family}`;
+  return { font, size: s, lines: wrap(text, font, max), lh };
+}
+function cover(img, x, y, w, h, zoom, fx, fy) {
+  const r = Math.max(w / img.width, h / img.height) * zoom;
+  const dw = img.width * r, dh = img.height * r;
+  ctx.drawImage(img, x + (w - dw) * fx, y + (h - dh) * fy, dw, dh);
+}
+function round(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+/* Three shots made from the one picture, cut on the beat: in, across, out.
+   The last moments return to the first frame, so the loop is seamless. */
+function shot(t) {
+  const [a, b, c] = TL.shots, end = TL.total;
+  if (t < b) { const p = easeIO(t / b); return { zoom: 1.0 + 0.10 * p, fx: 0.5, fy: S.focusY ?? 0.42 }; }
+  if (t < c) { const p = easeIO((t - b) / (c - b)); return { zoom: 1.16, fx: 0.15 + 0.7 * p, fy: S.focusY ?? 0.42 }; }
+  const back2 = clamp((t - (end - 0.5)) / 0.5);
+  const p = easeIO((t - c) / (end - 0.5 - c));
+  return { zoom: (1.22 - 0.18 * p) * (1 - back2) + 1.0 * back2, fx: 0.5, fy: (0.3 + 0.12 * p) * (1 - back2) + (S.focusY ?? 0.42) * back2 };
+}
+
+function drawPhoto(t) {
+  const s = shot(t);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, PHOTO_Y + PHOTO_H, W, H); ctx.clip();
+  ctx.filter = 'blur(36px) brightness(0.48)';
+  cover(IMG, -80, PHOTO_Y + PHOTO_H - 80, W + 160, H - PHOTO_Y - PHOTO_H + 160, 1.2, 0.5, 0.5);
+  ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(0, PHOTO_Y, W, PHOTO_H); ctx.clip();
+  cover(IMG, 0, PHOTO_Y, W, PHOTO_H, s.zoom, s.fx, s.fy);
+  ctx.restore();
+  ctx.fillStyle = RUST; ctx.fillRect(0, PHOTO_Y - 8, W, 8);
+}
+
+/* The headline, held at the top all the way through — whoever joins the loop
+   half way still knows what it is. It lands with the opening hit. */
+function drawHead(t) {
+  const p = easeOut(t / 0.22);
+  ctx.save();
+  ctx.globalAlpha = p;
+  ctx.font = `600 30px ${MONO}`; ctx.fillStyle = RUST;
+  ctx.fillText(S.desk, PAD, 182);
+  ctx.translate(PAD, 0); ctx.scale(1 + 0.04 * (1 - p), 1 + 0.04 * (1 - p)); ctx.translate(-PAD, 0);
+  ctx.font = HEAD.font; ctx.fillStyle = INK;
+  const y0 = 222 + HEAD.size;
+  HEAD.lines.forEach((ws, i) => {
+    let x = PAD;
+    ws.forEach(w => { ctx.fillStyle = /\d/.test(w) ? RUST : INK; ctx.fillText(w, x, y0 + i * HEAD.size * HEAD.lh); x += ctx.measureText(w + ' ').width; });
+  });
+  ctx.restore();
+}
+
+function fmt(target, p) {
+  const s = String(target), digits = s.replace(/[^\d.]/g, ''), num = parseFloat(digits);
+  const dec = (digits.split('.')[1] || '').length;
+  let v = (num * p).toFixed(dec);
+  if (/,/.test(s)) v = Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return s.replace(/[\d][\d,]*(?:\.\d+)?/, v);
+}
+
+/* The figure, in the first second, on a card over the picture: the words
+   before it if they say how much, the figure counting up, what it counts. */
+function drawNumber(t) {
+  const nums = S.numbers || [];
+  if (!nums.length || t < TL.numberAt || t > TL.hookEnd) return;
+  const inP = back((t - TL.numberAt) / 0.35), outP = easeOut((TL.hookEnd - t) / 0.2);
+  const count = easeOut((t - TL.numberAt) / (TL.countEnd - TL.numberAt));
+  ctx.save();
+  ctx.globalAlpha = clamp(outP);
+  const cx = W / 2, cy = PHOTO_Y + PHOTO_H / 2;
+  ctx.translate(cx, cy); ctx.scale(0.85 + 0.15 * inP, 0.85 + 0.15 * inP); ctx.translate(-cx, -cy);
+  const two = nums.length === 2;
+  const bw = W - 2 * PAD, bh = two && S.stack ? 480 : 420, bx = PAD, by = cy - bh / 2;
+  ctx.shadowColor = 'rgba(0,0,0,0.28)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
+  ctx.fillStyle = PAPER; round(bx, by, bw, bh, 26); ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.textAlign = 'center';
+  const small = (text, x, y, size, colour, max) => {
+    if (!text) return;
+    let s = size; ctx.font = `700 ${s}px ${SANS}`;
+    while (ctx.measureText(text).width > max && s > 26) { s -= 2; ctx.font = `700 ${s}px ${SANS}`; }
+    ctx.fillStyle = colour; ctx.fillText(text, x, y);
+  };
+  const big = (text, x, y, size, colour, max) => {
+    let s = size; ctx.font = `700 ${s}px ${SERIF}`;
+    while (ctx.measureText(text).width > max && s > 80) { s -= 6; ctx.font = `700 ${s}px ${SERIF}`; }
+    ctx.fillStyle = colour; ctx.fillText(text, x, y);
+  };
+  if (two && !S.stack) {
+    nums.forEach((n, i) => {
+      const x = bx + bw * (i ? 0.73 : 0.27), colW = bw / 2 - 40;
+      small(n.pre, x, by + 92, 40, SOFT, colW);
+      big(fmt(n.n, count), x, by + 290, 220, i ? RUST : INK, colW);
+      small(n.label, x, by + 365, 50, SOFT, colW);
+    });
+    ctx.fillStyle = 'rgba(22,19,15,0.15)'; ctx.fillRect(cx - 2, by + 70, 4, bh - 140);
+  } else if (two) {
+    nums.forEach((n, i) => {
+      const y = by + 165 + i * 220;
+      big(fmt(n.n, count), cx, y, 150, i ? RUST : INK, bw - 80);
+      small([n.pre, n.label].filter(Boolean).join(' '), cx, y + 58, 40, SOFT, bw - 80);
+    });
+  } else {
+    const n = nums[0];
+    small(n.pre, cx, by + 86, 46, SOFT, bw - 80);
+    big(fmt(n.n, count), cx, by + 300, 250, INK, bw - 80);
+    small(n.label, cx, by + 375, 58, RUST, bw - 80);
+  }
+  ctx.restore();
+}
+
+/* Captions: a piece at a time, each word lighting up as it comes. */
+function drawCaption(t) {
+  const cs = TL.captions;
+  let c = null;
+  for (const x of cs) if (t >= x.at) c = x;
+  if (!c || t >= TL.endAt) return;
+  const k = cs.indexOf(c), next = cs[k + 1] ? cs[k + 1].at : TL.endAt;
+  if (t >= next) return;
+  const pop = back((t - c.at) / 0.16);
+  const font = `800 78px ${SANS}`;
+  ctx.font = font;
+  const text = c.words.join(' ');
+  const lines = wrap(text, font, W - 2 * PAD - 60);
+  const lh = 92, bh = lines.length * lh + 46;
+  const bw = Math.max(...lines.map(l => ctx.measureText(l.join(' ')).width)) + 64;
+  const cx = W / 2, by = PHOTO_Y + PHOTO_H - bh - 46;
+  ctx.save();
+  ctx.translate(cx, by + bh / 2); ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop); ctx.translate(-cx, -(by + bh / 2));
+  ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = PAPER; round(cx - bw / 2, by, bw, bh, 20); ctx.fill();
+  ctx.shadowColor = 'transparent';
+  let wi = 0;
+  lines.forEach((ws, li) => {
+    const lw = ctx.measureText(ws.join(' ')).width;
+    let x = cx - lw / 2;
+    ws.forEach(w => {
+      const lit = t >= c.at + wi * c.step;           // has this word come yet?
+      const now = lit && t < c.at + (wi + 1) * c.step + 0.05;
+      ctx.fillStyle = /\d/.test(w) || now ? RUST : (lit ? INK : 'rgba(22,19,15,0.28)');
+      ctx.fillText(w, x, by + 23 + 70 + li * lh);
+      x += ctx.measureText(w + ' ').width; wi++;
+    });
+  });
+  ctx.restore();
+}
+
+/* The end: ask for the share, then the follow — and let go into the loop. */
+function drawEnd(t) {
+  if (t < TL.endAt) return;
+  const p = back((t - TL.endAt) / 0.3), out = clamp((TL.total - 0.35 - t) / 0.3);
+  const cx = W / 2, cy = PHOTO_Y + PHOTO_H / 2;
+  ctx.save();
+  ctx.globalAlpha = out;
+  ctx.translate(cx, cy); ctx.scale(0.88 + 0.12 * p, 0.88 + 0.12 * p); ctx.translate(-cx, -cy);
+  const bw = W - 2 * PAD, bh = 380, bx = PAD, by = cy - bh / 2;
+  ctx.shadowColor = 'rgba(0,0,0,0.28)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
+  ctx.fillStyle = PAPER; round(bx, by, bw, bh, 26); ctx.fill();
+  ctx.shadowColor = 'transparent'; ctx.textAlign = 'center';
+  ctx.fillStyle = SOFT; ctx.font = `700 46px ${SANS}`;
+  ctx.fillText('Send this to someone', cx, by + 100);
+  ctx.fillStyle = INK; ctx.font = `700 96px ${SERIF}`;
+  ctx.fillText('Follow', cx, by + 220);
+  ctx.fillStyle = RUST; ctx.fillText('@dailyvolex', cx, by + 318);
+  ctx.restore();
+}
+
+function draw(t) {
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  drawPhoto(t); drawHead(t); drawNumber(t); drawCaption(t); drawEnd(t);
+}
+
+window.dvLoad = async (spec) => {
+  S = spec; TL = spec.timeline;
+  IMG = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = spec.photo; });
+  const faces = ['700 40px Newsreader', '500 40px Newsreader', '700 40px Inter', '800 40px Inter', '600 40px "JetBrains Mono"'];
+  await Promise.all(faces.map(f => document.fonts.load(f))); await document.fonts.ready;
+  HEAD = fit(S.headline, 700, SERIF, [74, 68, 64, 60, 56, 52], W - 2 * PAD, 330, 1.1);
+  window.dvFontsOk = faces.every(f => document.fonts.check(f));
+  window.dvReady = true;
+  return { ok: window.dvFontsOk, seconds: TL.total };
+};
+window.dvFrame = (t, q = 0.93) => { draw(+t); return cv.toDataURL('image/jpeg', q); };
+</script></body></html>

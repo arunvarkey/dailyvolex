@@ -2382,6 +2382,39 @@ is built, tested when it is, and written up here when it lands.
     name stays whole (#JaisheMohammad, not #Jaish); money is no name (#RM10),
     nor a police rank (#DSP, #ACP).
 
+47. **Moving Reels: music and captions, no voice (2026-12-19).** The owner,
+    after the Daily Mail's Reels: "can we do something like that … think
+    like the best director … the news should also have captions … Music and
+    captions only." Two rounds of samples were watched first (a slow word-
+    by-word reveal was too slow a hook; the figure now lands in the first
+    second). automation/motion.mjs makes one for each breaking story and for
+    up to four lead or significant stories a day, two a build, each a video
+    post of its own beside the story's cards (`india-3-moving`), approved by
+    name and never posted otherwise. What is on it, and where it comes from:
+    - the headline, held at the top throughout, so a viewer who joins the
+      loop half way knows what it is;
+    - a figure in the first second — the headline's, or our line's — with
+      the headline's own words round it ("more than | 35 | years in prison");
+      never a year or a word with a figure in it (lib/motion.mjs, figures);
+    - our own line as big captions, three words or so at a time, each word
+      lighting as it comes, a name or a figure never split across screens;
+      the newsroom's opening line when ours is not written yet;
+    - the story's own picture, re-framed on the beat (in, across, out), and
+      back to the first frame at the end so the loop is seamless;
+    - music made here from sines, saws and seeded noise (lib/score.mjs) on a
+      100-bpm grid that every cut, pop and caption is placed on: nobody can
+      claim it or mute it, and the same Reel always sounds the same. Mixed
+      to -14 LUFS, where Instagram plays Reels.
+    No voice, so nothing a viewer hears was made to sound like a person and
+    Instagram's AI label is not needed. A Reel made at the build carries the
+    build's lines; `node automation/motion.mjs --edition E --again`, run after
+    a list is read, makes again those whose headline or line has changed
+    (our own line is written after the build) and takes off those whose
+    story was withdrawn or lost its picture — a picture taken off as stock
+    or AI must not stay on its Reel. The breaking story's is made after the
+    owner has been asked about the cards, so a breaking story is never held
+    up by it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -10122,5 +10122,72 @@ ok('and the word above the headline follows the desk',
     O2.whyNotOurs('Their demands, the protesters say, are linked to quota and land.', { display: 'Tribal protesters storm Chhattisgarh Assembly over demands linked to quota, land' }).length === 0);
 }
 
+/* 2026-12-19: moving Reels, "Music and captions only". */
+{
+  const MO = await import('./lib/motion.mjs');
+  const SC = await import('./lib/score.mjs');
+  const fig = t => JSON.stringify(MO.figures(t));
+  ok('a figure is taken from the headline with its own words round it, and a year or a word with a figure in it is not one',
+    fig('Luigi Mangione gets more than 35 years in prison in the killing') === '[{"n":"35","pre":"more than","label":"years in prison"}]'
+    && fig('Ecuador floods kill 11, 12 missing amid El Nino storms') === '[{"n":"11","pre":"floods kill","label":""},{"n":"12","pre":"","label":"missing"}]'
+    && fig('Supreme Court overturns life terms in 2000 murder case') === '[]'
+    && fig('9-year-old dies after G20 summit; 1-0 win') === '[]'
+    && fig('Bihar Youth Congress sends ₹101 money orders over RJD stand') === '[{"n":"₹101","pre":"","label":"money orders"}]'
+    && MO.figures('a 1, 2, 3, 4 count').length === 2, fig('Ecuador floods kill 11, 12 missing amid El Nino storms'));
+  ok('with no figure in the headline, our line\'s are used, and with none at all there is no figure',
+    JSON.stringify(MO.hookOf({ display: 'Japan approves major defence spending boost', ours: 'Japan approved 66.3 trillion yen in military spending, a 54% rise.' }).map(n => n.n)) === '["66.3","54%"]'
+    && MO.hookOf({ display: 'Court acquits accused', ours: 'The court acquitted him.' }).length === 0);
+  const P = MO.pieces('A US federal judge gave Luigi Mangione more than 35 years in prison for killing UnitedHealthcare\'s Brian Thompson, and a state trial is pending.');
+  ok('captions come three words or so at a time, a name or a figure never split, no word left alone',
+    P.every(p => p.length <= 5) && P.some(p => p.join(' ').includes('Luigi Mangione')) && P.some(p => p.join(' ').includes('35 years'))
+    && !P.some(p => p.length === 1), JSON.stringify(P));
+  const story = { display: 'Ecuador floods kill 11, 12 missing amid El Nino storms', tier: 'lead', photo: { path: 'x.jpg' },
+    ours: 'Floods in the western Ecuadorian towns of San Vicente and Manta killed at least 11 people and left 12 missing, emergency services said.' };
+  const tl = MO.timeline(story);
+  const onBeat = x => Math.abs(x / MO.BEAT - Math.round(x / MO.BEAT)) < 1e-6;
+  ok('everything lands on the beat: the cuts, the end card, the end; the captions on the half beat, in order, after the figure',
+    tl.shots.every(onBeat) && onBeat(tl.endAt) && onBeat(tl.total) && tl.captions.every(c => onBeat(c.at * 2) )
+    && tl.captions[0].at === MO.HOOK && tl.captions.every((c, i) => !i || c.at > tl.captions[i - 1].at)
+    && Math.abs(tl.total - tl.endAt - MO.END_BEATS * MO.BEAT) < 1e-6 && tl.total > 10 && tl.total < 25, JSON.stringify(tl));
+  ok('the captions say our own line, or else the newsroom\'s opening one, word for word',
+    MO.timeline(story).captions.map(c => c.words.join(' ')).join(' ') === story.ours
+    && MO.scriptOf({ details: ['The first line.', 'The second.'] }) === 'The first line.');
+  ok('with no figure the hook is the headline\'s, a beat shorter', MO.timeline({ display: 'Court acquits accused', ours: 'The court acquitted him on Friday.' }).hookEnd === MO.HOOK_PLAIN
+    && MO.timeline({ display: 'Court acquits accused', ours: 'x y' }).numberAt === null);
+  const sec = (stories, extra = []) => ({ id: 'india', label: 'India', stories,
+    posts: [...stories.map((st, i) => ({ kind: 'carousel', id: `india-${i + 1}`, story: st.display, files: [`d/${i + 1}/slide-1.jpg`], caption: 'c.txt' })), ...extra] });
+  const ed = { id: '2026-12-19', kind: 'daily', sections: [sec([
+    { ...story, display: 'A', tier: 'notable' }, { ...story, display: 'B', tier: 'significant' }, { ...story, display: 'C', tier: 'lead' },
+    { ...story, display: 'D', tier: 'lead', withdrawn: 'no' }, { ...story, display: 'E', tier: 'lead', photo: null, noPhoto: true },
+    { ...story, display: 'F', tier: 'lead', moving: { why: 'tried' } }, { ...story, display: 'G', tier: 'lead' }],
+    [{ kind: 'video', id: 'india-7-moving', of: 'india-7', motion: {} }])] };
+  ok('the big stories with a picture of their own get one, best first, two a run, none past the day\'s four',
+    JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2"]'
+    && MO.candidates(ed, { room: 1 }).length === 1 && MO.candidates(ed, { room: 0 }).length === 0
+    && MO.candidates({ ...ed, kind: 'breaking' }).map(c => c.post).includes('india-1'));
+  const made = { kind: 'video', id: 'india-1-moving', of: 'india-1', motion: { script: story.ours, headline: 'A' } };
+  const one = st => ({ id: 'E1', sections: [sec([st], [made])] });
+  ok('a moving Reel whose story was taken off or lost its picture is taken off; one whose line changed is made again; one gone out is left',
+    MO.stale(one({ ...story, display: 'A', withdrawn: 'x' }))[0]?.off === true
+    && MO.stale(one({ ...story, display: 'A', photo: null, noPhoto: true }))[0]?.off === true
+    && MO.stale(one({ ...story, display: 'A', ours: 'A new line of ours.' }))[0]?.again === true
+    && MO.stale(one({ ...story, display: 'A' })).length === 0
+    && MO.stale(one({ ...story, display: 'A', withdrawn: 'x' }), { posted: [{ edition: 'E1', post: 'india-1-moving' }] }).length === 0);
+  ok('it is a video post of its own, beside its story\'s cards, named for them',
+    MO.movingIdOf('world-5') === 'world-5-moving' && MO.isMoving(made) && !MO.isMoving({ kind: 'video', clip: {} }));
+  const s1 = SC.score(tl), s2 = SC.score(tl);
+  let peak = 0, early = 0, late = 0;
+  for (let i = 0; i < s1.left.length; i++) peak = Math.max(peak, Math.abs(s1.left[i]), Math.abs(s1.right[i]));
+  for (let i = 0; i < 0.3 * SC.RATE; i++) early = Math.max(early, Math.abs(s1.left[i]));
+  for (let i = s1.left.length - 50; i < s1.left.length; i++) late = Math.max(late, Math.abs(s1.left[i]));
+  ok('the music runs exactly as long as the Reel, opens on the hit, never clips, fades out for the loop, and is the same every time',
+    Math.abs(s1.seconds - tl.total) < 1e-6 && early > 0.3 && peak <= 0.9 && late < 0.02
+    && s1.left.every((x, i) => x === s2.left[i]), JSON.stringify({ secs: s1.seconds, early, peak, late }));
+  const w = SC.wav(SC.score({ ...tl, total: 1, endAt: 0.6, captions: [], shots: [0], numberAt: null }));
+  ok('the music is a 16-bit stereo WAV at 44.1 kHz',
+    w.toString('ascii', 0, 4) === 'RIFF' && w.toString('ascii', 8, 12) === 'WAVE' && w.readUInt16LE(22) === 2
+    && w.readUInt32LE(24) === 44100 && w.readUInt16LE(34) === 16 && w.length === 44 + 44100 * 4);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
