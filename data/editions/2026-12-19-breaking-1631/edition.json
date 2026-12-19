@@ -426,7 +426,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Gill and Kohli hit tons as India sew up series”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Gill and Kohli hit tons as India sew up series”. The card carries the photograph published with the report.",
+          "moving": {
+            "at": "2026-12-19T16:31:41.805Z",
+            "made": "sports-1-moving"
+          }
         }
       ],
       "posts": [
@@ -447,6 +451,26 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "sports-1-moving",
+          "of": "sports-1",
+          "story": "Gill and Kohli hit tons as India sew up series",
+          "files": [
+            "data/editions/2026-12-19-breaking-1631/sports/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-19-breaking-1631/sports/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-19-breaking-1631/sports/1/moving-cover.jpg",
+          "caption": "data/editions/2026-12-19-breaking-1631/caption-sports-1-moving.txt",
+          "alts": "",
+          "seconds": 11,
+          "motion": {
+            "made": "2026-12-19T16:31:41.805Z",
+            "script": "Gill and Kohli forged an unbroken 273-run stand in dramatically improved batting conditions in the night",
+            "headline": "Gill and Kohli hit tons as India sew up series",
+            "figures": []
+          }
         }
       ]
     }
@@ -454,5 +478,6 @@
   "warnings": [
     "Feeds that failed: newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+  ],
+  "revisedAt": "2026-12-19T16:31:41.805Z"
 }
