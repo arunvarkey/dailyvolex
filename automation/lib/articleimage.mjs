@@ -201,6 +201,33 @@ function widest(srcset) {
   }
   return best;
 }
+/* The photographs in a page's structured data — its `image`, never a video's
+   thumbnail. On 2026-12-19 France 24's report of Japan's defence budget
+   carried its broadcast in a VideoObject, and that thumbnail — a frame of
+   its newscast, ticker and presenter and all — was the second picture of a
+   Reel. A frame of somebody's television is a screenshot with their name on
+   it. Pure. */
+function photosFromLd(html) {
+  const out = [];
+  const isVideo = n => /video|clip|broadcast|movie/i.test([].concat(n?.['@type'] || []).join(' '));
+  const walk = node => {
+    if (!node || out.length > 8) return;
+    if (Array.isArray(node)) { for (const n of node) walk(n); return; }
+    if (typeof node !== 'object' || isVideo(node)) return;
+    for (const one of [].concat(node.image || [])) {
+      if (typeof one === 'string') out.push(one);
+      else if (one && typeof one === 'object' && !isVideo(one) && typeof one.url === 'string') out.push(one.url);
+    }
+    for (const key of ['@graph', 'mainEntity', 'mainEntityOfPage', 'itemListElement']) if (node[key]) walk(node[key]);
+  };
+  for (const m of String(html || '').matchAll(LD)) {
+    let parsed;
+    try { parsed = JSON.parse(m[1].trim()); } catch { continue; }
+    walk(parsed);
+  }
+  return out;
+}
+const TELEVISION = /\/videos?\/|video[-_]?thumb|\/thumbnails?\/|ytimg\.com|\/vi\/[A-Za-z0-9_-]{11}\//i;
 export function imagesFrom(html, pageUrl, { most = 12 } = {}) {
   const text = String(html || '');
   const out = [];
@@ -211,13 +238,14 @@ export function imagesFrom(html, pageUrl, { most = 12 } = {}) {
     try { abs = new URL(cleaned, pageUrl).toString(); } catch { return; }
     if (!/^https?:/i.test(abs)) return;
     abs = withoutItsMark(abs);
-    if (!isFurniture(abs) && !out.includes(abs)) out.push(abs);
+    if (!isFurniture(abs) && !TELEVISION.test(abs) && !out.includes(abs)) out.push(abs);
   };
   for (const re of ALL_META) for (const m of text.matchAll(re)) add(m[1]);
-  for (const raw of imageUrlsFromLd(text)) add(raw);
+  for (const raw of photosFromLd(text)) add(raw);
   for (const m of text.matchAll(FIGURE)) {
     const fig = m[1];
-    if (!/<figcaption\b/i.test(fig)) continue;
+    // A captioned figure that is a player holds a frame of television.
+    if (!/<figcaption\b/i.test(fig) || /<(?:video|iframe)\b|player|data-video/i.test(fig)) continue;
     const img = fig.match(/<img\b[^>]*>/i)?.[0] || fig.match(/<source\b[^>]*>/i)?.[0];
     if (!img) continue;
     const attr = name => img.match(new RegExp(`\\s${name}=["']([^"']+)["']`, 'i'))?.[1];

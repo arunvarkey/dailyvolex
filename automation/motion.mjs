@@ -159,8 +159,11 @@ function sizeOf(file) {
   const [width, height] = String(p.stdout || '').trim().split(',').map(Number);
   return { width: width || 0, height: height || 0 };
 }
-function hashOf(file) {
-  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', 'scale=9:8,format=gray', '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 });
+/* Its difference hash, whole or of its middle square — the part two crops
+   of one frame share. */
+function hashOf(file, middle = false) {
+  const vf = `${middle ? "crop='min(iw,ih)':'min(iw,ih)'," : ''}scale=9:8,format=gray`;
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', vf, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 });
   return r.status === 0 && r.stdout.length >= 72 ? dhash(r.stdout) : null;
 }
 /* A picture as the page will draw it: a JPEG no wider than 1600. */
@@ -183,8 +186,7 @@ async function picturesFor(edition, story, post, key) {
   const found = [];
   const take = (path, url, pageUrl) => {
     const { width, height } = sizeOf(path);
-    const hash = hashOf(path);
-    found.push({ path, url: url || path, pageUrl: pageUrl || null, width, height, hash });
+    found.push({ path, url: url || path, pageUrl: pageUrl || null, width, height, hash: hashOf(path), middle: hashOf(path, true) });
   };
 
   // The story's own.
@@ -534,7 +536,7 @@ export async function main() {
     const out = join(ROOT, 'trial/voice');
     await mkdir(out, { recursive: true });
     const made = await makeAll(jobs, r => ({ root: out, film: join(out, `${r.key}-${VOICE}.mp4`), cover: join(out, `${r.key}-${VOICE}.jpg`) }));
-    const lines = made.map(m => `- ${basename(m.film)} — “${m.story}”: voice ${VOICE}, mood ${m.mood}, music “${m.music || 'none'}” (Kevin MacLeod, archive.org, CC0), ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s`);
+    const lines = made.map(m => `- ${basename(m.film)} — “${m.story}”: voice ${VOICE}, mood ${m.mood}, music “${m.music || 'none'}” (Kevin MacLeod, archive.org, CC0), ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${m.motion.pictures.map((x, i) => `\n  - picture ${i}: ${x.url}`).join('')}`);
     await writeFile(join(out, 'NOTE.md'), `# A trial — not on offer, cannot be posted\n\n${lines.join('\n')}\n`);
     lines.forEach(l => say(l));
     return;

@@ -202,16 +202,39 @@ export function dhash(grey) {
 export const hamming = (a, b) => a.reduce((n, bit, i) => n + (bit !== b[i] ? 1 : 0), 0);
 export const SAME_PHOTO = 12;           // of 64 bits: the same photograph
 
+/* The name a newsroom's CDN gives a photograph, whatever size or crop it is
+   asked for in: the last part of its address, without its extension and
+   the sizes written into it. Two addresses with one name are one picture
+   (2026-12-19: Ecuador's floods came as three "different" pictures — one
+   agency frame at three crops). Too short a name says nothing. Pure. */
+export function photoName(url) {
+  let path = '';
+  try { path = new URL(String(url)).pathname; } catch { return ''; }
+  const last = decodeURIComponent(path.split('/').filter(Boolean).pop() || '');
+  const name = last.replace(/\.(?:jpe?g|png|webp|avif|gif)$/i, '')
+    .replace(/[-_](?:\d{2,4}x\d{2,4}|w\d{2,4}|h\d{2,4}|\d{2,4}w|scaled|large|medium|small|thumb(?:nail)?|original|crop(?:ped)?)$/gi, '')
+    .toLowerCase();
+  return name.length >= 10 && !/^(?:image|photo|default|picture|img)[-_]?\d*$/.test(name) ? name : '';
+}
+
 /* Which of the pictures found to keep, in the order found: big enough to fill
-   the frame, not one already kept, four at most. Each is {url, width,
-   height, hash}. Pure. */
+   the frame, not one already kept — by its name, or by its look whole or in
+   its middle square (a crop of the same frame) — four at most. Each is {url,
+   width, height, hash, middle}. Pure. */
 export const MOST_PICTURES = 4, LEAST_EDGE = 700;
+export function samePhoto(a, b) {
+  if (a.url === b.url) return true;
+  const na = photoName(a.url), nb = photoName(b.url);
+  if (na && na === nb) return true;
+  const pairs = [[a.hash, b.hash], [a.middle, b.middle], [a.hash, b.middle], [a.middle, b.hash]].filter(([x, y]) => x && y);
+  return pairs.some(([x, y]) => hamming(x, y) <= SAME_PHOTO);
+}
 export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
   const kept = [];
   for (const p of found) {
     if (kept.length >= most) break;
     if (!p || !p.hash || Math.max(p.width || 0, p.height || 0) < LEAST_EDGE || (p.width || 0) < 480) continue;
-    if (kept.some(k => k.url === p.url || hamming(k.hash, p.hash) <= SAME_PHOTO)) continue;
+    if (kept.some(k => samePhoto(k, p))) continue;
     kept.push(p);
   }
   return kept;

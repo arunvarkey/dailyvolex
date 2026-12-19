@@ -10254,6 +10254,15 @@ ok('and the word above the headline follows the desk',
   ok('pictures kept: the story\'s own first, the same frame from another newsroom once, nothing small, four at most',
     JSON.stringify(kept.map(k => k.url)) === '["own","other","third","fourth"]', JSON.stringify(kept.map(k => k.url)));
 
+  ok('one agency frame at three crops is one picture: by the name its newsroom gives it, or by its middle square',
+    MO.photoName('https://s.france24.com/media/display/57a9/w:1024/p:16x9/AP26353032830893.jpg') === 'ap26353032830893'
+    && MO.samePhoto({ url: 'https://a.com/w:1024/p:16x9/AP26353032830893.jpg' }, { url: 'https://b.com/p:1x1/AP26353032830893.jpg' })
+    && MO.photoName('https://x.com/2026/flood-ecuador-1200x800.jpg') === MO.photoName('https://x.com/2026/flood-ecuador.jpg')
+    && MO.photoName('https://cdn.x.com/image.jpg') === '' && !MO.samePhoto({ url: 'https://a.com/image.jpg' }, { url: 'https://b.com/image.jpg' })
+    && MO.samePhoto({ url: 'u1', hash: hB, middle: hA }, { url: 'u2', hash: hC, middle: hA })
+    && JSON.stringify(MO.distinctPictures([pic('own', hA), { ...pic('https://n.com/x/AP26353032830893.jpg', hB) },
+      { ...pic('https://m.com/y/AP26353032830893.jpg', hC) }]).map(k => k.url)) === '["own","https://n.com/x/AP26353032830893.jpg"]');
+
   const MD = await import('./lib/mood.mjs');
   const moods = [
     ['Ecuador floods kill 11, 12 missing amid El Nino storms', 'world', 'grief'],
@@ -10284,8 +10293,11 @@ ok('and the word above the headline follows the desk',
     <script type="application/ld+json">{"@type":"NewsArticle","image":[{"url":"https://n.com/d.jpg"},"https://n.com/a.jpg"],"publisher":{"logo":{"url":"https://n.com/brand.png"}}}</script>
     <figure><img src="https://n.com/e-320.jpg" srcset="https://n.com/e-480.jpg 480w, https://n.com/e-1200.jpg 1200w"><figcaption>Rescuers at work</figcaption></figure>
     <figure><img src="https://n.com/related.jpg"></figure>
-    <figure><img data-src="https://n.com/f.jpg" src="data:image/gif;base64,R0"><figcaption>f</figcaption></figure>`;
-  ok('every photograph a page declares or sets in a captioned figure, each once, the widest of a srcset, never its logo or a related story\'s thumbnail',
+    <figure><img data-src="https://n.com/f.jpg" src="data:image/gif;base64,R0"><figcaption>f</figcaption></figure>
+    <script type="application/ld+json">{"@type":"VideoObject","thumbnailUrl":"https://n.com/newscast-frame.jpg","image":"https://n.com/newscast-2.jpg"}</script>
+    <figure class="player"><iframe src="https://n.com/embed/1"></iframe><img src="https://n.com/tv-poster.jpg"><figcaption>Watch</figcaption></figure>
+    <meta property="og:image" content="https://n.com/videos/2026/12/poster.jpg">`;
+  ok('every photograph a page declares or sets in a captioned figure, each once, the widest of a srcset — never its logo, a related story\'s thumbnail, or a frame of a newscast',
     JSON.stringify(AI.imagesFrom(page, 'https://n.com/world/story-1')) === JSON.stringify(['https://n.com/a.jpg', 'https://n.com/b.jpg', 'https://n.com/c.jpg', 'https://n.com/d.jpg', 'https://n.com/e-1200.jpg', 'https://n.com/f.jpg']),
     JSON.stringify(AI.imagesFrom(page, 'https://n.com/world/story-1')));
 }
