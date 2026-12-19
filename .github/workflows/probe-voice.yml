@@ -59,6 +59,7 @@ jobs:
           # What the home page links to — printed, so the next trial knows the site.
           grep -oiE 'href="[^"]+"' work/music/home.html | sed -E 's/^href="//I; s/"$//' | sort -u > work/music/links.txt || true
           echo "--- links on the home page:"; cat work/music/links.txt
+          echo "--- the home page, as it came:"; head -c 6000 work/music/home.html | tr '\n' ' ' | fold -w 300; echo
           cp work/music/home.html work/music/pages.html
           # Every page of the site it links to, a dozen at most.
           grep -E '^(https://freepd\.com)?/?[A-Za-z0-9_-]+(\.php)?/?$' work/music/links.txt | head -n 12 | while IFS= read -r l; do
