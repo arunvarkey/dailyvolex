@@ -12,9 +12,9 @@ name: Trial of a moving Reel with a voice
 # is trial/voice/: the films, their stills, and a note of what each is.
 #
 # Touch .github/probe-voice-now and push. Its lines say what to make:
-#   edition: 2026-12-19-evening
-#   post: world-4
-#   voices: bm_george,am_michael,bm_lewis
+#   posts: 2026-12-19-evening:world-4,2026-12-19:world-12
+#   voices: am_michael
+#   music: none | list   (none: the voice alone; list: what the archive has)
 
 on:
   push:
@@ -30,7 +30,7 @@ concurrency:
 jobs:
   trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,6 +45,12 @@ jobs:
             sudo apt-get install -y -qq --no-install-recommends ffmpeg
           fi
           pip install --quiet kokoro-onnx
+          # "engine: chatterbox" — an open model that reads with expression. CPU torch first,
+          # so pip does not fetch the GPU build.
+          if grep -q '^engine: *chatterbox' .github/probe-voice-now; then
+            pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+            pip install --quiet chatterbox-tts
+          fi
           mkdir -p work/kokoro
           REL=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
           curl -fsSL -o work/kokoro/kokoro.onnx "$REL/kokoro-v1.0.onnx"
@@ -69,9 +75,17 @@ jobs:
         run: |
           get() { sed -n "s/^$1: *//p" .github/probe-voice-now | tail -n 1; }
           ED="$(get edition)"; POST="$(get post)"; VOICES="$(get voices | tr -cd 'a-z_,')"; MUSIC="$(get music | tr -cd 'a-z')"
-          [ -n "$ED" ] && [ -n "$POST" ] || { echo "the request is incomplete"; exit 1; }
-          node automation/voice-trial.mjs --edition "$ED" --post "$POST" \
-            --model work/kokoro/kokoro.onnx --voices work/kokoro/voices.bin \
+          POSTS="$(get posts | tr -cd 'A-Za-z0-9_:,-')"
+          [ -n "$POSTS" ] || POSTS="$ED:$POST"
+          [ "$POSTS" != ":" ] || { echo "the request is incomplete"; exit 1; }
+          SAY="python3 automation/lib/kokoro_say.py work/kokoro/kokoro.onnx work/kokoro/voices.bin"
+          if grep -q '^engine: *chatterbox' .github/probe-voice-now; then
+            # The reference voice is itself a model's (Kokoro's am_michael): no real person is copied.
+            printf '%s' '[{"text":"Good evening. Here is the news. Rescue teams worked through the night, and officials say more help is on the way.","voice":"am_michael","out":"work/kokoro/ref.wav"}]' > work/kokoro/ref.json
+            python3 automation/lib/kokoro_say.py work/kokoro/kokoro.onnx work/kokoro/voices.bin work/kokoro/ref.json
+            SAY="python3 automation/lib/chatterbox_say.py work/kokoro/ref.wav"
+          fi
+          node automation/voice-trial.mjs --posts "$POSTS" --say "$SAY" \
             --names "${VOICES:-bm_george,am_michael,bm_lewis}" --music "$([ "$MUSIC" = none ] && echo none || echo work/music)"
       - name: Keep it where it can be watched
         run: automation/push-data.sh "A trial moving Reel with a voice — not on offer" "trial/voice"
