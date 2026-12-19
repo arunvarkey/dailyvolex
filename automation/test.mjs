@@ -5042,7 +5042,9 @@ await (async () => {
     mine('Pulwama police arrested four people they say are Jaish-e-Mohammad associates.', { details: ['A case was lodged at the police station in Pulwama.'] })
       === '#dailyvolex #Pulwama #JaisheMohammad #IndiaNews'
     && mine('A Singapore-flagged tanker was hit near Oman.', { desk: 'world' }) === '#dailyvolex #Singapore #Oman #WorldNews'
-    && mine('Banks in Malaysia set a limit of RM10,000 a transaction.', { desk: 'world' }) === '#dailyvolex #Malaysia #WorldNews');
+    && mine('Banks in Malaysia set a limit of RM10,000 a transaction.', { desk: 'world' }) === '#dailyvolex #Malaysia #WorldNews'
+    // A police rank is no name: "ACP Vivek Bhagat" is #VivekBhagat, "a retired DSP" nothing.
+    && mine('The case was lodged by ACP Vivek Bhagat, son of a retired DSP, in Patna.') === '#dailyvolex #VivekBhagat #Patna #IndiaNews');
   /* 2026-12-19: our line on the Gurgaon killing named the nine-year-old, and her name became a tag. */
   ok('a child is never a tag, an adult named with an age is',
     mine('Manya died in Gurgaon after a man attacked her.', { details: ['Nine-year-old Manya died Friday after the attack.'] })

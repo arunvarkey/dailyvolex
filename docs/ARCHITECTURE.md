@@ -2379,7 +2379,8 @@ is built, tested when it is, and written up here when it lands.
     only its parts of two words or more (#Consortium is no tag). A role
     before a name goes with it: #DefenderMathiasLaborda is #MathiasLaborda,
     "Homeland Security Secretary Kristi Noem" is #KristiNoem. A hyphened
-    name stays whole (#JaisheMohammad, not #Jaish); money is no name (#RM10).
+    name stays whole (#JaisheMohammad, not #Jaish); money is no name (#RM10),
+    nor a police rank (#DSP, #ACP).
 
 ## What still grows
 
