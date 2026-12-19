@@ -2,8 +2,8 @@ name: Trial of a moving Reel with a voice
 
 # The owner, 2026-12-19: "I did not like the music and there was no person
 # telling anything about it … AI voice with label". The voice is Kokoro, an
-# open model, and the music is from freepd.com (public domain, nothing to
-# credit); neither can be fetched from where the code is written, so the
+# open model, and the music is public domain from the Internet Archive
+# (nothing to credit); neither can be fetched from where the code is written, so the
 # trial is made here, in a few voices over a few tracks, for the owner to
 # choose (automation/voice-trial.mjs).
 #
@@ -50,41 +50,11 @@ jobs:
           curl -fsSL -o work/kokoro/kokoro.onnx "$REL/kokoro-v1.0.onnx"
           curl -fsSL -o work/kokoro/voices.bin "$REL/voices-v1.0.bin"
           ls -la work/kokoro
-      # Music from freepd.com: every track is public domain. A few are taken
-      # whose names sound like news under a voice; the owner chooses by ear.
+      # Public-domain music: freepd.com closed in 2025, so the Internet
+      # Archive, keeping only what it marks public domain or CC0
+      # (automation/music-find.mjs). The owner chooses by ear.
       - name: The music
-        run: |
-          mkdir -p work/music
-          curl -fsSL "https://freepd.com/" -o work/music/home.html || true
-          # What the home page links to — printed, so the next trial knows the site.
-          grep -oiE 'href="[^"]+"' work/music/home.html | sed -E 's/^href="//I; s/"$//' | sort -u > work/music/links.txt || true
-          echo "--- links on the home page:"; cat work/music/links.txt
-          echo "--- the home page, as it came:"; head -c 6000 work/music/home.html | tr '\n' ' ' | fold -w 300; echo
-          cp work/music/home.html work/music/pages.html
-          # Every page of the site it links to, a dozen at most.
-          grep -E '^(https://freepd\.com)?/?[A-Za-z0-9_-]+(\.php)?/?$' work/music/links.txt | head -n 12 | while IFS= read -r l; do
-            case "$l" in http*) u="$l";; /*) u="https://freepd.com$l";; *) u="https://freepd.com/$l";; esac
-            curl -fsSL "$u" >> work/music/pages.html || true
-          done
-          grep -oiE "[^\"'<>() ]*[^\"'<>()]*\.mp3" work/music/pages.html | sed -E "s/^.*(href|src)=[\"']?//I" | sort -u > work/music/all.txt || true
-          echo "$(wc -l < work/music/all.txt) tracks listed"; head -n 60 work/music/all.txt
-          node -e '
-            const fs = require("fs");
-            const all = fs.readFileSync("work/music/all.txt", "utf8").split("\n").map(s => s.trim()).filter(Boolean);
-            const good = /tension|investig|pulse|drive|news|serious|suspense|dark|mystery|cinematic|motivat|inspir|corporate|ambient|minimal|urgent|thought|deep|horizon|rise|epic|action|dramatic/i;
-            const bad = /comic|funny|happy|ukulele|whistl|silly|christmas|polka|banjo|kazoo|circus|cartoon|horror|scary|romantic|love/i;
-            const abs = u => /^https?:/.test(u) ? u : u.startsWith("/") ? "https://freepd.com" + u : "https://freepd.com/" + u;
-            const pick = [...all.filter(u => good.test(u) && !bad.test(u)), ...all.filter(u => !good.test(u) && !bad.test(u))].slice(0, 3).map(abs);
-            fs.writeFileSync("work/music/pick.txt", pick.join("\n") + "\n");
-            console.log("picked:\n" + pick.join("\n"));'
-          i=0
-          while IFS= read -r url; do
-            [ -n "$url" ] || continue
-            i=$((i+1))
-            name="$(basename "$url" | sed 's/%20/_/g; s/ /_/g')"
-            curl -fsSL -o "work/music/$i-$name" "$(echo "$url" | sed 's/ /%20/g')" || true
-          done < work/music/pick.txt
-          ls -la work/music
+        run: node automation/music-find.mjs work/music 3
       # The words go to the script as arguments, never through a shell as a command.
       - name: Make the trial
         run: |

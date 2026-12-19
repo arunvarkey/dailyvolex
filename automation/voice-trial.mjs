@@ -3,7 +3,7 @@
  * choose from (2026-12-19: "I did not like the music and there was no
  * person telling anything about it … AI voice with label").
  *
- * The voice (Kokoro, an open model) and the music (freepd.com — public
+ * The voice (Kokoro, an open model) and the music (the Internet Archive, public
  * domain, no name to credit) can only be fetched on the builder, so this is
  * run there (.github/workflows/probe-voice.yml). For each voice asked for:
  * the headline and our line said, the moving Reel drawn to their timing,
@@ -78,7 +78,7 @@ try {
     const s = specOf(story, { desk: story.category || sec.label, photo: `/${photo}`, timeline: tl });
     const film = join(out, `${post.id}-${v}.mp4`);
     const secsMade = await draw(chrome, port, s, film, join(out, `${post.id}-${v}.jpg`), { audio: mix });
-    notes.push(`${post.id}-${v}.mp4 — voice ${v}, music “${track.replace(/\.mp3$/i, '')}” (freepd.com, public domain), ${secsMade.toFixed(1)} s`);
+    notes.push(`${post.id}-${v}.mp4 — voice ${v}, music “${track.replace(/\.mp3$/i, '')}” (archive.org, public domain), ${secsMade.toFixed(1)} s`);
     console.log(notes[notes.length - 1]);
   }
 } finally { await closeChrome(chrome); server.close(); }
