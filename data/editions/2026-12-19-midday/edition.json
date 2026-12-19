@@ -1213,7 +1213,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mallikarjun Kharge, Rahul Gandhi write to PM Modi, seek debate in Parliament on tribal unrest, SIR”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mallikarjun Kharge, Rahul Gandhi write to PM Modi, seek debate in Parliament on tribal unrest, SIR”. The card carries the photograph published with the report.",
+          "withdrawn": "Opposition talk: a letter from party leaders"
         },
         {
           "headline": "Congress leader arrested in Keralam for sexually assaulting 16-year-old boy inside car",
@@ -1311,10 +1312,9 @@
           ],
           "passOn": true,
           "link": "https://timesofindia.indiatimes.com/india/thiruvananthapuram-congress-general-secretary-arrested-in-keralam-for-sexually-assaulting-16-year-old-boy-inside-car/articleshow/136868997.cms",
-          "summary": "Cong leader arrested in Keralam’s Neyyattinkara for sexual assault on 16-year-old boy",
-          "summaryFrom": "headline",
+          "summary": "The accused was identified as Manchavilakam Jayan (59), a native of Kollayil here and general secretary of the Thiruvananthapuram District Congress Committee (DCC).",
+          "summaryFrom": "article",
           "details": [
-            "Cong leader arrested in Keralam’s Neyyattinkara for sexual assault on 16-year-old boy",
             "The accused was identified as Manchavilakam Jayan (59), a native of Kollayil here and general secretary of the Thiruvananthapuram District Congress Committee (DCC)."
           ],
           "feedImage": "https://static.toiimg.com/photo/msid-136869238,imgsize-354833.cms",
@@ -1347,26 +1347,21 @@
           "tier": "notable",
           "score": 10.5,
           "addedAt": "2026-12-19T08:02:07.740Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-8.jpg",
-            "credit": "Photo: Deccan Herald",
-            "license": "publisher",
-            "pageUrl": "https://www.deccanherald.com/india/keralam/congress-leader-arrested-in-keralams-neyyattinkara-for-sexual-assault-on-16-year-old-boy-4260253",
-            "query": "(the feed)",
-            "url": "https://cf-images.assettype.com/deccanherald/2026-12-19/qmww91ej/iStock-1643219687.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Congress leader arrested in Keralam for sexually assaulting 16-year-old boy inside car”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Congress leader arrested in Keralam for sexually assaulting 16-year-old boy inside car”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 4,
+          "more": [],
+          "ours": "Police in Keralam arrested Manchavilakam Jayan, a Thiruvananthapuram District Congress Committee general secretary, for sexually assaulting a 16-year-old boy in Neyyattinkara."
         },
         {
-          "headline": "CLAT 2027 candidates demand re-test after allegations of answer key errors",
-          "display": "CLAT 2027 candidates demand re-test after allegations of answer key errors",
-          "original": "CLAT 2027 candidates demand re-test after allegations of answer key errors",
+          "headline": "CLAT 2027 candidates flag final answer key errors; NLU Consortium refuses to entertain challenges to correctness",
+          "display": "CLAT 2027 candidates flag final answer key errors; NLU Consortium refuses to entertain challenges to correctness",
+          "original": "CLAT 2027 candidates flag final answer key errors; NLU Consortium refuses to entertain challenges to correctness",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -1381,7 +1376,7 @@
                 "owner": "The Hindu Group (family-held)",
                 "funding": "commercial",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": true
@@ -1393,19 +1388,19 @@
                 "owner": "Bar & Bench",
                 "funding": "commercial",
                 "country": "IN",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
               }
             ],
             "notes": [
-              "The headline keeps this as somebody’s account; Bar and Bench states it as fact: “CLAT 2027 candidates flag final answer key errors; NLU Consortium refuses to entertain challenges to…”."
+              "The headline states this as fact; The Hindu reports it as somebody’s claim: “CLAT 2027 candidates demand re-test after allegations of answer key errors”."
             ]
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "The Hindu · Bar and Bench",
+          "source": "Bar and Bench",
           "sourceNames": [
             "The Hindu",
             "Bar and Bench"
@@ -1432,25 +1427,23 @@
             "exams"
           ],
           "beatPick": true,
-          "link": "https://www.thehindu.com/news/national/clat-2027-candidates-demand-re-test-after-allegations-of-answer-key-errors/article71832574.ece",
-          "summary": "A grievance committee headed by former Supreme Court judge Justice M.R. Shah is reviewing candidate complaints regarding marks calculation and exam centre irregularities.",
+          "link": "https://www.barandbench.com/Law-School/clat-2027-candidates-flag-final-answer-key-errors-nlu-consortium-refuses-to-entertain-challenges-to-correctness",
+          "summary": "Following allegations of errors in the provisional key provided by the Consortium of National Law Universities, which conducts the CLAT exam, the consortium revised seven answers from the provisional key.",
           "summaryFrom": "article",
           "details": [
+            "Following allegations of errors in the provisional key provided by the Consortium of National Law Universities, which conducts the CLAT exam, the consortium revised seven answers from the provisional key.",
             "A grievance committee headed by former Supreme Court judge Justice M.R. Shah is reviewing candidate complaints regarding marks calculation and exam centre irregularities.",
-            "The consortium has opened a grievance redressal portal which will be open till December 24 for registering candidate grievances.",
-            "Aspirants are now demanding a revised result or re-test and have announced plans to challenge the final answer key in court."
+            "The consortium has opened a grievance redressal portal which will be open till December 24 for registering candidate grievances."
           ],
           "readFrom": "The Hindu",
           "more": [
             [
-              "Following allegations of errors in the provisional key provided by the Consortium of National Law Universities, which conducts the CLAT exam, the consortium revised seven answers from the provisional key.",
               "Even after this, students flagged up to six remaining errors across Quantitative Techniques, Critical Reasoning, Legal Reasoning, and General Knowledge.",
-              "Students noted that the questions were poorly framed and missing words in math passages left several questions ambiguous or mathematically unsolvable."
+              "Around 8,500 candidates scored above 100 marks.",
+              "In the 90–100 score range, a single mark shifted ranks by over 1,000 positions, while a 10-mark drop from 105 to 95 caused ranks to fall by more than 12,000 spots."
             ],
             [
-              "Around 8,500 candidates scored above 100 marks.",
-              "In the 90–100 score range, a single mark shifted ranks by over 1,000 positions, while a 10-mark drop from 105 to 95 caused ranks to fall by more than 12,000 spots.",
-              "This caused concern among students as all high scorers may not secure seats at the NLUs because of many candidates scoring similar scores."
+              "Aspirants are now demanding a revised result or re-test and have announced plans to challenge the final answer key in court."
             ]
           ],
           "feedImage": "https://th-i.thgim.com/public/incoming/lsoiui/article71832696.ece/alternates/LANDSCAPE_1200/PTI12_06_2026_000167B.jpg",
@@ -1486,7 +1479,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CLAT 2027 candidates demand re-test after allegations of answer key errors”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CLAT 2027 candidates flag final answer key errors; NLU Consortium refuses to entertain challenges to correctness”. The card carries the photograph published with the report.",
+          "revised": 2,
+          "ours": "The Consortium of National Law Universities will not take new challenges to the CLAT 2027 answer key, and a grievance committee is reviewing other complaints."
         },
         {
           "headline": "9-year-old dies after Gurgaon man attacks, hits her head to ground during walk",
@@ -1585,21 +1580,15 @@
           "tier": "notable",
           "score": 8.8,
           "addedAt": "2026-12-19T08:02:07.740Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-10.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/city/gurgaon/stranger-smashes-9-year-old-girls-head-on-road-in-gurgaon-kills-her-accused-suffering-from-mental-health-issues-say-police/articleshow/136861283.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-136868965,imgsize-122440.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “9-year-old dies after Gurgaon man attacks, hits her head to ground during walk”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “9-year-old dies after Gurgaon man attacks, hits her head to ground during walk”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 4,
+          "ours": "A nine-year-old girl died in Gurgaon after a man slammed her onto the pavement, and the case against Charanjit, arrested on Thursday, is now one of murder."
         }
       ],
       "posts": [
@@ -1672,24 +1661,6 @@
         },
         {
           "kind": "carousel",
-          "id": "india-6",
-          "story": "Mallikarjun Kharge, Rahul Gandhi write to PM Modi, seek debate in Parliament on tribal unrest, SIR",
-          "files": [
-            "data/editions/2026-12-19-midday/india/6/slide-1.jpg",
-            "data/editions/2026-12-19-midday/india/6/slide-2.jpg",
-            "data/editions/2026-12-19-midday/india/6/slide-3.jpg",
-            "data/editions/2026-12-19-midday/india/6/slide-4.jpg",
-            "data/editions/2026-12-19-midday/india/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-19-midday/india/6/slide-1.jpg",
-          "alts": "data/editions/2026-12-19-midday/india/6/alt.json",
-          "caption": "data/editions/2026-12-19-midday/caption-india-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-7",
           "story": "Congress leader arrested in Keralam for sexually assaulting 16-year-old boy inside car",
           "files": [
@@ -1707,7 +1678,7 @@
         {
           "kind": "carousel",
           "id": "india-8",
-          "story": "CLAT 2027 candidates demand re-test after allegations of answer key errors",
+          "story": "CLAT 2027 candidates flag final answer key errors; NLU Consortium refuses to entertain challenges to correctness",
           "files": [
             "data/editions/2026-12-19-midday/india/8/slide-1.jpg",
             "data/editions/2026-12-19-midday/india/8/slide-2.jpg",
@@ -2024,21 +1995,17 @@
           ],
           "passOn": true,
           "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNUUxNT0JXYU5EVnVKQV8ycFhucTQ4SjdORHBvU1dpU0N1Yld1em03OElJckNPdEJ3ZUVHMmRjTXdpSDFlY2R3RVlfNG5EMHNWVEt1Z2dkaGZRdE5yUUFSdzR6Nm0yaDkzWXhvZnU4Z2kzT09fc1FNcy12cmV4YmpKbzRRajA3YWNwN1htREgta1BJbG5Zc3hlcVlyeTZWRlpUdFZsQVppdm94NmdsU3NPeDhvYXJCeDIyakVLUXlLemhYZ2YtWjNVeW8xbVpoVnMtZU9WcTl1cE9pV29rNHhZbzh30gHqAUFVX3lxTFB2cjQ3ZkpieFlfV21fcnE4cHVKZkFIZkxQNDdZa0NzdEI3OE85Nkh2cGpnMDRGNDQ1SmtKTk82Mjg4MlVOWktLMzVTMkk5aGd5ZDNBRW9nZUw3TGwzUVRULWJTN204V2Q0bEViVFUwWFkzM1B0WjVEWVdRNUVxRWhMQVFtSlEtVDR4dTdVblZYenJMNFdPWEkwNEc1UWM5T0pSdUFsejZZZ3VHS0FMNDkwejlhZm5qRW9ObW1VX2NCdUYxN1pjNFZqQ3ppVlJPQ0RqR1Z5SnAtWGozNGN3R1V3TUpJZkMybENoQQ?oc=5",
-          "summary": "In May 2025, then-Homeland Security Secretary Kristi Noem said she was immediately revoking Harvard's ability to enroll international students, who comprise about a quarter of the enrollment.",
-          "summaryFrom": "standfirst",
+          "summary": "A US appeals court dealt the Trump administration a setback on Dec 18 in its campaign against Harvard University and its effort to reinstate a ban on foreign nationals entering the United States to study at the Ivy League school.",
+          "summaryFrom": "article",
           "details": [
-            "In May 2025, then-Homeland Security Secretary Kristi Noem said she was immediately revoking Harvard's ability to enroll international students, who comprise about a quarter of the enrollment.",
-            "A US appeals court dealt the Trump administration a setback on Dec 18 in its campaign against Harvard University and its effort to reinstate a ban on foreign nationals entering the United States to study at the Ivy League school."
+            "A US appeals court dealt the Trump administration a setback on Dec 18 in its campaign against Harvard University and its effort to reinstate a ban on foreign nationals entering the United States to study at the Ivy League school.",
+            "A three-judge panel of the Boston-based 1st US Circuit Court of Appeals held that it could not review a judge’s decision in 2025 to block the ban because US President Donald Trump’s proclamation imposing it had expired a year ago without being extended.",
+            "In May 2025, then-Homeland Security Secretary Kristi Noem said she was immediately revoking Harvard's ability to enroll international students, who comprise about a quarter of the enrollment."
           ],
           "readFrom": "The Straits Times",
           "more": [
             [
-              "A three-judge panel of the Boston-based 1st US Circuit Court of Appeals held that it could not review a judge’s decision in 2025 to block the ban because US President Donald Trump’s proclamation imposing it had expired a year ago without being extended.",
-              "A US Department of Justice lawyer contended during arguments before the court in October that the case was far from moot, saying he had been told Trump would likely reissue his proclamation if the injunction blocking the ban was overturned."
-            ],
-            [
-              "Citing the “unusual fact pattern”, the court left it to the lower-court judge to decide whether the injunction should now be thrown out, something it would ordinarily consider itself.",
-              "Trump, since returning to the White House, has used civil rights investigations, deportations of non-citizen students, accreditation threats and other tactics to reshape elite and public universities."
+              "Citing the “unusual fact pattern”, the court left it to the lower-court judge to decide whether the injunction should now be thrown out, something it would ordinarily consider itself."
             ]
           ],
           "feedImage": null,
@@ -2066,21 +2033,15 @@
           "tier": "notable",
           "score": 9.1,
           "addedAt": "2026-12-19T08:02:07.740Z",
-          "photo": {
-            "path": "work/photos/world/photo-world-4.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/world-news/us-president-donald-trumps-harvard-university-foreign-student-ban-remains-blocked-as-court-dismisses-appeal-12486293#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/6d5to7ib1_trump-cuba_625x300_19_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump's Harvard Foreign Student Ban Remains Blocked As Court Dismisses Appeal”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump's Harvard Foreign Student Ban Remains Blocked As Court Dismisses Appeal”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "ours": "The 1st US Circuit Court of Appeals declined to review the block on Trump's ban on foreign students at Harvard because his order had expired."
         },
         {
           "headline": "Trump says Bessent, Lutnick ‘straightened out’ their China chip export dispute",
@@ -2193,7 +2154,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says Bessent, Lutnick ‘straightened out’ their China chip export dispute”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says Bessent, Lutnick ‘straightened out’ their China chip export dispute”. The card carries the photograph published with the report.",
+          "withdrawn": "Talk: the President's remarks on two of his ministers"
         }
       ],
       "posts": [
@@ -2222,29 +2184,11 @@
             "data/editions/2026-12-19-midday/world/3/slide-1.jpg",
             "data/editions/2026-12-19-midday/world/3/slide-2.jpg",
             "data/editions/2026-12-19-midday/world/3/slide-3.jpg",
-            "data/editions/2026-12-19-midday/world/3/slide-4.jpg",
-            "data/editions/2026-12-19-midday/world/3/slide-5.jpg"
+            "data/editions/2026-12-19-midday/world/3/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-19-midday/world/3/slide-1.jpg",
           "alts": "data/editions/2026-12-19-midday/world/3/alt.json",
           "caption": "data/editions/2026-12-19-midday/caption-world-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-4",
-          "story": "Trump says Bessent, Lutnick ‘straightened out’ their China chip export dispute",
-          "files": [
-            "data/editions/2026-12-19-midday/world/4/slide-1.jpg",
-            "data/editions/2026-12-19-midday/world/4/slide-2.jpg",
-            "data/editions/2026-12-19-midday/world/4/slide-3.jpg",
-            "data/editions/2026-12-19-midday/world/4/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-19-midday/world/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-19-midday/world/4/alt.json",
-          "caption": "data/editions/2026-12-19-midday/caption-world-4.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -2524,7 +2468,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Google DeepMind's AI 'mind-reader' Neel Nanda quits, has a warning: AI may fool us”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Google DeepMind's AI 'mind-reader' Neel Nanda quits, has a warning: AI may fool us”. The card carries the photograph published with the report.",
+          "withdrawn": "Duplicate: the same resignation is in the morning list"
         }
       ],
       "posts": [
@@ -2541,22 +2486,6 @@
           "cover": "data/editions/2026-12-19-midday/tech/1/slide-1.jpg",
           "alts": "data/editions/2026-12-19-midday/tech/1/alt.json",
           "caption": "data/editions/2026-12-19-midday/caption-tech-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "tech-2",
-          "story": "Google DeepMind's AI 'mind-reader' Neel Nanda quits, has a warning: AI may fool us",
-          "files": [
-            "data/editions/2026-12-19-midday/tech/2/slide-1.jpg",
-            "data/editions/2026-12-19-midday/tech/2/slide-2.jpg",
-            "data/editions/2026-12-19-midday/tech/2/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-19-midday/tech/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-19-midday/tech/2/alt.json",
-          "caption": "data/editions/2026-12-19-midday/caption-tech-2.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -2785,7 +2714,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “MLS Cup: Vancouver Whitecaps beat New England 1-0 to win first title”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “MLS Cup: Vancouver Whitecaps beat New England 1-0 to win first title”. The card carries the photograph published with the report.",
+          "ours": "Mathias Laborda scored the only goal as the Vancouver Whitecaps beat New England 1-0 to win their first MLS Cup.",
+          "revised": 1
         }
       ],
       "posts": [
@@ -2812,26 +2743,24 @@
     "INDIA: \"Tusker that killed four persons in Kodagu in…\" looks like a story you already posted today (“Wild elephant attack claims four lives in Kodagu”). Posting it would be a second post about the same thing.",
     "INDIA: \"National Herald case: Delhi court orders Sub…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Hearing resumes in National Herald case; Delhi court summons Swamy on Jan 13”.",
     "INDIA: also carried by Deccan Herald — not counted as corroboration.",
-    "INDIA: \"Mallikarjun Kharge, Rahul Gandhi write to PM…\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
-    "INDIA: \"Mallikarjun Kharge, Rahul Gandhi write to PM…\" — The headline states this as fact; Hindustan Times reports it as somebody’s claim: “'Massive disenfranchisement': Rahul Gandhi, Kharge write to PM Modi, seek SIR debate in winter session”.",
-    "INDIA: \"Mallikarjun Kharge, Rahul Gandhi write to PM…\" looks like a story you already posted today (“Supreme Court asks Bengal govt to revisit orders denying welfare benefits to voters excluded from SIR rolls”). Posting it would be a second post about the same thing.",
     "INDIA: also carried by ThePrint — not counted as corroboration.",
     "INDIA: \"Congress leader arrested in Keralam for sexu…\" looks like a story you already posted today (“55-Year-Old Woman Killed, 3 Injured As Car Rams Into People Sitting On Pavement In East Delhi”). Posting it would be a second post about the same thing.",
-    "INDIA: \"CLAT 2027 candidates demand re-test after al…\" — The headline keeps this as somebody’s account; Bar and Bench states it as fact: “CLAT 2027 candidates flag final answer key errors; NLU Consortium refuses to entertain challenges to…”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: \"CLAT 2027 candidates flag final answer key e…\" — The headline states this as fact; The Hindu reports it as somebody’s claim: “CLAT 2027 candidates demand re-test after allegations of answer key errors”.",
     "INDIA: \"9-year-old dies after Gurgaon man attacks, h…\" — The second card says “slammed” — a disagreement told as a fight. It is the outlet’s word.",
     "INDIA: \"9-year-old dies after Gurgaon man attacks, h…\" — The headline states this as fact; Times of India reports it as somebody’s claim: “Gurgaon man slams 9-year-old girl's head on road during walk with mother; she dies”.",
     "INDIA: \"9-year-old dies after Gurgaon man attacks, h…\" looks like a story you already posted today (“Judge releases 15-year-old girl arrested after NYC subway beating that killed Liang Jiecai”). Posting it would be a second post about the same thing.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Trump's Harvard Foreign Student Ban Remains …\" looks like a story you already posted today (“Canada deports 167 foreign nationals over suspected extortion links”). Posting it would be a second post about the same thing.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: also carried by The Straits Times — not counted as corroboration.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
-    "TECHNOLOGY: Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
-    "TECHNOLOGY: \"Google DeepMind's AI 'mind-reader' Neel Nand…\" — The headline states this as fact; NDTV reports it as somebody’s claim: “Who Is Neel Nanda? Google DeepMind Lead Quits, Warns Breakneck AI Pace Could Trigger 'AI Chernobyl'”.",
     "SPORTS: \"MLS Cup: Vancouver Whitecaps beat New Englan…\" — The headline keeps this as somebody’s account; AP News states it as fact: “Laborda scores and the Whitecaps defeat the Revolution 1-0 for the MLS Cup”.",
     "Feeds that failed: ap-world: HTTP 429",
-    "12 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "6 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-19T07:27:25.342Z",
+  "revisedAt": "2026-12-19T08:26:44.461Z",
   "checkedAt": "2026-12-19T07:02:03.817Z",
   "toppedAt": "2026-12-19T08:02:07.740Z"
 }
