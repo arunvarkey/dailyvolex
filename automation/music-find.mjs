@@ -14,7 +14,9 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const [dir = 'work/music', many = '3'] = process.argv.slice(2);
+const [dir = 'work/music', many = '3'] = process.argv.slice(2).filter(a => !a.startsWith('--'));
+const LIST = process.argv.includes('--list');     // write what there is, fetch nothing
+const PICKED = process.argv.find(a => a.startsWith('--take='))?.slice(7);   // a file of chosen tracks
 const UA = { 'user-agent': 'news-trial/1.0' };
 const GOOD = /tension|investig|pulse|drive|news|serious|suspense|mystery|cinematic|motivat|inspir|corporate|ambient|minimal|urgent|thought|deep|horizon|rise|epic|action|dramatic|documentary|background|calm|focus|tech|electronic/i;
 const BAD = /comic|funny|happy|ukulele|whistl|silly|christmas|polka|banjo|kazoo|circus|cartoon|horror|scary|romantic|love|vocal|song|sings|lyrics|speech|podcast|lecture|interview|sermon/i;
@@ -26,7 +28,31 @@ async function json(url) {
   return r.json();
 }
 
-const queries = [
+/* The chosen tracks: one a line, "<item>/<file>", fetched as they are. */
+if (PICKED) {
+  const { readFile } = await import('node:fs/promises');
+  const lines = (await readFile(PICKED, 'utf8')).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+  await mkdir(dir, { recursive: true });
+  let k = 0;
+  for (const l of lines) {
+    const [item, ...rest] = l.split('/'); const file = rest.join('/');
+    const meta = await json(`https://archive.org/metadata/${encodeURIComponent(item)}`);
+    if (!PD.test(String(meta.metadata?.licenseurl || ''))) { console.log(`  ${item}: not marked public domain — skipped`); continue; }
+    const r = await fetch(`https://archive.org/download/${encodeURIComponent(item)}/${file.split('/').map(encodeURIComponent).join('/')}`, { headers: UA, signal: AbortSignal.timeout(120000) });
+    if (!r.ok) { console.log(`  ${l}: ${r.status}`); continue; }
+    k++;
+    const out = join(dir, `${k}-${file.replace(/\.mp3$/i, '').replace(/[^A-Za-z0-9]+/g, '_').slice(0, 40)}.mp3`);
+    await writeFile(out, Buffer.from(await r.arrayBuffer()));
+    console.log(`took ${out} from archive.org/details/${item} — ${meta.metadata.licenseurl}`);
+  }
+  if (!k) { console.log('no music could be had'); process.exit(1); }
+  process.exit(0);
+}
+
+const queries = LIST ? [
+  'mediatype:(audio) AND licenseurl:(*publicdomain*) AND (title:(freepd) OR subject:(freepd) OR creator:(Kevin MacLeod))',
+  'mediatype:(audio) AND licenseurl:(*zero*) AND (subject:(cinematic) OR subject:(instrumental) OR subject:(background music) OR subject:(soundtrack))',
+] : [
   'mediatype:(audio) AND licenseurl:(*publicdomain*) AND (subject:(cinematic) OR subject:(instrumental) OR subject:(background music) OR subject:(royalty free))',
   'mediatype:(audio) AND licenseurl:(*publicdomain*) AND (title:(freepd) OR subject:(freepd) OR creator:(Kevin MacLeod))',
   'mediatype:(audio) AND licenseurl:(*publicdomain*) AND (subject:(electronic) OR subject:(ambient) OR subject:(soundtrack))',
@@ -42,8 +68,8 @@ for (const q of queries) {
 }
 
 const tracks = [];
-for (const it of items.slice(0, 40)) {
-  if (tracks.length >= 24) break;
+for (const it of items.slice(0, LIST ? 80 : 40)) {
+  if (tracks.length >= (LIST ? 400 : 24)) break;
   try {
     const meta = await json(`https://archive.org/metadata/${encodeURIComponent(it.identifier)}`);
     if (!PD.test(String(meta.metadata?.licenseurl || it.licenseurl))) continue;
@@ -57,6 +83,13 @@ for (const it of items.slice(0, 40)) {
   } catch (e) { console.log(`  ${it.identifier}: ${e.message}`); }
 }
 console.log(`${tracks.length} usable track(s)`);
+if (LIST) {
+  await mkdir(dir, { recursive: true });
+  const lines = tracks.map(t => `${t.item}/${t.name}\t${Math.round(t.secs)}s\t${t.title}\t${t.licence}`);
+  await writeFile(join(dir, 'music-list.txt'), lines.join('\n') + '\n');
+  console.log(`listed ${lines.length} in ${join(dir, 'music-list.txt')}`);
+  process.exit(0);
+}
 // The ones whose names sound right first, then one an item, so they differ.
 tracks.sort((a, b) => b.good - a.good);
 const pick = [], seen = new Set();

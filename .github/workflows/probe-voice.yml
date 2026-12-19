@@ -56,9 +56,16 @@ jobs:
       - name: The music
         run: |
           if grep -q '^music: *none' .github/probe-voice-now; then echo "the voice alone"; exit 0; fi
+          # "music: list" writes what the archive has to trial/voice/, to choose from.
+          if grep -q '^music: *list' .github/probe-voice-now; then
+            node automation/music-find.mjs trial/voice --list; exit 0
+          fi
+          # Tracks chosen by name are in automation/music.txt.
+          if [ -s automation/music.txt ]; then node automation/music-find.mjs work/music --take=automation/music.txt; exit 0; fi
           node automation/music-find.mjs work/music 3
       # The words go to the script as arguments, never through a shell as a command.
       - name: Make the trial
+        if: ${{ !contains(github.event.head_commit.message, '[list]') }}
         run: |
           get() { sed -n "s/^$1: *//p" .github/probe-voice-now | tail -n 1; }
           ED="$(get edition)"; POST="$(get post)"; VOICES="$(get voices | tr -cd 'a-z_,')"; MUSIC="$(get music | tr -cd 'a-z')"
