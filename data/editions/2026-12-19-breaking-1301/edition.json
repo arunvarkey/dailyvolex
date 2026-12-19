@@ -1,0 +1,497 @@
+{
+  "id": "2026-12-19-breaking-1301",
+  "kind": "breaking",
+  "builtAt": "2026-12-19T13:01:02.258Z",
+  "pool": 1974,
+  "feedErrors": [
+    "france24: HTTP 403",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1974,
+    "published": 1,
+    "refused": 1786,
+    "consideredNotChosen": 187,
+    "byRule": {
+      "older than the window": {
+        "count": 1694,
+        "samples": [
+          {
+            "title": "Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO",
+            "source": "BBC News"
+          },
+          {
+            "title": "US says thousands of Somali refugees could be deported",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukraine strikes Russian bridge to Crimea, Russia says",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Spirit just fell out of my body' - Rihanna details crawling on floor as gunfire hit LA home in new testimony",
+            "source": "BBC News"
+          },
+          {
+            "title": "US soldier found guilty of wire fraud in $400,000 bet on Maduro's removal",
+            "source": "BBC News"
+          },
+          {
+            "title": "Fiji extends state of disaster as El Niño fuels severe drought",
+            "source": "BBC News"
+          },
+          {
+            "title": "Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial",
+            "source": "BBC News"
+          },
+          {
+            "title": "Release of new Epstein files faces uncertain path even with new law, legal experts say",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 54,
+        "samples": [
+          {
+            "title": "Dune apologises for costume designer's comments after China premiere cancelled",
+            "source": "BBC News"
+          },
+          {
+            "title": "Once shunned, Chinese brands become prized tenants at Shanghai's luxury malls",
+            "source": "Reuters"
+          },
+          {
+            "title": "Why is the world fighting over AI chips?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "UNIFIL’s 48 years in Lebanon: A history of the UN’s deadliest mission",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "What is the scale of Israel’s ‘operation’ in the occupied West Bank?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Trump Aide Shared His Post With Republicans Before Epstein Vote Setback: Report",
+            "source": "NDTV"
+          },
+          {
+            "title": "Mexican waterways choked with waste from booming tequila industry",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Could China’s GJ-12 stealth drone variants form an ‘eyes and fist’ team?",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "not news": {
+        "count": 13,
+        "samples": [
+          {
+            "title": "Proposed $7bn US weapons deal for Israel: What we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "West Bengal mine explosion LIVE: Director of company linked to Chinakuri mine surrenders before Asansol court",
+            "source": "The Hindu"
+          },
+          {
+            "title": "West Bengal mine explosion LIVE: Director of company linked to Chinakuri mine surrenders before Asansol court",
+            "source": "The Hindu"
+          },
+          {
+            "title": "‘I don’t know how to make an unpolitical film’: Nigerian filmmaker Olive Nwosu on Lady",
+            "source": "The News Minute"
+          },
+          {
+            "title": "Column | The best breakfast to eat before a workout, according to science",
+            "source": "The Washington Post"
+          },
+          {
+            "title": "India opt to bat in Cape Town's first women's ODI in 17 years",
+            "source": "ESPNcricinfo"
+          },
+          {
+            "title": "Big Bash League 2026-27 LIVE: Sydney Thunder vs Sydney Sixers - cricket score & commentary",
+            "source": "BBC"
+          },
+          {
+            "title": "ADKR vs GG Dream11 Prediction, Final, ILT20 Fantasy Cricket Tips, Playing XI, Pitch Report & Injury Updates for ILT20 2026",
+            "source": "CricTracker"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Sports",
+            "source": "AP News"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "When the Subplots Thickened",
+            "source": "Open Magazine"
+          },
+          {
+            "title": "Rediscovering Amritsar in Australia",
+            "source": "The Tribune"
+          },
+          {
+            "title": "2026 LiveLaw (SC) 1332",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "When the Subplots Thickened",
+            "source": "Open Magazine"
+          },
+          {
+            "title": "South Africa vs England",
+            "source": "Sky Sports"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "'Avengers may return, but these 11 things won't': PM Modi's Marvel-themed BJP pitch",
+            "source": "Times of India"
+          },
+          {
+            "title": "‘Avengers may return, but these things won’t’: PM Modi's Marvel-themed post takes aim at naxalism, terrorism",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "‘Avengers Will Return, But...’: PM Modi Brings Marvel's ‘Doomsday’ Into Politics To Pitch For BJP",
+            "source": "News18"
+          },
+          {
+            "title": "India emerging as global destination for affordable healthcare, pharmaceutical innovation: Dr Jitendra Singh",
+            "source": "DD News"
+          },
+          {
+            "title": "India emerging as global destination for affordable healthcare, pharmaceutical innovation: Dr Jitendra Singh",
+            "source": "DD News"
+          },
+          {
+            "title": "AI, deep tech and quantum technology to drive next industrial revolution: Jitendra Singh",
+            "source": "Revoi.in"
+          },
+          {
+            "title": "India Needs World-Class Research Universities to Achieve Viksit Bharat Goal: President Murmu",
+            "source": "The Indian Awaaz"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "\"Endgame For...': PM Modi's Avengers-Themed Post On Instagram",
+            "source": "NDTV"
+          },
+          {
+            "title": "\"Endgame For...': PM Modi's Avengers-Themed Post On Instagram",
+            "source": "NDTV"
+          },
+          {
+            "title": "Haryana varsity honours 102 research scholars before CM Nayab Singh Saini, but award cheques worth lakhs",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Diljit Dosanjh Kolkata concert today: Extra late-night Metro trains, traffic curbs & tight security after bomb threats",
+            "source": "Mint"
+          },
+          {
+            "title": "‘Punctured tyres, smashed windshield’: How a Bengaluru auto driver, once an IAS aspirant, beat hostility to train women",
+            "source": "Mint"
+          },
+          {
+            "title": "‘Strong sense of crisis’: Japan is rethinking its military future — Five big changes in its new defence strategy",
+            "source": "Mint"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Opinion: Book Excerpt | The Making Of 'Thalapathy': The Rahul Gandhi Factor Behind Vijay's Big Break",
+            "source": "NDTV"
+          },
+          {
+            "title": "Exclusive| Armani White: I have experienced Mumbai's culture, Delhi is next on my list",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "French cities ramp up defences on concern new unrest could disrupt Christmas shopping",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "India, Arab nations seek to boost ties with partnerships in energy, manufacturing",
+            "source": "Arab News"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 22,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 0,
+    "npr-world": 10,
+    "cbc-world": 3,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 7,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 12,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 39,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 23,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 23,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Retired DSP's son found dead at Cong MP Tariq Anwar's guest house in Patna",
+          "display": "Retired DSP's son found dead at Cong MP Tariq Anwar's guest house in Patna",
+          "original": "Retired DSP's son found dead at Cong MP Tariq Anwar's guest house in Patna",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Retired DSP's son found dead at Cong MP Tariq Anwar's guest house in Patna",
+                "link": "https://www.hindustantimes.com/india-news/retired-dsps-son-found-dead-at-cong-mp-tariq-anwars-guest-house-in-patna-101797683369858.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Ex-DSP’s son found dead at Congress MP Tariq Anwar’s guest house",
+                "link": "https://timesofindia.indiatimes.com/india/ex-dsps-son-found-dead-under-mysterious-circumstances-at-congress-mp-tariq-anwars-patna-guest-house/articleshow/136876064.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Retired DSP’s son found dead at Bihar Congress MP Tariq Anwar’s Patna residence",
+                "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNUFdERVpnMnFTTnN2VjdFczNUNzJQeU0tQUV6S2toZFNtMG4tckd1YlZkanFmMVRwZWxIdEFUeWxjYzZxeUFmVnM4b3NPZkdWaHpER2FoTU1TUmdiNFZxd092RzdfZkdPUDB6bmJINHJNT1k2dEUtQVNUTllFN3JmMzlJQkdGSDJpb21qYm9GVG9CYVI2aHo3Nl9yeU5xc29Mb0xGTlhwWHp3cnAxTXR1WXh3YkppRThDSlFPNUlyNm8yZ2VsNlVWbVNOX3FQSk4zanFudXFHQUXSAd8BQVVfeXFMUDFqYlhIa1NpLVFOdmFBeUVsVWJ2N2J0Wk9naml6TXlnU2VSNHdtTS1VcG5yQjFDcXladkxrSklTaHVVb0ZnaUpkNEZxbXZaUmNXcGh2WmxFR1l3X240U0U4aEg3YzJVeHpaanRuMmlHSU5XWGliek1kdHZ0X2hPeE0zM0NyenZ2TjdUZFRhakpWamVZUlZDNGhyS09fVGdVOTJoMG8wUmdUcEp6cWk4WFgyejdSMVB5QmExTkNrcGItdGp2eFpNX0JsVm01bHVWd0ZmNlhDdWdEdVRiZW9haw?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “Ex-DSP’s son found dead at Congress MP Tariq Anwar’s guest house”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Times of India · Hindustan Times",
+          "sourceNames": [
+            "The Indian Express",
+            "Times of India",
+            "Hindustan Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/retired-dsps-son-found-dead-at-cong-mp-tariq-anwars-guest-house-in-patna-101797683369858.html",
+          "summary": "A police team reached the premises late Friday evening and found a first-floor room locked from inside.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A police team reached the premises late Friday evening and found a first-floor room locked from inside.",
+            "The body of a dentist was found under mysterious circumstances at a guest house owned by Congress MP Tariq Anwar here, police said on Saturday.",
+            "The deceased, identified as Dr Waris Hayat, son of former DSP Mohammad Sanowar Khan, was found at the MP's private residence in Kautilya Nagar on Friday night."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Speaking to reporters, Saket Kumar, Sub-Divisional Police Officer (SDPO-2), Sachiwalay, said that according to a written complaint lodged by his father at the Airport police station on December 17, Waris had left home that afternoon, saying he was going to meet a friend, but did not return.",
+              "His family members were also unable to contact him on his mobile phone, following which they approached police for assistance in tracing his whereabouts."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/logo/police_1797683634673_MIur_1797683634839_XZGR_dae62894-cabb-410a-8575-4eae9cca46d5_MvIU.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNUFdERVpnMnFTTnN2VjdFczNUNzJQeU0tQUV6S2toZFNtMG4tckd1YlZkanFmMVRwZWxIdEFUeWxjYzZxeUFmVnM4b3NPZkdWaHpER2FoTU1TUmdiNFZxd092RzdfZkdPUDB6bmJINHJNT1k2dEUtQVNUTllFN3JmMzlJQkdGSDJpb21qYm9GVG9CYVI2aHo3Nl9yeU5xc29Mb0xGTlhwWHp3cnAxTXR1WXh3YkppRThDSlFPNUlyNm8yZ2VsNlVWbVNOX3FQSk4zanFudXFHQUXSAd8BQVVfeXFMUDFqYlhIa1NpLVFOdmFBeUVsVWJ2N2J0Wk9naml6TXlnU2VSNHdtTS1VcG5yQjFDcXladkxrSklTaHVVb0ZnaUpkNEZxbXZaUmNXcGh2WmxFR1l3X240U0U4aEg3YzJVeHpaanRuMmlHSU5XWGliek1kdHZ0X2hPeE0zM0NyenZ2TjdUZFRhakpWamVZUlZDNGhyS09fVGdVOTJoMG8wUmdUcEp6cWk4WFgyejdSMVB5QmExTkNrcGItdGp2eFpNX0JsVm01bHVWd0ZmNlhDdWdEdVRiZW9haw?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/ex-dsps-son-found-dead-under-mysterious-circumstances-at-congress-mp-tariq-anwars-patna-guest-house/articleshow/136876064.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136876247,imgsize-934046.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/retired-dsps-son-found-dead-at-cong-mp-tariq-anwars-guest-house-in-patna-101797683369858.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/logo/police_1797683634673_MIur_1797683634839_XZGR_dae62894-cabb-410a-8575-4eae9cca46d5_MvIU.jpg"
+            }
+          ],
+          "published": "2026-12-19T12:35:32.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 17.3,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/ex-dsps-son-found-dead-under-mysterious-circumstances-at-congress-mp-tariq-anwars-patna-guest-house/articleshow/136876064.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136876247,imgsize-934046.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Retired DSP's son found dead at Cong MP Tariq Anwar's guest house in Patna”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Retired DSP's son found dead at Cong MP Tariq Anwar's guest house in Patna",
+          "files": [
+            "data/editions/2026-12-19-breaking-1301/india/1/slide-1.jpg",
+            "data/editions/2026-12-19-breaking-1301/india/1/slide-2.jpg",
+            "data/editions/2026-12-19-breaking-1301/india/1/slide-3.jpg",
+            "data/editions/2026-12-19-breaking-1301/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-19-breaking-1301/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-19-breaking-1301/india/1/alt.json",
+          "caption": "data/editions/2026-12-19-breaking-1301/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Retired DSP's son found dead at Cong MP Tari…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Ex-DSP’s son found dead at Congress MP Tariq Anwar’s guest house”.",
+    "Feeds that failed: france24: HTTP 403; newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
