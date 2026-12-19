@@ -10191,6 +10191,16 @@ ok('and the word above the headline follows the desk',
     && vt.captions[vt.captions.length - 1].at < vt.hookEnd + 8.4 && Math.abs(vt.endAt - (vt.hookEnd + 8.4 + MO.TAIL)) < 1e-6
     && Math.abs(vt.total - vt.endAt - MO.END_SECONDS) < 1e-6
     && MO.voicedTimeline(story, { head: 0.5, line: 5 }).hookEnd === 2.4, JSON.stringify(vt.captions.map(c => c.at)));
+  ok('a voice says our line and the first of the newsroom\'s lines that says something ours does not',
+    MO.reportOf({ ours: 'Floods killed 11 people in Ecuador.', details: ['At least 11 people died after floods in Ecuador, rescuers said today.', 'Ecuador has been under a state of emergency since Sunday after the rains.'] })
+      === 'Floods killed 11 people in Ecuador. Ecuador has been under a state of emergency since Sunday after the rains.'
+    && MO.reportOf({ ours: 'A line.', details: ['Too short.'] }) === 'A line.');
+  const fxOnly = SC.score(tl, { music: false });
+  let fxEarly = 0, fxMid = 0;
+  for (let i = 0; i < 0.3 * SC.RATE; i++) fxEarly = Math.max(fxEarly, Math.abs(fxOnly.left[i]));
+  const midAt = Math.round((tl.hookEnd + 1.3) * SC.RATE);
+  for (let i = midAt; i < midAt + 0.2 * SC.RATE; i++) fxMid = Math.max(fxMid, Math.abs(fxOnly.left[i]));
+  ok('the effects alone keep the opening hit and leave the music out', fxEarly > 0.3 && fxMid < 0.05, JSON.stringify({ fxEarly, fxMid }));
   const w = SC.wav(SC.score({ ...tl, total: 1, endAt: 0.6, captions: [], shots: [0], numberAt: null }));
   ok('the music is a 16-bit stereo WAV at 44.1 kHz',
     w.toString('ascii', 0, 4) === 'RIFF' && w.toString('ascii', 8, 12) === 'WAVE' && w.readUInt16LE(22) === 2

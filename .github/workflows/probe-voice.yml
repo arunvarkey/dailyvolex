@@ -80,10 +80,14 @@ jobs:
           [ "$POSTS" != ":" ] || { echo "the request is incomplete"; exit 1; }
           SAY="python3 automation/lib/kokoro_say.py work/kokoro/kokoro.onnx work/kokoro/voices.bin"
           if grep -q '^engine: *chatterbox' .github/probe-voice-now; then
-            # The reference voice is itself a model's (Kokoro's am_michael): no real person is copied.
-            printf '%s' '[{"text":"Good evening. Here is the news. Rescue teams worked through the night, and officials say more help is on the way.","voice":"am_michael","out":"work/kokoro/ref.wav"}]' > work/kokoro/ref.json
+            # Each reference voice is itself a model's (cb_am_michael speaks like Kokoro's
+            # am_michael): no real person is copied.
+            node -e '
+              const v = process.argv[1].split(",").filter(x => x.startsWith("cb_")).map(x => x.slice(3));
+              const text = "Good evening. Here is the news. Rescue teams worked through the night, and officials say more help is on the way.";
+              require("fs").writeFileSync("work/kokoro/ref.json", JSON.stringify(v.map(k => ({ text, voice: k, out: `work/kokoro/ref-${k}.wav` }))));' "$VOICES"
             python3 automation/lib/kokoro_say.py work/kokoro/kokoro.onnx work/kokoro/voices.bin work/kokoro/ref.json
-            SAY="python3 automation/lib/chatterbox_say.py work/kokoro/ref.wav"
+            SAY="python3 automation/lib/chatterbox_say.py work/kokoro"
           fi
           node automation/voice-trial.mjs --posts "$POSTS" --say "$SAY" \
             --names "${VOICES:-bm_george,am_michael,bm_lewis}" --music "$([ "$MUSIC" = none ] && echo none || echo work/music)"

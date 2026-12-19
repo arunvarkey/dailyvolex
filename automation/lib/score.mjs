@@ -64,14 +64,17 @@ function saw(freq, n, cents) {
   return out;
 }
 
-export function score(tl, { seed = 7 } = {}) {
+/* `music: false` gives the effects alone — the hit, the count, the whooshes,
+   the chime — to lay over a real track under a voice (2026-12-19: "make the
+   music that can make an impact on the news"). */
+export function score(tl, { seed = 7, music = true } = {}) {
   const N = Math.round(tl.total * RATE), BEAT = tl.beat, BAR = 4 * BEAT;
   const rnd = noise(seed);
   const pad = new Float32Array(N), kick = new Float32Array(N), bass = new Float32Array(N),
     hats = new Float32Array(N), fx = new Float32Array(N), duck = new Float32Array(N).fill(1);
 
   // The pad: a chord a bar, each faded into the next.
-  for (let b = 0; b * BAR < tl.total; b++) {
+  for (let b = 0; music && b * BAR < tl.total; b++) {
     const n = Math.round((BAR + 0.8) * RATE), seg = new Float32Array(n);
     for (const note of CHORDS[b % 4]) {
       const f = hz(note), s1 = saw(f, n, -7), s2 = saw(f, n, 7);
@@ -90,7 +93,7 @@ export function score(tl, { seed = 7 } = {}) {
   band(hatSnd, 7000, 14000);
   for (let i = 0; i < hn; i++) hatSnd[i] *= Math.exp(-i / RATE * 90);
   const bn = Math.round(0.42 * RATE);
-  for (let t = tl.hookEnd; t < tl.endAt - 1e-6; t += BEAT) {
+  for (let t = tl.hookEnd; music && t < tl.endAt - 1e-6; t += BEAT) {
     add(kick, kickSnd, t);
     const i0 = Math.round(t * RATE), dn = Math.round(0.3 * RATE);
     for (let i = 0; i < dn && i0 + i < N; i++) duck[i0 + i] = Math.min(duck[i0 + i], 1 - 0.55 * Math.exp(-i / RATE * 9));
@@ -125,7 +128,7 @@ export function score(tl, { seed = 7 } = {}) {
     for (let i = 0; i < tn; i++) tap[i] = rnd();
     band(tap, 1500, 6000);
     for (let i = 0; i < tn; i++) tap[i] *= Math.exp(-i / RATE * 300);
-    for (const c of tl.captions) add(fx, tap, c.at, db(-34)); }
+    for (const c of music ? tl.captions : []) add(fx, tap, c.at, db(-34)); }
   // A chord for the end card.
   { const n = Math.round(2.2 * RATE), bell = new Float32Array(n);
     for (const m of [69, 72, 76, 81]) for (let i = 0; i < n; i++) bell[i] += Math.sin(2 * Math.PI * hz(m) * i / RATE) * Math.exp(-i / RATE * 2.2);

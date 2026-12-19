@@ -90,6 +90,25 @@ export function figures(text) {
 /* What the captions say: our own line, or else the newsroom's opening one. */
 export const scriptOf = story => String(story?.ours || (story?.details || [])[0] || '').trim();
 
+/* What a voice says after the headline: our line, and — the owner,
+   2026-12-19, "the person speaking can you do more" — one more of the
+   newsroom's own lines, the first that says something ours does not (fewer
+   than half its words are in ours), if it is short enough to say. */
+export function reportOf(story) {
+  const ours = scriptOf(story);
+  const words = t => String(t || '').toLowerCase().match(/[\p{L}\p{N}']+/gu) || [];
+  // The words that carry meaning: no joining words, nothing of two letters.
+  const content = t => words(t).filter(w => w.length > 2 && !STOP.has(w) && !/^(?:said|says|has|have|had|was|were|been|are|this|its|his|her|their)$/.test(w));
+  const have = new Set(content(ours)), figs = new Set(words(ours).filter(w => /\d/.test(w)));
+  const more = (story?.details || []).find(l => {
+    const all = words(l), c = content(l);
+    // A line with one of our figures in it tells the same thing again.
+    if (l === ours || all.length < 6 || all.length > 40 || all.some(w => /\d/.test(w) && figs.has(w))) return false;
+    return c.length && c.filter(x => have.has(x)).length / c.length < 0.4;
+  });
+  return more ? `${ours} ${more}` : ours;
+}
+
 /* The figures for the first second: the headline's, or else our line's. */
 export function hookOf(story) {
   const h = figures(story?.display || story?.headline);

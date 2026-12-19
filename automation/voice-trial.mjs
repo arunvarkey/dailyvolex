@@ -25,7 +25,8 @@ import { dirname, join } from 'node:path';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome } from './lib/cdp.mjs';
 import { load } from './lib/edition.mjs';
-import { voicedTimeline, spec as specOf, LEAD } from './lib/motion.mjs';
+import { voicedTimeline, spec as specOf, LEAD, reportOf } from './lib/motion.mjs';
+import { score, wav as wavFile } from './lib/score.mjs';
 import { draw, pictureFor } from './motion.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -56,12 +57,25 @@ await mkdir(out, { recursive: true }); await mkdir(work, { recursive: true });
 const wavOf = (s, v, part) => join(work, `${s.key}-${v}-${part}.wav`);
 const todo = stories.flatMap(s => names.flatMap(v => [
   { text: s.story.display || s.story.headline, voice: v, out: wavOf(s, v, 'head') },
-  { text: s.story.ours || s.story.details?.[0], voice: v, out: wavOf(s, v, 'line') }]));
+  { text: reportOf(s.story), voice: v, out: wavOf(s, v, 'line') }]));
 await writeFile(join(work, 'lines.json'), JSON.stringify(todo));
 const [cmd, ...cmdArgs] = String(arg('say') || `python3 ${join(ROOT, 'automation/lib/kokoro_say.py')} ${arg('model')} ${arg('voices')}`).split(/\s+/);
 const said = spawnSync(cmd, [...cmdArgs, join(work, 'lines.json')], { encoding: 'utf8', maxBuffer: 1 << 24 });
 if (said.status) throw new Error(`the voice could not be had: ${String(said.stderr).slice(-800)}`);
 const secs = Object.fromEntries(JSON.parse(said.stdout.trim().split('\n').pop()).map(x => [x.out, x.seconds]));
+
+/* Where a track has its weight: the first half-second as loud as three
+   quarters of its loudest, so the Reel opens on the music's impact, not its
+   intro — and still with room to play the whole Reel from there. */
+function impactAt(file, seconds) {
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], { maxBuffer: 1 << 28 });
+  const pcm = new Int16Array(r.stdout.buffer, r.stdout.byteOffset, Math.floor(r.stdout.length / 2));
+  const win = 4000, rms = [];
+  for (let i = 0; i + win <= pcm.length; i += win) { let e = 0; for (let j = i; j < i + win; j++) e += pcm[j] * pcm[j]; rms.push(Math.sqrt(e / win)); }
+  const top = Math.max(...rms), len = rms.length * 0.5;
+  const at = rms.findIndex(x => x >= 0.75 * top) * 0.5;
+  return Math.max(0, Math.min(at - 0.25, len - seconds - 0.5));
+}
 
 const { server, port } = await serve(ROOT);
 const chrome = await launchChrome({ port: 9362 });
@@ -71,24 +85,31 @@ try {
   for (const s of stories) {
     const photo = `work/voice/${s.key}-photo.jpg`;
     if (!pictureFor(s.story, s.post, join(ROOT, photo))) { notes.push(`${s.key}: no picture`); continue; }
+    // One track a story, so its voices can be heard side by side.
+    const track = tracks.length ? tracks[n % tracks.length] : null;
+    n++;
     for (const v of names) {
-      const tl = voicedTimeline(s.story, { head: secs[wavOf(s, v, 'head')], line: secs[wavOf(s, v, 'line')] });
-      const track = tracks.length ? tracks[n % tracks.length] : null;
-      n++;
+      const tl = voicedTimeline({ ...s.story, ours: reportOf(s.story) }, { head: secs[wavOf(s, v, 'head')], line: secs[wavOf(s, v, 'line')] });
       const voice = join(work, `${s.key}-${v}-voice.wav`), mix = join(work, `${s.key}-${v}-mix.wav`);
       // The voice: the headline at LEAD, our line at the end of the hook.
       const a = Math.round(LEAD * 1000), b = Math.round(tl.voice.lineAt * 1000);
       ff(['-i', wavOf(s, v, 'head'), '-i', wavOf(s, v, 'line'), '-filter_complex',
         `[0]adelay=${a}|${a}[a];[1]adelay=${b}|${b}[b];[a][b]amix=inputs=2:normalize=0,aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:${tl.total}[v]`,
         '-map', '[v]', voice]);
-      // The music under it, ducking when the voice speaks, faded at both ends.
-      if (!track) ff(['-i', voice, '-af', 'apad', '-t', String(tl.total), mix]);
-      else ff(['-i', voice, '-stream_loop', '-1', '-i', join(arg('music'), track), '-filter_complex',
-        `[1]atrim=0:${tl.total},asetpts=N/SR/TB,aformat=sample_rates=44100:channel_layouts=stereo,volume=0.35,`
-        + `afade=t=in:d=0.4,afade=t=out:st=${(tl.total - 1.2).toFixed(2)}:d=1.2[m];`
-        + `[0]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=400[duck];`
-        + `[duck][v2]amix=inputs=2:normalize=0:duration=first[mix]`, '-map', '[mix]', '-t', String(tl.total), mix]);
-      const sp = specOf(s.story, { desk: s.story.category || s.sec.label, photo: `/${photo}`, timeline: tl });
+      // The hit on the first frame, the count, the whooshes into each shot, the chime.
+      const fx = join(work, `${s.key}-${v}-fx.wav`);
+      await writeFile(fx, wavFile(score(tl, { music: false })));
+      // The music from its impact, fuller between the phrases, ducking under the voice.
+      if (!track) ff(['-i', voice, '-i', fx, '-filter_complex', '[1]volume=0.5[f];[0][f]amix=inputs=2:normalize=0:duration=first[mix]', '-map', '[mix]', '-t', String(tl.total), mix]);
+      else {
+        const from = impactAt(join(arg('music'), track), tl.total);
+        ff(['-i', voice, '-ss', from.toFixed(2), '-stream_loop', '-1', '-i', join(arg('music'), track), '-i', fx, '-filter_complex',
+          `[1]atrim=0:${tl.total},asetpts=N/SR/TB,aformat=sample_rates=44100:channel_layouts=stereo,volume=0.55,`
+          + `afade=t=out:st=${(tl.total - 1.2).toFixed(2)}:d=1.2[m];`
+          + `[0]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=250[duck];`
+          + `[2]volume=0.5[f];[duck][v2][f]amix=inputs=3:normalize=0:duration=first[mix]`, '-map', '[mix]', '-t', String(tl.total), mix]);
+      }
+      const sp = specOf({ ...s.story, ours: reportOf(s.story) }, { desk: s.story.category || s.sec.label, photo: `/${photo}`, timeline: tl });
       const film = join(out, `${s.key}-${v}.mp4`);
       const made = await draw(chrome, port, sp, film, join(out, `${s.key}-${v}.jpg`), { audio: mix });
       notes.push(`${s.key}-${v}.mp4 — “${s.story.display || s.story.headline}”, voice ${v}, ${track ? `music “${track.replace(/\.mp3$/i, '')}” (archive.org, public domain)` : 'no music'}, ${made.toFixed(1)} s`);
