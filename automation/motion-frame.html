@@ -198,7 +198,10 @@ function drawCaption(t) {
   const lines = wrap(text, font, W - 2 * PAD - 60);
   const lh = 92, bh = lines.length * lh + 46;
   const bw = Math.max(...lines.map(l => ctx.measureText(l.join(' ')).width)) + 64;
-  const cx = W / 2, by = PHOTO_Y + PHOTO_H - bh - 46;
+  // Below the picture, never on it (the owner, 2026-12-19: "the captions need
+  // to be either down or … visible enough to see the pictures"), and above
+  // the bottom fifth, where Instagram lays its own caption and buttons.
+  const cx = W / 2, by = PHOTO_Y + PHOTO_H + 40;
   ctx.save();
   ctx.translate(cx, by + bh / 2); ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop); ctx.translate(-cx, -(by + bh / 2));
   ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;

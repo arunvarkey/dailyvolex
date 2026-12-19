@@ -132,22 +132,12 @@ export async function plan(now = Date.now()) {
 
 /* ---- the pictures ---- */
 
-/* The story's own photograph, as the build fetched it: from the build's
-   folder where it is still there; else fetched again from its address (the
-   job that makes Reels is not the build); else cut from its first card,
-   below our handle. None, and there is no Reel. */
+/* The story's own photograph when it cannot be fetched again: cut from its
+   first card, below our handle. Never the build's working copy by its name
+   — work/photos/<desk>/photo-<desk>-<n>.jpg is the same name in every build,
+   and a Reel made where another build had run once moved an IPL bowler
+   under Graeme Cremer's retirement. None, and there is no Reel. */
 export function pictureFor(story, post, into) {
-  const src = story.photo?.path && existsSync(join(ROOT, story.photo.path)) ? join(ROOT, story.photo.path) : null;
-  if (src) {
-    /* A story carried from an earlier list, or given another newsroom's
-       headline, has its picture cut again from its first card, 1080×756 —
-       with our handle on it. Cut that strip off as from a card (2026-12-19:
-       the carried Ecuador Reel showed @dailyvolex on the picture). */
-    const p = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', src], { encoding: 'utf8' });
-    const fromCard = String(p.stdout || '').trim() === '1080,756';
-    const r = ff(['-i', src, '-vf', fromCard ? 'crop=1080:636:0:120' : "scale='min(1600,iw)':-2", '-q:v', '3', into]);
-    if (r.status === 0) return into;
-  }
   const lead = join(ROOT, post.files?.[0] || '');
   if (post.files?.[0] && existsSync(lead)) {
     const r = ff(['-i', lead, '-vf', 'crop=1080:636:0:120', '-q:v', '2', into]);

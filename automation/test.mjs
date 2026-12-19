@@ -10281,6 +10281,11 @@ ok('and the word above the headline follows the desk',
       && !AIx.isFurniture('https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/afc7/live/e5009a90.jpg')
       && !AIx.isFurniture('https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/supreme-court-170028948-16x9_1.jpg'));
   }
+  ok('the captions sit below the picture, never on it, and above the bottom fifth Instagram covers',
+    /const cx = W \/ 2, by = PHOTO_Y \+ PHOTO_H \+ 40;/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
+    && 600 + 660 + 40 + 2 * 92 + 46 < 1920 * 0.8);
+  ok('a Reel never takes its picture from the build\'s working copy by name — that name is the same in every build',
+    !/story\.photo\??\.path/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
   ok('the Reel\'s headline colours its figures only, not a year',
     /FIGS\.has\(bareWord\(w\)\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
     && MO.figures('Supreme Court overturns life terms in 2000 murder case').length === 0);
