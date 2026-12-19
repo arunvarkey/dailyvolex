@@ -41,8 +41,9 @@ const { sec, post, story } = at;
 const headline = story.display || story.headline;
 const line = story.ours || story.details?.[0];
 const names = String(arg('names') || 'bm_george').split(',').filter(Boolean);
-const tracks = (await readdir(arg('music'))).filter(f => /\.mp3$/i.test(f)).sort();
-if (!tracks.length) throw new Error('no music was fetched');
+// --music none: the voice alone, to judge the voice by.
+const tracks = arg('music') === 'none' ? [] : (await readdir(arg('music'))).filter(f => /\.mp3$/i.test(f)).sort();
+if (!tracks.length && arg('music') !== 'none') throw new Error('no music was fetched');
 const out = join(ROOT, 'trial/voice'), work = join(ROOT, 'work/voice');
 await mkdir(out, { recursive: true }); await mkdir(work, { recursive: true });
 
@@ -63,14 +64,15 @@ try {
   for (const [i, v] of names.entries()) {
     const head = secs[join(work, `${v}-head.wav`)], ln = secs[join(work, `${v}-line.wav`)];
     const tl = voicedTimeline(story, { head, line: ln });
-    const track = tracks[i % tracks.length];
+    const track = tracks.length ? tracks[i % tracks.length] : null;
     const voice = join(work, `${v}-voice.wav`), mix = join(work, `${v}-mix.wav`);
     // The voice: the headline at LEAD, our line at the end of the hook.
     ff(['-i', join(work, `${v}-head.wav`), '-i', join(work, `${v}-line.wav`), '-filter_complex',
       `[0]adelay=${Math.round(LEAD * 1000)}|${Math.round(LEAD * 1000)}[a];[1]adelay=${Math.round(tl.voice.lineAt * 1000)}|${Math.round(tl.voice.lineAt * 1000)}[b];`
       + `[a][b]amix=inputs=2:normalize=0,aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:${tl.total}[v]`, '-map', '[v]', voice]);
     // The music under it, ducking when the voice speaks, faded at both ends.
-    ff(['-i', voice, '-stream_loop', '-1', '-i', join(arg('music'), track), '-filter_complex',
+    if (!track) ff(['-i', voice, '-af', 'apad', '-t', String(tl.total), mix]);
+    else ff(['-i', voice, '-stream_loop', '-1', '-i', join(arg('music'), track), '-filter_complex',
       `[1]atrim=0:${tl.total},asetpts=N/SR/TB,aformat=sample_rates=44100:channel_layouts=stereo,volume=0.35,`
       + `afade=t=in:d=0.4,afade=t=out:st=${(tl.total - 1.2).toFixed(2)}:d=1.2[m];`
       + `[0]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=400[duck];`
@@ -78,7 +80,7 @@ try {
     const s = specOf(story, { desk: story.category || sec.label, photo: `/${photo}`, timeline: tl });
     const film = join(out, `${post.id}-${v}.mp4`);
     const secsMade = await draw(chrome, port, s, film, join(out, `${post.id}-${v}.jpg`), { audio: mix });
-    notes.push(`${post.id}-${v}.mp4 — voice ${v}, music “${track.replace(/\.mp3$/i, '')}” (archive.org, public domain), ${secsMade.toFixed(1)} s`);
+    notes.push(`${post.id}-${v}.mp4 — voice ${v}, ${track ? `music “${track.replace(/\.mp3$/i, '')}” (archive.org, public domain)` : 'no music'}, ${secsMade.toFixed(1)} s`);
     console.log(notes[notes.length - 1]);
   }
 } finally { await closeChrome(chrome); server.close(); }

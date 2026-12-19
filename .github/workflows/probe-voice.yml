@@ -54,15 +54,17 @@ jobs:
       # Archive, keeping only what it marks public domain or CC0
       # (automation/music-find.mjs). The owner chooses by ear.
       - name: The music
-        run: node automation/music-find.mjs work/music 3
+        run: |
+          if grep -q '^music: *none' .github/probe-voice-now; then echo "the voice alone"; exit 0; fi
+          node automation/music-find.mjs work/music 3
       # The words go to the script as arguments, never through a shell as a command.
       - name: Make the trial
         run: |
           get() { sed -n "s/^$1: *//p" .github/probe-voice-now | tail -n 1; }
-          ED="$(get edition)"; POST="$(get post)"; VOICES="$(get voices | tr -cd 'a-z_,')"
+          ED="$(get edition)"; POST="$(get post)"; VOICES="$(get voices | tr -cd 'a-z_,')"; MUSIC="$(get music | tr -cd 'a-z')"
           [ -n "$ED" ] && [ -n "$POST" ] || { echo "the request is incomplete"; exit 1; }
           node automation/voice-trial.mjs --edition "$ED" --post "$POST" \
             --model work/kokoro/kokoro.onnx --voices work/kokoro/voices.bin \
-            --names "${VOICES:-bm_george,am_michael,bm_lewis}" --music work/music
+            --names "${VOICES:-bm_george,am_michael,bm_lewis}" --music "$([ "$MUSIC" = none ] && echo none || echo work/music)"
       - name: Keep it where it can be watched
         run: automation/push-data.sh "A trial moving Reel with a voice — not on offer" "trial/voice"
