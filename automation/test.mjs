@@ -10273,6 +10273,18 @@ ok('and the word above the headline follows the desk',
     && !MO.isVideoPage('https://www.bbc.co.uk/news/articles/c804w4evprzko') && !MO.isVideoPage('https://www.thehindu.com/news/tvk-leader-says')
     && !MO.isVideoPage('not a url'));
 
+  {
+    const AIx = await import('./lib/articleimage.mjs');
+    ok('a legal site\'s picture is a graphic with its name on it, never a photograph to use',
+      AIx.isFurniture('https://www.livelaw.in/h-upload/2026/01/13/646498-madhya-pradesh-and-sc.webp')
+      && AIx.isFurniture('https://www.barandbench.com/wp-content/uploads/2026/12/sc.jpg') && AIx.isFurniture('https://verdictum.in/x/y.jpg')
+      && !AIx.isFurniture('https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/afc7/live/e5009a90.jpg')
+      && !AIx.isFurniture('https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/supreme-court-170028948-16x9_1.jpg'));
+  }
+  ok('the Reel\'s headline colours its figures only, not a year',
+    /FIGS\.has\(bareWord\(w\)\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
+    && MO.figures('Supreme Court overturns life terms in 2000 murder case').length === 0);
+
   const MD = await import('./lib/mood.mjs');
   const moods = [
     ['Ecuador floods kill 11, 12 missing amid El Nino storms', 'world', 'grief'],

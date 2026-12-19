@@ -81,9 +81,18 @@ const NO_PICTURE_OF_ITS_OWN = new RegExp([
   '/screen[-_ ]?shot[-_ ]?\\d{4}',
 ].join('|'), 'i');
 
+/* …and the newsrooms whose every picture is a graphic with their name on it:
+   the legal sites lay a photograph of the court beside a map or a face under
+   their logo ("…/madhya-pradesh-and-sc.webp", "…/pawan-khera-and-sc.webp").
+   On 2026-12-19 a Supreme Court Reel cut to LiveLaw's, logo and all; two of
+   the 194 card pictures in the kept lists had come from it too. */
+const GRAPHICS_ONLY = /(?:^|\.)(?:livelaw\.in|barandbench\.com|verdictum\.in)$/i;
+
 export function isFurniture(url) {
   const path = String(url || '').split('?')[0];
-  return FURNITURE.test(path) || NO_PICTURE_OF_ITS_OWN.test(path) || ITS_MARK_ON_IT.test(path);
+  let host = '';
+  try { host = new URL(String(url)).hostname; } catch { /* not an address: judged by its path */ }
+  return FURNITURE.test(path) || NO_PICTURE_OF_ITS_OWN.test(path) || ITS_MARK_ON_IT.test(path) || GRAPHICS_ONLY.test(host);
 }
 
 /* A picture a newsroom has put its own name on for sharing — and the same

@@ -15,7 +15,8 @@ const W = 1080, H = 1920, PAD = 72;
 const PAPER = '#F4F1EA', INK = '#16130F', RUST = '#B94D29', SOFT = 'rgba(22,19,15,0.7)';
 const SERIF = "'Newsreader'", SANS = "'Inter'", MONO = "'JetBrains Mono'";
 const PHOTO_Y = 600, PHOTO_H = 660;
-let S = null, TL = null, IMGS = [], HEAD = null;
+let S = null, TL = null, IMGS = [], HEAD = null, FIGS = new Set();
+const bareWord = w => String(w).replace(/[,.;:!?)\]”’"']+$/u, '').replace(/^[(\[“‘"']+/u, '');
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
@@ -117,7 +118,8 @@ function drawHead(t) {
   const y0 = 222 + HEAD.size;
   HEAD.lines.forEach((ws, i) => {
     let x = PAD;
-    ws.forEach(w => { ctx.fillStyle = /\d/.test(w) ? RUST : INK; ctx.fillText(w, x, y0 + i * HEAD.size * HEAD.lh); x += ctx.measureText(w + ' ').width; });
+    // Only the headline's figures in colour (lib/motion.mjs, figures) — not a year ("2000 murder case").
+    ws.forEach(w => { ctx.fillStyle = FIGS.has(bareWord(w)) ? RUST : INK; ctx.fillText(w, x, y0 + i * HEAD.size * HEAD.lh); x += ctx.measureText(w + ' ').width; });
   });
   ctx.restore();
 }
@@ -243,7 +245,7 @@ function draw(t) {
 }
 
 window.dvLoad = async (spec) => {
-  S = spec; TL = spec.timeline;
+  S = spec; TL = spec.timeline; FIGS = new Set((spec.numbers || []).map(n => String(n.n)));
   const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
   IMGS = await Promise.all((spec.photos && spec.photos.length ? spec.photos : [spec.photo]).map(load));
   const faces = ['700 40px Newsreader', '500 40px Newsreader', '700 40px Inter', '800 40px Inter', '600 40px "JetBrains Mono"'];
