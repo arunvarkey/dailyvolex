@@ -3581,7 +3581,11 @@
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ecuador floods kill 11, 12 missing amid El Nino storms”. The card carries the photograph published with the report.",
           "revised": 2,
-          "ours": "Floods in the western Ecuadorian towns of San Vicente and Manta killed at least 11 people and left 12 missing, emergency services said."
+          "ours": "Floods in the western Ecuadorian towns of San Vicente and Manta killed at least 11 people and left 12 missing, emergency services said.",
+          "moving": {
+            "at": "2026-12-19T13:39:25.442Z",
+            "made": "world-5-moving"
+          }
         },
         {
           "headline": "Russia drones turn Ukraine city into killing zone for last few citizens",
@@ -3887,6 +3891,29 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-5-moving",
+          "of": "world-5",
+          "story": "Ecuador floods kill 11, 12 missing amid El Nino storms",
+          "files": [
+            "data/editions/2026-12-19-midday/world/5/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-19-midday/world/5/moving-cover.jpg",
+          "poster": "data/editions/2026-12-19-midday/world/5/moving-cover.jpg",
+          "caption": "data/editions/2026-12-19-midday/caption-world-5-moving.txt",
+          "alts": "",
+          "seconds": 14,
+          "motion": {
+            "made": "2026-12-19T13:39:25.442Z",
+            "script": "Floods in the western Ecuadorian towns of San Vicente and Manta killed at least 11 people and left 12 missing, emergency services said.",
+            "headline": "Ecuador floods kill 11, 12 missing amid El Nino storms",
+            "figures": [
+              "11",
+              "12"
+            ]
+          }
         }
       ]
     },
@@ -5189,7 +5216,7 @@
     "Feeds that failed: ap-world: HTTP 429",
     "9 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-19T11:24:49.865Z",
+  "revisedAt": "2026-12-19T13:39:25.442Z",
   "checkedAt": "2026-12-19T11:02:26.752Z",
   "toppedAt": "2026-12-19T11:02:26.752Z"
 }
