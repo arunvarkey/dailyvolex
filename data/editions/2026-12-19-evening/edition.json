@@ -993,7 +993,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Retired DSP's son found dead at Cong MP Tariq Anwar's guest house in Patna”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Retired DSP's son found dead at Cong MP Tariq Anwar's guest house in Patna”. The card carries the photograph published with the report.",
+          "withdrawn": "Duplicate: the same story is the 13:01 breaking post"
         },
         {
           "headline": "No autoplay, personalised ads among social media curbs proposed for children",
@@ -1112,7 +1113,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “No autoplay, personalised ads among social media curbs proposed for children”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “No autoplay, personalised ads among social media curbs proposed for children”.",
+          "withdrawn": "A proposal open for comment: nothing decided"
         },
         {
           "headline": "Hopes for India coal-mine blast survivors fade as flooding hampers rescue",
@@ -1192,18 +1194,16 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRjM5d2pZa2EzMGx0LXdJM3BtUHpJT1A1YkpIMnU3ajNnTWFnOVdtRjVnWXBBbDc0RTRkVHFaR3dqQ21NOVZfUEZ4QkNHeE5WQlMzblVSc1NQMTZlWUJkbDZFbWhHTTN6eGdJX0NLbjdoQmxxQ083SDdBR0Vhc21pTW5xaDBmZFU4MDUxQmJoWHh1a3did3lOWGNiXzZ1T2dLUmpMVjBR?oc=5",
-          "summary": "Rescue teams must navigate the final stretch of the mine, where lethal gases such as methane and carbon monoxide are likely present, to reach the missing workers.",
-          "summaryFrom": "standfirst",
+          "summary": "Nearly 60 workers were initially reported missing after Sunday's explosion in Asansol in West Bengal state.",
+          "summaryFrom": "article",
           "details": [
+            "Nearly 60 workers were initially reported missing after Sunday's explosion in Asansol in West Bengal state.",
             "Rescue teams must navigate the final stretch of the mine, where lethal gases such as methane and carbon monoxide are likely present, to reach the missing workers.",
-            "Chances of reaching survivors from a coal mine explosion in eastern India dwindled on Saturday (Dec 19), as rescuers struggled through toxic gases and debris to find more than a dozen workers nearly a week after the blast that has killed 42 people.",
-            "Rescuers have recovered 41 bodies, including six on Friday, with some still being brought to the surface."
+            "\"Mine rescue teams have reached the areas where the remaining trapped workers are likely to be located,\" Eastern Coalfields Ltd (ECL) said in a statement."
           ],
           "readFrom": "CNA",
           "more": [
             [
-              "\"Mine rescue teams have reached the areas where the remaining trapped workers are likely to be located,\" Eastern Coalfields Ltd (ECL) said in a statement.",
-              "Nearly 60 workers were initially reported missing after Sunday's explosion in Asansol in West Bengal state.",
               "Relatives of the missing miners sat in groups at the mine site on Saturday, comforting one another as some broke down in tears."
             ]
           ],
@@ -1231,21 +1231,15 @@
           "tier": "notable",
           "score": 7.8,
           "addedAt": "2026-12-19T12:59:11.946Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-7.jpg",
-            "credit": "Photo: CNA",
-            "license": "publisher",
-            "pageUrl": "https://www.channelnewsasia.com/asia/india-west-bengal-coal-mine-blast-6726721",
-            "query": "(the feed)",
-            "url": "https://dam.mediacorp.sg/image/upload/s--OQLK-5Vq--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-19T033444Z_1_LYNXNPEMBI033_RTROPTP_3_INDIA-BLAST-MINE.JPG?itok=cJocZget",
-            "size": "830×468",
-            "edge": 830,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Hopes for India coal-mine blast survivors fade as flooding hampers rescue”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Hopes for India coal-mine blast survivors fade as flooding hampers rescue”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "ours": "Rescuers in Asansol are struggling through toxic gases and debris to reach more than a dozen workers still trapped after the coal mine blast that killed 42."
         }
       ],
       "posts": [
@@ -1263,39 +1257,6 @@
           "cover": "data/editions/2026-12-19-evening/india/3/slide-1.jpg",
           "alts": "data/editions/2026-12-19-evening/india/3/alt.json",
           "caption": "data/editions/2026-12-19-evening/caption-india-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-4",
-          "story": "Retired DSP's son found dead at Cong MP Tariq Anwar's guest house in Patna",
-          "files": [
-            "data/editions/2026-12-19-evening/india/4/slide-1.jpg",
-            "data/editions/2026-12-19-evening/india/4/slide-2.jpg",
-            "data/editions/2026-12-19-evening/india/4/slide-3.jpg",
-            "data/editions/2026-12-19-evening/india/4/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-19-evening/india/4/slide-1.jpg",
-          "alts": "data/editions/2026-12-19-evening/india/4/alt.json",
-          "caption": "data/editions/2026-12-19-evening/caption-india-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-5",
-          "story": "No autoplay, personalised ads among social media curbs proposed for children",
-          "files": [
-            "data/editions/2026-12-19-evening/india/5/slide-1.jpg",
-            "data/editions/2026-12-19-evening/india/5/slide-2.jpg",
-            "data/editions/2026-12-19-evening/india/5/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-19-evening/india/5/slide-1.jpg",
-          "alts": "data/editions/2026-12-19-evening/india/5/alt.json",
-          "caption": "data/editions/2026-12-19-evening/caption-india-5.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -1670,7 +1631,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US Senate will probe how Trump took US to war in Iran, senior lawmaker says”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US Senate will probe how Trump took US to war in Iran, senior lawmaker says”. The card carries the photograph published with the report.",
+          "withdrawn": "Talk: a senator says what he will do"
         }
       ],
       "posts": [
@@ -1686,23 +1648,6 @@
           "cover": "data/editions/2026-12-19-evening/world/2/slide-1.jpg",
           "alts": "data/editions/2026-12-19-evening/world/2/alt.json",
           "caption": "data/editions/2026-12-19-evening/caption-world-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-3",
-          "story": "US Senate will probe how Trump took US to war in Iran, senior lawmaker says",
-          "files": [
-            "data/editions/2026-12-19-evening/world/3/slide-1.jpg",
-            "data/editions/2026-12-19-evening/world/3/slide-2.jpg",
-            "data/editions/2026-12-19-evening/world/3/slide-3.jpg",
-            "data/editions/2026-12-19-evening/world/3/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-19-evening/world/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-19-evening/world/3/alt.json",
-          "caption": "data/editions/2026-12-19-evening/caption-world-3.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -2089,29 +2034,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “‘He reads conditions like a professor’: Irfan Pathan praises Jasprit Bumrah”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “‘He reads conditions like a professor’: Irfan Pathan praises Jasprit Bumrah”. The card carries the photograph published with the report.",
+          "withdrawn": "Talk: a former player's praise"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "sports-3",
-          "story": "‘He reads conditions like a professor’: Irfan Pathan praises Jasprit Bumrah",
-          "files": [
-            "data/editions/2026-12-19-evening/sports/3/slide-1.jpg",
-            "data/editions/2026-12-19-evening/sports/3/slide-2.jpg",
-            "data/editions/2026-12-19-evening/sports/3/slide-3.jpg",
-            "data/editions/2026-12-19-evening/sports/3/slide-4.jpg",
-            "data/editions/2026-12-19-evening/sports/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-19-evening/sports/3/slide-1.jpg",
-          "alts": "data/editions/2026-12-19-evening/sports/3/alt.json",
-          "caption": "data/editions/2026-12-19-evening/caption-sports-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "science",
@@ -2277,21 +2204,15 @@
           "tier": "notable",
           "score": 7.25,
           "addedAt": "2026-12-19T12:59:11.946Z",
-          "photo": {
-            "path": "work/photos/science/photo-science-3.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/science/wildlife/a-new-scorpion-species-has-been-discovered-in-chiles-atacama-desert-glowing-under-ultraviolet-light-the-tiny-creature-survives-at-nearly-4000-metres-in-one-of-the-worlds-driest-regions/articleshow/136846960.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-136847248,imgsize-100128.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “New scorpion species found surviving at nearly 4,000m in Chile's Atacama Desert”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “New scorpion species found surviving at nearly 4,000m in Chile's Atacama Desert”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "Researchers found a new fluorescent scorpion, Brachistosternus ascotan, living above 3,700 metres in Chile's Atacama Desert."
         }
       ],
       "posts": [
@@ -2318,16 +2239,14 @@
     "INDIA: \"Four JeM 'associates' held in Jammu & Kashmi…\" — The second card says “terrorist” — a label, not a description. It is the outlet’s word.",
     "INDIA: \"Four JeM 'associates' held in Jammu & Kashmi…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Four JeM ‘associates’ held in J&K's Pulwama; AK rifles, four ‘Chinese’ hand grenades recovered”.",
     "INDIA: no photo — no picture — the owner’s choice",
-    "INDIA: \"Retired DSP's son found dead at Cong MP Tari…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Ex-DSP’s son found dead at Congress MP Tariq Anwar’s guest house”.",
-    "INDIA: no photo — every candidate failed to download (not an image (binary/octet-stream))",
     "INDIA: also carried by U.S. News & World Report — not counted as corroboration.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
-    "SPORTS: the only picture any outlet offered is 640×400 — smaller than the card, so it will look soft.",
     "SCIENCE & HEALTH: \"New scorpion species found surviving at near…\" has only ONE newsroom behind it.",
-    "Feeds that failed: france24: answered, with no stories in it; dawn: HTTP 429; gnews-science: HTTP 429",
-    "5 of 8 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "SCIENCE & HEALTH: no photo — no picture — the owner’s choice",
+    "Feeds that failed: france24: answered, with no stories in it; dawn: HTTP 429; gnews-science: HTTP 429"
   ],
-  "revisedAt": "2026-12-19T12:24:40.642Z",
+  "revisedAt": "2026-12-19T13:25:28.360Z",
   "checkedAt": "2026-12-19T12:02:33.217Z",
   "toppedAt": "2026-12-19T12:59:11.946Z"
 }
