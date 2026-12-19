@@ -1,0 +1,3627 @@
+{
+  "id": "2026-12-19",
+  "kind": "daily",
+  "slot": "morning",
+  "builtAt": "2026-12-19T02:32:08.088Z",
+  "pool": 1989,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1989,
+    "published": 22,
+    "refused": 923,
+    "consideredNotChosen": 1044,
+    "byRule": {
+      "older than the window": {
+        "count": 458,
+        "samples": [
+          {
+            "title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Why is the US population growing at its lowest rate in history?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Two catchy songs, one familiar tune and a $10m dispute",
+            "source": "BBC News"
+          },
+          {
+            "title": "Egypt to train new police force in Gaza after deal with Trump’s Board of Peace",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Museveni’s son calls for repeal of Uganda’s draconian anti-gay laws",
+            "source": "The Guardian"
+          },
+          {
+            "title": "UK diplomats call for release of UN report on UAE’s role in Sudan civil war",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Survivors struggle to find help as sexual violence surges in DRC, doctors report",
+            "source": "The Guardian"
+          },
+          {
+            "title": "ICC seeks arrest of two Venezuelan officials for crimes against humanity",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 276,
+        "samples": [
+          {
+            "title": "UN peacekeepers to phase out Lebanon withdrawal over next year",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump administration blacklists Megaspeed unit",
+            "source": "Reuters"
+          },
+          {
+            "title": "Portugal fast-tracks entry of skilled migrants, investors as labour shortages bite",
+            "source": "Reuters"
+          },
+          {
+            "title": "US designates nihilist group Maniac Murder Cult a foreign terrorist organization",
+            "source": "Reuters"
+          },
+          {
+            "title": "Bitcoin likely to remain subdued next year after a painful 2026",
+            "source": "Reuters"
+          },
+          {
+            "title": "‘Bibles, babies, borders and bullets': Hegseth’s campaign-style speech at AmericaFest",
+            "source": "AP News"
+          },
+          {
+            "title": "Photos from the Brooklyn funeral of Chinese chef Liang Jiecai",
+            "source": "AP News"
+          },
+          {
+            "title": "Good news for most natural gas users in the winter fuels outlook, less so for oil and electricity",
+            "source": "AP News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 72,
+        "samples": [
+          {
+            "title": "UN to pick caretaker chief after no deal on secretary-general, diplomat says",
+            "source": "Reuters"
+          },
+          {
+            "title": "Stocks close higher for third day but Micron weighs on chip rally",
+            "source": "Reuters"
+          },
+          {
+            "title": "Iran-backed Houthi rebels say an airstrike in Yemen killed 2 children, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "US stocks rally to the finish of their best 3-day stretch since two Aprils ago",
+            "source": "AP News"
+          },
+          {
+            "title": "What to know about Elizabeth Holmes and her fight to get her fraud conviction thrown out",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: Tehran accuses US of arming dissidents, seizes weapons",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Cuba’s GDP collapses, US imposes new sanctions: What we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "UK politics: ‘I sent 10-year plan to the king in advance,’ says Burnham – as it happened",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 45,
+        "samples": [
+          {
+            "title": "Jeffrey Epstein",
+            "source": "AP News"
+          },
+          {
+            "title": "Reuters World News Summary",
+            "source": "Devdiscourse"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "A very cultural Christmas",
+            "source": "France 24"
+          },
+          {
+            "title": "Poet's Corner",
+            "source": "Dawn"
+          },
+          {
+            "title": "Pakistan beat Spain",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 22,
+        "samples": [
+          {
+            "title": "Will detect, deport every infiltrator from country, delete their names from voter lists: Amit Shah",
+            "source": "The Hindu"
+          },
+          {
+            "title": "‘Will detect, delete and deport every infiltrator’, says Amit Shah at Hindu Congress",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Detect, delete, deport: Amit Shah's message to parties opposing infiltrator drive",
+            "source": "India Today"
+          },
+          {
+            "title": "'Detect, delete and deport': Shah says policy will be pursued irrespective of opposition",
+            "source": "The New Indian Express"
+          },
+          {
+            "title": "Will detect, deport every infiltrator from country, delete their names from voter lists: Amit Shah",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "T.N. govt invites applications for Child Welfare Committee posts in three districts",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India aims to achieve 100 gigawatts of nuclear power capacity by 2047, says PM Modi at G20 Leaders’ Summit",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Prime Minister Shri Narendra Modi Inaugurates SEMICON India 2026; Unveils India’s Ambitious Roadmap for Transition to Semicon 2.0, with Expanded Support for Design, Manufacturing, Packaging, R&D and Talent Development",
+            "source": "Press Information Bureau"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "US soldier Van Dyke convicted of wire fraud over Polymarket bets on Maduro raid",
+            "source": "Mint"
+          },
+          {
+            "title": "UnitedHealthcare CEO murder: Luigi Mangione gets more than 35 years in prison for killing Brian Thompson",
+            "source": "Mint"
+          },
+          {
+            "title": "Mangione Says He Is ‘So Sorry’ for Shooting Brian Thompson",
+            "source": "Mint"
+          },
+          {
+            "title": "New US Sanctions Target Cuba’s Reliance on Chinese Solar Panels",
+            "source": "Mint"
+          },
+          {
+            "title": "Thompson’s Last Words to Family Before Murder: ‘I Love You Guys’",
+            "source": "Mint"
+          },
+          {
+            "title": "No autoplay, infinite scroll or algorithmic feeds: What NCPCR proposes for children's social media accounts",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is KM Nataraj? SC Collegium recommends Additional Solicitor General for elevation as apex court judge",
+            "source": "Mint"
+          },
+          {
+            "title": "India takes the first step to unhook kids from social media, opens talks",
+            "source": "Mint"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "Analysis: Republican loyalty to Trump in Congress suddenly comes crashing down",
+            "source": "BBC News"
+          },
+          {
+            "title": "What Sara Duterte's ouster means for Philippine politics",
+            "source": "DW"
+          },
+          {
+            "title": "Webinar 3 - Rethinking research security in Europe: From controls to capabilities",
+            "source": "Science|Business"
+          },
+          {
+            "title": "Towards engineering and understanding biomolecular systems",
+            "source": "Nature"
+          },
+          {
+            "title": "When should you really start focusing on heart health? As soon as possible.",
+            "source": "Harvard Gazette"
+          },
+          {
+            "title": "Column | 5 easy, science-backed ways to improve your health without dieting",
+            "source": "The Washington Post"
+          },
+          {
+            "title": "Voula should deliver in the Calcutta Oaks",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Flautist Shashank on why instrumental music should not be denied its rightful place",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "Guardian publishes US government records on RFK Jr’s trip to Samoa",
+            "source": "The Guardian"
+          },
+          {
+            "title": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+            "source": "NDTV"
+          },
+          {
+            "title": "FRANCE 24 speaks to Prajakta Koli on the end of 'Emily in Paris'",
+            "source": "France 24"
+          },
+          {
+            "title": "LiveLaw Daily | Pawan Khera | Mehul Choksi | Sambhal Mosque | Bilkis Bano | West Bengal & More",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Customers are bringing their own AI. Are telcos ready? — New TelcoTitans research",
+            "source": "Telco Titans"
+          },
+          {
+            "title": "VCU Health co-leads transplant symposium with surgeons in South Korea",
+            "source": "VCU Health"
+          },
+          {
+            "title": "The Hindu Lit For Life 2027 promises a feast of ideas and conversations",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Girlfriend will help choose my new eyes, says blind BBC journalist after surgery",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "Archaeologists excavating a former milk bottling plant in Fenstanton, Cambridgeshire, found the 1,700-yea",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Alice Huang resurfaces in Shanghai, trying to rebuild business empire; barred from leaving China - report",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Patrick and Brittany Mahomes' growing multi-million dollar business portfolio faces a new question: Can t",
+            "source": "The Times of India"
+          },
+          {
+            "title": "‘A period to assess’: Mohammed Siraj in World Cup plans, Ishan Kishan gets No. 4 backing as India continu",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Little bit of understanding': Ben Stokes on players leaving IPL as Mark Wood flags growing threat from r",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Avengers: Doomsday' hit by 1.077 million ticket refunds in China as box office estimates fall by nearly",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Shah Rukh Khan holds Gauri Khan’s hand as they arrive with Suhana, Aishwarya Rai Bachchan stuns in pink b",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Balaji office firing: Akshay Kumar's film changes shooting location, Ajay Devgn's 'Chauhaan' schedule del",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Lame-duck Trump? 98-1 Senate vote deals POTUS a shock; what's next for Epstein files",
+            "source": "Times of India"
+          },
+          {
+            "title": "NCPCR’s proposed social media curbs could hit creators’ reach, earnings",
+            "source": "Mint"
+          },
+          {
+            "title": "Multibagger IPOs: 11 stocks deliver up to 200% gains in 2026; do you own any?",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Positive Breakout: These 5 stocks closed above their 200-DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Senate passes 5-year farm bill to shore up food and agriculture support and Trump says he'll sign it",
+            "source": "AP News"
+          },
+          {
+            "title": "Attempt to widen eligibility of Australia’s PBS subsidy for weight loss drug Wegovy rejected",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Did Kareena Kapoor Ignore Karan Johar At School Event? Video Goes Viral Amid Sara-Ibrahim's Koffee With Karan Controversy",
+            "source": "NDTV"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 22,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 8,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 19,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 1,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 7,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 23,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 21,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Uncle, nephew among three shot dead in Bihar’s Vaishali, gang rivalry suspected",
+          "display": "Uncle, nephew among three shot dead in Bihar’s Vaishali, gang rivalry suspected",
+          "original": "Uncle, nephew among three shot dead in Bihar’s Vaishali, gang rivalry suspected",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Uncle, nephew among three shot dead in Bihar’s Vaishali, gang rivalry suspected",
+                "link": "https://www.thehindu.com/news/national/bihar/uncle-nephew-among-three-shot-dead-in-bihars-vaishali/article71833936.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Uncle, nephew among three shot dead in Bihar's Vaishali, gang rivalry suspected",
+                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSHl3eWlyaXgxLUY4T3VYWWZBTjB6anMtMWkyMjhmODIxamZoUDRzWUlJQjljUWlaZDN2N2FDemtqNjJxdVpLcGNVNmN2RzlBQ3RVaWZDVEY3TERnY2NidERyZHJTZWJzNjY5TDk2TmNoSF82T0g2RUZzV0p3WUNKMDV5SzJlMUpSZFA3bHRHS0tVYi1JMmNlY0g4N2ExemxYTnZEZzJMeHlNWlQ2M21xb3Y0RlNHN21SdGFScjFTeWdlZw?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV",
+                "title": "Uncle, Nephew Among Three Shot Dead In Bihar, Gang Rivalry Suspected",
+                "link": "https://www.ndtv.com/india-news/uncle-nephew-among-three-shot-dead-in-bihar-gang-rivalry-suspected-12485218#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The Hindu and Press Trust of India carry the same sentence word for word — probably one agency report, so that is one source, not 2."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Press Trust of India · NDTV",
+          "sourceNames": [
+            "Press Trust of India",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "The Hindu"
+          ],
+          "owners": [
+            "PTI (newspaper cooperative)",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/bihar/uncle-nephew-among-three-shot-dead-in-bihars-vaishali/article71833936.ece",
+          "summary": "Three people, including a man and his nephew, were killed in Bihar's Vaishali district after assailants opened fire on them, police said on Saturday.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Three people, including a man and his nephew, were killed in Bihar's Vaishali district after assailants opened fire on them, police said on Saturday.",
+            "The deceased has been identified as Bipin Singh, his nephew Prince and the latter’s friend Udit.",
+            "The incident occurred late on Friday (December 18, 2026) at Sihma Kalyan village under the jurisdiction of Bhagwanpur police station."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Talking to reporters, Deputy Inspector General (Tirhut Range) Chandan Kushwaha said, “According to villagers, the incident took place outside Singh’s residence when five to six armed men allegedly arrived on two motorcycles and opened fire at the three men”.",
+              "According to locals, Prince and Udit were residents of Patahi in neighbouring Muzaffarpur district.",
+              "Police recovered several empty cartridges from the spot, indicating that multiple rounds were fired during the incident."
+            ],
+            [
+              "Preliminary investigation suggested that the shootout was triggered by rivalry between two criminal gangs, leading to an exchange of fire.",
+              "A forensic team has been deployed at the spot to collect evidence, the DIG said, adding that police were working to identify and arrest all those involved in the incident at the earliest.",
+              "The exact circumstances leading to the shootout are yet to be ascertained."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/8wqdx0/article71833938.ece/alternates/LANDSCAPE_1200/iStock-1423240018%201.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/bihar/uncle-nephew-among-three-shot-dead-in-bihars-vaishali/article71833936.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/8wqdx0/article71833938.ece/alternates/LANDSCAPE_1200/iStock-1423240018%201.jpg"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/uncle-nephew-among-three-shot-dead-in-bihar-gang-rivalry-suspected-12485218#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2024-04/vibjri6g_delhi-police-generic_625x300_25_April_24.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaG1SQk8yVy1FM2V2aHE2TWdHbVRYUkpjMW4wZV9xajh4M1pUVlBiTjR3V0dDenNuRV9QSkVfU21YTjlPMzE1VDlYS1ZoeTN0VFVtYm1PN2tCQ0k2djNHMnltY3FXS1duM2FURnBVUl9DeEhfRHp1eHViR0tkZ3hjUnhTbGdYelg5TVZSZ0E4V1BTcHVIQlhJNm9CbXZ4U2hGY0FrV2diejNGbDDSAbMBQVVfeXFMTkdqSjVxOUR1dklPWDcyVWpOdko2SWZ5clRCUldwTUNmUEZiai14Z3lNdzkxNUZPUnlHV3NqM0ZFbGxmTUdzUG1VUTU2aUpSS1ZHQVU1ZF9qN05VSXpIMXgyTm1fdkQzTGlJOTRJOWxkQlV6MElxZ1o0cGdYVkVQSFhFUkFLMExDQ2tPUlVJaUZtTHpyN21xcmQ1NWF5Q1hZYXBlUEFVb0h5c1JpUThYUWs2Nkk?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSHl3eWlyaXgxLUY4T3VYWWZBTjB6anMtMWkyMjhmODIxamZoUDRzWUlJQjljUWlaZDN2N2FDemtqNjJxdVpLcGNVNmN2RzlBQ3RVaWZDVEY3TERnY2NidERyZHJTZWJzNjY5TDk2TmNoSF82T0g2RUZzV0p3WUNKMDV5SzJlMUpSZFA3bHRHS0tVYi1JMmNlY0g4N2ExemxYTnZEZzJMeHlNWlQ2M21xb3Y0RlNHN21SdGFScjFTeWdlZw?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-19T02:06:21.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 16.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/bihar/uncle-nephew-among-three-shot-dead-in-bihars-vaishali/article71833936.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/8wqdx0/article71833938.ece/alternates/LANDSCAPE_1200/iStock-1423240018%201.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Uncle, nephew among three shot dead in Bihar’s Vaishali, gang rivalry suspected”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "‘Avengers: Doomsday’ Cast: All the Deaths and Who Survives for ‘Secret Wars’",
+          "display": "‘Avengers: Doomsday’ Cast: All the Deaths and Who Survives for ‘Secret Wars’",
+          "original": "‘Avengers: Doomsday’ Cast: All the Deaths and Who Survives for ‘Secret Wars’",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Variety",
+                "title": "‘Avengers: Doomsday’ Cast: All the Deaths and Who Survives for ‘Secret Wars’",
+                "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB3YktrX1BPM212RDZmcUhvRm1mYWRHaE1peDkzUjRuNDdvbnlydnhQWTg4WklCOFphNjNhZDQ0VWpka1pwQmdOdlJhcWFQcjFVUUR0MmJTQlhfYms4Zk13eXNmMDZGTFFrdzVScmdvd2VMWElfZ1R2bA?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Los Angeles Times",
+                "title": "How the ‘Avengers: Doomsday’ post-credits scene sets up ‘Avengers: Secret Wars’",
+                "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWEdiM2M1aS1aTjJqekVIN2haTmNXemNHZ1dtU1BsZ05sZ04xNmhDMWloY2YxVlRXZUh4YWVaMWxYT0dQS3lsUUdoRWlwTUlpcDJyZEQ2Q1pKc2RTQVVVemxoRFpsRWFxckFWRktSZDF5LXdoU0hwQWxuVm93SWFZdDZfb2JQY1ktQVNvUWFWRVRKY1lEQ2p3SWx0ZUFMZ2RQM2RzTC1rWjFQTWtYaU0tb0R4M25YaU12ckJ5SWVUa0hVektoZDRuc3RtSQ?oc=5",
+                "owner": "Patrick Soon-Shiong",
+                "funding": "commercial",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Los Angeles Times · Variety",
+          "sourceNames": [
+            "Los Angeles Times",
+            "Variety"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Patrick Soon-Shiong"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "US"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB3YktrX1BPM212RDZmcUhvRm1mYWRHaE1peDkzUjRuNDdvbnlydnhQWTg4WklCOFphNjNhZDQ0VWpka1pwQmdOdlJhcWFQcjFVUUR0MmJTQlhfYms4Zk13eXNmMDZGTFFrdzVScmdvd2VMWElfZ1R2bA?oc=5",
+          "summary": "The 'Avengers: Doomsday' deaths include Thor, Ant-Man, Loki, Cyclops and Beast dead.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The 'Avengers: Doomsday' deaths include Thor, Ant-Man, Loki, Cyclops and Beast dead.",
+            "“Avengers: Doomsday” raises the death tolls significantly from “Infinity War” and “Endgame.”",
+            "As always, death isn’t permanent in the MCU, but some of these fatalities in “Doomsday” sure look hard to recover from."
+          ],
+          "readFrom": "Variety",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWEdiM2M1aS1aTjJqekVIN2haTmNXemNHZ1dtU1BsZ05sZ04xNmhDMWloY2YxVlRXZUh4YWVaMWxYT0dQS3lsUUdoRWlwTUlpcDJyZEQ2Q1pKc2RTQVVVemxoRFpsRWFxckFWRktSZDF5LXdoU0hwQWxuVm93SWFZdDZfb2JQY1ktQVNvUWFWRVRKY1lEQ2p3SWx0ZUFMZ2RQM2RzTC1rWjFQTWtYaU0tb0R4M25YaU12ckJ5SWVUa0hVektoZDRuc3RtSQ?oc=5",
+              "source": "Los Angeles Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB3YktrX1BPM212RDZmcUhvRm1mYWRHaE1peDkzUjRuNDdvbnlydnhQWTg4WklCOFphNjNhZDQ0VWpka1pwQmdOdlJhcWFQcjFVUUR0MmJTQlhfYms4Zk13eXNmMDZGTFFrdzVScmdvd2VMWElfZ1R2bA?oc=5",
+              "source": "Variety",
+              "feedImage": null,
+              "article": "https://variety.com/lists/avengers-doomsday-cast-deaths-thor-ant-man/"
+            }
+          ],
+          "published": "2026-12-18T05:44:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 14.075,
+          "articlePhotoError": "Los Angeles Times: the article declares no picture; Variety: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Avengers: Doomsday’ Cast: All the Deaths and Who Survives for ‘Secret Wars’”."
+        },
+        {
+          "headline": "Two Indian companies, their three officials target of U.S. Iran-related sanctions",
+          "display": "Two Indian companies, their three officials target of U.S. Iran-related sanctions",
+          "original": "Two Indian companies, their three officials target of U.S. Iran-related sanctions",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Two Indian companies, their three officials target of U.S. Iran-related sanctions",
+                "link": "https://www.thehindu.com/news/national/two-indian-companies-their-three-officials-target-us-iran-related-sanctions/article71833921.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Two Indian companies, three officials sanctioned by US over trade in Iran petroleum products",
+                "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQTVBGYmJTd1RGdWctX0NuSm9ISFVoTUNrY2ZsUEtJYldURlhyX0dIVFZyQUpQNmNreWUtMkhKR3QwRGNXU0YzSGtIRl9LNFc3bVF6SlgzU2hHNjBrRjZKaW1ndmlwS2xuSnViQ2phVHhqb1JlS3hzYUdlelhYZHd6dUJvT1RrLTlVWGRJUlhWMHdkTnFOc3hwSG1DVllFOXEtNS1MVU5kMHdLWmpqUXFRckoxYXZTTHRST1NZY2RlNE4tdVJvSUdwOU1VbU1EUzBjR2FCeV9WcTVKaU9WY0J6a3ViUEhOeVBLN0HSAe8BQVVfeXFMT3U3eFFoVkdJTTRLSFA4VlhfZW5odklXUGxNTkllVFA5eWRxajk1UjlBaTl6V1h6QXc1SlQ0TnlLUEhQeXBia1NIRTltbzZTYklQbmxycWVFVkZ1TUtHc1FVb1pYOTBwbkxsUU1mZXJyc2JsWURtZzhUOU1JVHBkT1NZaEZoVHRLRjVCeDUzYkhkM09lajJsWkgtNndUTzBuTk10NGx1SUFVMjNDdzRqSC1oZ3ZWSHp0VmdjMGJuWTc0cFFNNVNTZFk2cUJaZldCbzR5eEpxUno3MG1DN0JOczNPdnNaOXRudTA0U2FoNFU?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · The Hindu",
+          "sourceNames": [
+            "Hindustan Times",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/two-indian-companies-their-three-officials-target-us-iran-related-sanctions/article71833921.ece",
+          "summary": "U.S. sanctions two Indian firms and executives for facilitating Iranian petroleum trade under Operation Economic Outcast.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "U.S. sanctions two Indian firms and executives for facilitating Iranian petroleum trade under Operation Economic Outcast.",
+            "The U.S. has imposed sanctions on an India-based customs broker and a shipping agent and associated officials for facilitating trade in Iranian petroleum products."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Mumbai-based customs broker U.M. Khona and Co. and its principal executive officers Harsh Jayant Lapsia and Jayant Laxmichand Lapsia, have been sanctioned for facilitating the import of multiple shipments of Iranian-origin petrochemical products into India, the State Department said.",
+              "The OFAC also issued a general license authorising the wind-down of transactions involving newly sanctioned Mumbai-based U.M. Khona and Co."
+            ],
+            [
+              "Friday’s actions also targeted companies based in Iran, Türkiye, China, Pakistan, Oman and the United Arab Emirates."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/scw797/article70705887.ece/alternates/LANDSCAPE_1200/2026-03-04T201557Z_1941821930_RC20XJASPAZ7_RTRMADP_3_IRAN-CRISIS-OIL-PRICES.JPG",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQTVBGYmJTd1RGdWctX0NuSm9ISFVoTUNrY2ZsUEtJYldURlhyX0dIVFZyQUpQNmNreWUtMkhKR3QwRGNXU0YzSGtIRl9LNFc3bVF6SlgzU2hHNjBrRjZKaW1ndmlwS2xuSnViQ2phVHhqb1JlS3hzYUdlelhYZHd6dUJvT1RrLTlVWGRJUlhWMHdkTnFOc3hwSG1DVllFOXEtNS1MVU5kMHdLWmpqUXFRckoxYXZTTHRST1NZY2RlNE4tdVJvSUdwOU1VbU1EUzBjR2FCeV9WcTVKaU9WY0J6a3ViUEhOeVBLN0HSAe8BQVVfeXFMT3U3eFFoVkdJTTRLSFA4VlhfZW5odklXUGxNTkllVFA5eWRxajk1UjlBaTl6V1h6QXc1SlQ0TnlLUEhQeXBia1NIRTltbzZTYklQbmxycWVFVkZ1TUtHc1FVb1pYOTBwbkxsUU1mZXJyc2JsWURtZzhUOU1JVHBkT1NZaEZoVHRLRjVCeDUzYkhkM09lajJsWkgtNndUTzBuTk10NGx1SUFVMjNDdzRqSC1oZ3ZWSHp0VmdjMGJuWTc0cFFNNVNTZFk2cUJaZldCbzR5eEpxUno3MG1DN0JOczNPdnNaOXRudTA0U2FoNFU?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/news/national/two-indian-companies-their-three-officials-target-us-iran-related-sanctions/article71833921.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/scw797/article70705887.ece/alternates/LANDSCAPE_1200/2026-03-04T201557Z_1941821930_RC20XJASPAZ7_RTRMADP_3_IRAN-CRISIS-OIL-PRICES.JPG"
+            }
+          ],
+          "published": "2026-12-19T01:26:23.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 12.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/two-indian-companies-their-three-officials-target-us-iran-related-sanctions/article71833921.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/scw797/article70705887.ece/alternates/LANDSCAPE_1200/2026-03-04T201557Z_1941821930_RC20XJASPAZ7_RTRMADP_3_IRAN-CRISIS-OIL-PRICES.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two Indian companies, their three officials target of U.S. Iran-related sanctions”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Indian Navy, Mauritius seize 360 kg of crystal meth worth over Rs 500 crore",
+          "display": "Indian Navy, Mauritius seize 360 kg of crystal meth worth over Rs 500 crore",
+          "original": "Indian Navy, Mauritius seize 360 kg of crystal meth worth over Rs 500 crore",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Indian Navy, Mauritius seize 360 kg of crystal meth worth over Rs 500 crore",
+                "link": "https://timesofindia.indiatimes.com/india/indian-mauritius-seize-360kg-of-drugs-worth-rs-500cr-at-sea-9-pak-iranian-nationals-caught-pm-ramgoolam-calls-op-historic-haul/articleshow/136860372.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "Indian Navy Leads Mauritius To Its Biggest Crystal Meth Bust: 4 Pakistani Nationals Among 9 Held",
+                "link": "https://www.news18.com/world/record-rs-5-4-billion-crystal-meth-bust-4-pakistani-nationals-among-9-held-by-indian-navy-mauritius-coast-guard-ws-klr-10473689.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · News18",
+          "sourceNames": [
+            "Times of India",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "says how many people it happened to",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://timesofindia.indiatimes.com/india/indian-mauritius-seize-360kg-of-drugs-worth-rs-500cr-at-sea-9-pak-iranian-nationals-caught-pm-ramgoolam-calls-op-historic-haul/articleshow/136860372.cms",
+          "summary": "PM Ramgoolam praised Indian Navy's \"decisive role\" in the joint operation, which intercepted a vessel carrying 5 Iranian and 4 Pak nationals about 450 nautical miles off Mauritius.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "PM Ramgoolam praised Indian Navy's \"decisive role\" in the joint operation, which intercepted a vessel carrying 5 Iranian and 4 Pak nationals about 450 nautical miles off Mauritius.",
+            "With help from the Indian Navy, Mauritius has made its largest-ever drug seizure at sea.",
+            "Authorities recovered about 360 kg of a substance suspected to be crystalline methamphetamine (crystal meth), with an estimated street value of MUR 5.4 billion."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "Mauritian Prime Minister Dr Navin Ramgoolam announced the seizure in the National Assembly on Friday.",
+              "According to a press release from his office, the drugs were seized on December 16 in a joint operation by the Mauritius National Coast Guard (NCG) and the Indian Navy.",
+              "On December 11, Mauritius Police received reliable intelligence that a large drug shipment would be transferred at sea."
+            ],
+            [
+              "The shipment was believed to have come from the Middle East and to be headed for Mauritius.",
+              "Port Louis then asked the High Commission of India for help.",
+              "India sent a warship and a long-range maritime patrol aircraft."
+            ]
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136860482,imgsize-171724.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/india/indian-mauritius-seize-360kg-of-drugs-worth-rs-500cr-at-sea-9-pak-iranian-nationals-caught-pm-ramgoolam-calls-op-historic-haul/articleshow/136860372.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136860482,imgsize-171724.cms"
+            },
+            {
+              "link": "https://www.news18.com/india/indian-navy-helps-mauritius-seize-360-kg-of-crystal-meth-in-its-biggest-ever-drug-bust-at-sea-10473680.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/09/Crystal-meth-2026-09-4c48b68aa8c93835b48c4bb7bed049fe-1200x800.jpg"
+            },
+            {
+              "link": "https://www.news18.com/world/record-rs-5-4-billion-crystal-meth-bust-4-pakistani-nationals-among-9-held-by-indian-navy-mauritius-coast-guard-ws-klr-10473689.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/09/Crystal-meth-2026-09-4c48b68aa8c93835b48c4bb7bed049fe-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-18T17:52:21.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/indian-mauritius-seize-360kg-of-drugs-worth-rs-500cr-at-sea-9-pak-iranian-nationals-caught-pm-ramgoolam-calls-op-historic-haul/articleshow/136860372.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136860482,imgsize-171724.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Indian Navy, Mauritius seize 360 kg of crystal meth worth over Rs 500 crore”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Supreme Court overturns life terms in 2000 murder case over procedural lapses",
+          "display": "Supreme Court overturns life terms in 2000 murder case over procedural lapses",
+          "original": "Supreme Court overturns life terms in 2000 murder case over procedural lapses",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Supreme Court overturns life terms in 2000 murder case over procedural lapses",
+                "link": "https://www.indiatoday.in/india/law-news/story/supreme-court-overturns-2000-murder-convictions-section-313-lapses-ptag-3064381-2026-12-19?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "LiveLaw",
+                "title": "After Mix-Up Of Murder Case Records, Supreme Court Directs MP DGP To Put Checks Against Probe Lapses",
+                "link": "https://www.livelaw.in/top-stories/after-mix-up-of-murder-case-records-supreme-court-directs-mp-dgp-to-put-checks-against-probe-lapses-563303",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · LiveLaw",
+          "sourceNames": [
+            "India Today",
+            "LiveLaw"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "LiveLaw Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.indiatoday.in/india/law-news/story/supreme-court-overturns-2000-murder-convictions-section-313-lapses-ptag-3064381-2026-12-19?utm_source=rss",
+          "summary": "The system is not working, the Court said, describing the case as showing \"incompetence from top to bottom\".",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The system is not working, the Court said, describing the case as showing \"incompetence from top to bottom\".",
+            "The Supreme Court on Friday directed Madhya Pradesh Director General of Police Kailash Makwana to file within two week a detailed affidavit explaining measures proposed to ensure that lapses in police investigation are detected by senior police officers."
+          ],
+          "readFrom": "LiveLaw",
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/supreme-court-170028948-16x9_1.jpg?VersionId=1Fvx7OjZJYwt8IkjbvaYegF9X9zIoX01",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/law-news/story/supreme-court-overturns-2000-murder-convictions-section-313-lapses-ptag-3064381-2026-12-19?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/supreme-court-170028948-16x9_1.jpg?VersionId=1Fvx7OjZJYwt8IkjbvaYegF9X9zIoX01"
+            },
+            {
+              "link": "https://www.livelaw.in/top-stories/after-mix-up-of-murder-case-records-supreme-court-directs-mp-dgp-to-put-checks-against-probe-lapses-563303",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2026/01/13/646498-750x450632865-750x450619373-750x450617536-madhya-pradesh-and-sc.webp"
+            }
+          ],
+          "published": "2026-12-18T21:05:03.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.7,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/law-news/story/supreme-court-overturns-2000-murder-convictions-section-313-lapses-ptag-3064381-2026-12-19?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/supreme-court-170028948-16x9_1.jpg?VersionId=1Fvx7OjZJYwt8IkjbvaYegF9X9zIoX01",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court overturns life terms in 2000 murder case over procedural lapses”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Mithi River scam: Dino Morea denies role in BMC contracts; actor not named accused in ED chargesheet",
+          "display": "Mithi River scam: Dino Morea denies role in BMC contracts; actor not named accused in ED chargesheet",
+          "original": "Mithi River scam: Dino Morea denies role in BMC contracts; actor not named accused in ED chargesheet",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Press Trust of India",
+                "title": "Mithi River scam: Dino Morea denies role in BMC contracts; actor not named accused in ED chargesheet",
+                "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOXzFMeTF4aVVEYmxwUkVZWUVxakhIV1N4UzdDZ04xR1UtWkVNS3k4YWE0X3NUX2YxUm54Z25NZUNwbW1US1p2YnhhWElPVEppNnVIdElxMW05T3BkMTI2WGxVZnN4NTJNMkdBYW5nYmVNdHdjZWNqV0JuX0ZiOGZ0RFczZThJSWxPUkYtWEZSd3Q0RTF1RzZXd0R0cFZDQzVKaXM4SUpkZUpVLWFJcUZyUHBmdDhRYWF0SHRBYUF0TDl1a2pzVE9IVkZVWW9acW5pcjFIeEFhSF81UmJfdXRlaUl3NE03UQ?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Dino Morea not named in ED's Mithi River scam chargesheet, links to accused flagged",
+                "link": "https://www.indiatoday.in/india/story/mithi-river-scam-chargesheet-dino-morea-not-accused-ed-flags-ketan-kadam-links-3064556-2026-12-18?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · Press Trust of India",
+          "sourceNames": [
+            "India Today",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "those in power, questioned"
+          ],
+          "beatPick": true,
+          "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOXzFMeTF4aVVEYmxwUkVZWUVxakhIV1N4UzdDZ04xR1UtWkVNS3k4YWE0X3NUX2YxUm54Z25NZUNwbW1US1p2YnhhWElPVEppNnVIdElxMW05T3BkMTI2WGxVZnN4NTJNMkdBYW5nYmVNdHdjZWNqV0JuX0ZiOGZ0RFczZThJSWxPUkYtWEZSd3Q0RTF1RzZXd0R0cFZDQzVKaXM4SUpkZUpVLWFJcUZyUHBmdDhRYWF0SHRBYUF0TDl1a2pzVE9IVkZVWW9acW5pcjFIeEFhSF81UmJfdXRlaUl3NE03UQ?oc=5",
+          "summary": "Morea told the ED that he had asked his younger brother, Santino, to become a director in UBO Ridez Pvt Ltd, a company associated with Kadam.",
+          "summaryFrom": "article",
+          "details": [
+            "Morea told the ED that he had asked his younger brother, Santino, to become a director in UBO Ridez Pvt Ltd, a company associated with Kadam.",
+            "The actor denied having any knowledge of Brihanmumbai Municipal Corporation (BMC) contracts or influencing civic officials to secure them.",
+            "The ED recorded Morea's statements on two occasions during the investigation and included them in its chargesheet, recently filed before a special Prevention of Money Laundering Act (PMLA) court in Mumbai."
+          ],
+          "readFrom": "India Today",
+          "more": [
+            [
+              "The chargesheet names seven accused, including a BMC assistant engineer, two businessmen and three companies.",
+              "According to his statements, Morea first met Kadam around 2000.",
+              "After horse-drawn carriages were banned in Mumbai around 2017, Kadam proposed launching electric four-wheelers modelled on traditional horse carriages through UBO Ridez."
+            ],
+            [
+              "Morea said he found the concept innovative and expressed interest in the venture, but was occupied with commitments related to his production house and acting career.",
+              "He told investigators that he nominated Santino as a director alongside Kadam's wife, Punita Kadam, because his brother was not earning an income at the time.",
+              "Morea said he had agreed to promote the venture through his social media platforms and personal networks, while Kadam handled funding, procurement, daily operations and financial affairs."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/story/mithi-river-scam-chargesheet-dino-morea-not-accused-ed-flags-ketan-kadam-links-3064556-2026-12-18?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/dino-morea-mithi-river-scam-case-025709650-16x9.jpeg?VersionId=UJJstL6HqwTimsTYmB40OFkby4hg_Z8T"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOXzFMeTF4aVVEYmxwUkVZWUVxakhIV1N4UzdDZ04xR1UtWkVNS3k4YWE0X3NUX2YxUm54Z25NZUNwbW1US1p2YnhhWElPVEppNnVIdElxMW05T3BkMTI2WGxVZnN4NTJNMkdBYW5nYmVNdHdjZWNqV0JuX0ZiOGZ0RFczZThJSWxPUkYtWEZSd3Q0RTF1RzZXd0R0cFZDQzVKaXM4SUpkZUpVLWFJcUZyUHBmdDhRYWF0SHRBYUF0TDl1a2pzVE9IVkZVWW9acW5pcjFIeEFhSF81UmJfdXRlaUl3NE03UQ?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null,
+              "article": "https://www.ptinews.com/story/entertainment/mithi-river-scam-dino-morea-denies-role-in-bmc-contracts;-actor-not-named-accused-in-ed-chargesheet/4371209"
+            }
+          ],
+          "published": "2026-12-18T19:41:15.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.05,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/mithi-river-scam-chargesheet-dino-morea-not-accused-ed-flags-ketan-kadam-links-3064556-2026-12-18?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/dino-morea-mithi-river-scam-case-025709650-16x9.jpeg?VersionId=UJJstL6HqwTimsTYmB40OFkby4hg_Z8T",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mithi River scam: Dino Morea denies role in BMC contracts; actor not named accused in ED chargesheet”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Firing at Ekta Kapoor's office: Third accused arrested, sent to police custody till December 21",
+          "display": "Firing at Ekta Kapoor's office: Third accused arrested, sent to police custody till December 21",
+          "original": "Firing at Ekta Kapoor's office: Third accused arrested, sent to police custody till December 21",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Firing at Ekta Kapoor's office: Third accused arrested, sent to police custody till December 21",
+                "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/firing-at-ekta-kapoors-office-third-accused-arrested-sent-to-crime-branch-custody-till-december-21/articleshow/136856239.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Firing outside Balaji Telefilms office: Accused who did recce remanded in police custody till Dec 21",
+                "link": "https://www.hindustantimes.com/india-news/firing-outside-ekta-kapoors-balaji-telefilms-office-accused-who-did-recce-remanded-in-police-custody-till-dec-21-101797590392314.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Times of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account",
+            "it happened where the readers are"
+          ],
+          "sharePick": true,
+          "passOn": true,
+          "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/firing-at-ekta-kapoors-office-third-accused-arrested-sent-to-crime-branch-custody-till-december-21/articleshow/136856239.cms",
+          "summary": "Sunil Prajapati, the third person arrested over the shooting outside Ekta Kapoor's Balaji Telefilms office in Mumbai, has been placed in Crime Branch custody until December 21.",
+          "summaryFrom": "article",
+          "details": [
+            "Sunil Prajapati, the third person arrested over the shooting outside Ekta Kapoor's Balaji Telefilms office in Mumbai, has been placed in Crime Branch custody until December 21."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://static.toiimg.com/photo/msid-136856319,imgsize-559851.cms",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/firing-outside-ekta-kapoors-balaji-telefilms-office-accused-who-did-recce-remanded-in-police-custody-till-dec-21-101797590392314.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/18/1600x900/logo/Two-bike-borne-assailants_1797590548622_UDW3_1797590548846_uP7C_53b7b4d3-7a56-44a9-859a-9ad71fd972a1_wGQx.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/firing-at-ekta-kapoors-office-third-accused-arrested-sent-to-crime-branch-custody-till-december-21/articleshow/136856239.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136856319,imgsize-559851.cms"
+            }
+          ],
+          "published": "2026-12-18T15:04:11.000Z",
+          "topic": "entertainment",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.4,
+          "photo": {
+            "path": "work/photos/india/photo-india-8.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/firing-at-ekta-kapoors-office-third-accused-arrested-sent-to-crime-branch-custody-till-december-21/articleshow/136856239.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136856319,imgsize-559851.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Firing at Ekta Kapoor's office: Third accused arrested, sent to police custody till December 21”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Andhra man accuses partner of abandoning him after forcing him to sell kidney to clear debts",
+          "display": "Andhra man accuses partner of abandoning him after forcing him to sell kidney to clear debts",
+          "original": "Andhra man accuses partner of abandoning him after forcing him to sell kidney to clear debts",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Andhra man accuses partner of abandoning him after forcing him to sell kidney to clear debts",
+                "link": "https://www.hindustantimes.com/india-news/andhra-man-accuses-partner-of-abandoning-him-after-forcing-him-to-sell-kidney-to-clear-debts-101797643670857.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "Andhra Kidney Racket: Man Lured Into Selling Kidney To Clear Partner's Debt",
+                "link": "https://www.news18.com/india/andhra-kidney-racket-man-lured-into-selling-kidney-to-clear-partners-debt-ws-el-10473855.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · News18",
+          "sourceNames": [
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/andhra-man-accuses-partner-of-abandoning-him-after-forcing-him-to-sell-kidney-to-clear-debts-101797643670857.html",
+          "summary": "Dasari Ramakrishna alleged that he was persuaded by his partner, Varalakshmi, and middlemen to undergo the procedure in exchange for money.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Dasari Ramakrishna alleged that he was persuaded by his partner, Varalakshmi, and middlemen to undergo the procedure in exchange for money.",
+            "The kidney was reportedly removed at GJS Multi-Speciality Hospital in Madhurawada, Visakhapatnam, in June.",
+            "He was allegedly promised around Rs 7 lakh but claimed he did not receive the full amount."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "Ramakrishna approached the police after developing health complications and alleging that he had been cheated.",
+              "Tenali police registered a case and launched an investigation into the suspected organ trafficking network.",
+              "Police have arrested three people in connection with the case."
+            ],
+            [
+              "Investigators are also examining the role of hospital staff and other intermediaries who allegedly facilitated the transaction.",
+              "A woman identified as Lalitha, who worked in the hospital’s human resources department, has also come under the scanner.",
+              "Police are examining financial transactions, medical records and other evidence to establish the role of each person involved."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/logo/Hyderabad_police_terror_plot_foiled_1747625339318_1797643818456_DIpy_c301d116-59c6-4fce-b0c6-7cee5444e108_NAHg.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/andhra-man-accuses-partner-of-abandoning-him-after-forcing-him-to-sell-kidney-to-clear-debts-101797643670857.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/logo/Hyderabad_police_terror_plot_foiled_1747625339318_1797643818456_DIpy_c301d116-59c6-4fce-b0c6-7cee5444e108_NAHg.jpg"
+            },
+            {
+              "link": "https://www.news18.com/india/andhra-kidney-racket-man-lured-into-selling-kidney-to-clear-partners-debt-ws-el-10473855.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/image-2026-12-d36d94fc5d131f6f14ff5009e649035e-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-19T01:31:05.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "photo": {
+            "path": "work/photos/india/photo-india-9.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/andhra-kidney-racket-man-lured-into-selling-kidney-to-clear-partners-debt-ws-el-10473855.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/image-2026-12-d36d94fc5d131f6f14ff5009e649035e-1200x800.jpg",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Andhra man accuses partner of abandoning him after forcing him to sell kidney to clear debts”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "BJP National Executive Meeting On December 19-20",
+          "display": "BJP National Executive Meeting On December 19-20",
+          "original": "BJP National Executive Meeting On December 19-20",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "BJP National Executive Meeting On December 19-20",
+                "link": "https://www.news18.com/videos/breaking-news/bjp-national-executive-meeting-on-december-19-20-pm-modi-to-attend-cms-and-deputy-cms-to-join-10473975.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Delhi traffic police issues advisory for December 19, 20 as BJP national executive meet set to be held at GGSIPU",
+                "link": "https://www.hindustantimes.com/india-news/delhi-traffic-police-issues-advisory-for-december-19-20-as-bjp-national-executive-meet-set-to-be-held-at-ggsipu-101797606909553.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · News18",
+          "sourceNames": [
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "dtptraffic",
+              "url": "https://x.com/dtptraffic/status/2133954785208635836",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.news18.com/videos/breaking-news/bjp-national-executive-meeting-on-december-19-20-pm-modi-to-attend-cms-and-deputy-cms-to-join-10473975.html",
+          "summary": "Traffic movement will be regulated, restricted, or diverted depending on the prevailing situation to ensure smooth vehicular movement =.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Traffic movement will be regulated, restricted, or diverted depending on the prevailing situation to ensure smooth vehicular movement =.",
+            "The Delhi traffic police have announced special traffic arrangements across several parts of the national capital on Saturday and Sunday, in view of a scheduled programme at Guru Gobind Singh Indraprastha University.",
+            "The meet will be attended by Prime Minister Narendra Modi."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The restrictions will apply to both carriageways and adjoining service roads, wherever applicable.",
+              "Traffic regulation will be carried out in phases and according to requirements to minimise inconvenience to commuters.",
+              "Vehicles found parked in the affected areas in violation of the restrictions or obstructing traffic will be towed away, and appropriate legal action will be taken."
+            ],
+            [
+              "The authorities have prohibited parking on the affected stretches.",
+              "Commuters have been advised to use alternative routes, including GT Road, DND and MGM (Ring Road).",
+              "In the advisory, the traffic police urged motorists to avoid the restricted stretches if possible and plan their journeys in advance, keeping additional travel time in mind."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1797646622_796d767f-b628-467b-aa12-ca70a315624d-1200x720.jpeg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/delhi-traffic-police-issues-advisory-for-december-19-20-as-bjp-national-executive-meet-set-to-be-held-at-ggsipu-101797606909553.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/18/1600x900/20261101-DGZ-SAL-MN-Traffic-Jam-008--0_17976068571_1797606904691_a9dx_1797606904815_HeAK_e017e7b9-b403-4e03-837f-b6c864013c28_MLLH.JPG"
+            },
+            {
+              "link": "https://www.news18.com/videos/breaking-news/bjp-national-executive-meeting-on-december-19-20-pm-modi-to-attend-cms-and-deputy-cms-to-join-10473975.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1797646622_796d767f-b628-467b-aa12-ca70a315624d-1200x720.jpeg"
+            }
+          ],
+          "published": "2026-12-19T02:12:07.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "photoError": "every candidate failed to download (not an image (application/octet-stream, image/webp))",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “BJP National Executive Meeting On December 19-20”."
+        },
+        {
+          "headline": "Delhi police stations to double up as skill centres",
+          "display": "Delhi police stations to double up as skill centres",
+          "original": "Delhi police stations to double up as skill centres",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Tribune",
+                "title": "Delhi police stations to double up as skill centres",
+                "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxORTZScjZfTktsZkJ1SGNmUFVKSEtEYUZYTG9OeTNtZlpZNWxmRGJjdTdUU2N5Wng1U2hRSmRWVVlvUG1QSWlieUlNT01sanJQSFcydkJKTlBmeEZHMHA5VnlRSEh2a0Q0LUlERGVSR2dLYnRmcDVYOU9pbU1WTUhwQzJDbHpiYmFYNm80OHFFWDllZWxhcElj0gGbAUFVX3lxTE14azFHZzhld1FORk51OUhJbEh4cHpJaENJUkFOXzU5NGtHcTQ4Q3JmbEdONUxLWWxlU2hYbWZhbXE3REU1emJDSUhxbWpLY0EzOUNId0lNRlp6TFlvMHpid1ZhbHFSa2xxNVRtU1NQNDJ4cHphM0tmcks0V1AzbmJqUnVfZFBmZWtYd0NVeTlNNG5LN3Z4SF9DRlF3?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "Delhi L-G Inaugurates Skill Centre, ‘Skills On Wheels’ & E-Pathshala At Vasant Kunj North Police Station",
+                "link": "https://www.news18.com/cities/new-delhi-news/delhi-l-g-inaugurates-skill-centre-skills-on-wheels-e-pathshala-at-vasant-kunj-north-police-station-exclusive-details-ws-lrt-10473507.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; News18 reports it as somebody’s claim: “Delhi L-G Inaugurates Skill Centre, ‘Skills On Wheels’ & E-Pathshala At Vasant Kunj North Police Station”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "News18 · The Tribune",
+          "sourceNames": [
+            "News18",
+            "The Tribune"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Reliance Industries",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxORTZScjZfTktsZkJ1SGNmUFVKSEtEYUZYTG9OeTNtZlpZNWxmRGJjdTdUU2N5Wng1U2hRSmRWVVlvUG1QSWlieUlNT01sanJQSFcydkJKTlBmeEZHMHA5VnlRSEh2a0Q0LUlERGVSR2dLYnRmcDVYOU9pbU1WTUhwQzJDbHpiYmFYNm80OHFFWDllZWxhcElj0gGbAUFVX3lxTE14azFHZzhld1FORk51OUhJbEh4cHpJaENJUkFOXzU5NGtHcTQ4Q3JmbEdONUxLWWxlU2hYbWZhbXE3REU1emJDSUhxbWpLY0EzOUNId0lNRlp6TFlvMHpid1ZhbHFSa2xxNVRtU1NQNDJ4cHphM0tmcks0V1AzbmJqUnVfZFBmZWtYd0NVeTlNNG5LN3Z4SF9DRlF3?oc=5",
+          "summary": "The initiative brings digital education, vocational training, and career counselling under one roof for children from nearby slum communities",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The initiative brings digital education, vocational training, and career counselling under one roof for children from nearby slum communities",
+            "Delhi Lieutenant Governor Taranjit Singh Sandhu has inaugurated a Skill Development Centre, a mobile ‘Skills on Wheels’ unit, and an E-Pathshala at the Vasant Kunj North Police Station in the capital’s South West District, reimagining the role of local policing as a driver of community empowerment.",
+            "As many as 105 children have already enrolled in the programme."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "During the launch, Sandhu interacted closely with the young participants, praising their energy, initiative, and rapid learning.",
+              "Beyond fixed classroom sessions inside the station complex, the mobile ‘Skills on Wheels’ component is designed to take training directly into local neighbourhoods, widening access for children who may otherwise struggle to reach the centre.",
+              "The project is currently being piloted in the South West District under the supervision of Deputy Commissioner of Police Amit Goel (IPS, AGMUT 2014)."
+            ],
+            [
+              "A central focus of the pilot is ensuring that skill-building translates into tangible economic prospects rather than merely handing out completion certificates.",
+              "Sandhu discussed pathways with senior police officers to actively link the programme with internships and employment opportunities, turning classroom learning into sustainable livelihood options."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.news18.com/cities/new-delhi-news/delhi-l-g-inaugurates-skill-centre-skills-on-wheels-e-pathshala-at-vasant-kunj-north-police-station-exclusive-details-ws-lrt-10473507.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/Delhi-L-G-Inaugurates-Skill-Centre-‘Skills-On-Wheels-E-Pathshala-At-Vasant-Kunj-North-Police-Station-1-2026-12-3c09d5b2b5f662cfc6d57ef8dfb25133-1200x800.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxORTZScjZfTktsZkJ1SGNmUFVKSEtEYUZYTG9OeTNtZlpZNWxmRGJjdTdUU2N5Wng1U2hRSmRWVVlvUG1QSWlieUlNT01sanJQSFcydkJKTlBmeEZHMHA5VnlRSEh2a0Q0LUlERGVSR2dLYnRmcDVYOU9pbU1WTUhwQzJDbHpiYmFYNm80OHFFWDllZWxhcElj0gGbAUFVX3lxTE14azFHZzhld1FORk51OUhJbEh4cHpJaENJUkFOXzU5NGtHcTQ4Q3JmbEdONUxLWWxlU2hYbWZhbXE3REU1emJDSUhxbWpLY0EzOUNId0lNRlp6TFlvMHpid1ZhbHFSa2xxNVRtU1NQNDJ4cHphM0tmcks0V1AzbmJqUnVfZFBmZWtYd0NVeTlNNG5LN3Z4SF9DRlF3?oc=5",
+              "source": "The Tribune",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-19T00:11:53.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.2,
+          "photo": {
+            "path": "work/photos/india/photo-india-11.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/cities/new-delhi-news/delhi-l-g-inaugurates-skill-centre-skills-on-wheels-e-pathshala-at-vasant-kunj-north-police-station-exclusive-details-ws-lrt-10473507.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/Delhi-L-G-Inaugurates-Skill-Centre-‘Skills-On-Wheels-E-Pathshala-At-Vasant-Kunj-North-Police-Station-1-2026-12-3c09d5b2b5f662cfc6d57ef8dfb25133-1200x800.jpg",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi police stations to double up as skill centres”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Nagarjuna was ‘deeply hurt’ after son Naga Chaitanya’s divorce from Samantha: ‘She was like a daughter’",
+          "display": "Nagarjuna was ‘deeply hurt’ after son Naga Chaitanya’s divorce from Samantha: ‘She was like a daughter’",
+          "original": "Nagarjuna was ‘deeply hurt’ after son Naga Chaitanya’s divorce from Samantha: ‘She was like a daughter’",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Indian Express",
+                "title": "Nagarjuna was ‘deeply hurt’ after son Naga Chaitanya’s divorce from Samantha: ‘She was like a daughter’",
+                "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPUjhyTm91WmdaeXg5QWpFbl91ZXRPWnpyOVVyeGVueHJaWDhZUUR1UGhZdXBiWWtJaXFMaWI1MzF6YmRSd2Y0NGZjTk1kbW9DSmZyby1RVWpwVm5UNlVMaVViNmpTYkU1U202Nk53YkxNRUY5NUtBd3psbHpBTlR5LXpMcUZHTThoS2ZmVEpDNmZ4RkpKd195ODJYazVwZkw5bFZmQjNocEdnYUFDRFh4Mjd0Vm15WWo3aEFLY2VmTklaUUg0SVJ1NDlTbFZSbjZwY2swVDZhcGpRTmxxVlVrVmNB0gHoAUFVX3lxTE9weDVZUXVuY0J3bUFpUzFqSldOVEstSjA2OWJCeUxoWlVreFVFdU1xWjdQQnNfQ3ZsUDdzRXZUMi1rZUxWV3hjenZFcm9fNUFjUWtKdUZhb19zZkw4MTRZeGY1eE84Yk1UWWp6cVI4MGw4X1lXM2FzdnlVaXo1VE50dnp1M0FRQ29YdWEzaGJNUDU3dE5iX1JHRVB0d21CNGdzMmdrVDV5Sm9Ya1lHRGptaV95eEVzZzVqTTFiemJZUzF1eFd0T0ZzYVJoMkFVRFFoMU5jaHRBS2pMTEF3WFpmcDNhNU9yTHY?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Nagarjuna admits it hurt deeply to see Naga Chaitanya in pain during divorce; Samantha Ruth Prabhu was like a daughter",
+                "link": "https://www.hindustantimes.com/entertainment/telugu-cinema/nagarjuna-admits-it-hurt-deeply-to-see-naga-chaitanya-in-pain-during-divorce-samantha-ruth-prabhu-was-like-a-daughter-101797615293694.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Nagarjuna admits it hurt deeply to see Naga Chaitanya in pain during divorce; Samantha Ruth Prabhu was like…”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Hindustan Times",
+          "sourceNames": [
+            "The Indian Express",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "instagram",
+              "by": "",
+              "url": "https://www.instagram.com/reel/Dg-AKFcM7ju/",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPUjhyTm91WmdaeXg5QWpFbl91ZXRPWnpyOVVyeGVueHJaWDhZUUR1UGhZdXBiWWtJaXFMaWI1MzF6YmRSd2Y0NGZjTk1kbW9DSmZyby1RVWpwVm5UNlVMaVViNmpTYkU1U202Nk53YkxNRUY5NUtBd3psbHpBTlR5LXpMcUZHTThoS2ZmVEpDNmZ4RkpKd195ODJYazVwZkw5bFZmQjNocEdnYUFDRFh4Mjd0Vm15WWo3aEFLY2VmTklaUUg0SVJ1NDlTbFZSbjZwY2swVDZhcGpRTmxxVlVrVmNB0gHoAUFVX3lxTE9weDVZUXVuY0J3bUFpUzFqSldOVEstSjA2OWJCeUxoWlVreFVFdU1xWjdQQnNfQ3ZsUDdzRXZUMi1rZUxWV3hjenZFcm9fNUFjUWtKdUZhb19zZkw4MTRZeGY1eE84Yk1UWWp6cVI4MGw4X1lXM2FzdnlVaXo1VE50dnp1M0FRQ29YdWEzaGJNUDU3dE5iX1JHRVB0d21CNGdzMmdrVDV5Sm9Ya1lHRGptaV95eEVzZzVqTTFiemJZUzF1eFd0T0ZzYVJoMkFVRFFoMU5jaHRBS2pMTEF3WFpmcDNhNU9yTHY?oc=5",
+          "summary": "On Chiranjeevi's Netflix show Megaverse, Nagarjuna got candid about Naga Chaitanya's divorce from Samantha Ruth Prabhu.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "On Chiranjeevi's Netflix show Megaverse, Nagarjuna got candid about Naga Chaitanya's divorce from Samantha Ruth Prabhu.",
+            "Tollywood star Chiranjeevi’s talk show Megaverse debuted on Netflix on Friday.",
+            "His first guest was long-time competitor from the industry and friend, Akkineni Nagarjuna."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Nagarjuna married producer D Ramanaidu’s daughter and Venkatesh’s sister Lakshmi in 1984.",
+              "The couple got divorced when he was young, in 1990.",
+              "Nagarjuna then segued to talking about Chaitanya’s divorce from Samantha in 2021 after they had been married since 2017."
+            ],
+            [
+              "When the actor couple had split, a famous astrologer claimed to have predicted their divorce.",
+              "Samantha also began dating her Citadel: Honey Bunny and The Family Man Season 2 director Raj Nidimoru.",
+              "The couple made their relationship official on December 1, 2025, at Isha Foundation."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPUjhyTm91WmdaeXg5QWpFbl91ZXRPWnpyOVVyeGVueHJaWDhZUUR1UGhZdXBiWWtJaXFMaWI1MzF6YmRSd2Y0NGZjTk1kbW9DSmZyby1RVWpwVm5UNlVMaVViNmpTYkU1U202Nk53YkxNRUY5NUtBd3psbHpBTlR5LXpMcUZHTThoS2ZmVEpDNmZ4RkpKd195ODJYazVwZkw5bFZmQjNocEdnYUFDRFh4Mjd0Vm15WWo3aEFLY2VmTklaUUg0SVJ1NDlTbFZSbjZwY2swVDZhcGpRTmxxVlVrVmNB0gHoAUFVX3lxTE9weDVZUXVuY0J3bUFpUzFqSldOVEstSjA2OWJCeUxoWlVreFVFdU1xWjdQQnNfQ3ZsUDdzRXZUMi1rZUxWV3hjenZFcm9fNUFjUWtKdUZhb19zZkw4MTRZeGY1eE84Yk1UWWp6cVI4MGw4X1lXM2FzdnlVaXo1VE50dnp1M0FRQ29YdWEzaGJNUDU3dE5iX1JHRVB0d21CNGdzMmdrVDV5Sm9Ya1lHRGptaV95eEVzZzVqTTFiemJZUzF1eFd0T0ZzYVJoMkFVRFFoMU5jaHRBS2pMTEF3WFpmcDNhNU9yTHY?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/telugu-cinema/nagarjuna-admits-it-hurt-deeply-to-see-naga-chaitanya-in-pain-during-divorce-samantha-ruth-prabhu-was-like-a-daughter-101797615293694.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/18/1600x900/logo/Chay_Sam2_1797615283548_SczX_1797615289118_orzd_de2fb5c1-4674-43ca-a4e2-de91ac36caef_0NoF.jpg"
+            }
+          ],
+          "published": "2026-12-18T17:50:11.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.05,
+          "articlePhotoError": "The Indian Express: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Nagarjuna was ‘deeply hurt’ after son Naga Chaitanya’s divorce from Samantha: ‘She was like a daughter’”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Uncle, nephew among three shot dead in Bihar’s Vaishali, gang rivalry suspected",
+          "files": [
+            "data/editions/2026-12-19/india/1/slide-1.jpg",
+            "data/editions/2026-12-19/india/1/slide-2.jpg",
+            "data/editions/2026-12-19/india/1/slide-3.jpg",
+            "data/editions/2026-12-19/india/1/slide-4.jpg",
+            "data/editions/2026-12-19/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/india/1/alt.json",
+          "caption": "data/editions/2026-12-19/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "‘Avengers: Doomsday’ Cast: All the Deaths and Who Survives for ‘Secret Wars’",
+          "files": [
+            "data/editions/2026-12-19/india/2/slide-1.jpg",
+            "data/editions/2026-12-19/india/2/slide-2.jpg",
+            "data/editions/2026-12-19/india/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/india/2/alt.json",
+          "caption": "data/editions/2026-12-19/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Two Indian companies, their three officials target of U.S. Iran-related sanctions",
+          "files": [
+            "data/editions/2026-12-19/india/3/slide-1.jpg",
+            "data/editions/2026-12-19/india/3/slide-2.jpg",
+            "data/editions/2026-12-19/india/3/slide-3.jpg",
+            "data/editions/2026-12-19/india/3/slide-4.jpg",
+            "data/editions/2026-12-19/india/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/india/3/alt.json",
+          "caption": "data/editions/2026-12-19/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Indian Navy, Mauritius seize 360 kg of crystal meth worth over Rs 500 crore",
+          "files": [
+            "data/editions/2026-12-19/india/4/slide-1.jpg",
+            "data/editions/2026-12-19/india/4/slide-2.jpg",
+            "data/editions/2026-12-19/india/4/slide-3.jpg",
+            "data/editions/2026-12-19/india/4/slide-4.jpg",
+            "data/editions/2026-12-19/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/india/4/alt.json",
+          "caption": "data/editions/2026-12-19/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Supreme Court overturns life terms in 2000 murder case over procedural lapses",
+          "files": [
+            "data/editions/2026-12-19/india/5/slide-1.jpg",
+            "data/editions/2026-12-19/india/5/slide-2.jpg",
+            "data/editions/2026-12-19/india/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/india/5/alt.json",
+          "caption": "data/editions/2026-12-19/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "Mithi River scam: Dino Morea denies role in BMC contracts; actor not named accused in ED chargesheet",
+          "files": [
+            "data/editions/2026-12-19/india/6/slide-1.jpg",
+            "data/editions/2026-12-19/india/6/slide-2.jpg",
+            "data/editions/2026-12-19/india/6/slide-3.jpg",
+            "data/editions/2026-12-19/india/6/slide-4.jpg",
+            "data/editions/2026-12-19/india/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/india/6/alt.json",
+          "caption": "data/editions/2026-12-19/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "Firing at Ekta Kapoor's office: Third accused arrested, sent to police custody till December 21",
+          "files": [
+            "data/editions/2026-12-19/india/7/slide-1.jpg",
+            "data/editions/2026-12-19/india/7/slide-2.jpg",
+            "data/editions/2026-12-19/india/7/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/india/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/india/7/alt.json",
+          "caption": "data/editions/2026-12-19/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-8",
+          "story": "Andhra man accuses partner of abandoning him after forcing him to sell kidney to clear debts",
+          "files": [
+            "data/editions/2026-12-19/india/8/slide-1.jpg",
+            "data/editions/2026-12-19/india/8/slide-2.jpg",
+            "data/editions/2026-12-19/india/8/slide-3.jpg",
+            "data/editions/2026-12-19/india/8/slide-4.jpg",
+            "data/editions/2026-12-19/india/8/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/india/8/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/india/8/alt.json",
+          "caption": "data/editions/2026-12-19/caption-india-8.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-9",
+          "story": "BJP National Executive Meeting On December 19-20",
+          "files": [
+            "data/editions/2026-12-19/india/9/slide-1.jpg",
+            "data/editions/2026-12-19/india/9/slide-2.jpg",
+            "data/editions/2026-12-19/india/9/slide-3.jpg",
+            "data/editions/2026-12-19/india/9/slide-4.jpg",
+            "data/editions/2026-12-19/india/9/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/india/9/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/india/9/alt.json",
+          "caption": "data/editions/2026-12-19/caption-india-9.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-10",
+          "story": "Delhi police stations to double up as skill centres",
+          "files": [
+            "data/editions/2026-12-19/india/10/slide-1.jpg",
+            "data/editions/2026-12-19/india/10/slide-2.jpg",
+            "data/editions/2026-12-19/india/10/slide-3.jpg",
+            "data/editions/2026-12-19/india/10/slide-4.jpg",
+            "data/editions/2026-12-19/india/10/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/india/10/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/india/10/alt.json",
+          "caption": "data/editions/2026-12-19/caption-india-10.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-11",
+          "story": "Nagarjuna was ‘deeply hurt’ after son Naga Chaitanya’s divorce from Samantha: ‘She was like a daughter’",
+          "files": [
+            "data/editions/2026-12-19/india/11/slide-1.jpg",
+            "data/editions/2026-12-19/india/11/slide-2.jpg",
+            "data/editions/2026-12-19/india/11/slide-3.jpg",
+            "data/editions/2026-12-19/india/11/slide-4.jpg",
+            "data/editions/2026-12-19/india/11/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/india/11/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/india/11/alt.json",
+          "caption": "data/editions/2026-12-19/caption-india-11.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "US soldier convicted of wire fraud over Polymarket bets on Maduro's ouster",
+          "display": "US soldier convicted of wire fraud over Polymarket bets on Maduro's ouster",
+          "original": "US soldier convicted of wire fraud over Polymarket bets on Maduro's ouster",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "US soldier convicted of wire fraud over Polymarket bets on Maduro's ouster",
+                "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNFh3Mkl5Wk1ZeWhYcGZEcFdNYVoxeTctSTZ0U2NPMXlOa3h6UU04MUt5NHY1TXVCY01PQXYzWTRTRk94X2VhVVBwMkZwNDNHNTRFM0FsMzJqaW5IWWloTXJoUHN3M25GZkdQdTNGR3RkenQ5RGtXMG9ORTQ0dmpiZlpzNHAxamlFR3pSblk5R2FDVlQ5aVN1a1d0LWhPb3BIWHdrTV9oenp3V0E1QVhXbE5jdFNDZw?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "US soldier convicted of wire fraud in case involving Polymarket bets on Maduro’s ouster in Venezuela",
+                "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZEh6N2FFY0V4UFl6QloyVEFEZGRreWgxYzRwaWxKd3JqS1VlS1dZV2dvV29uSEkycjZZYWkxWlNhTWE2ZnNBbVJJRm1Eb1Y5aDZ5dHdOc0d4ZkVWYmttcDNPMnF3bDNsbHY0emEzR1huSlQ5WUtBZDV0a1dGay1jRk51dmJWcGJQX0otZUFLRlRtTGlaaVV1U3E4TzZOTWs?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC News",
+                "title": "US soldier found guilty of wire fraud in $400,000 bet on Maduro's ouster",
+                "link": "https://www.bbc.co.uk/news/articles/cwkgrrjdgek1o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "US soldier convicted of wire fraud in case involving bets on Maduro’s ouster in Venezuela",
+                "link": "https://www.straitstimes.com/world/united-states/us-soldier-convicted-of-wire-fraud-in-case-involving-bets-on-maduros-ouster-in-venezuela",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · Reuters · AP News",
+          "sourceNames": [
+            "BBC News",
+            "Reuters",
+            "AP News",
+            "The Straits Times"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Thomson Reuters (Trust Principles)",
+            "AP (member cooperative)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "GB",
+            "US",
+            "SG"
+          ],
+          "fundings": [
+            "state",
+            "trust",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNFh3Mkl5Wk1ZeWhYcGZEcFdNYVoxeTctSTZ0U2NPMXlOa3h6UU04MUt5NHY1TXVCY01PQXYzWTRTRk94X2VhVVBwMkZwNDNHNTRFM0FsMzJqaW5IWWloTXJoUHN3M25GZkdQdTNGR3RkenQ5RGtXMG9ORTQ0dmpiZlpzNHAxamlFR3pSblk5R2FDVlQ5aVN1a1d0LWhPb3BIWHdrTV9oenp3V0E1QVhXbE5jdFNDZw?oc=5",
+          "summary": "Gannon Ken Van Dyke was acquitted on four other charges, including using confidential information unlawfully to bet on the Venezuelan leader's capture.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Gannon Ken Van Dyke was acquitted on four other charges, including using confidential information unlawfully to bet on the Venezuelan leader's capture.",
+            "A US special forces soldier has been found guilty of wire fraud, but was acquitted of other charges after pocketing more than $400,000 (£304,000) in bets on the ousting of former Venezuelan leader Nicolás Maduro.",
+            "Van Dyke's lawyers did not dispute that he placed the bets, but argued he used publicly available reporting to make them."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "Federal prosecutors accused Gannon Ken Van Dyke, 38, of exploiting information he obtained through his involvement in a January raid on Maduro's compound to place bets on Polymarket, a platform where users trade on outcomes of real-world events.",
+              "Van Dyke, who is on leave from the military, had pleaded not guilty to the charges, and took the stand during the New York trial this week to tell the court that he did not believe he acted illegally."
+            ],
+            [
+              "The wire fraud conviction carries a sentence of up to 20 years in federal prison.",
+              "The jury on Friday acquitted him on charges of unlawful use of confidential information for personal gain; theft of non-public government information; commodities fraud; and engaging in monetary transaction in property derived from specified unlawful activity.",
+              "Lawyer Mark Geragos, who represented Van Dyke, said he is \"enormous gratified\" that the solider was found not guilty on four of the five counts lodged against him."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cwkgrrjdgek1o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/66ea/live/651e0590-fb39-11f1-aee0-8b21f96a9291.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNNFh3Mkl5Wk1ZeWhYcGZEcFdNYVoxeTctSTZ0U2NPMXlOa3h6UU04MUt5NHY1TXVCY01PQXYzWTRTRk94X2VhVVBwMkZwNDNHNTRFM0FsMzJqaW5IWWloTXJoUHN3M25GZkdQdTNGR3RkenQ5RGtXMG9ORTQ0dmpiZlpzNHAxamlFR3pSblk5R2FDVlQ5aVN1a1d0LWhPb3BIWHdrTV9oenp3V0E1QVhXbE5jdFNDZw?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZEh6N2FFY0V4UFl6QloyVEFEZGRreWgxYzRwaWxKd3JqS1VlS1dZV2dvV29uSEkycjZZYWkxWlNhTWE2ZnNBbVJJRm1Eb1Y5aDZ5dHdOc0d4ZkVWYmttcDNPMnF3bDNsbHY0emEzR1huSlQ5WUtBZDV0a1dGay1jRk51dmJWcGJQX0otZUFLRlRtTGlaaVV1U3E4TzZOTWs?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/us-soldier-convicted-of-wire-fraud-in-case-involving-bets-on-maduros-ouster-in-venezuela",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-19T01:20:26.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 15.35,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cwkgrrjdgek1o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/66ea/live/651e0590-fb39-11f1-aee0-8b21f96a9291.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US soldier convicted of wire fraud over Polymarket bets on Maduro's ouster”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
+          "display": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
+          "original": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Guardian",
+                "title": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
+                "link": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Trump threatens to pull US troops in meeting with South Korean leader",
+                "link": "https://www.aljazeera.com/video/newsfeed/2026/12/19/trump-threatens-to-pull-us-troops-in-meeting-with-south-korean-leader?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Trump says he'll meet next year with Kim Jong Un while threatening to pull troops from South Korea",
+                "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOa1FWc1Y0Uk5HRU5pdU91UUtzWW03RWxGeDJUdTNDVF9pSHlqclMwNnZMVzYzWmFUak1PWi1XTlNMV1hMYnZrRjJoSUxGVWVIMzM2S3RVNzlXam5zOEhrMzBoMlowZFlueDBzc2R1X25BVmI5LUVHenpNdGdBRVczdjJuU3d4M05PNXBfbXJxMnFYS3c?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Trump threatens to pull troops from South Korea unless Seoul pays more",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWmJ2V1Nsel9BWjA2cVo5VmliaXVQcHltejFsUFpNVWtrRndsY1BFcWJlOGsxUnJ2VWZmSjR5RUVzakhVanhGR19tU2RQLXU3a3dxZnlFRGRmZFFDcmlPUW52UmxZYkhRNXQ2c0tVWTc5UWp0OE04Ukhtaml3a21RZU11Z2FGU1JxU3JwYi1mMTlXZ1J1UXNtMVB1RmRtTUhtR3RyWm9Bb3I1U3F5cmpGVDRPb3dqWV9s?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Trump threatens to pull troops from South Korea unless Seoul pays more",
+                "link": "https://www.straitstimes.com/world/united-states/trump-threatens-to-pull-troops-from-south-korea-unless-seoul-pays-more",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Trump threatens to pull US troops in meeting with South Korean leader”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · AP News · Al Jazeera",
+          "sourceNames": [
+            "Reuters",
+            "AP News",
+            "Al Jazeera",
+            "The Guardian"
+          ],
+          "corroboration": 4,
+          "republishers": [
+            "The Straits Times"
+          ],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "AP (member cooperative)",
+            "Government of Qatar",
+            "Scott Trust"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "GB",
+            "US",
+            "QA"
+          ],
+          "fundings": [
+            "trust",
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
+          "summary": "The remarks revive Trump’s longstanding demand that allies shoulder more of the cost of US deployments.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The remarks revive Trump’s longstanding demand that allies shoulder more of the cost of US deployments.",
+            "US President Donald Trump threatened on Dec 19 to withdraw US troops from South Korea unless Seoul pays more for their presence and eliminates its trade surplus with the United States, escalating pressure on a key ally ahead of a bilateral meeting with South Korean President Lee Jae Myung."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "“We’re working on some deal where our military stays and everybody’s happy, but it’s not fair that we have, you know, 45,000 soldiers here, and we get nothing,” Trump told reporters."
+            ]
+          ],
+          "feedImage": "https://i.guim.co.uk/img/media/e0018e5b32435840e823cc01d5950dd5867598d9/229_0_3339_2672/master/3339.jpg?width=140&quality=85&auto=format&fit=max&s=3b36015f74147d91b08914053d50c828",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWmJ2V1Nsel9BWjA2cVo5VmliaXVQcHltejFsUFpNVWtrRndsY1BFcWJlOGsxUnJ2VWZmSjR5RUVzakhVanhGR19tU2RQLXU3a3dxZnlFRGRmZFFDcmlPUW52UmxZYkhRNXQ2c0tVWTc5UWp0OE04Ukhtaml3a21RZU11Z2FGU1JxU3JwYi1mMTlXZ1J1UXNtMVB1RmRtTUhtR3RyWm9Bb3I1U3F5cmpGVDRPb3dqWV9s?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOa1FWc1Y0Uk5HRU5pdU91UUtzWW03RWxGeDJUdTNDVF9pSHlqclMwNnZMVzYzWmFUak1PWi1XTlNMV1hMYnZrRjJoSUxGVWVIMzM2S3RVNzlXam5zOEhrMzBoMlowZFlueDBzc2R1X25BVmI5LUVHenpNdGdBRVczdjJuU3d4M05PNXBfbXJxMnFYS3c?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/19/trump-threatens-to-pull-us-troops-in-meeting-with-south-korean-leader?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/e0018e5b32435840e823cc01d5950dd5867598d9/229_0_3339_2672/master/3339.jpg?width=140&quality=85&auto=format&fit=max&s=3b36015f74147d91b08914053d50c828"
+            }
+          ],
+          "published": "2026-12-19T01:17:07.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 11.55,
+          "photoError": "every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump tells South Korean president US troops will be pulled unless trade deficit reduced”."
+        },
+        {
+          "headline": "US agrees to extend Trump tariff refunds for smaller importers",
+          "display": "US agrees to extend Trump tariff refunds for smaller importers",
+          "original": "US agrees to extend Trump tariff refunds for smaller importers",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "US agrees to extend Trump tariff refunds for smaller importers",
+                "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "US government to extend Trump tariff refunds to small importers",
+                "link": "https://www.aljazeera.com/economy/2026/12/18/us-government-to-extend-trump-tariff-refunds-to-small-importers?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "QA"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5",
+          "summary": "Small importers previously excluded from the government's electronic tariff refund system will now be given access.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Small importers previously excluded from the government's electronic tariff refund system will now be given access.",
+            "The agreement, filed on Friday in a class action overseen by Judge Richard Eaton in Manhattan, could allow smaller importers to recover as much as $30bn in illegally collected tariffs.",
+            "The government agreed to give them access to its electronic refund system while it considers appealing a ruling allowing importers who had not individually sued to seek refunds."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmF1Z0hQQWZDRDFhckhhMDNtX0VpSUNnbHJzUGllWG5MLTBNT21pRGFaZmtVVHQwdFNObkVua3E3a016UVZPd3ZHR1JBMEtLWXNYbk9kWTBHcUFKR2E5cEtmakMxblhHcWg5RzEtc0R6TGZrNlpuLWNGY2F6TkVDMEZUNlhuNEZSQnl6aHlUMkdyaHNJRnJOYW1QUUpRNENHcVRrV3N4LUF1VTd5?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/economy/2026/12/18/us-government-to-extend-trump-tariff-refunds-to-small-importers?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-18T23:15:03.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 11.25,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/economy/2026/12/18/us-government-to-extend-trump-tariff-refunds-to-small-importers?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/10/afp_6ae16e805e42-1793158784.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US agrees to extend Trump tariff refunds for smaller importers”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Three Black Sea ships struck by drones, Romania says",
+          "display": "Three Black Sea ships struck by drones, Romania says",
+          "original": "Three Black Sea ships struck by drones, Romania says",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Three Black Sea ships struck by drones, Romania says",
+                "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZWhfUGFaU2Fzc1VCZTJNamp1dUlUNWJFVG12OEdJaHZQdkNSN1Y1aWs5OXcxZGt3NlJyWkpYQzM4YzdVc29vRk5kQTB2REZsN0hlRWFwTmNWWG04Z1NZempzUkxCT29lV1ZSN1ZHYjR4SjBJc1gxMGxtYkVEaHNLdVotQlFfWFYwNkhzUHNsTQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Drones hit three ships off Romania, leaving one captain missing",
+                "link": "https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Skipper missing after drones hit merchant ships in Black Sea",
+                "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLUJHbF85Qy1RMkVidlFvaHhZcHEybkFsTEFmWGhLRkFWOGpWS2lEcDlYSjFFZ3kwTVA2RmJSM2tCd2NMdU5JZm1MSE92LUItejd6SjVudm0tUWE2ZkhyQmV0ZFQ4RDNQdTgyY2xLcmt4ZEI4eXhiZEl5cXp0aEp1eXFLWDdQeTRuMlRQcmVGaW1VekRjY0NHZG5jTUpXdlB4S0NJekZfbVgyc0lLcWNMZTNoSms2TS0zNnhyS2Y1bnfSAcYBQVVfeXFMTVg2UzZBbFh3T3BGakVlTlU0b1dLRlhNQjVOUV8wT1VkdlZnYlRJNGc0Tkx5bDZkb3g5RTJBQVg4TXlFUkI2UE9sZ2dmNXBWYnFIMVExUWstSlNvWE1MZjVMN3lkYkFaV1haUXlHVTV6QzY2elE0bzdoMnhFMDhNZ1JSRmppc1BGSjhhYVRUTTY1RnJ6bEFOa2JxMVdoOWdjZ3FFZk1VdEtEbHpidDRSLUtsb2NlNl9wdXNBMVNUNWRZVk5OODlB?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Three Black Sea ships struck by drones, Romania says, captain missing",
+                "link": "https://www.straitstimes.com/world/europe/romania-searching-for-missing-captain-of-cargo-ship",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Drones hit three ships off Romania, leaving one captain missing”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · Hindustan Times",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "Hindustan Times",
+            "The Straits Times"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "HT Media / KK Birla family",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "GB",
+            "QA",
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "InsiderGeo",
+              "url": "https://x.com/InsiderGeo/status/2133936122984042609",
+              "page": "The Straits Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZWhfUGFaU2Fzc1VCZTJNamp1dUlUNWJFVG12OEdJaHZQdkNSN1Y1aWs5OXcxZGt3NlJyWkpYQzM4YzdVc29vRk5kQTB2REZsN0hlRWFwTmNWWG04Z1NZempzUkxCT29lV1ZSN1ZHYjR4SjBJc1gxMGxtYkVEaHNLdVotQlFfWFYwNkhzUHNsTQ?oc=5",
+          "summary": "Attacks take place in two waves near the Romanian port of Sulina, close to the Ukrainian border.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Attacks take place in two waves near the Romanian port of Sulina, close to the Ukrainian border.",
+            "The oil and chemical tanker caught fire near Romania’s coast."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZWhfUGFaU2Fzc1VCZTJNamp1dUlUNWJFVG12OEdJaHZQdkNSN1Y1aWs5OXcxZGt3NlJyWkpYQzM4YzdVc29vRk5kQTB2REZsN0hlRWFwTmNWWG04Z1NZempzUkxCT29lV1ZSN1ZHYjR4SjBJc1gxMGxtYkVEaHNLdVotQlFfWFYwNkhzUHNsTQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLUJHbF85Qy1RMkVidlFvaHhZcHEybkFsTEFmWGhLRkFWOGpWS2lEcDlYSjFFZ3kwTVA2RmJSM2tCd2NMdU5JZm1MSE92LUItejd6SjVudm0tUWE2ZkhyQmV0ZFQ4RDNQdTgyY2xLcmt4ZEI4eXhiZEl5cXp0aEp1eXFLWDdQeTRuMlRQcmVGaW1VekRjY0NHZG5jTUpXdlB4S0NJekZfbVgyc0lLcWNMZTNoSms2TS0zNnhyS2Y1bnfSAcYBQVVfeXFMTVg2UzZBbFh3T3BGakVlTlU0b1dLRlhNQjVOUV8wT1VkdlZnYlRJNGc0Tkx5bDZkb3g5RTJBQVg4TXlFUkI2UE9sZ2dmNXBWYnFIMVExUWstSlNvWE1MZjVMN3lkYkFaV1haUXlHVTV6QzY2elE0bzdoMnhFMDhNZ1JSRmppc1BGSjhhYVRUTTY1RnJ6bEFOa2JxMVdoOWdjZ3FFZk1VdEtEbHpidDRSLUtsb2NlNl9wdXNBMVNUNWRZVk5OODlB?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/romania-searching-for-missing-captain-of-cargo-ship",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-18T23:24:58.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 11.25,
+          "articlePhotoError": "Reuters: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b25c177-1797636471.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Three Black Sea ships struck by drones, Romania says”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "UK PM Denies Rift With King Charles Over House Of Lords Abolition",
+          "display": "UK PM Denies Rift With King Charles Over House Of Lords Abolition",
+          "original": "UK PM Denies Rift With King Charles Over House Of Lords Abolition",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "UK PM Denies Rift With King Charles Over House Of Lords Abolition",
+                "link": "https://www.ndtv.com/world-news/uk-pm-andy-burnham-denies-rift-with-king-charles-over-house-of-lords-abolition-12485050#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "AP News",
+                "title": "Burnham denies rift with King Charles III over plan to replace House of Lords",
+                "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVFJRbTZSN0RmVEJzOV9PQ25La0R2enRkMGpZWEdIazU3SWpXaXNqd0ptaXJvdldvMTVNVl9BQTdQMGhDMF83bGpHbVRzZkFFczczZjRDYzFQZDZWZXBOSW5ZQTMtUDhhXzlXazhlYmcxMVk0aGcwWDNkek5QbFYwQjhCOXJiUC11NGI3X01YUmpIeFpVSlljRWlUUVlFbEdFRlJ4YWliLVk?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Burnham says no royal rift with King Charles over plan to abolish UK House of Lords",
+                "link": "https://www.scmp.com/news/world/europe/article/3378670/burnham-says-no-royal-rift-king-charles-over-plan-abolish-uk-house-lords",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · South China Morning Post · NDTV",
+          "sourceNames": [
+            "AP News",
+            "South China Morning Post",
+            "NDTV"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Alibaba Group",
+            "Adani Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "US",
+            "HK",
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.ndtv.com/world-news/uk-pm-andy-burnham-denies-rift-with-king-charles-over-house-of-lords-abolition-12485050#publisher=newsstand",
+          "summary": "While governments control the House of Commons, they don't necessarily have a majority in the House of Lords, meaning their legislative agendas can be held back by the votes of unelected leaders.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "While governments control the House of Commons, they don't necessarily have a majority in the House of Lords, meaning their legislative agendas can be held back by the votes of unelected leaders.",
+            "As a result, governments have historically sought to pack the chamber with their own appointees."
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-12/6d3n4si0j_uk-house-of-lords_625x300_18_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVFJRbTZSN0RmVEJzOV9PQ25La0R2enRkMGpZWEdIazU3SWpXaXNqd0ptaXJvdldvMTVNVl9BQTdQMGhDMF83bGpHbVRzZkFFczczZjRDYzFQZDZWZXBOSW5ZQTMtUDhhXzlXazhlYmcxMVk0aGcwWDNkek5QbFYwQjhCOXJiUC11NGI3X01YUmpIeFpVSlljRWlUUVlFbEdFRlJ4YWliLVk?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/world/europe/article/3378670/burnham-says-no-royal-rift-king-charles-over-plan-abolish-uk-house-lords",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/18/d97fae85-c3dc-4ce2-8660-616dd379e4b4_7ddb8828.jpg?itok=bKT6pUt9&v=1797605197"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/uk-pm-andy-burnham-denies-rift-with-king-charles-over-house-of-lords-abolition-12485050#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/6d3n4si0j_uk-house-of-lords_625x300_18_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-12-18T18:38:44.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.3,
+          "photo": {
+            "path": "work/photos/world/photo-world-6.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/europe/article/3378670/burnham-says-no-royal-rift-king-charles-over-plan-abolish-uk-house-lords",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/18/d97fae85-c3dc-4ce2-8660-616dd379e4b4_7ddb8828.jpg?itok=bKT6pUt9&v=1797605197",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UK PM Denies Rift With King Charles Over House Of Lords Abolition”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Chile firefighters, forestry workers get long jail terms for fatal arson",
+          "display": "Chile firefighters, forestry workers get long jail terms for fatal arson",
+          "original": "Chile firefighters, forestry workers get long jail terms for fatal arson",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Chile firefighters, forestry workers get long jail terms for fatal arson",
+                "link": "https://www.aljazeera.com/news/2026/12/19/chile-firefighters-forestry-workers-get-long-jail-terms-for-fatal-arson?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC News",
+                "title": "Chile firefighters and forestry workers get long jail terms for starting deadly blazes",
+                "link": "https://www.bbc.co.uk/news/articles/cw7v2vep53yvo?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · Al Jazeera",
+          "sourceNames": [
+            "BBC News",
+            "Al Jazeera"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "QA"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/12/19/chile-firefighters-forestry-workers-get-long-jail-terms-for-fatal-arson?traffic_source=rss",
+          "summary": "Seven defendants are each jailed to between 20 and 38 years for starting fires that killed 138 people in 2024.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Seven defendants are each jailed to between 20 and 38 years for starting fires that killed 138 people in 2024.",
+            "The country's deadliest fires devastated the central coastal cities of Viña del Mar and Valparaíso, as well as the nearby Quilpué, and leaving more than 20,000 people homeless.",
+            "After a 45-day trial, the court in Valparaíso on Friday found the defendants guilty of arson that resulted in deaths and also of being members of a criminal organisation."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "Prosecutors had pressed for life sentences - a demand rejected by the court.",
+              "Investigators earlier said they believed some of the accused had started the fires to earn more overtime pay.",
+              "Meanwhile, prosecutor Osvaldo Ossandón said that others had simply been obsessed with fire."
+            ],
+            [
+              "Several of the fires had been started simultaneously, quickly spreading because of strong winds and high temperatures.",
+              "\"There were approximately four outbreaks, equidistant from each other,\" Ossandón said back in May 2024.",
+              "He also said that materials used to start blazes had been found in the home of one of the suspects."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cw7v2vep53yvo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/dc02/live/1941a3d0-1a76-11ef-80aa-699d54c46324.png"
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/19/chile-firefighters-forestry-workers-get-long-jail-terms-for-fatal-arson?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-19T00:43:17.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.85,
+          "photo": {
+            "path": "work/photos/world/photo-world-7.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cw7v2vep53yvo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/dc02/live/1941a3d0-1a76-11ef-80aa-699d54c46324.png",
+            "size": "1024×628",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Chile firefighters, forestry workers get long jail terms for fatal arson”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "France passes 2027 budget, Macron’s last, ahead of presidential vote",
+          "display": "France passes 2027 budget, Macron’s last, ahead of presidential vote",
+          "original": "France passes 2027 budget, Macron’s last, ahead of presidential vote",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "France passes 2027 budget, Macron’s last, ahead of presidential vote",
+                "link": "https://www.straitstimes.com/world/europe/france-passes-2027-budget-macrons-last-ahead-of-presidential-vote",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "France passes 2027 budget, Macron's last, ahead of presidential vote",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQV092Mm1kal9iTUgxV0tMV213ZERZd2FBZUhCR2ZVT2VkY3BNQ0laYkt2cnVIVFZmRWVDUW1CXzVUSkdQQWJPbW9WU2l3NjZYVTd2a2RkbFBMelFkWjBqUUxKTWpSQVNkdnRVSmtGekpjU2dITG5XMTFwSVR4eGRpQWFyZVV2QlFDOVpvNkRLMmU3bF9yY0FKTWRlREQyTlVCX3N1eU9DSUkxeWg2ckE2Z3psUklKamkxMTZxXw?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "France 24",
+                "title": "French government passes 2027 budget after surviving all no-confidence votes",
+                "link": "https://www.france24.com/en/france/20261218-french-government-passes-2027-budget-after-surviving-all-no-confidence-votes",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The Straits Times and Reuters carry the same sentence word for word — probably one agency report, so that is one source, not 2."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · France 24",
+          "sourceNames": [
+            "Reuters",
+            "France 24"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "The Straits Times"
+          ],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of France (France Médias Monde)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "FR"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/europe/france-passes-2027-budget-macrons-last-ahead-of-presidential-vote",
+          "summary": "French Prime Minister Sébastien Lecornu's government survived four final no-confidence motions on Friday, clearing the way for the adoption of the 2027 budget.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "French Prime Minister Sébastien Lecornu's government survived four final no-confidence motions on Friday, clearing the way for the adoption of the 2027 budget.",
+            "France’s government finally secured a 2027 budget on Dec 18, reassuring investors who have been fretting about political, economic and social instability ahead of 2027’s fraught presidential election.",
+            "The article allows lawmakers to request a no-confidence vote, which can topple the government if sufficient opposition lawmakers vote in favour."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "With no parliamentary majority, Macron’s prime minister, Sebastien Lecornu, has been passing the budget in stages, making use of a special clause in the constitution to avoid votes.",
+              "It only survived these final votes, and several previous ones, due to costly concessions made to the far-right National Rally (RN), the largest single party in Parliament.",
+              "The approval of the budget comes as France’s economy is increasingly flashing red, with consumer spending and business investment tumbling ahead of the election."
+            ],
+            [
+              "The approval of the 2027 budget is a relief for Lecornu’s weak minority government, allowing it to stagger on until the April-May two-round presidential vote, which polls show the RN could win.",
+              "It will also cheer investors who have been jittery about France’s gaping debt and political dysfunction."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQV092Mm1kal9iTUgxV0tMV213ZERZd2FBZUhCR2ZVT2VkY3BNQ0laYkt2cnVIVFZmRWVDUW1CXzVUSkdQQWJPbW9WU2l3NjZYVTd2a2RkbFBMelFkWjBqUUxKTWpSQVNkdnRVSmtGekpjU2dITG5XMTFwSVR4eGRpQWFyZVV2QlFDOVpvNkRLMmU3bF9yY0FKTWRlREQyTlVCX3N1eU9DSUkxeWg2ckE2Z3psUklKamkxMTZxXw?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.france24.com/en/france/20261218-french-government-passes-2027-budget-after-surviving-all-no-confidence-votes",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/e3a2aa00-fb21-11f1-8bd1-c96e65c7c051/w:1024/p:16x9/AFP-20261218-HL-XBOUZAS-3425147-v1-HighRes-FrancePoliticsNationalAssemblyNoConf.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/france-passes-2027-budget-macrons-last-ahead-of-presidential-vote",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-18T21:20:15.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "photo": {
+            "path": "work/photos/world/photo-world-8.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/france/20261218-french-government-passes-2027-budget-after-surviving-all-no-confidence-votes",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/e3a2aa00-fb21-11f1-8bd1-c96e65c7c051/w:1024/p:16x9/AFP-20261218-HL-XBOUZAS-3425147-v1-HighRes-FrancePoliticsNationalAssemblyNoConf.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “France passes 2027 budget, Macron’s last, ahead of presidential vote”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "US soldier convicted of wire fraud over Polymarket bets on Maduro's ouster",
+          "files": [
+            "data/editions/2026-12-19/world/1/slide-1.jpg",
+            "data/editions/2026-12-19/world/1/slide-2.jpg",
+            "data/editions/2026-12-19/world/1/slide-3.jpg",
+            "data/editions/2026-12-19/world/1/slide-4.jpg",
+            "data/editions/2026-12-19/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/world/1/alt.json",
+          "caption": "data/editions/2026-12-19/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
+          "files": [
+            "data/editions/2026-12-19/world/2/slide-1.jpg",
+            "data/editions/2026-12-19/world/2/slide-2.jpg",
+            "data/editions/2026-12-19/world/2/slide-3.jpg",
+            "data/editions/2026-12-19/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/world/2/alt.json",
+          "caption": "data/editions/2026-12-19/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "US agrees to extend Trump tariff refunds for smaller importers",
+          "files": [
+            "data/editions/2026-12-19/world/3/slide-1.jpg",
+            "data/editions/2026-12-19/world/3/slide-2.jpg",
+            "data/editions/2026-12-19/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/world/3/alt.json",
+          "caption": "data/editions/2026-12-19/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Three Black Sea ships struck by drones, Romania says",
+          "files": [
+            "data/editions/2026-12-19/world/4/slide-1.jpg",
+            "data/editions/2026-12-19/world/4/slide-2.jpg",
+            "data/editions/2026-12-19/world/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/world/4/alt.json",
+          "caption": "data/editions/2026-12-19/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "UK PM Denies Rift With King Charles Over House Of Lords Abolition",
+          "files": [
+            "data/editions/2026-12-19/world/5/slide-1.jpg",
+            "data/editions/2026-12-19/world/5/slide-2.jpg",
+            "data/editions/2026-12-19/world/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/world/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/world/5/alt.json",
+          "caption": "data/editions/2026-12-19/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-6",
+          "story": "Chile firefighters, forestry workers get long jail terms for fatal arson",
+          "files": [
+            "data/editions/2026-12-19/world/6/slide-1.jpg",
+            "data/editions/2026-12-19/world/6/slide-2.jpg",
+            "data/editions/2026-12-19/world/6/slide-3.jpg",
+            "data/editions/2026-12-19/world/6/slide-4.jpg",
+            "data/editions/2026-12-19/world/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/world/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/world/6/alt.json",
+          "caption": "data/editions/2026-12-19/caption-world-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-7",
+          "story": "France passes 2027 budget, Macron’s last, ahead of presidential vote",
+          "files": [
+            "data/editions/2026-12-19/world/7/slide-1.jpg",
+            "data/editions/2026-12-19/world/7/slide-2.jpg",
+            "data/editions/2026-12-19/world/7/slide-3.jpg",
+            "data/editions/2026-12-19/world/7/slide-4.jpg",
+            "data/editions/2026-12-19/world/7/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/world/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/world/7/alt.json",
+          "caption": "data/editions/2026-12-19/caption-world-7.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Curbs proposed on use of AI chatbots by children, it’s up to MeitY to take call",
+          "display": "Curbs proposed on use of AI chatbots by children, it’s up to MeitY to take call",
+          "original": "Curbs proposed on use of AI chatbots by children, it’s up to MeitY to take call",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Curbs proposed on use of AI chatbots by children, it’s up to MeitY to take call",
+                "link": "https://timesofindia.indiatimes.com/india/curbs-proposed-on-use-of-ai-chatbots-by-children-its-up-to-meity-to-take-call/articleshow/136862893.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India",
+          "sourceNames": [
+            "Times of India"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/india/curbs-proposed-on-use-of-ai-chatbots-by-children-its-up-to-meity-to-take-call/articleshow/136862893.cms",
+          "summary": "A proposed set of safeguards aims to reshape how children use chatbots and digital companions on social and gaming platforms.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A proposed set of safeguards aims to reshape how children use chatbots and digital companions on social and gaming platforms.",
+            "It could block access for children aged 13–15, permit those aged 16–17 only with safeguards, and require consent for under-13 accounts."
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136863058,imgsize-47906.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/india/curbs-proposed-on-use-of-ai-chatbots-by-children-its-up-to-meity-to-take-call/articleshow/136862893.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136863058,imgsize-47906.cms"
+            }
+          ],
+          "published": "2026-12-18T20:35:05.000Z",
+          "topic": "india",
+          "section": "tech",
+          "tier": "significant",
+          "score": 9.15,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/curbs-proposed-on-use-of-ai-chatbots-by-children-its-up-to-meity-to-take-call/articleshow/136862893.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136863058,imgsize-47906.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Curbs proposed on use of AI chatbots by children, it’s up to MeitY to take call”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Curbs proposed on use of AI chatbots by children, it’s up to MeitY to take call",
+          "files": [
+            "data/editions/2026-12-19/tech/1/slide-1.jpg",
+            "data/editions/2026-12-19/tech/1/slide-2.jpg",
+            "data/editions/2026-12-19/tech/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/tech/1/alt.json",
+          "caption": "data/editions/2026-12-19/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Roberto Martinez in negotiations to take over as US men's national team coach, AP source says",
+          "display": "Roberto Martinez in negotiations to take over as US men's national team coach, AP source says",
+          "original": "Roberto Martinez in negotiations to take over as US men's national team coach, AP source says",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "AP News",
+                "title": "Roberto Martinez in negotiations to take over as US men's national team coach, AP source says",
+                "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOajhndGlwMUd5bmpfOVk2S1JEWTJhZ0std2RjTDV1U1g1VDdmREdmZ0hzR3R1MUxCUnd1RTdpOFF2VFZPUUJ4Zzh6bG5OdmhyS3VEZU9GamxGOVZwN2NjLUQyWGVDRTJtdnd3RUdzZ2NlODhFUldQdXZWTUNiMm5CYnltWE9iNXhKajM3OER3?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Roberto Martinez set to take over as USA coach: reports",
+                "link": "https://www.hindustantimes.com/sports/football/roberto-martinez-set-to-take-over-as-usa-coach-reports-101797645344625.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Roberto Martinez set to take over as USA coach: reports”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Hindustan Times",
+          "sourceNames": [
+            "AP News",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOajhndGlwMUd5bmpfOVk2S1JEWTJhZ0std2RjTDV1U1g1VDdmREdmZ0hzR3R1MUxCUnd1RTdpOFF2VFZPUUJ4Zzh6bG5OdmhyS3VEZU9GamxGOVZwN2NjLUQyWGVDRTJtdnd3RUdzZ2NlODhFUldQdXZWTUNiMm5CYnltWE9iNXhKajM3OER3?oc=5",
+          "summary": "Multiple reports said Martinez is finalising the details of a contract which will see the Spaniard take charge of the US men through to the 2030 World Cup.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Multiple reports said Martinez is finalising the details of a contract which will see the Spaniard take charge of the US men through to the 2030 World Cup.",
+            "Former Portugal and Belgium coach Roberto Martinez is set to become the new head coach of the United States following the departure of Mauricio Pochettino, US media reported Friday.",
+            "US Soccer did not immediately comment on the reports."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Martinez, who managed Swansea, Wigan and Everton before venturing into international management with Belgium in 2016, has been out of a job since leading Portugal to the round of 16 at this year's World Cup.",
+              "He had previously led Belgium to a third place finish at the 2018 World Cup in Russia, and also led Portugal to the UEFA Nations League title in 2024-2025.",
+              "The United States' next fixture will be against Mexico in the semi-finals of the CONCACAF Nations League in Los Angeles on March 25."
+            ],
+            [
+              "The 53-year-old is now set to fill the void left by the abrupt departure of Pochettino, who joined Manchester United in November just months after signing a contract extension with US Soccer.",
+              "Martinez has reportedly long coveted the United States job, and emerged as the front-runner from a list of candidates that included former Germany and Bayern Munich coach Julian Nagelsmann and Nashville SC coach B.J. Callaghan.",
+              "However, early reaction to news of Martinez's likely appointment was mixed."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOajhndGlwMUd5bmpfOVk2S1JEWTJhZ0std2RjTDV1U1g1VDdmREdmZ0hzR3R1MUxCUnd1RTdpOFF2VFZPUUJ4Zzh6bG5OdmhyS3VEZU9GamxGOVZwN2NjLUQyWGVDRTJtdnd3RUdzZ2NlODhFUldQdXZWTUNiMm5CYnltWE9iNXhKajM3OER3?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/sports/football/roberto-martinez-set-to-take-over-as-usa-coach-reports-101797645344625.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/19/1600x900/logo/SOCCER-CHAMPIONS-ARS-BVB--58_1797645369495_xA2d_1797645375020_2QM8_b67a9905-b17d-42dc-a0b6-29d72de933c5_R2vI.JPG"
+            }
+          ],
+          "published": "2026-12-19T01:56:45.000Z",
+          "topic": "world",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "AP News: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Roberto Martinez in negotiations to take over as US men's national team coach, AP source says”."
+        },
+        {
+          "headline": "Financial overhaul long overdue in IPL to keep rival leagues at bay, feel franchise executives",
+          "display": "Financial overhaul long overdue in IPL to keep rival leagues at bay, feel franchise executives",
+          "original": "Financial overhaul long overdue in IPL to keep rival leagues at bay, feel franchise executives",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Financial overhaul long overdue in IPL to keep rival leagues at bay, feel franchise executives",
+                "link": "https://www.thehindu.com/sport/cricket/financial-overhaul-long-overdue-in-ipl-to-keep-rival-leagues-at-bay-feel-franchise-executives/article71831192.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu",
+          "sourceNames": [
+            "The Hindu"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "indian premier league",
+              "on": "Google"
+            }
+          ],
+          "trendPick": true,
+          "link": "https://www.thehindu.com/sport/cricket/financial-overhaul-long-overdue-in-ipl-to-keep-rival-leagues-at-bay-feel-franchise-executives/article71831192.ece",
+          "summary": "They have called for a salary correction, seeking a substantial increase in the team purse and minimum prices to ensure the league retains its position at the top of the global cricket ecosystem",
+          "summaryFrom": "standfirst",
+          "details": [
+            "They have called for a salary correction, seeking a substantial increase in the team purse and minimum prices to ensure the league retains its position at the top of the global cricket ecosystem",
+            "The proposal was raised during a meeting between franchise representatives and the IPL-BCCI hierarchy on the eve of the 2027 player auction in Goa.",
+            "In the intervening years, several franchise-based leagues have emerged across the world, offering overseas players increasingly lucrative contracts."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Since the BCCI shifted the auction currency from US dollars to Indian rupees and introduced the current base-price structure in 2014, the bands for capped players have remained unchanged at ₹75 lakh, ₹1 crore, ₹1.25 crore, ₹1.5 crore and ₹ 2 crore.",
+              "The unchanged IPL base-price bands, franchise officials feel, have made it easier for rival leagues to attract players who are not among the highest-paid stars in the tournament.",
+              "The current cycle concludes this year, with a fresh cycle set to begin in 2028."
+            ],
+            [
+              "“The IPL definitely needs a step up, both in terms of minimum base price and a substantially enhanced team purse, at the earliest,” the official added."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/mt17n4/article71831237.ece/alternates/LANDSCAPE_1200/TH18-INSTA-NESSGLGGURD3S.3.jpg.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/sport/cricket/financial-overhaul-long-overdue-in-ipl-to-keep-rival-leagues-at-bay-feel-franchise-executives/article71831192.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/mt17n4/article71831237.ece/alternates/LANDSCAPE_1200/TH18-INSTA-NESSGLGGURD3S.3.jpg.jpg"
+            }
+          ],
+          "published": "2026-12-18T12:34:05.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 5.475,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sport/cricket/financial-overhaul-long-overdue-in-ipl-to-keep-rival-leagues-at-bay-feel-franchise-executives/article71831192.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/mt17n4/article71831237.ece/alternates/LANDSCAPE_1200/TH18-INSTA-NESSGLGGURD3S.3.jpg.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Financial overhaul long overdue in IPL to keep rival leagues at bay, feel franchise executives”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Roberto Martinez in negotiations to take over as US men's national team coach, AP source says",
+          "files": [
+            "data/editions/2026-12-19/sports/1/slide-1.jpg",
+            "data/editions/2026-12-19/sports/1/slide-2.jpg",
+            "data/editions/2026-12-19/sports/1/slide-3.jpg",
+            "data/editions/2026-12-19/sports/1/slide-4.jpg",
+            "data/editions/2026-12-19/sports/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/sports/1/alt.json",
+          "caption": "data/editions/2026-12-19/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Financial overhaul long overdue in IPL to keep rival leagues at bay, feel franchise executives",
+          "files": [
+            "data/editions/2026-12-19/sports/2/slide-1.jpg",
+            "data/editions/2026-12-19/sports/2/slide-2.jpg",
+            "data/editions/2026-12-19/sports/2/slide-3.jpg",
+            "data/editions/2026-12-19/sports/2/slide-4.jpg",
+            "data/editions/2026-12-19/sports/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/sports/2/alt.json",
+          "caption": "data/editions/2026-12-19/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "Geneviève Bujold, Oscar-nominated star of 'Anne of the Thousand Days,' dies at 84",
+          "display": "Geneviève Bujold, Oscar-nominated star of 'Anne of the Thousand Days,' dies at 84",
+          "original": "Geneviève Bujold, Oscar-nominated star of 'Anne of the Thousand Days,' dies at 84",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Geneviève Bujold, Oscar-nominated star of 'Anne of the Thousand Days,' dies at 84",
+                "link": "https://www.hindustantimes.com/entertainment/hollywood/genevive-bujold-oscar-nominated-star-of-anne-of-the-thousand-days-dies-at-84-101797628624949.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Actress Geneviève Bujold passes away at 84",
+                "link": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/genevive-bujold-of-dead-ringers-and-coma-fame-passes-away-at-age-84/articleshow/136866738.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Geneviève Bujold, Oscar-nominated star of ‘Anne of the Thousand Days,’ dies at 84",
+                "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPenNkQU4xWE91TV9oTWFFaFp5TUZqZGJubDNVd1Y4STVBNWF1QnBJMHJQMWhlUUNrQmh0LUs2NEx1YWpTaDRzMEh3aUlaemFxTzJPdE1RTGdmaERLV2dERXA4RmhYWlJlTXVhWS03OHlLdmVQbVVfd180WUNDMnNPTkJZSVJEYmZM?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Guardian",
+                "title": "Geneviève Bujold, star of Anne of the Thousand Days and Coma, dies aged 84",
+                "link": "https://www.theguardian.com/film/2026/dec/18/genevieve-bujold-dead",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “Actress Geneviève Bujold passes away at 84”.",
+              "Hindustan Times and AP News carry the same sentence word for word — probably one agency report, so that is one source, not 2."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · The Guardian · Times of India",
+          "sourceNames": [
+            "AP News",
+            "The Guardian",
+            "Times of India"
+          ],
+          "corroboration": 3,
+          "republishers": [
+            "Hindustan Times"
+          ],
+          "owners": [
+            "AP (member cooperative)",
+            "Scott Trust",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "US",
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/entertainment/hollywood/genevive-bujold-oscar-nominated-star-of-anne-of-the-thousand-days-dies-at-84-101797628624949.html",
+          "summary": "Bujold died Friday morning in Los Angeles, her family said in a statement.",
+          "summaryFrom": "article",
+          "details": [
+            "Bujold died Friday morning in Los Angeles, her family said in a statement.",
+            "Born in 1942, Bujold was educated at a convent school before studying drama at the Montreal Conservatory."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Bujold gained international recognition starring opposite Richard Burton, who played King Henry VIII, in the 1969 historical drama “Anne of the Thousand Days.”",
+              "The performance earned her a Golden Globe and an Oscar nomination for best actress.",
+              "She lost the Oscar to Maggie Smith for “The Prime of Miss Jean Brodie.”"
+            ],
+            [
+              "Bujold briefly ventured into series television in 1994 when she was cast as the captain in “Star Trek: Voyager.”",
+              "She left the production shortly after filming began, citing the demanding schedule.",
+              "Over a career spanning more than five decades, Bujold appeared in more than 70 films in English and French."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2025/07/20/1600x900/logo/hollywood1_1753008085297_1753008115348.jpeg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPenNkQU4xWE91TV9oTWFFaFp5TUZqZGJubDNVd1Y4STVBNWF1QnBJMHJQMWhlUUNrQmh0LUs2NEx1YWpTaDRzMEh3aUlaemFxTzJPdE1RTGdmaERLV2dERXA4RmhYWlJlTXVhWS03OHlLdmVQbVVfd180WUNDMnNPTkJZSVJEYmZM?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/film/2026/dec/18/genevieve-bujold-dead",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/2b3fd70b82927bc37728029a9d62c1993e630769/20_0_4788_3832/master/4788.jpg?width=140&quality=85&auto=format&fit=max&s=2de15adac9c07a8ab452e48308612d90"
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/hollywood/genevive-bujold-oscar-nominated-star-of-anne-of-the-thousand-days-dies-at-84-101797628624949.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2025/07/20/1600x900/logo/hollywood1_1753008085297_1753008115348.jpeg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/genevive-bujold-of-dead-ringers-and-coma-fame-passes-away-at-age-84/articleshow/136866738.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136866795,imgsize-50832.cms"
+            }
+          ],
+          "published": "2026-12-19T01:43:24.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 10.05,
+          "photo": {
+            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/english/hollywood/news/genevive-bujold-of-dead-ringers-and-coma-fame-passes-away-at-age-84/articleshow/136866738.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136866795,imgsize-50832.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Geneviève Bujold, Oscar-nominated star of 'Anne of the Thousand Days,' dies at 84”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "Geneviève Bujold, Oscar-nominated star of 'Anne of the Thousand Days,' dies at 84",
+          "files": [
+            "data/editions/2026-12-19/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-19/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-19/entertainment/1/slide-3.jpg",
+            "data/editions/2026-12-19/entertainment/1/slide-4.jpg",
+            "data/editions/2026-12-19/entertainment/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-19/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-19/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: also carried by The Hindu — not counted as corroboration.",
+    "INDIA: \"Uncle, nephew among three shot dead in Bihar…\" — The Hindu and Press Trust of India carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
+    "INDIA: \"Delhi police stations to double up as skill …\" — The headline states this as fact; News18 reports it as somebody’s claim: “Delhi L-G Inaugurates Skill Centre, ‘Skills On Wheels’ & E-Pathshala At Vasant Kunj North Police Station”.",
+    "INDIA: \"Nagarjuna was ‘deeply hurt’ after son Naga C…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Nagarjuna admits it hurt deeply to see Naga Chaitanya in pain during divorce; Samantha Ruth Prabhu was like…”.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
+    "INTERNATIONAL: \"Trump tells South Korean president US troops…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Trump threatens to pull US troops in meeting with South Korean leader”.",
+    "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
+    "INTERNATIONAL: \"Three Black Sea ships struck by drones, Roma…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Drones hit three ships off Romania, leaving one captain missing”.",
+    "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
+    "INTERNATIONAL: \"France passes 2027 budget, Macron’s last, ah…\" — The Straits Times and Reuters carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "TECHNOLOGY: \"Curbs proposed on use of AI chatbots by chil…\" has only ONE newsroom behind it.",
+    "SPORTS: \"Roberto Martinez in negotiations to take ove…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Roberto Martinez set to take over as USA coach: reports”.",
+    "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "SPORTS: \"Financial overhaul long overdue in IPL to ke…\" has only ONE newsroom behind it.",
+    "ENTERTAINMENT: also carried by Hindustan Times — not counted as corroboration.",
+    "ENTERTAINMENT: \"Geneviève Bujold, Oscar-nominated star of 'A…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Actress Geneviève Bujold passes away at 84”.",
+    "ENTERTAINMENT: \"Geneviève Bujold, Oscar-nominated star of 'A…\" — Hindustan Times and AP News carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "Feeds that failed: newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
+    "17 of 22 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
