@@ -1,0 +1,1586 @@
+{
+  "id": "2026-12-19-evening",
+  "kind": "daily",
+  "slot": "evening",
+  "builtAt": "2026-12-19T12:02:33.217Z",
+  "pool": 2023,
+  "feedErrors": [
+    "france24: answered, with no stories in it",
+    "dawn: HTTP 429",
+    "gnews-science: HTTP 429"
+  ],
+  "refusals": {
+    "read": 2023,
+    "published": 8,
+    "refused": 1230,
+    "consideredNotChosen": 785,
+    "byRule": {
+      "older than the window": {
+        "count": 808,
+        "samples": [
+          {
+            "title": "Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO",
+            "source": "BBC News"
+          },
+          {
+            "title": "Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial",
+            "source": "BBC News"
+          },
+          {
+            "title": "UN peacekeepers to phase out Lebanon withdrawal over next year",
+            "source": "BBC News"
+          },
+          {
+            "title": "Chile firefighters and forestry workers get long jail terms for starting deadly blazes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+            "source": "BBC News"
+          },
+          {
+            "title": "US fans enjoy 'Dunesday' as blockbuster films released on same day",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Why is the US population growing at its lowest rate in history?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Two catchy songs, one familiar tune and a $10m dispute",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 227,
+        "samples": [
+          {
+            "title": "Dune apologises for costume designer's comments after China premiere cancelled",
+            "source": "BBC News"
+          },
+          {
+            "title": "How Tulum's 'barefoot-luxury' tourism boom went bust",
+            "source": "BBC News"
+          },
+          {
+            "title": "Once shunned, Chinese brands become prized tenants at Shanghai's luxury malls",
+            "source": "Reuters"
+          },
+          {
+            "title": "3437.JNX - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "1Q5.D - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "fst.nm - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "2923.CJS - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "6580.JSF - | Stock Price & Latest News",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "not news": {
+        "count": 89,
+        "samples": [
+          {
+            "title": "Stocks close higher for third day but Micron weighs on chip rally",
+            "source": "Reuters"
+          },
+          {
+            "title": "China summons city officials over alleged sale of sick pig meat",
+            "source": "Reuters"
+          },
+          {
+            "title": "Proposed $7bn US weapons deal for Israel: What we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews"
+          },
+          {
+            "title": "News in Pics | December 19, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "China’s blingiest car? Zeekr turns heads with diamond-studded US$200,000 minivan",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "West Bengal mine explosion LIVE: Director of company linked to Chinakuri mine surrenders before Asansol court",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Watch: Hundreds of birds fly under dark sky before Japan earthquake",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 57,
+        "samples": [
+          {
+            "title": "Reuters",
+            "source": "Reuters"
+          },
+          {
+            "title": "TPPM.PK",
+            "source": "Reuters"
+          },
+          {
+            "title": "NB Bancorp Inc (NBBK.OQ)",
+            "source": "Reuters"
+          },
+          {
+            "title": "TMOHF.PK",
+            "source": "Reuters"
+          },
+          {
+            "title": "OBMT.OQ",
+            "source": "Reuters"
+          },
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "NHL Scores, News & Stats",
+            "source": "AP News"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "French cities ramp up defences on concern new unrest could disrupt Christmas shopping",
+            "source": "Reuters"
+          },
+          {
+            "title": "French cities ramp up defences on concern new unrest could disrupt Christmas shopping",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Nato preparing for war by 2030? Russia sounds alarm, sets out 6 priorities",
+            "source": "Times of India"
+          },
+          {
+            "title": "Stocks to buy in 2027: ICICI Direct lists top 10 stock picks with up to 28% upside potential",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Match Predictions: ICC Cricket World Cup Qualifier Playoff 2026 - Namibia vs UAE - Italy vs Jersey - 20th December 2026",
+            "source": "Cricket World"
+          },
+          {
+            "title": "Brentford vs Newcastle United Predictions: Bees eye up top 3",
+            "source": "Goal.com"
+          },
+          {
+            "title": "Brentford vs Newcastle predictions: 5-1 Bet Builder tip, team news and odds",
+            "source": "Racing Post"
+          },
+          {
+            "title": "Brentford vs Newcastle United predictions: Bet builder and tips for Saturday’s Premier League match",
+            "source": "The Telegraph"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "‘Punctured tyres, smashed windshield’: How a Bengaluru auto driver, once an IAS aspirant, beat hostility to train women",
+            "source": "Mint"
+          },
+          {
+            "title": "‘Strong sense of crisis’: Japan is rethinking its military future — Five big changes in its new defence strategy",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Safia Sajad? Kashmir's first female cadet from Baramulla selected for Republic Day Camp 2027",
+            "source": "Mint"
+          },
+          {
+            "title": "SC forms nine-member panel to examine Vantara’s animal acquisitions: All you need to know about the alleged violations",
+            "source": "Mint"
+          },
+          {
+            "title": "Who was King Porus? Why Pakistan is honouring him with statue in Jhelum - The story of Indian ruler who fought Alexander",
+            "source": "Mint"
+          },
+          {
+            "title": "Centre forms high level committee to probe Chinakuri mine explosion as death toll reaches 42",
+            "source": "Mint"
+          },
+          {
+            "title": "US soldier Van Dyke convicted of wire fraud over Polymarket bets on Maduro raid",
+            "source": "Mint"
+          },
+          {
+            "title": "UnitedHealthcare CEO murder: Luigi Mangione gets more than 35 years in prison for killing Brian Thompson",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "'Avengers may return, but these 11 things won't': PM Modi's Marvel-themed BJP pitch",
+            "source": "Times of India"
+          },
+          {
+            "title": "India-EU FTA to provide preferential access to 99.5% of India’s exports: PM Modi",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Adityanath pays tribute to Kakori revolutionaries, says their sacrifice inspires 'nation-first' spirit",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Ashwini Vaishnaw launches Design Pillar under Semicon 2.0 to boost indigenous chip design",
+            "source": "The Tribune"
+          },
+          {
+            "title": "RBI Governor calls for ‘firm and forceful’ response to inflation; MPC minutes reveal 5-1 Vote for 50-bps Hike",
+            "source": "The Hindu"
+          },
+          {
+            "title": "AI, deep tech and quantum technology to drive next industrial revolution: Jitendra Singh",
+            "source": "Revoi.in"
+          },
+          {
+            "title": "Prevalence of anaemia among anganwadi children declines to 35.6% in Karnataka, says Health Minister",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Prevalence of anaemia among anganwadi children declines to 35.6% in Karnataka, says Health Minister",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+            "source": "NDTV"
+          },
+          {
+            "title": "A CBC News team visited southern Lebanon. We saw where Israel’s military erased entire villages",
+            "source": "CBC"
+          },
+          {
+            "title": "LiveLaw Gujarat High Court Monthly Digest: November 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "LiveLaw Madhya Pradesh High Court Monthly Digest: November 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "LiveLaw Andhra Pradesh High Court Monthly Digest: November 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "LiveLaw Telangana High Court Monthly Digest: November 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "ESA and Canada renew partnership in space science and technology",
+            "source": "ESA"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Supreme Court stays Karnataka HC order granting Diageo priority over SBI on Vijay Mallya’s UBL shares",
+            "source": "Bar and Bench"
+          },
+          {
+            "title": "Non-Disclosure Of Income By Husband Invites Adverse Inference In Maintenance Proceedings : Supreme Court",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Bengal CM Adhikari cancels Delhi visit, decides to go to Asansol to review Chinakuri mine rescue efforts",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "India news: Watchdog proposes social media curbs for children",
+            "source": "DW.com"
+          },
+          {
+            "title": "BJP National Executive meet: Nitin Nabin reviews agenda with party office-bearers",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Fire at Safran's aerospace plant in eastern France is under control, authorities say",
+            "source": "Reuters"
+          },
+          {
+            "title": "EXCLUSIVE: DOJ tried to question Commerce official on role in Nvidia chip smuggling probe",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "\"Endgame For...': PM Modi's Avengers-Themed Post On Instagram",
+            "source": "NDTV"
+          },
+          {
+            "title": "Ukrainian-born entrepreneur James Temerty built technology and clean energy businesses after moving to Ca",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Oracle founder Larry Ellison told lawmakers that the company inherited flawed project for modernizing the",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Saif Ali Khan's 'Brothers behaving' post sparks online debate; actor features Ibrahim Ali Khan, Taimur Al",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Marlyne Barrett was embroiled in a divorce battle with estranged husband Gavin Barrett before her demise",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "What will China’s funding of governance research in Africa mean for its soft power?",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Opinion: Book Excerpt | The Making Of 'Thalapathy': The Rahul Gandhi Factor Behind Vijay's Big Break",
+            "source": "NDTV"
+          },
+          {
+            "title": "Empowering Governance through Digital Infrastructure",
+            "source": "Press Information Bureau"
+          },
+          {
+            "title": "Bitcoin sell-offs attract more buyers than sellers. Should investors view this as a buying opportunity?",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Bengaluru woman slaps cop during heated argument, video goes viral",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Hon’ble Deputy Chief Minister Shri Brajesh Pathak presents ASSOCHAM’s “Excellence in Industry-Integrated Education with a Focus on Employability and Skilling” award to Galgotias University at UP EduCon 2.0",
+            "source": "TheWire.in"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 22,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 0,
+    "npr-world": 10,
+    "cbc-world": 3,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 0,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 9,
+    "newslaundry": 1,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 9,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 39,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 0,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 39,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 23,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 23,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Elephant blamed for four Kodagu deaths captured after 21-hour operation",
+          "display": "Elephant blamed for four Kodagu deaths captured after 21-hour operation",
+          "original": "Elephant blamed for four Kodagu deaths captured after 21-hour operation",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Elephant blamed for four Kodagu deaths captured after 21-hour operation",
+                "link": "https://www.indiatoday.in/india/story/karnataka-kodagu-elephant-captured-after-killing-four-tourists-pellet-injuries-found-ptag-3064738-2026-12-19?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV",
+                "title": "Wild Elephant That Killed 4 In Karnataka Captured After 21-Hour Operation",
+                "link": "https://www.ndtv.com/karnataka-news/wild-elephant-that-killed-4-in-karnataka-captured-after-21-hour-operation-12486742#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Wild elephant that killed four in Karnataka captured; probe ordered into its pellet injuries",
+                "link": "https://www.deccanherald.com/india/karnataka/wild-elephant-that-killed-four-in-karnataka-captured-probe-ordered-into-its-pellet-injuries-4260418",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "Four Deaths, 21-Hour Hunt: Wild Tusker Captured After Night-Long Drone Surveillance In Karnataka",
+                "link": "https://www.news18.com/india/four-deaths-21-hour-hunt-wild-tusker-captured-after-night-long-drone-surveillance-in-karnataka-ws-l-10474368.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; NDTV states it as fact: “Wild Elephant That Killed 4 In Karnataka Captured After 21-Hour Operation”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Tusker that killed four persons in Kodagu in Karnataka captured, moved to Dubare elephant camp",
+          "source": "NDTV · India Today · News18",
+          "sourceNames": [
+            "NDTV",
+            "India Today",
+            "News18",
+            "Deccan Herald"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Living Media",
+            "Reliance Industries",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.indiatoday.in/india/story/karnataka-kodagu-elephant-captured-after-killing-four-tourists-pellet-injuries-found-ptag-3064738-2026-12-19?utm_source=rss",
+          "summary": "The elephant that killed four people, including two women, was successfully captured on Saturday morning from the Nagarahole forest division following a 21-hour operation",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The elephant that killed four people, including two women, was successfully captured on Saturday morning from the Nagarahole forest division following a 21-hour operation",
+            "Forest officials found suspected pellet injuries on the animal."
+          ],
+          "readFrom": "India Today",
+          "more": [
+            [
+              "According to details shared by Reddy, the operation began at 10.30 am on December 18.",
+              "The special team included personnel from Nagarahole, Madikeri, Virajpet, the Madikeri Wildlife Division, and the Hunsur and Kodagu elephant task forces, along with veterinarians, drone teams and trained elephants.",
+              "On Friday afternoon, the elephant entered the Nagarahole forest division through the Walekolli Gate of the Kumbarkatte beat in the Kallahalla range."
+            ],
+            [
+              "By 4.30 pm, drone teams were continuously monitoring it as it moved through the Sujjalu Hadlu and Devaragadde forest areas.",
+              "Although trained elephants were ready by 5.30 pm, the capture operation was suspended at 6.30 pm because of fading light.",
+              "Officials feared that locating and safely capturing the elephant would be difficult if it retreated into the dense forest after being tranquilised."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/after-21-hour-overnight-chase--elephant-that-killed-4-in-karnataka-captured-195646576-16x9_1.jpg?VersionId=kqTrdo6UME2M9.aaEgFU_nnTy_0z4.I4",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/karnataka-news/wild-elephant-that-killed-4-in-karnataka-captured-after-21-hour-operation-12486742#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/lb5vynx1e_elephant_625x300_19_December_26.jpeg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/karnataka-kodagu-elephant-captured-after-killing-four-tourists-pellet-injuries-found-ptag-3064738-2026-12-19?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/after-21-hour-overnight-chase--elephant-that-killed-4-in-karnataka-captured-195646576-16x9_1.jpg?VersionId=kqTrdo6UME2M9.aaEgFU_nnTy_0z4.I4"
+            },
+            {
+              "link": "https://www.news18.com/india/four-deaths-21-hour-hunt-wild-tusker-captured-after-night-long-drone-surveillance-in-karnataka-ws-l-10474368.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/Untitled-design-2026-12-19T134637.700-2026-12-678070120f68920a9cf8b72afa5caac3-1200x800.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/karnataka/wild-elephant-that-killed-four-in-karnataka-captured-probe-ordered-into-its-pellet-injuries-4260418",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-19/8bvg2c95/e.avif"
+            }
+          ],
+          "published": "2026-12-19T09:37:06.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 18.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/karnataka-news/wild-elephant-that-killed-4-in-karnataka-captured-after-21-hour-operation-12486742#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/lb5vynx1e_elephant_625x300_19_December_26.jpeg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Elephant blamed for four Kodagu deaths captured after 21-hour operation”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Bihar Youth Congress targets Tejashwi, sends ₹101 money orders over RJD's stand on delimitation Bill",
+          "display": "Bihar Youth Congress targets Tejashwi, sends ₹101 money orders over RJD's stand on delimitation Bill",
+          "original": "Bihar Youth Congress targets Tejashwi, sends ₹101 money orders over RJD's stand on delimitation Bill",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Bihar Youth Congress targets Tejashwi, sends ₹101 money orders over RJD's stand on delimitation Bill",
+                "link": "https://www.thehindu.com/news/national/bihar/bihar-youth-congress-targets-tejashwi-sends-101-money-orders-over-rjds-stand-on-delimitation-bill/article71834846.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Bihar Youth Congress targets Tejashwi Yadav, sends Rs 101 money orders over RJD's stand on delimitation Bill",
+                "link": "https://www.deccanherald.com/india/bihar/bihar-youth-congress-targets-tejashwi-yadav-sends-rs-101-money-orders-over-rjds-stand-on-delimitation-bill-4260532",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Deccan Herald",
+          "sourceNames": [
+            "The Hindu",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "students",
+            "the vote"
+          ],
+          "passOn": true,
+          "link": "https://www.thehindu.com/news/national/bihar/bihar-youth-congress-targets-tejashwi-sends-101-money-orders-over-rjds-stand-on-delimitation-bill/article71834846.ece",
+          "summary": "The youth Congress leader alleged that Independent MP Pappu Yadav also received ₹150 crore to vote in favour of the delimitation Bill",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The youth Congress leader alleged that Independent MP Pappu Yadav also received ₹150 crore to vote in favour of the delimitation Bill"
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": "https://th-i.thgim.com/public/incoming/5vbw8f/article71834879.ece/alternates/LANDSCAPE_1200/20261202130L_AjikdLr.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/bihar/bihar-youth-congress-targets-tejashwi-sends-101-money-orders-over-rjds-stand-on-delimitation-bill/article71834846.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/5vbw8f/article71834879.ece/alternates/LANDSCAPE_1200/20261202130L_AjikdLr.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/bihar/bihar-youth-congress-targets-tejashwi-yadav-sends-rs-101-money-orders-over-rjds-stand-on-delimitation-bill-4260532",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-02/s0zet92o/file82xdeqrnqdf1gamg5bkn.jpg"
+            }
+          ],
+          "published": "2026-12-19T11:28:33.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 12.9,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/bihar/bihar-youth-congress-targets-tejashwi-sends-101-money-orders-over-rjds-stand-on-delimitation-bill/article71834846.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/5vbw8f/article71834879.ece/alternates/LANDSCAPE_1200/20261202130L_AjikdLr.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bihar Youth Congress targets Tejashwi, sends ₹101 money orders over RJD's stand on delimitation Bill”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Four JeM 'associates' held in Jammu & Kashmir's Pulwama; AK rifles, four 'Chinese' hand grenades recovered",
+          "display": "Four JeM 'associates' held in Jammu & Kashmir's Pulwama; AK rifles, four 'Chinese' hand grenades recovered",
+          "original": "Four JeM 'associates' held in Jammu & Kashmir's Pulwama; AK rifles, four 'Chinese' hand grenades recovered",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Four JeM 'associates' held in Jammu & Kashmir's Pulwama; AK rifles, four 'Chinese' hand grenades recovered",
+                "link": "https://www.deccanherald.com/india/jammu-and-kashmir/four-jem-associates-held-in-jammu-kashmirs-pulwama-ak-rifles-four-chinese-hand-grenades-recovered-4260468",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Four JeM ‘associates’ held in J&K's Pulwama; AK rifles, four ‘Chinese’ hand grenades recovered",
+                "link": "https://www.thehindu.com/news/national/four-jem-associates-held-in-jks-pulwama-ak-rifles-four-chinese-hand-grenades-recovered/article71834909.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The second card says “terrorist” — a label, not a description. It is the outlet’s word.",
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Four JeM ‘associates’ held in J&K's Pulwama; AK rifles, four ‘Chinese’ hand grenades recovered”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Deccan Herald",
+          "sourceNames": [
+            "The Hindu",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/jammu-and-kashmir/four-jem-associates-held-in-jammu-kashmirs-pulwama-ak-rifles-four-chinese-hand-grenades-recovered-4260468",
+          "summary": "Jammu and Kashmir Police in a post on X said, \"Pulwama Police has arrested four Jaish-e-Mohammad terrorist associates, working at the behest of Masood Azhar, Rouf Asghar and Adnan alias Doctor and tasked to carry out strikes.\"",
+          "summaryFrom": "article",
+          "details": [
+            "Jammu and Kashmir Police in a post on X said, \"Pulwama Police has arrested four Jaish-e-Mohammad terrorist associates, working at the behest of Masood Azhar, Rouf Asghar and Adnan alias Doctor and tasked to carry out strikes.\"",
+            "Two AK rifles, four AK magazines, 119 rounds of rifle ammunition, two pistols, three pistol magazines, 29 rounds of 9 mm ammunition and four China-made hand grenades have been recovered from the accused."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "A police spokesman said the four persons were arrested in connection with a case lodged at Pulwama police station under provisions of the Unlawful Activities (Prevention) Act.",
+              "Preliminary investigation has revealed that the accused were in contact with Pakistan-based handlers through various social media platforms, he said.",
+              "Incriminating material has also been recovered from their possession, he added."
+            ],
+            [
+              "The spokesman identified the arrestees as Sehran Ahmad Mir, a resident of Karimabad, Shahbaz Ahmad Dar alias Rafiq, a resident of Wachpora Murran, Meema Banoo, a resident of Sethergund, and Sameer Ahmad Malik, a resident of Tujan."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-19/1bcjgdua/HZ45pJ8bYAALN6m.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/four-jem-associates-held-in-jks-pulwama-ak-rifles-four-chinese-hand-grenades-recovered/article71834909.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/8j0tzu/article71834961.ece/alternates/LANDSCAPE_1200/HZ45pJ8bYAALN6m.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/jammu-and-kashmir/four-jem-associates-held-in-jammu-kashmirs-pulwama-ak-rifles-four-chinese-hand-grenades-recovered-4260468",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-19/1bcjgdua/HZ45pJ8bYAALN6m.jpg"
+            }
+          ],
+          "published": "2026-12-19T11:41:09.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/four-jem-associates-held-in-jks-pulwama-ak-rifles-four-chinese-hand-grenades-recovered/article71834909.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/8j0tzu/article71834961.ece/alternates/LANDSCAPE_1200/HZ45pJ8bYAALN6m.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Four JeM 'associates' held in Jammu & Kashmir's Pulwama; AK rifles, four 'Chinese' hand grenades recovered”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Elephant blamed for four Kodagu deaths captured after 21-hour operation",
+          "files": [
+            "data/editions/2026-12-19-evening/india/1/slide-1.jpg",
+            "data/editions/2026-12-19-evening/india/1/slide-2.jpg",
+            "data/editions/2026-12-19-evening/india/1/slide-3.jpg",
+            "data/editions/2026-12-19-evening/india/1/slide-4.jpg",
+            "data/editions/2026-12-19-evening/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19-evening/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-19-evening/india/1/alt.json",
+          "caption": "data/editions/2026-12-19-evening/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Bihar Youth Congress targets Tejashwi, sends ₹101 money orders over RJD's stand on delimitation Bill",
+          "files": [
+            "data/editions/2026-12-19-evening/india/2/slide-1.jpg",
+            "data/editions/2026-12-19-evening/india/2/slide-2.jpg",
+            "data/editions/2026-12-19-evening/india/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-19-evening/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-19-evening/india/2/alt.json",
+          "caption": "data/editions/2026-12-19-evening/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Four JeM 'associates' held in Jammu & Kashmir's Pulwama; AK rifles, four 'Chinese' hand grenades recovered",
+          "files": [
+            "data/editions/2026-12-19-evening/india/3/slide-1.jpg",
+            "data/editions/2026-12-19-evening/india/3/slide-2.jpg",
+            "data/editions/2026-12-19-evening/india/3/slide-3.jpg",
+            "data/editions/2026-12-19-evening/india/3/slide-4.jpg",
+            "data/editions/2026-12-19-evening/india/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19-evening/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-19-evening/india/3/alt.json",
+          "caption": "data/editions/2026-12-19-evening/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "US FAA officials privately push for AI to take over some air traffic duties",
+          "display": "US FAA officials privately push for AI to take over some air traffic duties",
+          "original": "US FAA officials privately push for AI to take over some air traffic duties",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "US FAA officials privately push for AI to take over some air traffic duties",
+                "link": "https://www.straitstimes.com/world/united-states/us-faa-officials-privately-push-for-ai-to-take-over-some-air-traffic-duties",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "FAA officials push for AI to take some air traffic control duties, NYT reports",
+                "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQ2o3MkZ4VWVqM3AwSm9qdUl5YUtjM3Y0WmxtbWhJU3dyWUJPU0Fkdm9Qb0pfNU9EVzdzbkNuT25zTHBoMExjMmZ6S19WUk0tblZncTBfODZnZy05NTNHRHQ4eV9kWDJZaUhBNzFvWVhlaU5YdU90ZmxwcHJfWElHckd5b0l2ZjhIQjdNMVY5R1hSa0xyMXlEbnpTeFYwb1ZYbzhLcFBrSnREdVVsc2JyUHV3RlAxQm1hQm1GMGdHWG9nTFc4OUJvQ1VRUmFMQQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/united-states/us-faa-officials-privately-push-for-ai-to-take-over-some-air-traffic-duties",
+          "summary": "The effort by FAA administrator Bryan Bedford is in the early stages.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The effort by FAA administrator Bryan Bedford is in the early stages.",
+            "But it goes further than the concept for AI use that agency officials have publicly described.",
+            "More modest attempts by the FAA to employ AI have already generated intense pushback within the agency, leading to the ouster of two senior officials, as well as a complaint from a whistleblower who said it could endanger lives."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The efforts by Wilbanks and Bedford raise questions about how transparent the Trump administration has been about using AI in the national airspace.",
+              "In a statement, an FAA spokesperson, Hannah Walden, said that the agency viewed AI tools as a potential asset to help controllers in their work and that any plans to expand their use would be pursued only if deemed safe.",
+              "Any suggestion that the FAA is planning to replace air traffic controllers with AI is false, she said."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQ2o3MkZ4VWVqM3AwSm9qdUl5YUtjM3Y0WmxtbWhJU3dyWUJPU0Fkdm9Qb0pfNU9EVzdzbkNuT25zTHBoMExjMmZ6S19WUk0tblZncTBfODZnZy05NTNHRHQ4eV9kWDJZaUhBNzFvWVhlaU5YdU90ZmxwcHJfWElHckd5b0l2ZjhIQjdNMVY5R1hSa0xyMXlEbnpTeFYwb1ZYbzhLcFBrSnREdVVsc2JyUHV3RlAxQm1hQm1GMGdHWG9nTFc4OUJvQ1VRUmFMQQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/us-faa-officials-privately-push-for-ai-to-take-over-some-air-traffic-duties",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-19T10:24:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/us-faa-officials-privately-push-for-ai-to-take-over-some-air-traffic-duties",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/f65b6288c25e845920fef0bc947d45ac1b63bacb0b1794a444ad132784516852?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US FAA officials privately push for AI to take over some air traffic duties”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Malaysian banks limit digital payments amid cybercrime",
+          "display": "Malaysian banks limit digital payments amid cybercrime",
+          "original": "Malaysian banks limit digital payments amid cybercrime",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "Malaysian banks limit digital payments amid cybercrime",
+                "link": "https://www.scmp.com/news/asia/southeast-asia/article/3378718/malaysian-banks-limit-digital-payments-amid-cybercrime",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "CNA",
+                "title": "Malaysian banks impose temporary US$2,400 limit on some digital payment services amid rising cyberthreats",
+                "link": "https://www.channelnewsasia.com/asia/malaysia-banks-duitnow-limit-digital-payment-cyberthreats-6726951",
+                "owner": "Mediacorp (Temasek, Singapore state investor)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "CNA · South China Morning Post",
+          "sourceNames": [
+            "CNA",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Mediacorp (Temasek, Singapore state investor)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "SG",
+            "HK"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/news/asia/southeast-asia/article/3378718/malaysian-banks-limit-digital-payments-amid-cybercrime",
+          "summary": "Banks and financial institutions in Malaysia have imposed a temporary RM10,000 (US$2,400) limit per transaction on selected digital payment services amid rising cyberthreats against the financial sector.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Banks and financial institutions in Malaysia have imposed a temporary RM10,000 (US$2,400) limit per transaction on selected digital payment services amid rising cyberthreats against the financial sector.",
+            "DuitNow is Malaysia’s real-time, instant fund transfer and QR payment service."
+          ],
+          "readFrom": "CNA",
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/19/2cb05c19-9c0c-4f2b-96b0-4959a586623a_9b90ad90.jpg?itok=b4bBDWAw&v=1797677665",
+          "sources": [
+            {
+              "link": "https://www.channelnewsasia.com/asia/malaysia-banks-duitnow-limit-digital-payment-cyberthreats-6726951",
+              "source": "CNA",
+              "feedImage": "https://dam.mediacorp.sg/image/upload/s--uQCB9dgP--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2023-11:afp_watermark_14112023,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/klcc---1803186.png?itok=HRK3__8q"
+            },
+            {
+              "link": "https://www.scmp.com/news/asia/southeast-asia/article/3378718/malaysian-banks-limit-digital-payments-amid-cybercrime",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/19/2cb05c19-9c0c-4f2b-96b0-4959a586623a_9b90ad90.jpg?itok=b4bBDWAw&v=1797677665"
+            }
+          ],
+          "published": "2026-12-19T10:54:30.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: CNA",
+            "license": "publisher",
+            "pageUrl": "https://www.channelnewsasia.com/asia/malaysia-banks-duitnow-limit-digital-payment-cyberthreats-6726951",
+            "query": "(the feed)",
+            "url": "https://dam.mediacorp.sg/image/upload/s--uQCB9dgP--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2023-11:afp_watermark_14112023,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/klcc---1803186.png?itok=HRK3__8q",
+            "size": "830×468",
+            "edge": 830,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Malaysian banks limit digital payments amid cybercrime”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "US FAA officials privately push for AI to take over some air traffic duties",
+          "files": [
+            "data/editions/2026-12-19-evening/world/1/slide-1.jpg",
+            "data/editions/2026-12-19-evening/world/1/slide-2.jpg",
+            "data/editions/2026-12-19-evening/world/1/slide-3.jpg",
+            "data/editions/2026-12-19-evening/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-19-evening/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-19-evening/world/1/alt.json",
+          "caption": "data/editions/2026-12-19-evening/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Malaysian banks limit digital payments amid cybercrime",
+          "files": [
+            "data/editions/2026-12-19-evening/world/2/slide-1.jpg",
+            "data/editions/2026-12-19-evening/world/2/slide-2.jpg",
+            "data/editions/2026-12-19-evening/world/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-19-evening/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-19-evening/world/2/alt.json",
+          "caption": "data/editions/2026-12-19-evening/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "World Cricketers' Association warns boards over NOC's amid IPL-PSL tussle",
+          "display": "World Cricketers' Association warns boards over NOC's amid IPL-PSL tussle",
+          "original": "World Cricketers' Association warns boards over NOC's amid IPL-PSL tussle",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "World Cricketers' Association warns boards over NOC's amid IPL-PSL tussle",
+                "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNQmE2dzhkUlp5aU9qcXdUcW56MVE5M1A3eVE2NW94TTJ2cEl1NTdEdWhlMUdFaHBsUDB1RktWOWZibEJSUEhXWmlZbzVZR2F4OUl4ZU1GLThtMkFOUjB1Z2I1MFJOamhYX3JJYWZUT0U4VWFiLWViZG5fQW16aW9Xc1RySkhNczl1WnVqX0Y4MTYwNC1sV3dLaEFRZUNxZ2NmUzhCYXNjT1h4X2hxbWdsOERaTnBRU0kxQUV6RG1lc08?oc=5",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Rediff.com",
+                "title": "'Dangerous territory': Cricketers' body warns against NOC 'weaponisation'",
+                "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOOHZ3VzhMY0h2TUdnVjF0aVAwS2lFZGY2VGdEWkRGVkhXV2Q5a09GRjl4M3V3cmFYNEUwY3lUdGdwR19oUjNpY2tGckF4eVFlbHpYY0NBeTRMOXFTdFBhaEx0LVBmYVJVS2VrOE9GZmpnUFdQZHhaaFhxamNLREpEZW9GWEo1S3piLXZfM0lYbDhoeUgxODRvbVVmQlB0cENpTjVwcmhnUXIza29Db2ZINWhhUDVqd0NFRlBRejlaZ0l0U2Y1SjRYN1k0MNIBzgFBVV95cUxPVzMtSjQ3SjVPRkpIdk50OFZER2o2S25QeTZXU3BxdHRvaTB2Q0NCTDYzRzQzR3JuSkhZejNkS3ZSVC1XdFlBY0RoaGU1RFVUNGZKXzRHV19hMXFkZ1M0NWhwZDRqTzI2Z25qRnFfWGxGVUdsSUNVRmpZS25Dd3U0TmNCb1h6VXlqQ0czRkRKQlc5YzBNa2QzYTVvYzRCeXRUM2NPNFBQSjcxWFh4QnRKRWdETklQMWVVamxESC12eDFsb2hXc29uLW9lSUJVZw?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Indian Express",
+                "title": "‘The weaponisation of NOC’s is dangerous…’ : World Cricketers’ Association support players amid IPL-PSL tussle",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQbzNrNnlNYjNqcHNGRnFtdU8xTWlOTXBfcExNSkJOZ3dlNGJJMGwyajd5aGxQLVdITzZjN0dYejBrZF9EU0hYaFE5bUZ2NzhsaV9pUEJsQjVNQzhsQ2xlbl9TdTRIWUJPZ1pyeEZiWUdDbC1kdmJPQWFELXI4Y09uWHp2dkFvQl9vWmVhLVhtYksyeDlremdvVnd2eVNIeEd5MUd2bk1RaHlDcmFFUTI0bng2Z2tlQWp5a0czd9IBwwFBVV95cUxQTFh2SzhQdWNId2F4TFhLWC1MamphNkl0aVFSWUF5b1d6S2dkcmFKdWYxTG8yQW8xc2VpTkFOUUhfby1sMEhxaGFfNVh1dzBMWXNvTkZ6ZEoyVEpJbERzS2FFT29SM2N3RGV4UW53cE42X3VZX0x0VnlHSUdZbWFpQVY5QlFUVFdHc2lLaXVLS2NWeXU1Y3UzeG00NVBMeGNRMWw2OFh5c3gzd3pIbUQ5bUkxZkdOdHJ6dmFGX2tMVkRIdjQ?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Rediff.com · Deccan Herald",
+          "sourceNames": [
+            "The Indian Express",
+            "Rediff.com",
+            "Deccan Herald"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNQmE2dzhkUlp5aU9qcXdUcW56MVE5M1A3eVE2NW94TTJ2cEl1NTdEdWhlMUdFaHBsUDB1RktWOWZibEJSUEhXWmlZbzVZR2F4OUl4ZU1GLThtMkFOUjB1Z2I1MFJOamhYX3JJYWZUT0U4VWFiLWViZG5fQW16aW9Xc1RySkhNczl1WnVqX0Y4MTYwNC1sV3dLaEFRZUNxZ2NmUzhCYXNjT1h4X2hxbWdsOERaTnBRU0kxQUV6RG1lc08?oc=5",
+          "summary": "The World Cricketers' Association (WCA) has issued a strong warning to national cricket boards against misusing No Objection Certificates (NOCs) to restrict players' participation in various leagues.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The World Cricketers' Association (WCA) has issued a strong warning to national cricket boards against misusing No Objection Certificates (NOCs) to restrict players' participation in various leagues.",
+            "The comments came in the wake of the tussle between the IPL and the Pakistan Super League over overseas players."
+          ],
+          "readFrom": "Rediff.com",
+          "more": [
+            [
+              "Brook did not formally apply for an NOC and only enquired.",
+              "Under the ECB policy, the IPL is the only overseas league open to multi-format centrally contracted players.",
+              "Brook is currently serving a two-year IPL ban for pulling out of his deal with Delhi Capitals."
+            ],
+            [
+              "Marsh signed a three-year deal with Hyderabad Kingsmen.",
+              "Jake Fraser-McGurk withdrew from the IPL auction to join Multan Sultans, Daryl Mitchell has signed with Lahore Qalandars, and Michael Bracewell was announced as a Peshawar Zalmi signing.",
+              "BCCI secretary Devajit Saikia said the door is \"closed forever\" for players who withdrew at the last moment."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQbzNrNnlNYjNqcHNGRnFtdU8xTWlOTXBfcExNSkJOZ3dlNGJJMGwyajd5aGxQLVdITzZjN0dYejBrZF9EU0hYaFE5bUZ2NzhsaV9pUEJsQjVNQzhsQ2xlbl9TdTRIWUJPZ1pyeEZiWUdDbC1kdmJPQWFELXI4Y09uWHp2dkFvQl9vWmVhLVhtYksyeDlremdvVnd2eVNIeEd5MUd2bk1RaHlDcmFFUTI0bng2Z2tlQWp5a0czd9IBwwFBVV95cUxQTFh2SzhQdWNId2F4TFhLWC1MamphNkl0aVFSWUF5b1d6S2dkcmFKdWYxTG8yQW8xc2VpTkFOUUhfby1sMEhxaGFfNVh1dzBMWXNvTkZ6ZEoyVEpJbERzS2FFT29SM2N3RGV4UW53cE42X3VZX0x0VnlHSUdZbWFpQVY5QlFUVFdHc2lLaXVLS2NWeXU1Y3UzeG00NVBMeGNRMWw2OFh5c3gzd3pIbUQ5bUkxZkdOdHJ6dmFGX2tMVkRIdjQ?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null,
+              "article": "https://indianexpress.com/article/sports/cricket/wca-ceo-tom-moffat-weaponisation-nocs-harry-brook-psl-ipl-ban-11012412/"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOOHZ3VzhMY0h2TUdnVjF0aVAwS2lFZGY2VGdEWkRGVkhXV2Q5a09GRjl4M3V3cmFYNEUwY3lUdGdwR19oUjNpY2tGckF4eVFlbHpYY0NBeTRMOXFTdFBhaEx0LVBmYVJVS2VrOE9GZmpnUFdQZHhaaFhxamNLREpEZW9GWEo1S3piLXZfM0lYbDhoeUgxODRvbVVmQlB0cENpTjVwcmhnUXIza29Db2ZINWhhUDVqd0NFRlBRejlaZ0l0U2Y1SjRYN1k0MNIBzgFBVV95cUxPVzMtSjQ3SjVPRkpIdk50OFZER2o2S25QeTZXU3BxdHRvaTB2Q0NCTDYzRzQzR3JuSkhZejNkS3ZSVC1XdFlBY0RoaGU1RFVUNGZKXzRHV19hMXFkZ1M0NWhwZDRqTzI2Z25qRnFfWGxGVUdsSUNVRmpZS25Dd3U0TmNCb1h6VXlqQ0czRkRKQlc5YzBNa2QzYTVvYzRCeXRUM2NPNFBQSjcxWFh4QnRKRWdETklQMWVVamxESC12eDFsb2hXc29uLW9lSUJVZw?oc=5",
+              "source": "Rediff.com",
+              "feedImage": null,
+              "article": "https://www.rediff.com/cricket/report/ipl-psl-world-cricketers-association-warns-boards-on-noc-restrictions-tom-moffat/20261219.htm"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNQmE2dzhkUlp5aU9qcXdUcW56MVE5M1A3eVE2NW94TTJ2cEl1NTdEdWhlMUdFaHBsUDB1RktWOWZibEJSUEhXWmlZbzVZR2F4OUl4ZU1GLThtMkFOUjB1Z2I1MFJOamhYX3JJYWZUT0U4VWFiLWViZG5fQW16aW9Xc1RySkhNczl1WnVqX0Y4MTYwNC1sV3dLaEFRZUNxZ2NmUzhCYXNjT1h4X2hxbWdsOERaTnBRU0kxQUV6RG1lc08?oc=5",
+              "source": "Deccan Herald",
+              "feedImage": null,
+              "article": "https://www.deccanherald.com/sports/cricket/world-cricketers-association-warns-boards-over-nocs-amid-ipl-psl-tussle-4260361"
+            }
+          ],
+          "published": "2026-12-19T08:01:44.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 9.6,
+          "articlePhotoError": "The Indian Express: HTTP 403; Deccan Herald: HTTP 403",
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: Rediff.com",
+            "license": "publisher",
+            "pageUrl": "https://www.rediff.com/cricket/report/ipl-psl-world-cricketers-association-warns-boards-on-noc-restrictions-tom-moffat/20261219.htm",
+            "query": "(the article)",
+            "url": "https://im.rediff.com/1200-630/cricket/2024/may/02marsh.jpg",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “World Cricketers' Association warns boards over NOC's amid IPL-PSL tussle”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "'Left us in the lurch': PBKS coach Ponting on Jansen's last-minute IPL withdrawal",
+          "display": "'Left us in the lurch': PBKS coach Ponting on Jansen's last-minute IPL withdrawal",
+          "original": "'Left us in the lurch': PBKS coach Ponting on Jansen's last-minute IPL withdrawal",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "'Left us in the lurch': PBKS coach Ponting on Jansen's last-minute IPL withdrawal",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/ipl/ipl-2027/left-us-in-the-lurch-pbks-coach-ricky-ponting-on-marco-jansens-last-minute-ipl-withdrawal/articleshow/136874647.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "ESPNcricinfo",
+                "title": "Ponting: 'Jansen left us in the lurch'",
+                "link": "https://www.cricinfo.com/ci/content/story/1567665.html?ex_cid=OTC-RSS",
+                "owner": "The Walt Disney Company (ESPN)",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · ESPNcricinfo",
+          "sourceNames": [
+            "Times of India",
+            "ESPNcricinfo"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "The Walt Disney Company (ESPN)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/sports/cricket/ipl/ipl-2027/left-us-in-the-lurch-pbks-coach-ricky-ponting-on-marco-jansens-last-minute-ipl-withdrawal/articleshow/136874647.cms",
+          "summary": "Ricky Ponting regretted Jansen’s withdrawal from IPL 2027 after Punjab Kings had retained the bowler for Rs 7 crore.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Ricky Ponting regretted Jansen’s withdrawal from IPL 2027 after Punjab Kings had retained the bowler for Rs 7 crore.",
+            "His exit disrupted the franchise’s plans, especially after Arshdeep Singh was traded to Mumbai Indians ahead of the auction.",
+            "Ponting said owners had discussed post-retention withdrawals."
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136875409,imgsize-102216.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/ipl/ipl-2027/left-us-in-the-lurch-pbks-coach-ricky-ponting-on-marco-jansens-last-minute-ipl-withdrawal/articleshow/136874647.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136875409,imgsize-102216.cms"
+            },
+            {
+              "link": "https://www.cricinfo.com/ci/content/story/1567665.html?ex_cid=OTC-RSS",
+              "source": "ESPNcricinfo",
+              "feedImage": "http://p.imgci.com/db/PICTURES/CMS/401400/401446.jpg"
+            }
+          ],
+          "published": "2026-12-19T11:44:54.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/ipl/ipl-2027/left-us-in-the-lurch-pbks-coach-ricky-ponting-on-marco-jansens-last-minute-ipl-withdrawal/articleshow/136874647.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136875409,imgsize-102216.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “'Left us in the lurch': PBKS coach Ponting on Jansen's last-minute IPL withdrawal”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "World Cricketers' Association warns boards over NOC's amid IPL-PSL tussle",
+          "files": [
+            "data/editions/2026-12-19-evening/sports/1/slide-1.jpg",
+            "data/editions/2026-12-19-evening/sports/1/slide-2.jpg",
+            "data/editions/2026-12-19-evening/sports/1/slide-3.jpg",
+            "data/editions/2026-12-19-evening/sports/1/slide-4.jpg",
+            "data/editions/2026-12-19-evening/sports/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19-evening/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-19-evening/sports/1/alt.json",
+          "caption": "data/editions/2026-12-19-evening/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "'Left us in the lurch': PBKS coach Ponting on Jansen's last-minute IPL withdrawal",
+          "files": [
+            "data/editions/2026-12-19-evening/sports/2/slide-1.jpg",
+            "data/editions/2026-12-19-evening/sports/2/slide-2.jpg",
+            "data/editions/2026-12-19-evening/sports/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-19-evening/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-19-evening/sports/2/alt.json",
+          "caption": "data/editions/2026-12-19-evening/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "Cancer in India: rising burden, challenges of access, and road ahead",
+          "display": "Cancer in India: rising burden, challenges of access, and road ahead",
+          "original": "Cancer in India: rising burden, challenges of access, and road ahead",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "HEALTH",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Cancer in India: rising burden, challenges of access, and road ahead",
+                "link": "https://www.thehindu.com/sci-tech/health/cancer-in-india-rising-burden-challenges-of-access-and-road-ahead/article71803338.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu",
+          "sourceNames": [
+            "The Hindu"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/sci-tech/health/cancer-in-india-rising-burden-challenges-of-access-and-road-ahead/article71803338.ece",
+          "summary": "To truly tackle the cancer burden in India, the disease should no longer be viewed solely as an individual medical problem.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "To truly tackle the cancer burden in India, the disease should no longer be viewed solely as an individual medical problem.",
+            "Cancer has quietly become one of India’s most pressing public health challenges."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": "https://th-i.thgim.com/public/incoming/uewdxp/article71834121.ece/alternates/LANDSCAPE_1200/India_Ambedkar_Anniversary_8823_.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/sci-tech/health/cancer-in-india-rising-burden-challenges-of-access-and-road-ahead/article71803338.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/uewdxp/article71834121.ece/alternates/LANDSCAPE_1200/India_Ambedkar_Anniversary_8823_.jpg"
+            }
+          ],
+          "published": "2026-12-19T07:01:03.000Z",
+          "topic": "health",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.55,
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sci-tech/health/cancer-in-india-rising-burden-challenges-of-access-and-road-ahead/article71803338.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/uewdxp/article71834121.ece/alternates/LANDSCAPE_1200/India_Ambedkar_Anniversary_8823_.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Cancer in India: rising burden, challenges of access, and road ahead”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "Cancer in India: rising burden, challenges of access, and road ahead",
+          "files": [
+            "data/editions/2026-12-19-evening/science/1/slide-1.jpg",
+            "data/editions/2026-12-19-evening/science/1/slide-2.jpg",
+            "data/editions/2026-12-19-evening/science/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-19-evening/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-19-evening/science/1/alt.json",
+          "caption": "data/editions/2026-12-19-evening/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Elephant blamed for four Kodagu deaths captu…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Wild Elephant That Killed 4 In Karnataka Captured After 21-Hour Operation”.",
+    "INDIA: \"Elephant blamed for four Kodagu deaths captu…\" looks like a story you already posted today (“Tusker that killed four persons in Kodagu in Karnataka captured, moved to Dubare elephant camp”). Posting it would be a second post about the same thing.",
+    "INDIA: \"Four JeM 'associates' held in Jammu & Kashmi…\" — The second card says “terrorist” — a label, not a description. It is the outlet’s word.",
+    "INDIA: \"Four JeM 'associates' held in Jammu & Kashmi…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Four JeM ‘associates’ held in J&K's Pulwama; AK rifles, four ‘Chinese’ hand grenades recovered”.",
+    "SCIENCE & HEALTH: \"Cancer in India: rising burden, challenges o…\" has only ONE newsroom behind it.",
+    "Feeds that failed: france24: answered, with no stories in it; dawn: HTTP 429; gnews-science: HTTP 429",
+    "8 of 8 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
