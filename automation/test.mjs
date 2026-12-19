@@ -10207,6 +10207,30 @@ ok('and the word above the headline follows the desk',
   ok('the voice signs off over the end card, the same words every time, and the Reel lasts until it has finished',
     vt.voice.closeAt > vt.endAt && vt.total >= vt.voice.closeAt + 2.6 + 0.5 && vt.total >= vt.endAt + MO.END_SECONDS
     && /Follow Daily Volex/.test(MO.SIGN_OFF) && MO.voicedTimeline(story, { line: 8.4 }).voice.closeAt === null);
+  /* 2026-12-19, "better way to narrate … more depth": a report told a sentence at a time. */
+  const deep = { display: 'Japan approves major defence spending boost', sourceNames: ['BBC News', 'France 24'], source: 'BBC News · France 24',
+    summary: 'Japan overhauled its national security strategy on Friday due to a strong sense of crisis, the government announced.',
+    ours: 'Japan approved a five-year plan with 66.3 trillion yen in military spending, a 54% rise, and named China its greatest strategic challenge.',
+    details: ['Japan overhauled its national security strategy on Friday due to a strong sense of crisis, the government announced.',
+      'The plan sets aside 66.3 trillion yen over five years.',
+      'Prime Minister Sanae Takaichi said current strategies no longer safeguard national interests in a rapidly changing world.'],
+    more: [['Rivals would have been watching the vote closely from across the region.', 'The government will discuss acquiring nuclear-powered submarines, officials told BBC News.',
+      'Takaichi told reporters Japan had not changed its basic stance on the three non-nuclear principles.']] };
+  const told = MO.narrationOf(deep);
+  ok('the voice tells a report: our line first, then the cards\' lines that add something, never one repeating our figure, guessing, or naming an outlet',
+    told[0] === deep.ours && told.length >= 3 && told.length <= MO.MOST_PARTS
+    && told.includes(deep.details[0]) && told.includes(deep.details[2])
+    && !told.some(l => /66\.3 trillion yen over five years|would have been|BBC/.test(l))
+    && told.join(' ').split(/\s+/).length <= MO.MOST_WORDS + 5 && MO.narrationOf({ display: 'x' }).length === 0, JSON.stringify(told));
+  const vp = MO.voicedTimeline(deep, { parts: told.map(text => ({ text, seconds: 4 })), close: 2.6 });
+  ok('each sentence is said by itself with a breath between, and its captions start with it',
+    vp.voice.partsAt.length === told.length && vp.voice.partsAt.every((at, i) => !i || Math.abs(at - vp.voice.partsAt[i - 1] - 4 - MO.PAUSE) < 1e-6)
+    && vp.voice.partsAt.every(at => vp.captions.some(c => c.at === at))
+    && Math.abs(vp.endAt - (vp.voice.partsAt[told.length - 1] + 4 + MO.TAIL)) < 1e-6, JSON.stringify(vp.voice));
+  const madeTold = { ...made, motion: { ...made.motion, voice: 'onyx', music: 'news bed, standard', form: MO.FORM, narration: 'an older telling' } };
+  ok('a Reel whose story now tells differently (its cards\' lines changed) is made again',
+    MO.stale({ id: 'E1', sections: [sec([{ ...story, display: 'A' }], [madeTold])] }, { voice: 'onyx', form: MO.FORM })[0]?.again === true
+    && MO.stale({ id: 'E1', sections: [sec([{ ...story, display: 'A' }], [{ ...madeTold, motion: { ...madeTold.motion, narration: MO.narrationOf({ ...story, display: 'A' }).join(' ') } }])] }, { voice: 'onyx', form: MO.FORM }).length === 0);
   const madeOld = { ...made, motion: { ...made.motion, voice: 'onyx', music: 'news bed, sombre' } }, madeNew = { ...madeOld, motion: { ...madeOld.motion, form: MO.FORM } };
   ok('a voiced Reel in the old form (the headline read) is made again in the new; one in the new is left',
     MO.stale({ id: 'E1', sections: [sec([{ ...story, display: 'A' }], [madeOld])] }, { voice: 'onyx', form: MO.FORM })[0]?.again === true

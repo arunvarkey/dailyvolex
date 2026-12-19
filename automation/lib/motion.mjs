@@ -23,6 +23,8 @@
  * (automation/motion-frame.html) and scores it (lib/score.mjs).
  */
 
+import { detailLinesOf, moreLinesOf } from './compose.mjs';
+
 export const BEAT = 0.6;               // 100 beats a minute: every cut, pop and caption lands on it
 export const HALF = BEAT / 2;
 export const HOOK = 3.0;               // the figure's moment: five beats
@@ -114,6 +116,43 @@ export function reportOf(story) {
   return more ? `${ours} ${more}` : ours;
 }
 
+/* What the voice tells (the owner, 2026-12-19: "better way to narrate … more
+   depth"): a report, not a line. Our own line leads; then the lines the
+   story's cards carry — the newsrooms' own words, already read, with no
+   outlet named and nothing cut off (lib/compose.mjs) — in the order the
+   cards give them: what happened, what else is known, the background, what
+   comes next. Each must add something: none that repeats one of our figures
+   or whose words are mostly said already, none cut short of a full stop,
+   none that guesses ("would have", "could have").
+   Five sentences and about 110 words at most — some forty seconds, said one
+   sentence at a time with a presenter's breath between (PAUSE). Pure. */
+export const PAUSE = 0.45, MOST_WORDS = 110, MOST_PARTS = 5;
+export function narrationOf(story) {
+  const ours = scriptOf(story);
+  if (!ours) return [];
+  const words = t => String(t || '').toLowerCase().match(/[\p{L}\p{N}']+/gu) || [];
+  const content = t => words(t).filter(w => w.length > 2 && !STOP.has(w) && !/^(?:said|says|has|have|had|was|were|been|are|this|its|his|her|their|also)$/.test(w));
+  const out = [ours], have = new Set(content(ours)), figs = new Set(words(ours).filter(w => /\d/.test(w)));
+  let n = words(ours).length;
+  const more = moreLinesOf(story);
+  const pool = [...detailLinesOf(story), ...(Array.isArray(more) ? more.flat() : [])].map(l => String(l || '').trim());
+  for (const l of pool) {
+    if (out.length >= MOST_PARTS) break;
+    const all = words(l), c = content(l);
+    if (all.length < 6 || all.length > 45 || !/[.!?]["”’']?$/u.test(l) || out.includes(l)) continue;
+    // A guess is not news ("Sri Lanka would have been happy with their recovery").
+    if (/\b(?:would|could|might|may|must) have\b/i.test(l)) continue;
+    if (all.some(w => /\d/.test(w) && figs.has(w))) continue;
+    if (!c.length || c.filter(x => have.has(x)).length / c.length >= 0.4) continue;
+    if (n + all.length > MOST_WORDS) continue;
+    out.push(l);
+    n += all.length;
+    c.forEach(x => have.add(x));
+    all.filter(w => /\d/.test(w)).forEach(w => figs.add(w));
+  }
+  return out;
+}
+
 /* The figures for the first second: the headline's, or else our line's. */
 export function hookOf(story) {
   const h = figures(story?.display || story?.headline);
@@ -156,27 +195,35 @@ export function timeline(story) {
 export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
 export const SIGN_OFF = "That's the latest. Follow Daily Volex for more.";
-export const FORM = 2;                  // the open and close above; a Reel of another form is made again
-export function voicedTimeline(story, { open = 0, line, close = 0, pictures = 1 }) {
+export const FORM = 3;                  // 2: the open and close; 3: told in sentences (narrationOf). Another form is made again
+export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1 }) {
   const nums = hookOf(story);
   const hookEnd = nums.length ? 2.4 : 1.8;
   const lineAt = r3(open ? VOICE_AT + open + GAP : VOICE_AT);
-  const ps = pieces(scriptOf(story));
-  const weight = ps.map(p => p.join(' ').length + (ENDS.test(p[p.length - 1]) ? 8 : 2));
-  const sum = weight.reduce((a, b) => a + b, 0) || 1;
+  // Each sentence said by itself, a breath between; its captions share out its own time.
+  const said = parts && parts.length ? parts : [{ text: scriptOf(story), seconds: line }];
+  const captions = [], partsAt = [];
   let t = lineAt;
-  const captions = ps.map((words, i) => {
-    const d = line * weight[i] / sum;
-    const c = { at: r3(t), words, step: r3(d / Math.max(1, words.length + 0.5)) };
-    t += d;
-    return c;
+  said.forEach((part, k) => {
+    if (k) t += PAUSE;
+    partsAt.push(r3(t));
+    const ps = pieces(part.text);
+    const weight = ps.map(p => p.join(' ').length + (ENDS.test(p[p.length - 1]) ? 8 : 2));
+    const sum = weight.reduce((a, b) => a + b, 0) || 1;
+    let u = t;
+    ps.forEach((words, i) => {
+      const d = part.seconds * weight[i] / sum;
+      captions.push({ at: r3(u), words, step: r3(d / Math.max(1, words.length + 0.5)) });
+      u += d;
+    });
+    t += part.seconds;
   });
-  const endAt = r3(Math.max(hookEnd + 1, lineAt + line + TAIL));
+  const endAt = r3(Math.max(hookEnd + 1, t + TAIL));
   const closeAt = r3(endAt + 0.3);
   const tl = {
     beat: BEAT, numberAt: nums.length ? LEAD : null, countEnd: nums.length ? LEAD + 0.7 : null, hookEnd, captions,
     endAt, total: r3(Math.max(endAt + END_SECONDS, closeAt + close + 0.8)),
-    voice: { openAt: open ? VOICE_AT : null, lineAt, closeAt: close ? closeAt : null },
+    voice: { openAt: open ? VOICE_AT : null, lineAt, partsAt, closeAt: close ? closeAt : null },
   };
   tl.cuts = shotPlan(tl, pictures);
   tl.shots = tl.cuts.map(c => c.at);
@@ -320,7 +367,8 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
         || (p.motion.pictures || []).some(x => passed.has(x.url) || passed.has(x.pageUrl))
         || (voice && p.motion.voice !== voice && String(story.ours || '').trim())
         || (sound && p.motion.voice && !String(p.motion.music || '').startsWith(sound))
-        || (form && p.motion.voice && (p.motion.form || 1) !== form))
+        || (form && p.motion.voice && (p.motion.form || 1) !== form)
+        || (p.motion.narration != null && p.motion.narration !== narrationOf(story).join(' ')))
         out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
     }
   }

@@ -43,8 +43,8 @@ import { tmpdir } from 'node:os';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate } from './lib/edition.mjs';
-import { candidates, stale, spec as specOf, movingIdOf, isMoving, scriptOf, reportOf, voicedTimeline,
-  distinctPictures, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
+import { candidates, stale, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
+  distinctPictures, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { score, wav } from './lib/score.mjs';
@@ -235,10 +235,10 @@ async function picturesFor(edition, story, post, key) {
    it speaks — "keep the bed under the voice, and dip it" — to one track.
    The bed carries its own opening hit and its own end; nothing else is laid
    over it. */
-async function mix({ open, line, close, tl, variant, into, key }) {
+async function mix({ open, parts: said, close, tl, variant, into, key }) {
   const voice = join(WORK, `${key}-voice.wav`);
   // The opener (a breaking story's), the report, the sign-off — each at its place.
-  const parts = [[open, tl.voice.openAt], [line, tl.voice.lineAt], [close, tl.voice.closeAt]].filter(([f, at]) => f && at != null);
+  const parts = [[open, tl.voice.openAt], ...said.map((f, i) => [f, tl.voice.partsAt[i]]), [close, tl.voice.closeAt]].filter(([f, at]) => f && at != null);
   const ins = parts.flatMap(([f]) => ['-i', f]);
   const delays = parts.map(([, at], i) => { const ms = Math.round(at * 1000); return `[${i}]adelay=${ms}|${ms}[p${i}]`; }).join(';');
   ffOk([...ins, '-filter_complex',
@@ -339,16 +339,20 @@ async function makeAll(jobs, outDir) {
     const key = `${j.edition}-${j.post}`;
     const pics = await picturesFor(edition, at.story, at.post, key);
     if (!pics.length) { say(`  ${j.post}: no picture to move`); continue; }
-    const view = { ...at.story, ours: reportOf(at.story) };
+    // What the voice tells, a sentence at a time (lib/motion.mjs, narrationOf).
+    const told = narrationOf(at.story);
+    if (!told.length) { say(`  ${j.post}: nothing to tell`); continue; }
+    const view = { ...at.story, ours: told.join(' ') };
     ready.push({ ...j, ...at, edition, key, pics, view,
-      open: edition.kind === 'breaking' ? join(WORK, `${key}-open.wav`) : null, line: join(WORK, `${key}-line.wav`) });
+      open: edition.kind === 'breaking' ? join(WORK, `${key}-open.wav`) : null,
+      told, parts: told.map((_, i) => join(WORK, `${key}-p${i}.wav`)) });
   }
   if (!ready.length) return [];
   // The headline is not read: it is written for the eye (lib/motion.mjs, voicedTimeline).
   const close = join(WORK, 'sign-off.wav');
   const secs = await sayAll([...ready.flatMap(r => [
     ...(r.open ? [{ text: OPENER, voice: VOICE, out: r.open }] : []),
-    { text: reportOf(r.story), voice: VOICE, out: r.line }]),
+    ...r.told.map((text, i) => ({ text, voice: VOICE, out: r.parts[i] }))]),
     { text: SIGN_OFF, voice: VOICE, out: close }]);
   const made = [];
   const { server, port } = await serve(ROOT);
@@ -356,11 +360,12 @@ async function makeAll(jobs, outDir) {
   try {
     for (const r of ready) {
       try {
-        const tl = voicedTimeline(r.view, { open: r.open ? secs[r.open] || 0 : 0, line: secs[r.line], close: secs[close] || 0, pictures: r.pics.length });
+        const tl = voicedTimeline(r.view, { open: r.open ? secs[r.open] || 0 : 0, close: secs[close] || 0, pictures: r.pics.length,
+          parts: r.told.map((text, i) => ({ text, seconds: secs[r.parts[i]] || 0 })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
         const audio = join(WORK, `${r.key}-mix.wav`);
-        await mix({ open: r.open, line: r.line, close, tl, variant, into: audio, key: r.key });
+        await mix({ open: r.open, parts: r.parts, close, tl, variant, into: audio, key: r.key });
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         const s = specOf(r.view, { desk, photo: web[0], photos: web, timeline: tl });
@@ -371,7 +376,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, form: FORM, mood, music: `news bed, ${variant}`,
+                    voice: VOICE, form: FORM, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}`);
@@ -492,7 +497,7 @@ export async function main() {
     const out = join(ROOT, 'trial/voice');
     await mkdir(out, { recursive: true });
     const made = await makeAll(jobs, r => ({ root: out, film: join(out, `${r.key}-${VOICE}.mp4`), cover: join(out, `${r.key}-${VOICE}.jpg`) }));
-    const lines = made.map(m => `- ${basename(m.film)} — “${m.story}”: voice ${VOICE}, mood ${m.mood}, music: our ${m.music}, ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${m.motion.pictures.map((x, i) => `\n  - picture ${i}: ${x.url}`).join('')}`);
+    const lines = made.map(m => `- ${basename(m.film)} — “${m.story}”: voice ${VOICE}, mood ${m.mood}, music: our ${m.music}, told in ${m.motion.narration.split(/(?<=[.!?]["”’']?)\s+/).length} sentences, ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${m.motion.pictures.map((x, i) => `\n  - picture ${i}: ${x.url}`).join('')}`);
     await writeFile(join(out, 'NOTE.md'), `# A trial — not on offer, cannot be posted\n\n${lines.join('\n')}\n`);
     lines.forEach(l => say(l));
     return;

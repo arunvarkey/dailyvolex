@@ -2509,6 +2509,25 @@ is built, tested when it is, and written up here when it lands.
     caption two thousandths of a second short of the mark); a caption a
     breath early now counts.
 
+51. **A Reel tells the story; it does not just say it (2026-12-19).** The
+    owner: "better way to narrate … more depth". The voice read our line and
+    one more — twenty seconds, one breath. Now it tells a report
+    (lib/motion.mjs, narrationOf): our line leads, then the lines the
+    story's cards carry — the newsrooms' own words, already read, no outlet
+    named, nothing cut off (compose.detailLinesOf/moreLinesOf) — in the
+    cards' order: what happened, what else is known, the background, what
+    comes next. Each must add something (not a figure of ours again, not
+    mostly words already said), none may guess ("would have", "could
+    have": "At the halfway point, Sri Lanka would have been happy with
+    their recovery" was about to close a Reel), five sentences and about
+    110 words at most — some forty seconds. Each sentence is said by itself
+    with a presenter's breath between (PAUSE), so the voice is never a
+    rushed block, and its captions start with it. The depth of a Reel is
+    the depth of its cards: a big story read with only its first lines
+    tells little, so on a read the extra cards (set-lines2 --more) are
+    chosen for the stories that will have a Reel. A Reel whose telling has
+    changed is made again (stale: narration); the form is 3.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
