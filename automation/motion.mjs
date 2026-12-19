@@ -55,7 +55,7 @@ async function madeToday(day) {
 /* The picture to move: the story's own photograph as the build fetched it,
    or — made again later, when that is gone — the picture on its first card,
    below our handle. None, and there is no Reel: it is the picture's. */
-function pictureFor(story, post, into) {
+export function pictureFor(story, post, into) {
   const src = story.photo?.path && existsSync(join(ROOT, story.photo.path)) ? join(ROOT, story.photo.path) : null;
   if (src) {
     /* A story carried from an earlier list, or given another newsroom's
@@ -75,10 +75,12 @@ function pictureFor(story, post, into) {
   return null;
 }
 
-async function draw(chrome, port, s, outFile, coverFile) {
+/* Draw a Reel: its frames, and under them the music made here — or a
+   soundtrack handed over (`audio`: the voice with its music under it). */
+export async function draw(chrome, port, s, outFile, coverFile, { audio = null } = {}) {
   const tl = s.timeline, frames = Math.round(tl.total * FPS);
-  const music = join(tmpdir(), `moving-${process.pid}-${Date.now()}.wav`);
-  await writeFile(music, wav(score(tl)));
+  const music = audio || join(tmpdir(), `moving-${process.pid}-${Date.now()}.wav`);
+  if (!audio) await writeFile(music, wav(score(tl)));
   const proc = spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error',
     '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', 'pipe:0', '-i', music,
     '-map', '0:v', '-map', '1:a',
@@ -121,7 +123,7 @@ async function draw(chrome, port, s, outFile, coverFile) {
     proc.stdin.end();
   }
   await done;
-  await rm(music, { force: true });
+  if (!audio) await rm(music, { force: true });
   // Read back: the shape Instagram takes.
   const p = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height', '-show_entries', 'format=duration', '-of', 'json', outFile], { encoding: 'utf8' });
   const j = JSON.parse(p.stdout || '{}');

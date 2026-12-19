@@ -113,6 +113,34 @@ export function timeline(story) {
   };
 }
 
+/* With a voice (the owner, 2026-12-19: "there was no person telling
+   anything about it … AI voice with label"): the voice sets the length. It
+   reads the headline while the figure is up, then our line while the
+   captions show it, each piece on the screen for its share of the line —
+   its letters, and a little more where the voice stops at a comma or a
+   full stop. `head` and `line` are the two readings' lengths in seconds. */
+export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4;
+export function voicedTimeline(story, { head, line }) {
+  const nums = hookOf(story);
+  const hookEnd = r3(Math.max(nums.length ? 2.4 : 1.8, LEAD + head + GAP));
+  const ps = pieces(scriptOf(story));
+  const weight = ps.map(p => p.join(' ').length + (ENDS.test(p[p.length - 1]) ? 8 : 2));
+  const sum = weight.reduce((a, b) => a + b, 0) || 1;
+  let t = hookEnd;
+  const captions = ps.map((words, i) => {
+    const d = line * weight[i] / sum;
+    const c = { at: r3(t), words, step: r3(d / Math.max(1, words.length + 0.5)) };
+    t += d;
+    return c;
+  });
+  const endAt = r3(hookEnd + line + TAIL);
+  return {
+    beat: BEAT, numberAt: nums.length ? LEAD : null, countEnd: nums.length ? LEAD + 0.7 : null, hookEnd, captions,
+    shots: [0, hookEnd, r3(hookEnd + line / 2)], endAt, total: r3(endAt + END_SECONDS),
+    voice: { headAt: LEAD, lineAt: hookEnd },
+  };
+}
+
 /* How the figures sit on their card: side by side when both are short. */
 export const stacked = nums => nums.length === 2 && nums.some(n => `${n.pre} ${n.label}`.trim().length > 14);
 
@@ -160,12 +188,12 @@ export function stale(edition, { held = [], posted = [] } = {}) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { desk, photo }) {
+export function spec(story, { desk, photo, timeline: tl = null }) {
   const nums = hookOf(story);
   return {
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
     numbers: nums, stack: stacked(nums), photo, focusY: 0.42,
-    timeline: timeline(story),
+    timeline: tl || timeline(story),
   };
 }

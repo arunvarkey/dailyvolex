@@ -10183,6 +10183,14 @@ ok('and the word above the headline follows the desk',
   ok('the music runs exactly as long as the Reel, opens on the hit, never clips, fades out for the loop, and is the same every time',
     Math.abs(s1.seconds - tl.total) < 1e-6 && early > 0.3 && peak <= 0.9 && late < 0.02
     && s1.left.every((x, i) => x === s2.left[i]), JSON.stringify({ secs: s1.seconds, early, peak, late }));
+  /* With a voice, the voice sets the time: the headline over the figure, then our line under the captions. */
+  const vt = MO.voicedTimeline(story, { head: 3.1, line: 8.4 });
+  ok('with a voice, the figure is up while the headline is said, the captions share out the time our line takes, and the Reel ends after it',
+    vt.voice.headAt === MO.LEAD && vt.hookEnd === Math.round((MO.LEAD + 3.1 + MO.GAP) * 1000) / 1000 && vt.voice.lineAt === vt.hookEnd
+    && vt.captions[0].at === vt.hookEnd && vt.captions.every((c, i) => !i || c.at > vt.captions[i - 1].at)
+    && vt.captions[vt.captions.length - 1].at < vt.hookEnd + 8.4 && Math.abs(vt.endAt - (vt.hookEnd + 8.4 + MO.TAIL)) < 1e-6
+    && Math.abs(vt.total - vt.endAt - MO.END_SECONDS) < 1e-6
+    && MO.voicedTimeline(story, { head: 0.5, line: 5 }).hookEnd === 2.4, JSON.stringify(vt.captions.map(c => c.at)));
   const w = SC.wav(SC.score({ ...tl, total: 1, endAt: 0.6, captions: [], shots: [0], numberAt: null }));
   ok('the music is a 16-bit stereo WAV at 44.1 kHz',
     w.toString('ascii', 0, 4) === 'RIFF' && w.toString('ascii', 8, 12) === 'WAVE' && w.readUInt16LE(22) === 2
