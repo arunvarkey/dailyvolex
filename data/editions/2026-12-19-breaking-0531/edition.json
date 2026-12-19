@@ -1,0 +1,461 @@
+{
+  "id": "2026-12-19-breaking-0531",
+  "kind": "breaking",
+  "builtAt": "2026-12-19T05:31:20.358Z",
+  "pool": 1921,
+  "feedErrors": [
+    "gnews-health: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1921,
+    "published": 1,
+    "refused": 1722,
+    "consideredNotChosen": 198,
+    "byRule": {
+      "older than the window": {
+        "count": 1655,
+        "samples": [
+          {
+            "title": "Luigi Mangione sentenced to more than 35 years in prison for killing healthcare CEO",
+            "source": "BBC News"
+          },
+          {
+            "title": "US soldier found guilty of wire fraud in $400,000 bet on Maduro's ouster",
+            "source": "BBC News"
+          },
+          {
+            "title": "Chinese chef Liang Jie Cai, who was killed in subway attack, remembered at NYC memorial",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Spirit just fell out of my body' - Rihanna details crawling on floor as gunfire hit LA home in new testimony",
+            "source": "BBC News"
+          },
+          {
+            "title": "Chile firefighters and forestry workers get long jail terms for starting deadly blazes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Japan approves major defence spending boost in response to 'strong sense of crisis'",
+            "source": "BBC News"
+          },
+          {
+            "title": "UN peacekeepers to phase out Lebanon withdrawal over next year",
+            "source": "BBC News"
+          },
+          {
+            "title": "Justin Timberlake tells documentary he was abused as a toddler",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 44,
+        "samples": [
+          {
+            "title": "'Epstein Case Deserves Transparency, So Does Minab Massacre': Iran",
+            "source": "NDTV"
+          },
+          {
+            "title": "Sicily To Pay Young People 500 Pounds Monthly To Stay On Italian Island",
+            "source": "NDTV"
+          },
+          {
+            "title": "Explainer: Japan's latest earthquake advisory",
+            "source": "NHKニュース"
+          },
+          {
+            "title": "Taiwan live-streamer row prompts debate over witch-hunt mentality and security",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "In Indonesia-Singapore diplomacy, sovereignty and security can coexist",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Rawalpindi police penalise over 1,300 officials in self-accountability drive",
+            "source": "Dawn"
+          },
+          {
+            "title": "Could bring down J&K government in 10 minutes: BJP; do it today, dares Deputy CM",
+            "source": "The Hindu"
+          },
+          {
+            "title": "IFFK 2026 | Director Leo Thaddeus on ‘Chevittorma’: My politics is humanist and my characters reflect that",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "West Bengal mine explosion LIVE: 34 of 42 bodies recovered; rescue teams reach areas where more workers likely trapped",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Watch: India opens door to 15 new EU Banks: Indian UPI firms set to enter Europe",
+            "source": "The Hindu"
+          },
+          {
+            "title": "RSAW vs INDW, 1st ODI, India Women tour of South Africa, 2026 - Commentary",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "West Bengal mine explosion LIVE: 34 of 42 bodies recovered; rescue teams reach areas where more workers likely trapped",
+            "source": "The Hindu"
+          },
+          {
+            "title": "European shares gain as investors digest ECB rate decision",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Stocks jump more than 1%; yen briefly strengthens after BOJ hike",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Vijay Hazare Trophy Live Score: Mumbai, Delhi, Karnataka in action",
+            "source": "Times of India"
+          },
+          {
+            "title": "MDV vs BTN, Eliminator, Bhutan T20I Tri-Series, 2026 - Commentary",
+            "source": "Cricbuzz"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Prevalence of anaemia among anganwadi children declines to 35.6% in Karnataka, says Health Minister",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Prevalence of anaemia among anganwadi children declines to 35.6% in Karnataka, says Health Minister",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Prevalence of anaemia among anganwadi children declines to 35.6% in Karnataka, says Health Minister",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Will detect, deport every infiltrator from country, delete their names from voter lists: Amit Shah",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Will detect, deport every infiltrator from country, delete their names from voter lists: Amit Shah",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Chandigarh Tribune",
+            "source": "The Tribune"
+          },
+          {
+            "title": "2026 LiveLaw (SC) 1329",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "When The Bench Speaks",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "The best albums of 2026",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Empowering Governance through Digital Infrastructure",
+            "source": "Press Information Bureau"
+          },
+          {
+            "title": "Bitcoin sell-offs attract more buyers than sellers. Should investors view this as a buying opportunity?",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "LiveLaw Telangana High Court Monthly Digest: November 2026",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Stocks to buy in 2027: ICICI Direct lists top 10 stock picks with up to 28% upside potential",
+            "source": "Economic Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 22,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 8,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 7,
+    "newslaundry": 1,
+    "altnews": 10,
+    "gnews-wire": 7,
+    "gnews-newsminute": 4,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 0,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 23,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 21,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Rubio clears way to deport Somali refugees without permanent residence",
+          "display": "Rubio clears way to deport Somali refugees without permanent residence",
+          "original": "Rubio clears way to deport Somali refugees without permanent residence",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Rubio clears way to deport Somali refugees without permanent residence",
+                "link": "https://www.aljazeera.com/news/2026/12/19/rubio-clears-way-to-deport-somali-refugees-without-permanent-residence?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Rubio lays groundwork to deport Somali refugees from US",
+                "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSU5ueXdvN3RETUZOb2tySUhrckE4RUIwUHVmUm5rNHZOdThPYmZxWnc1VUs4VWFacllRUEJxR1JjbTJFRm9qWmNRSWZibHAzME5QSUxLbzhfRzFDcXBfZ2w4N0pDVFJ5QVlIbFpiVlREQmUwanAybVR6ZHdUbmxJMWh5NHp1bXBQcWIwWkZieE5RNGRBTFJXNnRBV0RkaEExcmlrQ0NB?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Rubio lays groundwork to deport Somali refugees from US",
+                "link": "https://www.straitstimes.com/world/rubio-lays-groundwork-to-deport-somali-refugees-from-us",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "US to deport 4,400 Somali refugees; Rubio cites terror, fraud and failure to integrate",
+                "link": "https://timesofindia.indiatimes.com/world/us/us-to-deport-4400-somali-refugees-rubio-cites-terror-fraud-and-failure-to-integrate/articleshow/136868062.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · Times of India",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "Times of India"
+          ],
+          "corroboration": 3,
+          "republishers": [
+            "The Straits Times"
+          ],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/12/19/rubio-clears-way-to-deport-somali-refugees-without-permanent-residence?traffic_source=rss",
+          "summary": "Secretary of State Marco Rubio determined on Friday that thousands of Somali refugees admitted to the US under special humanitarian status were subject to deportation as they posed \"serious adverse foreign policy consequences.\"",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Secretary of State Marco Rubio determined on Friday that thousands of Somali refugees admitted to the US under special humanitarian status were subject to deportation as they posed \"serious adverse foreign policy consequences.\"",
+            "Rubio's determination \"will allow the Department of Homeland Security to begin removal operations against thousands of Somali nationals who have not integrated into American society,\" Dylan Johnson, assistant secretary of state for public affairs, said in a statement."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The White House said in a statement that the State Department action sets the stage for DHS \"to begin removal proceedings against more than 4,400 Somali nationals,\" representing all those from the East African nation still present in the US with refugee status.",
+              "Federal law requires refugees to apply for a green card after one year in the United States, but the US Citizenship and Immigration Services agency \"has largely frozen decisions on green card applications for recently arrived refugees,\" the group said.'"
+            ],
+            [
+              "\"Our government vetted these families, welcomed them, and asked them to build a life here,\" Global Refuge President Krish O’Mara Vignarajah said in a statement.",
+              "The White House asserted that Somali nationals \"cannot be screened or vetted properly\" because of chaotic circumstances in their home country.",
+              "The president ramped up his anti-Somali rhetoric this year as he surged federal immigration agents to Minnesota, which has some 76,000 immigrants from the war-torn Horn of Africa country."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSU5ueXdvN3RETUZOb2tySUhrckE4RUIwUHVmUm5rNHZOdThPYmZxWnc1VUs4VWFacllRUEJxR1JjbTJFRm9qWmNRSWZibHAzME5QSUxLbzhfRzFDcXBfZ2w4N0pDVFJ5QVlIbFpiVlREQmUwanAybVR6ZHdUbmxJMWh5NHp1bXBQcWIwWkZieE5RNGRBTFJXNnRBV0RkaEExcmlrQ0NB?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/19/rubio-clears-way-to-deport-somali-refugees-without-permanent-residence?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/rubio-lays-groundwork-to-deport-somali-refugees-from-us",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/us/us-to-deport-4400-somali-refugees-rubio-cites-terror-fraud-and-failure-to-integrate/articleshow/136868062.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136868090,imgsize-85310.cms"
+            }
+          ],
+          "published": "2026-12-19T04:57:37.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/world/us/us-to-deport-4400-somali-refugees-rubio-cites-terror-fraud-and-failure-to-integrate/articleshow/136868062.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136868090,imgsize-85310.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Rubio clears way to deport Somali refugees without permanent residence”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Rubio clears way to deport Somali refugees without permanent residence",
+          "files": [
+            "data/editions/2026-12-19-breaking-0531/world/1/slide-1.jpg",
+            "data/editions/2026-12-19-breaking-0531/world/1/slide-2.jpg",
+            "data/editions/2026-12-19-breaking-0531/world/1/slide-3.jpg",
+            "data/editions/2026-12-19-breaking-0531/world/1/slide-4.jpg",
+            "data/editions/2026-12-19-breaking-0531/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-19-breaking-0531/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-19-breaking-0531/world/1/alt.json",
+          "caption": "data/editions/2026-12-19-breaking-0531/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "also carried by The Straits Times — not counted as corroboration.",
+    "Feeds that failed: gnews-health: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
