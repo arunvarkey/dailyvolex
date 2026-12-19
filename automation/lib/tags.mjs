@@ -39,7 +39,7 @@ const NOT_NAMES = new Set([...PLAIN, 'January', 'February', 'March', 'April', 'M
   'Prime Minister', 'Chief Minister', 'Minister', 'President', 'Governor', 'Deputy', 'Union', 'State', 'Centre', 'Govt', 'Mr', 'Ms', 'Dr',
   'High Court', 'Court', 'Police', 'Army', 'Twenty', 'Hundred', 'Thousand', 'Million', 'Billion', 'Lakh', 'Crore', 'I', 'We', 'You',
   'Our', 'Your', 'My', 'Former', 'New', 'Old', 'North', 'South', 'East', 'West', 'Senior', 'Top', 'Fourth', 'Fifth', 'Second', 'Third',
-  'First', 'Last', 'Next', 'Says', 'Said', 'House', 'Senate', 'Assembly', 'Parliament', 'Cabinet', 'Opposition', 'Rs', 'MLAs', 'MPs', 'Today', 'Yesterday', 'Tomorrow', 'Everyone', 'Nobody', 'Experts',
+  'First', 'Last', 'Next', 'Part', 'Says', 'Said', 'House', 'Senate', 'Assembly', 'Parliament', 'Cabinet', 'Opposition', 'Rs', 'MLAs', 'MPs', 'Today', 'Yesterday', 'Tomorrow', 'Everyone', 'Nobody', 'Experts',
   'Children', 'Women', 'Men', 'Students', 'Farmers', 'Workers', 'Doctors', 'Teachers', 'Voters']);
 // A people by itself is not a story's name ("#Indian"), though it may begin one ("Indian Navy").
 const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 'French', 'British', 'American', 'Americans', 'Pakistani',
@@ -95,7 +95,9 @@ export function namesIn(sentence, text = '') {
       while (run.length > 1 && NOT_NAMES.has(run.slice(0, 2).join(' '))) run.splice(0, 2);
       while (run.length && (joins(run[0]) || TITLES.has(run[0]) || (NOT_NAMES.has(run[0]) && !placeStart(run)))) run.shift();
       // A people is not a name, alone or with its side: "Indian", "South Korean".
-      const people = run.length && run.every(w => PEOPLES.has(w) || PLACE_START.has(w));
+      // A word made from a country is a people too: Ecuadorian, Chilean, Sudanese.
+      const peopleWord = w => PEOPLES.has(w) || /^[A-Z][a-z]{3,}(?:ian|ean|ese)$/.test(w);
+      const people = run.length && run.every(w => peopleWord(w) || PLACE_START.has(w));
       if (run.length && !people) out.push(run.join(' '));
       run = [];
     };

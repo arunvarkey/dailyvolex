@@ -2368,7 +2368,8 @@ is built, tested when it is, and written up here when it lands.
     list kept: 81 change, every one checked; seven live posts change, all
     for the better. "Assembly", "Parliament", "Cabinet" and "Opposition"
     alone name no story (#Assembly), though "Jharkhand Assembly" does; nor
-    does a people (#Somali, #Sudanese, #Iraqi): a story is about some of them.
+    does a people (#Somali, #Sudanese, #Iraqi, and any word made from a
+    country: #Ecuadorian, #Singaporean): a story is about some of them.
     A child is never a tag (19 December: our line on the Gurgaon killing
     named the nine-year-old, and her name became #Manya). A name the story
     gives with an age under 18 — "Nine-year-old Manya", "Riya, 15,",

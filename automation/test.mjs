@@ -5032,7 +5032,11 @@ await (async () => {
     && mine('Protesters forced their way into the Assembly in Raipur.') === '#dailyvolex #Raipur #IndiaNews'
     && mine('He was a member of the Jharkhand Assembly.') === '#dailyvolex #JharkhandAssembly #IndiaNews'
     // A people is no tag (#Somali, #Sudanese, #Iraqi): a story is about some of them, not all.
-    && mine('The US cleared the way to deport Somali refugees from Minnesota.', { desk: 'world' }) === '#dailyvolex #US #Minnesota #WorldNews');
+    && mine('The US cleared the way to deport Somali refugees from Minnesota.', { desk: 'world' }) === '#dailyvolex #US #Minnesota #WorldNews'
+    && mine('Floods in the western Ecuadorian towns of San Vicente and Manta killed 11.', { desk: 'world' })
+      === '#dailyvolex #SanVicente #Manta #WorldNews'
+    && mine('China cancelled the premiere of Dune: Part Three after its designer named the Dalai Lama.',
+      { desk: 'world', details: ['The film was to open in China on New Year’s Eve.'] }) === '#dailyvolex #China #Dune #DalaiLama #WorldNews');
   /* 2026-12-19: our line on the Gurgaon killing named the nine-year-old, and her name became a tag. */
   ok('a child is never a tag, an adult named with an age is',
     mine('Manya died in Gurgaon after a man attacked her.', { details: ['Nine-year-old Manya died Friday after the attack.'] })
