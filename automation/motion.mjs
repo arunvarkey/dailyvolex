@@ -58,7 +58,13 @@ async function madeToday(day) {
 function pictureFor(story, post, into) {
   const src = story.photo?.path && existsSync(join(ROOT, story.photo.path)) ? join(ROOT, story.photo.path) : null;
   if (src) {
-    const r = ff(['-i', src, '-vf', "scale='min(1600,iw)':-2", '-q:v', '3', into]);
+    /* A story carried from an earlier list, or given another newsroom's
+       headline, has its picture cut again from its first card, 1080×756 —
+       with our handle on it. Cut that strip off as from a card (2026-12-19:
+       the carried Ecuador Reel showed @dailyvolex on the picture). */
+    const p = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', src], { encoding: 'utf8' });
+    const fromCard = String(p.stdout || '').trim() === '1080,756';
+    const r = ff(['-i', src, '-vf', fromCard ? 'crop=1080:636:0:120' : "scale='min(1600,iw)':-2", '-q:v', '3', into]);
     if (r.status === 0) return into;
   }
   const lead = join(ROOT, post.files?.[0] || '');

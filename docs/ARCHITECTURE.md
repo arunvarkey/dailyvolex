@@ -2413,7 +2413,10 @@ is built, tested when it is, and written up here when it lands.
     story was withdrawn or lost its picture — a picture taken off as stock
     or AI must not stay on its Reel. The breaking story's is made after the
     owner has been asked about the cards, so a breaking story is never held
-    up by it.
+    up by it. A story carried from an earlier list, or retitled, has its
+    picture cut again from its first card (1080×756) with our handle on it;
+    that strip is cut off before the picture moves (the first carried Reel
+    showed @dailyvolex on the floodwater).
 
 ## What still grows
 
