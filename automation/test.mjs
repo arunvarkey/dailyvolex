@@ -5020,6 +5020,21 @@ await (async () => {
     && mine('Today\'s cold wave closed schools in Srinagar.') === '#dailyvolex #Srinagar #IndiaNews'
     && mine('Deepak Birua, Jharkhand\'s transport minister, died on Friday at a hospital in Mumbai.')
       === '#dailyvolex #DeepakBirua #Jharkhand #Mumbai #IndiaNews');
+  /* 2026-12-19: "A New York jury" gave #York; "Anne of the Thousand Days" gave #Anne. */
+  ok('a place keeps its New, West or South; a title joined by "of the" stays whole',
+    mine('A New York jury found the soldier guilty of wire fraud.', { desk: 'world' }) === '#dailyvolex #NewYork #WorldNews'
+    && mine('The death toll in the mine blast in West Bengal rose to 42.') === '#dailyvolex #WestBengal #IndiaNews'
+    && mine('New Zealand beat South Africa by six wickets.', { desk: 'sports', topic: 'sports' }) === '#dailyvolex #NewZealand #SouthAfrica #Sports'
+    && mine('Geneviève Bujold, the star of Anne of the Thousand Days, died in Los Angeles.', { desk: 'entertainment', topic: 'entertainment' })
+      === '#dailyvolex #GenevièveBujold #AnneOfTheThousandDays #LosAngeles #Entertainment'
+    && mine('Crowds gathered for New Year in Sydney.', { desk: 'world' }) === '#dailyvolex #Sydney #WorldNews');
+  ok('a title splits a name: the person is kept, the post before it is not',
+    mine('He met US President Donald Trump at the summit.', { desk: 'world' }) === '#dailyvolex #US #DonaldTrump #WorldNews'
+    && mine('It was attended by Prime Minister Narendra Modi and Home Minister Amit Shah.') === '#dailyvolex #NarendraModi #AmitShah #IndiaNews'
+    && mine('The order was passed by US District Judge Margaret Garnett.', { desk: 'world' }) === '#dailyvolex #MargaretGarnett #WorldNews'
+    && mine('The US Justice Department charged him in Ohio.', { desk: 'world' }) === '#dailyvolex #USJusticeDepartment #Ohio #WorldNews'
+    && mine('He spoke with the South Korean leader in Seoul.', { desk: 'world' }) === '#dailyvolex #Seoul #WorldNews'
+    && mine('A ruling by a Division Bench of the Kerala High Court kept him out.') === '#dailyvolex #DivisionBench #KeralaHighCourt #IndiaNews');
   ok('the caption still says nothing about how the channel is made',
     !/newsroom|outlet|automat|sources?:/i.test(cap));
 }

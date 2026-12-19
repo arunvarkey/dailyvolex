@@ -2354,6 +2354,19 @@ is built, tested when it is, and written up here when it lands.
       is a name only when the story writes it with a capital on its own
       somewhere else: "Gold fell" is not a name, "Puducherry police" is.
     Measured on the 72 stories of 17–18 December before it was used.
+    Read on the 19 December morning list: "A New York jury" gave #York and
+    "Anne of the Thousand Days" gave #Anne. New, North, South, East, West
+    and Old are no name alone, so they were cut from the front of every
+    name — New Zealand, West Bengal, South Africa and New Jersey lost half
+    of themselves. They now stay when a name follows ("New Year" is still
+    none). "the" joins after "of", and a joined name too long for a tag is
+    split back into its parts (#DivisionBench #KeralaHighCourt). A title
+    inside a run splits it: "US President Donald Trump" is #US #DonaldTrump,
+    and the words that make the post ("Prime", "Home", "Coal", "US District")
+    are dropped with the title, but a title before an office is the
+    office's name (#USJusticeDepartment). Measured on 1,022 lines of every
+    list kept: 81 change, every one checked; seven live posts change, all
+    for the better.
 
 ## What still grows
 
