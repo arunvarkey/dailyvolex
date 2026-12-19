@@ -45,7 +45,10 @@ const NOT_NAMES = new Set([...PLAIN, 'January', 'February', 'March', 'April', 'M
 const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 'French', 'British', 'American', 'Americans', 'Pakistani',
   'Russian', 'Ukrainian', 'Venezuelan', 'Yemeni', 'Japanese', 'Iranian', 'Afghan', 'Bangladeshi', 'Nepali', 'Nepalese', 'European',
   'African', 'Arab', 'Muslim', 'Hindu', 'Sikh', 'Christian', 'Telugu', 'Tamil', 'Bengali', 'Punjabi', 'German', 'Italian', 'Spanish',
-  'Korean', 'Koreans', 'Australian', 'Canadian', 'Mexican', 'Brazilian', 'Turkish', 'Saudi', 'Emirati', 'Sri Lankan', 'Romanian']);
+  'Korean', 'Koreans', 'Australian', 'Canadian', 'Mexican', 'Brazilian', 'Turkish', 'Saudi', 'Emirati', 'Romanian',
+  'Somali', 'Somalis', 'Sudanese', 'Syrian', 'Syrians', 'Iraqi', 'Iraqis', 'Palestinian', 'Palestinians', 'Lebanese', 'Egyptian',
+  'Nigerian', 'Kenyan', 'Ethiopian', 'Vietnamese', 'Thai', 'Filipino', 'Indonesian', 'Malaysian', 'Polish', 'Dutch', 'Swiss',
+  'Swedish', 'Norwegian', 'Greek', 'Cuban', 'Cubans', 'Haitian', 'Colombian', 'Argentine', 'Chilean', 'Peruvian', 'Kashmiri', 'Kashmiris']);
 // A title before a name is not part of it: "MLA Tharahai Cuthbert" is #TharahaiCuthbert.
 const TITLES = new Set(['MLA', 'MP', 'President', 'Senator', 'Justice', 'Judge', 'Minister', 'Mayor', 'Governor', 'Dr', 'Mr', 'Ms',
   'Mrs', 'Sir', 'Comedian', 'Actor', 'Producer', 'Director', 'General', 'Gen', 'Colonel', 'Captain', 'Professor', 'Prof', 'Chief']);

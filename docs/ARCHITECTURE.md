@@ -2367,7 +2367,8 @@ is built, tested when it is, and written up here when it lands.
     office's name (#USJusticeDepartment). Measured on 1,022 lines of every
     list kept: 81 change, every one checked; seven live posts change, all
     for the better. "Assembly", "Parliament", "Cabinet" and "Opposition"
-    alone name no story (#Assembly), though "Jharkhand Assembly" does.
+    alone name no story (#Assembly), though "Jharkhand Assembly" does; nor
+    does a people (#Somali, #Sudanese, #Iraqi): a story is about some of them.
 
 ## What still grows
 

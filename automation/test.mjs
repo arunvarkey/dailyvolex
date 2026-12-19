@@ -5030,7 +5030,9 @@ await (async () => {
     && mine('Crowds gathered for New Year in Sydney.', { desk: 'world' }) === '#dailyvolex #Sydney #WorldNews'
     // A house by itself names no story; a state's does.
     && mine('Protesters forced their way into the Assembly in Raipur.') === '#dailyvolex #Raipur #IndiaNews'
-    && mine('He was a member of the Jharkhand Assembly.') === '#dailyvolex #JharkhandAssembly #IndiaNews');
+    && mine('He was a member of the Jharkhand Assembly.') === '#dailyvolex #JharkhandAssembly #IndiaNews'
+    // A people is no tag (#Somali, #Sudanese, #Iraqi): a story is about some of them, not all.
+    && mine('The US cleared the way to deport Somali refugees from Minnesota.', { desk: 'world' }) === '#dailyvolex #US #Minnesota #WorldNews');
   ok('a title splits a name: the person is kept, the post before it is not',
     mine('He met US President Donald Trump at the summit.', { desk: 'world' }) === '#dailyvolex #US #DonaldTrump #WorldNews'
     && mine('It was attended by Prime Minister Narendra Modi and Home Minister Amit Shah.') === '#dailyvolex #NarendraModi #AmitShah #IndiaNews'
