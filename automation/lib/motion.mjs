@@ -138,29 +138,45 @@ export function timeline(story) {
 }
 
 /* With a voice (the owner, 2026-12-19: "there was no person telling
-   anything about it … AI voice with label"): the voice sets the length. It
-   reads the headline while the figure is up, then our line while the
-   captions show it, each piece on the screen for its share of the line —
-   its letters, and a little more where the voice stops at a comma or a
-   full stop. `head` and `line` are the two readings' lengths in seconds. */
-export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4;
-export function voicedTimeline(story, { head, line, pictures = 1 }) {
+   anything about it … AI voice with label"): the voice sets the length.
+
+   It opens and closes as news does (the owner, the same evening: "start and
+   end the reel better like a news, not just by reading the headlines"). A
+   headline is written to be read, not said — "Ecuador floods kill 11, 12
+   missing amid El Nino storms" is nobody's sentence — so it stays on the
+   screen and is not read. The Reel opens on the news bed's hit with the
+   headline and its figure up, and the voice goes straight into the story:
+   a breaking story first says so (OPENER), then our own line and the
+   newsroom's next (reportOf), the captions under the picture with it. At
+   the end card the voice signs off, the same words every time (SIGN_OFF) —
+   a channel's close, not a cut.
+
+   `open`, `line` and `close` are the three readings' lengths in seconds
+   (`open` 0 when there is none). Pure. */
+export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4, VOICE_AT = 0.45;
+export const OPENER = 'Breaking news.';
+export const SIGN_OFF = "That's the latest. Follow Daily Volex for more.";
+export const FORM = 2;                  // the open and close above; a Reel of another form is made again
+export function voicedTimeline(story, { open = 0, line, close = 0, pictures = 1 }) {
   const nums = hookOf(story);
-  const hookEnd = r3(Math.max(nums.length ? 2.4 : 1.8, LEAD + head + GAP));
+  const hookEnd = nums.length ? 2.4 : 1.8;
+  const lineAt = r3(open ? VOICE_AT + open + GAP : VOICE_AT);
   const ps = pieces(scriptOf(story));
   const weight = ps.map(p => p.join(' ').length + (ENDS.test(p[p.length - 1]) ? 8 : 2));
   const sum = weight.reduce((a, b) => a + b, 0) || 1;
-  let t = hookEnd;
+  let t = lineAt;
   const captions = ps.map((words, i) => {
     const d = line * weight[i] / sum;
     const c = { at: r3(t), words, step: r3(d / Math.max(1, words.length + 0.5)) };
     t += d;
     return c;
   });
-  const endAt = r3(hookEnd + line + TAIL);
+  const endAt = r3(Math.max(hookEnd + 1, lineAt + line + TAIL));
+  const closeAt = r3(endAt + 0.3);
   const tl = {
     beat: BEAT, numberAt: nums.length ? LEAD : null, countEnd: nums.length ? LEAD + 0.7 : null, hookEnd, captions,
-    endAt, total: r3(endAt + END_SECONDS), voice: { headAt: LEAD, lineAt: hookEnd },
+    endAt, total: r3(Math.max(endAt + END_SECONDS, closeAt + close + 0.8)),
+    voice: { openAt: open ? VOICE_AT : null, lineAt, closeAt: close ? closeAt : null },
   };
   tl.cuts = shotPlan(tl, pictures);
   tl.shots = tl.cuts.map(c => c.at);
@@ -184,7 +200,8 @@ export function shotPlan(tl, pictures = 1) {
   if (tl.endAt - tl.hookEnd >= SHOT_LEAST) push(tl.hookEnd);
   for (const c of tl.captions || []) {
     const last = cuts[cuts.length - 1].at;
-    if (c.at - last >= aim && tl.endAt - c.at >= SHOT_LEAST) push(c.at);
+    // A caption a breath early is as good: cuts land on a caption, and they come every second or two.
+    if (c.at - last >= aim - 0.25 && tl.endAt - c.at >= SHOT_LEAST) push(c.at);
   }
   return cuts;
 }
@@ -286,8 +303,9 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null } = {}) 
    lost its picture (taken off with them), or its line has changed since —
    our own line written after the build — or one of its pictures has since
    been passed over, or it was made without the voice the Reels now have,
-   or under music that is not the channel's sound (made again). Held and posted ones are left as they are. Pure. */
-export function stale(edition, { held = [], posted = [], voice = null, sound = null } = {}) {
+   or under music that is not the channel's sound, or in an older form of
+   the open and close (made again). Held and posted ones are left as they are. Pure. */
+export function stale(edition, { held = [], posted = [], voice = null, sound = null, form = null } = {}) {
   const out = [];
   const gone = id => (posted || []).some(r => r.edition === edition.id && r.post === id)
     || (held || []).some(e => e?.edition === edition.id && (e.posts || []).some(p => p.id === id));
@@ -301,7 +319,8 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
       else if (p.motion.script !== scriptOf(story) || p.motion.headline !== (story.display || story.headline)
         || (p.motion.pictures || []).some(x => passed.has(x.url) || passed.has(x.pageUrl))
         || (voice && p.motion.voice !== voice && String(story.ours || '').trim())
-        || (sound && p.motion.voice && !String(p.motion.music || '').startsWith(sound)))
+        || (sound && p.motion.voice && !String(p.motion.music || '').startsWith(sound))
+        || (form && p.motion.voice && (p.motion.form || 1) !== form))
         out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
     }
   }

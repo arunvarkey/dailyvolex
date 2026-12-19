@@ -2493,6 +2493,22 @@ is built, tested when it is, and written up here when it lands.
     captions moved under the picture, above the bottom fifth Instagram
     covers with its own caption and buttons.
 
+50. **A Reel opens and closes as news does (2026-12-19).** The owner: "start
+    and end the reel better like a news, not just by reading the headlines".
+    A headline is written for the eye ("Ecuador floods kill 11, 12 missing
+    amid El Nino storms" is nobody's sentence), so it stays on the screen
+    and is not read. The Reel opens on the news bed's hit with the headline
+    and its figure up, and the voice goes straight into the story at 0.45 s
+    — our own line, then the newsroom's next — the captions with it from
+    the first word. A breaking story first says "Breaking news." under a
+    red BREAKING NEWS strap. At the end card the voice signs off, the same
+    words every time: "That's the latest. Follow Daily Volex for more." The
+    form is numbered (motion.FORM); a voiced Reel in another form is made
+    again. With the voice starting at once, captions come sooner, and a
+    shot with several pictures was cutting no sooner than with one (a
+    caption two thousandths of a second short of the mark); a caption a
+    breath early now counts.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

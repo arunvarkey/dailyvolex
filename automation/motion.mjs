@@ -44,7 +44,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate } from './lib/edition.mjs';
 import { candidates, stale, spec as specOf, movingIdOf, isMoving, scriptOf, reportOf, voicedTimeline,
-  distinctPictures, dhash, isVideoPage, LEAD, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
+  distinctPictures, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { score, wav } from './lib/score.mjs';
@@ -113,7 +113,7 @@ export async function plan(now = Date.now()) {
   for (const id of await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
-    for (const s of stale(edition, { held, posted, voice: VOICE, sound: SOUND }))
+    for (const s of stale(edition, { held, posted, voice: VOICE, sound: SOUND, form: FORM }))
       (s.off ? off : make).push(s.off ? { edition: id, id: s.id } : { edition: id, post: s.of, again: true });
   }
   for (const id of await lists(now)) {
@@ -235,11 +235,14 @@ async function picturesFor(edition, story, post, key) {
    it speaks — "keep the bed under the voice, and dip it" — to one track.
    The bed carries its own opening hit and its own end; nothing else is laid
    over it. */
-async function mix({ head, line, tl, variant, into, key }) {
+async function mix({ open, line, close, tl, variant, into, key }) {
   const voice = join(WORK, `${key}-voice.wav`);
-  const a = Math.round(LEAD * 1000), b = Math.round(tl.voice.lineAt * 1000);
-  ffOk(['-i', head, '-i', line, '-filter_complex',
-    `[0]adelay=${a}|${a}[a];[1]adelay=${b}|${b}[b];[a][b]amix=inputs=2:normalize=0,aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:${tl.total}[v]`,
+  // The opener (a breaking story's), the report, the sign-off — each at its place.
+  const parts = [[open, tl.voice.openAt], [line, tl.voice.lineAt], [close, tl.voice.closeAt]].filter(([f, at]) => f && at != null);
+  const ins = parts.flatMap(([f]) => ['-i', f]);
+  const delays = parts.map(([, at], i) => { const ms = Math.round(at * 1000); return `[${i}]adelay=${ms}|${ms}[p${i}]`; }).join(';');
+  ffOk([...ins, '-filter_complex',
+    `${delays};${parts.map((_, i) => `[p${i}]`).join('')}amix=inputs=${parts.length}:normalize=0,aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:${tl.total}[v]`,
     '-map', '[v]', voice]);
   const music = join(WORK, `${key}-bed.wav`);
   await writeFile(music, wav(bed(tl.total, variant, { endAt: tl.endAt })));
@@ -338,25 +341,29 @@ async function makeAll(jobs, outDir) {
     if (!pics.length) { say(`  ${j.post}: no picture to move`); continue; }
     const view = { ...at.story, ours: reportOf(at.story) };
     ready.push({ ...j, ...at, edition, key, pics, view,
-      head: join(WORK, `${key}-head.wav`), line: join(WORK, `${key}-line.wav`) });
+      open: edition.kind === 'breaking' ? join(WORK, `${key}-open.wav`) : null, line: join(WORK, `${key}-line.wav`) });
   }
   if (!ready.length) return [];
-  const secs = await sayAll(ready.flatMap(r => [
-    { text: r.story.display || r.story.headline, voice: VOICE, out: r.head },
-    { text: reportOf(r.story), voice: VOICE, out: r.line }]));
+  // The headline is not read: it is written for the eye (lib/motion.mjs, voicedTimeline).
+  const close = join(WORK, 'sign-off.wav');
+  const secs = await sayAll([...ready.flatMap(r => [
+    ...(r.open ? [{ text: OPENER, voice: VOICE, out: r.open }] : []),
+    { text: reportOf(r.story), voice: VOICE, out: r.line }]),
+    { text: SIGN_OFF, voice: VOICE, out: close }]);
   const made = [];
   const { server, port } = await serve(ROOT);
   const chrome = await launchChrome({ port: 9361 });
   try {
     for (const r of ready) {
       try {
-        const tl = voicedTimeline(r.view, { head: secs[r.head], line: secs[r.line], pictures: r.pics.length });
+        const tl = voicedTimeline(r.view, { open: r.open ? secs[r.open] || 0 : 0, line: secs[r.line], close: secs[close] || 0, pictures: r.pics.length });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
         const audio = join(WORK, `${r.key}-mix.wav`);
-        await mix({ head: r.head, line: r.line, tl, variant, into: audio, key: r.key });
+        await mix({ open: r.open, line: r.line, close, tl, variant, into: audio, key: r.key });
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
-        const s = specOf(r.view, { desk: r.story.category || r.section.label, photo: web[0], photos: web, timeline: tl });
+        const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
+        const s = specOf(r.view, { desk, photo: web[0], photos: web, timeline: tl });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio });
@@ -364,7 +371,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, mood, music: `news bed, ${variant}`,
+                    voice: VOICE, form: FORM, mood, music: `news bed, ${variant}`,
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}`);

@@ -10192,14 +10192,25 @@ ok('and the word above the headline follows the desk',
   ok('the music runs exactly as long as the Reel, opens on the hit, never clips, fades out for the loop, and is the same every time',
     Math.abs(s1.seconds - tl.total) < 1e-6 && early > 0.3 && peak <= 0.9 && late < 0.02
     && s1.left.every((x, i) => x === s2.left[i]), JSON.stringify({ secs: s1.seconds, early, peak, late }));
-  /* With a voice, the voice sets the time: the headline over the figure, then our line under the captions. */
-  const vt = MO.voicedTimeline(story, { head: 3.1, line: 8.4 });
-  ok('with a voice, the figure is up while the headline is said, the captions share out the time our line takes, and the Reel ends after it',
-    vt.voice.headAt === MO.LEAD && vt.hookEnd === Math.round((MO.LEAD + 3.1 + MO.GAP) * 1000) / 1000 && vt.voice.lineAt === vt.hookEnd
-    && vt.captions[0].at === vt.hookEnd && vt.captions.every((c, i) => !i || c.at > vt.captions[i - 1].at)
-    && vt.captions[vt.captions.length - 1].at < vt.hookEnd + 8.4 && Math.abs(vt.endAt - (vt.hookEnd + 8.4 + MO.TAIL)) < 1e-6
-    && Math.abs(vt.total - vt.endAt - MO.END_SECONDS) < 1e-6
-    && MO.voicedTimeline(story, { head: 0.5, line: 5 }).hookEnd === 2.4, JSON.stringify(vt.captions.map(c => c.at)));
+  /* With a voice, the voice sets the time — and it opens and closes as news does (2026-12-19, "start and end the reel
+     better like a news, not just by reading the headlines"): straight into the story, a breaking story first saying so,
+     the same sign-off at the end card. */
+  const vt = MO.voicedTimeline(story, { line: 8.4, close: 2.6 });
+  ok('the headline is not read: the voice goes straight into the story as the hit lands, the captions with it, and the Reel ends after it',
+    vt.voice.openAt === null && vt.voice.lineAt === MO.VOICE_AT && vt.captions[0].at === MO.VOICE_AT
+    && vt.captions.every((c, i) => !i || c.at > vt.captions[i - 1].at) && vt.captions[vt.captions.length - 1].at < vt.voice.lineAt + 8.4
+    && Math.abs(vt.endAt - Math.max(vt.hookEnd + 1, MO.VOICE_AT + 8.4 + MO.TAIL)) < 1e-6 && vt.hookEnd === 2.4, JSON.stringify(vt.voice));
+  const vb = MO.voicedTimeline(story, { open: 0.9, line: 8.4, close: 2.6 });
+  ok('a breaking story first says so, and the story follows after a breath',
+    vb.voice.openAt === MO.VOICE_AT && Math.abs(vb.voice.lineAt - (MO.VOICE_AT + 0.9 + MO.GAP)) < 1e-6 && vb.captions[0].at === vb.voice.lineAt
+    && MO.OPENER === 'Breaking news.');
+  ok('the voice signs off over the end card, the same words every time, and the Reel lasts until it has finished',
+    vt.voice.closeAt > vt.endAt && vt.total >= vt.voice.closeAt + 2.6 + 0.5 && vt.total >= vt.endAt + MO.END_SECONDS
+    && /Follow Daily Volex/.test(MO.SIGN_OFF) && MO.voicedTimeline(story, { line: 8.4 }).voice.closeAt === null);
+  const madeOld = { ...made, motion: { ...made.motion, voice: 'onyx', music: 'news bed, sombre' } }, madeNew = { ...madeOld, motion: { ...madeOld.motion, form: MO.FORM } };
+  ok('a voiced Reel in the old form (the headline read) is made again in the new; one in the new is left',
+    MO.stale({ id: 'E1', sections: [sec([{ ...story, display: 'A' }], [madeOld])] }, { voice: 'onyx', form: MO.FORM })[0]?.again === true
+    && MO.stale({ id: 'E1', sections: [sec([{ ...story, display: 'A' }], [madeNew])] }, { voice: 'onyx', form: MO.FORM }).length === 0);
   ok('a voice says our line and the first of the newsroom\'s lines that says something ours does not',
     MO.reportOf({ ours: 'Floods killed 11 people in Ecuador.', details: ['At least 11 people died after floods in Ecuador, rescuers said today.', 'Ecuador has been under a state of emergency since Sunday after the rains.'] })
       === 'Floods killed 11 people in Ecuador. Ecuador has been under a state of emergency since Sunday after the rains.'
@@ -10234,7 +10245,7 @@ ok('and the word above the headline follows the desk',
   ok('a voiced Reel under a film cue is made again under the news bed; one under the bed is left',
     MO.stale({ id: 'E1', sections: [sec([{ ...story, display: 'A' }], [madeFilm])] }, { voice: 'onyx', sound: 'news bed' })[0]?.again === true
     && MO.stale({ id: 'E1', sections: [sec([{ ...story, display: 'A' }], [madeBed])] }, { voice: 'onyx', sound: 'news bed' }).length === 0);
-  const vt3 = MO.voicedTimeline(story, { head: 2.6, line: 14, pictures: 3 });
+  const vt3 = MO.voicedTimeline(story, { line: 14, close: 2.6, pictures: 3 });
   const lens = vt3.cuts.map((c, i) => (vt3.cuts[i + 1]?.at ?? vt3.endAt) - c.at);
   ok('with three pictures the Reel opens on the story\'s own, cuts as the line starts, shows each before any comes back, and no shot is a flash',
     vt3.cuts[0].at === 0 && vt3.cuts[0].pic === 0 && vt3.cuts[1].at === vt3.hookEnd
@@ -10242,7 +10253,7 @@ ok('and the word above the headline follows the desk',
     && vt3.cuts.slice(2).every(c => vt3.captions.some(k => k.at === c.at))
     && lens.every(l => l >= MO.SHOT_LEAST - 1e-9) && vt3.shots.length === vt3.cuts.length
     && new Set(vt3.cuts.map(c => c.move)).size >= 3, JSON.stringify(vt3.cuts));
-  const vt1 = MO.voicedTimeline(story, { head: 2.6, line: 14, pictures: 1 });
+  const vt1 = MO.voicedTimeline(story, { line: 14, close: 2.6, pictures: 1 });
   ok('with one picture it is cut into different framings of itself, held longer',
     vt1.cuts.every(c => c.pic === 0) && vt1.cuts.length >= 3 && vt1.cuts[2].at - vt1.cuts[1].at > vt3.cuts[2].at - vt3.cuts[1].at
     && new Set(vt1.cuts.map(c => c.move)).size === vt1.cuts.length, JSON.stringify(vt1.cuts));

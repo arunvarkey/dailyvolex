@@ -112,7 +112,14 @@ function drawHead(t) {
   ctx.save();
   ctx.globalAlpha = p;
   ctx.font = `600 30px ${MONO}`; ctx.fillStyle = RUST;
-  ctx.fillText(S.desk, PAD, 182);
+  if (/^BREAKING/.test(S.desk)) {
+    // A breaking story says so, as news does: a red strap, its light pulsing.
+    ctx.font = `800 38px ${SANS}`;
+    const w = ctx.measureText(S.desk).width + 92, on = 0.55 + 0.45 * Math.abs(Math.sin(t * Math.PI * 1.6));
+    round(PAD, 132, w, 66, 12); ctx.fill();
+    ctx.fillStyle = `rgba(255,255,255,${on})`; ctx.beginPath(); ctx.arc(PAD + 32, 165, 10, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText(S.desk, PAD + 58, 179);
+  } else ctx.fillText(S.desk, PAD, 182);
   ctx.translate(PAD, 0); ctx.scale(1 + 0.04 * (1 - p), 1 + 0.04 * (1 - p)); ctx.translate(-PAD, 0);
   ctx.font = HEAD.font; ctx.fillStyle = INK;
   const y0 = 222 + HEAD.size;
