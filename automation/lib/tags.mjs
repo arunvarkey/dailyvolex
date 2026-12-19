@@ -39,7 +39,7 @@ const NOT_NAMES = new Set([...PLAIN, 'January', 'February', 'March', 'April', 'M
   'Prime Minister', 'Chief Minister', 'Minister', 'President', 'Governor', 'Deputy', 'Union', 'State', 'Centre', 'Govt', 'Mr', 'Ms', 'Dr',
   'High Court', 'Court', 'Police', 'Army', 'Twenty', 'Hundred', 'Thousand', 'Million', 'Billion', 'Lakh', 'Crore', 'I', 'We', 'You',
   'Our', 'Your', 'My', 'Former', 'New', 'Old', 'North', 'South', 'East', 'West', 'Senior', 'Top', 'Fourth', 'Fifth', 'Second', 'Third',
-  'First', 'Last', 'Next', 'Part', 'Says', 'Said', 'House', 'Senate', 'Assembly', 'Parliament', 'Cabinet', 'Opposition', 'Rs', 'MLAs', 'MPs', 'Today', 'Yesterday', 'Tomorrow', 'Everyone', 'Nobody', 'Experts',
+  'First', 'Last', 'Next', 'Part', 'AK', 'Says', 'Said', 'House', 'Senate', 'Assembly', 'Parliament', 'Cabinet', 'Opposition', 'Rs', 'MLAs', 'MPs', 'Today', 'Yesterday', 'Tomorrow', 'Everyone', 'Nobody', 'Experts',
   'Children', 'Women', 'Men', 'Students', 'Farmers', 'Workers', 'Doctors', 'Teachers', 'Voters']);
 // A people by itself is not a story's name ("#Indian"), though it may begin one ("Indian Navy").
 const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 'French', 'British', 'American', 'Americans', 'Pakistani',
@@ -103,7 +103,10 @@ export function namesIn(sentence, text = '') {
     };
     words.forEach((raw, i) => {
       let w = raw.replace(/[.!?]+$/, '').replace(/'s$/, '');
-      w = w.replace(/^([A-Z][\p{L}]+)-\p{Ll}[\p{L}-]*$/u, '$1');
+      // "Singapore-flagged" is Singapore; "Jaish-e-Mohammad" is a name whole.
+      w = w.replace(/^([A-Z][\p{L}]+)-\p{Ll}[\p{Ll}-]*$/u, '$1');
+      // Money is no name: "RM10,000", "Rs500".
+      if (/^(?:RM|Rs|INR|USD|GBP|EUR|AUD|SGD|CAD|HKD|NZD|MYR)\d/.test(w)) w = '';
       const first = i === 0;
       // "Japan's five-year plan": a possessive is somebody's, so a name.
       const owns = /'s$/.test(raw);

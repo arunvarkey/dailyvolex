@@ -2378,7 +2378,8 @@ is built, tested when it is, and written up here when it lands.
     cricketer), which is the right way round. A split joined name keeps
     only its parts of two words or more (#Consortium is no tag). A role
     before a name goes with it: #DefenderMathiasLaborda is #MathiasLaborda,
-    "Homeland Security Secretary Kristi Noem" is #KristiNoem.
+    "Homeland Security Secretary Kristi Noem" is #KristiNoem. A hyphened
+    name stays whole (#JaisheMohammad, not #Jaish); money is no name (#RM10).
 
 ## What still grows
 

@@ -5037,6 +5037,12 @@ await (async () => {
       === '#dailyvolex #SanVicente #Manta #WorldNews'
     && mine('China cancelled the premiere of Dune: Part Three after its designer named the Dalai Lama.',
       { desk: 'world', details: ['The film was to open in China on New Year’s Eve.'] }) === '#dailyvolex #China #Dune #DalaiLama #WorldNews');
+  /* 2026-12-19: "Jaish-e-Mohammad" gave #Jaish, "RM10,000" gave #RM10. */
+  ok('a hyphened name stays whole, a hyphened word is its name, and money is no name',
+    mine('Pulwama police arrested four people they say are Jaish-e-Mohammad associates.', { details: ['A case was lodged at the police station in Pulwama.'] })
+      === '#dailyvolex #Pulwama #JaisheMohammad #IndiaNews'
+    && mine('A Singapore-flagged tanker was hit near Oman.', { desk: 'world' }) === '#dailyvolex #Singapore #Oman #WorldNews'
+    && mine('Banks in Malaysia set a limit of RM10,000 a transaction.', { desk: 'world' }) === '#dailyvolex #Malaysia #WorldNews');
   /* 2026-12-19: our line on the Gurgaon killing named the nine-year-old, and her name became a tag. */
   ok('a child is never a tag, an adult named with an age is',
     mine('Manya died in Gurgaon after a man attacked her.', { details: ['Nine-year-old Manya died Friday after the attack.'] })
