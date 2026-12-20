@@ -424,6 +424,18 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
   return out;
 }
 
+/* The clip of a story to cut a few seconds of into its Reel: the first of
+   the posts its newsrooms set into their reports (story.footage, found by
+   lib/footage.mjs) that is a video on X and someone's own — never an
+   agency's or a newsroom's, whose footage could not go out without its name
+   (lib/clip.mjs, whyNotThisClip, says the same of a Reel made from one).
+   Its length does not matter here: CLIP_SHOT seconds of it are taken. Pure. */
+export const CLIP_SHOT = 4;
+export function clipForShot(story) {
+  return (story?.footage || []).find(f => f && f.on === 'x' && f.video !== false && f.whose !== 'agency' && f.whose !== 'newsroom'
+    && /\/status(?:es)?\/\d{6,25}/.test(String(f.url || ''))) || null;
+}
+
 /* A different look each time (the owner, 2026-12-20: "make a different reel
    each time"): each Reel takes the look after the one made before it
    (automation/motion-frame.html draws them). Pure. */
@@ -433,10 +445,11 @@ export function nextLook(last) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper' }) {
+export function spec(story, { desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper', clips = null }) {
   const nums = hookOf(story);
   return {
     look: LOOKS.includes(look) ? look : 'paper',
+    clips: clips || [],
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
     numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], focusY: 0.42,

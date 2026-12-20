@@ -2702,6 +2702,15 @@ is built, tested when it is, and written up here when it lands.
     picture: it is a photograph of the place, said to be a file picture, and
     the owner asked for more to look at.
 
+64. **A few seconds of the video going round, in the Reel (2026-12-20).**
+    The same request: "or videos". Where a newsroom set a post on X into its
+    report (story.footage) and the post is someone's own video — never an
+    agency's or a newsroom's, whose name would have to go with it — four
+    seconds of it are cut into frames (lib/embed.mjs asks X's embed for the
+    file, as the Reels made from a clip do) and played as the Reel's second
+    shot, right after the story's own photograph, barely moved, with
+    "VIDEO · @whose" on it. No clip is no clip: nothing else changes.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -52,6 +52,9 @@ import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
 import { downloadImage } from './lib/imagery.mjs';
+import { askX } from './lib/embed.mjs';
+import { pickFile, postNumber } from './lib/clip.mjs';
+import { clipForShot, CLIP_SHOT } from './lib/motion.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -273,6 +276,38 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   }
   const kept = distinctPictures(found);
 
+  /* A few seconds of the video going round with the story (the owner,
+     2026-12-20: "can we also add more pictures or videos"): a post on X a
+     newsroom set into its report, someone's own footage — never an agency's
+     or a newsroom's, whose name would have to go with it (lib/motion.mjs,
+     clipForShot). Cut once into frames, and shown second, right after the
+     story's own photograph. Never in the way: no clip is no clip. */
+  const clip = clipForShot(story);
+  if (clip) {
+    try {
+      const id = postNumber(clip.url), a = id ? await askX(id, { timeoutMs: 8000 }) : null;
+      const file = a?.answered && a.video ? pickFile(a.files) : null;
+      if (!file) say(`  clip: ${clip.url} — no video to be had`);
+      else {
+        const mp4 = join(dir, `${key}-clip.mp4`), frames = join(dir, `${key}-clip`);
+        const res = await fetch(file.url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; newsreader)' }, signal: AbortSignal.timeout(30000) });
+        if (!res.ok) throw new Error(`the video answered ${res.status}`);
+        await writeFile(mp4, Buffer.from(await res.arrayBuffer()));
+        await rm(frames, { recursive: true, force: true }); await mkdir(frames, { recursive: true });
+        const from = Math.min(1, Math.max(0, (a.seconds || 4) - CLIP_SHOT) / 2);
+        const r = ff(['-ss', String(from), '-t', String(CLIP_SHOT), '-i', mp4, '-an', '-vf', 'fps=30,scale=1080:-2', '-q:v', '4', join(frames, '%03d.jpg')]);
+        const paths = r.status === 0 ? (await readdir(frames)).filter(f => f.endsWith('.jpg')).sort().map(f => join(frames, f)) : [];
+        if (paths.length < 30) say(`  clip: ${clip.url} — could not be cut (${paths.length} frames)`);
+        else {
+          const still = paths[Math.floor(paths.length / 2)];
+          kept.splice(1, 0, { path: still, url: clip.url, pageUrl: clip.page || null, ...sizeOf(still), hash: hashOf(still), middle: hashOf(still, true),
+            clip: true, frames: paths, by: a.by || clip.by || '' });
+          say(`  clip: ${clip.url} by @${a.by || clip.by} — ${paths.length} frames`);
+        }
+      }
+    } catch (e) { say(`  clip: ${clip.url} — not fetched (${e.message})`); }
+  }
+
   /* File pictures of who and where the voice names (lib/filepics.mjs), to
      six in all — each marked FILE, each cut to as its name is said. */
   const asked = titlesFor(told, { desk });
@@ -455,7 +490,8 @@ async function makeAll(jobs, outDir) {
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         look = nextLook(look);
         const s = specOf(r.view, { desk, photo: web[0], photos: web, files: r.pics.map(p => !!p.file),
-          straps: r.pics.map(p => (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl, look });
+          straps: r.pics.map(p => (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl, look,
+          clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by } : null)) });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio });
@@ -464,7 +500,7 @@ async function makeAll(jobs, outDir) {
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
                     voice: VOICE, form: FORM, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
-                    pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.file ? { file: true, name: p.name } : {}) })) },
+                    pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.file ? { file: true, name: p.name } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
       } catch (e) { say(`  ${r.post.id}: not made — ${e.message}`); }

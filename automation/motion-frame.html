@@ -29,7 +29,7 @@ const LOOKS = {
   frame: { photoY: 560, photoH: 620, capY: 1250, strapY: 1030, tagY: 588, card: { x: 48, w: W - 96, r: 28 } },
 };
 let L = LOOKS.paper, PHOTO_Y = 600, PHOTO_H = 660;
-let S = null, TL = null, IMGS = [], HEAD = null, FIGS = new Set();
+let S = null, TL = null, IMGS = [], CLIPS = [], HEAD = null, FIGS = new Set();
 const bareWord = w => String(w).replace(/[,.;:!?)\]”’"']+$/u, '').replace(/^[(\[“‘"']+/u, '');
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -81,8 +81,15 @@ function shot3(t) {
    in a fifth of a second; the last half second goes back to the first
    frame, so the loop is seamless. */
 const XF = 0.2;
-function framing(cut, p) {
+function framing(cut, p, t = 0) {
   const f = S.focusY ?? 0.42, e = easeIO(p), img = IMGS[cut.pic % IMGS.length], pic = cut.pic % IMGS.length;
+  /* A clip plays: its own frames, thirty a second from the cut, held on the
+     last if the shot outlasts it — and barely moved, as film is not panned. */
+  const fr = CLIPS[pic];
+  if (fr && fr.length) {
+    const k = Math.min(fr.length - 1, Math.max(0, Math.floor((t - cut.at) * 30)));
+    return { img: fr[k], pic, zoom: 1.0 + 0.03 * e, fx: 0.5, fy: 0.5 };
+  }
   switch (cut.move) {
     case 'across': return { img, pic, zoom: 1.16, fx: 0.15 + 0.7 * e, fy: f };
     case 'out': return { img, pic, zoom: 1.22 - 0.18 * e, fx: 0.5, fy: 0.3 + (f - 0.3) * e };
@@ -101,13 +108,13 @@ function shots(t) {
   let i = 0;
   while (i + 1 < cuts.length && cuts[i + 1].at <= t) i++;
   const end = i + 1 < cuts.length ? cuts[i + 1].at : TL.total;
-  const now = framing(cuts[i], (t - cuts[i].at) / Math.max(0.01, end - cuts[i].at));
+  const now = framing(cuts[i], (t - cuts[i].at) / Math.max(0.01, end - cuts[i].at), t);
   const layers = [];
   if (i > 0 && t - cuts[i].at < XF && cuts[i - 1].pic !== cuts[i].pic)
-    layers.push({ ...framing(cuts[i - 1], 1), a: 1 }, { ...now, a: (t - cuts[i].at) / XF });
+    layers.push({ ...framing(cuts[i - 1], 1, t), a: 1 }, { ...now, a: (t - cuts[i].at) / XF });
   else layers.push({ ...now, a: 1 });
   const home = clamp((t - (TL.total - 0.5)) / 0.5);
-  if (home > 0) layers.push({ ...framing(cuts[0], 0), a: home });
+  if (home > 0) layers.push({ ...framing(cuts[0], 0, 0), a: home });
   return layers;
 }
 
@@ -149,12 +156,15 @@ function drawPhoto(t) {
   /* A file picture says so (lib/filepics.mjs): the person or place named,
      not a photograph of the day. */
   const top = layers[layers.length - 1];
-  if (top.pic != null && (S.files || [])[top.pic]) {
+  // A file picture says FILE; a clip says whose it is.
+  const tag = top.pic == null ? '' : (S.files || [])[top.pic] ? 'FILE'
+    : (S.clips || [])[top.pic] ? `VIDEO${S.clips[top.pic].by ? ' · @' + S.clips[top.pic].by : ''}` : '';
+  if (tag) {
     ctx.globalAlpha = clamp(top.a);
     ctx.font = `600 28px ${MONO}`;
-    const w = ctx.measureText('FILE').width + 36;
+    const w = ctx.measureText(tag).width + 36;
     ctx.fillStyle = 'rgba(22,19,15,0.62)'; round(x0 + w0 - PAD - w, L.tagY, w, 46, 8); ctx.fill();
-    ctx.fillStyle = '#FFFFFF'; ctx.fillText('FILE', x0 + w0 - PAD - w + 18, L.tagY + 33);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText(tag, x0 + w0 - PAD - w + 18, L.tagY + 33);
   }
   /* Who it is, as a newsroom's strap: the name, and the line under it —
      sliding in at the foot of the picture as the cut lands, never over its middle. */
@@ -383,6 +393,7 @@ window.dvLoad = async (spec) => {
   L = LOOKS[S.look]; PHOTO_Y = L.photoY; PHOTO_H = L.photoH;
   const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
   IMGS = await Promise.all((spec.photos && spec.photos.length ? spec.photos : [spec.photo]).map(load));
+  CLIPS = await Promise.all((spec.clips || []).map(c => (c && c.frames && c.frames.length ? Promise.all(c.frames.map(load)) : null)));
   const faces = ['700 40px Newsreader', '500 40px Newsreader', '700 40px Inter', '800 40px Inter', '600 40px "JetBrains Mono"'];
   await Promise.all(faces.map(f => document.fonts.load(f))); await document.fonts.ready;
   HEAD = S.look === 'top' ? fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46], W - 2 * PAD, 250, 1.08)

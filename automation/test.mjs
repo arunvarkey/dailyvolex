@@ -10322,6 +10322,16 @@ ok('and the word above the headline follows the desk',
       && /api\.elevenlabs\.io/.test(src) && (src.match(/https:\/\/[a-z.]+/g) || []).every(u => u === 'https://api.elevenlabs.io')
       && /refused the key/.test(EL.whyRefused(401)) && /no credits/.test(EL.whyRefused(402)) && !/sk_|xi-api/.test(EL.whyRefused(500, 'x')));
   }
+  /* 2026-12-20: "can we also add more pictures or videos". */
+  ok('a few seconds of someone\'s own video on X go into the Reel — never an agency\'s or a newsroom\'s, nor a post with no video',
+    MO.clipForShot({ footage: [{ on: 'x', whose: 'agency', video: true, url: 'https://x.com/ANI/status/2134515426730090561' },
+      { on: 'x', whose: 'other', video: false, url: 'https://x.com/a/status/2134515426730090562' },
+      { on: 'instagram', whose: 'other', url: 'https://www.instagram.com/p/x/' },
+      { on: 'x', whose: 'other', video: true, by: 'eyewitness', url: 'https://x.com/eyewitness/status/2134515426730090563' }] })?.by === 'eyewitness'
+    && MO.clipForShot({ footage: [{ on: 'x', whose: 'newsroom', url: 'https://x.com/n/status/2134515426730090564' }] }) === null
+    && MO.clipForShot({}) === null
+    && MO.spec({ display: 'x' }, { photo: 'a', clips: [null, { frames: ['f1'], by: 'e' }] }).clips[1].by === 'e'
+    && /CLIPS\[pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8')));
   /* 2026-12-20: "make a different reel each time". */
   ok('each Reel takes the look after the last one made, and the page is told which',
     MO.nextLook(null) === 'paper' && MO.nextLook('paper') === 'top' && MO.nextLook('top') === 'frame' && MO.nextLook('frame') === 'paper'
