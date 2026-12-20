@@ -111,6 +111,23 @@ function drawPhoto(t) {
     ctx.fillStyle = 'rgba(22,19,15,0.62)'; round(W - PAD - w, PHOTO_Y + 28, w, 46, 8); ctx.fill();
     ctx.fillStyle = '#FFFFFF'; ctx.fillText('FILE', W - PAD - w + 18, PHOTO_Y + 61);
   }
+  /* Who it is, as a newsroom's strap: the name, and the line under it —
+     sliding in at the foot of the picture as the cut lands, never over its middle. */
+  const strap = top.pic != null && (S.straps || [])[top.pic];
+  if (strap) {
+    const cut = (TL.cuts || []).filter(c => c.at <= t + 1e-6).pop();
+    const k = easeOut((t - (cut ? cut.at : 0) - 0.15) / 0.35);
+    if (k > 0) {
+      ctx.globalAlpha = clamp(top.a) * k;
+      ctx.font = `800 44px ${SANS}`; const nw = ctx.measureText(strap.name).width;
+      ctx.font = `600 28px ${SANS}`; const rw = ctx.measureText(strap.role).width;
+      const bw = Math.min(W - 2 * PAD, Math.max(nw, rw) + 64), bx = PAD - (1 - k) * 60, by = PHOTO_Y + PHOTO_H - 150;
+      ctx.fillStyle = PAPER; round(bx, by, bw, 112, 10); ctx.fill();
+      ctx.fillStyle = RUST; ctx.fillRect(bx, by, 10, 112);
+      ctx.fillStyle = INK; ctx.font = `800 44px ${SANS}`; ctx.fillText(strap.name, bx + 32, by + 52);
+      ctx.fillStyle = SOFT; ctx.font = `600 28px ${SANS}`; ctx.fillText(strap.role, bx + 32, by + 92);
+    }
+  }
   ctx.restore();
   ctx.fillStyle = RUST; ctx.fillRect(0, PHOTO_Y - 8, W, 8);
 }

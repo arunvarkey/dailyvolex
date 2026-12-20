@@ -252,7 +252,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
       if (bytes < 12_000 || !normalise(raw, out)) continue;
     } catch { continue; }
     const pic = { path: out, url: f.url, pageUrl: `https://en.wikipedia.org/wiki/${encodeURIComponent(f.title.replace(/ /g, '_'))}`,
-      ...sizeOf(out), hash: hashOf(out), middle: hashOf(out, true), file: true, name: f.name };
+      ...sizeOf(out), hash: hashOf(out), middle: hashOf(out, true), file: true, name: f.name, role: f.role || '' };
     if (!pic.hash || kept.some(x => samePhoto(x, pic))) continue;
     kept.push(pic);
   }
@@ -400,7 +400,8 @@ async function makeAll(jobs, outDir) {
         await mix({ open: r.open, parts: r.parts, close, tl, variant, into: audio, key: r.key });
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
-        const s = specOf(r.view, { desk, photo: web[0], photos: web, files: r.pics.map(p => !!p.file), timeline: tl });
+        const s = specOf(r.view, { desk, photo: web[0], photos: web, files: r.pics.map(p => !!p.file),
+          straps: r.pics.map(p => (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio });

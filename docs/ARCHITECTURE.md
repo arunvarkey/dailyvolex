@@ -2545,7 +2545,10 @@ is built, tested when it is, and written up here when it lands.
     India. Three at most, six pictures in a Reel in all. Each carries FILE
     on it, so nobody takes it for a photograph of the day, and the Reel
     cuts to it as its name is said (shotPlan: cuts on a name are placed
-    first; an ordinary cut gives way to one that is near). Form 4.
+    first; an ordinary cut gives way to one that is near). Form 4. The
+    owner, why: "because the screen doesn't have anything else to do" — so a
+    file picture of a person also carries a newsroom's strap at its foot:
+    the name, and Wikipedia's own line for them ("Indian cricketer").
 
 ## What still grows
 

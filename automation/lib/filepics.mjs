@@ -72,6 +72,7 @@ export function wikiQuery(titles) {
 const NOT_A_PICTURE = /(?:^|[_\s(-])(?:flag|map|maps|locator|location|logo|seal|emblem|coat[_\s]of[_\s]arms|insignia|signature|diagram|chart|graph|icon|symbol|badge|crest|banner)(?:[_\s).-]|$)|\.svg$|\.gif$/i;
 
 const WHO = /\b(?:born|politician|minister|president|leader|judge|justice|jurist|lawyer|activist|journalist|actor|actress|singer|film ?maker|director|businessman|businesswoman|entrepreneur|executive|economist|scientist|cricketer|footballer|player|athlete|boxer|wrestler|coach|captain|general|officer|diplomat|ambassador|monarch|king|queen|prince|princess|chairman|chairperson|founder|explorer|author|writer|court|parliament|legislature|legislative|judicial|commission|central bank|assembly|senate)\b/i;
+const PERSON = /\b(?:born|politician|minister|president|leader|judge|justice|jurist|lawyer|activist|journalist|actor|actress|singer|film ?maker|director|businessman|businesswoman|entrepreneur|executive|economist|scientist|cricketer|footballer|player|athlete|boxer|wrestler|coach|captain|general|officer|diplomat|ambassador|monarch|king|queen|prince|princess|chairman|chairperson|founder|explorer|author|writer)\b/i;
 const WHERE = /\b(?:city|town|village|country|district|river|island|region|capital|municipality|province|county|neighbourhood|suburb|mountain|lake|company|corporation|brand|website|newspaper|magazine|television channel|political party)\b/i;
 
 /* What to keep of Wikipedia's answer: for each title asked, in the order
@@ -96,7 +97,10 @@ export function filePictures(asked, answer, { least = 700 } = {}) {
        picture. Not a company: its picture is its product or its sign. */
     if (!a.body && (!WHO.test(p.description || '') || WHERE.test(p.description || ''))) continue;
     if (out.some(o => o.url === thumb.source)) continue;
-    out.push({ title: t, name: a.name, url: thumb.source, file: name, width: thumb.width, height: thumb.height });
+    /* Who they are, for the strap under them: Wikipedia's own line for a
+       person ("Prime Minister of Japan since 2025"), never for a body. */
+    const role = !a.body && PERSON.test(p.description || '') ? String(p.description).replace(/\s*\((?:born|b\.)[^)]*\)\s*$/i, '').trim() : '';
+    out.push({ title: t, name: a.name, url: thumb.source, file: name, width: thumb.width, height: thumb.height, role: role.length <= 60 ? role : '' });
     if (out.length >= MOST_FILE) break;
   }
   return out;

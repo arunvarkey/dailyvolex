@@ -406,12 +406,12 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
 }
 
 /* What the page is told to draw. */
-export function spec(story, { desk, photo, photos = null, files = null, timeline: tl = null }) {
+export function spec(story, { desk, photo, photos = null, files = null, straps = null, timeline: tl = null }) {
   const nums = hookOf(story);
   return {
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
-    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], focusY: 0.42,
+    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], focusY: 0.42,
     timeline: tl || timeline(story),
   };
 }

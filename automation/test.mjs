@@ -10353,6 +10353,7 @@ ok('and the word above the headline follows the desk',
     const got = FP.filePictures([...asked, { title: 'Sri Lanka', name: 'Sri Lanka' }, { title: 'Mumbai', name: 'Mumbai' }, { title: 'Gill', name: 'Gill' }, { title: 'Polymarket', name: 'Polymarket' }], answer);
     ok('of Wikipedia\'s answer, a person or a named body that leads with a big enough photograph — never a flag, a city\'s skyline, a logo or a disambiguation page',
       JSON.stringify(got.map(g => g.title)) === '["Shubman Gill","Supreme Court of India"]' && got.length <= FP.MOST_FILE
+      && got[0].role === 'Indian cricketer' && got[1].role === ''
       && /prop=pageimages%7Cpageprops%7Cdescription/.test(FP.wikiQuery(['A'])), JSON.stringify(got.map(g => g.title)));
     const parts = ['Japan approved a five-year plan with 66.3 trillion yen in military spending, a 54% rise.', 'Japan overhauled its national security strategy on Friday, the government announced.',
       'On Friday, Prime Minister Sanae Takaichi said it came from a strong sense of crisis.', 'Takaichi told reporters Japan had not changed its basic stance on the three principles.']
@@ -10362,6 +10363,9 @@ ok('and the word above the headline follows the desk',
     const atName = vf.cuts.find(c => c.pic === 2);
     ok('the Reel cuts to a file picture as the voice says the name, not before',
       atName && atName.at === named.at && !vf.cuts.some(c => c.pic === 2 && c.at < named.at), JSON.stringify(vf.cuts));
+    ok('a file picture of a person carries a strap with their name and who they are',
+      /S\.straps \|\| \[\]\)\[top\.pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
+      && JSON.stringify(MO.spec({ display: 'x' }, { photo: 'a', straps: [null, { name: 'Shubman Gill', role: 'Indian cricketer' }] }).straps[1]) === '{"name":"Shubman Gill","role":"Indian cricketer"}');
     ok('a file picture says FILE on it', /S\.files \|\| \[\]\)\[top\.pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
       && JSON.stringify(MO.spec({ display: 'x' }, { photo: 'a', photos: ['a', 'b'], files: [false, true] }).files) === '[false,true]');
   }
