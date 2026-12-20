@@ -1,0 +1,440 @@
+{
+  "id": "2026-12-20-breaking-1551",
+  "kind": "breaking",
+  "builtAt": "2026-12-20T15:51:42.338Z",
+  "pool": 1283,
+  "feedErrors": [
+    "reuters-world: HTTP 503",
+    "ap-world: HTTP 503",
+    "gnews-world: HTTP 503",
+    "cbc-world: HTTP 503",
+    "dawn: HTTP 503",
+    "indian-express: HTTP 503",
+    "gnews-india: HTTP 503",
+    "gnews-nation: HTTP 503",
+    "pti: HTTP 503",
+    "gnews-india-independent: HTTP 503",
+    "newslaundry: answered, with no stories in it",
+    "gnews-wire: HTTP 503",
+    "gnews-newsminute: HTTP 503",
+    "gnews-business: HTTP 503",
+    "gnews-tech: HTTP 503",
+    "gnews-science: HTTP 503",
+    "gnews-health: HTTP 503",
+    "gnews-sports: HTTP 503",
+    "gnews-cricket: HTTP 503",
+    "gnews-entertainment: HTTP 503"
+  ],
+  "refusals": {
+    "read": 1283,
+    "published": 1,
+    "refused": 1170,
+    "consideredNotChosen": 112,
+    "byRule": {
+      "older than the window": {
+        "count": 1131,
+        "samples": [
+          {
+            "title": "Israeli PM Eisenkot says government 'will not surrender' as protests turn violent",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia seeks international help to investigate factory explosion",
+            "source": "BBC News"
+          },
+          {
+            "title": "Maldives says it has documents showing historic claim to Chagos Islands",
+            "source": "BBC News"
+          },
+          {
+            "title": "Jordan executes three men over deadly church shooting",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran bans sale of GTA 6 over violence and nudity",
+            "source": "BBC News"
+          },
+          {
+            "title": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
+            "source": "BBC News"
+          },
+          {
+            "title": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
+            "source": "BBC News"
+          },
+          {
+            "title": "First Lady Melania Trump calls Republican's Epstein allegations 'lies'",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 21,
+        "samples": [
+          {
+            "title": "Trump’s Iran dilemma: Is ‘no war, no peace’ working?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "How did a doctor banned from practicing medicine in Canada get licensed in Florida?",
+            "source": "The Guardian"
+          },
+          {
+            "title": "FIR against Sonia Gandhi based on conjecture, not evidence: Congress",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Rock walk at Golconda Fort highlights Hyderabad’s geological heritage",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Telangana govt. institutions shine at 112th SKOCH Summit",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Devotees throng temples across Hyderabad on Vaikunta Ekadasi",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Seventh Visakha Organic Mela 2026 from December 25",
+            "source": "The Hindu"
+          },
+          {
+            "title": "HC to hear final arguments on Kambalakonda data centre PIL on December 21",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "PM Modi targets Congress for not appointing a woman Minister in Karnataka Cabinet",
+            "source": "The Hindu"
+          },
+          {
+            "title": "‘World never lacked faith in India, Congress misdeeds pushed nation among fragile economies’: PM Modi",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "'50% of world’s economy open for India’: PM Modi hails trade deals at BJP national executive meet",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "'India Signed Trade Deals With 45% Of World's Economy': PM Modi's Big Pitch On Global Trust At BJP Meeting",
+            "source": "News18"
+          },
+          {
+            "title": "Nearly half of global economy now open for India: PM Modi on recent trade deals",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "‘Spirit of service is laudatory’: PM Modi greets SSB personnel on Raising Day; hails courage in 'challenging' conditions",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Prime Minister Modi credits India's growth to people and BJP workers as party nears 50 years",
+            "source": "India Today"
+          }
+        ]
+      },
+      "not news": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Israel security minister accuses Netanyahu of ‘inciting hatred’ against police amid anti-government protests – latest updates",
+            "source": "The Guardian"
+          },
+          {
+            "title": "From global trade deals to women's quota: Key takeaways from PM Modi's speech at BJP meet",
+            "source": "Times of India"
+          },
+          {
+            "title": "Delhi to create 123-post GST executive cadre to tackle tax evasion and revenue loss: Details here",
+            "source": "Mint"
+          },
+          {
+            "title": "La Bola Negra review: Los Javis' sweeping saga of impossible gay love is extraordinary to behold",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "First Made-In-India Quantum Chip To Debut In Andhra On Monday: What This Means",
+            "source": "News18"
+          },
+          {
+            "title": "I was confident of being picked, but not for five crore: Samant Jakhar on IPL 2027 auction",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Who is MA Siddique? Meet IAS officer with AIR 2 in UPSC, set to become Tamil Nadu Chief Secretary",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Catherine Pollard? Guyanese UN official proposed to lead the United Nations as interim Secretary-General",
+            "source": "Mint"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Nine Months of Lies",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Guardian Essential poll: how Labor lost its mojo in 2026 in four charts",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Christmas Day temperatures in UK could hit 15C, says Met Office",
+            "source": "The Guardian"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 22,
+    "reuters-world": 0,
+    "ap-world": 0,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 0,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 0,
+    "cna-asia": 10,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 0,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 0,
+    "toi-top": 40,
+    "gnews-india": 0,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 0,
+    "pti": 0,
+    "gnews-india-independent": 0,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 2,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 0,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 0,
+    "bbc-tech": 21,
+    "gnews-tech": 0,
+    "gnews-science": 0,
+    "gnews-health": 0,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 15,
+    "bbc-sport": 40,
+    "gnews-cricket": 0,
+    "gnews-entertainment": 0,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 26,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Root's masterclass, Atkinson's four-for power England to crushing win over SA",
+          "display": "Root's masterclass, Atkinson's four-for power England to crushing win over SA",
+          "original": "Root's masterclass, Atkinson's four-for power England to crushing win over SA",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Root's masterclass, Atkinson's four-for power England to crushing win over SA",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/joe-roots-masterclass-gus-atkinsons-four-for-power-england-to-crushing-win-over-south-africa/articleshow/136898565.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "ESPNcricinfo",
+                "title": "Atkinson, Robinson seal statement win for England",
+                "link": "https://www.cricinfo.com/ci/content/story/1567792.html?ex_cid=OTC-RSS",
+                "owner": "The Walt Disney Company (ESPN)",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC Sport",
+                "title": "England begin Fleming era with statement win in South Africa",
+                "link": "https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; ESPNcricinfo states it as fact: “Atkinson, Robinson seal statement win for England”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ESPNcricinfo · Times of India · BBC Sport",
+          "sourceNames": [
+            "ESPNcricinfo",
+            "Times of India",
+            "BBC Sport"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Walt Disney Company (ESPN)",
+            "Bennett, Coleman & Co",
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "US",
+            "IN",
+            "GB"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/sports/cricket/news/joe-roots-masterclass-gus-atkinsons-four-for-power-england-to-crushing-win-over-south-africa/articleshow/136898565.cms",
+          "summary": "Tourists launch new era with 218-run victory inside four days at the Wanderers",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Tourists launch new era with 218-run victory inside four days at the Wanderers"
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136899123,imgsize-155200.cms",
+          "sources": [
+            {
+              "link": "https://www.cricinfo.com/ci/content/story/1567792.html?ex_cid=OTC-RSS",
+              "source": "ESPNcricinfo",
+              "feedImage": "http://p.imgci.com/db/PICTURES/CMS/426900/426995.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/joe-roots-masterclass-gus-atkinsons-four-for-power-england-to-crushing-win-over-south-africa/articleshow/136898565.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136899123,imgsize-155200.cms"
+            },
+            {
+              "link": "https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC Sport",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5c3b/live/142cade0-fc7d-11f1-a601-dfcf3c550564.jpg"
+            }
+          ],
+          "published": "2026-12-20T15:16:47.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 9.6,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: ESPNcricinfo",
+            "license": "publisher",
+            "pageUrl": "https://www.cricinfo.com/ci/content/story/1567792.html?ex_cid=OTC-RSS",
+            "query": "(the feed)",
+            "url": "http://p.imgci.com/db/PICTURES/CMS/426900/426995.jpg",
+            "size": "1400×933",
+            "edge": 1400,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Root's masterclass, Atkinson's four-for power England to crushing win over SA”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Root's masterclass, Atkinson's four-for power England to crushing win over SA",
+          "files": [
+            "data/editions/2026-12-20-breaking-1551/sports/1/slide-1.jpg",
+            "data/editions/2026-12-20-breaking-1551/sports/1/slide-2.jpg",
+            "data/editions/2026-12-20-breaking-1551/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-20-breaking-1551/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-20-breaking-1551/sports/1/alt.json",
+          "caption": "data/editions/2026-12-20-breaking-1551/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Root's masterclass, Atkinson's four-for powe…\" — The headline keeps this as somebody’s account; ESPNcricinfo states it as fact: “Atkinson, Robinson seal statement win for England”.",
+    "Feeds that failed: reuters-world: HTTP 503; ap-world: HTTP 503; gnews-world: HTTP 503; cbc-world: HTTP 503; dawn: HTTP 503; indian-express: HTTP 503; gnews-india: HTTP 503; gnews-nation: HTTP 503; pti: HTTP 503; gnews-india-independent: HTTP 503; newslaundry: answered, with no stories in it; gnews-wire: HTTP 503; gnews-newsminute: HTTP 503; gnews-business: HTTP 503; gnews-tech: HTTP 503; gnews-science: HTTP 503; gnews-health: HTTP 503; gnews-sports: HTTP 503; gnews-cricket: HTTP 503; gnews-entertainment: HTTP 503",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
