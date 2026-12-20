@@ -133,6 +133,7 @@ try {
     const carousel = n => ({ kind: 'carousel', id: `india-${n}`, story: `Story ${n}`, files: [`s${n}.jpg`], alts: 'a.json', caption: `c${n}.txt` });
     const list = { id: 'e3', sections: [{ id: 'india', label: 'India', stories: [story(1), story(2)], posts: [carousel(1), carousel(2)] }], warnings: [] };
     const seeded = clone('seed-e3');
+    git(seeded, 'config', 'user.name', 't'); git(seeded, 'config', 'user.email', 't@t');
     put(seeded, 'data/editions/e3/edition.json', list);
     git(seeded, 'add', '-A'); git(seeded, 'commit', '-q', '-m', 'e3'); git(seeded, 'push', '-q', 'origin', 'HEAD:main');
 
