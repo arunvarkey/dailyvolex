@@ -136,16 +136,30 @@ function find(edition, postId) {
    line changed, a picture was passed over, or they were made before the
    voice), and new ones — those to make again first, MOST_PER_RUN made in a
    run, MOST_PER_DAY a day. */
+/* A Reel is made again only where it can still be approved: a list of the
+   last FRESH_HOURS, or one the app shows (data/today.json). On 2026-12-20
+   the new looks were made first for three of yesterday's Reels, whose offers
+   had closed, while the three on offer waited for the next run. Taking a
+   Reel off is cheap and still done everywhere. */
+export const remakeWanted = (edition, now, shown = new Set()) => shown.has(edition?.id) || freshEnough(edition, now);
+
 export async function plan(now = Date.now()) {
   const { held, posted } = await records();
   const off = [], make = [];
   const room = {};
+  const today = await readJson(join(ROOT, 'data/today.json'), {});
+  const shown = new Set([today?.regular?.id, ...(today?.breaking || []).map(b => b?.id)].filter(Boolean));
   for (const id of await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
-    for (const s of stale(edition, { held, posted, voice: VOICE, sound: SOUND, form: FORM }))
-      (s.off ? off : make).push(s.off ? { edition: id, id: s.id } : { edition: id, post: s.of, again: true });
+    for (const s of stale(edition, { held, posted, voice: VOICE, sound: SOUND, form: FORM })) {
+      if (s.off) off.push({ edition: id, id: s.id });
+      else if (remakeWanted(edition, now, shown)) make.push({ edition: id, post: s.of, again: true, shown: shown.has(id) });
+    }
   }
+  // The list the app shows first.
+  make.sort((a, b) => Number(!!b.shown) - Number(!!a.shown));
+  for (const m of make) delete m.shown;
   for (const id of await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;

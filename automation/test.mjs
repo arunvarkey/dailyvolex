@@ -10391,6 +10391,12 @@ ok('and the word above the headline follows the desk',
     ok('…but new Reels only for a list built or topped up in the last eight hours — yesterday\'s morning list is put right, not added to',
       MM.freshEnough({ builtAt: '2026-12-20T02:32:00Z' }, at4) && MM.freshEnough({ builtAt: '2026-12-19T12:00:00Z', toppedAt: '2026-12-19T22:30:00Z' }, at4)
       && !MM.freshEnough({ builtAt: '2026-12-19T06:00:00Z', toppedAt: '2026-12-19T11:00:00Z' }, at4) && !MM.freshEnough({}, at4));
+    /* 2026-12-20: three of yesterday's Reels, their offers closed, were made again in the new looks before today's three. */
+    const at10 = Date.parse('2026-12-20T10:15:00Z');
+    ok('a Reel is made again only where it can still be approved: a fresh list, or one the app shows',
+      !MM.remakeWanted({ id: '2026-12-19-evening', builtAt: '2026-12-19T12:00:00Z', toppedAt: '2026-12-19T22:30:00Z' }, at10)
+      && MM.remakeWanted({ id: '2026-12-20-midday', builtAt: '2026-12-20T07:02:00Z' }, at10)
+      && MM.remakeWanted({ id: '2026-12-20-breaking-0300', builtAt: '2026-12-20T00:59:00Z' }, at10, new Set(['2026-12-20-breaking-0300'])));
   }
   {
     /* 2026-12-20, "I want more pictures in a reel": file pictures of who the voice names. */
