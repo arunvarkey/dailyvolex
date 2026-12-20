@@ -2820,6 +2820,31 @@ is built, tested when it is, and written up here when it lands.
     are now (lib/sections.mjs); over every list kept, no other story has
     them.
 
+74. **A Reel's pictures are the news's own (2026-12-20).** The owner: "the
+    pictures should be part of the news you can always collect more
+    pictures am i right make sure it matches the news". Measured first: of
+    the 21 pictures in the afternoon's eight Reels, 11 were newsrooms'
+    photographs of the event and 10 were file pictures — a stepwell for
+    "Gujarat" in the Surat fire, the Gateway of India for "Maharashtra" in a
+    derailment, Charminar for Nipah in Telangana. The stories had two to
+    four newsrooms each, but three of the Bangladesh story's four came
+    through the aggregator's address, which opens no article, so none of
+    their photographs was looked at; and nobody else's report of the same
+    event was looked for. Now (lib/newspics.mjs, motion.mjs picturesFor):
+    every newsroom's article is opened, through the aggregator as the
+    cards' reading already does (lib/roundabout.mjs, finder); Google News
+    is asked for the same event — by the headline's names and words, not a
+    weekday ("killed furniture Surat", "Surat Textile Park") — and a report
+    counts only if its headline shares four of our words, a name among
+    them, within two days of ours ("Fire at Surat textile market" does
+    not); each such newsroom gives its own photograph and one captioned
+    figure; a stock or "representational" picture is passed over by its
+    address; up to six of them (MOST_PICTURES). A file picture is now only
+    of the one the story is about — named in its headline or our line, so
+    not Mbappé in a LaLiga match he was not in — and never of a place: the
+    place is said in words on the first shot. The log says what became of
+    every newsroom's picture. Form 9: the Reels on offer are made again.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

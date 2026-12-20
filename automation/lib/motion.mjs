@@ -230,7 +230,7 @@ export function timeline(story) {
 export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
 export const SIGN_OFF = "That's the latest. Follow Daily Volex for more.";
-export const FORM = 8;                  // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard. Another form is made again
+export const FORM = 9;                  // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
 export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1 }) {
   const nums = hookOf(story);
   const hookEnd = nums.length ? 2.4 : 1.8;
@@ -390,7 +390,7 @@ export function passedOver(story, url, pageUrl = null) {
    the frame, not one already kept — by its name, or by its look whole or in
    its middle square (a crop of the same frame) — four at most. Each is {url,
    width, height, hash, middle}. Pure. */
-export const MOST_PICTURES = 4, LEAST_EDGE = 700, MOST_IN_REEL = 6;   // the newsrooms' four, and file pictures to six
+export const MOST_PICTURES = 6, LEAST_EDGE = 700, MOST_IN_REEL = 6;   // the news's own six, and a file picture of the one it is about only where they fall short
 export function samePhoto(a, b) {
   if (a.url === b.url) return true;
   const na = photoName(a.url), nb = photoName(b.url);

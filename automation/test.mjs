@@ -10399,8 +10399,10 @@ ok('and the word above the headline follows the desk',
   const hA = MO.dhash(ramp), hB = MO.dhash(rev), hC = hA.map((b, i) => (i % 2 ? 1 - b : b));
   const kept = MO.distinctPictures([pic('own', hA), pic('same-agency-frame', hA.map((b, i) => (i < 3 ? 1 - b : b))),
     pic('small', hB, 500, 300), pic('other', hB), pic('third', hC), pic('fourth', hC.map(b => 1 - b)), pic('fifth', hA.map((b, i) => (i % 3 ? b : 1 - b)))]);
-  ok('pictures kept: the story\'s own first, the same frame from another newsroom once, nothing small, four at most',
-    JSON.stringify(kept.map(k => k.url)) === '["own","other","third","fourth"]', JSON.stringify(kept.map(k => k.url)));
+  // Six at most since 2026-12-20: the news's own pictures in place of file ones.
+  ok('pictures kept: the story\'s own first, the same frame from another newsroom once, nothing small, six at most',
+    JSON.stringify(kept.map(k => k.url)) === '["own","other","third","fourth","fifth"]'
+    && MO.distinctPictures(kept, { most: 4 }).length === 4, JSON.stringify(kept.map(k => k.url)));
 
   ok('one agency frame at three crops is one picture: by the name its newsroom gives it, or by its middle square',
     MO.photoName('https://s.france24.com/media/display/57a9/w:1024/p:16x9/AP26353032830893.jpg') === 'ap26353032830893'
@@ -10478,6 +10480,33 @@ ok('and the word above the headline follows the desk',
     ok('"10 to 12" is one figure, "415 to 5" a vote of two, and a label does not end on "were"',
       fig('Around 10 to 12 fire tenders were rushed') === '[{"n":"10–12","pre":"Around","label":"fire tenders"}]'
       && JSON.stringify(MO.figures('overrode the veto by 415 to 5 votes').map(f => f.n)) === '["415","5"]', fig('Around 10 to 12 fire tenders were rushed'));
+    /* 2026-12-20, "the pictures should be part of the news … make sure it matches the news". */
+    const NP = await import('./lib/newspics.mjs');
+    const fire = { display: 'Nine killed as fire breaks out at furniture warehouse in Surat', published: '2026-12-20T05:08:42.000Z',
+      ours: 'Nine people were killed when a fire broke out at a furniture manufacturing unit in RJD Textile Park in Ichhapore, on the outskirts of Gujarat\'s Surat, on Sunday.',
+      sources: [{ source: 'Times of India', link: 'https://timesofindia.indiatimes.com/a' }, { source: 'Hindustan Times', link: 'https://www.hindustantimes.com/b' }] };
+    const at = h => Date.parse('2026-12-20T05:00:00Z') + h * 3600_000;
+    ok('the same event is asked for by the headline\'s names and words, not a weekday',
+      JSON.stringify(NP.coverageAsks(fire)) === '["killed furniture Surat","Surat Textile Park"]', JSON.stringify(NP.coverageAsks(fire)));
+    ok('another newsroom\'s report is the same event only when it names the same things, near the same time — another fire in the same city is not',
+      NP.sameEvent(fire, { title: 'Surat fire: 9 killed at furniture warehouse in Ichhapore textile park', published: at(3) }).same
+      && !NP.sameEvent(fire, { title: 'Fire at Surat textile market, no one hurt', published: at(2) }).same
+      && !NP.sameEvent(fire, { title: 'Surat fire: 9 killed at furniture warehouse in Ichhapore textile park', published: at(-80) }).same);
+    const found = [
+      { source: 'Times of India', title: 'Surat fire: nine killed at furniture warehouse in Ichhapore', link: 'x1', published: at(1) },
+      { source: 'NDTV', title: '9 killed as fire breaks out at furniture warehouse in Gujarat\'s Surat', link: 'x2', published: at(1) },
+      { source: 'NDTV', title: 'Surat furniture warehouse fire: nine killed, probe ordered', link: 'x3', published: at(2) },
+      { source: 'India Today', title: 'Surat textile market fire', link: 'x4', published: at(1) }];
+    ok('the other newsrooms\' reports: one each, none of the story\'s own newsrooms, none of another event',
+      JSON.stringify(NP.otherReports(fire, found).map(r => r.link)) === '["x2"]', JSON.stringify(NP.otherReports(fire, found).map(r => r.link)));
+    ok('a stock or "representational" picture is known by its address',
+      NP.isStockish('https://media.istockphoto.com/id/1/fire.jpg') && NP.isStockish('https://x.com/images/representational-fire.jpg')
+      && !NP.isStockish('https://static.toiimg.com/photo/msid-136889669,imgsize-118545.cms'));
+    const barca = { display: 'Raphinha double helps 10-man Barca beat Sociedad and go 11 points clear', ours: 'Raphinha scored twice as 10-man Barcelona beat Real Sociedad 3-0.' };
+    ok('a file picture is only of the one the story is about — never a place, nor a name further down',
+      NP.fileWanted({ name: 'Raphinha', title: 'Raphinha' }, barca) && !NP.fileWanted({ name: 'Kylian Mbappe', title: 'Kylian Mbappé' }, barca)
+      && !NP.fileWanted({ name: 'Barcelona', title: 'Barcelona', place: true }, barca)
+      && NP.fileWanted({ name: 'Sheikh Hasina', title: 'Sheikh Hasina' }, { display: '5 killed after clash with supporters of ex-leader Hasina', ours: '' }));
     ok('the first second\'s figure is the headline\'s, or our own line\'s alone — never one from further down the story',
       JSON.stringify(MO.hookOf(surat).map(n => n.n)) === '["9"]'
       && MO.hookOf({ display: 'Fire breaks out at warehouse', line: 'A fire broke out at a warehouse.', ours: 'A fire broke out at a warehouse. Around 10 to 12 fire tenders were rushed.' }).length === 0);

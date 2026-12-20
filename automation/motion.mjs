@@ -51,6 +51,9 @@ import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from '.
 import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
+import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
+import { fetchFeed } from './lib/rss.mjs';
+import { coverageFeeds, otherReports, isStockish, fileWanted } from './lib/newspics.mjs';
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
@@ -221,6 +224,9 @@ function normalise(from, to) {
   return ff(['-i', from, '-vf', "scale='min(1600,iw)':-2", '-frames:v', '1', '-q:v', '3', to]).status === 0;
 }
 
+// One finder for the run: the aggregator is asked a few at a time, and not again once it refuses (lib/roundabout.mjs).
+let FINDER = null;
+const findArticle = () => (FINDER ||= finder({ most: 60 }));
 const MARKED = /watermark|l_text:|overlay-/i;    // a newsroom's or a photographer's mark asked for in the address
 
 /* Up to four different photographs of the story: its own first, then each
@@ -259,31 +265,62 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   for (const sec of edition.sections || []) for (const st of sec.stories || [])
     if (st !== story && st.photo?.url) others.add(st.photo.url);
   const groups = [];
+  /* Each newsroom's article opened — through the aggregator's address too
+     (lib/newspics.mjs says why) — and then the other newsrooms reporting the
+     same event. */
+  const articleOf = async (link, source) => {
+    if (!nameIn(link)) return link;
+    if (willNotBeRead(source)) { say(`  pictures: ${source} — its articles are not opened for a machine`); return null; }
+    const got = await findArticle()(link);
+    if (!got.url) say(`  pictures: ${source} — the aggregator did not say where (${got.why})`);
+    return got.url;
+  };
   for (const c of story.sources?.length ? story.sources : [{ link: story.link, source: story.source, feedImage: story.feedImage }]) {
     if (isVideoPage(c.link) || isVideoPage(c.article)) continue;      // frames of a newscast
-    if (c.feedImage && !isFurniture(c.feedImage)) groups.push({ tries: [...biggerVariants(c.feedImage), c.feedImage], pageUrl: c.link || null });
-    for (const im of await imagesFromArticle(c.article || c.link, { source: c.source || story.source }))
-      groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: im.pageUrl });
+    if (c.feedImage && !isFurniture(c.feedImage)) groups.push({ tries: [...biggerVariants(c.feedImage), c.feedImage], pageUrl: c.link || null, who: c.source });
+    const link = c.article || await articleOf(c.link, c.source);
+    const ims = link && !isVideoPage(link) ? await imagesFromArticle(link, { source: c.source || story.source }) : [];
+    if (link && !ims.length) say(`  pictures: ${c.source} — its article gave none`);
+    for (const im of ims) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: im.pageUrl, who: c.source });
+  }
+  const items = [];
+  for (const f of coverageFeeds(story)) {
+    const r = await fetchFeed(f, { timeoutMs: 12000 });
+    if (r.error) say(`  pictures: the search "${decodeURIComponent(f.url.split('q=')[1].split('+when')[0]).replace(/\+/g, ' ')}" — ${r.error}`);
+    items.push(...r.items);
+  }
+  const reports = otherReports(story, items);
+  say(`  pictures: ${reports.length} other newsroom(s) reporting it${reports.length ? ' — ' + reports.map(r => r.source).join(', ') : ''}`);
+  for (const r of reports) {
+    const link = await articleOf(r.link, r.source);
+    if (!link || isVideoPage(link)) continue;
+    // Its own photograph and one captioned figure: the rest of a page is other stories'.
+    for (const im of (await imagesFromArticle(link, { source: r.source })).slice(0, 2))
+      groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: r.source });
   }
   const seen = new Set([story.photo?.url].filter(Boolean));
   let n = 0;
   for (const g of groups) {
-    if (distinctPictures(found).length >= MOST_PICTURES || n >= 14) break;
+    if (distinctPictures(found).length >= MOST_PICTURES || n >= 24) break;
     const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u) && !others.has(u) && !MARKED.test(u));
     if (!tries.length) continue;
     tries.forEach(u => seen.add(u));
+    if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or "representational" picture, passed over`); continue; }
     for (const url of tries) {
       n++;
       const raw = join(dir, `${key}-c${n}.raw`), out = join(dir, `${key}-c${n}.jpg`);
       try {
         const { bytes } = await downloadImage(url, raw, { publisher: true, referer: g.pageUrl });
         if (bytes < 12_000 || !normalise(raw, out)) continue;
+        const before = distinctPictures(found).length;
         take(out, url, g.pageUrl);
+        say(`  pictures: ${g.who || 'a newsroom'} — ${distinctPictures(found).length > before ? 'taken' : 'the same photograph as one taken, or too small'}`);
         break;
       } catch { /* the next size, or the next picture */ }
     }
   }
   const kept = distinctPictures(found);
+  say(`  pictures: ${kept.length} of the news's own`);
 
   /* A few seconds of the video going round with the story (the owner,
      2026-12-20: "can we also add more pictures or videos"): a post on X a
@@ -317,10 +354,11 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     } catch (e) { say(`  clip: ${clip.url} — not fetched (${e.message})`); }
   }
 
-  /* File pictures of who and where the voice names (lib/filepics.mjs), to
-     six in all — each marked FILE, each cut to as its name is said. */
+  /* File pictures of the one the story is about (lib/newspics.mjs,
+     fileWanted), to six in all — each marked FILE, each cut to as its name
+     is said — and the place, said in words on the first shot. */
   const asked = titlesFor(told, { desk });
-  if (!asked.length || kept.length >= MOST_IN_REEL) return kept;
+  if (!asked.length) return kept;
   let answer = null;
   try {
     const r = await fetch(wikiQuery(asked.slice(0, 20).map(a => a.title)), { headers: { 'user-agent': BOT_AGENT }, signal: AbortSignal.timeout(20000) });
@@ -337,9 +375,12 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     } catch (e) { say(`  file picture, ${g.title}'s page could not be read (${e.message})`); }
   }
   let k = 0;
+  // The place is said in words on the first shot; its picture is not the news.
+  kept.where = files.find(f => f.place)?.name || null;
   for (const f of files) {
     if (kept.length >= MOST_IN_REEL) break;
     if (passedOver(story, f.url)) continue;
+    if (!fileWanted(f, story)) { say(`  file picture of ${f.title}: not the one the story is about${f.place ? ' (a place)' : ''}`); continue; }
     const raw = join(dir, `${key}-f${k}.raw`), out = join(dir, `${key}-f${k}.jpg`);
     k++;
     try {
@@ -541,7 +582,7 @@ async function makeAll(jobs, outDir) {
         const s = specOf(r.view, { desk, photo: web[0], photos: web, files: r.pics.map(p => !!p.file),
           straps: r.pics.map(p => (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl, look,
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by } : null)),
-          where: r.pics.find(p => p.place)?.name || null });
+          where: r.pics.find(p => p.place)?.name || r.pics.where || null });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio });
