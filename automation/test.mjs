@@ -10325,6 +10325,11 @@ ok('and the word above the headline follows the desk',
     /FIGS\.has\(bareWord\(w\)\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
     && MO.figures('Supreme Court overturns life terms in 2000 murder case').length === 0);
 
+  {
+    const MM = await import('./motion.mjs');
+    ok('the Reels job looks at today\'s lists and yesterday\'s — a late list is read after midnight',
+      JSON.stringify(MM.listDays(Date.parse('2026-12-20T00:20:00Z'))) === '["2026-12-20","2026-12-19"]');
+  }
   const MD = await import('./lib/mood.mjs');
   const moods = [
     ['Ecuador floods kill 11, 12 missing amid El Nino storms', 'world', 'grief'],

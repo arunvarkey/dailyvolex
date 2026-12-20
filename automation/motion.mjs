@@ -80,13 +80,16 @@ async function madeOn(day) {
   return n;
 }
 
-/* Today's lists, or the one asked for. */
+/* Today's lists and yesterday's, or the one asked for. Yesterday's too: a
+   list built late is read after midnight, and the Reels on offer from the
+   evening before are still the owner's to approve in the morning. */
+export const listDays = now => [0, 1].map(d => new Date(now - d * 86400000).toISOString().slice(0, 10));
 async function lists(now) {
   if (arg('edition')) return [arg('edition')];
-  const day = new Date(now).toISOString().slice(0, 10);
+  const days = listDays(now);
   let names = [];
   try { names = await readdir(join(ROOT, 'data/editions')); } catch { return []; }
-  return names.filter(x => x.startsWith(day) && existsSync(join(ROOT, 'data/editions', x, 'edition.json'))).sort();
+  return names.filter(x => days.some(d => x.startsWith(d)) && existsSync(join(ROOT, 'data/editions', x, 'edition.json'))).sort();
 }
 
 const records = async () => ({
