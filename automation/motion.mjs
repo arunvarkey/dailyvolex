@@ -54,7 +54,7 @@ import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleima
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { clipForShot, CLIP_SHOT } from './lib/motion.mjs';
+import { clipForShot, CLIP_SHOT, forSpeech } from './lib/motion.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -482,7 +482,7 @@ async function makeAll(jobs, outDir) {
   const close = join(WORK, 'sign-off.wav');
   const secs = await sayAll([...ready.flatMap(r => [
     ...(r.open ? [{ text: OPENER, voice: VOICE, out: r.open }] : []),
-    ...r.told.map((text, i) => ({ text, voice: VOICE, out: r.parts[i] }))]),
+    ...r.told.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: r.parts[i] }))]),
     { text: SIGN_OFF, voice: VOICE, out: close }]);
   const made = [];
   let look = await lastLook();

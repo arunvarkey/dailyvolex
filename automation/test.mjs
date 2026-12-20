@@ -10322,6 +10322,14 @@ ok('and the word above the headline follows the desk',
       && /api\.elevenlabs\.io/.test(src) && (src.match(/https:\/\/[a-z.]+/g) || []).every(u => u === 'https://api.elevenlabs.io')
       && /refused the key/.test(EL.whyRefused(401)) && /no credits/.test(EL.whyRefused(402)) && !/sk_|xi-api/.test(EL.whyRefused(500, 'x')));
   }
+  /* 2026-12-20: "it still sounds like ai" — and a voice reading "Rs 92.5 cr" as it is printed is one reason. */
+  ok('the voice is given the words as a newsreader says them; the captions keep the printed ones',
+    MO.forSpeech('Cybercriminals took Rs 92.5 crore, Rs 3.5 cr from the BCCI.') === 'Cybercriminals took 92.5 crore rupees, 3.5 crore rupees from the BCCI.'
+    && MO.forSpeech('The US said the WHO and the UN met in the U.S. on Dec 21-22.') === 'The U S said the W H O and the U N met in the U S on December 21 to 22.'
+    && MO.forSpeech('Mr. Rao won 4-0 at No. 3, up 7.5% over 12 km, a US$ 5 million deal.') === 'Mister Rao won 4 to 0 at Number 3, up 7.5 percent over 12 kilometres, a 5 million dollars deal.'
+    && MO.forSpeech('The SIR drive and the ED case.') === 'The S I R drive and the E D case.'
+    && MO.forSpeech('BCCI and NASA and AIADMK stay as they are.') === 'BCCI and NASA and AIADMK stay as they are.'
+    && /text: forSpeech\(text\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
   /* 2026-12-20: "can we also add more pictures or videos". */
   ok('a few seconds of someone\'s own video on X go into the Reel — never an agency\'s or a newsroom\'s, nor a post with no video',
     MO.clipForShot({ footage: [{ on: 'x', whose: 'agency', video: true, url: 'https://x.com/ANI/status/2134515426730090561' },

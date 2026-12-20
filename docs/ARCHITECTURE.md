@@ -2725,6 +2725,14 @@ is built, tested when it is, and written up here when it lands.
     digital silence between a model's sentences is one of the things that
     tells it from a person (motion.mjs, VOICE_CHAIN).
 
+67. **The voice reads as a newsreader says it (2026-12-20).** Part of what
+    gives a model away is not its timbre but its reading: "Rs 92.5 cr" said
+    as printed, "US" said as "us", "WHO" as "who", "4-0" as anything. The
+    lines told in the kept lists have all of these. lib/motion.mjs,
+    forSpeech, gives the voice the spoken form (92.5 crore rupees, U S,
+    W H O, 4 to 0, December 21, Mister, percent, kilometres); the captions
+    keep the printed words.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

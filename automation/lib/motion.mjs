@@ -424,6 +424,32 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
   return out;
 }
 
+/* The words as a newsreader says them, for the voice only — the captions
+   keep the printed words. A model reading "Rs 92.5 cr", "No. 3", "US" or
+   "4-0" says them as no person would, and that, as much as its timbre, is
+   what gives it away (the owner, 2026-12-20: "it still sounds like ai").
+   Measured on the lines told in the kept lists: Rs, cr, US$, %, km, No.,
+   Mr., U.S., WHO, SIR, ED, scores and ranges all occur. Pure. */
+const SPELL = { US: 'U S', UK: 'U K', WHO: 'W H O', SIR: 'S I R', ED: 'E D', IT: 'I T', UN: 'U N', EU: 'E U', SC: 'S C', MP: 'M P' };
+export function forSpeech(text) {
+  return String(text || '')
+    .replace(/(?:Rs\.?|₹|INR)\s?([\d,.]+)\s*(crore|cr\b\.?|lakh|million|billion)?/g, (_, n, unit) =>
+      `${n} ${unit ? (/^cr/.test(unit) ? 'crore' : unit) + ' ' : ''}rupees`)
+    .replace(/(?:US\$|\$)\s?([\d,.]+)\s*(million|billion|trillion|bn|mn)?/g, (_, n, unit) =>
+      `${n} ${unit ? ({ bn: 'billion', mn: 'million' }[unit] || unit) + ' ' : ''}dollars`)
+    .replace(/(\d)\s*cr\b\.?/g, '$1 crore')
+    .replace(/(\d)\s*%/g, '$1 percent')
+    .replace(/(\d)\s*km\b/g, '$1 kilometres').replace(/(\d)\s*kg\b/g, '$1 kilograms')
+    .replace(/\bNo\.\s?(\d)/g, 'Number $1')
+    .replace(/\bMr\.\s/g, 'Mister ').replace(/\bDr\.\s/g, 'Doctor ').replace(/\bMrs\.\s/g, 'Missus ')
+    .replace(/\bU\.S\.(?=\s|$|[,;:])/g, 'U S').replace(/\bU\.K\.(?=\s|$|[,;:])/g, 'U K')
+    .replace(/\b(\d{1,2})-(\d{1,2})\b/g, '$1 to $2')
+    .replace(/\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.?\s(?=\d)/g, m => `${MONTHS[m.slice(0, 3)]} `)
+    .replace(/\b([A-Z]{2,3})\b/g, w => SPELL[w] || w);
+}
+const MONTHS = { Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', Jun: 'June', Jul: 'July', Aug: 'August',
+  Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' };
+
 /* The clip of a story to cut a few seconds of into its Reel: the first of
    the posts its newsrooms set into their reports (story.footage, found by
    lib/footage.mjs) that is a video on X and someone's own — never an
