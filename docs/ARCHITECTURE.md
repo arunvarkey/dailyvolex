@@ -2618,6 +2618,22 @@ is built, tested when it is, and written up here when it lands.
     CCTV, FIR and their like are no names (lib/tags.mjs), and a name that
     ends in "No" is the place before it (#Chinakuri).
 
+58. **A Reel outlives its list's offer (2026-12-20).** The owner: "Where
+    is the reel". The morning's four moving Reels (Manipur, Bangladesh,
+    Kyiv, Spain) were made, read and waiting when the midday list was
+    built at 07:03, and that closed the morning's offer — "Superseded" —
+    with every Reel in it. Nothing was posted and nothing could be
+    approved. They were carried by hand into the midday list, film and
+    all, and the daily build now does it itself (automation/carry-reels.mjs,
+    after the captions): each moving Reel of today's earlier lists whose
+    story is not withdrawn, posted or lined up comes into the new list
+    with its story (lib/edition.mjs, carryInto, which withdraws it from the
+    old list, saying where it went), its cards drawn again from its own
+    first card, and its film moved with what it was made from, so the
+    Moving Reels job sees it made and does not make it again. Tried on the
+    lists as they were before the hand carry: the same four carried, none
+    to make again, and a second run carried none.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

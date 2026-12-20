@@ -429,3 +429,31 @@ export function spec(story, { desk, photo, photos = null, files = null, straps =
     timeline: tl || timeline(story),
   };
 }
+
+/* The moving Reels of an earlier list of today that are still to offer.
+ *
+ * An offer is closed when the next list is built ("Superseded by #354"),
+ * and every Reel in it went with it: on 2026-12-20 the morning's four —
+ * Manipur, Bangladesh, Kyiv, Spain — were made, read and waiting, and at
+ * 07:03 they were nowhere the owner could approve them ("Where is the
+ * reel"). So each one whose story is still on offer — not withdrawn, not
+ * posted, not lined up, the film itself not posted — is carried into the
+ * list the app shows (automation/carry-reels.mjs), film and all.
+ *
+ *   notOut(postId) → true when neither the post nor anything of it has gone
+ *                    out or is lined up (lib/revise.mjs, whyNot)
+ */
+export function reelsToCarry(edition, { notOut = () => true } = {}) {
+  const out = [];
+  for (const sec of edition?.sections || []) {
+    for (const film of (sec.posts || []).filter(isMoving)) {
+      const post = (sec.posts || []).find(p => p.id === film.of && p.kind === 'carousel');
+      if (!post) continue;
+      const story = (sec.stories || []).find(st => (st.display || st.headline) === post.story);
+      if (!story || story.withdrawn) continue;
+      if (!notOut(post.id) || !notOut(film.id)) continue;
+      out.push({ section: sec.id, post: post.id, film: film.id });
+    }
+  }
+  return out;
+}

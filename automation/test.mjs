@@ -10478,6 +10478,19 @@ ok('and the word above the headline follows the desk',
    attached ten seconds before it (lib/merge.mjs; the race itself is in
    test-push.mjs). */
 {
+  /* 2026-12-20: the morning's four moving Reels went off offer with the morning's list ("Where is the reel"). */
+  {
+    const { reelsToCarry } = await import('./lib/motion.mjs');
+    const st = (h, extra = {}) => ({ headline: h, source: 'X', ...extra });
+    const car = (id, h) => ({ kind: 'carousel', id, story: h });
+    const film = of => ({ kind: 'video', id: `${of}-moving`, of, motion: { voice: 'onyx' } });
+    const morning = { id: 'd', kind: 'daily', sections: [{ id: 'india', stories: [st('A'), st('B', { withdrawn: 'repeat' }), st('C'), st('D')],
+      posts: [car('india-1', 'A'), film('india-1'), car('india-3', 'C'), film('india-3'), car('india-4', 'D'), { kind: 'video', id: 'india-4-clip', of: 'india-4' }] }] };
+    const gone = new Set(['india-3-moving']);
+    const picked = reelsToCarry(morning, { notOut: id => !gone.has(id) }).map(r => r.post).join();
+    ok('a moving Reel still to offer in an earlier list is carried; one posted, one of a withdrawn story, or a clip is not',
+      picked === 'india-1', picked);
+  }
   const { mergeEdition } = await import('./lib/merge.mjs');
   const st = (link, extra = {}) => ({ headline: link, source: 'X', link, ...extra });
   const base = { id: 'e', sections: [{ id: 'world', stories: [st('A'), st('B', { framing: { versions: [{ link: 'B' }, { link: 'B2' }] } })], posts: [{ id: 'world-1', kind: 'carousel' }] }] };

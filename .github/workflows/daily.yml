@@ -121,6 +121,15 @@ jobs:
         if: steps.pick.outputs.empty != 'yes'
         run: node automation/caption.mjs --all
 
+      # The moving Reels of today's earlier list, still waiting, come into
+      # this one: its offer is about to be closed, and on 2026-12-20 the
+      # morning's four went with it ("Where is the reel"). Never required.
+      - name: Carry this morning's Reels into this list
+        if: steps.pick.outputs.empty != 'yes'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node automation/carry-reels.mjs
+
       # Reels of the videos going round (automation/autoreel.mjs; the owner,
       # 2026-12-14: "go to twitter and make reels … of trending news"): a
       # video a newsroom set into its report of a story on offer, or, for a
