@@ -79,7 +79,7 @@ const WHERE = /\b(?:city|town|village|country|district|river|island|region|capit
    asked, the thumbnail of its lead picture — when the page exists, is not a
    disambiguation page, is a person or a named body, leads with a
    photograph, and that photograph is big enough to fill the frame. Returns [{title, name, url, file, width}]. */
-export function filePictures(asked, answer, { least = 700 } = {}) {
+export function filePictures(asked, answer, { least = 700, why = null } = {}) {
   const pages = answer?.query?.pages || [];
   const redirect = new Map((answer?.query?.redirects || []).map(r => [r.from, r.to]));
   const normal = new Map((answer?.query?.normalized || []).map(r => [r.from, r.to]));
@@ -87,15 +87,18 @@ export function filePictures(asked, answer, { least = 700 } = {}) {
   for (const a of asked) {
     const t0 = normal.get(a.title) || a.title, t = redirect.get(t0) || t0;
     const p = pages.find(x => x.title === t);
-    if (!p || p.missing || p.invalid || p.pageprops?.disambiguation !== undefined) continue;
+    const no = reason => { if (why) why.push(`${a.title}: ${reason}`); };
+    if (!p || p.missing || p.invalid) { no('no article'); continue; }
+    if (p.pageprops?.disambiguation !== undefined) { no('a disambiguation page'); continue; }
     const name = p.pageimage || '', thumb = p.thumbnail;
-    if (!thumb?.source || !name || NOT_A_PICTURE.test(name)) continue;
-    if (Math.max(thumb.width || 0, thumb.height || 0) < least) continue;
+    if (!thumb?.source || !name) { no('no lead picture'); continue; }
+    if (NOT_A_PICTURE.test(name)) { no(`its picture is not a photograph (${name})`); continue; }
+    if (Math.max(thumb.width || 0, thumb.height || 0) < least) { no(`its picture is small (${thumb.width}×${thumb.height})`); continue; }
     /* A person, or a court, a parliament, a commission — by the line
        Wikipedia describes the article with. Not a place: a city's article
        leads with its skyline, and a skyline under a story is a stock
        picture. Not a company: its picture is its product or its sign. */
-    if (!a.body && (!WHO.test(p.description || '') || WHERE.test(p.description || ''))) continue;
+    if (!a.body && (!WHO.test(p.description || '') || WHERE.test(p.description || ''))) { no(`not a person or a body (${p.description || 'no description'})`); continue; }
     if (out.some(o => o.url === thumb.source)) continue;
     /* Who they are, for the strap under them: Wikipedia's own line for a
        person ("Prime Minister of Japan since 2025"), never for a body. */

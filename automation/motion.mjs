@@ -239,18 +239,22 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   let answer = null;
   try {
     const r = await fetch(wikiQuery(asked.slice(0, 20).map(a => a.title)), { headers: { 'user-agent': BOT_AGENT }, signal: AbortSignal.timeout(20000) });
-    if (r.ok) answer = await r.json();
-  } catch { /* none, then */ }
+    if (r.ok) answer = await r.json(); else say(`  file pictures: Wikipedia answered ${r.status}`);
+  } catch (e) { say(`  file pictures: Wikipedia did not answer (${e.message})`); }
+  const why = [];
+  const files = filePictures(asked, answer, { why });
+  why.forEach(w => say(`  file picture, none for ${w}`));
   let k = 0;
-  for (const f of filePictures(asked, answer)) {
+  for (const f of files) {
     if (kept.length >= MOST_IN_REEL) break;
     if (passed.has(f.url)) continue;
     const raw = join(dir, `${key}-f${k}.raw`), out = join(dir, `${key}-f${k}.jpg`);
     k++;
     try {
       const { bytes } = await downloadImage(f.url, raw, {});
-      if (bytes < 12_000 || !normalise(raw, out)) continue;
-    } catch { continue; }
+      if (bytes < 12_000 || !normalise(raw, out)) { say(`  file picture of ${f.title}: could not be read (${bytes} bytes)`); continue; }
+    } catch (e) { say(`  file picture of ${f.title}: not fetched (${e.message})`); continue; }
+    say(`  file picture of ${f.title}: ${f.file}`);
     const pic = { path: out, url: f.url, pageUrl: `https://en.wikipedia.org/wiki/${encodeURIComponent(f.title.replace(/ /g, '_'))}`,
       ...sizeOf(out), hash: hashOf(out), middle: hashOf(out, true), file: true, name: f.name, role: f.role || '' };
     if (!pic.hash || kept.some(x => samePhoto(x, pic))) continue;
