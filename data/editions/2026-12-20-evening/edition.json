@@ -2035,7 +2035,11 @@
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US Senate confirms 103 Trump nominees in one of Republican majority’s final acts”. The card carries the photograph published with the report.",
           "revised": 2,
-          "ours": "The US Senate confirmed 103 of President Donald Trump's nominees in a 50-47 vote, as Republicans rushed to fill posts before Democrats take control in January."
+          "ours": "The US Senate confirmed 103 of President Donald Trump's nominees in a 50-47 vote, as Republicans rushed to fill posts before Democrats take control in January.",
+          "moving": {
+            "at": "2026-12-20T13:03:35.425Z",
+            "made": "world-2-moving"
+          }
         },
         {
           "headline": "Ukraine stages new attack on Crimea bridge: Russia",
@@ -2764,6 +2768,46 @@
               }
             ]
           }
+        },
+        {
+          "kind": "video",
+          "id": "world-2-moving",
+          "of": "world-2",
+          "story": "US Senate confirms 103 Trump nominees in one of Republican majority’s final acts",
+          "files": [
+            "data/editions/2026-12-20-evening/world/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-20-evening/world/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-20-evening/world/2/moving-cover.jpg",
+          "caption": "data/editions/2026-12-20-evening/caption-world-2-moving.txt",
+          "alts": "",
+          "seconds": 27,
+          "motion": {
+            "made": "2026-12-20T13:03:35.425Z",
+            "script": "The US Senate confirmed 103 of President Donald Trump's nominees in a 50-47 vote, as Republicans rushed to fill posts before Democrats take control in January.",
+            "headline": "US Senate confirms 103 Trump nominees in one of Republican majority’s final acts",
+            "figures": [
+              "103"
+            ],
+            "voice": "presenter-whole-feel",
+            "form": 8,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "narration": "The US Senate confirmed 103 of President Donald Trump's nominees in a 50-47 vote, as Republicans rushed to fill posts before Democrats take control in January. Democrats will hold a 56-44 Senate majority in January, giving them greater say over Trump nominees. The prospects for further confirmations remain uncertain once Democrats take control.",
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/b9d01aa921c51dedccab7c3ad2585f1a25fc0df4a382aba13a5a29d71581138c?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/united-states/us-senate-confirms-103-trump-nominees-in-one-of-republican-majoritys-final-acts"
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/Donald_Trump",
+                "file": true,
+                "name": "Donald Trump"
+              }
+            ]
+          }
         }
       ]
     },
@@ -3086,7 +3130,7 @@
     "Feeds that failed: ap-world: HTTP 429; newslaundry: answered, with no stories in it",
     "9 of 10 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-20T12:55:27.577Z",
+  "revisedAt": "2026-12-20T13:03:35.425Z",
   "toppedAt": "2026-12-20T12:50:30.982Z",
   "checkedAt": "2026-12-20T12:50:30.982Z"
 }
