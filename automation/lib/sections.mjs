@@ -272,7 +272,7 @@ export function kickerSection(topic, headline, desk) {
 }
 
 /* Outlets that report sport and nothing else. */
-const SPORT_ONLY = /^(?:the\s+)?(?:sportstar|espn\s?cricinfo|espn|cricbuzz|sky sports|bbc sport|wisden|sportskeeda|crictracker|olympics(?:\.com)?|the athletic|goal(?:\.com)?|chess\.com|chessbase|cricket\.com\.au|formula ?1|motorsport(?:\.com)?)(?:\s+(?:india|news))?$/i;
+const SPORT_ONLY = /^(?:the\s+)?(?:sportstar|bein\s?sports|espn\s?cricinfo|espn|cricbuzz|sky sports|bbc sport|wisden|sportskeeda|crictracker|olympics(?:\.com)?|the athletic|goal(?:\.com)?|chess\.com|chessbase|cricket\.com\.au|formula ?1|motorsport(?:\.com)?)(?:\s+(?:india|news))?$/i;
 /* Words that are only ever sport. A headline with one of them is on the
    sports desk whichever feed carried it: "Gabriel equaliser earns Arsenal
    derby draw at Tottenham" was on the India desk under the word INDIA, and
@@ -286,6 +286,8 @@ const SPORT_WORDS = new RegExp('\\b(?:' + [
   'Champions League', 'Europa League', 'FA Cup', 'ISL', 'IPL', 'WPL', 'BBL', 'WBBL', 'Ranji Trophy', 'ODIs?', 'T20Is?', 'T20', 'Test (?:match|series|cricket)',
   'wickets?', 'innings', 'Grand Slam', 'World Chess Championship', 'grandmaster', 'NFL', 'NBA', 'MLB', 'NHL',
   'college football', 'head coach', 'Arsenal', 'Tottenham', 'Man(?:chester)? (?:City|United|Utd)', 'Real Madrid', 'FC Barcelona',
+  // 2026-12-20, "10-man Barca beat Sociedad" was on the India desk; over every list kept, these words are on no other story.
+  'Bar[çc]a', 'Real Sociedad', 'Atl[eé]tico Madrid', 'LaLiga', 'Ligue 1', 'Eredivisie',
   'Kerala Blasters', 'Mohun Bagan', 'East Bengal FC', 'BCCI', 'FIFA', 'UEFA', 'ICC (?:rankings|event|trophy|tournament|chair)',
 ].join('|') + ')\\b');
 export const isSport = headline => SPORT_WORDS.test(String(headline || ''));

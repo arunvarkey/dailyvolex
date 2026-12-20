@@ -2813,7 +2813,12 @@ is built, tested when it is, and written up here when it lands.
     Reels were made for the morning list three hours after the evening list
     had taken its place, and had to be carried by hand. A new Reel is now
     made only for a fresh list the app can still offer: of the day's lists,
-    the one data/today.json shows (motion.mjs, newWanted).
+    the one data/today.json shows (motion.mjs, newWanted). One of the two
+    made before the fix was "10-man Barca beat Sociedad", filed on the
+    India desk at the build, so its card and Reel said INDIA: "Barca",
+    "Real Sociedad", "LaLiga" and beIN SPORTS were not known as sport. They
+    are now (lib/sections.mjs); over every list kept, no other story has
+    them.
 
 ## What still grows
 

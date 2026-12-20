@@ -8061,7 +8061,10 @@ ok('and the word above the headline follows the desk',
                  it('Sindarov Survives Gukesh Onslaught In Game 10', 'Chess.com', 'india'))) === 'sports'
     // …or what one of its newsrooms filed under sport.
     && deskOf(cl(it('Michigan fires Kyle Whittingham after only one season', 'AP News', 'world'),
-                 it('Kyle Whittingham fired by Michigan after one season', 'Hindustan Times', 'sports'))) === 'sports');
+                 it('Kyle Whittingham fired by Michigan after one season', 'Hindustan Times', 'sports'))) === 'sports'
+    // 2026-12-20: on the India desk, and its Reel headed INDIA.
+    && isSport('Raphinha double helps 10-man Barca beat Sociedad and go 11 points clear')
+    && deskOf(cl(it('Raphinha double helps 10-man Barcelona beat Sociedad', 'beIN SPORTS', 'india'))) === 'sports');
   ok('but a word sport shares is not enough, and nor is one on another subject’s feed',
     !isSport('Payal Kapadia’s film wins the Grand Prix at Cannes') && !isSport('Minister sets a goal of 500 GW by 2030')
     && !isSport('Liverpool council votes to close three libraries')
