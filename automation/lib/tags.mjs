@@ -48,7 +48,17 @@ const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 
   'Korean', 'Koreans', 'Australian', 'Canadian', 'Mexican', 'Brazilian', 'Turkish', 'Saudi', 'Emirati', 'Romanian',
   'Somali', 'Somalis', 'Sudanese', 'Syrian', 'Syrians', 'Iraqi', 'Iraqis', 'Palestinian', 'Palestinians', 'Lebanese', 'Egyptian',
   'Nigerian', 'Kenyan', 'Ethiopian', 'Vietnamese', 'Thai', 'Filipino', 'Indonesian', 'Malaysian', 'Polish', 'Dutch', 'Swiss',
-  'Swedish', 'Norwegian', 'Greek', 'Cuban', 'Cubans', 'Haitian', 'Colombian', 'Argentine', 'Chilean', 'Peruvian', 'Kashmiri', 'Kashmiris']);
+  'Swedish', 'Norwegian', 'Greek', 'Cuban', 'Cubans', 'Haitian', 'Colombian', 'Argentine', 'Chilean', 'Peruvian', 'Kashmiri', 'Kashmiris',
+  // A community is no tag either: on a killing in Manipur #Kuki reads as
+  // taking a side, and #Hindus or #Maratha on a quota row the same. The
+  // community may still begin a name ("World Hindu Congress", "Naga Chaitanya").
+  'Muslims', 'Hindus', 'Sikhs', 'Christians', 'Buddhist', 'Buddhists', 'Jain', 'Jains', 'Parsi', 'Parsis', 'Jew', 'Jews', 'Jewish',
+  'Catholic', 'Catholics', 'Kuki', 'Kukis', 'Kuki-Zo', 'Meitei', 'Meiteis', 'Naga', 'Nagas', 'Mizo', 'Mizos', 'Dalit', 'Dalits',
+  'Adivasi', 'Adivasis', 'Tribal', 'Tribals', 'Rohingya', 'Rohingyas', 'Uyghur', 'Uyghurs', 'Kurd', 'Kurds', 'Kurdish', 'Druze',
+  'Alawite', 'Alawites', 'Yazidi', 'Yazidis', 'Tutsi', 'Hutu', 'Shia', 'Shias', 'Shiite', 'Shiites', 'Sunni', 'Sunnis', 'Ahmadi',
+  'Ahmadis', 'Jat', 'Jats', 'Maratha', 'Marathas', 'Patidar', 'Patidars', 'Lingayat', 'Lingayats', 'Vokkaliga', 'Vokkaligas',
+  'Brahmin', 'Brahmins', 'Bodo', 'Bodos', 'Santhal', 'Santhals', 'Gorkha', 'Gorkhas', 'Pashtun', 'Pashtuns', 'Baloch', 'Sindhi',
+  'Tamils', 'Sinhalese', 'Hazara', 'Hazaras', 'Copt', 'Copts', 'Coptic', 'Bedouin', 'Romani']);
 // A title before a name is not part of it: "MLA Tharahai Cuthbert" is #TharahaiCuthbert.
 const TITLES = new Set(['MLA', 'MP', 'President', 'Senator', 'Justice', 'Judge', 'Minister', 'Mayor', 'Governor', 'Dr', 'Mr', 'Ms',
   'Mrs', 'Sir', 'Comedian', 'Actor', 'Producer', 'Director', 'General', 'Gen', 'Colonel', 'Captain', 'Professor', 'Prof', 'Chief',

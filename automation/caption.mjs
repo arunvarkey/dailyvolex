@@ -193,6 +193,12 @@ async function main() {
       await writeFile(join(ROOT, rel), caption, 'utf8');
       attachPost(edition, section.id, { ...post, caption: rel });
       console.log(`${post.id.padEnd(14)} -> ${rel}`);
+      // Its moving Reel says the same words (motion.mjs copies them when it
+      // attaches the film), so it is written again with them.
+      for (const film of (section.posts || []).filter(p => p.kind === 'video' && p.of === post.id && p.caption)) {
+        await writeFile(join(ROOT, film.caption), caption, 'utf8');
+        console.log(`${film.id.padEnd(14)} -> ${film.caption}`);
+      }
     }
     // A reel takes the caption of the story it was made from.
     const reel = (section.posts || []).find(p => p.kind === 'reel');

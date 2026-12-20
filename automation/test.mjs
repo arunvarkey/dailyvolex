@@ -5037,6 +5037,14 @@ await (async () => {
       === '#dailyvolex #SanVicente #Manta #WorldNews'
     && mine('China cancelled the premiere of Dune: Part Three after its designer named the Dalai Lama.',
       { desk: 'world', details: ['The film was to open in China on New Year’s Eve.'] }) === '#dailyvolex #China #Dune #DalaiLama #WorldNews');
+  /* 2026-12-20: the Manipur ambush gave #Kuki; earlier lists gave #Hindus and #Maratha (4 of 270 captions). */
+  ok('a community is no tag, though it may begin a name',
+    mine('One woman from the Kuki community was killed in an ambush in Kangpokpi.') === '#dailyvolex #Kangpokpi #IndiaNews'
+    && mine('Hindus in Assam were told to vote, Himanta Biswa Sarma said.') === '#dailyvolex #Assam #HimantaBiswaSarma #IndiaNews'
+    && mine('The Maratha quota protest reached Beed.') === '#dailyvolex #Beed #IndiaNews'
+    && mine('He spoke at the World Hindu Congress in Bangkok.', { desk: 'world' }) === '#dailyvolex #WorldHinduCongress #Bangkok #WorldNews'
+    && mine('Naga Chaitanya signed a new film in Hyderabad.', { desk: 'entertainment', topic: 'entertainment' })
+      === '#dailyvolex #NagaChaitanya #Hyderabad #Entertainment');
   /* 2026-12-19: "Jaish-e-Mohammad" gave #Jaish, "RM10,000" gave #RM10. */
   ok('a hyphened name stays whole, a hyphened word is its name, and money is no name',
     mine('Pulwama police arrested four people they say are Jaish-e-Mohammad associates.', { details: ['A case was lodged at the police station in Pulwama.'] })

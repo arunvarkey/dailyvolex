@@ -2572,6 +2572,17 @@ is built, tested when it is, and written up here when it lands.
     list of the last eight hours: looking at yesterday's lists to put their
     Reels right, the job had made one for a story of the morning before.
 
+54. **A community is no hashtag (2026-12-20).** The Manipur ambush, a
+    killing in an ethnic conflict, was tagged #Kuki, because the report says
+    "a woman from the Kuki community". On such a story a community's name as
+    a tag reads as taking a side. Measured over the 270 captions kept: 4 had
+    one (#Kuki twice, #Hindus, #Maratha on a quota row). Communities of
+    faith, caste and people now sit with the peoples in lib/tags.mjs: no
+    tag by themselves, though one may still begin a name ("World Hindu
+    Congress", "Naga Chaitanya"). A moving Reel's caption is a copy of its
+    post's, and caption.mjs now writes both, so the Reel kept #Kuki no
+    longer than the post did.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
