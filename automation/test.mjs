@@ -10307,9 +10307,18 @@ ok('and the word above the headline follows the desk',
     && lens.every(l => l >= MO.SHOT_LEAST - 1e-9) && vt3.shots.length === vt3.cuts.length
     && new Set(vt3.cuts.map(c => c.move)).size >= 3, JSON.stringify(vt3.cuts));
   const vt1 = MO.voicedTimeline(story, { line: 14, close: 2.6, pictures: 1 });
-  ok('with one picture it is cut into different framings of itself, held longer',
-    vt1.cuts.every(c => c.pic === 0) && vt1.cuts.length >= 3 && vt1.cuts[2].at - vt1.cuts[1].at > vt3.cuts[2].at - vt3.cuts[1].at
-    && new Set(vt1.cuts.map(c => c.move)).size === vt1.cuts.length, JSON.stringify(vt1.cuts));
+  /* 2026-12-20: "make a different reel each time". */
+  ok('each Reel takes the look after the last one made, and the page is told which',
+    MO.nextLook(null) === 'paper' && MO.nextLook('paper') === 'top' && MO.nextLook('top') === 'frame' && MO.nextLook('frame') === 'paper'
+    && MO.spec({ display: 'x' }, { desk: 'india', photo: 'p.jpg', look: 'top' }).look === 'top'
+    && MO.spec({ display: 'x' }, { desk: 'india', photo: 'p.jpg', look: 'nonsense' }).look === 'paper'
+    && MO.LOOKS.every(l => readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8').includes(`  ${l}: `)));
+  /* 2026-12-20: a Reel with one picture sat on it for 28 seconds: it is cut as one scene is, close on each side and wide. */
+  ok('with one picture it is cut into different framings of itself — close on one side, wide, close on the other',
+    vt1.cuts.every(c => c.pic === 0) && vt1.cuts.length >= 4
+    && new Set(vt1.cuts.map(c => c.move)).size === vt1.cuts.length
+    && ['closeL', 'wide', 'closeR'].every(m => vt1.cuts.some(c => c.move === m))
+    && vt1.cuts.slice(1).every((c, i) => c.at - vt1.cuts[i].at <= MO.SHOT_ONE + 1.5), JSON.stringify(vt1.cuts));
   const ramp = Uint8Array.from({ length: 72 }, (_, i) => 255 - (i % 9) * 20);
   const ramp2 = Uint8Array.from(ramp, x => Math.min(255, x + 7));
   const rev = Uint8Array.from({ length: 72 }, (_, i) => (i % 9) * 20);
@@ -10345,9 +10354,14 @@ ok('and the word above the headline follows the desk',
       && !AIx.isFurniture('https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/afc7/live/e5009a90.jpg')
       && !AIx.isFurniture('https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/supreme-court-170028948-16x9_1.jpg'));
   }
-  ok('the captions sit below the picture, never on it, and above the bottom fifth Instagram covers',
-    /const cx = W \/ 2, by = PHOTO_Y \+ PHOTO_H \+ 40;/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
-    && 600 + 660 + 40 + 2 * 92 + 46 < 1920 * 0.8);
+  {
+    // Every look (2026-12-20, "make a different reel each time"): captions under the picture, above the fifth Instagram covers.
+    const page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8');
+    const looks = [...page.matchAll(/^\s+(\w+):\s+\{ photoY: (\d+), photoH: (\d+), capY: (\d+)/gm)].map(m => ({ name: m[1], y: +m[2], h: +m[3], cap: +m[4] }));
+    ok('in every look the captions sit below the picture, never on it, and above the bottom fifth Instagram covers',
+      looks.map(l => l.name).join() === 'paper,top,frame' && /by = L\.capY/.test(page)
+      && looks.every(l => l.cap >= l.y + l.h && l.cap + 2 * 92 + 46 < 1920 * 0.8), JSON.stringify(looks));
+  }
   ok('a Reel never takes its picture from the build\'s working copy by name — that name is the same in every build',
     !/story\.photo\??\.path/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
   ok('the Reel\'s headline colours its figures only, not a year',

@@ -198,7 +198,7 @@ export function timeline(story) {
 export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
 export const SIGN_OFF = "That's the latest. Follow Daily Volex for more.";
-export const FORM = 5;                  // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card. Another form is made again
+export const FORM = 6;                  // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate. Another form is made again
 export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1 }) {
   const nums = hookOf(story);
   const hookEnd = nums.length ? 2.4 : 1.8;
@@ -241,8 +241,12 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
    turn, the story's own first, so each is seen before any comes back; one
    picture is cut into different framings of itself. Each shot moves: in,
    across, out, up, back. Pure. */
-export const SHOT = 3.2, SHOT_ONE = 4.4, SHOT_LEAST = 2.2;
+export const SHOT = 3.2, SHOT_ONE = 3.0, SHOT_LEAST = 2.2;
 const MOVES = ['in', 'across', 'out', 'rise', 'back'];
+/* One picture is cut as a camera would cut one scene: close on one side,
+   wide, close on the other (the owner, 2026-12-20, of a Reel that sat on one
+   photograph for 28 seconds: "use more interesting methods"). */
+export const ONE_MOVES = ['in', 'closeL', 'wide', 'closeR', 'out', 'across'];
 export function shotPlan(tl, pictures = 1) {
   const list = Array.isArray(pictures) ? (pictures.length ? pictures : [{}]) : Array.from({ length: Math.max(1, Math.floor(pictures) || 1) }, () => ({}));
   const n = list.length, aim = n > 1 ? SHOT : SHOT_ONE;
@@ -269,7 +273,8 @@ export function shotPlan(tl, pictures = 1) {
   const push = at => {
     const pic = pick(at, cuts[cuts.length - 1].pic);
     shown.add(pic);
-    cuts.push({ at: r3(at), pic, move: MOVES[cuts.length % MOVES.length] });
+    const moves = n > 1 ? MOVES : ONE_MOVES;
+    cuts.push({ at: r3(at), pic, move: moves[cuts.length % moves.length] });
   };
   // The cuts on a name are kept first; an ordinary cut gives way to one that is near.
   const fixed = [...new Set(said.filter(at => at != null && at >= tl.hookEnd + SHOT_LEAST && tl.endAt - at >= SHOT_LEAST))].sort((x, y) => x - y);
@@ -419,10 +424,19 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
   return out;
 }
 
+/* A different look each time (the owner, 2026-12-20: "make a different reel
+   each time"): each Reel takes the look after the one made before it
+   (automation/motion-frame.html draws them). Pure. */
+export const LOOKS = ['paper', 'top', 'frame'];
+export function nextLook(last) {
+  return LOOKS[(LOOKS.indexOf(last) + 1) % LOOKS.length];
+}
+
 /* What the page is told to draw. */
-export function spec(story, { desk, photo, photos = null, files = null, straps = null, timeline: tl = null }) {
+export function spec(story, { desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper' }) {
   const nums = hookOf(story);
   return {
+    look: LOOKS.includes(look) ? look : 'paper',
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
     numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], focusY: 0.42,

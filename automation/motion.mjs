@@ -44,7 +44,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate } from './lib/edition.mjs';
 import { candidates, stale, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES, nextLook } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -99,6 +99,20 @@ async function lists(now) {
   let names = [];
   try { names = await readdir(join(ROOT, 'data/editions')); } catch { return []; }
   return names.filter(x => days.some(d => x.startsWith(d)) && existsSync(join(ROOT, 'data/editions', x, 'edition.json'))).sort();
+}
+
+/* The look of the Reel made last, in the lists of today and yesterday, so
+   the next takes the one after it (lib/motion.mjs, nextLook). */
+async function lastLook(now = Date.now()) {
+  let last = null, at = 0;
+  for (const id of await lists(now)) {
+    const e = await load(ROOT, id).catch(() => null);
+    for (const sec of e?.sections || []) for (const p of sec.posts || []) {
+      const made = Date.parse(p.motion?.made || 0);
+      if (isMoving(p) && p.motion?.look && made > at) { at = made; last = p.motion.look; }
+    }
+  }
+  return last;
 }
 
 const records = async () => ({
@@ -406,6 +420,7 @@ async function makeAll(jobs, outDir) {
     ...r.told.map((text, i) => ({ text, voice: VOICE, out: r.parts[i] }))]),
     { text: SIGN_OFF, voice: VOICE, out: close }]);
   const made = [];
+  let look = await lastLook();
   const { server, port } = await serve(ROOT);
   const chrome = await launchChrome({ port: 9361 });
   try {
@@ -420,8 +435,9 @@ async function makeAll(jobs, outDir) {
         await mix({ open: r.open, parts: r.parts, close, tl, variant, into: audio, key: r.key });
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
+        look = nextLook(look);
         const s = specOf(r.view, { desk, photo: web[0], photos: web, files: r.pics.map(p => !!p.file),
-          straps: r.pics.map(p => (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl });
+          straps: r.pics.map(p => (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl, look });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio });
@@ -429,10 +445,10 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, form: FORM, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
+                    voice: VOICE, form: FORM, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.file ? { file: true, name: p.name } : {}) })) },
         });
-        say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}`);
+        say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
       } catch (e) { say(`  ${r.post.id}: not made — ${e.message}`); }
     }
   } finally { await closeChrome(chrome); server.close(); }

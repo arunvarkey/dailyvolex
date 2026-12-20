@@ -2634,6 +2634,22 @@ is built, tested when it is, and written up here when it lands.
     lists as they were before the hand carry: the same four carried, none
     to make again, and a second run carried none.
 
+59. **A different Reel each time, and an ending of our own (2026-12-20).**
+    The owner, of the morning's Reels: the ending did not look professional,
+    and "make a different reel each time". Three of today's four had found
+    one picture, and sat on it for 20 to 28 seconds under the same layout,
+    and ended on a pale box over the same photograph. Now: three looks
+    (motion-frame.html) — paper (headline on paper, the picture under it),
+    top (the picture at the top, the headline and the words on paper under
+    it) and frame (the picture a card over a blur of itself, the headline in
+    white above) — each Reel taking the one after the last made
+    (lib/motion.mjs, nextLook; motion.look records it). One picture is cut
+    as a camera cuts one scene, every three seconds: close on one side,
+    wide, close on the other (ONE_MOVES). And the end is our own slate: the
+    paper rises over the story, its picture settles into a card, the name
+    writes itself in, a rule draws under it, then the follow. FORM 6 makes
+    the Reels on offer again in it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

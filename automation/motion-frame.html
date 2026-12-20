@@ -14,7 +14,21 @@ const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const W = 1080, H = 1920, PAD = 72;
 const PAPER = '#F4F1EA', INK = '#16130F', RUST = '#B94D29', SOFT = 'rgba(22,19,15,0.7)';
 const SERIF = "'Newsreader'", SANS = "'Inter'", MONO = "'JetBrains Mono'";
-const PHOTO_Y = 600, PHOTO_H = 660;
+/* Three looks, one taken after another so no two Reels running one after
+   the other look alike (the owner, 2026-12-20: "make a different reel each
+   time"; lib/motion.mjs, nextLook):
+     paper  the headline on paper at the top, the picture under it, the
+            captions on a blur of it below
+     top    the picture at the top, the headline under it on paper, the
+            captions as big type on the paper
+     frame  the picture as a card over a blur of itself, the headline above
+            it in white, the captions under it */
+const LOOKS = {
+  paper: { photoY: 600, photoH: 660, capY: 1300, strapY: 1110, tagY: 628, rule: 'above' },
+  top:   { photoY: 0, photoH: 860, capY: 1230, strapY: 710, tagY: 240, rule: 'below' },
+  frame: { photoY: 560, photoH: 620, capY: 1250, strapY: 1030, tagY: 588, card: { x: 48, w: W - 96, r: 28 } },
+};
+let L = LOOKS.paper, PHOTO_Y = 600, PHOTO_H = 660;
 let S = null, TL = null, IMGS = [], HEAD = null, FIGS = new Set();
 const bareWord = w => String(w).replace(/[,.;:!?)\]”’"']+$/u, '').replace(/^[(\[“‘"']+/u, '');
 
@@ -74,6 +88,11 @@ function framing(cut, p) {
     case 'out': return { img, pic, zoom: 1.22 - 0.18 * e, fx: 0.5, fy: 0.3 + (f - 0.3) * e };
     case 'rise': return { img, pic, zoom: 1.14, fx: 0.5, fy: 0.7 - 0.4 * e };
     case 'back': return { img, pic, zoom: 1.16, fx: 0.85 - 0.7 * e, fy: f };
+    // Close on one side of the picture and then the other, as a camera
+    // operator would on a single scene: one photograph, several shots.
+    case 'closeL': return { img, pic, zoom: 1.5 + 0.06 * e, fx: 0.22 + 0.06 * e, fy: f };
+    case 'closeR': return { img, pic, zoom: 1.56 - 0.06 * e, fx: 0.8 - 0.06 * e, fy: f };
+    case 'wide': return { img, pic, zoom: 1.02 + 0.03 * e, fx: 0.5, fy: f };
     default: return { img, pic, zoom: 1.0 + 0.12 * e, fx: 0.5, fy: f };
   }
 }
@@ -95,11 +114,23 @@ function shots(t) {
 function drawPhoto(t) {
   const layers = TL.cuts ? shots(t) : [{ ...shot3(t), a: 1 }];
   const base = layers[layers.length - 1].a >= 1 ? layers[layers.length - 1] : layers[0];
-  ctx.save(); ctx.beginPath(); ctx.rect(0, PHOTO_Y + PHOTO_H, W, H); ctx.clip();
-  ctx.filter = 'blur(36px) brightness(0.48)';
-  cover(base.img, -80, PHOTO_Y + PHOTO_H - 80, W + 160, H - PHOTO_Y - PHOTO_H + 160, 1.2, 0.5, 0.5);
-  ctx.restore();
-  ctx.save(); ctx.beginPath(); ctx.rect(0, PHOTO_Y, W, PHOTO_H); ctx.clip();
+  const card = L.card, x0 = card ? card.x : 0, w0 = card ? card.w : W;
+  if (S.look === 'frame') {
+    // The whole frame a dark blur of the picture; the picture a card on it.
+    ctx.save(); ctx.filter = 'blur(44px) brightness(0.42) saturate(1.1)';
+    cover(base.img, -120, -120, W + 240, H + 240, 1.15, 0.5, 0.5);
+    ctx.restore();
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 18;
+    ctx.fillStyle = '#000'; round(x0, PHOTO_Y, w0, PHOTO_H, card.r); ctx.fill(); ctx.restore();
+  } else if (S.look === 'paper') {
+    ctx.save(); ctx.beginPath(); ctx.rect(0, PHOTO_Y + PHOTO_H, W, H); ctx.clip();
+    ctx.filter = 'blur(36px) brightness(0.48)';
+    cover(base.img, -80, PHOTO_Y + PHOTO_H - 80, W + 160, H - PHOTO_Y - PHOTO_H + 160, 1.2, 0.5, 0.5);
+    ctx.restore();
+  }
+  ctx.save(); ctx.beginPath();
+  if (card) round(x0, PHOTO_Y, w0, PHOTO_H, card.r); else ctx.rect(0, PHOTO_Y, W, PHOTO_H);
+  ctx.clip();
   for (const l of layers) {
     ctx.globalAlpha = clamp(l.a);
     /* A file picture that is a portrait, or too small to fill the frame,
@@ -107,13 +138,13 @@ function drawPhoto(t) {
        itself, never stretched until it is soft. */
     if ((S.files || [])[l.pic] && (l.img.height > l.img.width * 0.9 || l.img.width < 900)) {
       ctx.save(); ctx.filter = 'blur(28px) brightness(0.55)';
-      cover(l.img, -60, PHOTO_Y - 60, W + 120, PHOTO_H + 120, 1.1, 0.5, 0.4);
+      cover(l.img, x0 - 60, PHOTO_Y - 60, w0 + 120, PHOTO_H + 120, 1.1, 0.5, 0.4);
       ctx.restore();
-      const k = Math.min((W - 2 * PAD) / l.img.width, (PHOTO_H - 56) / l.img.height) * (0.98 + 0.06 * (l.zoom - 1) / 0.22);
-      const dw = l.img.width * k, dh = l.img.height * k, dx = (W - dw) / 2, dy = PHOTO_Y + (PHOTO_H - dh) / 2;
+      const k = Math.min((w0 - 2 * PAD) / l.img.width, (PHOTO_H - 56) / l.img.height) * (0.98 + 0.06 * (l.zoom - 1) / 0.22);
+      const dw = l.img.width * k, dh = l.img.height * k, dx = x0 + (w0 - dw) / 2, dy = PHOTO_Y + (PHOTO_H - dh) / 2;
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 10;
       ctx.drawImage(l.img, dx, dy, dw, dh); ctx.restore();
-    } else cover(l.img, 0, PHOTO_Y, W, PHOTO_H, l.zoom, l.fx, l.fy);
+    } else cover(l.img, x0, PHOTO_Y, w0, PHOTO_H, l.zoom, l.fx, l.fy);
   }
   /* A file picture says so (lib/filepics.mjs): the person or place named,
      not a photograph of the day. */
@@ -122,8 +153,8 @@ function drawPhoto(t) {
     ctx.globalAlpha = clamp(top.a);
     ctx.font = `600 28px ${MONO}`;
     const w = ctx.measureText('FILE').width + 36;
-    ctx.fillStyle = 'rgba(22,19,15,0.62)'; round(W - PAD - w, PHOTO_Y + 28, w, 46, 8); ctx.fill();
-    ctx.fillStyle = '#FFFFFF'; ctx.fillText('FILE', W - PAD - w + 18, PHOTO_Y + 61);
+    ctx.fillStyle = 'rgba(22,19,15,0.62)'; round(x0 + w0 - PAD - w, L.tagY, w, 46, 8); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText('FILE', x0 + w0 - PAD - w + 18, L.tagY + 33);
   }
   /* Who it is, as a newsroom's strap: the name, and the line under it —
      sliding in at the foot of the picture as the cut lands, never over its middle. */
@@ -136,7 +167,7 @@ function drawPhoto(t) {
       ctx.globalAlpha = clamp(top.a) * k;
       ctx.font = `800 44px ${SANS}`; const nw = ctx.measureText(strap.name).width;
       ctx.font = `600 28px ${SANS}`; const rw = ctx.measureText(strap.role).width;
-      const bw = Math.min(W - 2 * PAD, Math.max(nw, rw) + 64), bx = PAD - (1 - k) * 60, by = PHOTO_Y + PHOTO_H - 150;
+      const bw = Math.min(w0 - 2 * PAD, Math.max(nw, rw) + 64), bx = x0 + PAD - (1 - k) * 60, by = L.strapY;
       ctx.fillStyle = PAPER; round(bx, by, bw, 112, 10); ctx.fill();
       ctx.fillStyle = RUST; ctx.fillRect(bx, by, 10, 112);
       ctx.fillStyle = INK; ctx.font = `800 44px ${SANS}`; ctx.fillText(strap.name, bx + 32, by + 52);
@@ -144,7 +175,9 @@ function drawPhoto(t) {
     }
   }
   ctx.restore();
-  ctx.fillStyle = RUST; ctx.fillRect(0, PHOTO_Y - 8, W, 8);
+  ctx.fillStyle = RUST;
+  if (L.rule === 'above') ctx.fillRect(0, PHOTO_Y - 8, W, 8);
+  else if (L.rule === 'below') ctx.fillRect(0, PHOTO_Y + PHOTO_H, W, 8);
 }
 
 /* The headline, held at the top all the way through — whoever joins the loop
@@ -153,22 +186,33 @@ function drawHead(t) {
   const p = easeOut(t / 0.22);
   ctx.save();
   ctx.globalAlpha = p;
-  ctx.font = `600 30px ${MONO}`; ctx.fillStyle = RUST;
+  const light = S.look === 'frame';
+  const deskY = S.look === 'top' ? PHOTO_Y + PHOTO_H + 70 : 182;
+  ctx.font = `600 30px ${MONO}`; ctx.fillStyle = light ? PAPER : RUST;
   if (/^BREAKING/.test(S.desk)) {
     // A breaking story says so, as news does: a red strap, its light pulsing.
-    ctx.font = `800 38px ${SANS}`;
+    ctx.font = `800 38px ${SANS}`; ctx.fillStyle = RUST;
     const w = ctx.measureText(S.desk).width + 92, on = 0.55 + 0.45 * Math.abs(Math.sin(t * Math.PI * 1.6));
-    round(PAD, 132, w, 66, 12); ctx.fill();
-    ctx.fillStyle = `rgba(255,255,255,${on})`; ctx.beginPath(); ctx.arc(PAD + 32, 165, 10, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = '#FFFFFF'; ctx.fillText(S.desk, PAD + 58, 179);
-  } else ctx.fillText(S.desk, PAD, 182);
+    round(PAD, deskY - 50, w, 66, 12); ctx.fill();
+    ctx.fillStyle = `rgba(255,255,255,${on})`; ctx.beginPath(); ctx.arc(PAD + 32, deskY - 17, 10, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText(S.desk, PAD + 58, deskY - 3);
+  } else if (light) {
+    // On the blur, the desk is a small paper tab.
+    const w = ctx.measureText(S.desk).width + 36;
+    ctx.fillStyle = PAPER; round(PAD, deskY - 36, w, 48, 8); ctx.fill();
+    ctx.fillStyle = RUST; ctx.fillText(S.desk, PAD + 18, deskY - 2);
+  } else ctx.fillText(S.desk, PAD, deskY);
   ctx.translate(PAD, 0); ctx.scale(1 + 0.04 * (1 - p), 1 + 0.04 * (1 - p)); ctx.translate(-PAD, 0);
-  ctx.font = HEAD.font; ctx.fillStyle = INK;
-  const y0 = 222 + HEAD.size;
+  ctx.font = HEAD.font;
+  const y0 = deskY + 40 + HEAD.size;
+  if (light) { ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 3; }
   HEAD.lines.forEach((ws, i) => {
     let x = PAD;
     // Only the headline's figures in colour (lib/motion.mjs, figures) — not a year ("2000 murder case").
-    ws.forEach(w => { ctx.fillStyle = FIGS.has(bareWord(w)) ? RUST : INK; ctx.fillText(w, x, y0 + i * HEAD.size * HEAD.lh); x += ctx.measureText(w + ' ').width; });
+    ws.forEach(w => {
+      ctx.fillStyle = FIGS.has(bareWord(w)) ? (light ? '#F2B49B' : RUST) : (light ? '#FFFFFF' : INK);
+      ctx.fillText(w, x, y0 + i * HEAD.size * HEAD.lh); x += ctx.measureText(w + ' ').width;
+    });
   });
   ctx.restore();
 }
@@ -250,12 +294,15 @@ function drawCaption(t) {
   // Below the picture, never on it (the owner, 2026-12-19: "the captions need
   // to be either down or … visible enough to see the pictures"), and above
   // the bottom fifth, where Instagram lays its own caption and buttons.
-  const cx = W / 2, by = PHOTO_Y + PHOTO_H + 40;
+  // On the paper of the "top" look the words stand by themselves, larger; on a picture, in a box.
+  const cx = W / 2, by = L.capY, boxed = S.look !== 'top';
   ctx.save();
   ctx.translate(cx, by + bh / 2); ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop); ctx.translate(-cx, -(by + bh / 2));
-  ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
-  ctx.fillStyle = PAPER; round(cx - bw / 2, by, bw, bh, 20); ctx.fill();
-  ctx.shadowColor = 'transparent';
+  if (boxed) {
+    ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+    ctx.fillStyle = PAPER; round(cx - bw / 2, by, bw, bh, 20); ctx.fill();
+    ctx.shadowColor = 'transparent';
+  }
   let wi = 0;
   lines.forEach((ws, li) => {
     const lw = ctx.measureText(ws.join(' ')).width;
@@ -271,23 +318,57 @@ function drawCaption(t) {
   ctx.restore();
 }
 
-/* The end: ask for the share, then the follow — and let go into the loop. */
+/* The end: our own slate, the whole screen (the owner, 2026-12-20: the
+   ending did not look professional — a box over the same photograph). The
+   paper rises over the story, the story's picture settles into a card at the
+   top of it, the name writes itself in, a rule draws under it, then the
+   follow. The last moments let go into the loop. */
 function drawEnd(t) {
   if (t < TL.endAt) return;
-  const p = back((t - TL.endAt) / 0.3), out = clamp((TL.total - 0.35 - t) / 0.3);
-  const cx = W / 2, cy = PHOTO_Y + PHOTO_H / 2;
+  const e = t - TL.endAt, out = clamp((TL.total - 0.35 - t) / 0.3);
+  const rise = easeOut(e / 0.5);
   ctx.save();
   ctx.globalAlpha = out;
-  ctx.translate(cx, cy); ctx.scale(0.88 + 0.12 * p, 0.88 + 0.12 * p); ctx.translate(-cx, -cy);
-  const bw = W - 2 * PAD, bh = 380, bx = PAD, by = cy - bh / 2;
-  ctx.shadowColor = 'rgba(0,0,0,0.28)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
-  ctx.fillStyle = PAPER; round(bx, by, bw, bh, 26); ctx.fill();
-  ctx.shadowColor = 'transparent'; ctx.textAlign = 'center';
-  ctx.fillStyle = SOFT; ctx.font = `700 46px ${SANS}`;
-  ctx.fillText('Send this to someone', cx, by + 100);
-  ctx.fillStyle = INK; ctx.font = `700 96px ${SERIF}`;
-  ctx.fillText('Follow', cx, by + 220);
-  ctx.fillStyle = RUST; ctx.fillText('@dailyvolex', cx, by + 318);
+  // The paper, from the foot of the screen.
+  const top = H * (1 - rise);
+  ctx.fillStyle = PAPER; ctx.fillRect(0, top, W, H - top);
+  ctx.fillStyle = RUST; ctx.fillRect(0, top - 10, W, 10);
+  // The story's own picture, small, as the last of it.
+  const k = easeOut((e - 0.25) / 0.45);
+  if (k > 0 && IMGS[0]) {
+    const cw = 720, ch = 405, cx = (W - cw) / 2, cy = 430 + (1 - k) * 60;
+    ctx.save(); ctx.globalAlpha = out * k;
+    ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+    ctx.fillStyle = '#000'; round(cx, cy, cw, ch, 22); ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.beginPath(); round(cx, cy, cw, ch, 22); ctx.clip();
+    cover(IMGS[0], cx, cy, cw, ch, 1.05, 0.5, S.focusY ?? 0.42);
+    ctx.restore();
+  }
+  ctx.textAlign = 'center';
+  // The name, a letter at a time.
+  const name = 'DailyVolex';
+  ctx.font = `700 150px ${SERIF}`;
+  const nw = ctx.measureText(name).width;
+  let x = W / 2 - nw / 2;
+  ctx.textAlign = 'left';
+  [...name].forEach((ch, i) => {
+    const q = easeOut((e - 0.55 - i * 0.035) / 0.3);
+    if (q <= 0) { x += ctx.measureText(ch).width; return; }
+    ctx.globalAlpha = out * q;
+    ctx.fillStyle = i < 5 ? INK : RUST;
+    ctx.fillText(ch, x, 1060 + (1 - q) * 40);
+    x += ctx.measureText(ch).width;
+  });
+  // The rule, drawn from the middle out.
+  const r = easeIO((e - 0.95) / 0.4);
+  if (r > 0) { ctx.globalAlpha = out; ctx.fillStyle = RUST; ctx.fillRect(W / 2 - 300 * r, 1112, 600 * r, 6); }
+  ctx.textAlign = 'center';
+  const f = easeOut((e - 1.2) / 0.35);
+  if (f > 0) {
+    ctx.globalAlpha = out * f;
+    ctx.fillStyle = INK; ctx.font = `700 54px ${SANS}`; ctx.fillText('Follow @dailyvolex', W / 2, 1210 + (1 - f) * 20);
+    ctx.fillStyle = SOFT; ctx.font = `600 38px ${SANS}`; ctx.fillText('Send this to someone who should see it', W / 2, 1282 + (1 - f) * 20);
+  }
   ctx.restore();
 }
 
@@ -298,11 +379,15 @@ function draw(t) {
 
 window.dvLoad = async (spec) => {
   S = spec; TL = spec.timeline; FIGS = new Set((spec.numbers || []).map(n => String(n.n)));
+  if (!LOOKS[S.look]) S.look = 'paper';
+  L = LOOKS[S.look]; PHOTO_Y = L.photoY; PHOTO_H = L.photoH;
   const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
   IMGS = await Promise.all((spec.photos && spec.photos.length ? spec.photos : [spec.photo]).map(load));
   const faces = ['700 40px Newsreader', '500 40px Newsreader', '700 40px Inter', '800 40px Inter', '600 40px "JetBrains Mono"'];
   await Promise.all(faces.map(f => document.fonts.load(f))); await document.fonts.ready;
-  HEAD = fit(S.headline, 700, SERIF, [74, 68, 64, 60, 56, 52], W - 2 * PAD, 330, 1.1);
+  HEAD = S.look === 'top' ? fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46], W - 2 * PAD, 250, 1.08)
+    : S.look === 'frame' ? fit(S.headline, 700, SERIF, [72, 66, 62, 58, 54, 50], W - 2 * PAD, 290, 1.08)
+    : fit(S.headline, 700, SERIF, [74, 68, 64, 60, 56, 52], W - 2 * PAD, 330, 1.1);
   window.dvFontsOk = faces.every(f => document.fonts.check(f));
   window.dvReady = true;
   return { ok: window.dvFontsOk, seconds: TL.total };
