@@ -2673,7 +2673,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Tamil Nadu will not allow Karnataka to build dam at Mekedatu: Minister”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Tamil Nadu will not allow Karnataka to build dam at Mekedatu: Minister”. The card carries the photograph published with the report.",
+          "withdrawn": "A minister's vow: talk"
         }
       ],
       "posts": [
@@ -3003,21 +3004,6 @@
           "cover": "data/editions/2026-12-20-evening/india/15/slide-1.jpg",
           "alts": "data/editions/2026-12-20-evening/india/15/alt.json",
           "caption": "data/editions/2026-12-20-evening/caption-india-15.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-18",
-          "story": "Tamil Nadu will not allow Karnataka to build dam at Mekedatu: Minister",
-          "files": [
-            "data/editions/2026-12-20-evening/india/18/slide-1.jpg",
-            "data/editions/2026-12-20-evening/india/18/slide-2.jpg"
-          ],
-          "cover": "data/editions/2026-12-20-evening/india/18/slide-1.jpg",
-          "alts": "data/editions/2026-12-20-evening/india/18/alt.json",
-          "caption": "data/editions/2026-12-20-evening/caption-india-18.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -4549,7 +4535,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Pope welcomes Christmas initiatives of Cuba prisoner release and ceasefire in Ukraine”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Pope welcomes Christmas initiatives of Cuba prisoner release and ceasefire in Ukraine”. The card carries the photograph published with the report.",
+          "withdrawn": "The Pope's comments: talk"
         },
         {
           "headline": "French cities stage new cleanup after protest clashes",
@@ -4615,19 +4602,20 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQandUUWdPaVFiUGlGRzBSRGpNbEhNNk1IMDBGSWJEbHgwWnBGRXF4VjJRdUdjLVV4VE9Zdmk5eU0xd29IRFhIdEJmUmdUT0I1UkVtTjRfTGdCM2ctS013UUY1U2lXckxPa3JEdWhqZUNMM2M1SUdVNzh6Z2VXbDUyeklWaE8wNXVKbkljM2JPLWg?oc=5",
-          "summary": "Retailers estimated a 50% drop in city-centre footfall on the last Saturday before Christmas amid unrest.",
-          "summaryFrom": "standfirst",
+          "summary": "Paris and other French cities began another clean-up on Dec 20 after nationwide cost-of-living protests led to clashes with the police and 662 arrests the previous day.",
+          "summaryFrom": "article",
           "details": [
-            "Retailers estimated a 50% drop in city-centre footfall on the last Saturday before Christmas amid unrest.",
             "Paris and other French cities began another clean-up on Dec 20 after nationwide cost-of-living protests led to clashes with the police and 662 arrests the previous day.",
-            "The police used tear gas and baton charges during a major security operation aimed at preventing unrest on the critical shopping day."
+            "The police used tear gas and baton charges during a major security operation aimed at preventing unrest on the critical shopping day.",
+            "Retailers estimated a 50% drop in city-centre footfall on the last Saturday before Christmas amid unrest."
           ],
           "readFrom": "The Straits Times",
           "more": [
             [
-              "The violence was generally less severe than in previous weeks.",
-              "The Interior Ministry also reported a lower turnout, estimating that 73,000 people demonstrated nationwide.",
-              "Interior Minister Laurent Nunez said that although the day had been “extremely complicated”, with violence recorded in major cities, the security measures “worked perfectly”."
+              "The violence was generally less severe than in previous weeks."
+            ],
+            [
+              "The Interior Ministry also reported a lower turnout, estimating that 73,000 people demonstrated nationwide."
             ]
           ],
           "feedImage": null,
@@ -4664,7 +4652,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “French cities stage new cleanup after protest clashes”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “French cities stage new cleanup after protest clashes”. The card carries the photograph published with the report.",
+          "revised": 2,
+          "ours": "Paris and other French cities began another clean-up after nationwide cost-of-living protests led to clashes with the police and 662 arrests."
         }
       ],
       "posts": [
@@ -4912,30 +4902,14 @@
         },
         {
           "kind": "carousel",
-          "id": "world-12",
-          "story": "Pope welcomes Christmas initiatives of Cuba prisoner release and ceasefire in Ukraine",
-          "files": [
-            "data/editions/2026-12-20-evening/world/12/slide-1.jpg",
-            "data/editions/2026-12-20-evening/world/12/slide-2.jpg",
-            "data/editions/2026-12-20-evening/world/12/slide-3.jpg",
-            "data/editions/2026-12-20-evening/world/12/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-20-evening/world/12/slide-1.jpg",
-          "alts": "data/editions/2026-12-20-evening/world/12/alt.json",
-          "caption": "data/editions/2026-12-20-evening/caption-world-12.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-13",
           "story": "French cities stage new cleanup after protest clashes",
           "files": [
             "data/editions/2026-12-20-evening/world/13/slide-1.jpg",
             "data/editions/2026-12-20-evening/world/13/slide-2.jpg",
             "data/editions/2026-12-20-evening/world/13/slide-3.jpg",
-            "data/editions/2026-12-20-evening/world/13/slide-4.jpg"
+            "data/editions/2026-12-20-evening/world/13/slide-4.jpg",
+            "data/editions/2026-12-20-evening/world/13/slide-5.jpg"
           ],
           "cover": "data/editions/2026-12-20-evening/world/13/slide-1.jpg",
           "alts": "data/editions/2026-12-20-evening/world/13/alt.json",
@@ -5867,29 +5841,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Hasina accuses Bangladesh govt of 'massacre', warns of retaliation”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Hasina accuses Bangladesh govt of 'massacre', warns of retaliation”. The card carries the photograph published with the report.",
+          "withdrawn": "One side's accusation: talk, and not business"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "business-1",
-          "story": "Hasina accuses Bangladesh govt of 'massacre', warns of retaliation",
-          "files": [
-            "data/editions/2026-12-20-evening/business/1/slide-1.jpg",
-            "data/editions/2026-12-20-evening/business/1/slide-2.jpg",
-            "data/editions/2026-12-20-evening/business/1/slide-3.jpg",
-            "data/editions/2026-12-20-evening/business/1/slide-4.jpg",
-            "data/editions/2026-12-20-evening/business/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-20-evening/business/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-20-evening/business/1/alt.json",
-          "caption": "data/editions/2026-12-20-evening/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -5900,13 +5856,12 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"5 killed, scores hurt after Bangladesh secur…\" — The headline says 5 killed; Al Jazeera says 7, Reuters says 6. Figures like this move — check which is latest.",
     "INTERNATIONAL: \"Ukraine says it has identified suspect in Ky…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “Ukraine charges man over Kyiv car bomb that killed military commander”.",
-    "INTERNATIONAL: \"Pope welcomes Christmas initiatives of Cuba …\" — Told only by American outlets (NPR, AP News) — no outlet from any other country is among the sources.",
     "SPORTS: no photo — no picture — the owner’s choice",
     "SCIENCE & HEALTH: also carried by Greater Kashmir — not counted as corroboration.",
     "Feeds that failed: ap-world: HTTP 429; newslaundry: answered, with no stories in it",
-    "16 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "13 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-20T15:25:09.539Z",
+  "revisedAt": "2026-12-20T16:24:39.178Z",
   "toppedAt": "2026-12-20T16:02:29.489Z",
-  "checkedAt": "2026-12-20T15:02:15.259Z"
+  "checkedAt": "2026-12-20T16:02:29.489Z"
 }
