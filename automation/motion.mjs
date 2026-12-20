@@ -44,7 +44,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate } from './lib/edition.mjs';
 import { candidates, stale, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -225,7 +225,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   let n = 0;
   for (const g of groups) {
     if (distinctPictures(found).length >= MOST_PICTURES || n >= 14) break;
-    const tries = g.tries.filter(u => !seen.has(u) && !passed.has(u) && !others.has(u) && !MARKED.test(u));
+    const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u) && !others.has(u) && !MARKED.test(u));
     if (!tries.length) continue;
     tries.forEach(u => seen.add(u));
     for (const url of tries) {
@@ -263,7 +263,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   let k = 0;
   for (const f of files) {
     if (kept.length >= MOST_IN_REEL) break;
-    if (passed.has(f.url)) continue;
+    if (passedOver(story, f.url)) continue;
     const raw = join(dir, `${key}-f${k}.raw`), out = join(dir, `${key}-f${k}.jpg`);
     k++;
     try {
@@ -474,10 +474,9 @@ async function attach(now) {
     const edition = changed.get(m.edition) || await load(ROOT, m.edition).catch(() => null);
     const at = edition && find(edition, m.of);
     const story = at?.story, id = movingIdOf(m.of);
-    const passed = new Set(story?.photoPassed || []);
     const why = !story || story.withdrawn || story.noPhoto || !story.photo ? 'its story is no longer on offer'
       : scriptOf(story) !== m.motion.script || (story.display || story.headline) !== m.motion.headline ? 'its line changed while it was made'
-      : m.motion.pictures.some(p => passed.has(p.url) || passed.has(p.pageUrl)) ? 'a picture in it was passed over meanwhile'
+      : m.motion.pictures.some(p => passedOver(story, p.url, p.pageUrl)) ? 'a picture in it was passed over meanwhile'
       : posted.some(r => r.edition === m.edition && r.post === id) || held.some(e => e?.edition === m.edition && (e.posts || []).some(p => p.id === id)) ? 'its Reel is held or posted'
       : null;
     if (why) { say(`  ${m.edition} ${m.of}: not put in — ${why}`); continue; }

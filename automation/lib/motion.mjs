@@ -325,6 +325,18 @@ export function isVideoPage(url) {
   return /(?:^|\.)(?:youtube\.com|youtu\.be)$/i.test(host) || /\/(?:videos?|watch|tv|live-?tv|clips?)(?:\/|$)/i.test(path);
 }
 
+/* Has this picture been passed over for the story — by its address, the page
+   it came from, or the name its newsroom gives the file whatever is asked of
+   it (2026-12-20: the Renfe logo passed over as "…/<id>?t=og" came back as
+   "…/<id>"). Pure. */
+export function passedOver(story, url, pageUrl = null) {
+  const passed = (story?.photoPassed || []).filter(Boolean);
+  if (!passed.length) return false;
+  if (passed.includes(url) || (pageUrl && passed.includes(pageUrl))) return true;
+  const name = photoName(url);
+  return !!name && passed.some(x => photoName(x) === name);
+}
+
 /* Which of the pictures found to keep, in the order found: big enough to fill
    the frame, not one already kept — by its name, or by its look whole or in
    its middle square (a crop of the same frame) — four at most. Each is {url,
@@ -394,10 +406,9 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
       if (!isMoving(p) || gone(p.id)) continue;
       const post = (sec.posts || []).find(x => x.id === p.of);
       const story = post && (sec.stories || []).find(st => (st.display || st.headline) === post.story);
-      const passed = new Set(story?.photoPassed || []);
       if (!story || story.withdrawn || story.noPhoto || !story.photo) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
       else if (p.motion.script !== scriptOf(story) || p.motion.headline !== (story.display || story.headline)
-        || (p.motion.pictures || []).some(x => passed.has(x.url) || passed.has(x.pageUrl))
+        || (p.motion.pictures || []).some(x => passedOver(story, x.url, x.pageUrl))
         || (voice && p.motion.voice !== voice && String(story.ours || '').trim())
         || (sound && p.motion.voice && !String(p.motion.music || '').startsWith(sound))
         || (form && p.motion.voice && (p.motion.form || 1) !== form)

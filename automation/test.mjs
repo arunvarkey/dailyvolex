@@ -10386,6 +10386,11 @@ ok('and the word above the headline follows the desk',
     ok('a file picture says FILE on it', /S\.files \|\| \[\]\)\[top\.pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
       && JSON.stringify(MO.spec({ display: 'x' }, { photo: 'a', photos: ['a', 'b'], files: [false, true] }).files) === '[false,true]');
   }
+  ok('a picture passed over is passed over at any size or crop its newsroom serves',
+    MO.passedOver({ photoPassed: ['https://cassette.sphdigital.com.sg/image/straitstimes/bab5b17fa05e0371681e226262333edefddf0afba915e64f517680501c51b9ec?t=og'] },
+      'https://cassette.sphdigital.com.sg/image/straitstimes/bab5b17fa05e0371681e226262333edefddf0afba915e64f517680501c51b9ec')
+    && !MO.passedOver({ photoPassed: ['https://a.com/x/one-photo-name.jpg'] }, 'https://a.com/x/another-photo.jpg')
+    && MO.passedOver({ photoPassed: ['https://a.com/page'] }, 'https://cdn/x.jpg', 'https://a.com/page') && !MO.passedOver({}, 'u'));
   const MD = await import('./lib/mood.mjs');
   const moods = [
     ['Ecuador floods kill 11, 12 missing amid El Nino storms', 'world', 'grief'],
