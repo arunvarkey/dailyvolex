@@ -79,7 +79,8 @@ const WHERE = /\b(?:city|town|village|country|district|river|island|region|capit
    asked, the thumbnail of its lead picture — when the page exists, is not a
    disambiguation page, is a person or a named body, leads with a
    photograph, and that photograph is big enough to fill the frame. Returns [{title, name, url, file, width}]. */
-export function filePictures(asked, answer, { least = 700, why = null } = {}) {
+export const LEAST_FILE = 400;     // a portrait is shown framed, not stretched (motion-frame.html), so smaller will do
+export function filePictures(asked, answer, { least = LEAST_FILE, why = null, gallery = null } = {}) {
   const pages = answer?.query?.pages || [];
   const redirect = new Map((answer?.query?.redirects || []).map(r => [r.from, r.to]));
   const normal = new Map((answer?.query?.normalized || []).map(r => [r.from, r.to]));
@@ -92,7 +93,11 @@ export function filePictures(asked, answer, { least = 700, why = null } = {}) {
     if (p.pageprops?.disambiguation !== undefined) { no('a disambiguation page'); continue; }
     const name = p.pageimage || '', thumb = p.thumbnail;
     if (!thumb?.source || !name) { no('no lead picture'); continue; }
-    if (NOT_A_PICTURE.test(name)) { no(`its picture is not a photograph (${name})`); continue; }
+    if (NOT_A_PICTURE.test(name)) {
+      // A court or a parliament leads with its emblem; its building is further down the page.
+      if (a.body && gallery) gallery.push(a);
+      no(`its picture is not a photograph (${name})${a.body ? ' — looking further down its page' : ''}`); continue;
+    }
     if (Math.max(thumb.width || 0, thumb.height || 0) < least) { no(`its picture is small (${thumb.width}×${thumb.height})`); continue; }
     /* A person, or a court, a parliament, a commission — by the line
        Wikipedia describes the article with. Not a place: a city's article
@@ -107,4 +112,30 @@ export function filePictures(asked, answer, { least = 700, why = null } = {}) {
     if (out.length >= MOST_FILE) break;
   }
   return out;
+}
+
+/* A body whose article leads with its emblem: the photographs further down
+   its page. */
+export function galleryQuery(title) {
+  const q = new URLSearchParams({
+    action: 'query', format: 'json', formatversion: '2', redirects: '1', generator: 'images', gimlimit: '50',
+    titles: title, prop: 'imageinfo', iiprop: 'url|size|mime', iiurlwidth: '1600',
+  });
+  return `${WIKI_API}?${q}`;
+}
+/* The first of them that is a photograph of the body itself: its file's name
+   carries the title's own words ("Supreme_Court_of_India_building.jpg"),
+   it is a JPEG, not an emblem, a map or a logo, and big enough. */
+export function galleryPick(asked, answer, { least = 700 } = {}) {
+  const words = String(asked.title).split(/\s+/).filter(w => w.length > 2 && !/^(?:of|the|and)$/i.test(w)).map(w => w.toLowerCase());
+  for (const p of answer?.query?.pages || []) {
+    const file = String(p.title || '').replace(/^File:/i, ''), info = (p.imageinfo || [])[0];
+    if (!info || !/jpe?g/i.test(info.mime || '') || NOT_A_PICTURE.test(file)) continue;
+    const low = file.toLowerCase();
+    if (words.filter(w => low.includes(w)).length < Math.min(2, words.length)) continue;
+    const w = info.thumbwidth || info.width, h = info.thumbheight || info.height;
+    if (Math.max(w || 0, h || 0) < least) continue;
+    return { title: asked.title, name: asked.name, url: info.thumburl || info.url, file, width: w, height: h, role: '' };
+  }
+  return null;
 }

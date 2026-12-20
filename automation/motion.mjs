@@ -47,7 +47,7 @@ import { candidates, stale, spec as specOf, movingIdOf, isMoving, scriptOf, voic
   distinctPictures, samePhoto, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
-import { titlesFor, wikiQuery, filePictures } from './lib/filepics.mjs';
+import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
 import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
@@ -241,9 +241,16 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     const r = await fetch(wikiQuery(asked.slice(0, 20).map(a => a.title)), { headers: { 'user-agent': BOT_AGENT }, signal: AbortSignal.timeout(20000) });
     if (r.ok) answer = await r.json(); else say(`  file pictures: Wikipedia answered ${r.status}`);
   } catch (e) { say(`  file pictures: Wikipedia did not answer (${e.message})`); }
-  const why = [];
-  const files = filePictures(asked, answer, { why });
+  const why = [], gallery = [];
+  const files = filePictures(asked, answer, { why, gallery });
   why.forEach(w => say(`  file picture, none for ${w}`));
+  for (const g of gallery) {
+    try {
+      const r = await fetch(galleryQuery(g.title), { headers: { 'user-agent': BOT_AGENT }, signal: AbortSignal.timeout(20000) });
+      const pick = r.ok ? galleryPick(g, await r.json()) : null;
+      if (pick) files.push(pick); else say(`  file picture, none further down the page of ${g.title}`);
+    } catch (e) { say(`  file picture, ${g.title}'s page could not be read (${e.message})`); }
+  }
   let k = 0;
   for (const f of files) {
     if (kept.length >= MOST_IN_REEL) break;

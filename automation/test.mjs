@@ -10343,7 +10343,7 @@ ok('and the word above the headline follows the desk',
       normalized: [], redirects: [{ from: 'Virat Kohli', to: 'Virat Kohli' }],
       pages: [
         { title: 'Shubman Gill', description: 'Indian cricketer (born 1999)', pageimage: 'Shubman_Gill_2023.jpg', thumbnail: { source: 'https://upload.wikimedia.org/a/Gill.jpg', width: 1200, height: 1600 } },
-        { title: 'Virat Kohli', description: 'Indian cricketer', pageimage: 'Virat_Kohli.jpg', thumbnail: { source: 'https://upload.wikimedia.org/a/Kohli.jpg', width: 500, height: 600 } },
+        { title: 'Virat Kohli', description: 'Indian cricketer', pageimage: 'Virat_Kohli.jpg', thumbnail: { source: 'https://upload.wikimedia.org/a/Kohli.jpg', width: 220, height: 249 } },
         { title: 'Sri Lanka', description: 'Island country in South Asia', pageimage: 'Flag_of_Sri_Lanka.svg', thumbnail: { source: 'https://upload.wikimedia.org/a/flag.png', width: 1600, height: 800 } },
         { title: 'Supreme Court of India', description: 'Highest judicial authority in India', pageimage: 'Supreme_Court_of_India_01.jpg', thumbnail: { source: 'https://upload.wikimedia.org/a/sc.jpg', width: 1600, height: 1000 } },
         { title: 'Mumbai', description: 'Capital city of Maharashtra, India', pageimage: 'Mumbai_skyline.jpg', thumbnail: { source: 'https://upload.wikimedia.org/a/mumbai.jpg', width: 1600, height: 900 } },
@@ -10363,6 +10363,17 @@ ok('and the word above the headline follows the desk',
     const atName = vf.cuts.find(c => c.pic === 2);
     ok('the Reel cuts to a file picture as the voice says the name, not before',
       atName && atName.at === named.at && !vf.cuts.some(c => c.pic === 2 && c.at < named.at), JSON.stringify(vf.cuts));
+    const why = [], gal = [];
+    FP.filePictures([{ title: 'Virat Kohli', name: 'Virat Kohli' }, { title: 'Supreme Court of India', name: 'Supreme Court', body: true }], { query: { pages: [
+      { title: 'Virat Kohli', description: 'Indian cricketer', pageimage: 'Virat_Kohli.jpg', thumbnail: { source: 'https://u/k.jpg', width: 524, height: 654 } },
+      { title: 'Supreme Court of India', description: 'Highest judicial authority in India', pageimage: 'Emblem_of_the_Supreme_Court_of_India.svg', thumbnail: { source: 'https://u/e.png', width: 1600, height: 1600 } }] } }, { why, gallery: gal });
+    const pick = FP.galleryPick(gal[0] || {}, { query: { pages: [
+      { title: 'File:Emblem_of_the_Supreme_Court_of_India.svg', imageinfo: [{ mime: 'image/svg+xml', url: 'https://u/e.svg', width: 900, height: 900 }] },
+      { title: 'File:Delhi_skyline.jpg', imageinfo: [{ mime: 'image/jpeg', url: 'https://u/d.jpg', thumburl: 'https://u/d1600.jpg', thumbwidth: 1600, thumbheight: 900 }] },
+      { title: 'File:Supreme_Court_of_India_building.jpg', imageinfo: [{ mime: 'image/jpeg', url: 'https://u/sc.jpg', thumburl: 'https://u/sc1600.jpg', thumbwidth: 1600, thumbheight: 1066 }] }] } });
+    ok('a portrait of 654 pixels will do now it is shown framed, not stretched; a court that leads with its emblem is looked for further down its page, and its building is found',
+      !why.some(w => /Virat Kohli/.test(w)) && gal.length === 1 && gal[0].title === 'Supreme Court of India' && pick?.url === 'https://u/sc1600.jpg'
+      && /l\.img\.height > l\.img\.width \* 0\.9/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8')), JSON.stringify({ why, pick }));
     ok('a file picture of a person carries a strap with their name and who they are',
       /S\.straps \|\| \[\]\)\[top\.pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
       && JSON.stringify(MO.spec({ display: 'x' }, { photo: 'a', straps: [null, { name: 'Shubman Gill', role: 'Indian cricketer' }] }).straps[1]) === '{"name":"Shubman Gill","role":"Indian cricketer"}');

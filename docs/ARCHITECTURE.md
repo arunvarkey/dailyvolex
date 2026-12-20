@@ -2549,6 +2549,14 @@ is built, tested when it is, and written up here when it lands.
     owner, why: "because the screen doesn't have anything else to do" — so a
     file picture of a person also carries a newsroom's strap at its foot:
     the name, and Wikipedia's own line for them ("Indian cricketer").
+    The first samples got Takaichi and Noboa but nothing for India's
+    cricketers or the Supreme Court, and the job said nothing of why; now
+    every name leaves a line in the log. Gill's picture was 220 pixels,
+    Kohli's 654, the court's article led with its emblem. A portrait (or any
+    file picture too small to fill the frame) is now shown as television
+    shows one, framed whole over a blur of itself, never stretched, so 400
+    pixels will do; and a body that leads with its emblem is looked for
+    further down its page, by a photograph whose file is named for it.
 
 ## What still grows
 

@@ -100,7 +100,21 @@ function drawPhoto(t) {
   cover(base.img, -80, PHOTO_Y + PHOTO_H - 80, W + 160, H - PHOTO_Y - PHOTO_H + 160, 1.2, 0.5, 0.5);
   ctx.restore();
   ctx.save(); ctx.beginPath(); ctx.rect(0, PHOTO_Y, W, PHOTO_H); ctx.clip();
-  for (const l of layers) { ctx.globalAlpha = clamp(l.a); cover(l.img, 0, PHOTO_Y, W, PHOTO_H, l.zoom, l.fx, l.fy); }
+  for (const l of layers) {
+    ctx.globalAlpha = clamp(l.a);
+    /* A file picture that is a portrait, or too small to fill the frame,
+       is shown as television shows one: framed whole over a blur of
+       itself, never stretched until it is soft. */
+    if ((S.files || [])[l.pic] && (l.img.height > l.img.width * 0.9 || l.img.width < 900)) {
+      ctx.save(); ctx.filter = 'blur(28px) brightness(0.55)';
+      cover(l.img, -60, PHOTO_Y - 60, W + 120, PHOTO_H + 120, 1.1, 0.5, 0.4);
+      ctx.restore();
+      const k = Math.min((W - 2 * PAD) / l.img.width, (PHOTO_H - 56) / l.img.height) * (0.98 + 0.06 * (l.zoom - 1) / 0.22);
+      const dw = l.img.width * k, dh = l.img.height * k, dx = (W - dw) / 2, dy = PHOTO_Y + (PHOTO_H - dh) / 2;
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 10;
+      ctx.drawImage(l.img, dx, dy, dw, dh); ctx.restore();
+    } else cover(l.img, 0, PHOTO_Y, W, PHOTO_H, l.zoom, l.fx, l.fy);
+  }
   /* A file picture says so (lib/filepics.mjs): the person or place named,
      not a photograph of the day. */
   const top = layers[layers.length - 1];
