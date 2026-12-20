@@ -306,7 +306,7 @@ ok('the job plans first, and fetches a voice only when there is a Reel to make',
   return plan >= 0 && makes.length === 2 && !!onyx && !!eleven
     && makes.every(x => steps.indexOf(x) > plan && String(x.if || '').startsWith("steps.plan.outputs.make == 'yes'") && x.env?.DV_SAY && x.env?.DV_NET === '1')
     // Onyx when there is no ElevenLabs key, or when ElevenLabs could not say them: a Reel rather than none.
-    && /env\.DV_VOICE == 'onyx'/.test(onyx.if) && /steps\.eleven\.outcome == 'failure'/.test(onyx.if)
+    && /env\.DV_VOICE == 'onyx-calm'/.test(onyx.if) && /steps\.eleven\.outcome == 'failure'/.test(onyx.if)
     && eleven.id === 'eleven' && eleven['continue-on-error'] === true && steps.indexOf(eleven) < steps.indexOf(onyx);
 })());
 ok('each Reel is put into the newest copy of its list: main fetched again just before, every time it tries', (() => {

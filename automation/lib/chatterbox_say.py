@@ -12,8 +12,11 @@ each is said and written to `out`. Printed: [{out, seconds}].
 
 How much it performs: CB_EXAG (0.25 flat … 1 theatrical) and CB_CFG (lower
 is slower and more deliberate). The owner, 2026-12-19, of the first trial:
-"the person speaking can you do more" — so 0.7 and 0.3, as Chatterbox's
-makers advise for expressive speech, unless told otherwise.
+"the person speaking can you do more" — so it was 0.7 and 0.3; then on
+2026-12-20, "the audio … clearly looks like ai", and of eight free voices
+reading the same news side by side (the bake-off) the owner chose "2": this
+voice, calmer — 0.4 and 0.5, a newsreader rather than a performer. A voice
+named "onyx-calm" is Onyx's reference read that way.
 """
 import json
 import os
@@ -25,12 +28,12 @@ import torch
 from chatterbox.tts import ChatterboxTTS
 
 refs, todo = sys.argv[1], json.load(open(sys.argv[2]))
-EXAG, CFG = float(os.environ.get("CB_EXAG", "0.7")), float(os.environ.get("CB_CFG", "0.3"))
+EXAG, CFG = float(os.environ.get("CB_EXAG", "0.4")), float(os.environ.get("CB_CFG", "0.5"))
 torch.manual_seed(7)
 model = ChatterboxTTS.from_pretrained(device="cpu")
 done = []
 for item in todo:
-    ref = os.path.join(refs, "ref-" + item["voice"].removeprefix("cb_") + ".wav")
+    ref = os.path.join(refs, "ref-" + item["voice"].removeprefix("cb_").split("-")[0] + ".wav")
     wav = model.generate(item["text"], audio_prompt_path=ref, exaggeration=EXAG, cfg_weight=CFG)
     samples = wav.squeeze().cpu().numpy().astype(np.float32)
     rate = model.sr

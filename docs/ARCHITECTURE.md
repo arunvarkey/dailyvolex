@@ -2711,6 +2711,13 @@ is built, tested when it is, and written up here when it lands.
     shot, right after the story's own photograph, barely moved, with
     "VIDEO · @whose" on it. No clip is no clip: nothing else changes.
 
+65. **The owner chose by ear: Onyx, read calmer (2026-12-20).** Of the
+    eight free voices of the bake-off, the owner chose "2": Chatterbox after
+    the Onyx reference, at exaggeration 0.4 and cfg 0.5 where it was 0.7 and
+    0.3 — a newsreader rather than a performer. VOICE is "onyx-calm", so the
+    Reels on offer are made again in it. The owner, of it: "but it still
+    sounds like ai".
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
