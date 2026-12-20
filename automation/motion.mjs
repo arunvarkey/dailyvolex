@@ -148,6 +148,13 @@ function find(edition, postId) {
    Reel off is cheap and still done everywhere. */
 export const remakeWanted = (edition, now, shown = new Set()) => shown.has(edition?.id) || freshEnough(edition, now);
 
+/* A new Reel is made only for a list that can still offer it: a fresh one,
+   and of the day's lists only the one the app shows. On 2026-12-20 four were
+   made for the morning list three hours after the evening list had taken its
+   place, and had to be carried by hand. */
+export const newWanted = (edition, now, regular = null) =>
+  freshEnough(edition, now) && !(edition?.kind === 'daily' && regular && regular !== edition.id);
+
 export async function plan(now = Date.now()) {
   const { held, posted } = await records();
   const off = [], make = [];
@@ -169,7 +176,7 @@ export async function plan(now = Date.now()) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
     // New Reels for new lists: yesterday's are looked at to be put right, not to be added to.
-    if (!freshEnough(edition, now)) continue;
+    if (!newWanted(edition, now, today?.regular?.id)) continue;
     const day = id.slice(0, 10);
     if (room[day] == null) room[day] = MOST_PER_DAY - await madeOn(day);
     for (const c of candidates(edition, { room: room[day], voice: VOICE })) {
@@ -486,7 +493,7 @@ async function makeAll(jobs, outDir) {
     if (!told.length) { say(`  ${j.post}: nothing to tell`); continue; }
     const pics = await picturesFor(edition, at.story, at.post, key, { told, desk: at.section.id });
     if (!pics.length) { say(`  ${j.post}: no picture to move`); continue; }
-    const view = { ...at.story, ours: told.join(' ') };
+    const view = { ...at.story, ours: told.join(' '), line: at.story.ours };
     ready.push({ ...j, ...at, edition, key, pics, view,
       open: edition.kind === 'breaking' ? join(WORK, `${key}-open.wav`) : null,
       told, parts: told.map((_, i) => join(WORK, `${key}-p${i}.wav`)) });

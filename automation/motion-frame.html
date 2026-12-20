@@ -227,12 +227,13 @@ function drawHead(t) {
   ctx.restore();
 }
 
+// Each number counts up by itself: "10–12" is two (lib/motion.mjs, figures).
 function fmt(target, p) {
-  const s = String(target), digits = s.replace(/[^\d.]/g, ''), num = parseFloat(digits);
-  const dec = (digits.split('.')[1] || '').length;
-  let v = (num * p).toFixed(dec);
-  if (/,/.test(s)) v = Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-  return s.replace(/[\d][\d,]*(?:\.\d+)?/, v);
+  return String(target).replace(/\d[\d,]*(?:\.\d+)?/g, m => {
+    const digits = m.replace(/,/g, ''), dec = (digits.split('.')[1] || '').length;
+    const v = (parseFloat(digits) * p).toFixed(dec);
+    return /,/.test(m) ? Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v;
+  });
 }
 
 /* The figure, in the first second, on a card over the picture: the words

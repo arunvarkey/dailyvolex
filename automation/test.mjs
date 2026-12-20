@@ -10450,6 +10450,34 @@ ok('and the word above the headline follows the desk',
       !MM.remakeWanted({ id: '2026-12-19-evening', builtAt: '2026-12-19T12:00:00Z', toppedAt: '2026-12-19T22:30:00Z' }, at10)
       && MM.remakeWanted({ id: '2026-12-20-midday', builtAt: '2026-12-20T07:02:00Z' }, at10)
       && MM.remakeWanted({ id: '2026-12-20-breaking-0300', builtAt: '2026-12-20T00:59:00Z' }, at10, new Set(['2026-12-20-breaking-0300'])));
+    /* 2026-12-20: four new Reels were made for the morning list after the evening list had taken its place. */
+    const at12 = Date.parse('2026-12-20T12:15:00Z');
+    ok('a new Reel is made only for a fresh list that can still offer it: of the day\'s lists, the one the app shows',
+      !MM.newWanted({ id: '2026-12-20', kind: 'daily', builtAt: '2026-12-20T05:00:00Z' }, at12, '2026-12-20-evening')
+      && MM.newWanted({ id: '2026-12-20-evening', kind: 'daily', builtAt: '2026-12-20T12:02:00Z' }, at12, '2026-12-20-evening')
+      && MM.newWanted({ id: '2026-12-20-breaking-1130', kind: 'breaking', builtAt: '2026-12-20T11:30:00Z' }, at12, '2026-12-20-evening')
+      && MM.newWanted({ id: '2026-12-20', kind: 'daily', builtAt: '2026-12-20T05:00:00Z' }, at12, null)
+      && !MM.newWanted({ id: '2026-12-19-evening', kind: 'daily', builtAt: '2026-12-19T12:00:00Z' }, at12, null));
+  }
+  {
+    /* 2026-12-20: the Surat fire's Reel opened on "10 Around / 12 fire tenders were", from the fourth sentence told. */
+    const MO = await import('./lib/motion.mjs');
+    const fig = t => JSON.stringify(MO.figures(t));
+    const surat = { display: 'Nine killed as fire breaks out at furniture warehouse in Surat',
+      line: 'Nine people were killed when a fire broke out at a furniture unit in Surat.',
+      ours: 'Nine people were killed when a fire broke out at a furniture unit in Surat. Around 10 to 12 fire tenders were rushed to the spot.' };
+    ok('a count written as a word is a figure, with what it counts — but not "one", and not a word count with nothing after it',
+      fig('Nine killed as fire breaks out at furniture warehouse in Surat') === '[{"n":"9","pre":"","label":"killed"}]'
+      && fig('One of the biggest confirmation votes') === '[]' && fig('the two.') === '[]'
+      && fig('China cancels ‘Dune: Part Three’ premiere and some screenings') === '[]'
+      && fig('Uncle, nephew among three shot dead in Vaishali') === '[{"n":"3","pre":"","label":"shot dead"}]'
+      && MO.figures('Four held in Pulwama; four grenades seized').length === 1, fig('Nine killed as fire breaks out at furniture warehouse in Surat'));
+    ok('"10 to 12" is one figure, "415 to 5" a vote of two, and a label does not end on "were"',
+      fig('Around 10 to 12 fire tenders were rushed') === '[{"n":"10–12","pre":"Around","label":"fire tenders"}]'
+      && JSON.stringify(MO.figures('overrode the veto by 415 to 5 votes').map(f => f.n)) === '["415","5"]', fig('Around 10 to 12 fire tenders were rushed'));
+    ok('the first second\'s figure is the headline\'s, or our own line\'s alone — never one from further down the story',
+      JSON.stringify(MO.hookOf(surat).map(n => n.n)) === '["9"]'
+      && MO.hookOf({ display: 'Fire breaks out at warehouse', line: 'A fire broke out at a warehouse.', ours: 'A fire broke out at a warehouse. Around 10 to 12 fire tenders were rushed.' }).length === 0);
   }
   {
     /* 2026-12-20, "I want more pictures in a reel": file pictures of who the voice names. */

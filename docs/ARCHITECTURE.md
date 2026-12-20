@@ -2798,6 +2798,23 @@ is built, tested when it is, and written up here when it lands.
     "spawnSync convert ENOENT": it has no ImageMagick. The card's photo is
     cut with ffmpeg now, in the carry and in revise.mjs's carry alike.
 
+73. **A Reel's first figure, and Reels made where nobody sees them
+    (2026-12-20).** The Surat fire's Reel opened on a card reading "10
+    Around / 12 fire tenders were", not the nine killed. The headline said
+    "Nine", a word, so it had no figure; the fall-back was meant to be our
+    own line, but the Reel's view puts the whole narration in story.ours,
+    and the fourth sentence's "Around 10 to 12 fire tenders" was taken.
+    Now the fall-back is our line alone (story.line); a count written as a
+    word is a figure (two to twenty and the tens — one only, and only in
+    lower case or opening a sentence, so "Dune: Part Three" is not); "10 to
+    12" is one figure, rising only, so "415 to 5" stays a vote; and a label
+    does not end on "were". Measured over the lists since the 18th: 13
+    stories gain a figure, every one of them right. The same hour, four new
+    Reels were made for the morning list three hours after the evening list
+    had taken its place, and had to be carried by hand. A new Reel is now
+    made only for a fresh list the app can still offer: of the day's lists,
+    the one data/today.json shows (motion.mjs, newWanted).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

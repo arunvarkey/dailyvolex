@@ -65,17 +65,42 @@ export function pieces(text) {
 /* The figures of a line, two at most, each with the words before and after
    it as they stand: "more than | 35 | years in prison". A year is not a
    figure, nor a word with a figure inside it ("G20", "9-year-old", "1-0"). */
+/* A count written as a word, as headlines often do ("Nine killed as fire
+   breaks out"): two to twenty, and the tens. Not "one", which mostly is not a
+   count ("one of the biggest"); and a word count only with words after it to
+   say what it counts. */
+const COUNTS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11,
+  twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19,
+  twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const DIGITS = /^[₹$£€]?\d[\d,]*(?:\.\d+)?%?$/u;
+// The end of a label that says nothing: "fire tenders were".
+const HANGING = new Set(['were', 'was', 'is', 'are', 'be', 'been', 'has', 'have', 'had', 'will', 'would']);
 export function figures(text) {
   const words = String(text || '').split(/\s+/).filter(Boolean), out = [];
+  let skip = -1;
   words.forEach((w, i) => {
-    if (out.length >= 2) return;
-    const n = bare(w);
-    if (!/^[₹$£€]?\d[\d,]*(?:\.\d+)?%?$/u.test(n) || /^(?:1[89]|20)\d{2}$/.test(n)) return;
+    if (out.length >= 2 || i <= skip) return;
+    let n = bare(w);
+    const word = COUNTS[n.toLowerCase()];
+    if (word) {
+      // One, and first: in lower case or opening a sentence, never in a title or a quote ("Dune: Part Three").
+      if (out.length || /[‘’'"“”]/u.test(w) || (i > 0 && !ENDS.test(words[i - 1]) && /^[A-Z]/.test(n))) return;
+      n = String(word);
+    } else if (!DIGITS.test(n) || /^(?:1[89]|20)\d{2}$/.test(n)) return;
     // Nor a day of a month ("on December 11", "Dec 20", "13 January"): 8 of the 145 in the kept lists were.
     if (MONTH.test(bare(words[i - 1] || '')) || MONTH.test(bare(words[i + 1] || ''))) return;
+    // "10 to 12 fire tenders" is one figure, not two (2026-12-20, the Surat fire's card read "10 Around / 12 fire tenders were").
+    let at = i;
+    // Going up only: "415 to 5" is a vote, two figures.
+    const upTo = bare(words[i + 2] || '');
+    if (!ENDS.test(w) && /^(?:to|or)$/i.test(words[i + 1] || '') && DIGITS.test(upTo)
+        && parseFloat(upTo.replace(/[^\d.]/g, '')) > parseFloat(n.replace(/[^\d.]/g, ''))) {
+      n = `${n}–${bare(words[i + 2])}`;
+      at = skip = i + 2;
+    }
     const label = [];
-    if (!ENDS.test(w)) {
-      for (let j = i + 1; j < words.length && label.length < 3; j++) {
+    if (!ENDS.test(words[at])) {
+      for (let j = at + 1; j < words.length && label.length < 3; j++) {
         const x = bare(words[j]);
         if (!x || /\d/.test(x)) break;
         // "years in prison": "in" or "of" only between two of its words.
@@ -83,8 +108,9 @@ export function figures(text) {
         label.push(x);
         if (ENDS.test(words[j])) break;
       }
-      while (label.length && STOP.has(label[label.length - 1].toLowerCase())) label.pop();
+      while (label.length && (STOP.has(label[label.length - 1].toLowerCase()) || HANGING.has(label[label.length - 1].toLowerCase()))) label.pop();
     }
+    if (word && !label.length) return;
     // The words before it only when they say how much ("more than 35"), or
     // when nothing after it says what it counts ("floods kill 11,").
     const pre = [];
@@ -158,10 +184,14 @@ export function narrationOf(story) {
   return out;
 }
 
-/* The figures for the first second: the headline's, or else our line's. */
+/* The figures for the first second: the headline's, or else our line's —
+   our own line alone (story.line, where the Reel's view puts the whole
+   narration in story.ours), never a figure from further down the story told
+   out of its place (2026-12-20, "Around 10 to 12 fire tenders" opened the
+   Surat fire's Reel instead of the nine killed). */
 export function hookOf(story) {
   const h = figures(story?.display || story?.headline);
-  return h.length ? h : figures(story?.ours);
+  return h.length ? h : figures(story?.line ?? story?.ours);
 }
 
 /* When everything happens, on the beat grid. */
