@@ -2675,6 +2675,18 @@ is built, tested when it is, and written up here when it lands.
     a moment ago, a "New in your list" pill waits at the top instead, and
     the list is redrawn when it is tapped or once the screen is left alone.
 
+62. **A voice better than the paid ones, chosen by ear (2026-12-20).** The
+    owner: "build something like eleven labs so our audio is better … some
+    project from github that have good stars … i am not going to pay". The
+    ElevenLabs path stays (lib/eleven_say.mjs) for a key, should there ever
+    be one; the voice used is chosen from free models whose licences let a
+    channel use them (Apache 2.0 or MIT), heard side by side: the bake-off
+    (.github/workflows/voice-bakeoff.yml, automation/lib/bakeoff_say.py)
+    reads the same lines with Chatterbox as now and calmer, Kokoro's British
+    and American men, Qwen3-TTS's presenters and a voice it makes from a
+    description of a news presenter, and VoxCPM2's, each on the builder's
+    CPU, into trial/voices/. No real person's voice is copied.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
