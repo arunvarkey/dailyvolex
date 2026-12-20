@@ -2528,6 +2528,25 @@ is built, tested when it is, and written up here when it lands.
     chosen for the stories that will have a Reel. A Reel whose telling has
     changed is made again (stale: narration); the form is 3.
 
+52. **File pictures of who the voice names (2026-12-20).** The owner: "I
+    want more pictures in a reel or we need to do something about it".
+    A story's newsrooms give one or two photographs of it, often one agency
+    frame. A newsroom's answer is the file picture, and so is ours
+    (lib/filepics.mjs): for each person or named body the narration names,
+    the picture its Wikipedia article leads with — found by the exact title,
+    never by a search; not a disambiguation page; only a person or a body
+    by the line Wikipedia describes it with (a city's article leads with its
+    skyline, a company's with its sign: stock pictures by another name);
+    never a flag, map, logo, seal or emblem; never a child. Names are asked
+    for only whole: two words or more, no figure, no abbreviation, no "of
+    the" run, no surname again — measured on the 19 December lists, which
+    offered "U.M", "Co", "13", "FIR", "Special" and "Kohli" after "Virat
+    Kohli". "Supreme Court" on the India desk is the Supreme Court of
+    India. Three at most, six pictures in a Reel in all. Each carries FILE
+    on it, so nobody takes it for a photograph of the day, and the Reel
+    cuts to it as its name is said (shotPlan: cuts on a name are placed
+    first; an ordinary cut gives way to one that is near). Form 4.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

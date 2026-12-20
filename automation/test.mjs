@@ -10330,6 +10330,41 @@ ok('and the word above the headline follows the desk',
     ok('the Reels job looks at today\'s lists and yesterday\'s — a late list is read after midnight',
       JSON.stringify(MM.listDays(Date.parse('2026-12-20T00:20:00Z'))) === '["2026-12-20","2026-12-19"]');
   }
+  {
+    /* 2026-12-20, "I want more pictures in a reel": file pictures of who the voice names. */
+    const FP = await import('./lib/filepics.mjs');
+    const asked = FP.titlesFor(['Shubman Gill and Virat Kohli hit centuries as India beat Sri Lanka in the ODI series.', 'Kohli followed suit with his 57th ODI ton.',
+      'The Supreme Court told the FIR officers in Mumbai U.M Co to explain, Judge Vinod Joshi of the Rouse Avenue Courts said on Friday.'], { desk: 'india' });
+    const titles = asked.map(a => a.title);
+    ok('file pictures are asked for by full names and named bodies only — no surname again, abbreviation, figure or "of the" run; the India desk\'s Supreme Court is India\'s',
+      titles.includes('Shubman Gill') && titles.includes('Virat Kohli') && titles.includes('Supreme Court of India')
+      && !titles.some(t => /^(?:Kohli|FIR|ODI|Friday|India)$|U\.M|of the|\d/.test(t)), JSON.stringify(titles));
+    const answer = { query: {
+      normalized: [], redirects: [{ from: 'Virat Kohli', to: 'Virat Kohli' }],
+      pages: [
+        { title: 'Shubman Gill', description: 'Indian cricketer (born 1999)', pageimage: 'Shubman_Gill_2023.jpg', thumbnail: { source: 'https://upload.wikimedia.org/a/Gill.jpg', width: 1200, height: 1600 } },
+        { title: 'Virat Kohli', description: 'Indian cricketer', pageimage: 'Virat_Kohli.jpg', thumbnail: { source: 'https://upload.wikimedia.org/a/Kohli.jpg', width: 500, height: 600 } },
+        { title: 'Sri Lanka', description: 'Island country in South Asia', pageimage: 'Flag_of_Sri_Lanka.svg', thumbnail: { source: 'https://upload.wikimedia.org/a/flag.png', width: 1600, height: 800 } },
+        { title: 'Supreme Court of India', description: 'Highest judicial authority in India', pageimage: 'Supreme_Court_of_India_01.jpg', thumbnail: { source: 'https://upload.wikimedia.org/a/sc.jpg', width: 1600, height: 1000 } },
+        { title: 'Mumbai', description: 'Capital city of Maharashtra, India', pageimage: 'Mumbai_skyline.jpg', thumbnail: { source: 'https://upload.wikimedia.org/a/mumbai.jpg', width: 1600, height: 900 } },
+        { title: 'Gill', pageprops: { disambiguation: '' }, pageimage: 'x.jpg', thumbnail: { source: 'https://upload.wikimedia.org/a/x.jpg', width: 1600, height: 900 } },
+        { title: 'Polymarket', description: 'Prediction market company', pageimage: 'Polymarket_logo.png', thumbnail: { source: 'https://upload.wikimedia.org/a/pm.png', width: 1600, height: 900 } },
+      ] } };
+    const got = FP.filePictures([...asked, { title: 'Sri Lanka', name: 'Sri Lanka' }, { title: 'Mumbai', name: 'Mumbai' }, { title: 'Gill', name: 'Gill' }, { title: 'Polymarket', name: 'Polymarket' }], answer);
+    ok('of Wikipedia\'s answer, a person or a named body that leads with a big enough photograph — never a flag, a city\'s skyline, a logo or a disambiguation page',
+      JSON.stringify(got.map(g => g.title)) === '["Shubman Gill","Supreme Court of India"]' && got.length <= FP.MOST_FILE
+      && /prop=pageimages%7Cpageprops%7Cdescription/.test(FP.wikiQuery(['A'])), JSON.stringify(got.map(g => g.title)));
+    const parts = ['Japan approved a five-year plan with 66.3 trillion yen in military spending, a 54% rise.', 'Japan overhauled its national security strategy on Friday, the government announced.',
+      'On Friday, Prime Minister Sanae Takaichi said it came from a strong sense of crisis.', 'Takaichi told reporters Japan had not changed its basic stance on the three principles.']
+      .map(t => ({ text: t, seconds: t.split(' ').length / 2.6 }));
+    const vf = MO.voicedTimeline({ display: 'Japan approves', ours: parts.map(p => p.text).join(' ') }, { parts, close: 2.6, pictures: [{}, {}, { name: 'Sanae Takaichi' }] });
+    const named = vf.captions.find(c => c.words.some(w => /Takaichi/.test(w)));
+    const atName = vf.cuts.find(c => c.pic === 2);
+    ok('the Reel cuts to a file picture as the voice says the name, not before',
+      atName && atName.at === named.at && !vf.cuts.some(c => c.pic === 2 && c.at < named.at), JSON.stringify(vf.cuts));
+    ok('a file picture says FILE on it', /S\.files \|\| \[\]\)\[top\.pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
+      && JSON.stringify(MO.spec({ display: 'x' }, { photo: 'a', photos: ['a', 'b'], files: [false, true] }).files) === '[false,true]');
+  }
   const MD = await import('./lib/mood.mjs');
   const moods = [
     ['Ecuador floods kill 11, 12 missing amid El Nino storms', 'world', 'grief'],

@@ -44,9 +44,11 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate } from './lib/edition.mjs';
 import { candidates, stale, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
+  distinctPictures, samePhoto, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
+import { titlesFor, wikiQuery, filePictures } from './lib/filepics.mjs';
+import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
 import { downloadImage } from './lib/imagery.mjs';
@@ -175,7 +177,7 @@ const MARKED = /watermark|l_text:|overlay-/i;    // a newsroom's or a photograph
    same list, nothing with a mark asked for in its address, nothing small, and
    the same photograph only once however many newsrooms used it (lib/motion.mjs,
    distinctPictures). */
-async function picturesFor(edition, story, post, key) {
+async function picturesFor(edition, story, post, key, { told = [], desk = '' } = {}) {
   const dir = join(WORK, 'pics');
   await mkdir(dir, { recursive: true });
   const found = [];
@@ -228,7 +230,33 @@ async function picturesFor(edition, story, post, key) {
       } catch { /* the next size, or the next picture */ }
     }
   }
-  return distinctPictures(found);
+  const kept = distinctPictures(found);
+
+  /* File pictures of who and where the voice names (lib/filepics.mjs), to
+     six in all — each marked FILE, each cut to as its name is said. */
+  const asked = titlesFor(told, { desk });
+  if (!asked.length || kept.length >= MOST_IN_REEL) return kept;
+  let answer = null;
+  try {
+    const r = await fetch(wikiQuery(asked.slice(0, 20).map(a => a.title)), { headers: { 'user-agent': BOT_AGENT }, signal: AbortSignal.timeout(20000) });
+    if (r.ok) answer = await r.json();
+  } catch { /* none, then */ }
+  let k = 0;
+  for (const f of filePictures(asked, answer)) {
+    if (kept.length >= MOST_IN_REEL) break;
+    if (passed.has(f.url)) continue;
+    const raw = join(dir, `${key}-f${k}.raw`), out = join(dir, `${key}-f${k}.jpg`);
+    k++;
+    try {
+      const { bytes } = await downloadImage(f.url, raw, {});
+      if (bytes < 12_000 || !normalise(raw, out)) continue;
+    } catch { continue; }
+    const pic = { path: out, url: f.url, pageUrl: `https://en.wikipedia.org/wiki/${encodeURIComponent(f.title.replace(/ /g, '_'))}`,
+      ...sizeOf(out), hash: hashOf(out), middle: hashOf(out, true), file: true, name: f.name };
+    if (!pic.hash || kept.some(x => samePhoto(x, pic))) continue;
+    kept.push(pic);
+  }
+  return kept;
 }
 
 /* ---- the sound ---- */
@@ -340,11 +368,11 @@ async function makeAll(jobs, outDir) {
     const at = edition && find(edition, j.post);
     if (!at?.story || at.story.withdrawn) { say(`  ${j.edition} ${j.post}: no longer on offer`); continue; }
     const key = `${j.edition}-${j.post}`;
-    const pics = await picturesFor(edition, at.story, at.post, key);
-    if (!pics.length) { say(`  ${j.post}: no picture to move`); continue; }
     // What the voice tells, a sentence at a time (lib/motion.mjs, narrationOf).
     const told = narrationOf(at.story);
     if (!told.length) { say(`  ${j.post}: nothing to tell`); continue; }
+    const pics = await picturesFor(edition, at.story, at.post, key, { told, desk: at.section.id });
+    if (!pics.length) { say(`  ${j.post}: no picture to move`); continue; }
     const view = { ...at.story, ours: told.join(' ') };
     ready.push({ ...j, ...at, edition, key, pics, view,
       open: edition.kind === 'breaking' ? join(WORK, `${key}-open.wav`) : null,
@@ -363,7 +391,8 @@ async function makeAll(jobs, outDir) {
   try {
     for (const r of ready) {
       try {
-        const tl = voicedTimeline(r.view, { open: r.open ? secs[r.open] || 0 : 0, close: secs[close] || 0, pictures: r.pics.length,
+        const tl = voicedTimeline(r.view, { open: r.open ? secs[r.open] || 0 : 0, close: secs[close] || 0,
+          pictures: r.pics.map(p => ({ name: p.file ? p.name : null })),
           parts: r.told.map((text, i) => ({ text, seconds: secs[r.parts[i]] || 0 })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
@@ -371,7 +400,7 @@ async function makeAll(jobs, outDir) {
         await mix({ open: r.open, parts: r.parts, close, tl, variant, into: audio, key: r.key });
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
-        const s = specOf(r.view, { desk, photo: web[0], photos: web, timeline: tl });
+        const s = specOf(r.view, { desk, photo: web[0], photos: web, files: r.pics.map(p => !!p.file), timeline: tl });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio });
@@ -380,7 +409,7 @@ async function makeAll(jobs, outDir) {
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
                     voice: VOICE, form: FORM, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
-                    pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl })) },
+                    pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.file ? { file: true, name: p.name } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}`);
       } catch (e) { say(`  ${r.post.id}: not made — ${e.message}`); }
@@ -500,7 +529,7 @@ export async function main() {
     const out = join(ROOT, 'trial/voice');
     await mkdir(out, { recursive: true });
     const made = await makeAll(jobs, r => ({ root: out, film: join(out, `${r.key}-${VOICE}.mp4`), cover: join(out, `${r.key}-${VOICE}.jpg`) }));
-    const lines = made.map(m => `- ${basename(m.film)} — “${m.story}”: voice ${VOICE}, mood ${m.mood}, music: our ${m.music}, told in ${m.motion.narration.split(/(?<=[.!?]["”’']?)\s+/).length} sentences, ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${m.motion.pictures.map((x, i) => `\n  - picture ${i}: ${x.url}`).join('')}`);
+    const lines = made.map(m => `- ${basename(m.film)} — “${m.story}”: voice ${VOICE}, mood ${m.mood}, music: our ${m.music}, told in ${m.motion.narration.split(/(?<=[.!?]["”’']?)\s+/).length} sentences, ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${m.motion.pictures.map((x, i) => `\n  - picture ${i}${x.file ? ` (FILE: ${x.name})` : ''}: ${x.url}`).join('')}`);
     await writeFile(join(out, 'NOTE.md'), `# A trial — not on offer, cannot be posted\n\n${lines.join('\n')}\n`);
     lines.forEach(l => say(l));
     return;

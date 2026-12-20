@@ -195,7 +195,7 @@ export function timeline(story) {
 export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
 export const SIGN_OFF = "That's the latest. Follow Daily Volex for more.";
-export const FORM = 3;                  // 2: the open and close; 3: told in sentences (narrationOf). Another form is made again
+export const FORM = 4;                  // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures. Another form is made again
 export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1 }) {
   const nums = hookOf(story);
   const hookEnd = nums.length ? 2.4 : 1.8;
@@ -241,14 +241,44 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
 export const SHOT = 3.2, SHOT_ONE = 4.4, SHOT_LEAST = 2.2;
 const MOVES = ['in', 'across', 'out', 'rise', 'back'];
 export function shotPlan(tl, pictures = 1) {
-  const n = Math.max(1, Math.floor(pictures) || 1), aim = n > 1 ? SHOT : SHOT_ONE;
+  const list = Array.isArray(pictures) ? (pictures.length ? pictures : [{}]) : Array.from({ length: Math.max(1, Math.floor(pictures) || 1) }, () => ({}));
+  const n = list.length, aim = n > 1 ? SHOT : SHOT_ONE;
+  /* A file picture of someone (lib/filepics.mjs) waits for its name: the
+     first caption with the name's last word in it is when the voice says it. */
+  const clean = w => String(w).replace(/[^\p{L}\p{N}-]/gu, '');
+  const said = list.map(p => {
+    if (!p?.name) return null;
+    const last = clean(String(p.name).split(/\s+/).pop());
+    const c = (tl.captions || []).find(k => k.words.some(w => clean(w) === last));
+    return c ? c.at : null;
+  });
+  const shown = new Set([0]);
+  const waiting = list.map((_, i) => i).filter(i => i && said[i] == null);
+  const pick = (at, now) => {
+    const due = list.map((_, i) => i).filter(i => !shown.has(i) && said[i] != null && said[i] <= at + 1e-6);
+    if (due.length) return due.sort((x, y) => said[x] - said[y])[0];
+    if (waiting.length) return waiting.shift();
+    // Everything due has been seen: back to one already shown, not the one on screen.
+    const seen = [...shown].sort((x, y) => x - y), k = seen.indexOf(now);
+    return seen.length > 1 ? seen[(k + 1) % seen.length] : now;
+  };
   const cuts = [{ at: 0, pic: 0, move: 'in' }];
-  const push = at => cuts.push({ at: r3(at), pic: cuts.length % n, move: MOVES[cuts.length % MOVES.length] });
+  const push = at => {
+    const pic = pick(at, cuts[cuts.length - 1].pic);
+    shown.add(pic);
+    cuts.push({ at: r3(at), pic, move: MOVES[cuts.length % MOVES.length] });
+  };
+  // The cuts on a name are kept first; an ordinary cut gives way to one that is near.
+  const fixed = [...new Set(said.filter(at => at != null && at >= tl.hookEnd + SHOT_LEAST && tl.endAt - at >= SHOT_LEAST))].sort((x, y) => x - y);
   if (tl.endAt - tl.hookEnd >= SHOT_LEAST) push(tl.hookEnd);
   for (const c of tl.captions || []) {
     const last = cuts[cuts.length - 1].at;
+    if (tl.endAt - c.at < SHOT_LEAST || c.at - last < SHOT_LEAST - 1e-9) continue;
+    if (fixed.includes(c.at)) { push(c.at); continue; }
+    const next = fixed.find(f => f > c.at);
+    if (next != null && next - c.at < SHOT_LEAST) continue;
     // A caption a breath early is as good: cuts land on a caption, and they come every second or two.
-    if (c.at - last >= aim - 0.25 && tl.endAt - c.at >= SHOT_LEAST) push(c.at);
+    if (c.at - last >= aim - 0.25) push(c.at);
   }
   return cuts;
 }
@@ -296,7 +326,7 @@ export function isVideoPage(url) {
    the frame, not one already kept — by its name, or by its look whole or in
    its middle square (a crop of the same frame) — four at most. Each is {url,
    width, height, hash, middle}. Pure. */
-export const MOST_PICTURES = 4, LEAST_EDGE = 700;
+export const MOST_PICTURES = 4, LEAST_EDGE = 700, MOST_IN_REEL = 6;   // the newsrooms' four, and file pictures to six
 export function samePhoto(a, b) {
   if (a.url === b.url) return true;
   const na = photoName(a.url), nb = photoName(b.url);
@@ -376,12 +406,12 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
 }
 
 /* What the page is told to draw. */
-export function spec(story, { desk, photo, photos = null, timeline: tl = null }) {
+export function spec(story, { desk, photo, photos = null, files = null, timeline: tl = null }) {
   const nums = hookOf(story);
   return {
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
-    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], focusY: 0.42,
+    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], focusY: 0.42,
     timeline: tl || timeline(story),
   };
 }

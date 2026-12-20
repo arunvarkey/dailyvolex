@@ -68,13 +68,13 @@ function shot3(t) {
    frame, so the loop is seamless. */
 const XF = 0.2;
 function framing(cut, p) {
-  const f = S.focusY ?? 0.42, e = easeIO(p), img = IMGS[cut.pic % IMGS.length];
+  const f = S.focusY ?? 0.42, e = easeIO(p), img = IMGS[cut.pic % IMGS.length], pic = cut.pic % IMGS.length;
   switch (cut.move) {
-    case 'across': return { img, zoom: 1.16, fx: 0.15 + 0.7 * e, fy: f };
-    case 'out': return { img, zoom: 1.22 - 0.18 * e, fx: 0.5, fy: 0.3 + (f - 0.3) * e };
-    case 'rise': return { img, zoom: 1.14, fx: 0.5, fy: 0.7 - 0.4 * e };
-    case 'back': return { img, zoom: 1.16, fx: 0.85 - 0.7 * e, fy: f };
-    default: return { img, zoom: 1.0 + 0.12 * e, fx: 0.5, fy: f };
+    case 'across': return { img, pic, zoom: 1.16, fx: 0.15 + 0.7 * e, fy: f };
+    case 'out': return { img, pic, zoom: 1.22 - 0.18 * e, fx: 0.5, fy: 0.3 + (f - 0.3) * e };
+    case 'rise': return { img, pic, zoom: 1.14, fx: 0.5, fy: 0.7 - 0.4 * e };
+    case 'back': return { img, pic, zoom: 1.16, fx: 0.85 - 0.7 * e, fy: f };
+    default: return { img, pic, zoom: 1.0 + 0.12 * e, fx: 0.5, fy: f };
   }
 }
 function shots(t) {
@@ -101,6 +101,16 @@ function drawPhoto(t) {
   ctx.restore();
   ctx.save(); ctx.beginPath(); ctx.rect(0, PHOTO_Y, W, PHOTO_H); ctx.clip();
   for (const l of layers) { ctx.globalAlpha = clamp(l.a); cover(l.img, 0, PHOTO_Y, W, PHOTO_H, l.zoom, l.fx, l.fy); }
+  /* A file picture says so (lib/filepics.mjs): the person or place named,
+     not a photograph of the day. */
+  const top = layers[layers.length - 1];
+  if (top.pic != null && (S.files || [])[top.pic]) {
+    ctx.globalAlpha = clamp(top.a);
+    ctx.font = `600 28px ${MONO}`;
+    const w = ctx.measureText('FILE').width + 36;
+    ctx.fillStyle = 'rgba(22,19,15,0.62)'; round(W - PAD - w, PHOTO_Y + 28, w, 46, 8); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText('FILE', W - PAD - w + 18, PHOTO_Y + 61);
+  }
   ctx.restore();
   ctx.fillStyle = RUST; ctx.fillRect(0, PHOTO_Y - 8, W, 8);
 }

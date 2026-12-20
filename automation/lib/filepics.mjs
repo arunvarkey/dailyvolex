@@ -1,0 +1,103 @@
+/* File pictures for a moving Reel: the people and places its voice names.
+ *
+ * The owner, 2026-12-20: "I want more pictures in a reel or we need to do
+ * something about it". A story's newsrooms give one or two photographs of
+ * it, often the same agency frame. A newsroom's answer is the file picture:
+ * the minister who spoke, the court that ruled, the player who scored. So
+ * for each name the voice says — a person, an institution, a place — the
+ * picture its Wikipedia article leads with, found by the article's exact
+ * title (never a search: words are not the story — lib/imagery.mjs says what
+ * a search put on cards), and only when the article is the thing itself:
+ * not a disambiguation page, and not a flag, a map, a logo, a seal or an
+ * emblem — those are what a country's or a party's article leads with, and
+ * none is a picture. Each is shown with FILE on it, so nobody takes it for
+ * a photograph of the day (lib/motion.mjs cuts to it as its name is said).
+ *
+ * Pure: what to ask for, and what to keep of the answer. motion.mjs asks.
+ */
+
+import { namesIn, aChild } from './tags.mjs';
+
+export const MOST_FILE = 3;
+export const WIKI_API = 'https://en.wikipedia.org/w/api.php';
+
+/* A name the story says, as Wikipedia titles the thing it means. "Supreme
+   Court" on the India desk is the Supreme Court of India; a bare
+   institution's name elsewhere is too many things to look up. */
+const INSTITUTIONS = {
+  india: {
+    'Supreme Court': 'Supreme Court of India', 'Election Commission': 'Election Commission of India',
+    'Parliament': 'Parliament of India', 'Reserve Bank': 'Reserve Bank of India', 'RBI': 'Reserve Bank of India',
+    'Lok Sabha': 'Lok Sabha', 'Rajya Sabha': 'Rajya Sabha', 'High Court': null, 'Cabinet': null,
+  },
+};
+const GENERIC = /^(?:Supreme Court|High Court|Court|Parliament|Cabinet|Government|Police|Army|Ministry|Department|Commission|Council|Assembly|Senate|Congress|President|Prime Minister|Minister|Board|Committee|Agency|Office|University|Hospital|Airport|Station|Friday|Saturday|Sunday|Monday|Tuesday|Wednesday|Thursday|January|February|March|April|May|June|July|August|September|October|November|December)$/;
+
+/* Only a name that can be one person or one body: two words or more (a
+   surname alone is many people; "Kohli" after "Virat Kohli" is him again),
+   no figure in it, not an abbreviation ("FIR", "ODI", "ACJM"), not a run
+   of words with "of the" in it ("Vinod Joshi of the Rouse Avenue Courts"),
+   and not a child (lib/tags.mjs). Measured on the 19 December lists: these
+   took "U.M", "Co", "13", "FIR", "Special" and the repeated surnames out. */
+const shaped = name => /\s/.test(name) && !/\d/.test(name) && !/\bof the\b/i.test(name) && name.split(/\s+/).length <= 4
+  && !name.split(/\s+/).some(w => /\.[A-Za-z]/.test(w)) && !name.split(/\s+/).every(w => /^[A-Z.]{1,6}$/.test(w));
+export function titlesFor(sentences, { desk = '' } = {}) {
+  const text = (sentences || []).join(' ');
+  const out = [];
+  for (const s of sentences || []) {
+    for (const name of namesIn(s, text)) {
+      const mapped = INSTITUTIONS[desk]?.[name];
+      if (mapped === null || aChild(name, text)) continue;
+      const title = mapped || (GENERIC.test(name) || !shaped(name) ? null : name);
+      // The end of a name already asked for is that person again ("Van Dyke" after "Gannon Ken Van Dyke").
+      if (!title || out.some(o => o.title === title || o.title.endsWith(` ${title}`))) continue;
+      out.push({ title, name, body: !!mapped });
+    }
+  }
+  return out;
+}
+
+/* The address to ask Wikipedia for the lead pictures of these titles. */
+export function wikiQuery(titles) {
+  const q = new URLSearchParams({
+    action: 'query', format: 'json', formatversion: '2', redirects: '1',
+    prop: 'pageimages|pageprops|description', piprop: 'thumbnail|name', pithumbsize: '1600', ppprop: 'disambiguation',
+    titles: titles.join('|'),
+  });
+  return `${WIKI_API}?${q}`;
+}
+
+/* Not a picture of anything that happens: a flag, a map, a logo, a seal, an
+   emblem, a coat of arms, a signature, a diagram — or a drawing. */
+const NOT_A_PICTURE = /(?:^|[_\s(-])(?:flag|map|maps|locator|location|logo|seal|emblem|coat[_\s]of[_\s]arms|insignia|signature|diagram|chart|graph|icon|symbol|badge|crest|banner)(?:[_\s).-]|$)|\.svg$|\.gif$/i;
+
+const WHO = /\b(?:born|politician|minister|president|leader|judge|justice|jurist|lawyer|activist|journalist|actor|actress|singer|film ?maker|director|businessman|businesswoman|entrepreneur|executive|economist|scientist|cricketer|footballer|player|athlete|boxer|wrestler|coach|captain|general|officer|diplomat|ambassador|monarch|king|queen|prince|princess|chairman|chairperson|founder|explorer|author|writer|court|parliament|legislature|legislative|judicial|commission|central bank|assembly|senate)\b/i;
+const WHERE = /\b(?:city|town|village|country|district|river|island|region|capital|municipality|province|county|neighbourhood|suburb|mountain|lake|company|corporation|brand|website|newspaper|magazine|television channel|political party)\b/i;
+
+/* What to keep of Wikipedia's answer: for each title asked, in the order
+   asked, the thumbnail of its lead picture — when the page exists, is not a
+   disambiguation page, is a person or a named body, leads with a
+   photograph, and that photograph is big enough to fill the frame. Returns [{title, name, url, file, width}]. */
+export function filePictures(asked, answer, { least = 700 } = {}) {
+  const pages = answer?.query?.pages || [];
+  const redirect = new Map((answer?.query?.redirects || []).map(r => [r.from, r.to]));
+  const normal = new Map((answer?.query?.normalized || []).map(r => [r.from, r.to]));
+  const out = [];
+  for (const a of asked) {
+    const t0 = normal.get(a.title) || a.title, t = redirect.get(t0) || t0;
+    const p = pages.find(x => x.title === t);
+    if (!p || p.missing || p.invalid || p.pageprops?.disambiguation !== undefined) continue;
+    const name = p.pageimage || '', thumb = p.thumbnail;
+    if (!thumb?.source || !name || NOT_A_PICTURE.test(name)) continue;
+    if (Math.max(thumb.width || 0, thumb.height || 0) < least) continue;
+    /* A person, or a court, a parliament, a commission — by the line
+       Wikipedia describes the article with. Not a place: a city's article
+       leads with its skyline, and a skyline under a story is a stock
+       picture. Not a company: its picture is its product or its sign. */
+    if (!a.body && (!WHO.test(p.description || '') || WHERE.test(p.description || ''))) continue;
+    if (out.some(o => o.url === thumb.source)) continue;
+    out.push({ title: t, name: a.name, url: thumb.source, file: name, width: thumb.width, height: thumb.height });
+    if (out.length >= MOST_FILE) break;
+  }
+  return out;
+}
