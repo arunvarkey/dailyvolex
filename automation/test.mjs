@@ -10375,7 +10375,7 @@ ok('and the word above the headline follows the desk',
       !why.some(w => /Virat Kohli/.test(w)) && gal.length === 1 && gal[0].title === 'Supreme Court of India' && pick?.url === 'https://u/sc1600.jpg'
       && /l\.img\.height > l\.img\.width \* 0\.9/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8')), JSON.stringify({ why, pick }));
     ok('a file picture of a person carries a strap with their name and who they are',
-      /S\.straps \|\| \[\]\)\[top\.pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
+      /t < TL\.endAt && top\.pic != null && \(S\.straps \|\| \[\]\)\[top\.pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
       && JSON.stringify(MO.spec({ display: 'x' }, { photo: 'a', straps: [null, { name: 'Shubman Gill', role: 'Indian cricketer' }] }).straps[1]) === '{"name":"Shubman Gill","role":"Indian cricketer"}');
     ok('a file picture says FILE on it', /S\.files \|\| \[\]\)\[top\.pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
       && JSON.stringify(MO.spec({ display: 'x' }, { photo: 'a', photos: ['a', 'b'], files: [false, true] }).files) === '[false,true]');

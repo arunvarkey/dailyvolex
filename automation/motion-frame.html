@@ -127,7 +127,8 @@ function drawPhoto(t) {
   }
   /* Who it is, as a newsroom's strap: the name, and the line under it —
      sliding in at the foot of the picture as the cut lands, never over its middle. */
-  const strap = top.pic != null && (S.straps || [])[top.pic];
+  // Gone by the end card: it is the story's close, not the person's.
+  const strap = t < TL.endAt && top.pic != null && (S.straps || [])[top.pic];
   if (strap) {
     const cut = (TL.cuts || []).filter(c => c.at <= t + 1e-6).pop();
     const k = easeOut((t - (cut ? cut.at : 0) - 0.15) / 0.35);
