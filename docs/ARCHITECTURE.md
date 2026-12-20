@@ -2650,6 +2650,21 @@ is built, tested when it is, and written up here when it lands.
     writes itself in, a rule draws under it, then the follow. FORM 6 makes
     the Reels on offer again in it.
 
+60. **The voice is ElevenLabs once the owner's key is saved (2026-12-20).**
+    The owner: "the audio has to improve it clearly looks like ai … improve
+    it to eleven labs". Onyx is Chatterbox reading after a reference that is
+    itself a model's voice, on a CPU; it sounds like what it is.
+    lib/eleven_say.mjs says the same lines in an ElevenLabs voice (Daniel, a
+    British news presenter's voice, looked up by name in the account's own
+    list; eleven_multilingual_v2, steady settings), each sentence with the
+    Reel's sentences either side of it as context so it is read as one
+    story. The key is the GitHub secret ELEVENLABS_API_KEY, which the owner
+    saves themselves; motion.yml reads only whether it is there (DV_VOICE),
+    and gives the key to the one step that says the lines. If ElevenLabs
+    cannot say them (no credits, the key taken back), the same run makes them
+    in Onyx: a Reel rather than none, made again in ElevenLabs once that
+    works, because a Reel in another voice than VOICE is stale.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

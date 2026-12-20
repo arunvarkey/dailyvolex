@@ -298,12 +298,16 @@ ok('moving Reels are made by their own job, started by a push that changes a lis
   return !!doc && paths.includes('data/editions/**/edition.json') && 'workflow_dispatch' in on
     && doc.concurrency?.group === 'dailyvolex-motion' && doc.concurrency['cancel-in-progress'] === false;
 })());
-ok('the job plans first, and fetches the voice only when there is a Reel to make', (() => {
+ok('the job plans first, and fetches a voice only when there is a Reel to make', (() => {
   const steps = docs['motion.yml']?.jobs?.motion?.steps || [];
   const plan = steps.findIndex(x => /motion\.mjs --plan/.test(x.run || ''));
-  const setup = steps.find(x => /voice-setup\.sh/.test(x.run || '')), make = steps.find(x => /motion\.mjs --make/.test(x.run || ''));
-  return plan >= 0 && plan < steps.indexOf(setup) && setup.if === "steps.plan.outputs.make == 'yes'"
-    && make.if === "steps.plan.outputs.make == 'yes'" && make.env?.DV_SAY && make.env?.DV_NET === '1';
+  const makes = steps.filter(x => /motion\.mjs --make/.test(x.run || ''));
+  const onyx = makes.find(x => /voice-setup\.sh/.test(x.run || '')), eleven = makes.find(x => /eleven_say/.test(x.env?.DV_SAY || ''));
+  return plan >= 0 && makes.length === 2 && !!onyx && !!eleven
+    && makes.every(x => steps.indexOf(x) > plan && String(x.if || '').startsWith("steps.plan.outputs.make == 'yes'") && x.env?.DV_SAY && x.env?.DV_NET === '1')
+    // Onyx when there is no ElevenLabs key, or when ElevenLabs could not say them: a Reel rather than none.
+    && /env\.DV_VOICE == 'onyx'/.test(onyx.if) && /steps\.eleven\.outcome == 'failure'/.test(onyx.if)
+    && eleven.id === 'eleven' && eleven['continue-on-error'] === true && steps.indexOf(eleven) < steps.indexOf(onyx);
 })());
 ok('each Reel is put into the newest copy of its list: main fetched again just before, every time it tries', (() => {
   const steps = docs['motion.yml']?.jobs?.motion?.steps || [];
@@ -312,9 +316,17 @@ ok('each Reel is put into the newest copy of its list: main fetched again just b
   return !!st && /for i in/.test(run) && run.indexOf('git reset -q --hard origin/main') < run.indexOf('motion.mjs --attach')
     && run.indexOf('git fetch') < run.indexOf('git reset') && /git commit -q -m "Moving Reel/.test(run) && !/--force|-f\b/.test(run);
 })());
-ok('the moving Reels job and its trial hold no key and post nothing; the build and the watch no longer make them', (() => {
+ok('the moving Reels job and its trial hold no key but the voice\'s, given to the step that says the lines, and post nothing; the build and the watch no longer make them', (() => {
   const both = JSON.stringify(docs['motion.yml']) + JSON.stringify(docs['probe-voice.yml']);
-  return !/publish\.mjs|approve|IG_|FB_|THREADS_|X_BEARER|secrets\./.test(both)
+  const named = [...both.matchAll(/secrets\.([A-Z_]+)/g)].map(m => m[1]);
+  const handed = wf => (docs[wf]?.jobs ? Object.values(docs[wf].jobs) : []).flatMap(j => j.steps || [])
+    .filter(st => /secrets\.ELEVENLABS_API_KEY/.test(JSON.stringify(st.env || {})));
+  const jobEnv = wf => JSON.stringify(Object.values(docs[wf]?.jobs || {}).map(j => j.env || {}));
+  return !/publish\.mjs|approve|IG_|FB_|THREADS_|X_BEARER/.test(both)
+    && named.length > 0 && named.every(n => n === 'ELEVENLABS_API_KEY')
+    && handed('motion.yml').length === 1 && /eleven_say/.test(handed('motion.yml')[0].env.DV_SAY)
+    // The job knows only whether there is a key, never the key.
+    && !/ELEVENLABS_API_KEY\s*}}/.test(jobEnv('motion.yml')) && /secrets\.ELEVENLABS_API_KEY != ''/.test(jobEnv('motion.yml'))
     && !/motion\.mjs/.test(JSON.stringify(docs['daily.yml'])) && !/motion\.mjs/.test(JSON.stringify(docs['watch.yml']));
 })());
 /* The watch runs every fifteen minutes. If it could reach the account

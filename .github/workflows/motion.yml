@@ -34,6 +34,12 @@ jobs:
   motion:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # The voice: ElevenLabs when the owner has saved a key for it (the secret
+    # ELEVENLABS_API_KEY; the owner, 2026-12-20: "improve it to eleven labs"),
+    # else Onyx. Only whether there is a key is read here; the key itself is
+    # given to the one step that says the lines.
+    env:
+      DV_VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && 'eleven-daniel' || 'onyx' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,16 +59,33 @@ jobs:
             work/voice
           key: motion-v1-${{ hashFiles('automation/voice-setup.sh') }}
           restore-keys: motion-v1-
-      - name: ffmpeg and the voice
-        if: steps.plan.outputs.make == 'yes'
-        run: automation/voice-setup.sh
-      - name: Make them
-        if: steps.plan.outputs.make == 'yes'
-        timeout-minutes: 30
+      - name: Make them in the ElevenLabs voice
+        id: eleven
+        if: steps.plan.outputs.make == 'yes' && env.DV_VOICE != 'onyx'
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          DV_SAY: node automation/lib/eleven_say.mjs
+          DV_NET: '1'
+        run: |
+          if ! ffmpeg -version >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          node automation/motion.mjs --make
+      # Onyx: when there is no ElevenLabs key, or ElevenLabs could not say
+      # them (no credits left, the key taken back) — a Reel in Onyx rather
+      # than none; it is made again in the ElevenLabs voice once that works.
+      - name: Make them in Onyx
+        if: steps.plan.outputs.make == 'yes' && (env.DV_VOICE == 'onyx' || steps.eleven.outcome == 'failure')
+        timeout-minutes: 35
         env:
           DV_SAY: python3 automation/lib/chatterbox_say.py work/voice
           DV_NET: '1'
-        run: node automation/motion.mjs --make
+        run: |
+          automation/voice-setup.sh
+          DV_VOICE=onyx node automation/motion.mjs --make
       - name: Put them in the newest lists
         if: steps.plan.outputs.work == 'yes'
         run: |

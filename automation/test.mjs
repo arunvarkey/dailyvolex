@@ -10307,6 +10307,21 @@ ok('and the word above the headline follows the desk',
     && lens.every(l => l >= MO.SHOT_LEAST - 1e-9) && vt3.shots.length === vt3.cuts.length
     && new Set(vt3.cuts.map(c => c.move)).size >= 3, JSON.stringify(vt3.cuts));
   const vt1 = MO.voicedTimeline(story, { line: 14, close: 2.6, pictures: 1 });
+  /* 2026-12-20: "the audio has to improve it clearly looks like ai … improve it to eleven labs". */
+  {
+    const EL = await import('./lib/eleven_say.mjs');
+    const todo = [{ text: 'Breaking news.', out: 'work/motion/2026-12-20-india-8-open.wav' },
+      { text: 'One.', out: 'work/motion/2026-12-20-india-8-p0.wav' }, { text: 'Two.', out: 'work/motion/2026-12-20-india-8-p1.wav' },
+      { text: 'Other.', out: 'work/motion/2026-12-20-world-5-p0.wav' }, { text: 'That\'s the latest.', out: 'work/motion/sign-off.wav' }];
+    const src = readFileSync(join(TEST_ROOT, 'automation/lib/eleven_say.mjs'), 'utf8');
+    ok('each sentence of a Reel is said with the sentences of the same Reel either side of it, and no other Reel\'s',
+      JSON.stringify(EL.contextOf(todo, 1)) === JSON.stringify({ previous_text: 'Breaking news.', next_text: 'Two.' })
+      && JSON.stringify(EL.contextOf(todo, 3)) === '{}' && JSON.stringify(EL.contextOf(todo, 4)) === '{}');
+    ok('the ElevenLabs key is sent to ElevenLabs only and never printed; a refusal is said in words',
+      /'xi-api-key': key/.test(src) && !/console\.(log|error)\([^)]*\bkey\b/.test(src)
+      && /api\.elevenlabs\.io/.test(src) && (src.match(/https:\/\/[a-z.]+/g) || []).every(u => u === 'https://api.elevenlabs.io')
+      && /refused the key/.test(EL.whyRefused(401)) && /no credits/.test(EL.whyRefused(402)) && !/sk_|xi-api/.test(EL.whyRefused(500, 'x')));
+  }
   /* 2026-12-20: "make a different reel each time". */
   ok('each Reel takes the look after the last one made, and the page is told which',
     MO.nextLook(null) === 'paper' && MO.nextLook('paper') === 'top' && MO.nextLook('top') === 'frame' && MO.nextLook('frame') === 'paper'
