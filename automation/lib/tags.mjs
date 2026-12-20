@@ -40,7 +40,9 @@ const NOT_NAMES = new Set([...PLAIN, 'January', 'February', 'March', 'April', 'M
   'High Court', 'Court', 'Police', 'Army', 'Twenty', 'Hundred', 'Thousand', 'Million', 'Billion', 'Lakh', 'Crore', 'I', 'We', 'You',
   'Our', 'Your', 'My', 'Former', 'New', 'Old', 'North', 'South', 'East', 'West', 'Senior', 'Top', 'Fourth', 'Fifth', 'Second', 'Third',
   'First', 'Last', 'Next', 'Part', 'AK', 'DSP', 'DCP', 'ACP', 'SSP', 'SHO', 'DIG', 'IGP', 'DGP', 'ASI', 'SDPO', 'Says', 'Said', 'House', 'Senate', 'Assembly', 'Parliament', 'Cabinet', 'Opposition', 'Rs', 'MLAs', 'MPs', 'Today', 'Yesterday', 'Tomorrow', 'Everyone', 'Nobody', 'Experts',
-  'Children', 'Women', 'Men', 'Students', 'Farmers', 'Workers', 'Doctors', 'Teachers', 'Voters']);
+  'Children', 'Women', 'Men', 'Students', 'Farmers', 'Workers', 'Doctors', 'Teachers', 'Voters',
+  // A thing in capitals is not a name: "smashing CCTV" gave #CCTV, "an FIR" #FIR.
+  'CCTV', 'FIR', 'FIRs', 'SIM', 'OTP', 'ATM', 'ATMs', 'PDF', 'GPS', 'SOS']);
 // A people by itself is not a story's name ("#Indian"), though it may begin one ("Indian Navy").
 const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 'French', 'British', 'American', 'Americans', 'Pakistani',
   'Russian', 'Ukrainian', 'Venezuelan', 'Yemeni', 'Japanese', 'Iranian', 'Afghan', 'Bangladeshi', 'Nepali', 'Nepalese', 'European',
@@ -191,7 +193,9 @@ export function ownTags(story) {
   for (const name of sentencesOf(story).flatMap(l => namesIn(l, text)).flatMap(fit)) {
     if (NOT_NAMES.has(name) || PARTIES.has(name) || OUTLETS.test(name) || aChild(name, text)) continue;
     if (name.split(' ').every(w => NOT_NAMES.has(w) || joins(w))) continue;
-    const tag = asTag(name);
+    // "Chinakuri No. 3 coal mine": the full stop of "No." ended the name there,
+    // which gave #ChinakuriNo. The place is the name.
+    const tag = asTag(name.replace(/\s+No$/, ''));
     if (!tag || seen.has(tag.toLowerCase())) continue;
     seen.add(tag.toLowerCase());
     out.push(tag);

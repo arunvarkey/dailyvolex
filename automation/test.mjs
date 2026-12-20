@@ -5045,6 +5045,11 @@ await (async () => {
     && mine('He spoke at the World Hindu Congress in Bangkok.', { desk: 'world' }) === '#dailyvolex #WorldHinduCongress #Bangkok #WorldNews'
     && mine('Naga Chaitanya signed a new film in Hyderabad.', { desk: 'entertainment', topic: 'entertainment' })
       === '#dailyvolex #NagaChaitanya #Hyderabad #Entertainment');
+  /* 2026-12-20: "smashing CCTV after the blast at the Chinakuri No. 3 coal mine" gave #CCTV #ChinakuriNo. */
+  ok('a thing in capitals is no tag, and a mine is named without its "No."',
+    mine('Police arrested a man for smashing CCTV after the blast at the Chinakuri No. 3 coal mine in Asansol.')
+      === '#dailyvolex #Chinakuri #Asansol #IndiaNews'
+    && mine('An FIR was registered in Pune.') === '#dailyvolex #Pune #IndiaNews');
   /* 2026-12-19: "Jaish-e-Mohammad" gave #Jaish, "RM10,000" gave #RM10. */
   ok('a hyphened name stays whole, a hyphened word is its name, and money is no name',
     mine('Pulwama police arrested four people they say are Jaish-e-Mohammad associates.', { details: ['A case was lodged at the police station in Pulwama.'] })

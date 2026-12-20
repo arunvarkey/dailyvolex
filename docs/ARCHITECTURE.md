@@ -2611,6 +2611,13 @@ is built, tested when it is, and written up here when it lands.
     (lib/select.mjs, keyWords); one story told twice with an age is still
     known as one by its place and what happened.
 
+57. **A thing in capitals is no tag (2026-12-20).** The Asansol mine
+    update was tagged #CCTV and #ChinakuriNo: "smashing CCTV" read as a
+    name, and the full stop of "Chinakuri No. 3" ended the mine's name at
+    "No". 3 of the 292 captions kept had such a tag (#CCTV, #FIR twice).
+    CCTV, FIR and their like are no names (lib/tags.mjs), and a name that
+    ends in "No" is the place before it (#Chinakuri).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
