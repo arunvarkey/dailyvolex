@@ -2772,6 +2772,19 @@ is built, tested when it is, and written up here when it lands.
     threadsInsights). That step is handed the three keys and its script
     asks and never posts (test-workflows.mjs).
 
+71. **The fourth round, chosen: "Use L" (2026-12-20).** The owner: "how
+    can you make it more like a human, emotional … we can hear it is ai".
+    The fourth round tried Orpheus — said to be the most human of the open
+    voices — on the builder's CPU (orpheus-cpp, a 4-bit model), and the
+    owner's "d" with more feeling. The word check, working now, heard what
+    Orpheus said: of 75 words, 18, 28 and 41 not as written ("Kyiv car
+    bomb" as "key carbon", a sentence repeated, a sentence gone) — a voice
+    that cannot be trusted with the news, whatever it sounds like. "D with
+    more feeling" (exaggeration 0.55, cfg 0.38) was heard word for word, and
+    the owner chose it: VOICE "presenter-whole-feel". Orpheus may read
+    truly on a graphics card; that is the next thing to try if this one is
+    still not human enough.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

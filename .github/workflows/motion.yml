@@ -39,7 +39,7 @@ jobs:
     # else Onyx. Only whether there is a key is read here; the key itself is
     # given to the one step that says the lines.
     env:
-      DV_VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && 'eleven-daniel' || 'presenter-whole' }}
+      DV_VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && 'eleven-daniel' || 'presenter-whole-feel' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,7 +61,7 @@ jobs:
           restore-keys: motion-v1-
       - name: Make them in the ElevenLabs voice
         id: eleven
-        if: steps.plan.outputs.make == 'yes' && env.DV_VOICE != 'presenter-whole'
+        if: steps.plan.outputs.make == 'yes' && env.DV_VOICE != 'presenter-whole-feel'
         continue-on-error: true
         timeout-minutes: 25
         env:
@@ -78,7 +78,7 @@ jobs:
       # them (no credits left, the key taken back) — a Reel in Onyx rather
       # than none; it is made again in the ElevenLabs voice once that works.
       - name: Make them in the presenter's voice
-        if: steps.plan.outputs.make == 'yes' && (env.DV_VOICE == 'presenter-whole' || steps.eleven.outcome == 'failure')
+        if: steps.plan.outputs.make == 'yes' && (env.DV_VOICE == 'presenter-whole-feel' || steps.eleven.outcome == 'failure')
         timeout-minutes: 35
         env:
           DV_SAY: python3 automation/lib/chatterbox_say.py work/voice
@@ -86,7 +86,7 @@ jobs:
           DV_NET: '1'
         run: |
           automation/voice-setup.sh
-          DV_VOICE=presenter-whole node automation/motion.mjs --make
+          DV_VOICE=presenter-whole-feel node automation/motion.mjs --make
       - name: Put them in the newest lists
         if: steps.plan.outputs.work == 'yes'
         run: |

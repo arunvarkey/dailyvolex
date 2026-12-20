@@ -111,8 +111,11 @@ def main():
     torch.manual_seed(int(os.environ.get("CB_SEED", "7")))
     model = ChatterboxTTS.from_pretrained(device="cpu")
     rate = model.sr
+    # "-feel": more of the story's weight in the voice, and slower with it —
+    # the owner's choice of the fourth round, "Use L" (2026-12-20).
+    feel = lambda voice: (0.55, 0.38) if voice.endswith("-feel") and "CB_EXAG" not in os.environ else (EXAG, CFG)
     say = lambda text, voice: model.generate(text, audio_prompt_path=os.path.join(
-        refs, "ref-" + voice.removeprefix("cb_").split("-")[0] + ".wav"), exaggeration=EXAG, cfg_weight=CFG
+        refs, "ref-" + voice.removeprefix("cb_").split("-")[0] + ".wav"), exaggeration=feel(voice)[0], cfg_weight=feel(voice)[1]
     ).squeeze().cpu().numpy().astype(np.float32)
     seconds = {}
     # A Reel's sentences, read whole when its voice says so ("-whole"): the
