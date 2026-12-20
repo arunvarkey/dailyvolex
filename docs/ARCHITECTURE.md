@@ -2687,6 +2687,21 @@ is built, tested when it is, and written up here when it lands.
     description of a news presenter, and VoxCPM2's, each on the builder's
     CPU, into trial/voices/. No real person's voice is copied.
 
+63. **The place a story happened, as a file picture (2026-12-20).** The
+    owner: "can we also add more pictures or videos". Of the four Reels on
+    offer that morning, three had one picture: a story is carried by two to
+    four newsrooms, and they often print the same agency frame. A place said
+    in one word ("Kyiv", "Gopalganj", "Kangpokpi") is now asked of Wikipedia
+    too, and kept when its article says it is a city, a town, a district or
+    the like — never a country, a company or a name — with its picture a
+    photograph: a city that leads with a collage or a map is looked for
+    further down its page (galleryPick). It is shown as the others are, with
+    FILE on it, and a strap of its name and Wikipedia's line ("Capital and
+    largest city of Ukraine"), cut to as the voice says it. Two places at
+    most. This undoes, on purpose, the rule that a city's picture is a stock
+    picture: it is a photograph of the place, said to be a file picture, and
+    the owner asked for more to look at.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

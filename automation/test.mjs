@@ -10404,9 +10404,27 @@ ok('and the word above the headline follows the desk',
     const asked = FP.titlesFor(['Shubman Gill and Virat Kohli hit centuries as India beat Sri Lanka in the ODI series.', 'Kohli followed suit with his 57th ODI ton.',
       'The Supreme Court told the FIR officers in Mumbai U.M Co to explain, Judge Vinod Joshi of the Rouse Avenue Courts said on Friday.'], { desk: 'india' });
     const titles = asked.map(a => a.title);
-    ok('file pictures are asked for by full names and named bodies only — no surname again, abbreviation, figure or "of the" run; the India desk\'s Supreme Court is India\'s',
+    ok('file pictures are asked for by full names and named bodies — no surname again, abbreviation, figure or "of the" run; the India desk\'s Supreme Court is India\'s; a word alone is asked only as a place',
       titles.includes('Shubman Gill') && titles.includes('Virat Kohli') && titles.includes('Supreme Court of India')
-      && !titles.some(t => /^(?:Kohli|FIR|ODI|Friday|India)$|U\.M|of the|\d/.test(t)), JSON.stringify(titles));
+      && !titles.some(t => /^(?:Kohli|FIR|ODI|Friday)$|U\.M|of the|\d/.test(t))
+      && asked.filter(a => !/\s/.test(a.title) && !a.body).every(a => a.place === true), JSON.stringify(asked));
+    /* 2026-12-20, "can we also add more pictures": the place the story happened, as a file picture of it. */
+    {
+      const placeAsked = FP.titlesFor(['A bomb went off in Kyiv on Friday.', 'Police in Gopalganj said Mubarak was held.'], { desk: 'world' });
+      const pw = [], pg = [];
+      const places = FP.filePictures(placeAsked, { query: { pages: [
+        { title: 'Kyiv', description: 'capital and largest city of Ukraine', pageimage: 'Kyiv_montage_2023.jpg', thumbnail: { source: 'https://u/kyiv-m.jpg', width: 1600, height: 1600 } },
+        { title: 'Gopalganj', description: 'city in Dhaka Division, Bangladesh', pageimage: 'Gopalganj_town_square.jpg', thumbnail: { source: 'https://u/gop.jpg', width: 1600, height: 1000 } },
+        { title: 'Mubarak', description: 'given name', pageimage: 'x.jpg', thumbnail: { source: 'https://u/x.jpg', width: 1600, height: 1000 } }] } }, { why: pw, gallery: pg });
+      const kyiv = FP.galleryPick(pg[0] || {}, { query: { pages: [
+        { title: 'File:Kyiv_Independence_Square.jpg', imageinfo: [{ mime: 'image/jpeg', url: 'https://u/maidan.jpg', thumburl: 'https://u/maidan1600.jpg', thumbwidth: 1600, thumbheight: 1000 }] }] } });
+      ok('a place the story names is a file picture of it, with its line under it; a city that leads with a collage is looked for further down its page; a name that is not a place, or a country, is not',
+        JSON.stringify(places.map(p => p.title)) === '["Gopalganj"]' && places[0].place === true && places[0].role === 'City in Dhaka Division, Bangladesh'
+        && pg.length === 1 && pg[0].title === 'Kyiv' && kyiv?.url === 'https://u/maidan1600.jpg' && kyiv.role === 'Capital and largest city of Ukraine'
+        && pw.some(w => /Mubarak: not a place/.test(w))
+        && FP.filePictures([{ title: 'India', name: 'India', place: true }], { query: { pages: [{ title: 'India', description: 'Country in South Asia', pageimage: 'India_Gate.jpg', thumbnail: { source: 'https://u/g.jpg', width: 1600, height: 1000 } }] } }).length === 0,
+        JSON.stringify({ places, pg, kyiv, pw }));
+    }
     const answer = { query: {
       normalized: [], redirects: [{ from: 'Virat Kohli', to: 'Virat Kohli' }],
       pages: [

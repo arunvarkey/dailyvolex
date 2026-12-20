@@ -41,6 +41,12 @@ const GENERIC = /^(?:Supreme Court|High Court|Court|Parliament|Cabinet|Governmen
    took "U.M", "Co", "13", "FIR", "Special" and the repeated surnames out. */
 const shaped = name => /\s/.test(name) && !/\d/.test(name) && !/\bof the\b/i.test(name) && name.split(/\s+/).length <= 4
   && !name.split(/\s+/).some(w => /\.[A-Za-z]/.test(w)) && !name.split(/\s+/).every(w => /^[A-Z.]{1,6}$/.test(w));
+/* A place said in one word — "Kyiv", "Gopalganj", "Kangpokpi" — is asked for
+   as a place (the owner, 2026-12-20: "can we also add more pictures"): kept
+   only if Wikipedia says it is one (PLACE) and its picture is a photograph.
+   A surname said alone is asked too, and is dropped: no article says a
+   person is a town. */
+const placeShaped = name => /^[A-Z][a-z]{3,}$/.test(name);
 export function titlesFor(sentences, { desk = '' } = {}) {
   const text = (sentences || []).join(' ');
   const out = [];
@@ -48,10 +54,11 @@ export function titlesFor(sentences, { desk = '' } = {}) {
     for (const name of namesIn(s, text)) {
       const mapped = INSTITUTIONS[desk]?.[name];
       if (mapped === null || aChild(name, text)) continue;
-      const title = mapped || (GENERIC.test(name) || !shaped(name) ? null : name);
+      const place = !mapped && !GENERIC.test(name) && !shaped(name) && placeShaped(name);
+      const title = mapped || (GENERIC.test(name) || (!shaped(name) && !place) ? null : name);
       // The end of a name already asked for is that person again ("Van Dyke" after "Gannon Ken Van Dyke").
       if (!title || out.some(o => o.title === title || o.title.endsWith(` ${title}`))) continue;
-      out.push({ title, name, body: !!mapped });
+      out.push({ title, name, body: !!mapped, ...(place ? { place: true } : {}) });
     }
   }
   return out;
@@ -69,7 +76,13 @@ export function wikiQuery(titles) {
 
 /* Not a picture of anything that happens: a flag, a map, a logo, a seal, an
    emblem, a coat of arms, a signature, a diagram — or a drawing. */
-const NOT_A_PICTURE = /(?:^|[_\s(-])(?:flag|map|maps|locator|location|logo|seal|emblem|coat[_\s]of[_\s]arms|insignia|signature|diagram|chart|graph|icon|symbol|badge|crest|banner)(?:[_\s).-]|$)|\.svg$|\.gif$/i;
+const NOT_A_PICTURE = /(?:^|[_\s(-])(?:flag|map|maps|locator|location|logo|seal|emblem|coat[_\s]of[_\s]arms|insignia|signature|diagram|chart|graph|icon|symbol|badge|crest|banner|collage|montage|composite|mosaic)(?:[_\s).-]|$)|\.svg$|\.gif$/i;
+/* What a place is, as Wikipedia describes it: a city, a town, a district —
+   never a company, a party or a newspaper, whose pictures are signs. */
+const PLACE = /\b(?:city|town|village|district|capital|province|region|state|municipality|county|neighbourhood|suburb|island|valley|area)\b/i;
+// Nor a country: a country's own pictures are of everything in it, and none is the story's.
+const NOT_PLACE = /\b(?:country|nation|continent|company|corporation|brand|website|newspaper|magazine|channel|party|given name|surname|family name|film|album|song|band|team|club)\b/i;
+export const MOST_PLACES = 2;
 
 const WHO = /\b(?:born|politician|minister|president|leader|judge|justice|jurist|lawyer|activist|journalist|actor|actress|singer|film ?maker|director|businessman|businesswoman|entrepreneur|executive|economist|scientist|cricketer|footballer|player|athlete|boxer|wrestler|coach|captain|general|officer|diplomat|ambassador|monarch|king|queen|prince|princess|chairman|chairperson|founder|explorer|author|writer|court|parliament|legislature|legislative|judicial|commission|central bank|assembly|senate)\b/i;
 const PERSON = /\b(?:born|politician|minister|president|leader|judge|justice|jurist|lawyer|activist|journalist|actor|actress|singer|film ?maker|director|businessman|businesswoman|entrepreneur|executive|economist|scientist|cricketer|footballer|player|athlete|boxer|wrestler|coach|captain|general|officer|diplomat|ambassador|monarch|king|queen|prince|princess|chairman|chairperson|founder|explorer|author|writer)\b/i;
@@ -93,26 +106,34 @@ export function filePictures(asked, answer, { least = LEAST_FILE, why = null, ga
     if (p.pageprops?.disambiguation !== undefined) { no('a disambiguation page'); continue; }
     const name = p.pageimage || '', thumb = p.thumbnail;
     if (!thumb?.source || !name) { no('no lead picture'); continue; }
+    const isPlace = !!a.place && PLACE.test(p.description || '') && !NOT_PLACE.test(p.description || '');
+    if (a.place && !isPlace) { no(`not a place (${p.description || 'no description'})`); continue; }
+    if (isPlace && out.filter(o => o.place).length >= MOST_PLACES) continue;
     if (NOT_A_PICTURE.test(name)) {
-      // A court or a parliament leads with its emblem; its building is further down the page.
-      if (a.body && gallery) gallery.push(a);
-      no(`its picture is not a photograph (${name})${a.body ? ' — looking further down its page' : ''}`); continue;
+      // A court or a parliament leads with its emblem, a city with its map or a
+      // collage; a photograph of it is further down the page.
+      if ((a.body || isPlace) && gallery) gallery.push(isPlace ? { ...a, role: placeLine(p.description) } : a);
+      no(`its picture is not a photograph (${name})${a.body || isPlace ? ' — looking further down its page' : ''}`); continue;
     }
     if (Math.max(thumb.width || 0, thumb.height || 0) < least) { no(`its picture is small (${thumb.width}×${thumb.height})`); continue; }
     /* A person, or a court, a parliament, a commission — by the line
        Wikipedia describes the article with. Not a place: a city's article
        leads with its skyline, and a skyline under a story is a stock
        picture. Not a company: its picture is its product or its sign. */
-    if (!a.body && (!WHO.test(p.description || '') || WHERE.test(p.description || ''))) { no(`not a person or a body (${p.description || 'no description'})`); continue; }
+    if (!a.body && !isPlace && (!WHO.test(p.description || '') || WHERE.test(p.description || ''))) { no(`not a person or a body (${p.description || 'no description'})`); continue; }
     if (out.some(o => o.url === thumb.source)) continue;
     /* Who they are, for the strap under them: Wikipedia's own line for a
-       person ("Prime Minister of Japan since 2025"), never for a body. */
-    const role = !a.body && PERSON.test(p.description || '') ? String(p.description).replace(/\s*\((?:born|b\.)[^)]*\)\s*$/i, '').trim() : '';
-    out.push({ title: t, name: a.name, url: thumb.source, file: name, width: thumb.width, height: thumb.height, role: role.length <= 60 ? role : '' });
+       person ("Prime Minister of Japan since 2025") or a place ("Capital of
+       Ukraine"), never for a body. */
+    const role = isPlace ? placeLine(p.description)
+      : !a.body && PERSON.test(p.description || '') ? String(p.description).replace(/\s*\((?:born|b\.)[^)]*\)\s*$/i, '').trim() : '';
+    out.push({ title: t, name: a.name, url: thumb.source, file: name, width: thumb.width, height: thumb.height, role: role.length <= 60 ? role : '', ...(isPlace ? { place: true } : {}) });
     if (out.length >= MOST_FILE) break;
   }
   return out;
 }
+
+const placeLine = d => { const x = String(d || '').trim(); return x.length <= 60 ? x.charAt(0).toUpperCase() + x.slice(1) : ''; };
 
 /* A body whose article leads with its emblem: the photographs further down
    its page. */
@@ -135,7 +156,7 @@ export function galleryPick(asked, answer, { least = 700 } = {}) {
     if (words.filter(w => low.includes(w)).length < Math.min(2, words.length)) continue;
     const w = info.thumbwidth || info.width, h = info.thumbheight || info.height;
     if (Math.max(w || 0, h || 0) < least) continue;
-    return { title: asked.title, name: asked.name, url: info.thumburl || info.url, file, width: w, height: h, role: '' };
+    return { title: asked.title, name: asked.name, url: info.thumburl || info.url, file, width: w, height: h, role: asked.place ? asked.role || '' : '', ...(asked.place ? { place: true } : {}) };
   }
   return null;
 }
