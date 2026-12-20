@@ -83,8 +83,21 @@ ok('the Facebook Page has a key of its own and no step of its own: the one step 
     && withFb.length === 1 && withFb[0] === secretSteps[0]
     && secretSteps.length === 1 && /publish\.mjs --plan/.test(secretSteps[0].run || '');
 })());
+/* 2026-12-20, "how will you be able to see all the insights from insta facebook and threads":
+   the morning's measuring is handed the Facebook and Threads keys too — in the one step that
+   asks how the posts did, and that step's script asks and never posts. */
+const measuringOnly = key => {
+  const doc = docs['insights.yml'];
+  const steps = Object.values(doc?.jobs || {}).flatMap(j => j.steps || []);
+  const given = steps.filter(st => JSON.stringify(st.env || {}).includes(key));
+  const script = fs.readFileSync(join(ROOT, 'automation/insights.mjs'), 'utf8');
+  return given.length === 1 && /node automation\/insights\.mjs --after-hours/.test(given[0].run || '') && !/--apply/.test(given[0].run || '')
+    && !/method:\s*['"]POST/.test(script) && !/import[^;]*publish/.test(script);
+};
+ok('the morning\'s measuring is given the Facebook and Threads keys in its one asking step, which never posts',
+  measuringOnly('FB_ACCESS_TOKEN') && measuringOnly('THREADS_ACCESS_TOKEN'));
 ok('no other workflow is given the Facebook key, and its check reads it and nothing more', fs.readdirSync(join(ROOT, '.github/workflows'))
-  .filter(f => !['approve.yml', 'facebook-check.yml', 'token-check.yml'].includes(f))
+  .filter(f => !['approve.yml', 'facebook-check.yml', 'token-check.yml', 'insights.yml'].includes(f))
   .every(f => !/FB_ACCESS_TOKEN/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8')))
   && (fs.readFileSync(join(ROOT, '.github/workflows/facebook-check.yml'), 'utf8').match(/secrets\.FB_ACCESS_TOKEN/g) || []).length === 1);
 /* Threads is another service with a key of its own (lib/threads.mjs), so it
@@ -106,7 +119,7 @@ ok('the Threads check reads and cannot post', (() => {
     && !/method:\s*'POST'|postToThreads|\bpost\(|threads_publish\b|\/threads['`]/.test(script);
 })());
 ok('no other workflow is given the Threads key', fs.readdirSync(join(ROOT, '.github/workflows'))
-  .filter(f => !['approve.yml', 'threads-check.yml', 'token-check.yml'].includes(f))
+  .filter(f => !['approve.yml', 'threads-check.yml', 'token-check.yml', 'insights.yml'].includes(f))
   .every(f => !/THREADS_/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'))));
 /* The weekly check watches the Page's key as it watches Instagram's: it asks
    how long the key lasts and opens a reminder, and it can write to issues

@@ -34,7 +34,7 @@ import { tierOf, isCryptoVertical, TIER_POINTS } from './lib/importance.mjs';
 import { shareScore, sharePoints, MAX_SHARE_POINTS } from './lib/share.mjs';
 import { learn, summarise, shareRate, MIN_POSTS, MIN_PER_SIGNAL,
          WEIGHT_FLOOR, WEIGHT_CEIL } from './lib/performance.mjs';
-import { dueForInsights, applyMeasured } from './insights.mjs';
+import { dueForInsights, applyMeasured, facebookInsightsFor, threadsInsightsFor } from './insights.mjs';
 import { similarity, cluster, selectStories, selectSections, isRepeat, isTopical, isAdvice,
          isSpeculation, isJunk, isPressRelease, isUnverified, isOpinion, isTooThin,
          rankClusters, rankEligible, rejectionReason, cluster as clusterBy,
@@ -10622,6 +10622,30 @@ ok('and the word above the headline follows the desk',
     && mergeEdition(base, kept, gone).sections[0].posts[0]?.caption === 'c.txt');
   ok('a list nobody else changed is this run\'s, as it was',
     JSON.stringify(mergeEdition(base, ours, copy())) === JSON.stringify(ours));
+}
+
+/* 2026-12-20: "how will you be able to see all the insights from insta facebook and threads". */
+{
+  const answers = {
+    'https://graph.facebook.com/v21.0/9?fields=shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)&access_token=k': { shares: { count: 4 }, reactions: { summary: { total_count: 31 } }, comments: { summary: { total_count: 2 } } },
+    'https://graph.facebook.com/v21.0/9/insights?metric=post_impressions_unique&access_token=k': { data: [{ values: [{ value: 1200 }] }] },
+    'https://graph.facebook.com/v21.0/9/insights?metric=post_impressions&access_token=k': { error: { message: '(#100) no such metric' } },
+    'https://graph.facebook.com/v21.0/9/insights?metric=post_video_views&access_token=k': { error: { message: '(#100) no such metric' } },
+    'https://graph.threads.net/v1.0/7/insights?metric=views,likes,replies,reposts,quotes,shares&access_token=k': { data: [{ name: 'views', values: [{ value: 540 }] }, { name: 'likes', values: [{ value: 12 }] }] },
+    'https://graph.threads.net/v1.0/8/insights?metric=views,likes,replies,reposts,quotes,shares&access_token=k': { error: { message: 'Application does not have permission for this action access_token=k' } },
+  };
+  const fetchImpl = async url => ({ json: async () => answers[url] || { error: { message: 'unknown' } } });
+  const fb = await facebookInsightsFor('9', 'k', { fetchImpl });
+  const th = await threadsInsightsFor('7', 'k', { fetchImpl });
+  const no = await threadsInsightsFor('8', 'k', { fetchImpl });
+  const led = { posted: [{ mediaId: '1', fbId: '9', threadsId: '7' }] };
+  const n = applyMeasured(led, [{ mediaId: '1', fbInsights: fb.insights, threadsInsights: th.insights }]);
+  ok('Facebook and Threads are asked how each post did, beside Instagram, and a refusal says why without the key',
+    fb.insights?.reach === 1200 && fb.insights.reactions === 31 && fb.insights.shares === 4 && fb.insights.comments === 2
+    && th.insights?.views === 540 && th.insights.likes === 12
+    && no.insights === null && /permission/.test(no.error) && !/access_token=k/.test(no.error)
+    && n === 1 && led.posted[0].fbInsights.reach === 1200 && led.posted[0].threadsInsights.views === 540 && !led.posted[0].insights,
+    JSON.stringify({ fb, th, no }));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

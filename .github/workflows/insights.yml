@@ -39,9 +39,11 @@ jobs:
       # What the numbers mean, and what is done with them, is decided by
       # lib/performance.mjs, which is pure and tested. This step hands it the
       # ledger and the token and nothing else.
-      - name: Ask Instagram how the posts did
+      - name: Ask Instagram, Facebook and Threads how the posts did
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
         run: |
           node automation/insights.mjs --after-hours "${{ inputs.after-hours || '24' }}" \
             --out work/measured.json

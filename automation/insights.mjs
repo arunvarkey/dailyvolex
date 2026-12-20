@@ -83,6 +83,49 @@ export async function insightsFor(mediaId, token, { fetchImpl = fetch } = {}) {
   }
 }
 
+/* The same question of Facebook and of Threads (the owner, 2026-12-20: "how
+   will you be able to see all the insights from insta facebook and
+   threads"). Facebook: what the Page post's own fields say (reactions,
+   comments, shares — pages_read_engagement) and its reach and impressions
+   (read_insights). Threads: views, likes, replies, reposts, quotes and
+   shares (threads_manage_insights). Each asked for what it has; a refusal
+   is said in words, never with the key. */
+const THREADS = 'https://graph.threads.net/v1.0';
+export async function facebookInsightsFor(id, token, { fetchImpl = fetch } = {}) {
+  const out = {}, why = [];
+  try {
+    const r = await fetchImpl(`${GRAPH}/${encodeURIComponent(id)}?fields=shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)&access_token=${encodeURIComponent(token)}`);
+    const j = await r.json();
+    if (j?.error) why.push(redact(j.error.message, token));
+    if (Number.isFinite(j?.shares?.count)) out.shares = j.shares.count;
+    if (Number.isFinite(j?.reactions?.summary?.total_count)) out.reactions = j.reactions.summary.total_count;
+    if (Number.isFinite(j?.comments?.summary?.total_count)) out.comments = j.comments.summary.total_count;
+  } catch (e) { why.push(redact(e?.message, token)); }
+  for (const m of ['post_impressions_unique', 'post_impressions', 'post_video_views']) {
+    try {
+      const r = await fetchImpl(`${GRAPH}/${encodeURIComponent(id)}/insights?metric=${m}&access_token=${encodeURIComponent(token)}`);
+      const j = await r.json();
+      const v = j?.data?.[0]?.values?.[0]?.value;
+      if (Number.isFinite(Number(v))) out[{ post_impressions_unique: 'reach', post_impressions: 'impressions', post_video_views: 'views' }[m]] = Number(v);
+      else if (j?.error && !why.length) why.push(redact(j.error.message, token));
+    } catch { /* one missing metric is not a failure */ }
+  }
+  return Object.keys(out).length ? { insights: { ...out, at: new Date().toISOString() }, error: null } : { insights: null, error: why[0] || 'no metrics returned' };
+}
+export async function threadsInsightsFor(id, token, { fetchImpl = fetch } = {}) {
+  try {
+    const r = await fetchImpl(`${THREADS}/${encodeURIComponent(id)}/insights?metric=views,likes,replies,reposts,quotes,shares&access_token=${encodeURIComponent(token)}`);
+    const j = await r.json();
+    const out = {};
+    for (const row of j?.data || []) {
+      const v = row?.values?.[0]?.value ?? row?.total_value?.value;
+      if (row?.name && Number.isFinite(Number(v))) out[row.name] = Number(v);
+    }
+    return Object.keys(out).length ? { insights: { ...out, at: new Date().toISOString() }, error: null }
+      : { insights: null, error: redact(j?.error?.message || 'no metrics returned', token) };
+  } catch (e) { return { insights: null, error: redact(e?.message || String(e), token) }; }
+}
+
 /* Which rows are worth asking about: published, old enough to have settled,
    and either never measured or measured while still young. */
 export function dueForInsights(ledger, { now = Date.now(), afterHours = 24,
@@ -105,12 +148,16 @@ export function dueForInsights(ledger, { now = Date.now(), afterHours = 24,
    found by its media id. Pure — a record and measurements in, how many
    landed out. */
 export function applyMeasured(ledger, measured = []) {
-  const byId = new Map((measured || []).filter(m => m && m.mediaId && m.insights)
-    .map(m => [String(m.mediaId), m.insights]));
+  const byId = new Map((measured || []).filter(m => m && m.mediaId && (m.insights || m.fbInsights || m.threadsInsights))
+    .map(m => [String(m.mediaId), m]));
   let n = 0;
   for (const row of ledger?.posted || []) {
     const got = row.mediaId && byId.get(String(row.mediaId));
-    if (got) { row.insights = got; n++; }
+    if (!got) continue;
+    if (got.insights) row.insights = got.insights;
+    if (got.fbInsights) row.fbInsights = got.fbInsights;
+    if (got.threadsInsights) row.threadsInsights = got.threadsInsights;
+    n++;
   }
   return n;
 }
@@ -151,6 +198,24 @@ async function main() {
     limit: Math.max(1, parseInt(arg('limit', '50'), 10) || 50),
   });
 
+  const fbToken = process.env.FB_ACCESS_TOKEN, threadsToken = process.env.THREADS_ACCESS_TOKEN;
+  if (due.length && (fbToken || threadsToken)) {
+    console.log(`Asking Facebook and Threads about the same post(s)…`);
+    for (const entry of due) {
+      const said = [];
+      if (fbToken && entry.fbId) {
+        const { insights, error } = await facebookInsightsFor(entry.fbId, fbToken);
+        if (insights) entry.fbInsights = insights;
+        said.push(insights ? `facebook reach ${insights.reach ?? '?'} · reactions ${insights.reactions ?? '?'} · shares ${insights.shares ?? '?'}` : `facebook — ${error}`);
+      }
+      if (threadsToken && entry.threadsId) {
+        const { insights, error } = await threadsInsightsFor(entry.threadsId, threadsToken);
+        if (insights) entry.threadsInsights = insights;
+        said.push(insights ? `threads views ${insights.views ?? '?'} · likes ${insights.likes ?? '?'}` : `threads — ${error}`);
+      }
+      if (said.length) console.log(`  ${String(entry.title || '').slice(0, 44)}  ${said.join(' | ')}`);
+    }
+  }
   if (!token) {
     console.log('No IG_ACCESS_TOKEN set — nothing to measure yet.');
   } else if (!due.length) {
@@ -178,8 +243,9 @@ async function main() {
   // copy of the record.
   const outFile = arg('out');
   if (outFile && !FLAG('dry-run')) {
-    const measured = due.filter(e => e.insights && e.mediaId)
-      .map(e => ({ mediaId: e.mediaId, insights: e.insights }));
+    const measured = due.filter(e => e.mediaId && (e.insights || e.fbInsights || e.threadsInsights))
+      .map(e => ({ mediaId: e.mediaId, ...(e.insights ? { insights: e.insights } : {}),
+        ...(e.fbInsights ? { fbInsights: e.fbInsights } : {}), ...(e.threadsInsights ? { threadsInsights: e.threadsInsights } : {}) }));
     await mkdir(dirname(join(ROOT, outFile)), { recursive: true });
     await writeFile(join(ROOT, outFile), JSON.stringify(measured, null, 2) + '\n', 'utf8');
     console.log(`${measured.length} measurement${measured.length === 1 ? '' : 's'} kept in ${outFile}`);

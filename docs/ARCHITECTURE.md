@@ -2759,6 +2759,19 @@ is built, tested when it is, and written up here when it lands.
     (CB_SEED). Never in the way: no listener, and the captions are timed as
     before. FORM 8.
 
+70. **How the posts did, from all three (2026-12-20).** The owner: "how will
+    you be able to see all the insights from insta facebook and threads".
+    The morning's measuring (insights.yml) had asked Instagram alone, and
+    Instagram had refused it every day — "(#10) Application does not have
+    permission for this action": 0 of 50 posts measured, nothing ever
+    learned. The key needs instagram_manage_insights; the owner is to make
+    it again with it. Facebook (read_insights, pages_read_engagement:
+    reach, reactions, comments, shares) and Threads (threads_manage_insights:
+    views, likes, replies, reposts, quotes, shares) are now asked too, in
+    the same one step, each beside the post in the record (fbInsights,
+    threadsInsights). That step is handed the three keys and its script
+    asks and never posts (test-workflows.mjs).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
