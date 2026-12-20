@@ -30,7 +30,8 @@ jobs:
       max-parallel: 4
       matrix:
         # Round 2 (the owner chose chatterbox-calm, "but it still sounds like ai … keep improving it").
-        voice: [chatterbox-calm, chatterbox-calm-designed, chatterbox-calm-whole, chatterbox-calm-designed-whole, voxcpm-design]
+        # VoxCPM is left out: twice it would not start on the builder ("torch.jit has no attribute script").
+        voice: [chatterbox-calm, chatterbox-calm-designed, chatterbox-calm-whole, chatterbox-calm-designed-whole]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -90,7 +91,10 @@ jobs:
           import os, re
           from faster_whisper import WhisperModel
           v = os.environ["VOICE"]
-          said = " ".join(s.text for s in WhisperModel("base.en", device="cpu", compute_type="int8").transcribe(f"trial/voices/{v}.wav")[0])
+          import subprocess, numpy as np
+          # Decoded here, not by faster-whisper's own reader, which breaks on newer PyAV.
+          raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"trial/voices/{v}.wav", "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+          said = " ".join(s.text for s in WhisperModel("base.en", device="cpu", compute_type="int8").transcribe(np.frombuffer(raw, dtype=np.float32))[0])
           want = " ".join(l for l in open("work-lines.txt") if l.strip())
           w = lambda x: re.findall(r"[a-z']+", x.lower())
           a, b = w(want), w(said)
