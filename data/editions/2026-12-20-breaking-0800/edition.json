@@ -1,0 +1,427 @@
+{
+  "id": "2026-12-20-breaking-0800",
+  "kind": "breaking",
+  "builtAt": "2026-12-20T08:00:50.610Z",
+  "pool": 1958,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1958,
+    "published": 1,
+    "refused": 1776,
+    "consideredNotChosen": 181,
+    "byRule": {
+      "older than the window": {
+        "count": 1709,
+        "samples": [
+          {
+            "title": "Dozens injured as Israel anti-government protests turn violent",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia seeks international help to investigate factory explosion",
+            "source": "BBC News"
+          },
+          {
+            "title": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
+            "source": "BBC News"
+          },
+          {
+            "title": "Vance calls out hecklers as he's booed at conservative conference",
+            "source": "BBC News"
+          },
+          {
+            "title": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
+            "source": "BBC News"
+          },
+          {
+            "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukraine says it has identified suspect in Kyiv car bomb that killed senior general",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anglo American copper mine in Chile ordered to suspend operations after spill",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 49,
+        "samples": [
+          {
+            "title": "Isaac Williams IV’s 29 points carry Baylor past Washington",
+            "source": "Reuters"
+          },
+          {
+            "title": "Africa is not poor, but much of its wealth goes uncounted",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Heavy rain triggers powerful mudslide in Ecuador",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Oldest pasta restaurants around the world",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Who are the 20 players in contention for India's 2027 ODI World Cup squad?",
+            "source": "Yahoo Sports"
+          },
+          {
+            "title": "AI Cheating Scandal, Exam Pressure: South Korea Grapples With Death Of 32-Year-Old Exam Guru",
+            "source": "NDTV"
+          },
+          {
+            "title": "Inflation, tax gap char Japan’s all-you-can-eat barbecue joints",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Government hopes for meaningful discussions during Winter Session: Rijiju",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Live: Ukraine launches new attack on key bridge to Crimea, Russia says",
+            "source": "France 24"
+          },
+          {
+            "title": "West Bengal mine explosion LIVE: One more body recovered; 35 of 42 bodies brought to surface so far",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Health Wrap Episode 64 discusses Nipah outbreak, new TB vaccine candidate, children’s digital safety and more",
+            "source": "The Hindu"
+          },
+          {
+            "title": "ITA vs JER, 26th Match, ICC Cricket World Cup Qualifier Play-off 2026 - Commentary",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "BBL 2026-27: Match 7, SCO vs HUR Match Prediction – Who will win today’s BBL match between Perth Scorchers vs Hobart Hurricanes?",
+            "source": "CricTracker"
+          },
+          {
+            "title": "Who am I? Plus today's other quizzes",
+            "source": "BBC Sport"
+          },
+          {
+            "title": "South Africa vs England, first Test, day four, LIVE! Cricket score, commentary, video and analysis as Joe Root's side push for win in Johannesburg",
+            "source": "Sky Sports"
+          },
+          {
+            "title": "\"There was no pressure on me\": Ishan Kishan opens up on no.4 role, Test comeback ambitions",
+            "source": "ANI News"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "NEWSALERT",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Energy",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "SIR: What Counts",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Smriti Irani on Women’s Reservation: What Will 33% Quota Mean for Indian Politics?",
+            "source": "News18"
+          },
+          {
+            "title": "Why Technology Leaders Should Bring Decisions, Not Updates, to the Board",
+            "source": "HackerNoon"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "LiveLaw Delhi High Court Monthly Digest: November 2026 [Citations 1055 - 1157]",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "BJP National Executive Meet: PM Modi's 6 PM Address on Final Day",
+            "source": "News18"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 22,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 16,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 4,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 14,
+    "gnews-newsminute": 7,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 16,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 25,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Woman arrested over death of ex-MLA’s son at Jaipur hotel",
+          "display": "Woman arrested over death of ex-MLA’s son at Jaipur hotel",
+          "original": "Woman arrested over death of ex-MLA’s son at Jaipur hotel",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Woman arrested over death of ex-MLA’s son at Jaipur hotel",
+                "link": "https://www.thehindu.com/news/national/rajasthan/woman-arrested-over-death-of-ex-mlas-son-at-jaipur-hotel/article71837623.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Ex-MLA's son found dead at Jaipur five-star hotel; woman involved in physical scuffle arrested",
+                "link": "https://www.hindustantimes.com/india-news/exmlas-son-found-dead-at-jaipur-five-star-hotel-woman-involved-in-physical-scuffle-arrested-101797745271132.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "‘Pushed Him, Sat On His Chest Till He Died’: Woman Who Accompanied Jaipur Ex-MLA’s Son Arrested For His Death",
+                "link": "https://www.news18.com/india/pushed-him-in-bathtub-sat-on-his-chest-till-he-died-woman-who-accompanied-jaipur-ex-mlas-son-arrested-for-his-death-ws-lrt-10475254.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; News18 reports it as somebody’s claim: “‘Pushed Him, Sat On His Chest Till He Died’: Woman Who Accompanied Jaipur Ex-MLA’s Son Arrested For His Death”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times · News18",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.thehindu.com/news/national/rajasthan/woman-arrested-over-death-of-ex-mlas-son-at-jaipur-hotel/article71837623.ece",
+          "summary": "Simran used Jhanwar's mobile phone to call the police control room, claiming a physical assault was occurring inside the locked room in an attempt to divert the investigation",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Simran used Jhanwar's mobile phone to call the police control room, claiming a physical assault was occurring inside the locked room in an attempt to divert the investigation",
+            "Jhanwar, who also served as vice-chairperson of the Nokha Municipal Board, was found unconscious inside a dry bathtub at Hotel The Lalit in Jaipur on Thursday, December 17, 2026.",
+            "He had checked into the seventh floor room the previous night with Simran."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "Jhanwar’s family had suspected foul play and lodged a complaint at the Airport police station According to the complaint, Jhanwar left home on December 16, saying he was going to Jaipur for personal work.",
+              "He reached the hotel and sent his driver away with the vehicle.",
+              "On the morning of December 17, an argument broke out between the two inside Room 746 of Hotel The Lalit near Jawahar Circle."
+            ],
+            [
+              "When Jhanwar walked toward the bathroom, Simran followed him.",
+              "During the scuffle, she allegedly pushed him into the bathtub.",
+              "Because he was heavily intoxicated and unconscious, he could not get up, and police say she sat on his chest, leading to his death by suffocation."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/347ubr/article71837648.ece/alternates/LANDSCAPE_1200/iStock-1905024012%202.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/rajasthan/woman-arrested-over-death-of-ex-mlas-son-at-jaipur-hotel/article71837623.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/347ubr/article71837648.ece/alternates/LANDSCAPE_1200/iStock-1905024012%202.jpg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/exmlas-son-found-dead-at-jaipur-five-star-hotel-woman-involved-in-physical-scuffle-arrested-101797745271132.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/jaipur_murder_case_1797746721190_rI0D_1797746733707_4Bd3_42c6208d-c836-4baf-9b57-ff7f5fd1b1bf_SNox.png"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/24yearold-woman-held-after-bikaner-civic-body-vice-chairman-found-dead-in-jaipur-hotel-police-101797749698989.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/jaipur_murder_case_1797751099864_szy2_1797751109695_Ncq1_42a843b9-3b7d-4009-af32-a500178292ff_TutF.png"
+            },
+            {
+              "link": "https://www.news18.com/india/pushed-him-in-bathtub-sat-on-his-chest-till-he-died-woman-who-accompanied-jaipur-ex-mlas-son-arrested-for-his-death-ws-lrt-10475254.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/new-2026-12-28f487232829fc57f85f8ad0d5f8963d-1200x800.png"
+            }
+          ],
+          "published": "2026-12-20T07:33:32.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 18.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/rajasthan/woman-arrested-over-death-of-ex-mlas-son-at-jaipur-hotel/article71837623.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/347ubr/article71837648.ece/alternates/LANDSCAPE_1200/iStock-1905024012%202.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Woman arrested over death of ex-MLA’s son at Jaipur hotel”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Woman arrested over death of ex-MLA’s son at Jaipur hotel",
+          "files": [
+            "data/editions/2026-12-20-breaking-0800/india/1/slide-1.jpg",
+            "data/editions/2026-12-20-breaking-0800/india/1/slide-2.jpg",
+            "data/editions/2026-12-20-breaking-0800/india/1/slide-3.jpg",
+            "data/editions/2026-12-20-breaking-0800/india/1/slide-4.jpg",
+            "data/editions/2026-12-20-breaking-0800/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-20-breaking-0800/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-20-breaking-0800/india/1/alt.json",
+          "caption": "data/editions/2026-12-20-breaking-0800/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Woman arrested over death of ex-MLA’s son at…\" — The headline states this as fact; News18 reports it as somebody’s claim: “‘Pushed Him, Sat On His Chest Till He Died’: Woman Who Accompanied Jaipur Ex-MLA’s Son Arrested For His Death”.",
+    "Feeds that failed: newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
