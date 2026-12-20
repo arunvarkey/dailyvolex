@@ -354,6 +354,15 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
    it speaks — "keep the bed under the voice, and dip it" — to one track.
    The bed carries its own opening hit and its own end; nothing else is laid
    over it. */
+/* The voice as a studio microphone and a broadcast chain would give it (the
+   owner, 2026-12-20, of the calmer voice: "but it still sounds like ai"):
+   the rumble under a voice taken off, a little body and presence, the
+   sibilance a model overdoes softened, held even by a gentle compressor —
+   and a room under it, very low, because a model's silence between
+   sentences is the silence of nothing, and nobody speaks in that. */
+export const VOICE_CHAIN = ['highpass=f=75', 'equalizer=f=180:t=q:w=1.1:g=1.5', 'equalizer=f=3200:t=q:w=1.4:g=2.5',
+  'deesser=i=0.35', 'acompressor=threshold=0.09:ratio=2.6:attack=6:release=120:makeup=1.6',
+  'aecho=0.9:0.5:11|23:0.05|0.03'].join(',');
 async function mix({ open, parts: said, close, tl, variant, into, key }) {
   const voice = join(WORK, `${key}-voice.wav`);
   // The opener (a breaking story's), the report, the sign-off — each at its place.
@@ -361,14 +370,16 @@ async function mix({ open, parts: said, close, tl, variant, into, key }) {
   const ins = parts.flatMap(([f]) => ['-i', f]);
   const delays = parts.map(([, at], i) => { const ms = Math.round(at * 1000); return `[${i}]adelay=${ms}|${ms}[p${i}]`; }).join(';');
   ffOk([...ins, '-filter_complex',
-    `${delays};${parts.map((_, i) => `[p${i}]`).join('')}amix=inputs=${parts.length}:normalize=0,aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:${tl.total}[v]`,
+    `${delays};${parts.map((_, i) => `[p${i}]`).join('')}amix=inputs=${parts.length}:normalize=0,${VOICE_CHAIN},aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:${tl.total}[v]`,
     '-map', '[v]', voice]);
   const music = join(WORK, `${key}-bed.wav`);
   await writeFile(music, wav(bed(tl.total, variant, { endAt: tl.endAt })));
   ffOk(['-i', voice, '-i', music, '-filter_complex',
     `[1]aformat=sample_rates=44100:channel_layouts=stereo,volume=${VARIANTS[variant]?.level ?? 1}[m];`
     + '[0]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.02:ratio=4:attack=15:release=300[duck];'
-    + '[duck][v2]amix=inputs=2:normalize=0:duration=first[mix]', '-map', '[mix]', '-t', String(tl.total), into]);
+    + '[duck][v2]amix=inputs=2:normalize=0:duration=first[pre];'
+    + `anoisesrc=color=pink:amplitude=0.0012:sample_rate=44100:duration=${tl.total},lowpass=f=6000,aformat=channel_layouts=stereo[room];`
+    + '[pre][room]amix=inputs=2:normalize=0:duration=first[mix]', '-map', '[mix]', '-t', String(tl.total), into]);
 }
 
 /* Say every line of every Reel at once: the model loads once. */

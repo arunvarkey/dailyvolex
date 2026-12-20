@@ -2718,6 +2718,13 @@ is built, tested when it is, and written up here when it lands.
     Reels on offer are made again in it. The owner, of it: "but it still
     sounds like ai".
 
+66. **The voice through a studio's chain (2026-12-20).** For the same "it
+    still sounds like ai": what a broadcast does to a voice — rumble off,
+    body and presence, sibilance softened, a gentle compressor, the faintest
+    early reflections — and a room tone under the mix, because the dead
+    digital silence between a model's sentences is one of the things that
+    tells it from a person (motion.mjs, VOICE_CHAIN).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
