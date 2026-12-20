@@ -49,7 +49,8 @@ try {
   git(root, 'clone', '-q', remote, seed);
   git(seed, 'config', 'user.name', 't'); git(seed, 'config', 'user.email', 't@t');
   mkdirSync(join(seed, 'automation'), { recursive: true });
-  for (const f of ['push-data.sh', 'push-shared.sh']) cpSync(join(HERE, f), join(seed, 'automation', f));
+  for (const f of ['push-data.sh', 'push-shared.sh', 'merge-edition.mjs']) cpSync(join(HERE, f), join(seed, 'automation', f));
+  cpSync(join(HERE, 'lib'), join(seed, 'automation', 'lib'), { recursive: true });
   put(seed, 'data/ledger.json', { posted: [{ title: 'x' }] });
   put(seed, 'data/editions/e1/edition.json', { id: 'e1' });
   git(seed, 'add', '-A'); git(seed, 'commit', '-q', '-m', 'seed'); git(seed, 'push', '-q', 'origin', 'HEAD:main');
@@ -122,6 +123,50 @@ try {
     ok('what it pushes is the record, and not its pinned copy of the edition',
       json(now, 'data/ledger.json').posted.at(-1).title === 'D'
       && json(now, 'data/editions/e1/edition.json').stale === undefined);
+  }
+
+  /* ── A top-up and a Reel attached to the same list at once ──── */
+  /* 2026-12-20: the 04:33 top-up pushed its copy of the list ten seconds
+     after the Manipur Reel was attached, and the Reel was gone. */
+  {
+    const story = (n, extra = {}) => ({ headline: `Story ${n}`, source: 'X', link: `L${n}`, ...extra });
+    const carousel = n => ({ kind: 'carousel', id: `india-${n}`, story: `Story ${n}`, files: [`s${n}.jpg`], alts: 'a.json', caption: `c${n}.txt` });
+    const list = { id: 'e3', sections: [{ id: 'india', label: 'India', stories: [story(1), story(2)], posts: [carousel(1), carousel(2)] }], warnings: [] };
+    const seeded = clone('seed-e3');
+    put(seeded, 'data/editions/e3/edition.json', list);
+    git(seeded, 'add', '-A'); git(seeded, 'commit', '-q', '-m', 'e3'); git(seeded, 'push', '-q', 'origin', 'HEAD:main');
+
+    const topup = clone('topup'), reels = clone('reels');
+    // The Reel is attached first: a film after its post, and a mark on the story.
+    const withReel = JSON.parse(JSON.stringify(list));
+    withReel.sections[0].stories[0].moving = { made: 'india-1-moving' };
+    withReel.sections[0].posts.splice(1, 0, { kind: 'video', id: 'india-1-moving', of: 'india-1', files: ['m.mp4'], caption: 'm.txt' });
+    put(reels, 'data/editions/e3/edition.json', withReel);
+    ok('the Reel is attached', sh(reels, 'push-data.sh', ['Moving Reel']).code === 0);
+    // The top-up, from the list as it was, adds a story and changes the first one's line.
+    const topped = JSON.parse(JSON.stringify(list));
+    topped.toppedAt = 'now';
+    topped.sections[0].stories[0].summary = 'a new line';
+    topped.sections[0].stories.push(story(3));
+    topped.sections[0].posts.push(carousel(3));
+    put(topup, 'data/editions/e3/edition.json', topped);
+    const after = sh(topup, 'push-data.sh', ['Shortlist']);
+    ok('the top-up still publishes after main moved', after.code === 0, after.out.slice(-200));
+    const now = json(tip(), 'data/editions/e3/edition.json');
+    const s = now.sections[0];
+    ok('the Reel attached meanwhile is still on the list, after its post',
+      s.posts.map(p => p.id).join() === 'india-1,india-1-moving,india-2,india-3' && s.stories[0].moving?.made === 'india-1-moving',
+      s.posts.map(p => p.id).join());
+    ok('and the top-up\'s own changes are there too',
+      now.toppedAt === 'now' && s.stories.length === 3 && s.stories[0].summary === 'a new line');
+
+    // Both change the same line: this run's change wins, as it always did.
+    const a = clone('a-e3'), b = clone('b-e3');
+    const lineBy = (cwd, line) => { const e = json(cwd, 'data/editions/e3/edition.json'); e.sections[0].stories[1].summary = line; put(cwd, 'data/editions/e3/edition.json', e); };
+    lineBy(a, 'from a'); sh(a, 'push-data.sh', ['A']);
+    lineBy(b, 'from b'); sh(b, 'push-data.sh', ['B']);
+    ok('where both changed the same thing, the later run\'s change stands',
+      json(tip(), 'data/editions/e3/edition.json').sections[0].stories[1].summary === 'from b');
   }
 
   ok('a change that cannot be made pushes nothing and says so',

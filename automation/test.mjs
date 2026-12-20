@@ -10455,5 +10455,38 @@ ok('and the word above the headline follows the desk',
     JSON.stringify(AI.imagesFrom(page, 'https://n.com/world/story-1')));
 }
 
+/* 2026-12-20: the 04:33 top-up's copy of the list took off the Manipur Reel
+   attached ten seconds before it (lib/merge.mjs; the race itself is in
+   test-push.mjs). */
+{
+  const { mergeEdition } = await import('./lib/merge.mjs');
+  const st = (link, extra = {}) => ({ headline: link, source: 'X', link, ...extra });
+  const base = { id: 'e', sections: [{ id: 'world', stories: [st('A'), st('B', { framing: { versions: [{ link: 'B' }, { link: 'B2' }] } })], posts: [{ id: 'world-1', kind: 'carousel' }] }] };
+  const copy = () => JSON.parse(JSON.stringify(base));
+  // Ours switches B's headline to its other version (its link moves to B2); theirs withdraws B.
+  const ours = copy(); Object.assign(ours.sections[0].stories[1], { link: 'B2', headline: 'B2' });
+  const theirs = copy(); theirs.sections[0].stories[1].withdrawn = true;
+  const m = mergeEdition(base, ours, theirs);
+  ok('a list changed on both sides keeps each side\'s change, a story known by any of its links',
+    m.sections[0].stories.length === 2 && m.sections[0].stories[1].link === 'B2' && m.sections[0].stories[1].withdrawn === true,
+    JSON.stringify(m.sections[0].stories));
+  // A repeat beside the story it repeats: two stories sharing a link are never taken for each other.
+  const twin = copy(); twin.sections[0].stories.push(st('A', { headline: 'A again' }));
+  const oursTwin = JSON.parse(JSON.stringify(twin)); oursTwin.sections[0].stories[2].withdrawn = true;
+  const theirsTwin = JSON.parse(JSON.stringify(twin)); theirsTwin.sections[0].stories[0].ours = 'our line';
+  const t = mergeEdition(twin, oursTwin, theirsTwin).sections[0].stories;
+  ok('two stories that share a link stay two, each with its own change',
+    t.length === 3 && t[0].ours === 'our line' && !t[0].withdrawn && t[2].withdrawn === true && !t[2].ours, JSON.stringify(t));
+  // What one side took out and the other never touched stays out; what one side changed stays in.
+  const gone = copy(); gone.sections[0].posts = [];
+  const kept = copy(); kept.sections[0].posts[0].caption = 'c.txt';
+  ok('a post taken out stays out, and one this run changed stays in, whoever took it out',
+    mergeEdition(base, gone, copy()).sections[0].posts.length === 0
+    && mergeEdition(base, gone, kept).sections[0].posts.length === 0
+    && mergeEdition(base, kept, gone).sections[0].posts[0]?.caption === 'c.txt');
+  ok('a list nobody else changed is this run\'s, as it was',
+    JSON.stringify(mergeEdition(base, ours, copy())) === JSON.stringify(ours));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

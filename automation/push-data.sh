@@ -73,6 +73,38 @@ fi
 # started from, so its diff is exactly what the run wrote, added or deleted.
 mapfile -d '' -t CHANGED < <(git diff --name-only -z HEAD~1 HEAD 2>/dev/null)
 
+# The main this run's copies were made from. A list (edition.json) is the
+# one file other hands write while a run is going: the Moving Reels job
+# attaches a film to it, the reader withdraws a story from it. Our copy
+# winning whole took the Manipur Reel off the list ten seconds after it was
+# attached (2026-12-20). So where main's list moved since BASE, the two are
+# merged (automation/merge-edition.mjs): what only one side changed is kept,
+# and where both changed the same thing ours still wins. If the merge cannot
+# be made, our copy stands, as before.
+BASE=$(git rev-parse HEAD~1 2>/dev/null || true)
+
+merge_lists() {
+  local f tmp
+  [ -n "$BASE" ] || return 0
+  for f in "${CHANGED[@]}"; do
+    case "$f" in data/editions/*/edition.json) ;; *) continue ;; esac
+    [ -e "$f" ] || continue
+    git cat-file -e "$BASE:$f" 2>/dev/null || continue
+    git cat-file -e "origin/main:$f" 2>/dev/null || continue
+    [ "$(git rev-parse "$BASE:$f")" = "$(git rev-parse "origin/main:$f")" ] && continue
+    tmp=$(mktemp -d)
+    git show "$BASE:$f" > "$tmp/base.json"
+    git show "origin/main:$f" > "$tmp/theirs.json"
+    if node automation/merge-edition.mjs "$tmp/base.json" "$f" "$tmp/theirs.json"; then
+      echo "merged $f with what landed on main meanwhile"
+    else
+      echo "could not merge $f — this run's copy stands" >&2
+    fi
+    rm -rf "$tmp"
+  done
+  BASE=$(git rev-parse origin/main)
+}
+
 restage_and_commit() {
   [ ${#CHANGED[@]} -gt 0 ] || return 1
   for f in "${CHANGED[@]}"; do git add -A -- "$f" 2>/dev/null || true; done
@@ -105,6 +137,7 @@ for attempt in 1 2 3 4 5; do
   # alone, so re-staging only the files this run changed adds our output to
   # the current main instead of replacing it.
   git reset -q --mixed origin/main
+  merge_lists
   if ! restage_and_commit; then
     echo "another run already published the same data — nothing left to push"
     report_sha

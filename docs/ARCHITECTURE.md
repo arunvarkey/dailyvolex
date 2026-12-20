@@ -2583,6 +2583,24 @@ is built, tested when it is, and written up here when it lands.
     post's, and caption.mjs now writes both, so the Reel kept #Kuki no
     longer than the post did.
 
+55. **Two hands on one list are merged, not overwritten (2026-12-20).**
+    The 04:33 top-up started from the list as I had left it at 04:28,
+    and pushed at 04:33:16. Ten seconds earlier the Moving Reels job had
+    attached the Manipur Reel to that list. automation/push-data.sh puts a
+    run's output on top of a main that moved by letting the run's copy of
+    every file it changed win whole — right for its pictures, wrong for
+    edition.json, which the top-up, the Reels job, the owner's changes and
+    the reader all write. The Reel was gone from the list, though its film
+    was still there. Now, where main's edition.json moved since the run
+    began, the two are merged (lib/merge.mjs, automation/merge-edition.mjs):
+    what only one side changed is kept from that side; where both changed
+    the same thing the run's change wins, as before. Sections and posts are
+    matched by id, stories by any link they share, one to one, so a repeat
+    is never taken for the story it repeats. A merge that would not make a
+    valid list is not written, and the run's copy stands. test-push.mjs
+    races a top-up against a Reel's attach in two clones, and fails without
+    the merge.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
