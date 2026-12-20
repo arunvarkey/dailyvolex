@@ -2733,6 +2733,19 @@ is built, tested when it is, and written up here when it lands.
     W H O, 4 to 0, December 21, Mister, percent, kilometres); the captions
     keep the printed words.
 
+68. **The presenter's voice, each story read whole (2026-12-20).** Of the
+    second round the owner chose "d": Chatterbox, calm, reading after a
+    fuller reference — a presenter's voice Qwen3-TTS made from a description
+    ("a mature male television news presenter … neutral British accent"),
+    kept as automation/voice/presenter.mp3 so it is the same voice every
+    day, and no real person's — and reading each Reel's story in one go,
+    so it is told as one report and not as lines. The captions and cuts
+    still need each sentence's time: the story read whole is cut back into
+    its sentences at its pauses (chatterbox_say.py, cuts_at_pauses — the
+    pause nearest where each sentence would end, in order), in runs of at
+    most seventy words, the most the model reads well in one breath.
+    VOICE is "presenter-whole"; the Reels on offer are made again in it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

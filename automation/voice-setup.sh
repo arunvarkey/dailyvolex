@@ -33,4 +33,9 @@ if [ ! -s work/voice/ref-onyx.wav ]; then
 JSON
   python3 automation/lib/kokoro_say.py work/kokoro/kokoro.onnx work/kokoro/voices.bin work/kokoro/ref.json
 fi
+# The presenter (the owner's choice, 2026-12-20, "d"): a voice Qwen3-TTS
+# made from a description, kept in the repository so it is the same voice
+# every day; Chatterbox reads after its first twelve seconds.
+mkdir -p work/voice
+ffmpeg -y -hide_banner -loglevel error -i automation/voice/presenter.mp3 -t 12 -ac 1 -ar 24000 work/voice/ref-presenter.wav
 ls -la work/voice

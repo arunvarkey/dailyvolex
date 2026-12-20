@@ -4,6 +4,7 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parseFeed, imageIn, stripTail } from './lib/rss.mjs';
@@ -10321,6 +10322,15 @@ ok('and the word above the headline follows the desk',
       /'xi-api-key': key/.test(src) && !/console\.(log|error)\([^)]*\bkey\b/.test(src)
       && /api\.elevenlabs\.io/.test(src) && (src.match(/https:\/\/[a-z.]+/g) || []).every(u => u === 'https://api.elevenlabs.io')
       && /refused the key/.test(EL.whyRefused(401)) && /no credits/.test(EL.whyRefused(402)) && !/sk_|xi-api/.test(EL.whyRefused(500, 'x')));
+  }
+  /* 2026-12-20, the owner's choice "d": the story read whole, and cut back into its sentences at its pauses for the captions. */
+  {
+    const py = spawnSync('python3', ['-c', 'import numpy'], { encoding: 'utf8' });
+    if (py.status === 0) {
+      const r = spawnSync('python3', [join(TEST_ROOT, 'automation/test_chatterbox_split.py')], { encoding: 'utf8', cwd: TEST_ROOT });
+      ok('a story read whole is cut back into its sentences at its pauses, in runs of at most seventy words, each line known by its Reel',
+        r.status === 0 && /^ok\n\[\[0\], \[1, 2\]\] \('2026-12-20-world-6', 2\) \(None, None\)/.test(r.stdout), r.stdout + r.stderr);
+    } else console.log('SKIP  the voice\'s cutting, as numpy is not here');
   }
   /* 2026-12-20: "it still sounds like ai" — and a voice reading "Rs 92.5 cr" as it is printed is one reason. */
   ok('the voice is given the words as a newsreader says them; the captions keep the printed ones',

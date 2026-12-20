@@ -63,8 +63,9 @@ const FPS = 30;
    builder has an ElevenLabs key, when it is "eleven-<name>" (lib/eleven_say.mjs;
    the owner, 2026-12-20: "improve it to eleven labs"). A Reel made in another
    voice than this is made again in it (lib/motion.mjs, stale). */
-// "onyx-calm": Onyx read calmer, the owner's choice of eight free voices (2026-12-20, "2").
-export const VOICE = String(process.env.DV_VOICE || 'onyx-calm').trim() || 'onyx-calm';
+// "presenter-whole": Chatterbox, calm, after the presenter's voice, each story read whole —
+// the owner's choice of the second round of free voices (2026-12-20, "d").
+export const VOICE = String(process.env.DV_VOICE || 'presenter-whole').trim() || 'presenter-whole';
 const SOUND = 'news bed';      // what motion.music starts with: the channel's sound (lib/newsbed.mjs)
 const WORK = join(ROOT, 'work/motion');
 const MADE = join(WORK, 'made.json');
