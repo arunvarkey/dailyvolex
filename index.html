@@ -645,6 +645,17 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
    like the other buttons. */
 /* The reel, playable. It was the one thing in a post nobody could see
    before approving it. */
+/* The Reels ready to post, first on the screen (the owner, 2026-12-20: "make
+   reels from now on, make the interface better and start posting"). */
+.today-reels{margin:.4rem 0 1rem}
+.today-reels h3{margin:.2rem 0 .5rem}
+.today-reelrow{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.2rem .1rem .6rem;
+  -webkit-overflow-scrolling:touch}
+.today-reelcard{flex:0 0 auto;width:min(62vw,240px);scroll-snap-align:start;display:flex;flex-direction:column;gap:.4rem}
+.today-reelcard video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#000;display:block}
+.today-reelcard p{margin:0;font-size:.82rem;line-height:1.3;color:var(--ui-strong)}
+.today-reelcard .today-btn{margin:0;text-align:center}
+.today-reels .today-allreels{display:block;text-align:center;margin:.2rem 0 .3rem}
 .today-reel{margin:.6rem 0}
 .today-reel video{width:100%;max-width:300px;display:block;margin:0 auto;
   border-radius:12px;background:#000;border:1px solid var(--ui-border)}
@@ -1715,7 +1726,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-20-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-20-c'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6750,6 +6761,27 @@ async function loadToday() {
          data-approve="${allIds.map(esc).join(' ')}" href="${approveUrl(allWords)}">Post all ${allIds.length} checked</a>
        <p class="today-allnote">${allIds.length < checked.length ? `The first ${allIds.length} of ${checked.length} checked — tap again for the rest after. ` : ''}They go out one by one through the day, each in its turn.${
          unread ? ` ${unread} still being read ${unread === 1 ? 'is' : 'are'} not in it.` : ''}</p>` : '';
+  /* The Reels ready to post, side by side at the top: each to watch and post
+     this minute ("every reel … we need to post immediately", 2026-12-16), and
+     all of them in one tap. A Reel of a story still being read is not here;
+     the approval is still the owner's, on GitHub, as every post's is. */
+  const readyReels = todo.flatMap(x => (x.p.clips || []).filter(c => c.motion && (c.files || []).length)
+    .map(c => ({ c, p: x.p, mine: { id: c.id, images: [c.cover || c.files[0]], reel: null, isClip: true } })))
+    .filter(r => !(postedHere.get(r.c.id) || sentAt(r.mine) || heldAt(r.mine)) && !(r.p.stories || [r.p]).some(notReadYet));
+  const reelIds = [];
+  for (const r of readyReels) { if (('/approve ' + [...reelIds, r.c.id].join(' ') + ' now').length > 250) break; reelIds.push(r.c.id); }
+  const reelsReadyHtml = readyReels.length ? `<section class="today-reels" aria-label="Reels ready to post">
+      <h3 class="today-desk">Reels ready<span>${readyReels.length} to post</span></h3>
+      <div class="today-reelrow">${readyReels.map(r => `<div class="today-reelcard">
+          <video src="${esc(r.c.files[0])}${v}" controls playsinline preload="none" poster="${esc(r.c.cover || '')}${v}"></video>
+          <p>${esc(String(r.p.story || r.c.story || '').slice(0, 90))}${r.c.seconds ? ` · ${esc(String(r.c.seconds))}s` : ''}</p>
+          <a class="today-btn today-approve" data-approve="${esc(r.c.id)}" target="_blank" rel="noopener"
+             href="${approveUrl(r.c.id + ' now')}">Post this Reel now</a>
+        </div>`).join('')}</div>
+      ${reelIds.length > 1 ? `<a class="today-btn today-allreels" data-approve="${reelIds.map(esc).join(' ')}" target="_blank" rel="noopener"
+          href="${approveUrl(reelIds.join(' ') + ' now')}">Post all ${reelIds.length} Reels now</a>` : ''}
+      <p class="today-whennote">Each goes out the minute you press Create on GitHub. Watch with the sound on first.</p>
+    </section>` : '';
   const desks = new Set(todo.map(x => x.p.section));
   let lastDesk = null;
   const blocks = todo.map(({ p, i }) => {
@@ -6910,6 +6942,7 @@ async function loadToday() {
       ? ' — tick the ones you want and post them together, or open one to look first.' : ''}</p>
     <p class="today-key" aria-label="What the colours mean"><span><i></i>Not posted</span><span><i
       class="k-lined"></i>Approved, waiting its turn</span><span><i class="k-posted"></i>Posted</span></p>
+    ${reelsReadyHtml}
     ${allBtn}
     ${lineupHtml}
     ${reelBoxHtml()}

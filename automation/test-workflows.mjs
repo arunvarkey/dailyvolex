@@ -1702,5 +1702,8 @@ catch (e) { ok('feedback.yml parses', false, e.message); }
     && /paths: \['\.github\/probe-reporter-now'\]/.test(y) && !/publish\.mjs|approve/.test(y));
 }
 
+/* 2026-12-20: the evening list's carry failed on "spawnSync convert ENOENT": the builder has no ImageMagick. */
+ok('nothing that runs on the builder crops with ImageMagick\'s convert, which the builder does not have',
+  ['automation/carry-reels.mjs', 'automation/revise.mjs', 'automation/motion.mjs'].every(f => !/execFileSync\('convert'/.test(fs.readFileSync(join(ROOT, f), 'utf8'))));
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

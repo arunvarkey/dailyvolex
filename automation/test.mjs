@@ -10200,8 +10200,10 @@ ok('and the word above the headline follows the desk',
     { ...story, display: 'D', tier: 'lead', withdrawn: 'no' }, { ...story, display: 'E', tier: 'lead', photo: null, noPhoto: true },
     { ...story, display: 'F', tier: 'lead', moving: { why: 'tried' } }, { ...story, display: 'G', tier: 'lead' }],
     [{ kind: 'video', id: 'india-7-moving', of: 'india-7', motion: {} }])] };
-  ok('the big stories with a picture of their own get one, best first, three a run at most, none past the day\'s four',
-    JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2"]'
+  /* 2026-12-20, "make reels from now on": every story read with its own photograph, the biggest first, ten a day. */
+  ok('the stories with a picture of their own get one, best first, four a run at most, none past the day\'s ten',
+    JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2","india-1"]'
+    && MO.MOST_PER_RUN === 4 && MO.MOST_PER_DAY === 10
     && MO.candidates(ed, { room: 1 }).length === 1 && MO.candidates(ed, { room: 0 }).length === 0
     && MO.candidates({ ...ed, kind: 'breaking' }).map(c => c.post).includes('india-1'));
   const made = { kind: 'video', id: 'india-1-moving', of: 'india-1', motion: { script: story.ours, headline: 'A' } };

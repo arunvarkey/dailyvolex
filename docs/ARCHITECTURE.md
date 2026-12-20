@@ -2785,6 +2785,19 @@ is built, tested when it is, and written up here when it lands.
     truly on a graphics card; that is the next thing to try if this one is
     still not human enough.
 
+72. **Reels from now on, and posted in a tap (2026-12-20).** The owner:
+    "make reels from now on make the interface better and start posting".
+    Every story read, with our own line and its own photograph, now gets a
+    moving Reel — the notable ones too, the biggest first — ten a day, four
+    a run (lib/motion.mjs, MOST_PER_DAY, MOST_PER_RUN, BIG). The app puts
+    the Reels ready to post first on the screen, side by side, each with
+    "Post this Reel now" and all of them with "Post all N Reels now"; the
+    approval is still the owner's own, on GitHub, as every post's is — the
+    reader of the stories may not approve them. And the carry of the
+    morning's Reels into the evening list had failed on the builder,
+    "spawnSync convert ENOENT": it has no ImageMagick. The card's photo is
+    cut with ffmpeg now, in the carry and in revise.mjs's carry alike.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

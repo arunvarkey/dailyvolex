@@ -75,7 +75,8 @@ async function carryStory(fromId, postId, toId) {
   if (story.photo && lead && existsSync(lead)) {
     const path = `work/photos/${c.section}/carried-${fromId}-${postId}.jpg`;
     await mkdir(join(ROOT, 'work/photos', c.section), { recursive: true });
-    execFileSync('convert', [lead, '-crop', '1080x756+0+0', '+repage', '-quality', '95', join(ROOT, path)]);
+    // ffmpeg, not ImageMagick: the builder has no "convert" (found 2026-12-20 by the evening list's carry).
+    execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', lead, '-vf', 'crop=1080:756:0:0', '-q:v', '2', join(ROOT, path)]);
     story.photo = { ...story.photo, path };
   } else delete story.photo;
   stamp(c.edition, story);

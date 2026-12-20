@@ -30,9 +30,11 @@ export const HALF = BEAT / 2;
 export const HOOK = 3.0;               // the figure's moment: five beats
 export const HOOK_PLAIN = 2.4;         // with no figure, the headline's: four
 export const END_BEATS = 4;            // "Send this to someone · Follow"
-export const MOST_PER_RUN = 3;         // a run of the Moving Reels job
-export const MOST_PER_DAY = 4;         // the big stories, not every story
-export const BIG = ['lead', 'significant'];
+// The owner, 2026-12-20: "make reels from now on" (and 2026-12-15, "make 10 reels everyday"):
+// ten a day, every story read with its own line and photograph, the biggest first.
+export const MOST_PER_RUN = 4;         // a run of the Moving Reels job
+export const MOST_PER_DAY = 10;
+export const BIG = ['lead', 'significant', 'notable'];
 
 const r3 = x => Math.round(x * 1000) / 1000;
 const snap = (t, g = BEAT) => Math.ceil(t / g - 1e-9) * g;
@@ -392,7 +394,7 @@ export const isMoving = p => p?.kind === 'video' && !!p.motion;
    — a story read and kept has its line, one taken off never gets a Reel.
    Pure. */
 export function candidates(edition, { room = MOST_PER_DAY, voice = null } = {}) {
-  const out = [], tier = { lead: 0, significant: 1 };
+  const out = [], tier = { lead: 0, significant: 1, notable: 2 };
   const breaking = edition?.kind === 'breaking';
   for (const sec of edition?.sections || []) {
     for (const post of sec.posts || []) {
