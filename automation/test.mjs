@@ -10358,12 +10358,40 @@ ok('and the word above the headline follows the desk',
   }
   /* 2026-12-20: "it still sounds like ai" — and a voice reading "Rs 92.5 cr" as it is printed is one reason. */
   ok('the voice is given the words as a newsreader says them; the captions keep the printed ones',
-    MO.forSpeech('Cybercriminals took Rs 92.5 crore, Rs 3.5 cr from the BCCI.') === 'Cybercriminals took 92.5 crore rupees, 3.5 crore rupees from the BCCI.'
-    && MO.forSpeech('The US said the WHO and the UN met in the U.S. on Dec 21-22.') === 'The U S said the W H O and the U N met in the U S on December 21 to 22.'
-    && MO.forSpeech('Mr. Rao won 4-0 at No. 3, up 7.5% over 12 km, a US$ 5 million deal.') === 'Mister Rao won 4 to 0 at Number 3, up 7.5 percent over 12 kilometres, a 5 million dollars deal.'
+    MO.forSpeech('Cybercriminals took Rs 92.5 crore, Rs 3.5 cr from the BCCI.') === 'Cybercriminals took ninety-two point five crore rupees, three point five crore rupees from the B C C I.'
+    && MO.forSpeech('The US said the WHO and the UN met in the U.S. on Dec 21-22.') === 'The U S said the W H O and the U N met in the U S on December twenty-first to twenty-second.'
+    && MO.forSpeech('Mr. Rao won 4-0 at No. 3, up 7.5% over 12 km, a US$ 5 million deal.') === 'Mister Rao won four-nil at Number three, up seven point five percent over twelve kilometres, a five million dollars deal.'
     && MO.forSpeech('The SIR drive and the ED case.') === 'The S I R drive and the E D case.'
-    && MO.forSpeech('BCCI and NASA and AIADMK stay as they are.') === 'BCCI and NASA and AIADMK stay as they are.'
+    // Said as letters, or as the word they are said as.
+    && MO.forSpeech('BCCI and NASA and AIADMK and CRPF and NATO.') === 'B C C I and NASA and A I A D M K and C R P F and NATO.'
     && /text: forSpeech\(text\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+  /* 2026-12-20: "i want the story to have a narrative style". */
+  {
+    const OU = await import('./lib/ours.mjs');
+    const T = await import('./told.mjs');
+    const senate = { display: 'US Senate confirms 103 Trump nominees in one of Republican majority’s final acts',
+      ours: 'The US Senate confirmed 103 of President Donald Trump\'s nominees in a 50-47 vote, as Republicans rushed to fill posts before Democrats take control in January.',
+      details: ['The US Senate confirmed more than 100 of President Donald Trump’s executive branch nominees on Dec 20.', 'The Senate voted 50-47 just after midnight on Dec 20 to confirm a package of 103 nominees.', 'Democrats will hold a 56-44 Senate majority in January, giving them greater say over Trump nominees.'],
+      sources: [{ title: 'Senate confirms Trump\'s CFPB choice Johnson and other nominees' }], titles: ['Senate confirms Trump\'s CFPB choice Johnson and other nominees'] };
+    const told = T.sentencesOf('Just after midnight, the US Senate voted 50-47 to confirm 103 of President Donald Trump\'s nominees. Among them was a choice for the U.S. agency. In January, Democrats will hold a 56-44 majority. Whether more follow is uncertain.');
+    ok('a story told is split into its sentences — not after "U.S." or "Mr." — and held to what the newsrooms reported',
+      told.length === 4 && OU.whyNotTold(told, senate).length === 0
+      && OU.whyNotTold(['Just after midnight, the Senate voted 60-40 to confirm them.', 'Schumer called it a disgrace for the country.'], senate).some(w => /60, 40|60/.test(w))
+      && OU.whyNotTold(['One sentence only, and that is all there is to it.'], senate).length === 1
+      && OU.whyNotTold(['The Senate met.', '“We won,” a senator said.'], senate).some(w => /quotes/.test(w)), JSON.stringify(OU.whyNotTold(told, senate)));
+    ok('the voice tells our telling where there is one, and the lines as before where there is none',
+      JSON.stringify(MO.narrationOf({ ...senate, told })) === JSON.stringify(told)
+      && MO.narrationOf(senate)[0] === senate.ours);
+  }
+  /* 2026-12-20, of the Senate's Reel: "103 is said ten three we need to be careful with that". */
+  ok('every figure is given to the voice in words, as British English says it',
+    MO.forSpeech('The Senate confirmed 103 nominees in a 50-47 vote; Democrats will hold 56-44.') === 'The Senate confirmed one hundred and three nominees in a fifty to forty-seven vote; Democrats will hold fifty-six to forty-four.'
+    && MO.forSpeech('on November 29, 2016 and in 1993, 2000, 2005 and 2026') === 'on November twenty-ninth, twenty sixteen and in nineteen ninety-three, two thousand, two thousand and five and twenty twenty-six'
+    && MO.forSpeech('Harsh Singh (30) died at 6:28 am; 73,000 marched and 662 were held; 1,550 left.') === 'Harsh Singh, aged thirty, died at six twenty-eight a m; seventy-three thousand marched and six hundred and sixty-two were held; one thousand five hundred and fifty left.'
+    && MO.forSpeech('his 57th Test, figures of 2/53, a 3-2 win, A330neo jets, $10m, 2.6m fish, the 400m hurdles, 10–12 tenders, 39.2 million')
+      === 'his fifty-seventh Test, figures of two for fifty-three, a three-two win, A three thirty neo jets, ten million dollars, two point six million fish, the four hundred metres hurdles, ten to twelve tenders, thirty-nine point two million'
+    && MO.numberWords(1200000) === 'one million two hundred thousand' && MO.yearWords(1900) === 'nineteen hundred' && MO.ordinalWords(22) === 'twenty-second'
+    && !/\d/.test(MO.forSpeech('5G, G20, T20Is, COVID-19, 9-year-old, 45-day, 16-fold, 273-run, (S1.50')));
   /* 2026-12-20: "can we also add more pictures or videos". */
   ok('a few seconds of someone\'s own video on X go into the Reel — never an agency\'s or a newsroom\'s, nor a post with no video',
     MO.clipForShot({ footage: [{ on: 'x', whose: 'agency', video: true, url: 'https://x.com/ANI/status/2134515426730090561' },

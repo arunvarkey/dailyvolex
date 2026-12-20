@@ -1,0 +1,55 @@
+#!/usr/bin/env node
+/* Our own telling of a story, for the voice of its Reel.
+ *
+ *   node automation/told.mjs --edition <id> --post india-3 --say "First sentence. Second sentence. …"
+ *   node automation/told.mjs --edition <id> --post india-3 --clear
+ *
+ * The owner, 2026-12-20: "i want the story to have a narrative style". A
+ * Reel's voice told our line and then the newsrooms' lines one after
+ * another, which is a list read out. This is the story told as a reporter
+ * tells it, written when the story is read: what happened, then who and how,
+ * then what is known now and what comes next — two to six sentences, held
+ * to what the newsrooms reported (lib/ours.mjs, whyNotTold). It is set as
+ * story.told; the Moving Reels job sees the telling change and makes the
+ * Reel again (lib/motion.mjs, stale). A post that has gone out, or is
+ * approved and lined up, is not changed. Whoever runs it commits and pushes.
+ */
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { load, saveInPlace, validate } from './lib/edition.mjs';
+import { find, whyNot, stamp } from './lib/revise.mjs';
+import { whyNotTold } from './lib/ours.mjs';
+import { readJson } from './lib/store.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const arg = name => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1] : null; };
+const has = name => process.argv.includes(`--${name}`);
+
+// Sentences as written: split after a full stop that ends a sentence, not after "Mr." or "U.S.".
+export const sentencesOf = text => String(text || '').replace(/\s+/g, ' ').trim()
+  .split(/(?<![A-Z]\.[A-Z]\.)(?<!\b(?:Mr|Mrs|Ms|Dr|St|No|Mt|Jr|Sr)\.)(?<=[^\s.][^\s.][.])\s+(?=[A-Z0-9“"'‘])/).map(s => s.trim()).filter(Boolean);
+
+async function main() {
+  const id = arg('edition'), postId = arg('post'), say = arg('say'), clear = has('clear');
+  if (!id || !postId || (!say && !clear)) throw new Error('usage: told.mjs --edition <id> --post <id> (--say "…" | --clear)');
+  const edition = await load(ROOT, id);
+  const held = (await readJson(join(ROOT, 'data/held.json'), { held: [] })).held || [];
+  const posted = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
+  const no = whyNot(edition, postId, { held, posted });
+  if (no) throw new Error(no);
+  const { story } = find(edition, postId);
+  if (!story.ours) throw new Error(`${postId} has no line of ours yet: write it first (ours.mjs)`);
+  if (clear) delete story.told;
+  else {
+    const told = sentencesOf(say);
+    const why = whyNotTold(told, story);
+    if (why.length) throw new Error(`not set on ${postId}: ${why.join('; ')}`);
+    story.told = told;
+  }
+  stamp(edition, story);
+  await saveInPlace(ROOT, edition);
+  const wrong = validate(await load(ROOT, id));
+  if (wrong.length) throw new Error(`the edition is not fit to offer after the change: ${wrong.join('; ')}`);
+  console.log(clear ? `${postId}: our telling is taken off` : `${postId}: ${story.told.length} sentences, ${story.told.join(' ').split(/\s+/).length} words`);
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(err => { console.error(`told: ${err.message}`); process.exit(1); });

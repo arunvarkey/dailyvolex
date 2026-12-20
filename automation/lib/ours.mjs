@@ -79,3 +79,38 @@ export function whyNotOurs(line, story) {
   if (lower.length >= OURS_MIN && pool.toLowerCase().includes(lower)) why.push('it is one of the newsrooms\' own lines, not ours');
   return why;
 }
+
+/* What is wrong with our telling of a story for its Reel (story.told): two
+   to six sentences, about 110 words at most (lib/motion.mjs, MOST_WORDS),
+   told as a reporter tells it — what happened, then who and how, then what
+   is known now and what comes next. Each sentence is held to what our own
+   line is held to (whyNotOurs): nothing quoted, nothing that takes a side,
+   no name or figure the newsrooms did not report. It may say again what one
+   of them said. A list of reasons, empty when there is nothing. */
+const STARTERS = new Set(['Among', 'Whether', 'What', 'When', 'Where', 'Who', 'Why', 'How', 'After', 'Before', 'Just', 'Around', 'About',
+  'Once', 'Since', 'Until', 'While', 'Then', 'Now', 'Later', 'Earlier', 'Meanwhile', 'Still', 'But', 'And', 'So', 'Yet', 'Here', 'There',
+  'Both', 'Each', 'All', 'Some', 'Many', 'Most', 'Few', 'None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
+  'Officials', 'Police', 'Investigators', 'Rescuers', 'Doctors', 'Witnesses', 'Residents', 'Hours', 'Days', 'By', 'With', 'Without', 'Despite',
+  'During', 'Over', 'Under', 'Inside', 'Outside', 'Near', 'Across', 'Within', 'Last', 'Next', 'Late', 'Early', 'Overnight', 'Later', 'Soon']);
+export const TOLD_MOST_WORDS = 110, TOLD_LEAST = 2, TOLD_MOST = 6, TOLD_SENTENCE_MAX = 220;
+export function whyNotTold(sentences, story) {
+  const list = (sentences || []).map(flat).filter(Boolean);
+  if (list.length < TOLD_LEAST) return [`it is ${list.length} sentence${list.length === 1 ? '' : 's'}; a story told is ${TOLD_LEAST} at least`];
+  const why = [];
+  if (list.length > TOLD_MOST) why.push(`it is ${list.length} sentences; ${TOLD_MOST} at most`);
+  const words = list.join(' ').split(/\s+/).length;
+  if (words > TOLD_MOST_WORDS) why.push(`it is ${words} words; ${TOLD_MOST_WORDS} at most, about forty seconds`);
+  const pool = storyText(story).toLowerCase();
+  list.forEach((s, i) => {
+    /* A sentence's first word is a capital by place, not by name: "Among
+       them…", "Whether…". It is taken as a name only where it is not a
+       word that opens sentences, nor one the reports use in lower case. */
+    const first = (s.match(/^[A-Z][a-z]+/) || [''])[0];
+    const asWord = first && (STARTERS.has(first) || new RegExp(`\\b${first.toLowerCase()}\\b`).test(pool.replace(/(?:^|[.!?]\s+)\S+/g, ' ')));
+    const own = whyNotOurs(asWord ? first.toLowerCase() + s.slice(first.length) : s, story).filter(w => !/^it is too (?:short|long)|newsrooms' own lines/.test(w));
+    if (s.length > TOLD_SENTENCE_MAX) own.push(`it is too long to say in one breath (${s.length} characters, ${TOLD_SENTENCE_MAX} at most)`);
+    if (s.length < 15) own.push('it is too short to say anything');
+    for (const w of own) why.push(`sentence ${i + 1}: ${w}`);
+  });
+  return why;
+}

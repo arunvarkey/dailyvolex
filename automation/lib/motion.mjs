@@ -159,6 +159,11 @@ export function reportOf(story) {
    sentence at a time with a presenter's breath between (PAUSE). Pure. */
 export const PAUSE = 0.45, MOST_WORDS = 110, MOST_PARTS = 5;
 export function narrationOf(story) {
+  /* The story told as a story (the owner, 2026-12-20: "i want the story to
+     have a narrative style"): our own telling, written when the story is
+     read (automation/told.mjs; lib/ours.mjs, whyNotTold, holds it to what
+     the newsrooms reported). Where there is none, the lines as before. */
+  if (Array.isArray(story?.told) && story.told.length && story?.ours) return story.told.map(t => String(t).trim()).filter(Boolean);
   const ours = scriptOf(story);
   if (!ours) return [];
   const words = t => String(t || '').toLowerCase().match(/[\p{L}\p{N}']+/gu) || [];
@@ -525,21 +530,103 @@ export const HEARD_ENOUGH = 0.8;
    Measured on the lines told in the kept lists: Rs, cr, US$, %, km, No.,
    Mr., U.S., WHO, SIR, ED, scores and ranges all occur. Pure. */
 const SPELL = { US: 'U S', UK: 'U K', WHO: 'W H O', SIR: 'S I R', ED: 'E D', IT: 'I T', UN: 'U N', EU: 'E U', SC: 'S C', MP: 'M P' };
-export function forSpeech(text) {
+/* Numbers as a newsreader says them, in words, for the voice. The owner,
+   2026-12-20, of the Senate's Reel: "103 is said ten three we need to be
+   careful with that" — the model was given the digits and read them so.
+   Every figure is given to the voice in words now, as British English says
+   it: "one hundred and three", "twenty sixteen", "thirty-nine point two",
+   "the twenty-first", "two for fifty-three", "A three-thirty neo". Measured
+   on every line told in the kept lists: 136 kinds of figure, and none is
+   left in digits. The captions keep the digits. Pure. */
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+  'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const under100 = n => n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '');
+const under1000 = n => {
+  const h = Math.floor(n / 100), r = n % 100;
+  return h ? `${ONES[h]} hundred${r ? ' and ' + under100(r) : ''}` : under100(r);
+};
+export function numberWords(n) {
+  n = Math.floor(Math.abs(Number(n)));
+  if (!Number.isFinite(n)) return '';
+  if (n === 0) return 'zero';
+  const groups = [[1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million'], [1e3, 'thousand']];
+  const out = [];
+  let rest = n;
+  for (const [size, name] of groups) if (rest >= size) { out.push(`${under1000(Math.floor(rest / size))} ${name}`); rest %= size; }
+  if (rest) out.push(out.length && rest < 100 ? `and ${under100(rest)}` : under1000(rest));
+  return out.join(' ');
+}
+const ORDINAL = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' };
+export const ordinalWords = n => numberWords(n).replace(/(\w+)$/, w => ORDINAL[w] || (w.endsWith('y') ? w.slice(0, -1) + 'ieth' : w + 'th'));
+export function yearWords(y) {
+  y = Number(y);
+  if (y >= 2000 && y < 2010) return y === 2000 ? 'two thousand' : `two thousand and ${ONES[y - 2000]}`;
+  const hi = Math.floor(y / 100), lo = y % 100;
+  return `${under100(hi)} ${lo === 0 ? 'hundred' : lo < 10 ? 'oh ' + ONES[lo] : under100(lo)}`;
+}
+const decimalWords = s => { const [a, b0] = String(s).replace(/,/g, '').split('.'); const b = (b0 || '').replace(/0+$/, ''); return `${numberWords(a)}${b ? ' point ' + b.split('').map(d => ONES[+d]).join(' ') : ''}`; };
+// A model number is said in pairs: "330" "three-thirty", "737" "seven thirty-seven".
+const pairs = d => d.length === 3 ? `${ONES[+d[0]]} ${+d.slice(1) ? (d[1] === '0' ? 'oh ' + ONES[+d[2]] : under100(+d.slice(1))) : 'hundred'}` : d.length === 4 ? `${under100(+d.slice(0, 2))} ${under100(+d.slice(2))}` : numberWords(d);
+const MONTH_NAMES = 'January|February|March|April|May|June|July|August|September|October|November|December';
+export function numbersSaid(text) {
   return String(text || '')
+    // times: "6:28 am", "6.15pm"
+    .replace(/\b(\d{1,2})[:.](\d{2})\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/gi, (_, h, m, ap) =>
+      `${numberWords(h)}${+m ? ' ' + (m[0] === '0' ? 'oh ' + ONES[+m[1]] : under100(+m)) : ''} ${/^a/i.test(ap) ? 'a m' : 'p m'}`)
+    .replace(/\b(\d{1,2})\s*(am|pm)\b/gi, (_, h, ap) => `${numberWords(h)} ${ap[0].toLowerCase()} m`)
+    // a bowler's figures: "2/53"
+    .replace(/\b(\d{1,2})\/(\d{1,3})\b/g, (_, w, r) => `${numberWords(w)} for ${numberWords(r)}`)
+    // ranges and scores: "10–12", "10 to 12" stays, "4 to 0" is "four-nil"
+    .replace(/\b(\d+)\s?[–—]\s?(\d+)\b/g, '$1 to $2')
+    .replace(/\b(\d{1,2}) to 0\b/g, '$1 to nil')
+    // dates: "December 21" the twenty-first, "21 December" the twenty-first of December
+    .replace(new RegExp(`\\b(${MONTH_NAMES}) (\\d{1,2}) to (\\d{1,2})\\b`, 'g'), (_, mo, a, b) => `${mo} ${ordinalWords(a)} to ${ordinalWords(b)}`)
+    .replace(new RegExp(`\\b(${MONTH_NAMES}) (\\d{1,2})(?!\\d|,\\d)\\b`, 'g'), (_, mo, d) => `${mo} ${ordinalWords(d)}`)
+    .replace(new RegExp(`\\b(\\d{1,2}) (${MONTH_NAMES})\\b`, 'g'), (_, d, mo) => `the ${ordinalWords(d)} of ${mo}`)
+    // ordinals: "57th", "1st"
+    .replace(/\b(\d+)(?:st|nd|rd|th)\b/g, (_, n) => ordinalWords(n))
+    // an age in brackets: "Harsh Singh (30)"
+    .replace(/\s\((\d{1,3})\)/g, (_, n) => `, aged ${numberWords(n)},`)
+    // codes and models: "A330neo", "G20", "737-8"
+    .replace(/\b([A-Z]{1,2})(\d{2,4})([a-z]*)\b/g, (_, l, d, tail) => `${l.split('').join(' ')} ${pairs(d)}${tail ? ' ' + tail : ''}`)
+    .replace(/\b(\d{3})-(\d)\b/g, (_, d, v) => `${pairs(d)} ${ONES[+v]}`)
+    // years, standing alone
+    .replace(/\b(1[1-9]\d\d|20\d\d)\b(?!,\d{3})(?![.,]\d)/g, (_, y) => yearWords(y))
+    // decimals, then every whole number left
+    .replace(/\b\d[\d,]*\.\d+\b/g, decimalWords)
+    .replace(/\b\d{1,3}(?:,\d{3})+\b|\b\d+\b/g, m => numberWords(m.replace(/,/g, '')))
+    // and any figure still joined to letters ("5G"): its words, then a space
+    .replace(/\d[\d,]*/g, m => numberWords(m.replace(/,/g, '')) + ' ').replace(/ {2,}/g, ' ').replace(/,\s*(?=[.;:!?])/g, '');
+}
+
+/* Letters said as letters: "BJP", "NIA", "CRPF", "CFPB" — every two or
+   three capitals, and four or five with one vowel or none; a few that are
+   said as words ("NATO", "ISRO", "BRICS") are said so. */
+const SAID_AS_WORDS = new Set(['AAP', 'BRICS', 'NATO', 'NASA', 'ISRO', 'SEBI', 'FIFA', 'UEFA', 'OPEC', 'AIIMS', 'UNICEF', 'UNESCO', 'ASEAN',
+  'SAARC', 'COVID', 'NEET', 'NITI', 'ISIS', 'SWAT', 'RAM', 'SIM', 'PIN', 'OTT']);
+const SAID_AS_LETTERS = new Set(['AIADMK', 'AIMIM', 'AIFF', 'IAEA', 'OECD', 'IOC', 'UEFA_']);
+const spelt = w => SPELL[w] || (SAID_AS_LETTERS.has(w) ? w.split('').join(' ') : SAID_AS_WORDS.has(w) || w.length > 5 ? w
+  : w.length <= 3 || (w.match(/[AEIOU]/g) || []).length <= 1 ? w.split('').join(' ') : w);
+export function forSpeech(text) {
+  return numbersSaid(String(text || '')
     .replace(/(?:Rs\.?|₹|INR)\s?([\d,.]+)\s*(crore|cr\b\.?|lakh|million|billion)?/g, (_, n, unit) =>
       `${n} ${unit ? (/^cr/.test(unit) ? 'crore' : unit) + ' ' : ''}rupees`)
-    .replace(/(?:US\$|\$)\s?([\d,.]+)\s*(million|billion|trillion|bn|mn)?/g, (_, n, unit) =>
-      `${n} ${unit ? ({ bn: 'billion', mn: 'million' }[unit] || unit) + ' ' : ''}dollars`)
+    .replace(/(US\$|S\$|\$|£|€|RM)\s?(\d[\d,.]*\d|\d)(?:\s*(million|billion|trillion|bn|mn|m|k)\b)?/g, (_, cur, n, unit) =>
+      `${n} ${unit ? ({ bn: 'billion', mn: 'million', m: 'million', k: 'thousand' }[unit] || unit) + ' ' : ''}${{ 'S$': 'Singapore dollars', '£': 'pounds', '€': 'euros', RM: 'ringgit' }[cur] || 'dollars'}`)
+    // "2.6m fish" is millions; "400m hurdles" is metres
+    .replace(/(\d)bn\b/g, '$1 billion')
+    .replace(/(\d)m\b(\s+(\w+))?/g, (all, d, sp, next) => `${d} ${/^(?:race|hurdles|freestyle|butterfly|backstroke|breaststroke|medley|relay|dash|sprint|final|heat|title|gold|silver|bronze|record|event|long|high|deep|tall|wide|away|from|above|below|of)$/i.test(next || '') ? 'metres' : 'million'}${sp || ''}`)
     .replace(/(\d)\s*cr\b\.?/g, '$1 crore')
     .replace(/(\d)\s*%/g, '$1 percent')
     .replace(/(\d)\s*km\b/g, '$1 kilometres').replace(/(\d)\s*kg\b/g, '$1 kilograms')
     .replace(/\bNo\.\s?(\d)/g, 'Number $1')
     .replace(/\bMr\.\s/g, 'Mister ').replace(/\bDr\.\s/g, 'Doctor ').replace(/\bMrs\.\s/g, 'Missus ')
     .replace(/\bU\.S\.(?=\s|$|[,;:])/g, 'U S').replace(/\bU\.K\.(?=\s|$|[,;:])/g, 'U K')
-    .replace(/\b(\d{1,2})-(\d{1,2})\b/g, '$1 to $2')
+    // a score of single figures as it is said, "three-two", "one-nil"; a vote or a bigger count "fifty-six to forty-four"
+    .replace(/\b(\d{1,2})-(\d{1,2})\b/g, (_, a, b) => (+a < 10 && +b < 10 ? `${ONES[+a]}-${+b ? ONES[+b] : 'nil'}` : `${a} to ${b}`))
     .replace(/\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.?\s(?=\d)/g, m => `${MONTHS[m.slice(0, 3)]} `)
-    .replace(/\b([A-Z]{2,3})\b/g, w => SPELL[w] || w);
+    .replace(/\b[A-Z]{2,6}\b/g, spelt));
 }
 const MONTHS = { Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', Jun: 'June', Jul: 'July', Aug: 'August',
   Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' };

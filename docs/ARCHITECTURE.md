@@ -2857,6 +2857,28 @@ is built, tested when it is, and written up here when it lands.
     passed over by its look as well as its address (lib/motion.mjs,
     passedLook; the look is kept with each picture of a Reel).
 
+75. **Figures said as words, and the story told as a story (2026-12-20).**
+    The owner, of the Senate's Reel: "103 is said ten three we need to be
+    careful with that and also i want the story to have a narrative
+    style". The voice was given the figures in digits and the model read
+    them as it liked. Every figure now reaches the voice in words, as
+    British English says it (lib/motion.mjs, numbersSaid, in forSpeech):
+    "one hundred and three", "twenty sixteen", "thirty-nine point two",
+    "November twenty-ninth", "aged thirty", "two for fifty-three",
+    "three-nil", "A three thirty neo", money and units with their names;
+    and letters are said as letters ("C R P F", "B C C I") unless they are
+    said as a word ("NATO", "ISRO"). Measured on the 319 lines told in the
+    kept lists: none is left with a digit. The captions keep the digits.
+    And a Reel's voice had told our line and then the newsrooms' lines one
+    after another — a list read out. Now each story that gets a Reel is
+    given our own telling when it is read (automation/told.mjs, story.told):
+    two to six sentences, about 110 words, in the order a reporter tells it
+    — what happened, then who and how, then what is known and what comes
+    next — each held to what our line is held to (lib/ours.mjs,
+    whyNotTold: no name or figure the newsrooms did not report, nothing
+    quoted, nothing that takes a side). The telling changing makes the Reel
+    again (lib/motion.mjs, stale, compares the narration).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
