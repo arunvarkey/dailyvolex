@@ -2601,6 +2601,16 @@ is built, tested when it is, and written up here when it lands.
     races a top-up against a Reel's attach in two clones, and fails without
     the merge.
 
+56. **An age is no subject (2026-12-20).** "Four-year-old boy dies in
+    hit-and-run crash in Bengaluru" was marked to the owner as already
+    posted, under a Keralam arrest whose headline gave a 16-year-old: the
+    two shared "year" and "old", rare enough in a day's headlines to look
+    like a subject. Of the 24 such marks in the kept lists, 3 shared an age
+    and nothing else, and all 3 were wrong. An age ("16-year-old",
+    "55-Year-Old") is taken out before headlines are compared
+    (lib/select.mjs, keyWords); one story told twice with an age is still
+    known as one by its place and what happened.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

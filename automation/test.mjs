@@ -9911,6 +9911,20 @@ ok('and the word above the headline follows the desk',
         && S10.oneStoryToldTwice(again, [lined], df)
         && !S10.oneStoryToldTwice(other, [lined], df);
     })()
+    // 2026-12-20: two stories that each give somebody's age are not one story by it.
+    && (() => {
+      const pairs = [
+        [['Four-year-old boy dies in hit-and-run crash in Bengaluru', 'Boy dies after being hit by speeding motorcycle in Bengaluru'],
+          'Congress leader arrested in Keralam for sexually assaulting 16-year-old boy inside car'],
+        [['9-year-old dies after Gurgaon man attacks, hits her head to ground during walk'],
+          'Judge releases 15-year-old girl arrested after NYC subway beating that killed Liang Jiecai'],
+        [['Congress leader arrested in Keralam for sexually assaulting 16-year-old boy inside car'],
+          '55-Year-Old Woman Killed, 3 Injured As Car Rams Into People Sitting On Pavement In East Delhi']];
+      const df = S10.documentFrequency(pairs.flatMap(([a, b]) => [...a, b]));
+      const same = ['9-year-old girl dies after man attacks her in Gurgaon', 'Gurgaon man held for attack that killed 9-year-old girl'];
+      return pairs.every(([a, b]) => !S10.oneStoryToldTwice(a, [b], df))
+        && S10.oneStoryToldTwice([same[0]], [same[1]], S10.documentFrequency([...same, ...pairs.flatMap(([a, b]) => [...a, b])]));
+    })()
     && !S10.standsOnOneNewsroom('Hospital gynaecology service problematic, board told', ['BBC News'])
     && !S10.standsOnOneNewsroom('Bus cuts will isolate villages, council hears', ['BBC News'])
     && S10.standsOnOneNewsroom('ChatGPT spots man is having stroke in chat about tech support', ['BBC News'])

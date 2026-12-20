@@ -459,8 +459,14 @@ export function isTopical(title) {
    Russian nuclear plant blast killed scientists…" (2026-12-11) — the label
    was in three of the day's headlines, which is what a subject looks like. */
 const A_LABEL = /^(?:EXCLUSIVE|BREAKING|WATCH|EXPLAINED|LIVE|UPDATE|ANALYSIS|OPINION|INTERVIEW|FACT CHECK|IN PICS|VIDEO)\s*[:|–—-]\s*/i;
+/* An age is not what a story is about: "Four-year-old boy dies in hit-and-run
+   crash in Bengaluru" was marked to the owner as already posted, under
+   "Congress leader arrested in Keralam for sexually assaulting 16-year-old
+   boy" (2026-12-20), on "year" and "old". 3 of the 24 such marks in the kept
+   lists were an age and nothing else, and all 3 were wrong. */
+const AN_AGE = /\b[\p{L}\d]+-(?:year|month|week|day)s?-olds?\b/giu;
 export function keyWords(title) {
-  title = String(title || '').replace(A_LABEL, '');
+  title = String(title || '').replace(A_LABEL, '').replace(AN_AGE, ' ');
   return new Set(
     normalise(title)
       .split(/\s+/)
