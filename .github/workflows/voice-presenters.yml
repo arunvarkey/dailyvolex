@@ -1,0 +1,134 @@
+name: Presenter voices
+
+# Round 3 of the free voices (the owner, 2026-12-20: "d but we can improve
+# again … i want improvement in everything"). "d" is Chatterbox, calm, the
+# story read whole, after a presenter's voice Qwen3-TTS made from a
+# description. Here other presenters are made from other descriptions and
+# read the same way, for the owner to hear and choose.
+#
+# NOTHING IS OFFERED AND NOTHING CAN BE POSTED. No edition is touched and no
+# secret is given. What it pushes is trial/presenters/.
+#
+# Touch .github/voice-presenters-now and push. Its "voice:" lines are the
+# presenters (name | description); its other lines are what is read.
+
+on:
+  push:
+    paths: ['.github/voice-presenters-now']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dailyvolex-trial-voice
+  cancel-in-progress: false
+
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        who: [indian, british, american, youngindian]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Qwen3-TTS
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet -U qwen-tts soundfile numpy
+      - name: Make the presenter's voice from its description
+        env:
+          WHO: ${{ matrix.who }}
+        run: |
+          mkdir -p work/presenters
+          python3 - <<'PY'
+          import os, re, torch, soundfile as sf
+          from qwen_tts import Qwen3TTSModel
+          who = os.environ["WHO"]
+          lines = open(".github/voice-presenters-now", encoding="utf-8").read().splitlines()
+          desc = next(l.split("|", 1)[1].strip() for l in lines if l.startswith("voice:") and l.split("|")[0].split(":", 1)[1].strip() == who)
+          torch.manual_seed(7)
+          m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
+          text = ("Good evening. Here are the headlines. Rescue teams worked through the night, "
+                  "and officials say more help is on the way. We will bring you the latest as it comes in.")
+          wavs, sr = m.generate_voice_design(text=text, language="English", instruct=desc)
+          sf.write(f"work/presenters/{who}.wav", wavs[0], sr)
+          print(f"{who}: {len(wavs[0]) / sr:.1f}s — {desc}")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: presenter-${{ matrix.who }}
+          path: work/presenters/${{ matrix.who }}.wav
+
+  read:
+    needs: design
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        who: [indian, british, american, youngindian]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: presenter-${{ matrix.who }}
+          path: work/presenters
+      - name: Chatterbox
+        run: automation/voice-setup.sh
+      - name: Read the news in the presenter's voice, as "d" is read
+        env:
+          WHO: ${{ matrix.who }}
+        run: |
+          mkdir -p trial/presenters
+          ffmpeg -y -hide_banner -loglevel error -i "work/presenters/$WHO.wav" -t 12 -ac 1 -ar 24000 "work/voice/ref-$WHO.wav"
+          grep -v '^#' .github/voice-presenters-now | grep -v '^voice:' | sed '/^\s*$/d' > work-lines.txt
+          # The lines as one Reel's sentences, read whole and cut back at the pauses (chatterbox_say.py).
+          python3 - <<'PY'
+          import json, os
+          who = os.environ["WHO"]
+          lines = [l.strip() for l in open("work-lines.txt", encoding="utf-8") if l.strip()]
+          json.dump([{"text": t, "voice": f"{who}-whole", "out": f"work/presenters/story-p{i}.wav"} for i, t in enumerate(lines)],
+                    open("work/presenters/lines.json", "w"))
+          PY
+          python3 automation/lib/chatterbox_say.py work/voice work/presenters/lines.json > work/presenters/said.json
+          # The sentences with a breath between, as a Reel lays them (lib/motion.mjs, PAUSE).
+          python3 - <<'PY'
+          import json, wave, numpy as np
+          said = json.load(open("work/presenters/said.json"))
+          parts, rate = [], 24000
+          for x in said:
+              with wave.open(x["out"]) as w:
+                  rate = w.getframerate(); parts.append(np.frombuffer(w.readframes(w.getnframes()), dtype="<i2"))
+          gap = np.zeros(int(0.45 * rate), dtype="<i2")
+          joined = np.concatenate([p for i, part in enumerate(parts) for p in ([gap, part] if i else [part])])
+          with wave.open("work/presenters/story.wav", "wb") as w:
+              w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(joined.tobytes())
+          PY
+          CHAIN="$(node -e 'import("./automation/motion.mjs").then(m => console.log(m.VOICE_CHAIN))')"
+          ffmpeg -y -hide_banner -loglevel error -i work/presenters/story.wav \
+            -filter_complex "[0]$CHAIN[v];anoisesrc=color=pink:amplitude=0.0012:sample_rate=44100,lowpass=f=6000[r];[v]aresample=44100[v2];[v2][r]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-16:TP=-1.5" \
+            -c:a libmp3lame -b:a 160k "trial/presenters/$WHO.mp3"
+          ffmpeg -y -hide_banner -loglevel error -i "work/presenters/$WHO.wav" -c:a libmp3lame -b:a 160k "trial/presenters/$WHO-reference.mp3"
+          rm -f work-lines.txt
+      - name: Keep it where it can be heard
+        env:
+          WHO: ${{ matrix.who }}
+        run: |
+          automation/push-data.sh "Presenter voice, $WHO — not on offer" "trial/presenters"
