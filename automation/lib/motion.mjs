@@ -39,6 +39,7 @@ const snap = (t, g = BEAT) => Math.ceil(t / g - 1e-9) * g;
 const STOP = new Set(['amid', 'after', 'in', 'as', 'for', 'to', 'over', 'with', 'on', 'at', 'by', 'from', 'and', 'but',
   'despite', 'before', 'since', 'the', 'a', 'an', 'of', 'into', 'than', 'that', 'who', 'which', 'while', 'when']);
 const ENDS = /[,.;:!?]$/;
+const MONTH = /^(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?$/i;
 const QUANT = /(?:more than|less than|fewer than|at least|up to|nearly|almost|about|around|over|under)$/i;
 const bare = w => String(w).replace(/[,.;:!?)\]”’"']+$/u, '').replace(/^[(\[“‘"']+/u, '');
 
@@ -68,6 +69,8 @@ export function figures(text) {
     if (out.length >= 2) return;
     const n = bare(w);
     if (!/^[₹$£€]?\d[\d,]*(?:\.\d+)?%?$/u.test(n) || /^(?:1[89]|20)\d{2}$/.test(n)) return;
+    // Nor a day of a month ("on December 11", "Dec 20", "13 January"): 8 of the 145 in the kept lists were.
+    if (MONTH.test(bare(words[i - 1] || '')) || MONTH.test(bare(words[i + 1] || ''))) return;
     const label = [];
     if (!ENDS.test(w)) {
       for (let j = i + 1; j < words.length && label.length < 3; j++) {

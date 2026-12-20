@@ -2558,6 +2558,20 @@ is built, tested when it is, and written up here when it lands.
     pixels will do; and a body that leads with its emblem is looked for
     further down its page, by a photograph whose file is named for it.
 
+53. **A date is not a figure; a logo is not a picture (2026-12-20).** The
+    first Reels of the morning, read frame by frame: Spain's rail
+    cyberattack opened on a figure card "on December 11" — from an extra
+    card kept from before its lines were chosen ("believed to have begun",
+    a guess as well) — and cut to a close-up of the operator's logo on a
+    train. The day of a month is no longer a figure (8 of the 145 figures
+    in the kept lists were dates); the card was taken off and the logo
+    passed over (motion.mjs --drop). Kyiv's told "Ukrainian media say…",
+    another paper's word, from the same kind of kept card: when a story's
+    lines are chosen for a Reel, its extra cards are chosen too, or cleared
+    (set-lines2 --more "" --more2 ""). And new Reels are made only for a
+    list of the last eight hours: looking at yesterday's lists to put their
+    Reels right, the job had made one for a story of the morning before.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

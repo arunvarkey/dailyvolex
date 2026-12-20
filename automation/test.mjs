@@ -10142,7 +10142,9 @@ ok('and the word above the headline follows the desk',
     && fig('Supreme Court overturns life terms in 2000 murder case') === '[]'
     && fig('9-year-old dies after G20 summit; 1-0 win') === '[]'
     && fig('Bihar Youth Congress sends ₹101 money orders over RJD stand') === '[{"n":"₹101","pre":"","label":"money orders"}]'
-    && MO.figures('a 1, 2, 3, 4 count').length === 2, fig('Ecuador floods kill 11, 12 missing amid El Nino storms'));
+    && MO.figures('a 1, 2, 3, 4 count').length === 2
+    && fig('The cyberattack is believed to have begun on December 11.') === '[]' && fig('All-party meeting on Dec 20 ahead of the session') === '[]'
+    && fig('Swamy to appear on 13 January with 2 lawyers') === '[{"n":"2","pre":"","label":"lawyers"}]', fig('Ecuador floods kill 11, 12 missing amid El Nino storms'));
   ok('with no figure in the headline, our line\'s are used, and with none at all there is no figure',
     JSON.stringify(MO.hookOf({ display: 'Japan approves major defence spending boost', ours: 'Japan approved 66.3 trillion yen in military spending, a 54% rise.' }).map(n => n.n)) === '["66.3","54%"]'
     && MO.hookOf({ display: 'Court acquits accused', ours: 'The court acquitted him.' }).length === 0);
