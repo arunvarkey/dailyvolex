@@ -82,6 +82,13 @@ async function madeOn(day) {
   return n;
 }
 
+/* A list new enough to be given new Reels: built or topped up in the last
+   eight hours. On 2026-12-20 at four in the morning the job, looking at
+   yesterday's lists to put their Reels right, also made one for a story
+   of the morning before. */
+export const FRESH_HOURS = 8;
+export const freshEnough = (edition, now) => now - Date.parse(edition?.toppedAt || edition?.builtAt || 0) <= FRESH_HOURS * 3600000;
+
 /* Today's lists and yesterday's, or the one asked for. Yesterday's too: a
    list built late is read after midnight, and the Reels on offer from the
    evening before are still the owner's to approve in the morning. */
@@ -124,6 +131,8 @@ export async function plan(now = Date.now()) {
   for (const id of await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
+    // New Reels for new lists: yesterday's are looked at to be put right, not to be added to.
+    if (!freshEnough(edition, now)) continue;
     const day = id.slice(0, 10);
     if (room[day] == null) room[day] = MOST_PER_DAY - await madeOn(day);
     for (const c of candidates(edition, { room: room[day], voice: VOICE })) {

@@ -10329,6 +10329,10 @@ ok('and the word above the headline follows the desk',
     const MM = await import('./motion.mjs');
     ok('the Reels job looks at today\'s lists and yesterday\'s — a late list is read after midnight',
       JSON.stringify(MM.listDays(Date.parse('2026-12-20T00:20:00Z'))) === '["2026-12-20","2026-12-19"]');
+    const at4 = Date.parse('2026-12-20T04:00:00Z');
+    ok('…but new Reels only for a list built or topped up in the last eight hours — yesterday\'s morning list is put right, not added to',
+      MM.freshEnough({ builtAt: '2026-12-20T02:32:00Z' }, at4) && MM.freshEnough({ builtAt: '2026-12-19T12:00:00Z', toppedAt: '2026-12-19T22:30:00Z' }, at4)
+      && !MM.freshEnough({ builtAt: '2026-12-19T06:00:00Z', toppedAt: '2026-12-19T11:00:00Z' }, at4) && !MM.freshEnough({}, at4));
   }
   {
     /* 2026-12-20, "I want more pictures in a reel": file pictures of who the voice names. */
