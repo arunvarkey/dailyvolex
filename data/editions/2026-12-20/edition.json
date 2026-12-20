@@ -1027,7 +1027,11 @@
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Raphinha double helps 10-man Barca beat Sociedad and go 11 points clear”. The card carries the photograph published with the report.",
           "ours": "Raphinha scored twice as 10-man Barcelona beat Real Sociedad 3-0 to go 11 points clear at the top of LaLiga.",
-          "revised": 1
+          "revised": 1,
+          "moving": {
+            "at": "2026-12-20T12:47:15.558Z",
+            "made": "india-4-moving"
+          }
         },
         {
           "headline": "Nitin Nabin Presents '4D Formula' For BJP, Urges Workers To Engage With Youth",
@@ -3312,7 +3316,11 @@
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Man Arrested For Smashing CCTV After Asansol Mine Blast, 35 Bodies Recovered”. The card carries the photograph published with the report.",
           "revised": 2,
-          "ours": "Police have arrested a man for smashing CCTV after the blast at the Chinakuri No. 3 coal mine in West Bengal's Asansol, where rescuers have now recovered 35 bodies."
+          "ours": "Police have arrested a man for smashing CCTV after the blast at the Chinakuri No. 3 coal mine in West Bengal's Asansol, where rescuers have now recovered 35 bodies.",
+          "moving": {
+            "at": "2026-12-20T12:47:15.558Z",
+            "made": "india-23-moving"
+          }
         }
       ],
       "posts": [
@@ -3435,6 +3443,102 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-4-moving",
+          "of": "india-4",
+          "story": "Raphinha double helps 10-man Barca beat Sociedad and go 11 points clear",
+          "files": [
+            "data/editions/2026-12-20/india/4/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-20/india/4/moving-cover.jpg",
+          "poster": "data/editions/2026-12-20/india/4/moving-cover.jpg",
+          "caption": "data/editions/2026-12-20/caption-india-4-moving.txt",
+          "alts": "",
+          "seconds": 38,
+          "motion": {
+            "made": "2026-12-20T12:47:15.558Z",
+            "script": "Raphinha scored twice as 10-man Barcelona beat Real Sociedad 3-0 to go 11 points clear at the top of LaLiga.",
+            "headline": "Raphinha double helps 10-man Barca beat Sociedad and go 11 points clear",
+            "figures": [
+              "11"
+            ],
+            "voice": "presenter-whole-feel",
+            "form": 8,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "narration": "Raphinha scored twice as 10-man Barcelona beat Real Sociedad 3-0 to go 11 points clear at the top of LaLiga. Joao Cancelo added a third with a powerful strike after halftime as Barca secured their 17th victory in 18 league matches to head into the festive break with 51 points. Raphinha's double took his league tally to 24 goals, extending his lead to nine over nearest challenger Kylian Mbappe. Second-placed Real Madrid visit Deportivo A Coruna in Galicia on Sunday. The Brazilian has also contributed five assists.",
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/0cdcca9f9a6bc09990ad0ce8fa00f436df4e6324447b18591d87e501fab108f9?t=og",
+                "pageUrl": "https://www.straitstimes.com/sport/football/raphinha-double-helps-10-man-barca-beat-sociedad-and-go-11-points-clear"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Evening_light_over_Barcelona.jpg/1920px-Evening_light_over_Barcelona.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Barcelona",
+                "file": true,
+                "name": "Barcelona"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Joao_Cancelo_Croatia_v_Portugal_2_July_2026-220.jpg/1920px-Joao_Cancelo_Croatia_v_Portugal_2_July_2026-220.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Cancelo",
+                "file": true,
+                "name": "Joao Cancelo"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg/1920px-Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9",
+                "file": true,
+                "name": "Kylian Mbappe"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-23-moving",
+          "of": "india-23",
+          "story": "Man Arrested For Smashing CCTV After Asansol Mine Blast, 35 Bodies Recovered",
+          "files": [
+            "data/editions/2026-12-20/india/23/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-20/india/23/moving-cover.jpg",
+          "poster": "data/editions/2026-12-20/india/23/moving-cover.jpg",
+          "caption": "data/editions/2026-12-20/caption-india-23-moving.txt",
+          "alts": "",
+          "seconds": 37,
+          "motion": {
+            "made": "2026-12-20T12:47:15.558Z",
+            "script": "Police have arrested a man for smashing CCTV after the blast at the Chinakuri No. 3 coal mine in West Bengal's Asansol, where rescuers have now recovered 35 bodies.",
+            "headline": "Man Arrested For Smashing CCTV After Asansol Mine Blast, 35 Bodies Recovered",
+            "figures": [
+              "35"
+            ],
+            "voice": "presenter-whole-feel",
+            "form": 8,
+            "look": "frame",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "narration": "Police have arrested a man for smashing CCTV after the blast at the Chinakuri No. 3 coal mine in West Bengal's Asansol, where rescuers have now recovered 35 bodies. The latest recovery comes after authorities confirmed that 42 people had died in the blast, with rescue operations continuing to recover those still underground. The rescue and recovery operation, which entered its eighth day, is continuing with teams from Mine Rescue Services, the Indian Army and the National Disaster Response Force (NDRF) working inside the underground mine.",
+            "pictures": [
+              {
+                "url": "https://c.ndtvimg.com/2026-12/by2ai8am3_asansol-mine-blast-ians_625x300_19_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+                "pageUrl": "https://www.ndtv.com/india-news/man-arrested-for-smashing-cctv-after-asansol-mine-blast-35-bodies-recovered-12489340#publisher=newsstand"
+              },
+              {
+                "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/asansol-coal-mine-accident-193950762-16x9.png?VersionId=l5rGC_17oCz8WF0oIGmp6BRXYc3hxISr",
+                "pageUrl": "https://www.indiatoday.in/india/story/chinakuri-mine-blast-asansol-west-bengal-35-bodies-recovered-army-divers-tackle-flooding-42-dead-six-arrested-3065168-2026-12-20?utm_source=rss"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/IMG_asnrlyjn.jpg/1920px-IMG_asnrlyjn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Asansol",
+                "file": true,
+                "name": "Asansol"
+              }
+            ]
+          }
         }
       ]
     },
@@ -8082,6 +8186,6 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "8 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-20T12:35:53.256Z",
+  "revisedAt": "2026-12-20T12:47:15.558Z",
   "toppedAt": "2026-12-20T06:32:50.512Z"
 }
