@@ -2665,6 +2665,16 @@ is built, tested when it is, and written up here when it lands.
     in Onyx: a Reel rather than none, made again in ElevenLabs once that
     works, because a Reel in another voice than VOICE is stale.
 
+61. **The list on the phone keeps up by itself, without jumping (2026-12-20).**
+    The owner: "i want the app to get updated each time and smooth". The
+    app looked again every four minutes and redrew the list whatever was on
+    screen, a Reel playing included. Now it looks every 45 seconds at the
+    pointer and asks only whether each list on it has changed (a HEAD, its
+    ETag), fetching a list again only then; and while a Reel is playing,
+    posts are being ticked, a card is being made or the screen was touched
+    a moment ago, a "New in your list" pill waits at the top instead, and
+    the list is redrawn when it is tapped or once the screen is left alone.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -1715,7 +1715,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-19-c'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-20-a'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -7223,6 +7223,80 @@ if (HEADLESS) {
     panel.addEventListener('touchcancel', done, { passive: true });
   })();
 }
+
+/* ── What is new on the list, within the minute ────────────────────
+ *
+ * The owner, 2026-12-20: "i want the app to get updated each time and
+ * smooth". A story read, a Reel made or made again, a breaking story: on
+ * screen within the minute, without a tap. Every 45 seconds the app looks at
+ * the pointer (data/today.json) and asks the server only whether each list
+ * on it has changed (a HEAD, its ETag); a list is fetched again only then.
+ *
+ * And never under a thumb: while a Reel is playing, posts are being ticked,
+ * a card is being made, or the screen was touched a moment ago, a small
+ * "New in your list" pill waits at the top instead, and the list is redrawn
+ * when it is tapped — or by itself once the screen is left alone.
+ */
+(function watchTheList(){
+  if (HEADLESS) return;
+  const EVERY = 45000, STILL = 6000;
+  let known = null, waiting = false, touched = 0;
+  for (const ev of ['touchstart', 'pointerdown', 'wheel', 'scroll'])
+    document.addEventListener(ev, () => { touched = Date.now(); }, { passive: true, capture: true });
+  const playing = () => [...document.querySelectorAll('#todayBody video')].some(v => !v.paused && !v.ended);
+  const busy = () => document.body.classList.contains('in-editor') || document.body.classList.contains('has-picked')
+    || playing() || Date.now() - touched < STILL;
+  const onToday = () => document.querySelector('.mob-tab.active')?.dataset.panel === 'today';
+  async function sig() {
+    const t = await fetch('data/today.json?w=' + Date.now(), { cache: 'no-store' });
+    if (!t.ok) return null;
+    const text = await t.text();
+    let dirs = [];
+    try { const j = JSON.parse(text); dirs = [j.regular?.dir, ...(j.breaking || []).slice(0, 3).map(b => b?.dir)].filter(Boolean); } catch (e) {}
+    const heads = await Promise.all(dirs.map(d => fetch(d + '/edition.json', { method: 'HEAD', cache: 'no-store' })
+      .then(h => h.headers.get('etag') || h.headers.get('last-modified') || h.headers.get('content-length') || '')
+      .catch(() => '')));
+    return text + '|' + heads.join('|');
+  }
+  let pill = null;
+  const hidePill = () => { if (pill) pill.hidden = true; waiting = false; };
+  const showPill = () => {
+    if (!pill) {
+      pill = document.createElement('button');
+      pill.type = 'button'; pill.id = 'todayNew';
+      pill.textContent = 'New in your list · tap to see';
+      pill.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);'
+        + 'z-index:60;border:0;border-radius:999px;padding:10px 18px;font:600 15px/1.2 Inter,system-ui,sans-serif;'
+        + 'background:#16130F;color:#F4F1EA;box-shadow:0 6px 18px rgba(0,0,0,.25)';
+      pill.addEventListener('click', () => {
+        hidePill();
+        const scroller = document.getElementById('todayPanel');
+        if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' });
+        loadToday();
+      });
+      document.body.appendChild(pill);
+    }
+    pill.hidden = false; waiting = true;
+  };
+  async function look() {
+    if (document.visibilityState !== 'visible' || !navigator.onLine || !onToday()) return;
+    try {
+      const now = await sig();
+      if (now == null) return;
+      if (known == null) { known = now; return; }
+      if (now === known && !waiting) return;
+      known = now;
+      if (busy()) { showPill(); return; }
+      hidePill();
+      await loadToday();
+    } catch (e) { /* offline, or the server is busy: the next look will do */ }
+  }
+  setInterval(look, EVERY);
+  // A pill waiting while the screen is busy: the list is redrawn once it is left alone.
+  setInterval(() => { if (waiting && !busy() && onToday()) { hidePill(); loadToday(); } }, 5000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(look, 1500); });
+  setTimeout(look, 3000);
+})();
 
 /* ── A newer version of the app ───────────────────────────────────
  *
