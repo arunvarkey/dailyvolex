@@ -107,7 +107,8 @@ jobs:
           json.dump([{"text": t, "voice": f"{who}-whole", "out": f"work/presenters/story-p{i}.wav"} for i, t in enumerate(lines)],
                     open("work/presenters/lines.json", "w"))
           PY
-          python3 automation/lib/chatterbox_say.py work/voice work/presenters/lines.json > work/presenters/said.json
+          # Its answer is its last line: the model prints its own lines before it.
+          python3 automation/lib/chatterbox_say.py work/voice work/presenters/lines.json | tail -n 1 > work/presenters/said.json
           # The sentences with a breath between, as a Reel lays them (lib/motion.mjs, PAUSE).
           python3 - <<'PY'
           import json, wave, numpy as np
