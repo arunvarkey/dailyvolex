@@ -113,7 +113,36 @@ export function otherReports(story, items, { most = MORE_REPORTS } = {}) {
    story rather than shows it, by its address. ("Representational image"
    is how Indian newsrooms caption a stock fire or a stock police car.) */
 export const STOCKISH = /istock|gettyimages|getty-images|shutterstock|depositphotos|dreamstime|123rf|alamy|adobestock|stock-?photo|pexels|unsplash|freepik|pixabay|representa(?:tive|tional)|file-?photo|symbolic/i;
-export const isStockish = url => STOCKISH.test(String(url || ''));
+/* A picture named for what it shows in general, not for its story: a
+   newsroom's library picture. The Hindu's "…/LANDSCAPE_1200/Fire.jpg" for
+   the Surat fire was firefighters in silhouette against a wall of flame —
+   no fire of that day. Of the 194 pictures in the kept lists, it is the one
+   so named. */
+const GENERIC_NAME = /^(?:fire|fires|blaze|flames?|accident|crash|road-?accident|police|cops?|court|courtroom|judge|gavel|hospital|ambulance|arrest|arrested|handcuffs?|rain|rains|flood|floods|generic|crime|murder|death|dead|body|dead-?body|suicide|rape|money|currency|rupee|notes|cash|school|students|exam|doctor|doctors|patients?|vaccine|virus|bank|banks|stock-?market|sensex|gold|petrol|fuel|train|railway|flight|plane|aircraft|airport)$/i;
+export function isGenericName(url) {
+  let path;
+  try { path = new URL(String(url)).pathname; } catch { return false; }
+  const stem = decodeURIComponent(path.split('/').pop() || '').replace(/\.(?:jpe?g|png|webp|avif|cms|gif)$/i, '')
+    .replace(/[-_](?:\d+x\d+|\d{2,4}w|scaled|large|small|medium|thumb|crop|copy|\d{1,2})$/i, '');
+  return GENERIC_NAME.test(stem);
+}
+export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url);
+
+/* A picture its newsroom put up a week or more before the story: a file
+   picture, whatever it shows. Many addresses say when ("…/uploads/2026/11/
+   us-senate-…" for the Senate's confirmations of 19 December — a chamber
+   that was not even the Senate's). A month alone is taken at its last day.
+   Of the 194 pictures kept, three were so: that chamber, a company's July
+   picture, and a November election graphic — all file pictures. */
+export function fileByAddress(url, published, { days = 7 } = {}) {
+  let path;
+  try { path = new URL(String(url)).pathname; } catch { return false; }
+  const m = path.match(/\/(20\d\d)\/(0[1-9]|1[0-2])(?:\/(0[1-9]|[12]\d|3[01]))?\//);
+  const at = typeof published === 'number' ? published : Date.parse(published || '');
+  if (!m || !at) return false;
+  const day = m[3] ? +m[3] : new Date(Date.UTC(+m[1], +m[2], 0)).getUTCDate();
+  return at - Date.UTC(+m[1], +m[2] - 1, day, 23, 59) > days * 86_400_000;
+}
 
 /* Who a file picture may be of: someone the story is about — named in its
    headline or our own line, by the name the page goes by or its last word —

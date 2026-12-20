@@ -44,7 +44,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate } from './lib/edition.mjs';
 import { candidates, stale, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES, nextLook } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES, nextLook, lookOf, passedLook } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -53,7 +53,7 @@ import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
 import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
-import { coverageFeeds, otherReports, isStockish, fileWanted } from './lib/newspics.mjs';
+import { coverageFeeds, otherReports, isStockish, fileWanted, fileByAddress } from './lib/newspics.mjs';
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
@@ -305,7 +305,8 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u) && !others.has(u) && !MARKED.test(u));
     if (!tries.length) continue;
     tries.forEach(u => seen.add(u));
-    if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or "representational" picture, passed over`); continue; }
+    if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or library picture, passed over`); continue; }
+    if (tries.some(u => fileByAddress(u, story.published))) { say(`  pictures: ${g.who || 'a newsroom'} — put up a week or more before the story, a file picture: passed over`); continue; }
     for (const url of tries) {
       n++;
       const raw = join(dir, `${key}-c${n}.raw`), out = join(dir, `${key}-c${n}.jpg`);
@@ -314,6 +315,8 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         if (bytes < 12_000 || !normalise(raw, out)) continue;
         const before = distinctPictures(found).length;
         take(out, url, g.pageUrl);
+        // Passed over before, under another newsroom's address (lib/motion.mjs, passedLook).
+        if (passedLook(story, found[found.length - 1])) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — a picture passed over before, from another newsroom`); break; }
         say(`  pictures: ${g.who || 'a newsroom'} — ${distinctPictures(found).length > before ? 'taken' : 'the same photograph as one taken, or too small'}`);
         break;
       } catch { /* the next size, or the next picture */ }
@@ -591,7 +594,7 @@ async function makeAll(jobs, outDir) {
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
                     voice: VOICE, form: FORM, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
-                    pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.file ? { file: true, name: p.name } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
+                    pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
       } catch (e) { say(`  ${r.post.id}: not made — ${e.message}`); }
@@ -682,6 +685,8 @@ async function drop() {
   if (!pic) throw new Error(`${movingIdOf(at.post.id)} has no picture ${arg('picture')}`);
   if (Number(arg('picture')) === 0) throw new Error('picture 0 is the story’s own: take it off the story (revise.mjs --what nopicture)');
   at.story.photoPassed = [...new Set([...(at.story.photoPassed || []), pic.url])];
+  // And by its look, so the same frame from another newsroom is passed over too.
+  if (pic.look) at.story.photoPassedLooks = [...new Set([...(at.story.photoPassedLooks || []), pic.look, pic.middle].filter(Boolean))];
   await saveInPlace(ROOT, edition);
   say(`${pic.url} passed over for “${at.post.story}”: its Reel is made again without it after the push`);
 }

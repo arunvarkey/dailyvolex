@@ -391,6 +391,19 @@ export function passedOver(story, url, pageUrl = null) {
    its middle square (a crop of the same frame) — four at most. Each is {url,
    width, height, hash, middle}. Pure. */
 export const MOST_PICTURES = 6, LEAST_EDGE = 700, MOST_IN_REEL = 6;   // the news's own six, and a file picture of the one it is about only where they fall short
+/* A picture's look kept as hex (its difference hash), and a picture passed
+   over by its look: an agency's frame comes from several newsrooms under as
+   many addresses, and passing over one address let the next newsroom's
+   copy in (2026-12-20, the Capitol twice in the Senate's Reel). */
+export const lookOf = bits => Array.isArray(bits) || ArrayBuffer.isView(bits)
+  ? Array.from({ length: Math.ceil(bits.length / 4) }, (_, i) => (bits[i * 4] << 3 | bits[i * 4 + 1] << 2 | bits[i * 4 + 2] << 1 | bits[i * 4 + 3]).toString(16)).join('')
+  : null;
+export const bitsOf = hex => String(hex || '').split('').flatMap(c => { const n = parseInt(c, 16); return [n >> 3 & 1, n >> 2 & 1, n >> 1 & 1, n & 1]; });
+export function passedLook(story, pic) {
+  const looks = (story?.photoPassedLooks || []).filter(Boolean).map(bitsOf);
+  if (!looks.length || !pic) return false;
+  return looks.some(l => [pic.hash, pic.middle].some(h => h && h.length === l.length && hamming(h, l) <= SAME_PHOTO));
+}
 export function samePhoto(a, b) {
   if (a.url === b.url) return true;
   const na = photoName(a.url), nb = photoName(b.url);

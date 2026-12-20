@@ -10502,6 +10502,21 @@ ok('and the word above the headline follows the desk',
     ok('a stock or "representational" picture is known by its address',
       NP.isStockish('https://media.istockphoto.com/id/1/fire.jpg') && NP.isStockish('https://x.com/images/representational-fire.jpg')
       && !NP.isStockish('https://static.toiimg.com/photo/msid-136889669,imgsize-118545.cms'));
+    ok('a newsroom\'s library picture is known by a name that says what it shows in general, and a file picture by the month it went up',
+      NP.isStockish('https://th-i.thgim.com/public/sci-tech/science/bx8vix/article71837505.ece/alternates/LANDSCAPE_1200/Fire.jpg')
+      && !NP.isStockish('https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/surat-warehouse-fire-20455163-16x9_0.jpg')
+      && NP.fileByAddress('https://images.cnbctv18.com/uploads/2026/11/us-senate-2026-11-5a66.jpg', '2026-12-19T22:00:00Z')
+      && !NP.fileByAddress('https://images.news18.com/ibnlive/uploads/2026/12/resized-1600.jpg', '2026-12-20T05:00:00Z')
+      && !NP.fileByAddress('https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b26.jpg', '2026-12-19T12:00:00Z')
+      && NP.fileByAddress('https://x.com/uploads/2026/12/02/a.jpg', '2026-12-20T05:00:00Z') && !NP.fileByAddress('https://x.com/a.jpg', '2026-12-20T05:00:00Z'));
+    {
+      const bits = Array.from({ length: 64 }, (_, i) => (i * 7 % 3 ? 1 : 0)), near = bits.map((b, i) => (i < 4 ? 1 - b : b));
+      ok('a picture passed over is passed over by its look too, whichever newsroom\'s address it comes under',
+        JSON.stringify(MO.bitsOf(MO.lookOf(bits))) === JSON.stringify(bits)
+        && MO.passedLook({ photoPassedLooks: [MO.lookOf(bits)] }, { hash: near, middle: null })
+        && !MO.passedLook({ photoPassedLooks: [MO.lookOf(bits)] }, { hash: bits.map(b => 1 - b), middle: null })
+        && !MO.passedLook({}, { hash: bits }));
+    }
     const barca = { display: 'Raphinha double helps 10-man Barca beat Sociedad and go 11 points clear', ours: 'Raphinha scored twice as 10-man Barcelona beat Real Sociedad 3-0.' };
     ok('a file picture is only of the one the story is about — never a place, nor a name further down',
       NP.fileWanted({ name: 'Raphinha', title: 'Raphinha' }, barca) && !NP.fileWanted({ name: 'Kylian Mbappe', title: 'Kylian Mbappé' }, barca)

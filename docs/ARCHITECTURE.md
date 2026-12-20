@@ -2844,6 +2844,18 @@ is built, tested when it is, and written up here when it lands.
     not Mbappé in a LaLiga match he was not in — and never of a place: the
     place is said in words on the first shot. The log says what became of
     every newsroom's picture. Form 9: the Reels on offer are made again.
+    The first two made so, looked at frame by frame: the Surat fire had
+    four of the news's own — and The Hindu's ".../Fire.jpg", firefighters
+    in silhouette against flame, a library picture of no fire that day;
+    the Senate's had the Capitol twice (one agency frame under two
+    newsrooms' addresses) and CNBC's ".../uploads/2026/11/us-senate-…", a
+    chamber that was not the Senate's. So a picture named for what it
+    shows in general is a library picture (newspics.mjs, isGenericName),
+    and one whose address says it went up a week before the story is a
+    file picture (fileByAddress) — over the 194 pictures kept, those rules
+    take the four that were so and no other. And a picture passed over is
+    passed over by its look as well as its address (lib/motion.mjs,
+    passedLook; the look is kept with each picture of a Reel).
 
 ## What still grows
 
