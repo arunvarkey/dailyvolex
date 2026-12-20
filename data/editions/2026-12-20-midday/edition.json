@@ -1,0 +1,1382 @@
+{
+  "id": "2026-12-20-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-20T07:02:04.587Z",
+  "pool": 1958,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1958,
+    "published": 7,
+    "refused": 1344,
+    "consideredNotChosen": 607,
+    "byRule": {
+      "older than the window": {
+        "count": 1066,
+        "samples": [
+          {
+            "title": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
+            "source": "BBC News"
+          },
+          {
+            "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukraine says it has identified suspect in Kyiv car bomb that killed senior general",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anglo American copper mine in Chile ordered to suspend operations after spill",
+            "source": "BBC News"
+          },
+          {
+            "title": "US says thousands of Somali refugees could be deported",
+            "source": "BBC News"
+          },
+          {
+            "title": "Fiji extends state of disaster as El Niño fuels severe drought",
+            "source": "BBC News"
+          },
+          {
+            "title": "First Lady Melania Trump calls Republican's Epstein allegations 'lies'",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sydney to host William's environmental Earthshot Prize in 2027",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 163,
+        "samples": [
+          {
+            "title": "India coal mine disaster prompts review of private mining contract, safety audits",
+            "source": "Reuters"
+          },
+          {
+            "title": "Isaac Williams IV’s 29 points carry Baylor past Washington",
+            "source": "Reuters"
+          },
+          {
+            "title": "NSHKF.PK - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "WORKva.BK - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "6176.JNF - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "TW0002351004=TWEA%5EI20 - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "BNDSF.PQ - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "Morgan Stanley Ethereum Trust (MSSE.N)",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 44,
+        "samples": [
+          {
+            "title": "NVRO Metals Ltd (NVRO.V)",
+            "source": "Reuters"
+          },
+          {
+            "title": "BIXT.PK",
+            "source": "Reuters"
+          },
+          {
+            "title": "ALM. Brand A/S (1AM.F)",
+            "source": "Reuters"
+          },
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Deportes",
+            "source": "AP News"
+          },
+          {
+            "title": "College sports",
+            "source": "AP News"
+          },
+          {
+            "title": "New Jersey",
+            "source": "AP News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 39,
+        "samples": [
+          {
+            "title": "Watch: Why thousands of protesters have taken to streets of Tel Aviv",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran war live: Rubio says no closer to ending conflict, Hormuz flows at 80%",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "UN set for caretaker leader: Here’s what we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "News in Pics | December 20, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Watch: Why thousands of protesters have taken to streets of Tel Aviv",
+            "source": "BBC"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews"
+          },
+          {
+            "title": "US stocks close higher for third day but Micron weighs on chip rally",
+            "source": "Business Standard"
+          },
+          {
+            "title": "Live: Ukraine launches new attack on key bridge to Crimea, Russia says",
+            "source": "France 24"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "How Hong Kong can play a vital role in China’s reunification project",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Opinion: Asansol Mine Tragedy Is Reminder System Hasn't Changed In 40 years",
+            "source": "NDTV"
+          },
+          {
+            "title": "Janhvi Kapoor goes from dislocated shoulders to pull-ups; what you should know before trying them after an injury",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Why Impact Measurement Matters for India’s Social Enterprises",
+            "source": "The Policy Edge"
+          },
+          {
+            "title": "6 things you should know about the Internet Governance Forum 2026",
+            "source": "Welcome to the United Nations"
+          },
+          {
+            "title": "Why Technology Leaders Should Bring Decisions, Not Updates, to the Board",
+            "source": "HackerNoon"
+          },
+          {
+            "title": "Why Spurs should have been given a penalty in Liverpool loss",
+            "source": "BBC Sport"
+          }
+        ]
+      },
+      "the newsrooms give different figures": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Rs 138 crore: Travis Head gets record PSL offer after IPL pullout",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Rs 138 crore! Travis Head offered record-breaking deal by PSL",
+            "source": "Times of India"
+          },
+          {
+            "title": "Rs 138 crore! Travis Head offered record-breaking deal by PSL franchise Multan Sultans",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Rs 138 crore! Travis Head offered record-breaking deal by PSL",
+            "source": "Times of India"
+          },
+          {
+            "title": "Travis Head offered record franchise cricket deal by PSL side, almost double Matheesha Pathirana's IPL 2027 salary",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Rs 69 crore per year: PSL team makes Travis Head an outrageous offer",
+            "source": "India Today"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "‘No time stone needed’: PM Modi sends the Avengers to announce India’s ‘Endgame’ for old problems",
+            "source": "DD News"
+          },
+          {
+            "title": "BJP National Executive Meet: PM Modi's 6 PM Address on Final Day",
+            "source": "News18"
+          },
+          {
+            "title": "India Post to leverage cabinet-approved fund to achieve profitability by 2030: Scindia",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Tamil Nadu minister vows to expedite Hosur airport; farmers warn against land acquisition",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "India no longer among ‘Fragile Five’, now world’s fastest-growing major economy: PM Modi",
+            "source": "DD News"
+          },
+          {
+            "title": "VAISHNAW LAUNCHES SEMICON DESIGN PILLAR",
+            "source": "Magzter"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Winter Session Begins Tomorrow: Government Calls All-Party Meet Amid Opposition Pushback",
+            "source": "News18"
+          },
+          {
+            "title": "Inter-state office shift of company barred while IBC plan faces appeal: Supreme Court",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Huawei targets over 2 million AI chips in 2027 but memory shortage threatens goal",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Australia face double injury scare as Carey heads for scan, Starc leaves field during Adelaide Test",
+            "source": "ANI News"
+          },
+          {
+            "title": "Tamil Nadu: Veterinary department conducts health camp after goats died, two samples sent to lab",
+            "source": "The New Indian Express"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "\"We wish them well’: Congress leader Nana Patole takes swipe over Amit Shah’s meeting with Sharad Pawar",
+            "source": "ANI News"
+          },
+          {
+            "title": "Vishal Sikka sees enormous opportunity with AI, and that there is enough work for everybody to transform",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Elon Musk responds as Alex, a Neuralink clinical trial participant, shares how he uses his implant to des",
+            "source": "The Times of India"
+          },
+          {
+            "title": "At 14, Melinda French Gates father, an aerospace engineer, bought her a computer to encourage her love of",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "LiveLaw Delhi High Court Monthly Digest: November 2026 [Citations 1055 - 1157]",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "LiveLaw Madras High Court Monthly Digest: November 2026 [Citations 522-566]",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Asansol mine blast: Firm operating mine signed contract just 53 days after incorporation; one more body recovered",
+            "source": "Mint"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "A stunning breakthrough could transform video calls into lifelike 3D holograms",
+            "source": "Science Daily"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 22,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 16,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 7,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 10,
+    "gnews-newsminute": 6,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 17,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 25,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Driver killed, 5 injured as car falls into gorge in Uttarakhand's Pithoragarh",
+          "display": "Driver killed, 5 injured as car falls into gorge in Uttarakhand's Pithoragarh",
+          "original": "Driver killed, 5 injured as car falls into gorge in Uttarakhand's Pithoragarh",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Driver killed, 5 injured as car falls into gorge in Uttarakhand's Pithoragarh",
+                "link": "https://www.hindustantimes.com/india-news/driver-killed-5-injured-as-car-falls-into-gorge-in-uttarakhands-pithoragarh-101797747660826.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Driver killed, five injured as car plunges into 400m-deep gorge in Uttarakhand’s Pithoragarh",
+                "link": "https://www.thehindu.com/news/national/uttarakhand/driver-killed-five-injured-as-car-plunges-into-400m-deep-gorge-in-uttarakhands-pithoragarh/article71837551.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.hindustantimes.com/india-news/driver-killed-5-injured-as-car-falls-into-gorge-in-uttarakhands-pithoragarh-101797747660826.html",
+          "summary": "The accident occurred at Baldhar late on the night of December 19, when the Wagon R car heading to Dharchula veered off the road and fell into the gorge along the Kali River, says police",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The accident occurred at Baldhar late on the night of December 19, when the Wagon R car heading to Dharchula veered off the road and fell into the gorge along the Kali River, says police",
+            "“The driver was killed on the spot while five others were injured,” Askot SHO Pushkar Singh Jeena said.",
+            "The deceased has been identified as Jagdish Singh Anna (56), a resident of Ghingharani in Pithoragarh district."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The injured included Devendra Dhami (42), a resident of Askot, along with Geeta Tamta (30), Roshni Tamta (22), Jagdish Odd (42) and Lokendra (17), all from Banku village in Nepal, the SHO said."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/PTI12-13-2026-000133B-0_1797747904564_DT9s_1797747929081_OFYA_400b0948-ef94-4a4b-abf1-d9230c76aa19_VRLG.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/uttarakhand/driver-killed-five-injured-as-car-plunges-into-400m-deep-gorge-in-uttarakhands-pithoragarh/article71837551.ece",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/driver-killed-5-injured-as-car-falls-into-gorge-in-uttarakhands-pithoragarh-101797747660826.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/PTI12-13-2026-000133B-0_1797747904564_DT9s_1797747929081_OFYA_400b0948-ef94-4a4b-abf1-d9230c76aa19_VRLG.jpg"
+            }
+          ],
+          "published": "2026-12-20T06:32:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 16.9,
+          "articlePhotoError": "The Hindu: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Driver killed, 5 injured as car falls into gorge in Uttarakhand's Pithoragarh”."
+        },
+        {
+          "headline": "Egypt’s defence minister to visit India on Dec 21-22, hold talks with Rajnath Singh",
+          "display": "Egypt’s defence minister to visit India on Dec 21-22, hold talks with Rajnath Singh",
+          "original": "Egypt’s defence minister to visit India on Dec 21-22, hold talks with Rajnath Singh",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Egypt’s defence minister to visit India on Dec 21-22, hold talks with Rajnath Singh",
+                "link": "https://www.deccanherald.com/india/egypts-defence-minister-to-visit-india-on-dec-21-22-hold-talks-with-rajnath-singh-4261197",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Open Magazine",
+                "title": "Why Egypt’s Defence Minister Is Visiting India: Rajnath Singh to Hold Key Talks",
+                "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUS1zS1FvVk05R3R1TlZBT1BaMFcyYWJuSTFEVlFWcGJ5TWlGdmc3QTdOYXZnQzFTT3ZibU9RcUlqZVJBQlM1OXQxaTAzX1ZkbjZMR0JORTVZZV9GX2dPUFBtd1NzMzkyV2kwd3IzaXl3ZVpnNEt2WWpESE1mbDNqSURDTi1LMTBMeWpCMVh1OVAwaDg5MHVHVjZtczBMeTNzWkl4eU0xdVRWVHllLWFSaA?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Egypt’s defence minister to visit India on Dec 21-22, hold talks with Rajnath Singh",
+                "link": "https://www.hindustantimes.com/india-news/egypts-defence-minister-to-visit-india-on-dec-21-22-hold-talks-with-rajnath-singh-101797747665711.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "Deccan Herald and Hindustan Times carry the same sentence word for word — probably one agency report, so that is one source, not 2."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Open Magazine · Hindustan Times",
+          "sourceNames": [
+            "Open Magazine",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "Deccan Herald"
+          ],
+          "owners": [
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/egypts-defence-minister-to-visit-india-on-dec-21-22-hold-talks-with-rajnath-singh-4261197",
+          "summary": "The visit underscores the \"growing momentum\" in India-Egypt defence cooperation and reflects the commitment on both sides to further expand the ties.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The visit underscores the \"growing momentum\" in India-Egypt defence cooperation and reflects the commitment on both sides to further expand the ties.",
+            "Overall, the bilateral relationship has been on \"an upward trajectory\" across several sectors since the elevation of ties to a Strategic Partnership in 2023, with defence cooperation a key pillar of this growing partnership, it said."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The meeting is expected to further strengthen bilateral defence relations, enhance strategic trust and promote stability and security in the Indian Ocean Region, officials said.",
+              "With deeper defence industry engagement the likely focus of future collaborations, Zaher will interact with the Indian defence industry during his visit, which culminates on December 22, it said."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-20/p5hldncj/BeFunky-collage.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUS1zS1FvVk05R3R1TlZBT1BaMFcyYWJuSTFEVlFWcGJ5TWlGdmc3QTdOYXZnQzFTT3ZibU9RcUlqZVJBQlM1OXQxaTAzX1ZkbjZMR0JORTVZZV9GX2dPUFBtd1NzMzkyV2kwd3IzaXl3ZVpnNEt2WWpESE1mbDNqSURDTi1LMTBMeWpCMVh1OVAwaDg5MHVHVjZtczBMeTNzWkl4eU0xdVRWVHllLWFSaA?oc=5",
+              "source": "Open Magazine",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/egypts-defence-minister-to-visit-india-on-dec-21-22-hold-talks-with-rajnath-singh-101797747665711.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/ANI-20261216663-0_1797747847777_FxYi_1797747861077_dZvd_afaa67f0-ec90-4efa-904a-9e551fada0fb_mplB.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/egypts-defence-minister-to-visit-india-on-dec-21-22-hold-talks-with-rajnath-singh-4261197",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-20/p5hldncj/BeFunky-collage.jpg"
+            }
+          ],
+          "published": "2026-12-20T06:32:16.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: Deccan Herald",
+            "license": "publisher",
+            "pageUrl": "https://www.deccanherald.com/india/egypts-defence-minister-to-visit-india-on-dec-21-22-hold-talks-with-rajnath-singh-4261197",
+            "query": "(the feed)",
+            "url": "https://cf-images.assettype.com/deccanherald/2026-12-20/p5hldncj/BeFunky-collage.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Egypt’s defence minister to visit India on Dec 21-22, hold talks with Rajnath Singh”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "At national executive meet, PM Modi says service to poor, nationalism should define BJP’s identity",
+          "display": "At national executive meet, PM Modi says service to poor, nationalism should define BJP’s identity",
+          "original": "At national executive meet, PM Modi says service to poor, nationalism should define BJP’s identity",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "At national executive meet, PM Modi says service to poor, nationalism should define BJP’s identity",
+                "link": "https://www.hindustantimes.com/india-news/at-national-executive-meet-pm-modi-says-service-to-poor-nationalism-should-define-bjp-s-identity-101797742518849.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "'Make service to poor our defining identity': PM to BJP leaders at national executive meet",
+                "link": "https://timesofindia.indiatimes.com/india/make-service-to-poor-our-defining-identity-pm-modi-to-bjp-leaders-at-national-executive-meet/articleshow/136890101.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Hindustan Times",
+          "sourceNames": [
+            "Times of India",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/india-news/at-national-executive-meet-pm-modi-says-service-to-poor-nationalism-should-define-bjp-s-identity-101797742518849.html",
+          "summary": "Chief ministers and state presidents from poll-bound states presented their electoral strategies and political assessments during the meeting.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Chief ministers and state presidents from poll-bound states presented their electoral strategies and political assessments during the meeting.",
+            "According to sources, PM Modi said the government is running several welfare schemes for the poor and the middle class, and has brought 50 crore people out of poverty.",
+            "He said this should be recognised as an important part of the BJP’s identity."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Taking a swipe at the Congress, the Prime Minister said that while the BJP government is working for the welfare of the poor, the Congress had only given the hollow slogan of ‘Garibi Hatao’, sources said.",
+              "PM Modi also stressed the need for effective communication to counter the Opposition’s ecosystem and narrative, emphasising that the party must effectively communicate its achievements and initiatives to the people, sources added."
+            ],
+            [
+              "BJP National President Nitin Nabin has been unanimously authorised to constitute the party's Central Parliamentary Board, Central Election Committee and Disciplinary Committee, sources said.",
+              "The proposal, moved by Defence Minister Rajnath Singh on Saturday during the party's two-day National Executive Meeting in Delhi, was passed unanimously, sources added.",
+              "The first day of the meeting concluded at the East Delhi Campus of Guru Gobind Singh Indraprastha University."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/ANI-20261219625-0_1797742900405_tZxN_1797742916238_A3Jb_838cf458-6834-4863-a25c-2700aa56dc49_UUWB.jpg",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/india/make-service-to-poor-our-defining-identity-pm-modi-to-bjp-leaders-at-national-executive-meet/articleshow/136890101.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136890179,imgsize-67782.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/at-national-executive-meet-pm-modi-says-service-to-poor-nationalism-should-define-bjp-s-identity-101797742518849.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/ANI-20261219625-0_1797742900405_tZxN_1797742916238_A3Jb_838cf458-6834-4863-a25c-2700aa56dc49_UUWB.jpg"
+            }
+          ],
+          "published": "2026-12-20T05:33:54.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.25,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/make-service-to-poor-our-defining-identity-pm-modi-to-bjp-leaders-at-national-executive-meet/articleshow/136890101.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136890179,imgsize-67782.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “At national executive meet, PM Modi says service to poor, nationalism should define BJP’s identity”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Driver killed, 5 injured as car falls into gorge in Uttarakhand's Pithoragarh",
+          "files": [
+            "data/editions/2026-12-20-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-20-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-20-midday/india/1/slide-3.jpg",
+            "data/editions/2026-12-20-midday/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-20-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-20-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-20-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Egypt’s defence minister to visit India on Dec 21-22, hold talks with Rajnath Singh",
+          "files": [
+            "data/editions/2026-12-20-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-20-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-20-midday/india/2/slide-3.jpg",
+            "data/editions/2026-12-20-midday/india/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-20-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-20-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-20-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "At national executive meet, PM Modi says service to poor, nationalism should define BJP’s identity",
+          "files": [
+            "data/editions/2026-12-20-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-20-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-20-midday/india/3/slide-3.jpg",
+            "data/editions/2026-12-20-midday/india/3/slide-4.jpg",
+            "data/editions/2026-12-20-midday/india/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-20-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-20-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-20-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Iran Bans GTA 6 Over 'Violence, Nudity' Content",
+          "display": "Iran Bans GTA 6 Over 'Violence, Nudity' Content",
+          "original": "Iran Bans GTA 6 Over 'Violence, Nudity' Content",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Iran Bans GTA 6 Over 'Violence, Nudity' Content",
+                "link": "https://www.ndtv.com/world-news/iran-bans-gta-6-over-violence-nudity-content-12489550#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Iran bans GTA VI over violence, nudity: gaming regulator",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOX1ZRYzRJZ0ZUUmlMa3U1RlJnak56M0g1b3k3N2hmUmFYZ25yYk9nZ2pWSUJVZFhDcVZlek1uUmkyTlgzb0N0RjNIMkZhYmx0WTdkRllsNkdXYlZCckJablc0YjBUbUZXNVZEVjlxbzJuV0FuOVR6OFA3RkFMODJ2UVg2V3hZV0FJd2dDT3h3aGRCWVdDa2NqRmo3dll0YlFPMThEY0w3R3phMVZBZXJlVzEzVVJyaGVL0gG-AUFVX3lxTE55ZjlLZmt1b2F0X2NpUEZhaWRseWZPcHlfRjYybWh6NWhhbmJqS012cFFpRE4yaVc5QzdBZWk5YWhTUVRiS1NWWExKTWNmS1FYS24wbkpidVdodkJQeWZYZ0tidjFYbTJOZWxVMTY4TzdFM2ZjdklscjA2d1o1VWxRcWI1bjNIRHJSb0Z4NEl0NG5oWUsyS29IajFIWWN6YVV1Q1QwVTNkWVhjcFh2WkVjUWlzUUR6VzRMZ1ljd3c?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Iran bans GTA VI over violence, nudity: gaming regulator”.",
+              "Told only by Indian outlets (NDTV, Hindustan Times) — no outlet from any other country is among the sources."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · NDTV",
+          "sourceNames": [
+            "Hindustan Times",
+            "NDTV"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Adani Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it changes something for the reader"
+          ],
+          "passOn": true,
+          "link": "https://www.ndtv.com/world-news/iran-bans-gta-6-over-violence-nudity-content-12489550#publisher=newsstand",
+          "summary": "The ban follows similar restrictions on previous instalments of the franchise in the Islamic republic, also over their content.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The ban follows similar restrictions on previous instalments of the franchise in the Islamic republic, also over their content.",
+            "According to Ahmadi, the game \"repeatedly features themes such as intense and realistic violence, adult jokes and language, depictions of nudity, sexual content, unconventional relationships, drug and alcohol use, and portrayals of criminal activity\".",
+            "However, enforcing the ban could prove difficult given that the game is available digitally through online gaming stores on consoles."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Gamers in Iran had already joined the global audience following the game's release in November, paying around $100 for a copy, a hefty sum in a country where the currency has lost much of its value, mostly in recent months amid the Middle East war.",
+              "The conflict between the United States and Iran began on February 28, when US and Israeli strikes killed Iran's former supreme leader Ayatollah Ali Khamenei, along with senior military and security commanders."
+            ],
+            [
+              "Iran responded with missile and drone attacks across the region and restrictions on maritime traffic through the strategic Strait of Hormuz, disrupting global energy markets.",
+              "Washington has also pursued an \"economic asphyxiation\" campaign against Tehran, imposing a blockade on Iranian ports to further constrain its heavily sanctioned oil industry, alongside sweeping sanctions."
+            ]
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-11/p2q5x96g6_gta-6_625x300_27_November_26.png?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOX1ZRYzRJZ0ZUUmlMa3U1RlJnak56M0g1b3k3N2hmUmFYZ25yYk9nZ2pWSUJVZFhDcVZlek1uUmkyTlgzb0N0RjNIMkZhYmx0WTdkRllsNkdXYlZCckJablc0YjBUbUZXNVZEVjlxbzJuV0FuOVR6OFA3RkFMODJ2UVg2V3hZV0FJd2dDT3h3aGRCWVdDa2NqRmo3dll0YlFPMThEY0w3R3phMVZBZXJlVzEzVVJyaGVL0gG-AUFVX3lxTE55ZjlLZmt1b2F0X2NpUEZhaWRseWZPcHlfRjYybWh6NWhhbmJqS012cFFpRE4yaVc5QzdBZWk5YWhTUVRiS1NWWExKTWNmS1FYS24wbkpidVdodkJQeWZYZ0tidjFYbTJOZWxVMTY4TzdFM2ZjdklscjA2d1o1VWxRcWI1bjNIRHJSb0Z4NEl0NG5oWUsyS29IajFIWWN6YVV1Q1QwVTNkWVhjcFh2WkVjUWlzUUR6VzRMZ1ljd3c?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null,
+              "article": "https://www.hindustantimes.com/world-news/iran-bans-gta-vi-over-violence-nudity-gaming-regulator-101797746582583.html"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/iran-bans-gta-6-over-violence-nudity-content-12489550#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-11/p2q5x96g6_gta-6_625x300_27_November_26.png?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-12-20T06:13:36.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/world-news/iran-bans-gta-6-over-violence-nudity-content-12489550#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-11/p2q5x96g6_gta-6_625x300_27_November_26.png?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Iran Bans GTA 6 Over 'Violence, Nudity' Content”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Mexico’s Zapatistas join march for the country’s disappeared",
+          "display": "Mexico’s Zapatistas join march for the country’s disappeared",
+          "original": "Mexico’s Zapatistas join march for the country’s disappeared",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Mexico’s Zapatistas join march for the country’s disappeared",
+                "link": "https://www.aljazeera.com/news/2026/12/20/mexicos-zapatistas-join-march-for-the-countrys-disappeared?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Zapatistas join Mexico’s searching mothers in historic march for the disappeared",
+                "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR1NoY1JLSThRRWNyRFMwUERRV3NfdlBDOVVXWWpGTnJIdU1oenZ5V01MZjhsWW9nOW5jMlFsbjZpRWlUTkM3dGUyYlVHTFBENnBxMktNck9rQXJfSlpuc2g4Tk44TWpyeFFqR3RCUnFKY2Y0VEJzd09YcFRKYzRUb0oteEtCeVV4aXdTSURha2pvRXVadlRzMlU2RjhVV3J3dlE?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "historic"
+                ],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Al Jazeera",
+          "sourceNames": [
+            "AP News",
+            "Al Jazeera"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "QA"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/12/20/mexicos-zapatistas-join-march-for-the-countrys-disappeared?traffic_source=rss",
+          "summary": "More than 1,500 members of the EZLN marched with families of the disappeared demanding more action and accountability.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "More than 1,500 members of the EZLN marched with families of the disappeared demanding more action and accountability.",
+            "Members of Mexico’s Zapatista National Liberation Army (EZLN) have marched alongside families of the disappeared in Mexico City, bringing together the movement’s struggle for Indigenous rights and the families’ fight to find their missing relatives.",
+            "About 1,550 EZLN members joined collectives of mothers searching for missing loved ones in a convergence of social movements on Saturday."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQR1NoY1JLSThRRWNyRFMwUERRV3NfdlBDOVVXWWpGTnJIdU1oenZ5V01MZjhsWW9nOW5jMlFsbjZpRWlUTkM3dGUyYlVHTFBENnBxMktNck9rQXJfSlpuc2g4Tk44TWpyeFFqR3RCUnFKY2Y0VEJzd09YcFRKYzRUb0oteEtCeVV4aXdTSURha2pvRXVadlRzMlU2RjhVV3J3dlE?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/20/mexicos-zapatistas-join-march-for-the-countrys-disappeared?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-20T06:57:25.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/20/mexicos-zapatistas-join-march-for-the-countrys-disappeared?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AP26354005135117-1797741899.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Mexico’s Zapatistas join march for the country’s disappeared”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Iran Bans GTA 6 Over 'Violence, Nudity' Content",
+          "files": [
+            "data/editions/2026-12-20-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-20-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-20-midday/world/1/slide-3.jpg",
+            "data/editions/2026-12-20-midday/world/1/slide-4.jpg",
+            "data/editions/2026-12-20-midday/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-20-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-20-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-20-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Mexico’s Zapatistas join march for the country’s disappeared",
+          "files": [
+            "data/editions/2026-12-20-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-20-midday/world/2/slide-2.jpg",
+            "data/editions/2026-12-20-midday/world/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-20-midday/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-20-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-20-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Tata Steel World 25K marathon: Geay, Alemayehu win titles; Loodhi, Dhyani lead Indian challenge",
+          "display": "Tata Steel World 25K marathon: Geay, Alemayehu win titles; Loodhi, Dhyani lead Indian challenge",
+          "original": "Tata Steel World 25K marathon: Geay, Alemayehu win titles; Loodhi, Dhyani lead Indian challenge",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Tata Steel World 25K marathon: Geay, Alemayehu win titles; Loodhi, Dhyani lead Indian challenge",
+                "link": "https://www.thehindu.com/sport/athletics/tata-steel-world-25k-marathon-on-december-20-2026/article71837414.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu",
+          "sourceNames": [
+            "The Hindu"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/sport/athletics/tata-steel-world-25k-marathon-on-december-20-2026/article71837414.ece",
+          "summary": "Olympian Ankita Dhyani was the standout performer among the Indian women, finishing 10th overall and first among Indian women in 1:26:49 on her debut appearance",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Olympian Ankita Dhyani was the standout performer among the Indian women, finishing 10th overall and first among Indian women in 1:26:49 on her debut appearance",
+            "Tanzania's Gabriel Gerald Geay produced a thrilling finish to clinch the men's international title at the 11th edition of the Tata Steel World 25K Kolkata, edging Kenya's Isaiah Kipkoech Lasoi by a mere two seconds in Kolkata on Sunday (December 20, 2026).",
+            "Geay clocked 1 hour 12 minutes 02 seconds, while Lasoi finished second in 1:12:04."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Uganda's Emmanuel Kibet completed the podium, just three seconds behind the winner, in 1:12:05.",
+              "In the women's international race, Ethiopia's Meselech Alemayehu claimed the title in 1:18:58, finishing 16 seconds ahead of Kenya's Agnes Mwikali Mutuku (1:19:14), while Kenya's Jackline Cherono took third place in 1:19:58.",
+              "The 24-year-old, who won bronze in the 5000m at the 2023 Asian Athletics Championships, finished ahead of compatriots Soniya (1:29:36) and Kolkata's Lili Das (1:30:22)."
+            ],
+            [
+              "Dhyani, who represented India at the 2022 Asian Games and the 2024 Paris Olympics, is also the national record holder in the women's 2000m steeplechase with a time of 6:13.92, set in August 2025.",
+              "Making her 25K debut in Kolkata, she had entered the competition after winning the Vedanta Delhi Half Marathon in October with a timing of 1:12:46.",
+              "In the men's Indian Elite category, Dinesh Loodhi emerged as the top domestic finisher, clocking 1:14:41 to secure 11th place overall."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/sport/athletics/do2l21/article71837423.ece/alternates/LANDSCAPE_1200/KolkataMarathon.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/sport/athletics/tata-steel-world-25k-marathon-on-december-20-2026/article71837414.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/sport/athletics/do2l21/article71837423.ece/alternates/LANDSCAPE_1200/KolkataMarathon.jpg"
+            }
+          ],
+          "published": "2026-12-20T03:58:19.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 6.7,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sport/athletics/tata-steel-world-25k-marathon-on-december-20-2026/article71837414.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/sport/athletics/do2l21/article71837423.ece/alternates/LANDSCAPE_1200/KolkataMarathon.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Tata Steel World 25K marathon: Geay, Alemayehu win titles; Loodhi, Dhyani lead Indian challenge”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Tata Steel World 25K marathon: Geay, Alemayehu win titles; Loodhi, Dhyani lead Indian challenge",
+          "files": [
+            "data/editions/2026-12-20-midday/sports/1/slide-1.jpg",
+            "data/editions/2026-12-20-midday/sports/1/slide-2.jpg",
+            "data/editions/2026-12-20-midday/sports/1/slide-3.jpg",
+            "data/editions/2026-12-20-midday/sports/1/slide-4.jpg",
+            "data/editions/2026-12-20-midday/sports/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-20-midday/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-20-midday/sports/1/alt.json",
+          "caption": "data/editions/2026-12-20-midday/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "'Bodyguard' Abhishek Bachchan jokingly warns fans against whistling at Suhana Khan in King, Shah Rukh Khan requests fans for no spoilers",
+          "display": "'Bodyguard' Abhishek Bachchan jokingly warns fans against whistling at Suhana Khan in King, Shah Rukh Khan requests fans for no spoilers",
+          "original": "'Bodyguard' Abhishek Bachchan jokingly warns fans against whistling at Suhana Khan in King, Shah Rukh Khan requests fans for no spoilers",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "'Bodyguard' Abhishek Bachchan jokingly warns fans against whistling at Suhana Khan in King, Shah Rukh Khan requests fans for no spoilers",
+                "link": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPRGJiNFh1QmdzenUwaEd4VDZXU1ItNExPcWFKUXZWSGE4Wk9ERTlRdmJfSmJxTUUya2hxSl9ZMFRaYjg5cDF4NUU0LVJlTFhaOF81WF8xaHlXa3hxQXJnNzQ2cHg0TnJod1o5VkdFSml0RGlYR0NkWE1fenZ1eVhrcWhWUnV0bUdSTVlMS3J5M3FBQ2V0NWQwLUJhelVJendUVlVXSi0yaXpJMkNrOU92ZWxGNFVHUXVYYXNpNkRFWjlaWWg1SUVOVWdvQl8yV0lTY01DZnFmQmlITS1yOVRIQTZrend1T2U3YW9qUk9aYTM0eDNmQnZnNngzUnh3NHRrSU5wMVZxRmF3SGRuYWxySFFmYTFneExSZzJ3bEhadUdwSEVQTDFzWFdyRUtXQXZDS0V6VWI3Z2NpQzjSAcACQVVfeXFMT1dMM1Y3ZUZQejlxT2c0NGpaVnluUkdpcEdUU2dYUnJnWTVpRTRDRnU3Q28xbVpscHdndElCWUR6R3ZPRkoyTUdqY2VKUDUybmdyU3E2VDVsdmM2VmF5Yl9vOF9yV1RZeFNCV3cyeDRlRE1abzdybTY3aGFZdVB1UFZoa3pfMVBMWkRSVDNBaU9oaFNlc3g2RkZTYkNIRkRFSll4OW1Ud0tMQjM3TkgyUllTQ3g4YmpTMzdZTlMwdWMwdnZySFNJM0pEQW03V05iTkRfNjU2c2JSTTlhX3NrbEY0SnlyTE5FZUllb1R6ZVpoenlTNlZqbUdEVVROMlRqeXYtYmtOUDBkZjRYQWsyd3JSVUI3QUhpeHRiaWxWVTRJOUNWNXBxWWlyZEFzc0xnTEE0Z3lSOU9uTUdpU09KUzY?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Abhishek Bachchan turns bodyguard at 'King' event",
+                "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/dont-whistle-at-suhana-abhishek-bachchan-turns-bodyguard-at-king-event-shah-rukh-khan-urges-fans-to-avoid-spoilers/articleshow/136890017.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “Abhishek Bachchan turns bodyguard at 'King' event”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Times of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "bolly_talkies",
+              "url": "https://x.com/bolly_talkies/status/2134335928563007874",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPRGJiNFh1QmdzenUwaEd4VDZXU1ItNExPcWFKUXZWSGE4Wk9ERTlRdmJfSmJxTUUya2hxSl9ZMFRaYjg5cDF4NUU0LVJlTFhaOF81WF8xaHlXa3hxQXJnNzQ2cHg0TnJod1o5VkdFSml0RGlYR0NkWE1fenZ1eVhrcWhWUnV0bUdSTVlMS3J5M3FBQ2V0NWQwLUJhelVJendUVlVXSi0yaXpJMkNrOU92ZWxGNFVHUXVYYXNpNkRFWjlaWWg1SUVOVWdvQl8yV0lTY01DZnFmQmlITS1yOVRIQTZrend1T2U3YW9qUk9aYTM0eDNmQnZnNngzUnh3NHRrSU5wMVZxRmF3SGRuYWxySFFmYTFneExSZzJ3bEhadUdwSEVQTDFzWFdyRUtXQXZDS0V6VWI3Z2NpQzjSAcACQVVfeXFMT1dMM1Y3ZUZQejlxT2c0NGpaVnluUkdpcEdUU2dYUnJnWTVpRTRDRnU3Q28xbVpscHdndElCWUR6R3ZPRkoyTUdqY2VKUDUybmdyU3E2VDVsdmM2VmF5Yl9vOF9yV1RZeFNCV3cyeDRlRE1abzdybTY3aGFZdVB1UFZoa3pfMVBMWkRSVDNBaU9oaFNlc3g2RkZTYkNIRkRFSll4OW1Ud0tMQjM3TkgyUllTQ3g4YmpTMzdZTlMwdWMwdnZySFNJM0pEQW03V05iTkRfNjU2c2JSTTlhX3NrbEY0SnlyTE5FZUllb1R6ZVpoenlTNlZqbUdEVVROMlRqeXYtYmtOUDBkZjRYQWsyd3JSVUI3QUhpeHRiaWxWVTRJOUNWNXBxWWlyZEFzc0xnTEE0Z3lSOU9uTUdpU09KUzY?oc=5",
+          "summary": "Shah Rukh Khan and the 'King' team took over Dubai with a Burj Khalifa trailer screening and a fan meet-and-greet.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Shah Rukh Khan and the 'King' team took over Dubai with a Burj Khalifa trailer screening and a fan meet-and-greet.",
+            "Abhishek Bachchan joked about being Suhana Khan's bodyguard, while Shah Rukh asked fans to avoid spoilers.",
+            "Directed by Siddharth Anand, 'King' releases worldwide on December 24."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The team behind King, the upcoming Hindi film, descended upon Dubai on Saturday for a couple of promotional events.",
+              "Abhishek Bachchan, who plays the film's antagonist, welcomed Suhana Khan to the industry, and even jokingly warned fans about her.",
+              "At the meet-and-greet in Dubai, Shah Rukh, Suhana, and Abhishek were accompanied by Jaideep Ahlawat, Jackie Shroff, Raghav Juyal, and Abhay Verma."
+            ],
+            [
+              "The cast members, dressed in black, were welcomed by loud cheers and chants from fans as they arrived at the venue.",
+              "The trailer for King was unveiled earlier this week.",
+              "In four days, it has amassed over 100 million views on YouTube."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPRGJiNFh1QmdzenUwaEd4VDZXU1ItNExPcWFKUXZWSGE4Wk9ERTlRdmJfSmJxTUUya2hxSl9ZMFRaYjg5cDF4NUU0LVJlTFhaOF81WF8xaHlXa3hxQXJnNzQ2cHg0TnJod1o5VkdFSml0RGlYR0NkWE1fenZ1eVhrcWhWUnV0bUdSTVlMS3J5M3FBQ2V0NWQwLUJhelVJendUVlVXSi0yaXpJMkNrOU92ZWxGNFVHUXVYYXNpNkRFWjlaWWg1SUVOVWdvQl8yV0lTY01DZnFmQmlITS1yOVRIQTZrend1T2U3YW9qUk9aYTM0eDNmQnZnNngzUnh3NHRrSU5wMVZxRmF3SGRuYWxySFFmYTFneExSZzJ3bEhadUdwSEVQTDFzWFdyRUtXQXZDS0V6VWI3Z2NpQzjSAcACQVVfeXFMT1dMM1Y3ZUZQejlxT2c0NGpaVnluUkdpcEdUU2dYUnJnWTVpRTRDRnU3Q28xbVpscHdndElCWUR6R3ZPRkoyTUdqY2VKUDUybmdyU3E2VDVsdmM2VmF5Yl9vOF9yV1RZeFNCV3cyeDRlRE1abzdybTY3aGFZdVB1UFZoa3pfMVBMWkRSVDNBaU9oaFNlc3g2RkZTYkNIRkRFSll4OW1Ud0tMQjM3TkgyUllTQ3g4YmpTMzdZTlMwdWMwdnZySFNJM0pEQW03V05iTkRfNjU2c2JSTTlhX3NrbEY0SnlyTE5FZUllb1R6ZVpoenlTNlZqbUdEVVROMlRqeXYtYmtOUDBkZjRYQWsyd3JSVUI3QUhpeHRiaWxWVTRJOUNWNXBxWWlyZEFzc0xnTEE0Z3lSOU9uTUdpU09KUzY?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null,
+              "article": "https://www.hindustantimes.com/entertainment/bollywood/abhishek-bachchan-jokingly-warns-fans-against-whistling-at-suhana-khan-in-king-shah-rukh-khan-requests-fans-for-no-spoilers-siddharth-anand-101797736949445.html"
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/bollywood/abhishek-bachchan-jokingly-warns-fans-against-whistling-at-suhana-khan-in-king-shah-rukh-khan-requests-fans-for-no-spoilers-siddharth-anand-101797736949445.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/King_Dubai_1797737403425_kiRY_1797737418877_X73x_a95e0702-e3bd-4b8a-9259-3e9bc45199e1_sBms.png"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/dont-whistle-at-suhana-abhishek-bachchan-turns-bodyguard-at-king-event-shah-rukh-khan-urges-fans-to-avoid-spoilers/articleshow/136890017.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136890047,imgsize-254175.cms"
+            }
+          ],
+          "published": "2026-12-20T05:23:39.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 7.65,
+          "photo": {
+            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/dont-whistle-at-suhana-abhishek-bachchan-turns-bodyguard-at-king-event-shah-rukh-khan-urges-fans-to-avoid-spoilers/articleshow/136890017.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136890047,imgsize-254175.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “'Bodyguard' Abhishek Bachchan jokingly warns fans against whistling at Suhana Khan in King, Shah Rukh Khan requests fans for no spoilers”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "'Bodyguard' Abhishek Bachchan jokingly warns fans against whistling at Suhana Khan in King, Shah Rukh Khan requests fans for no spoilers",
+          "files": [
+            "data/editions/2026-12-20-midday/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-20-midday/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-20-midday/entertainment/1/slide-3.jpg",
+            "data/editions/2026-12-20-midday/entertainment/1/slide-4.jpg",
+            "data/editions/2026-12-20-midday/entertainment/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-20-midday/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-20-midday/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-20-midday/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: also carried by Deccan Herald — not counted as corroboration.",
+    "INDIA: \"Egypt’s defence minister to visit India on D…\" — Deccan Herald and Hindustan Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "INTERNATIONAL: \"Iran Bans GTA 6 Over 'Violence, Nudity' Cont…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Iran bans GTA VI over violence, nudity: gaming regulator”.",
+    "INTERNATIONAL: \"Iran Bans GTA 6 Over 'Violence, Nudity' Cont…\" — Told only by Indian outlets (NDTV, Hindustan Times) — no outlet from any other country is among the sources.",
+    "SPORTS: \"Tata Steel World 25K marathon: Geay, Alemaye…\" has only ONE newsroom behind it.",
+    "ENTERTAINMENT: \"'Bodyguard' Abhishek Bachchan jokingly warns…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Abhishek Bachchan turns bodyguard at 'King' event”.",
+    "Feeds that failed: newslaundry: answered, with no stories in it",
+    "6 of 7 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
