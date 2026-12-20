@@ -21,6 +21,8 @@ fi
 # CPU torch first, so pip does not fetch the GPU build.
 pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
 pip install --quiet chatterbox-tts
+# The listener (automation/lib/heard.py): what was said, and when, for the captions.
+pip install --quiet faster-whisper
 
 if [ ! -s work/voice/ref-onyx.wav ]; then
   pip install --quiet kokoro-onnx

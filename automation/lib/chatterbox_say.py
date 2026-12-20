@@ -107,7 +107,8 @@ def main():
     import torch
     from chatterbox.tts import ChatterboxTTS
     refs, todo = sys.argv[1], json.load(open(sys.argv[2]))
-    torch.manual_seed(7)
+    # Another seed is another take: a line said badly is said again with one (automation/motion.mjs).
+    torch.manual_seed(int(os.environ.get("CB_SEED", "7")))
     model = ChatterboxTTS.from_pretrained(device="cpu")
     rate = model.sr
     say = lambda text, voice: model.generate(text, audio_prompt_path=os.path.join(

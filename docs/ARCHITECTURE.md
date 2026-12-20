@@ -2746,6 +2746,19 @@ is built, tested when it is, and written up here when it lands.
     most seventy words, the most the model reads well in one breath.
     VOICE is "presenter-whole"; the Reels on offer are made again in it.
 
+69. **Listened to before it is drawn (2026-12-20).** The owner: "i want
+    improvement in everything we need to do more". A speech recogniser
+    (faster-whisper, base.en, on the builder's CPU: automation/lib/heard.py)
+    writes down each line the voice said, word by word, with the second
+    each begins. The captions are put on those words (lib/motion.mjs,
+    alignWords: the printed words matched in order to the words heard, a
+    word said otherwise — "Rs" said as "rupees" — timed between its
+    neighbours), where they were shared out by length before. And a line
+    of which less than four-fifths was heard as written — the voice
+    garbled or cut it short — is said again, once, in another take
+    (CB_SEED). Never in the way: no listener, and the captions are timed as
+    before. FORM 8.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

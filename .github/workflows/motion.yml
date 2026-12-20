@@ -82,6 +82,7 @@ jobs:
         timeout-minutes: 35
         env:
           DV_SAY: python3 automation/lib/chatterbox_say.py work/voice
+          DV_HEAR: python3 automation/lib/heard.py
           DV_NET: '1'
         run: |
           automation/voice-setup.sh

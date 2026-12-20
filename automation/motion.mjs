@@ -54,7 +54,7 @@ import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleima
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { clipForShot, CLIP_SHOT, forSpeech } from './lib/motion.mjs';
+import { clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH } from './lib/motion.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -384,16 +384,29 @@ async function mix({ open, parts: said, close, tl, variant, into, key }) {
 }
 
 /* Say every line of every Reel at once: the model loads once. */
-function sayAll(todo) {
+function sayAll(todo, env = {}) {
   const cmd = String(process.env.DV_SAY || '').trim();
   if (!cmd) throw new Error('there is no voice here (DV_SAY): moving Reels are made on the builder');
   const file = join(WORK, 'lines.json');
   return writeFile(file, JSON.stringify(todo)).then(() => {
     const [exe, ...rest] = cmd.split(/\s+/);
-    const said = spawnSync(exe, [...rest, file], { encoding: 'utf8', maxBuffer: 1 << 24, cwd: ROOT });
+    const said = spawnSync(exe, [...rest, file], { encoding: 'utf8', maxBuffer: 1 << 24, cwd: ROOT, env: { ...process.env, ...env } });
     if (said.status) throw new Error(`the voice could not be had: ${String(said.stderr).slice(-600)}`);
     return Object.fromEntries(JSON.parse(said.stdout.trim().split('\n').pop()).map(x => [x.out, x.seconds]));
   });
+}
+
+/* What a listener hears in each line said (DV_HEAR: automation/lib/heard.py),
+   {out: [[word, start, end], …]} — or null, never in the way. */
+async function hearAll(todo) {
+  const cmd = String(process.env.DV_HEAR || '').trim();
+  if (!cmd || !todo.length) return null;
+  const file = join(WORK, 'heard.json');
+  await writeFile(file, JSON.stringify(todo));
+  const [exe, ...rest] = cmd.split(/\s+/);
+  const r = spawnSync(exe, [...rest, file], { encoding: 'utf8', maxBuffer: 1 << 24, cwd: ROOT });
+  if (r.status) { say(`  the listener could not be had: ${String(r.stderr).slice(-300)}`); return null; }
+  try { return JSON.parse(r.stdout.trim().split('\n').pop()); } catch { return null; }
 }
 
 /* ---- the film ---- */
@@ -481,10 +494,25 @@ async function makeAll(jobs, outDir) {
   if (!ready.length) return [];
   // The headline is not read: it is written for the eye (lib/motion.mjs, voicedTimeline).
   const close = join(WORK, 'sign-off.wav');
-  const secs = await sayAll([...ready.flatMap(r => [
+  const lines = [...ready.flatMap(r => [
     ...(r.open ? [{ text: OPENER, voice: VOICE, out: r.open }] : []),
     ...r.told.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: r.parts[i] }))]),
-    { text: SIGN_OFF, voice: VOICE, out: close }]);
+    { text: SIGN_OFF, voice: VOICE, out: close }];
+  const secs = await sayAll(lines);
+  /* Listened to (the owner, 2026-12-20: "i want improvement in everything"):
+     the captions are put on the words as they are said, and a Reel whose
+     voice garbled or cut short a line is said again, once, in another take. */
+  const heard = await hearAll(lines);
+  const share = (r, i) => alignWords(pieces(r.told[i]).flat(), heard?.[r.parts[i]], secs[r.parts[i]]).heardShare;
+  if (heard) {
+    const again = ready.filter(r => r.told.some((_, i) => share(r, i) < HEARD_ENOUGH));
+    if (again.length) {
+      say(`  said again in another take, a line not heard as written: ${again.map(r => r.post.id).join(', ')}`);
+      const redo = lines.filter(x => again.some(r => r.parts.includes(x.out) || x.out === r.open));
+      Object.assign(secs, await sayAll(redo, { CB_SEED: '11' }));
+      Object.assign(heard, (await hearAll(redo)) || {});
+    }
+  }
   const made = [];
   let look = await lastLook();
   const { server, port } = await serve(ROOT);
@@ -494,7 +522,8 @@ async function makeAll(jobs, outDir) {
       try {
         const tl = voicedTimeline(r.view, { open: r.open ? secs[r.open] || 0 : 0, close: secs[close] || 0,
           pictures: r.pics.map(p => ({ name: p.file ? p.name : null })),
-          parts: r.told.map((text, i) => ({ text, seconds: secs[r.parts[i]] || 0 })) });
+          parts: r.told.map((text, i) => ({ text, seconds: secs[r.parts[i]] || 0,
+            ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
         const audio = join(WORK, `${r.key}-mix.wav`);

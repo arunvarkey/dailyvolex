@@ -10323,6 +10323,25 @@ ok('and the word above the headline follows the desk',
       && /api\.elevenlabs\.io/.test(src) && (src.match(/https:\/\/[a-z.]+/g) || []).every(u => u === 'https://api.elevenlabs.io')
       && /refused the key/.test(EL.whyRefused(401)) && /no credits/.test(EL.whyRefused(402)) && !/sk_|xi-api/.test(EL.whyRefused(500, 'x')));
   }
+  /* 2026-12-20, "i want improvement in everything": captions on the words as they are said; a line not heard as written is said again. */
+  {
+    const printed = MO.pieces('Cybercriminals took Rs 92.5 crore from the bank, police said.').flat();
+    const heard = [['Cybercriminals', 0.1, 0.8], ['took', 0.85, 1.0], ['92.5', 1.1, 1.6], ['crore', 1.62, 1.9], ['rupees', 1.92, 2.3],
+      ['from', 2.35, 2.5], ['the', 2.5, 2.58], ['bank,', 2.6, 2.9], ['police', 3.1, 3.4], ['said.', 3.4, 3.7]];
+    const al = MO.alignWords(printed, heard, 3.8);
+    const cut = MO.alignWords(printed, heard.slice(0, 4), 3.8);
+    ok('each printed word gets the time it was heard; one said otherwise ("Rs") is given a time between its neighbours; a line cut short is known',
+      al.times.length === printed.length && al.times[0] === 0.1 && al.times[printed.indexOf('police')] === 3.1
+      && al.times[printed.indexOf('Rs')] > 0.85 && al.times[printed.indexOf('Rs')] < 1.1
+      && al.times.every((x, i) => !i || x >= al.times[i - 1]) && al.heardShare >= 0.85
+      && cut.heardShare < MO.HEARD_ENOUGH, JSON.stringify({ al, cut: cut.heardShare }));
+    const parts = [{ text: 'Cybercriminals took Rs 92.5 crore from the bank, police said.', seconds: 3.8, times: al.times }];
+    const vt = MO.voicedTimeline({ display: 'Bank theft', ours: parts[0].text }, { parts, close: 2 });
+    const policeCap = vt.captions.find(c => c.words.some(w => /police/i.test(w)));
+    const firstWord = policeCap.words[0];
+    ok('with what was heard, each caption comes up as its first word is said',
+      Math.abs(policeCap.at - (vt.voice.lineAt + al.times[printed.indexOf(firstWord)])) < 0.002, JSON.stringify(vt.captions));
+  }
   /* 2026-12-20, the owner's choice "d": the story read whole, and cut back into its sentences at its pauses for the captions. */
   {
     const py = spawnSync('python3', ['-c', 'import numpy'], { encoding: 'utf8' });

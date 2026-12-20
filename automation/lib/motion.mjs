@@ -198,7 +198,7 @@ export function timeline(story) {
 export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
 export const SIGN_OFF = "That's the latest. Follow Daily Volex for more.";
-export const FORM = 7;                  // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named. Another form is made again
+export const FORM = 8;                  // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard. Another form is made again
 export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1 }) {
   const nums = hookOf(story);
   const hookEnd = nums.length ? 2.4 : 1.8;
@@ -211,14 +211,26 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
     if (k) t += PAUSE;
     partsAt.push(r3(t));
     const ps = pieces(part.text);
-    const weight = ps.map(p => p.join(' ').length + (ENDS.test(p[p.length - 1]) ? 8 : 2));
-    const sum = weight.reduce((a, b) => a + b, 0) || 1;
-    let u = t;
-    ps.forEach((words, i) => {
-      const d = part.seconds * weight[i] / sum;
-      captions.push({ at: r3(u), words, step: r3(d / Math.max(1, words.length + 0.5)) });
-      u += d;
-    });
+    const n = ps.reduce((a, p) => a + p.length, 0);
+    if (Array.isArray(part.times) && part.times.length === n) {
+      /* Each piece on screen as its first word is said, and each word lit as
+         it comes (alignWords: what a listener heard, and when). */
+      let wi = 0;
+      ps.forEach((words, i) => {
+        const at = t + part.times[wi], next = i + 1 < ps.length ? t + part.times[wi + words.length] : t + part.seconds;
+        captions.push({ at: r3(at), words, step: r3(Math.max(0.08, (next - at) / Math.max(1, words.length + 0.5))) });
+        wi += words.length;
+      });
+    } else {
+      const weight = ps.map(p => p.join(' ').length + (ENDS.test(p[p.length - 1]) ? 8 : 2));
+      const sum = weight.reduce((a, b) => a + b, 0) || 1;
+      let u = t;
+      ps.forEach((words, i) => {
+        const d = part.seconds * weight[i] / sum;
+        captions.push({ at: r3(u), words, step: r3(d / Math.max(1, words.length + 0.5)) });
+        u += d;
+      });
+    }
     t += part.seconds;
   });
   const endAt = r3(Math.max(hookEnd + 1, t + TAIL));
@@ -423,6 +435,43 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
   }
   return out;
 }
+
+/* When each printed word of a line is said, from what a listener heard
+   (automation/lib/heard.py: [[word, start, end], …]): the two lists matched
+   word for word in order (the longest run they have in common), and a word
+   not heard as printed — "Rs" said as "rupees", a word the recogniser got
+   wrong — given a time between its neighbours'. `heardShare` is how much of
+   the line was heard as printed: a line the voice garbled or cut short is
+   low. Pure. */
+const tok = w => String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+export function alignWords(printed, heard, seconds = null) {
+  const a = (printed || []).map(tok), b = (heard || []).map(h => tok(h[0]));
+  const n = a.length, m = b.length;
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i][j] = a[i] && a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const times = new Array(n).fill(null);
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (a[i] && a[i] === b[j]) { times[i] = heard[j][1]; i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+  }
+  const counted = a.filter(Boolean).length, matched = times.filter(x => x != null).length;
+  // Between two words heard, the words not heard are shared out evenly; before
+  // the first, from the start; after the last, at a word's pace to the end.
+  const known = times.map((x, i) => (x == null ? null : i)).filter(x => x != null);
+  const end = seconds ?? (heard?.length ? heard[heard.length - 1][2] : n * 0.35);
+  if (!known.length) return { times: a.map((_, i) => r3(end * i / Math.max(1, n))), heardShare: 0 };
+  for (let i = 0; i < known[0]; i++) times[i] = r3(times[known[0]] * i / known[0]);
+  for (let k = 0; k + 1 < known.length; k++) {
+    const x = known[k], y = known[k + 1];
+    for (let i = x + 1; i < y; i++) times[i] = r3(times[x] + (times[y] - times[x]) * (i - x) / (y - x));
+  }
+  const last = known[known.length - 1], pace = Math.max(0.2, (end - times[last]) / Math.max(1, n - last));
+  for (let i = last + 1; i < n; i++) times[i] = r3(times[last] + pace * (i - last));
+  for (let i = 1; i < n; i++) if (times[i] < times[i - 1]) times[i] = times[i - 1];
+  return { times, heardShare: counted ? matched / counted : 1 };
+}
+export const HEARD_ENOUGH = 0.8;
 
 /* The words as a newsreader says them, for the voice only — the captions
    keep the printed words. A model reading "Rs 92.5 cr", "No. 3", "US" or
