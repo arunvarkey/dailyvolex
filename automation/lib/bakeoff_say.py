@@ -48,8 +48,15 @@ if voice.startswith("chatterbox"):
     exag, cfg = (0.7, 0.3) if voice == "chatterbox-now" else (0.4, 0.5)
     torch.manual_seed(7)
     m = ChatterboxTTS.from_pretrained(device="cpu")
-    ref = "work/voice/ref-onyx.wav"
-    write([m.generate(t, audio_prompt_path=ref, exaggeration=exag, cfg_weight=cfg).squeeze().cpu().numpy() for t in lines], m.sr)
+    # "designed": after the presenter's voice Qwen made from a description
+    # (trial/voices/qwen-design.mp3) — a model's voice still, but a fuller one
+    # than Kokoro's Onyx, which Chatterbox reads after now.
+    ref = "work/voice/ref-designed.wav" if "designed" in voice else "work/voice/ref-onyx.wav"
+    if "whole" in voice:
+        # The story in one breath of the model: read as one report, not as lines.
+        write([m.generate(" ".join(lines), audio_prompt_path=ref, exaggeration=exag, cfg_weight=cfg).squeeze().cpu().numpy()], m.sr)
+    else:
+        write([m.generate(t, audio_prompt_path=ref, exaggeration=exag, cfg_weight=cfg).squeeze().cpu().numpy() for t in lines], m.sr)
 
 elif voice.startswith("kokoro"):
     from kokoro_onnx import Kokoro

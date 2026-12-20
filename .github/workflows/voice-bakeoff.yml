@@ -29,7 +29,8 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        voice: [chatterbox-now, chatterbox-calm, kokoro-bm_george, kokoro-am_michael, qwen-ryan, qwen-aiden, qwen-design, voxcpm-design]
+        # Round 2 (the owner chose chatterbox-calm, "but it still sounds like ai … keep improving it").
+        voice: [chatterbox-calm, chatterbox-calm-designed, chatterbox-calm-whole, chatterbox-calm-designed-whole, voxcpm-design]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,6 +38,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: The model
         env:
           VOICE: ${{ matrix.voice }}
@@ -44,7 +48,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg sox
           pip install --quiet numpy soundfile
           case "$VOICE" in
-            chatterbox-*) automation/voice-setup.sh ;;
+            chatterbox-*)
+              automation/voice-setup.sh
+              # The designed presenter's first twelve seconds, as a reference to read after.
+              ffmpeg -y -hide_banner -loglevel error -i trial/voices/qwen-design.mp3 -t 12 -ac 1 -ar 24000 work/voice/ref-designed.wav ;;
             kokoro-*)
               pip install --quiet kokoro-onnx
               mkdir -p work/kokoro
@@ -54,9 +61,8 @@ jobs:
             qwen-*)
               pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
               pip install --quiet -U qwen-tts ;;
-            voxcpm-*)
-              pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-              pip install --quiet voxcpm ;;
+            # VoxCPM chooses its own torch: the CPU build put in first broke it ("torch.jit has no script").
+            voxcpm-*) pip install --quiet voxcpm ;;
           esac
       - name: Say the lines
         timeout-minutes: 40
@@ -66,10 +72,36 @@ jobs:
           mkdir -p trial/voices
           sed -n '/^[^#]/p' .github/voice-bakeoff-now > work-lines.txt
           python3 automation/lib/bakeoff_say.py "$VOICE" work-lines.txt "trial/voices/$VOICE.wav" | tee "trial/voices/$VOICE.txt"
-          ffmpeg -y -hide_banner -loglevel error -i "trial/voices/$VOICE.wav" -c:a libmp3lame -b:a 160k "trial/voices/$VOICE.mp3"
+          # As it would sound in a Reel: through the studio's chain, with the room under it (automation/motion.mjs).
+          CHAIN="$(node -e 'import("./automation/motion.mjs").then(m => console.log(m.VOICE_CHAIN))')"
+          ffmpeg -y -hide_banner -loglevel error -i "trial/voices/$VOICE.wav" \
+            -filter_complex "[0]$CHAIN[v];anoisesrc=color=pink:amplitude=0.0012:sample_rate=44100,lowpass=f=6000[r];[v]aresample=44100[v2];[v2][r]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-16:TP=-1.5" \
+            -c:a libmp3lame -b:a 160k "trial/voices/$VOICE.mp3"
+      # Every word said? A speech recogniser writes down what it hears, and
+      # it is set beside the lines (the voices are judged by ear; this only
+      # catches a word dropped or garbled).
+      - name: Check every word was said
+        continue-on-error: true
+        env:
+          VOICE: ${{ matrix.voice }}
+        run: |
+          pip install --quiet faster-whisper
+          python3 - <<'PY' | tee -a "trial/voices/$VOICE.txt"
+          import os, re
+          from faster_whisper import WhisperModel
+          v = os.environ["VOICE"]
+          said = " ".join(s.text for s in WhisperModel("base.en", device="cpu", compute_type="int8").transcribe(f"trial/voices/{v}.wav")[0])
+          want = " ".join(l for l in open("work-lines.txt") if l.strip())
+          w = lambda x: re.findall(r"[a-z']+", x.lower())
+          a, b = w(want), w(said)
+          missing = [x for x in a if x not in b]
+          print(f"heard: {said.strip()}")
+          print(f"words: {len(a)} written, {len(b)} heard, {len(missing)} not heard: {' '.join(missing[:20])}")
+          PY
           rm -f "trial/voices/$VOICE.wav" work-lines.txt
       - name: Keep it where it can be heard
         env:
           VOICE: ${{ matrix.voice }}
         run: |
+          rm -f trial/voices/*.wav work-lines.txt
           automation/push-data.sh "Voice bake-off, $VOICE — not on offer" "trial/voices"
