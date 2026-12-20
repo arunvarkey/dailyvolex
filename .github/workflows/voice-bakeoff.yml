@@ -29,9 +29,9 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        # Round 2 (the owner chose chatterbox-calm, "but it still sounds like ai … keep improving it").
-        # VoxCPM is left out: twice it would not start on the builder ("torch.jit has no attribute script").
-        voice: [chatterbox-calm, chatterbox-calm-designed, chatterbox-calm-whole, chatterbox-calm-designed-whole]
+        # Round 4 (the owner: "how can you make it more like a human, emotional … we can hear it is ai"):
+        # Orpheus, said to be the most human open voice, and the owner's choice "d" with more feeling.
+        voice: [orpheus-leo, orpheus-dan, orpheus-zac, chatterbox-presenter-whole-feel, chatterbox-presenter-whole-feeler]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,6 +64,9 @@ jobs:
               pip install --quiet -U qwen-tts ;;
             # VoxCPM chooses its own torch: the CPU build put in first broke it ("torch.jit has no script").
             voxcpm-*) pip install --quiet voxcpm ;;
+            orpheus-*)
+              pip install --quiet llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+              pip install --quiet orpheus-cpp ;;
           esac
       - name: Say the lines
         timeout-minutes: 40

@@ -42,16 +42,35 @@ def write(chunks, rate):
     print(f"{voice}: {len(s) / rate:.1f}s of speech in {time.time() - started:.0f}s", flush=True)
 
 
-if voice.startswith("chatterbox"):
+if voice.startswith("orpheus"):
+    # Orpheus (Canopy Labs, Apache 2.0), said to be the most human of the open
+    # voices, run on the CPU in llama.cpp (orpheus-cpp, MIT). Its own voices:
+    # leo, dan and zac are men's.
+    from orpheus_cpp import OrpheusCpp
+    o = OrpheusCpp()
+    name = voice.split("-", 1)[1]
+    chunks, rate = [], 24000
+    for t in lines:
+        rate, x = o.tts(t, options={"voice_id": name})
+        chunks.append(np.asarray(x).reshape(-1).astype(np.float32) / 32768.0)
+    write(chunks, rate)
+
+elif voice.startswith("chatterbox"):
     import torch
     from chatterbox.tts import ChatterboxTTS
     exag, cfg = (0.7, 0.3) if voice == "chatterbox-now" else (0.4, 0.5)
+    # "feel": more of the story's weight in the voice, and slower with it.
+    if voice.endswith("-feel"):
+        exag, cfg = 0.55, 0.38
+    elif voice.endswith("-feeler"):
+        exag, cfg = 0.7, 0.3
     torch.manual_seed(7)
     m = ChatterboxTTS.from_pretrained(device="cpu")
     # "designed": after the presenter's voice Qwen made from a description
     # (trial/voices/qwen-design.mp3) — a model's voice still, but a fuller one
     # than Kokoro's Onyx, which Chatterbox reads after now.
-    ref = "work/voice/ref-designed.wav" if "designed" in voice else "work/voice/ref-onyx.wav"
+    ref = ("work/voice/ref-presenter.wav" if "presenter" in voice
+           else "work/voice/ref-designed.wav" if "designed" in voice else "work/voice/ref-onyx.wav")
     if "whole" in voice:
         # The story in one breath of the model: read as one report, not as lines.
         write([m.generate(" ".join(lines), audio_prompt_path=ref, exaggeration=exag, cfg_weight=cfg).squeeze().cpu().numpy()], m.sr)
