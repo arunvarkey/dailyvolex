@@ -1297,7 +1297,11 @@
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Nine killed as fire breaks out at furniture warehouse in Surat”. The card carries the photograph published with the report.",
           "revised": 3,
           "ours": "Nine people were killed when a fire broke out at a furniture manufacturing unit in RJD Textile Park in Ichhapore, on the outskirts of Gujarat's Surat, on Sunday.",
-          "carriedFrom": "2026-12-20 india-17"
+          "carriedFrom": "2026-12-20 india-17",
+          "moving": {
+            "at": "2026-12-20T12:55:27.577Z",
+            "made": "india-7-moving"
+          }
         },
         {
           "headline": "6 Killed, 32 Injured In Bus-Tanker Head-On Collision In Rajasthan",
@@ -1756,6 +1760,52 @@
                 "pageUrl": "https://en.wikipedia.org/wiki/Asansol",
                 "file": true,
                 "name": "Asansol"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-7-moving",
+          "of": "india-7",
+          "story": "Nine killed as fire breaks out at furniture warehouse in Surat",
+          "files": [
+            "data/editions/2026-12-20-evening/india/7/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-20-evening/india/7/moving-cover.jpg",
+          "poster": "data/editions/2026-12-20-evening/india/7/moving-cover.jpg",
+          "caption": "data/editions/2026-12-20-evening/caption-india-7-moving.txt",
+          "alts": "",
+          "seconds": 35,
+          "motion": {
+            "made": "2026-12-20T12:55:27.577Z",
+            "script": "Nine people were killed when a fire broke out at a furniture manufacturing unit in RJD Textile Park in Ichhapore, on the outskirts of Gujarat's Surat, on Sunday.",
+            "headline": "Nine killed as fire breaks out at furniture warehouse in Surat",
+            "figures": [
+              "9"
+            ],
+            "voice": "presenter-whole-feel",
+            "form": 8,
+            "look": "frame",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "narration": "Nine people were killed when a fire broke out at a furniture manufacturing unit in RJD Textile Park in Ichhapore, on the outskirts of Gujarat's Surat, on Sunday. The unit manufactured sofas, while the textile park houses several industrial establishments. Three to four people who sustained injuries in the incident were taken to hospital, police said. Around 10 to 12 fire tenders were rushed to the spot after officials received information about the blaze. The exact cause of the fire is yet to be established.",
+            "pictures": [
+              {
+                "url": "https://static.toiimg.com/photo/msid-136889669,imgsize-118545.cms",
+                "pageUrl": "https://timesofindia.indiatimes.com/city/surat/at-least-9-dead-after-fire-breaks-out-at-furniture-warehouse-in-surats-ichhapore/articleshow/136889570.cms"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Rani_ki_vav_02.jpg/1920px-Rani_ki_vav_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Gujarat",
+                "file": true,
+                "name": "Gujarat"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Bharthana_Althan_area.jpg/1920px-Bharthana_Althan_area.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Surat",
+                "file": true,
+                "name": "Surat"
               }
             ]
           }
@@ -3036,7 +3086,7 @@
     "Feeds that failed: ap-world: HTTP 429; newslaundry: answered, with no stories in it",
     "9 of 10 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-20T12:50:31.234Z",
+  "revisedAt": "2026-12-20T12:55:27.577Z",
   "toppedAt": "2026-12-20T12:50:30.982Z",
   "checkedAt": "2026-12-20T12:50:30.982Z"
 }
