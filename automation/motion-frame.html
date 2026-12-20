@@ -24,9 +24,9 @@ const SERIF = "'Newsreader'", SANS = "'Inter'", MONO = "'JetBrains Mono'";
      frame  the picture as a card over a blur of itself, the headline above
             it in white, the captions under it */
 const LOOKS = {
-  paper: { photoY: 600, photoH: 660, capY: 1300, strapY: 1110, tagY: 628, rule: 'above' },
-  top:   { photoY: 0, photoH: 860, capY: 1230, strapY: 710, tagY: 240, rule: 'below' },
-  frame: { photoY: 560, photoH: 620, capY: 1250, strapY: 1030, tagY: 588, card: { x: 48, w: W - 96, r: 28 } },
+  paper: { photoY: 600, photoH: 660, capY: 1300, strapY: 1110, tagY: 628, whereY: 628, rule: 'above' },
+  top:   { photoY: 0, photoH: 860, capY: 1230, strapY: 710, tagY: 240, whereY: 772, rule: 'below' },
+  frame: { photoY: 560, photoH: 620, capY: 1250, strapY: 1030, tagY: 588, whereY: 588, card: { x: 48, w: W - 96, r: 28 } },
 };
 let L = LOOKS.paper, PHOTO_Y = 600, PHOTO_H = 660;
 let S = null, TL = null, IMGS = [], CLIPS = [], HEAD = null, FIGS = new Set();
@@ -382,9 +382,27 @@ function drawEnd(t) {
   ctx.restore();
 }
 
+/* Where it happened, on the first shot, as television puts it: a dot and the
+   place, sliding in at the top of the picture and gone before the second
+   shot (the owner, 2026-12-20: "i want improvement in everything"). */
+function drawWhere(t) {
+  if (!S.where || t > 3.4) return;
+  const k = easeOut((t - 0.35) / 0.4) * clamp((3.4 - t) / 0.3);
+  if (k <= 0) return;
+  // Clear of the figure's card and of Instagram's own row at the top of the screen.
+  const x0 = (L.card ? L.card.x : 0) + PAD, y = L.whereY;
+  ctx.save(); ctx.globalAlpha = k;
+  ctx.font = `600 30px ${MONO}`;
+  const w = ctx.measureText(S.where).width + 76;
+  ctx.fillStyle = PAPER; round(x0 - (1 - k) * 40, y, w, 50, 10); ctx.fill();
+  ctx.fillStyle = RUST; ctx.beginPath(); ctx.arc(x0 - (1 - k) * 40 + 26, y + 25, 8, 0, 2 * Math.PI); ctx.fill();
+  ctx.fillStyle = INK; ctx.fillText(S.where, x0 - (1 - k) * 40 + 48, y + 35);
+  ctx.restore();
+}
+
 function draw(t) {
   ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
-  drawPhoto(t); drawHead(t); drawNumber(t); drawCaption(t); drawEnd(t);
+  drawPhoto(t); drawWhere(t); drawHead(t); drawNumber(t); drawCaption(t); drawEnd(t);
 }
 
 window.dvLoad = async (spec) => {

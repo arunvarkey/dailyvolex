@@ -520,9 +520,11 @@ export function nextLook(last) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper', clips = null }) {
+export function spec(story, { desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper', clips = null, where = null }) {
   const nums = hookOf(story);
   return {
+    // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
+    where: where ? String(where).toUpperCase() : null,
     look: LOOKS.includes(look) ? look : 'paper',
     clips: clips || [],
     desk: String(desk || '').toUpperCase(),

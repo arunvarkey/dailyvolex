@@ -341,7 +341,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     } catch (e) { say(`  file picture of ${f.title}: not fetched (${e.message})`); continue; }
     say(`  file picture of ${f.title}: ${f.file}`);
     const pic = { path: out, url: f.url, pageUrl: `https://en.wikipedia.org/wiki/${encodeURIComponent(f.title.replace(/ /g, '_'))}`,
-      ...sizeOf(out), hash: hashOf(out), middle: hashOf(out, true), file: true, name: f.name, role: f.role || '' };
+      ...sizeOf(out), hash: hashOf(out), middle: hashOf(out, true), file: true, name: f.name, role: f.role || '', ...(f.place ? { place: true } : {}) };
     if (!pic.hash || kept.some(x => samePhoto(x, pic))) continue;
     kept.push(pic);
   }
@@ -533,7 +533,8 @@ async function makeAll(jobs, outDir) {
         look = nextLook(look);
         const s = specOf(r.view, { desk, photo: web[0], photos: web, files: r.pics.map(p => !!p.file),
           straps: r.pics.map(p => (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl, look,
-          clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by } : null)) });
+          clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by } : null)),
+          where: r.pics.find(p => p.place)?.name || null });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio });

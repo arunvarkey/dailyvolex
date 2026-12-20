@@ -10369,6 +10369,10 @@ ok('and the word above the headline follows the desk',
     && MO.clipForShot({}) === null
     && MO.spec({ display: 'x' }, { photo: 'a', clips: [null, { frames: ['f1'], by: 'e' }] }).clips[1].by === 'e'
     && /CLIPS\[pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8')));
+  ok('the place a story happened is on its first shot, as television puts it, when a place is known',
+    MO.spec({ display: 'x' }, { photo: 'a', where: 'Kangpokpi' }).where === 'KANGPOKPI' && MO.spec({ display: 'x' }, { photo: 'a' }).where === null
+    && /function drawWhere\(t\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
+    && /where: r\.pics\.find\(p => p\.place\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
   /* 2026-12-20: "make a different reel each time". */
   ok('each Reel takes the look after the last one made, and the page is told which',
     MO.nextLook(null) === 'paper' && MO.nextLook('paper') === 'top' && MO.nextLook('top') === 'frame' && MO.nextLook('frame') === 'paper'
