@@ -119,12 +119,18 @@ export const STOCKISH = /istock|gettyimages|getty-images|shutterstock|depositpho
    no fire of that day. Of the 194 pictures in the kept lists, it is the one
    so named. */
 const GENERIC_NAME = /^(?:fire|fires|blaze|flames?|accident|crash|road-?accident|police|cops?|court|courtroom|judge|gavel|hospital|ambulance|arrest|arrested|handcuffs?|rain|rains|flood|floods|generic|crime|murder|death|dead|body|dead-?body|suicide|rape|money|currency|rupee|notes|cash|school|students|exam|doctor|doctors|patients?|vaccine|virus|bank|banks|stock-?market|sensex|gold|petrol|fuel|train|railway|flight|plane|aircraft|airport)$/i;
+/* And one named for a building that stands for an institution, numbered
+   as a library numbers it: "…/U.S._Capitol_21351.jpg" in the Senate's Reel,
+   no vote of that night. */
+const INSTITUTION_NAME = /^(?:the-)?(?:u-?s-?)?(?:capitol(?:-building|-hill|-dome)?|parliament(?:-house|-building)?|sansad(?:-bhavan)?|new-parliament|supreme-court(?:-of-india)?|high-court|white-house|kremlin|downing-street|10-downing-street|senate(?:-chamber)?|house-of-commons|lok-sabha|rajya-sabha|rashtrapati-bhavan|election-commission(?:-of-india)?|reserve-bank(?:-of-india)?|rbi(?:-headquarters|-building)?|pentagon|un-headquarters|united-nations)$/;
 export function isGenericName(url) {
   let path;
   try { path = new URL(String(url)).pathname; } catch { return false; }
   const stem = decodeURIComponent(path.split('/').pop() || '').replace(/\.(?:jpe?g|png|webp|avif|cms|gif)$/i, '')
     .replace(/[-_](?:\d+x\d+|\d{2,4}w|scaled|large|small|medium|thumb|crop|copy|\d{1,2})$/i, '');
-  return GENERIC_NAME.test(stem);
+  if (GENERIC_NAME.test(stem)) return true;
+  const plain = stem.toLowerCase().replace(/[._\s]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').replace(/(?:-\d+)+$/, '');
+  return INSTITUTION_NAME.test(plain);
 }
 export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url);
 

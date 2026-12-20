@@ -10533,6 +10533,10 @@ ok('and the word above the headline follows the desk',
     ok('a newsroom\'s library picture is known by a name that says what it shows in general, and a file picture by the month it went up',
       NP.isStockish('https://th-i.thgim.com/public/sci-tech/science/bx8vix/article71837505.ece/alternates/LANDSCAPE_1200/Fire.jpg')
       && !NP.isStockish('https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/surat-warehouse-fire-20455163-16x9_0.jpg')
+      // a building that stands for an institution, numbered as a library numbers it
+      && NP.isStockish('https://www.dailybulletin.com/wp-content/uploads/2026/12/U.S._Capitol_21351.jpg?w=1200')
+      && NP.isStockish('https://cf-images.assettype.com/deccanherald/2026-11-30/r1z0qs8p/Parliament')
+      && !NP.isStockish('https://x.com/uploads/senate-confirms-103-nominees-capitol.jpg')
       && NP.fileByAddress('https://images.cnbctv18.com/uploads/2026/11/us-senate-2026-11-5a66.jpg', '2026-12-19T22:00:00Z')
       && !NP.fileByAddress('https://images.news18.com/ibnlive/uploads/2026/12/resized-1600.jpg', '2026-12-20T05:00:00Z')
       && !NP.fileByAddress('https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b26.jpg', '2026-12-19T12:00:00Z')
