@@ -86,6 +86,11 @@ def resample(x, rate):
 
 
 def main():
+    # What the models print goes to the log, not to the answer: the answer is
+    # the one line motion.mjs reads, and IndexTTS printed after it (the first
+    # trial, 2026-12-21: "Use the sp…" is not valid JSON).
+    answer = os.dup(1)
+    os.dup2(2, 1)
     engine, refs, todo = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3]))
     say = speaker(engine, os.path.join(refs, "ref-presenter.wav"))
     seconds, reels = {}, {}
@@ -113,7 +118,10 @@ def main():
         write(item["out"], x, RATE)
         seconds[item["out"]] = len(x) / RATE
         print(f"said {len(x) / RATE:.1f}s in {engine}", file=sys.stderr, flush=True)
-    print(json.dumps([{"out": it["out"], "seconds": seconds[it["out"]]} for it in todo]))
+    sys.stdout.flush(); sys.stderr.flush()
+    os.write(answer, (json.dumps([{"out": it["out"], "seconds": seconds[it["out"]]} for it in todo]) + "\n").encode())
+    # And nothing after it: a library's goodbye at exit would be read as the answer.
+    os._exit(0)
 
 
 if __name__ == "__main__":
