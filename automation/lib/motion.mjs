@@ -50,11 +50,13 @@ const bare = w => String(w).replace(/[,.;:!?)\]”’"']+$/u, '').replace(/^[(\[
    it ("Luigi Mangione", "66.3 trillion yen"), and no word left alone. */
 export function pieces(text) {
   const words = String(text || '').split(/\s+/).filter(Boolean), out = [];
+  const next0 = i => !!(words[i + 1] && /^[\dA-Z]/.test(words[i + 1]));
   let cur = [];
   words.forEach((w, i) => {
     cur.push(w);
-    const stop = ENDS.test(w), last = i === words.length - 1, next = words[i + 1] || '';
-    const join = !stop && ((/^[A-Z]/.test(w) && /^[A-Z]/.test(next)) || /\d/.test(w)
+    // "No." before a figure is a number's name, not a sentence's end: "Chinakuri No. 3" is one piece (2026-12-21).
+    const stop = ENDS.test(w) && !(/^(?:No|Nos|Mr|Mrs|Ms|Dr|St)\.$/.test(w) && next0(i)), last = i === words.length - 1, next = words[i + 1] || '';
+    const join = !stop && ((/^[A-Z]/.test(w) && /^[A-Z]/.test(next)) || /\d/.test(w) || (/^(?:No|Nos)\.$/.test(w) && /^\d/.test(next))
       || /^(?:million|billion|trillion|crore|lakh|thousand|hundred)$/i.test(w));
     if (last || stop || (!join && (cur.length >= 3 || (cur.length === 2 && next.length > 9))) || cur.length >= 5) { out.push(cur); cur = []; }
   });

@@ -10384,6 +10384,8 @@ ok('and the word above the headline follows the desk',
       && NP2.fileByAddress('https://bsmedia.business-standard.com/_media/bs/img/article/2026-09/11/thumb/fitandfill/1200X628/1789105011-80.jpg', '2026-12-21T06:00:00Z')
       && /notOfIt\(story, c\)/.test(readFileSync(join(TEST_ROOT, 'automation/render.mjs'), 'utf8')));
   }
+  ok('a caption does not break after "No." before its figure: "Chinakuri No. 3 coal mine" stays together',
+    MO.pieces('Outside the Chinakuri No. 3 coal mine in Asansol, grief spilled out.').some(p => p.join(' ').includes('No. 3')));
   /* 2026-12-21: "#DrewTaggartOfTheChainsmokers" and "#PMAnwar". */
   {
     const TG = await import('./lib/tags.mjs');
