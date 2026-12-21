@@ -13,6 +13,7 @@
  */
 
 import { createServer } from 'node:http';
+import { isStockish, fileByAddress } from './lib/newspics.mjs';
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { readFileSync, renameSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -216,11 +217,14 @@ export async function articlePhotos(story, { fetchImpl, pages = null } = {}) {
    one photograph is still that photograph. */
 const passedOver = story => new Set((story?.photoPassed || []).filter(Boolean));
 const isPassed = (passed, c) => passed.has(c.pageUrl) || passed.has(c.link) || passed.has(c.url) || passed.has(c.feedImage);
+/* A library or file picture is no newsroom's photograph of the story
+   (lib/newspics.mjs): the cards are held to what the Reels are. */
+const notOfIt = (story, c) => [c.feedImage, c.url].filter(Boolean).some(u => isStockish(u) || fileByAddress(u, story?.published));
 
 export async function findPhoto(story, opts) {
   const passed = passedOver(story);
   if (!opts.noArticlePhotos) {
-    const carried = carriersOf(story).filter(c => !isPassed(passed, c));
+    const carried = carriersOf(story).filter(c => !isPassed(passed, c) && !(c.feedImage && notOfIt(story, { feedImage: c.feedImage })));
 
     /* The feed's own picture first of all. It costs nothing — the feed was
        already fetched — and it cannot be refused: NDTV answers 403 to a
@@ -254,7 +258,7 @@ export async function findPhoto(story, opts) {
       };
     }
 
-    const fromArticles = (await articlePhotos(story, opts)).filter(c => !isPassed(passed, c));
+    const fromArticles = (await articlePhotos(story, opts)).filter(c => !isPassed(passed, c) && !notOfIt(story, c));
     if (fromArticles.length) return {
       image: { ...fromArticles[0], alternatives: fromArticles.slice(1) },
       query: '(the article)', error: null, triedArticles: true,

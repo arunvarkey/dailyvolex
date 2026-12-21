@@ -179,7 +179,15 @@ const count = n => (n === 1 ? 'one sentence' : `${n} sentences`);
    is tried next is decided where pictures are found (automation/render.mjs)
    — another newsroom's, or none. */
 export function passPicture(story) {
-  if (story.noPhoto) return { changed: false, said: 'it already goes out without a picture' };
+  /* One taken off is looked for again (2026-12-21: "we dont have any news
+     reels" — three of the midday's stories had lost a wrong picture, and a
+     Reel needs a right one): another newsroom's, never the one taken off. */
+  if (story.noPhoto) {
+    delete story.noPhoto;
+    const was = story.photo && (story.photo.pageUrl || story.photo.url);
+    if (was) story.photoPassed = [...new Set([...(story.photoPassed || []), was, story.photo.url].filter(Boolean))];
+    return { changed: true, said: 'another newsroom’s picture is looked for' };
+  }
   if (!story.photo) return { changed: false, said: 'it has no picture to change' };
   const id = story.photo.pageUrl || story.photo.url;
   if (!id) { story.noPhoto = true; return { changed: true, said: 'the picture is taken off' }; }
@@ -190,6 +198,9 @@ export function passPicture(story) {
 export function noPicture(story) {
   const had = !!story.photo;
   story.noPhoto = true;
+  // Remembered, so a picture looked for later is never this one again.
+  const id = story.photo && (story.photo.pageUrl || story.photo.url);
+  if (id) story.photoPassed = [...new Set([...(story.photoPassed || []), id, story.photo.url].filter(Boolean))];
   return had ? { changed: true, said: 'the picture is taken off' }
              : { changed: false, said: 'it already goes out without a picture' };
 }

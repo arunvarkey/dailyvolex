@@ -7890,11 +7890,14 @@ ok('and the word above the headline follows the desk',
     const r = RV.passPicture(st);
     return r.changed && st.photoPassed.join() === 'https://thehindu.com/1' && !st.noPhoto;
   })());
-  ok('no picture is no picture, and asking twice changes nothing', (() => {
+  // Since 2026-12-21, asking for a picture after "no picture" looks for another newsroom's — never the one taken off.
+  ok('no picture is no picture, asking twice changes nothing, and asking for a picture then looks again', (() => {
     const st = storyOf({ photo });
-    const a = RV.noPicture(st); st.photo = null;
+    const a = RV.noPicture(st);
+    const passed = st.photoPassed.includes('https://thehindu.com/1');
+    st.photo = null;
     const b = RV.noPicture(st), c = RV.passPicture(st);
-    return a.changed && st.noPhoto === true && !b.changed && !c.changed;
+    return a.changed && passed && !b.changed && c.changed && !st.noPhoto;
   })());
   {
     const pages = {
@@ -10365,6 +10368,21 @@ ok('and the word above the headline follows the desk',
     // Said as letters, or as the word they are said as.
     && MO.forSpeech('BCCI and NASA and AIADMK and CRPF and NATO.') === 'B C C I and NASA and A I A D M K and C R P F and NATO.'
     && /text: forSpeech\(text\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+  /* 2026-12-21: "Make reels we dont have any news reels" — three stories had lost a wrong picture and could have no Reel. */
+  {
+    const RV = await import('./lib/revise.mjs');
+    const st = { photo: { url: 'https://x/old-file.jpg', pageUrl: 'https://x/a' } };
+    const off = RV.noPicture(st);
+    const again = RV.passPicture(st);
+    ok('a picture taken off is remembered, and another newsroom\'s is looked for when asked — never the one taken off',
+      off.changed && again.changed && !st.noPhoto && st.photoPassed.includes('https://x/a') && st.photoPassed.includes('https://x/old-file.jpg')
+      && RV.passPicture({}).changed === false);
+    const NP2 = await import('./lib/newspics.mjs');
+    ok('a newsroom\'s file picture is known by a date in its address, Deccan Herald\'s with dashes too',
+      NP2.fileByAddress('https://cf-images.assettype.com/deccanherald/2026-11-24/u3fmlt9x/Kerala-High-Court', '2026-12-21T06:00:00Z')
+      && !NP2.fileByAddress('https://cf-images.assettype.com/deccanherald/2026-12-20/03cm/fire.jpg', '2026-12-20T09:00:00Z')
+      && /notOfIt\(story, c\)/.test(readFileSync(join(TEST_ROOT, 'automation/render.mjs'), 'utf8')));
+  }
   /* 2026-12-21: "#DrewTaggartOfTheChainsmokers" and "#PMAnwar". */
   {
     const TG = await import('./lib/tags.mjs');
