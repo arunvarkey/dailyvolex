@@ -2924,6 +2924,18 @@ is built, tested when it is, and written up here when it lands.
     and threads_manage_replies. Whoever drafts never opens `/comment`: that
     is the owner's approval, as `/approve` is.
 
+78. **Three pictures and a desk (2026-12-21, the 10:32 top-up).** A Test
+    win and "India's WTC hopes" put a New Zealand–Australia result under
+    INDIA: "Test win/draw/defeat", "World Test Championship" and "WTC
+    table/hopes" are sport words now (over forty days of lists they were on
+    cricket and nothing else). SpiceJet's protest came with a picture whose
+    file name was the moment it was taken, in June ("/2026-06-09T050542Z"):
+    that is a date in the address too. And the CLAT Reel had hands holding
+    a sheet, "…/20261218065438_paper.png", a site's name in its corner: a
+    file named for a thing is a library picture even with the moment it
+    went up in front of the word. Each measured on forty days of pictures
+    first — the new reading caught that one and nothing else.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

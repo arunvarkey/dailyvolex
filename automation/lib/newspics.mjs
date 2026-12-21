@@ -118,7 +118,7 @@ export const STOCKISH = /istock|gettyimages|getty-images|shutterstock|depositpho
    the Surat fire was firefighters in silhouette against a wall of flame —
    no fire of that day. Of the 194 pictures in the kept lists, it is the one
    so named. */
-const GENERIC_NAME = /^(?:fire|fires|blaze|flames?|accident|crash|road-?accident|police|cops?|court|courtroom|judge|gavel|hospital|ambulance|arrest|arrested|handcuffs?|rain|rains|flood|floods|generic|crime|murder|death|dead|body|dead-?body|suicide|rape|money|currency|rupee|notes|cash|school|students|exam|doctor|doctors|patients?|vaccine|virus|bank|banks|stock-?market|sensex|gold|petrol|fuel|train|railway|flight|plane|aircraft|airport)$/i;
+const GENERIC_NAME = /^(?:fire|fires|blaze|flames?|accident|crash|road-?accident|police|cops?|court|courtroom|judge|gavel|hospital|ambulance|arrest|arrested|handcuffs?|rain|rains|flood|floods|generic|crime|murder|death|dead|body|dead-?body|suicide|rape|money|currency|rupee|notes|cash|school|students|exam|doctor|doctors|patients?|vaccine|virus|bank|banks|stock-?market|sensex|gold|petrol|fuel|train|railway|flight|plane|aircraft|airport|paper|papers|documents?|answer-?sheets?|exam-?hall)$/i;
 /* And one named for a building that stands for an institution, numbered
    as a library numbers it: "…/U.S._Capitol_21351.jpg" in the Senate's Reel,
    no vote of that night. */
@@ -127,7 +127,9 @@ export function isGenericName(url) {
   let path;
   try { path = new URL(String(url)).pathname; } catch { return false; }
   const stem = decodeURIComponent(path.split('/').pop() || '').replace(/\.(?:jpe?g|png|webp|avif|cms|gif)$/i, '')
-    .replace(/[-_](?:\d+x\d+|\d{2,4}w|scaled|large|small|medium|thumb|crop|copy|\d{1,2})$/i, '');
+    .replace(/[-_](?:\d+x\d+|\d{2,4}w|scaled|large|small|medium|thumb|crop|copy|\d{1,2})$/i, '')
+    // the moment it was put up, in front of the word: "20261218065438_paper" (the CLAT Reel, 21 December)
+    .replace(/^\d{8,14}[-_]/, '');
   if (GENERIC_NAME.test(stem)) return true;
   const plain = stem.toLowerCase().replace(/[._\s]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').replace(/(?:-\d+)+$/, '');
   return INSTITUTION_NAME.test(plain);
@@ -148,7 +150,9 @@ export function fileByAddress(url, published, { days = 7 } = {}) {
   // "/2026/11/" or "/2026/11/24/", and Deccan Herald's "/2026-11-24/"
   // and Business Standard's "/2026-09/11/"
   const m = path.match(/\/(20\d\d)\/(0[1-9]|1[0-2])(?:\/(0[1-9]|[12]\d|3[01]))?\//) || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\//)
-    || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\//);
+    || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\//)
+    // and The Hindu's file name, the moment it was taken: "/2026-06-09T050542Z"
+    || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T\d{4,6}Z?(?:[/._-]|$)/);
   const at = typeof published === 'number' ? published : Date.parse(published || '');
   if (!m || !at) return false;
   const day = m[3] ? +m[3] : new Date(Date.UTC(+m[1], +m[2], 0)).getUTCDate();

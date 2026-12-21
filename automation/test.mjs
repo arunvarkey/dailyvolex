@@ -10903,5 +10903,34 @@ ok('and the word above the headline follows the desk',
     && igSent.id === 'made-a/replies', JSON.stringify(calls));
 }
 
+/* 2026-12-21: a Test win and India's WTC hopes were on the India desk. */
+{
+  const { isSport } = await import('./lib/sections.mjs');
+  ok('a Test win, a Test draw and the World Test Championship are sport',
+    isSport('New Zealand record first Test win in Australia in 15 years: How result affects India’s WTC hopes')
+    && isSport('Cummins and Carey go-slow secures first Test draw for Australia against New Zealand')
+    && isSport('India slip in World Test Championship table')
+    && !isSport('Students test positive after school lunch') && !isSport('Driving test rules change from January'));
+}
+
+/* 2026-12-21: SpiceJet's protest came with a picture taken in June, its date in the file's name. */
+{
+  const { fileByAddress } = await import('./lib/newspics.mjs');
+  ok('a picture whose name is the moment it was taken, months ago, is a file picture; one from this week is not',
+    fileByAddress('https://th-i.thgim.com/public/incoming/c2yhb4/article71840716.ece/alternates/LANDSCAPE_1200/2026-06-09T050542Z', '2026-12-21T10:00:00Z')
+    && !fileByAddress('https://th-i.thgim.com/public/incoming/e4sbgu/article71840290.ece/alternates/LANDSCAPE_1200/2026-12-21T054329Z_720542495_RC2SKOASQB98_RTRMAD', '2026-12-21T10:00:00Z')
+    && !fileByAddress('https://s.france24.com/media/display/x/w:1024/p:16x9/2026-12-19T160420Z-1108572943-RC23BPAV7449-RTRMADP-3', '2026-12-20T10:00:00Z'));
+}
+
+/* 2026-12-21: the CLAT Reel had "…/20261218065438_paper.png", hands holding a sheet, with a site's name on it. */
+{
+  const { isGenericName } = await import('./lib/newspics.mjs');
+  ok('a picture named for a thing, with the moment it went up in front, is a library picture',
+    isGenericName('https://images.moneycontrol.com/static-mcnews/2026/12/20261218065438_paper.png')
+    && isGenericName('https://example.com/img/2026/12/answer-sheet.jpg')
+    && !isGenericName('https://th-i.thgim.com/public/incoming/ebo4yi/article71840567.ece/alternates/LANDSCAPE_1200/20261206318L.jpg')
+    && !isGenericName('https://example.com/2026/12/20261221_clat-protest-delhi.jpg'));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

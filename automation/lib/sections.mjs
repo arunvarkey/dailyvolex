@@ -288,6 +288,9 @@ const SPORT_WORDS = new RegExp('\\b(?:' + [
   'college football', 'head coach', 'Arsenal', 'Tottenham', 'Man(?:chester)? (?:City|United|Utd)', 'Real Madrid', 'FC Barcelona',
   // 2026-12-20, "10-man Barca beat Sociedad" was on the India desk; over every list kept, these words are on no other story.
   'Bar[çc]a', 'Real Sociedad', 'Atl[eé]tico Madrid', 'LaLiga', 'Ligue 1', 'Eredivisie',
+  // 2026-12-21, "New Zealand record first Test win in Australia … India's WTC hopes" was on the India desk;
+  // over forty days of lists, these words were on cricket and nothing else.
+  'Test (?:wins?|victory|victories|defeats?|loss|draw)', 'World Test Championship', 'WTC (?:final|table|standings|points|hopes|cycle)',
   'Kerala Blasters', 'Mohun Bagan', 'East Bengal FC', 'BCCI', 'FIFA', 'UEFA', 'ICC (?:rankings|event|trophy|tournament|chair)',
 ].join('|') + ')\\b');
 export const isSport = headline => SPORT_WORDS.test(String(headline || ''));
