@@ -1,0 +1,2223 @@
+{
+  "id": "2026-12-21-evening",
+  "kind": "daily",
+  "slot": "evening",
+  "builtAt": "2026-12-21T12:02:21.485Z",
+  "pool": 2032,
+  "feedErrors": [
+    "gnews-india: HTTP 429"
+  ],
+  "refusals": {
+    "read": 2032,
+    "published": 11,
+    "refused": 1067,
+    "consideredNotChosen": 954,
+    "byRule": {
+      "older than the window": {
+        "count": 669,
+        "samples": [
+          {
+            "title": "Storm to cause 'problems with Christmas travel' in the US",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Dunesday' helps smash US box office record with $465m weekend",
+            "source": "BBC News"
+          },
+          {
+            "title": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Why thousands of protesters have taken to streets of Tel Aviv",
+            "source": "BBC News"
+          },
+          {
+            "title": "Emotional testimony and an apology: Inside Luigi Mangione’s sentencing",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+            "source": "BBC News"
+          },
+          {
+            "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+            "source": "BBC News"
+          },
+          {
+            "title": "This family share a home with young offenders - and say it's tougher than regular prison",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 210,
+        "samples": [
+          {
+            "title": "US braces for storm that could bring Christmas travel disruption",
+            "source": "BBC News"
+          },
+          {
+            "title": "We're optimistic about the new Spanish government",
+            "source": "BBC News"
+          },
+          {
+            "title": "European luxury stocks shed $375 billion in bruising 2026",
+            "source": "Reuters"
+          },
+          {
+            "title": "Another record wave of borrowing could shake global markets in 2027",
+            "source": "Reuters"
+          },
+          {
+            "title": "Dollar nudges down as market awaits inflation data, minutes later this week",
+            "source": "Reuters"
+          },
+          {
+            "title": "Imperial Brands considers sweetened $38 billion takeover bid",
+            "source": "Reuters"
+          },
+          {
+            "title": "COMMENTARY: OPEC was down in 2026, but the world shouldn’t want it out",
+            "source": "Reuters"
+          },
+          {
+            "title": "It's displayed precision for centuries. Winter solstice aligns with historic Angel Mounds in Indiana",
+            "source": "AP News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 57,
+        "samples": [
+          {
+            "title": "Arsenal leave Man United bottom of the table for Christmas – key takeaways",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "‘He betrayed and violated me,’ Joanne Young tells court as ex-husband to be sentenced for drugging and raping her – latest updates",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Markets shrug off US export control legislation on chip sales to China – business live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "King ‘fantastic’, says Rayner, as No 10 plays down rift with Palace over Lords reform – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "School assembly news headlines today- December 22: Top national, sports and world news curated for you",
+            "source": "India Today"
+          },
+          {
+            "title": "Did You Actually Pay Attention in 2026? Take Our Year-End News Quiz",
+            "source": "U.S. News & World Report"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "News in Pics | December 21, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 53,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 23,
+        "samples": [
+          {
+            "title": "PM Modi takes a swipe at Opposition MPs, calls them ‘naraaz fufas’ ahead of Winter Session",
+            "source": "The Hindu"
+          },
+          {
+            "title": "PM Modi urges MPs to win over 'naraz fufas' in productive Winter Session",
+            "source": "India Today"
+          },
+          {
+            "title": "Winter Session of Parliament: Nirmala Sitharaman introduces three GST amendment Bills in Lok Sabha",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Nirmala Sitharaman introduces 3 GST amendment bills in Lok Sabha: What are they",
+            "source": "Times of India"
+          },
+          {
+            "title": "Parliament Winter Session: FM Sitharaman Introduces Three GST Amendment Bills In Lok Sabha",
+            "source": "News18"
+          },
+          {
+            "title": "Sitharaman introduces 3 GST amendment bills in LS",
+            "source": "ThePrint"
+          },
+          {
+            "title": "Sitharaman introduces 3 GST amendment Bills in Lok Sabha",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Finance Minister Nirmala Sitharaman introduces 3 GST amendment bills in Lok Sabha",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 13,
+        "samples": [
+          {
+            "title": "Pacific oil pipeline will show the world Canada is open for business, energy minister tells BBC",
+            "source": "BBC News"
+          },
+          {
+            "title": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+            "source": "NDTV"
+          },
+          {
+            "title": "Speaker J.C.D. Prabhakar launches The Hindu’s coffee-table book on churches of Tamil Nadu",
+            "source": "The Hindu"
+          },
+          {
+            "title": "LiveLaw Supreme Court Weekly Digest: November 01-06, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Livelaw Karnataka High Court Weekly Roundup: December 14 - December 20, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "LiveLaw Kerala High Court Weekly Round-Up: December 14 - December 20, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Nextchem (MAIRE) awarded technology licensing and engineering desig...",
+            "source": "Maire"
+          },
+          {
+            "title": "Landscape Alliance and Papua New Guinea University of Technology strengthen research collaboration",
+            "source": "Landscape Alliance"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 12,
+        "samples": [
+          {
+            "title": "Mumbai man creates fake RailOne app to travel first class for free for 5 months, caught with 65 fake tickets",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Kalvakuntla Shailima? All about Telangana oocyte racket case as KTR’s wife named accused; BRS MLA denies claims",
+            "source": "Mint"
+          },
+          {
+            "title": "China warns of ‘resolute measures’ after US Senate clears bill to tighten export control of advanced chips to Beijing",
+            "source": "Mint"
+          },
+          {
+            "title": "Buses, cars, trains: how Indians choose to travel on overnight trips",
+            "source": "Mint"
+          },
+          {
+            "title": "India has proposed steps to end Black Sea attacks, says Estonian envoy",
+            "source": "Mint"
+          },
+          {
+            "title": "H-1B visa uncertainty, US immigration policies drive Indian techies back home; 13,000-14,000 returned in 2026: Report",
+            "source": "Mint"
+          },
+          {
+            "title": "How did China get Nvidia’s advanced chips? US senators intensify scrutiny of Lutnick over export control lapses",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi weather: IMD warns of dense fog on 22-23 December; fog alert for UP, Bihar, snowfall likely in J&K",
+            "source": "Mint"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | Trump's Epstein 'Cover-Up' Bid Is Fast Blowing Up In His Face Now",
+            "source": "NDTV"
+          },
+          {
+            "title": "India's WTC Final scenario: What NZ's win over Australia means for Team India",
+            "source": "Times of India"
+          },
+          {
+            "title": "Building Dual-Organ Models: Lessons From a Lung–Liver System",
+            "source": "Technology Networks"
+          },
+          {
+            "title": "Column | How Space Technology Is Reaching India’s Fields and Coasts",
+            "source": "Outlook India"
+          },
+          {
+            "title": "Bridging the gap in brain injury research",
+            "source": "Gates Cambridge"
+          },
+          {
+            "title": "India's WTC Final scenario: What NZ's win over Australia means for Team India",
+            "source": "Times of India"
+          },
+          {
+            "title": "Column | Worried about the planet? Step outside in 2027",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Are India's WTC Final Hopes Still Alive? What New Zealand's Historic Adelaide Win Means For Shubman Gill & Co.",
+            "source": "Outlook India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "India’s Global Export Push: How New Trade Deals Could Transform Business Opportunities",
+            "source": "News18"
+          },
+          {
+            "title": "Stocks to buy: Jefferies lists HDFC Bank, Groww among its 10 top stock picks for 2027",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Stocks to buy in 2027: HDFC Bank, Nestle, and 4 others with up to 36% upside potential. Own any?",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Positive Breakout: These 4 stocks closed above their 200-DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Meet The 14-Year-Old From Karnataka Who Knows Multiplication Tables Up To 80,000",
+            "source": "News18"
+          },
+          {
+            "title": "'India engaged with partners on own terms': Jaishankar on trade deals",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Meet Godhani: From an early start in web3 to building a global business portfolio",
+            "source": "Forbes India"
+          },
+          {
+            "title": "Meet Manan Mishra: Under-16 indian student wins gold at International Junior Science Olympiad 2026 in Bulgaria",
+            "source": "Education Times"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "‘King’ advance box office collection: Shah Rukh Khan’s film expected to have a strong start, crosses Rs 2",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Tabu says her bond with Nagarjuna is ‘most Important’ to her, 'Bigg Boss Telugu 10' host calls 'Drishyam",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Shah Rukh Khan praises Abhay Verma at ‘King’ Dubai event: ‘The most handsome thing in the film, even more",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Smith: Carey reinvents ‘keeping like Gilly did",
+            "source": "The Daily Telegraph"
+          }
+        ]
+      },
+      "a price still moving": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Gold slips on hawkish Fed rate outlook ahead of US inflation data",
+            "source": "Reuters"
+          },
+          {
+            "title": "Gold rises as markets await US inflation data for Fed rate clues",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Rupee rises 14 paise to 92.24 against U.S. dollar",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Rupee falls 4 paise to close at 92.42 against US dollar",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "the newsrooms give different figures": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Bank Of Maharashtra Cyber Fraud: Entire Rs 92.5 Crore Stolen Restored, No Loss To State, BCCI",
+            "source": "NDTV"
+          },
+          {
+            "title": "Bank of Maharashtra cyber fraud: 6 detained, ₹10 crore traced",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Bank of Maharashtra shares tumble 6.5% after ₹92.5-crore cyber fraud",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Trump’s ‘made in China’ comments on Taiwanese chips raise questions about US policy",
+            "source": "AP News"
+          },
+          {
+            "title": "Nscale's data centre for Anthropic suffered partial collapse days before work halt, FT reports",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Delhi Comedian Interrupts Bharatanatyam Act In Bengaluru, Apologises As Video Goes Viral",
+            "source": "NDTV"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 27,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 0,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 11,
+    "newslaundry": 3,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 14,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 29,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 18,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Gurugram fire: Woman dies after jumping from high-rise to escape blaze",
+          "display": "Gurugram fire: Woman dies after jumping from high-rise to escape blaze",
+          "original": "Gurugram fire: Woman dies after jumping from high-rise to escape blaze",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Scroll",
+                "title": "Gurugram fire: Woman dies after jumping from high-rise to escape blaze",
+                "link": "https://scroll.in/latest/1097881/gurugram-fire-breaks-out-at-residential-building?utm_source=rss&utm_medium=public",
+                "owner": "Scroll Media",
+                "funding": "reader",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Woman dies after jumping from 16th-floor flat as fire engulfs Gurugram high-rise; husband, child critical",
+                "link": "https://www.thehindu.com/news/national/haryana/gurugram-high-rise-building-ild-greens-society-fire-death-december-21-2026/article71840103.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Gurgaon blaze horror: Woman dies after falling from 16th floor as fire erupts in flat",
+                "link": "https://timesofindia.indiatimes.com/city/gurgaon/video-womans-desperate-escape-from-burning-gurgaon-high-rise-ends-in-tragedy-as-she-jumps-to-death-from-16th-floor/articleshow/136913298.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "Gurugram high-rise fire: Woman jumps from 15th floor to escape flames, dies",
+                "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWHNWU3pHeUxxSjhJNXlMdTdKbDJPcTdmTmVyd1k2Y19WNGltTDhKTXdUN2RGc21NbVJXek9wQnd3X2RhV3ZNQWpvX0J2LUJGaUJXZXJ5N3UtYW1BOHBHOUdwOFZhOEVpLTNpd2hxZF9LZlhmR3dVNEtEVHJPWlBqN1NuU0c2R09idEpFWWtWdVFVeGVoai1WSTAzVEVjRkpPU1QtMlhtVjFNcFBzWDZCRdIBtAFBVV95cUxOTjdTc1R3dHRHTnJJSFdiMHA5ZlFQRkdwNXd6SzVqWjdpMTc5MGpDZ3pVeEZUaVh5SmNqelBkNy14aUZ1eXRzSzFVajd4c2paMkpqYlE3S004UjVtV2JhczRLbTBOR2xHc2NEMlFfU2hxYnhiQ2dVZFEwWnFMSlV1ZmI0emh4UEVrRXN6RnNhRHBkSGFlQnB6Z3FuSzFjNmVCdXBxNnJLdnJ2RlJ6ZHpULWNBRy0?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "Fire breaks out at Gurugram high-rise; fire tenders rushed to spot (reel)",
+          "source": "The Hindu · Times of India · The Tribune",
+          "sourceNames": [
+            "The Hindu",
+            "Times of India",
+            "The Tribune",
+            "Scroll"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co",
+            "The Tribune Trust",
+            "Scroll Media"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate",
+            "trust",
+            "reader"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://scroll.in/latest/1097881/gurugram-fire-breaks-out-at-residential-building?utm_source=rss&utm_medium=public",
+          "summary": "It was not immediately clear how many persons were injured and what caused the fire.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "It was not immediately clear how many persons were injured and what caused the fire.",
+            "The fire broke out in the family’s flat at ILD Greens Society in Sector 37.",
+            "The three were in the apartment when the blaze erupted, triggering panic among residents of the housing society."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "As flames spread through the flat and thick black smoke engulfed the building, the woman jumped from the balcony in an attempt to save herself.",
+              "Her husband and child were seen dangling from the balcony as they struggled to escape the fire before police personnel and firefighters managed to rescue them.",
+              "Both sustained severe burn injuries and were shifted to a hospital for treatment."
+            ],
+            [
+              "Videos of the incident, showing residents attempting to escape the burning apartment and the rescue efforts, have been widely circulated on social media.",
+              "Following a distress call at around 7.30 a.m., multiple fire tenders from different fire stations, including Sector 37, Sector 29 and DLF among others were rushed to the spot.",
+              "Firefighters, assisted by police personnel, launched an operation to bring the blaze under control and rescue those trapped inside."
+            ]
+          ],
+          "feedImage": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/171205-kqluibcmdz-1646717870.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/haryana/gurugram-high-rise-building-ild-greens-society-fire-death-december-21-2026/article71840103.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/p9et19/article71840124.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-21%20at%2010.27.40.jpeg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/city/gurgaon/video-womans-desperate-escape-from-burning-gurgaon-high-rise-ends-in-tragedy-as-she-jumps-to-death-from-16th-floor/articleshow/136913298.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136913631,imgsize-14242124.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOcVFfWVlxcE91QzZ4cWlINUNiZ053SUFZRzB4OUpmWWxKRTlGM2M0NDBDcVNES01VWXNUMHhaYTV0STFQN2p5YVRxaWVwaGxtVktwMnpGVUN3Z1lHWmVKblk1X3pmZG00NFUyM1dEWndObzh1R0lXYnotdDJoVTdlak5fcWE0V2lYb0ZZdWxTb1JKZXZuZ25NWUtWSkp6RDQ1eEJMaU9rZU50cEs2dnEwamdGeXhTcEYza3oyejBOMEdlRVYzZTFrZHhOMHhEdzBpRkNSSkFPMXXSAd8BQVVfeXFMTW1fbEpSREYtMlN5bC1GMGl4QWczb3ZDOUlzWFFoaHdudEF4Y2Yzazc4WGVtd2hEUEhIWlJZVzNnV3h3TmhzTGdNams0UFJCTjVnNllCUVZvN0F3d192bzFScEduQUtXaGI0ZG9hcGJBYWVhYzVtVmlEUkpURHg4Z3pQNnNfbE96VEZyMjlHN00wbVRzR2wzQzU1TU9JZ1licFEwUm5Tb3lnY0o1NndwMnQybnBEWGsxajlsYzByNFNKVEhTX0trSXpEY1pYODVtMU9lWC1GZzlHdnM3aE5rQQ?oc=5",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWHNWU3pHeUxxSjhJNXlMdTdKbDJPcTdmTmVyd1k2Y19WNGltTDhKTXdUN2RGc21NbVJXek9wQnd3X2RhV3ZNQWpvX0J2LUJGaUJXZXJ5N3UtYW1BOHBHOUdwOFZhOEVpLTNpd2hxZF9LZlhmR3dVNEtEVHJPWlBqN1NuU0c2R09idEpFWWtWdVFVeGVoai1WSTAzVEVjRkpPU1QtMlhtVjFNcFBzWDZCRdIBtAFBVV95cUxOTjdTc1R3dHRHTnJJSFdiMHA5ZlFQRkdwNXd6SzVqWjdpMTc5MGpDZ3pVeEZUaVh5SmNqelBkNy14aUZ1eXRzSzFVajd4c2paMkpqYlE3S004UjVtV2JhczRLbTBOR2xHc2NEMlFfU2hxYnhiQ2dVZFEwWnFMSlV1ZmI0emh4UEVrRXN6RnNhRHBkSGFlQnB6Z3FuSzFjNmVCdXBxNnJLdnJ2RlJ6ZHpULWNBRy0?oc=5",
+              "source": "The Tribune",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-21T09:29:26.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 11.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/haryana/gurugram-high-rise-building-ild-greens-society-fire-death-december-21-2026/article71840103.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/p9et19/article71840124.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-21%20at%2010.27.40.jpeg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Gurugram fire: Woman dies after jumping from high-rise to escape blaze”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Three airlines have ceased or suspended operations since 2023, Centre tells Rajya Sabha",
+          "display": "Three airlines have ceased or suspended operations since 2023, Centre tells Rajya Sabha",
+          "original": "Three airlines have ceased or suspended operations since 2023, Centre tells Rajya Sabha",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Three airlines have ceased or suspended operations since 2023, Centre tells Rajya Sabha",
+                "link": "https://www.hindustantimes.com/india-news/three-airlines-have-ceased-or-suspended-operations-since-2023-centre-tells-rajya-sabha-101797852009414.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Airline turbulence: Three carriers halt operations since 2023 amid financial stress, Centre tells Rajya Sabha",
+                "link": "https://www.deccanherald.com/business/airline-turbulence-three-carriers-halt-operations-since-2023-amid-financial-stress-centre-tells-rajya-sabha-4262335",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Deccan Herald",
+          "sourceNames": [
+            "Hindustan Times",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/india-news/three-airlines-have-ceased-or-suspended-operations-since-2023-centre-tells-rajya-sabha-101797852009414.html",
+          "summary": "Crisis-hit SpiceJet has cancelled scheduled flights till December 31.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Crisis-hit SpiceJet has cancelled scheduled flights till December 31.",
+            "Initially, the cancellation of services was from December 5 to 10 and was later extended."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "According to Naidu, DGCA has issued passenger-centric regulations for processing refunds for unutilised tickets.",
+              "\"Airlines are required to adhere strictly to compensation, refund and facilitation norms, and enforcement action, including penalties, is taken in cases of non-compliance,\" he said."
+            ],
+            [
+              "The minister was responding to a query from Trinamool Congress member Sagarika Ghose about the number of passengers holding valid tickets at the time of such cessation or suspension and the number of those who have received refunds for their unutilised tickets."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/logo/PTI12-21-2026-000070B-0_1797852151198_VXrg_1797852192261_oNep_96ce30fd-e9b7-48d3-bfc1-ab4fbd6b0de3_ft6J.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/three-airlines-have-ceased-or-suspended-operations-since-2023-centre-tells-rajya-sabha-101797852009414.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/logo/PTI12-21-2026-000070B-0_1797852151198_VXrg_1797852192261_oNep_96ce30fd-e9b7-48d3-bfc1-ab4fbd6b0de3_ft6J.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/business/airline-turbulence-three-carriers-halt-operations-since-2023-amid-financial-stress-centre-tells-rajya-sabha-4262335",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-21/9ii6qt0n/Airport-Disruption-and-Passenger-Refunds.png"
+            }
+          ],
+          "published": "2026-12-21T11:27:22.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.25,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: Deccan Herald",
+            "license": "publisher",
+            "pageUrl": "https://www.deccanherald.com/business/airline-turbulence-three-carriers-halt-operations-since-2023-amid-financial-stress-centre-tells-rajya-sabha-4262335",
+            "query": "(the feed)",
+            "url": "https://cf-images.assettype.com/deccanherald/2026-12-21/9ii6qt0n/Airport-Disruption-and-Passenger-Refunds.png",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Three airlines have ceased or suspended operations since 2023, Centre tells Rajya Sabha”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Akhilesh terms Uttar Pradesh seat-sharing talks 'positive’, says SP ‘bigger than' Congress in state",
+          "display": "Akhilesh terms Uttar Pradesh seat-sharing talks 'positive’, says SP ‘bigger than' Congress in state",
+          "original": "Akhilesh terms Uttar Pradesh seat-sharing talks 'positive’, says SP ‘bigger than' Congress in state",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Akhilesh terms Uttar Pradesh seat-sharing talks 'positive’, says SP ‘bigger than' Congress in state",
+                "link": "https://www.hindustantimes.com/india-news/positive-conversation-akhilesh-yadav-amid-seat-sharing-talks-with-congress-says-sp-is-bigger-in-up-101797839270808.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "UP Elections 2027: Kharge, Priyanka Gandhi Meet Akhilesh Yadav, Terms Seat-Sharing Talks 'Positive'",
+                "link": "https://www.news18.com/videos/india/up-elections-2027-kharge-priyanka-gandhi-meet-akhilesh-yadav-terms-seat-sharing-talks-positive-10477157.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; News18 states it as fact: “UP Elections 2027: Kharge, Priyanka Gandhi Meet Akhilesh Yadav, Terms Seat-Sharing Talks 'Positive'”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · News18",
+          "sourceNames": [
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/india-news/positive-conversation-akhilesh-yadav-amid-seat-sharing-talks-with-congress-says-sp-is-bigger-in-up-101797839270808.html",
+          "summary": "The Samajwadi Party and Congress are continuing negotiations over a seat-sharing arrangement for the 2027 Uttar Pradesh Assembly elections, with Akhilesh Yadav signalling that the alliance remains on track.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Samajwadi Party and Congress are continuing negotiations over a seat-sharing arrangement for the 2027 Uttar Pradesh Assembly elections, with Akhilesh Yadav signalling that the alliance remains on track.",
+            "Yadav has emphasised that candidates would represent the alliance collectively, rather than being seen as nominees of one party or the other.",
+            "Yadav's meeting with the Congress leaders lasted over half an hour and is significant against the backdrop of differences between the two allies over seat sharing."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Samajwadi Party (SP) chief Akhilesh Yadav met Congress leaders Mallikarjun Kharge, KC Venugopal and Priyanka Gandhi Vadra on Monday following a deadlock over seat-sharing for the 2027 assembly election, calling the meeting positive and progressive.",
+              "The SP chief emphasised the importance of the alliance and said it will prevent voters against the government from getting confused or voting here and there.",
+              "The Congress state leadership gave the December 17 deadline for concluding the talks."
+            ],
+            [
+              "Yadav and SP MP Rajiv Rai met Congress leaders days after seat-sharing talks reached a deadlock after initial talks in Delhi on November 23 and 24.",
+              "Both parties claimed their top leadership continued discussions and that meetings were being convened virtually and in person.",
+              "Rajendra Pal Gautam, the Congress's state in-charge, on Sunday said that the seat-sharing formula will be out in a week."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/logo/Congress_SP_seat_sharing_talks_1797845704852_OEOF_1797845704949_PhD6_f2ce675e-bd13-4605-8245-e2b2de48e5b8_kJcz.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/positive-conversation-akhilesh-yadav-amid-seat-sharing-talks-with-congress-says-sp-is-bigger-in-up-101797839270808.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/logo/Congress_SP_seat_sharing_talks_1797845704852_OEOF_1797845704949_PhD6_f2ce675e-bd13-4605-8245-e2b2de48e5b8_kJcz.jpg"
+            },
+            {
+              "link": "https://www.news18.com/videos/india/up-elections-2027-kharge-priyanka-gandhi-meet-akhilesh-yadav-terms-seat-sharing-talks-positive-10477157.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1797853623_e220996d-0862-42f9-b511-871ab7701109-1200x720.jpeg"
+            },
+            {
+              "link": "https://www.news18.com/videos/breakingnews/akhilesh-yadav-s-congress-talks-show-progress-as-up-seat-sharing-negotiations-continue-news18-10476567.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1797840156_b1e66b01-cf82-44fa-8d21-3ec20ff2d0c0-1200x720.jpeg"
+            }
+          ],
+          "published": "2026-12-21T11:43:37.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.25,
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/videos/india/up-elections-2027-kharge-priyanka-gandhi-meet-akhilesh-yadav-terms-seat-sharing-talks-positive-10477157.html",
+            "query": "(the article)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/1797853623_e220996d-0862-42f9-b511-871ab7701109.jpeg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Akhilesh terms Uttar Pradesh seat-sharing talks 'positive’, says SP ‘bigger than' Congress in state”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "BJP-AAP face-off in Assembly over Atishi's remarks on Sikh Gurus; five Opposition MLAs suspended",
+          "display": "BJP-AAP face-off in Assembly over Atishi's remarks on Sikh Gurus; five Opposition MLAs suspended",
+          "original": "BJP-AAP face-off in Assembly over Atishi's remarks on Sikh Gurus; five Opposition MLAs suspended",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "BJP-AAP face-off in Assembly over Atishi's remarks on Sikh Gurus; five Opposition MLAs suspended",
+                "link": "https://www.deccanherald.com/india/delhi/bjp-aap-face-off-in-assembly-over-atishis-remarks-on-sikh-gurus-five-opposition-mlas-suspended-4262085",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [
+                  "face-off"
+                ],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "BJP-AAP face-off in Assembly over Atishis remarks on Sikh Gurus; 5 Opposition MLAs suspended",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQN0tRSGROemtQSEI5Y2ZMV0xZZlcwQmhrNUJuQndqUUtQRXEwaVZfT0g0NlFhN09KNHZ2MGY2ZnhzeVNFQW9tOXZtVGlCaXpFY1o2V1M2Q25VZWd3MXdFb0dhM2pGTTZiOENudDUwUDhhaUI0Y0lwSFVkc3hNa0lBd2VWUkxWOU13ZkNydDVvaFJjZUtZd01ad2lEamtVbnl4c2lxU0dlU3JlOWVOTGpqMTgzMXFJOUwtd083blEwWkg2TXZIUnh4SldQaGTSAdABQVVfeXFMTlZ3ckxQM0tfaXVoR0NxeW1mcE0wM2sxc3FIZm1YQXZCUU1oTk1BQjRkUlVpM01QcmRSRTdScFVkSUV4VDNuUWdLT3BBN291T2c0eXpZSGNzZDk5Qlo4TnZpYURNa3dOLW90bTRzS1A3Q3htM2lDNFFJM2FxU0RQOUJpWlRrd1Z1RWRKVFhOd0VFSEoyVHpUbmFhUzl2UDJSbXlpYWh3U1BtNlpWZlR1cU5QNkl2SXFhYk0zT25tMzFvYnFPX0xIQjBHS1RJaW0wTw?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "face-off"
+                ],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline says “face-off” — a disagreement told as a fight. Every outlet carrying it uses wording like this."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Tribune · Deccan Herald",
+          "sourceNames": [
+            "The Tribune",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Tribune Trust",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/delhi/bjp-aap-face-off-in-assembly-over-atishis-remarks-on-sikh-gurus-five-opposition-mlas-suspended-4262085",
+          "summary": "The suspended MLAs are Atishi, Sanjeev Jha, Kuldeep Kumar, Mukesh Ahlawat and Ajay Dutt.",
+          "summaryFrom": "article",
+          "details": [
+            "The suspended MLAs are Atishi, Sanjeev Jha, Kuldeep Kumar, Mukesh Ahlawat and Ajay Dutt.",
+            "The incident was also referred to the Privileges Committee of the House.",
+            "The uproar began during Question Hour when BJP MLA Tarvinder Singh Marwah demanded an apology from Atishi, who was present in the House after a prolonged absence, over her alleged remarks against Sikh Gurus made during an Assembly sitting on January 6."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "AAP MLAs protested the demand and raised slogans, forcing the Speaker to adjourn the proceedings for 15 minutes.",
+              "AAP MLAs boycotted the remaining proceedings after five of them, including Leader of Opposition, were suspended for the day, and demanded an apology from the Speaker over alleged misbehaviour by his security personnel.",
+              "Atishi, on the other hand, alleged that the government had failed to answer questions raised by MLAs throughout the year."
+            ],
+            [
+              "After the House resumed, BJP MLAs condemned the alleged conduct of the AAP legislators and demanded their suspension for one year and registration of an FIR against them.",
+              "The BJP has accused her of using objectionable language, while Atishi has denied the charge.",
+              "The AAP has claimed that a video of her speech circulated by BJP leaders, including Delhi Law Minister Kapil Mishra, was doctored and accused the BJP of politicising the issue."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-04-16/l0bnzjfb/file85atnim803k1bwq2l7z4.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQN0tRSGROemtQSEI5Y2ZMV0xZZlcwQmhrNUJuQndqUUtQRXEwaVZfT0g0NlFhN09KNHZ2MGY2ZnhzeVNFQW9tOXZtVGlCaXpFY1o2V1M2Q25VZWd3MXdFb0dhM2pGTTZiOENudDUwUDhhaUI0Y0lwSFVkc3hNa0lBd2VWUkxWOU13ZkNydDVvaFJjZUtZd01ad2lEamtVbnl4c2lxU0dlU3JlOWVOTGpqMTgzMXFJOUwtd083blEwWkg2TXZIUnh4SldQaGTSAdABQVVfeXFMTlZ3ckxQM0tfaXVoR0NxeW1mcE0wM2sxc3FIZm1YQXZCUU1oTk1BQjRkUlVpM01QcmRSRTdScFVkSUV4VDNuUWdLT3BBN291T2c0eXpZSGNzZDk5Qlo4TnZpYURNa3dOLW90bTRzS1A3Q3htM2lDNFFJM2FxU0RQOUJpWlRrd1Z1RWRKVFhOd0VFSEoyVHpUbmFhUzl2UDJSbXlpYWh3U1BtNlpWZlR1cU5QNkl2SXFhYk0zT25tMzFvYnFPX0xIQjBHS1RJaW0wTw?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/delhi/bjp-aap-face-off-in-assembly-over-atishis-remarks-on-sikh-gurus-5-opposition-mlas-suspended/"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/delhi/bjp-aap-face-off-in-assembly-over-atishis-remarks-on-sikh-gurus-five-opposition-mlas-suspended-4262085",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-04-16/l0bnzjfb/file85atnim803k1bwq2l7z4.jpg"
+            }
+          ],
+          "published": "2026-12-21T08:48:52.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.2,
+          "articlePhotoError": "Deccan Herald: HTTP 403",
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: The Tribune",
+            "license": "publisher",
+            "pageUrl": "https://www.tribuneindia.com/news/delhi/bjp-aap-face-off-in-assembly-over-atishis-remarks-on-sikh-gurus-5-opposition-mlas-suspended/",
+            "query": "(the article)",
+            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTVhNzM2YWQwLWZkMTUtMTFmMS04MjUyLTExN2QzZTZmNDUwOC5qcGc=",
+            "size": "800×560",
+            "edge": 800,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “BJP-AAP face-off in Assembly over Atishi's remarks on Sikh Gurus; five Opposition MLAs suspended”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "FTAs have expanded India's political goodwill, Jaishankar tells Lok Sabha",
+          "display": "FTAs have expanded India's political goodwill, Jaishankar tells Lok Sabha",
+          "original": "FTAs have expanded India's political goodwill, Jaishankar tells Lok Sabha",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Business Standard",
+                "title": "FTAs have expanded India's political goodwill, Jaishankar tells Lok Sabha",
+                "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdFpfOW9fTGtpUzdzTFp6aGV6S2tOQ0lsRV84UFN4MWlhNHhPYVhuSHlJSmhhb3BzaW4tVHR1ckdPME1TeGJqNEVOa0FyX3dBMXowZmlkaFA4QVBabGtaWXRTX00wSExhVUpsU3doN3Q1SV9OWDBfTEFnSWFMNlptal9wRzF1RWNtQUI1bnZSS0hLSTIwaUxHS1RUb01MUXJWQkc0RVJ2ODZyLVJYRHFocG0xd0puZ0tPLTBVMTNkR1R0ek4xbDJFNnVRSXFiUUNGaDdGTHRIbjbSAd4BQVVfeXFMUFhvUENiX05mVWg2VWhBMDlVSVNKWmpVcXNrOGViVGlSaC1lMHBtRDUyUURid04xdVppNXRkRXpjbW1DTEhueHRlb0ZidlhxVlRseWxnbk5laGVTc2pCSERaR3RrbVZpTVlnTC0ySklVNUdrQ3BBWkpzVGIydkd0UjR3d3ZUdGozaWQzUDBmc1ZlMXNZZ2dHNkpHNTVVckc0bkkxal9IalZoSXBJS1NUOGtQNW1lbGcyb0VpZ3RNM3dWbFJxbktkUHVXc2NwUUZVTVZYRGdObGFkZHV5cUFR?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "‘India Reached Top 5 From Bottom 5’: EAM Jaishankar Hails Hat-Trick Of FTAs In Lok Sabha Address",
+                "link": "https://www.news18.com/india/india-reached-top-5-from-bottom-5-eam-jaishankar-hails-3-ftas-in-lok-sabha-address-ws-k-10476682.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "News18 · Business Standard",
+          "sourceNames": [
+            "News18",
+            "Business Standard"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Reliance Industries",
+            "Business Standard Pvt Ltd"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "ANI",
+              "url": "https://x.com/ANI/status/2134937056275259640",
+              "page": "News18",
+              "whose": "agency"
+            },
+            {
+              "on": "x",
+              "by": "ANI",
+              "url": "https://x.com/ANI/status/2134938440370127341",
+              "page": "News18",
+              "whose": "agency"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdFpfOW9fTGtpUzdzTFp6aGV6S2tOQ0lsRV84UFN4MWlhNHhPYVhuSHlJSmhhb3BzaW4tVHR1ckdPME1TeGJqNEVOa0FyX3dBMXowZmlkaFA4QVBabGtaWXRTX00wSExhVUpsU3doN3Q1SV9OWDBfTEFnSWFMNlptal9wRzF1RWNtQUI1bnZSS0hLSTIwaUxHS1RUb01MUXJWQkc0RVJ2ODZyLVJYRHFocG0xd0puZ0tPLTBVMTNkR1R0ek4xbDJFNnVRSXFiUUNGaDdGTHRIbjbSAd4BQVVfeXFMUFhvUENiX05mVWg2VWhBMDlVSVNKWmpVcXNrOGViVGlSaC1lMHBtRDUyUURid04xdVppNXRkRXpjbW1DTEhueHRlb0ZidlhxVlRseWxnbk5laGVTc2pCSERaR3RrbVZpTVlnTC0ySklVNUdrQ3BBWkpzVGIydkd0UjR3d3ZUdGozaWQzUDBmc1ZlMXNZZ2dHNkpHNTVVckc0bkkxal9IalZoSXBJS1NUOGtQNW1lbGcyb0VpZ3RNM3dWbFJxbktkUHVXc2NwUUZVTVZYRGdObGFkZHV5cUFR?oc=5",
+          "summary": "“India will benefit from the three trade deals...we are now perceived as a trustworthy and reliable partner,” says EAM S Jaishankar",
+          "summaryFrom": "standfirst",
+          "details": [
+            "“India will benefit from the three trade deals...we are now perceived as a trustworthy and reliable partner,” says EAM S Jaishankar",
+            "India has reached the top five economies from bottom or fragile five, said External Affairs Minister (EAM) S Jaishankar as he addressed the Lok Sabha on the opening day of the Parliament Winter Session.",
+            "His statement focused on Prime Minister Narendra Modi’s recent four-nation foreign tour and three major trade agreements concluded by India."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "Jaishankar delivered the remarks amid ongoing protests and sloganeering by opposition MPs over issues including electoral reforms, tribal rights, and rising prices."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.news18.com/india/india-reached-top-5-from-bottom-5-eam-jaishankar-hails-3-ftas-in-lok-sabha-address-ws-k-10476682.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/Jaishankar-2026-12-fc1d6b0f674f13aad30aee3da53b0da3-1200x800.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdFpfOW9fTGtpUzdzTFp6aGV6S2tOQ0lsRV84UFN4MWlhNHhPYVhuSHlJSmhhb3BzaW4tVHR1ckdPME1TeGJqNEVOa0FyX3dBMXowZmlkaFA4QVBabGtaWXRTX00wSExhVUpsU3doN3Q1SV9OWDBfTEFnSWFMNlptal9wRzF1RWNtQUI1bnZSS0hLSTIwaUxHS1RUb01MUXJWQkc0RVJ2ODZyLVJYRHFocG0xd0puZ0tPLTBVMTNkR1R0ek4xbDJFNnVRSXFiUUNGaDdGTHRIbjbSAd4BQVVfeXFMUFhvUENiX05mVWg2VWhBMDlVSVNKWmpVcXNrOGViVGlSaC1lMHBtRDUyUURid04xdVppNXRkRXpjbW1DTEhueHRlb0ZidlhxVlRseWxnbk5laGVTc2pCSERaR3RrbVZpTVlnTC0ySklVNUdrQ3BBWkpzVGIydkd0UjR3d3ZUdGozaWQzUDBmc1ZlMXNZZ2dHNkpHNTVVckc0bkkxal9IalZoSXBJS1NUOGtQNW1lbGcyb0VpZ3RNM3dWbFJxbktkUHVXc2NwUUZVTVZYRGdObGFkZHV5cUFR?oc=5",
+              "source": "Business Standard",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-21T09:40:52.000Z",
+          "topic": "business",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/india-reached-top-5-from-bottom-5-eam-jaishankar-hails-3-ftas-in-lok-sabha-address-ws-k-10476682.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/Jaishankar-2026-12-fc1d6b0f674f13aad30aee3da53b0da3-1200x800.jpg",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “FTAs have expanded India's political goodwill, Jaishankar tells Lok Sabha”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Gurugram fire: Woman dies after jumping from high-rise to escape blaze",
+          "files": [
+            "data/editions/2026-12-21-evening/india/1/slide-1.jpg",
+            "data/editions/2026-12-21-evening/india/1/slide-2.jpg",
+            "data/editions/2026-12-21-evening/india/1/slide-3.jpg",
+            "data/editions/2026-12-21-evening/india/1/slide-4.jpg",
+            "data/editions/2026-12-21-evening/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-evening/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-evening/india/1/alt.json",
+          "caption": "data/editions/2026-12-21-evening/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Three airlines have ceased or suspended operations since 2023, Centre tells Rajya Sabha",
+          "files": [
+            "data/editions/2026-12-21-evening/india/2/slide-1.jpg",
+            "data/editions/2026-12-21-evening/india/2/slide-2.jpg",
+            "data/editions/2026-12-21-evening/india/2/slide-3.jpg",
+            "data/editions/2026-12-21-evening/india/2/slide-4.jpg",
+            "data/editions/2026-12-21-evening/india/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-evening/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-evening/india/2/alt.json",
+          "caption": "data/editions/2026-12-21-evening/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Akhilesh terms Uttar Pradesh seat-sharing talks 'positive’, says SP ‘bigger than' Congress in state",
+          "files": [
+            "data/editions/2026-12-21-evening/india/3/slide-1.jpg",
+            "data/editions/2026-12-21-evening/india/3/slide-2.jpg",
+            "data/editions/2026-12-21-evening/india/3/slide-3.jpg",
+            "data/editions/2026-12-21-evening/india/3/slide-4.jpg",
+            "data/editions/2026-12-21-evening/india/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-evening/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-evening/india/3/alt.json",
+          "caption": "data/editions/2026-12-21-evening/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "BJP-AAP face-off in Assembly over Atishi's remarks on Sikh Gurus; five Opposition MLAs suspended",
+          "files": [
+            "data/editions/2026-12-21-evening/india/4/slide-1.jpg",
+            "data/editions/2026-12-21-evening/india/4/slide-2.jpg",
+            "data/editions/2026-12-21-evening/india/4/slide-3.jpg",
+            "data/editions/2026-12-21-evening/india/4/slide-4.jpg",
+            "data/editions/2026-12-21-evening/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-evening/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-evening/india/4/alt.json",
+          "caption": "data/editions/2026-12-21-evening/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "FTAs have expanded India's political goodwill, Jaishankar tells Lok Sabha",
+          "files": [
+            "data/editions/2026-12-21-evening/india/5/slide-1.jpg",
+            "data/editions/2026-12-21-evening/india/5/slide-2.jpg",
+            "data/editions/2026-12-21-evening/india/5/slide-3.jpg",
+            "data/editions/2026-12-21-evening/india/5/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-evening/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-evening/india/5/alt.json",
+          "caption": "data/editions/2026-12-21-evening/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Australians rally against state gov’t plan to scrap First Nations treaty",
+          "display": "Australians rally against state gov’t plan to scrap First Nations treaty",
+          "original": "Australians rally against state gov’t plan to scrap First Nations treaty",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Australians rally against state gov’t plan to scrap First Nations treaty",
+                "link": "https://www.aljazeera.com/news/2026/12/21/australians-rally-against-state-govt-plan-to-scrap-first-nations-treaty?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Guardian",
+                "title": "Thousands protest against Victorian Coalition’s plan to tear up Australia’s first treaty with Indigenous people",
+                "link": "https://www.theguardian.com/australia-news/2026/dec/21/treaty-rally-protest-melbourne-victoria-ntwnfb",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · The Guardian",
+          "sourceNames": [
+            "Al Jazeera",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "Australia",
+              "on": "X"
+            }
+          ],
+          "link": "https://www.aljazeera.com/news/2026/12/21/australians-rally-against-state-govt-plan-to-scrap-first-nations-treaty?traffic_source=rss",
+          "summary": "Demonstrators condemn new Victoria government's plan to dump groundbreaking treaty 12 months after signing.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Demonstrators condemn new Victoria government's plan to dump groundbreaking treaty 12 months after signing.",
+            "Thousands of people have rallied in Melbourne to protest against the Victoria state government’s plan to repeal a historic treaty with Indigenous Australians."
+          ],
+          "readFrom": "Al Jazeera",
+          "more": [
+            [
+              "Monday’s protest outside the state parliament began hours before members convened for the first time since the Liberal-National Coalition was elected last month, following a campaign in which new Premier Jess Wilson pledged to scrap the groundbreaking First Nations treaty."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/21/australians-rally-against-state-govt-plan-to-scrap-first-nations-treaty?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/australia-news/2026/dec/21/treaty-rally-protest-melbourne-victoria-ntwnfb",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/1e6e783805a84dbdca0bb37732e2f081c5caf2a8/439_0_7200_5760/master/7200.jpg?width=140&quality=85&auto=format&fit=max&s=44f6b914894b836eb50b34c686fe0ebc"
+            }
+          ],
+          "published": "2026-12-21T11:34:23.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 11.4,
+          "photoError": "every candidate failed to download (only 7 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Australians rally against state gov’t plan to scrap First Nations treaty”."
+        },
+        {
+          "headline": "King of Egyptian pop Mohamed Mounir dies aged 72",
+          "display": "King of Egyptian pop Mohamed Mounir dies aged 72",
+          "original": "King of Egyptian pop Mohamed Mounir dies aged 72",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Guardian",
+                "title": "King of Egyptian pop Mohamed Mounir dies aged 72",
+                "link": "https://www.theguardian.com/world/2026/dec/21/mohamed-mounir-singer-king-of-egyptian-pop-dies",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Egyptian singer Mohamed Mounir, who brought Nubian culture to centre stage, dies at 72",
+                "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNdW55ZkNYQ1Y4TlJRbjJEb1pwdmR4RnlPQ0QzelE2NTZZN25UVUdEYzltMjA4dzhHeHNfbWxwWFQtSUVhNUQwZThReTlFa0V2N1RiamNqU1FTeGw5QjVINjdjd0ZUTnM1MzhheFlhWUNXTGVxaVlzcElXMWxPdjZaV2hNWjlpNUxzQ3E3aFQ3U3NSTC1aaE1UOGpPbFZvUGtLRGthVnktNHdSLWZHVTlpNi0zR3dMUE9pa3ZKcklKeTZkZXNrUTZYdw?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Egypt’s iconic singer Mohamed Mounir dies aged 72",
+                "link": "https://www.aljazeera.com/news/2026/12/21/egypts-iconic-singer-mohamed-mounir-dies-aged-72?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Egyptian singer Mohamed Mounir, who brought Nubian culture to centre stage, dies at 72",
+                "link": "https://www.straitstimes.com/world/middle-east/egyptian-singer-mohamed-mounir-who-brought-nubian-culture-to-centre-stage-dies-at-72",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · The Guardian",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "The Guardian"
+          ],
+          "corroboration": 3,
+          "republishers": [
+            "The Straits Times"
+          ],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "Scott Trust"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.theguardian.com/world/2026/dec/21/mohamed-mounir-singer-king-of-egyptian-pop-dies",
+          "summary": "Mohamed Mounir once recalled how his parents never thought he would be a singer because it was considered shameful in their conservative Nubian tradition.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Mohamed Mounir once recalled how his parents never thought he would be a singer because it was considered shameful in their conservative Nubian tradition.",
+            "He defied norms, however, enjoying success in Egypt and beyond and becoming the first artist to bring his Nubian heritage and language to the centre of cultural life in the country, the Arab world's music and film capital.",
+            "He went beyond the romantic themes that dominate Egyptian performances to grapple with sensitive issues such as faith and political freedoms."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Mounir's genre-blending music and film roles won him a devoted following at home and abroad.",
+              "In a career spanning nearly five decades, he fused Nubian rhythms with jazz, reggae and rock to craft a style that stood apart from the mainstream.",
+              "Egypt's culture ministry on Monday announced Mounir's death."
+            ],
+            [
+              "The ministry did not provide a cause of death, but Mounir's family had said earlier this month that he had been admitted to hospital.",
+              "Mounir was the first to popularise the Nubian language in the rest of Egypt as some of his most famous songs use Nubian lyrics that then became part of Egyptian pop culture."
+            ]
+          ],
+          "feedImage": "https://i.guim.co.uk/img/media/9db082bf068cfaf0d4dbd0702f5c34c1624fa4fe/939_0_1561_1249/master/1561.jpg?width=140&quality=85&auto=format&fit=max&s=a42391c5d6bfc9699e720f6df80a563a",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNdW55ZkNYQ1Y4TlJRbjJEb1pwdmR4RnlPQ0QzelE2NTZZN25UVUdEYzltMjA4dzhHeHNfbWxwWFQtSUVhNUQwZThReTlFa0V2N1RiamNqU1FTeGw5QjVINjdjd0ZUTnM1MzhheFlhWUNXTGVxaVlzcElXMWxPdjZaV2hNWjlpNUxzQ3E3aFQ3U3NSTC1aaE1UOGpPbFZvUGtLRGthVnktNHdSLWZHVTlpNi0zR3dMUE9pa3ZKcklKeTZkZXNrUTZYdw?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/21/egypts-iconic-singer-mohamed-mounir-dies-aged-72?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/21/mohamed-mounir-singer-king-of-egyptian-pop-dies",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/9db082bf068cfaf0d4dbd0702f5c34c1624fa4fe/939_0_1561_1249/master/1561.jpg?width=140&quality=85&auto=format&fit=max&s=a42391c5d6bfc9699e720f6df80a563a"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/egyptian-singer-mohamed-mounir-who-brought-nubian-culture-to-centre-stage-dies-at-72",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-21T11:31:55.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "photoError": "every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “King of Egyptian pop Mohamed Mounir dies aged 72”."
+        },
+        {
+          "headline": "Malaysia PM says his government has 'comfortable majority' after key bloc exits",
+          "display": "Malaysia PM says his government has 'comfortable majority' after key bloc exits",
+          "original": "Malaysia PM says his government has 'comfortable majority' after key bloc exits",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Malaysia PM says his government has 'comfortable majority' after key bloc exits",
+                "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNLWlWLUhoWnhTcy1QejJ2WnVhWlUyX0htVENCQWh2aTRocEdLRHNjOGkyVi1fcFpIcXBiTDhySV9YVlpkOHBuYjFickl5eF9YN29Xb193M3lfYnJvWlhrcVBVOExuV2xzNk5tTlVSeTlkN2VyVWtDcVUzX2ZEZHlxRDVRZmxBbFk1T2R0Njd3V2htUllQeUJ2NkM3OW05RWdFVERBTGhEbTFrQlF6MHczaDRPTjMzeU9UM0JWaGRNUThJS0N0T0ExWg?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "CNA",
+                "title": "Malaysia’s Khaled Nordin to replace Zahid as deputy PM; Anwar says government retains comfortable majority",
+                "link": "https://www.channelnewsasia.com/asia/malaysia-barisan-nasional-umno-quits-pm-anwar-unity-government-6728701",
+                "owner": "Mediacorp (Temasek, Singapore state investor)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "Malaysia’s Barisan Nasional quits PM Anwar’s government (reel)",
+          "source": "Reuters · CNA",
+          "sourceNames": [
+            "Reuters",
+            "CNA"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Mediacorp (Temasek, Singapore state investor)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNLWlWLUhoWnhTcy1QejJ2WnVhWlUyX0htVENCQWh2aTRocEdLRHNjOGkyVi1fcFpIcXBiTDhySV9YVlpkOHBuYjFickl5eF9YN29Xb193M3lfYnJvWlhrcVBVOExuV2xzNk5tTlVSeTlkN2VyVWtDcVUzX2ZEZHlxRDVRZmxBbFk1T2R0Njd3V2htUllQeUJ2NkM3OW05RWdFVERBTGhEbTFrQlF6MHczaDRPTjMzeU9UM0JWaGRNUThJS0N0T0ExWg?oc=5",
+          "summary": "Earlier on Monday (Dec 21), Barisan Nasional chairman Ahmad Zahid Hamidi said all of the coalition’s ministers and deputy ministers would quit their respective posts.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Earlier on Monday (Dec 21), Barisan Nasional chairman Ahmad Zahid Hamidi said all of the coalition’s ministers and deputy ministers would quit their respective posts.",
+            "In a dramatic day for Malaysian politics, Prime Minister Anwar Ibrahim said his administration will continue to govern until the end of the parliamentary term despite the loss of support of his unity government partner Barisan Nasional (BN)."
+          ],
+          "readFrom": "CNA",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNLWlWLUhoWnhTcy1QejJ2WnVhWlUyX0htVENCQWh2aTRocEdLRHNjOGkyVi1fcFpIcXBiTDhySV9YVlpkOHBuYjFickl5eF9YN29Xb193M3lfYnJvWlhrcVBVOExuV2xzNk5tTlVSeTlkN2VyVWtDcVUzX2ZEZHlxRDVRZmxBbFk1T2R0Njd3V2htUllQeUJ2NkM3OW05RWdFVERBTGhEbTFrQlF6MHczaDRPTjMzeU9UM0JWaGRNUThJS0N0T0ExWg?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.channelnewsasia.com/asia/malaysia-barisan-nasional-umno-quits-pm-anwar-unity-government-6728701",
+              "source": "CNA",
+              "feedImage": "https://dam.mediacorp.sg/image/upload/s--psGtcBpw--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2021-08:cna,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2023/06/09/fdz_7044.jpg?itok=DYOBkzI1"
+            }
+          ],
+          "published": "2026-12-21T09:55:04.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Malaysia PM says his government has 'comfortable majority' after key bloc exits”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Australians rally against state gov’t plan to scrap First Nations treaty",
+          "files": [
+            "data/editions/2026-12-21-evening/world/1/slide-1.jpg",
+            "data/editions/2026-12-21-evening/world/1/slide-2.jpg",
+            "data/editions/2026-12-21-evening/world/1/slide-3.jpg",
+            "data/editions/2026-12-21-evening/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-evening/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-evening/world/1/alt.json",
+          "caption": "data/editions/2026-12-21-evening/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "King of Egyptian pop Mohamed Mounir dies aged 72",
+          "files": [
+            "data/editions/2026-12-21-evening/world/2/slide-1.jpg",
+            "data/editions/2026-12-21-evening/world/2/slide-2.jpg",
+            "data/editions/2026-12-21-evening/world/2/slide-3.jpg",
+            "data/editions/2026-12-21-evening/world/2/slide-4.jpg",
+            "data/editions/2026-12-21-evening/world/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-evening/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-evening/world/2/alt.json",
+          "caption": "data/editions/2026-12-21-evening/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Malaysia PM says his government has 'comfortable majority' after key bloc exits",
+          "files": [
+            "data/editions/2026-12-21-evening/world/3/slide-1.jpg",
+            "data/editions/2026-12-21-evening/world/3/slide-2.jpg",
+            "data/editions/2026-12-21-evening/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-evening/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-evening/world/3/alt.json",
+          "caption": "data/editions/2026-12-21-evening/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Jersey get ODI status & move closer to World Cup",
+          "display": "Jersey get ODI status & move closer to World Cup",
+          "original": "Jersey get ODI status & move closer to World Cup",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC Sport",
+                "title": "Jersey get ODI status & move closer to World Cup",
+                "link": "https://www.bbc.co.uk/sport/cricket/articles/cxddd7n5pre3o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Sportstar",
+                "title": "Jersey secures ODI status for first time, advances to 2027 ICC Cricket World Cup Qualifier",
+                "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOelBId3dfX1hEZlZGNzBJdWVCWVY5S3I4dld1Zk45Xy1OVkN2TlJvUWVNVWZEc1lXSHpHd1d4TzctUFllNTVzQmx6emY0Sll2c29xZUIzZmFVQ1RubWtyeDNXRU84U1dIcmktcS1ueFlzRnpDVVczSzBCcmhSZmo3WlFjZ3hYb0dqakdtYm15YzJraXpQSlA4OGc2WDNheWoxbEVuQUJFUVI0VXBzajZQaUdyTGY5cG1sSWF1c21oZjcydnM0a1RB0gHOAUFVX3lxTE9WUHRpNWFiWERKeFlIc3lDMGF0MDJycGxGdXp1Q042SW9oWkR2VWJ4MkJ2bGFPLTVnLUFKMEZLZXNZbXVSQmEyNGh1aXhibnF4akFkMlpaQ1h2Z1k4Y0U1bXFpdHlhSmY4WV9EaEVYTnl1aGxWNnR6TFpxSDdpenJZblpWaFQwaFhTMFZYY01lUUxfZEJFMExfeEdMTVRtWVNvb0N4dlY4VXpWMVRTZEc1RTBMRmwtTUVrZFNZY0F5alF4Zkl4YzNDMnNaVC1R?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC Sport · Sportstar",
+          "sourceNames": [
+            "BBC Sport",
+            "Sportstar"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/sport/cricket/articles/cxddd7n5pre3o?at_medium=RSS&at_campaign=rss",
+          "summary": "The islanders finished fourth in the ICC Cricket World Cup Qualifier after results in the tournament's other games went in their favour.",
+          "summaryFrom": "article",
+          "details": [
+            "The islanders finished fourth in the ICC Cricket World Cup Qualifier after results in the tournament's other games went in their favour.",
+            "Jersey needed Canada to beat Uganda and hosts Nepal to beat Kuwait to secure a fourth-placed finish in the eight-team tournament.",
+            "Nepal thrashed Kuwait by 210 runs to top the group while Canada were 96-run winners over Uganda."
+          ],
+          "readFrom": "BBC Sport",
+          "more": [
+            [
+              "The island side finish as the highest ranked of four teams on six points to progress on head-to-head results as their three wins came against the other three sides with that total - Canada, Italy and Kuwait.",
+              "It means Jersey could face sides including West Indies and Ireland in a 10-team final round of qualifying in February and March for a place at the 2027 Cricket World Cup.",
+              "The Channel Island of just over 100,000 people has only been playing international cricket for 20 years."
+            ]
+          ],
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0c9d/live/d7a62310-fd26-11f1-adc9-23e6e114da34.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/sport/cricket/articles/cxddd7n5pre3o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC Sport",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0c9d/live/d7a62310-fd26-11f1-adc9-23e6e114da34.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOelBId3dfX1hEZlZGNzBJdWVCWVY5S3I4dld1Zk45Xy1OVkN2TlJvUWVNVWZEc1lXSHpHd1d4TzctUFllNTVzQmx6emY0Sll2c29xZUIzZmFVQ1RubWtyeDNXRU84U1dIcmktcS1ueFlzRnpDVVczSzBCcmhSZmo3WlFjZ3hYb0dqakdtYm15YzJraXpQSlA4OGc2WDNheWoxbEVuQUJFUVI0VXBzajZQaUdyTGY5cG1sSWF1c21oZjcydnM0a1RB0gHOAUFVX3lxTE9WUHRpNWFiWERKeFlIc3lDMGF0MDJycGxGdXp1Q042SW9oWkR2VWJ4MkJ2bGFPLTVnLUFKMEZLZXNZbXVSQmEyNGh1aXhibnF4akFkMlpaQ1h2Z1k4Y0U1bXFpdHlhSmY4WV9EaEVYTnl1aGxWNnR6TFpxSDdpenJZblpWaFQwaFhTMFZYY01lUUxfZEJFMExfeEdMTVRtWVNvb0N4dlY4VXpWMVRTZEc1RTBMRmwtTUVrZFNZY0F5alF4Zkl4YzNDMnNaVC1R?oc=5",
+              "source": "Sportstar",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-21T10:37:25.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 7.95,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: BBC Sport",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/sport/cricket/articles/cxddd7n5pre3o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/0c9d/live/d7a62310-fd26-11f1-adc9-23e6e114da34.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Jersey get ODI status & move closer to World Cup”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Steve Smith overtakes Allan Border in Australia's all-time Test run-getters list",
+          "display": "Steve Smith overtakes Allan Border in Australia's all-time Test run-getters list",
+          "original": "Steve Smith overtakes Allan Border in Australia's all-time Test run-getters list",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Steve Smith overtakes Allan Border in Australia's all-time Test run-getters list",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/steve-smith-overtakes-allan-border-to-become-australias-second-highest-test-run-getter/articleshow/136919045.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India",
+          "sourceNames": [
+            "Times of India"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "Australia",
+              "on": "X"
+            }
+          ],
+          "trendPick": true,
+          "link": "https://timesofindia.indiatimes.com/sports/cricket/news/steve-smith-overtakes-allan-border-to-become-australias-second-highest-test-run-getter/articleshow/136919045.cms",
+          "summary": "Steve Smith moved past Allan Border into second place on Australia's Test run-scoring list during the Adelaide Oval match, reaching 11,178 runs in 129 Tests.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Steve Smith moved past Allan Border into second place on Australia's Test run-scoring list during the Adelaide Oval match, reaching 11,178 runs in 129 Tests.",
+            "His 61 during Australia's pursuit of 351 could not prevent New Zealand from winning by 77 runs."
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136919180,imgsize-556793.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/steve-smith-overtakes-allan-border-to-become-australias-second-highest-test-run-getter/articleshow/136919045.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136919180,imgsize-556793.cms"
+            }
+          ],
+          "published": "2026-12-21T10:43:26.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 6.45,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/steve-smith-overtakes-allan-border-to-become-australias-second-highest-test-run-getter/articleshow/136919045.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136919180,imgsize-556793.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Steve Smith overtakes Allan Border in Australia's all-time Test run-getters list”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Real Madrid down Deportivo 3-0 as Mbappe scores twice, Atletico win",
+          "display": "Real Madrid down Deportivo 3-0 as Mbappe scores twice, Atletico win",
+          "original": "Real Madrid down Deportivo 3-0 as Mbappe scores twice, Atletico win",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Real Madrid down Deportivo 3-0 as Mbappe scores twice, Atletico win",
+                "link": "https://www.aljazeera.com/sports/2026/12/21/real-madrid-down-deportivo-3-0-as-mbappe-scores-twice-atletico-win?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Kylian Mbappe scores twice as Real Madrid down Depor to hold Barcelona gap",
+                "link": "https://www.hindustantimes.com/sports/football/kylian-mbappe-scores-twice-as-real-madrid-down-depor-to-hold-barcelona-gap-101797816857383.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · Hindustan Times",
+          "sourceNames": [
+            "Al Jazeera",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/sports/2026/12/21/real-madrid-down-deportivo-3-0-as-mbappe-scores-twice-atletico-win?traffic_source=rss",
+          "summary": "Mbappé's goals took him to 25 for the season across all competitions in 24 appearances, but neither he nor Madrid were at their best in Galicia.",
+          "summaryFrom": "article",
+          "details": [
+            "Mbappé's goals took him to 25 for the season across all competitions in 24 appearances, but neither he nor Madrid were at their best in Galicia.",
+            "Jude Bellingham netted Los Blancos' third to wrap up the win, a day after champions Barcelona beat Real Sociedad 3-0 to move temporarily 11 points ahead at the top."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Madrid took the lead after 20 minutes when David Mella handled a Diomandé cross in the area and Mbappé dispatched the resulting penalty."
+            ],
+            [
+              "Earlier, Atletico Madrid, third, secured a first win in four La Liga matches by beating Celta Vigo 2-0 before Spain's winter break."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/sports/2026/12/21/real-madrid-down-deportivo-3-0-as-mbappe-scores-twice-atletico-win?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/sports/football/kylian-mbappe-scores-twice-as-real-madrid-down-depor-to-hold-barcelona-gap-101797816857383.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/logo/SOCCER-SPAIN-DEP-RMA--43_1797816888024_j1rP_1797816897210_FNlX_dfe16761-cf02-4487-89ce-1b7fc5b68775_y83F.JPG"
+            }
+          ],
+          "published": "2026-12-21T09:35:31.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.4,
+          "addedAt": "2026-12-21T12:03:16.816Z",
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/sports/carried-2026-12-21-midday-sports-5.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/sports/2026/12/21/real-madrid-down-deportivo-3-0-as-mbappe-scores-twice-atletico-win?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b28b60c41-1797830156.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Real Madrid down Deportivo 3-0 as Mbappe scores twice, Atletico win”. The card carries the photograph published with the report.",
+          "revised": 4,
+          "ours": "Kylian Mbappe scored twice and Jude Bellingham added a third as Real Madrid beat Deportivo 3-0 in Galicia.",
+          "told": [
+            "Real Madrid beat Deportivo 3-0 in Galicia, with Kylian Mbappe scoring twice.",
+            "Madrid took the lead after 20 minutes, when David Mella handled a Diomandé cross in the area and Mbappé scored the penalty.",
+            "Jude Bellingham added the third to wrap up the win.",
+            "Mbappé now has 25 goals this season in 24 appearances across all competitions.",
+            "A day earlier, Barcelona beat Real Sociedad 3-0 to move 11 points clear at the top, and Atletico Madrid beat Celta Vigo 2-0 before Spain's winter break."
+          ],
+          "moving": {
+            "at": "2026-12-21T11:46:01.592Z",
+            "made": "sports-3-moving"
+          },
+          "carriedFrom": "2026-12-21-midday sports-5"
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Jersey get ODI status & move closer to World Cup",
+          "files": [
+            "data/editions/2026-12-21-evening/sports/1/slide-1.jpg",
+            "data/editions/2026-12-21-evening/sports/1/slide-2.jpg",
+            "data/editions/2026-12-21-evening/sports/1/slide-3.jpg",
+            "data/editions/2026-12-21-evening/sports/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-evening/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-evening/sports/1/alt.json",
+          "caption": "data/editions/2026-12-21-evening/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Steve Smith overtakes Allan Border in Australia's all-time Test run-getters list",
+          "files": [
+            "data/editions/2026-12-21-evening/sports/2/slide-1.jpg",
+            "data/editions/2026-12-21-evening/sports/2/slide-2.jpg",
+            "data/editions/2026-12-21-evening/sports/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-evening/sports/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-evening/sports/2/alt.json",
+          "caption": "data/editions/2026-12-21-evening/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-3",
+          "story": "Real Madrid down Deportivo 3-0 as Mbappe scores twice, Atletico win",
+          "files": [
+            "data/editions/2026-12-21-evening/sports/3/slide-1.jpg",
+            "data/editions/2026-12-21-evening/sports/3/slide-2.jpg",
+            "data/editions/2026-12-21-evening/sports/3/slide-3.jpg",
+            "data/editions/2026-12-21-evening/sports/3/slide-4.jpg",
+            "data/editions/2026-12-21-evening/sports/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-evening/sports/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-evening/sports/3/alt.json",
+          "caption": "data/editions/2026-12-21-evening/caption-sports-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "sports-3-moving",
+          "of": "sports-3",
+          "story": "Real Madrid down Deportivo 3-0 as Mbappe scores twice, Atletico win",
+          "files": [
+            "data/editions/2026-12-21-evening/sports/3/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-21-evening/sports/3/moving-cover.jpg",
+          "poster": "data/editions/2026-12-21-evening/sports/3/moving-cover.jpg",
+          "caption": "data/editions/2026-12-21-evening/caption-sports-3-moving.txt",
+          "alts": "",
+          "seconds": 36,
+          "motion": {
+            "made": "2026-12-21T11:46:01.592Z",
+            "script": "Kylian Mbappe scored twice and Jude Bellingham added a third as Real Madrid beat Deportivo 3-0 in Galicia.",
+            "headline": "Real Madrid down Deportivo 3-0 as Mbappe scores twice, Atletico win",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "form": 9,
+            "look": "frame",
+            "mood": "sport",
+            "music": "news bed, light",
+            "narration": "Real Madrid beat Deportivo 3-0 in Galicia, with Kylian Mbappe scoring twice. Madrid took the lead after 20 minutes, when David Mella handled a Diomandé cross in the area and Mbappé scored the penalty. Jude Bellingham added the third to wrap up the win. Mbappé now has 25 goals this season in 24 appearances across all competitions. A day earlier, Barcelona beat Real Sociedad 3-0 to move 11 points clear at the top, and Atletico Madrid beat Celta Vigo 2-0 before Spain's winter break.",
+            "pictures": [
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b28b60c41-1797830156.jpg?resize=1920%2C1440",
+                "pageUrl": "https://www.aljazeera.com/sports/2026/12/21/real-madrid-down-deportivo-3-0-as-mbappe-scores-twice-atletico-win?traffic_source=rss",
+                "look": "12343c3687071f0b",
+                "middle": "a13b2a222716950d"
+              },
+              {
+                "url": "https://img.turkiyetoday.com/images/2026/12/21/mbappe-scores-twice-arda-guler-shines-as-real-madrid-beat-deportivo-3-0-3234941_20261221091733.jpg",
+                "pageUrl": "https://www.turkiyetoday.com/sports/mbappe-scores-twice-arda-guler-shines-as-real-madrid-beat-deportivo-3-0-3234941",
+                "look": "1323676367739385",
+                "middle": "1351c3c5e3d13306"
+              },
+              {
+                "url": "https://img.piri.net/piri/ys-en/img/2026/12/21/c6dfa5b6-mbappe-scores-twice-as-real-madrid-beat-2.webp",
+                "pageUrl": "https://en.yenisafak.com/sports/mbappe-scores-twice-as-real-madrid-beat-deportivo-3726931",
+                "look": "cd8e4a4e6525a404",
+                "middle": "568e954726666706"
+              },
+              {
+                "url": "https://assets-news-bcdn.dailyhunt.in/cmd/resize/1200x630_75/fetchdata20/images/4a/3e/5d/4a3e5d46b071b1d49bca3f00d9ee0d49247ca135ffc910bcab5adcf113d08e9f.webp",
+                "pageUrl": "https://m.dailyhunt.in/news/india/english/news+ei+samay+english-epaper-nwssmyen/la+liga+kylian+mbappe+scores+twice+on+his+birthday+as+real+madrid+thrash+deportivo+30-newsid-n737356802?listname=topicsList&topic=for%20you&index=0&topicIndex=0&mode=pwa&action=click",
+                "look": "350b8e9606261682",
+                "middle": "939d1b3363672311"
+              },
+              {
+                "url": "https://nigerianbulletin.com/ams/mbappe-scores-twice-as-real-madrid-defeat-deportivo-3-0.34567/cover-image",
+                "pageUrl": "https://nigerianbulletin.com/ams/mbappe-scores-twice-as-real-madrid-defeat-deportivo-3-0.34567/",
+                "look": "372e0e0f0b890f07",
+                "middle": "b3cc0f0fcc0a0f83"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg/1920px-Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9",
+                "look": "65e4a6c782cad8b0",
+                "middle": "a4a6c7c48202c8ca",
+                "file": true,
+                "name": "Kylian Mbappe"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "A Grade 10 biology lesson changed how he saw science: Meet 16-year-old Indian-origin student Sudarshan...",
+          "display": "A Grade 10 biology lesson changed how he saw science: Meet 16-year-old Indian-origin student Sudarshan...",
+          "original": "A Grade 10 biology lesson changed how he saw science: Meet 16-year-old Indian-origin student Sudarshan...",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": false,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "Moneycontrol.com",
+                "title": "A Grade 10 biology lesson changed how he saw science: Meet 16-year-old Indian-origin student Sudarshan...",
+                "link": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQSWRhUm1GU25maVNjRTF0UGZKNmlFT3NGY2hqUW0xQjd2Zm9DOTJoQmhaT1NYT183UUJldHBKOVg4RXNvekFOYVhuY3FJbENOTndaaDRjY3JzMkg3UzAxTUtkQ3Jsd2YwWU1NbE9veTJpLTM4TENTemtFYWRtM2V1S3lfbU1Db1F3bHBVc3EzekViNDN3djR3aU9jOWp0ZlV1VjJETWtscmFDMWNiVWpqTUJvaW1Ub3h6WnJnTVdKY2NPSkMzTW1nNTJ6Tnlac0J2YnpoVFpvcTFEczRiNWZnMWRIelBoT3JRWXF1R2dXS3RFZWVXRVRQdUtDVW1tWV94NVFDX0lkLWFUYlduRzdlOTRKZ0l2OTZPOTYtMXhkSkdqVTBzcVJzQXhmbUJ1UmFoOXVheU1rMWNqN1nSAcACQVVfeXFMT25SUXJram1sQkZBcWx2N3E5SUxRdWR6NjBOV2ZSQnMxTDk4TUNJWENxWEFFWDRzWXYzVFR3MUZ3MHN5SDBMZHRFTXo4OHlCZWZQQXNia3o4OF9Kb1JjWGJLVW9sMXY4RThCZHNRTWlfV18yUTZqOHZhQ0JfcTZIc25Tbmg0M3RvSkFmZVFqRVAtWnAzRV9YVDJmTkhpSDB1emZYeTJUVDJGMW84T21HZzl1T0h2T0VwSkxwRUVEdkFaMF9JcU5DQmoyR2hmMUw2Y3BiSVZTc21IREZuT05TSlM3azFYanJrVXF5RnpZWlprcWMzblZ5dml0WDFxVUY2ZWQwUVFJM3BnTXBBbGtSbVJ2NUc2REN0NjVwYUY0Ukc0b2N1cU13ZE9aQlRfRV95TjZ3X0MtYmJaRkpsRkctZVk?oc=5",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Moneycontrol.com",
+          "sourceNames": [
+            "Moneycontrol.com"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Reliance Industries"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQSWRhUm1GU25maVNjRTF0UGZKNmlFT3NGY2hqUW0xQjd2Zm9DOTJoQmhaT1NYT183UUJldHBKOVg4RXNvekFOYVhuY3FJbENOTndaaDRjY3JzMkg3UzAxTUtkQ3Jsd2YwWU1NbE9veTJpLTM4TENTemtFYWRtM2V1S3lfbU1Db1F3bHBVc3EzekViNDN3djR3aU9jOWp0ZlV1VjJETWtscmFDMWNiVWpqTUJvaW1Ub3h6WnJnTVdKY2NPSkMzTW1nNTJ6Tnlac0J2YnpoVFpvcTFEczRiNWZnMWRIelBoT3JRWXF1R2dXS3RFZWVXRVRQdUtDVW1tWV94NVFDX0lkLWFUYlduRzdlOTRKZ0l2OTZPOTYtMXhkSkdqVTBzcVJzQXhmbUJ1UmFoOXVheU1rMWNqN1nSAcACQVVfeXFMT25SUXJram1sQkZBcWx2N3E5SUxRdWR6NjBOV2ZSQnMxTDk4TUNJWENxWEFFWDRzWXYzVFR3MUZ3MHN5SDBMZHRFTXo4OHlCZWZQQXNia3o4OF9Kb1JjWGJLVW9sMXY4RThCZHNRTWlfV18yUTZqOHZhQ0JfcTZIc25Tbmg0M3RvSkFmZVFqRVAtWnAzRV9YVDJmTkhpSDB1emZYeTJUVDJGMW84T21HZzl1T0h2T0VwSkxwRUVEdkFaMF9JcU5DQmoyR2hmMUw2Y3BiSVZTc21IREZuT05TSlM3azFYanJrVXF5RnpZWlprcWMzblZ5dml0WDFxVUY2ZWQwUVFJM3BnTXBBbGtSbVJ2NUc2REN0NjVwYUY0Ukc0b2N1cU13ZE9aQlRfRV95TjZ3X0MtYmJaRkpsRkctZVk?oc=5",
+          "summary": "Lakshmanan's entry focuses on the science of memory, translating complicated biological processes into an accessible visual explanation.",
+          "summaryFrom": "article",
+          "details": [
+            "Lakshmanan's entry focuses on the science of memory, translating complicated biological processes into an accessible visual explanation.",
+            "His selection places him among the finalists competing for a prize package valued at $400,000 (approximately Rs 3.6 crore).",
+            "The award includes a college scholarship for the winning student and funding to establish a science laboratory at their school."
+          ],
+          "readFrom": "Moneycontrol.com",
+          "more": [
+            [
+              "The student from Lexington High School in Massachusetts, United States, has now been named a finalist in the 2026 Breakthrough Junior Challenge, an international competition that encourages young people to explain complex scientific ideas through short videos.",
+              "The winner is expected to be announced in spring 2027.",
+              "For Lakshmanan, the project brings together two interests he has developed over the years: science and video production."
+            ],
+            [
+              "A classroom experience that initially changed his perception of biology eventually encouraged him to explore the subject beyond regular school lessons.",
+              "Lakshmanan's interest in memory science developed after a biology lesson in Grade 10 made him look at the subject differently.",
+              "What had once seemed uninteresting gradually became an area he wanted to understand in greater detail."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxQSWRhUm1GU25maVNjRTF0UGZKNmlFT3NGY2hqUW0xQjd2Zm9DOTJoQmhaT1NYT183UUJldHBKOVg4RXNvekFOYVhuY3FJbENOTndaaDRjY3JzMkg3UzAxTUtkQ3Jsd2YwWU1NbE9veTJpLTM4TENTemtFYWRtM2V1S3lfbU1Db1F3bHBVc3EzekViNDN3djR3aU9jOWp0ZlV1VjJETWtscmFDMWNiVWpqTUJvaW1Ub3h6WnJnTVdKY2NPSkMzTW1nNTJ6Tnlac0J2YnpoVFpvcTFEczRiNWZnMWRIelBoT3JRWXF1R2dXS3RFZWVXRVRQdUtDVW1tWV94NVFDX0lkLWFUYlduRzdlOTRKZ0l2OTZPOTYtMXhkSkdqVTBzcVJzQXhmbUJ1UmFoOXVheU1rMWNqN1nSAcACQVVfeXFMT25SUXJram1sQkZBcWx2N3E5SUxRdWR6NjBOV2ZSQnMxTDk4TUNJWENxWEFFWDRzWXYzVFR3MUZ3MHN5SDBMZHRFTXo4OHlCZWZQQXNia3o4OF9Kb1JjWGJLVW9sMXY4RThCZHNRTWlfV18yUTZqOHZhQ0JfcTZIc25Tbmg0M3RvSkFmZVFqRVAtWnAzRV9YVDJmTkhpSDB1emZYeTJUVDJGMW84T21HZzl1T0h2T0VwSkxwRUVEdkFaMF9JcU5DQmoyR2hmMUw2Y3BiSVZTc21IREZuT05TSlM3azFYanJrVXF5RnpZWlprcWMzblZ5dml0WDFxVUY2ZWQwUVFJM3BnTXBBbGtSbVJ2NUc2REN0NjVwYUY0Ukc0b2N1cU13ZE9aQlRfRV95TjZ3X0MtYmJaRkpsRkctZVk?oc=5",
+              "source": "Moneycontrol.com",
+              "feedImage": null,
+              "article": "https://www.moneycontrol.com/education/a-grade-10-biology-lesson-changed-how-he-saw-science-meet-16-year-old-indian-origin-student-sudarshan-lakshmanan-now-an-international-competition-finalist-article-14108570.html"
+            }
+          ],
+          "published": "2026-12-21T11:32:29.000Z",
+          "topic": "science",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.85
+        }
+      ],
+      "posts": []
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Gurugram fire: Woman dies after jumping from…\" looks like a story you already posted today (“Fire breaks out at Gurugram high-rise; fire tenders rushed to spot (reel)”). Posting it would be a second post about the same thing.",
+    "INDIA: \"Akhilesh terms Uttar Pradesh seat-sharing ta…\" — The headline keeps this as somebody’s account; News18 states it as fact: “UP Elections 2027: Kharge, Priyanka Gandhi Meet Akhilesh Yadav, Terms Seat-Sharing Talks 'Positive'”.",
+    "INDIA: \"BJP-AAP face-off in Assembly over Atishi's r…\" — The headline says “face-off” — a disagreement told as a fight. Every outlet carrying it uses wording like this.",
+    "INTERNATIONAL: no photo — every candidate failed to download (only 7 KB — furniture, not a photograph; HTTP 401)",
+    "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
+    "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
+    "INTERNATIONAL: \"Malaysia PM says his government has 'comfort…\" looks like a story you already posted today (“Malaysia’s Barisan Nasional quits PM Anwar’s government (reel)”). Posting it would be a second post about the same thing.",
+    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "SPORTS: \"Steve Smith overtakes Allan Border in Austra…\" has only ONE newsroom behind it.",
+    "SCIENCE & HEALTH: \"A Grade 10 biology lesson changed how he saw…\" has only ONE newsroom behind it.",
+    "Feeds that failed: gnews-india: HTTP 429",
+    "8 of 12 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ],
+  "toppedAt": "2026-12-21T12:03:16.816Z",
+  "revisedAt": "2026-12-21T12:03:17.027Z"
+}
