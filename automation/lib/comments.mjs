@@ -109,7 +109,7 @@ export function whyNotComment(text, { kind, story = null, outlets = [] } = {}) {
   for (const [i, s] of sentences.entries()) {
     const first = (s.match(/^[A-Z][a-z]+/) || [''])[0];
     const asWord = first && (STARTERS.has(first) || ['Have', 'Has', 'Had', 'Do', 'Does', 'Did', 'Is', 'Are', 'Was', 'Were', 'Will', 'Would',
-      'Could', 'Can', 'Should', 'Yes', 'Thanks', 'Thank', 'You', 'Your'].includes(first)
+      'Could', 'Can', 'Should', 'Yes', 'Thanks', 'Thank', 'You', 'Your', 'Update', 'Updated'].includes(first)
       || new RegExp(`\\b${first.toLowerCase()}\\b`).test(pool.replace(/(?:^|[.!?]\s+)\S+/g, ' ')));
     const own = whyNotOurs(asWord ? first.toLowerCase() + s.slice(first.length) : s, story)
       .filter(w => !/^it is too (?:short|long)|newsrooms' own lines|does not end as a sentence|asks or exclaims|more than one sentence/.test(w));

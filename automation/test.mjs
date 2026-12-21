@@ -10828,7 +10828,8 @@ ok('and the word above the headline follows the desk',
   ok('a plain question, and a fact the reports carried, are let through',
     !why('What do you expect to happen next with the government in Malaysia?', 'question').length
     && !why('Barisan Nasional has 30 lawmakers, the reports said.').length
-    && !why('Prime Minister Anwar Ibrahim leads the government.', 'reply').length,
+    && !why('Prime Minister Anwar Ibrahim leads the government.', 'reply').length
+    && !why('Update: Barisan Nasional has 30 lawmakers, the reports said.', 'update').length,
     JSON.stringify([why('What do you expect to happen next with the government in Malaysia?', 'question'), why('Barisan Nasional has 30 lawmakers, the reports said.')]));
 
   let file = C.empty();

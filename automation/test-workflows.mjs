@@ -565,9 +565,15 @@ ok('nothing starts any workflow but the builders, the watch and the clock — an
   const clock = fs.readFileSync(join(ROOT, 'automation/clock.mjs'), 'utf8');
   const may = (clock.match(/MAY_START = new Set\(\[([^\]]*)\]\)/) || [])[1] || '';
   const named = (fs.readFileSync(join(dir, 'clock.yml'), 'utf8').match(/--start (\S+)/g) || []).map(x => x.slice(8));
-  return filesOk && may.replace(/\s/g, '') === "'watch.yml','clock.yml'"
+  /* 2026-12-21: and the reading of comments on the hour — GitHub's schedule
+     did not start it once in three hours. Started by hand, comments.yml runs
+     its reading and nothing else: its sending answers only an issue. */
+  const cm = docs['comments.yml']?.jobs || {};
+  const readsOnly = /workflow_dispatch/.test(cm.read?.if || '')
+    && ['send', 'drop'].every(j => /github\.event_name == 'issues'/.test(cm[j]?.if || '') && !/workflow_dispatch/.test(cm[j]?.if || ''));
+  return filesOk && may.replace(/\s/g, '') === "'watch.yml','clock.yml','comments.yml'" && readsOnly
     && /if \(!MAY_START\.has\(workflow\)\) throw/.test(clock)
-    && named.join() === 'clock.yml' && /start\('watch\.yml'\)/.test(clock);
+    && named.join() === 'clock.yml' && /start\('watch\.yml'\)/.test(clock) && /start\('comments\.yml'\)/.test(clock);
 })());
 
 /* ── The clock ──────────────────────────────────────────────────
