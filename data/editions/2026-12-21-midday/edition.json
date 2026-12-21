@@ -1,0 +1,1943 @@
+{
+  "id": "2026-12-21-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-21T07:02:25.085Z",
+  "pool": 1977,
+  "feedErrors": [
+    "reuters-world: HTTP 429",
+    "gnews-sports: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1977,
+    "published": 11,
+    "refused": 1283,
+    "consideredNotChosen": 683,
+    "byRule": {
+      "older than the window": {
+        "count": 936,
+        "samples": [
+          {
+            "title": "Storm to cause 'problems with Christmas travel' in the US",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Dunesday' helps smash US box office record with $465m weekend",
+            "source": "BBC News"
+          },
+          {
+            "title": "Jordan executes three men over deadly church shooting",
+            "source": "BBC News"
+          },
+          {
+            "title": "First Lady Melania Trump calls Republican's Epstein allegations 'lies'",
+            "source": "BBC News"
+          },
+          {
+            "title": "Hezbollah supporters protest in Beirut amid stand-off with Lebanese government",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Why thousands of protesters have taken to streets of Tel Aviv",
+            "source": "BBC News"
+          },
+          {
+            "title": "Emotional testimony and an apology: Inside Luigi Mangione’s sentencing",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 189,
+        "samples": [
+          {
+            "title": "US braces for storm that could bring Christmas travel disruption",
+            "source": "BBC News"
+          },
+          {
+            "title": "We're optimistic about the new Spanish government",
+            "source": "BBC News"
+          },
+          {
+            "title": "It's displayed precision for centuries. Winter solstice aligns with historic Angel Mounds in Indiana",
+            "source": "AP News"
+          },
+          {
+            "title": "Kashmir’s papier-mache Christmas craft caught in crossfire of distant wars",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Israel suspected in Iranian scientist assassination",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Copper mine in Chile still spilling contaminated water into river",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Why Mahamid Arabs are fleeing Niger for Nigeria",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Blaring YouTube shorts and conversations on loudspeaker: Australians are fed up with poor public transport etiquette",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "not news": {
+        "count": 51,
+        "samples": [
+          {
+            "title": "Coaches coast to coast react to the Protect College Sports Act, which reshapes governance",
+            "source": "AP News"
+          },
+          {
+            "title": "Russia-Ukraine | Breaking News & Live Updates",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "News in Pics | December 21, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Live: Macron to visit French peacekeepers in Lebanon as tensions rise",
+            "source": "France 24"
+          },
+          {
+            "title": "Parliament Winter Session LIVE: Opposition protests in both Houses for discussion on rights of Scheduled Tribes communities; both Houses adjourn briefly",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Parliament Winter Session 2026 LIVE Updates: Massive Sloganeering By Opposition As Shortest Winter Session Begins",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 49,
+        "samples": [
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "Oklahoma",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "Crime",
+            "source": "AP News"
+          },
+          {
+            "title": "Women’s hockey",
+            "source": "AP News"
+          },
+          {
+            "title": "Washington",
+            "source": "AP News"
+          },
+          {
+            "title": "Artificial intelligence",
+            "source": "AP News"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "India at historic juncture with women’s reservation and trade deals: PM Modi",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Winter Session must celebrate victories of India’s democracy and economy: PM Modi",
+            "source": "DD India"
+          },
+          {
+            "title": "Trade deals have opened up new avenues for India, encompassing half of world’s economy: Modi",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "PM Modi’s Appeal Ahead Of Winter Session: Trade Deals, Women’s Quota & Opposition’s Agenda",
+            "source": "News18"
+          },
+          {
+            "title": "PM Modi Hails Women’s Quota & Trade Deals: Opposition Demands Answers On US Pact",
+            "source": "News18"
+          },
+          {
+            "title": "PM Modi hails women’s reservation law, trade deals as 'miracles' of democracy & economy",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Winter Session must celebrate victories of India’s democracy and economy: PM Modi",
+            "source": "DD India"
+          },
+          {
+            "title": "PM Modi hails women’s reservation law, trade deals as 'miracles' of democracy & economy",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Pacific oil pipeline will show the world Canada is open for business, energy minister tells BBC",
+            "source": "BBC News"
+          },
+          {
+            "title": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+            "source": "NDTV"
+          },
+          {
+            "title": "Pacific oil pipeline will show the world Canada is open for business, energy minister tells BBC",
+            "source": "BBC"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1951: Seventy-five years ago: More pilots needed",
+            "source": "Dawn"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Ballet in Pindi",
+            "source": "Dawn"
+          },
+          {
+            "title": "Demographic fears shared priority of Hindu, Christian nationalists in India, U.S.",
+            "source": "The Hindu"
+          },
+          {
+            "title": "LiveLaw Kerala High Court Weekly Round-Up: December 14 - December 20, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "LiveLaw Allahabad High Court Weekly Round-Up: December 14 To December 20, 2026",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "India has proposed steps to end Black Sea attacks, says Estonian envoy",
+            "source": "Mint"
+          },
+          {
+            "title": "H-1B visa uncertainty, US immigration policies prompt Indian techies to return; 13,000-14,000 back so far: Report",
+            "source": "Mint"
+          },
+          {
+            "title": "How did China get Nvidia’s advanced chips? US senators intensify scrutiny of Lutnick over export control lapses",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi weather: IMD warns of dense fog on 22-23 December; fog alert for UP, Bihar, snowfall likely in J&K",
+            "source": "Mint"
+          },
+          {
+            "title": "Parliament Winter Session to begin today: From corporate laws to GST and anti-doping rules; here's what's on the agenda",
+            "source": "Mint"
+          },
+          {
+            "title": "Mumbai airport slot row: Crucial meeting today — why IATA is seeking urgent govt intervention",
+            "source": "Mint"
+          },
+          {
+            "title": "US Senate clears bill to tighten export control of advanced chips to China amid Nvidia, Huang controversy: What we know",
+            "source": "Mint"
+          },
+          {
+            "title": "As courtroom clips go viral, lawyers debate limits of public access",
+            "source": "Mint"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "What will the end of the UN mission in Lebanon mean?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Principals’ Forum unites school leaders to strengthen youth wellbeing in the AI-driven era",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "One line, many connections: What Bengaluru Metro Pink Line means for commuters",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "The question business leaders should have asked themselves in 2026 but probably didn't",
+            "source": "BMI"
+          },
+          {
+            "title": "The Architecture Of Health: Rethinking Financial Sustainability In Malaysia’s Universal Health Care Model (Part 3)",
+            "source": "CodeBlue"
+          },
+          {
+            "title": "Column | Worried about the planet? Step outside in 2027",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "With most market headwinds behind us, Nifty could reach 29,500 by 2027: Sunny Agrawal SBI Securities",
+            "source": "ANI News"
+          },
+          {
+            "title": "Positive Breakout: These 4 stocks closed above their 200-DMAs",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Azad Engineering Set For A Take-Off? MOFSL Initiates Coverage With 'Buy'; Check Target Price",
+            "source": "NDTV Profit"
+          },
+          {
+            "title": "Azad Engineering shares rally 80% YTD; brokerage initiates 'Buy'; check target price",
+            "source": "Business Today"
+          },
+          {
+            "title": "Smallcap stock jumps 7% after Rs 1,481 crore deal! Shares up 78% in 1 year; Should you buy?",
+            "source": "Zee Business"
+          },
+          {
+            "title": "Azad Engineering shares rally 80% YTD; brokerage initiates 'Buy'; check target price",
+            "source": "Business Today"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Veteran ex-TOI photojournalist Sebastian D'Souza, who captured Kasab's 26/11 Mumbai terror attack on came",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Anthropic's we will 'demote Claude for you' message to researchers upsets many; Dario Amodei's company to",
+            "source": "The Times of India"
+          },
+          {
+            "title": "A New York businessman whose father worked in a coal mine and mother in a factory founded an investment f",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Google's former CEO Eric Schmidt's wife, Wendy Schmidt, started as a journalist; she later built an ocean",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Tabu says her bond with Nagarjuna is ‘most Important’ to her, 'Bigg Boss Telugu 10' host calls 'Drishyam",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Adani Enterprises shares tank 9% after Rs 10,682 crore block deal as nearly 5 crore shares change hands",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "Hosabale calls for Hindu unity to build a caring, knowledge-based society",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Pernod Ricard's Indian subsidiary confidentially files for IPO: Reports",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Piyush Goyal says, India will be a 30 lakh crore economy by 2047",
+            "source": "The Shillong Times"
+          },
+          {
+            "title": "Four Chinese tech firms seek up to $275 million in Hong Kong IPOs",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Delhi Comedian Interrupts Bharatnatyam Act In Bengaluru, Apologises As Video Goes Viral",
+            "source": "NDTV"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 22,
+    "reuters-world": 0,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 14,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 12,
+    "newslaundry": 3,
+    "altnews": 10,
+    "gnews-wire": 19,
+    "gnews-newsminute": 10,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 26,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 30,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Newborn Dies After Allegedly Being Given Banned Drugs In UP Doctor",
+          "display": "Newborn Dies After Allegedly Being Given Banned Drugs In UP Doctor",
+          "original": "Newborn Dies After Allegedly Being Given Banned Drugs In UP Doctor",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Newborn Dies After Allegedly Being Given Banned Drugs In UP Doctor",
+                "link": "https://www.ndtv.com/cities/newborn-dies-after-allegedly-being-given-banned-drugs-in-up-doctor-12492353#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "UP infant dies after being given banned drugs, doctor booked for culpable homicide",
+                "link": "https://www.indiatoday.in/india/story/infant-dies-after-being-given-banned-drugs-prescribed-by-doctor-uttar-pradesh-ballia-fir-registered-3065650-2026-12-21?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “UP infant dies after being given banned drugs, doctor booked for culpable homicide”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · India Today",
+          "sourceNames": [
+            "NDTV",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it changes something for the reader",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.ndtv.com/cities/newborn-dies-after-allegedly-being-given-banned-drugs-in-up-doctor-12492353#publisher=newsstand",
+          "summary": "A one-month-old infant died after treatment at a private clinic in Ballia.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A one-month-old infant died after treatment at a private clinic in Ballia.",
+            "The incident also prompted the infant's family and villagers to block a road and demand action.",
+            "The complaint named Dr M H Ansari of Popular Clinic in Pauharipur village."
+          ],
+          "readFrom": "India Today",
+          "more": [
+            [
+              "Police said the FIR was registered under Sections 105, relating to culpable homicide not amounting to murder, and 351(3), relating to criminal intimidation, of the Bharatiya Nyaya Sanhita.",
+              "Superintendent of Police Iraj Raja said the infant's body had been taken into custody and sent for a post-mortem examination.",
+              "He added that police had registered a case and begun an investigation."
+            ],
+            [
+              "After returning home, Pandey gave the medicines to the child, who then fell asleep.",
+              "The family became worried when the baby did not wake up during the night.",
+              "On Sunday morning, Pandey took the infant back to the clinic, where the doctor allegedly advised him to consult another physician."
+            ]
+          ],
+          "feedImage": "https://c.ndtvimg.com/2024-11/as4i2ego_newborn-baby-generic_625x300_28_November_24.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/cities/newborn-dies-after-allegedly-being-given-banned-drugs-in-up-doctor-12492353#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2024-11/as4i2ego_newborn-baby-generic_625x300_28_November_24.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/infant-dies-after-being-given-banned-drugs-prescribed-by-doctor-uttar-pradesh-ballia-fir-registered-3065650-2026-12-21?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/jharkhand-baby-sale-2145352-16x9_0.jpg?VersionId=Gzbqu_iT6jN_5VJOU4stSpHlfS0pmLtD"
+            }
+          ],
+          "published": "2026-12-21T05:47:49.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/infant-dies-after-being-given-banned-drugs-prescribed-by-doctor-uttar-pradesh-ballia-fir-registered-3065650-2026-12-21?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/jharkhand-baby-sale-2145352-16x9_0.jpg?VersionId=Gzbqu_iT6jN_5VJOU4stSpHlfS0pmLtD",
+            "size": "1180×664",
+            "edge": 1180,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Newborn Dies After Allegedly Being Given Banned Drugs In UP Doctor”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "PM Modi takes ‘naraaz phupha’ jibe at Opposition ahead of Parliament winter session",
+          "display": "PM Modi takes ‘naraaz phupha’ jibe at Opposition ahead of Parliament winter session",
+          "original": "PM Modi takes ‘naraaz phupha’ jibe at Opposition ahead of Parliament winter session",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "PM Modi takes ‘naraaz phupha’ jibe at Opposition ahead of Parliament winter session",
+                "link": "https://www.hindustantimes.com/india-news/pm-modi-takes-naraaz-phupha-jibe-at-opposition-ahead-of-parliament-winter-session-101797829788813.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "PM Modi takes a swipe at Opposition, calls them ‘Naraaz Fufas’ in Winter Session address",
+                "link": "https://www.thehindu.com/news/national/winter-session-of-parliament-pm-modi-press-conference/article71840180.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "takes a swipe"
+                ],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "ANI",
+              "url": "https://x.com/ANI/status/2134879184568864974",
+              "page": "Hindustan Times",
+              "whose": "agency"
+            }
+          ],
+          "link": "https://www.hindustantimes.com/india-news/pm-modi-takes-naraaz-phupha-jibe-at-opposition-ahead-of-parliament-winter-session-101797829788813.html",
+          "summary": "The Prime Minister urged MPs to treat the Winter Session as an opportunity as well as a responsibility and contribute constructively to parliamentary proceedings",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Prime Minister urged MPs to treat the Winter Session as an opportunity as well as a responsibility and contribute constructively to parliamentary proceedings",
+            "“I hope all members come together and do something that brings a smile to the faces of the ‘Naraaz Fufas’,” the Prime Minister said.",
+            "He said India was witnessing renewed enthusiasm, hope and determination among women, youth, farmers and workers, while highlighting the recent economic and democratic achievements of the country."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Parliament has granted a major right to half of India’s population, a decision that will have far-reaching positive consequences.",
+              "Referring to the opening of new trade opportunities through three major trade agreements, Mr Modi said India had gained access to markets representing nearly half of the global economy."
+            ],
+            [
+              "The Prime Minister added that the effort would be local while the market would be global, expressing hope that Parliament would use the session to deliberate on important issues and take significant decisions."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/ANI-20261221011-0_1797833520258_Ey5a_1797833594029_G4wR_ea2c614c-ee4c-4e34-a8a6-78bcab64f070_rUR5.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/winter-session-of-parliament-pm-modi-press-conference/article71840180.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/news/national/1fozkw/article71840178.ece/alternates/LANDSCAPE_1200/PMModi.jpg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/pm-modi-takes-naraaz-phupha-jibe-at-opposition-ahead-of-parliament-winter-session-101797829788813.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/ANI-20261221011-0_1797833520258_Ey5a_1797833594029_G4wR_ea2c614c-ee4c-4e34-a8a6-78bcab64f070_rUR5.jpg"
+            }
+          ],
+          "published": "2026-12-21T05:45:11.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/winter-session-of-parliament-pm-modi-press-conference/article71840180.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/news/national/1fozkw/article71840178.ece/alternates/LANDSCAPE_1200/PMModi.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi takes ‘naraaz phupha’ jibe at Opposition ahead of Parliament winter session”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Royal Bengal tigress Nethra dies at Chennai zoo, second tiger loss in a week",
+          "display": "Royal Bengal tigress Nethra dies at Chennai zoo, second tiger loss in a week",
+          "original": "Royal Bengal tigress Nethra dies at Chennai zoo, second tiger loss in a week",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Royal Bengal tigress Nethra dies at Chennai zoo, second tiger loss in a week",
+                "link": "https://www.indiatoday.in/india/story/chennai-zoo-tigress-nethra-dies-pulmonary-congestion-haemorrhage-second-tiger-loss-in-a-week-3065693-2026-12-21?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Bengal tigress Nethra dies at Tamil Nadu’s Vandalur zoo days after white tiger Nilavan’s death",
+                "link": "https://www.hindustantimes.com/india-news/bengal-tigress-nethra-dies-at-tamil-nadu-s-vandalur-zoo-days-after-white-tiger-nilavan-s-death-101797833470379.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · India Today",
+          "sourceNames": [
+            "Hindustan Times",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.indiatoday.in/india/story/chennai-zoo-tigress-nethra-dies-pulmonary-congestion-haemorrhage-second-tiger-loss-in-a-week-3065693-2026-12-21?utm_source=rss",
+          "summary": "A 14-year-old Bengal tigress at a zoo near Chennai died of pulmonary congestion and haemorrhage, a senior forest department official said on Monday, marking the second big-cat death at the facility in days.",
+          "summaryFrom": "article",
+          "details": [
+            "A 14-year-old Bengal tigress at a zoo near Chennai died of pulmonary congestion and haemorrhage, a senior forest department official said on Monday, marking the second big-cat death at the facility in days.",
+            "Nethra’s death at Arignar Anna Zoological Park in Vandalur followed that of Nilavan, a seven-year-old male white tiger, who died on 16 December from multiple organ dysfunction and disseminated intravascular coagulation."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Born at the zoo on 7 November 2012 to Vijayan and Akanksha, Nethra was initially kept in the tiger enclosure on public display, said the zoo’s director, T Ritto Cyriac.",
+              "Cyriac said she had been “active” and “behaving normally” until the afternoon of December 19.",
+              "She was found lying down and unresponsive later in the evening when keepers called her into her night shelter."
+            ],
+            [
+              "A postmortem examination was conducted on 20 December with officials from Tamil Nadu Veterinary and Animal Sciences University (TANUVAS)."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/tigers-found-dead-in-maharashtra-214812836-16x9_0.jpg?VersionId=dMDrhuU26p1PrFGZ_9y5bAwzkWKOz7na",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/bengal-tigress-nethra-dies-at-tamil-nadu-s-vandalur-zoo-days-after-white-tiger-nilavan-s-death-101797833470379.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/logo/Nethra-was-born-at-the-Vandalur-zoo-on-November-7-_1797833466755_kt19.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/chennai-zoo-tigress-nethra-dies-pulmonary-congestion-haemorrhage-second-tiger-loss-in-a-week-3065693-2026-12-21?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/tigers-found-dead-in-maharashtra-214812836-16x9_0.jpg?VersionId=dMDrhuU26p1PrFGZ_9y5bAwzkWKOz7na"
+            }
+          ],
+          "published": "2026-12-21T06:49:13.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.65,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/chennai-zoo-tigress-nethra-dies-pulmonary-congestion-haemorrhage-second-tiger-loss-in-a-week-3065693-2026-12-21?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/tigers-found-dead-in-maharashtra-214812836-16x9_0.jpg?VersionId=dMDrhuU26p1PrFGZ_9y5bAwzkWKOz7na",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Royal Bengal tigress Nethra dies at Chennai zoo, second tiger loss in a week”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Sellur’s Remarks On Minister Keerthana Spark Row: TVK Demands Apology, Police Case Filed",
+          "display": "Sellur’s Remarks On Minister Keerthana Spark Row: TVK Demands Apology, Police Case Filed",
+          "original": "Sellur’s Remarks On Minister Keerthana Spark Row: TVK Demands Apology, Police Case Filed",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Sellur’s Remarks On Minister Keerthana Spark Row: TVK Demands Apology, Police Case Filed",
+                "link": "https://www.news18.com/videos/breaking-news/sellur-s-remarks-on-minister-keerthana-spark-row-tvk-demands-apology-police-case-filed-news18-10476341.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The News Minute",
+                "title": "Ex-AIADMK minister Sellur Raju booked over sexist remarks on TN Minister Keerthana",
+                "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPXy1qemRpQ0VmT1JGR3p6ZzR2UkNHREVOWDgwRlozbFl3S2l2cFpUMGU3QmtDSUY5bVptZkhtdTV4T21ISmtKQk4zU2FONXdQaFpybm1FZjYyTXVLSlVJT2l5NkZncUlEd21ROUtHcmFwa3NfOTRSdHpHZnJBWkNocUVLXzQzXzJNb01XX3FTaGhYcFN3ZVMzU3NXYVJOS2pQYTNnOURhT2lLWmNpczBTVWxiUUd1MWJIZUQtZHlaeHA?oc=5",
+                "owner": "Spunklane Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The News Minute states it as fact: “Ex-AIADMK minister Sellur Raju booked over sexist remarks on TN Minister Keerthana”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "News18 · The News Minute",
+          "sourceNames": [
+            "News18",
+            "The News Minute"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Reliance Industries",
+            "Spunklane Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "the opposition's case"
+          ],
+          "beatPick": true,
+          "link": "https://www.news18.com/videos/breaking-news/sellur-s-remarks-on-minister-keerthana-spark-row-tvk-demands-apology-police-case-filed-news18-10476341.html",
+          "summary": "A political controversy has erupted in Tamil Nadu after AIADMK leader and former minister Sellur K. Raju made remarks about the attire of Industries Minister S. Keerthana.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A political controversy has erupted in Tamil Nadu after AIADMK leader and former minister Sellur K. Raju made remarks about the attire of Industries Minister S. Keerthana."
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1797835634_0c268060-1b2c-428f-b166-cd28fa166457-1200x720.jpeg",
+          "sources": [
+            {
+              "link": "https://www.news18.com/videos/breaking-news/sellur-s-remarks-on-minister-keerthana-spark-row-tvk-demands-apology-police-case-filed-news18-10476341.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1797835634_0c268060-1b2c-428f-b166-cd28fa166457-1200x720.jpeg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPXy1qemRpQ0VmT1JGR3p6ZzR2UkNHREVOWDgwRlozbFl3S2l2cFpUMGU3QmtDSUY5bVptZkhtdTV4T21ISmtKQk4zU2FONXdQaFpybm1FZjYyTXVLSlVJT2l5NkZncUlEd21ROUtHcmFwa3NfOTRSdHpHZnJBWkNocUVLXzQzXzJNb01XX3FTaGhYcFN3ZVMzU3NXYVJOS2pQYTNnOURhT2lLWmNpczBTVWxiUUd1MWJIZUQtZHlaeHA?oc=5",
+              "source": "The News Minute",
+              "feedImage": null,
+              "article": "https://www.thenewsminute.com/tamil-nadu/ex-aiadmk-minister-sellur-raju-booked-over-sexist-remarks-on-tn-minister-keerthana"
+            }
+          ],
+          "published": "2026-12-21T06:33:14.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.2,
+          "articlePhotoError": "The News Minute: HTTP 403",
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/videos/breaking-news/sellur-s-remarks-on-minister-keerthana-spark-row-tvk-demands-apology-police-case-filed-news18-10476341.html",
+            "query": "(the article)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/1797835634_0c268060-1b2c-428f-b166-cd28fa166457.jpeg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sellur’s Remarks On Minister Keerthana Spark Row: TVK Demands Apology, Police Case Filed”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Two ships carrying 40 Indian seafarers targeted in drone attacks; all safe: Shipping minister Sonowal",
+          "display": "Two ships carrying 40 Indian seafarers targeted in drone attacks; all safe: Shipping minister Sonowal",
+          "original": "Two ships carrying 40 Indian seafarers targeted in drone attacks; all safe: Shipping minister Sonowal",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Two ships carrying 40 Indian seafarers targeted in drone attacks; all safe: Shipping minister Sonowal",
+                "link": "https://www.deccanherald.com/india/two-ships-carrying-40-indian-seafarers-targeted-in-drone-attacks-all-safe-shipping-minister-sonowal-4261910",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "Two ships carrying 40 Indian seafarers targeted in attacks in Iraq, Yemen; all safe: Shipping Minister",
+                "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOVlhTMG9EUVFRUEVkMFZnZnNYdE9XZDJLNzZsZV9IVFpSUEhaejEzRklYZFdmdU9jOU4yX2I2RG9KbXVHWmpIcTR0Q2JYcmFXeElvcU5SZ0FkcjY4SUlJYzRVRkZmZ2o4S05DaGhEbjZrRGU4NTk3RjVId3MxdDdtdVY2OEY2aW1ZLVVEbDJkWTBXM0N1djg2LXpqSDdCRm9xMkx5XzBDZ0xLa1FVSXVyOGh3MkxKQnJGZ2ZnMWozZlBjbmhhRFJKNnhxQ1Robk1BSGJ0Z3QtVdIB2wFBVV95cUxQdDZ4bEpJblFxTUVPa3FDU1lJcXRqaFZiMklBMUVBSnRIX1RBd1pvRVluSE9iNndqRGlXVTduVnd4X1pqamRyX1o0VTlmR2dxcTF6eFNEVVZEZVlDbkxwZy1hSzc0aGNQcFNKLTcyMndBOEtaZlhUUm1vVXh6NmtvaGQ1RXl1aUhjaXpTdjF1WHMtUGp5RUl2T0ZZU280Tng0WkJYMnNiMndGLWpTRXR1d0lxdUpLNm9iakFjTWo5U3FJU0Z2Yzc0aXBpNXI5YkNZMWR6U2lDMERmaTA?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; The Tribune reports it as somebody’s claim: “Two ships carrying 40 Indian seafarers targeted in attacks in Iraq, Yemen; all safe: Shipping Minister”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Tribune · Deccan Herald",
+          "sourceNames": [
+            "The Tribune",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Tribune Trust",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/two-ships-carrying-40-indian-seafarers-targeted-in-drone-attacks-all-safe-shipping-minister-sonowal-4261910",
+          "summary": "In a post on X, Sonowal said all 21 Indian nationals, along with the entire crew, are safe and accounted for, with no casualties reported.",
+          "summaryFrom": "article",
+          "details": [
+            "In a post on X, Sonowal said all 21 Indian nationals, along with the entire crew, are safe and accounted for, with no casualties reported.",
+            "“We are continuously monitoring the situation and remain in regular contact with the ship management company & concerned authorities to ensure the ongoing security and wellbeing of our seafarers,” he added."
+          ],
+          "readFrom": "The Tribune",
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-11-15/wbh1hroy/Iran",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOVlhTMG9EUVFRUEVkMFZnZnNYdE9XZDJLNzZsZV9IVFpSUEhaejEzRklYZFdmdU9jOU4yX2I2RG9KbXVHWmpIcTR0Q2JYcmFXeElvcU5SZ0FkcjY4SUlJYzRVRkZmZ2o4S05DaGhEbjZrRGU4NTk3RjVId3MxdDdtdVY2OEY2aW1ZLVVEbDJkWTBXM0N1djg2LXpqSDdCRm9xMkx5XzBDZ0xLa1FVSXVyOGh3MkxKQnJGZ2ZnMWozZlBjbmhhRFJKNnhxQ1Robk1BSGJ0Z3QtVdIB2wFBVV95cUxQdDZ4bEpJblFxTUVPa3FDU1lJcXRqaFZiMklBMUVBSnRIX1RBd1pvRVluSE9iNndqRGlXVTduVnd4X1pqamRyX1o0VTlmR2dxcTF6eFNEVVZEZVlDbkxwZy1hSzc0aGNQcFNKLTcyMndBOEtaZlhUUm1vVXh6NmtvaGQ1RXl1aUhjaXpTdjF1WHMtUGp5RUl2T0ZZU280Tng0WkJYMnNiMndGLWpTRXR1d0lxdUpLNm9iakFjTWo5U3FJU0Z2Yzc0aXBpNXI5YkNZMWR6U2lDMERmaTA?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/india/two-ships-carrying-40-indian-seafarers-targeted-in-attacks-in-iraq-yemen-all-safe-shipping-minister/"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/two-ships-carrying-40-indian-seafarers-targeted-in-drone-attacks-all-safe-shipping-minister-sonowal-4261910",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-11-15/wbh1hroy/Iran"
+            }
+          ],
+          "published": "2026-12-21T05:29:39.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: Deccan Herald",
+            "license": "publisher",
+            "pageUrl": "https://www.deccanherald.com/india/two-ships-carrying-40-indian-seafarers-targeted-in-drone-attacks-all-safe-shipping-minister-sonowal-4261910",
+            "query": "(the feed)",
+            "url": "https://cf-images.assettype.com/deccanherald/2026-11-15/wbh1hroy/Iran",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two ships carrying 40 Indian seafarers targeted in drone attacks; all safe: Shipping minister Sonowal”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Rapidise opens Navi Mumbai hub to expand Western India operations",
+          "display": "Rapidise opens Navi Mumbai hub to expand Western India operations",
+          "original": "Rapidise opens Navi Mumbai hub to expand Western India operations",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "electronics.economictimes.indiatimes.com",
+                "title": "Rapidise opens Navi Mumbai hub to expand Western India operations",
+                "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPYzhZZlFHeHZ0R2hCTHotcFg2VlRFNUFTV3kwZS1xa0U3QWhnLW5RdVFsaWI2RWZNNzFBX2RNRER0QjNkSnhTejJnbURmX2ljajV3QWtoS1BwWUMtdXNyMW1kT2k2T1I0S1ZwNS1YNk53R1l6dzBfUUo1elgyREdwUDVQZGZTYzZzT3NFb2tuWGlqSUFLOGhMMFNQVW1OVlJlWFF6R1V2dmFGMXRIdDNSenBBeENYd2ZSYVYyUXhyNU1JRDVrZWxEaVlCYU5ZcXZ2ZkUtQWs0aDdVQU5MamExMk9TVdIB6AFBVV95cUxPZ0VKOTV0dVB0SE9LTE5CMXFGWFBRbTFCR2RNZEotb2ZPREJyU2pIVVQweGtSOE03WVV2OHV4QmRhZ0V2MW1IQUp3ZWxuNjRHWkZCZXgyYV9Bc0tBVl94SmVGWDlHOVptSmVxTjVKTTVTMlJpb0t1MGloZEFxUHhwVmc4TklZc2NoemI1MTRlUlZaUXIxcmFaS0ZsVFBGOEhEZ25ua3RfSGlvbzdmQU83ZE9GcVRfNHQ4LUVSZVBTMHVmWUlSVExhOXRkS3JHNzF4d2IycjlxaUVvajRCa3hqb1k5ZU81N0RH?oc=5",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Machine Maker",
+                "title": "Rapidise Opens Strategic Business Hub in Navi Mumbai",
+                "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWVI2QVlKYXNRMndwcDd2dmdiMzhZSnJDNmF0ZUZTUlpsdzdzTUVwRlpNZ1ZGYW5QMDZNRXUzUGl3MUZQR1NQMzNnM1NtWVVwNkp2dmlXVU1VRXd4Si16Vl9FZFBqQ3U1Z19Ed0Jvc1Qtb0NwVnFjMVZRaVc5RVNuRXdEMXN6VGRGcU9pZEV2OA?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "electronics.economictimes.indiatimes.com · Machine Maker",
+          "sourceNames": [
+            "electronics.economictimes.indiatimes.com",
+            "Machine Maker"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPYzhZZlFHeHZ0R2hCTHotcFg2VlRFNUFTV3kwZS1xa0U3QWhnLW5RdVFsaWI2RWZNNzFBX2RNRER0QjNkSnhTejJnbURmX2ljajV3QWtoS1BwWUMtdXNyMW1kT2k2T1I0S1ZwNS1YNk53R1l6dzBfUUo1elgyREdwUDVQZGZTYzZzT3NFb2tuWGlqSUFLOGhMMFNQVW1OVlJlWFF6R1V2dmFGMXRIdDNSenBBeENYd2ZSYVYyUXhyNU1JRDVrZWxEaVlCYU5ZcXZ2ZkUtQWs0aDdVQU5MamExMk9TVdIB6AFBVV95cUxPZ0VKOTV0dVB0SE9LTE5CMXFGWFBRbTFCR2RNZEotb2ZPREJyU2pIVVQweGtSOE03WVV2OHV4QmRhZ0V2MW1IQUp3ZWxuNjRHWkZCZXgyYV9Bc0tBVl94SmVGWDlHOVptSmVxTjVKTTVTMlJpb0t1MGloZEFxUHhwVmc4TklZc2NoemI1MTRlUlZaUXIxcmFaS0ZsVFBGOEhEZ25ua3RfSGlvbzdmQU83ZE9GcVRfNHQ4LUVSZVBTMHVmWUlSVExhOXRkS3JHNzF4d2IycjlxaUVvajRCa3hqb1k5ZU81N0RH?oc=5",
+          "summary": "The new facility will serve as a strategic business hub to support growth, market expansion and customer engagement across Mumbai and Pune.",
+          "summaryFrom": "article",
+          "details": [
+            "The new facility will serve as a strategic business hub to support growth, market expansion and customer engagement across Mumbai and Pune.",
+            "Located near the Navi Mumbai International Airport and along the Mumbai–Pune highway, the office will strengthen Rapidise’s access to the region’s technology and electronics ecosystem.",
+            "It will bring the company closer to original equipment manufacturers (OEMs), technology enterprises and product companies seeking integrated product engineering, ODM and manufacturing services."
+          ],
+          "readFrom": "Machine Maker",
+          "more": [
+            [
+              "Rapidise, a deep-tech original design manufacturing (ODM) and electronics manufacturing services (EMS) company specialising in intelligent hardware, AI-powered vision systems and connected devices, has expanded its Mumbai presence with a larger office in Navi Mumbai.",
+              "It is expected to support closer engagement with customers, encourage industry collaborations and help the company identify new business opportunities across Western India."
+            ],
+            [
+              "The office was inaugurated by Rapidise CEO Brijesh Kamani and Chief Business Officer Ashish Chinthal.",
+              "The event was attended by guest of honour Santosh Nair, motivational speaker and business coach, who joined the company’s leadership team for the inauguration and extended his best wishes.",
+              "Headquartered in India, Rapidise has a global presence across the United States, the European Union and Japan."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPYzhZZlFHeHZ0R2hCTHotcFg2VlRFNUFTV3kwZS1xa0U3QWhnLW5RdVFsaWI2RWZNNzFBX2RNRER0QjNkSnhTejJnbURmX2ljajV3QWtoS1BwWUMtdXNyMW1kT2k2T1I0S1ZwNS1YNk53R1l6dzBfUUo1elgyREdwUDVQZGZTYzZzT3NFb2tuWGlqSUFLOGhMMFNQVW1OVlJlWFF6R1V2dmFGMXRIdDNSenBBeENYd2ZSYVYyUXhyNU1JRDVrZWxEaVlCYU5ZcXZ2ZkUtQWs0aDdVQU5MamExMk9TVdIB6AFBVV95cUxPZ0VKOTV0dVB0SE9LTE5CMXFGWFBRbTFCR2RNZEotb2ZPREJyU2pIVVQweGtSOE03WVV2OHV4QmRhZ0V2MW1IQUp3ZWxuNjRHWkZCZXgyYV9Bc0tBVl94SmVGWDlHOVptSmVxTjVKTTVTMlJpb0t1MGloZEFxUHhwVmc4TklZc2NoemI1MTRlUlZaUXIxcmFaS0ZsVFBGOEhEZ25ua3RfSGlvbzdmQU83ZE9GcVRfNHQ4LUVSZVBTMHVmWUlSVExhOXRkS3JHNzF4d2IycjlxaUVvajRCa3hqb1k5ZU81N0RH?oc=5",
+              "source": "electronics.economictimes.indiatimes.com",
+              "feedImage": null,
+              "article": "https://electronics.economictimes.indiatimes.com/news/components-hardware/rapidise-opens-navi-mumbai-hub-to-expand-western-india-operations/136911395"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWVI2QVlKYXNRMndwcDd2dmdiMzhZSnJDNmF0ZUZTUlpsdzdzTUVwRlpNZ1ZGYW5QMDZNRXUzUGl3MUZQR1NQMzNnM1NtWVVwNkp2dmlXVU1VRXd4Si16Vl9FZFBqQ3U1Z19Ed0Jvc1Qtb0NwVnFjMVZRaVc5RVNuRXdEMXN6VGRGcU9pZEV2OA?oc=5",
+              "source": "Machine Maker",
+              "feedImage": null,
+              "article": "https://themachinemaker.com/news/rapidise-opens-strategic-business-hub-in-navi-mumbai/"
+            }
+          ],
+          "published": "2026-12-21T06:57:04.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.2,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: electronics.economictimes.indiatimes.com",
+            "license": "publisher",
+            "pageUrl": "https://electronics.economictimes.indiatimes.com/news/components-hardware/rapidise-opens-navi-mumbai-hub-to-expand-western-india-operations/136911395",
+            "query": "(the article)",
+            "url": "https://etimg.etb2bimg.com/thumb/msid-136911395,imgsize-952440,width-1200,height=627,resizemode-75/news/components-hardware/rapidise-opens-navi-mumbai-hub-to-expand-western-india-operations.jpg",
+            "size": "1200×626",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rapidise opens Navi Mumbai hub to expand Western India operations”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Bengaluru: KFC, California Burrito, Bibim Bowl face action over food safety violations",
+          "display": "Bengaluru: KFC, California Burrito, Bibim Bowl face action over food safety violations",
+          "original": "Bengaluru: KFC, California Burrito, Bibim Bowl face action over food safety violations",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The News Minute",
+                "title": "Bengaluru: KFC, California Burrito, Bibim Bowl face action over food safety violations",
+                "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWUlNbHhzZ2pkNFE4OFdWM2pxLWE0RzhLRllTNVR6Y0JfSElRaGFOb3plUVhxN0ZIaFhyYS1rcW9ubElBU0UxY3lDRW83ZjJUYTBqWElpSk9HUnpaNHljSVhhcDd0b1F4WDhKU3I2TmlZZFJFRGQ4eFcxWFY0RW1CdjFPZTJNazF2ZkhZWnVxNF9BNmpRS2pkcF9YTXQ0NnJIdk1PazNqb0d1WmtxdERtUVpCRnAyc0ZadXE2QXNEaWc?oc=5",
+                "owner": "Spunklane Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Business Standard",
+                "title": "California Burrito, KFC face action after Bengaluru food safety drive",
+                "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOLS1yTjBUcXpHSUdaczFXaXBhWFdnaERNVEt6OHRaNWkwdlpSU0VZWllmNTVYNDg4U2doYjF2OVluTTNHWnVoeGJ4dm9PcEw4MDFMc0VFdmJpTkVFbl9ubThGNHNKd3I5TFA4Rm93Skp0ZXJ1MjNUTEVNVWttZ2ptb1pXWHQ2d2RHLTV1dXRWdnZ5TDlxWHFGdzBSeGE0bk9MM2dNckF5MURKZXdQQm9qX0ZCNEV1YVBfRERQY3B3YjZrczZMdzRNV0pyc2Jxd9IB0wFBVV95cUxObzQ2eVlzVENSY08yd3NjTzFoV0pqTTNCRHJHWFltUTd5aWNrZ2tFbFhsZ2lKVFBNb2Y1T25FQndtZk96OHpJSXVzUmgxbXNYYWdTMmpFOUdhLUhrcVlIUlp3d0tiZnR2Xzh1d2U4endFc2dsR0RlZVVHV0dKaUVSNGxTLTRhYmNSQUJlcXBBVUhHdTJ3RGt2UG9ERjhiSUdGZWxKb0FLS2xoeGFsVi1ac1ZHSHRFMGpBNjdMOVhSZVB1LWJWVmtDSEJRcXBSMTljYXNz?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Business Standard states it as fact: “California Burrito, KFC face action after Bengaluru food safety drive”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The News Minute · Business Standard",
+          "sourceNames": [
+            "The News Minute",
+            "Business Standard"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Spunklane Media",
+            "Business Standard Pvt Ltd"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWUlNbHhzZ2pkNFE4OFdWM2pxLWE0RzhLRllTNVR6Y0JfSElRaGFOb3plUVhxN0ZIaFhyYS1rcW9ubElBU0UxY3lDRW83ZjJUYTBqWElpSk9HUnpaNHljSVhhcDd0b1F4WDhKU3I2TmlZZFJFRGQ4eFcxWFY0RW1CdjFPZTJNazF2ZkhZWnVxNF9BNmpRS2pkcF9YTXQ0NnJIdk1PazNqb0d1WmtxdERtUVpCRnAyc0ZadXE2QXNEaWc?oc=5",
+          "summary": "The action followed checks that found cooking oil exceeding permissible contamination limits and lapses in food storage, cleanliness and hygiene.",
+          "summaryFrom": "article",
+          "details": [
+            "The action followed checks that found cooking oil exceeding permissible contamination limits and lapses in food storage, cleanliness and hygiene.",
+            "The Food Safety and Drug Administration (FDA) conducted a special inspection drive across shopping malls and food establishments in the Greater Bengaluru Authority (GBA) limits on December 18 and 19, following directions from Karnataka Health and Family Welfare Minister UT Khader."
+          ],
+          "readFrom": "Business Standard",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWUlNbHhzZ2pkNFE4OFdWM2pxLWE0RzhLRllTNVR6Y0JfSElRaGFOb3plUVhxN0ZIaFhyYS1rcW9ubElBU0UxY3lDRW83ZjJUYTBqWElpSk9HUnpaNHljSVhhcDd0b1F4WDhKU3I2TmlZZFJFRGQ4eFcxWFY0RW1CdjFPZTJNazF2ZkhZWnVxNF9BNmpRS2pkcF9YTXQ0NnJIdk1PazNqb0d1WmtxdERtUVpCRnAyc0ZadXE2QXNEaWc?oc=5",
+              "source": "The News Minute",
+              "feedImage": null,
+              "article": "https://www.thenewsminute.com/karnataka/bengaluru-kfc-california-burrito-bibim-bowl-face-action-over-food-safety-violations"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOLS1yTjBUcXpHSUdaczFXaXBhWFdnaERNVEt6OHRaNWkwdlpSU0VZWllmNTVYNDg4U2doYjF2OVluTTNHWnVoeGJ4dm9PcEw4MDFMc0VFdmJpTkVFbl9ubThGNHNKd3I5TFA4Rm93Skp0ZXJ1MjNUTEVNVWttZ2ptb1pXWHQ2d2RHLTV1dXRWdnZ5TDlxWHFGdzBSeGE0bk9MM2dNckF5MURKZXdQQm9qX0ZCNEV1YVBfRERQY3B3YjZrczZMdzRNV0pyc2Jxd9IB0wFBVV95cUxObzQ2eVlzVENSY08yd3NjTzFoV0pqTTNCRHJHWFltUTd5aWNrZ2tFbFhsZ2lKVFBNb2Y1T25FQndtZk96OHpJSXVzUmgxbXNYYWdTMmpFOUdhLUhrcVlIUlp3d0tiZnR2Xzh1d2U4endFc2dsR0RlZVVHV0dKaUVSNGxTLTRhYmNSQUJlcXBBVUhHdTJ3RGt2UG9ERjhiSUdGZWxKb0FLS2xoeGFsVi1ac1ZHSHRFMGpBNjdMOVhSZVB1LWJWVmtDSEJRcXBSMTljYXNz?oc=5",
+              "source": "Business Standard",
+              "feedImage": null,
+              "article": "https://www.business-standard.com/india-news/california-burrito-kfc-face-action-after-bengaluru-food-safety-drive-126122100170_1.html"
+            }
+          ],
+          "published": "2026-12-21T04:53:55.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.9,
+          "articlePhotoError": "The News Minute: HTTP 403",
+          "photo": {
+            "path": "work/photos/india/photo-india-8.jpg",
+            "credit": "Photo: Business Standard",
+            "license": "publisher",
+            "pageUrl": "https://www.business-standard.com/india-news/california-burrito-kfc-face-action-after-bengaluru-food-safety-drive-126122100170_1.html",
+            "query": "(the article)",
+            "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-09/11/thumb/fitandfill/1200X628/1789105011-8043.jpg",
+            "size": "1200×628",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengaluru: KFC, California Burrito, Bibim Bowl face action over food safety violations”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Newborn Dies After Allegedly Being Given Banned Drugs In UP Doctor",
+          "files": [
+            "data/editions/2026-12-21-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-21-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-21-midday/india/1/slide-3.jpg",
+            "data/editions/2026-12-21-midday/india/1/slide-4.jpg",
+            "data/editions/2026-12-21-midday/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-midday/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-21-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "PM Modi takes ‘naraaz phupha’ jibe at Opposition ahead of Parliament winter session",
+          "files": [
+            "data/editions/2026-12-21-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-21-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-21-midday/india/2/slide-3.jpg",
+            "data/editions/2026-12-21-midday/india/2/slide-4.jpg",
+            "data/editions/2026-12-21-midday/india/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-midday/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-21-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Royal Bengal tigress Nethra dies at Chennai zoo, second tiger loss in a week",
+          "files": [
+            "data/editions/2026-12-21-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-21-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-21-midday/india/3/slide-3.jpg",
+            "data/editions/2026-12-21-midday/india/3/slide-4.jpg",
+            "data/editions/2026-12-21-midday/india/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-midday/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-21-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Sellur’s Remarks On Minister Keerthana Spark Row: TVK Demands Apology, Police Case Filed",
+          "files": [
+            "data/editions/2026-12-21-midday/india/4/slide-1.jpg",
+            "data/editions/2026-12-21-midday/india/4/slide-2.jpg",
+            "data/editions/2026-12-21-midday/india/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-midday/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-midday/india/4/alt.json",
+          "caption": "data/editions/2026-12-21-midday/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Two ships carrying 40 Indian seafarers targeted in drone attacks; all safe: Shipping minister Sonowal",
+          "files": [
+            "data/editions/2026-12-21-midday/india/5/slide-1.jpg",
+            "data/editions/2026-12-21-midday/india/5/slide-2.jpg",
+            "data/editions/2026-12-21-midday/india/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-midday/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-midday/india/5/alt.json",
+          "caption": "data/editions/2026-12-21-midday/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "Rapidise opens Navi Mumbai hub to expand Western India operations",
+          "files": [
+            "data/editions/2026-12-21-midday/india/6/slide-1.jpg",
+            "data/editions/2026-12-21-midday/india/6/slide-2.jpg",
+            "data/editions/2026-12-21-midday/india/6/slide-3.jpg",
+            "data/editions/2026-12-21-midday/india/6/slide-4.jpg",
+            "data/editions/2026-12-21-midday/india/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-midday/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-midday/india/6/alt.json",
+          "caption": "data/editions/2026-12-21-midday/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "Bengaluru: KFC, California Burrito, Bibim Bowl face action over food safety violations",
+          "files": [
+            "data/editions/2026-12-21-midday/india/7/slide-1.jpg",
+            "data/editions/2026-12-21-midday/india/7/slide-2.jpg",
+            "data/editions/2026-12-21-midday/india/7/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-midday/india/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-midday/india/7/alt.json",
+          "caption": "data/editions/2026-12-21-midday/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Malaysias Barisan Nasional party withdraws support for Anwar govt, Cabinet representatives to resign",
+          "display": "Malaysias Barisan Nasional party withdraws support for Anwar govt, Cabinet representatives to resign",
+          "original": "Malaysias Barisan Nasional party withdraws support for Anwar govt, Cabinet representatives to resign",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Tribune",
+                "title": "Malaysias Barisan Nasional party withdraws support for Anwar govt, Cabinet representatives to resign",
+                "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNR2JHa0tjdE5IZUg4RnlIdUhDZTBJU2swajJiNVRPTnk0T0g2MzBBelUzMGE0S3dDRHo0djVLU2tiX2tCanAwZjR6SkJzajdMU0RFMUZPSmN0YjNiMGhYY2k0RFExLW56bGhWeTQ4YUFaeTBjMkphUWFoaUlRRE5OZ3dqN01wdWJ5RmNoX3NHbXRwekhiWHF0VGFJTU5laW4yUmNRZUJaYXZrT3h5T1VsVVAyc0EzSHg2VFl3Qm0yOXE2Wm5RVzRJUlRDR1oxenRpakFEaFN3ONIB2wFBVV95cUxOWEFkRFpGUEFxT0tDT09ZX2h2VTI2RWEzQUVYTEJ0bC1tc2FMY2w2eVg2M01UU081a1N2MEJZTnNPZm0zSE45Mnl4NUJMMjhXQ0lrem80UFl3TzFzelVlbWh2T05OVmxDb2xnY1kzcFpycHZoN2N4aVJrSHZybVpxaWxXaTYyb2NEX0IxNzlXdHVQeVZBSVZHMDl1blVYTktUMUtnU0ZGZDg1cGxSTXhiUjZnUjExQnZfZ2tIWUh0QVBvSDhwMXRXTWVwdnpIMnJ2SkZqZVFZVlhVbjg?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Malaysia’s Barisan Nasional quits PM Anwar’s government",
+                "link": "https://www.scmp.com/week-asia/politics/article/3378790/malaysias-barisan-nasional-quits-pm-anwars-government",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "South China Morning Post · The Tribune",
+          "sourceNames": [
+            "South China Morning Post",
+            "The Tribune"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Alibaba Group",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "HK",
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "DrZahidHamidi",
+              "url": "https://x.com/DrZahidHamidi/status/2134820665572433945",
+              "page": "The Tribune",
+              "whose": "other"
+            }
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNR2JHa0tjdE5IZUg4RnlIdUhDZTBJU2swajJiNVRPTnk0T0g2MzBBelUzMGE0S3dDRHo0djVLU2tiX2tCanAwZjR6SkJzajdMU0RFMUZPSmN0YjNiMGhYY2k0RFExLW56bGhWeTQ4YUFaeTBjMkphUWFoaUlRRE5OZ3dqN01wdWJ5RmNoX3NHbXRwekhiWHF0VGFJTU5laW4yUmNRZUJaYXZrT3h5T1VsVVAyc0EzSHg2VFl3Qm0yOXE2Wm5RVzRJUlRDR1oxenRpakFEaFN3ONIB2wFBVV95cUxOWEFkRFpGUEFxT0tDT09ZX2h2VTI2RWEzQUVYTEJ0bC1tc2FMY2w2eVg2M01UU081a1N2MEJZTnNPZm0zSE45Mnl4NUJMMjhXQ0lrem80UFl3TzFzelVlbWh2T05OVmxDb2xnY1kzcFpycHZoN2N4aVJrSHZybVpxaWxXaTYyb2NEX0IxNzlXdHVQeVZBSVZHMDl1blVYTktUMUtnU0ZGZDg1cGxSTXhiUjZnUjExQnZfZ2tIWUh0QVBvSDhwMXRXTWVwdnpIMnJ2SkZqZVFZVlhVbjg?oc=5",
+          "summary": "Malaysia’s Umno-led Barisan Nasional (BN) coalition announced on Monday that it was withdrawing support from Prime Minister Anwar Ibrahim’s government, with all its ministers and deputy ministers set to resign their cabinet positions.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Malaysia’s Umno-led Barisan Nasional (BN) coalition announced on Monday that it was withdrawing support from Prime Minister Anwar Ibrahim’s government, with all its ministers and deputy ministers set to resign their cabinet positions.",
+            "BN chairman Ahmad Zahid Hamidi said the decision followed a mandate from the United Malays National Organisation's (UMNO) supreme council and consensus among BN component party leaders, with all BN ministers and deputy ministers agreeing to step down in consultation with him."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "Anwar's office had not yet issued a formal response at the time of reporting.",
+              "With 30 MPs, BN's exit lowers the ruling coalition's core headcount from a reported 149 MPs to 119 (still above a simple majority in the 222-seat Dewan Rakyat).",
+              "If GPS's 23 MPs were also to pull out, that baseline tally would drop to 96, short of the majority threshold."
+            ],
+            [
+              "Even when factoring in six Bersatu MPs and Muda's Syed Saddiq Syed Abdul Rahman--who signed a confidence-and-supply agreement with Anwar in October--the count would reach only 103 without both BN and GPS, leaving the administration below a simple majority unless other allies hold firm.",
+              "GPS last formally reiterated its backing on December 17, when information chief Abdul Karim Rahman Hamzah stated that the coalition intended to remain with the unity government until the end of its term."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.scmp.com/week-asia/politics/article/3378790/malaysias-barisan-nasional-quits-pm-anwars-government",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/21/d43e8ebf-5054-4c20-859b-425ee03d99af_4162a3cb.jpg?itok=m2IzJSUT&v=1797820646"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNR2JHa0tjdE5IZUg4RnlIdUhDZTBJU2swajJiNVRPTnk0T0g2MzBBelUzMGE0S3dDRHo0djVLU2tiX2tCanAwZjR6SkJzajdMU0RFMUZPSmN0YjNiMGhYY2k0RFExLW56bGhWeTQ4YUFaeTBjMkphUWFoaUlRRE5OZ3dqN01wdWJ5RmNoX3NHbXRwekhiWHF0VGFJTU5laW4yUmNRZUJaYXZrT3h5T1VsVVAyc0EzSHg2VFl3Qm0yOXE2Wm5RVzRJUlRDR1oxenRpakFEaFN3ONIB2wFBVV95cUxOWEFkRFpGUEFxT0tDT09ZX2h2VTI2RWEzQUVYTEJ0bC1tc2FMY2w2eVg2M01UU081a1N2MEJZTnNPZm0zSE45Mnl4NUJMMjhXQ0lrem80UFl3TzFzelVlbWh2T05OVmxDb2xnY1kzcFpycHZoN2N4aVJrSHZybVpxaWxXaTYyb2NEX0IxNzlXdHVQeVZBSVZHMDl1blVYTktUMUtnU0ZGZDg1cGxSTXhiUjZnUjExQnZfZ2tIWUh0QVBvSDhwMXRXTWVwdnpIMnJ2SkZqZVFZVlhVbjg?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/world/malaysias-barisan-nasional-party-withdraws-support-for-anwar-govt-cabinet-representatives-to-resign/"
+            }
+          ],
+          "published": "2026-12-21T04:42:15.000Z",
+          "topic": "india",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.3,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/week-asia/politics/article/3378790/malaysias-barisan-nasional-quits-pm-anwars-government",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/21/d43e8ebf-5054-4c20-859b-425ee03d99af_4162a3cb.jpg?itok=m2IzJSUT&v=1797820646",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Malaysias Barisan Nasional party withdraws support for Anwar govt, Cabinet representatives to resign”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Malaysias Barisan Nasional party withdraws support for Anwar govt, Cabinet representatives to resign",
+          "files": [
+            "data/editions/2026-12-21-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-21-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-21-midday/world/1/slide-3.jpg",
+            "data/editions/2026-12-21-midday/world/1/slide-4.jpg",
+            "data/editions/2026-12-21-midday/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-midday/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-21-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Green and Melie Kerr hammer Bangladesh to give New Zealand ODI series",
+          "display": "Green and Melie Kerr hammer Bangladesh to give New Zealand ODI series",
+          "original": "Green and Melie Kerr hammer Bangladesh to give New Zealand ODI series",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "ESPNcricinfo",
+                "title": "Green and Melie Kerr hammer Bangladesh to give New Zealand ODI series",
+                "link": "https://www.cricinfo.com/ci/content/story/1567875.html?ex_cid=OTC-RSS",
+                "owner": "The Walt Disney Company (ESPN)",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ESPNcricinfo",
+          "sourceNames": [
+            "ESPNcricinfo"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "The Walt Disney Company (ESPN)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "US"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.cricinfo.com/ci/content/story/1567875.html?ex_cid=OTC-RSS",
+          "summary": "Bangladesh were never in the contest in the second ODI, putting up just 194 for 9 and then seeing the total being overhauled with 73 balls left in the 46-overs-a-side game",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Bangladesh were never in the contest in the second ODI, putting up just 194 for 9 and then seeing the total being overhauled with 73 balls left in the 46-overs-a-side game"
+          ],
+          "feedImage": "http://p.imgci.com/db/PICTURES/CMS/427000/427016.jpg",
+          "sources": [
+            {
+              "link": "https://www.cricinfo.com/ci/content/story/1567875.html?ex_cid=OTC-RSS",
+              "source": "ESPNcricinfo",
+              "feedImage": "http://p.imgci.com/db/PICTURES/CMS/427000/427016.jpg"
+            }
+          ],
+          "published": "2026-12-21T06:56:13.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 6.6,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: ESPNcricinfo",
+            "license": "publisher",
+            "pageUrl": "https://www.cricinfo.com/ci/content/story/1567875.html?ex_cid=OTC-RSS",
+            "query": "(the feed)",
+            "url": "http://p.imgci.com/db/PICTURES/CMS/427000/427016.jpg",
+            "size": "1400×1713",
+            "edge": 1713,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Green and Melie Kerr hammer Bangladesh to give New Zealand ODI series”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Green and Melie Kerr hammer Bangladesh to give New Zealand ODI series",
+          "files": [
+            "data/editions/2026-12-21-midday/sports/1/slide-1.jpg",
+            "data/editions/2026-12-21-midday/sports/1/slide-2.jpg",
+            "data/editions/2026-12-21-midday/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-midday/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-midday/sports/1/alt.json",
+          "caption": "data/editions/2026-12-21-midday/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "The Chainsmokers' Drew Taggart hit on head by unauthorised drone during Gurugram concert, organisers apologise and launch investigation",
+          "display": "The Chainsmokers' Drew Taggart hit on head by unauthorised drone during Gurugram concert, organisers apologise and launch investigation",
+          "original": "The Chainsmokers' Drew Taggart hit on head by unauthorised drone during Gurugram concert, organisers apologise and launch investigation",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "The Chainsmokers' Drew Taggart hit on head by unauthorised drone during Gurugram concert, organisers apologise and launch investigation",
+                "link": "https://www.hindustantimes.com/entertainment/music/the-chainsmokers-drew-taggart-hit-on-head-by-unauthorised-drone-during-gurugram-concert-organisers-apologise-and-launch-investigation-101797819782096.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "The Chainsmokers’ Drew Taggart gets hit in the face during the Gurugram concert with an aerial drone",
+                "link": "https://timesofindia.indiatimes.com/entertainment/english/music/news/the-chainsmokers-lead-drew-taggart-calls-out-organisers-after-getting-hit-in-the-face-by-an-aerial-drone-i-cannot-believe-that-just-happened/articleshow/136908750.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Times of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "instagram",
+              "by": "",
+              "url": "https://www.instagram.com/reel/DhJ9w6ZzWy0/",
+              "page": "Hindustan Times",
+              "whose": "other"
+            },
+            {
+              "on": "instagram",
+              "by": "",
+              "url": "https://www.instagram.com/p/DhKDGUvyv1N/",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.hindustantimes.com/entertainment/music/the-chainsmokers-drew-taggart-hit-on-head-by-unauthorised-drone-during-gurugram-concert-organisers-apologise-and-launch-investigation-101797819782096.html",
+          "summary": "An unauthorised drone struck Drew Taggart on the head during The Chainsmokers’ performance at Gurugram’s Indian Sneaker Festival.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "An unauthorised drone struck Drew Taggart on the head during The Chainsmokers’ performance at Gurugram’s Indian Sneaker Festival.",
+            "The singer was visibly caught off guard, and his frustration soon spilled over as he questioned how such a thing could happen at a live concert.",
+            "He did return to the performance, but not before giving the organisers a piece of his mind."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "A video from the concert shows it striking the back of his head as he sings.",
+              "He appears caught off guard but carries on for a few seconds before asking the audience, “Was that a drone?”.",
+              "Once the song was over, he addressed the crowd, thanking them for their energy before turning his attention to the festival organisers and expressing his anger over the incident."
+            ],
+            [
+              "Drew later admitted that the collision had thrown him off and that he needed a moment before getting back into the set.",
+              "The Chainsmokers also shared the clip on Instagram, choosing to make light of the unexpected interruption.",
+              "\"It's not a proper tour without a little crash out,\" the duo captioned the video."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/logo/Drew_Taggart_1797820522946_j7Pv_1797820523052_7XgF_24a58843-4cb3-4bbc-9725-35ea5d4ce6f2_WO1V.png",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/entertainment/music/the-chainsmokers-drew-taggart-hit-on-head-by-unauthorised-drone-during-gurugram-concert-organisers-apologise-and-launch-investigation-101797819782096.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/logo/Drew_Taggart_1797820522946_j7Pv_1797820523052_7XgF_24a58843-4cb3-4bbc-9725-35ea5d4ce6f2_WO1V.png"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/entertainment/english/music/news/the-chainsmokers-lead-drew-taggart-calls-out-organisers-after-getting-hit-in-the-face-by-an-aerial-drone-i-cannot-believe-that-just-happened/articleshow/136908750.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136908872,imgsize-59696.cms"
+            }
+          ],
+          "published": "2026-12-21T03:08:18.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 7.35,
+          "photo": {
+            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/english/music/news/the-chainsmokers-lead-drew-taggart-calls-out-organisers-after-getting-hit-in-the-face-by-an-aerial-drone-i-cannot-believe-that-just-happened/articleshow/136908750.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136908872,imgsize-59696.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “The Chainsmokers' Drew Taggart hit on head by unauthorised drone during Gurugram concert, organisers apologise and launch investigation”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "The Chainsmokers' Drew Taggart hit on head by unauthorised drone during Gurugram concert, organisers apologise and launch investigation",
+          "files": [
+            "data/editions/2026-12-21-midday/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-21-midday/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-21-midday/entertainment/1/slide-3.jpg",
+            "data/editions/2026-12-21-midday/entertainment/1/slide-4.jpg",
+            "data/editions/2026-12-21-midday/entertainment/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-midday/entertainment/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-midday/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-21-midday/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "Wendy Schmidt went from journalism to building an ocean research institute",
+          "display": "Wendy Schmidt went from journalism to building an ocean research institute",
+          "original": "Wendy Schmidt went from journalism to building an ocean research institute",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Wendy Schmidt went from journalism to building an ocean research institute",
+                "link": "https://timesofindia.indiatimes.com/technology/tech-news/googles-former-ceo-eric-schmidts-wife-wendy-schmidt-started-as-a-journalist-she-later-built-an-ocean-research-institute-that-gives-scientists-access-to-a-research-vessel/articleshow/136912722.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India",
+          "sourceNames": [
+            "Times of India"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/technology/tech-news/googles-former-ceo-eric-schmidts-wife-wendy-schmidt-started-as-a-journalist-she-later-built-an-ocean-research-institute-that-gives-scientists-access-to-a-research-vessel/articleshow/136912722.cms",
+          "summary": "Wendy Schmidt, wife of former Google CEO Eric Schmidt, began her professional career as a journalist before moving into marketing, design and philanthropy.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Wendy Schmidt, wife of former Google CEO Eric Schmidt, began her professional career as a journalist before moving into marketing, design and philanthropy."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://static.toiimg.com/photo/msid-136912867,imgsize-606971.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/technology/tech-news/googles-former-ceo-eric-schmidts-wife-wendy-schmidt-started-as-a-journalist-she-later-built-an-ocean-research-institute-that-gives-scientists-access-to-a-research-vessel/articleshow/136912722.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136912867,imgsize-606971.cms"
+            }
+          ],
+          "published": "2026-12-21T06:23:11.000Z",
+          "topic": "tech",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.45,
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/technology/tech-news/googles-former-ceo-eric-schmidts-wife-wendy-schmidt-started-as-a-journalist-she-later-built-an-ocean-research-institute-that-gives-scientists-access-to-a-research-vessel/articleshow/136912722.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136912867,imgsize-606971.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Wendy Schmidt went from journalism to building an ocean research institute”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "Wendy Schmidt went from journalism to building an ocean research institute",
+          "files": [
+            "data/editions/2026-12-21-midday/science/1/slide-1.jpg",
+            "data/editions/2026-12-21-midday/science/1/slide-2.jpg",
+            "data/editions/2026-12-21-midday/science/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-midday/science/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-midday/science/1/alt.json",
+          "caption": "data/editions/2026-12-21-midday/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Newborn Dies After Allegedly Being Given Ban…\" — The headline keeps this as somebody’s account; India Today states it as fact: “UP infant dies after being given banned drugs, doctor booked for culpable homicide”.",
+    "INDIA: \"Sellur’s Remarks On Minister Keerthana Spark…\" — The headline keeps this as somebody’s account; The News Minute states it as fact: “Ex-AIADMK minister Sellur Raju booked over sexist remarks on TN Minister Keerthana”.",
+    "INDIA: \"Two ships carrying 40 Indian seafarers targe…\" — The headline states this as fact; The Tribune reports it as somebody’s claim: “Two ships carrying 40 Indian seafarers targeted in attacks in Iraq, Yemen; all safe: Shipping Minister”.",
+    "INDIA: \"Bengaluru: KFC, California Burrito, Bibim Bo…\" — The headline keeps this as somebody’s account; Business Standard states it as fact: “California Burrito, KFC face action after Bengaluru food safety drive”.",
+    "SPORTS: \"Green and Melie Kerr hammer Bangladesh to gi…\" has only ONE newsroom behind it.",
+    "SCIENCE & HEALTH: \"Wendy Schmidt went from journalism to buildi…\" has only ONE newsroom behind it.",
+    "Feeds that failed: reuters-world: HTTP 429; gnews-sports: HTTP 429",
+    "11 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
