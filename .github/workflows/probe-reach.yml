@@ -1,0 +1,56 @@
+name: Probe Agent Reach
+
+# The owner, 2026-12-21, of Agent Reach (an open-source tool that lets an
+# agent read X, Reddit, YouTube and the web without paid keys): "Go ahead".
+# A trial for one job only: finding people's own video of the stories we
+# already carry, for the Reels. This first probe installs it, says what it
+# can do, and asks YouTube (no login) for one of today's stories. It is
+# given no secret and may not write to the repository: a tool from outside
+# runs here with nothing of ours to reach.
+#
+# Touch .github/probe-reach-now and push, or run it by hand.
+
+on:
+  push:
+    paths: ['.github/probe-reach-now']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install it
+        continue-on-error: true
+        run: |
+          python -m pip install --upgrade pip >/dev/null
+          pip install agent-reach 2>&1 | tail -3 || true
+          command -v agent-reach || pip install "git+https://github.com/Panniantong/Agent-Reach.git" 2>&1 | tail -3
+          command -v agent-reach && echo "installed: $(pip show agent-reach 2>/dev/null | grep -E '^(Name|Version)')"
+      - name: What it can do
+        continue-on-error: true
+        run: |
+          agent-reach --help 2>&1 | head -80
+          echo ----- doctor
+          agent-reach doctor 2>&1 | head -60 || true
+      - name: Ask YouTube for one of today's stories (no login)
+        continue-on-error: true
+        run: |
+          for q in "Chainsmokers drone Gurugram concert" "Barisan Nasional quits Anwar government"; do
+            echo "===== $q"
+            agent-reach search youtube "$q" 2>&1 | head -30 || true
+            agent-reach youtube search "$q" 2>&1 | head -30 || true
+          done
+      - name: What it says about X and Reddit logins
+        continue-on-error: true
+        run: |
+          agent-reach setup --help 2>&1 | head -40 || true
+          agent-reach configure --help 2>&1 | head -40 || true
+          pip show -f agent-reach 2>/dev/null | grep -iE "readme|skill|\.md" | head -10
+          f=$(python -c "import importlib.util,os;s=importlib.util.find_spec('agent_reach');print(os.path.dirname(s.origin) if s else '')" 2>/dev/null); [ -n "$f" ] && grep -rhoiE "(cookie|auth_token|ct0|ban|suspend|rate.limit)[^\"']{0,120}" "$f" 2>/dev/null | sort -u | head -30
