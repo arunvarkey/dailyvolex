@@ -2936,6 +2936,18 @@ is built, tested when it is, and written up here when it lands.
     went up in front of the word. Each measured on forty days of pictures
     first — the new reading caught that one and nothing else.
 
+79. **Two pictures made into one, seen by their join (2026-12-21).** Four
+    of the five pictures in the Gurugram fire's Reel were two video stills
+    set side by side by the newsrooms that put them up; their addresses say
+    nothing of it. So each picture is asked, as a small grey image, whether
+    one column in its middle third changes sharply on nearly every row —
+    far more than anywhere else in it (lib/motion.mjs, splitOf). Frames of a
+    finished Reel could not measure it — its zooms and wipes make joins of
+    their own — so the line is drawn strictly (12 times the picture's usual
+    change, on nine rows in ten), every picture's score is written in the
+    builder's log, and the line is to be drawn again from what the logs
+    show. Until then the frame check still catches what it misses.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -10933,5 +10933,23 @@ ok('and the word above the headline follows the desk',
     && !isGenericName('https://example.com/2026/12/20261221_clat-protest-delhi.jpg'));
 }
 
+/* 2026-12-21: four of the Gurugram fire Reel's five pictures were two video stills set side by side. */
+{
+  const { splitOf, isSplit } = await import('./lib/motion.mjs');
+  const w = 160, h = 120;
+  const make = fn => { const g = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) g[y * w + x] = Math.max(0, Math.min(255, Math.round(fn(x, y)))); return g; };
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // Two scenes, joined at the middle: a smoky facade, and a tower against the sky.
+  const joined = make((x, y) => x < 80 ? 90 + 25 * Math.sin(y / 6) + 10 * Math.sin(x / 9) : 170 + 30 * Math.sin(y / 11 + 1) - x / 8);
+  // One scene with a tower whose edge runs part of the height.
+  const one = make((x, y) => (x > 70 && y > 40 ? 80 : 160) + 10 * Math.sin(x / 7) * Math.sin(y / 5));
+  // A busy photograph — a crowd — with a strong edge down the middle: busy everywhere, so no one column stands out.
+  const busy = make((x, y) => (x < 80 ? 100 : 140) + 90 * (rnd() - 0.5));
+  const a = splitOf(joined, w, h), b = splitOf(one, w, h), c = splitOf(busy, w, h);
+  ok('two pictures set side by side are seen as one made of two; a photograph with an edge in it is not',
+    isSplit(a) && Math.abs(a.at - 0.5) < 0.02 && !isSplit(b) && !isSplit(c) && splitOf(null, w, h) === null,
+    JSON.stringify({ a, b, c }));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

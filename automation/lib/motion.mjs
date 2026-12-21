@@ -421,6 +421,35 @@ export function samePhoto(a, b) {
   const pairs = [[a.hash, b.hash], [a.middle, b.middle], [a.hash, b.middle], [a.middle, b.hash]].filter(([x, y]) => x && y);
   return pairs.some(([x, y]) => hamming(x, y) <= SAME_PHOTO);
 }
+/* Two photographs set side by side and put up as one — a newsroom's way with
+   two video stills (the Gurugram fire's Reel, 21 December: four of its five
+   pictures). Asked of the picture as a small grey image, row by row: a column
+   in the middle third where the picture changes sharply on nearly every row,
+   far more than it changes anywhere else, is the join. An edge in a
+   photograph — a tower against the sky — rarely runs the whole height, and
+   a photograph full of edges is not marked out by one. Strict, because a
+   picture passed over is a picture lost: each score is written in the log,
+   and the line is drawn again from what the log shows. */
+export const SPLIT = { score: 12, strong: 0.9, from: 0.3, to: 0.7 };
+export function splitOf(gray, w, h) {
+  if (!gray || gray.length < w * h || w < 8 || h < 8) return null;
+  const cols = [];
+  for (let c = 0; c < w - 1; c++) {
+    let sum = 0, strong = 0;
+    for (let y = 0; y < h; y++) { const d = Math.abs(gray[y * w + c] - gray[y * w + c + 1]); sum += d; if (d > 20) strong++; }
+    cols.push({ at: (c + 1) / w, mean: sum / h, strong: strong / h });
+  }
+  const sorted = cols.map(x => x.mean).sort((a, b) => a - b);
+  const median = Math.max(1, sorted[Math.floor(sorted.length / 2)]);
+  let best = null;
+  for (const x of cols.slice(Math.floor(w * SPLIT.from), Math.ceil(w * SPLIT.to))) {
+    const score = x.mean / median;
+    if (!best || score > best.score) best = { at: +x.at.toFixed(2), score: +score.toFixed(1), strong: +x.strong.toFixed(2) };
+  }
+  return best;
+}
+export const isSplit = s => !!s && s.score >= SPLIT.score && s.strong >= SPLIT.strong;
+
 export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
   const kept = [];
   for (const p of found) {
