@@ -413,9 +413,9 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .today-vflags{font-size:.6rem;color:var(--ui-muted);margin-top:.15rem}
 .today-vflags .on{color:var(--tp);font-weight:700}
 .today-vflags .ld{color:var(--warn);font-weight:700}
-.today-desk{font-family:var(--font-head);font-size:.95rem;font-weight:600;color:var(--ui-strong);
+.today-desk,.tc-desk{font-family:var(--font-head);font-size:.95rem;font-weight:600;color:var(--ui-strong);
   margin:.7rem 0 .1rem;display:flex;align-items:baseline;gap:.5rem}
-.today-desk span{font-family:inherit;font-size:.66rem;font-weight:500;color:var(--ui-muted)}
+.today-desk span,.tc-desk span{font-family:inherit;font-size:.66rem;font-weight:500;color:var(--ui-muted)}
 /* One row per post: its picture, what it is about, its headline, and
    whether it has gone out. Tapping the row opens it; the circle on the right
    ticks it for posting with others. */
@@ -999,8 +999,8 @@ aside > *, .right-panel > * { flex-shrink:0 }
   .today-vwho{font-size:.82rem}
   .today-vsaid{font-size:1.02rem;line-height:1.42;margin-top:.2rem}
   .today-vflags{font-size:.78rem;margin-top:.25rem}
-  .today-desk{font-size:1.45rem;margin:1.2rem 0 .2rem}
-  .today-desk span{font-size:.86rem}
+  .today-desk,.tc-desk{font-size:1.45rem;margin:1.2rem 0 .2rem}
+  .today-desk span,.tc-desk span{font-size:.86rem}
   .today-cap{font-size:.98rem;line-height:1.6;max-height:260px;color:var(--ui-text);
     padding:.8rem .85rem;border-radius:12px}
   .today-btn{font-size:1.08rem;padding:1rem;border-radius:12px}
@@ -1742,7 +1742,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-21-c'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-21-d'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6287,7 +6287,7 @@ async function loadToday() {
     if (!drafts.length && !heard.length && !trouble.length) return '';
     const where = d => Object.keys(d.targets || {}).map(k => ({ instagram: 'Instagram', facebook: 'Facebook', threads: 'Threads' })[k] || k).join(', ');
     return `<section class="today-comments" aria-label="Comments">
-      ${drafts.length ? `<h3 class="today-desk">Comments to post<span>${drafts.length} for you to read</span></h3>
+      ${drafts.length ? `<h3 class="tc-desk">Comments to post<span>${drafts.length} for you to read</span></h3>
       ${drafts.map(d => `<div class="tc-card" data-cid="${esc(d.id)}">
           <p class="tc-kind">${esc(COMMENT_KIND[d.kind] || 'A comment')} · under “${esc(String(d.on?.title || d.on?.post || '').slice(0, 80))}”</p>
           ${d.replyTo ? `<p class="tc-them">Someone wrote: “${esc(d.replyTo.text || '')}”</p>` : ''}
