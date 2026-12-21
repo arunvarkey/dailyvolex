@@ -1550,7 +1550,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “AAP names new Tarn Taran candidate mins after its original candidate joins Cong”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “AAP names new Tarn Taran candidate mins after its original candidate joins Cong”. The card carries the photograph published with the report.",
+          "withdrawn": "party politics: a candidate swapped after a defection"
         },
         {
           "headline": "US Court Upholds $1.7 Billion Bond Order Against Zoho Co-Founder Sridhar Vembu In Divorce Dispute",
@@ -1620,17 +1621,17 @@
           "passOn": true,
           "link": "https://www.news18.com/india/us-court-upholds-1-7-billion-bond-order-against-zoho-co-founder-sridhar-vembu-ws-l-10477285.html",
           "summary": "A California appellate court upheld a $1.7 billion bond order and a receiver appointment against Vembu in his divorce from Pramila Srinivasan.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "A California appellate court upheld a $1.7 billion bond order and a receiver appointment against Vembu in his divorce from Pramila Srinivasan.",
-            "According to a report by Bar and Bench, a three-judge bench of the California appellate court found sufficient grounds to support the lower court’s decision, citing concerns over the transfer and restructuring of business assets.",
             "The ruling arose from five appeals challenging an April 2025 order passed by the Alameda County Superior Court."
           ],
           "readFrom": "News18",
           "more": [
             [
-              "The lower court had directed Vembu to furnish the bond and appointed a receiver over the assets of Zoho Technologies Corporation and T&V Holdings Inc.",
-              "The appellate court noted that Vembu’s longtime business partner, Tony Thomas, had described him as the “ultimate authority\" in decision-making at the companies since 2000.",
+              "The lower court had directed Vembu to furnish the bond and appointed a receiver over the assets of Zoho Technologies Corporation and T&V Holdings Inc."
+            ],
+            [
               "The court also referred to the removal of Srinivasan as a director of both companies after she sought their financial records."
             ]
           ],
@@ -1653,26 +1654,23 @@
           "tier": "notable",
           "score": 9,
           "addedAt": "2026-12-21T13:33:32.650Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-10.jpg",
-            "credit": "Photo: News18",
-            "license": "publisher",
-            "pageUrl": "https://www.news18.com/india/us-court-upholds-1-7-billion-bond-order-against-zoho-co-founder-sridhar-vembu-ws-l-10477285.html",
-            "query": "(the feed)",
-            "url": "https://images.news18.com/ibnlive/uploads/2026/12/Sridhar-Vembu-2026-12-e3fa92427671747b36b64ab49bab38a8-1200x800.jpg",
-            "size": "1200×800",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “US Court Upholds $1.7 Billion Bond Order Against Zoho Co-Founder Sridhar Vembu In Divorce Dispute”. The card carries the photograph published with the report."
+          "backdrop": "chart",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “US Court Upholds $1.7 Billion Bond Order Against Zoho Co-Founder Sridhar Vembu In Divorce Dispute”.",
+          "photoPassed": [
+            "https://www.news18.com/india/us-court-upholds-1-7-billion-bond-order-against-zoho-co-founder-sridhar-vembu-ws-l-10477285.html"
+          ],
+          "articlePhotoError": "News18: fetch failed; The News Minute: fetch failed",
+          "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
+          "revised": 3,
+          "ours": "A California appeals court upheld a $1.7 billion bond order against Zoho co-founder Sridhar Vembu in his divorce case."
         },
         {
-          "headline": "AI 171 crash report to be made public after probe: Centre",
-          "display": "AI 171 crash report to be made public after probe: Centre",
-          "original": "AI 171 crash report to be made public after probe: Centre",
+          "headline": "AI-171 crash: Govt gives no timeline for final probe report, eight families yet to get interim relief",
+          "display": "AI-171 crash: Govt gives no timeline for final probe report, eight families yet to get interim relief",
+          "original": "AI-171 crash: Govt gives no timeline for final probe report, eight families yet to get interim relief",
           "truncated": false,
           "lostAttribution": false,
           "usable": true,
@@ -1687,7 +1685,7 @@
                 "owner": "The Hindu Group (family-held)",
                 "funding": "commercial",
                 "country": "IN",
-                "used": true,
+                "used": false,
                 "republisher": false,
                 "loaded": [],
                 "claim": true
@@ -1699,19 +1697,19 @@
                 "owner": "The Tribune Trust",
                 "funding": "trust",
                 "country": "IN",
-                "used": false,
+                "used": true,
                 "republisher": false,
                 "loaded": [],
                 "claim": false
               }
             ],
             "notes": [
-              "The headline keeps this as somebody’s account; The Tribune states it as fact: “AI-171 crash: Govt gives no timeline for final probe report, eight families yet to get interim relief”."
+              "The headline states this as fact; The Hindu reports it as somebody’s claim: “AI 171 crash report to be made public after probe: Centre”."
             ]
           },
           "conflicts": [],
           "followsUp": null,
-          "source": "The Hindu · The Tribune",
+          "source": "The Tribune",
           "sourceNames": [
             "The Hindu",
             "The Tribune"
@@ -1739,9 +1737,9 @@
             "those in power, questioned"
           ],
           "beatPick": true,
-          "link": "https://www.thehindu.com/news/national/ai-171-crash-report-to-be-made-public-after-probe-centre/article71840897.ece",
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRndWZUs4V2tpVmRpb0xwWVVxcEZTZTJjb2wwM05yU2xya3FXcDZSTmlQNEV1RGcyeFgyVGZfWVFXVGtCRmpzRGlIei1fWFEya1NTU3lyUERTSEhrSkx4NjlkamRQVVRta1FXMXVoMk9JRjRMall0eDdXYnFrYm5lcjJ4SE1MRG1EV1hlQlZYOTJaMU1mX2pNc09uVDdOcmVRVDEwdXl3VEszQnZrYzVkeTVhdE9qb2pPMGdtT1ZZUGstMTl4UzRraGswWGhndC04U1Z0dV91QdIB2wFBVV95cUxQcjNqMlR1bDFuZXlxd3VqM1ZLUGhlQlBnRnViREpzcUl1a1UwOGFwTVJqcVlRVVk2djh2YnNieWFrNk4zcjlTblU3d19XdUhJSDJCc1FXd2JxTGw2VHdtUDdoZ0NmT3VmQVUySjh6T0dieWtXN1NYVWpreFpveEdOcTBfSU1Cc3g5VXNPVnF6MmQ4UVY3eWx2eUFzOTBXMEc5dzdFOUVtQzdYbjc5anlHTC0tMHFneUFpOTJLb3lWQV9peGFqVVgwRVpJODdUVmRmbXZNekp2NWdkdDg?oc=5",
           "summary": "Earlier, the Supreme Court had ordered a sealed copy of the final investigation report and set a timeline of January for completing it",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
             "Earlier, the Supreme Court had ordered a sealed copy of the final investigation report and set a timeline of January for completing it",
             "The reply was offered by Minister of State Muralidhar Mohol in Rajya Sabha on Monday (December 21, 2026) in response to a question from CPM MP A.A. Rahim seeking the reasons for delay in publishing the final investigation report."
@@ -1766,21 +1764,19 @@
           "tier": "notable",
           "score": 8.8,
           "addedAt": "2026-12-21T13:33:32.650Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-11.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/national/ai-171-crash-report-to-be-made-public-after-probe-centre/article71840897.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/gptay5/article71840891.ece/alternates/LANDSCAPE_1200/PTI12_31_2025_000329B.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “AI 171 crash report to be made public after probe: Centre”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “AI-171 crash: Govt gives no timeline for final probe report, eight families yet to get interim relief”.",
+          "photoPassed": [
+            "https://www.thehindu.com/news/national/ai-171-crash-report-to-be-made-public-after-probe-centre/article71840897.ece"
+          ],
+          "articlePhotoError": "The Hindu: fetch failed; The Tribune: fetch failed",
+          "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
+          "revised": 3,
+          "more": [],
+          "ours": "The Centre told the Rajya Sabha the final report on the AI-171 crash will be made public after the probe, but gave no timeline for it."
         },
         {
           "headline": "Keralam Congress MLA says will surrender JNU PhD, return 5-year stipend if plagiarism proved amid allegations from opposition",
@@ -1890,7 +1886,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Keralam Congress MLA says will surrender JNU PhD, return 5-year stipend if plagiarism proved amid allegations from opposition”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Keralam Congress MLA says will surrender JNU PhD, return 5-year stipend if plagiarism proved amid allegations from opposition”.",
+          "withdrawn": "a politician's row over a thesis, and his offer: talk"
         },
         {
           "headline": "IFL 2026-27: FC Bengaluru United hope to remain unbeaten at home as they face Chanmari FC",
@@ -2017,7 +2014,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “IFL 2026-27: FC Bengaluru United hope to remain unbeaten at home as they face Chanmari FC”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “IFL 2026-27: FC Bengaluru United hope to remain unbeaten at home as they face Chanmari FC”. The card carries the photograph published with the report.",
+          "withdrawn": "a preview of a match not yet played"
         }
       ],
       "posts": [
@@ -2128,31 +2126,14 @@
         },
         {
           "kind": "carousel",
-          "id": "india-8",
-          "story": "AAP names new Tarn Taran candidate mins after its original candidate joins Cong",
-          "files": [
-            "data/editions/2026-12-21-evening/india/8/slide-1.jpg",
-            "data/editions/2026-12-21-evening/india/8/slide-2.jpg",
-            "data/editions/2026-12-21-evening/india/8/slide-3.jpg",
-            "data/editions/2026-12-21-evening/india/8/slide-4.jpg",
-            "data/editions/2026-12-21-evening/india/8/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-21-evening/india/8/slide-1.jpg",
-          "alts": "data/editions/2026-12-21-evening/india/8/alt.json",
-          "caption": "data/editions/2026-12-21-evening/caption-india-8.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-9",
           "story": "US Court Upholds $1.7 Billion Bond Order Against Zoho Co-Founder Sridhar Vembu In Divorce Dispute",
           "files": [
             "data/editions/2026-12-21-evening/india/9/slide-1.jpg",
             "data/editions/2026-12-21-evening/india/9/slide-2.jpg",
             "data/editions/2026-12-21-evening/india/9/slide-3.jpg",
-            "data/editions/2026-12-21-evening/india/9/slide-4.jpg"
+            "data/editions/2026-12-21-evening/india/9/slide-4.jpg",
+            "data/editions/2026-12-21-evening/india/9/slide-5.jpg"
           ],
           "cover": "data/editions/2026-12-21-evening/india/9/slide-1.jpg",
           "alts": "data/editions/2026-12-21-evening/india/9/alt.json",
@@ -2164,7 +2145,7 @@
         {
           "kind": "carousel",
           "id": "india-10",
-          "story": "AI 171 crash report to be made public after probe: Centre",
+          "story": "AI-171 crash: Govt gives no timeline for final probe report, eight families yet to get interim relief",
           "files": [
             "data/editions/2026-12-21-evening/india/10/slide-1.jpg",
             "data/editions/2026-12-21-evening/india/10/slide-2.jpg",
@@ -2173,41 +2154,6 @@
           "cover": "data/editions/2026-12-21-evening/india/10/slide-1.jpg",
           "alts": "data/editions/2026-12-21-evening/india/10/alt.json",
           "caption": "data/editions/2026-12-21-evening/caption-india-10.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-11",
-          "story": "Keralam Congress MLA says will surrender JNU PhD, return 5-year stipend if plagiarism proved amid allegations from opposition",
-          "files": [
-            "data/editions/2026-12-21-evening/india/11/slide-1.jpg",
-            "data/editions/2026-12-21-evening/india/11/slide-2.jpg",
-            "data/editions/2026-12-21-evening/india/11/slide-3.jpg",
-            "data/editions/2026-12-21-evening/india/11/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-21-evening/india/11/slide-1.jpg",
-          "alts": "data/editions/2026-12-21-evening/india/11/alt.json",
-          "caption": "data/editions/2026-12-21-evening/caption-india-11.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-12",
-          "story": "IFL 2026-27: FC Bengaluru United hope to remain unbeaten at home as they face Chanmari FC",
-          "files": [
-            "data/editions/2026-12-21-evening/india/12/slide-1.jpg",
-            "data/editions/2026-12-21-evening/india/12/slide-2.jpg",
-            "data/editions/2026-12-21-evening/india/12/slide-3.jpg",
-            "data/editions/2026-12-21-evening/india/12/slide-4.jpg",
-            "data/editions/2026-12-21-evening/india/12/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-21-evening/india/12/slide-1.jpg",
-          "alts": "data/editions/2026-12-21-evening/india/12/alt.json",
-          "caption": "data/editions/2026-12-21-evening/caption-india-12.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -2750,11 +2696,11 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.bbc.co.uk/news/articles/cq8eerjjzwrlo?at_medium=RSS&at_campaign=rss",
-          "summary": "At least 31 people injured in highway accident, 11 of them seriously, Sharjah police said.",
-          "summaryFrom": "standfirst",
+          "summary": "A bus and a truck have crashed in the United Arab Emirates, killing 12 people, police in the Emirate of Sharjah said.",
+          "summaryFrom": "article",
           "details": [
-            "At least 31 people injured in highway accident, 11 of them seriously, Sharjah police said.",
-            "A bus and a truck have crashed in the United Arab Emirates, killing 12 people, police in the Emirate of Sharjah said."
+            "A bus and a truck have crashed in the United Arab Emirates, killing 12 people, police in the Emirate of Sharjah said.",
+            "At least 31 people injured in highway accident, 11 of them seriously, Sharjah police said."
           ],
           "readFrom": "Al Jazeera",
           "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/10c5/live/49173460-fd29-11f1-92be-130b135e015a.png",
@@ -2776,21 +2722,19 @@
           "tier": "lead",
           "score": 15.55,
           "addedAt": "2026-12-21T13:33:32.650Z",
-          "photo": {
-            "path": "work/photos/world/photo-world-6.jpg",
-            "credit": "Photo: BBC News",
-            "license": "publisher",
-            "pageUrl": "https://www.bbc.co.uk/news/articles/cq8eerjjzwrlo?at_medium=RSS&at_campaign=rss",
-            "query": "(the feed)",
-            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/10c5/live/49173460-fd29-11f1-92be-130b135e015a.png",
-            "size": "1024×576",
-            "edge": 1024,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Twelve killed after lorry hits bus on highway in UAE's Sharjah”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Twelve killed after lorry hits bus on highway in UAE's Sharjah”.",
+          "photoPassed": [
+            "https://www.bbc.co.uk/news/articles/cq8eerjjzwrlo?at_medium=RSS&at_campaign=rss"
+          ],
+          "articlePhotoError": "BBC News: fetch failed; Al Jazeera: fetch failed",
+          "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
+          "revised": 3,
+          "more": [],
+          "ours": "Twelve people were killed and at least 31 injured when a lorry hit a bus on a highway in Sharjah, police in the United Arab Emirates said."
         },
         {
           "headline": "Aliens and Terminator actor Lance Henriksen dies at 86",
@@ -2928,7 +2872,14 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Aliens and Terminator actor Lance Henriksen dies at 86”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Aliens and Terminator actor Lance Henriksen dies at 86”. The card carries the photograph published with the report.",
+          "ours": "Lance Henriksen, the actor known for Aliens, Terminator and the TV series Millennium, has died at 86.",
+          "revised": 2,
+          "told": [
+            "Lance Henriksen, the actor known for Aliens and Terminator, has died at 86.",
+            "He also starred in the TV series Millennium, as an ex-FBI profiler able to look inside the mind of a killer.",
+            "The series ran from 1996 to 1999, and was created by X-Files creator Chris Carter."
+          ]
         },
         {
           "headline": "Greenland's leader says he feared US military capture amid Trump interest",
@@ -3049,7 +3000,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Greenland's leader says he feared US military capture amid Trump interest”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Greenland's leader says he feared US military capture amid Trump interest”. The card carries the photograph published with the report.",
+          "withdrawn": "a leader describing his fears in an interview: talk"
         }
       ],
       "posts": [
@@ -3132,24 +3084,6 @@
           "cover": "data/editions/2026-12-21-evening/world/6/slide-1.jpg",
           "alts": "data/editions/2026-12-21-evening/world/6/alt.json",
           "caption": "data/editions/2026-12-21-evening/caption-world-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-7",
-          "story": "Greenland's leader says he feared US military capture amid Trump interest",
-          "files": [
-            "data/editions/2026-12-21-evening/world/7/slide-1.jpg",
-            "data/editions/2026-12-21-evening/world/7/slide-2.jpg",
-            "data/editions/2026-12-21-evening/world/7/slide-3.jpg",
-            "data/editions/2026-12-21-evening/world/7/slide-4.jpg",
-            "data/editions/2026-12-21-evening/world/7/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-21-evening/world/7/slide-1.jpg",
-          "alts": "data/editions/2026-12-21-evening/world/7/alt.json",
-          "caption": "data/editions/2026-12-21-evening/caption-world-7.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -3582,8 +3516,7 @@
           "summaryFrom": "article",
           "details": [
             "Australia have suffered a major setback ahead of the third Test against New Zealand, with Mitchell Starc ruled out of the Boxing Day Test in Melbourne due to a hamstring injury.",
-            "The third Test between Australia and New Zealand is scheduled to begin on December 26 at the Melbourne Cricket Ground, with the hosts looking to level the series.",
-            "The defeat leaves Australia trailing 1-0 in the four-match series, while New Zealand move ahead of their trans-Tasman rivals in the updated WTC standings."
+            "The third Test between Australia and New Zealand is scheduled to begin on December 26 at the Melbourne Cricket Ground, with the hosts looking to level the series."
           ],
           "readFrom": "Rediff.com",
           "feedImage": null,
@@ -3626,7 +3559,20 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Starc out of Boxing Day Test, Carey hopeful, Renshaw faces fitness test”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Starc out of Boxing Day Test, Carey hopeful, Renshaw faces fitness test”. The card carries the photograph published with the report.",
+          "more": [
+            [
+              "The defeat leaves Australia trailing 1-0 in the four-match series, while New Zealand move ahead of their trans-Tasman rivals in the updated WTC standings."
+            ]
+          ],
+          "revised": 3,
+          "ours": "Mitchell Starc has been ruled out of the Boxing Day Test against New Zealand in Melbourne with a hamstring injury.",
+          "told": [
+            "Australia have suffered a major setback ahead of the third Test against New Zealand.",
+            "Mitchell Starc has been ruled out of the Boxing Day Test in Melbourne with a hamstring injury.",
+            "The match begins on December 26 at the Melbourne Cricket Ground, with Australia trailing 1-0 in the four-match series and looking to level it.",
+            "New Zealand have moved ahead of their trans-Tasman rivals in the updated WTC standings."
+          ]
         }
       ],
       "posts": [
@@ -3785,7 +3731,8 @@
           "files": [
             "data/editions/2026-12-21-evening/sports/4/slide-1.jpg",
             "data/editions/2026-12-21-evening/sports/4/slide-2.jpg",
-            "data/editions/2026-12-21-evening/sports/4/slide-3.jpg"
+            "data/editions/2026-12-21-evening/sports/4/slide-3.jpg",
+            "data/editions/2026-12-21-evening/sports/4/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-21-evening/sports/4/slide-1.jpg",
           "alts": "data/editions/2026-12-21-evening/sports/4/alt.json",
@@ -3974,27 +3921,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “El Niño puts India’s climate readiness to the test [Editor’s review]”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “El Niño puts India’s climate readiness to the test [Editor’s review]”. The card carries the photograph published with the report.",
+          "withdrawn": "an editorial review: opinion, one newsroom"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "El Niño puts India’s climate readiness to the test [Editor’s review]",
-          "files": [
-            "data/editions/2026-12-21-evening/science/1/slide-1.jpg",
-            "data/editions/2026-12-21-evening/science/1/slide-2.jpg",
-            "data/editions/2026-12-21-evening/science/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-21-evening/science/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-21-evening/science/1/alt.json",
-          "caption": "data/editions/2026-12-21-evening/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "tech",
@@ -4120,27 +4051,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Nvidia's troubles spur shareholder push for boardroom changes”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Nvidia's troubles spur shareholder push for boardroom changes”. The card carries the photograph published with the report.",
+          "withdrawn": "one agency's report carried by the others"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "tech-1",
-          "story": "Nvidia's troubles spur shareholder push for boardroom changes",
-          "files": [
-            "data/editions/2026-12-21-evening/tech/1/slide-1.jpg",
-            "data/editions/2026-12-21-evening/tech/1/slide-2.jpg",
-            "data/editions/2026-12-21-evening/tech/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-21-evening/tech/1/slide-1.jpg",
-          "alts": "data/editions/2026-12-21-evening/tech/1/alt.json",
-          "caption": "data/editions/2026-12-21-evening/caption-tech-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -4148,24 +4063,20 @@
     "INDIA: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no picture — the owner’s choice",
-    "INDIA: \"AI 171 crash report to be made public after …\" — The headline keeps this as somebody’s account; The Tribune states it as fact: “AI-171 crash: Govt gives no timeline for final probe report, eight families yet to get interim relief”.",
-    "INDIA: \"Keralam Congress MLA says will surrender JNU…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Keralam MLA offers to surrender JNU PhD, return 5-year stipend if plagiarism proved”.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
+    "INDIA: \"AI-171 crash: Govt gives no timeline for fin…\" — The headline states this as fact; The Hindu reports it as somebody’s claim: “AI 171 crash report to be made public after probe: Centre”.",
+    "INDIA: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "INTERNATIONAL: no photo — every candidate failed to download (only 7 KB — furniture, not a photograph; HTTP 401)",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
-    "INTERNATIONAL: \"Greenland's leader says he feared US militar…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Greenland PM feared Maduro-style US raid amid Trump’s takeover threats”.",
+    "INTERNATIONAL: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "SPORTS: \"Starc out of Boxing Day Test, Carey hopeful,…\" — The second card says “major setback” — a verdict on the event. It is the outlet’s word.",
     "SCIENCE & HEALTH: \"A Grade 10 biology lesson changed how he saw…\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: \"El Niño puts India’s climate readiness to th…\" has only ONE newsroom behind it.",
-    "TECHNOLOGY: \"Nvidia's troubles spur shareholder push for …\" has only ONE newsroom behind it.",
-    "TECHNOLOGY: also carried by CNA, The Straits Times — not counted as corroboration.",
-    "TECHNOLOGY: \"Nvidia's troubles spur shareholder push for …\" — All 3 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 3 times, not 3 newsrooms confirming it.",
     "Feeds that failed: gnews-india: HTTP 429",
-    "13 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "5 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-21T13:33:32.650Z",
-  "revisedAt": "2026-12-21T13:33:21.868Z",
-  "checkedAt": "2026-12-21T12:27:30.827Z"
+  "revisedAt": "2026-12-21T14:27:19.811Z",
+  "checkedAt": "2026-12-21T13:33:32.650Z"
 }
