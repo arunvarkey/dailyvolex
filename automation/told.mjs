@@ -27,7 +27,7 @@ const has = name => process.argv.includes(`--${name}`);
 
 // Sentences as written: split after a full stop that ends a sentence, not after "Mr." or "U.S.".
 export const sentencesOf = text => String(text || '').replace(/\s+/g, ' ').trim()
-  .split(/(?<![A-Z]\.[A-Z]\.)(?<!\b(?:Mr|Mrs|Ms|Dr|St|No|Mt|Jr|Sr)\.)(?<=[^\s.][^\s.][.])\s+(?=[A-Z0-9“"'‘])/).map(s => s.trim()).filter(Boolean);
+  .split(/(?<![A-Z]\.[A-Z]\.)(?<!\b(?:Mr|Mrs|Ms|Dr|St|No|Mt|Jr|Sr)\.)(?<!(?:^|\s)[A-Z]\.)(?<=[^\s.][.])\s+(?=[A-Z0-9“"'‘])/).map(s => s.trim()).filter(Boolean);
 
 async function main() {
   const id = arg('edition'), postId = arg('post'), say = arg('say'), clear = has('clear');

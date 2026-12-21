@@ -10404,6 +10404,7 @@ ok('and the word above the headline follows the desk',
     const told = T.sentencesOf('Just after midnight, the US Senate voted 50-47 to confirm 103 of President Donald Trump\'s nominees. Among them was a choice for the U.S. agency. In January, Democrats will hold a 56-44 majority. Whether more follow is uncertain.');
     ok('a story told is split into its sentences — not after "U.S." or "Mr." — and held to what the newsrooms reported',
       told.length === 4 && OU.whyNotTold(told, senate).length === 0
+      && T.sentencesOf('They held the Giants to 144 for 4. Chasing 145, they won. Justice C. Jayachandran heard it.').length === 3
       && OU.whyNotTold(['Just after midnight, the Senate voted 60-40 to confirm them.', 'Schumer called it a disgrace for the country.'], senate).some(w => /60, 40|60/.test(w))
       && OU.whyNotTold(['One sentence only, and that is all there is to it.'], senate).length === 1
       && OU.whyNotTold(['The Senate met.', '“We won,” a senator said.'], senate).some(w => /quotes/.test(w)), JSON.stringify(OU.whyNotTold(told, senate)));
