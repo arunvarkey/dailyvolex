@@ -2877,7 +2877,12 @@ is built, tested when it is, and written up here when it lands.
     next — each held to what our line is held to (lib/ours.mjs,
     whyNotTold: no name or figure the newsrooms did not report, nothing
     quoted, nothing that takes a side). The telling changing makes the Reel
-    again (lib/motion.mjs, stale, compares the narration).
+    again (lib/motion.mjs, stale, compares the narration). The owner, the
+    next morning, of the Senate's Reel so made: "Senate reel is good make
+    reels like this". So it is the rule, not the hope: a new Reel is made
+    only of a story given our telling (lib/motion.mjs, candidates, told) —
+    one read but not yet told waits for it — and only the news's own
+    pictures go in it (newspics.mjs), with every figure said in words.
 
 ## What still grows
 

@@ -441,7 +441,11 @@ export const isMoving = p => p?.kind === 'video' && !!p.motion;
    a voice reads what it is given aloud, and what it reads is checked first
    — a story read and kept has its line, one taken off never gets a Reel.
    Pure. */
-export function candidates(edition, { room = MOST_PER_DAY, voice = null } = {}) {
+/* With `told`, only a story given our own telling (automation/told.mjs):
+   the owner, 2026-12-21, of the Senate's Reel told so — "Senate reel is
+   good make reels like this". A story read but not yet told waits for its
+   telling rather than going out as lines read one after another. */
+export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = false } = {}) {
   const out = [], tier = { lead: 0, significant: 1, notable: 2 };
   const breaking = edition?.kind === 'breaking';
   for (const sec of edition?.sections || []) {
@@ -451,6 +455,7 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null } = {}) 
       if (!story || story.withdrawn || story.moving || story.noPhoto || !story.photo) continue;
       if (!breaking && !BIG.includes(story.tier)) continue;
       if (!scriptOf(story) || (voice && !String(story.ours || '').trim())) continue;
+      if (told && !(Array.isArray(story.told) && story.told.length)) continue;
       if ((sec.posts || []).some(p => isMoving(p) && p.of === post.id)) continue;
       out.push({ section: sec.id, post: post.id, story, rank: breaking ? -1 : tier[story.tier] });
     }

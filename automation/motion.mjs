@@ -182,7 +182,7 @@ export async function plan(now = Date.now()) {
     if (!newWanted(edition, now, today?.regular?.id)) continue;
     const day = id.slice(0, 10);
     if (room[day] == null) room[day] = MOST_PER_DAY - await madeOn(day);
-    for (const c of candidates(edition, { room: room[day], voice: VOICE })) {
+    for (const c of candidates(edition, { room: room[day], voice: VOICE, told: true })) {
       if (make.length >= MOST_PER_RUN) break;
       make.push({ edition: id, post: c.post });
       room[day]--;

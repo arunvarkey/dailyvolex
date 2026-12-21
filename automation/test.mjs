@@ -10379,6 +10379,15 @@ ok('and the word above the headline follows the desk',
       && OU.whyNotTold(['Just after midnight, the Senate voted 60-40 to confirm them.', 'Schumer called it a disgrace for the country.'], senate).some(w => /60, 40|60/.test(w))
       && OU.whyNotTold(['One sentence only, and that is all there is to it.'], senate).length === 1
       && OU.whyNotTold(['The Senate met.', '“We won,” a senator said.'], senate).some(w => /quotes/.test(w)), JSON.stringify(OU.whyNotTold(told, senate)));
+    {
+      const ed = { kind: 'daily', sections: [{ id: 'world', stories: [{ display: 'A', tier: 'lead', photo: { url: 'x' }, ours: 'The Senate met and voted on a package of nominees after midnight.' },
+        { display: 'B', tier: 'lead', photo: { url: 'y' }, ours: 'The Senate met and voted on a package of nominees after midnight.', told }],
+        posts: [{ kind: 'carousel', id: 'world-1', story: 'A' }, { kind: 'carousel', id: 'world-2', story: 'B' }] }] };
+      ok('a new Reel is made only of a story given our own telling ("Senate reel is good make reels like this")',
+        JSON.stringify(MO.candidates(ed, { voice: 'presenter', told: true }).map(c => c.post)) === '["world-2"]'
+        && MO.candidates(ed, { voice: 'presenter' }).length === 2
+        && /candidates\(edition, \{ room: room\[day\], voice: VOICE, told: true \}\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+    }
     ok('the voice tells our telling where there is one, and the lines as before where there is none',
       JSON.stringify(MO.narrationOf({ ...senate, told })) === JSON.stringify(told)
       && MO.narrationOf(senate)[0] === senate.ours);
