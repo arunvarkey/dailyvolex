@@ -1,0 +1,433 @@
+{
+  "id": "2026-12-21-breaking-0300",
+  "kind": "breaking",
+  "builtAt": "2026-12-21T03:00:52.360Z",
+  "pool": 1941,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1941,
+    "published": 1,
+    "refused": 1749,
+    "consideredNotChosen": 191,
+    "byRule": {
+      "older than the window": {
+        "count": 1642,
+        "samples": [
+          {
+            "title": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+            "source": "BBC News"
+          },
+          {
+            "title": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Israeli PM Eisenkot says government 'will not surrender' after protests turn violent",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia seeks international help to investigate factory explosion",
+            "source": "BBC News"
+          },
+          {
+            "title": "Maldives says it has documents showing historic claim to Chagos Islands",
+            "source": "BBC News"
+          },
+          {
+            "title": "Jordan executes three men over deadly church shooting",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran bans sale of GTA 6 over violence and nudity",
+            "source": "BBC News"
+          },
+          {
+            "title": "Vance calls out hecklers as he's booed at conservative conference",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 66,
+        "samples": [
+          {
+            "title": "Malaysia’s military on highest alert against cyberthreats amid heightened national security concerns",
+            "source": "CNA"
+          },
+          {
+            "title": "9.5 degrees Celsius in Hong Kong on Monday, coldest day so far this winter",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Over 500 get diplomas at AIT convocation",
+            "source": "Dawn"
+          },
+          {
+            "title": "Khyber residents ‘willing’ to install meters for smooth power supply",
+            "source": "Dawn"
+          },
+          {
+            "title": "Rain, snowfall make weather chilly in upper parts of KP",
+            "source": "Dawn"
+          },
+          {
+            "title": "Journalists risk their lives in the line of duty: Sharjeel",
+            "source": "Dawn"
+          },
+          {
+            "title": "Overseas Pakistani looted by ‘men in police uniform’",
+            "source": "Dawn"
+          },
+          {
+            "title": "News Archives for Sp Supplements - 2026-12-21",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 17,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "New Jersey",
+            "source": "AP News"
+          },
+          {
+            "title": "Seed funding",
+            "source": "Dawn"
+          },
+          {
+            "title": "Crypto loss",
+            "source": "Dawn"
+          },
+          {
+            "title": "Fuuast researchers earn recognition",
+            "source": "Dawn"
+          },
+          {
+            "title": "Trump Media plunge",
+            "source": "Dawn"
+          },
+          {
+            "title": "Winter family festival concludes",
+            "source": "Dawn"
+          },
+          {
+            "title": "KSE 100-share index fluctuations",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "not news": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "News in Pics | December 21, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Stock Market LIVE Updates, Sensex Today: Sensex Likely To Open In Green, Asian Markets Rise",
+            "source": "NDTV"
+          },
+          {
+            "title": "Parliament winter session 2026 LIVE: Corporate laws and GST bills on agenda as winter session begins today",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Live: Nirmala Sitharaman to introduce key GST bills as Winter Session to begin today",
+            "source": "India Today"
+          },
+          {
+            "title": "Parliament Winter Session 2026 Live Updates: Nirmala Sitharaman To Introduce 3 GST Amendment Bills In Lok Sabha",
+            "source": "News18"
+          },
+          {
+            "title": "UP TGT Admit Card 2026 (OUT) LIVE: Download UPESSC TGT Hall Ticket PDF at upessc.up.gov.in - Link Active",
+            "source": "Jagran Josh"
+          },
+          {
+            "title": "Parliament Winter Session Live Updates",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "News in Pics | December 21, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Parliament Winter Session to begin today: From corporate laws to GST and anti-doping rules; here's what's on the agenda",
+            "source": "Mint"
+          },
+          {
+            "title": "Mumbai airport slot row: Crucial meeting today — why IATA is seeking urgent govt intervention",
+            "source": "Mint"
+          },
+          {
+            "title": "US Senate clears bill to tighten export control of advanced chips to China amid Nvidia, Huang controversy: What we know",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Anthropic's we will 'demote Claude for you' message to researchers upsets many; Dario Amodei's company to",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'This is a Test match': Ricky Ponting slams substitute fielder for wearing training cap during AUS vs NZ",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Congress abuses allies, BJP respects partners, so NDA is growing: Amit Shah",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "PM Modi tells BJP to chart path for ‘next 25 years’",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Ballet in Pindi",
+            "source": "Dawn"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 22,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 10,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 7,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 25,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 28,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "tech",
+      "label": "TECH",
+      "stories": [
+        {
+          "headline": "Nvidia to help develop research centre with Israel's Sheba medical center",
+          "display": "Nvidia to help develop research centre with Israel's Sheba medical center",
+          "original": "Nvidia to help develop research centre with Israel's Sheba medical center",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Economic Times",
+                "title": "Nvidia to help develop research centre with Israel's Sheba medical center",
+                "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNaTRNcTQzQjlRRXMwcjhTUlVLQ21IUXROTEZxRWFNRXMwVGI5TjMzdkdhRFZYNVhXMlZaTmhIeDluVlQzOWg5SGlZWWwyOVd1ei0zUUpLWmdQNUVDeEhXN0dRRHhGa3Y2aFJIWDZzS0FyZC1oUXpYekxXWHdDQ1M0d0diakJqQnRIMGliRGJxQjNYcG4zZmRiNHZlMWVLbGYwbGE1RmRaWERwT3NoVE85NUxud29uVTFnRk9wYmhOY0tsSjI2SlRnc1cwWHZIZFR0X3I3MEV5QVhEak96T0lDVGg0TVBFU1RkRmhiVGNLOWRmS0hEd1E?oc=5",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NewsBytes",
+                "title": "NVIDIA and Sheba launch AI health research center in Sderot",
+                "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVkM2azcwM0VvVTBGV2xPQl9LX3V6ZE9zcF90RVRtcVp2bmltSlN0NVNpM2g5MjljTGxVdFNzT1ZQQmtKelJ2QlFzaDBQMlFLdVY4SnpLSTRjOXY4dS1zdlBrSVVEdlJUUXR4YXpIMWNOeTFMNlpwRUlNdFhEREl4UUtyaXJXamsxemlqbFFmeE56Rkx4REpxdXluSUUxMEtDdEZ6S3BueS1Sdw?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Tech in Asia",
+                "title": "Nvidia, Israel’s Sheba hospital to build AI health center",
+                "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONDBWQkluRXc3V0hFY0pLcUFWbndyZDRxRHBqU1hDcl85T3JPX0RBLWRVQlFPc2hkVWZPVWlrdGN2TzF0X3VsWHRtTDRfb1pCUTVUODhBRHJrbnU1S0FOcl82OVJ6dVMyRkhKdXRSSHpSOVpfRUVmYmZXVVlfTkZPdnlrXzM0X0FTOHVIWg?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Economic Times · NewsBytes · Tech in Asia",
+          "sourceNames": [
+            "The Economic Times",
+            "NewsBytes",
+            "Tech in Asia"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNaTRNcTQzQjlRRXMwcjhTUlVLQ21IUXROTEZxRWFNRXMwVGI5TjMzdkdhRFZYNVhXMlZaTmhIeDluVlQzOWg5SGlZWWwyOVd1ei0zUUpLWmdQNUVDeEhXN0dRRHhGa3Y2aFJIWDZzS0FyZC1oUXpYekxXWHdDQ1M0d0diakJqQnRIMGliRGJxQjNYcG4zZmRiNHZlMWVLbGYwbGE1RmRaWERwT3NoVE85NUxud29uVTFnRk9wYmhOY0tsSjI2SlRnc1cwWHZIZFR0X3I3MEV5QVhEak96T0lDVGg0TVBFU1RkRmhiVGNLOWRmS0hEd1E?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNaTRNcTQzQjlRRXMwcjhTUlVLQ21IUXROTEZxRWFNRXMwVGI5TjMzdkdhRFZYNVhXMlZaTmhIeDluVlQzOWg5SGlZWWwyOVd1ei0zUUpLWmdQNUVDeEhXN0dRRHhGa3Y2aFJIWDZzS0FyZC1oUXpYekxXWHdDQ1M0d0diakJqQnRIMGliRGJxQjNYcG4zZmRiNHZlMWVLbGYwbGE1RmRaWERwT3NoVE85NUxud29uVTFnRk9wYmhOY0tsSjI2SlRnc1cwWHZIZFR0X3I3MEV5QVhEak96T0lDVGg0TVBFU1RkRmhiVGNLOWRmS0hEd1E?oc=5",
+              "source": "The Economic Times",
+              "feedImage": null,
+              "article": "http://economictimes.indiatimes.com/tech/artificial-intelligence/nvidia-to-help-develop-research-centre-with-israels-sheba-medical-center/articleshow/136908401.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVkM2azcwM0VvVTBGV2xPQl9LX3V6ZE9zcF90RVRtcVp2bmltSlN0NVNpM2g5MjljTGxVdFNzT1ZQQmtKelJ2QlFzaDBQMlFLdVY4SnpLSTRjOXY4dS1zdlBrSVVEdlJUUXR4YXpIMWNOeTFMNlpwRUlNdFhEREl4UUtyaXJXamsxemlqbFFmeE56Rkx4REpxdXluSUUxMEtDdEZ6S3BueS1Sdw?oc=5",
+              "source": "NewsBytes",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONDBWQkluRXc3V0hFY0pLcUFWbndyZDRxRHBqU1hDcl85T3JPX0RBLWRVQlFPc2hkVWZPVWlrdGN2TzF0X3VsWHRtTDRfb1pCUTVUODhBRHJrbnU1S0FOcl82OVJ6dVMyRkhKdXRSSHpSOVpfRUVmYmZXVVlfTkZPdnlrXzM0X0FTOHVIWg?oc=5",
+              "source": "Tech in Asia",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-21T02:41:07.000Z",
+          "topic": "science",
+          "section": "tech",
+          "tier": "notable",
+          "score": 9.45,
+          "articlePhotoError": "NewsBytes: the article declares no picture; Tech in Asia: the article declares no picture",
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: The Economic Times",
+            "license": "publisher",
+            "pageUrl": "http://economictimes.indiatimes.com/tech/artificial-intelligence/nvidia-to-help-develop-research-centre-with-israels-sheba-medical-center/articleshow/136908401.cms",
+            "query": "(the article)",
+            "url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-227875,resizemode-75,msid-136908401/tech/artificial-intelligence/nvidia-to-help-develop-research-centre-with-israels-sheba-medical-center.jpg",
+            "size": "1200×900",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Nvidia to help develop research centre with Israel's Sheba medical center”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Nvidia to help develop research centre with Israel's Sheba medical center",
+          "files": [
+            "data/editions/2026-12-21-breaking-0300/tech/1/slide-1.jpg",
+            "data/editions/2026-12-21-breaking-0300/tech/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-breaking-0300/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-breaking-0300/tech/1/alt.json",
+          "caption": "data/editions/2026-12-21-breaking-0300/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
