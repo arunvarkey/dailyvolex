@@ -10381,6 +10381,7 @@ ok('and the word above the headline follows the desk',
     ok('a newsroom\'s file picture is known by a date in its address, Deccan Herald\'s with dashes too',
       NP2.fileByAddress('https://cf-images.assettype.com/deccanherald/2026-11-24/u3fmlt9x/Kerala-High-Court', '2026-12-21T06:00:00Z')
       && !NP2.fileByAddress('https://cf-images.assettype.com/deccanherald/2026-12-20/03cm/fire.jpg', '2026-12-20T09:00:00Z')
+      && NP2.fileByAddress('https://bsmedia.business-standard.com/_media/bs/img/article/2026-09/11/thumb/fitandfill/1200X628/1789105011-80.jpg', '2026-12-21T06:00:00Z')
       && /notOfIt\(story, c\)/.test(readFileSync(join(TEST_ROOT, 'automation/render.mjs'), 'utf8')));
   }
   /* 2026-12-21: "#DrewTaggartOfTheChainsmokers" and "#PMAnwar". */

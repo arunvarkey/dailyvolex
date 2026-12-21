@@ -144,7 +144,9 @@ export function fileByAddress(url, published, { days = 7 } = {}) {
   let path;
   try { path = new URL(String(url)).pathname; } catch { return false; }
   // "/2026/11/" or "/2026/11/24/", and Deccan Herald's "/2026-11-24/"
-  const m = path.match(/\/(20\d\d)\/(0[1-9]|1[0-2])(?:\/(0[1-9]|[12]\d|3[01]))?\//) || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\//);
+  // and Business Standard's "/2026-09/11/"
+  const m = path.match(/\/(20\d\d)\/(0[1-9]|1[0-2])(?:\/(0[1-9]|[12]\d|3[01]))?\//) || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\//)
+    || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\//);
   const at = typeof published === 'number' ? published : Date.parse(published || '');
   if (!m || !at) return false;
   const day = m[3] ? +m[3] : new Date(Date.UTC(+m[1], +m[2], 0)).getUTCDate();
