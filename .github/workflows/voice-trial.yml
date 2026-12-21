@@ -106,6 +106,7 @@ jobs:
           VOICE: ${{ matrix.voice }}
           DV_NET: '1'
           DV_HEAR: python3 automation/lib/heard.py
+          TQDM_DISABLE: '1'
         run: |
           POSTS="$(sed -n 's/^posts: *//p' .github/voice-trial-now | tail -n 1 | tr -cd 'A-Za-z0-9_:,-')"
           [ -n "$POSTS" ] || { echo "no posts named"; exit 1; }

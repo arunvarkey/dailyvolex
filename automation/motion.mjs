@@ -452,6 +452,8 @@ function sayAll(todo, env = {}) {
   return writeFile(file, JSON.stringify(todo)).then(() => {
     const [exe, ...rest] = cmd.split(/\s+/);
     const said = spawnSync(exe, [...rest, file], { encoding: 'utf8', maxBuffer: 1 << 24, cwd: ROOT, env: { ...process.env, ...env } });
+    // Killed for saying too much (maxBuffer), or never started: a status of null is no success.
+    if (said.error) throw new Error(`the voice could not be had: ${said.error.message}`);
     if (said.status) throw new Error(`the voice could not be had: ${String(said.stderr).slice(-600)}`);
     return Object.fromEntries(JSON.parse(said.stdout.trim().split('\n').pop()).map(x => [x.out, x.seconds]));
   });

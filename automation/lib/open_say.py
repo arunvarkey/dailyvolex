@@ -90,7 +90,10 @@ def main():
     # the one line motion.mjs reads, and IndexTTS printed after it (the first
     # trial, 2026-12-21: "Use the sp…" is not valid JSON).
     answer = os.dup(1)
-    os.dup2(2, 1)
+    # Not to the log either: IndexTTS's chatter filled the log past what the
+    # Reel maker reads, and the answer was lost (the second trial).
+    os.dup2(os.open(os.devnull, os.O_WRONLY), 1)
+    os.environ.setdefault("TQDM_DISABLE", "1")
     engine, refs, todo = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3]))
     say = speaker(engine, os.path.join(refs, "ref-presenter.wav"))
     seconds, reels = {}, {}
