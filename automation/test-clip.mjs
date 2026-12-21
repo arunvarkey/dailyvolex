@@ -12,7 +12,7 @@
  *   node automation/test-clip.mjs
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, cpSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, cpSync, rmSync, readdirSync, renameSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -242,6 +242,16 @@ if (clip) {
      and the story the saved search finds went out on 2026-12-13 — the
      search then rightly says it was posted already. */
   writeFileSync(join(ROOT, 'data/ledger.json'), JSON.stringify({ posted: [] }, null, 2) + '\n');
+  /* Nothing on offer anywhere today but the sample: the real lists of the
+     same day sit beside it, and on 2026-12-21 the morning's had a Karnataka
+     BJP story the saved search's words matched first — so the story was
+     "carried" from it, and the test that it is looked for in the news
+     failed for a reason that is not in the code. Put aside, and back. */
+  const day = id.slice(0, 10), aside = join(ROOT, 'work/editions-aside');
+  const moved = readdirSync(join(ROOT, 'data/editions')).filter(d => d.startsWith(day) && d !== id);
+  mkdirSync(aside, { recursive: true });
+  for (const d of moved) renameSync(join(ROOT, 'data/editions', d), join(aside, d));
+  try {
   const before = read();
   writeFileSync(join(ROOT, 'work/reel-words.txt'), '/reel https://x.com/someone/status/2132090423724438003', 'utf8');
   const r = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/reel-words.txt', '--clip-file', 'work/test-clip.mp4',
@@ -265,6 +275,9 @@ if (clip) {
     !!reel && reel.of === post.id && /is added to your list as `/.test(said.said || '') && /A Reel is made from the clip/.test(said.said || '')
     && /full screen/.test(said.said || ''), (said.said || '').slice(0, 300));
   ok('the edition is still fit to offer, with the story found', validate(after).length === 0, validate(after).join('; '));
+  } finally {
+    for (const d of moved) renameSync(join(aside, d), join(ROOT, 'data/editions', d));
+  }
   writeFileSync(file, kept);
   for (const [f, text] of keptPointers) writeFileSync(join(ROOT, f), text);
 }
