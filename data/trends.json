@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T13:31:43.835Z",
+  "at": "2026-12-21T13:33:33.363Z",
   "errors": [],
   "x": [
     {
@@ -39,7 +39,7 @@
       "on": "X",
       "rank": 5,
       "state": "reported",
-      "newsrooms": 3,
+      "newsrooms": 4,
       "onOffer": []
     },
     {
@@ -47,7 +47,7 @@
       "on": "X",
       "rank": 6,
       "state": "reported",
-      "newsrooms": 3,
+      "newsrooms": 4,
       "onOffer": []
     },
     {
@@ -118,8 +118,8 @@
       "name": "Bima Sugam",
       "on": "X",
       "rank": 15,
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 2,
       "onOffer": []
     },
     {
@@ -134,9 +134,15 @@
       "name": "Tarn Taran",
       "on": "X",
       "rank": 17,
-      "state": "reported",
+      "state": "on offer",
       "newsrooms": 3,
-      "onOffer": []
+      "onOffer": [
+        {
+          "edition": "2026-12-21-evening",
+          "post": "india-8",
+          "headline": "AAP names new Tarn Taran candidate mins after its original candidate joins Cong"
+        }
+      ]
     },
     {
       "name": "रामगोपाल यादव",
@@ -165,25 +171,42 @@
   ],
   "google": [
     {
-      "name": "బంగ్లాదేశ్",
+      "name": "fc bengaluru united vs chanmari fc standings",
       "on": "Google",
       "rank": 1,
       "traffic": "200+",
-      "state": "reported",
-      "newsrooms": 1,
-      "onOffer": []
+      "state": "on offer",
+      "newsrooms": 5,
+      "onOffer": [
+        {
+          "edition": "2026-12-21-evening",
+          "post": "india-12",
+          "headline": "IFL 2026-27: FC Bengaluru United hope to remain unbeaten at home as they face Chanmari FC"
+        }
+      ]
     },
     {
-      "name": "ousssc",
+      "name": "calcutta high court",
       "on": "Google",
       "rank": 2,
       "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
+      "state": "on offer",
+      "newsrooms": 11,
+      "onOffer": [
+        {
+          "edition": "2026-12-21-breaking-1001",
+          "post": "india-1",
+          "headline": "CLAT UG 2027: Consortium tells Delhi HC it will hold off counselling amid answer key row"
+        },
+        {
+          "edition": "2026-12-21-breaking-0631",
+          "post": "india-1",
+          "headline": "ED Officers Attack: Kerala High Court Calls For Status Report On Police Investigation, Seeks Response On Plea Seeking CBI Probe"
+        }
+      ]
     },
     {
-      "name": "redmi note 18 pro max",
+      "name": "बुंदेलखंड",
       "on": "Google",
       "rank": 3,
       "traffic": "200+",
@@ -192,9 +215,36 @@
       "onOffer": []
     },
     {
-      "name": "npc",
+      "name": "బంగ్లాదేశ్",
       "on": "Google",
       "rank": 4,
+      "traffic": "200+",
+      "state": "reported",
+      "newsrooms": 1,
+      "onOffer": []
+    },
+    {
+      "name": "ousssc",
+      "on": "Google",
+      "rank": 5,
+      "traffic": "200+",
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "redmi note 18 pro max",
+      "on": "Google",
+      "rank": 6,
+      "traffic": "200+",
+      "state": "reported",
+      "newsrooms": 13,
+      "onOffer": []
+    },
+    {
+      "name": "npc",
+      "on": "Google",
+      "rank": 7,
       "traffic": "200+",
       "state": "not reported",
       "newsrooms": 0,
@@ -203,7 +253,7 @@
     {
       "name": "stock split",
       "on": "Google",
-      "rank": 5,
+      "rank": 8,
       "traffic": "200+",
       "state": "reported",
       "newsrooms": 1,
@@ -212,46 +262,19 @@
     {
       "name": "इरफान अंसारी",
       "on": "Google",
-      "rank": 6,
-      "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "जगत प्रकाश नड्डा",
-      "on": "Google",
-      "rank": 7,
-      "traffic": "500+",
-      "state": "unmatched",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "क्रिकेट खिलाड़ी",
-      "on": "Google",
-      "rank": 8,
-      "traffic": "500+",
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "संयुक्त राष्ट्र",
-      "on": "Google",
       "rank": 9,
-      "traffic": "500+",
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "தொல்லியல்",
-      "on": "Google",
-      "rank": 10,
       "traffic": "200+",
       "state": "reported",
-      "newsrooms": 4,
+      "newsrooms": 1,
+      "onOffer": []
+    },
+    {
+      "name": "सीएम कमल योजना के फॉर्म ऑनलाइन",
+      "on": "Google",
+      "rank": 10,
+      "traffic": "2000+",
+      "state": "not reported",
+      "newsrooms": 0,
       "onOffer": []
     }
   ]
