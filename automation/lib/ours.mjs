@@ -87,7 +87,7 @@ export function whyNotOurs(line, story) {
    line is held to (whyNotOurs): nothing quoted, nothing that takes a side,
    no name or figure the newsrooms did not report. It may say again what one
    of them said. A list of reasons, empty when there is nothing. */
-const STARTERS = new Set(['Among', 'Whether', 'What', 'When', 'Where', 'Who', 'Why', 'How', 'After', 'Before', 'Just', 'Around', 'About',
+export const STARTERS = new Set(['Among', 'Whether', 'What', 'When', 'Where', 'Who', 'Why', 'How', 'After', 'Before', 'Just', 'Around', 'About',
   'Once', 'Since', 'Until', 'While', 'Then', 'Now', 'Later', 'Earlier', 'Meanwhile', 'Still', 'But', 'And', 'So', 'Yet', 'Here', 'There',
   'Both', 'Each', 'All', 'Some', 'Many', 'Most', 'Few', 'None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
   'Officials', 'Police', 'Investigators', 'Rescuers', 'Doctors', 'Witnesses', 'Residents', 'Hours', 'Days', 'By', 'With', 'Without', 'Despite',

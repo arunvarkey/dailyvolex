@@ -37,7 +37,7 @@ const ok = (name, cond, detail = '') => {
 const load = f => yaml.load(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'));
 const docs = {};
 for (const f of ['daily.yml', 'approve.yml', 'token-check.yml', 'watch.yml',
-                 'correct.yml', 'insights.yml', 'roundup.yml', 'motion.yml', 'probe-voice.yml']) {
+                 'correct.yml', 'insights.yml', 'roundup.yml', 'motion.yml', 'probe-voice.yml', 'comments.yml']) {
   try { docs[f] = load(f); ok(`${f} parses`, true); }
   catch (e) { ok(`${f} parses`, false, e.message); }
 }
@@ -97,7 +97,7 @@ const measuringOnly = key => {
 ok('the morning\'s measuring is given the Facebook and Threads keys in its one asking step, which never posts',
   measuringOnly('FB_ACCESS_TOKEN') && measuringOnly('THREADS_ACCESS_TOKEN'));
 ok('no other workflow is given the Facebook key, and its check reads it and nothing more', fs.readdirSync(join(ROOT, '.github/workflows'))
-  .filter(f => !['approve.yml', 'facebook-check.yml', 'token-check.yml', 'insights.yml'].includes(f))
+  .filter(f => !['approve.yml', 'facebook-check.yml', 'token-check.yml', 'insights.yml', 'comments.yml'].includes(f))
   .every(f => !/FB_ACCESS_TOKEN/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8')))
   && (fs.readFileSync(join(ROOT, '.github/workflows/facebook-check.yml'), 'utf8').match(/secrets\.FB_ACCESS_TOKEN/g) || []).length === 1);
 /* Threads is another service with a key of its own (lib/threads.mjs), so it
@@ -119,7 +119,7 @@ ok('the Threads check reads and cannot post', (() => {
     && !/method:\s*'POST'|postToThreads|\bpost\(|threads_publish\b|\/threads['`]/.test(script);
 })());
 ok('no other workflow is given the Threads key', fs.readdirSync(join(ROOT, '.github/workflows'))
-  .filter(f => !['approve.yml', 'threads-check.yml', 'token-check.yml', 'insights.yml'].includes(f))
+  .filter(f => !['approve.yml', 'threads-check.yml', 'token-check.yml', 'insights.yml', 'comments.yml'].includes(f))
   .every(f => !/THREADS_/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'))));
 /* The weekly check watches the Page's key as it watches Instagram's: it asks
    how long the key lasts and opens a reminder, and it can write to issues
@@ -1705,5 +1705,38 @@ catch (e) { ok('feedback.yml parses', false, e.message); }
 /* 2026-12-20: the evening list's carry failed on "spawnSync convert ENOENT": the builder has no ImageMagick. */
 ok('nothing that runs on the builder crops with ImageMagick\'s convert, which the builder does not have',
   ['automation/carry-reels.mjs', 'automation/revise.mjs', 'automation/motion.mjs'].every(f => !/execFileSync\('convert'/.test(fs.readFileSync(join(ROOT, f), 'utf8'))));
+/* 2026-12-21, "Build it": comments under our own posts. The keys go to two
+   steps — the hourly reading, and the sending — and the sending runs only on
+   an issue the OWNER opened, after the comment is taken on main. */
+{
+  const c = docs['comments.yml'];
+  const jobs = c?.jobs || {};
+  const steps = Object.entries(jobs).flatMap(([name, j]) => (j.steps || []).map(st => ({ name, st })));
+  const keyed = steps.filter(({ st }) => /IG_ACCESS_TOKEN|FB_ACCESS_TOKEN|THREADS_ACCESS_TOKEN/.test(JSON.stringify(st.env || {})));
+  ok('comments: the keys go to the reading step and the sending step, and nothing else',
+    keyed.length === 2
+    && keyed.some(({ name, st }) => name === 'read' && /^node automation\/comment\.mjs --read /.test(st.run || ''))
+    && keyed.some(({ name, st }) => name === 'send' && /^node automation\/comment\.mjs --send /.test(st.run || '')),
+    JSON.stringify(keyed.map(k => [k.name, k.st.run])));
+  const gate = jobs.send?.if || '';
+  ok('comments: one is sent only on an issue the owner opened, titled /comment',
+    /issue\.user\.login == github\.repository_owner/.test(gate) && /startsWith\(github\.event\.issue\.title, '\/comment '\)/.test(gate)
+    && /github\.event_name == 'issues'/.test(gate) && !/schedule|workflow_dispatch/.test(gate)
+    && /schedule|workflow_dispatch/.test(jobs.read?.if || '') && !/issues/.test(jobs.read?.if || ''));
+  const sendSteps = jobs.send?.steps || [];
+  const at = re => sendSteps.findIndex(st => re.test(st.run || ''));
+  ok('comments: it is taken on main before a key is read, and how it went is written down even when sending failed',
+    at(/push-shared\.sh[\s\S]*--claim/) >= 0 && at(/push-shared\.sh[\s\S]*--claim/) < at(/--send /)
+    && /steps\.claim\.outputs\.go == 'yes'/.test(sendSteps[at(/--send /)]?.if || '')
+    && /always\(\)/.test(sendSteps[at(/--settle/)]?.if || '') && /push-shared\.sh/.test(sendSteps[at(/--settle/)]?.run || ''));
+  ok('comments: "Don\'t post" reads no key', !/secrets\.(?!GITHUB)/.test(JSON.stringify(jobs.drop || {})));
+  const script = fs.readFileSync(join(ROOT, 'automation/comment.mjs'), 'utf8');
+  const readFn = script.slice(script.indexOf('async function read()'), script.indexOf('async function hear()'));
+  ok('comments: the reading sends nothing, and nothing here can make a post',
+    readFn.length > 100 && !/sendOne|'POST'/.test(readFn)
+    && !/publish\.mjs|media_publish|threads_publish/.test(script)
+    && !/media_publish|\/media['`]/.test(fs.readFileSync(join(ROOT, 'automation/lib/commentask.mjs'), 'utf8')));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

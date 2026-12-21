@@ -656,6 +656,22 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .today-reelcard p{margin:0;font-size:.82rem;line-height:1.3;color:var(--ui-strong)}
 .today-reelcard .today-btn{margin:0;text-align:center}
 .today-reels .today-allreels{display:block;text-align:center;margin:.2rem 0 .3rem}
+/* Comments to post under the channel's own posts, each read and sent by the owner. */
+.today-comments{margin:.4rem 0 1rem}
+.tc-card{border:1px solid var(--ui-border);border-radius:12px;padding:.7rem .8rem;margin:.5rem 0;background:var(--ui-card)}
+.tc-kind{margin:0 0 .35rem;font-size:.72rem;color:var(--ui-muted);line-height:1.35}
+.tc-them{margin:0 0 .4rem;font-size:.8rem;color:var(--ui-muted);font-style:italic;line-height:1.4}
+.tc-text{margin:0 0 .35rem;font-size:.92rem;line-height:1.45;color:var(--ui-strong)}
+.tc-where{margin:0 0 .55rem;font-size:.7rem;color:var(--ui-muted)}
+.tc-btns{display:flex;gap:.5rem}
+.tc-btns .today-btn{flex:1;margin:0;text-align:center;display:flex;align-items:center;justify-content:center}
+.tc-done{margin:0;font-size:.85rem;color:var(--ok);font-weight:700}
+.tc-trouble{font-size:.76rem;color:var(--warn);line-height:1.45;margin:.4rem 0}
+.tc-heard summary{cursor:pointer;font-size:.85rem;font-weight:700;color:var(--ui-strong)}
+.tc-heard summary span{font-weight:400;color:var(--ui-muted);margin-left:.4rem;font-size:.75rem}
+.tc-heard ul{margin:.4rem 0;padding-left:1rem;font-size:.8rem;line-height:1.45}
+.tc-heard li{margin:.35rem 0}
+.tc-heard p{font-size:.72rem;color:var(--ui-muted);margin:.3rem 0}
 .today-reel{margin:.6rem 0}
 .today-reel video{width:100%;max-width:300px;display:block;margin:0 auto;
   border-radius:12px;background:#000;border:1px solid var(--ui-border)}
@@ -1726,7 +1742,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-20-c'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-21-b'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6244,6 +6260,51 @@ async function loadToday() {
       if (e && e.edition === data.id && e.post) saidHere.set(e.post, [...(saidHere.get(e.post) || []), e]);
   } catch (e) { /* nothing said yet is where this starts */ }
 
+  /* Comments under the channel's own posts (automation/lib/comments.mjs):
+     drafted for the owner to read, and sent only when the owner taps "Post
+     this comment" — an issue titled /comment c-…, which comments.yml acts on
+     because the owner opened it. The same way a post is approved. */
+  let comments = { drafts: [], heard: [], trouble: {} };
+  try {
+    const r = await fetch('data/comments.json' + bust, { cache: 'no-store' });
+    if (r.ok) comments = await r.json();
+  } catch (e) { /* none yet is where this starts */ }
+  const commentUrl = (send, id) =>
+    `https://github.com/${REPO}/issues/new`
+    + `?title=${encodeURIComponent((send ? '/comment ' : '/nocomment ') + id)}`
+    + `&body=${encodeURIComponent(send
+        ? 'Sent from the DailyVolex app. Pressing Create posts this comment under the post, as the channel.'
+        : 'Sent from the DailyVolex app. Nothing is posted by this.')}`;
+  const COMMENT_KIND = { question: 'A question for readers', fact: 'A fact from the reports', update: 'What has happened since', reply: 'An answer' };
+  const COMMENT_WAIT = 48 * 3600e3;
+  const commentsHtml = (() => {
+    const now = Date.now();
+    const drafts = (comments.drafts || []).filter(d => d && d.status === 'waiting'
+      && now - (Date.parse(d.proposedAt || '') || 0) < COMMENT_WAIT);
+    const heard = (comments.heard || []).filter(h => h && now - (Date.parse(h.at || '') || 0) < 3 * 86400e3).slice(-8).reverse();
+    const trouble = Object.values(comments.trouble || {}).filter(Boolean);
+    if (!drafts.length && !heard.length && !trouble.length) return '';
+    const where = d => Object.keys(d.targets || {}).map(k => ({ instagram: 'Instagram', facebook: 'Facebook', threads: 'Threads' })[k] || k).join(', ');
+    return `<section class="today-comments" aria-label="Comments">
+      ${drafts.length ? `<h3 class="today-desk">Comments to post<span>${drafts.length} for you to read</span></h3>
+      ${drafts.map(d => `<div class="tc-card" data-cid="${esc(d.id)}">
+          <p class="tc-kind">${esc(COMMENT_KIND[d.kind] || 'A comment')} · under “${esc(String(d.on?.title || d.on?.post || '').slice(0, 80))}”</p>
+          ${d.replyTo ? `<p class="tc-them">Someone wrote: “${esc(d.replyTo.text || '')}”</p>` : ''}
+          <p class="tc-text">${esc(d.text)}</p>
+          <p class="tc-where">Goes on ${esc(where(d))}, as the channel.</p>
+          <div class="tc-btns">
+            <a class="today-btn today-approve" data-comment="${esc(d.id)}" target="_blank" rel="noopener" href="${commentUrl(true, d.id)}">Post this comment</a>
+            <a class="today-btn ghost" data-comment="${esc(d.id)}" target="_blank" rel="noopener" href="${commentUrl(false, d.id)}">Don’t post</a>
+          </div>
+        </div>`).join('')}` : ''}
+      ${trouble.length ? `<p class="tc-trouble">Comments cannot be read or posted yet. ${trouble.map(esc).join(' · ')}</p>` : ''}
+      ${heard.length ? `<details class="tc-heard"><summary>What people said<span>${heard.length} in the last three days</span></summary>
+        <ul>${heard.map(h => `<li><b>${esc(({ instagram: 'Instagram', facebook: 'Facebook', threads: 'Threads' })[h.platform] || h.platform)}</b>
+          · ${esc(String(h.title || h.post || '').slice(0, 60))}<br>“${esc(h.text)}”${h.answer ? ' <i>— answer drafted</i>' : ''}</li>`).join('')}</ul>
+        <p>Answers are drafted where the reports answer what was asked, and wait here for you.</p></details>` : ''}
+    </section>`;
+  })();
+
   /* Already published, so it is not offered again.
    *
    * Approving a story left its green button exactly where it was. Tapping it
@@ -6943,6 +7004,7 @@ async function loadToday() {
     <p class="today-key" aria-label="What the colours mean"><span><i></i>Not posted</span><span><i
       class="k-lined"></i>Approved, waiting its turn</span><span><i class="k-posted"></i>Posted</span></p>
     ${reelsReadyHtml}
+    ${commentsHtml}
     ${allBtn}
     ${lineupHtml}
     ${reelBoxHtml()}
@@ -7014,6 +7076,11 @@ async function loadToday() {
 
   // Remember what was sent, so the row can say so when the app is back.
   body.querySelectorAll('[data-approve]').forEach(a => a.addEventListener('click', onApprove));
+  // A comment tapped is gone from the list at once; GitHub does the rest.
+  body.querySelectorAll('[data-comment]').forEach(a => a.addEventListener('click', () => {
+    const card = a.closest('.tc-card');
+    if (card) card.innerHTML = '<p class="tc-done">Sent to GitHub — press Create there.</p>';
+  }));
 
   /* While something is Sent, look at the record every so often, and redraw
      only when it has changed — a list that redraws under a thumb that is

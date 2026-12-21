@@ -2901,6 +2901,29 @@ is built, tested when it is, and written up here when it lands.
     do, nor one we would. So it is not taken up. What it would have given
     for YouTube, yt-dlp gives already.
 
+77. **Comments under our own posts (2026-12-21).** The owner asked whether
+    the channel could comment, then whether it was bad to comment on our
+    own posts, then "Build it". It is not bad when it is a person's
+    channel saying something worth reading; it is bad when it is bait or
+    when it looks like a channel talking to itself. So: a draft is written
+    by whoever reads the news (automation/comment.mjs --propose / --reply),
+    held to the rules in lib/comments.mjs — one plain open question or one
+    fact from the reports to start, an update only from a LATER story, two
+    of our own under a post at most, an answer only to a comment someone
+    left, and every name and figure from the reports, as our own line is.
+    Refused at the door: bait ("comment YES if", "tag a friend"), leading
+    questions, a newsroom's name, a word about how the channel is made, a
+    link, a handle, a hashtag. Nothing is sent until the owner taps "Post
+    this comment" in the app, which opens `/comment c-…`; comments.yml acts
+    on an issue only the owner opened, takes the draft on main first so two
+    taps cannot send it twice, and writes down what each platform said.
+    The hourly reading keeps what people said and where, not who said it:
+    the repository is public. A key without leave to read or answer
+    comments is said in the app, in words — instagram_manage_comments,
+    pages_manage_engagement and pages_read_user_content, threads_read_replies
+    and threads_manage_replies. Whoever drafts never opens `/comment`: that
+    is the owner's approval, as `/approve` is.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

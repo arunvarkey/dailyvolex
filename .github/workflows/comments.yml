@@ -1,0 +1,186 @@
+name: Comments
+run-name: "${{ github.event_name == 'issues' && github.event.issue.title || 'Read the comments' }}"
+
+# Comments under the channel's own posts (automation/lib/comments.mjs).
+#
+#   read    every hour: what people said under the posts of the last week,
+#           on Instagram, Facebook and Threads, written into
+#           data/comments.json for the app to show. Sends NOTHING.
+#   send    one comment, when the OWNER opens an issue titled
+#           `/comment c-…` — which is what "Post this comment" in the app
+#           does. Nothing else sends a comment: not a schedule, not whoever
+#           drafted it.
+#   drop    `/nocomment c-…`: the draft is let go. No key is read.
+#
+# A comment is drafted by `automation/comment.mjs --propose` or `--reply`,
+# which holds it to the rules and only ever writes it down.
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  # ── What people said ────────────────────────────────────────────
+  read:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # On the job, not the workflow: every issue anybody opens starts a run
+    # of this file, nearly all of them skipped, and a skipped run must not
+    # take a place in the line.
+    concurrency:
+      group: dailyvolex-comments-read
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Reads, and writes what it read to a file in work/. The keys are given
+      # to this step and to the one in `send` that sends, and to nothing else.
+      - name: Ask the platforms what people said under the posts
+        continue-on-error: true
+        env:
+          IG_USER_ID:           ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN:      ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_ACCESS_TOKEN:      ${{ secrets.FB_ACCESS_TOKEN }}
+          THREADS_USER_ID:      ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: node automation/comment.mjs --read --out work/heard.json
+
+      # Into the file as it stands on main that second: approvals and the
+      # owner's taps change it too.
+      - name: Keep it
+        if: hashFiles('work/heard.json') != ''
+        run: |
+          automation/push-shared.sh "Comments read" -- \
+            node automation/comment.mjs --hear work/heard.json
+
+  # ── The owner's "Post this comment" ─────────────────────────────
+  send:
+    # The owner, and the words. Authorship IS the gate: only the owner can
+    # open an issue that this will act on.
+    if: >
+      github.event_name == 'issues' &&
+      (startsWith(github.event.issue.title, '/comment ') ||
+       startsWith(github.event.issue.title, '/Comment ')) &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Never through a shell: a person wrote these words.
+      - name: Read what was asked
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/title.txt', context.payload.issue.title, 'utf8');
+
+      # The id is held to its pattern (c-yyyymmdd-n) before it goes anywhere.
+      - name: Which comment
+        id: which
+        run: node automation/comment.mjs --asked-file work/title.txt
+
+      # Taken on main before any key is read, so two taps can never send it
+      # twice: the second finds it taken.
+      - name: Take it, so it can never go out twice
+        id: claim
+        run: |
+          automation/push-shared.sh "Comment going out" -- \
+            node automation/comment.mjs --claim "${{ steps.which.outputs.id }}" --by "${{ github.run_id }}"
+
+      - name: Send it
+        id: send
+        if: steps.claim.outputs.go == 'yes'
+        env:
+          IG_USER_ID:           ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN:      ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_ACCESS_TOKEN:      ${{ secrets.FB_ACCESS_TOKEN }}
+          THREADS_USER_ID:      ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: node automation/comment.mjs --send "${{ steps.which.outputs.id }}" --out work/sent.json
+
+      # Even when sending failed: what went out, and what did not, is
+      # written down, and a draft that went nowhere is not tried again by
+      # itself.
+      - name: Write down how it went
+        if: always() && steps.claim.outputs.go == 'yes'
+        run: |
+          automation/push-shared.sh "Comment sent" -- \
+            node automation/comment.mjs --settle "${{ steps.which.outputs.id }}" --sent work/sent.json
+
+      - name: Say so, and close the issue
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          WENT:   ${{ steps.send.outputs.went }}
+          FAILED: ${{ steps.send.outputs.failed }}
+          WHY:    ${{ steps.claim.outputs.why }}
+        with:
+          script: |
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const went = process.env.WENT || '', failed = process.env.FAILED || '', why = process.env.WHY || '';
+            const body = went
+              ? `✅ Comment posted on ${went}.` + (failed ? `\n\n❌ Not posted: ${failed}` : '')
+              : why ? `Nothing was posted: ${why}.`
+              : `❌ The comment did not go out — see [the run](${run}).` + (failed ? `\n\n${failed}` : '');
+            await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, body });
+            await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, state: 'closed' });
+
+  # ── The owner's "Don't post" ────────────────────────────────────
+  drop:
+    if: >
+      github.event_name == 'issues' &&
+      (startsWith(github.event.issue.title, '/nocomment ') ||
+       startsWith(github.event.issue.title, '/Nocomment ')) &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read what was asked
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/title.txt', context.payload.issue.title, 'utf8');
+      - name: Which comment
+        id: which
+        run: node automation/comment.mjs --asked-file work/title.txt
+      - name: Let it go
+        id: drop
+        run: |
+          automation/push-shared.sh "Comment let go" -- \
+            node automation/comment.mjs --drop "${{ steps.which.outputs.id }}"
+      - name: Close the issue
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          WHY: ${{ steps.drop.outputs.why }}
+        with:
+          script: |
+            const why = process.env.WHY || '';
+            await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, body: why ? `Nothing changed: ${why}.` : 'Not posted. That comment is let go.' });
+            await github.rest.issues.update({ owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, state: 'closed' });

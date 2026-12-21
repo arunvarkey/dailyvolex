@@ -27,8 +27,10 @@ shift
 # is different in the working tree — a publishing job has all of data/ pinned
 # to the commit that was approved, and must not push that back.
 # data/read.json is the public page's feed. It is made from the record by
-# the command that writes the record, so it travels with it.
-SHARED=(data/ledger.json data/weights.json data/held.json data/held data/read.json)
+# the command that writes the record, so it travels with it. data/comments.json
+# is the comments: read every hour and sent on the owner's word, by
+# comments.yml, while approvals are posting (lib/comments.mjs).
+SHARED=(data/ledger.json data/weights.json data/held.json data/held data/comments.json data/read.json)
 
 git config user.name  "dailyvolex-bot"
 git config user.email "noreply@github.com"

@@ -10802,5 +10802,106 @@ ok('and the word above the headline follows the desk',
     JSON.stringify({ fb, th, no }));
 }
 
+/* 2026-12-21: "Can ai comment" — "Build it". Comments under our own posts,
+   drafted to the rules, sent only on the owner's tap, never twice. */
+{
+  const C = await import('./lib/comments.mjs');
+  const A = await import('./lib/commentask.mjs');
+  const story = { headline: 'Malaysia’s Barisan Nasional quits PM Anwar’s government', display: 'Barisan Nasional quits Anwar government',
+    details: ['Barisan Nasional said on Sunday it would leave the government led by Prime Minister Anwar Ibrahim, with its 30 lawmakers.'],
+    sourceNames: ['Reuters', 'The Straits Times'] };
+  const row = { edition: '2026-12-21-midday', post: 'world-1-moving', title: 'Malaysia', mediaId: '111', fbId: '222', threadsId: '333', posted: '2026-12-21T07:48:00Z' };
+  const now = Date.parse('2026-12-21T10:00:00Z');
+  const why = (t, kind = 'fact') => C.whyNotComment(t, { kind, story, outlets: story.sourceNames });
+  ok('a comment that is bait, leading, names a newsroom, talks about how it is made, links or tags is refused',
+    why('Comment YES if you agree?', 'question').some(w => /reaction/.test(w))
+    && why('Isn’t this the end for Anwar Ibrahim?', 'question').some(w => /leading/.test(w))
+    && why('Barisan Nasional is leaving, Reuters reported.').some(w => /newsroom/.test(w))
+    && why('This update was written by AI from the reports.').some(w => /how the channel is made/.test(w))
+    && why('Read more at www.example.com about Anwar Ibrahim.').some(w => /link/.test(w))
+    && why('Barisan Nasional has 30 lawmakers, says @someone.').some(w => /handle/.test(w))
+    && why('Barisan Nasional has 30 lawmakers #Malaysia.').some(w => /hashtag/.test(w))
+    && why('Barisan Nasional has 31 lawmakers.').some(w => /31/.test(w))
+    && why('Mahathir Mohamad welcomed the move.').some(w => /Mahathir/.test(w))
+    && why('We think Anwar Ibrahim must go.').some(w => /must|speaks for the channel/.test(w)),
+    JSON.stringify(why('Isn’t this the end for Anwar Ibrahim?', 'question')));
+  ok('a plain question, and a fact the reports carried, are let through',
+    !why('What do you expect to happen next with the government in Malaysia?', 'question').length
+    && !why('Barisan Nasional has 30 lawmakers, the reports said.').length
+    && !why('Prime Minister Anwar Ibrahim leads the government.', 'reply').length,
+    JSON.stringify([why('What do you expect to happen next with the government in Malaysia?', 'question'), why('Barisan Nasional has 30 lawmakers, the reports said.')]));
+
+  let file = C.empty();
+  const q = C.propose(file, { kind: 'question', text: 'What do you expect to happen next with the government in Malaysia?', row, story, outlets: story.sourceNames, now });
+  file = q.file;
+  const again = C.propose(file, { kind: 'question', text: 'Have you followed the government talks in Malaysia?', row, story, now });
+  const late = C.propose(C.empty(), { kind: 'question', text: 'What do you expect to happen next with the government in Malaysia?', row, story, now: now + 4 * 86400e3 });
+  const sameStory = C.propose(file, { kind: 'update', text: 'Barisan Nasional has 30 lawmakers, the reports said.', row, story, now, factsFrom: { edition: row.edition, post: row.post } });
+  const upd = C.propose(file, { kind: 'update', text: 'Barisan Nasional has 30 lawmakers, the reports said.', row, story, now, factsFrom: { edition: '2026-12-22', post: 'world-1' } });
+  const third = C.propose(upd.file, { kind: 'update', text: 'Barisan Nasional has 30 lawmakers, the reports said.', row, story, now, factsFrom: { edition: '2026-12-22', post: 'world-2' } });
+  ok('one first comment a post, then an update from a later story, and two of our own at most',
+    q.draft?.id === 'c-20261221-1' && q.draft.status === 'waiting' && Object.keys(q.draft.targets).join() === 'instagram,facebook,threads'
+    && again.why?.some(w => /first comment already/.test(w)) && late.why?.some(w => /days old/.test(w))
+    && sameStory.why?.some(w => /later story/.test(w)) && upd.draft?.id === 'c-20261221-2'
+    && third.why?.some(w => /2 comments of the channel's own/.test(w)),
+    JSON.stringify({ again: again.why, late: late.why, sameStory: sameStory.why, third: third.why }));
+
+  // People's comments: kept without who wrote them, never our own, never twice.
+  let heardFile = C.hear(file, [
+    { platform: 'instagram', commentId: '9001', edition: row.edition, post: row.post, title: 'Malaysia', text: 'Who leads the government now?', at: '2026-12-21T08:00:00Z', username: 'someone' },
+    { platform: 'instagram', commentId: '9002', edition: row.edition, post: row.post, text: 'ours', ours: true },
+    { platform: 'instagram', commentId: '9001', edition: row.edition, post: row.post, text: 'Who leads the government now?' },
+  ], { trouble: { threads: 'Threads: the key was not given leave' }, now });
+  ok('what people said is kept once, without their handle, and not our own',
+    heardFile.heard.length === 1 && heardFile.heard[0].id === 'instagram:9001' && !JSON.stringify(heardFile.heard).includes('someone')
+    && heardFile.trouble.threads && C.unanswered(heardFile).length === 1, JSON.stringify(heardFile.heard));
+  const h = heardFile.heard[0];
+  const rep = C.propose(heardFile, { kind: 'reply', text: 'Prime Minister Anwar Ibrahim leads the government.', row, story, heard: h, now });
+  const rep2 = rep.file && C.propose(rep.file, { kind: 'reply', text: 'Prime Minister Anwar Ibrahim leads the government.', row, story, heard: h, now });
+  ok('an answer goes to that one comment, on its own platform, and only once',
+    rep.draft?.kind === 'reply' && Object.keys(rep.draft.targets).join() === 'instagram' && rep.draft.replyTo.id === '9001'
+    && rep.file.heard[0].answer === rep.draft.id && !C.unanswered(rep.file).length
+    && rep2.why?.some(w => /answer already/.test(w)), JSON.stringify(rep2));
+
+  // The owner's tap: read, taken, sent, written down — never twice.
+  const asked = C.asked('/comment c-20261221-1'), no = C.asked('/Nocomment c-20261221-2 '), bad = C.asked('/comment c-1; rm -rf /');
+  const t1 = C.claim(rep.file, 'c-20261221-1', { by: '42', now });
+  const t2 = C.claim(t1.file, 'c-20261221-1', { now });
+  const settled = C.settle(t1.file, 'c-20261221-1', { instagram: { id: 'ig-c1' }, facebook: { error: 'no leave' }, threads: { id: 'th-c1' } }, { now });
+  const nothing = C.settle(t1.file, 'c-20261221-1', { instagram: { error: 'x' } }, { now });
+  const heardAgain = C.hear(settled, [{ platform: 'instagram', commentId: 'ig-c1', edition: row.edition, post: row.post, text: 'What do you expect…' }], { now });
+  ok('the owner\'s /comment is read strictly, taken once, and what went out is never heard as somebody else\'s',
+    asked?.id === 'c-20261221-1' && asked.send === true && no?.send === false && bad === null
+    && t1.go === true && t2.go === false && /sending/.test(t2.why)
+    && settled.drafts[0].status === 'sent' && settled.drafts[0].results.facebook.error && nothing.drafts[0].status === 'failed'
+    && heardAgain.heard.length === settled.heard.length, JSON.stringify({ t2: t2.why, s: settled.drafts[0] }));
+  const dropped = C.drop(rep.file, 'c-20261221-2', { now });
+  const lapsed = C.expire(rep.file, now + 49 * 3600e3);
+  ok('"Don\'t post" lets a draft go, and one not taken in two days lapses',
+    dropped.file.drafts.find(d => d.id === 'c-20261221-2').status === 'dropped' && C.drop(dropped.file, 'c-20261221-2').why
+    && C.waiting(lapsed).length === 0 && lapsed.drafts.every(d => d.status === 'lapsed'));
+  ok('a refusal for want of leave says which leave, in words',
+    /instagram_manage_comments/.test(C.troubleWords('instagram', '(#10) Application does not have permission for this action'))
+    && /threads_manage_replies/.test(C.troubleWords('threads', 'OAuthException: permission denied'))
+    && !/k3y-secret-value/.test(C.redact('bad access_token=k3y-secret-value&x=1', 'k3y-secret-value')));
+
+  // The asking, with Meta played by a table.
+  const calls = [];
+  const fake = answers => ({
+    get: async (p, q) => { calls.push(['GET', p, q]); return answers[p] || {}; },
+    post: async (p, q) => { calls.push(['POST', p, q]); return answers['POST ' + p] || { id: 'made-' + p }; },
+  });
+  const ig = fake({ '111/comments': { data: [{ id: 'a', text: 'Who leads it?', username: 'x', timestamp: 't', replies: { data: [{ id: 'b', text: 'Anwar', username: 'dailyvolex' }] } }] } });
+  const under = await A.readUnder('instagram', '111', { get: ig.get, token: 'k', me: { username: 'dailyvolex' } });
+  const th = fake({ 'POST 7/threads': { id: 'box' }, box: { status: 'FINISHED' }, 'POST 7/threads_publish': { id: 'th-reply' } });
+  const sent = await A.sendOne('threads', { target: '333', replyTo: null, message: 'Anwar Ibrahim leads it.', account: { id: '7', token: 'k' }, post: th.post, get: th.get, pause: async () => {} });
+  const igr = fake({});
+  const igSent = await A.sendOne('instagram', { target: '111', replyTo: 'a', message: 'Anwar Ibrahim leads it.', account: { token: 'k' }, post: igr.post });
+  ok('comments are read with their answers, ours marked, and sent where Meta says a reply goes',
+    under.length === 2 && under[1].parent === 'a' && under[1].ours === true && under[0].ours === false
+    && sent.id === 'th-reply' && calls.some(c => c[1] === '7/threads' && c[2].reply_to_id === '333' && c[2].media_type === 'TEXT')
+    && igSent.id === 'made-a/replies', JSON.stringify(calls));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
