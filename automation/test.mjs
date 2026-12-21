@@ -10951,5 +10951,16 @@ ok('and the word above the headline follows the desk',
     JSON.stringify({ a, b, c }));
 }
 
+/* 2026-12-21: which of our posts are no longer up, and what Meta says of each. */
+{
+  const { missing, verdict } = await import('./still-up.mjs');
+  const rows = [{ mediaId: '1', fbId: '9_11', threadsId: '21' }, { mediaId: '2', fbId: '12', threadsId: '22' }, { mediaId: '3' }];
+  const gone = missing(rows, { instagram: new Set(['1', '3']), facebook: new Set(['11']), threads: null });
+  ok('a post not among what an account has up is named, a Facebook post by either part of its id, and an account not asked is not judged',
+    JSON.stringify(gone.map(g => [g.platform, g.id])) === JSON.stringify([['instagram', '2'], ['facebook', '12']])
+    && /gone/.test(verdict({ error: { message: 'Unsupported get request. Object with ID 12 does not exist' } }))
+    && /still there/.test(verdict({ id: '12' })) && /no leave/.test(verdict({ error: { message: '(#10) Application does not have permission' } })));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -97,7 +97,7 @@ const measuringOnly = key => {
 ok('the morning\'s measuring is given the Facebook and Threads keys in its one asking step, which never posts',
   measuringOnly('FB_ACCESS_TOKEN') && measuringOnly('THREADS_ACCESS_TOKEN'));
 ok('no other workflow is given the Facebook key, and its check reads it and nothing more', fs.readdirSync(join(ROOT, '.github/workflows'))
-  .filter(f => !['approve.yml', 'facebook-check.yml', 'token-check.yml', 'insights.yml', 'comments.yml'].includes(f))
+  .filter(f => !['approve.yml', 'facebook-check.yml', 'token-check.yml', 'insights.yml', 'comments.yml', 'still-up.yml'].includes(f))
   .every(f => !/FB_ACCESS_TOKEN/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8')))
   && (fs.readFileSync(join(ROOT, '.github/workflows/facebook-check.yml'), 'utf8').match(/secrets\.FB_ACCESS_TOKEN/g) || []).length === 1);
 /* Threads is another service with a key of its own (lib/threads.mjs), so it
@@ -119,7 +119,7 @@ ok('the Threads check reads and cannot post', (() => {
     && !/method:\s*'POST'|postToThreads|\bpost\(|threads_publish\b|\/threads['`]/.test(script);
 })());
 ok('no other workflow is given the Threads key', fs.readdirSync(join(ROOT, '.github/workflows'))
-  .filter(f => !['approve.yml', 'threads-check.yml', 'token-check.yml', 'insights.yml', 'comments.yml'].includes(f))
+  .filter(f => !['approve.yml', 'threads-check.yml', 'token-check.yml', 'insights.yml', 'comments.yml', 'still-up.yml'].includes(f))
   .every(f => !/THREADS_/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'))));
 /* The weekly check watches the Page's key as it watches Instagram's: it asks
    how long the key lasts and opens a reminder, and it can write to issues
@@ -1742,6 +1742,16 @@ ok('nothing that runs on the builder crops with ImageMagick\'s convert, which th
     readFn.length > 100 && !/sendOne|'POST'/.test(readFn)
     && !/publish\.mjs|media_publish|threads_publish/.test(script)
     && !/media_publish|\/media['`]/.test(fs.readFileSync(join(ROOT, 'automation/lib/commentask.mjs'), 'utf8')));
+}
+
+/* 2026-12-21, "can you check which all post were deleted or reviewed by meta": the asking reads, and only reads. */
+{
+  const text = fs.readFileSync(join(ROOT, '.github/workflows/still-up.yml'), 'utf8');
+  const script = fs.readFileSync(join(ROOT, 'automation/still-up.mjs'), 'utf8');
+  ok('whether our posts are still up is asked with the keys, and nothing can be posted, changed or written',
+    /contents: read/.test(text) && !/contents: write|issues: write|actions: write/.test(text)
+    && !/push-shared|git push|publish\.mjs/.test(text)
+    && !/method:\s*['"](POST|DELETE)|['"]POST['"]|['"]DELETE['"]|writeFile|publish/.test(script));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

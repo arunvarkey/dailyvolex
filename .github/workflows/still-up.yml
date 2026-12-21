@@ -1,0 +1,37 @@
+name: Are our posts still up
+
+# The owner, 2026-12-21: "can you check which all post were deleted or
+# reviewed by meta from my page". Asks Instagram, the Facebook Page and
+# Threads which of the record's posts are still there, and what Meta says
+# of the ones that are not (automation/still-up.mjs).
+#
+# READS ONLY: it is given the keys to ask, posts nothing, changes nothing,
+# and writes nothing to the repository — the answer is this run's log.
+#
+# Touch .github/still-up-now and push, or run it by hand.
+
+on:
+  push:
+    paths: ['.github/still-up-now']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ask which posts are still up
+        env:
+          IG_USER_ID:           ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN:      ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_ACCESS_TOKEN:      ${{ secrets.FB_ACCESS_TOKEN }}
+          THREADS_USER_ID:      ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: node automation/still-up.mjs --days 60
