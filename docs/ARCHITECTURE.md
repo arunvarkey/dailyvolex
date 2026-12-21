@@ -2948,6 +2948,23 @@ is built, tested when it is, and written up here when it lands.
     builder's log, and the line is to be drawn again from what the logs
     show. Until then the frame check still catches what it misses.
 
+80. **CosyVoice 3, chosen by ear (2026-12-21).** The owner asked about
+    VoiceStudio (debpalash/VoiceStudio), an app that runs many open voices.
+    The app is not taken: its own voice, OmniVoice, is licensed for no
+    commercial use, and this channel is meant to earn. Two voices it
+    carries may be used — CosyVoice 3 (Apache-2.0) and IndexTTS-2.5 (the
+    bilibili licence, free below 100 million users a month) — and each made
+    the CLAT Reel beside the voice in use (voice-trial.yml, lib/open_say.py,
+    which keeps chatterbox_say.py's promise so motion.mjs is unchanged). The
+    owner, of CosyVoice: "cosyvoice sounds better use it". VOICE is
+    "cosyvoice3": the Reels on offer are made again in it. It needs Python
+    3.10 and, for its Whisper and pyworld, setuptools before pkg_resources
+    was dropped (automation/voice-setup-cosy.sh). Found on the way: a voice
+    process stopped for printing too much was taken for one that had said
+    nothing (motion.mjs, sayAll, now reads `error`), and IndexTTS printed
+    after its answer — a sayer's own chatter now goes nowhere and its answer
+    is the last thing it says.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

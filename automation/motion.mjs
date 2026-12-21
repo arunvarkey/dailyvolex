@@ -62,13 +62,15 @@ import { clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH } f
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const FPS = 30;
-/* The voice: Onyx (Chatterbox after a model's voice, made here) unless the
-   builder has an ElevenLabs key, when it is "eleven-<name>" (lib/eleven_say.mjs;
-   the owner, 2026-12-20: "improve it to eleven labs"). A Reel made in another
-   voice than this is made again in it (lib/motion.mjs, stale). */
-// "presenter-whole-feel": Chatterbox after the presenter's voice, each story read whole, with
-// more feeling — the owner's choice of the fourth round of free voices (2026-12-20, "Use L").
-export const VOICE = String(process.env.DV_VOICE || 'presenter-whole-feel').trim() || 'presenter-whole-feel';
+/* The voice: CosyVoice 3 after the presenter's voice (lib/open_say.py)
+   unless the builder has an ElevenLabs key, when it is "eleven-<name>"
+   (lib/eleven_say.mjs; the owner, 2026-12-20: "improve it to eleven labs").
+   A Reel made in another voice than this is made again in it (lib/motion.mjs,
+   stale). */
+// "cosyvoice3": the owner's choice by ear of the fifth round (2026-12-21, "cosyvoice sounds better
+// use it"), the same CLAT Reel made in it and in Chatterbox side by side. Before it,
+// "presenter-whole-feel": Chatterbox after the presenter's voice, read with more feeling ("Use L").
+export const VOICE = String(process.env.DV_VOICE || 'cosyvoice3').trim() || 'cosyvoice3';
 const SOUND = 'news bed';      // what motion.music starts with: the channel's sound (lib/newsbed.mjs)
 const WORK = join(ROOT, 'work/motion');
 const MADE = join(WORK, 'made.json');
