@@ -463,21 +463,15 @@
           "section": "india",
           "tier": "notable",
           "score": 10.15,
-          "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
-            "credit": "Photo: Deccan Herald",
-            "license": "publisher",
-            "pageUrl": "https://www.deccanherald.com/india/keralam/plea-for-cbi-probe-into-assault-of-ed-officials-kerala-high-court-seeks-centre-state-response-4261963",
-            "query": "(the feed)",
-            "url": "https://cf-images.assettype.com/deccanherald/2026-11-24/u3fmlt9x/Kerala-High-Court",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “ED Officers Attack: Kerala High Court Calls For Status Report On Police Investigation, Seeks Response On Plea Seeking CBI Probe”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “ED Officers Attack: Kerala High Court Calls For Status Report On Police Investigation, Seeks Response On Plea Seeking CBI Probe”.",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "ours": "The Kerala High Court has asked the police for a status report on their investigation into the attack on ED officers, and sought responses on a plea for a CBI probe."
         }
       ],
       "posts": [
@@ -504,7 +498,9 @@
   ],
   "warnings": [
     "\"ED Officers Attack: Kerala High Court Calls …\" — The headline keeps this as somebody’s account; Deccan Herald states it as fact: “Plea for CBI probe into assault of ED officials: Kerala High Court seeks Centre, state response”.",
-    "Feeds that failed: france24: HTTP 403; india-today: HTTP 403",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "no photo — no picture — the owner’s choice",
+    "Feeds that failed: france24: HTTP 403; india-today: HTTP 403"
+  ],
+  "revisedAt": "2026-12-21T07:12:13.856Z",
+  "checkedAt": "2026-12-21T06:31:35.873Z"
 }
