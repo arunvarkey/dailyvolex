@@ -814,30 +814,24 @@
           "section": "india",
           "tier": "notable",
           "score": 8.65,
-          "photo": {
-            "path": "work/photos/india/photo-india-4.jpg",
-            "credit": "Photo: India Today",
-            "license": "publisher",
-            "pageUrl": "https://www.indiatoday.in/india/story/chennai-zoo-tigress-nethra-dies-pulmonary-congestion-haemorrhage-second-tiger-loss-in-a-week-3065693-2026-12-21?utm_source=rss",
-            "query": "(the feed)",
-            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/tigers-found-dead-in-maharashtra-214812836-16x9_0.jpg?VersionId=dMDrhuU26p1PrFGZ_9y5bAwzkWKOz7na",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Royal Bengal tigress Nethra dies at Chennai zoo, second tiger loss in a week”. The card carries the photograph published with the report.",
-          "photoError": "no picture — the owner’s choice",
-          "revised": 5,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Royal Bengal tigress Nethra dies at Chennai zoo, second tiger loss in a week”.",
+          "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
+          "revised": 6,
           "ours": "A 14-year-old Bengal tigress named Nethra has died at the Arignar Anna Zoological Park in Vandalur near Chennai, days after a white tiger died there.",
           "told": [
             "At the Arignar Anna Zoological Park in Vandalur, near Chennai, keepers found a 14-year-old Bengal tigress named Nethra lying down and unresponsive when they called her into her night shelter.",
             "She died of pulmonary congestion and haemorrhage, a senior forest department official said on Monday.",
             "It is the second big-cat death at the zoo in days, after Nilavan, a seven-year-old male white tiger, died on 16 December.",
             "A postmortem examination was carried out on 20 December with officials from Tamil Nadu Veterinary and Animal Sciences University."
-          ]
+          ],
+          "photoPassed": [
+            "https://www.indiatoday.in/india/story/chennai-zoo-tigress-nethra-dies-pulmonary-congestion-haemorrhage-second-tiger-loss-in-a-week-3065693-2026-12-21?utm_source=rss"
+          ],
+          "articlePhotoError": "Hindustan Times: the article declares no picture"
         },
         {
           "headline": "Sellur’s Remarks On Minister Keerthana Spark Row: TVK Demands Apology, Police Case Filed",
@@ -1886,13 +1880,13 @@
     }
   ],
   "warnings": [
-    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "INDIA: \"Bengaluru: KFC, California Burrito, Bibim Bo…\" — The headline keeps this as somebody’s account; Business Standard states it as fact: “California Burrito, KFC face action after Bengaluru food safety drive”.",
     "INDIA: no photo — no picture — the owner’s choice",
     "ENTERTAINMENT: no photo — no picture — the owner’s choice",
     "Feeds that failed: reuters-world: HTTP 429; gnews-sports: HTTP 429",
-    "3 of 4 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "2 of 4 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-21T07:27:04.234Z",
+  "revisedAt": "2026-12-21T07:28:53.034Z",
   "checkedAt": "2026-12-21T07:02:25.085Z"
 }
