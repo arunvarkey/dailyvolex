@@ -26,31 +26,40 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install it
+      - name: Is the package on PyPI the project's own?
         continue-on-error: true
         run: |
           python -m pip install --upgrade pip >/dev/null
-          pip install agent-reach 2>&1 | tail -3 || true
-          command -v agent-reach || pip install "git+https://github.com/Panniantong/Agent-Reach.git" 2>&1 | tail -3
-          command -v agent-reach && echo "installed: $(pip show agent-reach 2>/dev/null | grep -E '^(Name|Version)')"
-      - name: What it can do
+          pip download agent-reach --no-deps -d /tmp/pypi -q 2>&1 | tail -2
+          pip show agent-reach 2>/dev/null || true
+          python - <<'PY'
+          import json, urllib.request
+          d = json.load(urllib.request.urlopen("https://pypi.org/pypi/agent-reach/json"))
+          i = d["info"]
+          print("PyPI:", i["name"], i["version"], "| author:", i.get("author"), "| home:", i.get("home_page"), "| urls:", i.get("project_urls"))
+          print("released:", sorted(d["releases"].keys()))
+          PY
+      - name: Install from the project's own GitHub
         continue-on-error: true
         run: |
-          agent-reach --help 2>&1 | head -80
-          echo ----- doctor
-          agent-reach doctor 2>&1 | head -60 || true
-      - name: Ask YouTube for one of today's stories (no login)
+          pip install "git+https://github.com/Panniantong/Agent-Reach.git" 2>&1 | tail -3
+          pip show agent-reach | grep -E "^(Name|Version|Home-page|Author)"
+          agent-reach --help 2>&1 | head -40
+          echo "----- list"; agent-reach list 2>&1 | head -40
+          echo "----- install --help"; agent-reach install --help 2>&1 | head -40
+          echo "----- get --help"; agent-reach get --help 2>&1 | head -40
+      - name: YouTube, which needs no login
         continue-on-error: true
         run: |
+          agent-reach install youtube 2>&1 | tail -15
+          agent-reach doctor 2>&1 | head -30
           for q in "Chainsmokers drone Gurugram concert" "Barisan Nasional quits Anwar government"; do
             echo "===== $q"
-            agent-reach search youtube "$q" 2>&1 | head -30 || true
-            agent-reach youtube search "$q" 2>&1 | head -30 || true
+            agent-reach get youtube "$q" 2>&1 | head -40
           done
-      - name: What it says about X and Reddit logins
+      - name: What X and Reddit would need
         continue-on-error: true
         run: |
-          agent-reach setup --help 2>&1 | head -40 || true
-          agent-reach configure --help 2>&1 | head -40 || true
-          pip show -f agent-reach 2>/dev/null | grep -iE "readme|skill|\.md" | head -10
-          f=$(python -c "import importlib.util,os;s=importlib.util.find_spec('agent_reach');print(os.path.dirname(s.origin) if s else '')" 2>/dev/null); [ -n "$f" ] && grep -rhoiE "(cookie|auth_token|ct0|ban|suspend|rate.limit)[^\"']{0,120}" "$f" 2>/dev/null | sort -u | head -30
+          agent-reach install --help 2>&1 | grep -iE "twitter|x\b|reddit|cookie" | head
+          f=$(python -c "import importlib.util,os;s=importlib.util.find_spec('agent_reach');print(os.path.dirname(s.origin) if s else '')"); echo "package at $f"; ls -R "$f" | head -60
+          grep -rniE "cookie|auth_token|ct0|banned|suspend|rate.?limit|risk" "$f" --include=*.py --include=*.md 2>/dev/null | cut -c1-220 | head -40
