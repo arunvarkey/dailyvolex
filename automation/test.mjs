@@ -10365,6 +10365,15 @@ ok('and the word above the headline follows the desk',
     // Said as letters, or as the word they are said as.
     && MO.forSpeech('BCCI and NASA and AIADMK and CRPF and NATO.') === 'B C C I and NASA and A I A D M K and C R P F and NATO.'
     && /text: forSpeech\(text\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+  /* 2026-12-21: "#DrewTaggartOfTheChainsmokers" and "#PMAnwar". */
+  {
+    const TG = await import('./lib/tags.mjs');
+    ok('a name that begins "The" is not joined to the one before by "of", and "PM" is a title, not part of a name',
+      JSON.stringify(TG.namesIn('An unauthorised drone struck Drew Taggart of The Chainsmokers on the head in Gurugram.')) === '["Drew Taggart","Chainsmokers","Gurugram"]'
+      && JSON.stringify(TG.namesIn('Malaysia\'s Barisan Nasional has quit PM Anwar\'s government.')) === '["Malaysia","Barisan Nasional","Anwar"]'
+      && JSON.stringify(TG.namesIn('Ships were held in the Strait of Hormuz and the Bank of America said so.')) === '["Strait of Hormuz","Bank of America"]',
+      JSON.stringify([TG.namesIn('An unauthorised drone struck Drew Taggart of The Chainsmokers on the head in Gurugram.'), TG.namesIn('Malaysia\'s Barisan Nasional has quit PM Anwar\'s government.')]));
+  }
   /* 2026-12-20: "i want the story to have a narrative style". */
   {
     const OU = await import('./lib/ours.mjs');

@@ -62,7 +62,7 @@ const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 
   'Brahmin', 'Brahmins', 'Bodo', 'Bodos', 'Santhal', 'Santhals', 'Gorkha', 'Gorkhas', 'Pashtun', 'Pashtuns', 'Baloch', 'Sindhi',
   'Tamils', 'Sinhalese', 'Hazara', 'Hazaras', 'Copt', 'Copts', 'Coptic', 'Bedouin', 'Romani']);
 // A title before a name is not part of it: "MLA Tharahai Cuthbert" is #TharahaiCuthbert.
-const TITLES = new Set(['MLA', 'MP', 'President', 'Senator', 'Justice', 'Judge', 'Minister', 'Mayor', 'Governor', 'Dr', 'Mr', 'Ms',
+const TITLES = new Set(['MLA', 'MP', 'PM', 'CM', 'President', 'Senator', 'Justice', 'Judge', 'Minister', 'Mayor', 'Governor', 'Dr', 'Mr', 'Ms',
   'Mrs', 'Sir', 'Comedian', 'Actor', 'Producer', 'Director', 'General', 'Gen', 'Colonel', 'Captain', 'Professor', 'Prof', 'Chief',
   'Secretary', 'Ambassador', 'Envoy', 'Spokesperson', 'Defender', 'Midfielder', 'Striker', 'Goalkeeper', 'Batter', 'Bowler', 'Coach']);
 const OUTLETS = /^(?:The\s+)?(?:Hindu|Indian Express|Hindustan Times|Times of India|NDTV|India Today|News18|Deccan Herald|Tribune|Reuters|AP|AFP|PTI|ANI|IANS|BBC|CNN|Al Jazeera|Guardian|Straits Times|CNA|LiveLaw|Live Law|Bar and Bench|Scroll|Mint|Livemint|Economic Times|Business Standard|Moneycontrol|Firstpost|Wion|DW|France 24|South China Morning Post|SCMP|Dawn|Sportstar|ESPNcricinfo|Cricbuzz|Mongabay)$/i;
@@ -132,6 +132,8 @@ export function namesIn(sentence, text = '') {
         if (run.length && TITLES.has(w) && !TITLES.has(run[run.length - 1]) && word(next) && !OFFICES.has(next)) {
           if (run.some(r => POST_WORDS.has(r))) run = []; else close();
         }
+        // "Drew Taggart of The Chainsmokers" is two names: a name that begins "The" is not joined by "of" (2026-12-21).
+        if (w === 'The' && run[run.length - 1] === 'of') close();
         run.push(w);
       } else if (run.length && (JOIN.has(w) || (w === 'the' && JOIN.has(run[run.length - 1])))) run.push(w);
       else if (run.length === 1 && /^\d{1,3}$/.test(w)) run.push(w);
