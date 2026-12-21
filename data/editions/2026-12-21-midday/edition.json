@@ -1740,30 +1740,24 @@
           "section": "entertainment",
           "tier": "notable",
           "score": 7.35,
-          "photo": {
-            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/entertainment/english/music/news/the-chainsmokers-lead-drew-taggart-calls-out-organisers-after-getting-hit-in-the-face-by-an-aerial-drone-i-cannot-believe-that-just-happened/articleshow/136908750.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-136908872,imgsize-59696.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “The Chainsmokers' Drew Taggart hit on head by unauthorised drone during Gurugram concert, organisers apologise and launch investigation”. The card carries the photograph published with the report.",
-          "photoError": "no picture — the owner’s choice",
-          "revised": 5,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “The Chainsmokers' Drew Taggart hit on head by unauthorised drone during Gurugram concert, organisers apologise and launch investigation”.",
+          "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
+          "revised": 6,
           "ours": "An unauthorised drone struck Drew Taggart of The Chainsmokers on the head during the duo's performance at the Indian Sneaker Festival in Gurugram.",
           "told": [
             "In the middle of a song at Gurugram's Indian Sneaker Festival, an unauthorised drone struck Drew Taggart of The Chainsmokers on the back of the head.",
             "A video from the concert shows it hitting him as he sings.",
             "He went back to the performance, but not before telling the organisers what he thought.",
             "The organisers have apologised and launched an investigation, and the duo later shared the clip on Instagram, making light of it."
-          ]
+          ],
+          "photoPassed": [
+            "https://timesofindia.indiatimes.com/entertainment/english/music/news/the-chainsmokers-lead-drew-taggart-calls-out-organisers-after-getting-hit-in-the-face-by-an-aerial-drone-i-cannot-believe-that-just-happened/articleshow/136908750.cms"
+          ],
+          "articlePhotoError": "Hindustan Times: the article declares no picture; Times of India: HTTP 403"
         }
       ],
       "posts": [
@@ -1883,10 +1877,10 @@
     "INDIA: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "INDIA: \"Bengaluru: KFC, California Burrito, Bibim Bo…\" — The headline keeps this as somebody’s account; Business Standard states it as fact: “California Burrito, KFC face action after Bengaluru food safety drive”.",
     "INDIA: no photo — no picture — the owner’s choice",
-    "ENTERTAINMENT: no photo — no picture — the owner’s choice",
+    "ENTERTAINMENT: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "Feeds that failed: reuters-world: HTTP 429; gnews-sports: HTTP 429",
-    "2 of 4 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "1 of 4 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-21T07:28:53.034Z",
+  "revisedAt": "2026-12-21T07:30:44.705Z",
   "checkedAt": "2026-12-21T07:02:25.085Z"
 }
