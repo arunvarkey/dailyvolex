@@ -1,0 +1,503 @@
+{
+  "id": "2026-12-21-breaking-1331",
+  "kind": "breaking",
+  "builtAt": "2026-12-21T13:31:42.830Z",
+  "pool": 1889,
+  "feedErrors": [
+    "indian-express: HTTP 429",
+    "moneycontrol: answered, with no stories in it",
+    "gnews-sports: HTTP 429",
+    "gnews-entertainment: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1889,
+    "published": 1,
+    "refused": 1608,
+    "consideredNotChosen": 280,
+    "byRule": {
+      "older than the window": {
+        "count": 1505,
+        "samples": [
+          {
+            "title": "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic",
+            "source": "BBC News"
+          },
+          {
+            "title": "Drug-carrying drones leave India's Punjab gripped by fear and addiction",
+            "source": "BBC News"
+          },
+          {
+            "title": "Many at Stanford want to know why a student charged with rape returned to class",
+            "source": "BBC News"
+          },
+          {
+            "title": "OpenAI shuts down AI model after it created virtual world for 'wedding'",
+            "source": "BBC News"
+          },
+          {
+            "title": "Twelve killed after lorry hits bus on highway in UAE's Sharjah",
+            "source": "BBC News"
+          },
+          {
+            "title": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+            "source": "BBC News"
+          },
+          {
+            "title": "Equatorial Guinea president's son freed after repaying money for plane sale",
+            "source": "BBC News"
+          },
+          {
+            "title": "China detains 60 people in diseased pork scandal",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 62,
+        "samples": [
+          {
+            "title": "US braces for storm that could bring Christmas travel disruption",
+            "source": "BBC News"
+          },
+          {
+            "title": "Imperial Brands considers sweetened $38 billion takeover bid",
+            "source": "Reuters"
+          },
+          {
+            "title": "Why ‘Dune’ event cancellations highlight the Dalai Lama’s significance in China",
+            "source": "AP News"
+          },
+          {
+            "title": "Philippine’s president picks ex-comedian Vicente ‌Sotto as VP",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "News agency photographers of 2026",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Poland works to secure NATO's border with Russian exclave",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "AI poses harder-to-predict risks for insurers in 2027",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Fee disputes make up 85% of complaints about Hong Kong elderly care homes: watchdog",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "not news": {
+        "count": 18,
+        "samples": [
+          {
+            "title": "India vs Sri Lanka T20 cricket series: Schedule, time, teams, livestreaming",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Life sentence would be justified for Philip Young who drugged and raped wife, prosecutor tells court – latest updates",
+            "source": "The Guardian"
+          },
+          {
+            "title": "King ‘fantastic’, says Rayner, as No 10 plays down rift with Palace over Lords reform – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Markets shrug off US export control legislation on chip sales to China – business live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "India vs Sri Lanka T20 cricket series: Schedule, time, teams, livestreaming",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Watch | Bengal Mine Blast: Who Is Accountable for Ignored Workers’ Warnings?",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Delimitation or BJPs High-Handedness? What Happens Next?",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Watch | Army Morale is Too strong to be Weakened by a Film Song: Former Army Commander Lt. Gen. D.S. Hooda",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Minister inaugurates Centre of Competence for Sickle Cell Disease at AIIMS-Mangalagiri",
+            "source": "The Hindu"
+          },
+          {
+            "title": "T.N. will not allow Karnataka to build dam at Mekedatu: Agriculture Minister",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Winter Session of Parliament: Nirmala Sitharaman introduces three GST amendment Bills in Lok Sabha",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Winter Session of Parliament: Nirmala Sitharaman introduces three GST amendment Bills in Lok Sabha",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India’s 10 FTAs reflect global confidence in India for trade & investment: Commerce Minister Piyush Goyal",
+            "source": "News On AIR"
+          },
+          {
+            "title": "PM Modi to launch Rs 10,000 aid for women, distribute 2,500 scooters in Varanasi",
+            "source": "India Today"
+          },
+          {
+            "title": "'Saddening': PM Modi Condoles Deaths In Delhi's Sangam Vihar Bus Crash",
+            "source": "News18"
+          },
+          {
+            "title": "Centre assures support to tackle man-animal conflict in Karnataka’s Malnad region: HDK",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Deadly flooding in Ecuador",
+            "source": "France 24"
+          },
+          {
+            "title": "India in New Zealand Squads",
+            "source": "BCCI"
+          },
+          {
+            "title": "2026 LiveLaw (SC) 1338",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Merlin Priscilla J",
+            "source": "The News Minute"
+          },
+          {
+            "title": "Technology | Akashvani News",
+            "source": "News On AIR"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Centre tables three GST Bills to speed up refunds, remove arrest powers",
+            "source": "Mint"
+          },
+          {
+            "title": "No infinite scrolling, limits on ads and stranger chats: How NCPCR plans to make social media safer for children",
+            "source": "Mint"
+          },
+          {
+            "title": "Centre weighs revival of popular Mahila Samman savings scheme",
+            "source": "Mint"
+          },
+          {
+            "title": "WhatsApp wedding invite could be a cyber trap: Govt warns users about fake APK files; here's how to protect yourself",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Speaker J.C.D. Prabhakar launches The Hindu’s coffee-table book on churches of Tamil Nadu",
+            "source": "The Hindu"
+          },
+          {
+            "title": "\"Together, we can\": UNICEF India National Ambassador, Ayushmann Khurrana calls on Rotary South Asia leaders to invest in children",
+            "source": "Unicef"
+          },
+          {
+            "title": "THAKER, KIRTON FINED FOR BREACHING ICC CODE OF CONDUCT",
+            "source": "ICC"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Opinion | Christmas holiday shopping is a gift to the economy",
+            "source": "The Washington Post"
+          },
+          {
+            "title": "Bigg Boss 20 winner Yung DSA: I didn’t defeat anyone, people voted for the connection they felt with me",
+            "source": "Hindustan Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 31,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 0,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 8,
+    "newslaundry": 3,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 16,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 0,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 29,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 0,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 18,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Centre clears appointment of Justice Ashwani Kumar Mishra, K M Nataraj as Supreme Court judges",
+          "display": "Centre clears appointment of Justice Ashwani Kumar Mishra, K M Nataraj as Supreme Court judges",
+          "original": "Centre clears appointment of Justice Ashwani Kumar Mishra, K M Nataraj as Supreme Court judges",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Centre clears appointment of Justice Ashwani Kumar Mishra, K M Nataraj as Supreme Court judges",
+                "link": "https://www.deccanherald.com/india/centre-clears-appointment-of-justice-ashwani-kumar-mishra-k-m-nataraj-as-supreme-court-judges-4262504",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "LiveLaw",
+                "title": "Centre Notifies Appointments Of Justice Ashwini Kumar Mishra And ASG KM Nataraj As Judges Of Supreme Court",
+                "link": "https://www.livelaw.in/top-stories/centre-notifies-appointments-of-justice-ashwini-kumar-mishra-and-asg-km-nataraj-as-judges-of-supreme-court-563544",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Centre clears appointment of Justice Ashwani Mishra, ASG KM Nataraj as Supreme Court judges",
+                "link": "https://www.hindustantimes.com/india-news/centre-clears-appointment-of-justice-ashwani-mishra-asg-km-nataraj-as-supreme-court-judges-101797856850144.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Bar and Bench",
+                "title": "Centre clears appointment of ASG KM Nataraj, Justice Ashwani Kumar Mishra as Supreme Court judges",
+                "link": "https://www.barandbench.com/news/litigation/centre-clears-appointment-of-asg-km-nataraj-justice-ashwani-kumar-mishra-as-supreme-court-judges",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Deccan Herald · LiveLaw",
+          "sourceNames": [
+            "Hindustan Times",
+            "Deccan Herald",
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Printers (Mysore)",
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/centre-clears-appointment-of-justice-ashwani-kumar-mishra-k-m-nataraj-as-supreme-court-judges-4262504",
+          "summary": "The appointments come within days of the Supreme Court collegium recommending the two names through separate resolutions last week.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The appointments come within days of the Supreme Court collegium recommending the two names through separate resolutions last week.",
+            "The new judges are expected to be sworn-in on Tuesday."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The appointments bring to a close an exercise that stretched over several rounds of deliberations by the five-member collegium, headed by CJI Surya Kant, to fill the remaining vacancies in the top court.",
+              "In its December 16 resolution recommending Justice Mishra’s elevation, the collegium had specifically recorded that the decision followed deliberations at four separate meetings held on November 5, 7 and 18, and December 11.",
+              "Nataraj is expected to succeed him as the 62nd CJI and continue for nearly four months."
+            ],
+            [
+              "The collegium also comprises justices Vikram Nath, BV Nagarathna, MM Sundresh and PS Narasimha.",
+              "Justice Mishra, 58, is expected to take over as the 61st CJI on May 28, 2033, following the retirement of Justice Pancholi, and remain at the helm till November 15 that year.",
+              "Nataraj’s appointment would mean that three lawyers directly elevated from the Bar to the Supreme Court are in line to become the CJI over the next eight years."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-21/lgcm8353/Supreme-Court",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/centre-clears-appointment-of-justice-ashwani-mishra-asg-km-nataraj-as-supreme-court-judges-101797856850144.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/21/1600x900/logo/New-Delhi--Feb-05--ANI---A-view-of-the-Supreme-Cou_1708109292666_1797857075915_SN80_1843998c-b6cc-4216-8dac-fe370a81461a_4Psa.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/centre-clears-appointment-of-justice-ashwani-kumar-mishra-k-m-nataraj-as-supreme-court-judges-4262504",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-21/lgcm8353/Supreme-Court"
+            },
+            {
+              "link": "https://www.livelaw.in/top-stories/centre-notifies-appointments-of-justice-ashwini-kumar-mishra-and-asg-km-nataraj-as-judges-of-supreme-court-563544",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2026/12/20/718466-justice-ashwani-kumar-mishra-and-km-nataraj-sc.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/litigation/centre-clears-appointment-of-asg-km-nataraj-justice-ashwani-kumar-mishra-as-supreme-court-judges",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2026-12-21/r55i7vqa/WhatsApp-Image-2026-12-21-at-5.04.03-PM.jpeg"
+            }
+          ],
+          "published": "2026-12-21T12:56:24.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 11.65,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Bar and Bench",
+            "license": "publisher",
+            "pageUrl": "https://www.barandbench.com/news/litigation/centre-clears-appointment-of-asg-km-nataraj-justice-ashwani-kumar-mishra-as-supreme-court-judges",
+            "query": "(the feed)",
+            "url": "https://cf-images.assettype.com/barandbench/2026-12-21/r55i7vqa/WhatsApp-Image-2026-12-21-at-5.04.03-PM.jpeg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Centre clears appointment of Justice Ashwani Kumar Mishra, K M Nataraj as Supreme Court judges”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Centre clears appointment of Justice Ashwani Kumar Mishra, K M Nataraj as Supreme Court judges",
+          "files": [
+            "data/editions/2026-12-21-breaking-1331/india/1/slide-1.jpg",
+            "data/editions/2026-12-21-breaking-1331/india/1/slide-2.jpg",
+            "data/editions/2026-12-21-breaking-1331/india/1/slide-3.jpg",
+            "data/editions/2026-12-21-breaking-1331/india/1/slide-4.jpg",
+            "data/editions/2026-12-21-breaking-1331/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21-breaking-1331/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21-breaking-1331/india/1/alt.json",
+          "caption": "data/editions/2026-12-21-breaking-1331/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: indian-express: HTTP 429; moneycontrol: answered, with no stories in it; gnews-sports: HTTP 429; gnews-entertainment: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
