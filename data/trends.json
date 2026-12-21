@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-21T16:32:57.492Z",
+  "at": "2026-12-21T17:01:07.213Z",
   "errors": [],
   "x": [
     {
@@ -63,7 +63,7 @@
       "on": "X",
       "rank": 8,
       "state": "on offer",
-      "newsrooms": 14,
+      "newsrooms": 0,
       "onOffer": [
         {
           "edition": "2026-12-21-evening",
@@ -101,7 +101,7 @@
       "on": "X",
       "rank": 12,
       "state": "on offer",
-      "newsrooms": 21,
+      "newsrooms": 0,
       "onOffer": [
         {
           "edition": "2026-12-21-evening",
@@ -177,18 +177,54 @@
   ],
   "google": [
     {
-      "name": "al-ittihad vs al-shabab",
+      "name": "sukesh chandrasekhar",
       "on": "Google",
       "rank": 1,
       "traffic": "200+",
       "state": "reported",
-      "newsrooms": 12,
+      "newsrooms": 4,
+      "onOffer": []
+    },
+    {
+      "name": "manchester united football",
+      "on": "Google",
+      "rank": 2,
+      "traffic": "200+",
+      "state": "reported",
+      "newsrooms": 6,
+      "onOffer": []
+    },
+    {
+      "name": "trabzonspor vs kocaelispor",
+      "on": "Google",
+      "rank": 3,
+      "traffic": "200+",
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "माहिया माही",
+      "on": "Google",
+      "rank": 4,
+      "traffic": "200+",
+      "state": "reported",
+      "newsrooms": 1,
+      "onOffer": []
+    },
+    {
+      "name": "al-ittihad vs al-shabab",
+      "on": "Google",
+      "rank": 5,
+      "traffic": "1000+",
+      "state": "not reported",
+      "newsrooms": 0,
       "onOffer": []
     },
     {
       "name": "ಜಿ. ಟಿ. ದೇವೇಗೌಡ",
       "on": "Google",
-      "rank": 2,
+      "rank": 6,
       "traffic": "200+",
       "state": "not reported",
       "newsrooms": 0,
@@ -197,7 +233,7 @@
     {
       "name": "இந்திய உச்ச நீதிமன்றம்",
       "on": "Google",
-      "rank": 3,
+      "rank": 7,
       "traffic": "500+",
       "state": "not reported",
       "newsrooms": 0,
@@ -206,56 +242,14 @@
     {
       "name": "cm kamal yojana first installment",
       "on": "Google",
-      "rank": 4,
-      "traffic": "500+",
-      "state": "reported",
-      "newsrooms": 2,
-      "onOffer": []
-    },
-    {
-      "name": "pyaar ka pressure cooker",
-      "on": "Google",
-      "rank": 5,
-      "traffic": "500+",
-      "state": "on offer",
-      "newsrooms": 5,
-      "onOffer": [
-        {
-          "edition": "2026-12-21-evening",
-          "post": "india-19",
-          "headline": "Shilpa Shetty's Pyaar Ka Pressure Cooker to replace Bigg Boss 20 on Colors; show premieres today"
-        }
-      ]
-    },
-    {
-      "name": "मुख्य न्यायाधीश",
-      "on": "Google",
-      "rank": 6,
+      "rank": 8,
       "traffic": "1000+",
       "state": "reported",
       "newsrooms": 1,
       "onOffer": []
     },
     {
-      "name": "कल का मौसम",
-      "on": "Google",
-      "rank": 7,
-      "traffic": "200000+",
-      "state": "reported",
-      "newsrooms": 1,
-      "onOffer": []
-    },
-    {
-      "name": "বাংলাদেশ সরকার",
-      "on": "Google",
-      "rank": 8,
-      "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "anthropic stock",
+      "name": "मुख्य न्यायाधीश",
       "on": "Google",
       "rank": 9,
       "traffic": "200+",
@@ -264,13 +258,19 @@
       "onOffer": []
     },
     {
-      "name": "બંગાળની ખાડીમાં",
+      "name": "pyaar ka pressure cooker",
       "on": "Google",
       "rank": 10,
-      "traffic": "5000+",
-      "state": "not reported",
+      "traffic": "500+",
+      "state": "on offer",
       "newsrooms": 0,
-      "onOffer": []
+      "onOffer": [
+        {
+          "edition": "2026-12-21-evening",
+          "post": "india-19",
+          "headline": "Shilpa Shetty's Pyaar Ka Pressure Cooker to replace Bigg Boss 20 on Colors; show premieres today"
+        }
+      ]
     }
   ]
 }
