@@ -2884,6 +2884,23 @@ is built, tested when it is, and written up here when it lands.
     one read but not yet told waits for it — and only the news's own
     pictures go in it (newspics.mjs), with every figure said in words.
 
+76. **Agent Reach, tried (2026-12-21).** The owner asked about Agent Reach,
+    an open-source tool for agents to read X, Reddit, YouTube and the web
+    without paid keys, and said go ahead with a trial for one job: people's
+    own video of the stories we carry, for the Reels. Probed on the builder
+    with no secret and a read-only token (.github/workflows/probe-reach.yml).
+    Three things learned. The name on PyPI is another author's package
+    (agent-reach 0.1.0, jgalea), not the project (Panniantong/Agent-Reach,
+    1.6.2): it is installed from its own GitHub or not at all. YouTube
+    search works with no login, but for two of the day's stories what it
+    found was re-uploads by gossip channels and newsrooms' own channels —
+    none of it someone's own footage, none of it ours to show. And X with
+    public access only was refused at once (rate limited); with a login,
+    the tool's way is a person signing in at their own computer's browser,
+    and its own rules forbid handling cookies — not a thing a builder can
+    do, nor one we would. So it is not taken up. What it would have given
+    for YouTube, yt-dlp gives already.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
