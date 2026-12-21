@@ -1269,28 +1269,21 @@
           "tier": "notable",
           "score": 7.9,
           "articlePhotoError": "The News Minute: HTTP 403",
-          "photo": {
-            "path": "work/photos/india/photo-india-8.jpg",
-            "credit": "Photo: Business Standard",
-            "license": "publisher",
-            "pageUrl": "https://www.business-standard.com/india-news/california-burrito-kfc-face-action-after-bengaluru-food-safety-drive-126122100170_1.html",
-            "query": "(the article)",
-            "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-09/11/thumb/fitandfill/1200X628/1789105011-8043.jpg",
-            "size": "1200×628",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengaluru: KFC, California Burrito, Bibim Bowl face action over food safety violations”. The card carries the photograph published with the report.",
-          "photoError": "no picture — the owner’s choice",
-          "revised": 5,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengaluru: KFC, California Burrito, Bibim Bowl face action over food safety violations”.",
+          "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
+          "revised": 6,
           "ours": "Karnataka's Food Safety and Drug Administration has acted against KFC, California Burrito and Bibim Bowl in Bengaluru after checks found contaminated oil and hygiene lapses.",
           "told": [
             "On December 18 and 19, Karnataka's Food Safety and Drug Administration ran a special inspection drive across shopping malls and food establishments in Bengaluru.",
             "The checks found cooking oil beyond permissible contamination limits, and lapses in food storage, cleanliness and hygiene.",
             "KFC, California Burrito and Bibim Bowl are among those now facing action."
+          ],
+          "photoPassed": [
+            "https://www.business-standard.com/india-news/california-burrito-kfc-face-action-after-bengaluru-food-safety-drive-126122100170_1.html"
           ]
         }
       ],
@@ -1885,11 +1878,11 @@
   "warnings": [
     "INDIA: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "INDIA: \"Bengaluru: KFC, California Burrito, Bibim Bo…\" — The headline keeps this as somebody’s account; Business Standard states it as fact: “California Burrito, KFC face action after Bengaluru food safety drive”.",
-    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "ENTERTAINMENT: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "Feeds that failed: reuters-world: HTTP 429; gnews-sports: HTTP 429",
-    "2 of 4 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "1 of 4 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-21T07:32:55.580Z",
+  "revisedAt": "2026-12-21T07:35:01.969Z",
   "checkedAt": "2026-12-21T07:02:25.085Z"
 }
