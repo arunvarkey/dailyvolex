@@ -83,6 +83,9 @@ jobs:
               # Whisper's own package is built with setuptools' pkg_resources, which new setuptools has dropped.
               pip install --quiet "setuptools<70" wheel
               pip install --quiet --no-build-isolation openai-whisper==20231117
+              # And pyworld, which its data module imports, built the same way.
+              pip install --quiet cython
+              pip install --quiet --no-build-isolation pyworld==0.3.4
               python3 -c "from huggingface_hub import snapshot_download; snapshot_download('FunAudioLLM/Fun-CosyVoice3-0.5B-2512', local_dir='work/cosyvoice/pretrained_models/Fun-CosyVoice3-0.5B')" ;;
             indextts25)
               git clone -q --depth 1 https://github.com/index-tts/index-tts.git work/indextts
