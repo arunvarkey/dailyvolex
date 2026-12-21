@@ -320,7 +320,7 @@ async function cmdHold() {
   const taken = takenTimes(await heldEntries(), ledger.posted || [],
     { now, gapMinutes: GAP_MINUTES, except: run });
   const times = decide(stories.map(p => p.id),
-    { now, kind: edition.kind, rightNow: !!decided.now, taken });
+    { now, kind: edition.kind, rightNow: !!decided.now, evening: !!decided.evening, taken });
   const dueOf = new Map(times.map(t => [t.id, t.due]));
 
   let last = new Date(now).toISOString();

@@ -523,6 +523,8 @@ export function pointTo(today, edition, now = Date.now()) {
     id: edition.id, dir: dirFor(edition.id), kind: edition.kind, builtAt: edition.builtAt,
     ...(edition.slot ? { slot: edition.slot } : {}),
     ...(edition.toppedAt ? { toppedAt: edition.toppedAt } : {}),
+    // The owner's own video (automation/own-video.mjs): offered for two days, not hours.
+    ...(edition.own ? { own: true } : {}),
   };
   const out = { regular: today?.regular || null, breaking: [...(today?.breaking || [])] };
   if (slotOfId(edition.id)) out.regular = ptr;
@@ -530,7 +532,7 @@ export function pointTo(today, edition, now = Date.now()) {
     out.breaking = [ptr, ...out.breaking.filter(b => b.id !== ptr.id)];
   // A correction is neither: it has its own issue and is not offered here.
   out.breaking = out.breaking
-    .filter(b => now - Date.parse(b.builtAt) < BREAKING_SHOWN_HOURS * 3600000).slice(0, 5);
+    .filter(b => now - Date.parse(b.builtAt) < (b.own ? 48 : BREAKING_SHOWN_HOURS) * 3600000).slice(0, 5);
   return out;
 }
 

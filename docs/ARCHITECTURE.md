@@ -2965,6 +2965,21 @@ is built, tested when it is, and written up here when it lands.
     after its answer — a sayer's own chatter now goes nowhere and its answer
     is the last thing it says.
 
+81. **The owner's own video, and "evening" (2026-12-21).** The owner sent a
+    Reel they had made — "The 5 Ws" of the Adivasi crowd in Chhattisgarh's
+    Assembly — "i want this to be posted at the right time". Two things
+    were missing. A way to offer a finished video as it is:
+    automation/own-video.mjs puts it in a list of its own (kind breaking,
+    marked `own`, offered two days), with the story it is about and a
+    caption already read; the app shows it as YOUR VIDEO with "Post at 7 pm
+    India time" and "Post it now". And a time that waits: since 16 December
+    an approval posts at once, so `/approve … evening` now holds a post for
+    seven in India (lib/timing.mjs, EVENING), the hour most readers are on
+    their phones, and `now` still wins. The video named its newsrooms on
+    screen ("Sources: …", "Quoted in …"), against the rule that no outlet is
+    named on the channel: those lines were covered with the paper beside
+    them, and its last line — "our sources are on screen" — was cut.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

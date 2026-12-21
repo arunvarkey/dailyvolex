@@ -36,7 +36,7 @@
 import { posts as allPosts } from './edition.mjs';
 import { dayOfRoundup, indiaDay, dateWords } from './roundup.mjs';
 
-const WORDS = { ALL: 'all', REEL: 'reel', NOW: 'now' };
+const WORDS = { ALL: 'all', REEL: 'reel', NOW: 'now', EVENING: 'evening' };
 
 /* Decide what an approval comment asks for.
  *
@@ -76,7 +76,10 @@ export function plan(edition, comment, {
      Without it an approval waits for the next good time (lib/timing.mjs).
      It says when, not what, so it is not one of the things being named. */
   const wantsNow  = asked.includes(WORDS.NOW);
-  const named     = asked.filter(a => a !== WORDS.REEL && a !== WORDS.ALL && a !== WORDS.NOW);
+  /* `evening` — wait for the evening in India (lib/timing.mjs, EVENING). It
+     too says when, not what. */
+  const wantsEvening = asked.includes(WORDS.EVENING);
+  const named     = asked.filter(a => a !== WORDS.REEL && a !== WORDS.ALL && a !== WORDS.NOW && a !== WORDS.EVENING);
 
   /* A word is either a section — which approves every post in it — or a
      single post id like "top-2". A section is now several posts, one per
@@ -205,13 +208,13 @@ export function plan(edition, comment, {
       ...(p.of ? { of: p.of } : {}),
       // …and the still that stands for it on the profile, pinned to the
       // approved commit as the film is: the publisher is given an address.
-      ...(p.of && p.cover ? { cover: (owner && repo && sha)
+      ...((p.of || p.own) && p.cover ? { cover: (owner && repo && sha)
         ? `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${p.cover}` : p.cover } : {}),
       // Where it goes, when that is not the feed: the round-up is Stories.
       ...(p.as ? { as: p.as } : {}),
       /* A moving Reel read by a voice made by a model (the owner, 2026-12-19:
          "AI voice with label"): Instagram is told, and labels it. */
-      ...(p.motion?.voice ? { ai: true } : {}),
+      ...(p.motion?.voice || p.ai ? { ai: true } : {}),
       // Pinned to the approved commit. What posts has to be what the issue
       // showed: the breaking watch rewrites the working files every fifteen
       // minutes, so approving an hour-old issue used to publish a different
@@ -237,7 +240,7 @@ export function plan(edition, comment, {
   const left = carousels.filter(p => !taken.has(p.id));
 
   return {
-    posts: out, asked, now: wantsNow, labels: out.map(p => p.label).join(', '),
+    posts: out, asked, now: wantsNow, evening: wantsEvening && !wantsNow, labels: out.map(p => p.label).join(', '),
     remaining: left.map(p => ({ id: p.id, label: p.story || p.sectionLabel })),
     /* Written here rather than in the workflow, because what `/approve`
        means is decided in this file and nowhere else. */

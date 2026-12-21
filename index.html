@@ -1742,7 +1742,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-21-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-21-c'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6092,8 +6092,9 @@ async function loadToday() {
       if (t.ok) {
         const today = await t.json();
         latest = today.regular || null;
+        // The owner's own video stays two days; a breaking story six hours.
         breakingNow = (today.breaking || []).filter(b => b && b.dir
-          && Date.now() - Date.parse(b.builtAt) < 6 * 3600000);
+          && Date.now() - Date.parse(b.builtAt) < (b.own ? 48 : 6) * 3600000);
       }
     } catch (e) { /* the old pointer, then */ }
     if (!latest) {
@@ -6319,12 +6320,14 @@ async function loadToday() {
      itself (automation/lib/ledger.mjs), so that it going out does not say
      the story's cards have, and it has no link to be matched on. */
   const postedHere = new Map();
+  const postedAs = new Set();          // "<edition>|<post>", any edition
   try {
     const r = await fetch('data/ledger.json' + bust, { cache: 'no-store' });
     if (r.ok) for (const row of ((await r.json()).posted || [])) {
       if (row.link) posted.set(row.link, row);
       if (row.title) posted.set(row.title, row);
       if (row.edition === data.id && row.post) postedHere.set(row.post, row);
+      if (row.edition && row.post) postedAs.add(row.edition + '|' + row.post);
     }
   } catch (e) { /* nothing posted yet is where this starts */ }
   const wentOut = post => {
@@ -6341,6 +6344,34 @@ async function loadToday() {
       if (!r.ok) return '';
       const ed = await r.json();
       const sec = (ed.sections || [])[0] || {};
+      /* The owner's own video (automation/own-video.mjs): offered by itself,
+         to go out now or at seven in India — the evening, when most of the
+         readers are on their phones ("i want this to be posted at the right
+         time", 2026-12-21). Gone from here once it has gone out. */
+      if (ed.own) {
+        const vid = (sec.posts || []).find(p => p.kind === 'video');
+        if (!vid || !(vid.files || []).length || postedAs.has(ed.id + '|' + vid.id)) return '';
+        const ask = words => `https://github.com/${REPO}/issues/new`
+          + `?title=${encodeURIComponent('/approve ' + vid.id + ' ' + words)}`
+          + `&body=${encodeURIComponent(`edition: ${ed.id}\n\nApproved from the DailyVolex app.`)}`;
+        const ov = '?v=' + encodeURIComponent(ed.builtAt || ed.id);
+        return `<details class="today-post today-breaking today-own" data-id="${esc(ed.id)}" open>
+          <summary>
+            <img class="tp-thumb" src="${esc(vid.cover || '')}${ov}" alt="" loading="lazy">
+            <span class="tp-main">
+              <span class="tp-kick">${esc(ed.label || 'YOUR VIDEO')}</span>
+              <span class="tp-head">${esc(vid.story || '')}</span>
+              <span class="tp-meta">A Reel${vid.seconds ? ` · ${Math.round(vid.seconds)} s` : ''} · ${esc(ed.note || 'yours, as you made it')}</span>
+            </span>
+          </summary>
+          <div class="tp-body">
+            <div class="today-reel"><video src="${esc(vid.files[0])}${ov}" controls playsinline preload="none" poster="${esc(vid.cover || '')}${ov}"></video></div>
+            <a class="today-btn today-approve" target="_blank" rel="noopener" href="${ask('evening')}">Post at 7 pm India time</a>
+            <a class="today-btn ghost" target="_blank" rel="noopener" href="${ask('now')}">Post it now</a>
+            <p class="today-whennote">7 pm India is 1:30 pm in the UK: the evening, when most readers are on their phones. Approved now, it waits and goes out then by itself.</p>
+          </div>
+        </details>`;
+      }
       const post = (sec.posts || []).find(p => p.kind === 'carousel');
       const st = (sec.stories || [])[0] || {};
       if (!post || !(post.files || []).length) return '';

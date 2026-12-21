@@ -212,19 +212,37 @@ export function waits(editionKind) {
   return editionKind !== 'breaking' && editionKind !== 'correction' && editionKind !== 'roundup';
 }
 
+/* The evening in India — seven till half past nine — when the channel's
+   readers are most on their phones. Not every post waits for it any more
+   (the owner, 2026-12-16: "go ahead when you get the news"); one approved
+   with the word `evening` does. The owner, 2026-12-21, of a video of their
+   own about a story a week old: "i want this to be posted at the right time". */
+export const EVENING = { from: 19 * 60, to: 21 * 60 + 30 };
+export function nextEvening(at) {
+  const { minutes, midnight } = india(at);
+  if (minutes >= EVENING.from && minutes < EVENING.to) return new Date(ms(at));
+  return new Date(minutes < EVENING.from ? midnight + EVENING.from * MIN : midnight + (DAY + EVENING.from) * MIN);
+}
+
 /* The whole decision for one approval.
  *
  *   posts     the ids approved, in order
  *   kind      the edition's kind — a breaking story and a correction go now
  *   rightNow  the owner said `now`
+ *   evening   the owner said `evening`: from the next evening in India
  *
  * Returns each post with the time it was given. A carousel and the reel made
  * from it are one story and go out together, so the caller passes one id per
  * story and gives the reel its carousel's time.
  */
-export function decide(posts, { now = Date.now(), kind = 'daily', rightNow = false,
+export function decide(posts, { now = Date.now(), kind = 'daily', rightNow = false, evening = false,
                                taken = [], gapMinutes = GAP_MINUTES } = {}) {
   const at = ms(now);
+  // `evening`: from the next evening in India, whatever the edition — and `now` still wins.
+  if (evening && !rightNow) {
+    const times = slots(posts.length, { now: nextEvening(at).getTime(), taken, gapMinutes });
+    return posts.map((id, i) => ({ id, due: times[i].toISOString(), held: times[i].getTime() - at > MIN }));
+  }
   if (rightNow || !waits(kind))
     return posts.map(id => ({ id, due: new Date(at).toISOString(), held: false }));
   const times = slots(posts.length, { now: at, taken, gapMinutes });

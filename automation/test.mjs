@@ -10962,5 +10962,24 @@ ok('and the word above the headline follows the desk',
     && /still there/.test(verdict({ id: '12' })) && /no leave/.test(verdict({ error: { message: '(#10) Application does not have permission' } })));
 }
 
+/* 2026-12-21: "i want this to be posted at the right time" — `evening` waits for seven in India. */
+{
+  const T = await import('./lib/timing.mjs');
+  const P = await import('./lib/plan.mjs');
+  const at = s => Date.parse(s);
+  // 04:20 in India (22:50 UTC): seven that evening, 13:30 UTC. 20:00 in India: at once. 22:00 in India: tomorrow's seven.
+  const early = T.decide(['a', 'b'], { now: at('2026-12-21T22:50:00Z'), evening: true });
+  const during = T.decide(['a'], { now: at('2026-12-22T14:30:00Z'), evening: true, kind: 'breaking' });
+  const late = T.decide(['a'], { now: at('2026-12-22T16:30:00Z'), evening: true });
+  const nowWins = T.decide(['a'], { now: at('2026-12-21T22:50:00Z'), evening: true, rightNow: true });
+  const ed = { id: 'x', kind: 'breaking', sections: [{ id: 'india', posts: [{ id: 'india-1', kind: 'video', files: ['v.mp4'] }] }] };
+  const p = P.plan(ed, '/approve india-1 evening');
+  ok('`evening` holds a post for seven in India, the next ones a quarter hour apart; inside the evening it goes at once, and `now` wins',
+    early[0].due === '2026-12-22T13:30:00.000Z' && early[0].held && Date.parse(early[1].due) - Date.parse(early[0].due) >= 15 * 60000
+    && during[0].held === false && late[0].due === '2026-12-23T13:30:00.000Z'
+    && nowWins[0].held === false && p.evening === true && !p.error && p.posts.map(x => x.id).join() === 'india-1',
+    JSON.stringify({ early, during, late, p: p.error }));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
