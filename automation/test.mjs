@@ -10543,6 +10543,11 @@ ok('and the word above the headline follows the desk',
       && fig('China cancels ‘Dune: Part Three’ premiere and some screenings') === '[]'
       && fig('Uncle, nephew among three shot dead in Vaishali') === '[{"n":"3","pre":"","label":"shot dead"}]'
       && MO.figures('Four held in Pulwama; four grenades seized').length === 1, fig('Nine killed as fire breaks out at furniture warehouse in Surat'));
+    ok('a number that names is no figure: "Sector 37", "Platform 4" — and a collage is no photograph',
+      MO.figures("A fire broke out on the 16th floor of a residential tower in Gurugram's Sector 37.").length === 0
+      && fig('Train stopped at Platform 4 with 300 people aboard') === '[{"n":"300","pre":"","label":"people aboard"}]'
+      && (await import('./lib/newspics.mjs')).isStockish('https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-21-Dec-2026-10-05-AM-4517.jpg')
+      && !(await import('./lib/newspics.mjs')).isStockish('https://akm-img-a-in.tosshub.com/businesstoday/images/story/202612/6b28c-gurugram-fire-211323109-16x9.png'));
     ok('"10 to 12" is one figure, "415 to 5" a vote of two, and a label does not end on "were"',
       fig('Around 10 to 12 fire tenders were rushed') === '[{"n":"10–12","pre":"Around","label":"fire tenders"}]'
       && JSON.stringify(MO.figures('overrode the veto by 415 to 5 votes').map(f => f.n)) === '["415","5"]', fig('Around 10 to 12 fire tenders were rushed'));

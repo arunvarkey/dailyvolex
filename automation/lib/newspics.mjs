@@ -132,7 +132,9 @@ export function isGenericName(url) {
   const plain = stem.toLowerCase().replace(/[._\s]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').replace(/(?:-\d+)+$/, '');
   return INSTITUTION_NAME.test(plain);
 }
-export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url);
+// Several pictures made into one is no photograph of anything: "…/MixCollage-21-Dec-2026-…" in the Gurugram fire's Reel.
+const MADE_UP = /collage|montage|composite|mosaic|split-?screen|side-?by-?side/i;
+export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_UP.test(String(url || '').split('?')[0].split('/').pop() || '');
 
 /* A picture its newsroom put up a week or more before the story: a file
    picture, whatever it shows. Many addresses say when ("…/uploads/2026/11/

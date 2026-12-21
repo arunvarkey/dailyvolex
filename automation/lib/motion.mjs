@@ -73,6 +73,7 @@ const COUNTS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
   twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19,
   twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
 const DIGITS = /^[₹$£€]?\d[\d,]*(?:\.\d+)?%?$/u;
+const NAMING = /^(?:sector|ward|phase|block|gate|platform|route|highway|nh|sh|article|section|clause|rule|no|number|chapter|flight|room|plot|house|tower|floor|stage|level|grade|class|round|game|match|test|episode|season|part|act|bill|unit|zone|lane|road|street|pocket|terminal|pier|berth|bay|runway|line|bus|train|coach|seat|row|item|exhibit|case|fir|cr|wing|camp|post|pillar|km|kilometre|mile|milestone)$/i;
 // The end of a label that says nothing: "fire tenders were".
 const HANGING = new Set(['were', 'was', 'is', 'are', 'be', 'been', 'has', 'have', 'had', 'will', 'would']);
 export function figures(text) {
@@ -87,6 +88,8 @@ export function figures(text) {
       if (out.length || /[‘’'"“”]/u.test(w) || (i > 0 && !ENDS.test(words[i - 1]) && /^[A-Z]/.test(n))) return;
       n = String(word);
     } else if (!DIGITS.test(n) || /^(?:1[89]|20)\d{2}$/.test(n)) return;
+    // Nor a number that names, not counts: "Gurugram's Sector 37", "Platform 4", "Gate 2" (2026-12-21, a Reel opened on "Sector 37").
+    if (NAMING.test(bare(words[i - 1] || ''))) return;
     // Nor a day of a month ("on December 11", "Dec 20", "13 January"): 8 of the 145 in the kept lists were.
     if (MONTH.test(bare(words[i - 1] || '')) || MONTH.test(bare(words[i + 1] || ''))) return;
     // "10 to 12 fire tenders" is one figure, not two (2026-12-20, the Surat fire's card read "10 Around / 12 fire tenders were").
