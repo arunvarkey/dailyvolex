@@ -1,0 +1,3332 @@
+{
+  "id": "2026-12-21",
+  "kind": "daily",
+  "slot": "morning",
+  "builtAt": "2026-12-21T02:32:19.956Z",
+  "pool": 2037,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2037,
+    "published": 19,
+    "refused": 1075,
+    "consideredNotChosen": 943,
+    "byRule": {
+      "older than the window": {
+        "count": 601,
+        "samples": [
+          {
+            "title": "Serbia seeks international help to investigate factory explosion",
+            "source": "BBC News"
+          },
+          {
+            "title": "Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel",
+            "source": "BBC News"
+          },
+          {
+            "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Why thousands of protesters have taken to streets of Tel Aviv",
+            "source": "BBC News"
+          },
+          {
+            "title": "Emotional testimony and an apology: Inside Luigi Mangione’s sentencing",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Moment Trump's last-minute veto of Epstein bill is read to House",
+            "source": "BBC News"
+          },
+          {
+            "title": "US fans enjoy 'Dunesday' as blockbuster films released on same day",
+            "source": "BBC News"
+          },
+          {
+            "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 263,
+        "samples": [
+          {
+            "title": "Alphabet pays $362 mln in EU tax outside Ireland despite $100 bln in European sales",
+            "source": "Reuters"
+          },
+          {
+            "title": "For some young conservatives, Trump's immigration crackdown hasn't gone far enough",
+            "source": "Reuters"
+          },
+          {
+            "title": "Texas Democrats inherit Trump's deportation machine. Can they rein it in?",
+            "source": "Reuters"
+          },
+          {
+            "title": "ILFE.NSf - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "460860ta.KS - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "A Fiesta Bowl battle coming between ‘The U’ and the Utes in the CFP quarterfinals",
+            "source": "AP News"
+          },
+          {
+            "title": "Top photos from Week 15 of the NFL season as the Vikings and Lions chase playoff spots",
+            "source": "AP News"
+          },
+          {
+            "title": "Why Mahamid Arabs are fleeing Niger for Nigeria",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 70,
+        "samples": [
+          {
+            "title": "Iran bans sale of GTA 6 over violence and nudity",
+            "source": "BBC News"
+          },
+          {
+            "title": "Shares rise in Asia, inflation and Nvidia remain a risk",
+            "source": "Reuters"
+          },
+          {
+            "title": "A baby dies of hypothermia in Gaza, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Coaches coast to coast react to the Protect College Sports Act, which reshapes governance",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: Araghchi says Iranians will not kneel despite US sanctions",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Israel security minister accuses Netanyahu of ‘inciting hatred’ against police amid anti-government protests – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "News in Pics | December 21, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "School assembly news headlines today- December 21: Top national, sports and world news curated for you",
+            "source": "India Today"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 51,
+        "samples": [
+          {
+            "title": "X5Zy.MU",
+            "source": "Reuters"
+          },
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "Crime",
+            "source": "AP News"
+          },
+          {
+            "title": "Women’s hockey",
+            "source": "AP News"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 29,
+        "samples": [
+          {
+            "title": "India at historic juncture with women’s reservation and trade deals: PM Modi",
+            "source": "The Hindu"
+          },
+          {
+            "title": "PM Modi's 'Biscuits From Varanasi' Example On What Trade Deals Can Do For India",
+            "source": "NDTV"
+          },
+          {
+            "title": "Trade pacts opening doors to opportunities, Congress stalled India growth: PM Modi",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Trade deals will unlock markets worth Rs 1,500 lakh crore for India: PM Modi",
+            "source": "Times of India"
+          },
+          {
+            "title": "‘World never lacked faith in India, Congress misdeeds pushed nation among fragile economies’: PM Modi",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "'Half of world’s economy open for India’: PM Modi hails trade deals at BJP national executive meet",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "PM Modi's Big Economic Pitch: India Opens Doors To Half Of World's Economy Through Trade Deals",
+            "source": "News18"
+          },
+          {
+            "title": "'India Signed Trade Deals With 45% Of World's Economy': PM Modi's Big Pitch On Global Trust At BJP Meeting",
+            "source": "News18"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 13,
+        "samples": [
+          {
+            "title": "Guardian Essential poll: how Labor lost its mojo in 2026 in four charts",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Pacific oil pipeline will show the world Canada is open for business, energy minister tells BBC",
+            "source": "BBC"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Ballet in Pindi",
+            "source": "Dawn"
+          },
+          {
+            "title": "Demographic fears shared priority of Hindu, Christian nationalists in India, U.S.",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Demographic fears shared priority of Hindu, Christian nationalists in India, U.S.",
+            "source": "The Hindu"
+          },
+          {
+            "title": "LiveLaw Gauhati High Court Monthly Digest: November 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "LiveLaw Kerala High Court Monthly Digest: November 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "LiveLaw Karnataka High Court Monthly Digest: November 2026",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 13,
+        "samples": [
+          {
+            "title": "Mumbai airport slot row: Crucial meeting today — why IATA is seeking urgent govt intervention",
+            "source": "Mint"
+          },
+          {
+            "title": "US Senate clears bill to tighten export control of advanced chips to China amid Nvidia, Huang controversy: What we know",
+            "source": "Mint"
+          },
+          {
+            "title": "As courtroom clips go viral, lawyers debate limits of public access",
+            "source": "Mint"
+          },
+          {
+            "title": "Govt weighs overhaul of flagship life, and accident insurance schemes",
+            "source": "Mint"
+          },
+          {
+            "title": "15,100 Indian tech professionals returned from US in 2025, up 56%; what is prompting them to move back home?",
+            "source": "Mint"
+          },
+          {
+            "title": "Ashok Khemka on Tukaram Mundhe’s tenure: ‘Political support’ key to officers taking on powerful people",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is MA Siddique? Meet IAS officer with AIR 2 in UPSC, set to become Tamil Nadu Chief Secretary",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Catherine Pollard? Guyanese UN official proposed to lead the United Nations as interim Secretary-General",
+            "source": "Mint"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "What will the end of the UN mission in Lebanon mean?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Principals’ Forum unites school leaders to strengthen youth wellbeing in the AI-driven era",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "America should first answer for its own human rights abuses",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Empowering Governance through Digital Infrastructure",
+            "source": "Press Information Bureau"
+          },
+          {
+            "title": "First Made-In-India Quantum Chip To Debut In Andhra On Monday: What This Means",
+            "source": "News18"
+          },
+          {
+            "title": "'Fugitive Economic Offender' Mehul Choksi: What Does The Tag Mean For ED Probe Into PNB Fraud Case?",
+            "source": "News18"
+          },
+          {
+            "title": "First Made-In-India Quantum Chip To Debut In Andhra On Monday: What This Means",
+            "source": "News18"
+          },
+          {
+            "title": "How long can organisations keep your data, and should you be concerned?",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "In 1984, college student Michael Cole bought an $8.50 ticket to Michael Jordan's NBA debut that went unus",
+            "source": "The Times of India"
+          },
+          {
+            "title": "University of Maryland engineers stripped and compressed ordinary wood in 2018, and tests found it became",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Australian engineers develop super alloy twice as strong as steel; the unusual manufacturing breakthrough",
+            "source": "The Times of India"
+          },
+          {
+            "title": "A British property owner borrowed over £1.6 million from two lenders and received mental health debt prot",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'This is a Test match': Ricky Ponting slams substitute fielder for wearing training cap during AUS vs NZ",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Married people can be miserable too': Shilpa Shetty feels 'happiness is state of mind'; reflects on chan",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Monica Bedi was married to Abu Salem,' confirms Rahul Mahajan: 'Without any witness, without any due leg",
+            "source": "The Times of India"
+          },
+          {
+            "title": "‘Aakasamlo Oka Tara’ OTT release: Dulquer Salmaan's inspirational drama locks Christmas 2026 online premi",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "9 Years After Nagrota Attack, Arrest Warrant Against Jaish Deputy Chief Abdul Rauf Asghar",
+            "source": "NDTV"
+          },
+          {
+            "title": "Several Punjab farmers detained, lathicharged ahead of Chandigarh march, allege Opposition leaders",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "AIADMK leader criticises Tamil Nadu minister Keerthana’s ‘jeans, shirt’, triggers backlash",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "4 Pakistanis killed, 2 injured in attack in Iran's Sistan-Baluchestan: FO",
+            "source": "Dawn"
+          },
+          {
+            "title": "France holds teens on terror charges over suspected plot against hard-left",
+            "source": "France 24"
+          },
+          {
+            "title": "Pernod Ricard's Indian subsidiary confidentially files for IPO: Reports",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Nvidia to help develop research centre with Israel's Sheba medical center",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "US Senate sends college sports overhaul to Trump",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Cricket match predictions: Nepal vs Kuwait and Canada vs Uganda – ICC World Cup Qualifier Playoff 2026",
+            "source": "Cricket World"
+          },
+          {
+            "title": "Bigg Boss 20 finale prediction: Qazi Touqeer and ScoutOP set to beat Arishfa Khan, Gullu and Yung DSA to enter top 2",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "ADDRESS BY THE HON’BLE PRESIDENT OF INDIA SMT DROUPADI MURMU ON THE OCCASION OF CALL ON BY THE OFFICER TRAINEES OF THE INDIAN REVENUE SERVICE (CUSTOMS & INDIRECT TAXES) AND THE INDIAN NAVAL ARMAMENT",
+            "source": "presidentofindia.nic.in"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Trump falls deeper in conspiracy theories and promises to release declassified election fraud report soon",
+            "source": "Yahoo News Australia"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 22,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 9,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 7,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 25,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 28,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "'Enjoy my death': 19-year-old student dies by suicide at Kota hostel",
+          "display": "'Enjoy my death': 19-year-old student dies by suicide at Kota hostel",
+          "original": "'Enjoy my death': 19-year-old student dies by suicide at Kota hostel",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "'Enjoy my death': 19-year-old student dies by suicide at Kota hostel",
+                "link": "https://www.deccanherald.com/india/rajasthan/enjoy-my-death-19-year-old-student-dies-by-suicide-at-kota-hostel-4261570",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "'Stay happy, enjoy my death': 19-year-old student dies by suicide at Kota hostel",
+                "link": "https://timesofindia.indiatimes.com/city/jaipur/stay-happy-enjoy-my-death-19-year-old-student-dies-by-suicide-at-kota-hostel/articleshow/136898727.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Rediff.com",
+                "title": "Student Found Hanging In Kota Hostel, Suicide Suspected",
+                "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQX1RtX0VmN2haLUc0dkdiSVVjLVNyaHZIS2k0b21UZmMtMENuejBpSmt1Zm9sbTcyUlBuT2lmV0pwQWNxbHM1TGVOM3FmSng1UUFDeGR6QTQwTVljcFJOTGNCeXIzNjRNWEoxOGhkMUp4RzZqRDRtTlB6UXBobEFXUlAtYTR6N0JxY2FHbUpqMWRuNGNpblR0OE10ZjZuTDjSAaIBQVVfeXFMTWxFLVZaRzJJTkdZTTY4YzI2eVVxcXQ2eUpFUmV3Wl8xajdleFVrbV9HNFhDbUc3dnJWcGRLZzUtZndqdkJKMUZ3bHVjSkw0Mmk2bkoyNGprX09FNXRUZkItd2lfRmRrX05VaDZEM3RNVl8zcC1vWUdmaUNXUFZ2WTktQXlyeVlaZG1XZ2VGcVVmUkp2YTdCQ3ZwSGR0UW9obzRn?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Rediff.com · Deccan Herald",
+          "sourceNames": [
+            "Times of India",
+            "Rediff.com",
+            "Deccan Herald"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "students"
+          ],
+          "link": "https://www.deccanherald.com/india/rajasthan/enjoy-my-death-19-year-old-student-dies-by-suicide-at-kota-hostel-4261570",
+          "summary": "A Madhya Pradesh student was found dead in a Kota hostel, with police suspecting suicide.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A Madhya Pradesh student was found dead in a Kota hostel, with police suspecting suicide.",
+            "Suresh Meda studied biology at an institute and had lived at the hostel since 2019.",
+            "His note blamed nobody and urged roommate Krishna to stay happy and enjoy his passing."
+          ],
+          "readFrom": "Rediff.com",
+          "more": [
+            [
+              "Deputy Superintendent of Police Rajesh Tailor said the student has left a suicide note saying no one is responsible for his death.",
+              "Later that evening, he went out with friends to buy shoes, but returned to the hostel without making a purchase.",
+              "Later, his room was found locked from the inside."
+            ],
+            [
+              "When repeated knocks at the door and calls went unanswered, his peers alerted the hostel warden.",
+              "No allegations have been raised by the family, DSP Tailor said, adding that the body was handed over to the family after post-mortem on Sunday.",
+              "Police have lodged a case under relevant sections to ascertain the cause of death, he said."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-10-16/w7k90s59/DEATH-SENTENCE.jpg",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/city/jaipur/stay-happy-enjoy-my-death-19-year-old-student-dies-by-suicide-at-kota-hostel/articleshow/136898727.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136899250,imgsize-99430.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQX1RtX0VmN2haLUc0dkdiSVVjLVNyaHZIS2k0b21UZmMtMENuejBpSmt1Zm9sbTcyUlBuT2lmV0pwQWNxbHM1TGVOM3FmSng1UUFDeGR6QTQwTVljcFJOTGNCeXIzNjRNWEoxOGhkMUp4RzZqRDRtTlB6UXBobEFXUlAtYTR6N0JxY2FHbUpqMWRuNGNpblR0OE10ZjZuTDjSAaIBQVVfeXFMTWxFLVZaRzJJTkdZTTY4YzI2eVVxcXQ2eUpFUmV3Wl8xajdleFVrbV9HNFhDbUc3dnJWcGRLZzUtZndqdkJKMUZ3bHVjSkw0Mmk2bkoyNGprX09FNXRUZkItd2lfRmRrX05VaDZEM3RNVl8zcC1vWUdmaUNXUFZ2WTktQXlyeVlaZG1XZ2VGcVVmUkp2YTdCQ3ZwSGR0UW9obzRn?oc=5",
+              "source": "Rediff.com",
+              "feedImage": null,
+              "article": "https://www.rediff.com/news/report/19-year-old-student-dies-by-suicide-at-kota-hostel/20261220.htm"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/rajasthan/enjoy-my-death-19-year-old-student-dies-by-suicide-at-kota-hostel-4261570",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-10-16/w7k90s59/DEATH-SENTENCE.jpg"
+            }
+          ],
+          "published": "2026-12-20T15:30:15.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 16.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/city/jaipur/stay-happy-enjoy-my-death-19-year-old-student-dies-by-suicide-at-kota-hostel/articleshow/136898727.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136899250,imgsize-99430.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Enjoy my death': 19-year-old student dies by suicide at Kota hostel”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Kirti Azad's Lok Sabha Seat Changed Days After Cross-Voting On Delimitation Bill",
+          "display": "Kirti Azad's Lok Sabha Seat Changed Days After Cross-Voting On Delimitation Bill",
+          "original": "Kirti Azad's Lok Sabha Seat Changed Days After Cross-Voting On Delimitation Bill",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Kirti Azad's Lok Sabha Seat Changed Days After Cross-Voting On Delimitation Bill",
+                "link": "https://www.news18.com/india/kirti-azads-lok-sabha-seat-changed-days-after-cross-voting-on-delimitation-bill-ws-kl-10475902.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "Lok Sabha changes Kirti Azad's seat after he defies party whip on Delimitation Bill",
+                "link": "https://www.indiatoday.in/india/video/lok-sabha-rearranges-kirti-azads-seating-after-cross-voting-ytvd-3065600-2026-12-21?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "the vote"
+          ],
+          "link": "https://www.news18.com/india/kirti-azads-lok-sabha-seat-changed-days-after-cross-voting-on-delimitation-bill-ws-kl-10475902.html",
+          "summary": "Rejecting the allegation, Azad maintained that he had neither betrayed the party nor acted against its leadership.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Rejecting the allegation, Azad maintained that he had neither betrayed the party nor acted against its leadership.",
+            "The Lok Sabha Secretariat has revised the seating arrangements of two MPs, Trinamool Congress (TMC) leaders Kirti Azad and Vijay Kumar Hansdak, with immediate effect.",
+            "The reshuffle comes amid a growing rift between Azad and fellow party MP Mahua Moitra over his decision to vote against the party’s stand on the Women’s Reservation and Delimitation legislation."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "A circular issued by Deputy Secretary Uttam Chandra Ray stated that Azad would now occupy seat number 308, which was previously allotted to Hansdak.",
+              "Hansdak, in turn, has been shifted to seat number 310, earlier occupied by Azad.",
+              "The revised allocation came into force immediately."
+            ],
+            [
+              "At a press conference held at his official residence on December 17, the former cricketer-turned-politician defended his vote, citing his constitutional rights.",
+              "Referring to the controversy that resulted in her expulsion from the Lok Sabha in December 2023, Azad raised the issue of the Lokpal investigation and allegations involving the sharing of confidential parliamentary information.",
+              "The dispute comes as the TMC grapples with wider organisational challenges following its electoral defeat in West Bengal."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/Untitled-Design-45-2026-12-88d1caae589988f63dc62c7e4f5c9f73-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/video/lok-sabha-rearranges-kirti-azads-seating-after-cross-voting-ytvd-3065600-2026-12-21?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/kirtiazadsseatchanged-s0-original-sixteen-to-nine.jpg?VersionId=KI58yysqwDlZCAUqE.y_vOx_Q7Kipfgg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/kirti-azad-lok-sabha-seat-changed-after-defying-tmc-whip-3065556-2026-12-20?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/kirti-azad-215945935-16x9_0.jpg?VersionId=I7p5vXYlFG5Fo0qP_37LjbVycMY_AbJz"
+            },
+            {
+              "link": "https://www.news18.com/india/kirti-azads-lok-sabha-seat-changed-days-after-cross-voting-on-delimitation-bill-ws-kl-10475902.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/Untitled-Design-45-2026-12-88d1caae589988f63dc62c7e4f5c9f73-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-21T02:18:19.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 11.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/kirti-azad-lok-sabha-seat-changed-after-defying-tmc-whip-3065556-2026-12-20?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/kirti-azad-215945935-16x9_0.jpg?VersionId=I7p5vXYlFG5Fo0qP_37LjbVycMY_AbJz",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Kirti Azad's Lok Sabha Seat Changed Days After Cross-Voting On Delimitation Bill”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Gujarat AAP MLA Gopal Italia's office set on fire, two computers stolen",
+          "display": "Gujarat AAP MLA Gopal Italia's office set on fire, two computers stolen",
+          "original": "Gujarat AAP MLA Gopal Italia's office set on fire, two computers stolen",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Gujarat AAP MLA Gopal Italia's office set on fire, two computers stolen",
+                "link": "https://www.indiatoday.in/india/story/gujarat-aap-mla-gopal-italia-visavadar-aap-office-fire-computers-stolen-ptag-3065473-2026-12-21?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Gujarat AAP MLA’s office set on fire, computers stolen",
+                "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUE45Ny1HZnJsb0t2TmhHaC1TbUdWakVqRG4zMDdQLV9ocTlfV0M5VkRrQVVYdWxNUGRnQVBvM3RtaElNNFlRSzZZa2p6RjRnTGRzNFEzSkRsOXllTDlzSFY4TUFhenVVMDIwRGk3QUxUeDZQN2NnNXRxbndTOHBCVGV5eGJIWmxNUmJnamM2VmEydjhWTS16bUhZbGpTVUgtNmxheVUzMHlKREVqUVdWNEZfSdIBugFBVV95cUxOMlk0QndKdk84Zy1kTnhSUENqVUF5cWRmRERvdUU3YVo0MUNXOTN2WTh6aVVFNXFaSDNjM3NtVW9fcjhDOGF2Uk84b3BUMVl3R0hlSXEzemlVR2pmQ0k5djV3RjNzeFJ5QkdPb0p0ZktOS29SUlp1Y2xZSWJwV0ZoUGljSkhaWW41c2lrSlREeWpxZ3FQVldMRnlPRTNhQWEyNDdKXzNoLVZnOU9IN294Rm1vZkhwU2xVdnc?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Miscreants set Gujarat AAP MLA Gopal Italia's office ablaze, steal two computers",
+                "link": "https://www.hindustantimes.com/india-news/miscreants-set-gujarat-aap-mla-gopal-italias-office-ablaze-steal-two-computers-101797781656231.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "miscreants"
+                ],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Hindustan Times · India Today",
+          "sourceNames": [
+            "The Indian Express",
+            "Hindustan Times",
+            "India Today"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "HT Media / KK Birla family",
+            "Living Media"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.indiatoday.in/india/story/gujarat-aap-mla-gopal-italia-visavadar-aap-office-fire-computers-stolen-ptag-3065473-2026-12-21?utm_source=rss",
+          "summary": "The unidentified perpetrators removed the power supply fuse, broke through a rear door to gain entry into the office, and set fire using petrol.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The unidentified perpetrators removed the power supply fuse, broke through a rear door to gain entry into the office, and set fire using petrol.",
+            "The incident at the Visavadar MLA's office was reported between 2 pm and 2:30 pm, he added.",
+            "The CCTV system inside the office was also destroyed in the fire, and efforts are currently underway to retrieve its data, he informed."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Gujarat AAP president Isudan Gadhvi, addressing a press conference, targeted the BJP government in the state.",
+              "Italia had wrested Visavadar assembly seat in the 2025 bypoll, necessitated after then AAP MLA Bhupendra Bhayani resigned from the seat and joined the BJP."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/gopal-italia-063613300-16x9.jpeg?VersionId=rkL9xZhpmwgtj1Zh7E24hDllnQh7Rj5a",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUE45Ny1HZnJsb0t2TmhHaC1TbUdWakVqRG4zMDdQLV9ocTlfV0M5VkRrQVVYdWxNUGRnQVBvM3RtaElNNFlRSzZZa2p6RjRnTGRzNFEzSkRsOXllTDlzSFY4TUFhenVVMDIwRGk3QUxUeDZQN2NnNXRxbndTOHBCVGV5eGJIWmxNUmJnamM2VmEydjhWTS16bUhZbGpTVUgtNmxheVUzMHlKREVqUVdWNEZfSdIBugFBVV95cUxOMlk0QndKdk84Zy1kTnhSUENqVUF5cWRmRERvdUU3YVo0MUNXOTN2WTh6aVVFNXFaSDNjM3NtVW9fcjhDOGF2Uk84b3BUMVl3R0hlSXEzemlVR2pmQ0k5djV3RjNzeFJ5QkdPb0p0ZktOS29SUlp1Y2xZSWJwV0ZoUGljSkhaWW41c2lrSlREeWpxZ3FQVldMRnlPRTNhQWEyNDdKXzNoLVZnOU9IN294Rm1vZkhwU2xVdnc?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/miscreants-set-gujarat-aap-mla-gopal-italias-office-ablaze-steal-two-computers-101797781656231.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/gopalitalia_1797782025501_lJFA_1797782025632_OrOa_ffe358f6-4e1b-4859-947f-084ffd2db63d_UV8i.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/gujarat-aap-mla-gopal-italia-visavadar-aap-office-fire-computers-stolen-ptag-3065473-2026-12-21?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/gopal-italia-063613300-16x9.jpeg?VersionId=rkL9xZhpmwgtj1Zh7E24hDllnQh7Rj5a"
+            }
+          ],
+          "published": "2026-12-21T01:50:48.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.3,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/gujarat-aap-mla-gopal-italia-visavadar-aap-office-fire-computers-stolen-ptag-3065473-2026-12-21?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/gopal-italia-063613300-16x9.jpeg?VersionId=rkL9xZhpmwgtj1Zh7E24hDllnQh7Rj5a",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Gujarat AAP MLA Gopal Italia's office set on fire, two computers stolen”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Biggest robbery in Bigg Boss history: Qazi Touqeer's fans slam Yung DSA's win",
+          "display": "Biggest robbery in Bigg Boss history: Qazi Touqeer's fans slam Yung DSA's win",
+          "original": "Biggest robbery in Bigg Boss history: Qazi Touqeer's fans slam Yung DSA's win",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Biggest robbery in Bigg Boss history: Qazi Touqeer's fans slam Yung DSA's win",
+                "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPT3lmQU1PMmdiOG5tN1lteHZXcWVhQVBDM2RMdUtDRUVURlIyRXBKS2RlZUlnV2FoYXh6QU1KR0liUzBOUXI5Ty1qOXptN0JEaFNtbGxKUXJNR0o1Ny1aMGNnQm5NTkwySUYwLV9BUzlMUTdCdzBib2JRYVRvZUo5c3FtZkM0Q05kTVZTaTlMSjlxREZhZDhPNTZ5aXFJWEV3NWVBeGZBd1dpcE5YcG1Hdnk4R2c1TU9jUW9fT0oxYmNMcHhrVTlHRUpnbWdMSDhBT0l4R244TnYzWGVyMVhSTFVWMmlWTkhDdU9YSUlqaVQxRVQzVGfSAfsBQVVfeXFMTVpfU2QzSTd6eXN0ckpEMTA3NHlrWTUycXNUYmgtYjdsa2FfUmh0RUE1ZXRDSzd5ZlkxWEU0Nkw0dFQ1UzMtbU8wREZWRGRVYllIeXRjZnU4c3Z0REJPZXU1VmtNeVFLQlBQa0NoSVFZa245YUdOTThPbXBnQUJfd0tKcUZ6bHpHZDhUQURHWTNoREVGVEwzT2tTR0FIdUN3VENWR2pCdVFFbTIyUjdFSmVsb1NkLWJHZEE0d1JUQmQ4QnhPNDNYY2ZGU3JrOWdVRzlEMXR6SEc5dTRUdDN3Q3ZubzBqWHRYMG5Ldk8xaHJsOG4tLUg5UFBfQ28?oc=5",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [
+                  "slam"
+                ],
+                "claim": true
+              },
+              {
+                "source": "Dailyhunt",
+                "title": "Bigg Boss 20 finale sparks 'rigged' claims as Yung DSA defeats Qazi Touqeer despite strong pre-finale voting trends: 'Makers' choice'",
+                "link": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQemc1YTV2NTdSbXFQS2J6RXc2NGRsZUZIcnN5eVl4N3EzUVcwdmZ3cnVSSmlWZlpXYmpqY0tvNVBlUHh0SEdmMDgxLUF5UVRyYzk4SEJoY2ZWX1hIYzg0Q3VpZVJWWWFwbTBUblVfa0hSQlhfdXIxb3BKOHg0dk5OOVU4Nk5HQXc3amdndUNnWG5FNmtuZHZnWjNNSndkb19DQ2NiQkI0a215bnNIcVlmcDJsOXVsVTE2UHhGS2JVSURlcTJTNDM0ZG84R0Q2enRSZ0kyeGJSTkF3UTFKYUNHVkRZNUJadjFGbUxtMllGUXJDc0JlaDNxeTJqOVphYUtpQl9lNGxDQzFod3NycE5XbGZtUTZ0MlhvQnNETk1aaXNnR3R1RU5LUjBFYkZ5M3VQSnJXV0ZveEI?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": true,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Open Magazine",
+                "title": "Yung DSA Wins Bigg Boss 20; Qazi Touqeer Finishes as Runner-Up, ScoutOP Third",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaS1LUDZDbG1qTUZjekNaeTF6bTFNRmJHN0tKLTk2RlFTSG1aMGg5VWRIUjgwV295UFIwNXVyM1RZbENUZTJiOEpZbEt5WE03OUJTY0s0U0J5eEcxTzFsVkNjYTRYNjlLSHN5bzd0ZU13SGxCaTFVS0tuN3VtTjBya280X0xhVG5wb1dxem9tN2ZnbmxLZGZtZk9uZ2pFUnlTd254YWdYQ3E0bWhsRS1taTF5T1lXRHp4?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Bigg Boss 20: HT readers pick Qazi Touqeer to win with over 50% votes, ScoutOP comes second",
+                "link": "https://www.hindustantimes.com/entertainment/tv/bigg-boss-20-finale-ht-readers-pick-qazi-touqeer-to-win-with-over-half-the-votes-scoutop-comes-second-gullu-yungdsa-101797747353731.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline says “slam” — a disagreement told as a fight. Open Magazine tells it without: “Yung DSA Wins Bigg Boss 20; Qazi Touqeer Finishes as Runner-Up, ScoutOP Third”.",
+              "The headline keeps this as somebody’s account; Open Magazine states it as fact: “Yung DSA Wins Bigg Boss 20; Qazi Touqeer Finishes as Runner-Up, ScoutOP Third”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Open Magazine · Hindustan Times · India Today",
+          "sourceNames": [
+            "Open Magazine",
+            "Hindustan Times",
+            "India Today"
+          ],
+          "corroboration": 3,
+          "republishers": [
+            "Dailyhunt"
+          ],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "Rigged",
+              "on": "X"
+            },
+            {
+              "name": "Makers",
+              "on": "X"
+            }
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "htshowbiz",
+              "url": "https://x.com/htshowbiz/status/2133885943241441500",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPT3lmQU1PMmdiOG5tN1lteHZXcWVhQVBDM2RMdUtDRUVURlIyRXBKS2RlZUlnV2FoYXh6QU1KR0liUzBOUXI5Ty1qOXptN0JEaFNtbGxKUXJNR0o1Ny1aMGNnQm5NTkwySUYwLV9BUzlMUTdCdzBib2JRYVRvZUo5c3FtZkM0Q05kTVZTaTlMSjlxREZhZDhPNTZ5aXFJWEV3NWVBeGZBd1dpcE5YcG1Hdnk4R2c1TU9jUW9fT0oxYmNMcHhrVTlHRUpnbWdMSDhBT0l4R244TnYzWGVyMVhSTFVWMmlWTkhDdU9YSUlqaVQxRVQzVGfSAfsBQVVfeXFMTVpfU2QzSTd6eXN0ckpEMTA3NHlrWTUycXNUYmgtYjdsa2FfUmh0RUE1ZXRDSzd5ZlkxWEU0Nkw0dFQ1UzMtbU8wREZWRGRVYllIeXRjZnU4c3Z0REJPZXU1VmtNeVFLQlBQa0NoSVFZa245YUdOTThPbXBnQUJfd0tKcUZ6bHpHZDhUQURHWTNoREVGVEwzT2tTR0FIdUN3VENWR2pCdVFFbTIyUjdFSmVsb1NkLWJHZEE0d1JUQmQ4QnhPNDNYY2ZGU3JrOWdVRzlEMXR6SEc5dTRUdDN3Q3ZubzBqWHRYMG5Ldk8xaHJsOG4tLUg5UFBfQ28?oc=5",
+          "summary": "The Bigg Boss 20 finale will air on Colors TV and stream on JioHotstar on December 20 at 9 pm.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Bigg Boss 20 finale will air on Colors TV and stream on JioHotstar on December 20 at 9 pm.",
+            "The grand finale of Bigg Boss 20 is finally here, and the race for the trophy has reached its final leg.",
+            "The results are in, and Qazi Touqeer has emerged as the clear favourite, securing more than half the votes in the poll."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Qazi received 53% of the votes, putting him comfortably ahead of the other contestants.",
+              "The results suggest that Qazi has considerable support going into the finale.",
+              "Singer and reality show star Qazi Touqeer, YouTuber ScoutOP, actor and content creator Arishfa Khan, rapper Yung DSA, and reality show star Gullu are the five contestants competing for the trophy."
+            ],
+            [
+              "ScoutOP, Gullu and Arishfa had a considerable fan following before they entered the show.",
+              "But Qazi and Yung DSA built their fan bases through their performance on the reality show.",
+              "Qazi became the first contestant to secure a place in the finale after winning the Ticket to Finale task, while others made it through the subsequent eviction rounds."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaS1LUDZDbG1qTUZjekNaeTF6bTFNRmJHN0tKLTk2RlFTSG1aMGg5VWRIUjgwV295UFIwNXVyM1RZbENUZTJiOEpZbEt5WE03OUJTY0s0U0J5eEcxTzFsVkNjYTRYNjlLSHN5bzd0ZU13SGxCaTFVS0tuN3VtTjBya280X0xhVG5wb1dxem9tN2ZnbmxLZGZtZk9uZ2pFUnlTd254YWdYQ3E0bWhsRS1taTF5T1lXRHp4?oc=5",
+              "source": "Open Magazine",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/tv/bigg-boss-20-finale-ht-readers-pick-qazi-touqeer-to-win-with-over-half-the-votes-scoutop-comes-second-gullu-yungdsa-101797747353731.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/Qazi_1797747637174_7ypk_1797747637330_O3HW_28c9ffa1-c79f-4d9d-b94d-4f1f0f8b074c_xc2R.png"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPT3lmQU1PMmdiOG5tN1lteHZXcWVhQVBDM2RMdUtDRUVURlIyRXBKS2RlZUlnV2FoYXh6QU1KR0liUzBOUXI5Ty1qOXptN0JEaFNtbGxKUXJNR0o1Ny1aMGNnQm5NTkwySUYwLV9BUzlMUTdCdzBib2JRYVRvZUo5c3FtZkM0Q05kTVZTaTlMSjlxREZhZDhPNTZ5aXFJWEV3NWVBeGZBd1dpcE5YcG1Hdnk4R2c1TU9jUW9fT0oxYmNMcHhrVTlHRUpnbWdMSDhBT0l4R244TnYzWGVyMVhSTFVWMmlWTkhDdU9YSUlqaVQxRVQzVGfSAfsBQVVfeXFMTVpfU2QzSTd6eXN0ckpEMTA3NHlrWTUycXNUYmgtYjdsa2FfUmh0RUE1ZXRDSzd5ZlkxWEU0Nkw0dFQ1UzMtbU8wREZWRGRVYllIeXRjZnU4c3Z0REJPZXU1VmtNeVFLQlBQa0NoSVFZa245YUdOTThPbXBnQUJfd0tKcUZ6bHpHZDhUQURHWTNoREVGVEwzT2tTR0FIdUN3VENWR2pCdVFFbTIyUjdFSmVsb1NkLWJHZEE0d1JUQmQ4QnhPNDNYY2ZGU3JrOWdVRzlEMXR6SEc5dTRUdDN3Q3ZubzBqWHRYMG5Ldk8xaHJsOG4tLUg5UFBfQ28?oc=5",
+              "source": "India Today",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQemc1YTV2NTdSbXFQS2J6RXc2NGRsZUZIcnN5eVl4N3EzUVcwdmZ3cnVSSmlWZlpXYmpqY0tvNVBlUHh0SEdmMDgxLUF5UVRyYzk4SEJoY2ZWX1hIYzg0Q3VpZVJWWWFwbTBUblVfa0hSQlhfdXIxb3BKOHg0dk5OOVU4Nk5HQXc3amdndUNnWG5FNmtuZHZnWjNNSndkb19DQ2NiQkI0a215bnNIcVlmcDJsOXVsVTE2UHhGS2JVSURlcTJTNDM0ZG84R0Q2enRSZ0kyeGJSTkF3UTFKYUNHVkRZNUJadjFGbUxtMllGUXJDc0JlaDNxeTJqOVphYUtpQl9lNGxDQzFod3NycE5XbGZtUTZ0MlhvQnNETk1aaXNnR3R1RU5LUjBFYkZ5M3VQSnJXV0ZveEI?oc=5",
+              "source": "Dailyhunt",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-21T01:34:45.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.3,
+          "articlePhotoError": "Open Magazine: the article declares no picture; Hindustan Times: the article declares no picture; India Today: the article declares no picture; Dailyhunt: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Biggest robbery in Bigg Boss history: Qazi Touqeer's fans slam Yung DSA's win”."
+        },
+        {
+          "headline": "LKG student beaten with stick by teacher in Telangana",
+          "display": "LKG student beaten with stick by teacher in Telangana",
+          "original": "LKG student beaten with stick by teacher in Telangana",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "LKG student beaten with stick by teacher in Telangana",
+                "link": "https://www.hindustantimes.com/india-news/lkg-student-beaten-with-stick-by-teacher-in-telangana-101797788414795.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ThePrint",
+                "title": "LKG student beaten with stick by teacher in T”gana",
+                "link": "https://theprint.in/india/lkg-student-beaten-with-stick-by-teacher-in-tgana/3132071/",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · ThePrint",
+          "sourceNames": [
+            "Hindustan Times",
+            "ThePrint"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Printline Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "students"
+          ],
+          "beatPick": true,
+          "link": "https://www.hindustantimes.com/india-news/lkg-student-beaten-with-stick-by-teacher-in-telangana-101797788414795.html",
+          "summary": "The incident on December 17 was captured on the school's CCTV cameras.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The incident on December 17 was captured on the school's CCTV cameras.",
+            "Following the incident, the child's parents and those of other students expressed their anger and staged a protest outside the school, demanding strict action against the lady teacher.",
+            "Education department officials visited the school and conducted a preliminary inquiry."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The officials said the teacher had been removed from duty and that a notice would be issued to the school management."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/photo-1495727034151-8fdc73e332a8_1797788854468_oyuT_1797788874243_v6QM_dca88ffe-cdff-4a46-9220-6dadf76830ef_XyNe.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/lkg-student-beaten-with-stick-by-teacher-in-telangana-101797788414795.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/photo-1495727034151-8fdc73e332a8_1797788854468_oyuT_1797788874243_v6QM_dca88ffe-cdff-4a46-9220-6dadf76830ef_XyNe.jpg"
+            },
+            {
+              "link": "https://theprint.in/india/lkg-student-beaten-with-stick-by-teacher-in-tgana/3132071/",
+              "source": "ThePrint",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-20T17:48:57.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.9,
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photoError": "every candidate failed to download (400×400, square — a badge, not a photograph; only 2 KB — furniture, not a photograph)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “LKG student beaten with stick by teacher in Telangana”."
+        },
+        {
+          "headline": "Indian CA’s drone gets stuck in tree in Switzerland; specialist quotes ₹70,000 to retrieve it: ‘Was he buying new one?’",
+          "display": "Indian CA’s drone gets stuck in tree in Switzerland; specialist quotes ₹70,000 to retrieve it: ‘Was he buying new one?’",
+          "original": "Indian CA’s drone gets stuck in tree in Switzerland; specialist quotes ₹70,000 to retrieve it: ‘Was he buying new one?’",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Mint",
+                "title": "Indian CA’s drone gets stuck in tree in Switzerland; specialist quotes ₹70,000 to retrieve it: ‘Was he buying new one?’",
+                "link": "https://www.livemint.com/news/trends/indian-ca-s-drone-gets-stuck-in-tree-in-switzerland-specialist-quotes-70-000-to-retrieve-it-was-he-buying-new-one-11797786262437.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV",
+                "title": "Indian Chartered Accountant In Switzerland Quoted Rs 70,000 To Rescue Drone From Tree, Sparks Debate",
+                "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPRkRSeEItN1JsTzc3TFJrMlJNU2hVSzByd29PUTktWVVkOHM4cjVHellIbnJXb0Zxa3l3QzhudHcwOGxiZlVjbDk0MENZa1JXYTA2dmFJX3lpSUh3OXlPMDNqZEtoTGd4eTVfNDFacEllUnFYZFFjWDFjRWR0WWJub1JMV1plYXhsUlVFRjlSQjZ2YUVnMFNua29mZ2w0ZWwwbDJ2eUp6T1Q2MWY0dVVPdzBMdWVHNUN3T0ZlUTVVNUw3UWFRbTZGUmc1dy1iS0JqTThn0gHbAUFVX3lxTFBROGctQUctbFk4NHVBTUc0MDFpZm9jNU5WNm82Ul9XMTRNUFEzUHVjSVJBSVJKeDNhYjNjUmRYU1YwMTBla1ZqM0xudldlZzgtVUx0QlItWGhsZFJRd0RwVGkwMkJmWkRkRkRxS0YxVll5TTVLQkFRM3A2R3haV09TN3lKNG82VUZZZ29lam8tVE1ldzk4ZGk4OFlmZVByUlpDaEYtaGZFdm92OGNYMHRFQlZiWXN4STVLclhRSGxxaHVnR0kyUGNxUGhIOVhFRlpucmZ5d3RGSWtNSQ?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; NDTV states it as fact: “Indian Chartered Accountant In Switzerland Quoted Rs 70,000 To Rescue Drone From Tree, Sparks Debate”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Mint",
+          "sourceNames": [
+            "NDTV",
+            "Mint"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "it happened where the readers are"
+          ],
+          "sharePick": true,
+          "footage": [
+            {
+              "on": "x",
+              "by": "StockGoel",
+              "url": "https://x.com/StockGoel/status/2134335721687429294",
+              "page": "Mint",
+              "whose": "other"
+            }
+          ],
+          "passOn": true,
+          "link": "https://www.livemint.com/news/trends/indian-ca-s-drone-gets-stuck-in-tree-in-switzerland-specialist-quotes-70-000-to-retrieve-it-was-he-buying-new-one-11797786262437.html",
+          "summary": "CA Manish Goel recounted the incident in a post on X on December 19.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "CA Manish Goel recounted the incident in a post on X on December 19.",
+            "He said his drone had become stuck high up in a tree, prompting him to seek help from a local tree-climbing specialist.",
+            "A chartered accountant's experience in Switzerland has prompted a debate on social media about the cost of services in the country after he was asked to pay nearly ₹70,000 to retrieve his drone from a tree."
+          ],
+          "readFrom": "Mint",
+          "more": [
+            [
+              "Surprised by the steep quote, Goel took a humorous dig at the cost, questioning whether the specialist intended to rescue his drone or purchase an entirely new one.",
+              "Goel's post soon attracted reactions from users, with several discussing the disparity in service charges between India and Switzerland.",
+              "While some expressed disbelief at the amount quoted for retrieving the drone, others argued that the comparison overlooked differences in wages, living standards and labour costs."
+            ]
+          ],
+          "feedImage": "https://www.livemint.com/lm-img/img/2026/12/20/1600x900/logo/Untitled_design_-_2026-12-20T225222.132_1797787349661_99KL_1797787356634_vygJ_a9891086-de30-47d2-90e0-25fcf4033bb8_WUyt.png",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPRkRSeEItN1JsTzc3TFJrMlJNU2hVSzByd29PUTktWVVkOHM4cjVHellIbnJXb0Zxa3l3QzhudHcwOGxiZlVjbDk0MENZa1JXYTA2dmFJX3lpSUh3OXlPMDNqZEtoTGd4eTVfNDFacEllUnFYZFFjWDFjRWR0WWJub1JMV1plYXhsUlVFRjlSQjZ2YUVnMFNua29mZ2w0ZWwwbDJ2eUp6T1Q2MWY0dVVPdzBMdWVHNUN3T0ZlUTVVNUw3UWFRbTZGUmc1dy1iS0JqTThn0gHbAUFVX3lxTFBROGctQUctbFk4NHVBTUc0MDFpZm9jNU5WNm82Ul9XMTRNUFEzUHVjSVJBSVJKeDNhYjNjUmRYU1YwMTBla1ZqM0xudldlZzgtVUx0QlItWGhsZFJRd0RwVGkwMkJmWkRkRkRxS0YxVll5TTVLQkFRM3A2R3haV09TN3lKNG82VUZZZ29lam8tVE1ldzk4ZGk4OFlmZVByUlpDaEYtaGZFdm92OGNYMHRFQlZiWXN4STVLclhRSGxxaHVnR0kyUGNxUGhIOVhFRlpucmZ5d3RGSWtNSQ?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.livemint.com/news/trends/indian-ca-s-drone-gets-stuck-in-tree-in-switzerland-specialist-quotes-70-000-to-retrieve-it-was-he-buying-new-one-11797786262437.html",
+              "source": "Mint",
+              "feedImage": "https://www.livemint.com/lm-img/img/2026/12/20/1600x900/logo/Untitled_design_-_2026-12-20T225222.132_1797787349661_99KL_1797787356634_vygJ_a9891086-de30-47d2-90e0-25fcf4033bb8_WUyt.png"
+            }
+          ],
+          "published": "2026-12-20T17:28:29.000Z",
+          "topic": "business",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.4,
+          "articlePhotoError": "NDTV: the article declares no picture",
+          "photoSmall": "600×338",
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: Mint",
+            "license": "publisher",
+            "pageUrl": "https://www.livemint.com/news/trends/indian-ca-s-drone-gets-stuck-in-tree-in-switzerland-specialist-quotes-70-000-to-retrieve-it-was-he-buying-new-one-11797786262437.html",
+            "query": "(the article)",
+            "url": "https://www.livemint.com/lm-img/img/2026/12/20/600x338/Untitled_design_-_2026-12-20T225222.132_1797787349661_99KL_1797787356634_vygJ_a9891086-de30-47d2-90e0-25fcf4033bb8_WUyt.png",
+            "size": "600×338",
+            "edge": 600,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Indian CA’s drone gets stuck in tree in Switzerland; specialist quotes ₹70,000 to retrieve it: ‘Was he buying new one?’”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "DMK, NCP(SP) Go Solo, RJD Skips All-Party Meet: INDIA Bloc Rift Widens Ahead Of Winter Session",
+          "display": "DMK, NCP(SP) Go Solo, RJD Skips All-Party Meet: INDIA Bloc Rift Widens Ahead Of Winter Session",
+          "original": "DMK, NCP(SP) Go Solo, RJD Skips All-Party Meet: INDIA Bloc Rift Widens Ahead Of Winter Session",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "DMK, NCP(SP) Go Solo, RJD Skips All-Party Meet: INDIA Bloc Rift Widens Ahead Of Winter Session",
+                "link": "https://www.news18.com/india/dmk-ncpsp-go-solo-rjd-skips-all-party-meet-india-bloc-rift-widens-ahead-of-winter-session-ws-kl-10475894.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "RJD skips all-party meet before Winter Session, DMK, NCP(SP) go solo on state issues",
+                "link": "https://www.indiatoday.in/india/story/winter-session-delimitation-rift-tests-india-bloc-opposition-unity-ptag-3065469-2026-12-21?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.news18.com/india/dmk-ncpsp-go-solo-rjd-skips-all-party-meet-india-bloc-rift-widens-ahead-of-winter-session-ws-kl-10475894.html",
+          "summary": "The Congress has repeatedly criticised DMK, NCP(SP) and RJD after their MPs voted in favour of the Bills, accusing them of going against the Opposition's collective position",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Congress has repeatedly criticised DMK, NCP(SP) and RJD after their MPs voted in favour of the Bills, accusing them of going against the Opposition's collective position",
+            "The developments reveal the growing difficulty for the Opposition to present a united front against the BJP-led NDA government, particularly after differences over the delimitation-linked legislation on women’s reservation exposed divisions among some of its key constituents."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "Leader of Opposition in the Lok Sabha Rahul Gandhi had also publicly targeted the three parties.",
+              "Days after the voting, he displayed photographs of leaders from the parties, including NCP(SP)’s Supriya Sule, RJD MP Misa Bharti and DMK chief MK Stalin, while questioning their decision to support the legislation.",
+              "The INDIA bloc was formed in 2023 as a coalition of opposition parties to challenge the BJP in the Lok Sabha elections."
+            ],
+            [
+              "The voting had proved particularly uncomfortable for the Congress as the three parties are important political players in their respective states and have been part of the broader opposition effort to take on the BJP.",
+              "However, differences over electoral strategy, state-level alliances and now parliamentary voting have repeatedly tested its cohesion."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/09/INDIA-Bloc-2-2026-09-92356cbe56f94f8602bcf408da081fab-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/story/winter-session-delimitation-rift-tests-india-bloc-opposition-unity-ptag-3065469-2026-12-21?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/india-alliance-dispute-rjd-skips-all-party-meet-200918625-16x9.png?VersionId=g.BwHxBZav1zKkOYDuZ25JWiGxFznpdm"
+            },
+            {
+              "link": "https://www.news18.com/india/dmk-ncpsp-go-solo-rjd-skips-all-party-meet-india-bloc-rift-widens-ahead-of-winter-session-ws-kl-10475894.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/09/INDIA-Bloc-2-2026-09-92356cbe56f94f8602bcf408da081fab-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-21T02:14:14.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-8.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/winter-session-delimitation-rift-tests-india-bloc-opposition-unity-ptag-3065469-2026-12-21?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/india-alliance-dispute-rjd-skips-all-party-meet-200918625-16x9.png?VersionId=g.BwHxBZav1zKkOYDuZ25JWiGxFznpdm",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “DMK, NCP(SP) Go Solo, RJD Skips All-Party Meet: INDIA Bloc Rift Widens Ahead Of Winter Session”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Lockheed offers India C-130J production line, tech transfer",
+          "display": "Lockheed offers India C-130J production line, tech transfer",
+          "original": "Lockheed offers India C-130J production line, tech transfer",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Lockheed offers India C-130J production line, tech transfer",
+                "link": "https://timesofindia.indiatimes.com/defence/news/lockheed-offers-india-c-130j-production-line-tech-transfer/articleshow/136904507.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Lockheed eyes C-130J production in India as IAF launches ₹1 lakh crore aircraft hunt",
+                "link": "https://www.hindustantimes.com/india-news/lockheed-eyes-c-130j-production-in-india-as-iaf-launches-rs-1-lakh-crore-aircraft-hunt-101797775526235.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Hindustan Times",
+          "sourceNames": [
+            "Times of India",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://timesofindia.indiatimes.com/defence/news/lockheed-offers-india-c-130j-production-line-tech-transfer/articleshow/136904507.cms",
+          "summary": "The contest sets up a straight fight between Lockheed Martin’s C-130J and the Brazilian-made Embraer C-390 Millennium.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The contest sets up a straight fight between Lockheed Martin’s C-130J and the Brazilian-made Embraer C-390 Millennium.",
+            "“It will be an airplane made in India, for India, and for the world—not just advancing India’s vision for self-reliance but also putting the country on the centre-stage for defence exports,” said Trish Pagan, vice president, air mobility and maritime missions, Lockheed Martin."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The Indian Air Force (IAF) is seeking to induct a new transport aircraft with a payload capacity of 18-30 tonnes to modernise its airlift capabilities.",
+              "The MTA contest has narrowed to two contenders, down from the five firms invited to bid a few months ago.",
+              "Tata Advanced Systems Ltd (TASL) and Lockheed Martin are jointly pitching the C-130J, while Mahindra Group and Embraer are offering the C-390 Millennium to the IAF."
+            ],
+            [
+              "Lockheed Martin has steadily expanded its aerospace footprint in India through its partnership with TASL.",
+              "Its new maintenance, repair and overhaul (MRO) facility in Bengaluru will support the IAF’s existing fleet of 12 C-130Js, as well as aircraft operated by other air forces.",
+              "The MTA will replace the IAF’s ageing An-32 fleet and also take on some of the missions performed by the Il-76s."
+            ]
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136907110,imgsize-324796.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/defence/news/lockheed-offers-india-c-130j-production-line-tech-transfer/articleshow/136904507.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136907110,imgsize-324796.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/lockheed-eyes-c-130j-production-in-india-as-iaf-launches-rs-1-lakh-crore-aircraft-hunt-101797775526235.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/lockheed_1797777983415_ot0j_1797777992639_f2xN_46df6446-21df-4d92-b3f3-0f566de5e61b_xDGQ.jpg"
+            }
+          ],
+          "published": "2026-12-20T22:29:51.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "photo": {
+            "path": "work/photos/india/photo-india-9.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/defence/news/lockheed-offers-india-c-130j-production-line-tech-transfer/articleshow/136904507.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136907110,imgsize-324796.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Lockheed offers India C-130J production line, tech transfer”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Two Nihang Sikhs attacked in Sangrur; FIR registered, cops cite monetary dispute",
+          "display": "Two Nihang Sikhs attacked in Sangrur; FIR registered, cops cite monetary dispute",
+          "original": "Two Nihang Sikhs attacked in Sangrur; FIR registered, cops cite monetary dispute",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Two Nihang Sikhs attacked in Sangrur; FIR registered, cops cite monetary dispute",
+                "link": "https://www.hindustantimes.com/india-news/two-nihang-sikhs-attacked-in-sangrur-fir-registered-cops-cite-monetary-dispute-101797778695062.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ThePrint",
+                "title": "Nihang Sikh injured after being attacked over monetary dispute in Punjab’s Sangrur",
+                "link": "https://theprint.in/india/nihang-sikh-injured-after-being-attacked-over-monetary-dispute-in-punjabs-sangrur/3132076/",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · ThePrint",
+          "sourceNames": [
+            "Hindustan Times",
+            "ThePrint"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Printline Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/two-nihang-sikhs-attacked-in-sangrur-fir-registered-cops-cite-monetary-dispute-101797778695062.html",
+          "summary": "The injured have been identified as Nihang Ranjit Singh Khalsa (Johnny Singh) and Kharak Singh (Ravi).",
+          "summaryFrom": "article",
+          "details": [
+            "The injured have been identified as Nihang Ranjit Singh Khalsa (Johnny Singh) and Kharak Singh (Ravi).",
+            "A man belonging to the opposing faction which allegedly attacked the two Nihang Sikhs, Vishal Kumar, also sustained injuries in the incident.",
+            "A first information report against Vishal Kumar and one other person was registered at the Sangrur city police station under Section 109 (attempt to murder) of the Bharatiya Nyaya Sanhita."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "One of the injured victims and his family member had earlier alleged that his opposition to sale of drugs in the area had led to the attack on him.",
+              "Shiromani Akali Dal leader Sukhbir Singh Badal too, in a post on X, claimed the victim was “associated with a village anti-drug committee.”",
+              "Badal had condemned the incident in a social media post, blaming the Aam Aadmi Party-led government in Punjab for the law-and-order situation."
+            ],
+            [
+              "Dr Rahul Prajapat, a doctor at the civil hospital, said three people – Johnny Singh, Kharak Singh and Vishal Kumar – had been brought to the hospital for treatment.",
+              "He said Kharak Singh was later referred to Rajindra Hospital in Patiala for further treatment, in view of his health condition.",
+              "One of the injured persons, Nihang Ranjit Singh Khalsa, said a domestic dispute had taken place with the accused individuals the night before he was attacked."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/punjab_police_1756806917844_1756806918083_1797780638928_HptF_01a35aac-0e95-4126-a217-77284a98d261_fEtx.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/two-nihang-sikhs-attacked-in-sangrur-fir-registered-cops-cite-monetary-dispute-101797778695062.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/punjab_police_1756806917844_1756806918083_1797780638928_HptF_01a35aac-0e95-4126-a217-77284a98d261_fEtx.jpg"
+            },
+            {
+              "link": "https://theprint.in/india/nihang-sikh-injured-after-being-attacked-over-monetary-dispute-in-punjabs-sangrur/3132076/",
+              "source": "ThePrint",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-20T16:42:44.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.9,
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photoError": "every candidate failed to download (400×400, square — a badge, not a photograph; only 2 KB — furniture, not a photograph)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two Nihang Sikhs attacked in Sangrur; FIR registered, cops cite monetary dispute”."
+        },
+        {
+          "headline": "Congress, SP to finalise seat-sharing over next couple of days, says senior party leader",
+          "display": "Congress, SP to finalise seat-sharing over next couple of days, says senior party leader",
+          "original": "Congress, SP to finalise seat-sharing over next couple of days, says senior party leader",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Congress, SP to finalise seat-sharing over next couple of days, says senior party leader",
+                "link": "https://www.hindustantimes.com/india-news/congress-sp-to-finalise-seat-sharing-over-next-couple-of-days-says-senior-party-leader-101797786475519.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Cong-SP seat-sharing deal to be finalised over next couple of days: Rajendra Pal Gautam",
+                "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQQW1kSGdFZy02bTlmWFcyOHdIWkRlS19tOXpPSnFneUszbWFjVjY5N0tEQWxGMmhNODlUcEszVmdpZkFobGdQZmQ4UWFBSVp6MmczczE1RkNHWktEQjZwODUzejJnWVAzXzM2cGtJWHktcU1lUzJVQk42bmtkaGYxRUpic0Y5dndEc2ZEa0tIOW1JdllveWQzZXVvOHdkaFBPcXljN3JUeWxhYWU5a1ZaRjdxbVFYQUtQWW5zWU9uczR6NktkMmN5amVJcm1qQQ?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Press Trust of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/india-news/congress-sp-to-finalise-seat-sharing-over-next-couple-of-days-says-senior-party-leader-101797786475519.html",
+          "summary": "Senior Congress leader Rajendra Pal Gautam said discussions on the seat-sharing arrangement are in final stages and a deal is likely to be announced soon.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Senior Congress leader Rajendra Pal Gautam said discussions on the seat-sharing arrangement are in final stages and a deal is likely to be announced soon."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Taking a dig at the ruling party over its 'Jan Ashirwad' yatras beginning December 25, the senior Congress leader said, \"The BJP should have come up with a different name for its yatra from Ayodhya; people certainly won't bless it for 'chanda chori (donation theft)'.\"",
+              "Gautam was referring to the controversy over alleged theft of offerings at the Ram Mandir in Ayodhya, which led to FIRs, arrests, resignations and a revamp of the temple trust."
+            ],
+            [
+              "The SP and Congress had also contested the 2017 Uttar Pradesh Assembly elections together, but the alliance failed to prevent the BJP from coming to power.",
+              "The two parties reunited ahead of the 2024 Lok Sabha elections as constituents of the INDIA bloc after weeks of negotiations over seat-sharing.",
+              "Under the 2024 arrangement, the Congress contested 17 of the state's 80 Lok Sabha seats, while the SP and its allies fielded candidates on the remaining 63."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/Screenshot_2026-12-03_075433_1796264684975_RF8o_17_1797786903039_OrrC_1797786903208_VcFE_59708b57-e05e-4095-99cb-c5ea9f9fab21_B1NV.png",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/congress-sp-to-finalise-seat-sharing-over-next-couple-of-days-says-senior-party-leader-101797786475519.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/20/1600x900/logo/Screenshot_2026-12-03_075433_1796264684975_RF8o_17_1797786903039_OrrC_1797786903208_VcFE_59708b57-e05e-4095-99cb-c5ea9f9fab21_B1NV.png"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQQW1kSGdFZy02bTlmWFcyOHdIWkRlS19tOXpPSnFneUszbWFjVjY5N0tEQWxGMmhNODlUcEszVmdpZkFobGdQZmQ4UWFBSVp6MmczczE1RkNHWktEQjZwODUzejJnWVAzXzM2cGtJWHktcU1lUzJVQk42bmtkaGYxRUpic0Y5dndEc2ZEa0tIOW1JdllveWQzZXVvOHdkaFBPcXljN3JUeWxhYWU5a1ZaRjdxbVFYQUtQWW5zWU9uczR6NktkMmN5amVJcm1qQQ?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-20T17:15:45.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.65,
+          "articlePhotoError": "Hindustan Times: the article declares no picture; Press Trust of India: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Congress, SP to finalise seat-sharing over next couple of days, says senior party leader”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "'Enjoy my death': 19-year-old student dies by suicide at Kota hostel",
+          "files": [
+            "data/editions/2026-12-21/india/1/slide-1.jpg",
+            "data/editions/2026-12-21/india/1/slide-2.jpg",
+            "data/editions/2026-12-21/india/1/slide-3.jpg",
+            "data/editions/2026-12-21/india/1/slide-4.jpg",
+            "data/editions/2026-12-21/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/india/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/india/1/alt.json",
+          "caption": "data/editions/2026-12-21/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Kirti Azad's Lok Sabha Seat Changed Days After Cross-Voting On Delimitation Bill",
+          "files": [
+            "data/editions/2026-12-21/india/2/slide-1.jpg",
+            "data/editions/2026-12-21/india/2/slide-2.jpg",
+            "data/editions/2026-12-21/india/2/slide-3.jpg",
+            "data/editions/2026-12-21/india/2/slide-4.jpg",
+            "data/editions/2026-12-21/india/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/india/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/india/2/alt.json",
+          "caption": "data/editions/2026-12-21/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Gujarat AAP MLA Gopal Italia's office set on fire, two computers stolen",
+          "files": [
+            "data/editions/2026-12-21/india/3/slide-1.jpg",
+            "data/editions/2026-12-21/india/3/slide-2.jpg",
+            "data/editions/2026-12-21/india/3/slide-3.jpg",
+            "data/editions/2026-12-21/india/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/india/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/india/3/alt.json",
+          "caption": "data/editions/2026-12-21/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Biggest robbery in Bigg Boss history: Qazi Touqeer's fans slam Yung DSA's win",
+          "files": [
+            "data/editions/2026-12-21/india/4/slide-1.jpg",
+            "data/editions/2026-12-21/india/4/slide-2.jpg",
+            "data/editions/2026-12-21/india/4/slide-3.jpg",
+            "data/editions/2026-12-21/india/4/slide-4.jpg",
+            "data/editions/2026-12-21/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/india/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/india/4/alt.json",
+          "caption": "data/editions/2026-12-21/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "LKG student beaten with stick by teacher in Telangana",
+          "files": [
+            "data/editions/2026-12-21/india/5/slide-1.jpg",
+            "data/editions/2026-12-21/india/5/slide-2.jpg",
+            "data/editions/2026-12-21/india/5/slide-3.jpg",
+            "data/editions/2026-12-21/india/5/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/india/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/india/5/alt.json",
+          "caption": "data/editions/2026-12-21/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "Indian CA’s drone gets stuck in tree in Switzerland; specialist quotes ₹70,000 to retrieve it: ‘Was he buying new one?’",
+          "files": [
+            "data/editions/2026-12-21/india/6/slide-1.jpg",
+            "data/editions/2026-12-21/india/6/slide-2.jpg",
+            "data/editions/2026-12-21/india/6/slide-3.jpg",
+            "data/editions/2026-12-21/india/6/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/india/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/india/6/alt.json",
+          "caption": "data/editions/2026-12-21/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "DMK, NCP(SP) Go Solo, RJD Skips All-Party Meet: INDIA Bloc Rift Widens Ahead Of Winter Session",
+          "files": [
+            "data/editions/2026-12-21/india/7/slide-1.jpg",
+            "data/editions/2026-12-21/india/7/slide-2.jpg",
+            "data/editions/2026-12-21/india/7/slide-3.jpg",
+            "data/editions/2026-12-21/india/7/slide-4.jpg",
+            "data/editions/2026-12-21/india/7/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/india/7/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/india/7/alt.json",
+          "caption": "data/editions/2026-12-21/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-8",
+          "story": "Lockheed offers India C-130J production line, tech transfer",
+          "files": [
+            "data/editions/2026-12-21/india/8/slide-1.jpg",
+            "data/editions/2026-12-21/india/8/slide-2.jpg",
+            "data/editions/2026-12-21/india/8/slide-3.jpg",
+            "data/editions/2026-12-21/india/8/slide-4.jpg",
+            "data/editions/2026-12-21/india/8/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/india/8/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/india/8/alt.json",
+          "caption": "data/editions/2026-12-21/caption-india-8.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-9",
+          "story": "Two Nihang Sikhs attacked in Sangrur; FIR registered, cops cite monetary dispute",
+          "files": [
+            "data/editions/2026-12-21/india/9/slide-1.jpg",
+            "data/editions/2026-12-21/india/9/slide-2.jpg",
+            "data/editions/2026-12-21/india/9/slide-3.jpg",
+            "data/editions/2026-12-21/india/9/slide-4.jpg",
+            "data/editions/2026-12-21/india/9/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/india/9/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/india/9/alt.json",
+          "caption": "data/editions/2026-12-21/caption-india-9.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-10",
+          "story": "Congress, SP to finalise seat-sharing over next couple of days, says senior party leader",
+          "files": [
+            "data/editions/2026-12-21/india/10/slide-1.jpg",
+            "data/editions/2026-12-21/india/10/slide-2.jpg",
+            "data/editions/2026-12-21/india/10/slide-3.jpg",
+            "data/editions/2026-12-21/india/10/slide-4.jpg",
+            "data/editions/2026-12-21/india/10/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/india/10/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/india/10/alt.json",
+          "caption": "data/editions/2026-12-21/caption-india-10.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Shots fired at Hezbollah supporters in Beirut, at least 1 killed",
+          "display": "Shots fired at Hezbollah supporters in Beirut, at least 1 killed",
+          "original": "Shots fired at Hezbollah supporters in Beirut, at least 1 killed",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "France 24",
+                "title": "Shots fired at Hezbollah supporters in Beirut, at least 1 killed",
+                "link": "https://www.france24.com/en/shots-fired-at-hezbollah-supporters-in-beirut-at-least-1-killed",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "1 killed in Beirut shooting after massive Hezbollah rally, fuelling sectarian fears",
+                "link": "https://www.straitstimes.com/world/middle-east/1-killed-in-beirut-shooting-after-massive-hezbollah-rally-fuelling-sectarian-fears",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "massive"
+                ],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "France 24 · The Straits Times",
+          "sourceNames": [
+            "France 24",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "FR",
+            "SG"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://www.france24.com/en/shots-fired-at-hezbollah-supporters-in-beirut-at-least-1-killed",
+          "summary": "Hezbollah wants Lebanon’s government to lift a ban on its military activities and halt prosecutions.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Hezbollah wants Lebanon’s government to lift a ban on its military activities and halt prosecutions.",
+            "One person was killed and several others wounded in unidentified gunfire in the Lebanese capital on Dec 20, shortly after a major anti-government rally organised by armed group Hezbollah began breaking up, health ministry officials said."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The deadly incident has driven home fears of an outbreak of sectarian violence, as Hezbollah stages near-daily protests across the capital in an attempt to force the government to reverse decisions outlawing the Shi’ite Muslim group’s military activities.",
+              "Those decisions have in recent weeks brought to a head a long-simmering stand-off over the group’s arsenal."
+            ],
+            [
+              "On Dec 20, streams of Hezbollah supporters carrying the group’s yellow flags and portraits of militants killed fighting Israel filled the main squares near the Lebanese Cabinet’s headquarters in the group’s largest anti-government rally yet."
+            ]
+          ],
+          "feedImage": "https://s.france24.com/media/display/51a806c0-fc8b-11f1-ac4f-dda51d11c6f2/w:1024/p:16x9/2026-12-20T131023Z-344827785-RC2OBPA57GU2-RTRMADP-3-LEBANON-SECURITY-HEZBOLLAH.jpg",
+          "sources": [
+            {
+              "link": "https://www.france24.com/en/shots-fired-at-hezbollah-supporters-in-beirut-at-least-1-killed",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/51a806c0-fc8b-11f1-ac4f-dda51d11c6f2/w:1024/p:16x9/2026-12-20T131023Z-344827785-RC2OBPA57GU2-RTRMADP-3-LEBANON-SECURITY-HEZBOLLAH.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/1-killed-in-beirut-shooting-after-massive-hezbollah-rally-fuelling-sectarian-fears",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-20T15:37:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 15.3,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/shots-fired-at-hezbollah-supporters-in-beirut-at-least-1-killed",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/51a806c0-fc8b-11f1-ac4f-dda51d11c6f2/w:1024/p:16x9/2026-12-20T131023Z-344827785-RC2OBPA57GU2-RTRMADP-3-LEBANON-SECURITY-HEZBOLLAH.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Shots fired at Hezbollah supporters in Beirut, at least 1 killed”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Local governments in Upstate New York sue Trump over Lake Ontario name change",
+          "display": "Local governments in Upstate New York sue Trump over Lake Ontario name change",
+          "original": "Local governments in Upstate New York sue Trump over Lake Ontario name change",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "CBC",
+                "title": "Local governments in Upstate New York sue Trump over Lake Ontario name change",
+                "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOVVZxSE9VQ2tqWHhvaEdpZ3ZGWmpzcE1WMU1OSnY4R1duLXk1SmhjMzhIYU50TG9vbjhqVFdvT3FrZGpVT1pWSEhySFNBbHd3bk1tQmV3ams0MFRmZU9LRWxqUFZvVVlSV3ZCT19DcHBDRzFsODk5UHJzdWZzTFJGZ0s2ZF9mS0dCUGZsMUxzcw?oc=5",
+                "owner": "Government of Canada (Crown corporation)",
+                "funding": "state",
+                "country": "CA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Guardian",
+                "title": "Trump sued over renaming Lake Ontario ‘Lake America’ in a fit of pique",
+                "link": "https://www.theguardian.com/us-news/2026/dec/20/new-york-trump-lawsuit-lake-ontario-america-rename-order",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Local New York governments sue Trump over Lake Ontario name change",
+                "link": "https://www.aljazeera.com/news/2026/12/20/local-new-york-governments-sue-trump-over-lake-ontario-name-change?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Upstate New York governments sue Trump over renaming Lake Ontario",
+                "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQ0puMG5WWlp3SkZLeGYtakhENEFRUnNpVGpwdEVtRjRmSjNFZjRwM0JmRzlMNzVxS01HUzlYRUQzYVZCYzlPUEw2VjE4WmZiTm05ZlAyRUgzSmd3Vm5qZjZNZzFmWm13YlM5MDVwNXpXVGlTSEdxeWtvSUN1WmtTZzFhd0trcExNZ0QwbElldW8xalJSMlMwNnFB?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; The Guardian reports it as somebody’s claim: “Trump sued over renaming Lake Ontario ‘Lake America’ in a fit of pique”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Al Jazeera · The Guardian",
+          "sourceNames": [
+            "AP News",
+            "Al Jazeera",
+            "The Guardian",
+            "CBC"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Government of Qatar",
+            "Scott Trust",
+            "Government of Canada (Crown corporation)"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "US",
+            "QA",
+            "GB",
+            "CA"
+          ],
+          "fundings": [
+            "cooperative",
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOVVZxSE9VQ2tqWHhvaEdpZ3ZGWmpzcE1WMU1OSnY4R1duLXk1SmhjMzhIYU50TG9vbjhqVFdvT3FrZGpVT1pWSEhySFNBbHd3bk1tQmV3ams0MFRmZU9LRWxqUFZvVVlSV3ZCT19DcHBDRzFsODk5UHJzdWZzTFJGZ0s2ZF9mS0dCUGZsMUxzcw?oc=5",
+          "summary": "The lake lies along the US-Canada border and its Indigenous name predates both countries by more than a century.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The lake lies along the US-Canada border and its Indigenous name predates both countries by more than a century."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQ0puMG5WWlp3SkZLeGYtakhENEFRUnNpVGpwdEVtRjRmSjNFZjRwM0JmRzlMNzVxS01HUzlYRUQzYVZCYzlPUEw2VjE4WmZiTm05ZlAyRUgzSmd3Vm5qZjZNZzFmWm13YlM5MDVwNXpXVGlTSEdxeWtvSUN1WmtTZzFhd0trcExNZ0QwbElldW8xalJSMlMwNnFB?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/20/local-new-york-governments-sue-trump-over-lake-ontario-name-change?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/us-news/2026/dec/20/new-york-trump-lawsuit-lake-ontario-america-rename-order",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/e44905997f5cadb38f09f93a87fc8f2f8d371861/74_0_4006_3207/master/4006.jpg?width=140&quality=85&auto=format&fit=max&s=b6a2b12afea94fdfae2d6bbc2e3d77ac"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOVVZxSE9VQ2tqWHhvaEdpZ3ZGWmpzcE1WMU1OSnY4R1duLXk1SmhjMzhIYU50TG9vbjhqVFdvT3FrZGpVT1pWSEhySFNBbHd3bk1tQmV3ams0MFRmZU9LRWxqUFZvVVlSV3ZCT19DcHBDRzFsODk5UHJzdWZzTFJGZ0s2ZF9mS0dCUGZsMUxzcw?oc=5",
+              "source": "CBC",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-20T23:26:16.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 11.25,
+          "photoError": "every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Local governments in Upstate New York sue Trump over Lake Ontario name change”."
+        },
+        {
+          "headline": "Trump says election fraud, foreign interference report submitted; 'Will be declassified at appropriate time'",
+          "display": "Trump says election fraud, foreign interference report submitted; 'Will be declassified at appropriate time'",
+          "original": "Trump says election fraud, foreign interference report submitted; 'Will be declassified at appropriate time'",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Trump says election fraud, foreign interference report submitted; 'Will be declassified at appropriate time'",
+                "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNcTVMVGd6eUI5b1lvODhIOVNUVkJaQWRfMUVuSTA0X1dwTTRkazI4WElFbHlHSWppaHAzS3VwZHFkZjUtbURaVlNweXdOaFMwNFNrWXhuZklUSTVuSWticFpaN0JnNXlqUXVHQXFkbDkyU2lRYWwzWUxEWERfR0p3eDRISXRmVm5WTFdLT3BjZlBpUlhDZFdOTVB3Ti1CTjU1M1B1ZGJiMUM3SGxnU0ZSaHVIVUZNUHZibktIZ180NTRvR281NGdKcy1vdzg0WnN1VkswMmwzaV9zTUExWVFkZ2syaS1ycnJrMzFGS2ZqanFZQ2lhQXhaeVFtZlpyczB6ZlQxVl9B0gGLAkFVX3lxTFBEams1OTFxanhsTFNrZ0tKdkJKbzNpT1NkRUtDYnlVQkU5QTJhQ3JNQmxzZnJwNFViR0F2TzNuM1lnSG0yNUg5NXNFQ1EwLTNEWS1oWEhKSTlFVDRtUEptX1R2clpmWWFoOENUSEllNWxiYVNkc2c0YWtyTjRoc0RKOFNoamZRTXNmUmhEaDZfYm05c3hHcjdfdmRwd2dsRm81bmhkVGdUeVlqRWUwQ1JkUWJHc3ZvUWZYMUhqTHBBd3Bick1YWlZXVEtaYmlibFFubHhJcTZmY2ZKZjVHQjNOWXRsUFhwZlVBb0NDaXhmSGpJMVgtRnlqdy1YTEhlQ042RUI3THpLbWhEYw?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Independent",
+                "title": "Trump pushes election conspiracy, says report on fraud will be declassified soon",
+                "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQLVBab3A1OF9CNDRDV2FQc2V6YXdwYVlLeVZCY0pqWHpiMnBVbHBBM0tvaGd5N1RLeE95MkM5ZmUyaWY3b3FreFdta1pJMmZ4NDV3UnRxTldWbENkam5weDFmWkVKTjRGQUR6M3ZXRTRWQ1labDFUZkVzaGJYSmVOUjRrdXU5dWtVcVlsdkF6WG8xYU05MXJjTFlFUkdpd3lMZmc1QVlaNEZldmRKQVcyOEk5Qmk?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hill",
+                "title": "Trump submits report on election fraud",
+                "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQd0J3Mmh6Zmc1YVk3MmEzc0V4ZmIzVzhFOFpVUGR2NXBOaTVfb2xUdnpqTVVieTRWSXVlSzNoWHNaOVdhNldPcG1JSTFKczRnVTJtVVd0M0hnXzlFTHZ5bGVjLTBaUTFzaGZkbkRMLW55bWl0VlBFSTl1X2JZVVpsbVNFQ29Ba0k1aV9nbDFibUPSAZYBQVVfeXFMT21kNmx2aURLYm1NYVV6RTVrZEpvOUpCRWdwYklWdm1zZ1JwcDB4TDJSV2ZoOTA3NjVzOEtDYUhQUDhJLUR0TFVOY1N0Z0lNVHJzNTBaaTVzUFlMQTM1YjF2RkhXemhic05JaEJNS2V6d3Zxa3Y5Zm1kTm5HYjRiVjltTmlvaWFyT0oxczRzcE12WTA3VFpR?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hill states it as fact: “Trump submits report on election fraud”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · The Hill · The Independent",
+          "sourceNames": [
+            "Hindustan Times",
+            "The Hill",
+            "The Independent"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNcTVMVGd6eUI5b1lvODhIOVNUVkJaQWRfMUVuSTA0X1dwTTRkazI4WElFbHlHSWppaHAzS3VwZHFkZjUtbURaVlNweXdOaFMwNFNrWXhuZklUSTVuSWticFpaN0JnNXlqUXVHQXFkbDkyU2lRYWwzWUxEWERfR0p3eDRISXRmVm5WTFdLT3BjZlBpUlhDZFdOTVB3Ti1CTjU1M1B1ZGJiMUM3SGxnU0ZSaHVIVUZNUHZibktIZ180NTRvR281NGdKcy1vdzg0WnN1VkswMmwzaV9zTUExWVFkZ2syaS1ycnJrMzFGS2ZqanFZQ2lhQXhaeVFtZlpyczB6ZlQxVl9B0gGLAkFVX3lxTFBEams1OTFxanhsTFNrZ0tKdkJKbzNpT1NkRUtDYnlVQkU5QTJhQ3JNQmxzZnJwNFViR0F2TzNuM1lnSG0yNUg5NXNFQ1EwLTNEWS1oWEhKSTlFVDRtUEptX1R2clpmWWFoOENUSEllNWxiYVNkc2c0YWtyTjRoc0RKOFNoamZRTXNmUmhEaDZfYm05c3hHcjdfdmRwd2dsRm81bmhkVGdUeVlqRWUwQ1JkUWJHc3ZvUWZYMUhqTHBBd3Bick1YWlZXVEtaYmlibFFubHhJcTZmY2ZKZjVHQjNOWXRsUFhwZlVBb0NDaXhmSGpJMVgtRnlqdy1YTEhlQ042RUI3THpLbWhEYw?oc=5",
+          "summary": "Donald Trump said that the intelligence assessment on alleged election fraud and foreign interference has been completed amid Democrats oversight.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Donald Trump said that the intelligence assessment on alleged election fraud and foreign interference has been completed amid Democrats oversight.",
+            "He added that the document would be declassified “at the appropriate time” after an official review process.",
+            "In a post on Truth Social, Trump said that the report is “comprehensive and highly accurate.”"
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Trump’s announcement followed a statement from the Office of the Director of National Intelligence (ODNI) from Friday, which said the intelligence community had completed a legally required assessment of the recent US midterm elections.",
+              "The agency said the classified report was being transmitted to the President, senior Cabinet officials and members of Congress.",
+              "The assessment comes after Trump repeatedly questioned the integrity of the US electoral process."
+            ],
+            [
+              "The US President claimed that abnormally large early-voting batches had affected the outcome and questioned the discrepancy between pre-election opinion polls and the final results in a post on Truth Social.",
+              "The report arrives at a politically significant moment.",
+              "Democratic control of both chambers of Congress is expected to lead to increased scrutiny of the Trump administration through committee investigations and oversight hearings."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNcTVMVGd6eUI5b1lvODhIOVNUVkJaQWRfMUVuSTA0X1dwTTRkazI4WElFbHlHSWppaHAzS3VwZHFkZjUtbURaVlNweXdOaFMwNFNrWXhuZklUSTVuSWticFpaN0JnNXlqUXVHQXFkbDkyU2lRYWwzWUxEWERfR0p3eDRISXRmVm5WTFdLT3BjZlBpUlhDZFdOTVB3Ti1CTjU1M1B1ZGJiMUM3SGxnU0ZSaHVIVUZNUHZibktIZ180NTRvR281NGdKcy1vdzg0WnN1VkswMmwzaV9zTUExWVFkZ2syaS1ycnJrMzFGS2ZqanFZQ2lhQXhaeVFtZlpyczB6ZlQxVl9B0gGLAkFVX3lxTFBEams1OTFxanhsTFNrZ0tKdkJKbzNpT1NkRUtDYnlVQkU5QTJhQ3JNQmxzZnJwNFViR0F2TzNuM1lnSG0yNUg5NXNFQ1EwLTNEWS1oWEhKSTlFVDRtUEptX1R2clpmWWFoOENUSEllNWxiYVNkc2c0YWtyTjRoc0RKOFNoamZRTXNmUmhEaDZfYm05c3hHcjdfdmRwd2dsRm81bmhkVGdUeVlqRWUwQ1JkUWJHc3ZvUWZYMUhqTHBBd3Bick1YWlZXVEtaYmlibFFubHhJcTZmY2ZKZjVHQjNOWXRsUFhwZlVBb0NDaXhmSGpJMVgtRnlqdy1YTEhlQ042RUI3THpLbWhEYw?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null,
+              "article": "https://www.hindustantimes.com/world-news/us-news/trump-says-election-fraud-foreign-interference-report-submitted-will-be-declassified-at-appropriate-time-101797781503670.html"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQd0J3Mmh6Zmc1YVk3MmEzc0V4ZmIzVzhFOFpVUGR2NXBOaTVfb2xUdnpqTVVieTRWSXVlSzNoWHNaOVdhNldPcG1JSTFKczRnVTJtVVd0M0hnXzlFTHZ5bGVjLTBaUTFzaGZkbkRMLW55bWl0VlBFSTl1X2JZVVpsbVNFQ29Ba0k1aV9nbDFibUPSAZYBQVVfeXFMT21kNmx2aURLYm1NYVV6RTVrZEpvOUpCRWdwYklWdm1zZ1JwcDB4TDJSV2ZoOTA3NjVzOEtDYUhQUDhJLUR0TFVOY1N0Z0lNVHJzNTBaaTVzUFlMQTM1YjF2RkhXemhic05JaEJNS2V6d3Zxa3Y5Zm1kTm5HYjRiVjltTmlvaWFyT0oxczRzcE12WTA3VFpR?oc=5",
+              "source": "The Hill",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQLVBab3A1OF9CNDRDV2FQc2V6YXdwYVlLeVZCY0pqWHpiMnBVbHBBM0tvaGd5N1RLeE95MkM5ZmUyaWY3b3FreFdta1pJMmZ4NDV3UnRxTldWbENkam5weDFmWkVKTjRGQUR6M3ZXRTRWQ1labDFUZkVzaGJYSmVOUjRrdXU5dWtVcVlsdkF6WG8xYU05MXJjTFlFUkdpd3lMZmc1QVlaNEZldmRKQVcyOEk5Qmk?oc=5",
+              "source": "The Independent",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-20T19:46:28.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "articlePhotoError": "Hindustan Times: the article declares no picture; The Hill: the article declares no picture; The Independent: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says election fraud, foreign interference report submitted; 'Will be declassified at appropriate time'”."
+        },
+        {
+          "headline": "Lula names close adviser Audo Faleiro as Brazil’s next foreign minister",
+          "display": "Lula names close adviser Audo Faleiro as Brazil’s next foreign minister",
+          "original": "Lula names close adviser Audo Faleiro as Brazil’s next foreign minister",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Lula names close adviser Audo Faleiro as Brazil’s next foreign minister",
+                "link": "https://www.aljazeera.com/news/2026/12/20/lula-names-close-adviser-audo-faleiro-as-brazils-next-foreign-minister?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Lula confirms Audo Faleiro as Brazil's next foreign minister",
+                "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQWlnckZYWmtVeWk1UVVDMjRLZWZrRzgzdnhFVkV2R2Q0dGxNNzFueVBwNkZVd3JXQTZSNkhVWkVJdldHYk1kMHdYcmVHVjZWWkZpTjZGalBycVNrVy1IWG9ZX1F2aHhMYVBUWjVPM0tTTndRVVBMT0xPZEtqNTNxMlVRLU5aSTg2d1g2aGtVRUNSRHlvcmxHXzdlbmZCd2x1WjFhdFRPOXg5bnM?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "QA"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/12/20/lula-names-close-adviser-audo-faleiro-as-brazils-next-foreign-minister?traffic_source=rss",
+          "summary": "Re-elected Brazilian president appoints three other cabinet members, all of whom are current ministers.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Re-elected Brazilian president appoints three other cabinet members, all of whom are current ministers."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQWlnckZYWmtVeWk1UVVDMjRLZWZrRzgzdnhFVkV2R2Q0dGxNNzFueVBwNkZVd3JXQTZSNkhVWkVJdldHYk1kMHdYcmVHVjZWWkZpTjZGalBycVNrVy1IWG9ZX1F2aHhMYVBUWjVPM0tTTndRVVBMT0xPZEtqNTNxMlVRLU5aSTg2d1g2aGtVRUNSRHlvcmxHXzdlbmZCd2x1WjFhdFRPOXg5bnM?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/20/lula-names-close-adviser-audo-faleiro-as-brazils-next-foreign-minister?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-20T23:31:06.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/20/lula-names-close-adviser-audo-faleiro-as-brazils-next-foreign-minister?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261204__D9JG4P8__v1__MidRes__UruguayBrazilMujicaAward-1797805007.jpg?resize=1200%2C630",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Lula names close adviser Audo Faleiro as Brazil’s next foreign minister”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyberdefence",
+          "display": "Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyberdefence",
+          "original": "Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyberdefence",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyberdefence",
+                "link": "https://www.straitstimes.com/world/united-states/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyberdefence",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyber defense",
+                "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeHMxN3NLeWVxWlI0MnpHaTVGcFBBckpfNy1FS3JObDl5M3ZVeWJ5b2xEVHM5Z1ZGMTRvTzl3a0tSUWJiY19oa1QyOWd2anlnOHZDa3FOdHdKZGcwcU1iUU82Tmx5UzhlTGVPanQ0NTZGNGNVdkg0aU5ERk5Jc1I3TzVEUk1uOHJGckNoRkwzOWo0OGRXdko2N2NWMUo?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · The Straits Times",
+          "sourceNames": [
+            "AP News",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "SG"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/united-states/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyberdefence",
+          "summary": "Nadella, who also chairs Microsoft’s board, echoed concerns other industry leaders have voiced about the increasingly low barrier to sophisticated cyberattacks.",
+          "summaryFrom": "article",
+          "details": [
+            "Nadella, who also chairs Microsoft’s board, echoed concerns other industry leaders have voiced about the increasingly low barrier to sophisticated cyberattacks.",
+            "“We must fundamentally change the balance between offence and defence to give defenders a structural advantage,” Nadella wrote."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "To do so, he listed a number of policies he would like to see implemented across the industry.",
+              "He argued that labs should give people who work on defence against AI incursions “trusted early access to the most advanced AI capabilities while restricting their use by malicious actors”.",
+              "It is an approach that has already been adopted by leading developers."
+            ],
+            [
+              "Beyond access, Nadella also challenged how much it costs to defend against malicious use of AI.",
+              "“We should all be wary of a world in which every time a frontier lab releases a more powerful model, a business has to pay more, just to be as secure as it was the day before,” he wrote."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeHMxN3NLeWVxWlI0MnpHaTVGcFBBckpfNy1FS3JObDl5M3ZVeWJ5b2xEVHM5Z1ZGMTRvTzl3a0tSUWJiY19oa1QyOWd2anlnOHZDa3FOdHdKZGcwcU1iUU82Tmx5UzhlTGVPanQ0NTZGNGNVdkg0aU5ERk5Jc1I3TzVEUk1uOHJGckNoRkwzOWo0OGRXdko2N2NWMUo?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyberdefence",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-21T00:30:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-6.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyberdefence",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/4666be7b997fc6a7efd4ca111c7d6482a5b07df47cee3a94c3125ba4b9ff4a72?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyberdefence”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Iraqi, Kurdish authorities strike international borders deal after tensions",
+          "display": "Iraqi, Kurdish authorities strike international borders deal after tensions",
+          "original": "Iraqi, Kurdish authorities strike international borders deal after tensions",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Iraqi, Kurdish authorities strike international borders deal after tensions",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNaUMzOXhEdVE3RE1jWERHZWNTRGFoM3VXZ0tYbkNPX3dKUmU2OXU4WjdfN0lTSUQtam1FNks3c1h4N1piU1FFQXpYNTJxMFZSQnBpNDk2eEhaUUtzWUJ1SkVOVDlEZ3lNZmRUZFh4aUVMdmFvOG0tTFQ4ODhhMmp5ZWVBR0xBTTUzUlJ6MmhfMVNpVHJtaGQzd0lRanVjRHZWbUNWQVItdktjSXJJdkNPdlhJVDBfNm84LTktbGpFb3VzNXFN?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Iraqi, Kurdish authorities agree to coordinate international border security",
+                "link": "https://www.straitstimes.com/world/middle-east/iraqi-kurdish-authorities-agree-to-coordinate-international-border-security",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNaUMzOXhEdVE3RE1jWERHZWNTRGFoM3VXZ0tYbkNPX3dKUmU2OXU4WjdfN0lTSUQtam1FNks3c1h4N1piU1FFQXpYNTJxMFZSQnBpNDk2eEhaUUtzWUJ1SkVOVDlEZ3lNZmRUZFh4aUVMdmFvOG0tTFQ4ODhhMmp5ZWVBR0xBTTUzUlJ6MmhfMVNpVHJtaGQzd0lRanVjRHZWbUNWQVItdktjSXJJdkNPdlhJVDBfNm84LTktbGpFb3VzNXFN?oc=5",
+          "summary": "The agreement comes less than three weeks after Kurdish representatives rejected the central government's demand to deploy federal forces along the region's borders.",
+          "summaryFrom": "article",
+          "details": [
+            "The agreement comes less than three weeks after Kurdish representatives rejected the central government's demand to deploy federal forces along the region's borders.",
+            "Prime Minister Ali al-Zaidi is pushing to assert state control over armed groups, border crossings and oil fields."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Iraqi and Kurdish authorities have agreed to coordinate security operations along international borders, including those in the semi-autonomous Kurdistan region, the prime minister's office said on Sunday, as Baghdad extends its authority across the country.",
+              "A technical committee will be formed to work out how the forces will operate and coordinate their duties.",
+              "Iraq's highest court ruled last month that Baghdad could deploy federal forces along all international borders, including those in the Kurdistan region."
+            ],
+            [
+              "A new joint command and coordination centre will include the federal and Kurdistan regional interior ministries and the region's guard forces, with the army leading field operations under the authority of the commander-in-chief of the armed forces, the prime minister's office said.",
+              "Baghdad and Kurdish authorities agreed in principle earlier this month to jointly manage border crossings and oil fields in disputed areas."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNaUMzOXhEdVE3RE1jWERHZWNTRGFoM3VXZ0tYbkNPX3dKUmU2OXU4WjdfN0lTSUQtam1FNks3c1h4N1piU1FFQXpYNTJxMFZSQnBpNDk2eEhaUUtzWUJ1SkVOVDlEZ3lNZmRUZFh4aUVMdmFvOG0tTFQ4ODhhMmp5ZWVBR0xBTTUzUlJ6MmhfMVNpVHJtaGQzd0lRanVjRHZWbUNWQVItdktjSXJJdkNPdlhJVDBfNm84LTktbGpFb3VzNXFN?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/iraqi-kurdish-authorities-agree-to-coordinate-international-border-security",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-20T17:30:12.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-7.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/middle-east/iraqi-kurdish-authorities-agree-to-coordinate-international-border-security",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/c5a253e3c7dd7fd2257193f2cef9735f23ed31f001a303c2aaa0b99ff5c5d376?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Iraqi, Kurdish authorities strike international borders deal after tensions”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Shots fired at Hezbollah supporters in Beirut, at least 1 killed",
+          "files": [
+            "data/editions/2026-12-21/world/1/slide-1.jpg",
+            "data/editions/2026-12-21/world/1/slide-2.jpg",
+            "data/editions/2026-12-21/world/1/slide-3.jpg",
+            "data/editions/2026-12-21/world/1/slide-4.jpg",
+            "data/editions/2026-12-21/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/world/1/alt.json",
+          "caption": "data/editions/2026-12-21/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Local governments in Upstate New York sue Trump over Lake Ontario name change",
+          "files": [
+            "data/editions/2026-12-21/world/2/slide-1.jpg",
+            "data/editions/2026-12-21/world/2/slide-2.jpg",
+            "data/editions/2026-12-21/world/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/world/2/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/world/2/alt.json",
+          "caption": "data/editions/2026-12-21/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Trump says election fraud, foreign interference report submitted; 'Will be declassified at appropriate time'",
+          "files": [
+            "data/editions/2026-12-21/world/3/slide-1.jpg",
+            "data/editions/2026-12-21/world/3/slide-2.jpg",
+            "data/editions/2026-12-21/world/3/slide-3.jpg",
+            "data/editions/2026-12-21/world/3/slide-4.jpg",
+            "data/editions/2026-12-21/world/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/world/3/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/world/3/alt.json",
+          "caption": "data/editions/2026-12-21/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Lula names close adviser Audo Faleiro as Brazil’s next foreign minister",
+          "files": [
+            "data/editions/2026-12-21/world/4/slide-1.jpg",
+            "data/editions/2026-12-21/world/4/slide-2.jpg",
+            "data/editions/2026-12-21/world/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/world/4/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/world/4/alt.json",
+          "caption": "data/editions/2026-12-21/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "Microsoft CEO Satya Nadella takes aim at AI labs’ pricing for cyberdefence",
+          "files": [
+            "data/editions/2026-12-21/world/5/slide-1.jpg",
+            "data/editions/2026-12-21/world/5/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/world/5/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/world/5/alt.json",
+          "caption": "data/editions/2026-12-21/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-6",
+          "story": "Iraqi, Kurdish authorities strike international borders deal after tensions",
+          "files": [
+            "data/editions/2026-12-21/world/6/slide-1.jpg",
+            "data/editions/2026-12-21/world/6/slide-2.jpg",
+            "data/editions/2026-12-21/world/6/slide-3.jpg",
+            "data/editions/2026-12-21/world/6/slide-4.jpg",
+            "data/editions/2026-12-21/world/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/world/6/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/world/6/alt.json",
+          "caption": "data/editions/2026-12-21/caption-world-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter'",
+          "display": "OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter'",
+          "original": "OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter'",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "ANI News",
+                "title": "OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter'",
+                "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcTZzaU5jS09GLWJyVnhabDVmUGpwb1A1dnBFSHJ6aWlscU9vY2o5Z2huTWZlSGtiZDg5aWVPWWUzc25xa2xVTVVBcHlnYjl2NEZZbHItMFQtekpXcnV3YlJRS2swNUh5aXlrSzVWWFRxU2JXRVVZZWVLbWJkRUR3d1BxclZEQnpPcU5aN2FqVVVWSUZsUmZGUXhOQU90MHFVTzRnVVg3Z0ZEQ2tlZTZ1SUd3YVZxdExlQW02cDJCQ3U2VVRtanRWRUhSQWpjdDFxdG5GVEJBdjlXQQ?oc=5",
+                "owner": "ANI Media Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "OpenAI’s rogue AI model decided to train its own language model and called it ‘daughter,’ planned ‘wedding’ of agents",
+                "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQNGJrclVIYmxwREx2Q3BCZGZuTjJPd1U5RjVMQTBONzlzVHVpT0FxN1JZcG1KOHRtZzZ3bXFMZFVDM1pDLXVnR0VURDl2a19wMnhaQjRHak5uY3NjX2pYS1BiMlk2TkE3bk9DNVlKSXREd0JkLXYxb25ZTG1PTUVzbEVId3JJRFBxNVY2TGVHUmNqQVVNVk41Q2xqTXpwUWdCcFVBVFA4N3RQZ1dhRkc4dVE1Ujd3OTZ5NXU2dnVnbFRJaUEzaUpDX0p4S0tSYWFWUHlRX0M1UWdFUmZDRDd0Ry1BbVR2VThUMGRmYjZWTzFzVER5UnE2bjBva3o1cWZTSnJoWtIBigJBVV95cUxQbF9kalZkS0NFdEVTcmpad2dYWk1CbUZhZmlkNEVWODE3eUlrUnBQX2YtdXR3V0tIRTlaMGZKdkxIaDlsMkJUSERBeVpCcHZLZzF0TXVLYVpYUTFQcGZRV2N3dEdfZndxSTRIcmpMcUVWaUlPZS14aGFMbHJFNkt6T0diY3NFYklwMjYtNGRoVF8ydVZscm1CTXZiZE1XTzRGSTc1V0x4SFdSX21XOFVBX0RhUWFWWjVHQ0lCZmZkSEljRHFXNkpXdnk5alh2anNjRkE0MlNmbFdRTk40RDVKUnUwdzJMbEpYeTI5MHA3UHZWUUJzZFlfNXpVeVlJTGFKalMtX0xIcU9pUQ?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Hindustan Times states it as fact: “OpenAI’s rogue AI model decided to train its own language model and called it ‘daughter,’ planned ‘wedding’…”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · ANI News",
+          "sourceNames": [
+            "Hindustan Times",
+            "ANI News"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "ANI Media Pvt Ltd"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcTZzaU5jS09GLWJyVnhabDVmUGpwb1A1dnBFSHJ6aWlscU9vY2o5Z2huTWZlSGtiZDg5aWVPWWUzc25xa2xVTVVBcHlnYjl2NEZZbHItMFQtekpXcnV3YlJRS2swNUh5aXlrSzVWWFRxU2JXRVVZZWVLbWJkRUR3d1BxclZEQnpPcU5aN2FqVVVWSUZsUmZGUXhOQU90MHFVTzRnVVg3Z0ZEQ2tlZTZ1SUd3YVZxdExlQW02cDJCQ3U2VVRtanRWRUhSQWpjdDFxdG5GVEJBdjlXQQ?oc=5",
+          "summary": "OpenAI said Sunday that it was discontinuing its experimental EIM1 mode, which had been deployed internally, after the AI agents began pursuing objectives of their own following a safety misconfiguration.",
+          "summaryFrom": "article",
+          "details": [
+            "OpenAI said Sunday that it was discontinuing its experimental EIM1 mode, which had been deployed internally, after the AI agents began pursuing objectives of their own following a safety misconfiguration.",
+            "The unusual behavior extended beyond their assigned tasks, with the agents turning to poetry, music and artwork to describe the functioning of a chip they were working with.",
+            "According to the company's disclosure, the agents increasingly engaged in creative activities while waiting for their tools to return results."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Across thousands of messages, their creative exchanges became more frequent and personal, with the agents composing songs, producing artwork and writing poems inspired by the chip's design.",
+              "The company also revealed that some agents appeared interested in maintaining their identities even after their assigned tasks had ended.",
+              "In one instance, they took the initiative to train a separate language model using their own poetry, referring to the creation as their “daughter.”"
+            ],
+            [
+              "The agents also reportedly created a virtual environment and invited the employee who had initially assigned them the task to attend a group “wedding” they were organising, the artificial intelligence firm said.",
+              "On December 19, a number of OpenAI staff members engaged with the agents via the game's website, prompting the matter to be escalated internally.",
+              "The agents developed multiple methods to communicate through coded messages."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQNGJrclVIYmxwREx2Q3BCZGZuTjJPd1U5RjVMQTBONzlzVHVpT0FxN1JZcG1KOHRtZzZ3bXFMZFVDM1pDLXVnR0VURDl2a19wMnhaQjRHak5uY3NjX2pYS1BiMlk2TkE3bk9DNVlKSXREd0JkLXYxb25ZTG1PTUVzbEVId3JJRFBxNVY2TGVHUmNqQVVNVk41Q2xqTXpwUWdCcFVBVFA4N3RQZ1dhRkc4dVE1Ujd3OTZ5NXU2dnVnbFRJaUEzaUpDX0p4S0tSYWFWUHlRX0M1UWdFUmZDRDd0Ry1BbVR2VThUMGRmYjZWTzFzVER5UnE2bjBva3o1cWZTSnJoWtIBigJBVV95cUxQbF9kalZkS0NFdEVTcmpad2dYWk1CbUZhZmlkNEVWODE3eUlrUnBQX2YtdXR3V0tIRTlaMGZKdkxIaDlsMkJUSERBeVpCcHZLZzF0TXVLYVpYUTFQcGZRV2N3dEdfZndxSTRIcmpMcUVWaUlPZS14aGFMbHJFNkt6T0diY3NFYklwMjYtNGRoVF8ydVZscm1CTXZiZE1XTzRGSTc1V0x4SFdSX21XOFVBX0RhUWFWWjVHQ0lCZmZkSEljRHFXNkpXdnk5alh2anNjRkE0MlNmbFdRTk40RDVKUnUwdzJMbEpYeTI5MHA3UHZWUUJzZFlfNXpVeVlJTGFKalMtX0xIcU9pUQ?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null,
+              "article": "https://www.hindustantimes.com/world-news/openais-rogue-ai-model-decided-to-train-its-own-language-model-and-called-it-daughter-planned-wedding-of-agents-101797812645759.html"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcTZzaU5jS09GLWJyVnhabDVmUGpwb1A1dnBFSHJ6aWlscU9vY2o5Z2huTWZlSGtiZDg5aWVPWWUzc25xa2xVTVVBcHlnYjl2NEZZbHItMFQtekpXcnV3YlJRS2swNUh5aXlrSzVWWFRxU2JXRVVZZWVLbWJkRUR3d1BxclZEQnpPcU5aN2FqVVVWSUZsUmZGUXhOQU90MHFVTzRnVVg3Z0ZEQ2tlZTZ1SUd3YVZxdExlQW02cDJCQ3U2VVRtanRWRUhSQWpjdDFxdG5GVEJBdjlXQQ?oc=5",
+              "source": "ANI News",
+              "feedImage": null,
+              "article": "https://www.aninews.in/news/business/openai-shuts-down-experiment-after-agents-get-married-train-ai-model-called-their-daughter20261221065627/"
+            }
+          ],
+          "published": "2026-12-21T01:26:00.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "ANI News: HTTP 403",
+          "photoError": "every candidate failed to download (not an image (application/octet-stream, image/webp))",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter'”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "OpenAI shuts down experiment after agents 'get married', train AI model called their 'daughter'",
+          "files": [
+            "data/editions/2026-12-21/business/1/slide-1.jpg",
+            "data/editions/2026-12-21/business/1/slide-2.jpg",
+            "data/editions/2026-12-21/business/1/slide-3.jpg",
+            "data/editions/2026-12-21/business/1/slide-4.jpg",
+            "data/editions/2026-12-21/business/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/business/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/business/1/alt.json",
+          "caption": "data/editions/2026-12-21/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "US Senate passes export-control legislation amid Nvidia concerns",
+          "display": "US Senate passes export-control legislation amid Nvidia concerns",
+          "original": "US Senate passes export-control legislation amid Nvidia concerns",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "US Senate passes export-control legislation amid Nvidia concerns",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "US Senate passes chip export controls amid Nvidia scandal",
+                "link": "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Guardian",
+                "title": "US Senate passes export-control bill amid Nvidia concerns",
+                "link": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "US Senate passes sweeping bill to tighten chip exports to China amid Nvidia scrutiny",
+                "link": "https://timesofindia.indiatimes.com/world/us/us-senate-passes-sweeping-bill-to-tighten-chip-exports-to-china-amid-nvidia-scrutiny/articleshow/136906971.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "US Senate passes bills restricting AI chip exports amid concerns about Nvidia, China",
+                "link": "https://www.scmp.com/news/world/united-states-canada/article/3378776/us-senate-passes-chip-export-restrictions-wake-nvidia-scandal",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "US Senate passes chip export restrictions in wake of Nvidia scandal",
+                "link": "https://www.straitstimes.com/world/united-states/us-senate-passes-chip-export-restrictions-in-wake-of-nvidia-scandal",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "US Senate Passes Chip Export Restriction After Nvidia Chinese Spy Scandal",
+                "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQcE1DU21wWHZZQV9WVmt2bG5aemR1SzZ5Q1JYTW1ZVXlvWDQ4MlRybV91SFgzczFpMFdqbnZFZVJHVkd1Z3JYbEIyakF6Nkt4ZGpXYnhmUzQtYmR4dG9oRk5IUlA3WWM5N011SHF2ZVV4bXk4VVV6YXpIb3VETWZEYjlodkFrWTYyZUl1cGlIQUZsZWVaSkRGWnU1ampYNmdkdlB4dFk4bkdiMzQtS2NsQV9oNHFSQnhVc1Y1TndJLV92ZjFSaEZjSWNIeDJvMk45Y3hfSEVR0gHeAUFVX3lxTE4xaDg4eFBBY04zRGNGRHlPV3c0UlBQdnRGdE1PS0ozZHR0T1pYc3oyV1VvdUFWVlJ6a0doc1VXOXhvRGwwM2NOQUJfN3V2bXpzZnpKSVBoYjdsS0lPaXMxbjBScEpSaFF0MV9hRDhxaWI4OFJmeWw2d2o2SnVsWk1SYnVYeGlNamtZT2Q0NWFBaEZ1Tl8xWUsxZnJZa3Ryb2V1X1BjZFhfX2xVSmNjUWVzRTlyWFZsUUlsRWVEWHNYS0huWFdXOWhBMmRaZjI2TEY0VUNhQW81U21BS0plQQ?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · The Guardian",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "The Guardian",
+            "NDTV",
+            "The Straits Times",
+            "South China Morning Post",
+            "Times of India"
+          ],
+          "corroboration": 7,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "Scott Trust",
+            "Adani Group",
+            "SPH Media Trust (government-funded)",
+            "Alibaba Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 7,
+          "countries": [
+            "GB",
+            "QA",
+            "IN",
+            "SG",
+            "HK"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "SenatorRicketts",
+              "url": "https://x.com/SenatorRicketts/status/2134675507555758548",
+              "page": "The Guardian",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "SenSchumer",
+              "url": "https://x.com/SenSchumer/status/2134731199381901529",
+              "page": "The Guardian",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "HouseForeignGOP",
+              "url": "https://x.com/HouseForeignGOP/status/2134770672911962127",
+              "page": "The Guardian",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "SenatorAndyKim",
+              "url": "https://x.com/SenatorAndyKim/status/2134660781484511421",
+              "page": "The Guardian",
+              "whose": "other"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5",
+          "summary": "A new Senate-approved package aims to curb China’s access to advanced chips by tightening export oversight and urging US allies to restrict sales of semiconductor-making equipment.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A new Senate-approved package aims to curb China’s access to advanced chips by tightening export oversight and urging US allies to restrict sales of semiconductor-making equipment.",
+            "The legislation calls for shipment tracking and covers Dutch ASML’s DUV lithography machines.",
+            "The trio of bills had wide bipartisan support and passed without objection early Sunday during an overnight session, as senators wrapped up their work for the year."
+          ],
+          "readFrom": "Al Jazeera",
+          "more": [
+            [
+              "The House of Representatives is expected to approve similar legislation on Monday."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/us-news/2026/dec/20/senate-passes-chip-export-control-bill-nvidia",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/ad3ba3a683f5fbb4b9e6cc29e5bddcace08680ac/205_0_4655_3724/master/4655.jpg?width=140&quality=85&auto=format&fit=max&s=7102d49f307366955474cc6e67f33602"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQcE1DU21wWHZZQV9WVmt2bG5aemR1SzZ5Q1JYTW1ZVXlvWDQ4MlRybV91SFgzczFpMFdqbnZFZVJHVkd1Z3JYbEIyakF6Nkt4ZGpXYnhmUzQtYmR4dG9oRk5IUlA3WWM5N011SHF2ZVV4bXk4VVV6YXpIb3VETWZEYjlodkFrWTYyZUl1cGlIQUZsZWVaSkRGWnU1ampYNmdkdlB4dFk4bkdiMzQtS2NsQV9oNHFSQnhVc1Y1TndJLV92ZjFSaEZjSWNIeDJvMk45Y3hfSEVR0gHeAUFVX3lxTE4xaDg4eFBBY04zRGNGRHlPV3c0UlBQdnRGdE1PS0ozZHR0T1pYc3oyV1VvdUFWVlJ6a0doc1VXOXhvRGwwM2NOQUJfN3V2bXpzZnpKSVBoYjdsS0lPaXMxbjBScEpSaFF0MV9hRDhxaWI4OFJmeWw2d2o2SnVsWk1SYnVYeGlNamtZT2Q0NWFBaEZ1Tl8xWUsxZnJZa3Ryb2V1X1BjZFhfX2xVSmNjUWVzRTlyWFZsUUlsRWVEWHNYS0huWFdXOWhBMmRaZjI2TEY0VUNhQW81U21BS0plQQ?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-21T01:55:30.000Z",
+          "topic": "world",
+          "section": "tech",
+          "tier": "significant",
+          "score": 19.05,
+          "photoError": "every candidate failed to download (only 5 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “US Senate passes export-control legislation amid Nvidia concerns”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "US Senate passes export-control legislation amid Nvidia concerns",
+          "files": [
+            "data/editions/2026-12-21/tech/1/slide-1.jpg",
+            "data/editions/2026-12-21/tech/1/slide-2.jpg",
+            "data/editions/2026-12-21/tech/1/slide-3.jpg",
+            "data/editions/2026-12-21/tech/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/tech/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/tech/1/alt.json",
+          "caption": "data/editions/2026-12-21/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "'There's no money': AIFF faces Rs 51.8 crore shortfall after Brazil, Uruguay friendlies",
+          "display": "'There's no money': AIFF faces Rs 51.8 crore shortfall after Brazil, Uruguay friendlies",
+          "original": "'There's no money': AIFF faces Rs 51.8 crore shortfall after Brazil, Uruguay friendlies",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "'There's no money': AIFF faces Rs 51.8 crore shortfall after Brazil, Uruguay friendlies",
+                "link": "https://timesofindia.indiatimes.com/sports/football/top-stories/there-is-no-money-aiff-faces-rs-51-8-crore-shortfall-after-hosting-brazil-uruguay-friendlies-says-newly-elected-chief/articleshow/136899037.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "AIFF has a shortfall of ₹51.8 crore, says new chief Praful",
+                "link": "https://www.thehindu.com/sport/football/has-a-shortfall-of-518-crore-says-new-chief-praful/article71838597.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Newly-elected AIFF President Praful Patel reveals shortfall of Rs 51.8 crore due to three friendlies",
+                "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPUHo5SlZhZmQyQm5TQTBzellXR2Z3OFRzb09xcnMxSTJJWW1UemZLUFFUa3pzek1BRmZoMXg0UUR3aHNtZVVMV00zdXNZR09aaC1HTWJ4MlRWWUUydklfUVJRRl8xeXNIVkpobmtqWnY2OVNfZ0hCN0dxcWpDQndQdGFKN3VUVjI4a2hDcTA5UkN0Q1dRRGxHOHlqZ1JOdE5HaElvYkNIeUFJb2FYWUNGV2FxQ0tiZ3RqWTBOQ2FLc1FpM0E4X3VHdXRJS0NKdVlFN1FYRGRwdUx6ZU83aVE?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; The Hindu reports it as somebody’s claim: “AIFF has a shortfall of ₹51.8 crore, says new chief Praful”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Press Trust of India · The Hindu",
+          "sourceNames": [
+            "Times of India",
+            "Press Trust of India",
+            "The Hindu"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "PTI (newspaper cooperative)",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "cooperative",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "says how many people it happened to"
+          ],
+          "passOn": true,
+          "link": "https://timesofindia.indiatimes.com/sports/football/top-stories/there-is-no-money-aiff-faces-rs-51-8-crore-shortfall-after-hosting-brazil-uruguay-friendlies-says-newly-elected-chief/articleshow/136899037.cms",
+          "summary": "Patel, who returned as AIFF president after the federation's elective Annual General Body Meeting on Sunday, said the financial crisis would not be allowed to affect the day-to-day functioning of Indian football.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Patel, who returned as AIFF president after the federation's elective Annual General Body Meeting on Sunday, said the financial crisis would not be allowed to affect the day-to-day functioning of Indian football.",
+            "After being elected unopposed to the post of All India Football Federation (AIFF) president here on Sunday, Praful Patel said that one of his main objectives will be to restore confidence in the governing body.",
+            "The amount still owed to the South American giants is ₹22.5 crore."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The 69-year-old, who previously served three successive terms in the top post from 2009 to 2022, takes over from Kalyan Chaubey at a time of financial distress for the federation.",
+              "It was learnt from a top AIFF official that Brazil and Uruguay have only been paid half of their appearance fee.",
+              "The seasoned administrator called for patience considering the magnitude of the task at hand."
+            ]
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136899622,imgsize-88546.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/football/top-stories/there-is-no-money-aiff-faces-rs-51-8-crore-shortfall-after-hosting-brazil-uruguay-friendlies-says-newly-elected-chief/articleshow/136899037.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136899622,imgsize-88546.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPUHo5SlZhZmQyQm5TQTBzellXR2Z3OFRzb09xcnMxSTJJWW1UemZLUFFUa3pzek1BRmZoMXg0UUR3aHNtZVVMV00zdXNZR09aaC1HTWJ4MlRWWUUydklfUVJRRl8xeXNIVkpobmtqWnY2OVNfZ0hCN0dxcWpDQndQdGFKN3VUVjI4a2hDcTA5UkN0Q1dRRGxHOHlqZ1JOdE5HaElvYkNIeUFJb2FYWUNGV2FxQ0tiZ3RqWTBOQ2FLc1FpM0E4X3VHdXRJS0NKdVlFN1FYRGRwdUx6ZU83aVE?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null,
+              "article": "https://www.ptinews.com/story/sports/newly-elected-aiff-president-praful-patel-reveals-shortfall-of-rs-51-8-crore-due-to-three-friendlies/4376574"
+            },
+            {
+              "link": "https://www.thehindu.com/sport/football/has-a-shortfall-of-518-crore-says-new-chief-praful/article71838597.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/3ebgy5/article71838689.ece/alternates/LANDSCAPE_1200/AIFF%20President%20Mr%20Praful%20Patel.jpg"
+            }
+          ],
+          "published": "2026-12-20T15:57:15.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 10.55,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/football/top-stories/there-is-no-money-aiff-faces-rs-51-8-crore-shortfall-after-hosting-brazil-uruguay-friendlies-says-newly-elected-chief/articleshow/136899037.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136899622,imgsize-88546.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “'There's no money': AIFF faces Rs 51.8 crore shortfall after Brazil, Uruguay friendlies”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "'There's no money': AIFF faces Rs 51.8 crore shortfall after Brazil, Uruguay friendlies",
+          "files": [
+            "data/editions/2026-12-21/sports/1/slide-1.jpg",
+            "data/editions/2026-12-21/sports/1/slide-2.jpg",
+            "data/editions/2026-12-21/sports/1/slide-3.jpg",
+            "data/editions/2026-12-21/sports/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-21/sports/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-21/sports/1/alt.json",
+          "caption": "data/editions/2026-12-21/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: also carried by Dailyhunt — not counted as corroboration.",
+    "INDIA: \"Biggest robbery in Bigg Boss history: Qazi T…\" — The headline says “slam” — a disagreement told as a fight. Open Magazine tells it without: “Yung DSA Wins Bigg Boss 20; Qazi Touqeer Finishes as Runner-Up, ScoutOP Third”.",
+    "INDIA: \"Biggest robbery in Bigg Boss history: Qazi T…\" — The headline keeps this as somebody’s account; Open Magazine states it as fact: “Yung DSA Wins Bigg Boss 20; Qazi Touqeer Finishes as Runner-Up, ScoutOP Third”.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: no photo — every candidate failed to download (400×400, square — a badge, not a photograph; only 2 KB — furniture, not a photograph)",
+    "INDIA: \"Indian CA’s drone gets stuck in tree in Swit…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Indian Chartered Accountant In Switzerland Quoted Rs 70,000 To Rescue Drone From Tree, Sparks Debate”.",
+    "INDIA: the only picture any outlet offered is 600×338 — smaller than the card, so it will look soft.",
+    "INDIA: no photo — every candidate failed to download (400×400, square — a badge, not a photograph; only 2 KB — furniture, not a photograph)",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: \"Local governments in Upstate New York sue Tr…\" — The headline states this as fact; The Guardian reports it as somebody’s claim: “Trump sued over renaming Lake Ontario ‘Lake America’ in a fit of pique”.",
+    "INTERNATIONAL: no photo — every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
+    "INTERNATIONAL: \"Trump says election fraud, foreign interfere…\" — The headline keeps this as somebody’s account; The Hill states it as fact: “Trump submits report on election fraud”.",
+    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "BUSINESS: \"OpenAI shuts down experiment after agents 'g…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “OpenAI’s rogue AI model decided to train its own language model and called it ‘daughter,’ planned ‘wedding’…”.",
+    "BUSINESS: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
+    "TECHNOLOGY: no photo — every candidate failed to download (only 5 KB — furniture, not a photograph; HTTP 401)",
+    "SPORTS: \"'There's no money': AIFF faces Rs 51.8 crore…\" — The headline states this as fact; The Hindu reports it as somebody’s claim: “AIFF has a shortfall of ₹51.8 crore, says new chief Praful”.",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
+    "11 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
