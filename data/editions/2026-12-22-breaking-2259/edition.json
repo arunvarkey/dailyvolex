@@ -1,0 +1,389 @@
+{
+  "id": "2026-12-22-breaking-2259",
+  "kind": "breaking",
+  "builtAt": "2026-12-22T22:59:32.899Z",
+  "pool": 1999,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1999,
+    "published": 1,
+    "refused": 1915,
+    "consideredNotChosen": 83,
+    "byRule": {
+      "older than the window": {
+        "count": 1879,
+        "samples": [
+          {
+            "title": "SpaceX makes historic double catch of Starship rocket",
+            "source": "BBC News"
+          },
+          {
+            "title": "What we know about Ukraine's new ballistic missile",
+            "source": "BBC News"
+          },
+          {
+            "title": "Six members of Maradona's medical team guilty of contributing to his death",
+            "source": "BBC News"
+          },
+          {
+            "title": "China and EU criticise US move to restrict AI chip exports",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia blast death toll rises to 20 as Russia continues to deny involvement",
+            "source": "BBC News"
+          },
+          {
+            "title": "Spain's Supreme Court upholds Luis Rubiales conviction over World Cup kiss",
+            "source": "BBC News"
+          },
+          {
+            "title": "Houthis and Yemen government trade blame after strike kills 17",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran blames US for deadly drone strike in Iraq",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 29,
+        "samples": [
+          {
+            "title": "S&P downgrades Nvidia by one notch amid governance concerns, export scrutiny",
+            "source": "Reuters"
+          },
+          {
+            "title": "More than 70 quarantined in Swiss border city after measles outbreak",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Blackouts and high prices dim Christmas in Cuba",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "S&P downgrades Nvidia credit rating over Jensen Huang scandal",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Andhra Pradesh puts total voter count at 3.78 crore after SIR",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Mandhana and Shafali star with tons as India blank SA 3-0",
+            "source": "Cricinfo"
+          },
+          {
+            "title": "Rs 92-crore Bank of Maharashtra fraud: 12 questioned, Rs 19 crore traced to accounts",
+            "source": "India Today"
+          },
+          {
+            "title": "The fate of nations depends on how they feed themselves. — Franklin D Roosevelt",
+            "source": "The Tribune"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "The Hindu minister",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Tech Life",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "US approves $12bn ballistic warning system for Saudi Arabia: What we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Watch: Trump welcomes Israel's PM Eisenkot at Mar-a-Lago, says 'he looks like a nice man'",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet the 12-year-old 'human calendar' who recalls 100 years of dates in seconds",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Amit Shah Outlines Three-Year Roadmap to Make India Drug-Free by 2029",
+            "source": "News On AIR"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 30,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 7,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 30,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 16,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "New Israel PM meets Trump as Iran looms",
+          "display": "New Israel PM meets Trump as Iran looms",
+          "original": "New Israel PM meets Trump as Iran looms",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "New Israel PM meets Trump as Iran looms",
+                "link": "https://www.straitstimes.com/world/united-states/new-israel-pm-meets-trump-as-iran-looms",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "Israel's Eisenkot Meets Trump For First Talks",
+                "link": "https://www.ndtv.com/world-news/israel-pm-gadi-eisenkot-meets-trump-for-first-talks-12501519#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC News",
+                "title": "New Israeli PM Eisenkot meets Trump for first time, with Iran high on agenda",
+                "link": "https://www.bbc.co.uk/news/articles/cmn003y2p407o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · NDTV · The Straits Times",
+          "sourceNames": [
+            "BBC News",
+            "NDTV",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Adani Group",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "RapidResponse47",
+              "url": "https://x.com/RapidResponse47/status/2135497443496149466",
+              "page": "The Straits Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.straitstimes.com/world/united-states/new-israel-pm-meets-trump-as-iran-looms",
+          "summary": "Israel's new prime minister Gadi Eisenkot met US President Donald Trump for the first time Tuesday, with Iran high on the agenda for the talks between the two leaders.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Israel's new prime minister Gadi Eisenkot met US President Donald Trump for the first time Tuesday, with Iran high on the agenda for the talks between the two leaders.",
+            "Former army chief Eisenkot will be aiming to earn the friendship of Trump – a close partner of his divisive predecessor Benjamin Netanyahu – and to reverse dwindling support for Israel in the United States."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The new Israeli premier is making his first foreign trip since ousting the long-serving Netanyahu on Dec 10, and will be returning to Israel later in the day after a lightning visit.",
+              "Eisenkot brought Trump a gift of a sculpture with a stone from an area in Gaza where the Israeli premier’s son died in 2023 during Israeli military operations to recover hostages from the Oct 7 attacks."
+            ],
+            [
+              "“My son Gal and IDF soldiers set out on a mission; you completed it,” Eisenkot was to tell Trump, according to a statement from his office."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cmn003y2p407o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d962/live/58cc9160-fe01-11f1-b16b-6d56b4275ee4.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQUTNUSVF6UlYwSFJ6MkQ2Zm1LYzdPTHFuT1pWQXBhalloQThMenJqTko0d09iNGt1bmNQMVJFRGt2cS1WaWEzcTlhcHlhdUJQVXFUcnJvaU9qeDFhb3FWdFkydXdoX2tDSlMxOGlSVzNEbFdLU21VTWRYLXZqQWhSNEJ3V3lIVXMta1dHSkc5ZjVISVFSTGdn0gGfAUFVX3lxTE9NSmlTNUZJOE1JUlM3Ykt1SENwa0RQYzlIM0tQM3psNVptWlNYbjRVSU9xRHNEQjdTQ1YwTlVNVlNQR29QMkx0NDd2N2lGTEFicnNwSmFVVnJ0dFhsanBISWdCRGYwbXBCRVZ0MzgxTUFRVHk0TXVNeWFSbmR2U0lHaF9EUWR5bTFwSXpsbXZITnd5VDJtUUdnZ0FVRG1jOA?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/new-israel-pm-meets-trump-as-iran-looms",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/israel-pm-gadi-eisenkot-meets-trump-for-first-talks-12501519#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/2o4yw2sa0_trump-eisenkot-meeting_625x300_23_December_26.jpeg"
+            }
+          ],
+          "published": "2026-12-22T22:38:42.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.35,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cmn003y2p407o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/d962/live/58cc9160-fe01-11f1-b16b-6d56b4275ee4.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “New Israel PM meets Trump as Iran looms”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "New Israel PM meets Trump as Iran looms",
+          "files": [
+            "data/editions/2026-12-22-breaking-2259/world/1/slide-1.jpg",
+            "data/editions/2026-12-22-breaking-2259/world/1/slide-2.jpg",
+            "data/editions/2026-12-22-breaking-2259/world/1/slide-3.jpg",
+            "data/editions/2026-12-22-breaking-2259/world/1/slide-4.jpg",
+            "data/editions/2026-12-22-breaking-2259/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-22-breaking-2259/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-22-breaking-2259/world/1/small.jpg",
+          "drawn": "2026-12-22T22:59:40.178Z",
+          "alts": "data/editions/2026-12-22-breaking-2259/world/1/alt.json",
+          "caption": "data/editions/2026-12-22-breaking-2259/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
