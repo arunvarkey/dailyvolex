@@ -85,8 +85,10 @@ const NO_PICTURE_OF_ITS_OWN = new RegExp([
    the legal sites lay a photograph of the court beside a map or a face under
    their logo ("…/madhya-pradesh-and-sc.webp", "…/pawan-khera-and-sc.webp").
    On 2026-12-19 a Supreme Court Reel cut to LiveLaw's, logo and all; two of
-   the 194 card pictures in the kept lists had come from it too. */
-const GRAPHICS_ONLY = /(?:^|\.)(?:livelaw\.in|barandbench\.com|verdictum\.in|thelawadvice\.com|lawbeat\.in|lawtrend\.in|latestlaws\.com|legallyindia\.com|lawchakra\.in)$/i;
+   the 194 card pictures in the kept lists had come from it too. And one whose
+   articles carry its advertisers' posters as their pictures: a music festival
+   stood in the Reel of the 63 Indians dead in Russia's war (2026-12-22). */
+const GRAPHICS_ONLY = /(?:^|\.)(?:livelaw\.in|barandbench\.com|verdictum\.in|thelawadvice\.com|lawbeat\.in|lawtrend\.in|latestlaws\.com|legallyindia\.com|lawchakra\.in|indianewengland\.com)$/i;
 /* Sites that stamp every picture they carry. On 2026-12-22 the volleyball
    final's Reel cut to two: Social News XYZ's, with its "XYZ" in the corner
    (and from the match before, two days earlier), and The News Mill's share
