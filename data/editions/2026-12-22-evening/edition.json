@@ -6699,7 +6699,7 @@
             "Iraq is caught in between, because its prime minister is backed by the US, yet he calls the strike a violation of international law and has ordered an investigation."
           ],
           "moving": {
-            "at": "2026-12-22T20:46:58.516Z",
+            "at": "2026-12-22T23:26:09.019Z",
             "made": "world-10-moving"
           },
           "photoPassed": [
@@ -7886,16 +7886,16 @@
           "caption": "data/editions/2026-12-22-evening/caption-world-10-moving.txt",
           "alts": "",
           "coverKey": "1|Iran promises an answer",
-          "drawn": "2026-12-22T20:46:58.516Z",
-          "seconds": 30,
+          "drawn": "2026-12-22T23:26:09.019Z",
+          "seconds": 44,
           "motion": {
-            "made": "2026-12-22T20:46:58.516Z",
+            "made": "2026-12-22T23:26:09.019Z",
             "script": "Iran says an attack in Iraq that killed Revolutionary Guards will not go unanswered, and blames the United States.",
             "headline": "Iran promises an answer after its Guards are killed in Iraq attack",
             "figures": [],
             "voice": "presenter-whole-feel",
             "pace": 1,
-            "cut": 2,
+            "cut": 3,
             "form": 13,
             "better": [
               "The opening picture fills the whole screen, where the foot of it was black",
@@ -7905,19 +7905,37 @@
               "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 3.47,
-              "wpm": 157,
+              "shot": 4.38,
+              "wpm": 171,
               "sharp": 1140,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "A drone strike in Iraq has Iran promising an answer.",
-            "heard": 0.9722222222222222,
-            "look": "top",
+            "heard": 0.9859605911330049,
+            "look": "frame",
             "mood": "grief",
             "music": "news bed, sombre",
-            "narration": "A drone strike in Iraq has Iran promising an answer. It hit a vehicle in the south on Monday. Officials say it killed three of Iran's Revolutionary Guards and an Iraqi militia commander. Iran blames the United States, but the US military will not comment. This matters because Iraq has long been a battleground between the two. Its prime minister says nobody may use Iraq to attack its neighbours.",
+            "narration": "A drone strike in Iraq has Iran promising an answer. The drone hit a vehicle in southern Iraq on Monday, and killed three Iranians and a commander of Kataib Hezbollah, an Iraqi militia that is close to Iran. Officials in the region say the three were from Iran's Revolutionary Guards, and had been sent to help the militia, which the Iraqi government is trying to rein in. Iran blames the United States and says the attack will not go unanswered, but the US military will not comment. Iraq is caught in between, because its prime minister is backed by the US, yet he calls the strike a violation of international law and has ordered an investigation.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "southern",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "iq",
+                    "label": "The strike: southern Iraq"
+                  },
+                  {
+                    "id": "ir",
+                    "label": "Iran"
+                  }
+                ]
+              }
+            ],
             "pictures": [
               {
                 "url": "https://cassette.sphdigital.com.sg/image/straitstimes/328fe1346397a760e00b28096bdcc3d55188158a33b1ef6f5a786ab0870fc325?t=og",
@@ -7950,20 +7968,25 @@
                 "middle": "6838193129412141"
               },
               {
-                "url": "https://cloudfront-ap-southeast-2.images.arcpublishing.com/tvnz/POL4G3MOGNBXREQL3455BBJJS4.jpg",
-                "pageUrl": "https://www.1news.co.nz/2026/12/23/iran-blames-us-for-a-rare-drone-strike-in-iraq-that-killed-3/",
+                "url": "https://www.bostonherald.com/wp-content/uploads/2026/12/Iraq_Protest_78273-1.jpg?w=1200&#038;h=1333",
+                "pageUrl": "https://www.bostonherald.com/2026/12/22/iran-us-drone-strike-iraq/",
                 "look": "03030120703c3c34",
-                "middle": "01000049712c7e73"
+                "middle": "01000041712c7e73"
+              },
+              {
+                "url": "https://fox23.com/resources/media2/16x9/1024/1320/0x1/90/d3b9269b-a77e-40b6-8ade-05dd37313d1a-AP26355733480266.jpg",
+                "pageUrl": "https://fox23.com/news/nation-world/iran-blames-united-states-for-iraq-drone-strike-that-killed-4-including-3-iranians-us-central-command-dhi-qar-province-foreign-ministry-kataib-hezbollah-militia-prime-minister-ali-al-zaidi",
+                "look": "3410307060c60654",
+                "middle": "343028e484872333"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 4,
-            "whole": true
+            "tries": 1
           },
-          "checked": "2026-12-22T20:48:02.411Z",
+          "checked": null,
           "against": {
             "better": [
               "Shorter",
@@ -10323,6 +10346,6 @@
     "8 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T23:10:15.236Z",
+  "revisedAt": "2026-12-22T23:26:09.019Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
