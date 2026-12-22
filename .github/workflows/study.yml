@@ -1,0 +1,45 @@
+name: Study of accounts that do well
+
+# The owner, 2026-12-22: "check the whole instagram … learn … with several
+# successful accounts … make a plan depending in the data". It asks Instagram
+# for the public numbers of the accounts named in automation/study.mjs, and
+# for our own, and keeps them for three days as this run's artifact. NOTHING
+# IS POSTED and nothing is written to the repository.
+#
+# Touch .github/study-now and push, or run it by hand.
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/study-now']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ask, and measure
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          if ! ffmpeg -version >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          node automation/study.mjs --out work/study
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: study
+          path: work/study
+          retention-days: 3
+          if-no-files-found: ignore

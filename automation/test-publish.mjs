@@ -133,6 +133,12 @@ const toThreads = calls => calls.filter(c => c.path.startsWith('threads:'));
     r.status === 0 && r.receipts[0]?.mediaId === 'media1' && !!film && film.who === 'page' && /Bridge gives way/.test(film.message || '')
     && /github\.io\/r\/data\/editions\/x\/india\/1\/clip\.mp4$/.test(film.file || '') && r.receipts[0].facebook?.permalink === 'https://www.facebook.com/dailyvolex/videos/1/',
     r.out.slice(-300));
+  ok('the Page is given the Reel’s cover with the film, once', film.keys.includes('thumb') && r.calls.filter(c => c.path === 'page1/videos').length === 1);
+  const no = publish('nothumb', [reel]), asked = no.calls.filter(c => c.path === 'page1/videos');
+  ok('if the Page will not take the cover, the film goes without it — one film, not two', no.status === 0 && asked.length === 2
+    && asked[0].keys.includes('thumb') && !asked[1].keys.includes('thumb') && !!no.receipts[0].facebook?.id, no.out.slice(-300));
+  const say = p => publish('user', [p], { threads: true }).calls.find(c => c.path === 'threads:TH1/threads' && c.type === 'VIDEO');
+  ok('a voice made by a model is said on Threads too, and only then', say({ ...reel, ai: true })?.ai === 'true' && say(reel)?.ai === undefined);
   const s = publish('user', [story]);
   ok('Stories are not put on Facebook yet, and say nothing false about it', s.status === 0 && toPage(s.calls).length === 0);
 }

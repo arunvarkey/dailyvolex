@@ -325,10 +325,22 @@ ok('the job plans first, and fetches a voice only when there is a Reel to make',
 })());
 ok('each Reel is put into the newest copy of its list: main fetched again just before, every time it tries', (() => {
   const steps = docs['motion.yml']?.jobs?.motion?.steps || [];
-  const st = steps.find(x => /motion\.mjs --attach/.test(x.run || ''));
-  const run = st?.run || '';
-  return !!st && /for i in/.test(run) && run.indexOf('git reset -q --hard origin/main') < run.indexOf('motion.mjs --attach')
-    && run.indexOf('git fetch') < run.indexOf('git reset') && /git commit -q -m "Moving Reel/.test(run) && !/--force|-f\b/.test(run);
+  const safe = (cmd, says) => { const st = steps.find(x => cmd.test(x.run || '')), run = st?.run || '';
+    return !!st && /for i in/.test(run) && run.indexOf('git reset -q --hard origin/main') < run.search(cmd)
+      && run.indexOf('git fetch') < run.indexOf('git reset') && says.test(run) && !/--force|-f\b/.test(run); };
+  return safe(/motion\.mjs --attach\s/, /git commit -q -m "Moving Reel/) && safe(/motion\.mjs --attach-covers/, /git commit -q -m "Covers/);
+})());
+ok('the covers are drawn before the voices are fetched, and cannot stop a Reel being made', (() => {
+  const steps = docs['motion.yml']?.jobs?.motion?.steps || [];
+  const at = f => steps.findIndex(f), c = at(x => /motion\.mjs --covers/.test(x.run || ''));
+  return c > at(x => /motion\.mjs --plan/.test(x.run || '')) && c < at(x => /motion\.mjs --make/.test(x.run || ''))
+    && steps[c]['continue-on-error'] === true && steps[c].if === "steps.plan.outputs.covers == 'yes'" && !steps[c].env;
+})());
+ok('the study only reads: it may not write to the repository, commits nothing, and keeps what it read for three days', (() => {
+  const d = load('study.yml'), steps = d?.jobs?.study?.steps || [], all = JSON.stringify(d);
+  const src = require('node:fs').readFileSync(join(ROOT, 'automation/study.mjs'), 'utf8');
+  return d?.permissions?.contents === 'read' && Object.keys(d.permissions).length === 1 && !/git (?:push|commit)|publish\.mjs/.test(all)
+    && steps.some(x => x.with?.['retention-days'] === 3) && !/method:\s*'(?:POST|DELETE)'|media_publish/.test(src);
 })());
 ok('the moving Reels job and its trial hold no key but the voice\'s, given to the step that says the lines, and post nothing; the build and the watch no longer make them', (() => {
   const both = JSON.stringify(docs['motion.yml']) + JSON.stringify(docs['probe-voice.yml']);

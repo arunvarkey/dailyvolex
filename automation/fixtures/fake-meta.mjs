@@ -44,7 +44,7 @@ globalThis.fetch = async (input, init = {}) => {
     const who = token === TH ? 'threads' : token === IG ? 'account' : 'unknown';
     appendFileSync(LOG, JSON.stringify({ method, path: `threads:${path}`, who, keys: [...params.keys()].filter(k => k !== 'access_token').sort(),
       type: params.get('media_type') || undefined, text: params.get('text') || undefined, alt: params.get('alt_text') || undefined,
-      item: params.get('is_carousel_item') || undefined, children: params.get('children') || undefined,
+      item: params.get('is_carousel_item') || undefined, ai: params.get('is_made_with_ai') || undefined, children: params.get('children') || undefined,
       file: params.get('video_url') || params.get('image_url') || undefined, creation: params.get('creation_id') || undefined }) + '\n');
     if (token !== TH) return refuse('Invalid OAuth access token - Cannot parse access token', 190);
     if (path === 'me') return KIND === 'thnobody' ? refuse(`Error validating access token access_token=${token}`, 190) : json({ id: 'TH1', username: 'dailyvolex' });
@@ -75,7 +75,7 @@ globalThis.fetch = async (input, init = {}) => {
       ? (url.hostname.endsWith('github.io') ? 'video/mp4' : 'application/octet-stream') : 'image/jpeg' } });
   }
   const path = url.pathname.slice('/v21.0/'.length);
-  const params = method === 'GET' ? url.searchParams : new URLSearchParams(String(init.body || ''));
+  const params = method === 'GET' ? url.searchParams : (init.body instanceof FormData ? init.body : new URLSearchParams(String(init.body || '')));
   const token = params.get('access_token') || params.get('input_token');
   const who = token === IG ? 'account' : token === PAGE ? 'page' : FB && token === FB ? 'fbkey' : 'unknown';
   const keys = [...params.keys()].filter(k => k !== 'access_token').sort();
@@ -108,6 +108,8 @@ globalThis.fetch = async (input, init = {}) => {
   if (path.startsWith('page1/') && token !== pageToken) return refuse('(#200) the wrong credential for the Page', 200);
   if (path === 'page1/photos') return KIND === 'fbfails' ? refuse(`(#200) Permissions error for access_token=${token}`, 200) : json({ id: `photo${++n}` });
   if (path === 'page1/feed') return json({ id: 'page1_post1' });
+  // A film may come with its cover (thumb), and Meta may say no to that.
+  if (path === 'page1/videos' && KIND === 'nothumb' && params.get('thumb')) return refuse('Invalid parameter', 100);
   if (path === 'page1/videos') return KIND === 'fbfails' ? refuse('(#200) Permissions error', 200) : json({ id: 'video1' });
   if (path === 'page1_post1' || path === 'video1') return json({ permalink_url: path === 'video1' ? '/dailyvolex/videos/1/' : 'https://www.facebook.com/dailyvolex/posts/1' });
   return refuse(`the fake has no ${path}`, 1);

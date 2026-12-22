@@ -3,6 +3,7 @@
  *
  *   node automation/told.mjs --edition <id> --post india-3 --say "First sentence. Second sentence. …"
  *   node automation/told.mjs --edition <id> --post india-3 --clear
+ *   … --cover "Bus ploughs into Delhi traffic"   the few words on the Reel's cover (lib/covers.mjs); alone or with --say
  *
  * The owner, 2026-12-20: "i want the story to have a narrative style". A
  * Reel's voice told our line and then the newsrooms' lines one after
@@ -18,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find, whyNot, stamp } from './lib/revise.mjs';
-import { whyNotTold } from './lib/ours.mjs';
+import { whyNotTold, whyNotCover } from './lib/ours.mjs';
 import { readJson } from './lib/store.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,8 +31,8 @@ export const sentencesOf = text => String(text || '').replace(/\s+/g, ' ').trim(
   .split(/(?<![A-Z]\.[A-Z]\.)(?<!\b(?:Mr|Mrs|Ms|Dr|St|No|Mt|Jr|Sr)\.)(?<!(?:^|\s)[A-Z]\.)(?<=[^\s.][.])\s+(?=[A-Z0-9“"'‘])/).map(s => s.trim()).filter(Boolean);
 
 async function main() {
-  const id = arg('edition'), postId = arg('post'), say = arg('say'), clear = has('clear');
-  if (!id || !postId || (!say && !clear)) throw new Error('usage: told.mjs --edition <id> --post <id> (--say "…" | --clear)');
+  const id = arg('edition'), postId = arg('post'), say = arg('say'), cover = arg('cover'), clear = has('clear');
+  if (!id || !postId || (!say && !cover && !clear)) throw new Error('usage: told.mjs --edition <id> --post <id> (--say "…" | --clear)');
   const edition = await load(ROOT, id);
   const held = (await readJson(join(ROOT, 'data/held.json'), { held: [] })).held || [];
   const posted = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
@@ -39,8 +40,13 @@ async function main() {
   if (no) throw new Error(no);
   const { story } = find(edition, postId);
   if (!story.ours) throw new Error(`${postId} has no line of ours yet: write it first (ours.mjs)`);
-  if (clear) delete story.told;
-  else {
+  if (cover) {
+    const why = whyNotCover(cover, story);
+    if (why.length) throw new Error(`the cover line is not set on ${postId}: ${why.join('; ')}`);
+    story.coverLine = cover.replace(/\s+/g, ' ').trim();
+  }
+  if (clear) { delete story.told; delete story.coverLine; }
+  else if (say) {
     const told = sentencesOf(say);
     const why = whyNotTold(told, story);
     if (why.length) throw new Error(`not set on ${postId}: ${why.join('; ')}`);
@@ -50,6 +56,7 @@ async function main() {
   await saveInPlace(ROOT, edition);
   const wrong = validate(await load(ROOT, id));
   if (wrong.length) throw new Error(`the edition is not fit to offer after the change: ${wrong.join('; ')}`);
-  console.log(clear ? `${postId}: our telling is taken off` : `${postId}: ${story.told.length} sentences, ${story.told.join(' ').split(/\s+/).length} words`);
+  if (cover) console.log(`${postId}: on its cover, “${story.coverLine}”`);
+  if (say || clear) console.log(clear ? `${postId}: our telling is taken off` : `${postId}: ${story.told.length} sentences, ${story.told.join(' ').split(/\s+/).length} words`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(err => { console.error(`told: ${err.message}`); process.exit(1); });

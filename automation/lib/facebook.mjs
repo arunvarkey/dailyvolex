@@ -134,13 +134,24 @@ export function captionForPage(caption) {
  * Returns { id, permalink } — or { skipped: why }. Throws what Meta refuses;
  * the caller says so and carries on.
  */
-export async function postToPage(page, spec, { post, get, video = null }) {
+export async function postToPage(page, spec, { post, get, video = null, cover = null, postFile = null }) {
   const goes = whatGoes(spec);
   if (!goes.kind) return { skipped: goes.why };
   const message = captionForPage(spec.caption);
   let id = null;
   if (goes.kind === 'video') {
-    const made = await post(`${page.id}/videos`, { file_url: video || spec.urls[0], description: message, access_token: page.token });
+    /* With its cover, as on Instagram (the owner, 2026-12-22: "every reel
+       should have one … the same with threads and facebook"): Meta's own
+       page gives `thumb`, the picture's bytes, on this very call. If Meta
+       says no to the call, nothing was put up, and it goes without. An
+       answer that never came is not a no: it is not asked twice. */
+    const params = { file_url: video || spec.urls[0], description: message, access_token: page.token };
+    let made = null;
+    if (cover && postFile) {
+      try { made = await postFile(`${page.id}/videos`, params, { thumb: cover }); }
+      catch (e) { if (!e?.refused) throw e; }
+    }
+    made = made || await post(`${page.id}/videos`, params);
     id = made.id;
   } else {
     // Each card is sent unpublished, with its description, and the post is

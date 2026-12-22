@@ -55,9 +55,14 @@ function arg(name, fallback) {
 const FLAG = n => process.argv.includes(`--${n}`);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-async function graph(path, params, method = 'POST', { base = GRAPH, name = 'Instagram API' } = {}) {
+async function graph(path, params, method = 'POST', { base = GRAPH, name = 'Instagram API', files = null } = {}) {
   const url = new URL(`${base}/${path}`);
-  const body = new URLSearchParams(params);
+  let body = new URLSearchParams(params);
+  if (files) {
+    body = new FormData();
+    for (const [k, v] of Object.entries(params)) body.append(k, String(v));
+    for (const [k, v] of Object.entries(files)) body.append(k, new Blob([v], { type: 'image/jpeg' }), `${k}.jpg`);
+  }
   const res = method === 'GET'
     ? await fetch(`${url}?${body}`)
     : await fetch(url, { method, body });
@@ -69,9 +74,10 @@ async function graph(path, params, method = 'POST', { base = GRAPH, name = 'Inst
     const e = json.error || {};
     // Report what Meta actually said; these errors are specific and the
     // guesswork otherwise costs hours.
-    throw new Error(`${name} ${res.status}: ${e.message || text}`
+    // `refused`: it was read and said no to, so nothing was made of it.
+    throw Object.assign(new Error(`${name} ${res.status}: ${e.message || text}`
       + (e.error_user_msg ? ` — ${e.error_user_msg}` : '')
-      + (e.code ? ` [code ${e.code}]` : ''));
+      + (e.code ? ` [code ${e.code}]` : '')), { refused: res.status >= 400 && res.status < 500 });
   }
   return json;
 }
@@ -93,6 +99,15 @@ const within = (promise, ms, what) => {
     new Promise((_, no) => { clock = setTimeout(() => no(new Error(`${what} took longer than ${Math.round(ms / 1000)} seconds`)), ms); }),
   ]).finally(() => clearTimeout(clock));
 };
+// The approved cover's bytes, for the Page; none if it cannot be read, and the film goes without.
+async function coverBytes(url) {
+  if (!/^https:/.test(url || '')) return null;
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
+    const b = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+    return b?.length && b.length < 10_000_000 ? b : null;
+  } catch { return null; }
+}
 async function alsoOnFacebook(spec, { userId, token, mediaId }) {
   if (!ALSO_ON_FACEBOOK) return;
   const goes = whatGoes(spec);
@@ -117,7 +132,9 @@ async function alsoOnFacebook(spec, { userId, token, mediaId }) {
     if (!thePage) return;
     // A film, from the address that serves it as one (as for Instagram).
     const video = goes.kind === 'video' ? ((await sameFileOnTheSite(spec.urls[0])) || spec.urls[0]) : null;
-    const done = await within(postToPage(thePage, spec, { get, post, video }), 180000, 'posting to the Page');
+    const cover = goes.kind === 'video' ? await coverBytes(spec.cover) : null;
+    const postFile = (path, params, files) => graph(path, params, 'POST', { files });
+    const done = await within(postToPage(thePage, spec, { get, post, video, cover, postFile }), 180000, 'posting to the Page');
     if (done.skipped) { console.log(`Facebook: not put there — ${done.skipped}`); return; }
     console.log(`Facebook: posted — ${done.permalink || done.id}`);
     await amendPublished(mediaId, { facebook: { id: done.id, permalink: done.permalink || null, postedAt: new Date().toISOString() } });

@@ -3087,6 +3087,28 @@ is built, tested when it is, and written up here when it lands.
     are, so the place's name now stands under the outline and nothing is
     marked. A Reel is looked at one frame a second, map and all.
 
+87. **A cover for every Reel (2026-12-22).** The owner: "i want my pages to
+    have a 1st picture … every reel should have one", and "the same with
+    threads and facebook". The cover was a frame out of the film: a caption
+    half said over an empty bottom third, headlines cut off along the top of
+    the main grid, and the owner's own 5 Ws an empty sheet of paper. Now one
+    is drawn for every Reel (automation/cover-frame.html, lib/covers.mjs):
+    the news with its picture and large type, the 5 Ws with their question on
+    paper strips, everything that must be read inside the middle 3:4 the main
+    grid shows. Instagram is given it as the cover, the Facebook Page as the
+    film's picture (`thumb`, on the same call; if Meta says no, the film goes
+    without), and because Threads takes no cover it is the film's first frame
+    as well. Reels already on offer are given one by the Moving Reels job
+    before the voices are fetched. `told.mjs --cover "…"` writes the few
+    words for it: a headline is written for a page, not for a thumb. A Reel
+    already posted keeps the cover it has: Instagram's API cannot change it.
+
+88. **A test that changes what it is run on (2026-12-22).** test-clip.mjs was
+    run in the working copy, and its made-up clips went out with the next
+    commit: they stood in the owner's list for a minute with a button to post
+    them. It and test-app.mjs now refuse to run where there is a .git, except
+    on the builder.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

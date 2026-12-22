@@ -9,6 +9,7 @@
  *
  *   node automation/own-video.mjs --file <video.mp4> --from <edition>:<post>
  *        --caption <caption.txt> [--commit <sha>] [--ai] [--label "YOUR VIDEO"]
+ *        [--five] [--title "Why did …?"]
  *
  *   --from     the story the video is about, from the list it was offered in
  *              (read from git at --commit when that list is no longer kept):
@@ -16,6 +17,10 @@
  *              record says what it was
  *   --caption  the caption, already written and read: this tool does not
  *              write one
+ *   --title    the words on its cover (else the story's headline), and --five
+ *              for a 5 Ws of theirs. The cover is drawn as every Reel's is
+ *              (lib/covers.mjs): on 2026-12-21 theirs stood on the channel's
+ *              page as an empty sheet of paper, the film's second second
  *   --ai       Instagram is told the voice is a model's (its AI label)
  *
  * The video is not changed here: what the owner sent, or what was agreed
@@ -29,6 +34,8 @@ import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from '
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { TODAY, dirFor, pointTo, validate } from './lib/edition.mjs';
+import { serve } from './render.mjs';
+import { coverPicture, coverTitle, dress } from './lib/covers.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = n => { const i = process.argv.indexOf(`--${n}`); return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : null; };
@@ -53,7 +60,7 @@ function storyFrom(spec, commit) {
   throw new Error(`there is no post ${post} in ${edition}`);
 }
 
-function main() {
+async function main() {
   const file = arg('file'), caption = arg('caption');
   if (!file || !caption) throw new Error('usage: own-video.mjs --file <mp4> --from <edition>:<post> --caption <txt> [--commit <sha>] [--ai]');
   const { section, story } = storyFrom(arg('from'), arg('commit'));
@@ -65,6 +72,11 @@ function main() {
   const video = `${dir}/own/video.mp4`, cover = `${dir}/own/cover.jpg`, cap = `${dir}/caption-own-1.txt`;
   copyFileSync(file, join(ROOT, video));
   execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-ss', '2', '-i', join(ROOT, video), '-frames:v', '1', '-q:v', '3', join(ROOT, cover)]);
+  let coverKey = null;
+  try {
+    coverKey = await dress(ROOT, serve, { name: id, five: has('five'), title: arg('title') || coverTitle(story), desk: story.category || section.label,
+      picture: coverPicture({ clip: true }, story), cover: join(ROOT, cover) });
+  } catch (err) { console.warn(`its cover was not drawn, a frame of it stands: ${err.message}`); }
   writeFileSync(join(ROOT, cap), readFileSync(caption, 'utf8').trim() + '\n');
   const seconds = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', join(ROOT, video)], { encoding: 'utf8' }).trim());
   const headline = story.display || story.headline;
@@ -79,7 +91,7 @@ function main() {
       posts: [{
         kind: 'video', id: `${section.id}-1`, story: headline, own: true,
         ...(has('ai') ? { ai: true } : {}),
-        files: [video], cover, poster: cover, caption: cap,
+        files: [video], cover, poster: cover, caption: cap, coverKey,
         seconds: Math.round(seconds * 10) / 10, bytes: statSync(join(ROOT, video)).size,
       }],
     }],
@@ -93,4 +105,4 @@ function main() {
   console.log(`${id}: ${headline} — ${edition.sections[0].posts[0].id}, ${seconds.toFixed(1)} s, offered`);
 }
 
-try { main(); } catch (e) { console.error(`own-video: ${e.message}`); process.exit(1); }
+main().catch(e => { console.error(`own-video: ${e.message}`); process.exit(1); });

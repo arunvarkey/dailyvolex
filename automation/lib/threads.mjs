@@ -149,7 +149,8 @@ export async function postToThreads(account, spec, { post, get, pause = ms => ne
 
   let container;
   if (goes.kind === 'video') {
-    container = await make({ media_type: 'VIDEO', video_url: video || spec.urls[0], ...said });
+    // A voice made by a model is said, as on Instagram (the owner, 2026-12-19: "AI voice with label").
+    container = await make({ media_type: 'VIDEO', video_url: video || spec.urls[0], ...said, ...(spec.ai ? { is_made_with_ai: 'true' } : {}) });
   } else if (goes.kind === 'image') {
     container = await make({ media_type: 'IMAGE', image_url: spec.urls[0], ...said, ...alt(0) });
   } else {

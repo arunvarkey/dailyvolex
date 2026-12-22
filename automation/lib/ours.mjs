@@ -80,6 +80,23 @@ export function whyNotOurs(line, story) {
   return why;
 }
 
+/* What is wrong with the short line for a Reel's cover (story.coverLine,
+   told.mjs --cover): a headline is written for a page, and at the size of a
+   thumb on the channel's page nine words are read and twenty are not. Ours,
+   held to what our line is held to; it does not end in a full stop. */
+export const COVER_MIN = 12, COVER_MAX = 52;
+export function whyNotCover(line, story) {
+  const text = flat(line);
+  if (!text) return ['there is no line'];
+  const why = [];
+  if (text.length < COVER_MIN) why.push(`it is too short (${text.length} characters, ${COVER_MIN} at least)`);
+  if (text.length > COVER_MAX) why.push(`it is too long to read on a cover (${text.length} characters, ${COVER_MAX} at most)`);
+  if (/[.]$/.test(text)) why.push('a cover line does not end in a full stop');
+  // The rest as our own line is judged, less what is about being a whole sentence.
+  why.push(...whyNotOurs(`${text}.`, story).filter(w => !/^it is too (?:short|long)|newsrooms' own lines/.test(w)));
+  return why;
+}
+
 /* What is wrong with our telling of a story for its Reel (story.told): two
    to six sentences, about 110 words at most (lib/motion.mjs, MOST_WORDS),
    told as a reporter tells it — what happened, then who and how, then what

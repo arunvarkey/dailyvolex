@@ -11121,6 +11121,39 @@ ok('and the word above the headline follows the desk',
     pt.say.length === 2 && JSON.stringify(pt.chips) === JSON.stringify([{ text: 'probe begun', icon: 'search' }, { text: 'the crowd', icon: 'users' }, { text: 'court ruling' }]));
 }
 
+/* ── The cover of every Reel (2026-12-22): "what they see in the area of reels every reel should have one" ── */
+{
+  const C = await import('./lib/covers.mjs'), O = await import('./lib/ours.mjs'), ST = await import('./study.mjs');
+  const story = { headline: 'Several Injured After Multiple Vehicles Crash Into Each Other In Greater Noida', details: [], framing: { versions: [{ title: 'Pile-up in Greater Noida fog' }] }, photo: { url: 'https://a/own.jpg' } };
+  const reel = (o = {}) => ({ id: 'india-1-moving', kind: 'video', of: 'india-1', story: story.headline, files: ['m.mp4'], cover: 'c.jpg',
+    motion: { pictures: [{ url: 'https://a/file.jpg', file: true }, { url: 'https://a/clip.jpg', clip: true }, { url: 'https://a/news.jpg', pageUrl: 'https://a/' }] }, ...o });
+  const ed = (r, st = story) => ({ id: 'E', kind: 'daily', sections: [{ id: 'india', label: 'INDIA', stories: [st], posts: [{ id: 'india-1', kind: 'carousel', story: st.headline }, r] }] });
+  ok('every Reel on offer without a cover of its own is given one: its words, its desk, a picture of the news', (() => {
+    const [d] = C.coversDue(ed(reel()));
+    return d.title === story.headline && d.desk === 'INDIA' && d.picture.url === 'https://a/news.jpg' && d.five === false
+      && C.coversDue(ed(reel({ coverKey: C.coverKey(story.headline) }))).length === 0
+      && C.coversDue(ed(reel({ coverKey: C.coverKey('Old words') }))).length === 1;
+  })());
+  ok('one that has gone out, is lined up, is about to be made again, or sits under another story is left alone', (() => {
+    const e = ed(reel());
+    return !C.coversDue(e, { posted: [{ edition: 'E', post: 'india-1-moving' }] }).length && !C.coversDue(e, { held: [{ edition: 'E', posts: [{ id: 'india-1-moving' }] }] }).length
+      && !C.coversDue(e, { skip: new Set(['india-1-moving']) }).length && !C.coversDue(ed(reel({ story: 'Another' }))).length && !C.coversDue(ed(reel(), { ...story, withdrawn: 'x' })).length;
+  })());
+  ok('a 5 Ws has its question on its cover; the news its short line, or else its headline',
+    C.coverTitle({ ...story, fivew: { hook: 'Why did it happen?' } }, true) === 'Why did it happen?'
+    && C.coverTitle({ ...story, coverLine: 'Pile-up in Noida fog', fivew: { hook: 'Why?' } }) === 'Pile-up in Noida fog' && C.coverTitle(story) === story.headline);
+  ok('the short line for a cover is held to what the newsrooms reported, and short enough to read at a thumb’s size',
+    O.whyNotCover('Pile-up in Greater Noida fog', story).length === 0
+    && /too long/.test(O.whyNotCover('Several vehicles crash into each other in Greater Noida in the dense fog', story).join())
+    && /not named/.test(O.whyNotCover('Pile-up in Lucknow fog', story).join()) && /not in the story/.test(O.whyNotCover('Pile-up in fog hurts 40', story).join())
+    && /full stop/.test(O.whyNotCover('Pile-up in Noida fog.', story).join()) && /side|voice/.test(O.whyNotCover('Shocking pile-up in Noida fog', story).join()));
+  ok('the study looks at the Reels that did far better than an account’s usual, and at two usual ones beside them', (() => {
+    const m = [10, 11, 12, 13, 14, 90, 200].map((l, i) => ({ media_product_type: 'REELS', media_url: 'u', like_count: l, permalink: `p${i}` }));
+    const got = ST.toLookAt([...m, { media_product_type: 'FEED', like_count: 999, media_url: 'u' }], 4);
+    return got.filter(x => x.best).map(x => x.like_count).join() === '200,90' && got.filter(x => !x.best).length === 2;
+  })());
+}
+
 /* 2026-12-22: "its getting slow each day" — the phone's own store kept every file again at every look, for ever. */
 {
   const vm = await import('node:vm');

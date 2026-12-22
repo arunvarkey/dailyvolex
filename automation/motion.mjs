@@ -61,6 +61,7 @@ import { clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH } f
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { reportFor } from './reports.mjs';
+import { coverTitle, coverOf, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -516,7 +517,7 @@ async function hearAll(todo) {
 
 /* Draw a Reel: its frames, and under them a soundtrack — the one handed over
    (`audio`: the voice with its music), or else music made here. */
-export async function draw(chrome, port, s, outFile, coverFile, { audio = null, page: pageName = 'motion-frame.html', coverAt: coverSecs = null } = {}) {
+export async function draw(chrome, port, s, outFile, coverFile, { audio = null, page: pageName = 'motion-frame.html', coverAt: coverSecs = null, first = null } = {}) {
   const tl = s.timeline, frames = Math.round(tl.total * FPS);
   const music = audio || join(tmpdir(), `moving-${process.pid}-${Date.now()}.wav`);
   if (!audio) await writeFile(music, wav(score(tl)));
@@ -553,8 +554,9 @@ export async function draw(chrome, port, s, outFile, coverFile, { audio = null, 
     for (let f = 0; f < frames; f++) {
       const url = await page.evaluate(`window.dvFrame(${(f / FPS).toFixed(4)}, 0.93)`);
       if (!url || !url.startsWith('data:image/jpeg')) throw new Error(`frame ${f} did not draw`);
-      const bytes = Buffer.from(url.split(',')[1], 'base64');
-      if (f === coverAt) await writeFile(coverFile, bytes);
+      // Its cover is its first frame (lib/covers.mjs): what Threads shows for it.
+      const bytes = f === 0 && first ? first : Buffer.from(url.split(',')[1], 'base64');
+      if (f === (first ? 0 : coverAt)) await writeFile(coverFile, bytes);
       if (!proc.stdin.write(bytes)) await new Promise(r => proc.stdin.once('drain', r));
     }
     if (page.errors.length) say(`  page errors: ${page.errors.slice(0, 3).join(' | ')}`);
@@ -572,6 +574,16 @@ export async function draw(chrome, port, s, outFile, coverFile, { audio = null, 
   if (!v || v.width !== 1080 || v.height !== 1920 || v.codec_name !== 'h264' || !a || Math.abs(secs - tl.total) > 0.3)
     throw new Error(`the Reel is not in a shape Instagram takes (${JSON.stringify({ v, a, secs })})`);
   return secs;
+}
+
+/* The cover of a Reel being made, from a picture already fetched for it; null
+   (a frame of the film stands for it, as before) where it cannot be drawn. */
+async function coverFor(chrome, port, { story, five = false, desk, pics }) {
+  const title = coverTitle(story, five), pic = pics.find(p => !p.file && !p.clip);
+  try {
+    const bytes = await drawCover(chrome, port, coverOf({ five, title, desk, photo: pic ? `/${pic.path.slice(ROOT.length + 1)}` : null }));
+    return { bytes, key: coverKey(title) };
+  } catch (e) { say(`  its cover was not drawn — ${e.message}`); return { bytes: null, key: null }; }
 }
 
 /* Make the Reels of `jobs` ({edition, post}) into `outDir(job)`: pictures
@@ -641,8 +653,9 @@ async function makeAll(jobs, outDir) {
           where: r.pics.find(p => p.place)?.name || r.pics.where || null });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
-        const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio });
-        made.push({
+        const face = await coverFor(chrome, port, { story: r.story, desk, pics: r.pics });
+        const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio, first: face.bytes });
+        made.push({ coverKey: face.key,
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
@@ -716,8 +729,9 @@ async function makeFive(jobs, outDir) {
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const film = dir.film.replace(/moving\.mp4$/, 'moving-5w.mp4'), cover = dir.cover.replace(/moving-cover\.jpg$/, 'moving-5w-cover.jpg');
-        const seconds = await draw(chrome, port, spec, film, cover, { audio, page: 'explain-frame.html', coverAt: Math.min(2.2, tl.voice[1] || 2.2) });
-        made.push({
+        const face = await coverFor(chrome, port, { story: { ...r.story, fivew: r.five }, five: true, desk: r.section.label, pics: r.pics });
+        const seconds = await draw(chrome, port, spec, film, cover, { audio, page: 'explain-frame.html', coverAt: Math.min(2.2, tl.voice[1] || 2.2), first: face.bytes });
+        made.push({ coverKey: face.key,
           kind: 'five', edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film, cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           explain: { script: scriptOfFive(r.five), voice: VOICE, form: FIVE_FORM, mood, music: `news bed, ${variant}`, hook: r.five.hook,
@@ -824,7 +838,7 @@ async function attach(now) {
     try { words = await readFile(join(ROOT, at.post.caption), 'utf8'); } catch {}
     await writeFile(join(ROOT, caption), words || `${story.display || story.headline}\n`, 'utf8');
     attachPost(edition, at.section.id, {
-      kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, caption, alts: '',
+      kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, caption, alts: '', coverKey: m.coverKey || null, drawn: new Date(now).toISOString(),
       seconds: Math.round(m.seconds), checked: null,
       motion: { made: new Date(now).toISOString(), ...m.motion },
     });
@@ -865,7 +879,7 @@ async function attachFive(m, edition, { held, posted, now }) {
   try { words = await readFile(join(ROOT, at.post.caption), 'utf8'); } catch {}
   await writeFile(join(ROOT, caption), `${story.fivew.hook} The 5 Ws.\n\n${words || `${story.display || story.headline}\n`}`, 'utf8');
   attachPost(edition, at.section.id, {
-    kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, caption, alts: '',
+    kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, caption, alts: '', coverKey: m.coverKey || null, drawn: new Date(now).toISOString(),
     seconds: Math.round(m.seconds), checked: null,
     explain: { made: new Date(now).toISOString(), ...m.explain },
   });
@@ -891,6 +905,66 @@ async function drop() {
   if (pic.look) at.story.photoPassedLooks = [...new Set([...(at.story.photoPassedLooks || []), pic.look, pic.middle].filter(Boolean))];
   await saveInPlace(ROOT, edition);
   say(`${pic.url} passed over for “${at.post.story}”: its Reel is made again without it after the push`);
+}
+
+/* The covers of Reels already on offer: drawn before a Reel had one of its
+   own, or saying words changed since. Made on the builder, where the picture
+   can be fetched again; the film gets it as its first frame. */
+const COVERS = workOf(ROOT, 'made.json');
+async function coversWanted(now) {
+  const { held, posted } = await records();
+  const p = await plan(now), out = [];
+  for (const id of await lists(now)) {
+    const edition = await load(ROOT, id).catch(() => null);
+    if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
+    // One about to be made again gets its cover with it.
+    const skip = new Set([...p.make.filter(m => m.edition === id && m.again).map(m => (m.kind === 'five' ? fiveIdOf : movingIdOf)(m.post)), ...p.off.filter(o => o.edition === id).map(o => o.id)]);
+    out.push(...coversDue(edition, { held, posted, skip }));
+  }
+  return out;
+}
+async function makeCovers(now) {
+  const due = await coversWanted(now), made = [];
+  say(`${due.length} cover(s) to draw`);
+  await mkdir(workOf(ROOT, '.'), { recursive: true });
+  if (due.length) {
+    const { server, port } = await serve(ROOT);
+    const chrome = await launchChrome({ port: 9363 });
+    try {
+      for (const d of due) try {
+        const key = `${d.edition}-${d.id}`;
+        const photo = await fetchCoverPicture(ROOT, d.picture, workOf(ROOT, `${key}-photo.jpg`));
+        if (!photo && d.picture && !d.five) { say(`  ${key}: left as it is — its picture could not be had`); continue; }
+        const cover = await keepCover(workOf(ROOT, `${key}.jpg`), await drawCover(chrome, port, coverOf({ ...d, photo })));
+        const film = workOf(ROOT, `${key}.mp4`);
+        await coverFirst(join(ROOT, d.film), cover, film);
+        made.push({ ...d, made: { cover, film }, key: coverKey(d.title) });
+        say(`  ${key}: “${d.title}”`);
+      } catch (e) { say(`  ${d.edition} ${d.id}: not drawn — ${e.message}`); }
+    } finally { await closeChrome(chrome); server.close(); }
+  }
+  await writeFile(COVERS, JSON.stringify(made, null, 1));
+  say(`${made.length} drawn`);
+}
+/* Put them in, over the newest list: a Reel gone, posted, held, made again or
+   given other words meanwhile keeps what it has. */
+async function attachCovers(now) {
+  const made = await readJson(COVERS, []), due = await coversWanted(now);
+  const open = made.filter(m => due.some(d => d.edition === m.edition && d.id === m.id && d.title === m.title && d.film === m.film));
+  for (const id of new Set(open.map(m => m.edition))) {
+    const edition = await load(ROOT, id);
+    for (const m of open.filter(x => x.edition === id)) {
+      const p = edition.sections.flatMap(s => s.posts || []).find(x => x.id === m.id);
+      await copyFile(m.made.cover, join(ROOT, m.cover));
+      await copyFile(m.made.film, join(ROOT, m.film));
+      p.coverKey = m.key;
+      p.drawn = new Date(now).toISOString();   // the app keeps a file until it is told of a newer one
+    }
+    await saveInPlace(ROOT, edition);
+    const wrong = validate(await load(ROOT, id));
+    if (wrong.length) throw new Error(`${id} is not fit to offer after the change:\n  ${wrong.join('\n  ')}`);
+  }
+  say(`${open.length} cover(s) put in`);
 }
 
 /* A Reel looked at, frame by frame, and found right (the owner, 2026-12-22:
@@ -921,7 +995,8 @@ export async function main() {
     const p = await plan(now);
     say(JSON.stringify(p, null, 1));
     const out = process.env.GITHUB_OUTPUT;
-    if (out) appendFileSync(out, `make=${p.make.length ? 'yes' : 'no'}\nwork=${p.make.length || p.off.length ? 'yes' : 'no'}\n`);
+    const covers = (await coversWanted(now)).length;
+    if (out) appendFileSync(out, `covers=${covers ? 'yes' : 'no'}\nmake=${p.make.length ? 'yes' : 'no'}\nwork=${p.make.length || p.off.length ? 'yes' : 'no'}\n`);
     return;
   }
   if (flag('make')) {
@@ -934,6 +1009,8 @@ export async function main() {
     return;
   }
   if (flag('attach')) { await attach(now); return; }
+  if (flag('covers')) { await makeCovers(now); return; }
+  if (flag('attach-covers')) { await attachCovers(now); return; }
   if (flag('drop')) { await drop(); return; }
   if (flag('checked')) { await checkedReels(); return; }
   if (arg('trial')) {

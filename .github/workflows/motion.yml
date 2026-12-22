@@ -50,6 +50,31 @@ jobs:
       - name: What today's lists need
         id: plan
         run: node automation/motion.mjs --plan
+      # What people see on the channel's page (lib/covers.mjs): drawn first and
+      # put in at once — a minute's work, where a voice takes many.
+      - name: Covers for the Reels on offer
+        if: steps.plan.outputs.covers == 'yes'
+        timeout-minutes: 15
+        continue-on-error: true
+        run: |
+          if ! ffmpeg -version >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          git config user.name "dailyvolex-bot"
+          git config user.email "noreply@github.com"
+          node automation/motion.mjs --covers
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node automation/motion.mjs --attach-covers
+            git add -A data/editions
+            if git diff --cached --quiet; then echo "nothing to put in"; exit 0; fi
+            git commit -q -m "Covers for the Reels"
+            if git push -q origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep $((i * 4))
+          done
+          echo "could not push" >&2
+          exit 1
       - name: Keep the voice between runs
         if: steps.plan.outputs.make == 'yes'
         uses: actions/cache@v4

@@ -33,6 +33,7 @@ import { keyWords } from './lib/select.mjs';
 import { moreLinesOf } from './lib/compose.mjs';
 import { readJson } from './lib/store.mjs';
 import { serve, renderUrl } from './render.mjs';
+import { coverTitle, coverPicture, dress } from './lib/covers.mjs';
 
 const MOST_BYTES = 80 * 1024 * 1024;        // of the clip as it is fetched
 const MOST_OUT = 60 * 1024 * 1024;          // of the Reel as it is kept
@@ -234,13 +235,20 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
   if (built.why) return no(built.why);
   const by = built.by, made = { seconds: built.seconds, lines: built.lines || 0 };
 
+  // Its cover, as every Reel's (lib/covers.mjs); a frame of the film where it cannot be drawn.
+  let coverKey = null;
+  try {
+    coverKey = await dress(root, serve, { name: clipId, title: coverTitle(story), desk: story.category || section.label,
+      picture: coverPicture({ clip: true }, story), film: join(root, out), cover: join(root, cover), net: !clipFile });
+  } catch (err) { console.warn(`its cover was not drawn: ${err.message}`); }
+
   let words = '';
   try { words = await readFile(join(root, post.caption), 'utf8'); } catch { /* a post always has one; a Reel without is still a Reel */ }
   await writeFile(join(root, caption), clipCaption(words || (story.display || story.headline), by), 'utf8');
 
   attachPost(edition, section.id, {
     kind: 'video', id: clipId, of: post.id, story: post.story,
-    files: [out], cover, poster: cover, caption, alts: '',
+    files: [out], cover, poster: cover, caption, alts: '', coverKey, drawn: new Date(now).toISOString(),
     seconds: Math.round(made.seconds),
     // Whose it is and where it was: for the owner's screens and the record.
     clip: { on: 'x', by, url: pick.clip.url, made: new Date(now).toISOString(), ...(hide.length ? { hide } : {}), mark,

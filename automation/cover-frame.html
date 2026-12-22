@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,700;6..72,800&family=Inter:wght@700;800&family=JetBrains+Mono:wght@700&display=swap">
+<style>html,body{margin:0;background:#E9DFC9}canvas{display:block}</style>
+</head><body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+/* A Reel's cover: what somebody sees who opens the channel's page.
+ *
+ * The owner, 2026-12-22: "when people open my page what they see in the area
+ * of reels every reel should have one". It was a frame out of the film, so
+ * the page was a wall of half-said captions ("A fire broke…") over an empty
+ * bottom third, headlines cut off along the top.
+ *
+ * The Reels tab shows all of it (9:16); the main grid shows the middle 3:4,
+ * from y 240 to 1680. Everything that must be read is inside SAFE.
+ *
+ *   { kind: 'news', title, desk, photo }     the picture, and the news in large type
+ *   { kind: 'five', title, photo | null }    the question on paper strips, as the 5 Ws open
+ */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const W = 1080, H = 1920, PAD = 64, SAFE = { top: 270, bottom: 1640 };
+const PAPER = '#F5F1EA', DESK = '#E9DFC9', CARD = '#FCF9F2', INK = '#17130E', RUST = '#B94D29', YELLOW = '#F3C433';
+const SERIF = "'Newsreader'", MONO = "'JetBrains Mono'";
+const TURN = [-1.6, 1.2, -0.9, 1.5, -1.3, 1.0];
+const rad = d => d * Math.PI / 180;
+
+function wrap(text, font, max) {
+  ctx.font = font;
+  const words = String(text).split(/\s+/).filter(Boolean), lines = [];
+  let cur = [];
+  for (const w of words) {
+    if (cur.length && ctx.measureText([...cur, w].join(' ')).width > max) { lines.push(cur.join(' ')); cur = [w]; } else cur.push(w);
+  }
+  if (cur.length) lines.push(cur.join(' '));
+  return lines;
+}
+/* The largest type the words fit in: `most` lines, `tall` high, no word wider than the page. */
+function fit(text, { from, to, max, tall, lh, most }) {
+  for (let size = from; size >= to; size -= 2) {
+    const font = `800 ${size}px ${SERIF}`, lines = wrap(text, font, max);
+    if (lines.length <= most && lines.length * size * lh <= tall && lines.every(l => ctx.measureText(l).width <= max)) return { size, font, lines };
+  }
+  const font = `800 ${to}px ${SERIF}`;
+  return { size: to, font, lines: wrap(text, font, max) };
+}
+// Filling its box, its middle kept — a little above the middle, where faces are.
+function fill(img, x, y, w, h) {
+  const k = Math.max(w / img.width, h / img.height), sw = w / k, sh = h / k;
+  ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) * 0.4, sw, sh, x, y, w, h);
+}
+function desk() {
+  ctx.fillStyle = DESK; ctx.fillRect(0, 0, W, H);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 26000; i++) {
+    const x = rnd() * W, y = rnd() * H, a = 0.035 + rnd() * 0.05;
+    ctx.fillStyle = rnd() < 0.5 ? `rgba(120,96,60,${a})` : `rgba(255,252,240,${a})`;
+    ctx.fillRect(x, y, 1 + rnd() * 2, 1 + rnd() * 2);
+  }
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(70,50,20,0.16)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+function strip(text, x, y, font, size, turn, { bg = CARD, ink = INK, padX = 26, h = size * 1.2 } = {}) {
+  ctx.font = font;
+  const w = ctx.measureText(text).width + 2 * padX;
+  ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(rad(turn)); ctx.translate(-w / 2, -h / 2);
+  ctx.shadowColor = 'rgba(60,40,15,0.28)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+  ctx.shadowColor = 'transparent'; ctx.fillStyle = ink; ctx.textBaseline = 'middle'; ctx.fillText(text, padX, h / 2 + size * 0.05);
+  ctx.restore();
+  return w;
+}
+
+/* Our name, above what the grid shows: seen where the whole cover is. */
+function name() {
+  const font = `800 72px ${SERIF}`;
+  ctx.font = font; ctx.textBaseline = 'alphabetic';
+  const a = ctx.measureText('Daily').width, x = (W - a - ctx.measureText('Volex').width) / 2;
+  ctx.fillStyle = INK; ctx.fillText('Daily', x, 158); ctx.fillStyle = RUST; ctx.fillText('Volex', x + a, 158);
+}
+
+function news(s, img) {
+  // The picture is all inside what the grid shows: a face at its top is not cut off.
+  const TOP = 236, EDGE = 1120;
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  name();
+  fill(img, 0, TOP, W, EDGE - TOP);
+  ctx.fillStyle = RUST; ctx.fillRect(0, EDGE, W, 8);
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = `700 34px ${MONO}`; ctx.fillStyle = RUST; ctx.fillText(String(s.desk || '').toUpperCase(), PAD, EDGE + 78);
+  const t = fit(s.title, { from: 124, to: 60, max: W - 2 * PAD, tall: SAFE.bottom - (EDGE + 104), lh: 1.03, most: 5 });
+  ctx.font = t.font; ctx.fillStyle = INK;
+  t.lines.forEach((l, i) => ctx.fillText(l, PAD, EDGE + 104 + t.size * (0.84 + i * 1.03)));
+  return EDGE + 104 + t.size * 1.03 * t.lines.length;
+}
+
+function five(s, img) {
+  desk(); name();
+  // A story with no picture of its own is told in words, on the same paper, under its desk's name.
+  const asked = s.kind === 'five';
+  strip(asked ? 'THE 5 Ws' : String(s.desk || 'News').toUpperCase(), PAD, SAFE.top + 10, `700 54px ${MONO}`, 54, -2, { bg: YELLOW, h: 92 });
+  const top = SAFE.top + 148, tall = img ? 560 : 860;
+  const t = fit(s.title, { from: 150, to: 68, max: W - 2 * PAD - 72, tall, lh: 1.27, most: img ? 5 : 6 });
+  t.lines.forEach((l, i) => strip(l, PAD + (i % 2 ? 18 : 0), top + i * t.size * 1.27, t.font, t.size, TURN[i % TURN.length]));
+  const end = top + t.lines.length * t.size * 1.27;
+  if (img) {
+    const y = end + 34, h = SAFE.bottom + 10 - y, w = W - 2 * PAD - 16;
+    ctx.save(); ctx.translate(W / 2, y + h / 2); ctx.rotate(rad(1.1)); ctx.translate(-w / 2, -h / 2);
+    ctx.shadowColor = 'rgba(60,40,15,0.35)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
+    ctx.fillStyle = '#FFF'; ctx.fillRect(0, 0, w, h); ctx.shadowColor = 'transparent';
+    fill(img, 14, 14, w - 28, h - 28);
+    ctx.restore();
+    return y + h;
+  }
+  if (!asked) return end;
+  // No picture of the story: the five questions, as the Reel itself asks them.
+  const font = `800 58px ${SERIF}`, y = Math.max(end + 70, SAFE.bottom - 230);
+  let x = PAD, row = y;
+  ['WHO?', 'WHAT?', 'WHEN?', 'WHERE?', 'WHY?'].forEach((q, i) => {
+    ctx.font = font;
+    if (x + ctx.measureText(q).width + 44 > W - PAD) { x = PAD; row += 108; }
+    x += strip(q, x, row, font, 58, TURN[i], { bg: YELLOW, padX: 22, h: 84 }) + 26;
+  });
+  return row + 84;
+}
+
+const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('a picture did not load: ' + src)); i.src = src; });
+window.dvCover = async s => {
+  const faces = ['700 40px Newsreader', '800 40px Newsreader', '700 40px "JetBrains Mono"'];
+  await Promise.all(faces.map(f => document.fonts.load(f))); await document.fonts.ready;
+  const img = s.photo ? await load(s.photo) : null;
+  const end = s.kind === 'news' && img ? news(s, img) : five(s, img);
+  return { ok: faces.every(f => document.fonts.check(f)), end: Math.round(end), url: cv.toDataURL('image/jpeg', 0.93) };
+};
+</script></body></html>
