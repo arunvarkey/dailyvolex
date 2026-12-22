@@ -22,6 +22,24 @@ points" (2026-12-22, and: "memorise it").
 - A new look (`FORM`, `FIVE_FORM`) names its own five in `BETTER`.
 - Tell the owner, with each Reel, what is better in it.
 
+### The script comes first
+
+"script and things like that are also important" (2026-12-22). Before anything
+is drawn, the words must hold somebody who has never heard of the story.
+
+1. **The hook** is the most surprising true thing in it, or the question it
+   answers. Not the headline again. 11 words or fewer.
+2. **The first sentence takes the hook further.** Never "It happened on Monday
+   at…": the day and the place go inside a sentence that tells something.
+3. **One thing in each sentence.** 12 words on average, none over 20. Words
+   anybody uses when talking.
+4. **It turns.** A "but", a "then", a "now" — something the listener did not
+   expect, before the middle.
+5. **It keeps the hook's promise**, and ends on the strongest fact or on what
+   happens next, never on background.
+6. **Nothing twice.** Said aloud once before it is set; 60 words at most.
+7. The question at the end is about this story, one anybody can answer.
+
 ## 2. Reporting
 
 - What failed or went wrong comes **first**, each line with 🔴.

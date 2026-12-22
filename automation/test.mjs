@@ -10320,9 +10320,9 @@ ok('and the word above the headline follows the desk',
     (() => { const l = [...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' });
       return MO.inTurn(l).slice(0, 6).map(x => x.id).join('') === 'awsbxc' && MO.inTurn(l, { india: 6 }).slice(0, 4).map(x => x.id).join('') === 'wsxy' + '' && MO.inTurn(l).length === l.length
         && MO.inTurn(l.filter(x => x.section === 'india')).length === 7; })(), MO.inTurn([...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' })).map(x => x.id).join(''));
-  ok('the stories with a picture of their own get one, best first, eight a run at most, none past the day\'s twelve; with `others`, one whose picture was taken off after them',
+  ok('the stories with a picture of their own get one, best first, eight a run at most, none past the day\'s sixteen; with `others`, one whose picture was taken off after them',
     JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2","india-1"]'
-    && MO.MOST_PER_RUN === 8 && MO.MOST_PER_DAY === 12
+    && MO.MOST_PER_RUN === 8 && MO.MOST_PER_DAY === 16
     && JSON.stringify(MO.candidates(ed, { others: true }).map(c => c.post)) === '["india-3","india-2","india-1","india-5"]'
     && MO.candidates({ ...ed, sections: [sec([{ ...story, display: 'E', tier: 'lead', photo: null, noPhoto: true, movingTried: new Date().toISOString() }])] }, { others: true }).length === 0
     && MO.candidates(ed, { room: 1 }).length === 1 && MO.candidates(ed, { room: 0 }).length === 0
@@ -10676,6 +10676,13 @@ ok('and the word above the headline follows the desk',
       return first.ok && first.better.length >= 5 && !top.better.length && !top.behind.length && top.ok && !poor.ok && poor.behind.includes('More pictures') && poor.behind.includes('Quicker cuts')
         && BET.lastOut(rows, 'news').post === 'a-2-moving' && BET.lastOut(rows, 'five').post === 'a-3-5w' && BET.lastOut([], 'news') === null
         && BET.measure('news', { tl: { cuts: [{ at: 0 }, { at: 4 }, { at: 6.5 }], endAt: 10, voice: { lineAt: 0.12 } }, words: 25, widths: [900, 1200], asks: 2 }).shot === 3.5;
+    })());
+    ok('a script is measured as it is heard: long sentences, long words, the headline again, a thing said twice', (() => {
+      const good = BET.scriptMarks('How did a reclined seat put a man in jail?', 'How did a reclined seat put a man in jail? The captain turned the plane around. But it did not end there.', 'Punch over a seat turns a plane back');
+      const poor = BET.scriptMarks('Punch over a seat turns a plane back', 'Punch over a seat turns a plane back. The unprecedented international investigation into the unprecedented incident was subsequently transferred to investigators of the metropolitan administration on Monday.', 'Punch over a seat turns a plane back');
+      return good.sentence < 8 && good.fresh < 0.5 && good.plain === 0 && poor.fresh === 1 && poor.breath > 17 && poor.plain > 0.3 && poor.twice > 0
+        && BET.scriptMarks('H', '', 'x').sentence === null
+        && OWN.whyNotTold(['It happened on Monday in the town of Manta near the sea.', 'Eleven people died.'], { headline: 'Floods in Manta', summary: 'Eleven people died in Manta on Monday near the sea in the town.', details: [], sources: [] }).some(w => /takes the hook further/.test(w));
     })());
     /* The owner, 2026-12-22: "you need to improve in every video, 5 improvements in every video". */
     ok('no Reel is made in a new form without five things better in it, each its own, and the next five are asked for every day',

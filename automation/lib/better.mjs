@@ -84,7 +84,32 @@ export const POINTS = [
   { key: 'pace', say: 'A steadier speaking pace', lower: true, step: 3, best: { news: 14, five: 14 } },
   { key: 'cover', say: 'Fewer words on the cover', lower: true, step: 1, best: { news: 8, five: 9 } },
   { key: 'ask', say: 'A question about the story at the end', step: 1, best: { news: 2, five: 2 } },
+  // The script (the owner, the same day: "script and things like that are also important"): scriptMarks.
+  { key: 'sentence', say: 'Shorter sentences', lower: true, step: 1, best: { news: 12, five: 13 } },
+  { key: 'breath', say: 'Nothing too long for one breath', lower: true, step: 1, best: { news: 17, five: 19 } },
+  { key: 'plain', say: 'Plainer words', lower: true, step: 0.02, best: { news: 0.07, five: 0.07 } },
+  { key: 'fresh', say: 'An opening line that is not the headline again', lower: true, step: 0.05, best: { news: 0.34, five: 0.5 } },
+  { key: 'twice', say: 'Nothing said twice', lower: true, step: 0.03, best: { news: 0.12, five: 0.15 } },
 ];
+/* What a script is like to listen to, from its words alone: how long its
+   sentences run, how many of its words are long ones, how much of the opening
+   line the headline has said already, and how much is said a second time.
+   The Reels posted before 2026-12-22 ran to 18 words a sentence and 29 in the
+   longest, and opened on the headline's own words. Pure. */
+const LITTLE = new Set('the a an of to in on at by for from and or but with into its his her their as that than it is was were are has have had be been he she they who which after before now last one not this over then when where why what how'.split(' '));
+const telling = s => [...new Set((String(s || '').toLowerCase().match(/[\p{L}\p{N}'’-]+/gu) || []).filter(w => w.length > 2 && !LITTLE.has(w)))];
+export function scriptMarks(hook, narration, headline) {
+  const asks = /^(?:who|what happened|when and where|why|and now)\?$/i;
+  const all = String(narration || '').split(/(?<=[.?!])\s+(?=[\p{Lu}\d£₹$])/u).map(s => s.trim()).filter(s => s && s !== hook && !asks.test(s) && !/^Follow Daily Volex/.test(s));
+  if (!all.length) return { sentence: null, breath: null, plain: null, fresh: null, twice: null };
+  const long = all.map(count), words = all.flatMap(telling), head = new Set(telling(headline)), open = telling(hook), seen = new Set(open);
+  let again = 0, n = 0;
+  for (const s of all) { const w = telling(s); for (const x of w) { n++; if (seen.has(x)) again++; } w.forEach(x => seen.add(x)); }
+  const r = x => Math.round(x * 100) / 100;
+  return { sentence: r(long.reduce((a, b) => a + b, 0) / long.length), breath: Math.max(...long),
+    plain: r(words.filter(w => w.replace(/['’-]/g, '').length >= 10).length / Math.max(1, words.length)),
+    fresh: open.length ? r(open.filter(w => head.has(w)).length / open.length) : 1, twice: r(again / Math.max(1, n)) };
+}
 export const NEWSREADER = 148;          // words a minute
 const count = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const SIZES = { news: f => (f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
@@ -110,6 +135,7 @@ export function marksOf(post) {
   return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length,
     ...SIZES[kind](m.form || 1), sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.heard ?? null,
     pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
+    ...scriptMarks(m.hook, m.narration, m.headline || post?.story),
     cover: post?.coverKey ? count(String(post.coverKey).split('|').slice(1).join(' ')) : null, ask: x.asks ?? 0 };
 }
 

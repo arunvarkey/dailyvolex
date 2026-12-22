@@ -192,14 +192,19 @@ export const STARTERS = new Set(['Among', 'Whether', 'What', 'When', 'Where', 'W
   'Once', 'Since', 'Until', 'While', 'Then', 'Now', 'Later', 'Earlier', 'Meanwhile', 'Still', 'But', 'And', 'So', 'Yet', 'Here', 'There',
   'Both', 'Each', 'All', 'Some', 'Many', 'Most', 'Few', 'None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
   'Officials', 'Police', 'Investigators', 'Rescuers', 'Doctors', 'Witnesses', 'Residents', 'Hours', 'Days', 'By', 'With', 'Without', 'Despite',
-  'During', 'Over', 'Under', 'Inside', 'Outside', 'Near', 'Across', 'Within', 'Last', 'Next', 'Late', 'Early', 'Overnight', 'Later', 'Soon']);
+  'During', 'Over', 'Under', 'Inside', 'Outside', 'Near', 'Across', 'Within', 'Last', 'Next', 'Late', 'Early', 'Overnight', 'Later', 'Soon', 'Everyone', 'Everybody', 'Nobody', 'Others', 'Another', 'Only', 'Even']);
 export const TOLD_MOST_WORDS = 60, TOLD_LEAST = 2, TOLD_MOST = 6, TOLD_SENTENCE_MAX = 220;
+/* Written to be heard (the owner, 2026-12-22: "script and things like that are
+   also important"): the listener has one go at it. */
+export const TOLD_WORDS_A_SENTENCE = 14, TOLD_WORDS_AT_MOST = 20;
 export function whyNotTold(sentences, story) {
   const list = (sentences || []).map(flat).filter(Boolean);
   if (list.length < TOLD_LEAST) return [`it is ${list.length} sentence${list.length === 1 ? '' : 's'}; a story told is ${TOLD_LEAST} at least`];
   const why = [];
   if (list.length > TOLD_MOST) why.push(`it is ${list.length} sentences; ${TOLD_MOST} at most`);
   const words = list.join(' ').split(/\s+/).length;
+  if (words / list.length > TOLD_WORDS_A_SENTENCE) why.push(`its sentences run to ${(words / list.length).toFixed(1)} words; ${TOLD_WORDS_A_SENTENCE} on average at most — one thing in each`);
+  if (/^It (?:happened|took place|occurred) (?:on|in|at)\b/.test(list[0] || '')) why.push('it opens on the day and the place; the first sentence takes the hook further');
   if (words > TOLD_MOST_WORDS) why.push(`it is ${words} words; ${TOLD_MOST_WORDS} at most, so that the Reel is under thirty seconds`);
   const pool = storyText(story).toLowerCase();
   list.forEach((s, i) => {
@@ -209,6 +214,7 @@ export function whyNotTold(sentences, story) {
     const first = (s.match(/^[A-Z][a-z]+/) || [''])[0];
     const asWord = first && (STARTERS.has(first) || new RegExp(`\\b${first.toLowerCase()}\\b`).test(pool.replace(/(?:^|[.!?]\s+)\S+/g, ' ')));
     const own = whyNotOurs(asWord ? first.toLowerCase() + s.slice(first.length) : s, story).filter(w => !/^it is too (?:short|long)|newsrooms' own lines/.test(w));
+    if (s.split(/\s+/).length > TOLD_WORDS_AT_MOST) own.push(`it is ${s.split(/\s+/).length} words; ${TOLD_WORDS_AT_MOST} at most`);
     if (s.length > TOLD_SENTENCE_MAX) own.push(`it is too long to say in one breath (${s.length} characters, ${TOLD_SENTENCE_MAX} at most)`);
     if (s.length < 15) own.push('it is too short to say anything');
     for (const w of own) why.push(`sentence ${i + 1}: ${w}`);

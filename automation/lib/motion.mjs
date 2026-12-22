@@ -39,7 +39,7 @@ export const MOST_PER_RUN = 8;         // a run of the Moving Reels job
    the day's own shares: made in list order, India's desk came first and took
    the run, and of 23 Reels posted in a week 12 were India's and 6 the world's
    (the owner, 2026-12-22: "how many reels for international"). */
-export const MOST_PER_DAY = 12;
+export const MOST_PER_DAY = 16;   // 12 until 2026-12-22, when the day's were made and the nine best scripts had no room
 export const REEL_SHARE = { india: 6, world: 4, other: 2 };
 /* `list` ({section}, best first) in the order to make them: each time the group
    furthest behind its share, by what is `made` already ({india: 3, …}). Pure. */

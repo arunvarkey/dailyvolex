@@ -3269,6 +3269,13 @@ is built, tested when it is, and written up here when it lands.
     is at its best (`POINTS`, `best`). Run against the day's old Reels it
     refused all eight. When nearly every point is at its best, the next five
     are added to `POINTS` — a point is never dropped to let a Reel through.
+    "Script and things like that are also important", the owner added, and
+    five points measure it from its words (`scriptMarks`): the length of its
+    sentences, the longest, its long words, how much of the opening line is the
+    headline again, and what is said twice. The twelve Reels posted before had
+    17 words a sentence, 29 in the longest, and all opened on the headline's
+    own words. `told.mjs` refuses over 14 on average or 20 in one, and a first
+    sentence that only gives the day and the place.
     The owner's standing rules are in `CLAUDE.md`, the hourly check in
     `docs/HOURLY.md`: a rule kept only in a conversation is lost with it.
 
