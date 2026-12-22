@@ -1,0 +1,514 @@
+{
+  "id": "2026-12-22-breaking-1302",
+  "kind": "breaking",
+  "builtAt": "2026-12-22T13:02:11.581Z",
+  "pool": 1958,
+  "feedErrors": [
+    "gnews-india: HTTP 429",
+    "gnews-nation: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1958,
+    "published": 1,
+    "refused": 1704,
+    "consideredNotChosen": 253,
+    "byRule": {
+      "older than the window": {
+        "count": 1593,
+        "samples": [
+          {
+            "title": "'They want to traumatise a generation': Iranians tell of escalating torture and executions",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "India bans foreigners from joining anti-government protests",
+            "source": "BBC News"
+          },
+          {
+            "title": "Beirut port blast judge issues new arrest warrants for former senior officials",
+            "source": "BBC News"
+          },
+          {
+            "title": "US passes bill to ban prediction market bets on death and war",
+            "source": "BBC News"
+          },
+          {
+            "title": "Large mosaic unearthed at school where Aristotle taught Alexander the Great",
+            "source": "BBC News"
+          },
+          {
+            "title": "Singapore jails man who punched passenger for reclining seat on flight",
+            "source": "BBC News"
+          },
+          {
+            "title": "Two polar bears killed in Iceland after rare sighting in country",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 74,
+        "samples": [
+          {
+            "title": "Greenland wants prosperity payoff from US and Danish military buildup",
+            "source": "Reuters"
+          },
+          {
+            "title": "Archaeologists in Greece uncover ancient mosaic at site where Aristotle taught Alexander the Great",
+            "source": "AP News"
+          },
+          {
+            "title": "Migrant recounts ordeal at traffickers’ detention camp on Thai island",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Enemies on Yemen’s battlefield, loving brothers on the phone",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "UK living standards stagnated in third quarter of year – ONS",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Sri Lanka to crack down on visa overstays, illegal tourism business",
+            "source": "CNA"
+          },
+          {
+            "title": "‘Peanuts a day’ for G20 summit? A top Democrat wants the receipts",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Alexander the Great’s ancient ‘paradise garden’ mosaic is unearthed",
+            "source": "The Straits Times"
+          }
+        ]
+      },
+      "not news": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "Trump due to meet with new Israeli leader Eisenkot in Florida, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "India vs Sri Lanka LIVE: First T20 cricket international",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Wiltshire police appeal for information to identify a seventh suspect who was recorded abusing Joanne Young – latest updates",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Burnham confirms he wants new second chamber to be elected by regional list system – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "School assembly news headlines today- December 23: Top national, sports and world news curated for you",
+            "source": "India Today"
+          },
+          {
+            "title": "Today News Headlines for School Assembly, December 23, 2026: India vs Sri Lanka 1st T20I today, SpaceX launches world’s heaviest rocket",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "PODCAST: Intel's China push, US chip export vote and Eisenkot-Trump meet",
+            "source": "Reuters"
+          },
+          {
+            "title": "Parliament Winter Session LIVE: 83 teams, including foreigners, working on Asansol mining workers rescue operation, says Minister",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Government ready for full-day discussion on tribal issues, date to be decided: Rijiju",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Tamil Nadu CM Vijay says his govt. committed to welfare of all, guided by love, inclusiveness, equality",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Trade pacts with US, EU, Canada among India’s most consequential decisions: Jaishankar",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "‘Mocking your labour, art’: PM Modi hits back at SP-Congress memes over his US visit",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "'Insult Of Artisans': PM Modi Calls Himself Ambassador Of Banarasi Weavers, Slams Oppn For 'Made In UP Mockery'",
+            "source": "News18"
+          },
+          {
+            "title": "'We did not choose between partners': Jaishankar tells Rajya Sabha on outcome of PM Modi's visit, trade deals",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "‘Modi is your ambassador, trade deals to open global markets’: PM woos artisans, weavers in Varanasi",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "India's debt structure cushions economy against global shocks: MoS Finance",
+            "source": "Business Standard"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "UP Assembly polls 2027",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "UP Assembly polls 2027",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "UP Assembly Polls 2027",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Aarav Shisodia",
+            "source": "The News Minute"
+          },
+          {
+            "title": "Sectornomics: Technology",
+            "source": "CNBC"
+          },
+          {
+            "title": "Reactions in Action",
+            "source": "Harvard University"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "I did not say elephant was shot with pellets: Karnataka Forest Minister Ramalinga Reddy",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Opinion: A '331-0' Warning: America's New Chip War On China Can Seriously Hurt India",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "What Nithin Kamath said after Zerodha customer invited the team to their wedding reception in Mumbai",
+            "source": "Mint"
+          },
+          {
+            "title": "Meta summoned as government seeks explanation for Facebook, Instagram post takedowns",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Simi Garewal reveals Ratan Tata was the first man she dated, in her memoir: 'I knew he cared for me and p",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Neeti Mohan calls curbs on alcohol songs 'absolutely fair' where liquor is banned amid Diljit concert row",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet The Professor Whose 2010 Poem Is Now Part Of A Texas University Course",
+            "source": "News18"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "ERASMUS AND GREEN BREACH ICC CODE OF CONDUCT",
+            "source": "ICC"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 27,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 0,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 0,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 20,
+    "newslaundry": 5,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 17,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 33,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 21,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Steve Smith signs three-year deal with Multan Sultans",
+          "display": "Steve Smith signs three-year deal with Multan Sultans",
+          "original": "Steve Smith signs three-year deal with Multan Sultans",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Dawn",
+                "title": "Steve Smith signs three-year deal with Multan Sultans",
+                "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOb3VkT3pEcFh2cFBFaC1uTUlHVTNHQUJUMDVuMUFsSnNsOThEbVF0bGluRDFUTUFqdkhhM3dHdXZUT255dG9obXFvdVllakY5anNpN0tZUUNDelduWE01eFJWdmozRk5GRTNlN0ZuQlZhSHhnNFpPeEdVOGtiT0daXzNBSFBqZDMtNnVfS3VDSHM?oc=5",
+                "owner": "Pakistan Herald Publications",
+                "funding": "commercial",
+                "country": "PK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ANI News",
+                "title": "PSL 2027: Steve Smith signs three-year deal with Multan Sultans",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTXBOOVFRUVg0aFBjbVp0TFYtZGlvMnFtLUpNS0lMMU5KVWRpU1p1Rm02ZVVzdmNFZnhmOWVIUlEyV3o2QmV1MHNvSUZuTUVzanJlbE0wU1pJVzhfem1lTFpCX1M4VGhWX2ZOTUIyQ1FZSXJTaDNQMGJQS055RDd5ejlqT0xWNTRtbWFFMmEwOUEwQnV0bWEwTEhVem5qa2J2cG52UXIxVWJ6S0JJOVktY1NSX2c1X05FOHZfUA?oc=5",
+                "owner": "ANI Media Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Steve Smith joins PSL money rush; sign $2.9 million deal with Multan Sultans",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/now-steve-smith-joins-psl-money-rush-to-sign-2-9-million-three-year-deal-with-multan-sultans/articleshow/136950126.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Cricbuzz",
+                "title": "Steve Smith agrees three-year PSL deal with Multan Sultans",
+                "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZ1UzQzJYNUVQVktqUm9IR09hZjltaUZLQTdVRHdwYi1SWV8yMGQ1SGM1Qm1FdExHVGNaSlpXMWExNUlnVHpuM0lCQUUwajZoV1djMk1adE9HaDJKTWsxWWVReEVDeVV6QzMtbTJkWUNVdHJjQWlVUkRvUUxRd3BFUnJUbklUSDdiLWVKUklKTmdJWUFnUlZROEU5ckxENzlwOEtCT09R?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Dawn · Times of India · Cricbuzz",
+          "sourceNames": [
+            "Dawn",
+            "Times of India",
+            "Cricbuzz",
+            "ANI News"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Pakistan Herald Publications",
+            "Bennett, Coleman & Co",
+            "ANI Media Pvt Ltd"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "PK",
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOb3VkT3pEcFh2cFBFaC1uTUlHVTNHQUJUMDVuMUFsSnNsOThEbVF0bGluRDFUTUFqdkhhM3dHdXZUT255dG9obXFvdVllakY5anNpN0tZUUNDelduWE01eFJWdmozRk5GRTNlN0ZuQlZhSHhnNFpPeEdVOGtiT0daXzNBSFBqZDMtNnVfS3VDSHM?oc=5",
+          "summary": "Smith will be approaching 40 when his contract expires.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Smith will be approaching 40 when his contract expires.",
+            "His decision to join the PSL also comes as he looks to return to Australia's T20I squad for the 2028 Los Angeles Olympics.",
+            "Smith's signing comes only days after the same franchise tabled a far bigger offer to his Australia teammate Travis Head."
+          ],
+          "readFrom": "Cricbuzz",
+          "more": [
+            [
+              "The Sultans, coached by former Australia captain Tim Paine, have reportedly offered Head a three-year contract worth AUD 23.2 million (approximately INR 138 crore) starting in 2028.",
+              "If Head accepts, it would be the richest deal in franchise cricket history.",
+              "Head, who has been a fixture at Sunrisers Hyderabad in the IPL before pulling out of this upcoming season for workload management, is yet to make a decision on the offer presented to his management."
+            ],
+            [
+              "Australia's T20I captain Mitchell Marsh recently walked away from the IPL to sign a three-year contract worth AUD 13 million (approximately INR 78 crore) with Hyderabad Kingsmen.",
+              "The new deal follows a productive first season for Smith with the Sultans earlier this year.",
+              "Opening the batting alongside Sahibzada Farhan, he scored 380 runs in 11 innings at a strike-rate of 161.7."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOb3VkT3pEcFh2cFBFaC1uTUlHVTNHQUJUMDVuMUFsSnNsOThEbVF0bGluRDFUTUFqdkhhM3dHdXZUT255dG9obXFvdVllakY5anNpN0tZUUNDelduWE01eFJWdmozRk5GRTNlN0ZuQlZhSHhnNFpPeEdVOGtiT0daXzNBSFBqZDMtNnVfS3VDSHM?oc=5",
+              "source": "Dawn",
+              "feedImage": null,
+              "article": "https://www.dawn.com/news/2053035/steve-smith-signs-three-year-deal-with-multan-sultans"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/now-steve-smith-joins-psl-money-rush-to-sign-2-9-million-three-year-deal-with-multan-sultans/articleshow/136950126.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136950342,imgsize-70340.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZ1UzQzJYNUVQVktqUm9IR09hZjltaUZLQTdVRHdwYi1SWV8yMGQ1SGM1Qm1FdExHVGNaSlpXMWExNUlnVHpuM0lCQUUwajZoV1djMk1adE9HaDJKTWsxWWVReEVDeVV6QzMtbTJkWUNVdHJjQWlVUkRvUUxRd3BFUnJUbklUSDdiLWVKUklKTmdJWUFnUlZROEU5ckxENzlwOEtCT09R?oc=5",
+              "source": "Cricbuzz",
+              "feedImage": null,
+              "article": "https://www.cricbuzz.com/cricket-news/141404/steve-smith-agrees-three-year-psl-deal-with-multan-sultans"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTXBOOVFRUVg0aFBjbVp0TFYtZGlvMnFtLUpNS0lMMU5KVWRpU1p1Rm02ZVVzdmNFZnhmOWVIUlEyV3o2QmV1MHNvSUZuTUVzanJlbE0wU1pJVzhfem1lTFpCX1M4VGhWX2ZOTUIyQ1FZSXJTaDNQMGJQS055RDd5ejlqT0xWNTRtbWFFMmEwOUEwQnV0bWEwTEhVem5qa2J2cG52UXIxVWJ6S0JJOVktY1NSX2c1X05FOHZfUA?oc=5",
+              "source": "ANI News",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-22T12:50:40.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.95,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/now-steve-smith-joins-psl-money-rush-to-sign-2-9-million-three-year-deal-with-multan-sultans/articleshow/136950126.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136950342,imgsize-70340.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Steve Smith signs three-year deal with Multan Sultans”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Steve Smith signs three-year deal with Multan Sultans",
+          "files": [
+            "data/editions/2026-12-22-breaking-1302/world/1/slide-1.jpg",
+            "data/editions/2026-12-22-breaking-1302/world/1/slide-2.jpg",
+            "data/editions/2026-12-22-breaking-1302/world/1/slide-3.jpg",
+            "data/editions/2026-12-22-breaking-1302/world/1/slide-4.jpg",
+            "data/editions/2026-12-22-breaking-1302/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-22-breaking-1302/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-22-breaking-1302/world/1/small.jpg",
+          "drawn": "2026-12-22T13:02:19.796Z",
+          "alts": "data/editions/2026-12-22-breaking-1302/world/1/alt.json",
+          "caption": "data/editions/2026-12-22-breaking-1302/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: gnews-india: HTTP 429; gnews-nation: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
