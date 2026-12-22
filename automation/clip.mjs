@@ -313,6 +313,8 @@ export async function reelFromLink(root, ask, { held = [], posted = [], clipFile
   let by = '', words = text || '', video = true, seconds = null;
   if (!clipFile) {
     const a = await askX(ask.number, { ...(fetchImpl ? { fetchImpl } : {}), timeoutMs: 10_000 });
+    // A refusal is an answer: the same link got it on 19 and 22 December, each time told to try again in a few minutes.
+    if (!a.answered && /\b(?:401|403|451)\b/.test(a.why || '')) return no('X refuses to share that post (it may be marked sensitive or for adults only) — sending it again will not help; send another link to the same video');
     if (!a.answered) return no(`X did not answer for that post just now (${a.why}) — send it again in a few minutes`);
     by = a.by || ''; words = a.text || ''; video = a.video; seconds = a.seconds ?? null;
   }
