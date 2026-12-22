@@ -11077,5 +11077,39 @@ ok('and the word above the headline follows the desk',
     pt.say.length === 2 && JSON.stringify(pt.chips) === JSON.stringify([{ text: 'probe begun', icon: 'search' }, { text: 'the crowd', icon: 'users' }, { text: 'court ruling' }]));
 }
 
+/* 2026-12-22: "its getting slow each day" — the phone's own store kept every file again at every look, for ever. */
+{
+  const vm = await import('node:vm');
+  const run = async () => {
+    const stores = new Map(), handlers = {}, asked = [];
+    const open = async name => { if (!stores.has(name)) stores.set(name, new Map()); const m = stores.get(name); const k = r => (typeof r === 'string' ? r : r.url);
+      return { match: async r => m.get(k(r))?.clone(), put: async (r, res) => { m.set(k(r), res); }, delete: async r => m.delete(k(r)), keys: async () => [...m.keys()].map(url => ({ url })), add: async () => {} }; };
+    const net = { up: true };
+    vm.runInNewContext(readFileSync(join(TEST_ROOT, 'sw.js'), 'utf8'), { URL, Headers, Response, Date, Promise,
+      caches: { open, keys: async () => [...stores.keys()], delete: async k => stores.delete(k), match: async () => undefined },
+      fetch: async r => { asked.push(r.url); if (!net.up) throw new Error('offline'); return new Response('body of ' + r.url, { status: 200 }); },
+      self: { addEventListener: (n, f) => { handlers[n] = f; }, location: { origin: 'https://a.b' }, skipWaiting() {}, clients: { claim() {} } } });
+    const get = async path => { const waits = []; let answer = null;
+      handlers.fetch({ request: { method: 'GET', url: 'https://a.b/dv/' + path }, respondWith: p => { answer = p; }, waitUntil: p => waits.push(p) });
+      const res = await answer; const text = res ? await res.clone().text() : null; await Promise.all(waits); return text; };
+    return { get, asked, net, kept: () => [...stores.values()].flatMap(m => [...m.keys()]) };
+  };
+  const w = await run(), today = new Date().toISOString().slice(0, 10);
+  for (let i = 0; i < 20; i++) await w.get('data/ledger.json?t=' + i);
+  const pic = `data/editions/${today}/india/1/slide-1.jpg`;
+  await w.get(pic + '?v=1'); await w.get(pic + '?v=1'); const once = w.asked.filter(u => u.includes('slide-1')).length;
+  const redrawn = await w.get(pic + '?v=2');
+  ok('the phone keeps one copy of a file however often it is asked for, fetches a picture once for each version, and shows the new one when it is drawn again',
+    w.kept().filter(k => k.includes('ledger')).length === 1 && w.kept().filter(k => k.includes('slide-1')).length === 1 && once === 1 && redrawn.endsWith('?v=2'), JSON.stringify([w.kept(), once, redrawn]));
+  await w.get('data/editions/2026-01-05-evening/india/1/slide-1.jpg?v=1'); await w.get('data/today.json?t=1');
+  w.net.up = false; const offline = await w.get('data/ledger.json?t=99');
+  ok('lists older than two days leave the phone, today\'s stay, and with no signal the last copy is shown',
+    !w.kept().some(k => k.includes('2026-01-05')) && w.kept().some(k => k.includes(today)) && offline.endsWith('ledger.json?t=19'), JSON.stringify([w.kept(), offline]));
+  const page = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
+  ok('no video is fetched before it is played, and a post\'s pictures are asked for by when they were drawn',
+    !/<video[^>]*preload="(?:metadata|auto)"/.test(page) && /drawn: new Date\(\)\.toISOString\(\)/.test(readFileSync(join(TEST_ROOT, 'automation/render.mjs'), 'utf8'))
+    && /\$\{esc\(p\)\}\$\{vOf\(post\)\}/.test(page));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

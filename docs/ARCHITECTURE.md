@@ -3047,6 +3047,25 @@ is built, tested when it is, and written up here when it lands.
     morning's two had been left out of sight when the midday list was built.
     The captions written again keep the 5 Ws' question at the top.
 
+84. **The app that got slower every day (2026-12-22).** The owner: "its
+    getting slow each day". Measured on the real app at phone size: the
+    offline store (sw.js) kept each file under its whole address, and the
+    app asks for its data by the clock (`?t=…`), so every look kept another
+    copy and none was ever let go — 9 files and 0.74 MB at each return to
+    the app. Now one copy of a file is kept, by its path, with the version
+    it was asked for written on it; a picture whose version is kept is shown
+    without asking the network; lists older than two days are cleared; the
+    old store is thrown away when the new version arrives. Five returns now
+    add nothing. Two more: the Reels' videos were half fetched on opening,
+    before being played (2.3 of 6.5 MB) and are now fetched when played; and
+    a list saved twenty or thirty times a day gave every picture on it a new
+    address each time, so a post now says when its own cards were drawn
+    (`drawn`) and only those are fetched again. Still to do, in order: redraw
+    the page only when the list has really changed; a short record for the
+    app instead of the whole ledger (416 KB, and growing daily); small
+    pictures for the list, the full card only when a post is opened (3.9 of
+    the 4.2 MB left).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

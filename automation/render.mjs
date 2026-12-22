@@ -553,6 +553,8 @@ export async function drawPost(edition, section, story, n, { port, opts, keepLea
     story: story.display || story.headline,
     files,
     cover: files[0],
+    // When these cards were drawn: the phone fetches them again only when this changes (index.html, vOf).
+    drawn: new Date().toISOString(),
     alts: `${dirFor(edition.id)}/${dir}/alt.json`,
     // caption.mjs fills this in; validate() refuses an edition without it.
     caption: '',

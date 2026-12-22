@@ -1742,7 +1742,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-22-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-22-c'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6147,6 +6147,14 @@ async function loadToday() {
      had not happened. */
   const v = '?v=' + encodeURIComponent(data.revisedAt || data.builtAt || data.id || '');
 
+  /* …but only that post's own pictures. The list is saved twenty or thirty
+     times a day, and each save gave every picture on it a new address: the
+     phone fetched them all again for one line changed on one story (2026-12-22,
+     "its getting slow each day"). A post says when its cards were drawn
+     (automation/render.mjs), a Reel when it was made; the list's own version
+     stands in for one that does not. */
+  const vOf = p => { const at = p && (p.drawn || (p.motion || p.explain || {}).made); return at ? '?v=' + encodeURIComponent(at) : v; };
+
   /* The run produces a post per section, so the phone shows all of them —
      it used to show only the first, with the other four silently invisible.
      Each section is its own block: its slides, its stories, its caption, its
@@ -6163,6 +6171,7 @@ async function loadToday() {
       stories: (sec.stories || []).filter(
         st => (st.display || st.headline) === post.story),
       images: post.files || [],
+      drawn: post.drawn || null,
       caption: post.caption || '',
       // The reel belongs to the lead story of its section.
       reel: (reel && post.id.endsWith('-1')) ? reel : null,
@@ -6599,8 +6608,8 @@ async function loadToday() {
     const canOff = !(doneC || sentAt(mine) || heldAt(mine));
     return `<div class="today-reel today-clip" data-clip="${esc(c.id)}">
         <p class="tp-changehead">${c.explain ? 'The 5 Ws — the story in five questions, on paper, AI voice' : c.motion ? (c.motion.voice ? 'Moving Reel — AI voice, music and captions' : 'Moving Reel — music and captions') : 'Reel from the clip going round'}</p>
-        <video src="${esc(c.files[0])}${v}" controls playsinline preload="metadata"
-               poster="${esc(c.cover || '')}${v}"></video>
+        <video src="${esc(c.files[0])}${vOf(c)}" controls playsinline preload="none"
+               poster="${esc(c.cover || '')}${vOf(c)}"></video>
         <p class="today-reelnote">${c.seconds ? esc(String(c.seconds)) + 's' : 'A Reel'}${
           c.clip && c.clip.by ? ` · video by @${esc(c.clip.by)}` : ''}${
           c.explain ? ` · WHO, WHAT, WHEN &amp; WHERE, WHY and NOW, read by an AI voice (Instagram shows its AI label) · ${(c.explain.pictures || []).length ? `${c.explain.pictures.length} picture${c.explain.pictures.length > 1 ? 's' : ''} of the story` : 'drawn on paper'} · our news sound under the voice`
@@ -6740,7 +6749,7 @@ async function loadToday() {
     return `<details class="today-post${done ? ' is-posted' : held || sent ? ' is-lined' : ''}" data-id="${esc(post.id)}" ${
         wasOpen.has(post.id) ? 'open' : ''}>
       <summary>
-        ${slides.length ? `<img class="tp-thumb" src="${esc(slides[0])}${v}" alt="" loading="lazy">` : ''}
+        ${slides.length ? `<img class="tp-thumb" src="${esc(slides[0])}${vOf(post)}" alt="" loading="lazy">` : ''}
         <span class="tp-main">
           <span class="tp-kick">${esc(label)}${state}${(st0.trending || []).length
             ? `<i class="tp-state trend">Trending · ${esc(st0.trending[0].name)}</i>`
@@ -6760,10 +6769,10 @@ async function loadToday() {
       </summary>
       <div class="tp-body">
         ${slides.length ? `<div class="today-slides">${slides.map((p,i)=>
-          `<img src="${esc(p)}${v}" alt="${esc(label)} slide ${i+1}" loading="lazy">`).join('')}</div>` : ''}
+          `<img src="${esc(p)}${vOf(post)}" alt="${esc(label)} slide ${i+1}" loading="lazy">`).join('')}</div>` : ''}
         ${post.reel ? `<div class="today-reel">
           <video src="${esc(post.reel.files[0])}${v}" controls playsinline muted
-                 preload="metadata" poster="${esc(post.reel.cover || slides[0] || '')}${v}"></video>
+                 preload="none" poster="${esc(post.reel.cover || slides[0] || '')}${v}"></video>
           <p class="today-reelnote">Reel · ${post.reel.seconds}s · opens on the lead story.
             Watch it before you approve — it is the only thing here you cannot
             check by looking at a still.</p>
@@ -6873,7 +6882,7 @@ async function loadToday() {
   const reelsReadyHtml = readyReels.length ? `<section class="today-reels" aria-label="Reels ready to post">
       <h3 class="today-desk">Reels ready<span>${readyReels.length} to post</span></h3>
       <div class="today-reelrow">${readyReels.map(r => `<div class="today-reelcard">
-          <video src="${esc(r.c.files[0])}${v}" controls playsinline preload="none" poster="${esc(r.c.cover || '')}${v}"></video>
+          <video src="${esc(r.c.files[0])}${vOf(r.c)}" controls playsinline preload="none" poster="${esc(r.c.cover || '')}${vOf(r.c)}"></video>
           <p>${r.c.explain ? '<b>The 5 Ws</b> · ' : ''}${esc(String(r.p.story || r.c.story || '').slice(0, 90))}${r.c.seconds ? ` · ${esc(String(r.c.seconds))}s` : ''}</p>
           <a class="today-btn today-approve" data-approve="${esc(r.c.id)}" target="_blank" rel="noopener"
              href="${approveUrl(r.c.id + ' now')}">Post this Reel now</a>
@@ -7160,7 +7169,7 @@ async function loadToday() {
     try {
       const files = [];
       for (const [i, p] of slides.entries()) {
-        const r = await fetch(p + v);
+        const r = await fetch(p + vOf(post));
         if (!r.ok) throw new Error('could not read slide ' + (i + 1));
         files.push(new File([await r.blob()], `dailyvolex-${tag}-${i + 1}.png`, { type:'image/png' }));
       }
@@ -7730,7 +7739,7 @@ async function loadReels() {
 
       <div class="rl-section"><h3>Your Reels</h3><span>${reels.length ? reels.length + ' made' : 'none yet'}</span></div>
       ${reels.length ? reels.map(r => `<div class="rl-card" data-reel="${esc(r.id)}">
-          <video controls playsinline preload="metadata" poster="${esc(r.cover)}?v=${encodeURIComponent(r.v)}" src="${esc(r.file)}?v=${encodeURIComponent(r.v)}"></video>
+          <video controls playsinline preload="none" poster="${esc(r.cover)}?v=${encodeURIComponent(r.v)}" src="${esc(r.file)}?v=${encodeURIComponent(r.v)}"></video>
           <h4>${esc(r.headline)}</h4>
           <p class="rl-meta rl-chips"><span>Video: @${esc(r.clip.by || '?')} on X</span><span>${esc(r.seconds)} s</span>${(r.clip.hide || []).length
             ? `<span>Blurred: ${esc(r.clip.hide.join(', '))}</span>` : ''}${r.clip.mark ? '<span>@dailyvolex on it</span>' : ''}${r.clip.colour
@@ -8000,7 +8009,7 @@ async function loadSpecials() {
       </div>
       <div class="tp-body">
         <video class="sp-video" src="${esc(video.files[0])}${v}" controls playsinline muted
-               preload="metadata" poster="${esc(video.poster || video.cover || '')}${v}"></video>
+               preload="none" poster="${esc(video.poster || video.cover || '')}${v}"></video>
         <p class="sp-note">The first ${video.count || 5} headlines as moving type, as one story. It carries the
           same headlines as the frames: post one or the other. It has no sound — to put music under it, save it
           and add it to your story by hand in Instagram.</p>
