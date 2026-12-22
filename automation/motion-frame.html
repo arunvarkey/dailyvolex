@@ -130,6 +130,8 @@ function framing(cut, p, t = 0) {
 function still(cut, img, pic, e, f) {
   // The frame is nearer a square than the pictures are: a wide shot travels along the picture, so all of it is seen.
   const long = img.width / img.height > 1.45;
+  // A near shot keeps to the upper part of the picture, where heads are: the soldier's son stood without his (2026-12-22).
+  const head = Math.min(f, 0.14);
   switch (cut.move) {
     case 'across': return { img, pic, zoom: 1.16, fx: 0.15 + 0.7 * e, fy: f };
     case 'out': return { img, pic, zoom: 1.22 - 0.18 * e, fx: 0.5, fy: 0.3 + (f - 0.3) * e };
@@ -137,11 +139,11 @@ function still(cut, img, pic, e, f) {
     case 'back': return { img, pic, zoom: 1.16, fx: 0.85 - 0.7 * e, fy: f };
     // Close on one side of the picture and then the other, as a camera
     // operator would on a single scene: one photograph, several shots.
-    case 'closeL': return { img, pic, zoom: 1.5 + 0.06 * e, fx: 0.22 + 0.06 * e, fy: f };
-    case 'closeR': return { img, pic, zoom: 1.56 - 0.06 * e, fx: 0.8 - 0.06 * e, fy: f };
+    case 'closeL': return { img, pic, zoom: 1.5 + 0.06 * e, fx: 0.22 + 0.06 * e, fy: head };
+    case 'closeR': return { img, pic, zoom: 1.56 - 0.06 * e, fx: 0.8 - 0.06 * e, fy: head };
     // A picture that comes back is not the same shot again: nearer, on one side and then the other.
-    case 'nearL': return { img, pic, zoom: 1.36 + 0.05 * e, fx: 0.18 + 0.12 * e, fy: f };
-    case 'nearR': return { img, pic, zoom: 1.41 - 0.05 * e, fx: 0.84 - 0.12 * e, fy: f };
+    case 'nearL': return { img, pic, zoom: 1.36 + 0.05 * e, fx: 0.18 + 0.12 * e, fy: head };
+    case 'nearR': return { img, pic, zoom: 1.41 - 0.05 * e, fx: 0.84 - 0.12 * e, fy: head };
     case 'wide': return { img, pic, zoom: 1.02 + 0.03 * e, fx: long ? 0.12 + 0.76 * e : 0.5, fy: f };
     default: return { img, pic, zoom: 1.0 + 0.12 * e, fx: 0.5, fy: f };
   }
