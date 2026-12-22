@@ -5013,7 +5013,11 @@
           ],
           "coverLine": "US conducts military drills near Cuba",
           "theirHeadline": "US conducts military drills near Cuba as tensions with Havana rise",
-          "ownHeadline": true
+          "ownHeadline": true,
+          "moving": {
+            "at": "2026-12-22T12:22:34.485Z",
+            "made": "world-2-moving"
+          }
         },
         {
           "headline": "Guilty verdict in 2022 hate crime killing at New York supermarket may lead to execution",
@@ -5991,7 +5995,11 @@
             "The incident comes in its busy holiday season, and after a series of breaches at government agencies."
           ],
           "theirHeadline": "US Postal Service tackles cyber incident in wake of hacking group claims",
-          "ownHeadline": true
+          "ownHeadline": true,
+          "moving": {
+            "at": "2026-12-22T12:22:34.485Z",
+            "made": "world-8-moving"
+          }
         },
         {
           "headline": "Singapore jails man who punched passenger for reclining seat on flight",
@@ -6460,6 +6468,94 @@
           "commentFile": "",
           "theme": "paper",
           "small": "data/editions/2026-12-22-midday/world/10/small.jpg"
+        },
+        {
+          "kind": "video",
+          "id": "world-2-moving",
+          "of": "world-2",
+          "story": "US military trains off Cuba as tension with Havana grows",
+          "files": [
+            "data/editions/2026-12-22-midday/world/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-22-midday/world/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-22-midday/world/2/moving-cover.jpg",
+          "small": "data/editions/2026-12-22-midday/world/2/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-22-midday/caption-world-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|US conducts military drills near Cuba",
+          "drawn": "2026-12-22T12:22:34.485Z",
+          "seconds": 26,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-22T12:22:34.485Z",
+            "script": "The US military held maritime and amphibious training exercises in the Caribbean, including near its naval base at Guantanamo Bay in Cuba.",
+            "headline": "US military trains off Cuba as tension with Havana grows",
+            "figures": [],
+            "voice": "cosyvoice3",
+            "form": 9,
+            "look": "frame",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "narration": "The US military has held maritime and amphibious training exercises in the Caribbean, including near its naval base at Guantanamo Bay in Cuba. The activities included maritime interdiction, personnel recovery and casualty evacuation. The drills come amid heightened tension, with Cuba saying last week it had stepped up military preparations for possible US airstrikes. Washington has cut off the island's fuel supply this year and tightened sanctions.",
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/49812834df6c052395ea892450798b64c47c11756ceb2b1cd84717b18e1849e7?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/us-military-holds-drills-near-guantanamo-bay-in-cuba-as-tension-rises",
+                "look": "606424170f0f0f8f",
+                "middle": "a1c3a3272f0f0f0f"
+              },
+              {
+                "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/22/thumbs_b_c_f45c191c39d4bae7a7e223be56c16fec.jpg",
+                "pageUrl": "https://www.aa.com.tr/en/americas/us-military-conducts-training-exercises-near-cuba-report/4167018",
+                "look": "626065ecbe01850f",
+                "middle": "81c043cfdf01470f"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-8-moving",
+          "of": "world-8",
+          "story": "US Postal Service acts on cyber incident after hackers claim data theft",
+          "files": [
+            "data/editions/2026-12-22-midday/world/8/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-22-midday/world/8/moving-cover.jpg",
+          "poster": "data/editions/2026-12-22-midday/world/8/moving-cover.jpg",
+          "small": "data/editions/2026-12-22-midday/world/8/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-22-midday/caption-world-8-moving.txt",
+          "alts": "",
+          "coverKey": "1|US Postal Service tackles cyber incident",
+          "drawn": "2026-12-22T12:22:34.485Z",
+          "seconds": 25,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-22T12:22:34.485Z",
+            "script": "US Postal Service says it has acted against a cyber incident after a hacking group claimed to have stolen its databases.",
+            "headline": "US Postal Service acts on cyber incident after hackers claim data theft",
+            "figures": [],
+            "voice": "cosyvoice3",
+            "form": 9,
+            "look": "paper",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "narration": "The US Postal Service says it has taken steps to counter a cyber incident. A group calling itself The Cabal claims to have stolen a series of databases from the mail provider. The Postal Service did not answer questions about whether any data was taken. The incident comes in its busy holiday season, and after a series of breaches at government agencies.",
+            "pictures": [
+              {
+                "url": "https://bloximages.chicago2.vip.townnews.com/lufkindailynews.com/content/tncms/assets/v3/editorial/6/4e/64e7dbb0-207f-5db4-b151-b7f020412c00/6b29ba9558367.image.jpg?crop=1718%2C902%2C0%2C152&resize=1200%2C630&order=crop%2Cresize",
+                "pageUrl": "https://lufkindailynews.com/news_reuters/national/us-postal-service-tackles-cyber-incident-in-wake-of-hacking-group-claims/article_da8a825d-bc18-5420-a3fc-d1baeb6838e6.html",
+                "look": "447434969c999998",
+                "middle": "93a3a36b09292c26"
+              },
+              {
+                "url": "https://cdn-cabinet.ua.news/uploads/images/us_postal_service_responds_to_cyber_inci_1797897042467.webp",
+                "pageUrl": "https://ua.news/en/dovkolo-svitu/poshtova-sluzhba-ssha-reaguie-na-kiberintsident-pislia-zaiav-khakeriv-channel-newsasia",
+                "look": "b199090c03cb2733",
+                "middle": "f2b84e06060ec1f1"
+              }
+            ]
+          }
         }
       ]
     },
@@ -8219,6 +8315,6 @@
     "3 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T11:02:34.005Z",
-  "revisedAt": "2026-12-22T12:17:21.306Z",
+  "revisedAt": "2026-12-22T12:22:34.485Z",
   "checkedAt": "2026-12-22T11:02:34.005Z"
 }
