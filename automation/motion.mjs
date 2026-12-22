@@ -44,7 +44,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, passedLook, splitOf, isSplit } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -549,9 +549,21 @@ async function hearAll(todo) {
    and a second take is not always the better (2026-12-22). `reels` is
    [{ r, texts, outs }]; `also` the lines beside them (an opener, the
    sign-off). r.heard is how much of it a listener heard as written. */
+/* Told as a storyteller tells it ("…-told"): each line put to its own pace and level (lib/motion.mjs, arcOf), before it is listened to. */
+const TOLD = VOICE.endsWith('-told');
+async function shaped(reels, outsOf, secs) {
+  if (!TOLD) return;
+  for (const x of reels) for (const [i, a] of arcOf(x.texts).entries()) {
+    const f = outsOf(x)[i]; if (!existsSync(f)) continue;
+    const to = f.replace(/\.wav$/, '-arc.wav');
+    ffOk(['-i', f, '-af', `atempo=${a.pace},volume=${a.gain}dB`, '-ar', '24000', '-ac', '1', to]);
+    await copyFile(to, f); secs[f] = (secs[f] || 0) / a.pace;
+  }
+}
 async function sayWell(reels, also = null) {
   const lines = also || reels.flatMap(x => x.texts.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: x.outs[i] })));
-  const secs = await sayAll(lines), heard = await hearAll(lines);
+  const secs = await sayAll(lines); await shaped(reels, x => x.outs, secs);
+  const heard = await hearAll(lines);
   if (!heard) return { secs, heard };
   const shares = (x, outs, s, h) => x.texts.map((t, i) => alignWords(pieces(t).flat(), h?.[outs[i]], s[outs[i]]).heardShare);
   const mean = a => a.reduce((n, v) => n + v, 0) / Math.max(1, a.length), good = a => Math.min(...a) + mean(a);
@@ -562,7 +574,8 @@ async function sayWell(reels, also = null) {
   say(`  said again in another take, a line not heard as written: ${again.map(x => x.r.post.id).join(', ')}`);
   const second = out => out.replace(/-p(\d+)\.wav$/, '-take2-p$1.wav');
   const redo = again.flatMap(x => x.texts.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: second(x.outs[i]) })));
-  const secs2 = await sayAll(redo, { CB_SEED: '11' }), heard2 = (await hearAll(redo)) || {};
+  const secs2 = await sayAll(redo, { CB_SEED: '11' }); await shaped(again, x => x.outs.map(second), secs2);
+  const heard2 = (await hearAll(redo)) || {};
   for (const x of again) {
     const outs2 = x.outs.map(second), now = shares(x, outs2, secs2, heard2);
     if (good(now) <= good(x.first)) { say(`  ${x.r.post.id}: the first take was the better`); continue; }
@@ -714,6 +727,7 @@ async function makeAll(jobs, outDir) {
           : { open: r.open ? secs[r.open] || 0 : 0, close: secs[close] || 0, parts: r.told.map((text, i) => ({ seconds: secs[r.parts[i]] || 0,
             ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) };
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
+          ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
           pictures: r.pics.map(p => ({ name: p.file ? p.name : null })),
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);

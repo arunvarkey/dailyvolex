@@ -10704,6 +10704,13 @@ ok('and the word above the headline follows the desk',
         && FB.owed(list({ ...st, whole: null })).some(l => /not whole/.test(l)) && !FB.owed(list(st)).some(l => /not whole/.test(l))
         && /is not told whole/.test(maker) && BET.against({ seconds: 29, motion: { form: 13, whole: true } }, { seconds: 29, motion: { form: 13 } }).better.includes('A whole story: what is new, and why it matters');
     })());
+    ok('told a storyteller\'s way it starts slow and quiet with longer rests, and builds; the opening line stays loud, and the timeline takes the rests', (() => {
+      const t = ['In 1963, India arrested a Chinese soldier as a spy.', 'His name was Wang Qi.', 'Remember that name.', 'After prison, he stayed, and he married a local woman.', 'That should be the end of the story.', 'It is not.', 'His grandchildren asked for one piece of paper.', 'It opens college places, and government jobs.'];
+      const a = MO.arcOf(t), last = a[a.length - 1];
+      const tl = MO.voicedTimeline({ hook: t[0], told: t.slice(1), ours: 'x', headline: 'x' }, { parts: t.map(text => ({ text, seconds: 2 })), close: 1.5, pictures: 2, rests: a.map(x => x.rest) });
+      return a[1].pace < 0.9 && last.pace > 1 && a[1].gain < -2 && last.gain === 0 && a[0].gain >= -1 && a[1].rest > last.rest && a[3].rest > a[2].rest - 1e-9
+        && a.every((x, i) => !i || Math.abs(tl.voice.partsAt[i] - tl.voice.partsAt[i - 1] - 2 - x.rest) < 0.002);
+    })());
     ok('a fact its reports leave out may be told when two newsrooms have it, and letters that stand for something are pointed out', (() => {
       const two = ['https://www.a.com/x', 'https://b.org/y'], st = { headline: 'Fraser-McGurk hits a century', looked: [{ say: 'The old record was 39 balls.', from: two }] };
       return !OWN.whyNotLooked('The old record was 39 balls.', two).length && OWN.whyNotLooked('The old record was 39 balls.', ['https://a.com/x', 'https://www.a.com/z']).length === 1

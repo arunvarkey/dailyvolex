@@ -198,7 +198,8 @@ def speaker(engine, ref):
         from chatterbox.tts import ChatterboxTTS
         torch.manual_seed(seed)
         m = ChatterboxTTS.from_pretrained(device="cpu")
-        exaggeration, weight = (0.55, 0.38) if engine.endswith("-feel") else (0.4, 0.5)
+        # "-told": a storyteller's reading, with more rise and fall (motion.mjs, arcOf gives it its slow start).
+        exaggeration, weight = {"feel": (0.55, 0.38), "told": (0.7, 0.32)}.get(engine.split("-")[-1], (0.4, 0.5))
 
         def say(text, take=0):
             torch.manual_seed(seed + 101 * take)

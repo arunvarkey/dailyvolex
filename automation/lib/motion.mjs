@@ -288,8 +288,23 @@ export const SIGN_OFF = 'Follow Daily Volex for more.';   // shorter since 2026-
 export const HOOK_AT = 0.12, HOOK_REST = 0.2, HOOK_PAUSE = 0.75, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once
 export const FORM = 13;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
 /* A line of four words or fewer is said for its weight — "It is not." — and is left a moment longer. */
+/* A storyteller's way with it (the owner, 2026-12-22, of a narrator they sent thirty seconds of: "make our audio
+   like that"). Measured: the first ten seconds at half the speed of the rest and quieter, with rests of 0.4 to 0.9 of
+   a second; then up to a newsreader's speed, louder, and hardly a rest. So each line has its pace, its level and the
+   rest before it, from how far into the story it comes. The opening line is not made quiet: it has to be heard on a
+   telephone. Pure. */
+export function arcOf(texts) {
+  const n = texts.map(t => String(t || '').trim().split(/\s+/).filter(Boolean).length), all = n.reduce((a, b) => a + b, 0) || 1;
+  let before = 0;
+  return n.map((w, i) => {
+    const at = before / all; before += w;
+    const slow = at < 0.3, rising = at < 0.45;
+    return { pace: i === 0 ? 0.88 : slow ? 0.84 : rising ? 0.94 : 1.03, gain: i === 0 ? -1 : slow ? -4 : rising ? -2 : 0,
+      rest: i === 0 ? 0 : i === 1 ? 0.9 : +((slow ? 0.7 : rising ? 0.55 : 0.4) + (n[i - 1] <= 4 ? 0.2 : 0)).toFixed(2) };
+  });
+}
 export const LAND = 0.25, shortLine = text => String(text || '').trim().split(/\s+/).length <= 4;
-export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1 }) {
+export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1, rests = null }) {
   const hooked = !!story?.hook && !!parts && parts.length > 1;
   const nums = hooked ? [] : hookOf(story);
   let hookEnd = nums.length ? 2.4 : 1.8;
@@ -299,7 +314,7 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
   const captions = [], partsAt = [];
   let t = lineAt;
   said.forEach((part, k) => {
-    if (k) t += k === 1 && hooked ? HOOK_PAUSE : PAUSE + (shortLine(said[k - 1].text) ? LAND : 0);   // the hook is left to land
+    if (k) t += rests?.[k] ?? (k === 1 && hooked ? HOOK_PAUSE : PAUSE + (shortLine(said[k - 1].text) ? LAND : 0));   // the hook is left to land
     partsAt.push(r3(t));
     const ps = pieces(part.text);
     const n = ps.reduce((a, p) => a + p.length, 0);
