@@ -3037,7 +3037,7 @@
             "0de4ad8d048588a8"
           ],
           "moving": {
-            "at": "2026-12-22T16:20:43.744Z",
+            "at": "2026-12-22T19:20:29.772Z",
             "made": "india-19-moving"
           },
           "whole": {
@@ -4660,35 +4660,38 @@
           "caption": "data/editions/2026-12-22-evening/caption-india-19-moving.txt",
           "alts": "",
           "coverKey": "1|63 Indians dead in Russia's army",
-          "drawn": "2026-12-22T18:33:57.430Z",
+          "drawn": "2026-12-22T19:20:29.772Z",
           "seconds": 26,
-          "checked": "2026-12-22T17:42:07.842Z",
+          "checked": null,
           "motion": {
-            "made": "2026-12-22T16:20:43.744Z",
+            "made": "2026-12-22T19:20:29.772Z",
             "script": "India's foreign ministry says 63 Indians recruited into the Russian army have died, and 122 are still with its forces.",
             "headline": "63 Indians recruited into Russia’s army have died, 122 are still in it",
             "figures": [
               "63",
               "122"
             ],
-            "voice": "cosyvoice3",
-            "form": 12,
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "form": 13,
             "better": [
-              "Bigger pictures: they fill nearly half the screen, a third more than before",
-              "Shorter: under 30 seconds, where they ran to 40",
-              "Bigger words, and only the word that matters is in colour",
-              "A new shot every two to three seconds, each landing with a snap",
-              "It ends on a question about this story, or on our name where people were hurt"
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 3.51,
-              "wpm": 159,
+              "shot": 3.88,
+              "wpm": 160,
               "sharp": 800,
-              "asks": 2
+              "asks": 2,
+              "again": 0,
+              "blank": 0
             },
             "hook": "How did 63 Indians come to die in Russia's war?",
             "heard": 1,
-            "look": "top",
+            "look": "paper",
             "mood": "grief",
             "music": "news bed, sombre",
             "narration": "How did 63 Indians come to die in Russia's war? They had been recruited into the Russian army. Another 122 Indians are still with its forces, and 140 have come home. But the danger has not gone away. India's foreign ministry says fraudulent agents are offering dangerous jobs on social media. It is telling people to stay away from them.",
@@ -4700,15 +4703,25 @@
                 "middle": "34a644c42c262727"
               },
               {
+                "url": "https://indianewengland.com/wp-content/uploads/2026/12/shadj.jpeg",
+                "pageUrl": "https://indianewengland.com/63-indians-recruited-into-russian-army-dead-122-remain-with-russian-forces/",
+                "look": "cc03236d474b2b2b",
+                "middle": "2b13276d474f0b2f"
+              },
+              {
                 "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWRmZTA3NmYwLWZlMDQtMTFmMS1iN2EyLTFkODBiNWVkMDQxMy5qcGc=",
                 "pageUrl": "https://www.tribuneindia.com/news/india/63-indians-die-while-serving-in-russian-army-122-still-untraced-mea/",
                 "look": "d444dc33329a9a58",
                 "middle": "b695ad333b3b399c"
+              },
+              {
+                "url": "https://theopenpress.in/assets/uploads/up_3de3eb9880261e4d.jpg",
+                "pageUrl": "https://theopenpress.in/article/63-indians-killed-in-russian-army-mea-says-122-still-with-russian-forces-warns-against-fake-job-offers",
+                "look": "dd25260e0e1b1b33",
+                "middle": "5426a7c31d383cf4"
               }
             ],
-            "tries": 1,
-            "whole": true,
-            "pace": 1
+            "tries": 2
           },
           "against": {
             "better": [
@@ -5969,7 +5982,7 @@
           "carriedFrom": "2026-12-22-midday world-11",
           "ask": "Is there an animal everyone knows where you live?",
           "moving": {
-            "at": "2026-12-22T18:43:55.169Z",
+            "at": "2026-12-22T19:20:29.772Z",
             "made": "world-7-moving"
           },
           "photoPassed": [
@@ -7710,16 +7723,17 @@
           "caption": "data/editions/2026-12-22-evening/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|The pelican that Mykonos made its mascot",
-          "drawn": "2026-12-22T18:44:49.259Z",
-          "seconds": 28,
+          "drawn": "2026-12-22T19:20:29.772Z",
+          "seconds": 29,
           "motion": {
-            "made": "2026-12-22T18:43:55.169Z",
+            "made": "2026-12-22T19:20:29.772Z",
             "script": "Mykonos has kept a pelican as its mascot for 70 years, ever since a local fisherman rescued the first one, Petros, from the sea.",
             "headline": "A pelican has been this Greek island’s mascot for 70 years",
             "figures": [
               "70"
             ],
-            "voice": "cosyvoice3",
+            "voice": "presenter-whole-feel",
+            "pace": 1,
             "form": 13,
             "better": [
               "The opening picture fills the whole screen, where the foot of it was black",
@@ -7729,16 +7743,16 @@
               "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 3.61,
-              "wpm": 169,
+              "shot": 3.78,
+              "wpm": 164,
               "sharp": 1200,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "Why has a Greek island kept a pelican for 70 years?",
-            "heard": 0.987012987012987,
-            "look": "frame",
+            "heard": 1,
+            "look": "top",
             "mood": "hope",
             "music": "news bed, light",
             "narration": "Why has a Greek island kept a pelican for 70 years? A fisherman on Mykonos rescued two young pelicans from the sea. Only one survived, and people named him Petros. He became part of island life. Then the tourists came, and the pelican became the face of the island. When he died, another took his name, and then another. This year the island is celebrating 70 years of Petros.",
@@ -7774,11 +7788,9 @@
                 "middle": "7569899383336cc0"
               }
             ],
-            "tries": 1,
-            "pace": 1,
-            "whole": true
+            "tries": 2
           },
-          "checked": "2026-12-22T18:44:49.391Z",
+          "checked": null,
           "against": {
             "better": [
               "Shorter",
@@ -9836,6 +9848,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T19:18:34.766Z",
+  "revisedAt": "2026-12-22T19:20:29.772Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
