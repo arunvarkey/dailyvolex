@@ -3124,6 +3124,31 @@ is built, tested when it is, and written up here when it lands.
     study.mjs use when it is there, so that the key that posts is not touched.
     And the owner's rule for every report: what failed comes first, in red.
 
+90. **Six a day, and our own headlines (2026-12-22).** The owner, of the plan
+    in item 89: "yes switch to six posts a day and write our own headlines".
+    *Six.* An approval takes the next free of six places in India's day —
+    8 am, 11 am, 1 pm, 5 pm, 7 pm, 9:30 pm (`SIX`, lib/timing.mjs) — and past
+    six, the next day's; `now` posts this minute as before, and breaking news
+    never waits. The app proposes a post for each open place (`propose`:
+    three of India, two of the world, one other, the 5 Ws in the evening),
+    and one tap approves them in order; "Post all 24 checked" and "Post all
+    Reels" are gone. A post further off than a job can wait is given turns
+    that only wait (`turnsFor`). *Reels* are made in the same shares, each
+    group of desks in its turn, twelve and four 5 Ws a day: in list order
+    India's desk took every run. *Headlines* are written when a story is read
+    (`headline.mjs`, `whyNotHeadline`): never a newsroom's again, nothing in
+    them the reports do not say; the newsroom's is kept in the record. The
+    app proposes no cards still under a newsroom's, and says which they are.
+
+91. **Two jobs, one Chrome (2026-12-22).** While the headlines were being
+    drawn a test ran beside them in a copy. Both asked Chrome for the same
+    port, the second found the first one's answering there, and a card from
+    the sample list — "Army says 12 militants killed" — was saved as the
+    first card of the Buffalo story. Seen on the app's screen before it was
+    pushed; every card was drawn again and looked at. Now Chrome picks a free
+    port and writes it in its own profile, and a card is taken only from a
+    page whose address is the one asked for.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

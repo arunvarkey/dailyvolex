@@ -327,7 +327,7 @@ try {
   ok('a headline has the width of the row, not a column beside a label',
     await js(`${rows}.every(d => d.querySelector('.tp-head').getBoundingClientRect().width > 200)`));
   ok('the rows are grouped under India and International',
-    await js(`[...document.querySelectorAll('#todayBody .today-desk')].map(h => h.firstChild.textContent.trim()).join()`)
+    await js(`[...document.querySelectorAll('#todayBody .today-desk')].filter(h => !h.closest('.today-six')).map(h => h.firstChild.textContent.trim()).join()`)
       === ['Breaking', ...edition.sections.map(s => s.label[0] + s.label.slice(1).toLowerCase())].join());
 
   /* The channel's beat (lib/beat.mjs): a story on it says so to the owner,
@@ -390,8 +390,8 @@ try {
       await js(`(() => { const a = ${row}.querySelector('.today-clip[data-clip="${clipPost.id}"] a.today-clipoff');
         return !!a && new URL(a.href).searchParams.get('title') === '/remove ${clipPost.id}' && /Take this Reel off/.test(a.textContent); })()`));
   }
-  ok('the hours the channel posts in are the publisher’s own: any hour now',
-    await js(`!!window.__dvTiming && /any hour/.test(window.__dvTiming.HOURS || '') && window.__dvTiming.WINDOWS.length === 1`));
+  ok('the times the channel posts at are the publisher’s own: six a day',
+    await js(`!!window.__dvTiming && /9:30 pm/.test(window.__dvTiming.HOURS || '') && window.__dvTiming.SIX.length === 6`));
 
   // Opening one shows every card, then the decision, then the detail.
   await js(`${rows}[0].querySelector('summary .tp-head').click()`);
@@ -499,7 +499,7 @@ try {
     await js(`(() => { const n = document.querySelector('.today-lineup');
       const t = n ? n.textContent.split(/[ \\n\\t]+/).join(' ') : '';
       return /Lined up: 1 post, the next at [0-9]{1,2}:[0-9]{2} ?(am|pm)/.test(t)
-        && /None of these has been posted yet/.test(t) && /one every 15 minutes/.test(t); })()`),
+        && /None of these has been posted yet/.test(t) && /six a day/.test(t); })()`),
     await js(`document.querySelector('.today-lineup')?.textContent`));
   ok('where it would wait, there is a way to post it this minute',
     await js(`(() => { const n = ${rows}[0].querySelector('.today-whennote');
@@ -579,10 +579,9 @@ try {
       && ${undecided}.every(d => !!d.querySelector('.tp-body .today-unread'))
       && !${heldRow}.querySelector('.tp-state.unread')`),
     await js(`${undecided}.map(d => d.querySelector('summary .tp-state')?.textContent || '-').join(' | ')`));
-  // 2026-12-14: "Post all … checked" — nothing unread is in it, so with
-  // nothing read there is no such button.
-  ok('with nothing read yet, there is no button to post everything',
-    await js(`document.querySelectorAll('#todayBody .today-all').length === 0`));
+  // Six a day (2026-12-22): only what has been read is proposed, so with nothing read nothing is.
+  ok('with nothing read yet, nothing is proposed for the day’s six, and no button posts everything',
+    await js(`document.querySelectorAll('#todayBody .today-six .today-six-go, #todayBody .today-all').length === 0`));
   const EDITION_FILE = join(ROOT, latest.dir, 'edition.json');
   editionBefore = readFileSync(EDITION_FILE, 'utf8');
   const readTo = edition.toppedAt || edition.builtAt;
@@ -605,20 +604,29 @@ try {
       return marked.length === 1 && marked[0].dataset.id === ${JSON.stringify(lateId)}
         && /has not been checked/.test(marked[0].querySelector('.tp-body .today-unread')?.textContent || ''); })()`),
     await js(`${rows}.filter(d => d.querySelector('.tp-state.unread')).map(d => d.dataset.id).join(',')`));
-  /* One tap for everything read (the owner, 2026-12-14: "i want you to start
-     making and publishing news by yourself"): at the top of the list, every
-     checked post and not the one still being read, as the owner's own
-     approval — the page cannot post. */
-  ok('one button at the top posts every checked post — not the one still being read — and says it goes out in turns',
-    await js(`(() => { const b = document.querySelector('#todayBody .today-all'); if (!b) return false;
-      const ids = b.dataset.approve.split(' '), u = new URL(b.href), title = u.searchParams.get('title');
-      const note = b.nextElementSibling?.textContent || '';
-      return ids.length > 1 && !ids.includes(${JSON.stringify(lateId)}) && title === '/approve ' + ids.join(' ')
-        && /^Post all \\d+ checked$/.test(b.textContent.trim()) && b.textContent.includes(String(ids.length))
-        && u.pathname.endsWith('/issues/new') && /edition: /.test(u.searchParams.get('body'))
-        && /one by one through the day/.test(note) && /1 still being read is not in it/.test(note)
-        && document.querySelectorAll('#todayBody .today-all').length === 2; })()`),
-    await js(`(() => { const b = document.querySelector('#todayBody .today-all'); return b ? b.dataset.approve + ' | ' + b.textContent : 'none'; })()`));
+  /* Today's six (the owner, 2026-12-22: "yes switch to six posts a day"): at
+     the top, for each place still open the post proposed — read, and under our
+     own headline — approved together in one tap, by the owner. */
+  const own = { ...later, sections: later.sections.map(sec => ({ ...sec, stories: sec.stories.map(st => ({ ...st, ownHeadline: true })) })) };
+  writeFileSync(EDITION_FILE, JSON.stringify(own, null, 2) + '\n');
+  await js(`loadToday()`, true);
+  await wait(300);
+  const six = await js(`(() => { const s = document.querySelector('#todayBody .today-six'); const b = s && s.querySelector('.today-six-go'); if (!b) return null;
+      const u = new URL(b.href); return { ids: b.dataset.approve.split(' '), title: u.searchParams.get('title'), body: u.searchParams.get('body'), path: u.pathname, rows: s.querySelectorAll('li').length,
+        first: document.querySelector('#todayBody .today-six, #todayBody details.today-post') === s, words: b.textContent.trim(), skip: s.querySelector('.six-other').dataset.skip }; })()`);
+  ok('the day’s six stand first: one tap approves what is proposed, never a story still being read, never more than six',
+    !!six && six.ids.length >= 1 && six.ids.length <= 6 && six.rows === six.ids.length && !six.ids.includes(lateId) && new Set(six.ids).size === six.ids.length
+      && six.title === '/approve ' + six.ids.join(' ') && /edition: /.test(six.body) && six.path.endsWith('/issues/new') && six.first && /^Approve /.test(six.words), JSON.stringify(six));
+  await js(`document.querySelector('#todayBody .today-six .six-other').click()`);
+  await wait(600);
+  ok('“Another” passes a proposal over for the next, and nothing is approved by it',
+    await js(`(() => { const b = document.querySelector('#todayBody .today-six .today-six-go'); return !b || !b.dataset.approve.split(' ').includes(${JSON.stringify(six ? six.skip : '')}); })()`));
+  writeFileSync(EDITION_FILE, JSON.stringify(later, null, 2) + '\n');
+  await js(`window.__sixSkip.clear(); loadToday()`, true);
+  await wait(300);
+  ok('cards still under a newsroom’s headline are not proposed, and say so',
+    await js(`!document.querySelector('#todayBody .today-six .today-six-go') && ${undecided}.every(d => /our headline is not written yet/.test(d.querySelector('.tp-meta').textContent))`),
+    await js(`JSON.stringify([document.querySelector('#todayBody .today-six')?.innerText, ${undecided}.map(d => d.querySelector('.tp-meta').textContent.trim())])`));
   writeFileSync(EDITION_FILE, JSON.stringify({ ...edition, checkedAt: readTo }, null, 2) + '\n');
   await js(`loadToday()`, true);
   await wait(300);

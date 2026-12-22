@@ -286,7 +286,7 @@ function dailyIssueAt(edition, { raw, read }, detail) {
              is where the words are typed, and a post that does not appear
              the moment it is approved otherwise looks like one that failed. */
           `The channel posts **${EVERY}**, in the hours India is on its phone — ${HOURS}:`
-            + ' approve several and they go out one after another at that pace, the first straight away if nothing has just gone out.'
+            + ' each one approved takes the next free time, and past six, the next day’s.'
             + ` Put \`now\` on the end to post this minute: \`/approve ${eg} now\`.`,
           reels.length
             ? `Add \`reel\` to post the reel as well — \`/approve ${first ? first.id : 'india'} reel\`.`

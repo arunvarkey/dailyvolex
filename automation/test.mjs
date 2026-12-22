@@ -49,8 +49,8 @@ import { fetchAll } from './lib/rss.mjs';
 import { questionFor } from './caption.mjs';
 import { buildOf, fingerprint, nextBuild, isStamped, stamp } from './lib/appversion.mjs';
 import { WINDOWS, HOURS, GAP_MINUTES, MIN_GAP_MINUTES, windowAt, nextGoodTime, slots, decide,
-         indiaClock, fromNow, sayWhen, waits, PLACES_A_DAY, EVERY } from './lib/timing.mjs';
-import { entryFor, takenTimes, indexOf, isStale, next, claim, settled, alreadyPosted, lastDue } from './lib/held.mjs';
+         indiaClock, fromNow, sayWhen, waits, EVERY, SIX, SHARE, places, dayPlaces, propose, indiaMidnight, groupOf } from './lib/timing.mjs';
+import { entryFor, takenTimes, turnsFor, indexOf, isStale, next, claim, settled, alreadyPosted, lastDue } from './lib/held.mjs';
 import { nextTick, awake as isAwake, plan as clockPlan, TICK_MINUTES } from './lib/clock.mjs';
 import { sleepUntil } from './lib/wait.mjs';
 import { secondLineOf } from './lib/compose.mjs';
@@ -5298,14 +5298,14 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
      approval goes out when it is made; only the quarter hour between posts
      is kept, so a batch does not land as one heap. */
   ok('every hour of the day is a time to post, the night too',
-    WINDOWS.length === 1 && WINDOWS[0].from === 0 && WINDOWS[0].to === 24 * 60 && /any hour/.test(HOURS)
+    WINDOWS.length === 1 && WINDOWS[0].from === 0 && WINDOWS[0].to === 24 * 60
     && [...Array(96)].every((_, i) => !!windowAt(at('2026-12-05T00:00:00Z').getTime() + i * 15 * 60000)));
   ok('the next time to post is always now',
     nextGoodTime(at('2026-12-04T20:06:00Z')).toISOString() === '2026-12-04T20:06:00.000Z'
     && nextGoodTime(at('2026-12-05T17:30:00Z')).toISOString() === '2026-12-05T17:30:00.000Z');
   const clocks = (n, now, opts = {}) => slots(n, { now: at(now), ...opts }).map(indiaClock).join(', ');
   ok('a quarter of an hour between posts',
-    GAP_MINUTES === 15 && MIN_GAP_MINUTES === 15 && EVERY === 'one every 15 minutes' && PLACES_A_DAY === 97);
+    GAP_MINUTES === 15 && MIN_GAP_MINUTES === 15);
   ok('three approved in the night: the first at once, the others a quarter of an hour apart',
     clocks(3, '2026-12-04T20:06:00Z') === '1:36 am, 1:51 am, 2:06 am');
   ok('a time already given out is kept a quarter of an hour clear of, and so is a post just gone out',
@@ -5319,12 +5319,37 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
       return all.slice(1).every((x, i) => (x - all[i]) / 60000 >= 15); })());
   ok('no two times in one sitting are the same',
     new Set(slots(9, { now: at('2026-12-04T20:06:00Z') }).map(Number)).size === 9);
-  const d = decide(['a', 'b'], { now: at('2026-12-04T20:06:00Z') });
-  ok('an approval at night goes out at once, the second a quarter of an hour after',
-    d[0].held === false && d[0].due === '2026-12-04T20:06:00.000Z' && d[1].held === true && d[1].due === '2026-12-04T20:21:00.000Z');
-  ok('an approval at a good time is not, for the first of them',
-    (() => { const x = decide(['a', 'b'], { now: at('2026-12-05T02:40:00Z') });
-      return x[0].held === false && x[1].held === true; })());
+  /* SIX A DAY (the owner, 2026-12-22: "yes switch to six posts a day"), after 53 posts on one day. */
+  const due = (n, now, taken = []) => decide([...'abcdefghij'].slice(0, n), { now: at(now), taken }).map(x => indiaClock(x.due)).join(', ');
+  ok('an approval takes the next free of six places in India’s day, and the seventh is the next day’s',
+    SIX.map(s => indiaClock(indiaMidnight(at('2026-12-05T06:00:00Z')).getTime() + s.at * 60000)).join() === '8:00 am,11:00 am,1:00 pm,5:00 pm,7:00 pm,9:30 pm'
+    && due(7, '2026-12-04T20:06:00Z') === '8:00 am, 11:00 am, 1:00 pm, 5:00 pm, 7:00 pm, 9:30 pm, 8:00 am'
+    && decide([...'abcdefg'], { now: at('2026-12-04T20:06:00Z') })[6].due === '2026-12-06T02:30:00.000Z' && EVERY === 'six a day' && /9:30 pm/.test(HOURS));
+  ok('what is out or lined up already has used one of the six, at its own time or not',
+    due(4, '2026-12-23T10:50:00Z', ['2026-12-23T07:43:00Z', '2026-12-23T09:56:00Z']) === '5:00 pm, 7:00 pm, 9:30 pm, 8:00 am'
+    && due(3, '2026-12-23T10:50:00Z', ['2026-12-23T03:00:00Z', '2026-12-23T04:00:00Z', '2026-12-23T05:00:00Z', '2026-12-23T06:00:00Z', '2026-12-23T07:00:00Z']) === '5:00 pm, 8:00 am, 11:00 am'
+    && due(1, '2026-12-23T10:50:00Z', ['2026-12-23T11:30:00Z']) === '7:00 pm');
+  ok('what went out before the six began does not use up that day’s places',
+    due(3, '2026-12-22T10:50:00Z', ['2026-12-22T07:43:00Z', '2026-12-22T09:56:00Z', '2026-12-22T01:00:00Z', '2026-12-22T00:10:00Z', '2026-12-22T00:20:00Z', '2026-12-22T00:30:00Z']) === '5:00 pm, 7:00 pm, 9:30 pm');
+  ok('a place missed by less than an hour is still open, and goes out at once',
+    (() => { const x = decide(['a', 'b'], { now: at('2026-12-23T11:45:00Z') }); return !x[0].held && x[0].due === '2026-12-23T11:45:00.000Z' && x[1].due === '2026-12-23T13:30:00.000Z'; })()
+    && due(1, '2026-12-23T12:35:00Z') === '7:00 pm');
+  ok('no day is ever given more than six, however many are approved, one batch after another',
+    (() => { let taken = []; for (const n of [4, 5, 7]) taken = [...taken, ...decide([...'abcdefghij'].slice(0, n), { now: at('2026-12-23T01:00:00Z'), taken }).map(x => x.due)];
+      const by = {}; for (const x of taken) by[+indiaMidnight(x)] = (by[+indiaMidnight(x)] || 0) + 1;
+      return taken.length === 16 && new Set(taken).size === 16 && Object.values(by).join() === '6,6,4'; })());
+  const item = (id, group, form, rank, story = id) => ({ id, group, form, rank, story });
+  ok('for each place the app proposes the kind it is for: three of India, two of the world, one other, the 5 Ws in the evening, no story twice',
+    (() => { const items = [item('i1', 'india', 'reel', 0), item('i2', 'india', 'reel', 10), item('i3', 'india', 'cards', 20), item('i1c', 'india', 'cards', 0, 'i1'), item('w1', 'world', 'reel', 10),
+        item('w5', 'world', 'five', 20), item('s1', 'other', 'reel', 20), item('i4', 'india', 'reel', 20)];
+      const got = propose(dayPlaces(at('2026-12-22T01:00:00Z'), { now: at('2026-12-22T01:00:00Z') }), items).map(x => x.item.id);
+      return got.join() === 'i1,w1,i3,s1,w5,i2'; })(),
+    propose(dayPlaces(at('2026-12-22T01:00:00Z'), { now: at('2026-12-22T01:00:00Z') }), [item('i1', 'india', 'reel', 0), item('w5', 'world', 'five', 20)]).map(x => x.item.id).join());
+  ok('with two of India’s out already the next proposed are the world’s, and a place is left empty rather than a post repeated',
+    (() => { const open = places(3, { now: at('2026-12-22T10:50:00Z') });
+      const items = [item('i1', 'india', 'reel', 0), item('w1', 'world', 'cards', 20), item('i2', 'india', 'reel', 0)];
+      return propose(open, items, { done: ['india', 'india', 'india'] })[0].item.id === 'w1' && propose(open, [items[0]]).length === 1 && propose(open, []).length === 0; })()
+    && groupOf('sports') === 'other' && Object.values(SHARE).reduce((x, y) => x + y) === SIX.length);
   ok('`now` posts this minute whatever the hour',
     decide(['a', 'b'], { now: at('2026-12-04T20:06:00Z'), rightNow: true })
       .every(x => !x.held && x.due === '2026-12-04T20:06:00.000Z'));
@@ -5382,6 +5407,12 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
   ok('a post that went out a few minutes ago is spoken for too, an old one is not',
     takenTimes([], [{ posted: new Date(now - 5 * 60000).toISOString() },
                     { posted: new Date(now - 3 * 3600000).toISOString() }], { now }).length === 1);
+  ok('for the day’s six, everything out since midnight in India is spoken for',
+    takenTimes([], [{ posted: new Date(now - 5 * 3600000).toISOString() }, { posted: new Date(now - 30 * 3600000).toISOString() }, { posted: new Date(now - 60000).toISOString(), as: 'story' }],
+      { now, since: now - 6 * 3600000 }).length === 1);
+  ok('a post further off than one turn may wait is given turns that only wait: one more for every five hours',
+    turnsFor(['2026-12-22T11:30:00Z', '2026-12-22T13:30:00Z'], '2026-12-22T11:00:00Z') === 2
+    && turnsFor(['2026-12-22T16:00:00Z', '2026-12-23T02:30:00Z'], '2026-12-22T15:59:00Z') === 4 && turnsFor(['2026-12-22T11:00:00Z'], '2026-12-22T11:00:00Z') === 1);
   ok('the index is the entries and nothing that changes by itself',
     JSON.stringify(indexOf([mine], now)) === JSON.stringify(indexOf([mine], now + 60000))
     && indexOf([mine], now).held[0].posts[1].due === '2026-12-05T01:50:00.000Z');
@@ -6049,7 +6080,7 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
   ok('it says less, and says where the rest is',
     /too long to print in full here/.test(issue.body) && /\/approve india-70/.test(issue.body)
     && /india-70 card 1/.test(issue.body) && !/india-70 card 2/.test(issue.body));
-  ok('and it says the pace the channel posts at', /one every 15 minutes/.test(issue.body));
+  ok('and it says the pace the channel posts at', /six a day/.test(issue.body));
 }
 
 
@@ -10245,9 +10276,14 @@ ok('and the word above the headline follows the desk',
   /* 2026-12-20, "make reels from now on": every story read with its own photograph, the biggest first, ten a day. */
   /* 2026-12-22, "Need to make more reels": sixteen a day, five a run; and a story whose own picture was
      taken off after the ones with theirs, from the other newsrooms' pictures — not one tried in the last hours. */
-  ok('the stories with a picture of their own get one, best first, five a run at most, none past the day\'s sixteen; with `others`, one whose picture was taken off after them',
+  /* The owner, 2026-12-22: "how many reels for international national and other categories": 12 of India to 6 of the world, India's desk being first in the list. */
+  ok('Reels are made in the day\'s own shares, whatever order the desks stand in: the group furthest behind first',
+    (() => { const l = [...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' });
+      return MO.inTurn(l).slice(0, 6).map(x => x.id).join('') === 'awsbxc' && MO.inTurn(l, { india: 6 }).slice(0, 4).map(x => x.id).join('') === 'wsxy' + '' && MO.inTurn(l).length === l.length
+        && MO.inTurn(l.filter(x => x.section === 'india')).length === 7; })(), MO.inTurn([...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' })).map(x => x.id).join(''));
+  ok('the stories with a picture of their own get one, best first, five a run at most, none past the day\'s twelve; with `others`, one whose picture was taken off after them',
     JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2","india-1"]'
-    && MO.MOST_PER_RUN === 5 && MO.MOST_PER_DAY === 16
+    && MO.MOST_PER_RUN === 5 && MO.MOST_PER_DAY === 12
     && JSON.stringify(MO.candidates(ed, { others: true }).map(c => c.post)) === '["india-3","india-2","india-1","india-5"]'
     && MO.candidates({ ...ed, sections: [sec([{ ...story, display: 'E', tier: 'lead', photo: null, noPhoto: true, movingTried: new Date().toISOString() }])] }, { others: true }).length === 0
     && MO.candidates(ed, { room: 1 }).length === 1 && MO.candidates(ed, { room: 0 }).length === 0
@@ -10459,7 +10495,7 @@ ok('and the word above the headline follows the desk',
       ok('a new Reel is made only of a story given our own telling ("Senate reel is good make reels like this")',
         JSON.stringify(MO.candidates(ed, { voice: 'presenter', told: true }).map(c => c.post)) === '["world-2"]'
         && MO.candidates(ed, { voice: 'presenter' }).length === 2
-        && /candidates\(edition, \{ room: room\[day\], voice: VOICE, told: true, others: true, now \}\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+        && /candidates\(edition, \{ voice: VOICE, told: true, others: true, now, /.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
     }
     ok('the voice tells our telling where there is one, and the lines as before where there is none',
       JSON.stringify(MO.narrationOf({ ...senate, told })) === JSON.stringify(told)
@@ -11155,6 +11191,30 @@ ok('and the word above the headline follows the desk',
     && /too long/.test(O.whyNotCover('Several vehicles crash into each other in Greater Noida in the dense fog', story).join())
     && /not named/.test(O.whyNotCover('Pile-up in Lucknow fog', story).join()) && /not in the story/.test(O.whyNotCover('Pile-up in fog hurts 40', story).join())
     && /full stop/.test(O.whyNotCover('Pile-up in Noida fog.', story).join()) && /side|voice/.test(O.whyNotCover('Shocking pile-up in Noida fog', story).join()));
+  ok('a headline of ours is ours: not a newsroom\'s again, held to what they reported, no side taken, no full stop',
+    (() => { const s = { ...story, original: story.headline }, no = x => O.whyNotHeadline(x, s).join('; ');
+      return no('Fog brings a pile-up in Greater Noida, several hurt') === '' && /newsroom's headline again/.test(no(story.headline)) && /newsroom's headline again/.test(no('Several injured after multiple vehicles crash'))
+        && /not named/.test(no('Fog brings a pile-up near Lucknow, several hurt')) && /not in the story/.test(no('Fog brings a pile-up in Greater Noida, 40 hurt')) && /takes a side/.test(no('Fog brings a shocking pile-up in Greater Noida'))
+        && /full stop/.test(no('Fog brings a pile-up in Greater Noida.')) && /too long/.test(no('Fog brings a pile-up in Greater Noida and several people in multiple vehicles are injured')); })());
+  ok('given our headline, a story\'s cards and its Reels go on being known by it, and the newsroom\'s can be had back', await (async () => {
+      const H = await import('./headline.mjs'), st = { headline: 'Theirs', display: 'Theirs' }, sec = { posts: [{ id: 'india-1', story: 'Theirs' }, { id: 'india-1-moving', story: 'Theirs' }, { id: 'india-2', story: 'Other' }] };
+      H.retitle(sec, st, 'Ours'); H.retitle(sec, st, 'Ours, better');
+      const on = st.display === 'Ours, better' && st.ownHeadline && st.headline === 'Theirs' && sec.posts.map(p => p.story).join() === 'Ours, better,Ours, better,Other';
+      H.retitle(sec, st, null);
+      return on && st.display === 'Theirs' && !st.ownHeadline && sec.posts[1].story === 'Theirs'; })());
+  ok('a headline that says the second card again does not take the card with it: the first line that does not leads, and with none left it is refused', await (async () => {
+      const H = await import('./headline.mjs'), l1 = 'Alysson scores twice as ten-man Aston Villa win at Chelsea', l2 = 'The home side twice had goals ruled out by VAR in the second half.';
+      return H.linesUnder({ headline: 'x', display: 'Aston Villa win at Chelsea with ten men, Alysson scoring twice', details: [l1, l2] }).join() === l2
+        && H.linesUnder({ headline: 'x', display: 'Aston Villa win at Chelsea with ten men, Alysson scoring twice', details: [l1] }) === null; })());
+  ok('every drawing job has a Chrome of its own, and a card is taken only from the page asked for',
+    /--remote-debugging-port=0/.test(readFileSync(join(TEST_ROOT, 'automation/lib/cdp.mjs'), 'utf8')) && /DevToolsActivePort/.test(readFileSync(join(TEST_ROOT, 'automation/lib/cdp.mjs'), 'utf8'))
+    && /if \(at !== new URL\(url\)\.href\) throw/.test(readFileSync(join(TEST_ROOT, 'automation/render.mjs'), 'utf8')));
+  ok('every hour the reading is told what it still owes: cards under a newsroom\'s headline, posts without our line, Reels not looked at', await (async () => {
+      const F = await import('./lib/feedback.mjs');
+      const e = { id: 'E', kind: 'daily', sections: [{ id: 'world', stories: [{ headline: 'A', ownHeadline: true, ours: 'x' }, { headline: 'B' }], posts: [{ id: 'world-1', kind: 'carousel', story: 'A' }, { id: 'world-2', kind: 'carousel', story: 'B' },
+        { id: 'world-1-moving', kind: 'video', story: 'A', motion: {} }, { id: 'world-1-5w', kind: 'video', story: 'A', explain: {}, checked: 'now' }] }] };
+      const o = F.owed([e, null, { id: 'R', kind: 'roundup' }]).join('\n');
+      return /headline\.mjs --say\): world-2/.test(o) && /without our line.*world-2$/m.test(o) && /not looked at.*world-1-moving/.test(o) && /India 0, world 1, other 0/.test(o); })());
   ok('the study looks at the Reels that did far better than an account’s usual, and at two usual ones beside them', (() => {
     const m = [10, 11, 12, 13, 14, 90, 200].map((l, i) => ({ media_product_type: 'REELS', media_url: 'u', like_count: l, permalink: `p${i}` }));
     const got = ST.toLookAt([...m, { media_product_type: 'FEED', like_count: 999, media_url: 'u' }], 4);

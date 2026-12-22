@@ -47,6 +47,21 @@ export function entryFor({ run, runUrl = null, issue = null, from = 'offer', edi
 /* When the last post of an entry is due. */
 export const lastDue = e => Math.max(0, ...(e?.posts || []).map(p => ms(p.due)).filter(Number.isFinite));
 
+/* One turn waits for at most this long: its job may not run six hours. */
+export const TURN_MS = 5 * 60 * MIN;
+/* How many turns the posts of an approval need, the publishing starting at
+   `start`: one each, and one more for every five hours a post is further off
+   than a turn can wait — the night between one day's last place and the
+   next day's first is ten and a half. */
+export function turnsFor(dues, start) {
+  let t = ms(start), n = 0;
+  for (const d of dues.map(ms).sort((a, b) => a - b)) {
+    while (d - t > TURN_MS) { n++; t += TURN_MS; }
+    n++; t = Math.max(t, d);
+  }
+  return n;
+}
+
 /* Entries that are no longer anybody's business: every post in them was due
    hours ago. Whether they went out is the ledger's to say, not this file's. */
 export function isStale(entry, now = Date.now(), afterHours = 6) {
@@ -54,9 +69,10 @@ export function isStale(entry, now = Date.now(), afterHours = 6) {
 }
 
 /* Every time already spoken for: what is being held, and what went out in
-   the last little while. The next approval keeps clear of all of them. */
-export function takenTimes(entries = [], ledgerRows = [], { now = Date.now(), gapMinutes = 20, except = null } = {}) {
-  const from = ms(now) - gapMinutes * MIN;
+   the last little while — or since `since`, for the day's six (timing.mjs).
+   The next approval keeps clear of all of them. */
+export function takenTimes(entries = [], ledgerRows = [], { now = Date.now(), gapMinutes = 20, except = null, since = null } = {}) {
+  const from = Math.min(ms(now) - gapMinutes * MIN, since == null ? Infinity : ms(since));
   /* Not the round-up's. It goes to Stories, and a story is not in the feed:
      a post approved the minute the round-up went out would otherwise be
      made to wait half an hour for something that is not beside it. */

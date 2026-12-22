@@ -6,7 +6,7 @@
  */
 
 import { spawn } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -30,14 +30,20 @@ async function firstExisting(paths) {
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-export async function launchChrome({ port = 9222 } = {}) {
+/* A Chrome of one's own. `port` is no longer used, and callers may go on
+   naming one: Chrome picks a free one and writes it in its profile. With the
+   port given, a second job on the same machine found the first one's Chrome
+   answering there and drew through it: on 2026-12-22 a card from the sample
+   list was saved as the Buffalo story's first card. Seen on the app's screen
+   before it was pushed. */
+export async function launchChrome(_ = {}) {
   const bin = await firstExisting(CHROME_CANDIDATES);
   if (!bin) throw new Error('no Chrome found — set CHROME_PATH');
 
   const profile = await mkdtemp(join(tmpdir(), 'dv-chrome-'));
   const child = spawn(bin, [
     '--headless=new',
-    `--remote-debugging-port=${port}`,
+    '--remote-debugging-port=0',
     `--user-data-dir=${profile}`,
     '--no-sandbox',
     '--disable-dev-shm-usage',       // small /dev/shm on CI crashes tabs
@@ -49,8 +55,9 @@ export async function launchChrome({ port = 9222 } = {}) {
   // Wait for the debugging endpoint rather than guessing at a sleep.
   for (let i = 0; i < 100; i++) {
     try {
-      const res = await fetch(`http://127.0.0.1:${port}/json/version`);
-      if (res.ok) return { child, port, profile };
+      const port = Number((await readFile(join(profile, 'DevToolsActivePort'), 'utf8')).split('\n')[0]);
+      const res = port ? await fetch(`http://127.0.0.1:${port}/json/version`) : null;
+      if (res?.ok) return { child, port, profile };
     } catch { /* not up yet */ }
     await wait(200);
   }

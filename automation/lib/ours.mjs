@@ -80,6 +80,39 @@ export function whyNotOurs(line, story) {
   return why;
 }
 
+/* What is wrong with a headline of our own (story.display, set by
+   headline.mjs, story.ownHeadline). The owner, 2026-12-22, told that
+   Instagram stops recommending pages that mostly post other people's work,
+   and that 79 of the last hundred posts carried a newsroom's headline word
+   for word: "yes … write our own headlines". So it is ours: said in our
+   words, never theirs again — and held to what they reported as every line
+   of ours is: no name, figure or claim they did not print, no side taken,
+   nothing asked or shouted. No full stop. */
+export const HEADLINE_MIN = 20, HEADLINE_MAX = 78;
+export function whyNotHeadline(line, story) {
+  const text = flat(line);
+  if (!text) return ['there is no headline'];
+  const why = [], plain = s => flat(s).toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim();
+  if (text.length < HEADLINE_MIN) why.push(`it is too short (${text.length} characters, ${HEADLINE_MIN} at least)`);
+  if (text.length > HEADLINE_MAX) why.push(`it is too long for a card (${text.length} characters, ${HEADLINE_MAX} at most)`);
+  if (/[.]$/.test(text)) why.push('a headline does not end in a full stop');
+  if (/^[a-z]/.test(text)) why.push('it does not begin with a capital');
+  const theirs = [story?.original, story?.headline, ...(story?.framing?.versions || []).map(v => v?.title), ...(story?.sources || []).map(s => s?.title)].filter(Boolean).map(plain);
+  const mine = plain(text);
+  if (theirs.some(t => t === mine || t.includes(mine) || mine.includes(t))) why.push('it is a newsroom\'s headline again, not ours');
+  const first = text.split(/\s+/)[0];
+  why.push(...whyNotOurs(`${text}.`, story)
+    .filter(w => !/^it is too (?:short|long)|newsrooms' own lines|^there is no line/.test(w))
+    // The first word begins with a capital because it is first; a name there is still looked for among theirs.
+    .flatMap(w => {
+      const m = /^(.*) (?:is|are) not named in the story's own reports$/.exec(w);
+      if (!m) return [w];
+      const left = m[1].split(', ').filter(n => !(n === first.replace(/'s$/, '') && STARTERS.has(n)));
+      return left.length ? [`${left.join(', ')} ${left.length === 1 ? 'is' : 'are'} not named in the story's own reports`] : [];
+    }));
+  return why;
+}
+
 /* What is wrong with the short line for a Reel's cover (story.coverLine,
    told.mjs --cover): a headline is written for a page, and at the size of a
    thumb on the channel's page nine words are read and twenty are not. Ours,

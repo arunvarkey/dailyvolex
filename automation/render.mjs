@@ -95,6 +95,9 @@ export async function renderUrl(url, index, { quality = JPEG_QUALITY } = {}) {
       await new Promise(r => setTimeout(r, 200));
     }
     if (!ready) throw new Error('the page never became ready to capture');
+    // The page drawn is the page asked for (lib/cdp.mjs, launchChrome: a card once came from another job's).
+    const at = await page.evaluate('location.href');
+    if (at !== new URL(url).href) throw new Error(`the page open is not the one asked for: ${String(at).slice(0, 160)}`);
 
     const type = quality ? `'image/jpeg', ${quality}` : `'image/png'`;
     const dataUrl = await page.evaluate(`document.getElementById('cv').toDataURL(${type})`);

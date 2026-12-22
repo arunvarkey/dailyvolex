@@ -44,7 +44,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES, nextLook, lookOf, passedLook, splitOf, isSplit } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -59,7 +59,8 @@ import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
 import { clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
-  FIVE_FORM, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
+  FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
+import { groupOf } from './lib/timing.mjs';
 import { reportFor } from './reports.mjs';
 import { coverTitle, coverOf, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
 
@@ -91,16 +92,18 @@ const NET = process.env.DV_NET === '1';
 const TRIED = [];
 const say = (...a) => console.log(...a);
 
-/* How many moving Reels a day's lists have already. */
-async function madeOn(day) {
-  let n = 0, names = [];
-  try { names = await readdir(join(ROOT, 'data/editions')); } catch { return 0; }
+/* How many Reels of a kind a day's lists have already, by group of desks. */
+async function madeOn(day, is = isMoving) {
+  const n = { india: 0, world: 0, other: 0 };
+  let names = [];
+  try { names = await readdir(join(ROOT, 'data/editions')); } catch { return n; }
   for (const id of names.filter(x => x.startsWith(day))) {
     const e = await readJson(join(ROOT, 'data/editions', id, 'edition.json'), null);
-    for (const s of e?.sections || []) n += (s.posts || []).filter(isMoving).length;
+    for (const s of e?.sections || []) n[groupOf(s.id)] += (s.posts || []).filter(is).length;
   }
   return n;
 }
+const sum = n => Object.values(n).reduce((a, b) => a + b, 0);
 
 /* A list new enough to be given new Reels: built or topped up in the last
    eight hours. On 2026-12-20 at four in the morning the job, looking at
@@ -169,7 +172,6 @@ export const newWanted = (edition, now, regular = null) =>
 export async function plan(now = Date.now()) {
   const { held, posted } = await records();
   const off = [], make = [];
-  const room = {};
   const today = await readJson(join(ROOT, 'data/today.json'), {});
   const shown = new Set([today?.regular?.id, ...(today?.breaking || []).map(b => b?.id)].filter(Boolean));
   for (const id of await lists(now)) {
@@ -183,24 +185,31 @@ export async function plan(now = Date.now()) {
   // The list the app shows first.
   make.sort((a, b) => Number(!!b.shown) - Number(!!a.shown));
   for (const m of make) delete m.shown;
+  // New ones: the day's lists together, each group of desks in its turn (lib/motion.mjs, inTurn).
+  const wanted = {};
   for (const id of await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
     // New Reels for new lists: yesterday's are looked at to be put right, not to be added to.
     if (!newWanted(edition, now, today?.regular?.id)) continue;
-    const day = id.slice(0, 10);
-    if (room[day] == null) room[day] = MOST_PER_DAY - await madeOn(day);
-    for (const c of candidates(edition, { room: room[day], voice: VOICE, told: true, others: true, now })) {
+    (wanted[id.slice(0, 10)] ??= []).push(...candidates(edition, { voice: VOICE, told: true, others: true, now, most: Infinity, room: Infinity })
+      .map(c => ({ ...c, edition: id })));
+  }
+  for (const [day, list] of Object.entries(wanted)) {
+    const made = await madeOn(day), room = MOST_PER_DAY - sum(made);
+    list.sort((a, b) => a.rank - b.rank);
+    // A breaking story does not wait for its desk's turn.
+    const now1 = list.filter(c => c.rank < 0), rest = list.filter(c => c.rank >= 0);
+    for (const c of now1) made[groupOf(c.section)]++;
+    for (const c of [...now1, ...inTurn(rest, made)].slice(0, Math.max(0, room))) {
       if (make.length >= MOST_PER_RUN) break;
-      make.push({ edition: id, post: c.post });
-      room[day]--;
+      make.push({ edition: c.edition, post: c.post });
     }
   }
   /* The 5 Ws (lib/explain.mjs): each written by whoever read the story
      (automation/fivew.mjs), so each is made — today's and yesterday's
      lists, FIVE_PER_DAY a day — after the moving Reels of the run. */
-  const fives = [];
-  const fiveRoom = {};
+  const fives = [], asked = {};
   for (const id of await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
@@ -208,24 +217,14 @@ export async function plan(now = Date.now()) {
       if (s.off) off.push({ edition: id, id: s.id });
       else fives.push({ edition: id, post: s.of, kind: 'five', again: true });
     }
-    const day = id.slice(0, 10);
-    if (fiveRoom[day] == null) fiveRoom[day] = FIVE_PER_DAY - await fivesOn(day);
-    for (const c of fiveCandidates(edition, { room: fiveRoom[day] })) {
-      fives.push({ edition: id, post: c.post, kind: 'five' });
-      fiveRoom[day]--;
-    }
+    (asked[id.slice(0, 10)] ??= []).push(...fiveCandidates(edition, { room: Infinity }).map(c => ({ ...c, edition: id })));
+  }
+  for (const [day, list] of Object.entries(asked)) {
+    const made = await madeOn(day, isFive);
+    for (const c of inTurn(list, made, FIVE_SHARE).slice(0, Math.max(0, FIVE_PER_DAY - sum(made))))
+      fives.push({ edition: c.edition, post: c.post, kind: 'five' });
   }
   return { off, make: [...make.slice(0, MOST_PER_RUN), ...fives.slice(0, 2)] };
-}
-
-async function fivesOn(day) {
-  let n = 0, names = [];
-  try { names = await readdir(join(ROOT, 'data/editions')); } catch { return 0; }
-  for (const id of names.filter(x => x.startsWith(day))) {
-    const e = await readJson(join(ROOT, 'data/editions', id, 'edition.json'), null);
-    for (const s of e?.sections || []) n += (s.posts || []).filter(isFive).length;
-  }
-  return n;
 }
 
 /* ---- the pictures ---- */

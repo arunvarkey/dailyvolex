@@ -23,6 +23,7 @@
  * (automation/motion-frame.html) and scores it (lib/score.mjs).
  */
 
+import { groupOf } from './timing.mjs';
 import { detailLinesOf, moreLinesOf } from './compose.mjs';
 
 export const BEAT = 0.6;               // 100 beats a minute: every cut, pop and caption lands on it
@@ -34,7 +35,24 @@ export const END_BEATS = 4;            // "Send this to someone · Follow"
 // ten a day, every story read with its own line and photograph, the biggest first.
 // The owner, 2026-12-22: "Need to make more reels" — sixteen a day, five a run (was ten and four).
 export const MOST_PER_RUN = 5;         // a run of the Moving Reels job
-export const MOST_PER_DAY = 16;
+/* Twice what is posted (timing.mjs, SIX), so that the owner chooses — and in
+   the day's own shares: made in list order, India's desk came first and took
+   the run, and of 23 Reels posted in a week 12 were India's and 6 the world's
+   (the owner, 2026-12-22: "how many reels for international"). */
+export const MOST_PER_DAY = 12;
+export const REEL_SHARE = { india: 6, world: 4, other: 2 };
+/* `list` ({section}, best first) in the order to make them: each time the group
+   furthest behind its share, by what is `made` already ({india: 3, …}). Pure. */
+export function inTurn(list, made = {}, share = REEL_SHARE) {
+  const n = { india: 0, world: 0, other: 0, ...made }, left = [...list], out = [];
+  while (left.length) {
+    const groups = [...new Set(left.map(x => groupOf(x.section)))].sort((a, b) => n[a] / share[a] - n[b] / share[b]);
+    const k = left.findIndex(x => groupOf(x.section) === groups[0]);
+    n[groups[0]]++;
+    out.push(...left.splice(k, 1));
+  }
+  return out;
+}
 export const BIG = ['lead', 'significant', 'notable'];
 
 const r3 = x => Math.round(x * 1000) / 1000;
@@ -487,7 +505,7 @@ export const isMoving = p => p?.kind === 'video' && !!p.motion;
    and not made waits TRIED_HOURS before it is tried again. */
 export const TRIED_HOURS = 12;
 export const bareOf = story => !!story && (story.noPhoto || !story.photo);
-export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = false, others = false, now = Date.now() } = {}) {
+export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = false, others = false, now = Date.now(), most = MOST_PER_RUN } = {}) {
   const out = [], tier = { lead: 0, significant: 1, notable: 2 };
   const breaking = edition?.kind === 'breaking';
   for (const sec of edition?.sections || []) {
@@ -503,7 +521,7 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = 
       out.push({ section: sec.id, post: post.id, story, rank: (breaking ? -1 : tier[story.tier]) + (bareOf(story) ? 10 : 0) });
     }
   }
-  return out.sort((a, b) => a.rank - b.rank).slice(0, Math.max(0, Math.min(MOST_PER_RUN, room)));
+  return out.sort((a, b) => a.rank - b.rank).slice(0, Math.max(0, Math.min(most, room)));
 }
 
 /* The moving Reels that are no longer right: their story was taken off or

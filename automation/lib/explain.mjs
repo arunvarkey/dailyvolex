@@ -36,7 +36,8 @@ export const INTRO = "Let's take it one question at a time.";
 export const CLOSE = "That's the story in five questions. Follow Daily Volex for more.";
 export const FIVE_MOST_WORDS = 260, FIVE_LEAST_WORDS = 90, PART_MOST = 3, CHIPS_MOST = 4;
 export const CHIP_MOST = 48, CHIP_LEAST = 3, HOOK_MOST = 100, HOOK_LEAST = 20;
-export const MOST_PER_DAY = 6;           // five-W Reels a day, across the lists (the owner, 2026-12-22: "Need to make more reels")
+export const MOST_PER_DAY = 4;           // five-W Reels a day, across the lists: one is posted each evening (timing.mjs, SIX), so there is a choice
+export const FIVE_SHARE = { india: 2, world: 2, other: 1 };   // "India one day, the world the next"
 export const FIVE_FORM = 2;              // made again when the form changes
 // 2 changed the map only (no dot where we do not know the place): one without a map stands as it is.
 const formOver = (made, five) => (made || 0) !== FIVE_FORM && !(made === 1 && !five?.place);

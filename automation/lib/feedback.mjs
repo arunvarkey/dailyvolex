@@ -173,3 +173,25 @@ export function receipt(entry) {
     + '\n\nIt is read before the next news is made, and what was done about it will show under the post in the app.'
     + ' Nothing was posted or changed by this.';
 }
+
+/* What the reading still owes the lists the app shows, one line each — printed
+   with what is waiting, because that is asked every hour: cards under a
+   newsroom's headline, posts without our line, Reels nobody has looked at,
+   and the shares of the day's six (lib/timing.mjs). Pure. */
+export function owed(editions = []) {
+  const out = [];
+  for (const e of editions) {
+    if (!e || ['correction', 'roundup'].includes(e.kind) || e.own) continue;
+    const bare = [], unsaid = [], unseen = [], ready = { india: 0, world: 0, other: 0 };
+    for (const s of e.sections || []) for (const p of s.posts || []) {
+      const st = (s.stories || []).find(x => (x.display || x.headline) === p.story);
+      if (p.kind === 'carousel' && st && !st.withdrawn) { if (!st.ownHeadline) bare.push(p.id); if (!st.ours) unsaid.push(p.id); }
+      if (p.kind === 'video' && (p.motion || p.explain)) { if (p.checked) ready[s.id === 'india' || s.id === 'world' ? s.id : 'other']++; else unseen.push(p.id); }
+    }
+    if (bare.length) out.push(`${e.id}: under a newsroom’s headline (headline.mjs --say): ${bare.join(', ')}`);
+    if (unsaid.length) out.push(`${e.id}: without our line (ours.mjs --line; then told.mjs --say … --cover …): ${unsaid.join(', ')}`);
+    if (unseen.length) out.push(`${e.id}: Reels not looked at, one frame a second (motion.mjs --checked --reels …, or --drop): ${unseen.join(', ')}`);
+    if (e.kind === 'daily' || !e.kind) out.push(`${e.id}: Reels ready for the six (3 India, 2 world, 1 other a day): India ${ready.india}, world ${ready.world}, other ${ready.other}`);
+  }
+  return out;
+}

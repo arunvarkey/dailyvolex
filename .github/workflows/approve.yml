@@ -184,10 +184,9 @@ jobs:
             console.log('labels=' + p.labels);
           " >> "$GITHUB_OUTPUT"
 
-      # When. Decided by automation/lib/timing.mjs: one post an hour, through
-      # the day in India; at night it waits for seven; a second batch goes in
-      # between the first; `now`, a breaking story and a correction never
-      # wait.
+      # When. Decided by automation/lib/timing.mjs: the next free of six places
+      # in India's day; past six, the next day's; `now`, a breaking story and a
+      # correction never wait.
       #
       # The times are written to data/held/ so the app can say them, the next
       # approval keeps clear of them, and the turns that post can each say
@@ -456,8 +455,11 @@ jobs:
             --ledger work/ledger-now.json \
             --out work/schedule.json
 
+      # `later`: the post is further off than one turn may wait. This one waits
+      # what it can and ends; it takes nothing and posts nothing, and the next
+      # turn looks again (automation/lib/held.mjs, turnsFor).
       - name: Wait for the time it was given
-        if: steps.due.outputs.go == 'yes'
+        if: steps.due.outputs.go == 'yes' || steps.due.outputs.go == 'later'
         run: node automation/dv.mjs until --schedule work/schedule.json
 
       # The moment before it is sent, on main, before the secrets are read:

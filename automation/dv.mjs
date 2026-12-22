@@ -38,8 +38,8 @@ import { approvalIssue, warningsFor, superseded, openOfferFor, breakingOffers, o
 import { plan } from './lib/plan.mjs';
 import { whatToAskAgain } from './lib/askagain.mjs';
 import { record } from './lib/ledger.mjs';
-import { decide, sayWhen, indiaClock, GAP_MINUTES } from './lib/timing.mjs';
-import { entryFor, takenTimes, indexOf, isStale, next, claim, settled } from './lib/held.mjs';
+import { decide, sayWhen, indiaClock, indiaMidnight, GAP_MINUTES } from './lib/timing.mjs';
+import { entryFor, takenTimes, indexOf, isStale, next, claim, settled, turnsFor, TURN_MS } from './lib/held.mjs';
 import { sleepUntil } from './lib/wait.mjs';
 import { roundupCatchUp } from './lib/roundup.mjs';
 import { readFeed, fillIn, FEED } from './lib/readmore.mjs';
@@ -263,8 +263,8 @@ async function cmdPrune() {
 
 /* ── Holding an approval until its time ───────────────────────────
  *
- * An approval is "post this at its time" — one post an hour, through the
- * day in India — unless it says `now`. lib/timing.mjs decides the times;
+ * An approval is "post this at its time" — the next free of six a day, in
+ * India's day — unless it says `now`. lib/timing.mjs decides the times;
  * these commands are how the run that the owner's approval started carries
  * them out, one post a turn:
  *
@@ -318,7 +318,7 @@ async function cmdHold() {
   const stories = decided.posts.filter(p => p.kind !== 'reel');
   const ledger = await readJson(join(ROOT, 'data/ledger.json'), { posted: [] });
   const taken = takenTimes(await heldEntries(), ledger.posted || [],
-    { now, gapMinutes: GAP_MINUTES, except: run });
+    { now, gapMinutes: GAP_MINUTES, except: run, since: indiaMidnight(now) });
   const times = decide(stories.map(p => p.id),
     { now, kind: edition.kind, rightNow: !!decided.now, evening: !!decided.evening, taken });
   const dueOf = new Map(times.map(t => [t.id, t.due]));
@@ -356,7 +356,9 @@ async function cmdHold() {
     : sayWhen(new Date(first), now) + (several ? `, the last at ${indiaClock(new Date(finalDue))}` : '');
   await write(arg('out', 'work/when.json'), { held, posts, first: new Date(first).toISOString(), say });
   // One turn a story. A list, because that is what a workflow can count.
-  const turns = JSON.stringify(stories.map((_, i) => i + 1));
+  // More where a post is further off than one turn can wait (lib/held.mjs).
+  const dues = posts.filter(p => stories.some(st => st.id === p.id)).map(p => p.due);
+  const turns = JSON.stringify(Array.from({ length: turnsFor(dues, now + (wait1 + wait2) * 1000) }, (_, i) => i + 1));
   await output({ go: held ? 'held' : 'now', wait1, wait2, say, turns });
   console.log(held ? `held: goes out at ${say}` : 'not held: goes out now');
 }
@@ -375,6 +377,15 @@ async function cmdDue() {
     plan: decided, entry: entry && String(entry.run) === String(run) ? entry : null,
     edition: edition.id, ledgerRows: ledger.posted || [],
   });
+  /* Further off than this turn can wait: it waits what it can and ends, having
+     taken nothing, and the next turn looks again. */
+  const now = Date.now();
+  if (n.go && Date.parse(n.due) - now > TURN_MS + 5 * 60000) {
+    await write(arg('out', 'work/schedule.json'), { posts: [{ id: n.post, due: new Date(now + TURN_MS).toISOString() }] });
+    await output({ go: 'later', reason: `${n.post} goes out at ${indiaClock(n.due)} IST; the next turn waits for it`, post: '', label: '', left: n.left ?? 0 });
+    console.log(`not yet — ${n.post} is for ${indiaClock(n.due)} IST: this turn waits ${TURN_MS / 3600000} hours and hands over`);
+    return;
+  }
   if (n.go) {
     // The plan the publisher reads is this turn's post and nothing else.
     // What the whole approval was is kept beside it, for the issue.
