@@ -182,7 +182,7 @@ export function reportOf(story) {
    none that guesses ("would have", "could have").
    Five sentences and about 110 words at most — some forty seconds, said one
    sentence at a time with a presenter's breath between (PAUSE). Pure. */
-export const PAUSE = 0.45, MOST_WORDS = 110, MOST_PARTS = 5;
+export const PAUSE = 0.6, MOST_WORDS = 110, MOST_PARTS = 5;
 export function narrationOf(story) {
   /* The story told as a story (the owner, 2026-12-20: "i want the story to
      have a narrative style"): our own telling, written when the story is
@@ -261,8 +261,8 @@ export function timeline(story) {
 export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
 export const SIGN_OFF = 'Follow Daily Volex for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in
-export const HOOK_AT = 0.12, HOOK_REST = 0.2;             // a Reel with a hook speaks at once
-export const FORM = 10;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
+export const HOOK_AT = 0.12, HOOK_REST = 0.2, HOOK_PAUSE = 0.75;             // a Reel with a hook speaks at once
+export const FORM = 11;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
 export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1 }) {
   const hooked = !!story?.hook && !!parts && parts.length > 1;
   const nums = hooked ? [] : hookOf(story);
@@ -273,7 +273,7 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
   const captions = [], partsAt = [];
   let t = lineAt;
   said.forEach((part, k) => {
-    if (k) t += PAUSE;
+    if (k) t += k === 1 && hooked ? HOOK_PAUSE : PAUSE;   // the hook is left to land
     partsAt.push(r3(t));
     const ps = pieces(part.text);
     const n = ps.reduce((a, p) => a + p.length, 0);

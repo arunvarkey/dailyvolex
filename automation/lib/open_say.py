@@ -18,6 +18,7 @@ presenter's reference (<reference dir>/ref-presenter.wav, a voice Qwen3-TTS
 made from a description — no real person's), and a Reel's sentences are read
 whole and cut back out at their pauses, as the voice in use reads them.
 """
+import inspect
 import json
 import os
 import re
@@ -36,6 +37,10 @@ RATE = 24000
 # seventy words at a time the voice left whole phrases out: of the eight Reels
 # of 2026-12-22 at midday a listener heard under four-fifths of the words of
 # five, and under half of two; and a second take of the whole was no better.
+# Slower than the model's own pace: the owner, 2026-12-22, of the voice, that it
+# "doesn't leave enough time" and needs "better speech pacing, natural pauses".
+# It ran at 170 to 198 words a minute with its pauses; a presenter is near 150.
+SPEED = float(os.environ.get("DV_SPEED", "0.9"))
 RUN_WORDS = 36           # two or three sentences: long enough to flow, short enough to be said whole
 TAKES, GOOD = 4, 0.93
 COUNTING = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
@@ -82,6 +87,10 @@ def well_said(text, heard):
     if not said:
         return 1.0
     hits = sum(x is not None for x in matched(said, got))
+    # A question asked in one word is not lost among the rest: "Who?" left out is a take to say again.
+    asks = [counts(words_of(q)) for q in re.findall(r"(?:^|(?<=[.?!])\s+)((?:\S+\s){0,3}\S+\?)", text)]
+    if any(q and len(q) <= 4 and not all(any(same(w, g) for g in got) for w in q) for q in asks):
+        return min(0.8, hits / len(said))
     return hits / len(said) - 0.5 * max(0, len(got) - len(said)) / len(said)
 
 
@@ -151,10 +160,11 @@ def speaker(engine, ref):
         from faster_whisper import WhisperModel
         heard = " ".join(s.text.strip() for s in WhisperModel("base.en", device="cpu", compute_type="int8").transcribe(load(ref, 16000))[0])
         prompt = "You are a helpful assistant.<|endofprompt|>" + heard
+        pace = {"speed": SPEED} if "speed" in inspect.signature(m.inference_zero_shot).parameters else {}
 
         def say(text, take=0):
             torch.manual_seed(seed + 101 * take)
-            parts = [j["tts_speech"].squeeze().cpu().numpy() for j in m.inference_zero_shot(text, prompt, ref, stream=False)]
+            parts = [j["tts_speech"].squeeze().cpu().numpy() for j in m.inference_zero_shot(text, prompt, ref, stream=False, **pace)]
             x = np.concatenate(parts).astype(np.float32)
             return resample(x, m.sample_rate)
         return say

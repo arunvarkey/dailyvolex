@@ -29,7 +29,12 @@ import { whyNotOurs, storyText, STARTERS } from './ours.mjs';
 import { pieces, alignWords, badlySaid, HEARD_TRIES } from './motion.mjs';
 
 export const WS = ['who', 'what', 'when', 'why', 'now'];
-/* The questions are on the paper and not in the voice. It asked each one, after
+/* Asked, and then a pause: the owner, 2026-12-22, of the voice: it says "Who…"
+   and "doesn't leave enough time". So each question is a line of its own,
+   with GAP_ASK after it to be thought about, and a longer rest before the
+   next. For an hour that day the voice did not ask them at all: */
+export const ASK = { who: 'Who?', what: 'What happened?', when: 'When and where?', why: 'Why?', now: 'And now?' };
+/* The questions were on the paper and not in the voice. It asked each one, after
    "Let's take it one question at a time", and every line was a recording by
    itself, so the tone began again at each: the owner, 2026-12-22, "the audio
    again is a big problem for 5 w its really bad we dont have a hook". Now it
@@ -45,8 +50,9 @@ export const FIVE_SHARE = { india: 2, world: 2, other: 1 };   // "India one day,
    script written for the form before answers questions the voice no longer
    asks ("Payton Gendron, 23, who killed…"), so it is no script for this one:
    its Reel is taken off, and is made again once it has been written again. */
-export const FIVE_FORM = 3;
-export const forNow = five => !!five && five.form === FIVE_FORM;
+// 4: the same scripts, the questions asked and a pause left after each, and the voice slower.
+export const FIVE_FORM = 4;
+export const forNow = five => !!five && five.form >= 3;
 
 const flat = s => String(s || '').normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 const figures = s => (flat(s).match(/\d[\d,]*(?:\.\d+)?/g) || []).map(n => n.replace(/,/g, ''));
@@ -178,7 +184,10 @@ export function countIn(n, text) {
 /* The lines the voice says, in order, each with the part it belongs to. */
 export function linesOf(five) {
   const out = [{ part: 'intro', text: flat(five.hook) }];
-  for (const p of five.parts || []) (p.say || []).map(flat).filter(Boolean).forEach(s => out.push({ part: p.w, text: s }));
+  for (const p of five.parts || []) {
+    const say = (p.say || []).map(flat).filter(Boolean);
+    if (say.length) out.push({ part: p.w, text: ASK[p.w], ask: true }, ...say.map(s => ({ part: p.w, text: s })));
+  }
   out.push({ part: 'end', text: CLOSE });
   return out;
 }
@@ -191,13 +200,13 @@ export const scriptOfFive = five => JSON.stringify({ hook: five?.hook, parts: fi
    `heard[i]` what a listener heard of it ([[word, start, end], …]) or null.
    Each part opens on its tag a moment before its question is asked; its
    labels land as their words are said, or else spread through it. Pure. */
-export const START = 0.12, GAP_LINE = 0.26, GAP_PART = 0.42, END_HOLD = 1.1;
+export const START = 0.12, GAP_LINE = 0.45, GAP_ASK = 0.6, GAP_PART = 0.8, END_HOLD = 1.1;
 export function explainTimeline(five, seconds, heard = []) {
   const lines = linesOf(five);
   const at = [], captions = [];
   let t = START;
   lines.forEach((l, i) => {
-    if (i) t += lines[i - 1].part === l.part ? GAP_LINE : GAP_PART;
+    if (i) t += lines[i - 1].part !== l.part ? GAP_PART : lines[i - 1].ask ? GAP_ASK : GAP_LINE;
     at.push(round(t));
     const ps = pieces(l.text), n = ps.reduce((a, p) => a + p.length, 0), secs = seconds[i] || 0.4 * n;
     const times = heard?.[i] ? alignWords(ps.flat(), heard[i], secs).times : null;

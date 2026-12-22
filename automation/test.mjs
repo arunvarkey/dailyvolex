@@ -10490,7 +10490,7 @@ ok('and the word above the headline follows the desk',
       ok('a story read whole is cut back into its sentences at its pauses, in runs of at most seventy words, each line known by its Reel',
         r.status === 0 && /^ok\n\[\[0\], \[1, 2\]\] \('2026-12-20-world-6', 2\) \(None, None\)/.test(r.stdout), r.stdout + r.stderr);
       const o = spawnSync('python3', [join(TEST_ROOT, 'automation/test_open_say.py')], { encoding: 'utf8', cwd: TEST_ROOT });
-      ok('the voice listens to each run and says it again until it is heard whole; runs are cut where the sentences were heard to meet', o.status === 0 && (o.stdout.match(/^PASS/gm) || []).length === 7, o.stdout + o.stderr);
+      ok('the voice listens to each run and says it again until it is heard whole; runs are cut where the sentences were heard to meet', o.status === 0 && (o.stdout.match(/^PASS/gm) || []).length === 8, o.stdout + o.stderr);
     } else console.log('SKIP  the voice\'s cutting, as numpy is not here');
   }
   /* 2026-12-20: "it still sounds like ai" — and a voice reading "Rs 92.5 cr" as it is printed is one reason. */
@@ -11170,8 +11170,9 @@ ok('and the word above the headline follows the desk',
   const tl = X.explainTimeline(good, secs, []);
   const who = tl.parts.find(p => p.w === 'who'), what = tl.parts.find(p => p.w === 'what');
   const killed = tl.chips.find(c => /killed/.test(c.text));
-  ok('the voice opens on the hook at once and tells the story straight through, the questions left on the paper; a part ends where the next begins; a label lands when its words are said',
-    lines[0].text === good.hook && lines[1].text === good.parts[0].say[0] && !lines.some(l => /^(?:Who|What happened|When and where|Why|And now)\?/.test(l.text)) && lines[lines.length - 1].text === X.CLOSE
+  ok('the voice opens on the hook at once; each question is asked and a pause left after it, a longer one before the next; a part ends where the next begins; a label lands when its words are said',
+    lines[0].text === good.hook && lines[1].text === 'Who?' && lines[1].ask && lines[2].text === good.parts[0].say[0] && lines.filter(l => l.ask).length === 5
+    && tl.voice[2] - tl.voice[1] - secs[1] > 0.55 && tl.voice[1] - tl.voice[0] - secs[0] > 0.7 && lines[lines.length - 1].text === X.CLOSE
     && tl.voice[0] < 0.2 && tl.total < 60
     && who.end === what.at && tl.parts[0].w === 'intro' && tl.parts[tl.parts.length - 1].w === 'end'
     && killed.at >= what.at && killed.at < what.end && tl.captions.every((c, i) => !i || c.at >= tl.captions[i - 1].at)

@@ -3215,6 +3215,15 @@ is built, tested when it is, and written up here when it lands.
     (`badlySaid`), and is made again, three times at most. The number is kept
     with the Reel (`heard`), as nobody here can listen to it.
 
+97. **Room to breathe (2026-12-22).** The owner, of the voice: it says
+    "Who…" and "doesn't leave enough time"; "better speech pacing, natural
+    pauses". Measured, it ran at 170 to 198 words a minute with its pauses; a
+    presenter is near 150. It speaks at nine-tenths of the model's pace now
+    (`SPEED`), rests 0.6 seconds between sentences and 0.75 after the hook, and
+    the 5 Ws ask each question aloud, leave 0.6 seconds for it, and rest 0.8
+    before the next. A question of a word or two that the listener does not
+    hear is a take to say again.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

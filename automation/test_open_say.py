@@ -35,6 +35,12 @@ check("a sentence left out, or said twice, is not well said",
       well_said(whole, heard[:11]) < 0.75 and well_said(whole, heard + heard[:8]) < 0.85)
 cuts = cuts_as_heard(x, RATE, TEXTS, heard)
 ends = [h[2] for h in heard if h[0].endswith(".")][:2]
+asked = "They left Niger last week. Who? The Mahamid are a minority."
+ax, aheard = spoken(asked.replace("Who?", "Who?.").split())
+aheard = [[w.replace("?.", "?"), a, b] for w, a, b in aheard]
+check("a one-word question left out is a take to say again; asked, it is cut with a pause each side",
+      well_said(asked, aheard) == 1.0 and well_said(asked, [h for h in aheard if h[0] != "Who?"]) <= 0.8
+      and len(cuts_as_heard(ax, RATE, ["They left Niger last week.", "Who?", "The Mahamid are a minority."], aheard)) == 2)
 check("each sentence is cut in the pause after its own last word", len(cuts) == 2 and all(0 <= c / RATE - e <= 0.26 for c, e in zip(cuts, ends)))
 check("a sentence not heard at all gives no cuts to trust", cuts_as_heard(x, RATE, TEXTS, heard[:5]) is None)
 said = []
