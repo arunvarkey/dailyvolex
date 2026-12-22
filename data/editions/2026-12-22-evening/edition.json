@@ -6072,7 +6072,7 @@
           "carriedFrom": "2026-12-22-midday world-11",
           "ask": "Is there an animal everyone knows where you live?",
           "moving": {
-            "at": "2026-12-22T16:38:26.697Z",
+            "at": "2026-12-22T18:43:55.169Z",
             "made": "world-7-moving"
           },
           "photoPassed": [
@@ -7813,36 +7813,38 @@
           "caption": "data/editions/2026-12-22-evening/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|The pelican that Mykonos made its mascot",
-          "drawn": "2026-12-22T16:38:26.697Z",
-          "seconds": 27,
+          "drawn": "2026-12-22T18:43:55.169Z",
+          "seconds": 31,
           "motion": {
-            "made": "2026-12-22T16:38:26.697Z",
+            "made": "2026-12-22T18:43:55.169Z",
             "script": "Mykonos has kept a pelican as its mascot for 70 years, ever since a local fisherman rescued the first one, Petros, from the sea.",
             "headline": "A pelican has been this Greek island’s mascot for 70 years",
             "figures": [
               "70"
             ],
             "voice": "cosyvoice3",
-            "form": 12,
+            "form": 13,
             "better": [
-              "Bigger pictures: they fill nearly half the screen, a third more than before",
-              "Shorter: under 30 seconds, where they ran to 40",
-              "Bigger words, and only the word that matters is in colour",
-              "A new shot every two to three seconds, each landing with a snap",
-              "It ends on a question about this story, or on our name where people were hurt"
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 3.89,
-              "wpm": 149,
+              "shot": 4.01,
+              "wpm": 152,
               "sharp": 1200,
-              "asks": 2
+              "asks": 2,
+              "again": 0,
+              "blank": 0
             },
             "hook": "Why has a Greek island kept a pelican for 70 years?",
-            "heard": 0.9681818181818183,
-            "look": "paper",
+            "heard": 0.987012987012987,
+            "look": "frame",
             "mood": "hope",
             "music": "news bed, light",
-            "narration": "Why has a Greek island kept a pelican for 70 years? A fisherman on Mykonos rescued two young pelicans from the sea. Only one survived, and it was named Petros. The bird soon became part of island life. Others have carried the name since, one after another. The Petros of today stands waist-high, with an enormous beak.",
+            "narration": "Why has a Greek island kept a pelican for 70 years? A fisherman on Mykonos rescued two young pelicans from the sea. Only one survived, and people named him Petros. He became part of island life. Then the tourists came, and the pelican became the face of the island. When he died, another took his name, and then another. This year the island is celebrating 70 years of Petros.",
             "pictures": [
               {
                 "url": "https://cassette.sphdigital.com.sg/image/straitstimes/6bfd8b6ceeacf9b27006000aeb267ad826b026a43ef8784c9abb2a2099c35f71?t=og",
@@ -7875,8 +7877,9 @@
                 "middle": "7569899383336cc0"
               }
             ],
-            "tries": 2
-          }
+            "tries": 1
+          },
+          "checked": null
         },
         {
           "kind": "carousel",
@@ -9905,6 +9908,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T18:31:55.882Z",
+  "revisedAt": "2026-12-22T18:43:55.169Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
