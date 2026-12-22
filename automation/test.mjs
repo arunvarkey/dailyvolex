@@ -10723,11 +10723,14 @@ ok('and the word above the headline follows the desk',
     ok('pictures laid side by side are seen by a soft join too, if it runs the whole height; a picture of the day is not', MO.isSplit({ score: 6, strong: 1 }) && MO.isSplit({ score: 13, strong: 0.95 })
       && !MO.isSplit({ score: 21.6, strong: 0.65 }) && !MO.isSplit({ score: 13.8, strong: 0.52 }) && !MO.isSplit({ score: 4.5, strong: 1 }) && !MO.isSplit(null));
     ok('a Reel whose pictures change keeps its voice: the same words, voice and music, and nothing else', await (async () => {
-      const { sameVoice, VOICE_FILE } = await import('./motion.mjs');
-      const kept = { voice: 'v', told: ['One.', 'Two.'], variant: 'standard', open: 0, close: 1.6, parts: [{ seconds: 1, times: [0] }, { seconds: 2 }], heard: 0.98 };
+      const { sameVoice, VOICE_FILE, PACE, QUICKER } = await import('./motion.mjs');
+      const kept = { voice: 'v', pace: PACE, told: ['One.', 'Two.'], variant: 'standard', open: 0, close: 1.6, parts: [{ seconds: 1, times: [0] }, { seconds: 2 }], heard: 0.98 };
       const is = (o, k = kept) => sameVoice(k, { told: ['One.', 'Two.'], voice: 'v', variant: 'standard', ...o });
       const code = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
       return VOICE_FILE === 'moving-voice.json' && is({}) && !is({ told: ['One.', 'Three.'] }) && !is({ voice: 'w' }) && !is({ variant: 'urgent' }) && !is({}, null)
+        // "a bit faster" (the owner, 2026-12-22): one said at the slower pace is said again, and both sides of the voice agree on it.
+        && !is({}, { ...kept, pace: undefined }) && PACE === 1 && QUICKER > 1.05 && QUICKER < 1.15 && /DV_SPEED: String\(PACE\)/.test(code)
+        && /"DV_SPEED", "1\.0"/.test(readFileSync(join(TEST_ROOT, 'automation/lib/open_say.py'), 'utf8')) && BET.NEWSREADER === 164
         && !is({}, { ...kept, parts: [{ seconds: 1 }] }) && !is({}, { ...kept, close: 0 })
         && /its telling changed while it was made/.test(code);
     })());

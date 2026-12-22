@@ -110,6 +110,8 @@ is drawn, the words must hold somebody who has never heard of the story.
 - Our own headline, our own line, our own telling. Every Reel opens on a hook.
 - Every picture is of this news: no AI, stock, logo, screenshot, watermark,
   rally, mugshot or old file picture. No picture twice in two posts.
-- The voice is slow and clear, like a newsreader: each question of a 5 Ws is
-  asked aloud and left a moment.
+- The voice is clear, like a newsreader, and a bit faster than it was ("i want
+  the person speaking to be a bit faster", 2026-12-22): near 164 words a minute
+  with its rests (`PACE`, motion.mjs). Each question of a 5 Ws is asked aloud
+  and left a moment.
 - Every Reel has a designed cover, on Instagram, Facebook and Threads alike.

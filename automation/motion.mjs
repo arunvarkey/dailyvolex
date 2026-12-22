@@ -81,6 +81,11 @@ const FPS = 30;
 // use it"), the same CLAT Reel made in it and in Chatterbox side by side. Before it,
 // "presenter-whole-feel": Chatterbox after the presenter's voice, read with more feeling ("Use L").
 export const VOICE = String(process.env.DV_VOICE || 'cosyvoice3').trim() || 'cosyvoice3';
+/* How fast it speaks, of the model's own pace (lib/open_say.py, SPEED). 0.9 from the
+   morning of 2026-12-22 ("better speech pacing, natural pauses"), 1 from that evening:
+   "i want the person speaking to be a bit faster". QUICKER is what a film made at the
+   slower pace is put up by, whole, so it need not be voiced again (--quicken). */
+export const PACE = 1, QUICKER = 1.11;
 const SOUND = 'news bed';      // what motion.music starts with: the channel's sound (lib/newsbed.mjs)
 const WORK = join(ROOT, 'work/motion');
 const MADE = join(WORK, 'made.json');
@@ -515,7 +520,7 @@ function sayAll(todo, env = {}) {
   const file = join(WORK, 'lines.json');
   return writeFile(file, JSON.stringify(todo)).then(() => {
     const [exe, ...rest] = cmd.split(/\s+/);
-    const said = spawnSync(exe, [...rest, file], { encoding: 'utf8', maxBuffer: 1 << 24, cwd: ROOT, env: { ...process.env, ...env } });
+    const said = spawnSync(exe, [...rest, file], { encoding: 'utf8', maxBuffer: 1 << 24, cwd: ROOT, env: { ...process.env, DV_SPEED: String(PACE), ...env } });
     // Killed for saying too much (maxBuffer), or never started: a status of null is no success.
     if (said.error) throw new Error(`the voice could not be had: ${said.error.message}`);
     if (said.status) throw new Error(`the voice could not be had: ${String(said.stderr).slice(-600)}`);
@@ -649,7 +654,7 @@ async function coverFor(chrome, port, { story, five = false, desk, pics }) {
    null when there is none, or its words or its voice are not these. */
 export const VOICE_FILE = 'moving-voice.json';
 export function sameVoice(kept, { told, voice, variant = null }) {
-  return !!kept && kept.voice === voice && JSON.stringify(kept.told) === JSON.stringify(told) && (!variant || kept.variant === variant)
+  return !!kept && kept.voice === voice && kept.pace === PACE && JSON.stringify(kept.told) === JSON.stringify(told) && (!variant || kept.variant === variant)
     && (kept.parts || []).length === told.length && kept.parts.every(p => p.seconds > 0) && kept.close > 0;
 }
 async function keptVoice(at, told, key, variant) {
@@ -721,11 +726,11 @@ async function makeAll(jobs, outDir) {
         await mkdir(dir.root, { recursive: true });
         const face = await coverFor(chrome, port, { story: r.story, desk, pics: r.pics });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio, first: face.bytes });
-        made.push({ coverKey: face.key, said: { voice: VOICE, told: r.told, variant, heard: r.heard ?? null, ...said },
+        made.push({ coverKey: face.key, said: { voice: VOICE, pace: PACE, told: r.told, variant, heard: r.heard ?? null, ...said },
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, form: FORM, better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
+                    voice: VOICE, pace: PACE, form: FORM, better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
@@ -789,7 +794,7 @@ async function makeFive(jobs, outDir) {
         made.push({ coverKey: face.key,
           kind: 'five', edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film, cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
-          explain: { script: scriptOfFive(r.five), voice: VOICE, form: FIVE_FORM, better: betterOf('five', FIVE_FORM), measured: measure('five', { tl, words: r.lines.map(l => l.text).join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), heard: r.heard ?? null, mood, music: `news bed, ${variant}`, hook: r.five.hook,
+          explain: { script: scriptOfFive(r.five), voice: VOICE, pace: PACE, form: FIVE_FORM, better: betterOf('five', FIVE_FORM), measured: measure('five', { tl, words: r.lines.map(l => l.text).join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), heard: r.heard ?? null, mood, music: `news bed, ${variant}`, hook: r.five.hook,
                      narration: r.lines.map(l => l.text).join(' '),
                      pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}) })) },
         });
@@ -1049,6 +1054,31 @@ async function besideTheLast(p) {
   if (row) try { before = (await load(ROOT, row.edition)).sections.flatMap(s => s.posts || []).find(x => x.id === row.post) || null; } catch {}
   return against(p, before);
 }
+/* A film made at the slower pace, put up to this one: the picture, the voice, the captions and
+   the music together, so nothing slips. The pitch is kept (atempo). Never one approved or posted.
+     node automation/motion.mjs --quicken --edition <id> --reels world-14-moving,… */
+async function quicken() {
+  const edition = await load(ROOT, arg('edition')), { held, posted } = await records();
+  for (const id of String(arg('reels') || '').split(',').filter(Boolean)) {
+    const p = edition.sections.flatMap(s => s.posts || []).find(x => x.id === id && (x.motion || x.explain));
+    if (!p) throw new Error(`there is no Reel ${id} in ${edition.id}`);
+    const m = p.motion || p.explain;
+    if (m.pace === PACE) { say(`${id}: is at this pace already`); continue; }
+    if (held.some(h => h.edition === edition.id && (h.posts || []).some(x => x.id === id)) || posted.some(r => r.edition === edition.id && r.post === id)) throw new Error(`${id} is approved or has gone out: it is left as it is`);
+    const film = join(ROOT, p.files[0]), out = join(ROOT, 'work', `${edition.id}-${id}-quick.mp4`);
+    await mkdir(dirname(out), { recursive: true });
+    ffOk(['-i', film, '-filter_complex', `[0:v]setpts=PTS/${QUICKER},fps=${FPS}[v];[0:a]atempo=${QUICKER}[a]`, '-map', '[v]', '-map', '[a]',
+      '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+      '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.1', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-g', String(FPS * 2),
+      '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-movflags', '+faststart', out]);
+    await copyFile(out, film);
+    await rm(join(dirname(film), VOICE_FILE), { force: true });   // its times are the slower ones'
+    p.seconds = Math.round(p.seconds / QUICKER); m.pace = PACE; p.drawn = new Date().toISOString();
+    if (m.measured) { if (m.measured.wpm) m.measured.wpm = Math.round(m.measured.wpm * QUICKER); if (m.measured.shot) m.measured.shot = +(m.measured.shot / QUICKER).toFixed(2); }
+    say(`${id}: ${p.seconds} s, ${m.measured?.wpm || '?'} words a minute`);
+  }
+  await saveInPlace(ROOT, edition);
+}
 const rowsOut = async () => (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
 async function checkedReels() {
   const edition = await load(ROOT, arg('edition'));
@@ -1107,6 +1137,7 @@ export async function main() {
   if (flag('attach-covers')) { await attachCovers(now); return; }
   if (flag('drop')) { await drop(); return; }
   if (flag('checked')) { await checkedReels(); return; }
+  if (flag('quicken')) { await quicken(); return; }
   if (arg('trial')) {
     // "<edition>:<post>" a moving Reel; "<edition>:<post>:5w" the 5 Ws.
     const jobs = arg('trial').split(',').filter(Boolean).map(x => { const [edition, post, kind] = x.split(':'); return { edition, post, ...(kind === '5w' ? { kind: 'five', trial: true } : {}) }; });

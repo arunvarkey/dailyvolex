@@ -3330,6 +3330,14 @@ is built, tested when it is, and written up here when it lands.
     up may have its Reel told better, unstamped, so the cards still go out.
     Five Reels passed that evening were told again; one stood as it was.
 
+105. **A bit faster (2026-12-22).** "i want the person speaking to be a bit
+    faster", the evening of the day it was slowed for want of room to breathe.
+    The rests stay; the speaking is at the model's own pace again (`PACE`,
+    handed to open_say.py as DV_SPEED), about 164 words a minute with its
+    rests where it was 148, and the point a Reel is measured on moved with it
+    (`NEWSREADER`). A film made at the slower pace is put up whole, picture and
+    sound together, without being voiced again (`motion.mjs --quicken`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -125,7 +125,7 @@ export function scriptMarks(hook, narration, headline) {
     plain: r(words.filter(w => w.replace(/['’-]/g, '').length >= 10).length / Math.max(1, words.length)),
     fresh: open.length ? r(open.filter(w => head.has(w)).length / open.length) : 1, twice: r(again / Math.max(1, n)) };
 }
-export const NEWSREADER = 148;          // words a minute
+export const NEWSREADER = 164;          // words a minute with its rests; 148 until the owner's "a bit faster" (2026-12-22)
 const count = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const SIZES = { news: f => ({ ...(f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }),
   ...(f >= 13 ? { open: 1920, figure: 147, person: 1, blank: 0 } : { open: 1180, figure: f >= 12 ? 98 : 78, person: 0, blank: 0.35 }) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };

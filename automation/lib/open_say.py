@@ -40,7 +40,9 @@ RATE = 24000
 # Slower than the model's own pace: the owner, 2026-12-22, of the voice, that it
 # "doesn't leave enough time" and needs "better speech pacing, natural pauses".
 # It ran at 170 to 198 words a minute with its pauses; a presenter is near 150.
-SPEED = float(os.environ.get("DV_SPEED", "0.9"))
+# And at the model's own pace since the evening of that day, "i want the person
+# speaking to be a bit faster": the rests between sentences stay as they were.
+SPEED = float(os.environ.get("DV_SPEED", "1.0"))
 RUN_WORDS = 36           # two or three sentences: long enough to flow, short enough to be said whole
 TAKES, GOOD = 4, 0.93
 COUNTING = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
