@@ -459,7 +459,7 @@
             "Two people have been detained, and police are looking into how it happened."
           ],
           "moving": {
-            "at": "2026-12-22T13:48:52.574Z",
+            "at": "2026-12-22T14:50:57.787Z",
             "made": "india-1-moving"
           },
           "photoPassed": [
@@ -521,21 +521,34 @@
           "caption": "data/editions/2026-12-22-breaking-0901/caption-india-1-moving.txt",
           "alts": "",
           "coverKey": "1|Two shot dead in Ajmer court complex",
-          "drawn": "2026-12-22T13:48:52.574Z",
+          "drawn": "2026-12-22T14:50:57.787Z",
           "seconds": 30,
           "checked": null,
           "motion": {
-            "made": "2026-12-22T13:48:52.574Z",
+            "made": "2026-12-22T14:50:57.787Z",
             "script": "Two people were shot dead inside a court complex in Ajmer on Tuesday, and a lawyer was injured.",
             "headline": "Two killed in a shooting inside an Ajmer court complex",
             "figures": [
               "2"
             ],
             "voice": "cosyvoice3",
-            "form": 11,
+            "form": 12,
+            "better": [
+              "Bigger pictures: they fill nearly half the screen, a third more than before",
+              "Shorter: under 30 seconds, where they ran to 40",
+              "Bigger words, and only the word that matters is in colour",
+              "A new shot every two to three seconds, each landing with a snap",
+              "It ends on a question about this story, or on our name where people were hurt"
+            ],
+            "measured": {
+              "shot": 3.53,
+              "wpm": 157,
+              "sharp": 1200,
+              "asks": 2
+            },
             "hook": "Two people were shot dead inside a court on Tuesday.",
             "heard": 0.9558080808080808,
-            "look": "frame",
+            "look": "top",
             "mood": "justice",
             "music": "news bed, urgent",
             "narration": "Two people were shot dead inside a court on Tuesday. It happened at a court complex in Ajmer, in Rajasthan. One of the dead was Sanjay Meena, described as a history-sheeter. A lawyer was injured too, and was taken to Jawaharlal Nehru Hospital. The shooting set off panic among advocates and others in the court. Two people have been detained, and police are looking into how it happened.",
@@ -553,7 +566,7 @@
                 "middle": "cc84858d9993cece"
               }
             ],
-            "tries": 2
+            "tries": 3
           }
         }
       ]
@@ -563,6 +576,6 @@
     "Feeds that failed: gnews-sports: HTTP 429",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-22T13:48:52.574Z",
+  "revisedAt": "2026-12-22T14:50:57.787Z",
   "checkedAt": "2026-12-22T09:01:31.182Z"
 }
