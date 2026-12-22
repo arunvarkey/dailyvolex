@@ -2527,7 +2527,11 @@
           "theirHeadline": "LPG tanker with 5 Indian seafarers hit by projectile in Strait of Hormuz",
           "ownHeadline": true,
           "hook": "Five Indians were on this tanker when it was hit.",
-          "carriedFrom": "2026-12-22-midday india-21"
+          "carriedFrom": "2026-12-22-midday india-21",
+          "moving": {
+            "at": "2026-12-22T15:59:37.295Z",
+            "made": "india-15-moving"
+          }
         },
         {
           "headline": "Muslim World League Chief Al-Issa Calls For Global Solidarity, Collective Action To Tackle Shared Challenges",
@@ -3274,7 +3278,7 @@
             "Of 51,722 pilgrims in one count, 21,775 had booked on the spot."
           ],
           "moving": {
-            "at": "2026-12-22T15:31:52.050Z",
+            "at": "2026-12-22T15:59:37.295Z",
             "made": "india-21-moving"
           },
           "photoPassed": [
@@ -4013,11 +4017,11 @@
           "caption": "data/editions/2026-12-22-evening/caption-india-21-moving.txt",
           "alts": "",
           "coverKey": "1|No more spot booking at Sabarimala",
-          "drawn": "2026-12-22T15:31:52.050Z",
-          "seconds": 27,
+          "drawn": "2026-12-22T15:59:37.295Z",
+          "seconds": 28,
           "checked": null,
           "motion": {
-            "made": "2026-12-22T15:31:52.050Z",
+            "made": "2026-12-22T15:59:37.295Z",
             "script": "Kerala High Court has ordered spot booking at Sabarimala to stop from December 25, and pilgrims will need a virtual queue pass.",
             "headline": "Sabarimala stops spot booking from December 25 after High Court order",
             "figures": [],
@@ -4032,13 +4036,13 @@
             ],
             "measured": {
               "shot": 6.26,
-              "wpm": 127,
+              "wpm": 125,
               "sharp": 1200,
               "asks": 2
             },
             "hook": "From December 25, you cannot just turn up at Sabarimala.",
-            "heard": 0.89,
-            "look": "frame",
+            "heard": 0.8699999999999999,
+            "look": "paper",
             "mood": "justice",
             "music": "news bed, standard",
             "narration": "From December 25, you cannot just turn up at Sabarimala. Kerala High Court has ordered spot booking to stop from that day. Pilgrims will need a virtual queue pass instead, police say. The change is a big one. Of 51,722 pilgrims in one count, 21,775 had booked on the spot.",
@@ -4056,16 +4060,16 @@
                 "middle": "e8e8ea636aab4a71"
               },
               {
-                "url": "https://cdn.thelawadvice.com/website/news/0c9bc847-a5fa-4736-9d25-9b88745bebc4.png",
-                "pageUrl": "https://www.thelawadvice.com/news/kerala-high-court-directs-ban-on-sabarimala-spot-bookings-from-december-25",
-                "look": "449b9f179d6c0cc8",
-                "middle": "071e7b232fae4f14"
-              },
-              {
                 "url": "https://imagesvs.oneindia.com/img/2026/12/sabarimala8-33231797942046.jpg",
                 "pageUrl": "https://www.oneindia.com/india/sabarimala-darshan-kerala-high-court-bans-spot-bookings-from-december-25-sets-daily-limit-8296955.html",
                 "look": "2daf25cd1a189ace",
                 "middle": "4ec5e6a6bc343d8d"
+              },
+              {
+                "url": "https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NMAN0727044/web/image/sabarimala-kerala-high-co.1.4161520.webp",
+                "pageUrl": "https://www.keralakaumudi.com/en/kerala/general/kerala-high-court-sabarimala-spot-booking-1839819",
+                "look": "072626123660630b",
+                "middle": "076727b573e5a5ad"
               },
               {
                 "url": "https://th-i.thgim.com/public/incoming/d8obdz/article71842497.ece/alternates/LANDSCAPE_1200/80759_21_12_2026_17_30_17_1_BARRICAEDEVPR.JPEG",
@@ -4074,7 +4078,7 @@
                 "middle": "33ba08cc55e7ee80"
               }
             ],
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -4169,6 +4173,92 @@
                 "pageUrl": "https://www.independent.co.uk/bulletin/news/spacex-starship-entire-orbital-spacecraft-b3106939.html",
                 "look": "0327262727262727",
                 "middle": "0223232323032323"
+              }
+            ],
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-15-moving",
+          "of": "india-15",
+          "story": "Tanker with five Indian crew struck in the Strait of Hormuz, all safe",
+          "files": [
+            "data/editions/2026-12-22-evening/india/15/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-22-evening/india/15/moving-cover.jpg",
+          "poster": "data/editions/2026-12-22-evening/india/15/moving-cover.jpg",
+          "small": "data/editions/2026-12-22-evening/india/15/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-22-evening/caption-india-15-moving.txt",
+          "alts": "",
+          "coverKey": "1|Tanker with 5 Indian crew hit in Hormuz",
+          "drawn": "2026-12-22T15:59:37.295Z",
+          "seconds": 27,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-22T15:59:37.295Z",
+            "script": "Two tankers with Indians on board were struck by projectiles, one of them in the Strait of Hormuz, and all the crew are safe.",
+            "headline": "Tanker with five Indian crew struck in the Strait of Hormuz, all safe",
+            "figures": [
+              "5"
+            ],
+            "voice": "cosyvoice3",
+            "form": 12,
+            "better": [
+              "Bigger pictures: they fill nearly half the screen, a third more than before",
+              "Shorter: under 30 seconds, where they ran to 40",
+              "Bigger words, and only the word that matters is in colour",
+              "A new shot every two to three seconds, each landing with a snap",
+              "It ends on a question about this story, or on our name where people were hurt"
+            ],
+            "measured": {
+              "shot": 3.42,
+              "wpm": 167,
+              "sharp": 700,
+              "asks": 2
+            },
+            "hook": "Five Indians were on this tanker when it was hit.",
+            "heard": 0.9907407407407408,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "narration": "Five Indians were on this tanker when it was hit. It is an LPG tanker, and a projectile struck it in the Strait of Hormuz on December 21. Everyone on board is safe. But it was not the only one. A second tanker with Indians on board was struck too. And on Sunday a drone targeted a ship off Iraq, with 21 Indian seafarers on it.",
+            "pictures": [
+              {
+                "url": "https://media.ptcnews.tv/wp-content/uploads/2026/12/33b4ca623bc9775c1d47306e45753238_1280X720.webp",
+                "pageUrl": "https://www.ptcnews.tv/world-news/strait-of-hormuz-tanker-attack-indian-seafarers-safe-4433089",
+                "look": "1f1f532d31170f1f",
+                "middle": "3f5e15ae6c21071f"
+              },
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWRjNDgyY2EwLWZlMTItMTFmMS1iN2EyLTFkODBiNWVkMDQxMy5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/india/lpg-tanker-carrying-5-indians-struck-by-projectile-in-strait-of-hormuz-crew-safe/",
+                "look": "00000b2000000300",
+                "middle": "08008dc400000300"
+              },
+              {
+                "url": "https://digg.com/world-business/8lhoy7g9/opengraph-image?d05e320490a96d63",
+                "pageUrl": "https://digg.com/world-business/8lhoy7g9",
+                "look": "1d437179f0f0e8f0",
+                "middle": "3b8cecfce8f0cce9"
+              },
+              {
+                "url": "https://news24online.com/wp-content/uploads/2026/12/LPG.jpg-3.jpeg",
+                "pageUrl": "https://news24online.com/world/strait-of-hormuz-lpg-tanker-with-5-indians-on-board-hit-by-projectile-all-crew-members-safe/965196/",
+                "look": "76ae9c9cbcb8be87",
+                "middle": "7bf73e16de7c9793"
+              },
+              {
+                "url": "https://www.agniban.com/wp-content/uploads/2026/12/1-14.jpg",
+                "pageUrl": "https://www.agniban.com/attack-on-lpg-tanker-in-the-strait-of-hormuz-five-indians-on-board-safe/",
+                "look": "f8f0b1b1b0b4f0b0",
+                "middle": "b4b030b0322670f0"
+              },
+              {
+                "url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-72320,resizemode-75,msid-136944884/nri/latest-updates/lpg-tanker-mt-sheng-hai-long-with-five-indians-hit-by-projectile-in-strait-of-hormuz.jpg",
+                "pageUrl": "https://m.economictimes.com/nri/latest-updates/lpg-tanker-mt-sheng-hai-long-with-five-indians-hit-by-projectile-in-strait-of-hormuz/articleshow/136944884.cms",
+                "look": "17070f071b190649",
+                "middle": "170d0d071a19278d"
               }
             ],
             "tries": 1
@@ -8313,6 +8403,6 @@
     "7 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T15:33:08.899Z",
-  "revisedAt": "2026-12-22T15:57:40.639Z",
+  "revisedAt": "2026-12-22T15:59:37.295Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
