@@ -36,7 +36,7 @@ export const INTRO = "Let's take it one question at a time.";
 export const CLOSE = "That's the story in five questions. Follow Daily Volex for more.";
 export const FIVE_MOST_WORDS = 260, FIVE_LEAST_WORDS = 90, PART_MOST = 3, CHIPS_MOST = 4;
 export const CHIP_MOST = 48, CHIP_LEAST = 3, HOOK_MOST = 100, HOOK_LEAST = 20;
-export const MOST_PER_DAY = 3;           // five-W Reels a day, across the lists
+export const MOST_PER_DAY = 6;           // five-W Reels a day, across the lists (the owner, 2026-12-22: "Need to make more reels")
 export const FIVE_FORM = 1;              // made again when the form changes
 
 const flat = s => String(s || '').normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();

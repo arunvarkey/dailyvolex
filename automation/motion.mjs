@@ -43,7 +43,7 @@ import { tmpdir } from 'node:os';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate } from './lib/edition.mjs';
-import { candidates, stale, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
+import { candidates, stale, bareOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
   distinctPictures, samePhoto, passedOver, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES, nextLook, lookOf, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
@@ -86,6 +86,8 @@ const readJson = async (p, fallback) => { try { return JSON.parse(await readFile
 const ff = args => spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', ...args], { encoding: 'utf8', maxBuffer: 1 << 26 });
 const ffOk = args => { const r = ff(args); if (r.status) throw new Error(String(r.stderr || '').trim().slice(-300)); };
 const NET = process.env.DV_NET === '1';
+// The Reels tried and not made, for want of pictures: marked on their stories when the made ones are put in (attach).
+const TRIED = [];
 const say = (...a) => console.log(...a);
 
 /* How many moving Reels a day's lists have already. */
@@ -187,7 +189,7 @@ export async function plan(now = Date.now()) {
     if (!newWanted(edition, now, today?.regular?.id)) continue;
     const day = id.slice(0, 10);
     if (room[day] == null) room[day] = MOST_PER_DAY - await madeOn(day);
-    for (const c of candidates(edition, { room: room[day], voice: VOICE, told: true })) {
+    for (const c of candidates(edition, { room: room[day], voice: VOICE, told: true, others: true, now })) {
       if (make.length >= MOST_PER_RUN) break;
       make.push({ edition: id, post: c.post });
       room[day]--;
@@ -295,9 +297,11 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
       if (bytes >= 12_000 && normalise(raw, out)) own = out;
     } catch { /* the card's copy, below */ }
   }
-  own = own || pictureFor(story, post, join(dir, `${key}-0.jpg`));
-  if (!own) return [];
-  take(own, story.photo?.url || null, story.photo?.pageUrl || null);
+  // A story whose own picture was taken off has no card picture to fall back on — its first card is words.
+  const bare = bareOf(story);
+  own = own || (bare ? null : pictureFor(story, post, join(dir, `${key}-0.jpg`)));
+  if (!own && !(bare && NET)) return [];
+  if (own) take(own, story.photo?.url || null, story.photo?.pageUrl || null);
   if (!NET) return distinctPictures(found);
 
   // The other newsrooms'.
@@ -368,6 +372,8 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   }
   const kept = distinctPictures(found);
   say(`  pictures: ${kept.length} of the news's own`);
+  // With none of its own, two of the other newsrooms' at least, or no Reel: one picture nobody has checked is not enough.
+  if (!own && kept.length < 2) { say('  pictures: its own was taken off and fewer than two others were found — no Reel'); return []; }
 
   /* A few seconds of the video going round with the story (the owner,
      2026-12-20: "can we also add more pictures or videos"): a post on X a
@@ -583,7 +589,7 @@ async function makeAll(jobs, outDir) {
     const told = narrationOf(at.story);
     if (!told.length) { say(`  ${j.post}: nothing to tell`); continue; }
     const pics = await picturesFor(edition, at.story, at.post, key, { told, desk: at.section.id });
-    if (!pics.length) { say(`  ${j.post}: no picture to move`); continue; }
+    if (!pics.length) { say(`  ${j.post}: no picture to move`); TRIED.push({ edition: j.edition, post: j.post }); continue; }
     const view = { ...at.story, ours: told.join(' '), line: at.story.ours };
     ready.push({ ...j, ...at, edition, key, pics, view,
       open: edition.kind === 'breaking' ? join(WORK, `${key}-open.wav`) : null,
@@ -759,6 +765,13 @@ async function takeOff(now, { only = null } = {}) {
       const p = (edition.sections.find(x => x.id === s.section).posts || []).find(x => x.id === s.id);
       for (const f of [...(p?.files || []), p?.cover, p?.caption].filter(Boolean)) await rm(join(ROOT, f), { force: true });
       takeOffReel(edition, s.id); n++;
+      // One to be made again from other pictures: its story is free to have a new one.
+      if (s.again) {
+        const sec = edition.sections.find(x => x.id === s.section);
+        const carousel = (sec?.posts || []).find(x => x.id === s.of);
+        const story = carousel && (sec.stories || []).find(st => (st.display || st.headline) === carousel.story);
+        if (story) delete story.moving;
+      }
       say(`  ${id} ${s.id}: taken off — its story was taken off or lost its picture`);
     }
     edition.revisedAt = new Date(now).toISOString();
@@ -771,7 +784,18 @@ async function takeOff(now, { only = null } = {}) {
    its story again: still on offer, the same headline and line, none of its
    pictures passed over since, and its Reel not held or posted meanwhile. */
 async function attach(now) {
-  const made = (await readJson(MADE, { made: [] })).made || [];
+  const kept = await readJson(MADE, { made: [] });
+  const made = kept.made || [];
+  // A story tried and not made, for want of pictures, is not tried again for a while (lib/motion.mjs, TRIED_HOURS).
+  const triedOn = new Map();
+  for (const t of kept.tried || []) {
+    const edition = triedOn.get(t.edition) || await load(ROOT, t.edition).catch(() => null);
+    const at = edition && find(edition, t.post);
+    if (!at?.story) continue;
+    at.story.movingTried = new Date(now).toISOString();
+    triedOn.set(t.edition, edition);
+  }
+  for (const edition of triedOn.values()) await saveInPlace(ROOT, edition);
   const { held, posted } = await records();
   const off = await takeOff(now);
   const changed = new Map();
@@ -785,7 +809,7 @@ async function attach(now) {
     const edition = changed.get(m.edition) || await load(ROOT, m.edition).catch(() => null);
     const at = edition && find(edition, m.of);
     const story = at?.story, id = movingIdOf(m.of);
-    const why = !story || story.withdrawn || story.noPhoto || !story.photo ? 'its story is no longer on offer'
+    const why = !story || story.withdrawn ? 'its story is no longer on offer'
       : scriptOf(story) !== m.motion.script || (story.display || story.headline) !== m.motion.headline ? 'its line changed while it was made'
       : m.motion.pictures.some(p => passedOver(story, p.url, p.pageUrl)) ? 'a picture in it was passed over meanwhile'
       : posted.some(r => r.edition === m.edition && r.post === id) || held.some(e => e?.edition === m.edition && (e.posts || []).some(p => p.id === id)) ? 'its Reel is held or posted'
@@ -882,7 +906,7 @@ export async function main() {
     say(`${p.make.length} moving Reel(s) to make, ${p.off.length} to take off`);
     const out = r => ({ root: join(WORK, 'out', r.key), film: join(WORK, 'out', r.key, 'moving.mp4'), cover: join(WORK, 'out', r.key, 'moving-cover.jpg') });
     const made = [...await makeAll(p.make.filter(j => j.kind !== 'five'), out), ...await makeFive(p.make.filter(j => j.kind === 'five'), out)];
-    await writeFile(MADE, JSON.stringify({ made }, null, 1));
+    await writeFile(MADE, JSON.stringify({ made, tried: TRIED }, null, 1));
     say(`${made.length} made`);
     return;
   }

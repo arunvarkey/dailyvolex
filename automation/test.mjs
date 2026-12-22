@@ -10207,16 +10207,22 @@ ok('and the word above the headline follows the desk',
     { ...story, display: 'F', tier: 'lead', moving: { why: 'tried' } }, { ...story, display: 'G', tier: 'lead' }],
     [{ kind: 'video', id: 'india-7-moving', of: 'india-7', motion: {} }])] };
   /* 2026-12-20, "make reels from now on": every story read with its own photograph, the biggest first, ten a day. */
-  ok('the stories with a picture of their own get one, best first, four a run at most, none past the day\'s ten',
+  /* 2026-12-22, "Need to make more reels": sixteen a day, five a run; and a story whose own picture was
+     taken off after the ones with theirs, from the other newsrooms' pictures — not one tried in the last hours. */
+  ok('the stories with a picture of their own get one, best first, five a run at most, none past the day\'s sixteen; with `others`, one whose picture was taken off after them',
     JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2","india-1"]'
-    && MO.MOST_PER_RUN === 4 && MO.MOST_PER_DAY === 10
+    && MO.MOST_PER_RUN === 5 && MO.MOST_PER_DAY === 16
+    && JSON.stringify(MO.candidates(ed, { others: true }).map(c => c.post)) === '["india-3","india-2","india-1","india-5"]'
+    && MO.candidates({ ...ed, sections: [sec([{ ...story, display: 'E', tier: 'lead', photo: null, noPhoto: true, movingTried: new Date().toISOString() }])] }, { others: true }).length === 0
     && MO.candidates(ed, { room: 1 }).length === 1 && MO.candidates(ed, { room: 0 }).length === 0
     && MO.candidates({ ...ed, kind: 'breaking' }).map(c => c.post).includes('india-1'));
   const made = { kind: 'video', id: 'india-1-moving', of: 'india-1', motion: { script: story.ours, headline: 'A' } };
   const one = st => ({ id: 'E1', sections: [sec([st], [made])] });
-  ok('a moving Reel whose story was taken off or lost its picture is taken off; one whose line changed is made again; one gone out is left',
+  const usedOwn = { ...made, motion: { ...made.motion, pictures: [{ url: 'https://n/own.jpg' }] } };
+  ok('a moving Reel whose story was taken off is taken off; one whose story lost its picture keeps its Reel unless the Reel holds that picture — then it is taken off and made again from others; one whose line changed is made again; one gone out is left',
     MO.stale(one({ ...story, display: 'A', withdrawn: 'x' }))[0]?.off === true
-    && MO.stale(one({ ...story, display: 'A', photo: null, noPhoto: true }))[0]?.off === true
+    && MO.stale(one({ ...story, display: 'A', photo: null, noPhoto: true })).length === 0
+    && (() => { const r = MO.stale({ id: 'E1', sections: [sec([{ ...story, display: 'A', photo: null, noPhoto: true, photoPassed: ['https://n/own.jpg'] }], [usedOwn])] })[0]; return r?.off === true && r?.again === true; })()
     && MO.stale(one({ ...story, display: 'A', ours: 'A new line of ours.' }))[0]?.again === true
     && MO.stale(one({ ...story, display: 'A' })).length === 0
     && MO.stale(one({ ...story, display: 'A', withdrawn: 'x' }), { posted: [{ edition: 'E1', post: 'india-1-moving' }] }).length === 0);
@@ -10417,7 +10423,7 @@ ok('and the word above the headline follows the desk',
       ok('a new Reel is made only of a story given our own telling ("Senate reel is good make reels like this")',
         JSON.stringify(MO.candidates(ed, { voice: 'presenter', told: true }).map(c => c.post)) === '["world-2"]'
         && MO.candidates(ed, { voice: 'presenter' }).length === 2
-        && /candidates\(edition, \{ room: room\[day\], voice: VOICE, told: true \}\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+        && /candidates\(edition, \{ room: room\[day\], voice: VOICE, told: true, others: true, now \}\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
     }
     ok('the voice tells our telling where there is one, and the lines as before where there is none',
       JSON.stringify(MO.narrationOf({ ...senate, told })) === JSON.stringify(told)

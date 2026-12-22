@@ -3028,6 +3028,25 @@ is built, tested when it is, and written up here when it lands.
     of 21 December, two newsrooms' reports, eight killed, the cause not yet
     established — said so, as the reports say it.
 
+83. **More Reels (2026-12-22).** The owner: "Need to make more reels". Three
+    things held them down. The caps — ten news Reels a day and four a run,
+    three 5 Ws — are now sixteen, five and six. A story whose own picture was
+    taken off when it was read (a file or stock shot, a logo: most of them)
+    could have no Reel at all; now it may have one made from the other
+    newsrooms' pictures of it (lib/motion.mjs, candidates with `others`;
+    motion.mjs, picturesFor), after the stories with their own, and only
+    with two such pictures at least — one picture nobody has checked is not
+    enough. One tried and not made is marked (story.movingTried) and not
+    tried again for twelve hours. Such a Reel is kept when its story has no
+    picture of its own; if a picture in it is passed over, it is taken off at
+    once and made again from the others, never left on offer while it is.
+    And the app shows only the latest list of the day, so a story left in an
+    earlier one could not be offered a Reel at all: the stories worth one are
+    carried into the list the app shows, and when a story is carried its
+    5 Ws now goes with it, as its news Reel did (carry-reels.mjs) — this
+    morning's two had been left out of sight when the midday list was built.
+    The captions written again keep the 5 Ws' question at the top.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

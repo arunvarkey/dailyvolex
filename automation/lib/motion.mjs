@@ -32,8 +32,9 @@ export const HOOK_PLAIN = 2.4;         // with no figure, the headline's: four
 export const END_BEATS = 4;            // "Send this to someone · Follow"
 // The owner, 2026-12-20: "make reels from now on" (and 2026-12-15, "make 10 reels everyday"):
 // ten a day, every story read with its own line and photograph, the biggest first.
-export const MOST_PER_RUN = 4;         // a run of the Moving Reels job
-export const MOST_PER_DAY = 10;
+// The owner, 2026-12-22: "Need to make more reels" — sixteen a day, five a run (was ten and four).
+export const MOST_PER_RUN = 5;         // a run of the Moving Reels job
+export const MOST_PER_DAY = 16;
 export const BIG = ['lead', 'significant', 'notable'];
 
 const r3 = x => Math.round(x * 1000) / 1000;
@@ -479,19 +480,27 @@ export const isMoving = p => p?.kind === 'video' && !!p.motion;
    the owner, 2026-12-21, of the Senate's Reel told so — "Senate reel is
    good make reels like this". A story read but not yet told waits for its
    telling rather than going out as lines read one after another. */
-export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = false } = {}) {
+/* With `others` (the owner, 2026-12-22: "Need to make more reels"), a story
+   whose own picture was taken off — a file or stock shot — may still have
+   one, made from the other newsrooms' pictures of it (motion.mjs,
+   picturesFor: two at least), after the stories with their own; one tried
+   and not made waits TRIED_HOURS before it is tried again. */
+export const TRIED_HOURS = 12;
+export const bareOf = story => !!story && (story.noPhoto || !story.photo);
+export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = false, others = false, now = Date.now() } = {}) {
   const out = [], tier = { lead: 0, significant: 1, notable: 2 };
   const breaking = edition?.kind === 'breaking';
   for (const sec of edition?.sections || []) {
     for (const post of sec.posts || []) {
       if (post.kind !== 'carousel') continue;
       const story = (sec.stories || []).find(st => (st.display || st.headline) === post.story);
-      if (!story || story.withdrawn || story.moving || story.noPhoto || !story.photo) continue;
+      if (!story || story.withdrawn || story.moving) continue;
+      if (bareOf(story) && (!others || now - Date.parse(story.movingTried || 0) < TRIED_HOURS * 3600000)) continue;
       if (!breaking && !BIG.includes(story.tier)) continue;
       if (!scriptOf(story) || (voice && !String(story.ours || '').trim())) continue;
       if (told && !(Array.isArray(story.told) && story.told.length)) continue;
       if ((sec.posts || []).some(p => isMoving(p) && p.of === post.id)) continue;
-      out.push({ section: sec.id, post: post.id, story, rank: breaking ? -1 : tier[story.tier] });
+      out.push({ section: sec.id, post: post.id, story, rank: (breaking ? -1 : tier[story.tier]) + (bareOf(story) ? 10 : 0) });
     }
   }
   return out.sort((a, b) => a.rank - b.rank).slice(0, Math.max(0, Math.min(MOST_PER_RUN, room)));
@@ -512,7 +521,10 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
       if (!isMoving(p) || gone(p.id)) continue;
       const post = (sec.posts || []).find(x => x.id === p.of);
       const story = post && (sec.stories || []).find(st => (st.display || st.headline) === post.story);
-      if (!story || story.withdrawn || story.noPhoto || !story.photo) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
+      // Taken off with its story; and — a story with no picture of its own, whose Reel holds one passed
+      // over since — taken off at once rather than left on offer while it is made again.
+      if (!story || story.withdrawn) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
+      else if (bareOf(story) && (p.motion.pictures || []).some(x => passedOver(story, x.url, x.pageUrl))) out.push({ section: sec.id, id: p.id, of: p.of, off: true, again: true });
       else if (p.motion.script !== scriptOf(story) || p.motion.headline !== (story.display || story.headline)
         || (p.motion.pictures || []).some(x => passedOver(story, x.url, x.pageUrl))
         || (voice && p.motion.voice !== voice && String(story.ours || '').trim())
