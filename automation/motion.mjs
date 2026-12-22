@@ -674,6 +674,9 @@ async function makeAll(jobs, outDir) {
     const edition = await load(ROOT, j.edition).catch(() => null);
     const at = edition && find(edition, j.post);
     if (!at?.story || at.story.withdrawn) { say(`  ${j.edition} ${j.post}: no longer on offer`); continue; }
+    // A trial may be of another telling, in a file of its own: the list is left as it is.
+    const other = join(ROOT, 'trial/told', `${j.edition}--${j.post}.json`);
+    if (j.trial && existsSync(other)) { const t = JSON.parse(await readFile(other, 'utf8')); at.story = { ...at.story, hook: t.hook, told: t.told, ours: at.story.ours || t.told[0] }; }
     const key = `${j.edition}-${j.post}`;
     // What the voice tells, a sentence at a time (lib/motion.mjs, narrationOf).
     const told = narrationOf(at.story);
@@ -1142,7 +1145,7 @@ export async function main() {
   if (flag('quicken')) { await quicken(); return; }
   if (arg('trial')) {
     // "<edition>:<post>" a moving Reel; "<edition>:<post>:5w" the 5 Ws.
-    const jobs = arg('trial').split(',').filter(Boolean).map(x => { const [edition, post, kind] = x.split(':'); return { edition, post, ...(kind === '5w' ? { kind: 'five', trial: true } : {}) }; });
+    const jobs = arg('trial').split(',').filter(Boolean).map(x => { const [edition, post, kind] = x.split(':'); return { edition, post, trial: true, ...(kind === '5w' ? { kind: 'five' } : {}) }; });
     const out = join(ROOT, 'trial/voice');
     await mkdir(out, { recursive: true });
     const where = r => ({ root: out, film: join(out, `${r.key}-${VOICE}.mp4`), cover: join(out, `${r.key}-${VOICE}.jpg`) });

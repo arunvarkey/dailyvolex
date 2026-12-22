@@ -287,6 +287,8 @@ export const OPENER = 'Breaking news.';
 export const SIGN_OFF = 'Follow Daily Volex for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in
 export const HOOK_AT = 0.12, HOOK_REST = 0.2, HOOK_PAUSE = 0.75, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once
 export const FORM = 13;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
+/* A line of four words or fewer is said for its weight — "It is not." — and is left a moment longer. */
+export const LAND = 0.25, shortLine = text => String(text || '').trim().split(/\s+/).length <= 4;
 export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1 }) {
   const hooked = !!story?.hook && !!parts && parts.length > 1;
   const nums = hooked ? [] : hookOf(story);
@@ -297,7 +299,7 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
   const captions = [], partsAt = [];
   let t = lineAt;
   said.forEach((part, k) => {
-    if (k) t += k === 1 && hooked ? HOOK_PAUSE : PAUSE;   // the hook is left to land
+    if (k) t += k === 1 && hooked ? HOOK_PAUSE : PAUSE + (shortLine(said[k - 1].text) ? LAND : 0);   // the hook is left to land
     partsAt.push(r3(t));
     const ps = pieces(part.text);
     const n = ps.reduce((a, p) => a + p.length, 0);
