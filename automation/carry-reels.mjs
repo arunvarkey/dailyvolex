@@ -26,6 +26,7 @@ import { reelsToCarry, movingIdOf } from './lib/motion.mjs';
 import { fiveIdOf } from './lib/explain.mjs';
 import { readJson } from './lib/store.mjs';
 import { serve, drawPost, renderOptions } from './render.mjs';
+import { smallCover } from './lib/small.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = name => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? null : process.argv[i + 1]; };
@@ -60,6 +61,7 @@ async function carry(fromId, postId, toId, port) {
     section.posts.splice(at++, 0, {
       ...film, id, of: c.post, story: carousel.story,
       files: [`${dir}/moving.mp4`], cover: `${dir}/moving-cover.jpg`, poster: `${dir}/moving-cover.jpg`,
+      small: smallCover(ROOT, `${dir}/moving-cover.jpg`),
       caption: `data/editions/${toId}/caption-${id}.txt`,
     });
     story.moving = { ...(story.moving || {}), made: id };
@@ -71,6 +73,7 @@ async function carry(fromId, postId, toId, port) {
     section.posts.splice(at, 0, {
       ...five, id: id5, of: c.post, story: carousel.story,
       files: [`${dir}/moving-5w.mp4`], cover: `${dir}/moving-5w-cover.jpg`, poster: `${dir}/moving-5w-cover.jpg`,
+      small: smallCover(ROOT, `${dir}/moving-5w-cover.jpg`),
       caption: `data/editions/${toId}/caption-${id5}.txt`,
     });
     story.explained = { ...(story.explained || {}), made: id5 };

@@ -58,6 +58,9 @@ const keyOf = url => url.origin + url.pathname;
 
 async function keep(cache, url, response) {
   if (response.status !== 200) return;
+  // The same file again (its tag says so) is not written again.
+  const tag = response.headers.get('etag'), kept = tag && await cache.match(keyOf(url));
+  if (kept && kept.headers.get('etag') === tag && kept.headers.get(ASKED) === url.search) return;
   const headers = new Headers(response.headers);
   // The body is kept already unpacked, so these no longer describe it.
   headers.delete('content-encoding'); headers.delete('content-length');

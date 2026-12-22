@@ -1119,7 +1119,7 @@ for (const [state, shouldOpen] of [['ok', false], ['skipped', false], ['unknown'
  * Source checks. What it looks like was checked by rendering it at phone
  * width, light and dark, with a story marked as posted, and looking. */
 const app = fs.readFileSync(join(ROOT, 'index.html'), 'utf8');
-const today = app.slice(app.indexOf('async function loadToday()'));
+const today = app.slice(app.indexOf('async function loadToday('));
 
 ok('the owner’s screen is built for the device it is read on',
   /<meta name="viewport"[^>]*width=device-width/.test(app));

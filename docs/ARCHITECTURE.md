@@ -3158,6 +3158,18 @@ is built, tested when it is, and written up here when it lands.
     anything for you?" is asked only where it could: a fare, a rule, an exam,
     an app — not a pelican.
 
+93. **The app opens in half the time (2026-12-22).** Measured on a slow phone
+    (a quarter of the speed, 5 Mbit/s): 4.5 seconds and 3.3 MB to the first
+    list, 3.3 seconds and 0.2 MB every time after, and the whole list drawn
+    again whether it had changed or not. Nine files were asked for one after
+    another, by the clock, and each thumbnail was a whole card. Now they are
+    asked for together and by their plain address (`no-cache`: a copy still
+    good costs a few bytes), the last list is drawn from the phone while that
+    goes on (`openToday`), a list that is the same is left alone
+    (`todayDrawn`), a caption is fetched when its post is opened, and each
+    card and cover has a small copy (`lib/small.mjs`): 2.3 seconds and 1 MB
+    the first time, 2.1 seconds and next to nothing after.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

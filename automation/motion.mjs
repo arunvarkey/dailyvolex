@@ -62,6 +62,7 @@ import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiv
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
 import { reportFor } from './reports.mjs';
+import { smallCover } from './lib/small.mjs';
 import { coverTitle, coverOf, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -776,7 +777,7 @@ async function takeOff(now, { only = null } = {}) {
     if (!offs.length) continue;
     for (const s of offs) {
       const p = (edition.sections.find(x => x.id === s.section).posts || []).find(x => x.id === s.id);
-      for (const f of [...(p?.files || []), p?.cover, p?.caption].filter(Boolean)) await rm(join(ROOT, f), { force: true });
+      for (const f of [...(p?.files || []), p?.cover, p?.small, p?.caption].filter(Boolean)) await rm(join(ROOT, f), { force: true });
       takeOffReel(edition, s.id); n++;
       // One to be made again from other pictures: its story is free to have a new one.
       if (s.again) {
@@ -837,7 +838,7 @@ async function attach(now) {
     try { words = await readFile(join(ROOT, at.post.caption), 'utf8'); } catch {}
     await writeFile(join(ROOT, caption), words || `${story.display || story.headline}\n`, 'utf8');
     attachPost(edition, at.section.id, {
-      kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, caption, alts: '', coverKey: m.coverKey || null, drawn: new Date(now).toISOString(),
+      kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, small: smallCover(ROOT, cover), caption, alts: '', coverKey: m.coverKey || null, drawn: new Date(now).toISOString(),
       seconds: Math.round(m.seconds), checked: null,
       motion: { made: new Date(now).toISOString(), ...m.motion },
     });
@@ -878,7 +879,7 @@ async function attachFive(m, edition, { held, posted, now }) {
   try { words = await readFile(join(ROOT, at.post.caption), 'utf8'); } catch {}
   await writeFile(join(ROOT, caption), `${story.fivew.hook} The 5 Ws.\n\n${words || `${story.display || story.headline}\n`}`, 'utf8');
   attachPost(edition, at.section.id, {
-    kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, caption, alts: '', coverKey: m.coverKey || null, drawn: new Date(now).toISOString(),
+    kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, small: smallCover(ROOT, cover), caption, alts: '', coverKey: m.coverKey || null, drawn: new Date(now).toISOString(),
     seconds: Math.round(m.seconds), checked: null,
     explain: { made: new Date(now).toISOString(), ...m.explain },
   });
@@ -957,6 +958,7 @@ async function attachCovers(now) {
       await copyFile(m.made.cover, join(ROOT, m.cover));
       await copyFile(m.made.film, join(ROOT, m.film));
       p.coverKey = m.key;
+      p.small = smallCover(ROOT, m.cover);
       p.drawn = new Date(now).toISOString();   // the app keeps a file until it is told of a newer one
     }
     await saveInPlace(ROOT, edition);

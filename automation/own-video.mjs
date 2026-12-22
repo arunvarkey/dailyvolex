@@ -36,6 +36,7 @@ import { dirname, join } from 'node:path';
 import { TODAY, dirFor, pointTo, validate } from './lib/edition.mjs';
 import { serve } from './render.mjs';
 import { coverPicture, coverTitle, dress } from './lib/covers.mjs';
+import { smallCover } from './lib/small.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = n => { const i = process.argv.indexOf(`--${n}`); return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : null; };
@@ -91,7 +92,7 @@ async function main() {
       posts: [{
         kind: 'video', id: `${section.id}-1`, story: headline, own: true,
         ...(has('ai') ? { ai: true } : {}),
-        files: [video], cover, poster: cover, caption: cap, coverKey,
+        files: [video], cover, poster: cover, small: smallCover(ROOT, cover), caption: cap, coverKey,
         seconds: Math.round(seconds * 10) / 10, bytes: statSync(join(ROOT, video)).size,
       }],
     }],

@@ -34,6 +34,7 @@ import { moreLinesOf } from './lib/compose.mjs';
 import { readJson } from './lib/store.mjs';
 import { serve, renderUrl } from './render.mjs';
 import { coverTitle, coverPicture, dress } from './lib/covers.mjs';
+import { smallCover } from './lib/small.mjs';
 
 const MOST_BYTES = 80 * 1024 * 1024;        // of the clip as it is fetched
 const MOST_OUT = 60 * 1024 * 1024;          // of the Reel as it is kept
@@ -248,7 +249,7 @@ export async function makeClip(root, edition, ask, { held = [], posted = [], cli
 
   attachPost(edition, section.id, {
     kind: 'video', id: clipId, of: post.id, story: post.story,
-    files: [out], cover, poster: cover, caption, alts: '', coverKey, drawn: new Date(now).toISOString(),
+    files: [out], cover, poster: cover, small: smallCover(root, cover), caption, alts: '', coverKey, drawn: new Date(now).toISOString(),
     seconds: Math.round(made.seconds),
     // Whose it is and where it was: for the owner's screens and the record.
     clip: { on: 'x', by, url: pick.clip.url, made: new Date(now).toISOString(), ...(hide.length ? { hide } : {}), mark,

@@ -4982,6 +4982,19 @@ await (async () => {
       'Ben Stokes gets his first franchise captaincy, with KKR', 'Two skeletons found in Tenkasi may go back 3,000 years']
       .every(h => /comments/.test(questionFor(h)) && !/for you\?/.test(questionFor(h)))
     && Array.from({ length: 30 }, (_, i) => questionFor(`Train fares rise by ${i} rupees`)).some(q => /for you\?/.test(q)));
+  {
+    const { smallName, smallCanvas, smallCover, CARD_SMALL } = await import('./lib/small.mjs');
+    ok('a small copy is kept beside the picture it is of, and nothing depends on there being one',
+      smallName('a/b/moving-cover.jpg') === 'a/b/moving-cover-small.jpg' && smallCanvas().includes(`c.width = ${CARD_SMALL}`)
+      && smallCover('/nowhere', 'none.jpg') === '' && smallCover('/nowhere', '') === '');
+    const page = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
+    ok('the list draws the small copy where a post has one, and the card itself where it has not',
+      page.includes('esc(post.small || slides[0])') && page.includes("esc(r.c.small || r.c.cover || '')") && page.includes("esc(c.small || c.cover || '')"));
+    const from = page.slice(page.indexOf('async function loadToday('), page.indexOf("document.getElementById('refreshTop');"));
+    ok('what the list is made of is asked for together, and a list that has not changed is not drawn again',
+      !/fetch\('data\//.test(from.slice(0, from.indexOf('window.__todayPoll'))) && /for \(const f of TODAY_FILES\) get\(f\)/.test(from)
+      && /todayDrawn = key/.test(from) && /key\.every\(/.test(from));
+  }
   ok('the hashtags say which desk the story is on',
     /#IndiaNews/.test(cap) && !/#WorldNews/.test(cap)
     && /#WorldNews/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'world',
@@ -5968,7 +5981,7 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
     && pointTo(t0, { id: '2026-12-05-correction-1100', kind: 'correction', builtAt: '2026-12-05T09:31:00.000Z' }, now).regular.id === day.id);
   ok('the phone reads that pointer, and still finds the edition if it is not there', (() => {
     const page = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
-    const at = page.indexOf("fetch('data/today.json'"), old = page.indexOf("fetch('data/latest.json'");
+    const at = page.indexOf("await get('data/today.json')"), old = page.indexOf("await get('data/latest.json')");
     return at > 0 && old > at && /today\.regular/.test(page) && /today-breaking/.test(page);
   })());
 }

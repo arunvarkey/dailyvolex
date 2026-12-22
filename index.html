@@ -1768,7 +1768,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-22-g'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-22-h'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6097,11 +6097,57 @@ async function loadPosted() {
   });
 }
 
-async function loadToday() {
+/* What the list is made of, asked for quickly.
+ *
+ * The owner, 2026-12-22: "the app … its getting slow each day". Nine files
+ * were asked for one after another, whole, by the clock, and the list was
+ * then drawn again from nothing, the same as before — at every return to
+ * the app and every few minutes. So: they are asked for together; by their
+ * plain address and 'no-cache', which asks the server whether the copy on the
+ * phone is still the one and is answered in a few bytes when it is; the last
+ * list seen is drawn at once from the phone while that goes on; and a list
+ * that has not changed is not drawn again. */
+const dvGot = (ok, status, text) => ({ ok, status, text, json: () => JSON.parse(text) });
+const dvFresh = path => fetch(path, { cache: 'no-cache' }).then(async r => dvGot(r.ok, r.status, r.ok ? await r.text() : ''));
+// sw.js keeps one copy of each file under its plain address.
+const dvSaved = async path => {
+  const r = 'caches' in window ? await caches.match(new URL(path, location.href).href) : null;
+  if (!r) throw new Error('not on the phone');
+  return dvGot(true, 200, await r.text());
+};
+const dvAhead = new Map();           // asked for while the saved list is being drawn
+const TODAY_FILES = ['today', 'trends', 'feedback', 'comments', 'ledger', 'held'].map(k => `data/${k}.json`);
+let todayTurn = 0, todayDrawn = null;
+const todayState = () => {
+  let sent = ''; try { sent = localStorage.getItem('dv-sent') || ''; } catch (e) {}
+  // Ten minutes at a time: "20 minutes ago" and the times still open are read by the clock.
+  return [sent, [...(window.__sixSkip || [])].join(), Math.floor(Date.now() / 600000)].join('|');
+};
+/** The first list of a visit: the one on the phone at once, then what is new. */
+async function openToday() {
+  for (const f of TODAY_FILES) { const p = dvFresh(f); p.catch(() => {}); dvAhead.set(f, p); }
+  try { await loadToday({ saved: true }); } catch (e) { /* none kept yet */ }
+  await loadToday({ quiet: true });
+}
+
+/* `quiet`: nobody asked, so a list that is the same is left as it is.
+   `saved`: from the copies on the phone, and nothing at all if they are not there. */
+async function loadToday({ quiet = false, saved = false } = {}) {
   const body = document.getElementById('todayBody');
   if (!body || HEADLESS) return;
   const REPO = 'arunvarkey/dailyvolex';
-  const bust = '?t=' + Date.now();
+  const turn = ++todayTurn;
+  const inHand = new Map();
+  const get = path => {
+    if (!inHand.has(path)) {
+      let p = saved ? null : dvAhead.get(path);
+      if (p) dvAhead.delete(path); else p = saved ? dvSaved(path) : dvFresh(path);
+      p.catch(() => {});             // whoever waits for it hears of it
+      inHand.set(path, p);
+    }
+    return inHand.get(path);
+  };
+  for (const f of TODAY_FILES) get(f);
   const esc = v => String(v==null?'':v)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
@@ -6114,33 +6160,46 @@ async function loadToday() {
        read if today.json is not there yet. */
     let latest = null;
     try {
-      const t = await fetch('data/today.json' + bust, { cache:'no-store' });
+      const t = await get('data/today.json');
       if (t.ok) {
         const today = await t.json();
         latest = today.regular || null;
         // The owner's own video stays two days; a breaking story six hours.
         breakingNow = (today.breaking || []).filter(b => b && b.dir
           && Date.now() - Date.parse(b.builtAt) < (b.own ? 48 : 6) * 3600000);
+        for (const b of breakingNow) get(b.dir + '/edition.json');
       }
     } catch (e) { /* the old pointer, then */ }
     if (!latest) {
-      const ptr = await fetch('data/latest.json' + bust, { cache:'no-store' });
+      const ptr = await get('data/latest.json');
       if (!ptr.ok) throw new Error('HTTP ' + ptr.status);
       latest = await ptr.json();
     }
-    const res = await fetch(latest.dir + '/edition.json' + bust, { cache:'no-store' });
+    const res = await get(latest.dir + '/edition.json');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     data = await res.json();
     data.__dir = latest.dir;
   } catch (e) {
     data = null;
   }
+  // Nothing kept to draw at once; or nobody asked, and there is a list on screen to keep.
+  if (!data && (saved || (quiet && body.querySelector('.today-head')))) return;
+  const key = [todayState(), ...(await Promise.all([...inHand.keys()].sort().map(async f =>
+    f + '\n' + await inHand.get(f).then(x => x.text, () => ''))))];
+  // Somebody asked since, and that list is on its way.
+  if ((quiet || saved) && turn !== todayTurn) return;
+  if (quiet && todayDrawn && body.querySelector('.today-head')
+    && key.length === todayDrawn.length && key.every((x, i) => x === todayDrawn[i])) {
+    const said = body.querySelector('.tm-checked');
+    if (said) said.textContent = 'checked just now';
+    return;
+  }
   /* What India is talking about (data/trends.json, written by every build:
      automation/lib/trends.mjs). The owner's eyes only: a trend is a tip,
      and nothing is offered because of one. Shown only while it is fresh. */
   let trends = null;
   try {
-    const r = await fetch('data/trends.json' + bust, { cache:'no-store' });
+    const r = await get('data/trends.json');
     if (r.ok) { const t = await r.json(); if (Date.now() - Date.parse(t.at) < 3 * 3600000) trends = t; }
   } catch (e) { /* none yet */ }
   const trendOn = new Map();
@@ -6197,6 +6256,7 @@ async function loadToday() {
       stories: (sec.stories || []).filter(
         st => (st.display || st.headline) === post.story),
       images: post.files || [],
+      small: post.small || '',          // its first card, the size the list shows it (automation/lib/small.mjs)
       drawn: post.drawn || null,
       caption: post.caption || '',
       // The reel belongs to the lead story of its section.
@@ -6223,13 +6283,11 @@ async function loadToday() {
   // rebuild the path from a naming convention — which is exactly how the
   // breaking watch came to read a file that no longer existed. Fetched in
   // parallel: this is a phone on mobile data.
-  const captions = await Promise.all(posts.map(async p => {
-    if (!p.caption) return '';
-    try {
-      const r = await fetch(p.caption + v);
-      return r.ok ? (await r.text()).trim() : '';
-    } catch (e) { return ''; }
-  }));
+  /* …and asked for when a post is opened, by nobody until then: forty
+     captions held the list back each time one line on it had changed. */
+  const captions = [];
+  const captionOf = pi => captions[pi] ??= (posts[pi]?.caption ? (saved ? dvSaved : dvFresh)(posts[pi].caption) : Promise.resolve(dvGot(false, 0, '')))
+    .then(r => (r.ok ? r.text.trim() : ''), () => { captions[pi] = undefined; return ''; });
 
   // Flattened, so "Edit this one" can address any story in any post.
   window.__todayStories = posts.flatMap(p => p.stories || [p]);
@@ -6292,7 +6350,7 @@ async function loadToday() {
     + `&body=${encodeURIComponent(`edition: ${data.id}\n\nSaid from the DailyVolex app. Nothing is posted or changed by this.\nWrite anything more below (optional):\n\n`)}`;
   const saidHere = new Map();
   try {
-    const r = await fetch('data/feedback.json' + bust, { cache: 'no-store' });
+    const r = await get('data/feedback.json');
     if (r.ok) for (const e of ((await r.json()).said || []).slice().reverse())
       if (e && e.edition === data.id && e.post) saidHere.set(e.post, [...(saidHere.get(e.post) || []), e]);
   } catch (e) { /* nothing said yet is where this starts */ }
@@ -6303,7 +6361,7 @@ async function loadToday() {
      because the owner opened it. The same way a post is approved. */
   let comments = { drafts: [], heard: [], trouble: {} };
   try {
-    const r = await fetch('data/comments.json' + bust, { cache: 'no-store' });
+    const r = await get('data/comments.json');
     if (r.ok) comments = await r.json();
   } catch (e) { /* none yet is where this starts */ }
   const commentUrl = (send, id) =>
@@ -6359,7 +6417,7 @@ async function loadToday() {
   const postedAs = new Set();          // "<edition>|<post>", any edition
   const postedAll = [];                // every row: a Reel has no link, and shares its title with nothing
   try {
-    const r = await fetch('data/ledger.json' + bust, { cache: 'no-store' });
+    const r = await get('data/ledger.json');
     if (r.ok) for (const row of ((await r.json()).posted || [])) {
       postedAll.push(row);
       if (row.link) posted.set(row.link, row);
@@ -6378,7 +6436,7 @@ async function loadToday() {
      has gone out or is six hours old. */
   const breakingHtml = (await Promise.all(breakingNow.map(async b => {
     try {
-      const r = await fetch(b.dir + '/edition.json' + bust, { cache: 'no-store' });
+      const r = await get(b.dir + '/edition.json');
       if (!r.ok) return '';
       const ed = await r.json();
       const sec = (ed.sections || [])[0] || {};
@@ -6395,7 +6453,7 @@ async function loadToday() {
         const ov = '?v=' + encodeURIComponent(ed.builtAt || ed.id);
         return `<details class="today-post today-breaking today-own" data-id="${esc(ed.id)}" open>
           <summary>
-            <img class="tp-thumb" src="${esc(vid.cover || '')}${ov}" alt="" loading="lazy">
+            <img class="tp-thumb" src="${esc(vid.small || vid.cover || '')}${ov}" alt="" loading="lazy">
             <span class="tp-main">
               <span class="tp-kick">${esc(ed.label || 'YOUR VIDEO')}</span>
               <span class="tp-head">${esc(vid.story || '')}</span>
@@ -6403,7 +6461,7 @@ async function loadToday() {
             </span>
           </summary>
           <div class="tp-body">
-            <div class="today-reel"><video src="${esc(vid.files[0])}${ov}" controls playsinline preload="none" poster="${esc(vid.cover || '')}${ov}"></video></div>
+            <div class="today-reel"><video src="${esc(vid.files[0])}${ov}" controls playsinline preload="none" poster="${esc(vid.small || vid.cover || '')}${ov}"></video></div>
             <a class="today-btn today-approve" target="_blank" rel="noopener" href="${ask('evening')}">Post at 7 pm India time</a>
             <a class="today-btn ghost" target="_blank" rel="noopener" href="${ask('now')}">Post it now</a>
             <p class="today-whennote">7 pm India is 1:30 pm in the UK: the evening, when most readers are on their phones. Approved now, it waits and goes out then by itself.</p>
@@ -6421,7 +6479,7 @@ async function loadToday() {
       const k = st.corroboration || 1;
       return `<details class="today-post today-breaking" data-id="${esc(ed.id)}">
         <summary>
-          <img class="tp-thumb" src="${esc(post.files[0])}${bv}" alt="" loading="lazy">
+          <img class="tp-thumb" src="${esc(post.small || post.files[0])}${bv}" alt="" loading="lazy">
           <span class="tp-main">
             <span class="tp-kick">BREAKING<i class="tp-state new">${esc(freshness(ed.builtAt))}</i>${
               (Date.parse(ed.builtAt || '') || 0) > (Date.parse(ed.checkedAt || '') || 0)
@@ -6458,7 +6516,7 @@ async function loadToday() {
        browser will only import a module the server labels as JavaScript,
        and not every server labels a .mjs file that way — the one the tests
        use does not. This way it does not matter what the label is. */
-    const src = await (await fetch('automation/lib/timing.mjs' + v)).text();
+    const src = (await (saved ? dvSaved : dvFresh)('automation/lib/timing.mjs')).text;
     const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
     try { T = window.__dvTiming = await import(url); } finally { URL.revokeObjectURL(url); }
   } catch (e) { /* no preview, then */ }
@@ -6469,7 +6527,7 @@ async function loadToday() {
   const notOut = [];                  // approved, and did not go out: said in red, first
   let heldTotal = 0;                  // how many posts are being held in all
   try {
-    const r = await fetch('data/held.json' + bust, { cache: 'no-store' });
+    const r = await get('data/held.json');
     if (r.ok) for (const e of ((await r.json()).held || [])) for (const p of (e.posts || [])) {
       // Not the round-up's: it goes to Stories, which is not this line.
       if (/-roundup$/.test(String(e.edition || ''))) continue;
@@ -6642,7 +6700,7 @@ async function loadToday() {
     return `<div class="today-reel today-clip" data-clip="${esc(c.id)}">
         <p class="tp-changehead">${c.explain ? 'The 5 Ws — the story in five questions, on paper, AI voice' : c.motion ? (c.motion.voice ? 'Moving Reel — AI voice, music and captions' : 'Moving Reel — music and captions') : 'Reel from the clip going round'}</p>
         <video src="${esc(c.files[0])}${vOf(c)}" controls playsinline preload="none"
-               poster="${esc(c.cover || '')}${vOf(c)}"></video>
+               poster="${esc(c.small || c.cover || '')}${vOf(c)}"></video>
         <p class="today-reelnote">${c.seconds ? esc(String(c.seconds)) + 's' : 'A Reel'}${
           c.clip && c.clip.by ? ` · video by @${esc(c.clip.by)}` : ''}${
           c.explain ? ` · WHO, WHAT, WHEN &amp; WHERE, WHY and NOW, read by an AI voice (Instagram shows its AI label) · ${(c.explain.pictures || []).length ? `${c.explain.pictures.length} picture${c.explain.pictures.length > 1 ? 's' : ''} of the story` : 'drawn on paper'} · our news sound under the voice`
@@ -6692,7 +6750,7 @@ async function loadToday() {
        labelled INDIA, under a heading that already says India. */
     const label = st0.category || post.sectionLabel
       || (post.kind === 'correction' ? 'CORRECTION' : 'POST');
-    const cap = captions[pi];
+    const cap = !!post.caption;
     const done = wentOut(post);
     const saidOf = saidHere.get(post.id) || [];
     // Still to decide: it can be changed, or taken off the list.
@@ -6782,7 +6840,7 @@ async function loadToday() {
     return `<details class="today-post${done ? ' is-posted' : held || sent ? ' is-lined' : ''}" data-id="${esc(post.id)}" ${
         wasOpen.has(post.id) ? 'open' : ''}>
       <summary>
-        ${slides.length ? `<img class="tp-thumb" src="${esc(slides[0])}${vOf(post)}" alt="" loading="lazy">` : ''}
+        ${slides.length ? `<img class="tp-thumb" src="${esc(post.small || slides[0])}${vOf(post)}" alt="" loading="lazy">` : ''}
         <span class="tp-main">
           <span class="tp-kick">${esc(label)}${state}${(st0.trending || []).length
             ? `<i class="tp-state trend">Trending · ${esc(st0.trending[0].name)}</i>`
@@ -6819,7 +6877,7 @@ async function loadToday() {
         ${clipHtml(post)}
         ${storyHtml}
         ${cap ? `<details class="tp-cap"><summary>Caption</summary>
-          <div class="today-cap">${esc(cap)}</div></details>` : ''}
+          <div class="today-cap" data-cap="${pi}"></div></details>` : ''}
         <div class="tp-row">
           ${cap ? `<button type="button" class="today-btn ghost today-copy" data-post="${pi}">Copy caption</button>` : ''}
           ${slides.length ? `<button type="button" class="today-btn ghost today-save" data-post="${pi}">Save ${
@@ -6900,7 +6958,7 @@ async function loadToday() {
   // What its cover says: the question of a 5 Ws, else our few words for it.
   const reelHead = r => { const st = (r.p.stories || [])[0] || {}; return (r.c.explain ? st.fivew && st.fivew.hook : st.coverLine) || r.p.headline || r.c.story || ''; };
   const reelCard = r => `<div class="today-reelcard">
-          <video src="${esc(r.c.files[0])}${vOf(r.c)}" controls playsinline preload="none" poster="${esc(r.c.cover || '')}${vOf(r.c)}"></video>
+          <video src="${esc(r.c.files[0])}${vOf(r.c)}" controls playsinline preload="none" poster="${esc(r.c.small || r.c.cover || '')}${vOf(r.c)}"></video>
           <p>${r.c.explain ? '<b>The 5 Ws</b> · ' : ''}${esc(String(reelHead(r)).slice(0, 90))}${r.c.seconds ? ` · ${esc(String(r.c.seconds))}s` : ''}</p>
           <a class="today-btn today-approve" data-approve="${esc(r.c.id)}" target="_blank" rel="noopener"
              href="${approveUrl(r.c.id)}">${nextFree && nextFree.held ? `Approve for ${esc(here(nextFree.first.due))}` : 'Approve &amp; post'}</a>
@@ -6935,12 +6993,12 @@ async function loadToday() {
     const byId = new Map();
     const add = (id, story, section, form, rank, show) => { if (!skip.has(id)) byId.set(id, { id, story, group: groupOf(section), form, rank, show }); };
     for (const r of readyReels) add(r.c.id, r.p.headline, r.p.section, r.c.explain ? 'five' : 'reel', tier((r.p.stories || [])[0]),
-      { img: r.c.cover, v: vOf(r.c), head: reelHead(r), what: r.c.explain ? 'The 5 Ws' : 'Reel', secs: r.c.seconds });
+      { img: r.c.small || r.c.cover, v: vOf(r.c), head: reelHead(r), what: r.c.explain ? 'The 5 Ws' : 'Reel', secs: r.c.seconds });
     for (const { p } of waiting) {
       const st = (p.stories || [])[0];
       const reelOut = (p.clips || []).some(c => postedHere.get(c.id) || heldAt({ id: c.id }) || sentAt({ id: c.id }));
       if (!st || !st.ownHeadline || notReadYet(st) || reelOut) continue;
-      add(p.id, p.headline, p.section, 'cards', tier(st) + (st.photo ? 0 : 4), { img: p.images[0], v: vOf(p), head: p.headline, what: `${p.images.length} cards` });
+      add(p.id, p.headline, p.section, 'cards', tier(st) + (st.photo ? 0 : 4), { img: p.small || p.images[0], v: vOf(p), head: p.headline, what: `${p.images.length} cards` });
     }
     const done = [...outToday.map(r => r.section), ...heldGroups.filter(h => dayOf(h.due) === dayOf(free[0].due)).map(h => h.desk)];
     const plan = T.propose(open, [...byId.values()], { done: isNow ? done.map(groupOf) : [] });
@@ -7122,7 +7180,7 @@ async function loadToday() {
       <button type="button" class="today-refresh" id="refreshTop" aria-label="Check for newer news">Refresh</button>
     </div>
     <p class="today-made${isToday ? '' : ' old'}">Made ${esc(freshness(when))}${
-      data.toppedAt ? ` · <b>more added ${esc(freshness(data.toppedAt))}</b>` : ''} · checked just now.
+      data.toppedAt ? ` · <b>more added ${esc(freshness(data.toppedAt))}</b>` : ''} · <span class="tm-checked">${saved ? 'looking for newer…' : 'checked just now'}</span>.
       ${isToday ? 'More is added about every hour; the next full edition is made'
                 : '<b>Nothing newer has been made yet.</b> The next is made'} ${esc(nextMade)}.</p>
     <p class="today-sub">${esc(counts)}${waiting.length > 1
@@ -7153,6 +7211,15 @@ async function loadToday() {
     </div>`;
 
   if (scroller) scroller.scrollTop = scrollTop;
+  todayDrawn = key;
+
+  // A post's caption, once the post is open.
+  body.querySelectorAll('details.today-post').forEach(d => {
+    const box = d.querySelector('[data-cap]');
+    if (!box) return;
+    const fill = async () => { if (d.open && !box.textContent) box.textContent = await captionOf(+box.dataset.cap); };
+    d.addEventListener('toggle', fill); fill();
+  });
 
   /* Ticking several and posting them in one go: one trip to GitHub and one
      Submit, where it was a trip and a Submit for every post. The command is
@@ -7279,7 +7346,7 @@ async function loadToday() {
   }));
 
   body.querySelectorAll('.today-copy').forEach(copyBtn => copyBtn.addEventListener('click', async () => {
-    const text = captions[+copyBtn.dataset.post] || '';
+    const text = await captionOf(+copyBtn.dataset.post);
     try {
       await navigator.clipboard.writeText(text);
       copyBtn.textContent = 'Caption copied';
@@ -7389,7 +7456,7 @@ if (HEADLESS) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>setTimeout(ready, 250));
   else setTimeout(ready, 1500);
 } else {
-  loadToday();          // the tab is opened by initMobileTabs, once bound
+  openToday();          // the tab is opened by initMobileTabs, once bound
 
   // Offline support. Not registered for the headless renderer: a cached shell
   // there would quietly start rendering yesterday's build.
@@ -7405,13 +7472,13 @@ if (HEADLESS) {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
     const at = document.querySelector('.mob-tab.active')?.dataset.panel;
-    if (at === 'today') loadToday();
+    if (at === 'today') loadToday({ quiet: true });
     else if (at === 'posted') loadPosted();
     else if (at === 'specials') loadSpecials();
     markSpecialsTab();
   });
   markSpecialsTab();
-  window.addEventListener('online', () => loadToday());
+  window.addEventListener('online', () => loadToday({ quiet: true }));
 
   /* News arrives through the day, and the screen has to keep up with it
      without being asked. It used to check only when the app came back to
@@ -7423,7 +7490,7 @@ if (HEADLESS) {
     if (document.visibilityState !== 'visible' || !navigator.onLine) return;
     if (document.body.classList.contains('in-editor') || document.body.classList.contains('has-picked')) return;
     const at = document.querySelector('.mob-tab.active')?.dataset.panel;
-    if (at === 'today') loadToday();
+    if (at === 'today') loadToday({ quiet: true });
     // The round-up arrives in the evening while the app is open on Today.
     markSpecialsTab();
   }, 4 * 60000);
@@ -7519,7 +7586,7 @@ if (HEADLESS) {
       known = now;
       if (busy()) { showPill(); return; }
       hidePill();
-      await loadToday();
+      await loadToday({ quiet: true });
     } catch (e) { /* offline, or the server is busy: the next look will do */ }
   }
   setInterval(look, EVERY);

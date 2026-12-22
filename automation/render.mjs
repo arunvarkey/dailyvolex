@@ -19,6 +19,7 @@ import { readFileSync, renameSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, extname, normalize, basename } from 'node:path';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
+import { smallCanvas } from './lib/small.mjs';
 import { findImage, downloadImage } from './lib/imagery.mjs';
 import { imageFromArticle, isFurniture, biggerVariants,
          creditFor as articleCredit } from './lib/articleimage.mjs';
@@ -82,7 +83,7 @@ export function serve(root) {
 export const cardUrl = (port, spec) =>
   `http://127.0.0.1:${port}/index.html?${toQuery(spec.params)}`;
 
-export async function renderUrl(url, index, { quality = JPEG_QUALITY } = {}) {
+export async function renderUrl(url, index, { quality = JPEG_QUALITY, small = false } = {}) {
   const chrome = await launchChrome({ port: 9333 + index });
   try {
     const page = await openPage(chrome.port, url);
@@ -104,6 +105,9 @@ export async function renderUrl(url, index, { quality = JPEG_QUALITY } = {}) {
     const want = quality ? 'data:image/jpeg' : 'data:image/png';
     if (!dataUrl || !dataUrl.startsWith(want)) throw new Error('no image came back');
 
+    // The same card the size the phone's list shows it (lib/small.mjs).
+    const little = small ? await page.evaluate(smallCanvas()) : null;
+
     const dims = await page.evaluate(`JSON.stringify({w:cv.width,h:cv.height})`);
     const fontsOk = await page.evaluate('window.dvFontsOk');
     /* Whether the photograph actually arrived. The page knows — it sets this
@@ -119,6 +123,7 @@ export async function renderUrl(url, index, { quality = JPEG_QUALITY } = {}) {
     const info = await page.evaluate('window.dvInfo === undefined ? null : JSON.stringify(window.dvInfo)');
     page.close();
     return { bytes: Buffer.from(dataUrl.split(',')[1], 'base64'), dims: JSON.parse(dims),
+             small: little?.startsWith('data:image/jpeg') ? Buffer.from(little.split(',')[1], 'base64') : null,
              fontsOk, imageReady, info: info ? JSON.parse(info) : null, jsErrors: page.errors.slice(0, 3) };
   } finally {
     await closeChrome(chrome);
@@ -516,20 +521,25 @@ export async function drawPost(edition, section, story, n, { port, opts, keepLea
 
   await mkdir(join(outDir, dir), { recursive: true });
   const files = [];
+  let small = before?.small && existsSync(join(outDir, dir, 'small.jpg')) ? before.small : '';
   for (const [c, spec] of specs.entries()) {
     const name = `slide-${c + 1}.jpg`;
     files.push(`${dirFor(edition.id)}/${dir}/${name}`);
     if (keepLead && c === 0 && existsSync(join(outDir, dir, name))) { console.log(`kept ${dir}/${name}`); continue; }
-    let slide = await renderUrl(cardUrl(port, spec), c);
+    let slide = await renderUrl(cardUrl(port, spec), c, { small: c === 0 });
     /* The typeface comes over the network, and now and then it does not
        come: one card in a run of fifty drawn in a fallback face, which the
        strict build fails on and the daily one would have published. Drawn
        again, twice at most — it is nearly always there the second time. */
     for (let again = 0; slide.fontsOk === false && again < 2; again++) {
       console.log(`  ${dir}/${name}: the typeface did not load — drawing it again`);
-      slide = await renderUrl(cardUrl(port, spec), c);
+      slide = await renderUrl(cardUrl(port, spec), c, { small: c === 0 });
     }
     await writeFile(join(outDir, dir, name), slide.bytes);
+    if (c === 0) {
+      small = slide.small ? `${dirFor(edition.id)}/${dir}/small.jpg` : '';
+      if (small) await writeFile(join(outDir, dir, 'small.jpg'), slide.small);
+    }
     console.log(`rendered ${dir}/${name}  ${slide.dims.w}x${slide.dims.h}`
       + `  ${(slide.bytes.length / 1024).toFixed(0)} KB  ${spec.kind}`
       + (slide.fontsOk === false ? '  !! WEB FONTS DID NOT LOAD' : '')
@@ -556,6 +566,7 @@ export async function drawPost(edition, section, story, n, { port, opts, keepLea
     story: story.display || story.headline,
     files,
     cover: files[0],
+    small,
     // When these cards were drawn: the phone fetches them again only when this changes (index.html, vOf).
     drawn: new Date().toISOString(),
     alts: `${dirFor(edition.id)}/${dir}/alt.json`,
