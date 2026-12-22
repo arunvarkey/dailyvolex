@@ -775,6 +775,8 @@ export function reelsToCarry(edition, { notOut = () => true } = {}) {
       const story = (sec.stories || []).find(st => (st.display || st.headline) === post.story);
       if (!story || story.withdrawn) continue;
       if (!notOut(post.id) || !notOut(film.id)) continue;
+      // One nobody has passed, and with no hook or in the old 5 Ws form, stays behind (2026-12-22).
+      if (!film.checked && ((film.motion && film.motion.form && !story.hook) || (film.explain && film.explain.form < 3))) continue;
       seen.add(film.of);
       out.push({ section: sec.id, post: post.id, film: film.id });
     }

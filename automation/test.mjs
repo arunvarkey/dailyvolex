@@ -10886,6 +10886,10 @@ ok('and the word above the headline follows the desk',
     const picked = reelsToCarry(morning, { notOut: id => !gone.has(id) }).map(r => r.post).join();
     ok('a moving Reel still to offer in an earlier list is carried; one posted, one of a withdrawn story, or a clip is not',
       picked === 'india-1', picked);
+    const old = (id, extra) => ({ kind: 'video', id: `${id}-moving`, of: id, motion: { voice: 'v', form: 9 }, ...extra });
+    ok('a Reel nobody has passed and with no hook stays with its list; one passed, or with a hook, is carried',
+      reelsToCarry({ id: 'd', kind: 'daily', sections: [{ id: 'world', stories: [st('A'), st('B'), st('C', { hook: 'Why?' })],
+        posts: [car('world-1', 'A'), old('world-1'), car('world-2', 'B'), old('world-2', { checked: 'x' }), car('world-3', 'C'), old('world-3')] }] }).map(r => r.post).join() === 'world-2,world-3');
     const wrote = { id: 'd', kind: 'daily', sections: [{ id: 'world', stories: [st('A', { hook: 'Why?', told: ['x.'] }), st('B', { told: ['x.'] }), st('C', { fivew: { form: 3 } }), st('D', { hook: 'Why?', told: ['x.'], withdrawn: 'x' }), st('E', { hook: 'Why?', told: ['x.'] })],
       posts: [car('world-1', 'A'), car('world-2', 'B'), car('world-3', 'C'), car('world-4', 'D'), car('world-5', 'E')] }] };
     ok('and a story written for a Reel not made yet comes with them: one with its hook and telling, or its 5 Ws — not one gone out or taken off',
