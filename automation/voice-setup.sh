@@ -24,7 +24,8 @@ pip install --quiet chatterbox-tts
 # The listener (automation/lib/heard.py): what was said, and when, for the captions.
 pip install --quiet faster-whisper
 
-if [ ! -s work/voice/ref-onyx.wav ]; then
+# Onyx only where it is asked for: no Reel is read in it since 20 December.
+if [ "${WITH_ONYX:-}" = 1 ] && [ ! -s work/voice/ref-onyx.wav ]; then
   pip install --quiet kokoro-onnx
   mkdir -p work/kokoro work/voice
   REL=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0

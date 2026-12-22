@@ -110,11 +110,7 @@ jobs:
         run: |
           POSTS="$(sed -n 's/^posts: *//p' .github/voice-trial-now | tail -n 1 | tr -cd 'A-Za-z0-9_:,-')"
           [ -n "$POSTS" ] || { echo "no posts named"; exit 1; }
-          if [ "$VOICE" = presenter-whole-feel ]; then
-            export DV_SAY="python3 automation/lib/chatterbox_say.py work/voice"
-          else
-            export DV_SAY="python3 automation/lib/open_say.py $VOICE work/voice"
-          fi
+          export DV_SAY="python3 automation/lib/open_say.py $VOICE work/voice"
           DV_VOICE="$VOICE" node automation/motion.mjs --trial "$POSTS"
           mv trial/voice/NOTE.md "trial/voice/NOTE-$VOICE.md" || true
       - name: Keep it where it can be watched

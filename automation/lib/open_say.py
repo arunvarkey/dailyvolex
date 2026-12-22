@@ -6,6 +6,8 @@ is not taken — its own voice, OmniVoice, may not be used by a channel that
 earns money — but two of the voices it carries may be, and are tried here:
 
     cosyvoice3   Fun-CosyVoice3-0.5B (FunAudioLLM/CosyVoice, Apache-2.0)
+    presenter-whole-feel   Chatterbox (Resemble AI, MIT): the voice in use since the evening
+                 of 2026-12-22, and from 20 to 21 December before it
     indextts25   IndexTTS-2.5 (index-tts/index-tts, the bilibili model
                  licence: free to use below 100 million users a month)
 
@@ -188,7 +190,32 @@ def speaker(engine, ref):
             os.unlink(out)
             return x
         return say
+    if engine.startswith("presenter-whole"):
+        # Chatterbox after the presenter: the voice of the Reel most watched on our own account (the Gurugram
+        # fire, 21 December: 1,201 views; the owner, 2026-12-22: "the voice should be the one with the highest
+        # view … our account"). Said as it was then ("-feel", chatterbox_say.py), and listened to as every voice is now.
+        import torch
+        from chatterbox.tts import ChatterboxTTS
+        torch.manual_seed(seed)
+        m = ChatterboxTTS.from_pretrained(device="cpu")
+        exaggeration, weight = (0.55, 0.38) if engine.endswith("-feel") else (0.4, 0.5)
+
+        def say(text, take=0):
+            torch.manual_seed(seed + 101 * take)
+            x = m.generate(text, audio_prompt_path=ref, exaggeration=exaggeration, cfg_weight=weight)
+            return quicker(resample(x.squeeze().cpu().numpy().astype(np.float32), m.sr), SPEED)
+        return say
     sys.exit(f"no such voice: {engine}")
+
+
+def quicker(x, by):
+    """The same reading at another pace, its pitch kept: for a voice that takes no pace of its own."""
+    if abs(by - 1) < 0.01:
+        return x
+    import subprocess
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ac", "1", "-ar", str(RATE), "-i", "-", "-af", f"atempo={by:.3f}",
+                          "-f", "f32le", "-ac", "1", "-ar", str(RATE), "-"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
 
 
 def resample(x, rate):

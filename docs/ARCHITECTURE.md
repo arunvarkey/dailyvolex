@@ -3338,6 +3338,20 @@ is built, tested when it is, and written up here when it lands.
     (`NEWSREADER`). A film made at the slower pace is put up whole, picture and
     sound together, without being voiced again (`motion.mjs --quicken`).
 
+106. **The voice people watched (2026-12-22).** The owner: "the voice should be
+    the one with the highest view on instagram … our account", with the
+    insights of the Gurugram fire's Reel (21 December): 1,201 views, 1,059
+    viewers, 9 seconds watched on average, 11 likes, 1 follow. It was read in
+    `presenter-whole-feel`: Chatterbox after the presenter's reference, which
+    CosyVoice 3 had taken the place of that evening. It is the voice again,
+    now inside open_say.py, so it listens to itself, says a run again that was
+    not heard whole, and is cut where the words were heard, as CosyVoice was.
+    One Reel is thin proof — the story was a fire in a city most of the
+    readers know — so the voice of each Reel is kept with it (motion.voice)
+    for when the numbers can be read. What else that Reel had: an Indian city,
+    people in danger, and 7:54 pm in India. And nine seconds of twenty-nine is
+    the figure to better.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

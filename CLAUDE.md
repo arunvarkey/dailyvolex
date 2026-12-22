@@ -110,7 +110,12 @@ is drawn, the words must hold somebody who has never heard of the story.
 - Our own headline, our own line, our own telling. Every Reel opens on a hook.
 - Every picture is of this news: no AI, stock, logo, screenshot, watermark,
   rally, mugshot or old file picture. No picture twice in two posts.
-- The voice is clear, like a newsreader, and a bit faster than it was ("i want
+- **The voice is the one with the most views on our own account** ("the voice should
+  be the one with the highest view on instagram … our account", 2026-12-22): Chatterbox
+  after the presenter, with feeling (`presenter-whole-feel`), which read the Gurugram
+  fire's Reel: 1,201 views, 1,059 viewers, 9 seconds watched on average, by 22 December.
+  Changed only when another voice's Reels are watched more.
+- It is clear, like a newsreader, and a bit faster than it was ("i want
   the person speaking to be a bit faster", 2026-12-22): near 164 words a minute
   with its rests (`PACE`, motion.mjs). Each question of a 5 Ws is asked aloud
   and left a moment.

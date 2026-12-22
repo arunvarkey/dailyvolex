@@ -72,15 +72,17 @@ import { coverTitle, coverOf, coverKey, coversDue, drawCover, fetchCoverPicture,
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
 const FPS = 30;
-/* The voice: CosyVoice 3 after the presenter's voice (lib/open_say.py)
+/* The voice: Chatterbox after the presenter's voice (lib/open_say.py)
    unless the builder has an ElevenLabs key, when it is "eleven-<name>"
    (lib/eleven_say.mjs; the owner, 2026-12-20: "improve it to eleven labs").
    A Reel made in another voice than this is made again in it (lib/motion.mjs,
    stale). */
 // "cosyvoice3": the owner's choice by ear of the fifth round (2026-12-21, "cosyvoice sounds better
 // use it"), the same CLAT Reel made in it and in Chatterbox side by side. Before it,
-// "presenter-whole-feel": Chatterbox after the presenter's voice, read with more feeling ("Use L").
-export const VOICE = String(process.env.DV_VOICE || 'cosyvoice3').trim() || 'cosyvoice3';
+// "presenter-whole-feel": Chatterbox after the presenter's voice, read with more feeling ("Use L") — and that
+// again since the evening of 2026-12-22: "the voice should be the one with the highest view on instagram … our
+// account", with the Gurugram fire's Reel, 1,201 views, which it read.
+export const VOICE = String(process.env.DV_VOICE || 'presenter-whole-feel').trim() || 'presenter-whole-feel';
 /* How fast it speaks, of the model's own pace (lib/open_say.py, SPEED). 0.9 from the
    morning of 2026-12-22 ("better speech pacing, natural pauses"), 1 from that evening:
    "i want the person speaking to be a bit faster". QUICKER is what a film made at the

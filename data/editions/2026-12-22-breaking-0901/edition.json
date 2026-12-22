@@ -448,16 +448,8 @@
           "stat": null,
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two killed in a shooting inside an Ajmer court complex”. The card carries the photograph published with the report.",
-          "revised": 6,
+          "revised": 7,
           "ours": "Two people were shot dead inside a court complex in Ajmer on Tuesday, and a lawyer was injured.",
-          "coverLine": "Two shot dead in Ajmer court complex",
-          "told": [
-            "It happened at a court complex in Ajmer, in Rajasthan.",
-            "One of the dead was Sanjay Meena, described as a history-sheeter.",
-            "A lawyer was injured too, and was taken to Jawaharlal Nehru Hospital.",
-            "The shooting set off panic among advocates and others in the court.",
-            "Two people have been detained, and police are looking into how it happened."
-          ],
           "moving": {
             "at": "2026-12-22T14:50:57.787Z",
             "made": "india-1-moving"
@@ -482,8 +474,7 @@
             "98251c4848989838"
           ],
           "theirHeadline": "History-sheeter among two shot dead in court complex in Rajasthan's Ajmer",
-          "ownHeadline": true,
-          "hook": "Two people were shot dead inside a court on Tuesday."
+          "ownHeadline": true
         }
       ],
       "posts": [
@@ -506,68 +497,6 @@
           "theme": "paper",
           "drawn": "2026-12-22T11:43:15.512Z",
           "small": "data/editions/2026-12-22-breaking-0901/india/1/small.jpg"
-        },
-        {
-          "kind": "video",
-          "id": "india-1-moving",
-          "of": "india-1",
-          "story": "Two killed in a shooting inside an Ajmer court complex",
-          "files": [
-            "data/editions/2026-12-22-breaking-0901/india/1/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-22-breaking-0901/india/1/moving-cover.jpg",
-          "poster": "data/editions/2026-12-22-breaking-0901/india/1/moving-cover.jpg",
-          "small": "data/editions/2026-12-22-breaking-0901/india/1/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-22-breaking-0901/caption-india-1-moving.txt",
-          "alts": "",
-          "coverKey": "1|Two shot dead in Ajmer court complex",
-          "drawn": "2026-12-22T14:50:57.787Z",
-          "seconds": 30,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-22T14:50:57.787Z",
-            "script": "Two people were shot dead inside a court complex in Ajmer on Tuesday, and a lawyer was injured.",
-            "headline": "Two killed in a shooting inside an Ajmer court complex",
-            "figures": [
-              "2"
-            ],
-            "voice": "cosyvoice3",
-            "form": 12,
-            "better": [
-              "Bigger pictures: they fill nearly half the screen, a third more than before",
-              "Shorter: under 30 seconds, where they ran to 40",
-              "Bigger words, and only the word that matters is in colour",
-              "A new shot every two to three seconds, each landing with a snap",
-              "It ends on a question about this story, or on our name where people were hurt"
-            ],
-            "measured": {
-              "shot": 3.53,
-              "wpm": 157,
-              "sharp": 1200,
-              "asks": 2
-            },
-            "hook": "Two people were shot dead inside a court on Tuesday.",
-            "heard": 0.9558080808080808,
-            "look": "top",
-            "mood": "justice",
-            "music": "news bed, urgent",
-            "narration": "Two people were shot dead inside a court on Tuesday. It happened at a court complex in Ajmer, in Rajasthan. One of the dead was Sanjay Meena, described as a history-sheeter. A lawyer was injured too, and was taken to Jawaharlal Nehru Hospital. The shooting set off panic among advocates and others in the court. Two people have been detained, and police are looking into how it happened.",
-            "pictures": [
-              {
-                "url": "https://th-i.thgim.com/public/incoming/uhcyxs/article71844329.ece/alternates/LANDSCAPE_1200/PTI12_22_2026_000213B.jpg",
-                "pageUrl": "https://www.thehindu.com/news/national/rajasthan/two-shot-dead-in-ajmer-court-complex-lawyer-injured/article71844300.ece",
-                "look": "9f8bdffed79ed6c3",
-                "middle": "6e66565a22251190"
-              },
-              {
-                "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/the-man-sustained-a-bullet-injury-to-his-head-and-died-on-the-spot-224355171-16x9_0.jpg?VersionId=PigVj1uwcdKj095NR9rlSAlFiX_O01GM",
-                "pageUrl": "https://www.indiatoday.in/cities/other-cities/story/ajmer-court-firing-young-man-killed-two-lawyers-injured-suspects-detained-3066568-2026-12-22",
-                "look": "686a434e5a476569",
-                "middle": "cc84858d9993cece"
-              }
-            ],
-            "tries": 3
-          }
         }
       ]
     }
@@ -576,6 +505,6 @@
     "Feeds that failed: gnews-sports: HTTP 429",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-22T14:50:57.787Z",
+  "revisedAt": "2026-12-22T18:57:01.568Z",
   "checkedAt": "2026-12-22T09:01:31.182Z"
 }

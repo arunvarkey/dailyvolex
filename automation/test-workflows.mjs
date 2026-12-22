@@ -322,8 +322,10 @@ ok('the job plans first, and fetches a voice only when there is a Reel to make',
     && doc.jobs.motion.env?.DV_PLAN === '${{ needs.plan.outputs.plan }}' && doc.jobs.motion.env?.DV_SHARE === '${{ matrix.builder }}/${{ strategy.job-total }}'
     && makes.every(x => String(x.if || '').startsWith("needs.plan.outputs.make == 'yes'") && x.env?.DV_SAY && x.env?.DV_NET === '1')
     // The open voice when there is no ElevenLabs key, or when ElevenLabs could not say them: a Reel rather than none.
-    // Since 2026-12-21 it is CosyVoice 3 ("cosyvoice sounds better use it").
-    && /env\.DV_VOICE == 'cosyvoice3'/.test(onyx.if) && /open_say\.py cosyvoice3/.test(onyx.env.DV_SAY) && /steps\.eleven\.outcome == 'failure'/.test(onyx.if)
+    // Since the evening of 2026-12-22 it is Chatterbox after the presenter, the voice of the Reel most watched on our own
+    // account, and the maker's own default is the same one.
+    && /process\.env\.DV_VOICE \|\| 'presenter-whole-feel'/.test(fs.readFileSync(join(ROOT, 'automation/motion.mjs'), 'utf8')) && /automation\/voice-setup\.sh/.test(onyx.run)
+    && /env\.DV_VOICE == 'presenter-whole-feel'/.test(onyx.if) && /open_say\.py presenter-whole-feel/.test(onyx.env.DV_SAY) && /steps\.eleven\.outcome == 'failure'/.test(onyx.if)
     && eleven.id === 'eleven' && eleven['continue-on-error'] === true && steps.indexOf(eleven) < steps.indexOf(onyx);
 })());
 ok('each Reel is put into the newest copy of its list: main fetched again just before, every time it tries', (() => {

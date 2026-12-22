@@ -50,7 +50,7 @@ jobs:
           pip install --quiet numpy soundfile
           case "$VOICE" in
             chatterbox-*)
-              automation/voice-setup.sh
+              WITH_ONYX=1 automation/voice-setup.sh
               # The designed presenter's first twelve seconds, as a reference to read after.
               ffmpeg -y -hide_banner -loglevel error -i trial/voices/qwen-design.mp3 -t 12 -ac 1 -ar 24000 work/voice/ref-designed.wav ;;
             kokoro-*)

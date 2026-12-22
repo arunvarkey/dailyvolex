@@ -44,7 +44,7 @@ jobs:
           key: motion-v1-${{ hashFiles('automation/voice-setup.sh') }}
           restore-keys: motion-v1-
       - name: ffmpeg and the voice
-        run: automation/voice-setup.sh
+        run: WITH_ONYX=1 automation/voice-setup.sh
       # The words go to the script as an argument, never through a shell as a command.
       - name: Make the trial
         env:

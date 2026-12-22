@@ -9,7 +9,7 @@ name: Moving Reels
 # first and stops there when there is nothing to do. A voice reads aloud what
 # it is given, so only a story read and given our own line gets a Reel.
 #
-# The voice (CosyVoice 3, an open model, after a reference that is itself a
+# The voice (Chatterbox, an open model, after a reference that is itself a
 # model's voice — the owner's choice by ear, 2026-12-21) and the other newsrooms' pictures are fetched here; the
 # music is the channel's own news bed, made here (lib/newsbed.mjs). Each Reel is made in
 # work/, then put into the NEWEST copy of its list — fetched again just
@@ -42,10 +42,10 @@ jobs:
       make: ${{ steps.plan.outputs.make }}
     # The voice: ElevenLabs when the owner has saved a key for it (the secret
     # ELEVENLABS_API_KEY; the owner, 2026-12-20: "improve it to eleven labs"),
-    # else CosyVoice 3 (the owner's choice by ear, 2026-12-21). Only whether there is a key is read here; the key itself is
+    # else Chatterbox after the presenter (the voice of the Reel most watched on our account; the owner, 2026-12-22). Only whether there is a key is read here; the key itself is
     # given to the one step that says the lines.
     env:
-      DV_VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && 'eleven-daniel' || 'cosyvoice3' }}
+      DV_VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && 'eleven-daniel' || 'presenter-whole-feel' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -95,7 +95,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      DV_VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && 'eleven-daniel' || 'cosyvoice3' }}
+      DV_VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && 'eleven-daniel' || 'presenter-whole-feel' }}
       DV_PLAN: ${{ needs.plan.outputs.plan }}
       DV_SHARE: ${{ matrix.builder }}/${{ strategy.job-total }}
     steps:
@@ -111,18 +111,17 @@ jobs:
         with:
           path: |
             ~/.cache/pip
+            ~/.cache/huggingface
             work/voice
-            work/cosyvoice
-          key: motion-v2-${{ hashFiles('automation/voice-setup-cosy.sh') }}
-          restore-keys: motion-v2-
-      # CosyVoice wants Python 3.10 (its pinned libraries are built for it).
+          key: motion-v3-${{ hashFiles('automation/voice-setup.sh') }}
+          restore-keys: motion-v3-
       - uses: actions/setup-python@v5
         if: needs.plan.outputs.make == 'yes'
         with:
-          python-version: '3.10'
+          python-version: '3.11'
       - name: Make them in the ElevenLabs voice
         id: eleven
-        if: needs.plan.outputs.make == 'yes' && env.DV_VOICE != 'cosyvoice3'
+        if: needs.plan.outputs.make == 'yes' && env.DV_VOICE != 'presenter-whole-feel'
         continue-on-error: true
         timeout-minutes: 25
         env:
@@ -135,20 +134,20 @@ jobs:
             sudo apt-get install -y -qq --no-install-recommends ffmpeg
           fi
           node automation/motion.mjs --make
-      # CosyVoice: when there is no ElevenLabs key, or ElevenLabs could not
-      # say them (no credits left, the key taken back) — a Reel in CosyVoice
-      # rather than none; it is made again in the ElevenLabs voice once that works.
+      # Chatterbox, the voice of the Reel most watched on our own account: when
+      # there is no ElevenLabs key, or ElevenLabs could not say them (no credits
+      # left, the key taken back) — a Reel in it rather than none; it is made again in the ElevenLabs voice once that works.
       - name: Make them in the presenter's voice
-        if: needs.plan.outputs.make == 'yes' && (env.DV_VOICE == 'cosyvoice3' || steps.eleven.outcome == 'failure')
+        if: needs.plan.outputs.make == 'yes' && (env.DV_VOICE == 'presenter-whole-feel' || steps.eleven.outcome == 'failure')
         timeout-minutes: 120
         env:
-          DV_SAY: python3 automation/lib/open_say.py cosyvoice3 work/voice
+          DV_SAY: python3 automation/lib/open_say.py presenter-whole-feel work/voice
           DV_HEAR: python3 automation/lib/heard.py
           DV_NET: '1'
           TQDM_DISABLE: '1'
         run: |
-          automation/voice-setup-cosy.sh
-          DV_VOICE=cosyvoice3 node automation/motion.mjs --make
+          automation/voice-setup.sh
+          DV_VOICE=presenter-whole-feel node automation/motion.mjs --make
       - name: Put them in the newest lists
         run: |
           git config user.name "dailyvolex-bot"
