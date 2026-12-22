@@ -2385,20 +2385,20 @@
             "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/china-flag-093513633-16x9.jpg?VersionId=BZgN5KmTb_NH4.YUml6uN0aSYYet51.U&size=1200:720"
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 14,
+          "revised": 17,
           "ours": "Two grandchildren of Wang Qi, a Chinese soldier arrested in India in 1963 on suspicion of spying, have received OBC certificates.",
           "carriedFrom": "2026-12-22-midday india-14",
           "told": [
-            "Wang Qi was an engineer in China's army.",
-            "He was said to have crossed near Tawang, just after the war of 1962.",
-            "But after prison, he made his home in India.",
-            "He settled in Balaghat district and married a local woman.",
-            "Now two of his grandchildren have their OBC certificates."
+            "Wang Qi was arrested in India in 1963 as a suspected spy.",
+            "After prison he stayed, and married a local woman.",
+            "But for years, their family says, officials turned them down over his past.",
+            "The OBC certificate matters because it opens reserved college places and government jobs.",
+            "Now two of his grandchildren have it, through their grandmother's community."
           ],
-          "coverLine": "The Chinese soldier with an Indian family",
+          "coverLine": "Refused because grandfather was Chinese",
           "theirHeadline": "Grandkids Of Chinese Soldier, Who Was Arrested In 1963 For Spying, Get OBC Status",
           "ownHeadline": true,
-          "hook": "In 1963 India arrested him as a suspected Chinese spy.",
+          "hook": "They were refused a certificate because their grandfather was Chinese.",
           "photoPassedLooks": [
             "e3637971753fb7f7",
             "e164fcd4e3e77773"
@@ -2406,6 +2406,27 @@
           "moving": {
             "at": "2026-12-22T17:27:27.205Z",
             "made": "india-14-moving"
+          },
+          "looked": [
+            {
+              "say": "The grandchildren were refused for years because their father's side has no recognised Indian caste; they cited their grandmother's Kunbi ancestry.",
+              "from": [
+                "https://theprint.in/india/indian-born-grandchildren-of-former-chinese-soldier-get-obc-certificates-in-mp/3133661/",
+                "https://english.hindusthansamachar.in/Encyc/2026/8/10/Wang-Qi-a-former-Chinese-soldier-balaghat-mp-.php",
+                "https://www.tribuneindia.com/news/india/grandchildren-of-chinese-soldier-detained-after-1962-war-finally-get-obc-certificates-in-mp/"
+              ]
+            },
+            {
+              "say": "An OBC certificate opens reserved places in government jobs and higher education in Madhya Pradesh.",
+              "from": [
+                "https://www.livelaw.in/high-court/madhya-pradesh-high-court/madhya-pradesh-high-court-strikes-down-2019-amendment-increasing-obc-quota-to-27-553963",
+                "https://www.gktoday.in/madhya-pradesh-high-court-retains-obc-quota-at-14/"
+              ]
+            }
+          ],
+          "whole": {
+            "news": "Now two of his grandchildren have it, through their grandmother's community.",
+            "matters": "The OBC certificate matters because it opens reserved college places and government jobs."
           }
         },
         {
@@ -3007,6 +3028,10 @@
           "moving": {
             "at": "2026-12-22T16:20:43.744Z",
             "made": "india-19-moving"
+          },
+          "whole": {
+            "news": "Another 122 Indians are still with its forces, and 140 have come home.",
+            "matters": "India's foreign ministry says fraudulent agents are offering dangerous jobs on social media."
           }
         },
         {
@@ -3272,10 +3297,11 @@
           "hook": "From December 25, you cannot just turn up at Sabarimala.",
           "ask": "Have you ever been to Sabarimala?",
           "told": [
-            "Kerala High Court has ordered spot booking to stop from that day.",
-            "Pilgrims will need a virtual queue pass instead, police say.",
-            "The change is a big one.",
-            "Of 51,722 pilgrims in one count, 21,775 had booked on the spot."
+            "Crowds there have grown so big that pilgrims face long delays.",
+            "The Kerala temple already has a limit of 90,000 people a day.",
+            "But many were arriving without booking, hoping for a place on the spot.",
+            "Now Kerala High Court has ordered spot booking to stop.",
+            "Anyone going will need a virtual queue pass, booked online first."
           ],
           "moving": {
             "at": "2026-12-22T17:18:03.834Z",
@@ -3296,7 +3322,21 @@
             "c18d24d8b3a96a69",
             "9f8311323d313137",
             "831530b23c3d3133"
-          ]
+          ],
+          "looked": [
+            {
+              "say": "The rush has meant long delays for pilgrims; the court had capped the temple at 90,000 people a day, and many were arriving without booking online, hoping for a place on the spot.",
+              "from": [
+                "https://www.onmanorama.com/news/kerala/2026/12/22/sabarimala-spot-bookings-halted-kerala-high-court.html",
+                "https://www.indiatvnews.com/news/india/sabarimala-spot-booking-to-be-discontinued-from-december-25-due-to-huge-rush-of-pilgrims-2026-12-22-1062561",
+                "https://www.barandbench.com/news/kerala-high-court-orders-halt-on-sabarimala-spot-bookings-from-december-25"
+              ]
+            }
+          ],
+          "whole": {
+            "news": "Now Kerala High Court has ordered spot booking to stop.",
+            "matters": "Anyone going will need a virtual queue pass, booked online first."
+          }
         },
         {
           "headline": "Bombay HC strikes down law allowing homeopaths to practice allopathy after certificate course",
@@ -4684,7 +4724,7 @@
           "coverKey": "1|63 Indians dead in Russia's army",
           "drawn": "2026-12-22T16:20:43.744Z",
           "seconds": 29,
-          "checked": "2026-12-22T16:21:16.883Z",
+          "checked": "2026-12-22T17:42:07.842Z",
           "motion": {
             "made": "2026-12-22T16:20:43.744Z",
             "script": "India's foreign ministry says 63 Indians recruited into the Russian army have died, and 122 are still with its forces.",
@@ -4728,7 +4768,8 @@
                 "middle": "b695ad333b3b399c"
               }
             ],
-            "tries": 1
+            "tries": 1,
+            "whole": true
           },
           "against": {
             "better": [
@@ -4738,7 +4779,8 @@
               "A steadier speaking pace",
               "Shorter sentences",
               "Nothing too long for one breath",
-              "Plainer words"
+              "Plainer words",
+              "A whole story: what is new, and why it matters"
             ],
             "best": [
               "Bigger pictures",
@@ -4751,7 +4793,11 @@
             "behind": [
               "More pictures",
               "Sharper pictures",
-              "Quicker cuts"
+              "Quicker cuts",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "The person stays in the picture"
             ]
           }
         },
@@ -4849,7 +4895,6 @@
           "coverKey": "1|The Chinese soldier with an Indian family",
           "drawn": "2026-12-22T17:27:27.205Z",
           "seconds": 29,
-          "checked": "2026-12-22T17:28:22.049Z",
           "motion": {
             "made": "2026-12-22T17:27:27.205Z",
             "script": "Two grandchildren of Wang Qi, a Chinese soldier arrested in India in 1963 on suspicion of spying, have received OBC certificates.",
@@ -4895,35 +4940,6 @@
               }
             ],
             "tries": 1
-          },
-          "against": {
-            "better": [
-              "Shorter",
-              "A quicker opening line",
-              "Quicker cuts",
-              "A steadier speaking pace",
-              "Shorter sentences",
-              "Nothing too long for one breath",
-              "An opening that fills the screen",
-              "No empty moment after the opening line",
-              "Numbers that stand out",
-              "The person stays in the picture"
-            ],
-            "best": [
-              "Bigger pictures",
-              "Bigger words",
-              "A clearer voice",
-              "Fewer words on the cover",
-              "A better ending",
-              "An opening line that is not the headline again",
-              "Nothing said twice",
-              "No shot seen twice"
-            ],
-            "behind": [
-              "More pictures",
-              "Sharper pictures",
-              "Plainer words"
-            ]
           }
         }
       ]
@@ -6029,17 +6045,18 @@
           "stat": null,
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “A pelican has been this Greek island’s mascot for 70 years”. The card carries the photograph published with the report.",
-          "revised": 8,
+          "revised": 10,
           "theirHeadline": "Greece’s Mykonos celebrates the enduring legacy of Petros the Pelican, its most famous resident",
           "ownHeadline": true,
           "ours": "Mykonos has kept a pelican as its mascot for 70 years, ever since a local fisherman rescued the first one, Petros, from the sea.",
           "coverLine": "The pelican that Mykonos made its mascot",
           "told": [
             "A fisherman on Mykonos rescued two young pelicans from the sea.",
-            "Only one survived, and it was named Petros.",
-            "The bird soon became part of island life.",
-            "Others have carried the name since, one after another.",
-            "The Petros of today stands waist-high, with an enormous beak."
+            "Only one survived, and people named him Petros.",
+            "He became part of island life.",
+            "Then the tourists came, and the pelican became the face of the island.",
+            "When he died, another took his name, and then another.",
+            "This year the island is celebrating 70 years of Petros."
           ],
           "hook": "Why has a Greek island kept a pelican for 70 years?",
           "carriedFrom": "2026-12-22-midday world-11",
@@ -6054,7 +6071,21 @@
           "photoPassedLooks": [
             "35778324565e6d6d",
             "6262004757198e8e"
-          ]
+          ],
+          "looked": [
+            {
+              "say": "The island is celebrating 70 years of Petros this year; his fame grew as the island became a tourist destination, and he met Jacqueline Kennedy there in 1961.",
+              "from": [
+                "https://phys.org/news/2026-12-mykonos-celebrates-legacy-petros-pelican.html",
+                "https://abcnews.com/International/wireStory/mykonos-celebrates-enduring-legacy-petros-pelican-famous-resident-139113313",
+                "https://www.washingtontimes.com/news/2026/dec/22/mykonos-celebrating-enduring-legacy-petros-pelican-famous-resident/"
+              ]
+            }
+          ],
+          "whole": {
+            "news": "This year the island is celebrating 70 years of Petros.",
+            "matters": "Then the tourists came, and the pelican became the face of the island."
+          }
         },
         {
           "headline": "Microsoft confirms Xbox outage, players face sign-in issues",
@@ -6437,10 +6468,11 @@
           "coverLine": "Iran promises an answer",
           "hook": "A drone strike in Iraq has Iran promising an answer.",
           "told": [
-            "It hit a vehicle in the south of the country on Monday, Iraq's prime minister says.",
-            "Regional officials say members of Iran's Revolutionary Guards were killed.",
-            "Iranian media say a senior commander of an Iraqi militia died too.",
-            "Now Iran blames the United States, and says the attack will not go unanswered."
+            "It hit a vehicle in the south on Monday.",
+            "Officials say it killed three of Iran's Revolutionary Guards and an Iraqi militia commander.",
+            "Iran blames the United States, but the US military will not comment.",
+            "This matters because Iraq has long been a battleground between the two.",
+            "Its prime minister says nobody may use Iraq to attack its neighbours."
           ],
           "moving": {
             "at": "2026-12-22T16:20:43.744Z",
@@ -6452,7 +6484,11 @@
           "photoPassedLooks": [
             "1f3635373e1c1c7e",
             "1b3b7677377c1ddf"
-          ]
+          ],
+          "whole": {
+            "news": "Iran blames the United States, but the US military will not comment.",
+            "matters": "This matters because Iraq has long been a battleground between the two."
+          }
         },
         {
           "headline": "Burnham urged to act after jailed Hong Kong media tycoon reportedly taken to hospital",
@@ -6951,20 +6987,35 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Maradona’s doctor gets 10 years in prison over his death”. The card carries the photograph published with the report.",
           "theirHeadline": "Main accused in Maradona death trial given prison terms of up to 10 years",
           "ownHeadline": true,
-          "revised": 3,
+          "revised": 5,
           "ours": "Diego Maradona's doctor and five others who treated him have been convicted over his death in 2020, with prison terms of up to 10 years.",
           "coverLine": "Maradona's death was a crime, judges say",
           "hook": "Judges say Diego Maradona's death was a crime.",
           "told": [
             "He had a heart attack at home in 2020, after minor brain surgery.",
-            "But his own medical team ended up on trial.",
-            "After six months, his doctor has been found guilty of homicide.",
-            "He and five others were given up to 10 years in prison.",
+            "But prosecutors said it could have been prevented.",
+            "They said his home care was chaotic, and warning signs were ignored.",
+            "Now his doctor is guilty of homicide, and sentenced to 10 years.",
+            "Five others who treated him were convicted too.",
             "Some of them plan to appeal."
           ],
           "moving": {
             "at": "2026-12-22T17:27:27.205Z",
             "made": "world-14-moving"
+          },
+          "looked": [
+            {
+              "say": "Prosecutors argued the death was preventable, the home care was chaotic and warning signs were ignored; some of the six plan to appeal.",
+              "from": [
+                "https://www.malaymail.com/news/sports/2026/12/22/argentine-court-to-deliver-verdict-on-alleged-medical-negligence-in-maradonas-death/248070",
+                "https://www.courthousenews.com/six-health-professionals-sentenced-for-negligence-in-death-of-soccer-star-diego-maradona/",
+                "https://buenosairesherald.com/sports/stars/maradona/diego-maradona-death-trial-lead-medical-advisor-sentenced-to-10-years"
+              ]
+            }
+          ],
+          "whole": {
+            "news": "Now his doctor is guilty of homicide, and sentenced to 10 years.",
+            "matters": "They said his home care was chaotic, and warning signs were ignored."
           }
         },
         {
@@ -7539,7 +7590,6 @@
           "coverKey": "1|Iran promises an answer",
           "drawn": "2026-12-22T16:20:43.744Z",
           "seconds": 28,
-          "checked": "2026-12-22T16:21:17.058Z",
           "motion": {
             "made": "2026-12-22T16:20:43.744Z",
             "script": "Iran says an attack in Iraq that killed Revolutionary Guards will not go unanswered, and blames the United States.",
@@ -7605,30 +7655,6 @@
               }
             ],
             "tries": 2
-          },
-          "against": {
-            "better": [
-              "Shorter",
-              "A quicker opening line",
-              "More pictures",
-              "A clearer voice",
-              "A steadier speaking pace",
-              "Fewer words on the cover",
-              "Nothing too long for one breath",
-              "Plainer words"
-            ],
-            "best": [
-              "Bigger pictures",
-              "Sharper pictures",
-              "Bigger words",
-              "A better ending",
-              "Nothing said twice"
-            ],
-            "behind": [
-              "Quicker cuts",
-              "Shorter sentences",
-              "An opening line that is not the headline again"
-            ]
           }
         },
         {
@@ -7744,7 +7770,6 @@
           "coverKey": "1|The pelican that Mykonos made its mascot",
           "drawn": "2026-12-22T16:38:26.697Z",
           "seconds": 27,
-          "checked": "2026-12-22T16:39:31.833Z",
           "motion": {
             "made": "2026-12-22T16:38:26.697Z",
             "script": "Mykonos has kept a pelican as its mascot for 70 years, ever since a local fisherman rescued the first one, Petros, from the sea.",
@@ -7806,34 +7831,6 @@
               }
             ],
             "tries": 2
-          },
-          "against": {
-            "better": [
-              "Shorter",
-              "More pictures",
-              "A steadier speaking pace",
-              "Shorter sentences",
-              "Nothing too long for one breath",
-              "Plainer words"
-            ],
-            "best": [
-              "A quicker opening line",
-              "Bigger pictures",
-              "Sharper pictures",
-              "Bigger words",
-              "A clearer voice",
-              "Fewer words on the cover",
-              "A better ending",
-              "Nothing said twice"
-            ],
-            "behind": [
-              "Quicker cuts",
-              "An opening line that is not the headline again",
-              "An opening that fills the screen",
-              "No empty moment after the opening line",
-              "Numbers that stand out",
-              "The person stays in the picture"
-            ]
           }
         },
         {
@@ -7870,7 +7867,6 @@
           "coverKey": "1|Maradona's death was a crime, judges say",
           "drawn": "2026-12-22T17:27:27.205Z",
           "seconds": 26,
-          "checked": "2026-12-22T17:28:21.915Z",
           "motion": {
             "made": "2026-12-22T17:27:27.205Z",
             "script": "Diego Maradona's doctor and five others who treated him have been convicted over his death in 2020, with prison terms of up to 10 years.",
@@ -7924,35 +7920,6 @@
               }
             ],
             "tries": 1
-          },
-          "against": {
-            "better": [
-              "Shorter",
-              "A quicker opening line",
-              "More pictures",
-              "Quicker cuts",
-              "A clearer voice",
-              "Shorter sentences",
-              "Nothing too long for one breath",
-              "Plainer words",
-              "Nothing said twice",
-              "An opening that fills the screen",
-              "No empty moment after the opening line",
-              "Numbers that stand out",
-              "The person stays in the picture"
-            ],
-            "best": [
-              "Bigger pictures",
-              "Bigger words",
-              "A steadier speaking pace",
-              "Fewer words on the cover",
-              "A better ending",
-              "An opening line that is not the headline again",
-              "No shot seen twice"
-            ],
-            "behind": [
-              "Sharper pictures"
-            ]
           }
         }
       ]
@@ -8889,11 +8856,11 @@
           "ours": "Jake Fraser-McGurk has hit the fastest century in Big Bash League history, reaching it in 32 balls for Melbourne Renegades.",
           "coverLine": "Fastest Big Bash century, off 32 balls",
           "told": [
-            "Jake Fraser-McGurk has hit the fastest century in the history of the Big Bash League.",
-            "He did it for Melbourne Renegades against Sydney Sixers, at the Sydney Cricket Ground.",
-            "The opening delivery had taken Josh Brown's wicket.",
-            "Fraser-McGurk then raced to fifty off only 18 balls.",
-            "The old record was shared by Craig Simmons and Mitchell Owen."
+            "Jake Fraser-McGurk has hit the fastest century in Big Bash League history.",
+            "The old record was 39 balls, and two men had shared it.",
+            "It was for Melbourne Renegades against Sydney Sixers.",
+            "But his team had lost a wicket to the very first ball.",
+            "He went on to make 136 off 50 balls, and they won by 25 runs."
           ],
           "theirHeadline": "Big Bash League: Melbourne Renegades opener Jake Fraser-McGurk hits fastest-ever century",
           "ownHeadline": true,
@@ -8919,7 +8886,21 @@
             "cc8ec0ccccccc8cc",
             "9e5f10848c8ccc8e"
           ],
-          "ask": "Is this the fastest century you have ever seen?"
+          "ask": "Is this the fastest century you have ever seen?",
+          "looked": [
+            {
+              "say": "The old record was 39 balls, set by Craig Simmons in 2014 and matched by Mitchell Owen. He made 136 off 50 balls and the Renegades won by 25 runs.",
+              "from": [
+                "https://www.abc.net.au/news/2026-12-22/bbl-record-breaking-century-renegades-sixers-fraser-mcgurk/107530158",
+                "https://www.cricketworld.com/bbl-2026-27-jake-fraser-mcgurk-smashes-fastest-big-bash-century-as-renegades-beat-sixers/114933.htm",
+                "https://cricketaddictor.com/cricket-news/jake-fraser-mcgurk-smashes-fastest-century-in-bbl-history-breaks-12-year-old-record-with-32-ball-ton-467361/"
+              ]
+            }
+          ],
+          "whole": {
+            "news": "Jake Fraser-McGurk has hit the fastest century in Big Bash League history.",
+            "matters": "The old record was 39 balls, and two men had shared it."
+          }
         },
         {
           "headline": "Vaibhav Sooryavanshi makes home T20I debut as India bowl first",
@@ -9435,7 +9416,6 @@
           "coverKey": "1|Fastest Big Bash century, off 32 balls",
           "drawn": "2026-12-22T17:05:40.009Z",
           "seconds": 29,
-          "checked": "2026-12-22T17:06:18.562Z",
           "motion": {
             "made": "2026-12-22T17:05:40.009Z",
             "script": "Jake Fraser-McGurk has hit the fastest century in Big Bash League history, reaching it in 32 balls for Melbourne Renegades.",
@@ -9503,34 +9483,6 @@
               }
             ],
             "tries": 5
-          },
-          "against": {
-            "better": [
-              "Shorter",
-              "A quicker opening line",
-              "More pictures",
-              "Quicker cuts",
-              "A steadier speaking pace",
-              "Shorter sentences",
-              "Nothing too long for one breath",
-              "Plainer words"
-            ],
-            "best": [
-              "Bigger pictures",
-              "Bigger words",
-              "Fewer words on the cover",
-              "A better ending",
-              "An opening line that is not the headline again",
-              "Nothing said twice"
-            ],
-            "behind": [
-              "Sharper pictures",
-              "A clearer voice",
-              "An opening that fills the screen",
-              "No empty moment after the opening line",
-              "Numbers that stand out",
-              "The person stays in the picture"
-            ]
           }
         }
       ]
@@ -9835,6 +9787,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T17:27:27.205Z",
+  "revisedAt": "2026-12-22T17:41:15.244Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }

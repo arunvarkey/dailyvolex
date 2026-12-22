@@ -3317,6 +3317,19 @@ is built, tested when it is, and written up here when it lands.
     had a picture that was two, one over the other: the check for pictures set
     side by side is asked of the picture on its side as well (`stackOf`).
 
+104. **A story told whole (2026-12-22).** The owner of the Chinese soldier's
+    Reel, passed in ten points: "we need the story to be complete … what is
+    the relevance", and "apply this in every reel". Every point measured how
+    it was made and none asked whether it said anything. Now whoever tells a
+    story names the sentence that is the news and the one that says why it
+    matters (`whyNotWhole`, `wholeOf`); a telling without them is not set, its
+    Reel is not passed, and it is owed every hour. The lines a card has room
+    for are often not enough to say why, so the telling may use the newsrooms'
+    whole articles (`reports.json`), and a fact looked up on two newsrooms'
+    pages (`story.looked`, `--fact`, `--from`). A story whose cards are lined
+    up may have its Reel told better, unstamped, so the cards still go out.
+    Five Reels passed that evening were told again; one stood as it was.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

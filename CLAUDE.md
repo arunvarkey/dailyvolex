@@ -31,6 +31,32 @@ points" (2026-12-22, and: "memorise it").
   a real new development (a verdict, a rescue, a new death toll) is a new story.
   A newer look is not a reason to make an unposted one again either.
 
+### The story is whole
+
+"we need the story to be complete … what is the relevance", and "apply this in
+every reel" (2026-12-22, of the Chinese soldier's Reel: who he was, that his
+grandchildren have a certificate, and nothing on what it is for).
+
+Somebody who has never heard of it must know, by the end, five things:
+
+1. **What happened**, and how it ended (the score, the sentence, the count).
+2. **Who they are**, in three words.
+3. **Why it is news now** — what changed.
+4. **Why it matters**: what it means for people, or the answer to the hook. The
+   certificate opens college places; the old record was 39 balls; the care at
+   home was chaotic, so the death was a crime.
+5. **What happens next**, where anything does.
+
+- Every telling says which sentence is the news and which says why it matters
+  (`told.mjs --news N --matters N`); one without is refused, and `--checked`
+  refuses its Reel.
+- What the reports leave out is looked up, on two newsrooms' pages, and kept
+  with the story (`told.mjs --fact "…" --from "url,url"`).
+- Letters are explained or left out: nobody is sent away wondering what an OBC
+  certificate is.
+- Read it aloud and ask "so what?". If the telling does not answer, it is not
+  finished. A story with no answer gets no Reel.
+
 ### The script comes first
 
 "script and things like that are also important" (2026-12-22). Before anything

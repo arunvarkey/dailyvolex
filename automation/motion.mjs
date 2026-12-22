@@ -64,6 +64,7 @@ import { groupOf } from './lib/timing.mjs';
 import { endingOf } from './caption.mjs';
 import { betterOf, measure, against, lastOut, reelOut } from './lib/better.mjs';
 import { toldAlready } from './lib/select.mjs';
+import { wholeOf } from './lib/ours.mjs';
 import { reportFor } from './reports.mjs';
 import { smallCover } from './lib/small.mjs';
 import { coverTitle, coverOf, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
@@ -1062,6 +1063,13 @@ async function checkedReels() {
     const before = reelOut(find(edition, p.of)?.story, await rowsOut(), toldAlready);
     if (before) throw new Error(`${id}: its story has a Reel out already (“${before.title}”, ${before.posted.slice(0, 16)}) — make a new story instead`);
     if (home) throw new Error(`${id} is the Reel of ${home}, not of the story it sits under — it cannot be offered`);
+    if (p.motion) {
+      const story = find(edition, p.of)?.story, whole = wholeOf(story);
+      if (!whole) throw new Error(`${id}: its story is not told whole — which sentence is the news, and which says why it matters? (told.mjs --news N --matters N, or tell it again)`);
+      if (![whole.news, whole.matters].every(x => String(p.motion.narration || '').includes(x))) throw new Error(`${id}: it was told again since this film was made — it is made again first`);
+      p.motion.whole = true;
+      say(`${id}: the news — “${whole.news}”; why it matters — “${whole.matters}”. Would somebody who has never heard of it know what happened, who they are, why now, and why it matters?`);
+    }
     const side = await besideTheLast(p);
     if (!side.ok && !arg('anyway')) throw new Error(`${id} is better than the last one posted in ${side.better.length} point(s) (${side.better.join(', ') || 'none'}); five are wanted, or every point at its best. Still to better: ${side.behind.join(', ')}`);
     p.against = { better: side.better, best: side.best, behind: side.behind };

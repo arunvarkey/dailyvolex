@@ -10681,7 +10681,7 @@ ok('and the word above the headline follows the desk',
     })());
     /* And then: "every reel should be better than the old reel in 5 points until you run out of points". */
     ok('a Reel is offered only if it is better than the last one posted in five points, or has none left to better', (() => {
-      const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: 13, hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
+      const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: 13, whole: true, hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
         measured: { shot: 2.9, wpm: 150, sharp: 1200, asks: 2 }, ...m } });
       const old = { seconds: 40, coverKey: '1|A cover of nine words is more than wanted', motion: { form: 11, heard: 0.9, pictures: [{}] } };
       const first = BET.against(reel(), old), top = BET.against(reel(), reel()), poor = BET.against(reel({}, { pictures: [{}], measured: { shot: 6, wpm: 150, sharp: 500, asks: 2 } }), reel());
@@ -10692,6 +10692,23 @@ ok('and the word above the headline follows the desk',
           cuts: [{ at: 0, pic: 0, move: 'in' }, { at: 3, pic: 1, move: 'out' }, { at: 6, pic: 0, move: 'nearL' }, { at: 9, pic: 1, move: 'out' }], endAt: 12, voice: { lineAt: 0.12 } }, words: 25 });
           return ['An opening that fills the screen', 'No empty moment after the opening line', 'Numbers that stand out', 'The person stays in the picture'].every(x => now.includes(x)) && m.blank === 0 && m.again === 1; })()
         && BET.measure('news', { tl: { cuts: [{ at: 0 }, { at: 4 }, { at: 6.5 }], endAt: 10, voice: { lineAt: 0.12 } }, words: 25, widths: [900, 1200], asks: 2 }).shot === 3.5;
+    })());
+    /* "we need the story to be complete … what is the relevance", "apply this in every reel" (the owner, 2026-12-22). */
+    ok('a story is told whole: one sentence is the news and another says why it matters, or it is not set, not passed, and is owed', await (async () => {
+      const told = ['He was held in 1963.', 'The certificate opens reserved college places.', 'Now two grandchildren have it.'];
+      const st = { headline: 'A', ours: 'x', hook: 'y', told, whole: { news: told[2], matters: told[1] } };
+      const FB = await import('./lib/feedback.mjs'), list = s => [{ id: 'E', sections: [{ id: 'india', stories: [s], posts: [{ kind: 'carousel', id: 'india-1', story: 'A' }] }] }];
+      const maker = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+      return !OWN.whyNotWhole(3, 2, told).length && OWN.whyNotWhole(3, 3, told).length === 1 && OWN.whyNotWhole(null, 2, told).length === 1 && OWN.whyNotWhole(4, 2, told).length === 1
+        && OWN.wholeOf(st) && !OWN.wholeOf({ ...st, told: told.slice(0, 2) }) && !OWN.wholeOf({ told })
+        && FB.owed(list({ ...st, whole: null })).some(l => /not whole/.test(l)) && !FB.owed(list(st)).some(l => /not whole/.test(l))
+        && /is not told whole/.test(maker) && BET.against({ seconds: 29, motion: { form: 13, whole: true } }, { seconds: 29, motion: { form: 13 } }).better.includes('A whole story: what is new, and why it matters');
+    })());
+    ok('a fact its reports leave out may be told when two newsrooms have it, and letters that stand for something are pointed out', (() => {
+      const two = ['https://www.a.com/x', 'https://b.org/y'], st = { headline: 'Fraser-McGurk hits a century', looked: [{ say: 'The old record was 39 balls.', from: two }] };
+      return !OWN.whyNotLooked('The old record was 39 balls.', two).length && OWN.whyNotLooked('The old record was 39 balls.', ['https://a.com/x', 'https://www.a.com/z']).length === 1
+        && !OWN.whyNotTold(['Now he has a century.', 'The old record was 39 balls.'], st).some(w => /39/.test(w)) && OWN.whyNotTold(['Now he has a century.', 'The old record was 38 balls.'], st).some(w => /38/.test(w))
+        && OWN.lettersIn('The OBC certificate and the US').join() === 'OBC';
     })());
     ok('a story with a Reel out is not made again, under our headline or theirs; a new development is', await (async () => {
       const { toldAlready } = await import('./lib/select.mjs');

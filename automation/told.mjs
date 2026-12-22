@@ -5,6 +5,10 @@
  *   node automation/told.mjs --edition <id> --post india-3 --clear
  *   … --hook "One short sentence."   said first, alone on the screen
  *   … --ask "Would you have turned the plane around?"   the question its Reel ends on, and its caption
+ *   … --news 5 --matters 4   which of its sentences is the news, and which says why it matters (or answers the
+ *        hook): wanted with every telling (lib/ours.mjs, whyNotWhole; the owner, 2026-12-22: "we need the story to be complete")
+ *   … --fact "The old record was 39 balls." --from "https://…,https://…"   a fact its reports leave out, looked up on
+ *        two newsrooms' pages: the telling may use it. The full reports, where kept (reports.mjs), may be used as they are
  *   … --cover "Bus ploughs into Delhi traffic"   the few words on the Reel's cover (lib/covers.mjs); alone or with --say
  *
  * The owner, 2026-12-20: "i want the story to have a narrative style". A
@@ -21,7 +25,10 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find, whyNot, stamp } from './lib/revise.mjs';
-import { whyNotTold, whyNotCover, whyNotOpening, whyNotAsk } from './lib/ours.mjs';
+import { whyNotTold, whyNotCover, whyNotOpening, whyNotAsk, whyNotWhole, whyNotLooked, lettersIn } from './lib/ours.mjs';
+import { reportFor } from './reports.mjs';
+import { movingIdOf } from './lib/motion.mjs';
+import { fiveIdOf } from './lib/explain.mjs';
 import { questionFor, theRest } from './caption.mjs';
 import { readJson } from './lib/store.mjs';
 
@@ -35,38 +42,57 @@ export const sentencesOf = text => String(text || '').replace(/\s+/g, ' ').trim(
 
 async function main() {
   const id = arg('edition'), postId = arg('post'), say = arg('say'), cover = arg('cover'), hook = arg('hook'), ask = arg('ask'), clear = has('clear');
-  if (!id || !postId || (!say && !cover && !hook && !ask && !clear)) throw new Error('usage: told.mjs --edition <id> --post <id> (--say "…" --hook "…" --cover "…" --ask "…" | --clear)');
+  const fact = arg('fact'), from = String(arg('from') || '').split(',').map(x => x.trim()).filter(Boolean), num = x => (x == null ? null : Number(x)), news = num(arg('news')), matters = num(arg('matters'));
+  if (!id || !postId || (!say && !cover && !hook && !ask && !clear && !fact && news == null)) throw new Error('usage: told.mjs --edition <id> --post <id> (--say "…" --news 3 --matters 4 --hook "…" --cover "…" --ask "…" | --clear)');
   const edition = await load(ROOT, id);
   const held = (await readJson(join(ROOT, 'data/held.json'), { held: [] })).held || [];
   const posted = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
-  const no = whyNot(edition, postId, { held, posted });
+  /* Its cards approved and lined up: they go out as they were at that commit, whatever is told here, so the
+     Reel may still be told better — and the story is not stamped as changed, which would hold the cards back
+     (lib/plan.mjs, revised). Not when the Reel itself is lined up. */
+  const lined = pid => held.some(e => e?.edition === id && (e.posts || []).some(p => p.id === pid));
+  const reelOnly = lined(postId);
+  if ([movingIdOf(postId), fiveIdOf(postId)].some(lined)) throw new Error(`the Reel of ${postId} is approved and lined up to go out as it is — stop it first`);
+  const no = whyNot(edition, postId, { held: reelOnly ? [] : held, posted });
   if (no) throw new Error(no);
   const { story } = find(edition, postId);
+  if (fact) {
+    const why = whyNotLooked(fact, from);
+    if (why.length) throw new Error(`the fact is not kept with ${postId}: ${why.join('; ')}`);
+    story.looked = [...(story.looked || []).filter(l => l.say !== fact.trim()), { say: fact.trim(), from }];
+    console.log(`${postId}: kept with it, “${fact.trim()}”`);
+  }
+  // What the newsrooms' whole articles say may be told too, not only the lines the cards had room for.
+  const read = (await reportFor(id, postId))?.paragraphs || [], known = { ...story, read };
   if (!story.ours) throw new Error(`${postId} has no line of ours yet: write it first (ours.mjs)`);
   if (cover) {
-    const why = whyNotCover(cover, story);
+    const why = whyNotCover(cover, known);
     if (why.length) throw new Error(`the cover line is not set on ${postId}: ${why.join('; ')}`);
     story.coverLine = cover.replace(/\s+/g, ' ').trim();
   }
   if (hook) {
-    const why = whyNotOpening(hook, story);
+    const why = whyNotOpening(hook, known);
     if (why.length) throw new Error(`the hook is not set on ${postId}: ${why.join('; ')}`);
     story.hook = hook.replace(/\s+/g, ' ').trim();
   }
   if (ask) {
-    const why = whyNotAsk(ask, story);
+    const why = whyNotAsk(ask, known);
     if (!questionFor(story.display || story.headline, theRest(story))) why.unshift('people were hurt in this story, or worse: nothing is asked under it');
     if (why.length) throw new Error(`the question is not set on ${postId}: ${why.join('; ')}`);
     story.ask = ask.replace(/\s+/g, ' ').trim();
   }
-  if (clear) { delete story.told; delete story.coverLine; delete story.hook; delete story.ask; }
+  if (clear) { delete story.told; delete story.coverLine; delete story.hook; delete story.ask; delete story.whole; }
   else if (say) {
     const told = sentencesOf(say);
-    const why = whyNotTold(told, story);
+    const why = [...whyNotTold(told, known), ...whyNotWhole(news, matters, told)];
     if (why.length) throw new Error(`not set on ${postId}: ${why.join('; ')}`);
     story.told = told;
+  } else if (news != null || matters != null) {
+    const why = whyNotWhole(news, matters, story.told || []);
+    if (why.length) throw new Error(`not set on ${postId}: ${why.join('; ')}`);
   }
-  stamp(edition, story);
+  if (news != null && matters != null && !clear) story.whole = { news: story.told[news - 1], matters: story.told[matters - 1] };
+  if (!reelOnly) stamp(edition, story);
   await saveInPlace(ROOT, edition);
   const wrong = validate(await load(ROOT, id));
   if (wrong.length) throw new Error(`the edition is not fit to offer after the change: ${wrong.join('; ')}`);
@@ -76,6 +102,9 @@ async function main() {
   // One newsroom's "never returned" was not so (Wang Qi, 2026-12-22): the word that cannot bend is looked up.
   const flat = [hook, say, cover].filter(Boolean).join(' ').match(/\b(?:never|nobody|no one|first(?: ever| time)?|only|last|always|oldest|youngest|biggest|largest|fastest)\b/gi);
   if (flat) console.log(`${postId}: CHECK outside its reports — ${[...new Set(flat.map(x => x.toLowerCase()))].join(', ')}`);
+  const letters = lettersIn([hook, say].filter(Boolean).join(' '));
+  if (letters.length) console.log(`${postId}: does it say what these are? ${letters.join(', ')}`);
+  if (story.whole && news != null) console.log(`${postId}: the news — “${story.whole.news}”\n${postId}: why it matters — “${story.whole.matters}”`);
   if (say || clear) console.log(clear ? `${postId}: our telling is taken off` : `${postId}: ${story.told.length} sentences, ${story.told.join(' ').split(/\s+/).length} words`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(err => { console.error(`told: ${err.message}`); process.exit(1); });

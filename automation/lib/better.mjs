@@ -103,6 +103,8 @@ export const POINTS = [
   { key: 'figure', say: 'Numbers that stand out', step: 10, best: { news: 147 } },
   { key: 'again', say: 'No shot seen twice', lower: true, step: 1, best: { news: 0 } },
   { key: 'person', say: 'The person stays in the picture', step: 1, best: { news: 1 } },
+  // "We need the story to be complete … what is the relevance" (the owner, the same evening): lib/ours.mjs, wholeOf.
+  { key: 'whole', say: 'A whole story: what is new, and why it matters', step: 1, best: { news: 1 } },
 ];
 /* What a script is like to listen to, from its words alone: how long its
    sentences run, how many of its words are long ones, how much of the opening
@@ -150,7 +152,7 @@ export function measure(kind, { tl, words, widths = [], asks = 1 }) {
 export function marksOf(post) {
   const kind = post?.explain ? 'five' : 'news', m = post?.motion || post?.explain || {}, x = m.measured || {};
   return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length,
-    ...SIZES[kind](m.form || 1), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.heard ?? null,
+    ...SIZES[kind](m.form || 1), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.heard ?? null,
     pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
     ...scriptMarks(m.hook, m.narration, m.headline || post?.story),
     cover: post?.coverKey ? count(String(post.coverKey).split('|').slice(1).join(' ')) : null, ask: x.asks ?? 0 };

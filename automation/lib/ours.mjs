@@ -45,6 +45,8 @@ export function storyText(story) {
     ...(story?.framing?.versions || []).map(v => v?.title),
     ...(story?.details || []),
     ...(story?.more || []).flat(),
+    // What was looked up to make it whole (whyNotLooked), and the full reports where told.mjs hands them over.
+    ...(story?.looked || []).map(l => l?.say), ...(story?.read || []),
   ].filter(Boolean).join(' \n '));
 }
 
@@ -193,8 +195,9 @@ export const STARTERS = new Set(['Among', 'Whether', 'What', 'When', 'Where', 'W
   'Both', 'Each', 'All', 'Some', 'Many', 'Most', 'Few', 'None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
   'Officials', 'Police', 'Investigators', 'Rescuers', 'Doctors', 'Witnesses', 'Residents', 'Hours', 'Days', 'By', 'With', 'Without', 'Despite',
   'During', 'Over', 'Under', 'Inside', 'Outside', 'Near', 'Across', 'Within', 'Last', 'Next', 'Late', 'Early', 'Overnight', 'Later', 'Soon', 'Everyone', 'Everybody', 'Nobody', 'Others', 'Another', 'Only', 'Even',
+  'Anyone', 'Someone', 'People', 'Crowds', 'Families', 'Prosecutors', 'Judges', 'Scientists', 'Thousands', 'Hundreds', 'Dozens', 'Nearly', 'Almost', 'More', 'Instead', 'Because', 'If', 'That',
   'Can', 'Could', 'Did', 'Do', 'Does', 'Is', 'Are', 'Was', 'Were', 'Would', 'Will', 'Has', 'Have']);
-export const TOLD_MOST_WORDS = 60, TOLD_LEAST = 2, TOLD_MOST = 6, TOLD_SENTENCE_MAX = 220;
+export const TOLD_MOST_WORDS = 60, TOLD_LEAST = 2, TOLD_MOST = 7, TOLD_SENTENCE_MAX = 220;
 /* Written to be heard (the owner, 2026-12-22: "script and things like that are
    also important"): the listener has one go at it. */
 export const TOLD_WORDS_A_SENTENCE = 14, TOLD_WORDS_AT_MOST = 20;
@@ -222,3 +225,37 @@ export function whyNotTold(sentences, story) {
   });
   return why;
 }
+
+/* A story told whole. The owner, 2026-12-22, of the Chinese soldier's Reel —
+   who he was, and that his grandchildren have a certificate, and not a word
+   on what it is for or why it was news: "we need the story to be complete …
+   what is the relevance", and "apply this in every reel". So whoever tells a
+   story says which of its sentences is the news and which says why it
+   matters, or answers the hook; a telling that has neither is not set, and a
+   Reel made from one is not passed (motion.mjs --checked). Pure. */
+export function whyNotWhole(news, matters, told) {
+  const n = (told || []).length, why = [];
+  const at = (k, what) => { if (!Number.isInteger(k) || k < 1 || k > n) why.push(`which sentence ${what}? 1 to ${n}`); };
+  at(news, 'is the news (--news)');
+  at(matters, 'says why it matters to somebody who has never heard of it, or answers the hook (--matters)');
+  if (!why.length && news === matters) why.push('one sentence is given as the news and as why it matters: say why it matters in one of its own');
+  return why;
+}
+/* The two sentences, or null where the telling is not whole, or was changed since. */
+export function wholeOf(story) {
+  const w = story?.whole, told = (story?.told || []).map(flat);
+  return w?.news && w?.matters && told.includes(flat(w.news)) && told.includes(flat(w.matters)) ? w : null;
+}
+/* A fact the story's own reports leave out — what a certificate is for, the
+   record that was broken — looked up elsewhere, with the two pages it was
+   found on. Kept with the story (story.looked), never shown. Pure. */
+export function whyNotLooked(say, from) {
+  const why = [], text = flat(say), hosts = new Set();
+  if (text.length < 20 || text.length > 220) why.push(`it is ${text.length} characters; 20 to 220`);
+  for (const u of from || []) { try { const x = new URL(u); if (x.protocol === 'https:') hosts.add(x.hostname.replace(/^(?:www|m|amp)\./, '')); } catch { why.push(`${u} is not an address`); } }
+  if (hosts.size < 2) why.push('two pages of two newsrooms are wanted for a fact looked up (--from "https://…,https://…")');
+  return why;
+}
+/* Letters that stand for something — OBC, BBL — which a listener may not know. */
+const KNOWN = new Set(['US', 'UK', 'EU', 'UN', 'PM', 'AI', 'TV', 'USA', 'NASA', 'FIFA', 'IPL', 'ICC', 'BBC', 'COVID', 'WHO', 'NATO', 'II']);
+export const lettersIn = text => [...new Set((String(text || '').match(/\b[A-Z]{2,6}\b/g) || []).filter(w => !KNOWN.has(w)))];
