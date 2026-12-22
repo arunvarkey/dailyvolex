@@ -2404,7 +2404,7 @@
             "e164fcd4e3e77773"
           ],
           "moving": {
-            "at": "2026-12-22T16:38:26.697Z",
+            "at": "2026-12-22T17:27:27.205Z",
             "made": "india-14-moving"
           }
         },
@@ -4846,37 +4846,39 @@
           "caption": "data/editions/2026-12-22-evening/caption-india-14-moving.txt",
           "alts": "",
           "coverKey": "1|The Chinese soldier with an Indian family",
-          "drawn": "2026-12-22T16:38:26.697Z",
-          "seconds": 28,
+          "drawn": "2026-12-22T17:27:27.205Z",
+          "seconds": 29,
           "checked": null,
           "motion": {
-            "made": "2026-12-22T16:38:26.697Z",
+            "made": "2026-12-22T17:27:27.205Z",
             "script": "Two grandchildren of Wang Qi, a Chinese soldier arrested in India in 1963 on suspicion of spying, have received OBC certificates.",
             "headline": "Two grandchildren of a Chinese soldier held in 1963 get OBC certificates",
             "figures": [
               "2"
             ],
             "voice": "cosyvoice3",
-            "form": 12,
+            "form": 13,
             "better": [
-              "Bigger pictures: they fill nearly half the screen, a third more than before",
-              "Shorter: under 30 seconds, where they ran to 40",
-              "Bigger words, and only the word that matters is in colour",
-              "A new shot every two to three seconds, each landing with a snap",
-              "It ends on a question about this story, or on our name where people were hurt"
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 4.11,
-              "wpm": 138,
+              "shot": 3.53,
+              "wpm": 145,
               "sharp": 800,
-              "asks": 2
+              "asks": 2,
+              "again": 0,
+              "blank": 0
             },
             "hook": "In 1963 India arrested him as a suspected Chinese spy.",
-            "heard": 0.961111111111111,
-            "look": "frame",
+            "heard": 0.9625,
+            "look": "top",
             "mood": "conflict",
             "music": "news bed, urgent",
-            "narration": "In 1963 India arrested him as a suspected Chinese spy. Wang Qi was a survey engineer in China's army. He had crossed into India near Tawang, just after the war of 1962. After prison he settled in Balaghat district, and married a local woman. Now two of his grandchildren have been given OBC certificates in India.",
+            "narration": "In 1963 India arrested him as a suspected Chinese spy. Wang Qi was an engineer in China's army. He was said to have crossed near Tawang, just after the war of 1962. But after prison, he made his home in India. He settled in Balaghat district and married a local woman. Now two of his grandchildren have their OBC certificates.",
             "pictures": [
               {
                 "url": "https://images.news18.com/ibnlive/uploads/2026/12/Untitled-Design-2026-12-5436d52a6ae7f2f7af4ac564a68311f7.png",
@@ -6929,7 +6931,11 @@
             "After six months, his doctor has been found guilty of homicide.",
             "He and five others were given up to 10 years in prison.",
             "Some of them plan to appeal."
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-22T17:27:27.205Z",
+            "made": "world-14-moving"
+          }
         },
         {
           "headline": "Belgrade mayor arrested on suspicion of concealing assets",
@@ -7817,6 +7823,78 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-14-moving",
+          "of": "world-14",
+          "story": "Maradona’s doctor gets 10 years in prison over his death",
+          "files": [
+            "data/editions/2026-12-22-evening/world/14/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-22-evening/world/14/moving-cover.jpg",
+          "poster": "data/editions/2026-12-22-evening/world/14/moving-cover.jpg",
+          "small": "data/editions/2026-12-22-evening/world/14/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-22-evening/caption-world-14-moving.txt",
+          "alts": "",
+          "coverKey": "1|Maradona's death was a crime, judges say",
+          "drawn": "2026-12-22T17:27:27.205Z",
+          "seconds": 26,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-22T17:27:27.205Z",
+            "script": "Diego Maradona's doctor and five others who treated him have been convicted over his death in 2020, with prison terms of up to 10 years.",
+            "headline": "Maradona’s doctor gets 10 years in prison over his death",
+            "figures": [
+              "10"
+            ],
+            "voice": "cosyvoice3",
+            "form": 13,
+            "better": [
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
+            ],
+            "measured": {
+              "shot": 3.11,
+              "wpm": 160,
+              "sharp": 365,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Judges say Diego Maradona's death was a crime.",
+            "heard": 1,
+            "look": "paper",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "narration": "Judges say Diego Maradona's death was a crime. He had a heart attack at home in 2020, after minor brain surgery. But his own medical team ended up on trial. After six months, his doctor has been found guilty of homicide. He and five others were given up to 10 years in prison. Some of them plan to appeal.",
+            "pictures": [
+              {
+                "url": "https://s.france24.com/media/display/fd3a809e-ce87-11f1-825c-bd65831edece/w:1024/p:16x9/AP26294565079879.jpg",
+                "pageUrl": "https://www.france24.com/en/americas/20261222-argentine-court-to-rule-if-maradona-killed-by-negligent-doctors",
+                "look": "726293130bb3d793",
+                "middle": "e0a189194cf03170"
+              },
+              {
+                "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/32cb5b15-f1b0-4a5c-ae71-e1a385adb3d3_f89e0baa.jpg?itok=9y0oPSzY&v=1797957006",
+                "pageUrl": "https://www.scmp.com/news/world/americas/article/3379041/maradona-doctors-given-prison-terms-10-years-over-football-legends-death",
+                "look": "c52d6e282b3b33db",
+                "middle": "0a56d748ccd8b0b8"
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Argentina_celebrando_copa_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/Diego_Maradona",
+                "look": "c6dac2b69ef363c7",
+                "middle": "92c0b3a6969af763",
+                "file": true,
+                "name": "Diego Maradona"
+              }
+            ],
+            "tries": 1
+          }
         }
       ]
     },
@@ -9698,6 +9776,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T17:18:03.834Z",
+  "revisedAt": "2026-12-22T17:27:27.205Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
