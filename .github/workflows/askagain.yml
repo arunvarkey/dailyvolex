@@ -42,6 +42,7 @@ jobs:
       - name: See what is waiting, and what is in the line
         uses: actions/github-script@v7
         with:
+          retries: 3
           script: |
             const fs = require('fs');
             const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', per_page: 100 });
@@ -71,6 +72,7 @@ jobs:
         if: steps.decide.outputs.issue != ''
         uses: actions/github-script@v7
         with:
+          retries: 3
           script: |
             const issue = '${{ steps.decide.outputs.issue }}';
             if (!/^\d+$/.test(issue)) return core.setFailed('not an issue number');

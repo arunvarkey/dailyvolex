@@ -194,7 +194,7 @@ async function main() {
   const id = roundupId(day);
   const editions = await editionsOf(day);
   const ledger = await readJson(join(ROOT, 'data/ledger.json'), { posted: [] });
-  const got = pick({ editions, ledgerRows: ledger.posted || [] });
+  const got = pick({ editions, ledgerRows: ledger.posted || [], day });
   if (!got.stories.length) {
     console.log(`not enough for a round-up of ${dateWords(day)}: ${got.pool} stor${got.pool === 1 ? 'y' : 'ies'}`
       + ` in ${editions.length} edition(s), and it takes ${ROUNDUP.least}`);

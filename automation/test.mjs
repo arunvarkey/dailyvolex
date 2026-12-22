@@ -6259,6 +6259,11 @@ ok('and the word above the headline follows the desk',
   const morning = ed(day, { india: india(9), world, sports: [st('A team won the cup', 'sports', 5)] });
   const posted = hs => hs.map(h => ({ title: h, link: `https://example.org/${encodeURIComponent(h)}`, posted: '2026-12-05T08:00:00Z' }));
 
+  ok('“Today” is today: a story of a week before, posted this morning, is not in it; last night’s is', (() => {
+    const old = { ...st('Protesters storm an Assembly', 'india', 99), published: '2026-11-28T11:00:00Z' }, eve = { ...st('Talks end late in Delhi', 'india', 98), published: '2026-12-04T20:00:00Z' };
+    const heads = R.pick({ editions: [ed(day, { india: [old, eve, ...india(9)], world })], day }).stories.map(s => s.headline);
+    return heads.includes('Talks end late in Delhi') && !heads.includes('Protesters storm an Assembly') && heads.length === 8;
+  })());
   ok('a round-up is eight stories: India’s first, then the world’s, each most important first', (() => {
     const got = R.pick({ editions: [morning] });
     const desks = got.stories.map(s => s.desk);

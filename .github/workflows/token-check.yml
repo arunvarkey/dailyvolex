@@ -48,6 +48,7 @@ jobs:
           STATE:   ${{ steps.check.outputs.state }}
           MESSAGE: ${{ steps.check.outputs.message }}
         with:
+          retries: 3
           script: |
             const state = process.env.STATE;
             const message = (process.env.MESSAGE || '').trim();
@@ -151,6 +152,7 @@ jobs:
           STATE:   ${{ steps.fb.outputs.state }}
           MESSAGE: ${{ steps.fb.outputs.message }}
         with:
+          retries: 3
           script: |
             const state = process.env.STATE;
             const message = (process.env.MESSAGE || '').trim();
@@ -221,6 +223,7 @@ jobs:
           STATE:   ${{ steps.threads.outputs.state }}
           MESSAGE: ${{ steps.threads.outputs.message }}
         with:
+          retries: 3
           script: |
             const state = process.env.STATE;
             const message = (process.env.MESSAGE || '').trim();

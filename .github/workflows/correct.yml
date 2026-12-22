@@ -51,6 +51,7 @@ jobs:
         id: read
         uses: actions/github-script@v7
         with:
+          retries: 3
           script: |
             const fs = require('fs');
             const text = (context.payload.comment.body || '')
@@ -106,6 +107,7 @@ jobs:
       - name: Open the correction for approval
         uses: actions/github-script@v7
         with:
+          retries: 3
           script: |
             const spec = require(`${process.env.GITHUB_WORKSPACE}/work/issue.json`);
             const issue = await github.rest.issues.create({ ...context.repo, ...spec });

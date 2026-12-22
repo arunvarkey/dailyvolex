@@ -192,8 +192,12 @@ const byWeight = (a, b) => (b.score - a.score)
  * the owner had posted. Fewer than ROUNDUP.least and `stories` is empty:
  * there is no round-up of a day with nothing in it.
  */
-export function pick({ editions = [], ledgerRows = [], max = ROUNDUP.stories, least = ROUNDUP.least } = {}) {
-  const pool = poolOf(editions, ledgerRows);
+export const OLDEST_HOURS = 30;          // before the day begins: yesterday's news read this morning is in
+export function pick({ editions = [], ledgerRows = [], max = ROUNDUP.stories, least = ROUNDUP.least, day = null } = {}) {
+  /* Of the day: “Today in 8 stories” had one of a week before in it, a Reel the
+     owner made of it and posted that morning (2026-12-22, the Chhattisgarh Assembly). */
+  const from = day ? Date.parse(`${day}T00:00:00Z`) - OLDEST_HOURS * 3600000 : -Infinity;
+  const pool = poolOf(editions, ledgerRows).filter(s => !s.published || !(Date.parse(s.published) < from));
   const ranked = [
     ...pool.filter(s => s.posted).sort(byWeight),
     ...pool.filter(s => !s.posted).sort(byWeight),
