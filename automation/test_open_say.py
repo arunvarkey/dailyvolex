@@ -5,7 +5,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
-from open_say import RATE, best_take, cuts_as_heard, levelled, well_said, words_of  # noqa: E402
+from open_say import RATE, best_take, cut_well, cuts_as_heard, edges_heard, levelled, well_said, words_of  # noqa: E402
 
 TEXTS = ["He needed only 32 balls.", "Jake Fraser-McGurk did it in Sydney.", "The old record was shared."]
 
@@ -57,3 +57,17 @@ check("a take with words missing is said again, and the first heard whole is kep
 quiet = levelled(x * 0.2)
 check("a quiet run is brought up to the level of the rest", 0.07 < float(np.sqrt(np.mean(quiet[np.abs(quiet) > 0.02] ** 2))) < 0.1)
 check("a hyphened name is two words, as it is said", words_of("Fraser-McGurk\u2019s 32") == ["fraser", "mcgurks", "32"])
+
+# "...a suspected sp|y. After prison": the stop inside "spy" is silence too, and the listener put its end too early.
+tone = lambda s: 0.3 * np.sin(np.arange(int(s * RATE)) * 0.3)
+rest = lambda s: np.zeros(int(s * RATE))
+spy = np.concatenate([tone(0.9), rest(0.09), tone(0.4), rest(0.45), tone(1.0)]).astype(np.float32)   # a suspected sp-y. After prison
+late = [["suspected", 0.0, 0.7], ["spy.", 0.7, 0.93], ["After", 1.0, 1.5], ["prison.", 1.9, 2.8]]
+cut = cuts_as_heard(spy, RATE, ["Suspected spy.", "After prison."], late)
+check("a sentence is cut in the pause after it, not at the stop inside its last word", len(cut) == 1 and 1.4 < cut[0] / RATE < 1.83)
+check("a piece that has lost its last word is known by its ends", edges_heard("As a suspected spy.", [["As", 0, 1], ["a", 1, 2], ["suspected", 2, 3], ["spy.", 3, 4]])
+      and not edges_heard("As a suspected spy.", [["As", 0, 1], ["a", 1, 2], ["suspected", 2, 3], ["spa", 3, 4]]) and edges_heard("He was held in 1963.", [["He", 0, 1], ["1963.", 1, 2]]))
+two = np.concatenate([tone(1.0), rest(0.3), tone(0.6), rest(0.5), tone(1.0)]).astype(np.float32)      # "One two. | Now, | three four." — the longer rest is inside
+says = lambda y: [["One", 0, 1], ["two.", 1, 2]] if len(y) < 1.2 * RATE and abs(len(y) / RATE - 1.0) < 0.15 else [["Now,", 0, 1], ["three", 1, 2], ["four.", 2, 3]] if len(y) > 1.9 * RATE and len(y) < 2.3 * RATE else [["two", 0, 1], ["Now", 1, 2]]
+best = cut_well(two, RATE, ["One two.", "Now, three four."], [["One", 0, 0.5], ["two.", 0.5, 1.0], ["Now,", 1.3, 1.9], ["three", 2.4, 2.9], ["four.", 2.9, 3.4]], says)
+check("each piece is listened to, and the cut moved where one has the other's words", len(best) == 1 and 1.0 < best[0] / RATE < 1.3)

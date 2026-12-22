@@ -62,6 +62,12 @@ Somebody who has never heard of it must know, by the end, five things:
 "script and things like that are also important" (2026-12-22). Before anything
 is drawn, the words must hold somebody who has never heard of the story.
 
+Three skills are read before writing, where the session has them (the owner asked
+which, the same day): `short-form-video-script` (the first three seconds, one idea a
+line, keep the hook's promise), `storytelling-and-narrative` (setup, turn, payoff;
+one real detail) and `hook-writer` (five openings of different kinds, the best kept).
+The rules below win over them, and nothing is ever made up.
+
 1. **The hook** is the most surprising true thing in it, or the question it
    answers. Not the headline again. 11 words or fewer.
 2. **The first sentence takes the hook further.** Never "It happened on Monday

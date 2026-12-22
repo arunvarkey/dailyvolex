@@ -130,7 +130,7 @@ function softBell(note) {
 /* The bed for a Reel `seconds` long. `endAt` is when its end card comes up:
    the pulse stops there on a last hit and the bed lets go, so the loop is
    clean. Returns { left, right, seconds } like score(). Deterministic. */
-export function bed(seconds, variant = 'standard', { endAt = seconds - 2.4, seed = 11 } = {}) {
+export function bed(seconds, variant = 'standard', { endAt = seconds - 2.4, seed = 11, hit = 1 } = {}) {
   const v = VARIANTS[variant] || VARIANTS.standard;
   const N = Math.round(seconds * RATE), rnd = noise(seed);
   const L = new Float32Array(N), R = new Float32Array(N);
@@ -181,8 +181,10 @@ export function bed(seconds, variant = 'standard', { endAt = seconds - 2.4, seed
   // The downbeat, and the last hit as the end card comes up.
   if (v.sting) {
     const s = sting(rnd, v.key === 'major');
-    put(L, s, 0, 0.55); put(R, s, 0, 0.55);
-    put(L, s, stop, 0.4); put(R, s, stop, 0.4);
+    /* `hit`: how hard. Under a voice that opens at once and closes on the end card, the full hit sat on its first
+       and its last words (the owner, 2026-12-22: "the ending and starting is bad"). */
+    put(L, s, 0, 0.55 * hit); put(R, s, 0, 0.55 * hit);
+    put(L, s, stop, 0.4 * hit); put(R, s, stop, 0.4 * hit);
   } else {
     const bl = softBell(62);
     put(L, bl, stop, 0.06); put(R, bl, stop, 0.06);

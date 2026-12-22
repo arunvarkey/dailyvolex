@@ -115,7 +115,7 @@ const LITTLE = new Set('the a an of to in on at by for from and or but with into
 const telling = s => [...new Set((String(s || '').toLowerCase().match(/[\p{L}\p{N}'’-]+/gu) || []).filter(w => w.length > 2 && !LITTLE.has(w)))];
 export function scriptMarks(hook, narration, headline) {
   const asks = /^(?:who|what happened|when and where|why|and now)\?$/i;
-  const all = String(narration || '').split(/(?<=[.?!])\s+(?=[\p{Lu}\d£₹$])/u).map(s => s.trim()).filter(s => s && s !== hook && !asks.test(s) && !/^Follow Daily Volex/.test(s));
+  const all = String(narration || '').split(/(?<=[.?!])\s+(?=[\p{Lu}\d£₹$])/u).map(s => s.trim()).filter(s => s && s !== hook && !asks.test(s) && !/^Follow (?:Daily Volex|us)\b/.test(s));
   if (!all.length) return { sentence: null, breath: null, plain: null, fresh: null, twice: null };
   const long = all.map(count), words = all.flatMap(telling), head = new Set(telling(headline)), open = telling(hook), seen = new Set(open);
   let again = 0, n = 0;

@@ -40,7 +40,7 @@ export const ASK = { who: 'Who?', what: 'What happened?', when: 'When and where?
    again is a big problem for 5 w its really bad we dont have a hook". Now it
    opens on the hook and tells the story straight through, in one reading. */
 export const TAG = { who: 'WHO?', what: 'WHAT?', when: 'WHEN & WHERE?', why: 'WHY?', now: 'NOW?' };
-export const CLOSE = 'Follow Daily Volex for more.';
+export const CLOSE = 'Follow us for more.';
 // Under a minute: at 260 words they ran to 80 seconds.
 // And under 45 (2026-12-22, "5 improvements in every video"): at 109 words said they ran to 51.
 export const FIVE_MOST_WORDS = 85, FIVE_LEAST_WORDS = 50, PART_MOST = 3, CHIPS_MOST = 4;

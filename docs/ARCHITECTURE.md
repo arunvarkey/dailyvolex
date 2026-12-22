@@ -3352,6 +3352,19 @@ is built, tested when it is, and written up here when it lands.
     people in danger, and 7:54 pm in India. And nine seconds of twenty-nine is
     the figure to better.
 
+107. **The word cut in two (2026-12-22).** The owner, of the soldier's Reel:
+    "the ending and starting is bad, the spy area is bad". The story is read
+    in runs and cut apart where the listener heard the sentences meet, at the
+    quietest hundredth of a second there: which was the stop inside "spy". It
+    said "sp", and half a second later "y. After prison". A cut is made now in
+    the longest quiet near there (`pauses_near`), each piece is listened to by
+    itself, and one that has lost its first or last word is cut again at
+    another pause (`cut_well`); every Reel cut the older way is said again
+    (`CUT`). The opening and closing hits of the music sat on the first and
+    the last words: they are a third as hard and the voice comes after them.
+    No line is said in a rush (`evened`: one ran at 210 words a minute). And
+    the goodbye is "Follow us for more.", the name being on the screen.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

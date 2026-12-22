@@ -282,11 +282,20 @@ export function timeline(story) {
 
    `open`, `line` and `close` are the three readings' lengths in seconds
    (`open` 0 when there is none). Pure. */
-export const LEAD = 0.25, GAP = 0.35, TAIL = 0.45, END_SECONDS = 2.4, VOICE_AT = 0.45;
+export const LEAD = 0.25, GAP = 0.35, TAIL = 0.6, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
-export const SIGN_OFF = 'Follow Daily Volex for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in
-export const HOOK_AT = 0.12, HOOK_REST = 0.2, HOOK_PAUSE = 0.75, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once
+export const SIGN_OFF = 'Follow us for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in; and with no name in it a model says oddly — the name is on the screen
+export const HOOK_AT = 0.35, HOOK_REST = 0.2, HOOK_PAUSE = 0.75, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once — after the opening hit, not under it
 export const FORM = 13;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
+/* No line in a rush: a voice left to itself said one line of a Reel at 150 words a minute and the next at 210, and
+   the last, where the story lands, at 200. How much a line is slowed, 1 for as it is. Counted as it is said:
+   "1963" is two words. Pure. */
+export const MOST_PACE = 178, LEAST_SLOWED = 0.84;
+export function evened(text, seconds) {
+  const n = forSpeech(text).trim().split(/\s+/).filter(Boolean).length;
+  if (n < 5 || !(seconds > 0)) return 1;
+  return +Math.min(1, Math.max(LEAST_SLOWED, MOST_PACE / (n / seconds * 60))).toFixed(3);
+}
 /* A line of four words or fewer is said for its weight — "It is not." — and is left a moment longer. */
 /* A storyteller's way with it (the owner, 2026-12-22, of a narrator they sent thirty seconds of: "make our audio
    like that"). Measured: the first ten seconds at half the speed of the rest and quieter, with rests of 0.4 to 0.9 of
@@ -357,7 +366,7 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
     c.key = keyWords(c.words, !before || /[.?!]["”’']?$/.test(before[before.length - 1]));
   }
   const endAt = r3(Math.max(hookEnd + 1, t + TAIL));
-  const closeAt = r3(endAt + 0.3);
+  const closeAt = r3(endAt + 0.45);
   const tl = {
     beat: BEAT, numberAt: nums.length ? LEAD : null, countEnd: nums.length ? LEAD + 0.7 : null, hookEnd, captions,
     endAt, total: r3(Math.max(endAt + END_SECONDS, closeAt + close + 0.8)),
@@ -616,7 +625,7 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = 
    been passed over, or it was made without the voice the Reels now have,
    or under music that is not the channel's sound, or in an older form of
    the open and close (made again). Held and posted ones are left as they are. Pure. */
-export function stale(edition, { held = [], posted = [], voice = null, sound = null, form = null } = {}) {
+export function stale(edition, { held = [], posted = [], voice = null, sound = null, form = null, cut = null } = {}) {
   const out = [];
   const gone = id => (posted || []).some(r => r.edition === edition.id && r.post === id)
     || (held || []).some(e => e?.edition === edition.id && (e.posts || []).some(p => p.id === id));
@@ -633,6 +642,7 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
       else if (p.motion.script !== scriptOf(story) || p.motion.headline !== (story.display || story.headline)
         || (p.motion.pictures || []).some(x => passedOver(story, x.url, x.pageUrl))
         || (voice && p.motion.voice !== voice && String(story.ours || '').trim())
+        || (cut && p.motion.voice === voice && (p.motion.cut || 1) < cut)
         || (sound && p.motion.voice && !String(p.motion.music || '').startsWith(sound))
         // (One made before hooks, whose story has none written, stands as it is.)
         || (form && p.motion.voice && (p.motion.form || 1) !== form && !(p.motion.form === 9 && !story.hook))

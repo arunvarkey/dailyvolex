@@ -99,8 +99,8 @@ def well_said(text, heard):
 
 
 def cuts_as_heard(x, rate, texts, heard):
-    """Where each sentence after the first begins: between the last word heard of the one before and
-    its own first, at the quietest moment there. None where a sentence was not heard at all."""
+    """Where each sentence after the first begins: in the pause between the last word heard of the one before and
+    its own first (pauses_near). None where a sentence was not heard at all."""
     flat, at = [], []
     for h in heard:
         for w in words_of(h[0]):
@@ -113,13 +113,62 @@ def cuts_as_heard(x, rate, texts, heard):
         if not got:
             return None
         ends.append((at[got[0]][0], at[got[-1]][1])); i += len(ws)
-    frame, cuts = int(0.01 * rate), []
-    for (_, end), (start, _) in zip(ends[:-1], ends[1:]):
-        lo, hi = int(min(end, start) * rate), int(max(end, start) * rate)
-        lo, hi = max(0, lo - frame), min(len(x), hi + frame)
-        steps = range(lo, max(lo + 1, hi - frame), frame)
-        cuts.append(min(steps, key=lambda s: float(np.mean(x[s:s + frame] ** 2))) + frame // 2)
+    cuts = [pauses_near(x, rate, end, start)[0] for (_, end), (start, _) in zip(ends[:-1], ends[1:])]
     return cuts if all(a < b for a, b in zip(cuts, cuts[1:])) else None
+
+
+def pauses_near(x, rate, end, start):
+    """The pauses where one sentence may end and the next begin, the likeliest first.
+
+    The listener's times are a guess to a quarter of a second or more. "...as a suspected spy. After prison..." was
+    cut at the quietest hundredth between them, which was the stop inside "spy": it said "sp", then half a second
+    later "y after prison" (the owner, 2026-12-22: "the spy area is bad"). A pause between sentences is long and the
+    stop inside a word is short, so the longest quiet near there is taken, not the quietest point."""
+    frame = int(0.01 * rate)
+    lo, hi = max(0, int((min(end, start) - 0.2) * rate)), min(len(x), int((max(end, start) + 0.7) * rate))
+    n = max(1, (hi - lo) // frame)
+    level = np.array([float(np.sqrt(np.mean(x[lo + i * frame: lo + (i + 1) * frame] ** 2) + 1e-12)) for i in range(n)])
+    loud = float(np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2))) if (np.abs(x) > 0.02).any() else 1.0
+    runs, run = [], None
+    for i, quiet in enumerate(list(level < 0.09 * loud) + [False]):
+        if quiet and run is None:
+            run = i
+        elif not quiet and run is not None:
+            runs.append((run, i)); run = None
+    mid = (end + start) / 2
+    # A tenth of a second is no pause between sentences; of the rest the longest, the nearer where they are alike.
+    real = [(a, b) for a, b in runs if b - a >= 10]
+    real.sort(key=lambda r: -(r[1] - r[0]) * 0.01 + 0.3 * abs((lo + (r[0] + r[1]) / 2 * frame) / rate - mid))
+    return [lo + (a + b) // 2 * frame for a, b in real] or [lo + int(np.argmin(level)) * frame + frame // 2]
+
+
+def edges_heard(text, heard):
+    """Whether a sentence cut out by itself still begins and ends on its own words."""
+    said, got = words_of(text), [w for h in heard for w in words_of(h[0])]
+    if not said or not got:
+        return False
+    figure = lambda w: w.isdigit() or w in COUNTING
+    first = figure(said[0]) or any(same(said[0], g) for g in got[:2])
+    return first and (figure(said[-1]) or same(said[-1], got[-1]) or (len(got) > 1 and said[-1] == got[-2] + got[-1]))
+
+
+def cut_well(x, rate, texts, heard, listen):
+    """Cut into its sentences, each listened to by itself; where one has lost its first or last word, the other pauses near are tried."""
+    cuts = cuts_as_heard(x, rate, texts, heard)
+    if cuts is None:
+        return None
+    piece = lambda cs, k: trimmed(x[([0] + cs)[k]:(cs + [len(x)])[k]], rate)
+    whole = lambda cs, k: edges_heard(texts[k], listen(piece(cs, k)))
+    for k in range(len(cuts)):
+        if whole(cuts, k) and whole(cuts, k + 1):
+            continue
+        at = cuts[k] / rate
+        for other in pauses_near(x, rate, at - 0.25, at + 0.25)[:4]:
+            tried = cuts[:k] + [other] + cuts[k + 1:]
+            if other != cuts[k] and all(a < b for a, b in zip(tried, tried[1:])) and whole(tried, k) and whole(tried, k + 1):
+                cuts = tried
+                break
+    return cuts
 
 
 def levelled(x, target=0.085):
@@ -263,7 +312,7 @@ def main():
             told = [items[i] for i in run]
             x, heard, score = best_take(say, listen, " ".join(it["text"] for it in told))
             x = levelled(x)
-            cuts = cuts_as_heard(x, RATE, [it["text"] for it in told], heard) if len(told) > 1 else []
+            cuts = cut_well(x, RATE, [it["text"] for it in told], heard, listen) if len(told) > 1 else []
             edges = [0] + (cuts if cuts is not None else cuts_at_pauses(x, RATE, [len(it["text"]) for it in told])) + [len(x)]
             for it, a, b in zip(told, edges[:-1], edges[1:]):
                 piece = trimmed(x[a:b], RATE)

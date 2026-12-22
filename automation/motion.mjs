@@ -44,7 +44,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, passedLook, splitOf, isSplit } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, evened, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -88,6 +88,8 @@ export const VOICE = String(process.env.DV_VOICE || 'presenter-whole-feel').trim
    "i want the person speaking to be a bit faster". QUICKER is what a film made at the
    slower pace is put up by, whole, so it need not be voiced again (--quicken). */
 export const PACE = 1, QUICKER = 1.11;
+// How its sentences are cut apart: 2 in a real pause, each piece listened to (lib/open_say.py, cut_well); one cut the older way is said again.
+export const CUT = 2;
 const SOUND = 'news bed';      // what motion.music starts with: the channel's sound (lib/newsbed.mjs)
 const WORK = join(ROOT, 'work/motion');
 const MADE = join(WORK, 'made.json');
@@ -195,7 +197,7 @@ export async function plan(now = Date.now()) {
     /* What is wrong in it is put right; an older form alone is not a reason to
        make it again (the owner, 2026-12-22: "always make new reels"), and one
        whose story has a Reel out already is taken off. */
-    for (const s of stale(edition, { held, posted, voice: VOICE, sound: SOUND })) {
+    for (const s of stale(edition, { held, posted, voice: VOICE, sound: SOUND, cut: CUT })) {
       if (s.off || isOut(s)) off.push({ edition: id, id: s.id });
       else if (remakeWanted(edition, now, shown)) again.push({ edition: id, post: s.of, again: true, shown: shown.has(id) });
     }
@@ -506,7 +508,7 @@ async function mix({ open, parts: said, close, tl, variant, into, key }) {
     `${delays};${parts.map((_, i) => `[p${i}]`).join('')}amix=inputs=${parts.length}:normalize=0,${VOICE_CHAIN},aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:${tl.total}[v]`,
     '-map', '[v]', voice]);
   const music = join(WORK, `${key}-bed.wav`);
-  await writeFile(music, wav(bed(tl.total, variant, { endAt: tl.endAt })));
+  await writeFile(music, wav(bed(tl.total, variant, { endAt: tl.endAt, hit: HIT })));
   ffOk(['-i', voice, '-i', music, '-filter_complex',
     `[1]aformat=sample_rates=44100:channel_layouts=stereo,volume=${VARIANTS[variant]?.level ?? 1}[m];`
     + '[0]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.02:ratio=4:attack=15:release=300[duck];'
@@ -549,15 +551,15 @@ async function hearAll(todo) {
    and a second take is not always the better (2026-12-22). `reels` is
    [{ r, texts, outs }]; `also` the lines beside them (an opener, the
    sign-off). r.heard is how much of it a listener heard as written. */
-/* Told as a storyteller tells it ("…-told"): each line put to its own pace and level (lib/motion.mjs, arcOf), before it is listened to. */
+/* Before it is listened to, each line is put to its pace: none in a rush (lib/motion.mjs, evened) — or, told as a storyteller tells it ("…-told"), each to its own pace and level (arcOf). */
 const TOLD = VOICE.endsWith('-told');
+const HIT = 0.35;                       // the bed's opening and closing hits, under a voice (lib/newsbed.mjs)
 async function shaped(reels, outsOf, secs) {
-  if (!TOLD) return;
-  for (const x of reels) for (const [i, a] of arcOf(x.texts).entries()) {
-    const f = outsOf(x)[i]; if (!existsSync(f)) continue;
+  for (const x of reels) for (const [i, a] of (TOLD ? arcOf(x.texts) : x.texts.map(t => ({ gain: 0, text: t }))).entries()) {
+    const f = outsOf(x)[i], pace = a.pace ?? evened(a.text, secs[f]); if (!existsSync(f) || (pace === 1 && !a.gain)) continue;
     const to = f.replace(/\.wav$/, '-arc.wav');
-    ffOk(['-i', f, '-af', `atempo=${a.pace},volume=${a.gain}dB`, '-ar', '24000', '-ac', '1', to]);
-    await copyFile(to, f); secs[f] = (secs[f] || 0) / a.pace;
+    ffOk(['-i', f, '-af', `atempo=${pace},volume=${a.gain}dB`, '-ar', '24000', '-ac', '1', to]);
+    await copyFile(to, f); secs[f] = (secs[f] || 0) / pace;
   }
 }
 async function sayWell(reels, also = null) {
@@ -669,7 +671,7 @@ async function coverFor(chrome, port, { story, five = false, desk, pics }) {
    null when there is none, or its words or its voice are not these. */
 export const VOICE_FILE = 'moving-voice.json';
 export function sameVoice(kept, { told, voice, variant = null }) {
-  return !!kept && kept.voice === voice && kept.pace === PACE && JSON.stringify(kept.told) === JSON.stringify(told) && (!variant || kept.variant === variant)
+  return !!kept && kept.voice === voice && kept.pace === PACE && kept.cut === CUT && JSON.stringify(kept.told) === JSON.stringify(told) && (!variant || kept.variant === variant)
     && (kept.parts || []).length === told.length && kept.parts.every(p => p.seconds > 0) && kept.close > 0;
 }
 async function keptVoice(at, told, key, variant) {
@@ -747,11 +749,11 @@ async function makeAll(jobs, outDir) {
         await mkdir(dir.root, { recursive: true });
         const face = await coverFor(chrome, port, { story: r.story, desk, pics: r.pics });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio, first: face.bytes });
-        made.push({ coverKey: face.key, said: { voice: VOICE, pace: PACE, told: r.told, variant, heard: r.heard ?? null, ...said },
+        made.push({ coverKey: face.key, said: { voice: VOICE, pace: PACE, cut: CUT, told: r.told, variant, heard: r.heard ?? null, ...said },
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, pace: PACE, form: FORM, better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
+                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
@@ -837,7 +839,7 @@ async function mixAt({ files, at, total, variant, into, key, endAt }) {
     `${delays};${parts.map((_, i) => `[p${i}]`).join('')}amix=inputs=${parts.length}:normalize=0,${VOICE_CHAIN},aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:${total}[v]`,
     '-map', '[v]', voice]);
   const music = join(WORK, `${key}-bed.wav`);
-  await writeFile(music, wav(bed(total, variant, { endAt })));
+  await writeFile(music, wav(bed(total, variant, { endAt, hit: HIT })));
   ffOk(['-i', voice, '-i', music, '-filter_complex',
     `[1]aformat=sample_rates=44100:channel_layouts=stereo,volume=${(VARIANTS[variant]?.level ?? 1) * 0.8}[m];`
     + '[0]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.02:ratio=4:attack=15:release=300[duck];'

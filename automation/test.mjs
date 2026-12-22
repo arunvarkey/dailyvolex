@@ -10338,9 +10338,9 @@ ok('and the word above the headline follows the desk',
   ok('a Reel with a hook opens on it: said at once, its words the screen and not captions, the report after it as it lifts; nothing counted up over it', (() => {
     const st = { ...story, hook: 'A river took two towns in one night.', told: ['Floods hit two towns.', 'Eleven people were killed.'] };
     const told = MO.narrationOf(st), t2 = MO.voicedTimeline(st, { parts: told.map(text => ({ text, seconds: 2.5 })), close: 1.5, pictures: 2 });
-    return told[0] === st.hook && told.length === 3 && t2.voice.lineAt < 0.2 && t2.numberAt === null
+    return told[0] === st.hook && told.length === 3 && t2.voice.lineAt < 0.4 && t2.numberAt === null
       && t2.hook.words.map(x => x.w).join(' ') === st.hook && !t2.captions.some(c => c.at < t2.hook.until - 0.01) && t2.captions[0].words[0] === 'Floods'
-      && t2.hook.until > 2.4 && t2.hook.until < 3.2 && !MO.voicedTimeline({ ...st, hook: null }, { parts: told.slice(1).map(text => ({ text, seconds: 2.5 })) }).hook;
+      && t2.hook.until > 2.4 && t2.hook.until < 3.5 && !MO.voicedTimeline({ ...st, hook: null }, { parts: told.slice(1).map(text => ({ text, seconds: 2.5 })) }).hook;
   })());
   ok('the hook stays until the next words come, and a picture that comes back is a nearer shot, never the same one', (() => {
     const st = { ...story, hook: 'A river took two towns in one night.', told: ['Floods hit two towns near the coast.', 'Eleven people were killed and forty are missing.', 'The army is flying food in to both of them.'] };
@@ -10399,7 +10399,7 @@ ok('and the word above the headline follows the desk',
     && MO.OPENER === 'Breaking news.');
   ok('the voice signs off over the end card, the same words every time, and the Reel lasts until it has finished',
     vt.voice.closeAt > vt.endAt && vt.total >= vt.voice.closeAt + 2.6 + 0.5 && vt.total >= vt.endAt + MO.END_SECONDS
-    && /Follow Daily Volex/.test(MO.SIGN_OFF) && MO.voicedTimeline(story, { line: 8.4 }).voice.closeAt === null);
+    && /^Follow us/.test(MO.SIGN_OFF) && MO.voicedTimeline(story, { line: 8.4 }).voice.closeAt === null);
   /* 2026-12-19, "better way to narrate … more depth": a report told a sentence at a time. */
   const deep = { display: 'Japan approves major defence spending boost', sourceNames: ['BBC News', 'France 24'], source: 'BBC News · France 24',
     summary: 'Japan overhauled its national security strategy on Friday due to a strong sense of crisis, the government announced.',
@@ -10513,7 +10513,7 @@ ok('and the word above the headline follows the desk',
       ok('a story read whole is cut back into its sentences at its pauses, in runs of at most seventy words, each line known by its Reel',
         r.status === 0 && /^ok\n\[\[0\], \[1, 2\]\] \('2026-12-20-world-6', 2\) \(None, None\)/.test(r.stdout), r.stdout + r.stderr);
       const o = spawnSync('python3', [join(TEST_ROOT, 'automation/test_open_say.py')], { encoding: 'utf8', cwd: TEST_ROOT });
-      ok('the voice listens to each run and says it again until it is heard whole; runs are cut where the sentences were heard to meet', o.status === 0 && (o.stdout.match(/^PASS/gm) || []).length === 8, o.stdout + o.stderr);
+      ok('the voice listens to each run and says it again until it is heard whole; runs are cut where the sentences were heard to meet', o.status === 0 && (o.stdout.match(/^PASS/gm) || []).length === 11, o.stdout + o.stderr);
     } else console.log('SKIP  the voice\'s cutting, as numpy is not here');
   }
   /* 2026-12-20: "it still sounds like ai" — and a voice reading "Rs 92.5 cr" as it is printed is one reason. */
@@ -10704,6 +10704,9 @@ ok('and the word above the headline follows the desk',
         && FB.owed(list({ ...st, whole: null })).some(l => /not whole/.test(l)) && !FB.owed(list(st)).some(l => /not whole/.test(l))
         && /is not told whole/.test(maker) && BET.against({ seconds: 29, motion: { form: 13, whole: true } }, { seconds: 29, motion: { form: 13 } }).better.includes('A whole story: what is new, and why it matters');
     })());
+    ok('no line is said in a rush: a year is counted as it is said, a short line and one at its pace are left', MO.evened('Wang Qi was arrested in India in 1963 as a suspected spy.', 3.95) < 0.92
+      && MO.evened('Now two of his grandchildren have it, through their grandmother\'s community.', 3.3) < 0.95 && MO.evened('After prison he stayed, and married a local woman.', 3.5) === 1
+      && MO.evened('It is not.', 0.4) === 1 && MO.evened('A line of some words said far too quickly to follow at all.', 1) === MO.LEAST_SLOWED);
     ok('told a storyteller\'s way it starts slow and quiet with longer rests, and builds; the opening line stays loud, and the timeline takes the rests', (() => {
       const t = ['In 1963, India arrested a Chinese soldier as a spy.', 'His name was Wang Qi.', 'Remember that name.', 'After prison, he stayed, and he married a local woman.', 'That should be the end of the story.', 'It is not.', 'His grandchildren asked for one piece of paper.', 'It opens college places, and government jobs.'];
       const a = MO.arcOf(t), last = a[a.length - 1];
@@ -10730,12 +10733,15 @@ ok('and the word above the headline follows the desk',
     ok('pictures laid side by side are seen by a soft join too, if it runs the whole height; a picture of the day is not', MO.isSplit({ score: 6, strong: 1 }) && MO.isSplit({ score: 13, strong: 0.95 })
       && !MO.isSplit({ score: 21.6, strong: 0.65 }) && !MO.isSplit({ score: 13.8, strong: 0.52 }) && !MO.isSplit({ score: 4.5, strong: 1 }) && !MO.isSplit(null));
     ok('a Reel whose pictures change keeps its voice: the same words, voice and music, and nothing else', await (async () => {
-      const { sameVoice, VOICE_FILE, PACE, QUICKER } = await import('./motion.mjs');
-      const kept = { voice: 'v', pace: PACE, told: ['One.', 'Two.'], variant: 'standard', open: 0, close: 1.6, parts: [{ seconds: 1, times: [0] }, { seconds: 2 }], heard: 0.98 };
+      const { sameVoice, VOICE_FILE, PACE, CUT, QUICKER } = await import('./motion.mjs');
+      const kept = { voice: 'v', pace: PACE, cut: CUT, told: ['One.', 'Two.'], variant: 'standard', open: 0, close: 1.6, parts: [{ seconds: 1, times: [0] }, { seconds: 2 }], heard: 0.98 };
       const is = (o, k = kept) => sameVoice(k, { told: ['One.', 'Two.'], voice: 'v', variant: 'standard', ...o });
       const code = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
       return VOICE_FILE === 'moving-voice.json' && is({}) && !is({ told: ['One.', 'Three.'] }) && !is({ voice: 'w' }) && !is({ variant: 'urgent' }) && !is({}, null)
         // "a bit faster" (the owner, 2026-12-22): one said at the slower pace is said again, and both sides of the voice agree on it.
+        // One whose words were cut the old way — "sp-y" — is said again, wherever it is (lib/open_say.py, cut_well).
+        && !is({}, { ...kept, cut: undefined })
+        && MO.stale({ id: 'E', sections: [{ id: 'india', stories: [{ headline: 'H', ours: 'O.', photo: { url: 'p' } }], posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }, { id: 'india-1-moving', kind: 'video', of: 'india-1', motion: { voice: 'v', script: 'O.', headline: 'H' } }] }] }, { voice: 'v', cut: 2 })[0]?.again === true
         && !is({}, { ...kept, pace: undefined }) && PACE === 1 && QUICKER > 1.05 && QUICKER < 1.15 && /DV_SPEED: String\(PACE\)/.test(code)
         && /"DV_SPEED", "1\.0"/.test(readFileSync(join(TEST_ROOT, 'automation/lib/open_say.py'), 'utf8')) && BET.NEWSREADER === 164
         && !is({}, { ...kept, parts: [{ seconds: 1 }] }) && !is({}, { ...kept, close: 0 })
