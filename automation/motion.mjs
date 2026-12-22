@@ -478,7 +478,7 @@ async function hearAll(todo) {
 
 /* Draw a Reel: its frames, and under them a soundtrack — the one handed over
    (`audio`: the voice with its music), or else music made here. */
-export async function draw(chrome, port, s, outFile, coverFile, { audio = null } = {}) {
+export async function draw(chrome, port, s, outFile, coverFile, { audio = null, page: pageName = 'motion-frame.html', coverAt: coverSecs = null } = {}) {
   const tl = s.timeline, frames = Math.round(tl.total * FPS);
   const music = audio || join(tmpdir(), `moving-${process.pid}-${Date.now()}.wav`);
   if (!audio) await writeFile(music, wav(score(tl)));
@@ -500,7 +500,8 @@ export async function draw(chrome, port, s, outFile, coverFile, { audio = null }
     proc.on('close', c => (c === 0 ? res() : rej(new Error(`ffmpeg exited ${c}: ${err.trim().split('\n').slice(-2).join(' | ')}`))));
   });
   proc.stdin.on('error', () => {});
-  const page = await openPage(chrome.port, `http://127.0.0.1:${port}/automation/motion-frame.html`);
+  // The 5 Ws are drawn by a page of their own (automation/explain-frame.html).
+  const page = await openPage(chrome.port, `http://127.0.0.1:${port}/automation/${pageName}`);
   try {
     let ready = false;
     for (let i = 0; i < 150 && !ready; i++) {
@@ -510,7 +511,7 @@ export async function draw(chrome, port, s, outFile, coverFile, { audio = null }
     if (!ready) throw new Error('the page never became ready to draw');
     const info = await page.evaluate(`window.dvLoad(${JSON.stringify(s)})`, true);
     if (!info?.ok) say('  !! WEB FONTS DID NOT LOAD — the Reel is in a fallback face');
-    const coverAt = Math.round((tl.numberAt != null ? 1.1 : 0.6) * FPS);
+    const coverAt = Math.round((coverSecs ?? (tl.numberAt != null ? 1.1 : 0.6)) * FPS);
     for (let f = 0; f < frames; f++) {
       const url = await page.evaluate(`window.dvFrame(${(f / FPS).toFixed(4)}, 0.93)`);
       if (!url || !url.startsWith('data:image/jpeg')) throw new Error(`frame ${f} did not draw`);

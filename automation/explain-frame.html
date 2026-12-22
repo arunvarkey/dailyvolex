@@ -1,0 +1,424 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Inter:wght@600;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>html,body{margin:0;background:#E9DFC9}canvas{display:block}</style>
+</head><body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<script>
+/* The 5 Ws, one frame at a time (automation/motion.mjs draws it; lib/explain.mjs
+   says what and when). The owner's own Reel of 2026-12-21 is the model: paper
+   labels slapped onto a paper desk, a yellow tag for each question, the five
+   questions along the top, a calendar, a clock and the place's outline for
+   WHEN & WHERE, a grid for a count, and the words under it as they are said. */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const W = 1080, H = 1920, PAD = 64;
+const DESK = '#E9DFC9', CARD = '#FCF9F2', INK = '#1F1A14', SOFT = 'rgba(31,26,20,0.6)', RUST = '#B94D29',
+  YELLOW = '#F3C433', TAN = '#E2CFA6', RED = '#C2412D';
+const SERIF = "'Newsreader'", SANS = "'Inter'", MONO = "'JetBrains Mono'";
+const CAP_Y = 1318, CAP_BOTTOM = 1480, CONTENT_BOTTOM = 1270;
+let S = null, TL = null, IMGS = [], PAPER = null, MAP = null, PIN = null;
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const rad = d => d * Math.PI / 180;
+// A fixed scatter of small turns, so the same label always lies the same way.
+const TURN = [-2.2, 1.6, -1.1, 2.0, -1.7, 1.2, -0.8, 1.9];
+
+function wrap(text, font, max) {
+  ctx.font = font;
+  const words = String(text).split(/\s+/).filter(Boolean), lines = [];
+  let cur = [];
+  for (const w of words) {
+    if (cur.length && ctx.measureText([...cur, w].join(' ')).width > max) { lines.push(cur.join(' ')); cur = [w]; } else cur.push(w);
+  }
+  if (cur.length) lines.push(cur.join(' '));
+  return lines;
+}
+
+/* The paper desk: drawn once — its grain, a few fibres, its edges darker. */
+function makePaper() {
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = DESK; g.fillRect(0, 0, W, H);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 26000; i++) {
+    const x = rnd() * W, y = rnd() * H, a = 0.035 + rnd() * 0.05;
+    g.fillStyle = rnd() < 0.5 ? `rgba(120,96,60,${a})` : `rgba(255,252,240,${a})`;
+    g.fillRect(x, y, 1 + rnd() * 2, 1 + rnd() * 2);
+  }
+  g.lineWidth = 1;
+  for (let i = 0; i < 140; i++) {
+    const x = rnd() * W, y = rnd() * H, l = 20 + rnd() * 60, a = rnd() * Math.PI;
+    g.strokeStyle = `rgba(120,96,60,${0.04 + rnd() * 0.05})`;
+    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l / 2 + 6, y + Math.sin(a) * l / 2, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+  }
+  const v = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(70,50,20,0.16)');
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+  return c;
+}
+
+/* How far in a piece is: it lands (`at`), and leaves with its part (`end`). */
+function life(t, at, end) {
+  if (t < at) return null;
+  const p = (t - at) / 0.32, out = end == null ? 0 : clamp((t - (end - 0.28)) / 0.28);
+  if (out >= 1) return null;
+  return { s: 1 + 0.22 * (1 - back(p)), a: clamp(p / 0.25) * (1 - out), turn: (1 - easeOut(p)) * 5, dy: -50 * easeIO(out) };
+}
+
+/* A paper label: its box, its shadow, its words; turned a little about its middle. */
+function label(text, x, y, o, lf) {
+  if (!lf) return null;
+  const font = o.font, padX = o.padX ?? 26, padY = o.padY ?? 16, lh = o.lh ?? o.size * 1.18;
+  const lines = wrap(text, font, (o.max ?? W - 2 * PAD) - 2 * padX - (o.icon ? o.size * 1.3 : 0));
+  ctx.font = font;
+  const tw = Math.max(...lines.map(l => ctx.measureText(l).width));
+  const iw = o.icon ? o.size * 1.3 : 0;
+  const w = tw + 2 * padX + iw, h = lines.length * lh + 2 * padY - (lh - o.size) * 0.6;
+  const bx = o.right ? x - w : o.centre ? x - w / 2 : x;
+  ctx.save();
+  ctx.globalAlpha = lf.a;
+  ctx.translate(bx + w / 2, y + h / 2 + lf.dy); ctx.rotate(rad((o.rot || 0) + lf.turn)); ctx.scale(lf.s, lf.s); ctx.translate(-w / 2, -h / 2);
+  ctx.shadowColor = 'rgba(60,40,15,0.28)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5; ctx.shadowOffsetX = 2;
+  ctx.fillStyle = o.bg || CARD; ctx.fillRect(0, 0, w, h);
+  ctx.shadowColor = 'transparent';
+  if (o.icon && S.icons[o.icon]) drawIcon(o.icon, padX, padY + (lines.length * lh - lh) / 2 + (lh - o.size) / 2 - o.size * 0.08, o.size * 1.05, o.fg || INK);
+  ctx.fillStyle = o.fg || INK; ctx.font = font; ctx.textBaseline = 'alphabetic';
+  lines.forEach((l, i) => ctx.fillText(l, padX + iw, padY + o.size * 0.86 + i * lh));
+  ctx.restore();
+  return { x: bx, y, w, h };
+}
+// Measured only: the height a label will take, to lay out a column.
+function measure(text, o) {
+  const lh = o.lh ?? o.size * 1.18, lines = wrap(text, o.font, (o.max ?? W - 2 * PAD) - 2 * (o.padX ?? 26) - (o.icon ? o.size * 1.3 : 0));
+  return lines.length * lh + 2 * (o.padY ?? 16) - (lh - o.size) * 0.6;
+}
+
+function drawIcon(name, x, y, size, colour) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(size / 24, size / 24);
+  ctx.strokeStyle = colour; ctx.lineWidth = 2.1; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const d of S.icons[name]) ctx.stroke(new Path2D(d));
+  ctx.restore();
+}
+
+/* A photograph of the story, printed and taped down, moving a little. */
+function photo(img, x, y, w, h, lf, rot, zoom, tag) {
+  if (!lf || !img) return;
+  ctx.save(); ctx.globalAlpha = lf.a;
+  ctx.translate(x + w / 2, y + h / 2 + lf.dy); ctx.rotate(rad(rot + lf.turn)); ctx.scale(lf.s, lf.s); ctx.translate(-w / 2, -h / 2);
+  ctx.shadowColor = 'rgba(60,40,15,0.32)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h); ctx.shadowColor = 'transparent';
+  const b = 16, iw = w - 2 * b, ih = h - 2 * b;
+  ctx.save(); ctx.beginPath(); ctx.rect(b, b, iw, ih); ctx.clip();
+  const r = Math.max(iw / img.width, ih / img.height) * zoom, dw = img.width * r, dh = img.height * r;
+  ctx.drawImage(img, b + (iw - dw) / 2, b + (ih - dh) * 0.42, dw, dh);
+  ctx.restore();
+  if (tag) {
+    ctx.font = `700 24px ${MONO}`; const tw = ctx.measureText(tag).width + 24;
+    ctx.fillStyle = 'rgba(31,26,20,0.7)'; ctx.fillRect(w - b - tw - 12, b + 12, tw, 40);
+    ctx.fillStyle = '#FFF'; ctx.fillText(tag, w - b - tw, b + 41);
+  }
+  // Two strips of tape across the top corners.
+  ctx.fillStyle = 'rgba(236,226,196,0.82)';
+  for (const [tx, tr] of [[30, -32], [w - 30, 32]]) {
+    ctx.save(); ctx.translate(tx, 4); ctx.rotate(rad(tr)); ctx.fillRect(-70, -18, 140, 36); ctx.restore();
+  }
+  ctx.restore();
+}
+
+/* Along the top: our badge, and the five questions with the one being answered lit. */
+function drawTop(t) {
+  const k = easeOut(t / 0.4);
+  ctx.save(); ctx.globalAlpha = k;
+  ctx.font = `700 26px ${MONO}`;
+  const bw = ctx.measureText('THE 5 Ws').width + 30;
+  ctx.fillStyle = RUST; ctx.fillRect(PAD, 112, bw, 46);
+  ctx.fillStyle = '#FFF'; ctx.fillText('THE 5 Ws', PAD + 15, 144);
+  const part = TL.parts.find(p => t >= p.at && t < p.end)?.w || 'intro';
+  const tabs = [['who', 'WHO'], ['what', 'WHAT'], ['when', 'WHEN·WHERE'], ['why', 'WHY'], ['now', 'NOW']];
+  ctx.font = `700 20px ${MONO}`;
+  let x = W - PAD;
+  const order = tabs.map(x => x[0]);
+  for (const [w, name] of [...tabs].reverse()) {
+    const tw = ctx.measureText(name).width + 20;
+    x -= tw;
+    const done = part === 'end' || order.indexOf(w) < order.indexOf(part);
+    ctx.fillStyle = w === part ? YELLOW : done ? 'rgba(252,249,242,0.95)' : 'rgba(252,249,242,0.55)';
+    ctx.fillRect(x, 120, tw, 34);
+    ctx.fillStyle = w === part ? INK : done ? INK : 'rgba(31,26,20,0.38)';
+    ctx.fillText(name, x + 10, 144);
+    x -= 8;
+  }
+  ctx.restore();
+}
+
+const tagOpt = size => ({ font: `800 ${size}px ${SERIF}`, size, bg: YELLOW, padX: 26, padY: 14, rot: -2 });
+
+function drawIntro(t) {
+  const p = TL.parts.find(x => x.w === 'intro'), end = p.end, b = TL.introB;
+  // First: the day, the question, the picture.
+  const first = t < b + 0.3;
+  if (first) {
+    label(S.dayWords, PAD, 232, { font: `700 42px ${SERIF}`, size: 42, rot: -1.6 }, life(t, 0.15, b));
+    const hf = `700 78px ${SERIF}`, lines = wrap(S.hook, hf, W - 2 * PAD - 52);
+    let y = 360;
+    lines.forEach((l, i) => {
+      const box = label(l, PAD + (i % 2 ? 18 : 0), y, { font: hf, size: 78, lh: 86, rot: TURN[i] * 0.5, padY: 12 }, life(t, 0.4 + 0.14 * i, b));
+      y += (box ? box.h : 110) + 14;
+    });
+    if (IMGS[S.slots.intro] != null && IMGS.length) {
+      const ph = Math.min(560, CONTENT_BOTTOM - y - 40);
+      if (ph > 300) photo(IMGS[S.slots.intro], 100, y + 34, W - 200, ph, life(t, 0.9, b), -1.4, 1 + 0.06 * clamp(t / Math.max(1, b)), S.files[S.slots.intro] ? 'FILE' : '');
+    }
+  }
+  // Then the five questions, one under another, as the voice says it will take them one at a time.
+  const qs = ['WHO?', 'WHAT?', 'WHEN?', 'WHERE?', 'WHY?'];
+  qs.forEach((q, i) => {
+    label(q, i % 2 ? 420 : 130, 330 + i * 170, { ...tagOpt(76), bg: CARD, rot: TURN[i + 2] }, life(t, b + 0.1 + i * 0.22, end));
+  });
+}
+
+/* A column of labels from `y`, each landing when its words are said. */
+function chipColumn(t, w, y, end, size) {
+  const mine = TL.chips.filter(c => c.w === w);
+  let s = size;
+  const opt = (c, sz) => ({ font: `700 ${sz}px ${SERIF}`, size: sz, icon: c.icon, max: W - 2 * PAD - 120 });
+  // Smaller, if they would run into the words below.
+  while (s > 30 && y + mine.reduce((a, c) => a + measure(c.text, opt(c, s)) + 30, 0) > CONTENT_BOTTOM) s -= 4;
+  mine.forEach((c, i) => {
+    const o = { ...opt(c, s), rot: TURN[i % TURN.length] };
+    const box = label(c.text, PAD + (i % 2 ? 110 : 0), y, o, life(t, c.at, end));
+    y += (box ? box.h : measure(c.text, o)) + 30;
+  });
+}
+
+function drawGrid(t, x, y, w, n, at, end, words) {
+  const cols = n <= 10 ? 5 : n <= 24 ? 6 : 8, cell = Math.min(84, Math.floor((w - (cols - 1) * 12) / cols));
+  const rows = Math.ceil(n / cols);
+  for (let i = 0; i < n; i++) {
+    const lf = life(t, at + i * Math.min(0.08, 1.2 / n), end);
+    if (!lf) continue;
+    const cx = x + (i % cols) * (cell + 12), cy = y + Math.floor(i / cols) * (cell + 12);
+    ctx.save(); ctx.globalAlpha = lf.a; ctx.translate(cx + cell / 2, cy + cell / 2 + lf.dy); ctx.rotate(rad(TURN[i % 8] * 0.6)); ctx.scale(lf.s, lf.s);
+    ctx.shadowColor = 'rgba(60,40,15,0.22)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = i % 7 === 3 ? '#F7EFD9' : CARD; ctx.fillRect(-cell / 2, -cell / 2, cell, cell);
+    ctx.restore();
+  }
+  const h = rows * (cell + 12);
+  label(words, x, y + h + 8, { font: `700 40px ${SERIF}`, size: 40, rot: -1, bg: YELLOW }, life(t, at + 0.4, end));
+  return h + 80;
+}
+
+function drawPart(t, part) {
+  const w = part.w;
+  label(S.tags[w], PAD, 226, tagOpt(84), life(t, part.at, part.end));
+  let y = 400;
+  if (S.count && S.count.w === w) {
+    y += drawGrid(t, PAD + 40, y, W - 2 * PAD - 80, S.count.n, TL.count, part.end, S.count.words) + 30;
+  } else if (S.slots[w] != null && IMGS.length) {
+    const img = IMGS[S.slots[w]];
+    const span = Math.max(1, part.end - part.at);
+    photo(img, 110, y, W - 220, 500, life(t, part.at + 0.25, part.end), TURN[WSI[w]] * 0.6, 1.02 + 0.07 * clamp((t - part.at) / span), S.files[S.slots[w]] ? 'FILE' : '');
+    y += 560;
+  }
+  chipColumn(t, w, y, part.end, y < 600 ? 60 : 46);
+}
+const WSI = { who: 0, what: 1, when: 2, why: 3, now: 4 };
+
+function drawWhen(t, part) {
+  label(S.tags.when, PAD, 226, tagOpt(78), life(t, part.at, part.end));
+  // The calendar: the month across red, the day large.
+  const cl = life(t, TL.cards.calendar, part.end);
+  if (cl) {
+    const x = W - PAD - 240, y = 330, w = 240, h = 250;
+    ctx.save(); ctx.globalAlpha = cl.a; ctx.translate(x + w / 2, y + h / 2 + cl.dy); ctx.rotate(rad(2.5 + cl.turn)); ctx.scale(cl.s, cl.s); ctx.translate(-w / 2, -h / 2);
+    ctx.shadowColor = 'rgba(60,40,15,0.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
+    ctx.fillStyle = CARD; ctx.fillRect(0, 0, w, h); ctx.shadowColor = 'transparent';
+    ctx.fillStyle = RED; ctx.fillRect(0, 0, w, 62);
+    ctx.fillStyle = '#FFF'; ctx.font = `700 30px ${MONO}`; ctx.textAlign = 'center'; ctx.fillText(S.month, w / 2, 43);
+    ctx.fillStyle = INK; ctx.font = `800 150px ${SERIF}`; ctx.fillText(S.day, w / 2, 210);
+    ctx.restore();
+  }
+  // The clock, its hands at the time.
+  const ck = S.clock && life(t, TL.cards.clock, part.end);
+  if (ck) {
+    const cx = W - PAD - 120, cy = 720, r = 92;
+    ctx.save(); ctx.globalAlpha = ck.a; ctx.translate(cx, cy + ck.dy); ctx.rotate(rad(ck.turn)); ctx.scale(ck.s, ck.s);
+    ctx.shadowColor = 'rgba(60,40,15,0.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
+    ctx.fillStyle = CARD; ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * Math.PI); ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke();
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; ctx.lineWidth = i % 3 ? 3 : 6; ctx.beginPath(); ctx.moveTo(Math.sin(a) * (r - 18), -Math.cos(a) * (r - 18)); ctx.lineTo(Math.sin(a) * (r - 8), -Math.cos(a) * (r - 8)); ctx.stroke(); }
+    const spin = 1 - easeOut((t - TL.cards.clock) / 0.9);
+    const ha = ((S.clock.h % 12) + S.clock.m / 60) * Math.PI / 6 - spin * 2, ma = S.clock.m * Math.PI / 30 - spin * 12;
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(ha) * r * 0.5, -Math.cos(ha) * r * 0.5); ctx.stroke();
+    ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(ma) * r * 0.74, -Math.cos(ma) * r * 0.74); ctx.stroke();
+    ctx.fillStyle = RUST; ctx.beginPath(); ctx.arc(0, 0, 9, 0, 2 * Math.PI); ctx.fill();
+    ctx.restore();
+    label(S.time, cx, cy + r + 22, { font: `700 30px ${SERIF}`, size: 30, rot: 1.5, centre: true, max: 360 }, life(t, TL.cards.clock + 0.3, part.end));
+  }
+  // The place: its outline, drawn in, a dot and its name.
+  let y = S.clock || MAP ? 430 : 380;
+  if (MAP) {
+    const ml = life(t, TL.cards.map, part.end);
+    if (ml) {
+      const box = { x: PAD, y: 360, w: S.clock ? 600 : 620, h: 600 };
+      const k = Math.min(box.w / MAP.bw, box.h / MAP.bh), ox = box.x + (box.w - MAP.bw * k) / 2 - MAP.bx * k, oy = box.y + (box.h - MAP.bh * k) / 2 - MAP.by * k;
+      const draw = easeIO((t - TL.cards.map) / 1.1);
+      ctx.save(); ctx.globalAlpha = ml.a; ctx.translate(0, ml.dy);
+      ctx.save(); ctx.translate(ox, oy); ctx.scale(k, k);
+      ctx.shadowColor = 'rgba(60,40,15,0.25)'; ctx.shadowBlur = 14 / k; ctx.shadowOffsetY = 5 / k;
+      ctx.globalAlpha = ml.a * clamp(draw * 1.4 - 0.4);
+      ctx.fillStyle = TAN; ctx.fill(MAP.path);
+      ctx.shadowColor = 'transparent'; ctx.globalAlpha = ml.a;
+      ctx.setLineDash([MAP.len * draw / 1, MAP.len]); ctx.lineWidth = 3.2 / k; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke(MAP.path);
+      ctx.restore();
+      ctx.restore();
+      ctx.font = `600 22px ${MONO}`; ctx.fillStyle = SOFT; ctx.globalAlpha = ml.a;
+      ctx.fillText(`${S.place.name} (outline)`, box.x + 8, box.y + box.h + 34);
+      ctx.globalAlpha = 1;
+      if (PIN && S.place.pin) {
+        const px = ox + PIN.x * k, py = oy + PIN.y * k, pl = life(t, TL.cards.map + 1.0, part.end);
+        if (pl) {
+          ctx.save(); ctx.globalAlpha = pl.a;
+          ctx.fillStyle = RUST; ctx.beginPath(); ctx.arc(px, py + pl.dy, 13 * pl.s, 0, 2 * Math.PI); ctx.fill();
+          ctx.strokeStyle = '#FFF'; ctx.lineWidth = 4; ctx.stroke();
+          ctx.restore();
+          label(S.place.pin, Math.min(px + 26, W - PAD - 260), py - 30, { font: `700 36px ${SERIF}`, size: 36, rot: -1.5, max: 420 }, pl);
+        }
+      }
+      y = box.y + box.h + 70;
+    }
+  }
+  if (!MAP) y = S.clock ? 900 : 640;
+  chipColumn(t, 'when', y, part.end, 42);
+}
+
+function drawEnd(t, part) {
+  ['WHO', 'WHAT', 'WHEN', 'WHERE', 'WHY'].forEach((q, i) => {
+    label(`${q} ✓`, i % 2 ? 380 : 150, 300 + i * 150, { ...tagOpt(64), bg: CARD, rot: TURN[i + 1] }, life(t, part.at + 0.1 + i * 0.16, null));
+  });
+  const k = easeOut((t - part.at - 1.0) / 0.5);
+  if (k > 0) {
+    ctx.save(); ctx.globalAlpha = k; ctx.textAlign = 'center';
+    ctx.font = `700 120px ${SERIF}`;
+    const name = 'DailyVolex', nw = ctx.measureText(name).width;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = INK; ctx.fillText('Daily', W / 2 - nw / 2, 1140 + (1 - k) * 30);
+    ctx.fillStyle = RUST; ctx.fillText('Volex', W / 2 - nw / 2 + ctx.measureText('Daily').width, 1140 + (1 - k) * 30);
+    ctx.textAlign = 'center'; ctx.fillStyle = INK; ctx.font = `700 46px ${SANS}`;
+    ctx.fillText('Follow @dailyvolex', W / 2, 1218 + (1 - k) * 20);
+    ctx.restore();
+  }
+}
+
+/* The words as they are said: the piece being said, its word lit with a marker. */
+function drawCaption(t) {
+  const cs = TL.captions;
+  let c = null;
+  for (const x of cs) if (t >= x.at) c = x;
+  if (!c) return;
+  const k = cs.indexOf(c), next = cs[k + 1] ? cs[k + 1].at : TL.total;
+  if (t >= next || t - c.at > 6) return;
+  const size = 64, font = `800 ${size}px ${SANS}`;
+  ctx.font = font;
+  const lines = [];
+  let cur = [];
+  for (const w of c.words) { if (cur.length && ctx.measureText([...cur, w].join(' ')).width > W - 2 * PAD - 40) { lines.push(cur); cur = [w]; } else cur.push(w); }
+  if (cur.length) lines.push(cur);
+  const lh = 84, pop = back((t - c.at) / 0.14);
+  ctx.save();
+  const cy = CAP_Y + (lines.length * lh) / 2;
+  ctx.translate(W / 2, cy); ctx.scale(0.94 + 0.06 * pop, 0.94 + 0.06 * pop); ctx.translate(-W / 2, -cy);
+  let wi = 0;
+  lines.forEach((ws, li) => {
+    const lw = ctx.measureText(ws.join(' ')).width;
+    let x = W / 2 - lw / 2;
+    const y = CAP_Y + size + li * lh;
+    ws.forEach(w => {
+      const ww = ctx.measureText(w).width;
+      const lit = t >= c.at + wi * c.step, now = lit && t < c.at + (wi + 1) * c.step + 0.06;
+      if (now) { ctx.fillStyle = YELLOW; ctx.fillRect(x - 8, y - size * 0.8, ww + 16, size * 1.02); }
+      ctx.fillStyle = lit ? INK : 'rgba(31,26,20,0.34)';
+      ctx.fillText(w, x, y);
+      x += ctx.measureText(w + ' ').width; wi++;
+    });
+  });
+  ctx.restore();
+}
+
+function draw(t) {
+  ctx.drawImage(PAPER, 0, 0);
+  drawTop(t);
+  for (const p of TL.parts) {
+    if (t < p.at || (p.w !== 'end' && t >= p.end)) continue;
+    if (p.w === 'intro') drawIntro(t);
+    else if (p.w === 'when') drawWhen(t, p);
+    else if (p.w === 'end') drawEnd(t, p);
+    else drawPart(t, p);
+  }
+  drawCaption(t);
+}
+
+/* Where to put the place's dot: the point inside its outline nearest the middle of it. */
+function pinOf(path, b) {
+  const c = document.createElement('canvas').getContext('2d');
+  let best = null;
+  for (let i = 0; i <= 40; i++) for (let j = 0; j <= 40; j++) {
+    const x = b.x + b.w * i / 40, y = b.y + b.h * j / 40;
+    if (!c.isPointInPath(path, x, y)) continue;
+    // Deep inside: as far as can be from the edge, near the middle.
+    let edge = 1e9;
+    for (let a = 0; a < 8; a++) { let r = 0; const dx = Math.cos(a * Math.PI / 4), dy = Math.sin(a * Math.PI / 4); while (r < Math.max(b.w, b.h) && c.isPointInPath(path, x + dx * r, y + dy * r)) r += Math.max(b.w, b.h) / 60; edge = Math.min(edge, r); }
+    const score = edge - 0.25 * Math.hypot(x - (b.x + b.w / 2), y - (b.y + b.h / 2));
+    if (!best || score > best.score) best = { x, y, score };
+  }
+  return best;
+}
+// The outline's own box, from its points.
+function boxOf(d) {
+  const nums = []; const p = new Path2D(d);
+  const c = document.createElement('canvas'); c.width = 2; c.height = 2;
+  // Walk the absolute and relative commands for the extent.
+  let x = 0, y = 0, minx = 1e9, miny = 1e9, maxx = -1e9, maxy = -1e9, sx = 0, sy = 0;
+  const toks = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e-?\d+)?/g) || [];
+  let cmd = 'M', i = 0;
+  const num = () => parseFloat(toks[i++]);
+  while (i < toks.length) {
+    if (/[a-zA-Z]/.test(toks[i])) cmd = toks[i++];
+    const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase();
+    if (C === 'Z') { x = sx; y = sy; continue; }
+    if (C === 'H') { x = (rel ? x : 0) + num(); }
+    else if (C === 'V') { y = (rel ? y : 0) + num(); }
+    else {
+      const n = { M: 2, L: 2, T: 2, C: 6, S: 4, Q: 4, A: 7 }[C] || 2;
+      const v = []; for (let k = 0; k < n; k++) v.push(num());
+      if (C === 'A') { x = (rel ? x : 0) + v[5]; y = (rel ? y : 0) + v[6]; }
+      else { x = (rel ? x : 0) + v[n - 2]; y = (rel ? y : 0) + v[n - 1]; }
+      if (C === 'M') { sx = x; sy = y; if (cmd === 'm') cmd = 'l'; else cmd = 'L'; }
+    }
+    minx = Math.min(minx, x); miny = Math.min(miny, y); maxx = Math.max(maxx, x); maxy = Math.max(maxy, y);
+  }
+  return { x: minx, y: miny, w: maxx - minx, h: maxy - miny, n: toks.length };
+}
+
+window.dvLoad = async (spec) => {
+  S = spec; TL = spec.timeline;
+  const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  IMGS = await Promise.all((spec.photos || []).map(load));
+  PAPER = makePaper();
+  if (spec.place && spec.place.d) {
+    const b = boxOf(spec.place.d);
+    MAP = { path: new Path2D(spec.place.d), bx: b.x, by: b.y, bw: b.w, bh: b.h, len: 4 * (b.w + b.h) * 1.6 };
+    PIN = pinOf(MAP.path, b);
+  }
+  const faces = ['700 40px Newsreader', '800 40px Newsreader', '700 40px Inter', '800 40px Inter', '700 40px "JetBrains Mono"'];
+  await Promise.all(faces.map(f => document.fonts.load(f))); await document.fonts.ready;
+  window.dvFontsOk = faces.every(f => document.fonts.check(f));
+  window.dvReady = true;
+  return { ok: window.dvFontsOk, seconds: TL.total };
+};
+window.dvFrame = (t, q = 0.93) => { draw(+t); return cv.toDataURL('image/jpeg', q); };
+</script></body></html>

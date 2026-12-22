@@ -1,0 +1,59 @@
+name: Reports for the 5 Ws
+
+# The reports behind the big stories of a list, kept beside it in
+# data/editions/<id>/reports.json (automation/reports.mjs), for the one who
+# writes a story's 5 Ws (automation/fivew.mjs) and for its checks. Newsroom
+# pages can only be had here. Run after every list is pushed; or touch
+# .github/reports-now with a line "posts: <edition>:<post>,…" and push.
+#
+# NOTHING IS POSTED. No key is given. It writes reports.json files only.
+
+on:
+  push:
+    branches: [main]
+    paths: ['data/editions/**/edition.json', '.github/reports-now']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dailyvolex-reports
+  cancel-in-progress: false
+
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read the reports
+        run: |
+          node automation/reports.mjs --auto
+          # The posts asked for by name; the words go to the script as arguments, never as a command.
+          ASKED="$(sed -n 's/^posts: *//p' .github/reports-now 2>/dev/null | tail -n 1 | tr -cd 'A-Za-z0-9_:,-')"
+          for x in $(echo "$ASKED" | tr ',' ' '); do
+            node automation/reports.mjs --edition "${x%%:*}" --post "${x#*:}" --if-missing || true
+          done
+      - name: Keep them with the lists
+        run: |
+          git config user.name "dailyvolex-bot"
+          git config user.email "noreply@github.com"
+          mkdir -p ../kept
+          for f in data/editions/*/reports.json; do [ -f "$f" ] && mkdir -p "../kept/$(dirname "$f")" && cp "$f" "../kept/$f"; done
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            # Only this job writes them: what it read goes over what is there.
+            if [ -d ../kept/data ]; then (cd ../kept && find data -name reports.json) | while read -r f; do [ -d "$(dirname "$f")" ] && cp "../kept/$f" "$f"; done; fi
+            git add -A data/editions/*/reports.json 2>/dev/null || true
+            if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+            git commit -q -m "Reports read for the 5 Ws"
+            if git push -q origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
+            sleep $((i * 4))
+          done
+          echo "could not push" >&2
+          exit 1
