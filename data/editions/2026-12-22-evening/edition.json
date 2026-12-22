@@ -3704,7 +3704,7 @@
           ],
           "coverLine": "The blast that emptied a Serbian neighbourhood",
           "moving": {
-            "at": "2026-12-22T13:48:52.574Z",
+            "at": "2026-12-22T15:12:31.753Z",
             "made": "world-1-moving"
           },
           "photoPassed": [
@@ -4408,7 +4408,7 @@
           "carriedFrom": "2026-12-22-midday world-7",
           "hook": "What happens when a country orders a whole people to leave?",
           "explained": {
-            "at": "2026-12-22T13:36:52.519Z",
+            "at": "2026-12-22T15:12:31.753Z",
             "made": "world-5-5w"
           }
         },
@@ -5408,24 +5408,37 @@
           "caption": "data/editions/2026-12-22-evening/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|The blast that emptied a Serbian neighbourhood",
-          "drawn": "2026-12-22T13:48:52.574Z",
-          "seconds": 38,
+          "drawn": "2026-12-22T15:12:31.753Z",
+          "seconds": 31,
           "checked": null,
           "motion": {
-            "made": "2026-12-22T13:48:52.574Z",
+            "made": "2026-12-22T15:12:31.753Z",
             "script": "The death toll from the blast at a state-owned explosives plant outside Belgrade in Serbia has risen to 20, and Russia denies it was to blame.",
             "headline": "Serbia’s explosives factory blast has now killed 20 people",
             "figures": [
               "20"
             ],
             "voice": "cosyvoice3",
-            "form": 11,
+            "form": 12,
+            "better": [
+              "Bigger pictures: they fill nearly half the screen, a third more than before",
+              "Shorter: under 30 seconds, where they ran to 40",
+              "Bigger words, and only the word that matters is in colour",
+              "A new shot every two to three seconds, each landing with a snap",
+              "It ends on a question about this story, or on our name where people were hurt"
+            ],
+            "measured": {
+              "shot": 4.81,
+              "wpm": 139,
+              "sharp": 800,
+              "asks": 2
+            },
             "hook": "One factory blast forced thousands of people from their homes.",
-            "heard": 0.9583333333333334,
-            "look": "paper",
+            "heard": 0.9625,
+            "look": "frame",
             "mood": "grief",
             "music": "news bed, sombre",
-            "narration": "One factory blast forced thousands of people from their homes. It happened on December 12 at a state-owned explosives plant in Serbia, outside the capital Belgrade. The blast ripped through a residential area and damaged hundreds of houses. Now the death toll has risen to 20. One more person has died in hospital, and three more victims have been confirmed by forensic experts. Serbian authorities, assisted by EU prosecutors, are investigating the cause, and the Kremlin denies Russia was to blame.",
+            "narration": "One factory blast forced thousands of people from their homes. It happened on December 12 at a state-owned explosives plant in Serbia, outside the capital Belgrade. The blast ripped through a residential area and damaged hundreds of houses. Now the death toll has risen to 20. Serbian authorities, assisted by EU prosecutors, are investigating the cause, and the Kremlin denies Russia was to blame.",
             "pictures": [
               {
                 "url": "https://cassette.sphdigital.com.sg/image/straitstimes/c786b9b978a0791903dac56246c3eedd8edb08c1569c9dd0677f305a092a4b14?t=og",
@@ -5446,19 +5459,13 @@
                 "middle": "5293331e1ca88901"
               },
               {
-                "url": "https://imagedelivery.net/qIvImu8MgTZD-kGvW-i83w/production.gdh/uploads/news/c1b078ec-a1c4-4c6f-90dc-bd4978217c2f.jpg/w=1200,h=630,fit=cover,gravity=auto,quality=85",
-                "pageUrl": "https://clashreport.com/world/articles/russia-seeks-role-in-serbia-blast-probe-as-death-toll-climbs-to-20-ro56mbqb31",
-                "look": "2f274fc1c3cbc947",
-                "middle": "cfc7921a99988883"
-              },
-              {
-                "url": "https://imagedelivery.net/qIvImu8MgTZD-kGvW-i83w/production.gdh/uploads/news/0825924f-7290-412b-b074-8651a368b8a8.jpg/public",
-                "pageUrl": "https://clashreport.com/world/articles/russia-seeks-role-in-serbia-blast-probe-as-death-toll-climbs-to-20-ro56mbqb31",
-                "look": "b3332f67c9c3c3cb",
-                "middle": "30dbefd5d21a9988"
+                "url": "https://live-production.wcms.abc-cdn.net.au/dca587ac8ff0fde42924bff86ed419de?impolicy=wcms_crop_resize&cropH=1956&cropW=3478&xPos=0&yPos=0&width=1200&height=485",
+                "pageUrl": "https://www.abc.net.au/news/2026-12-23/serbia-blast-russian-involvement/107530198",
+                "look": "27c7333296666f6d",
+                "middle": "c109da7671d3c597"
               }
             ],
-            "tries": 2
+            "tries": 1
           }
         },
         {
@@ -5475,19 +5482,32 @@
           "caption": "data/editions/2026-12-22-evening/caption-world-5-5w.txt",
           "alts": "",
           "coverKey": "1|Why are nearly 13,000 people fleeing Niger?",
-          "drawn": "2026-12-22T13:36:52.519Z",
-          "seconds": 51,
-          "checked": "2026-12-22T13:50:53.092Z",
+          "drawn": "2026-12-22T15:12:31.753Z",
+          "seconds": 44,
+          "checked": null,
           "explain": {
-            "made": "2026-12-22T13:36:52.519Z",
-            "script": "{\"hook\":\"Why are nearly 13,000 people fleeing Niger?\",\"parts\":[{\"w\":\"who\",\"say\":[\"The Mahamid are an Arab minority, and they began settling in Niger in the early 1970s.\"],\"chips\":[{\"text\":\"Mahamid Arab minority\"},{\"text\":\"in Niger since the early 1970s\"}]},{\"w\":\"what\",\"say\":[\"Last week nearly 13,000 Arabs fled across the border into Nigeria, which has now shut some of its crossings.\"],\"chips\":[{\"text\":\"nearly 13,000 fled\"},{\"text\":\"border crossings shut\"}]},{\"w\":\"when\",\"say\":[\"They have been crossing into Yobe state, and have been told to leave Niger by the end of the year.\"],\"chips\":[{\"text\":\"out by the end of the year\"}]},{\"w\":\"why\",\"say\":[\"Niger ordered the Mahamid out last month and accuses them of supporting jihadis, whose insurgency it has battled for many years.\"],\"chips\":[{\"text\":\"accused of supporting jihadis\"},{\"text\":\"an insurgency for many years\"}]},{\"w\":\"now\",\"say\":[\"Human Rights Watch says the mass expulsion violates Niger's human rights obligations.\"],\"chips\":[{\"text\":\"a mass expulsion\"}]}],\"date\":\"2026-12-22\",\"time\":null,\"place\":{\"map\":\"world\",\"id\":\"ng\",\"name\":\"Nigeria\",\"pin\":\"Yobe state\"},\"count\":null}",
+            "made": "2026-12-22T15:12:31.753Z",
+            "script": "{\"hook\":\"Why are nearly 13,000 people fleeing Niger?\",\"parts\":[{\"w\":\"who\",\"say\":[\"The Mahamid are an Arab minority, settled in Niger since the early 1970s.\"],\"chips\":[{\"text\":\"Mahamid Arab minority\"},{\"text\":\"in Niger since the early 1970s\"}]},{\"w\":\"what\",\"say\":[\"Last week nearly 13,000 Arabs fled into Nigeria, which has now shut some of its border crossings.\"],\"chips\":[{\"text\":\"nearly 13,000 fled\"},{\"text\":\"border crossings shut\"}]},{\"w\":\"when\",\"say\":[\"They are crossing into Yobe state, with orders to leave Niger by the end of the year.\"],\"chips\":[{\"text\":\"out by the end of the year\"}]},{\"w\":\"why\",\"say\":[\"Niger accuses them of supporting jihadis.\"],\"chips\":[{\"text\":\"accused of supporting jihadis\"}]},{\"w\":\"now\",\"say\":[\"Human Rights Watch says the mass expulsion violates Niger's human rights obligations.\"],\"chips\":[{\"text\":\"a mass expulsion\"}]}],\"date\":\"2026-12-22\",\"time\":null,\"place\":{\"map\":\"world\",\"id\":\"ng\",\"name\":\"Nigeria\",\"pin\":\"Yobe state\"},\"count\":null}",
             "voice": "cosyvoice3",
-            "form": 4,
-            "heard": 0.9661993525480367,
+            "form": 5,
+            "better": [
+              "No empty page: a picture on every question, where one stood bare for five seconds",
+              "Bigger pictures, labels and words, filling the page",
+              "Two shots of each picture, the second closer",
+              "Shorter: about 40 seconds, where it ran to 51",
+              "It ends on a question about the story, or on our name where people were hurt"
+            ],
+            "measured": {
+              "shot": 4.59,
+              "wpm": 120,
+              "sharp": 1200,
+              "asks": 2
+            },
+            "heard": 0.9605688429217841,
             "mood": "serious",
             "music": "news bed, standard",
             "hook": "Why are nearly 13,000 people fleeing Niger?",
-            "narration": "Why are nearly 13,000 people fleeing Niger? Who? The Mahamid are an Arab minority, and they began settling in Niger in the early 1970s. What happened? Last week nearly 13,000 Arabs fled across the border into Nigeria, which has now shut some of its crossings. When and where? They have been crossing into Yobe state, and have been told to leave Niger by the end of the year. Why? Niger ordered the Mahamid out last month and accuses them of supporting jihadis, whose insurgency it has battled for many years. And now? Human Rights Watch says the mass expulsion violates Niger's human rights obligations. Follow Daily Volex for more.",
+            "narration": "Why are nearly 13,000 people fleeing Niger? Who? The Mahamid are an Arab minority, settled in Niger since the early 1970s. What happened? Last week nearly 13,000 Arabs fled into Nigeria, which has now shut some of its border crossings. When and where? They are crossing into Yobe state, with orders to leave Niger by the end of the year. Why? Niger accuses them of supporting jihadis. And now? Human Rights Watch says the mass expulsion violates Niger's human rights obligations. Follow Daily Volex for more.",
             "pictures": [
               {
                 "url": "https://cassette.sphdigital.com.sg/image/straitstimes/d9a2ef2a1aa3ae53c62a2ed7db03877b6d6923a8001de81c44689175db62773f?t=og",
@@ -5506,12 +5526,6 @@
                 "pageUrl": "https://www.turkiyetoday.com/world/nigeria-shuts-some-niger-border-crossings-as-migrants-top-20000-3235034",
                 "look": "656c6c6c6c6eb4b1",
                 "middle": "d6c6cfcecedf7770"
-              },
-              {
-                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/584a/live/4acc3850-fde2-11f1-b2ba-512104b4ad08.jpg",
-                "pageUrl": "https://www.bbc.com/news/articles/cxvgg3pz8zl2o",
-                "look": "1e9e9fc145d696bc",
-                "middle": "3b33338a0a33325e"
               }
             ],
             "tries": 1
@@ -7102,6 +7116,6 @@
     "8 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T14:30:55.063Z",
-  "revisedAt": "2026-12-22T14:52:11.538Z",
+  "revisedAt": "2026-12-22T15:12:31.753Z",
   "checkedAt": "2026-12-22T14:30:55.063Z"
 }
