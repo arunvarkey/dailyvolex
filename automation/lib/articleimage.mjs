@@ -87,12 +87,20 @@ const NO_PICTURE_OF_ITS_OWN = new RegExp([
    On 2026-12-19 a Supreme Court Reel cut to LiveLaw's, logo and all; two of
    the 194 card pictures in the kept lists had come from it too. */
 const GRAPHICS_ONLY = /(?:^|\.)(?:livelaw\.in|barandbench\.com|verdictum\.in)$/i;
+/* Sites that stamp every picture they carry. On 2026-12-22 the volleyball
+   final's Reel cut to two: Social News XYZ's, with its "XYZ" in the corner
+   (and from the match before, two days earlier), and The News Mill's share
+   picture, with its name and "LATEST NEWS FROM ACROSS NORTHEAST INDIA" laid
+   across the foot — its "tnm-og" copies are made for timelines. */
+const STAMPED = /(?:^|\.)socialnews\.xyz$/i;
+const SHARE_CARD = /thenewsmill\.com\/tnm-og\//i;
 
 export function isFurniture(url) {
   const path = String(url || '').split('?')[0];
   let host = '';
   try { host = new URL(String(url)).hostname; } catch { /* not an address: judged by its path */ }
-  return FURNITURE.test(path) || NO_PICTURE_OF_ITS_OWN.test(path) || ITS_MARK_ON_IT.test(path) || GRAPHICS_ONLY.test(host);
+  return FURNITURE.test(path) || NO_PICTURE_OF_ITS_OWN.test(path) || ITS_MARK_ON_IT.test(path) || GRAPHICS_ONLY.test(host)
+    || STAMPED.test(host) || SHARE_CARD.test(path);
 }
 
 /* A picture a newsroom has put its own name on for sharing — and the same
