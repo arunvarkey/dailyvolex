@@ -3119,7 +3119,7 @@
             "matters": "The ministry says agents are still offering dangerous jobs on social media, and is telling people to stay away from them."
           },
           "moving": {
-            "at": "2026-12-22T20:36:37.980Z",
+            "at": "2026-12-22T21:43:59.614Z",
             "made": "india-19-moving"
           },
           "looked": [
@@ -4894,11 +4894,11 @@
           "caption": "data/editions/2026-12-22-evening/caption-india-19-moving.txt",
           "alts": "",
           "coverKey": "1|63 Indians dead in Russia's army",
-          "drawn": "2026-12-22T20:36:37.980Z",
-          "seconds": 28,
-          "checked": "2026-12-22T20:38:13.868Z",
+          "drawn": "2026-12-22T21:43:59.614Z",
+          "seconds": 43,
+          "checked": null,
           "motion": {
-            "made": "2026-12-22T20:36:37.980Z",
+            "made": "2026-12-22T21:43:59.614Z",
             "script": "India's foreign ministry says 63 Indians recruited into the Russian army have died, and 122 are still with its forces.",
             "headline": "63 Indians recruited into Russia’s army have died, 122 are still in it",
             "figures": [
@@ -4907,7 +4907,7 @@
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
-            "cut": 2,
+            "cut": 3,
             "form": 13,
             "better": [
               "The opening picture fills the whole screen, where the foot of it was black",
@@ -4917,19 +4917,56 @@
               "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 4.34,
-              "wpm": 146,
+              "shot": 4.43,
+              "wpm": 171,
               "sharp": 800,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "How did 63 Indians come to die in Russia's war?",
-            "heard": 1,
+            "heard": 0.9913043478260869,
             "look": "paper",
             "mood": "grief",
             "music": "news bed, sombre",
-            "narration": "How did 63 Indians come to die in Russia's war? They had been recruited into the Russian army. Another 122 Indians are still with its forces, and 140 have come home. But the danger has not gone away. India's foreign ministry says fraudulent agents are offering dangerous jobs on social media. It is telling people to stay away from them.",
+            "narration": "How did 63 Indians come to die in Russia's war? Many recruits say agents offered them jobs in Russia, as helpers or security guards, and that they were then put into its army and sent to the war in Ukraine. India's foreign ministry says 325 Indians have been recruited in all, and while 140 have come home, 122 are still there, and India is asking Russia where they are. One family in Telangana fears their 24-year-old son was killed in a drone attack, and is asking the government to help trace him. The ministry says agents are still offering dangerous jobs on social media, and is telling people to stay away from them.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "325",
+                "kind": "people",
+                "total": 325,
+                "parts": [
+                  {
+                    "n": 63,
+                    "label": "have died",
+                    "tone": "rust"
+                  },
+                  {
+                    "n": 122,
+                    "label": "still there",
+                    "tone": "ink"
+                  },
+                  {
+                    "n": 140,
+                    "label": "came home",
+                    "tone": "green"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "Telangana",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "tg",
+                    "label": "Telangana"
+                  }
+                ]
+              }
+            ],
             "pictures": [
               {
                 "url": "https://imgs.etvbharat.com/etvbharat/prod-images/22-12-2026/1200-675-28412204-35-28412204-1797948766589.jpg",
@@ -4950,12 +4987,11 @@
                 "middle": "b695ad333b3b399c"
               }
             ],
-            "tries": 2,
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "whole": true
+            "tries": 1
           },
           "against": {
             "better": [
@@ -9243,7 +9279,7 @@
           "hook": "He needed only 32 balls to break the record.",
           "carriedFrom": "2026-12-22-midday sports-3",
           "moving": {
-            "at": "2026-12-22T20:36:37.980Z",
+            "at": "2026-12-22T21:43:59.614Z",
             "made": "sports-2-moving"
           },
           "photoPassed": [
@@ -9808,10 +9844,10 @@
           "caption": "data/editions/2026-12-22-evening/caption-sports-2-moving.txt",
           "alts": "",
           "coverKey": "1|Fastest Big Bash century, off 32 balls",
-          "drawn": "2026-12-22T20:36:37.980Z",
-          "seconds": 30,
+          "drawn": "2026-12-22T21:43:59.614Z",
+          "seconds": 31,
           "motion": {
-            "made": "2026-12-22T20:36:37.980Z",
+            "made": "2026-12-22T21:43:59.614Z",
             "script": "Jake Fraser-McGurk has hit the fastest century in Big Bash League history, reaching it in 32 balls for Melbourne Renegades.",
             "headline": "Fraser-McGurk hits the Big Bash's fastest century, off 32 balls",
             "figures": [
@@ -9819,7 +9855,7 @@
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
-            "cut": 2,
+            "cut": 3,
             "form": 13,
             "better": [
               "The opening picture fills the whole screen, where the foot of it was black",
@@ -9829,19 +9865,37 @@
               "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 4.07,
-              "wpm": 154,
+              "shot": 3.9,
+              "wpm": 176,
               "sharp": 900,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "He needed only 32 balls to break the record.",
-            "heard": 0.9351851851851851,
+            "heard": 0.9743303571428572,
             "look": "top",
             "mood": "sport",
             "music": "news bed, light",
-            "narration": "He needed only 32 balls to break the record. Jake Fraser-McGurk has hit the fastest century in Big Bash League history. The old record was 39 balls, and two men had shared it. It was for Melbourne Renegades against Sydney Sixers. But his team had lost a wicket to the very first ball. He went on to make 136 off 50 balls, and they won by 25 runs.",
+            "narration": "He needed only 32 balls to break the record. The old one was 39 balls, and two men had shared it until Jake Fraser-McGurk, who is 24, went out to bat for Melbourne Renegades against Sydney Sixers. His team lost a wicket to the very first ball, but he reached fifty in 18 balls and his century in 32, the fastest in the history of Australia's Big Bash League. He finished with 136 off 50 balls, and they won by 25 runs.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "century",
+                "kind": "bars",
+                "unit": "balls",
+                "items": [
+                  {
+                    "n": 39,
+                    "label": "The old record"
+                  },
+                  {
+                    "n": 32,
+                    "label": "Jake Fraser-McGurk"
+                  }
+                ]
+              }
+            ],
             "pictures": [
               {
                 "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/jake-fraser-mcgurk-223045208-16x9_0.jpg?VersionId=ry9gKcBzRJwsWhrg8_MVBlEcn5pGuypK",
@@ -9880,14 +9934,13 @@
                 "middle": "793b3b7b1e1cfcd8"
               }
             ],
-            "tries": 3,
             "ear": {
-              "heard": 1,
+              "heard": 0.961,
               "bad": []
             },
-            "whole": true
+            "tries": 1
           },
-          "checked": "2026-12-22T20:38:13.868Z",
+          "checked": null,
           "against": {
             "better": [
               "Shorter",
@@ -10221,6 +10274,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T21:40:57.100Z",
+  "revisedAt": "2026-12-22T21:43:59.614Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
