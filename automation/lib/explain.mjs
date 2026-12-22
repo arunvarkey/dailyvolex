@@ -37,7 +37,9 @@ export const CLOSE = "That's the story in five questions. Follow Daily Volex for
 export const FIVE_MOST_WORDS = 260, FIVE_LEAST_WORDS = 90, PART_MOST = 3, CHIPS_MOST = 4;
 export const CHIP_MOST = 48, CHIP_LEAST = 3, HOOK_MOST = 100, HOOK_LEAST = 20;
 export const MOST_PER_DAY = 6;           // five-W Reels a day, across the lists (the owner, 2026-12-22: "Need to make more reels")
-export const FIVE_FORM = 1;              // made again when the form changes
+export const FIVE_FORM = 2;              // made again when the form changes
+// 2 changed the map only (no dot where we do not know the place): one without a map stands as it is.
+const formOver = (made, five) => (made || 0) !== FIVE_FORM && !(made === 1 && !five?.place);
 
 const flat = s => String(s || '').normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 const figures = s => (flat(s).match(/\d[\d,]*(?:\.\d+)?/g) || []).map(n => n.replace(/,/g, ''));
@@ -292,7 +294,7 @@ export function fiveStale(edition, { held = [], posted = [], voice = null } = {}
     const post = (sec.posts || []).find(x => x.id === p.of);
     const story = post && (sec.stories || []).find(st => (st.display || st.headline) === post.story);
     if (!story || story.withdrawn || !story.fivew) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
-    else if (p.explain.script !== scriptOfFive(story.fivew) || (voice && p.explain.voice !== voice) || (p.explain.form || 0) !== FIVE_FORM)
+    else if (p.explain.script !== scriptOfFive(story.fivew) || (voice && p.explain.voice !== voice) || formOver(p.explain.form, story.fivew))
       out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
   }
   return out;

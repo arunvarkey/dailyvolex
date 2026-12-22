@@ -311,6 +311,21 @@ export function attachPost(edition, sectionId, post) {
   return section;
 }
 
+/* The number a story's post carries on its desk: its place among the
+   stories that can be used, from one. The one way of counting. */
+export const placeOf = (stories, story) => (stories || []).filter(s => s.usable !== false).indexOf(story) + 1;
+
+/* A Reel under another story's cards: its own story's card is on the desk
+   under another number. The card's number is what the owner approves by and
+   what the caption is written from, so the Reel would go out with the wrong
+   words. Null when it is where it belongs. */
+export function strayReel(section, reel) {
+  if (reel?.kind !== 'video' || !reel.of || !reel.story) return null;
+  const cards = (section?.posts || []).filter(p => p.kind === 'carousel');
+  if (cards.find(p => p.id === reel.of)?.story === reel.story) return null;
+  return cards.find(p => p.story === reel.story)?.id || null;
+}
+
 /* A story from an earlier list of the same day, carried into the list the
  * app shows. On 2026-12-17 the owner shared a film of the Kolkata fire for
  * a Reel at 9:26: the fire was in that morning's list, not posted, but the
@@ -332,10 +347,16 @@ export function carryInto(to, from, postId, { now = new Date() } = {}) {
   delete copy.withdrawn;
   copy.carriedFrom = `${from.id} ${postId}`;
   const { edition } = topUp(to, [{ id: section.id, label: section.label, stories: [copy] }], { now });
-  const n = edition.sections.find(s => s.id === section.id).stories.length;
+  // Its place among the stories that can be used, as render.mjs and find()
+  // count: by its place in the whole desk it was one too high wherever a
+  // story could not be used, and the next top-up moved every card down and
+  // left the Reels behind (2026-12-22).
+  const desk = edition.sections.find(s => s.id === section.id).stories;
+  const put = desk[desk.length - 1];
+  const n = placeOf(desk, put);
   const left = JSON.parse(JSON.stringify(from));
   withdraw(left, postId, `Carried into ${to.id} as ${section.id}-${n}`);
-  return { edition, from: left, section: section.id, n, post: `${section.id}-${n}` };
+  return { edition, from: left, section: section.id, story: put, n, post: `${section.id}-${n}` };
 }
 
 /* Take one Reel off offer, and nothing else: its story and cards stay, and
@@ -439,6 +460,8 @@ export function validate(edition) {
       }
       if ((p?.kind === 'reel' || p?.kind === 'video') && (p.files || []).length !== 1)
         push(pat, 'is not exactly one video');
+      const home = strayReel(s, p);
+      if (home) push(pat, `${p.id} is the Reel of ${home}, and sits under ${p.of}`);
     }
   }
   return wrong;

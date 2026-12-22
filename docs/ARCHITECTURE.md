@@ -3066,6 +3066,27 @@ is built, tested when it is, and written up here when it lands.
     pictures for the list, the full card only when a post is opened (3.9 of
     the 4.2 MB left).
 
+85. **Reels under the wrong story (2026-12-22).** Found while checking, before
+    anything went out: the 9:05 top-up of the midday list left five Reels
+    under other stories' numbers, three of them with a button to post them —
+    the volleyball film with the mine families' caption. A story carried in
+    was numbered by its place on the whole desk; the cards are numbered by
+    their place among the stories that can be used, and one story there could
+    not be. The top-up counted properly, drew every card one lower and left
+    the Reels behind. Now there is one way of counting (`placeOf`); a number
+    is never given to another story while its own is still there (render.mjs
+    stops, and the list stays as it was); a list with a Reel under another
+    story's cards is not fit to offer (`strayReel`, validate); the app offers
+    a Reel only under its own story. And the owner's "take this Reel off"
+    works for the voiced and the 5 Ws Reels, whose names it did not know.
+
+86. **A dot where we do not know the place (2026-12-22).** The 5 Ws map put
+    its dot at the middle of whatever outline was drawn: "Buffalo" stood in
+    Nebraska. Passed when it was looked at every few seconds, found at one
+    frame a second, before it was posted. We have outlines, not where towns
+    are, so the place's name now stands under the outline and nothing is
+    marked. A Reel is looked at one frame a second, map and all.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

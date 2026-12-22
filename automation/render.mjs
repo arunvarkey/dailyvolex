@@ -592,6 +592,13 @@ async function main() {
          and every one of its files is on disk. */
       const drawn = (story, i) => {
         const p = (section.posts || []).find(x => x.id === `${section.id}-${i + 1}`);
+        /* A number is never given to another story while the one that has it
+           is still here: the Reels, the approval and the record all go by it
+           (2026-12-22, five Reels left under the wrong stories). Stopping
+           leaves the list as it was. */
+        const holder = p && p.story !== (story.display || story.headline)
+          && stories.find((st, k) => k !== i && !st.withdrawn && (st.display || st.headline) === p.story);
+        if (holder) throw new Error(`${p.id} is “${p.story}” — it would be given to “${story.display || story.headline}”`);
         return !!p && p.story === (story.display || story.headline)
           && (p.files || []).length > 0 && p.files.every(f => existsSync(join(ROOT, f)));
       };

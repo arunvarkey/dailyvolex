@@ -42,7 +42,7 @@ import { dirname, join, basename } from 'node:path';
 import { tmpdir } from 'node:os';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
-import { load, saveInPlace, attachPost, takeOffReel, validate } from './lib/edition.mjs';
+import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
   distinctPictures, samePhoto, passedOver, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, MOST_PICTURES, nextLook, lookOf, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
@@ -907,6 +907,8 @@ async function checkedReels() {
   for (const id of ids) {
     const p = edition.sections.flatMap(s => s.posts || []).find(x => x.id === id && x.kind === 'video' && (x.motion || x.explain));
     if (!p) throw new Error(`there is no Reel ${id} in ${edition.id}`);
+    const home = strayReel(edition.sections.find(s => (s.posts || []).includes(p)), p);
+    if (home) throw new Error(`${id} is the Reel of ${home}, not of the story it sits under — it cannot be offered`);
     p.checked = now;
   }
   await saveInPlace(ROOT, edition);

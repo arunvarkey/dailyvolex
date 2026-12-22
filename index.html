@@ -1742,7 +1742,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-22-c'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-22-d'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6178,7 +6178,8 @@ async function loadToday() {
       // The Reels made from clips of this story, at the owner's word: posts
       // of their own, shown under the cards they were made from. Two, when
       // two clips of it were asked for (india-3-clip, india-3-clip-2).
-      clips: (sec.posts || []).filter(c => c.kind === 'video' && c.of === post.id),
+      // Only a Reel of THIS story: one left under another story's number is not offered (2026-12-22).
+      clips: (sec.posts || []).filter(c => c.kind === 'video' && c.of === post.id && (!c.story || c.story === post.story)),
       kind: data.kind === 'correction' ? 'correction' : 'carousel',
     }));
   }).filter(p => p.images.length);

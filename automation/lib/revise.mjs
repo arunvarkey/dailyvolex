@@ -54,6 +54,9 @@ export function reelOptions(rest) {
 
 /* What the words ask for. A phone capitalises the first letter, and the
    same gate that reads `/Approve` reads these. */
+/* How the name of a Reel ends: made from a clip, the voiced one, the 5 Ws. */
+export const REEL_NAME = /-(?:clip(?:-\d+)?|moving|5w)$/i;
+
 export function asked(words) {
   /* A Reel from a post on X, by its address (2026-12-12, the owner: "when i
      share a video link from twitter i want you to get the video and make
@@ -71,13 +74,13 @@ export function asked(words) {
   /* A Reel is named too ("india-3-clip", "india-3-clip-2"), so that one of
      them can be taken off by itself. Read as "india-3", the story under it
      would have gone with it. */
-  const m = /^\s*\/(more|picture|no[-\s]?picture|clip|remove)\b\s*([A-Za-z]+-\d+(?:-clip(?:-\d+)?)?(?![\w-])|all\b)?(?:\s+(\d{1,2})\b)?/i.exec(String(words || ''));
+  const m = /^\s*\/(more|picture|no[-\s]?picture|clip|remove)\b\s*([A-Za-z]+-\d+(?:-(?:clip(?:-\d+)?|moving|5w))?(?![\w-])|all\b)?(?:\s+(\d{1,2})\b)?/i.exec(String(words || ''));
   if (!m) return { error: 'that is not something that can be asked for here' };
   const what = m[1].toLowerCase().replace(/[-\s]/g, '');
   if (!m[2]) return { error: `which post? — say it like “/${what} india-3”` };
   const post = m[2].toLowerCase();
-  if (/-clip(?:-\d+)?$/.test(post) && what !== 'remove')
-    return { error: `${post} is a Reel — “/${what}” is asked of a post’s cards, like “/${what} ${post.replace(/-clip(?:-\d+)?$/, '')}”` };
+  if (REEL_NAME.test(post) && what !== 'remove')
+    return { error: `${post} is a Reel — “/${what}” is asked of a post’s cards, like “/${what} ${post.replace(REEL_NAME, '')}”` };
   // Every post at once is for more of the story only: a picture is judged
   // one at a time, by looking at it — and so is a film.
   if (post === 'all' && what !== 'more') return { error: `which post? — say it like “/${what} india-3”` };

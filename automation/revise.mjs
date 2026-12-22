@@ -20,8 +20,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
 import { load, saveInPlace, validate, dirFor, withdraw, takeOffReel, carryInto } from './lib/edition.mjs';
-import { isClipId } from './lib/clip.mjs';
-import { asked, find, whyNot, addMore, passPicture, noPicture, stamp, whoToRead } from './lib/revise.mjs';
+import { asked, find, whyNot, addMore, passPicture, noPicture, stamp, whoToRead, REEL_NAME } from './lib/revise.mjs';
 import { readStory, readStories, pagesFromFixtures } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
 import { moreLinesOf } from './lib/compose.mjs';
@@ -70,7 +69,7 @@ async function carryStory(fromId, postId, toId) {
   const was = find(from, postId);
   const c = carryInto(to, from, postId);
   const section = c.edition.sections.find(s => s.id === c.section);
-  const story = section.stories[c.n - 1];
+  const story = c.story;
   const lead = was.post.files?.[0] ? join(ROOT, was.post.files[0]) : null;
   if (story.photo && lead && existsSync(lead)) {
     const path = `work/photos/${c.section}/carried-${fromId}-${postId}.jpg`;
@@ -181,7 +180,7 @@ export async function main() {
   }
   /* One Reel taken off ("/remove india-3-clip-2"): the cards it was made
      from, and any other Reel of them, stay as they are. */
-  if (ask.what === 'remove' && isClipId(ask.post)) {
+  if (ask.what === 'remove' && REEL_NAME.test(ask.post)) {
     const gone = (posted || []).some(r => r.edition === id && r.post === ask.post);
     const lined = (held || []).some(e => e?.edition === id && (e.posts || []).some(p => p.id === ask.post));
     const why = gone ? `${ask.post} has already gone out — what was posted is not changed`

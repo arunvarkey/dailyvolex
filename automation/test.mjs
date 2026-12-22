@@ -8965,6 +8965,42 @@ ok('and the word above the headline follows the desk',
       && !left.posts.some(p => p.id === 'india-2') && left.posts.some(p => p.id === 'india-1')
       && JSON.stringify([from, to]) === before;
   })());
+  /* 2026-12-22, the midday list: one India story could not be used, so the
+     stories carried in were numbered one too high; the 9:05 top-up counted
+     them right, moved every card down one, and left five Reels behind —
+     three of them with a button to post them under another story's words. */
+  ok('a story carried in behind one that cannot be used takes the number the cards are drawn by', (() => {
+    const from = make(), to = make(); to.id = '2026-12-07-roundabout';
+    to.sections[0].stories.push({ ...story, display: 'Too short', headline: 'Too short', usable: false });
+    to.sections[0].stories[1] = { ...to.sections[0].stories[1], display: 'Else', headline: 'Else' };
+    to.sections[0].posts.find(p => p.id === 'india-2').story = 'Else';
+    const c = E3.carryInto(to, from, 'india-2', { now: new Date('2026-12-17T10:31:00Z') });
+    const desk = c.edition.sections[0];
+    desk.posts.push({ id: c.post, kind: 'carousel', story: c.story.display, files: ['x.jpg'], caption: 'x', alts: 'x' });
+    const at = R3.find(c.edition, c.post);
+    return desk.stories.length === 4 && c.post === 'india-3' && c.n === 3 && c.story === desk.stories[3]
+      && at?.n === 3 && at.story === c.story && E3.placeOf(desk.stories, desk.stories[2]) === 0;
+  })());
+  ok('a Reel left under another story’s cards is seen, and such a list is not fit to offer', (() => {
+    const e = make(), s = e.sections[0], [a, b] = s.posts.filter(p => p.kind === 'carousel');
+    const reel = (of, st) => ({ kind: 'video', id: `${of}-moving`, of, story: st, files: ['m.mp4'], caption: 'c', motion: {} });
+    const good = reel(a.id, a.story), stray = reel(a.id, b.story);
+    const before = E3.validate(e).length;
+    s.posts.push(good); const fine = E3.validate(e).length === before;
+    s.posts.pop(); s.posts.push(stray);
+    return fine && E3.strayReel(s, good) === null && E3.strayReel(s, stray) === b.id
+      && E3.strayReel(s, reel(a.id, 'A headline since corrected')) === null && E3.strayReel(s, a) === null
+      && E3.validate(e).some(w => w.includes(`${a.id}-moving is the Reel of ${b.id}, and sits under ${a.id}`));
+  })());
+  ok('the app offers a Reel only under its own story, and a top-up never gives a number away', (() => {
+    const app = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8'), draw = readFileSync(join(TEST_ROOT, 'automation/render.mjs'), 'utf8');
+    return app.includes("c.of === post.id && (!c.story || c.story === post.story)") && /if \(holder\) throw new Error/.test(draw);
+  })());
+  ok('the voiced Reel and the 5 Ws are taken off by their own names, and noted as Reels', (() => {
+    const one = id => R3.asked(`/remove ${id}`).post === id && R3.asked(`/more ${id}`).error?.includes('is a Reel')
+      && F3.said(`/remove ${id}`).note === 'Reel taken off the list' && F3.said(`/feedback ${id} good`).post === id;
+    return one('india-3-moving') && one('world-4-5w') && R3.asked('/remove india-3').post === 'india-3' && R3.asked('/remove india-3-movingly').post === undefined;
+  })());
   ok('a post not on offer in that list is not carried, and says so', (() => {
     const gone = make(); E3.withdraw(gone, 'india-2', 'talk');
     const no = f => { try { f(); return ''; } catch (e) { return e.message; } };
@@ -11032,6 +11068,14 @@ ok('and the word above the headline follows the desk',
     && X.iconFor('at least eight killed') === null && X.iconFor('Supreme Court ruling') === 'gavel' && X.iconFor('15 demands') === 'megaphone',
     JSON.stringify([X.clockOf('around 1:30 p.m.'), X.dayWords('2026-12-21')]));
   // A 5 Ws beside its story: made, made again when its script changes, taken off with its story; one gone out is left.
+  ok('a 5 Ws map puts no dot where we do not know the place, and one made with a dot is made again', (() => {
+    const page = readFileSync(join(TEST_ROOT, 'automation/explain-frame.html'), 'utf8');
+    const e = five => ({ id: 'E', sections: [{ id: 'india', stories: [{ headline: 'H', fivew: five }],
+      posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }, { id: 'india-1-5w', kind: 'video', of: 'india-1', explain: { script: X.scriptOfFive(five), voice: 'v', form: 1 } }] }] });
+    const again = five => X.fiveStale(e(five), { voice: 'v' }).length;
+    return !/pinOf|\.arc\(px/.test(page) && page.includes("[S.place.pin, S.place.name].filter(Boolean).join(', ')")
+      && again(good) === 1 && again({ ...good, place: null }) === 0;
+  })());
   const ed = (fivew, extra = {}) => ({ id: '2026-12-21-evening', sections: [{ id: 'india', stories: [{ headline: 'H', fivew, ...extra }],
     posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }, { id: 'india-1-5w', kind: 'video', of: 'india-1', explain: { script: X.scriptOfFive(good), voice: 'v', form: X.FIVE_FORM } }] }] });
   const changed = { ...good, hook: 'What happened at a Delhi red light on Monday?' };

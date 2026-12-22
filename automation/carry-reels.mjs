@@ -38,7 +38,7 @@ async function carry(fromId, postId, toId, port) {
   const five = was.section.posts.find(p => p.kind === 'video' && p.of === postId && p.explain);
   const c = carryInto(to, from, postId);
   const section = c.edition.sections.find(s => s.id === c.section);
-  const story = section.stories[c.n - 1];
+  const story = c.story;
   const lead = was.post.files?.[0] ? join(ROOT, was.post.files[0]) : null;
   if (story.photo && lead && existsSync(lead)) {
     const path = `work/photos/${c.section}/carried-${fromId}-${postId}.jpg`;
