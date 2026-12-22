@@ -26,6 +26,15 @@ import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
+/* It writes into the lists it finds: films, cards, a story withdrawn. Run in
+   the working copy on 2026-12-22, its made-up clips went out with a commit
+   and stood in the owner's list for some minutes, with a button to post
+   them. So: on the builder, whose copy is thrown away, or in a copy. */
+if (existsSync(join(ROOT, '.git')) && !process.env.CI) {
+  console.error('This test changes the lists it is run on. Run it in a copy without .git (tar the folder elsewhere), not here.');
+  process.exit(2);
+}
+
 let passed = 0, failed = 0;
 const ok = (name, cond, detail = '') => {
   if (cond) { passed++; console.log(`PASS  ${name}`); }
