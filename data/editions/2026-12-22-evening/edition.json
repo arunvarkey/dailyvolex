@@ -6420,7 +6420,7 @@
             "Its prime minister says nobody may use Iraq to attack its neighbours."
           ],
           "moving": {
-            "at": "2026-12-22T16:20:43.744Z",
+            "at": "2026-12-22T18:15:26.709Z",
             "made": "world-10-moving"
           },
           "photoPassed": [
@@ -7533,34 +7533,36 @@
           "caption": "data/editions/2026-12-22-evening/caption-world-10-moving.txt",
           "alts": "",
           "coverKey": "1|Iran promises an answer",
-          "drawn": "2026-12-22T16:20:43.744Z",
-          "seconds": 28,
+          "drawn": "2026-12-22T18:15:26.709Z",
+          "seconds": 30,
           "motion": {
-            "made": "2026-12-22T16:20:43.744Z",
+            "made": "2026-12-22T18:15:26.709Z",
             "script": "Iran says an attack in Iraq that killed Revolutionary Guards will not go unanswered, and blames the United States.",
             "headline": "Iran promises an answer after its Guards are killed in Iraq attack",
             "figures": [],
             "voice": "cosyvoice3",
-            "form": 12,
+            "form": 13,
             "better": [
-              "Bigger pictures: they fill nearly half the screen, a third more than before",
-              "Shorter: under 30 seconds, where they ran to 40",
-              "Bigger words, and only the word that matters is in colour",
-              "A new shot every two to three seconds, each landing with a snap",
-              "It ends on a question about this story, or on our name where people were hurt"
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 4.58,
-              "wpm": 151,
+              "shot": 3.19,
+              "wpm": 155,
               "sharp": 1140,
-              "asks": 2
+              "asks": 2,
+              "again": 0,
+              "blank": 0
             },
             "hook": "A drone strike in Iraq has Iran promising an answer.",
-            "heard": 0.9875,
-            "look": "paper",
+            "heard": 0.9722222222222222,
+            "look": "top",
             "mood": "grief",
             "music": "news bed, sombre",
-            "narration": "A drone strike in Iraq has Iran promising an answer. It hit a vehicle in the south of the country on Monday, Iraq's prime minister says. Regional officials say members of Iran's Revolutionary Guards were killed. Iranian media say a senior commander of an Iraqi militia died too. Now Iran blames the United States, and says the attack will not go unanswered.",
+            "narration": "A drone strike in Iraq has Iran promising an answer. It hit a vehicle in the south on Monday. Officials say it killed three of Iran's Revolutionary Guards and an Iraqi militia commander. Iran blames the United States, but the US military will not comment. This matters because Iraq has long been a battleground between the two. Its prime minister says nobody may use Iraq to attack its neighbours.",
             "pictures": [
               {
                 "url": "https://cassette.sphdigital.com.sg/image/straitstimes/328fe1346397a760e00b28096bdcc3d55188158a33b1ef6f5a786ab0870fc325?t=og",
@@ -7599,8 +7601,9 @@
                 "middle": "01000041712c7e73"
               }
             ],
-            "tries": 2
-          }
+            "tries": 1
+          },
+          "checked": null
         },
         {
           "kind": "video",
@@ -9737,6 +9740,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T17:48:08.809Z",
+  "revisedAt": "2026-12-22T18:15:26.709Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
