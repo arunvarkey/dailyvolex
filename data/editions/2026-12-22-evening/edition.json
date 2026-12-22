@@ -4407,7 +4407,11 @@
             "The Woodland Trust will now own it, and wants to restore it."
           ],
           "hook": "Not every rainforest is in the tropics.",
-          "ask": "Did you know there is a rainforest in Wales?"
+          "ask": "Did you know there is a rainforest in Wales?",
+          "moving": {
+            "at": "2026-12-22T15:48:33.597Z",
+            "made": "world-2-moving"
+          }
         },
         {
           "headline": "Indonesia charges schoolgirls in fatal bullying case: Lawyer",
@@ -5094,7 +5098,8 @@
           "theirHeadline": "Singapore jails man who punched passenger for reclining seat on flight",
           "ownHeadline": true,
           "hook": "How did a reclined seat put a man in jail?",
-          "carriedFrom": "2026-12-22-midday world-9"
+          "carriedFrom": "2026-12-22-midday world-9",
+          "movingTried": "2026-12-22T15:48:33.597Z"
         },
         {
           "headline": "Greece’s Mykonos celebrates the enduring legacy of Petros the Pelican, its most famous resident",
@@ -6525,6 +6530,80 @@
                 "pageUrl": "https://en.sedaily.com/world/2026/12/22/iran-blames-us-for-iraq-strike-that-killed-guards-members",
                 "look": "3018139303232323",
                 "middle": "6838193129412141"
+              }
+            ],
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-2-moving",
+          "of": "world-2",
+          "story": "Wales has a rainforest, and £13m has just been raised to save it",
+          "files": [
+            "data/editions/2026-12-22-evening/world/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-22-evening/world/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-22-evening/world/2/moving-cover.jpg",
+          "small": "data/editions/2026-12-22-evening/world/2/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-22-evening/caption-world-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|The rainforest hidden in Wales",
+          "drawn": "2026-12-22T15:48:33.597Z",
+          "seconds": 28,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-22T15:48:33.597Z",
+            "script": "The Woodland Trust has raised £13 million in just over a month to buy the Nannau estate in Wales and restore its ancient rainforest.",
+            "headline": "Wales has a rainforest, and £13m has just been raised to save it",
+            "figures": [
+              "£13"
+            ],
+            "voice": "cosyvoice3",
+            "form": 12,
+            "better": [
+              "Bigger pictures: they fill nearly half the screen, a third more than before",
+              "Shorter: under 30 seconds, where they ran to 40",
+              "Bigger words, and only the word that matters is in colour",
+              "A new shot every two to three seconds, each landing with a snap",
+              "It ends on a question about this story, or on our name where people were hurt"
+            ],
+            "measured": {
+              "shot": 3.3,
+              "wpm": 158,
+              "sharp": 1024,
+              "asks": 2
+            },
+            "hook": "Not every rainforest is in the tropics.",
+            "heard": 0.9833333333333334,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "narration": "Not every rainforest is in the tropics. This one is in north Wales, on an estate more than 800 years old. It is home to rare lichens, pine marten and dormouse. But tree disease, invasive species and drought all threaten it. So people gave £13 million in just over a month. The Woodland Trust will now own it, and wants to restore it.",
+            "pictures": [
+              {
+                "url": "https://static.toiimg.com/photo/msid-136947330,imgsize-721946.cms",
+                "pageUrl": "https://timesofindia.indiatimes.com/world/uk/a-welsh-estate-with-more-than-800-years-of-history-was-put-up-for-sale-a-conservation-charity-raised-13-million-in-just-over-a-month-to-buy-its-3783-acres-and-plans-to-restore-its-ancient-rainforest/articleshow/136947218.cms",
+                "look": "67230b1327cc0c16",
+                "middle": "41410938e38e0c33"
+              },
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/5eaa/live/58fc99a0-fc62-11f1-b07f-e7a1b46efe40.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/c85yy395w999o?at_medium=RSS&at_campaign=rss",
+                "look": "9783c70c290924d0",
+                "middle": "3209079bcc1e4292"
+              },
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/7ef6/live/1d4132d0-fc63-11f1-9b7d-31c378021d73.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/c85yy395w999o?at_medium=RSS&at_campaign=rss",
+                "look": "001100838754c001",
+                "middle": "2020282043331084"
+              },
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/d999/live/33c2ead0-fc63-11f1-9b7d-31c378021d73.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/c85yy395w999o?at_medium=RSS&at_campaign=rss",
+                "look": "9b1d6c6f936e3cf3",
+                "middle": "193ecfdf59cffff8"
               }
             ],
             "tries": 1
@@ -8047,6 +8126,6 @@
     "7 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T15:33:08.899Z",
-  "revisedAt": "2026-12-22T15:39:38.725Z",
+  "revisedAt": "2026-12-22T15:48:33.597Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
