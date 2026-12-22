@@ -11050,6 +11050,7 @@ ok('and the word above the headline follows the desk',
   const AI = await import('./lib/articleimage.mjs');
   ok('a site that stamps its name on every picture, or a share card made for timelines, is never a Reel picture',
     AI.isFurniture('https://s3.socialnews.xyz/wp-content/uploads/2026/12/19/202612194053709.jpeg') && AI.isFurniture('https://thenewsmill.com/tnm-og/639184.jpg')
+    && AI.isFurniture('https://indianpsu.com/wp-content/uploads/2026/12/download-42.png')
     && !AI.isFurniture('https://im.rediff.com/1200-630/sports/2026/dec/21pvl-bangalore.jpg'));
   const R = await import('./reports.mjs');
   ok('a report is kept as its whole sentences that say something, without the page around it',

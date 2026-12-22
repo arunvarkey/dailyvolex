@@ -92,7 +92,8 @@ const GRAPHICS_ONLY = /(?:^|\.)(?:livelaw\.in|barandbench\.com|verdictum\.in)$/i
    (and from the match before, two days earlier), and The News Mill's share
    picture, with its name and "LATEST NEWS FROM ACROSS NORTHEAST INDIA" laid
    across the foot — its "tnm-og" copies are made for timelines. */
-const STAMPED = /(?:^|\.)socialnews\.xyz$/i;
+// …and Indian PSU's, whose pictures are cards of its own headline under its name (the Chinakuri families' Reel, the same day).
+const STAMPED = /(?:^|\.)(?:socialnews\.xyz|indianpsu\.com)$/i;
 const SHARE_CARD = /thenewsmill\.com\/tnm-og\//i;
 
 export function isFurniture(url) {
