@@ -3748,21 +3748,19 @@
           "tier": "notable",
           "score": 11.65,
           "addedAt": "2026-12-22T06:32:20.935Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-25.jpg",
-            "credit": "Photo: South China Morning Post",
-            "license": "publisher",
-            "pageUrl": "https://www.scmp.com/news/world/united-states-canada/article/3378906/spacex-launches-starship-rocket-eyeing-first-double-catch",
-            "query": "(the feed)",
-            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/22/f236e6b5-a10c-4c2b-b480-a7352ea14dc8_15293516.jpg?itok=oFGX-8y2&v=1797905315",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “World’s heaviest rocket Starship launches on key test flight, eyes full recovery”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “World’s heaviest rocket Starship launches on key test flight, eyes full recovery”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.scmp.com/news/world/united-states-canada/article/3378906/spacex-launches-starship-rocket-eyeing-first-double-catch",
+            "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/22/f236e6b5-a10c-4c2b-b480-a7352ea14dc8_15293516.jpg?itok=oFGX-8y2&v=1797905315"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 2,
+          "ours": "SpaceX launched its Starship rocket from Texas on Monday, and its booster flew back to be caught by the launch pad's arms as it tries for a first full recovery."
         },
         {
           "headline": "Past Temporary Service Doesn't Automatically Entitle Employee To Pay Protection On Fresh Appointment In Same Institution: Allahabad High",
@@ -3893,7 +3891,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Past Temporary Service Doesn't Automatically Entitle Employee To Pay Protection On Fresh Appointment In Same Institution: Allahabad High”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Past Temporary Service Doesn't Automatically Entitle Employee To Pay Protection On Fresh Appointment In Same Institution: Allahabad High”. The card carries the photograph published with the report.",
+          "withdrawn": "its lines are about other cases than its headline"
         },
         {
           "headline": "Malayalam actor Sreenath Bhasi held for alleged drunken driving after car hits median",
@@ -3962,21 +3961,17 @@
             "it happened where the readers are"
           ],
           "link": "https://www.thehindu.com/news/national/kerala/malayalam-actor-sreenath-bhasi-held-for-alleged-drunken-driving-after-car-hits-median/article71843805.ece",
-          "summary": "Motor Vehicles Department sources said steps will be taken to suspend the actor’s driving licence once the police report on the incident is received",
-          "summaryFrom": "standfirst",
+          "summary": "A major tragedy was averted as the road was more or less deserted in the early morning hours.",
+          "summaryFrom": "article",
           "details": [
-            "Motor Vehicles Department sources said steps will be taken to suspend the actor’s driving licence once the police report on the incident is received",
             "A major tragedy was averted as the road was more or less deserted in the early morning hours.",
-            "The police team that rushed to the scene reportedly found him under the influence of alcohol."
+            "However, the actor escaped unhurt and was taken to the police station.",
+            "The front portion of the car was badly mangled, while its tyres had also come off."
           ],
           "readFrom": "The Hindu",
           "more": [
             [
               "The airbag on the driver’s side had been deployed.",
-              "However, the actor escaped unhurt and was taken to the police station.",
-              "The front portion of the car was badly mangled, while its tyres had also come off."
-            ],
-            [
               "If found to be a repeat offender, he may be stripped of his licence permanently."
             ]
           ],
@@ -3999,21 +3994,19 @@
           "tier": "notable",
           "score": 9.1,
           "addedAt": "2026-12-22T06:32:20.935Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-27.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/national/kerala/malayalam-actor-sreenath-bhasi-held-for-alleged-drunken-driving-after-car-hits-median/article71843805.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/news/national/kerala/ce5c5c/article71843847.ece/alternates/LANDSCAPE_1200/Sreenath%20bhasi.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Malayalam actor Sreenath Bhasi held for alleged drunken driving after car hits median”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Malayalam actor Sreenath Bhasi held for alleged drunken driving after car hits median”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.thehindu.com/news/national/kerala/malayalam-actor-sreenath-bhasi-held-for-alleged-drunken-driving-after-car-hits-median/article71843805.ece",
+            "https://th-i.thgim.com/public/news/national/kerala/ce5c5c/article71843847.ece/alternates/LANDSCAPE_1200/Sreenath%20bhasi.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "ours": "Kochi police took Malayalam actor Sreenath Bhasi into custody on suspicion of drunken driving after his car hit a median, and he escaped unhurt."
         },
         {
           "headline": "‘The bus just wouldn’t stop’: Eyewitnesses recount horror as DTC bus ploughs into vehicles, pedestrians in Delhi",
@@ -4092,12 +4085,6 @@
           "more": [
             [
               "For those who had been travelling inside the bus, the crash unfolded in a matter of seconds.",
-              "Zoya Fatima, a Class X student of the Government Girls Senior Secondary School in Tughlakabad, was returning home with her schoolmates when the bus suddenly jerked and lost control.",
-              "She recalled the driver appearing to struggle to control the vehicle nearly 400 metres before the crash site, close to the hospital."
-            ],
-            [
-              "For some parents in the neighbourhood, the accident brought a frightening realisation of how close their children had come to being on the bus that day.",
-              "Neetu, a resident of Sangam Vihar, said her son regularly travelled on the same bus to school but had not gone to school on Monday.",
               "The accident near Hamdard red light left at least eight people dead and more than 30 injured, according to the Delhi Police."
             ]
           ],
@@ -4139,7 +4126,16 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘The bus just wouldn’t stop’: Eyewitnesses recount horror as DTC bus ploughs into vehicles, pedestrians in Delhi”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘The bus just wouldn’t stop’: Eyewitnesses recount horror as DTC bus ploughs into vehicles, pedestrians in Delhi”. The card carries the photograph published with the report.",
+          "revised": 3,
+          "ours": "Eyewitnesses to the DTC bus crash near Hamdard red light in Delhi said the bus kept moving without slowing down before it crashed into traffic at a signal.",
+          "told": [
+            "Eyewitnesses have described the moment a DTC bus ploughed into vehicles and pedestrians at a traffic signal in Delhi.",
+            "Rahul Agarwal, an advocate riding his scooter behind the bus, said it kept moving without slowing down and crashed into the traffic waiting at the signal.",
+            "He then joined local residents in helping rescue the victims.",
+            "For those inside the bus, the crash unfolded in a matter of seconds.",
+            "Delhi Police say at least eight people died and more than 30 were injured near Hamdard red light."
+          ]
         }
       ],
       "posts": [
@@ -4359,30 +4355,13 @@
         },
         {
           "kind": "carousel",
-          "id": "india-25",
-          "story": "Past Temporary Service Doesn't Automatically Entitle Employee To Pay Protection On Fresh Appointment In Same Institution: Allahabad High",
-          "files": [
-            "data/editions/2026-12-22/india/25/slide-1.jpg",
-            "data/editions/2026-12-22/india/25/slide-2.jpg",
-            "data/editions/2026-12-22/india/25/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-22/india/25/slide-1.jpg",
-          "alts": "data/editions/2026-12-22/india/25/alt.json",
-          "caption": "data/editions/2026-12-22/caption-india-25.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-26",
           "story": "Malayalam actor Sreenath Bhasi held for alleged drunken driving after car hits median",
           "files": [
             "data/editions/2026-12-22/india/26/slide-1.jpg",
             "data/editions/2026-12-22/india/26/slide-2.jpg",
             "data/editions/2026-12-22/india/26/slide-3.jpg",
-            "data/editions/2026-12-22/india/26/slide-4.jpg",
-            "data/editions/2026-12-22/india/26/slide-5.jpg"
+            "data/editions/2026-12-22/india/26/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-22/india/26/slide-1.jpg",
           "alts": "data/editions/2026-12-22/india/26/alt.json",
@@ -4399,8 +4378,7 @@
             "data/editions/2026-12-22/india/27/slide-1.jpg",
             "data/editions/2026-12-22/india/27/slide-2.jpg",
             "data/editions/2026-12-22/india/27/slide-3.jpg",
-            "data/editions/2026-12-22/india/27/slide-4.jpg",
-            "data/editions/2026-12-22/india/27/slide-5.jpg"
+            "data/editions/2026-12-22/india/27/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-22/india/27/slide-1.jpg",
           "alts": "data/editions/2026-12-22/india/27/alt.json",
@@ -6386,7 +6364,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Netanyahu says Eisenkot dropped his Iran strike plan, US says ‘unaware’”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Netanyahu says Eisenkot dropped his Iran strike plan, US says ‘unaware’”.",
+          "withdrawn": "a former prime minister's claim and his successor's counter-claim: talk"
         }
       ],
       "posts": [
@@ -6561,24 +6540,6 @@
           "cover": "data/editions/2026-12-22/world/13/slide-1.jpg",
           "alts": "data/editions/2026-12-22/world/13/alt.json",
           "caption": "data/editions/2026-12-22/caption-world-13.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-15",
-          "story": "Netanyahu says Eisenkot dropped his Iran strike plan, US says ‘unaware’",
-          "files": [
-            "data/editions/2026-12-22/world/15/slide-1.jpg",
-            "data/editions/2026-12-22/world/15/slide-2.jpg",
-            "data/editions/2026-12-22/world/15/slide-3.jpg",
-            "data/editions/2026-12-22/world/15/slide-4.jpg",
-            "data/editions/2026-12-22/world/15/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-22/world/15/slide-1.jpg",
-          "alts": "data/editions/2026-12-22/world/15/alt.json",
-          "caption": "data/editions/2026-12-22/caption-world-15.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -8231,7 +8192,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “'Sooryavanshi same as other batters': SL captain Mendis not intimidated by teenager”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “'Sooryavanshi same as other batters': SL captain Mendis not intimidated by teenager”. The card carries the photograph published with the report.",
+          "withdrawn": "a captain's remarks before a match: talk and preview"
         }
       ],
       "posts": [
@@ -8299,22 +8261,6 @@
           "cover": "data/editions/2026-12-22/sports/5/slide-1.jpg",
           "alts": "data/editions/2026-12-22/sports/5/alt.json",
           "caption": "data/editions/2026-12-22/caption-sports-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "sports-6",
-          "story": "'Sooryavanshi same as other batters': SL captain Mendis not intimidated by teenager",
-          "files": [
-            "data/editions/2026-12-22/sports/6/slide-1.jpg",
-            "data/editions/2026-12-22/sports/6/slide-2.jpg",
-            "data/editions/2026-12-22/sports/6/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-22/sports/6/slide-1.jpg",
-          "alts": "data/editions/2026-12-22/sports/6/alt.json",
-          "caption": "data/editions/2026-12-22/caption-sports-6.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -9119,29 +9065,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Medicine supply crisis putting patients at risk in England, pharmacists warn”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Medicine supply crisis putting patients at risk in England, pharmacists warn”. The card carries the photograph published with the report.",
+          "withdrawn": "a trade body's warning and its call to ministers: one side's campaign"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-2",
-          "story": "Medicine supply crisis putting patients at risk in England, pharmacists warn",
-          "files": [
-            "data/editions/2026-12-22/science/2/slide-1.jpg",
-            "data/editions/2026-12-22/science/2/slide-2.jpg",
-            "data/editions/2026-12-22/science/2/slide-3.jpg",
-            "data/editions/2026-12-22/science/2/slide-4.jpg",
-            "data/editions/2026-12-22/science/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-22/science/2/slide-1.jpg",
-          "alts": "data/editions/2026-12-22/science/2/alt.json",
-          "caption": "data/editions/2026-12-22/caption-science-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -9157,9 +9085,9 @@
     "INDIA: \"Centre revises list of protected areas for f…\" — The headline states this as fact; News18 reports it as somebody’s claim: “Centre Redraws Protected Area Map In Jammu And Kashmir, Ladakh And Uttarakhand: Check Full List”.",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no picture — the owner’s choice",
-    "INDIA: \"Past Temporary Service Doesn't Automatically…\" was shortened — it lost “Court”.",
-    "INDIA: \"Past Temporary Service Doesn't Automatically…\" lost the words that said WHO claims this when it was shortened. As it stands the card states it as fact.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"Malayalam actor Sreenath Bhasi held for alle…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Sreenath Bhasi in trouble again as Kochi police take Malayalam actor into custody on suspicion of drunk…”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"‘The bus just wouldn’t stop’: Eyewitnesses r…\" — The headline keeps this as somebody’s account; ThePrint states it as fact: “Eyewitnesses find motionless bodies under DTC bus that crashed in Delhi”.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
@@ -9176,9 +9104,6 @@
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Iraq orders probe after drone strike kills I…\" — The headline states this as fact; Reuters reports it as somebody’s claim: “Iraq PM says drone hit vehicle after report of US strike targeting Iranians”.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
-    "INTERNATIONAL: \"Netanyahu says Eisenkot dropped his Iran str…\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
-    "INTERNATIONAL: \"Netanyahu says Eisenkot dropped his Iran str…\" — Told only by Indian outlets (The Indian Express, Hindustan Times) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
     "BUSINESS: no photo — no picture — the owner’s choice",
     "BUSINESS: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"2 SpaceX shares arrive in millions of Trump …\" looks like a story you already posted today (“SpaceX postpones Starship ‘double catch’ test flight (reel)”). Posting it would be a second post about the same thing.",
@@ -9192,9 +9117,9 @@
     "ENTERTAINMENT: no photo — no picture — the owner’s choice",
     "ENTERTAINMENT: no photo — no picture — the owner’s choice",
     "Feeds that failed: newslaundry: answered, with no stories in it; moneycontrol: answered, with no stories in it",
-    "6 of 35 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "1 of 31 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T06:32:20.935Z",
-  "revisedAt": "2026-12-22T06:54:27.254Z",
-  "checkedAt": "2026-12-22T05:32:27.148Z"
+  "revisedAt": "2026-12-22T07:29:40.721Z",
+  "checkedAt": "2026-12-22T06:32:20.935Z"
 }

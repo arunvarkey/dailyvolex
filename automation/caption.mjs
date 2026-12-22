@@ -196,7 +196,11 @@ async function main() {
       // Its moving Reel says the same words (motion.mjs copies them when it
       // attaches the film), so it is written again with them.
       for (const film of (section.posts || []).filter(p => p.kind === 'video' && p.of === post.id && p.caption)) {
-        await writeFile(join(ROOT, film.caption), caption, 'utf8');
+        // …and the 5 Ws open on their question, as motion.mjs wrote them (2026-12-22: the
+        // question was lost when the captions were written again).
+        const story = (section.stories || []).find(st => (st.display || st.headline) === post.story);
+        const hook = film.explain && story?.fivew?.hook ? `${story.fivew.hook} The 5 Ws.\n\n` : '';
+        await writeFile(join(ROOT, film.caption), hook + caption, 'utf8');
         console.log(`${film.id.padEnd(14)} -> ${film.caption}`);
       }
     }

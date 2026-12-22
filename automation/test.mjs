@@ -11041,6 +11041,12 @@ ok('and the word above the headline follows the desk',
   ok('a map card draws the land and the islands near it, not one far across the map; and no symbol is drawn from part of a name',
     lo === 100 && hi === 140 && X.partsOfPath('m10 10l5 0l0 5z').length === 1 && X.iconFor('Payton Gendron, 23') === null && X.iconFor('compensation paid') === 'banknote',
     JSON.stringify([lo, hi]));
+  const M5 = await import('./lib/motion.mjs');
+  const ed6 = { sections: [{ id: 'india', stories: [{ headline: 'H' }, { headline: 'K' }], posts: [{ id: 'india-1', kind: 'carousel', story: 'H' },
+    { id: 'india-1-moving', kind: 'video', of: 'india-1', motion: {} }, { id: 'india-1-5w', kind: 'video', of: 'india-1', explain: {} },
+    { id: 'india-2', kind: 'carousel', story: 'K' }, { id: 'india-2-5w', kind: 'video', of: 'india-2', explain: {} }] }] };
+  ok('a story with a 5 Ws is carried into the next list of the day, once, with its news Reel if it has one',
+    JSON.stringify(M5.reelsToCarry(ed6).map(r => r.post)) === JSON.stringify(['india-1', 'india-2']));
   const AI = await import('./lib/articleimage.mjs');
   ok('a site that stamps its name on every picture, or a share card made for timelines, is never a Reel picture',
     AI.isFurniture('https://s3.socialnews.xyz/wp-content/uploads/2026/12/19/202612194053709.jpeg') && AI.isFurniture('https://thenewsmill.com/tnm-og/639184.jpg')

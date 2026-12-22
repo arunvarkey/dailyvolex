@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { load, saveInPlace, validate, carryInto } from './lib/edition.mjs';
 import { find, stamp, whyNot } from './lib/revise.mjs';
 import { reelsToCarry, movingIdOf } from './lib/motion.mjs';
+import { fiveIdOf } from './lib/explain.mjs';
 import { readJson } from './lib/store.mjs';
 import { serve, drawPost, renderOptions } from './render.mjs';
 
@@ -33,6 +34,8 @@ async function carry(fromId, postId, toId, port) {
   const from = await load(ROOT, fromId), to = await load(ROOT, toId);
   const was = find(from, postId);
   const film = was.section.posts.find(p => p.kind === 'video' && p.of === postId && p.motion);
+  // …and its 5 Ws, carried the same way (2026-12-22: the Chinakuri families' was left behind and made again).
+  const five = was.section.posts.find(p => p.kind === 'video' && p.of === postId && p.explain);
   const c = carryInto(to, from, postId);
   const section = c.edition.sections.find(s => s.id === c.section);
   const story = section.stories[c.n - 1];
@@ -50,16 +53,31 @@ async function carry(fromId, postId, toId, port) {
   if (!carousel) throw new Error('its cards were not drawn');
   const id = movingIdOf(c.post), dir = `data/editions/${toId}/${c.section}/${c.n}`;
   await mkdir(join(ROOT, dir), { recursive: true });
-  await copyFile(join(ROOT, film.files[0]), join(ROOT, dir, 'moving.mp4'));
-  await copyFile(join(ROOT, film.cover), join(ROOT, dir, 'moving-cover.jpg'));
-  section.posts.splice(section.posts.indexOf(carousel) + 1, 0, {
-    ...film, id, of: c.post, story: carousel.story,
-    files: [`${dir}/moving.mp4`], cover: `${dir}/moving-cover.jpg`, poster: `${dir}/moving-cover.jpg`,
-    caption: `data/editions/${toId}/caption-${id}.txt`,
-  });
-  story.moving = { ...(story.moving || {}), made: id };
-  // The old list loses the film with its story: nothing of it is offered there.
-  for (const s of c.from.sections) s.posts = (s.posts || []).filter(p => p.id !== film.id);
+  let at = section.posts.indexOf(carousel) + 1;
+  if (film) {
+    await copyFile(join(ROOT, film.files[0]), join(ROOT, dir, 'moving.mp4'));
+    await copyFile(join(ROOT, film.cover), join(ROOT, dir, 'moving-cover.jpg'));
+    section.posts.splice(at++, 0, {
+      ...film, id, of: c.post, story: carousel.story,
+      files: [`${dir}/moving.mp4`], cover: `${dir}/moving-cover.jpg`, poster: `${dir}/moving-cover.jpg`,
+      caption: `data/editions/${toId}/caption-${id}.txt`,
+    });
+    story.moving = { ...(story.moving || {}), made: id };
+  }
+  if (five) {
+    const id5 = fiveIdOf(c.post);
+    await copyFile(join(ROOT, five.files[0]), join(ROOT, dir, 'moving-5w.mp4'));
+    await copyFile(join(ROOT, five.cover), join(ROOT, dir, 'moving-5w-cover.jpg'));
+    section.posts.splice(at, 0, {
+      ...five, id: id5, of: c.post, story: carousel.story,
+      files: [`${dir}/moving-5w.mp4`], cover: `${dir}/moving-5w-cover.jpg`, poster: `${dir}/moving-5w-cover.jpg`,
+      caption: `data/editions/${toId}/caption-${id5}.txt`,
+    });
+    story.explained = { ...(story.explained || {}), made: id5 };
+  }
+  // The old list loses the films with their story: nothing of it is offered there.
+  const gone = new Set([film?.id, five?.id].filter(Boolean));
+  for (const s of c.from.sections) s.posts = (s.posts || []).filter(p => !gone.has(p.id));
   await saveInPlace(ROOT, c.edition);
   await saveInPlace(ROOT, c.from);
   return c.post;
@@ -85,7 +103,7 @@ async function main() {
       if (from.kind !== 'daily' || !(Date.parse(from.builtAt) < Date.parse(to.builtAt))) continue;
       const filmOut = id => posted.some(r => r.edition === fromId && r.post === id)
         || held.some(e => e?.edition === fromId && (e.posts || []).some(p => p.id === id));
-      const notOut = id => id.endsWith('-moving') ? !filmOut(id) : !whyNot(from, id, { held, posted });
+      const notOut = id => /-(?:moving|5w)$/.test(id) ? !filmOut(id) : !whyNot(from, id, { held, posted });
       for (const r of reelsToCarry(from, { notOut })) {
         try {
           const now = await carry(fromId, r.post, toId, port);

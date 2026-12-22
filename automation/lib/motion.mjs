@@ -721,12 +721,16 @@ export function spec(story, { desk, photo, photos = null, files = null, straps =
 export function reelsToCarry(edition, { notOut = () => true } = {}) {
   const out = [];
   for (const sec of edition?.sections || []) {
-    for (const film of (sec.posts || []).filter(isMoving)) {
+    // A story's news Reel, or its 5 Ws (lib/explain.mjs) — each story once, carried with whatever it has.
+    const seen = new Set();
+    for (const film of (sec.posts || []).filter(p => isMoving(p) || (p?.kind === 'video' && p.explain))) {
+      if (seen.has(film.of)) continue;
       const post = (sec.posts || []).find(p => p.id === film.of && p.kind === 'carousel');
       if (!post) continue;
       const story = (sec.stories || []).find(st => (st.display || st.headline) === post.story);
       if (!story || story.withdrawn) continue;
       if (!notOut(post.id) || !notOut(film.id)) continue;
+      seen.add(film.of);
       out.push({ section: sec.id, post: post.id, film: film.id });
     }
   }
