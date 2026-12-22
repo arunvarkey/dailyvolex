@@ -6,6 +6,8 @@ is not taken — its own voice, OmniVoice, may not be used by a channel that
 earns money — but two of the voices it carries may be, and are tried here:
 
     cosyvoice3   Fun-CosyVoice3-0.5B (FunAudioLLM/CosyVoice, Apache-2.0)
+    …-whole-studio   the same voice, or the Indian presenter's (indian-…), each passage read four times and the best kept
+    …-whole-turbo    Chatterbox Turbo (MIT), the same way
     presenter-whole-feel   Chatterbox (Resemble AI, MIT): the voice in use since the evening
                  of 2026-12-22, and from 20 to 21 December before it
     indextts25   IndexTTS-2.5 (index-tts/index-tts, the bilibili model
@@ -213,6 +215,49 @@ def best_take(say, listen, text, takes=TAKES, good=GOOD):
     return best
 
 
+# How much a voice's pitch moves, in semitones: the narrator whose way of speaking the owner sent and liked, 6.1; ours, 4.5.
+LIVELY = 5.8
+
+
+def movement(x, rate):
+    """How far the pitch of what was said moves about its middle, in semitones: a flat reading is near 3."""
+    n, hop = int(0.04 * rate), int(0.02 * rate)
+    lo, hi, f = int(rate / 320), int(rate / 60), []
+    for i in range(0, len(x) - n, hop):
+        seg = x[i:i + n]
+        if float(np.sqrt(np.mean(seg ** 2))) < 0.012:
+            continue
+        a = np.fft.irfft(np.abs(np.fft.rfft(seg * np.hanning(n), 4 * n)) ** 2)[:n]
+        k = lo + int(np.argmax(a[lo:hi]))
+        if a[k] > 0.35 * a[0]:
+            f.append(rate / k)
+    return float(np.std(12 * np.log2(np.array(f) / np.median(f)))) if len(f) > 10 else 0.0
+
+
+def longest_rest(x, rate):
+    frame = int(0.01 * rate)
+    n = len(x) // frame
+    level = np.sqrt((x[:n * frame].reshape(n, frame) ** 2).mean(1) + 1e-12)
+    run = most = 0
+    for quiet in level < 0.06 * np.percentile(level, 95):
+        run = run + 1 if quiet else 0
+        most = max(most, run)
+    return most / 100
+
+
+def chosen_take(say, listen, text, takes=TAKES, good=GOOD, judge=None):
+    """Said `takes` times, and of those heard whole the best read is kept, as a studio does it, not the first that will
+    do: the voice alive but not wild, no long hole in it. The owner, 2026-12-22: "if you want you build another eleven labs"."""
+    judge = judge or (lambda x: -abs(movement(x, RATE) - LIVELY) - 3 * max(0.0, longest_rest(x, RATE) - 0.75))
+    all_ = []
+    for k in range(takes):
+        x = trimmed(say(text, k), RATE)
+        heard = listen(x)
+        all_.append((x, heard, well_said(text, heard)))
+    top = max(a[2] for a in all_)
+    return max((a for a in all_ if a[2] >= min(good, top)), key=lambda a: judge(a[0]))
+
+
 def load(path, rate=RATE):
     import subprocess
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(rate), "-"],
@@ -260,7 +305,18 @@ def speaker(engine, ref):
             os.unlink(out)
             return x
         return say
-    if engine.startswith("presenter-whole"):
+    if engine.endswith("-turbo"):
+        # Chatterbox Turbo (Resemble AI, MIT), the newer and quicker of the family: on trial, 2026-12-22.
+        import torch
+        from chatterbox.tts_turbo import ChatterboxTurboTTS
+        m = ChatterboxTurboTTS.from_pretrained(device="cpu")
+        m.prepare_conditionals(ref)
+
+        def say(text, take=0):
+            torch.manual_seed(seed + 101 * take)
+            return quicker(resample(m.generate(text).squeeze().cpu().numpy().astype(np.float32), m.sr), SPEED)
+        return say
+    if "-whole-" in engine:
         # Chatterbox after the presenter: the voice of the Reel most watched on our own account (the Gurugram
         # fire, 21 December: 1,201 views; the owner, 2026-12-22: "the voice should be the one with the highest
         # view … our account"). Said as it was then ("-feel", chatterbox_say.py), and listened to as every voice is now.
@@ -269,7 +325,7 @@ def speaker(engine, ref):
         torch.manual_seed(seed)
         m = ChatterboxTTS.from_pretrained(device="cpu")
         # "-told": a storyteller's reading, with more rise and fall (motion.mjs, arcOf gives it its slow start).
-        exaggeration, weight = {"feel": (0.55, 0.38), "told": (0.7, 0.32)}.get(engine.split("-")[-1], (0.4, 0.5))
+        exaggeration, weight = {"feel": (0.55, 0.38), "studio": (0.55, 0.38), "told": (0.7, 0.32)}.get(engine.split("-")[-1], (0.4, 0.5))
 
         def say(text, take=0):
             torch.manual_seed(seed + 101 * take)
@@ -318,8 +374,11 @@ def main():
     os.dup2(os.open(os.devnull, os.O_WRONLY), 1)
     os.environ.setdefault("TQDM_DISABLE", "1")
     engine, refs, todo = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3]))
-    say = speaker(engine, os.path.join(refs, "ref-presenter.wav"))
+    own = os.path.join(refs, f"ref-{engine.split('-')[0]}.wav")
+    say = speaker(engine, own if os.path.exists(own) else os.path.join(refs, "ref-presenter.wav"))
     listen = listener()
+    # Our own studio: every passage read several times, and the best kept.
+    take = chosen_take if engine.endswith(("-studio", "-turbo")) else best_take
     seconds, reels = {}, {}
     for item in todo:
         key, k = reel_of(item["out"])
@@ -331,7 +390,7 @@ def main():
         items = [it for _, it in parts]
         for run in chunks_of([it["text"] for it in items], RUN_WORDS):
             told = [items[i] for i in run]
-            x, heard, score = best_take(say, listen, " ".join(it["text"] for it in told))
+            x, heard, score = take(say, listen, " ".join(it["text"] for it in told))
             x = levelled(x)
             cuts = cut_well(x, RATE, [it["text"] for it in told], heard, listen) if len(told) > 1 else []
             edges = [0] + (cuts if cuts is not None else cuts_at_pauses(x, RATE, [len(it["text"]) for it in told])) + [len(x)]

@@ -1272,8 +1272,8 @@ export async function main() {
     const out = join(ROOT, 'trial/voice');
     await mkdir(out, { recursive: true });
     const where = r => ({ root: out, film: join(out, `${r.key}-${VOICE}.mp4`), cover: join(out, `${r.key}-${VOICE}.jpg`) });
-    const made = [...await makeAll(jobs.filter(j => j.kind !== 'five'), where), ...await makeFive(jobs.filter(j => j.kind === 'five'), where)];
-    const lines = made.map(m => { const x = m.motion || m.explain; return `- ${basename(m.film)} — ${m.explain ? 'THE 5 Ws of ' : ''}“${m.story}”: voice ${VOICE}, mood ${m.mood}, music: our ${m.music}, told in ${x.narration.split(/(?<=[.!?]["”’']?)\s+/).length} sentences, ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${x.pictures.map((p, i) => `\n  - picture ${i}${p.file ? ` (FILE: ${p.name})` : ''}: ${p.url}`).join('')}`; });
+    const made = await lastListen([...await makeAll(jobs.filter(j => j.kind !== 'five'), where), ...await makeFive(jobs.filter(j => j.kind === 'five'), where)], async () => []);
+    const lines = made.map(m => { const x = m.motion || m.explain; return `- ${basename(m.film)} — ${m.explain ? 'THE 5 Ws of ' : ''}“${m.story}”: voice ${VOICE}, mood ${m.mood}, music: our ${m.music}, told in ${x.narration.split(/(?<=[.!?]["”’']?)\s+/).length} sentences, ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${x.ear ? `, ${Math.round(100 * x.ear.heard)}% heard${x.ear.bad.map(b => `; ${b}`).join('')}` : ''}${x.pictures.map((p, i) => `\n  - picture ${i}${p.file ? ` (FILE: ${p.name})` : ''}: ${p.url}`).join('')}`; });
     await writeFile(join(out, 'NOTE.md'), `# A trial — not on offer, cannot be posted\n\n${lines.join('\n')}\n`);
     lines.forEach(l => say(l));
     return;

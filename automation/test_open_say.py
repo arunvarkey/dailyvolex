@@ -5,7 +5,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
-from open_say import RATE, best_take, cut_well, cuts_as_heard, edges_heard, levelled, stray, well_said, words_of  # noqa: E402
+from open_say import RATE, best_take, chosen_take, cut_well, cuts_as_heard, edges_heard, levelled, movement, stray, trimmed, well_said, words_of  # noqa: E402
 
 TEXTS = ["He needed only 32 balls.", "Jake Fraser-McGurk did it in Sydney.", "The old record was shared."]
 
@@ -54,6 +54,22 @@ def say(text, take):
 ears = iter([heard[:4], heard, heard])
 _, got, score = best_take(say, lambda y: next(ears), whole)
 check("a take with words missing is said again, and the first heard whole is kept", said == [0, 1] and score == 1.0 and got is heard)
+reads = iter([(heard[:4], 9), (heard, 1), (heard, 5), (heard, 3)])
+kept = {}
+
+
+def ear_of(y):
+    h, good_ = next(reads)
+    kept[len(kept)] = good_
+    return h
+
+
+order = iter([1, 5, 3])          # the judge's word on the three heard whole
+picked = chosen_take(lambda t, k: x + 1e-4 * k, ear_of, whole, takes=4, judge=lambda y: next(order))
+check("our studio reads a passage four times and keeps the best of those heard whole, never one with words missing",
+      len(kept) == 4 and picked[1] is heard and abs(float(picked[0][0] - trimmed(x + 2e-4, RATE)[0])) < 1e-6)
+sweep = lambda depth: (0.3 * np.sin(2 * np.pi * np.cumsum(120 * 2 ** (depth * np.sin(np.arange(2 * RATE) / RATE * 6) / 12)) / RATE)).astype(np.float32)
+check("a voice whose pitch moves is told from a flat one", movement(sweep(6), RATE) > 3 > 1 > movement(sweep(0.5), RATE))
 quiet = levelled(x * 0.2)
 check("a quiet run is brought up to the level of the rest", 0.07 < float(np.sqrt(np.mean(quiet[np.abs(quiet) > 0.02] ** 2))) < 0.1)
 check("a hyphened name is two words, as it is said", words_of("Fraser-McGurk\u2019s 32") == ["fraser", "mcgurks", "32"])

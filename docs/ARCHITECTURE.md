@@ -3382,6 +3382,18 @@ is built, tested when it is, and written up here when it lands.
     and `.claude/skills/dailyvolex-reel` is the whole of the work in order,
     with a line for each thing the owner has said and what now stops it.
 
+109. **Our own studio, on trial (2026-12-22).** "if you want you build another
+    eleven labs". A voice model is not made here; the best free ones are had
+    already. What a paid studio does besides is read a passage many times and
+    keep the best, and ours kept the first that would do. `chosen_take` reads
+    each four times and, of those heard whole, keeps the one whose pitch moves
+    most like the narrator the owner sent (6.1 semitones about its middle;
+    ours, 4.5) with no long hole in it. On trial over one Reel: our own voice
+    that way (`presenter-whole-studio`), the newer Chatterbox Turbo (MIT)
+    (`presenter-whole-turbo`) and an Indian presenter (`indian-whole-studio`,
+    after Kokoro's hm_psi). Passed over for their licences: Voxtral, Fish
+    Audio, Higgs and Breeze, none free for a channel that earns money.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

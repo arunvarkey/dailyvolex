@@ -39,8 +39,11 @@ fi
 # The presenter (the owner's choice, 2026-12-20, "d"): a voice Qwen3-TTS
 # made from a description, kept in the repository so it is the same voice
 # every day; Chatterbox reads after its first twelve seconds.
+# "indian": an Indian presenter's, made by Kokoro (Apache-2.0, its hm_psi) — on trial, 2026-12-22. No real person's voice.
 mkdir -p work/voice
-ffmpeg -y -hide_banner -loglevel error -i automation/voice/presenter.mp3 -t 12 -ac 1 -ar 24000 work/voice/ref-presenter.wav
+for who in presenter indian; do
+  ffmpeg -y -hide_banner -loglevel error -i "automation/voice/$who.mp3" -t 12 -ac 1 -ar 24000 "work/voice/ref-$who.wav"
+done
 ls -la work/voice
 # The last listener, of the finished film (automation/lib/ear.py). A Reel is made without it where it cannot be had.
 automation/ear-setup.sh work/voice/ear || echo "the last listener could not be had" >&2
