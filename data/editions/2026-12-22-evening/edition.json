@@ -2256,21 +2256,12 @@
             "https://c.ndtvimg.com/2026-12/keqm4y83d_himalayan-ibex_625x300_22_December_26.jpeg"
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 11,
+          "revised": 12,
           "ours": "Ladakh Police have arrested a hotel owner and five others after a Himalayan ibex was shot and slaughtered near Nerak in Leh, its meat taken for a hotel.",
           "carriedFrom": "2026-12-22-midday india-13",
           "addedAt": "2026-12-22T12:18:14.653Z",
-          "told": [
-            "Police in Ladakh say it was shot near Nerak in Leh.",
-            "It was still alive when it was captured, and was then slaughtered in a hut.",
-            "The head, limbs and skin were left behind.",
-            "Six people are under arrest, and one of them is the hotel owner.",
-            "Now a special team is looking into earlier poaching too."
-          ],
-          "coverLine": "Six arrested over Himalayan ibex poaching",
           "theirHeadline": "Ladakh Hotelier Among 6 Arrested In Himalayan Ibex Poaching Case",
           "ownHeadline": true,
-          "hook": "A Himalayan ibex was killed, and its meat went to a hotel.",
           "moving": {
             "at": "2026-12-22T15:31:52.050Z",
             "made": "india-13-moving"
@@ -3458,6 +3449,10 @@
           "moving": {
             "at": "2026-12-22T16:20:43.744Z",
             "made": "india-22-moving"
+          },
+          "whole": {
+            "news": "It has now struck the law down.",
+            "matters": "The state called it a public health measure, because of a shortage of doctors."
           }
         },
         {
@@ -3736,7 +3731,11 @@
             "bbf231bded6ec919",
             "b4a1a3f6c78e0c3d"
           ],
-          "movingTried": "2026-12-22T17:33:06.716Z"
+          "movingTried": "2026-12-22T17:33:06.716Z",
+          "whole": {
+            "news": "Now a court in Gujarat has sentenced Langa to seven years.",
+            "matters": "Government land, the prosecution said."
+          }
         },
         {
           "headline": "Delhi Declaration: India-Saudi Arabia Call For Interfaith Dialogue, Action Against Extremism",
@@ -4434,68 +4433,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "india-13-moving",
-          "of": "india-13",
-          "story": "Six arrested after a Himalayan ibex is shot and slaughtered near Nerak",
-          "files": [
-            "data/editions/2026-12-22-evening/india/13/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-22-evening/india/13/moving-cover.jpg",
-          "poster": "data/editions/2026-12-22-evening/india/13/moving-cover.jpg",
-          "small": "data/editions/2026-12-22-evening/india/13/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-22-evening/caption-india-13-moving.txt",
-          "alts": "",
-          "coverKey": "1|Six arrested over Himalayan ibex poaching",
-          "drawn": "2026-12-22T15:31:52.050Z",
-          "seconds": 28,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-22T15:31:52.050Z",
-            "script": "Ladakh Police have arrested a hotel owner and five others after a Himalayan ibex was shot and slaughtered near Nerak in Leh, its meat taken for a hotel.",
-            "headline": "Six arrested after a Himalayan ibex is shot and slaughtered near Nerak",
-            "figures": [
-              "6"
-            ],
-            "voice": "cosyvoice3",
-            "form": 12,
-            "better": [
-              "Bigger pictures: they fill nearly half the screen, a third more than before",
-              "Shorter: under 30 seconds, where they ran to 40",
-              "Bigger words, and only the word that matters is in colour",
-              "A new shot every two to three seconds, each landing with a snap",
-              "It ends on a question about this story, or on our name where people were hurt"
-            ],
-            "measured": {
-              "shot": 3.46,
-              "wpm": 172,
-              "sharp": 1200,
-              "asks": 2
-            },
-            "hook": "A Himalayan ibex was killed, and its meat went to a hotel.",
-            "heard": 0.9696969696969697,
-            "look": "paper",
-            "mood": "justice",
-            "music": "news bed, standard",
-            "narration": "A Himalayan ibex was killed, and its meat went to a hotel. Police in Ladakh say it was shot near Nerak in Leh. It was still alive when it was captured, and was then slaughtered in a hut. The head, limbs and skin were left behind. Six people are under arrest, and one of them is the hotel owner. Now a special team is looking into earlier poaching too.",
-            "pictures": [
-              {
-                "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/himalayan-ibex-224121938-16x9_0.jpg?VersionId=Gyka0PRbykTt6cVc1q32beyHv.oTGsX2",
-                "pageUrl": "https://www.indiatoday.in/india-today-insight/story/how-himalayan-ibex-poaching-probe-led-to-ladakh-luxury-hotel-owner-as-mastermind-3066895-2026-12-22",
-                "look": "0f0f2933337ef0f1",
-                "middle": "02132d7839fff6e0"
-              },
-              {
-                "url": "https://imgs.etvbharat.com/etvbharat/prod-images/21-12-2026/1200-675-28401445-thumbnail-16x9-ibex-aspera.jpeg",
-                "pageUrl": "https://www.etvbharat.com/en/bharat/alleged-mastermind-in-ladakh-himalayan-ibex-hunting-case-arrested-lg-orders-reopening-of-old-poaching-cases-enn26122104900",
-                "look": "4cc4f474f6869c86",
-                "middle": "579ba9bb71473605"
-              }
-            ],
-            "tries": 1
-          }
         },
         {
           "kind": "carousel",
@@ -5910,22 +5847,36 @@
             "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/4731/live/b84b6b70-fde3-11f1-b2ba-512104b4ad08.jpg"
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 9,
+          "revised": 11,
           "ours": "Singapore has jailed a man who punched a fellow passenger over a reclined seat, in a fight that turned the plane back.",
           "coverLine": "Man jailed for a punch over a reclined seat",
           "told": [
-            "It began soon after take-off from Singapore, on a flight to Tiruchirappalli.",
-            "A passenger reclined his seat, and the man behind got into a fight with him.",
-            "The captain turned the plane around.",
-            "But it did not end there.",
-            "The same man slapped another passenger, then attacked a police officer at the airport.",
-            "Now he has been sent to jail."
+            "It was a flight from Singapore to Tiruchirappalli.",
+            "A man asked the passenger in front to sit up, and he refused.",
+            "So the man punched him in the eye.",
+            "The captain turned the plane around, an hour into the flight.",
+            "Back in Singapore, he attacked a police officer too.",
+            "Now he has been jailed for two months and five weeks."
           ],
           "theirHeadline": "Singapore jails man who punched passenger for reclining seat on flight",
           "ownHeadline": true,
           "hook": "How did a reclined seat put a man in jail?",
           "carriedFrom": "2026-12-22-midday world-9",
-          "movingTried": "2026-12-22T15:48:33.597Z"
+          "movingTried": "2026-12-22T15:48:33.597Z",
+          "looked": [
+            {
+              "say": "He was jailed for two months and five weeks; the man in front had refused to sit up, he punched him in the eye, the plane turned back about an hour after departure, and he then attacked a police officer.",
+              "from": [
+                "https://saudigazette.com.sa/article/667142/world/singapore-jails-man-who-punched-passenger-for-reclining-seat-on-flight",
+                "https://thewhistler.ng/man-jailed-for-punching-passenger-on-flight/",
+                "https://tickernews.co/seat-recline-row-ends-with-man-jailed-in-singapore/"
+              ]
+            }
+          ],
+          "whole": {
+            "news": "Now he has been jailed for two months and five weeks.",
+            "matters": "The captain turned the plane around, an hour into the flight."
+          }
         },
         {
           "headline": "Greece’s Mykonos celebrates the enduring legacy of Petros the Pelican, its most famous resident",
@@ -8152,16 +8103,21 @@
           "carriedFrom": "2026-12-22-midday business-1",
           "addedAt": "2026-12-22T12:18:47.811Z",
           "told": [
-            "They do it on sites such as Kalshi and Polymarket, where users bet on real events.",
-            "Now the US Congress has voted to stop it.",
-            "The Death Bets Act passed the Senate unanimously in November.",
-            "The House approved it on Monday.",
-            "But it is not law yet, because President Donald Trump has to sign it first."
+            "They do it on prediction sites such as Polymarket.",
+            "This month a US soldier was convicted of fraud over bets on a raid he joined.",
+            "He had won over $400,000.",
+            "Now the US Congress has voted for a ban.",
+            "It covers bets on war, terrorism and anybody's death.",
+            "But it is not law until President Donald Trump signs it."
           ],
           "coverLine": "US bill to ban bets on death and war",
           "theirHeadline": "US passes bill to ban prediction market bets on death and war",
           "ownHeadline": true,
-          "hook": "People can bet money on wars and deaths."
+          "hook": "People can bet money on wars and deaths.",
+          "whole": {
+            "news": "Now the US Congress has voted for a ban.",
+            "matters": "This month a US soldier was convicted of fraud over bets on a raid he joined."
+          }
         },
         {
           "headline": "Shehbaz Sharif laments Indian economy grew rapidly while Pakistan 'just kept watching'",
@@ -9781,6 +9737,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T17:41:15.244Z",
+  "revisedAt": "2026-12-22T17:48:08.809Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }

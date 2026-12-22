@@ -187,7 +187,7 @@ export function owed(editions = []) {
     const bare = [], unsaid = [], unseen = [], hookless = [], part = [], ready = { india: 0, world: 0, other: 0 };
     for (const s of e.sections || []) for (const p of s.posts || []) {
       const st = (s.stories || []).find(x => (x.display || x.headline) === p.story);
-      if (p.kind === 'carousel' && st && !st.withdrawn) { if (!st.ownHeadline) bare.push(p.id); if (!st.ours) unsaid.push(p.id); if ((st.told || []).length && !st.hook) hookless.push(p.id); if ((st.told || []).length && !wholeOf(st)) part.push(p.id); }
+      if (p.kind === 'carousel' && st && !st.withdrawn) { if (!st.ownHeadline) bare.push(p.id); if (!st.ours) unsaid.push(p.id); if ((st.told || []).length && !st.hook) hookless.push(p.id); if ((st.told || []).length && !wholeOf(st) && !(s.posts || []).some(v => v.of === p.id && v.checked)) part.push(p.id); }
       if (p.kind === 'video' && (p.motion || p.explain)) { if (p.checked) ready[s.id === 'india' || s.id === 'world' ? s.id : 'other']++; else unseen.push(p.id); }
     }
     if (bare.length) out.push(`${e.id}: under a newsroom’s headline (headline.mjs --say): ${bare.join(', ')}`);
