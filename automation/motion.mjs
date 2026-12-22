@@ -67,7 +67,7 @@ import { groupOf } from './lib/timing.mjs';
 import { endingOf } from './caption.mjs';
 import { betterOf, measure, against, lastOut, reelOut } from './lib/better.mjs';
 import { toldAlready } from './lib/select.mjs';
-import { wholeOf } from './lib/ours.mjs';
+import { wholeOf, whyChoppy } from './lib/ours.mjs';
 import { reportFor } from './reports.mjs';
 import { smallCover } from './lib/small.mjs';
 import { coverTitle, coverOf, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
@@ -1183,7 +1183,7 @@ async function review() {
     const sheet = join(dir, `${edition.id}-${p.id}.jpg`);
     ffOk(['-i', join(ROOT, p.files[0]), '-vf', `fps=1,scale=340:-1,tile=8x${Math.ceil((p.seconds + 1) / 8)}`, '-frames:v', '1', sheet]);
     const stands = [...(m.ear ? m.ear.bad : ['nobody has listened to it (automation/ear-setup.sh)']), ...(m.heard != null && m.heard < HEARD_ENOUGH ? [`${Math.round(100 * m.heard)}% heard as it was made`] : []),
-      ...(p.motion && !whole ? ['its story is not told whole'] : []), ...(whole && ![whole.news, whole.matters].every(x => String(m.narration || '').includes(x)) ? ['it was told again since'] : []),
+      ...(p.motion && !whole ? ['its story is not told whole'] : []), ...(p.motion ? whyChoppy(story?.told).map(w => `it is read like a list: ${w}`) : []), ...(whole && ![whole.news, whole.matters].every(x => String(m.narration || '').includes(x)) ? ['it was told again since'] : []),
       ...(side.ok ? [] : [`better than the last one posted in ${side.better.length} points, not five: still to better ${side.behind.join(', ')}`])];
     wrong += stands.length ? 1 : 0;
     say(`\n${stands.length ? '🔴' : '✅'} ${p.id} — ${p.seconds} s${m.ear ? `, ${Math.round(100 * m.ear.heard)}% heard` : ''}${out(p.id) ? ' (approved or posted: left as it is)' : ''}`);
@@ -1221,6 +1221,8 @@ async function checkedReels() {
       const story = find(edition, p.of)?.story, whole = wholeOf(story);
       if (!whole) throw new Error(`${id}: its story is not told whole — which sentence is the news, and which says why it matters? (told.mjs --news N --matters N, or tell it again)`);
       if (![whole.news, whole.matters].every(x => String(p.motion.narration || '').includes(x))) throw new Error(`${id}: it was told again since this film was made — it is made again first`);
+      const choppy = whyChoppy(story.told);
+      if (choppy.length) throw new Error(`${id}: it is told like a list, not a story — ${choppy.join('; ')}`);
       p.motion.whole = true;
       say(`${id}: the news — “${whole.news}”; why it matters — “${whole.matters}”. Would somebody who has never heard of it know what happened, who they are, why now, and why it matters?`);
     }

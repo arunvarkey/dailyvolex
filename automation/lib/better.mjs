@@ -92,8 +92,10 @@ export const POINTS = [
   { key: 'cover', say: 'Fewer words on the cover', lower: true, step: 1, best: { news: 8, five: 9 } },
   { key: 'ask', say: 'A better ending', step: 1, best: { news: 2, five: 2 } },
   // The script (the owner, the same day: "script and things like that are also important"): scriptMarks.
-  { key: 'sentence', say: 'Shorter sentences', lower: true, step: 1, best: { news: 12, five: 13 } },
-  { key: 'breath', say: 'Nothing too long for one breath', lower: true, step: 1, best: { news: 17, five: 19 } },
+  // A news Reel's sentences were best at 12 words until the evening of that day: "like a child reading each sentence and
+  // full stop". They are measured now by how far they are from a teller's, near 19 (lib/ours.mjs, whyChoppy).
+  { key: 'sentence', say: 'Told as a story, one thing running into the next', lower: true, step: 1, best: { news: 6, five: 13 } },
+  { key: 'breath', say: 'Nothing too long for one breath', lower: true, step: 1, best: { news: 32, five: 19 } },
   { key: 'plain', say: 'Plainer words', lower: true, step: 0.02, best: { news: 0.07, five: 0.07 } },
   { key: 'fresh', say: 'An opening line that is not the headline again', lower: true, step: 0.05, best: { news: 0.34, five: 0.5 } },
   { key: 'twice', say: 'Nothing said twice', lower: true, step: 0.03, best: { news: 0.12, five: 0.15 } },
@@ -113,7 +115,8 @@ export const POINTS = [
    longest, and opened on the headline's own words. Pure. */
 const LITTLE = new Set('the a an of to in on at by for from and or but with into its his her their as that than it is was were are has have had be been he she they who which after before now last one not this over then when where why what how'.split(' '));
 const telling = s => [...new Set((String(s || '').toLowerCase().match(/[\p{L}\p{N}'’-]+/gu) || []).filter(w => w.length > 2 && !LITTLE.has(w)))];
-export function scriptMarks(hook, narration, headline) {
+export const TELLER = 19;
+export function scriptMarks(hook, narration, headline, kind = 'five') {
   const asks = /^(?:who|what happened|when and where|why|and now)\?$/i;
   const all = String(narration || '').split(/(?<=[.?!])\s+(?=[\p{Lu}\d£₹$])/u).map(s => s.trim()).filter(s => s && s !== hook && !asks.test(s) && !/^Follow (?:Daily Volex|us)\b/.test(s));
   if (!all.length) return { sentence: null, breath: null, plain: null, fresh: null, twice: null };
@@ -121,7 +124,8 @@ export function scriptMarks(hook, narration, headline) {
   let again = 0, n = 0;
   for (const s of all) { const w = telling(s); for (const x of w) { n++; if (seen.has(x)) again++; } w.forEach(x => seen.add(x)); }
   const r = x => Math.round(x * 100) / 100;
-  return { sentence: r(long.reduce((a, b) => a + b, 0) / long.length), breath: Math.max(...long),
+  const average = long.reduce((a, b) => a + b, 0) / long.length;
+  return { sentence: r(kind === 'news' ? Math.abs(average - TELLER) : average), breath: Math.max(...long),
     plain: r(words.filter(w => w.replace(/['’-]/g, '').length >= 10).length / Math.max(1, words.length)),
     fresh: open.length ? r(open.filter(w => head.has(w)).length / open.length) : 1, twice: r(again / Math.max(1, n)) };
 }
@@ -154,7 +158,7 @@ export function marksOf(post) {
   return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length,
     ...SIZES[kind](m.form || 1), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
     pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
-    ...scriptMarks(m.hook, m.narration, m.headline || post?.story),
+    ...scriptMarks(m.hook, m.narration, m.headline || post?.story, kind),
     cover: post?.coverKey ? count(String(post.coverKey).split('|').slice(1).join(' ')) : null, ask: x.asks ?? 0 };
 }
 

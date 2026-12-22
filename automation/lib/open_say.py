@@ -47,7 +47,7 @@ RATE = 24000
 # And at the model's own pace since the evening of that day, "i want the person
 # speaking to be a bit faster": the rests between sentences stay as they were.
 SPEED = float(os.environ.get("DV_SPEED", "1.0"))
-RUN_WORDS = 36           # two or three sentences: long enough to flow, short enough to be said whole
+RUN_WORDS = 46           # half a story: long enough to flow, short enough to be said whole (36 until the telling ran on, 2026-12-22)
 TAKES, GOOD = 4, 0.93
 COUNTING = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
                "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand lakh "

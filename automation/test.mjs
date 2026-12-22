@@ -10562,9 +10562,18 @@ ok('and the word above the headline follows the desk',
       ours: 'The US Senate confirmed 103 of President Donald Trump\'s nominees in a 50-47 vote, as Republicans rushed to fill posts before Democrats take control in January.',
       details: ['The US Senate confirmed more than 100 of President Donald Trump’s executive branch nominees on Dec 20.', 'The Senate voted 50-47 just after midnight on Dec 20 to confirm a package of 103 nominees.', 'Democrats will hold a 56-44 Senate majority in January, giving them greater say over Trump nominees.'],
       sources: [{ title: 'Senate confirms Trump\'s CFPB choice Johnson and other nominees' }], titles: ['Senate confirms Trump\'s CFPB choice Johnson and other nominees'] };
-    const told = T.sentencesOf('Just after midnight, the US Senate voted 50-47 to confirm 103 of President Donald Trump\'s nominees. Among them was a choice for the U.S. agency. In January, Democrats will hold a 56-44 majority. Whether more follow is uncertain.');
+    const told = T.sentencesOf('Just after midnight, the US Senate voted 50-47 to confirm 103 of President Donald Trump\'s nominees, and among them was a choice for the U.S. agency. In January, Democrats will hold a 56-44 majority, so whether more follow is uncertain.');
+    ok('a story is told, not listed: sentences that run on, one short one for weight; a rest only where it turns ("like a child reading each sentence and full stop")', (() => {
+      const listed = ['He was a Chinese soldier, named Wang Qi.', 'After prison he stayed in India, and married a local woman.', 'But his past followed his grandchildren.', 'It opens college places.'];
+      const teller = ['He was a Chinese soldier called Wang Qi, and when he came out of prison he stayed, and married a local woman.', 'But his past followed the family, who say that for years officials refused his grandchildren an OBC certificate, the paper that opens reserved college places.', 'Now two of them have it.'];
+      const why = OU.whyChoppy(listed).join(' | ');
+      return /stops too often/.test(why) && /8 words or fewer/.test(why) && !OU.whyChoppy(teller).length && !OU.whyChoppy([]).length
+        && OU.whyChoppy(['It hit a vehicle in the south on Monday, and officials say that it killed three people there.', 'It was the second such strike in a week, because the first had missed its mark by a mile.']).some(w => /begin with “it”/.test(w))
+        && MO.restBefore('But his past followed him.') > MO.restBefore('His past followed him.') && MO.restBefore('His past followed him.') <= 0.35
+        && /told like a list/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+    })());
     ok('a story told is split into its sentences — not after "U.S." or "Mr." — and held to what the newsrooms reported',
-      told.length === 4 && OU.whyNotTold(told, senate).length === 0
+      told.length === 2 && OU.whyNotTold(told, senate).length === 0
       && T.sentencesOf('They held the Giants to 144 for 4. Chasing 145, they won. Justice C. Jayachandran heard it.').length === 3
       && OU.whyNotTold(['Just after midnight, the Senate voted 60-40 to confirm them.', 'Schumer called it a disgrace for the country.'], senate).some(w => /60, 40|60/.test(w))
       && OU.whyNotTold(['One sentence only, and that is all there is to it.'], senate).length === 1

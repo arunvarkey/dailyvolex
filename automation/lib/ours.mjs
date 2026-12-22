@@ -197,17 +197,36 @@ export const STARTERS = new Set(['Among', 'Whether', 'What', 'When', 'Where', 'W
   'During', 'Over', 'Under', 'Inside', 'Outside', 'Near', 'Across', 'Within', 'Last', 'Next', 'Late', 'Early', 'Overnight', 'Later', 'Soon', 'Everyone', 'Everybody', 'Nobody', 'Others', 'Another', 'Only', 'Even',
   'Anyone', 'Someone', 'People', 'Crowds', 'Families', 'Prosecutors', 'Judges', 'Scientists', 'Thousands', 'Hundreds', 'Dozens', 'Nearly', 'Almost', 'More', 'Instead', 'Because', 'If', 'That',
   'Can', 'Could', 'Did', 'Do', 'Does', 'Is', 'Are', 'Was', 'Were', 'Would', 'Will', 'Has', 'Have']);
-export const TOLD_MOST_WORDS = 60, TOLD_LEAST = 2, TOLD_MOST = 7, TOLD_SENTENCE_MAX = 220;
+export const TOLD_MOST_WORDS = 64, TOLD_LEAST = 2, TOLD_MOST = 7, TOLD_SENTENCE_MAX = 220;
 /* Written to be heard (the owner, 2026-12-22: "script and things like that are
    also important"): the listener has one go at it. */
-export const TOLD_WORDS_A_SENTENCE = 14, TOLD_WORDS_AT_MOST = 20;
+export const TOLD_WORDS_AT_MOST = 32;
+/* And told, not listed. The owner, 2026-12-22, of Reels whose every sentence was one short fact, as the rule here
+   had been since that afternoon (14 words on average, 20 at most): "the script is shit its like a child reading each
+   sentence and full stop". A person telling a story runs one thing into the next — who, which, because, so, until —
+   and stops short once, for weight. Reasons it does not flow; empty where it does. Pure. */
+export const FLOW_LEAST = 13, SHORT_LINE = 8;
+const JOINS = /\b(?:who|whose|which|where|when|while|because|so|since|until|after|before|although|though|if|as|but|and|yet|that)\b/i;
+export function whyChoppy(sentences) {
+  const list = (sentences || []).map(flat).filter(Boolean), n = list.map(s => s.split(/\s+/).length), why = [];
+  if (!list.length) return why;
+  const average = n.reduce((a, b) => a + b, 0) / n.length, short = n.filter(x => x <= SHORT_LINE).length;
+  if (average < FLOW_LEAST) why.push(`it stops too often: ${average.toFixed(0)} words between full stops, ${FLOW_LEAST} at least on average — run one thing into the next (who, which, because, so, until)`);
+  if (short > 1) why.push(`${short} of its sentences are ${SHORT_LINE} words or fewer: one, for weight`);
+  // The word that joins stands inside the sentence, not at its head.
+  const joined = list.filter(s => JOINS.test(s.replace(/^\S+\s+/, ''))).length;
+  if (joined < Math.ceil(list.length / 2)) why.push(`${joined} of ${list.length} sentences join two things; half at least`);
+  const opens = list.map(s => s.split(/\s+/)[0].toLowerCase());
+  for (let i = 1; i < opens.length; i++) if (opens[i] === opens[i - 1] && /^(?:he|she|it|they|the|this|his|her|its|their)$/.test(opens[i])) { why.push(`two sentences running begin with “${opens[i]}”`); break; }
+  return why;
+}
 export function whyNotTold(sentences, story) {
   const list = (sentences || []).map(flat).filter(Boolean);
   if (list.length < TOLD_LEAST) return [`it is ${list.length} sentence${list.length === 1 ? '' : 's'}; a story told is ${TOLD_LEAST} at least`];
   const why = [];
   if (list.length > TOLD_MOST) why.push(`it is ${list.length} sentences; ${TOLD_MOST} at most`);
   const words = list.join(' ').split(/\s+/).length;
-  if (words / list.length > TOLD_WORDS_A_SENTENCE) why.push(`its sentences run to ${(words / list.length).toFixed(1)} words; ${TOLD_WORDS_A_SENTENCE} on average at most — one thing in each`);
+  why.push(...whyChoppy(list));
   if (/^It (?:happened|took place|occurred) (?:on|in|at)\b/.test(list[0] || '')) why.push('it opens on the day and the place; the first sentence takes the hook further');
   if (words > TOLD_MOST_WORDS) why.push(`it is ${words} words; ${TOLD_MOST_WORDS} at most, so that the Reel is under thirty seconds`);
   const pool = storyText(story).toLowerCase();

@@ -206,7 +206,12 @@ export function reportOf(story) {
    none that guesses ("would have", "could have").
    Five sentences and about sixty words at most — under thirty seconds, said one
    sentence at a time with a presenter's breath between (PAUSE). Pure. */
-export const PAUSE = 0.6, MOST_WORDS = 60, MOST_PARTS = 5;
+export const PAUSE = 0.3, MOST_WORDS = 60, MOST_PARTS = 5;
+/* How long the voice rests before a sentence. Six-tenths of a second after every one, the same each time, was half of
+   "like a child reading each sentence and full stop" (the owner, 2026-12-22): a teller runs on, and waits only where
+   the story turns. Pure. */
+export const TURN = 0.2;
+export const restBefore = text => PAUSE + (/^(?:But|Now|Then|Yet|Until|And yet|Except)\b/.test(String(text || '').trim()) ? TURN : 0);
 export function narrationOf(story) {
   /* The story told as a story (the owner, 2026-12-20: "i want the story to
      have a narrative style"): our own telling, written when the story is
@@ -285,7 +290,7 @@ export function timeline(story) {
 export const LEAD = 0.25, GAP = 0.35, TAIL = 0.6, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
 export const SIGN_OFF = 'Follow us for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in; and with no name in it a model says oddly — the name is on the screen
-export const HOOK_AT = 0.35, HOOK_REST = 0.2, HOOK_PAUSE = 0.75, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once — after the opening hit, not under it
+export const HOOK_AT = 0.35, HOOK_REST = 0.2, HOOK_PAUSE = 0.55, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once — after the opening hit, not under it
 export const FORM = 13;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
 /* No line in a rush: a voice left to itself said one line of a Reel at 150 words a minute and the next at 210, and
    the last, where the story lands, at 200. How much a line is slowed, 1 for as it is. Counted as it is said:
@@ -328,7 +333,7 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
   const captions = [], partsAt = [];
   let t = lineAt;
   said.forEach((part, k) => {
-    if (k) t += rests?.[k] ?? (k === 1 && hooked ? HOOK_PAUSE : PAUSE + (shortLine(said[k - 1].text) ? LAND : 0));   // the hook is left to land
+    if (k) t += rests?.[k] ?? (k === 1 && hooked ? HOOK_PAUSE : restBefore(said[k].text) + (shortLine(said[k - 1].text) ? LAND : 0));   // the hook is left to land
     partsAt.push(r3(t));
     const ps = pieces(part.text);
     const n = ps.reduce((a, p) => a + p.length, 0);

@@ -3394,6 +3394,17 @@ is built, tested when it is, and written up here when it lands.
     after Kokoro's hm_psi). Passed over for their licences: Voxtral, Fish
     Audio, Higgs and Breeze, none free for a channel that earns money.
 
+110. **Told, not listed (2026-12-22).** "the script is shit its like a child
+    reading each sentence and full stop." It was the rule: that afternoon it
+    had become one fact a sentence, 12 words on average and 20 at most, with
+    six-tenths of a second after every one. `whyChoppy` asks the opposite now:
+    13 words at least on average, half the sentences joining two things, one
+    short line at most, no two running that open on "He" or "It". The rest
+    between sentences is 0.3 s, and 0.5 where the story turns (`restBefore`);
+    the voice reads 46 words in one go, not 36. In better.mjs the point for
+    short sentences became one for how near a teller's they are (19 words).
+    The eight stories on offer were told again.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

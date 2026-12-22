@@ -81,13 +81,17 @@ The rules below win over them, and nothing is ever made up.
    answers. Not the headline again. 11 words or fewer.
 2. **The first sentence takes the hook further.** Never "It happened on Monday
    at…": the day and the place go inside a sentence that tells something.
-3. **One thing in each sentence.** 12 words on average, none over 20. Words
-   anybody uses when talking.
+3. **Told, not listed** ("the script is shit its like a child reading each
+   sentence and full stop", 2026-12-22, of scripts of one short fact a
+   sentence). One thing runs into the next: who, which, because, so, until,
+   "and when he came out…". Two to four sentences after the hook, 13 to 24
+   words on average, none over 32; one short one, for weight. Words anybody
+   uses when talking. `whyChoppy` refuses the rest, and `--checked` its Reel.
 4. **It turns.** A "but", a "then", a "now" — something the listener did not
    expect, before the middle.
 5. **It keeps the hook's promise**, and ends on the strongest fact or on what
    happens next, never on background.
-6. **Nothing twice.** Said aloud once before it is set; 60 words at most.
+6. **Nothing twice.** Said aloud once before it is set; 64 words at most.
 7. The question at the end is about this story, one anybody can answer.
 8. **A "never", a "first", an "only", a "last" is checked outside the story's own
    reports** (a web search) before it is written. "He crossed the border in 1963

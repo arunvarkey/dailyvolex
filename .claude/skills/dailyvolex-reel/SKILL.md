@@ -37,7 +37,7 @@ is right.
   `told.mjs --fact "…" --from "url,url"`.
 - A "first", "only", "never", "last" is searched for outside its own reports.
 
-## 3. The script (60 words; 25 to 30 seconds)
+## 3. The script (64 words after the hook; 25 to 30 seconds)
 
 Before writing, load where the session has them: `short-form-video-script`,
 `storytelling-and-narrative`, `hook-writer`, `reels-script`. Then:
@@ -45,8 +45,13 @@ Before writing, load where the session has them: `short-form-video-script`,
 1. **Five hooks of different kinds** — a surprise, a question, a number, a
    person, a turn. Keep the one a stranger must hear the end of. 11 words or
    fewer, true, not the headline.
-2. **First sentence takes it further.** Then one thing a sentence, 12 words on
-   average, none over 20.
+2. **First sentence takes it further**, and the story runs on from there as a
+   person tells it: who, which, because, so, until. Two to four sentences after
+   the hook, none over 32 words, one short one at most. Read it aloud: if every
+   line ends with a bump, join two.
+   Listed: "He was a Chinese soldier. After prison he stayed. He married a local
+   woman." Told: "He was a Chinese soldier called Wang Qi, and when he came out
+   of prison he stayed, and married a local woman."
 3. **A turn before the middle** ("but", "then", "now").
 4. **The news and why it matters** are each a sentence of their own
    (`--news N --matters N`).
@@ -66,7 +71,8 @@ sentence that begins with a word the last one ended on.
 
 - `presenter-whole-feel`, the voice of our most watched Reel. Changed only when
   another is watched more.
-- Near 164 words a minute with rests, no line over 5.2 syllables a second.
+- Near 164 words a minute with rests, no line over 5.2 syllables a second. A
+  third of a second between sentences, half where the story turns.
 - The voice begins after the opening sound and ends before the closing one.
 - Our own news music, under the voice. The owner: "Music ours is good".
 - The builder listens to each sentence, then to the **finished film**
@@ -97,6 +103,7 @@ beside the last Reel posted, and shows 🔴 for whatever stands in the way:
 | the voice begins under the opening sound, the ending or a line is not clear | made again (it is, after the next push); twice the same: write that line in other words |
 | a hole after a word | made again |
 | a line is in a rush | shorten the line, or make it again |
+| read like a list | join its sentences; section 3, point 2 |
 | not told whole | section 3, point 4 |
 | told again since | wait for the new film |
 | better in fewer than five points | more pictures, a shorter hook, a better question; or leave it out |
@@ -118,6 +125,7 @@ commit, push, and send it to the owner with one line on what is better in it.
 | "doesn't leave enough time", "natural pauses" | rests between sentences; none in a rush |
 | "a bit faster" | 164 words a minute |
 | "103 is said ten three" | figures are put into words before they are said |
+| "its like a child reading each sentence and full stop" | `whyChoppy`: joined sentences; a rest only where the story turns |
 | "the ending and starting is bad" | the finished film is listened to |
 | "the spy area is bad" | cut only in a real pause; a hole in a word is found |
 | "the pictures should be part of the news" | section 5, and the page of each is shown |
