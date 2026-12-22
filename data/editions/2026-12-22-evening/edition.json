@@ -2401,7 +2401,11 @@
           "photoPassedLooks": [
             "e3637971753fb7f7",
             "e164fcd4e3e77773"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-22T16:38:26.697Z",
+            "made": "india-14-moving"
+          }
         },
         {
           "headline": "LPG tanker with 5 Indian seafarers hit by projectile in Strait of Hormuz",
@@ -4883,6 +4887,68 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-14-moving",
+          "of": "india-14",
+          "story": "Two grandchildren of a Chinese soldier held in 1963 get OBC certificates",
+          "files": [
+            "data/editions/2026-12-22-evening/india/14/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-22-evening/india/14/moving-cover.jpg",
+          "poster": "data/editions/2026-12-22-evening/india/14/moving-cover.jpg",
+          "small": "data/editions/2026-12-22-evening/india/14/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-22-evening/caption-india-14-moving.txt",
+          "alts": "",
+          "coverKey": "1|The Chinese soldier with an Indian family",
+          "drawn": "2026-12-22T16:38:26.697Z",
+          "seconds": 28,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-22T16:38:26.697Z",
+            "script": "Two grandchildren of Wang Qi, a Chinese soldier arrested in India in 1963 on suspicion of spying, have received OBC certificates.",
+            "headline": "Two grandchildren of a Chinese soldier held in 1963 get OBC certificates",
+            "figures": [
+              "2"
+            ],
+            "voice": "cosyvoice3",
+            "form": 12,
+            "better": [
+              "Bigger pictures: they fill nearly half the screen, a third more than before",
+              "Shorter: under 30 seconds, where they ran to 40",
+              "Bigger words, and only the word that matters is in colour",
+              "A new shot every two to three seconds, each landing with a snap",
+              "It ends on a question about this story, or on our name where people were hurt"
+            ],
+            "measured": {
+              "shot": 4.11,
+              "wpm": 138,
+              "sharp": 800,
+              "asks": 2
+            },
+            "hook": "In 1963 India arrested him as a suspected Chinese spy.",
+            "heard": 0.961111111111111,
+            "look": "frame",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "narration": "In 1963 India arrested him as a suspected Chinese spy. Wang Qi was a survey engineer in China's army. He had crossed into India near Tawang, just after the war of 1962. After prison he settled in Balaghat district, and married a local woman. Now two of his grandchildren have been given OBC certificates in India.",
+            "pictures": [
+              {
+                "url": "https://images.news18.com/ibnlive/uploads/2026/12/Untitled-Design-2026-12-5436d52a6ae7f2f7af4ac564a68311f7.png",
+                "pageUrl": "https://www.news18.com/india/grandkids-of-chinese-soldier-who-was-arrested-in-1963-for-spying-get-obc-status-ws-lrt-10477698.html",
+                "look": "6767af8f8f0e86b2",
+                "middle": "a6c7cd4d252a8bd0"
+              },
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTBjODhhZWYwLWZlMDItMTFmMS1iN2EyLTFkODBiNWVkMDQxMy5wbmc=",
+                "pageUrl": "https://www.tribuneindia.com/news/india/grandchildren-of-chinese-soldier-detained-after-1962-war-finally-get-obc-certificates-in-mp/",
+                "look": "c5c5c59c94a62e2c",
+                "middle": "c6c6c59c96a62e6c"
+              }
+            ],
+            "tries": 1
+          }
         }
       ]
     },
@@ -6003,7 +6069,7 @@
           "carriedFrom": "2026-12-22-midday world-11",
           "ask": "Is there an animal everyone knows where you live?",
           "moving": {
-            "at": "2026-12-22T15:57:40.639Z",
+            "at": "2026-12-22T16:38:26.697Z",
             "made": "world-7-moving"
           },
           "photoPassed": [
@@ -7682,11 +7748,11 @@
           "caption": "data/editions/2026-12-22-evening/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|The pelican that Mykonos made its mascot",
-          "drawn": "2026-12-22T15:57:40.639Z",
+          "drawn": "2026-12-22T16:38:26.697Z",
           "seconds": 27,
           "checked": null,
           "motion": {
-            "made": "2026-12-22T15:57:40.639Z",
+            "made": "2026-12-22T16:38:26.697Z",
             "script": "Mykonos has kept a pelican as its mascot for 70 years, ever since a local fisherman rescued the first one, Petros, from the sea.",
             "headline": "A pelican has been this Greek island’s mascot for 70 years",
             "figures": [
@@ -7709,7 +7775,7 @@
             },
             "hook": "Why has a Greek island kept a pelican for 70 years?",
             "heard": 0.9681818181818183,
-            "look": "frame",
+            "look": "paper",
             "mood": "hope",
             "music": "news bed, light",
             "narration": "Why has a Greek island kept a pelican for 70 years? A fisherman on Mykonos rescued two young pelicans from the sea. Only one survived, and it was named Petros. The bird soon became part of island life. Others have carried the name since, one after another. The Petros of today stands waist-high, with an enormous beak.",
@@ -7719,12 +7785,6 @@
                 "pageUrl": "https://www.straitstimes.com/world/europe/greeces-mykonos-celebrates-the-enduring-legacy-of-petros-the-pelican-its-most-famous-resident",
                 "look": "9d9d8d0f4d0d2d4c",
                 "middle": "5b3d6e878e26669e"
-              },
-              {
-                "url": "https://bloximages.chicago2.vip.townnews.com/hjnews.com/content/tncms/assets/v3/editorial/a/f8/af811e1f-3ceb-530f-b5e8-9502b0773dd1/6b2a1745b77cf.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize",
-                "pageUrl": "https://www.hjnews.com/news/national/photos-of-petros-the-pelican-the-beloved-mascot-of-the-greek-island-of-mykonos/image_af811e1f-3ceb-530f-b5e8-9502b0773dd1.html",
-                "look": "35778324565e6d6d",
-                "middle": "6262004757198e8e"
               },
               {
                 "url": "https://bloximages.chicago2.vip.townnews.com/corsicanadailysun.com/content/tncms/assets/v3/editorial/3/ae/3aeb63e3-2223-50b8-84cb-09f162ac3674/6b2a16bceac62.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize",
@@ -7751,7 +7811,7 @@
                 "middle": "7569899383336cc0"
               }
             ],
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -9683,6 +9743,6 @@
     "14 of 33 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T16:20:43.744Z",
+  "revisedAt": "2026-12-22T16:38:26.697Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
