@@ -22,7 +22,6 @@ import subprocess
 import sys
 
 import numpy as np
-import sherpa_onnx
 
 
 def words(tokens, times):
@@ -36,8 +35,26 @@ def words(tokens, times):
     return [w for w in out if w[0]]
 
 
+ENDING = 5
+
+
+def hear(ear, x):
+    s = ear.create_stream()
+    s.accept_waveform(16000, x)
+    ear.decode_stream(s)
+    return words(s.result.tokens, s.result.timestamps)
+
+
+def with_ending(whole, ending, at):
+    """The last seconds are listened to by themselves too: after half a minute of story the goodbye, clear by itself,
+    was once left out of what was heard (the cricket, 2026-12-22), and a good Reel would have been made again."""
+    last = whole[-1][1] if whole else -1.0
+    return whole + [[w, round(at + t, 2)] for w, t in ending if at + t > last + 0.3]
+
+
 def main():
     where, films = sys.argv[1], json.load(open(sys.argv[2]))
+    import sherpa_onnx
     ear = sherpa_onnx.OfflineRecognizer.from_transducer(
         **{k: os.path.join(where, f"{k}.int8.onnx") for k in ("encoder", "decoder", "joiner")},
         tokens=os.path.join(where, "tokens.txt"), num_threads=min(4, os.cpu_count() or 1), model_type="nemo_transducer")
@@ -45,10 +62,8 @@ def main():
     for film in films:
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", film, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
                              capture_output=True, check=True).stdout
-        s = ear.create_stream()
-        s.accept_waveform(16000, np.frombuffer(raw, dtype=np.float32))
-        ear.decode_stream(s)
-        out[film] = words(s.result.tokens, s.result.timestamps)
+        x = np.frombuffer(raw, dtype=np.float32)
+        out[film] = with_ending(hear(ear, x), hear(ear, x[-ENDING * 16000:]), len(x) / 16000 - ENDING)
         print(f"listened to {film}: {len(out[film])} words", file=sys.stderr, flush=True)
     print(json.dumps(out))
 

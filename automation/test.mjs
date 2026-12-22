@@ -10515,7 +10515,7 @@ ok('and the word above the headline follows the desk',
       ok('a story read whole is cut back into its sentences at its pauses, in runs of at most seventy words, each line known by its Reel',
         r.status === 0 && /^ok\n\[\[0\], \[1, 2\]\] \('2026-12-20-world-6', 2\) \(None, None\)/.test(r.stdout), r.stdout + r.stderr);
       const o = spawnSync('python3', [join(TEST_ROOT, 'automation/test_open_say.py')], { encoding: 'utf8', cwd: TEST_ROOT });
-      ok('the voice listens to each run and says it again until it is heard whole; runs are cut where the sentences were heard to meet', o.status === 0 && (o.stdout.match(/^PASS/gm) || []).length === 14, o.stdout + o.stderr);
+      ok('the voice listens to each run and says it again until it is heard whole; runs are cut where the sentences were heard to meet', o.status === 0 && (o.stdout.match(/^PASS/gm) || []).length === 15, o.stdout + o.stderr);
     } else console.log('SKIP  the voice\'s cutting, as numpy is not here');
   }
   /* 2026-12-20: "it still sounds like ai" — and a voice reading "Rs 92.5 cr" as it is printed is one reason. */

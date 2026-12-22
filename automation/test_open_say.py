@@ -91,3 +91,9 @@ check("the tail of a word left at the head of the next sentence is known; a shor
       and not stray(np.concatenate([tone(0.22), rest(0.08), tone(1.5)]).astype(np.float32), RATE, "He stayed there."))
 best = cut_well(two, RATE, ["One two.", "Now, three four."], [["One", 0, 0.5], ["two.", 0.5, 1.0], ["Now,", 1.3, 1.9], ["three", 2.4, 2.9], ["four.", 2.9, 3.4]], says)
 check("each piece is listened to, and the cut moved where one has the other's words", len(best) == 1 and 1.0 < best[0] / RATE < 1.3)
+
+from ear import with_ending  # noqa: E402
+heard_all = [["by", 25.28], ["25", 25.44], ["runs.", 26.24]]
+check("a goodbye the last listener left out of the whole film, heard by itself, is put back, and nothing is heard twice",
+      with_ending(heard_all, [["runs.", 1.32], ["Follow", 2.68], ["us", 3.16]], 25.0) == heard_all + [["Follow", 27.68], ["us", 28.16]]
+      and with_ending([["more.", 29.6]], [["for", 4.4], ["more.", 4.64]], 25.0) == [["more.", 29.6]])
