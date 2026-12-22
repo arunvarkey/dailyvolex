@@ -3404,6 +3404,11 @@ is built, tested when it is, and written up here when it lands.
     the voice reads 46 words in one go, not 36. In better.mjs the point for
     short sentences became one for how near a teller's they are (19 words).
     The eight stories on offer were told again.
+    And whole: "why was he in prison … all these details should be in the reel
+    … you need to narrate everything … people are curious". 110 words are
+    allowed, where it was 60, and a Reel of 48 seconds (better.mjs, seconds):
+    each story was asked what a stranger would ask, and the answers looked up
+    on two newsrooms' pages and kept with it (story.looked).
 
 ## What still grows
 

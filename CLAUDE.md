@@ -62,6 +62,12 @@ Somebody who has never heard of it must know, by the end, five things:
   with the story (`told.mjs --fact "…" --from "url,url"`).
 - Letters are explained or left out: nobody is sent away wondering what an OBC
   certificate is.
+- **Everything a curious person would ask is answered in it** ("why was he in
+  prison … all these details should be in the reel … you need to narrate
+  everything … people are curious", 2026-12-22, of the soldier). Before the
+  telling is written, write down the questions a stranger would ask: who is he,
+  why was he there, why was he jailed, for how long, who refused, why, what now?
+  Each is answered in the script or, where nobody knows, it says so.
 - Read it aloud and ask "so what?". If the telling does not answer, it is not
   finished. A story with no answer gets no Reel.
 
@@ -84,14 +90,15 @@ The rules below win over them, and nothing is ever made up.
 3. **Told, not listed** ("the script is shit its like a child reading each
    sentence and full stop", 2026-12-22, of scripts of one short fact a
    sentence). One thing runs into the next: who, which, because, so, until,
-   "and when he came out…". Two to four sentences after the hook, 13 to 24
+   "and when he came out…". Three to five sentences after the hook, 13 to 24
    words on average, none over 32; one short one, for weight. Words anybody
    uses when talking. `whyChoppy` refuses the rest, and `--checked` its Reel.
 4. **It turns.** A "but", a "then", a "now" — something the listener did not
    expect, before the middle.
 5. **It keeps the hook's promise**, and ends on the strongest fact or on what
    happens next, never on background.
-6. **Nothing twice.** Said aloud once before it is set; 64 words at most.
+6. **Nothing twice.** Said aloud once before it is set; 110 words at most: a
+   Reel may run to 45 seconds or so when the story needs it, never padded.
 7. The question at the end is about this story, one anybody can answer.
 8. **A "never", a "first", an "only", a "last" is checked outside the story's own
    reports** (a web search) before it is written. "He crossed the border in 1963

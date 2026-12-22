@@ -197,7 +197,9 @@ export const STARTERS = new Set(['Among', 'Whether', 'What', 'When', 'Where', 'W
   'During', 'Over', 'Under', 'Inside', 'Outside', 'Near', 'Across', 'Within', 'Last', 'Next', 'Late', 'Early', 'Overnight', 'Later', 'Soon', 'Everyone', 'Everybody', 'Nobody', 'Others', 'Another', 'Only', 'Even',
   'Anyone', 'Someone', 'People', 'Crowds', 'Families', 'Prosecutors', 'Judges', 'Scientists', 'Thousands', 'Hundreds', 'Dozens', 'Nearly', 'Almost', 'More', 'Instead', 'Because', 'If', 'That',
   'Can', 'Could', 'Did', 'Do', 'Does', 'Is', 'Are', 'Was', 'Were', 'Would', 'Will', 'Has', 'Have']);
-export const TOLD_MOST_WORDS = 64, TOLD_LEAST = 2, TOLD_MOST = 7, TOLD_SENTENCE_MAX = 220;
+/* 60 words, and a Reel under thirty seconds, until the owner asked of the soldier's "why was he in prison", and:
+   "all these details should be in the reel am i right … and you need to narrate everything" (2026-12-22). */
+export const TOLD_MOST_WORDS = 110, TOLD_LEAST = 2, TOLD_MOST = 7, TOLD_SENTENCE_MAX = 220;
 /* Written to be heard (the owner, 2026-12-22: "script and things like that are
    also important"): the listener has one go at it. */
 export const TOLD_WORDS_AT_MOST = 32;
@@ -228,7 +230,7 @@ export function whyNotTold(sentences, story) {
   const words = list.join(' ').split(/\s+/).length;
   why.push(...whyChoppy(list));
   if (/^It (?:happened|took place|occurred) (?:on|in|at)\b/.test(list[0] || '')) why.push('it opens on the day and the place; the first sentence takes the hook further');
-  if (words > TOLD_MOST_WORDS) why.push(`it is ${words} words; ${TOLD_MOST_WORDS} at most, so that the Reel is under thirty seconds`);
+  if (words > TOLD_MOST_WORDS) why.push(`it is ${words} words; ${TOLD_MOST_WORDS} at most, so that the Reel is under fifty seconds`);
   const pool = storyText(story).toLowerCase();
   list.forEach((s, i) => {
     /* A sentence's first word is a capital by place, not by name: "Among

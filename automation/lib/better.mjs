@@ -80,7 +80,7 @@ export function owedBetter(now = Date.now()) {
    `best` is where a point is as good as it need be; `step` the least that
    counts as better. Pure. */
 export const POINTS = [
-  { key: 'seconds', say: 'Shorter', lower: true, step: 1, best: { news: 30, five: 43 } },
+  { key: 'seconds', say: 'Shorter', lower: true, step: 1, best: { news: 48, five: 48 } },
   { key: 'hook', say: 'A quicker opening line', lower: true, step: 1, best: { news: 11, five: 11 } },
   { key: 'pictures', say: 'More pictures', step: 1, best: { news: 4, five: 4 } },
   { key: 'size', say: 'Bigger pictures', step: 20, best: { news: 850, five: 590 } },

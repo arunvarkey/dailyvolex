@@ -33,11 +33,15 @@ is right.
 
 - Read every report on it. Write down the five: what happened and how it ended;
   who they are; what is new; why it matters; what comes next.
+- **Then the curious questions** ("people are curious", 2026-12-22): every
+  question a stranger would ask on hearing it, written down before the script.
+  Why was he in prison? How long? Who let him out? Why did they refuse? Each has
+  its answer in the script. Nobody knows: the script says so.
 - What is missing is looked up on two newsrooms' own pages and kept:
   `told.mjs --fact "…" --from "url,url"`.
 - A "first", "only", "never", "last" is searched for outside its own reports.
 
-## 3. The script (64 words after the hook; 25 to 30 seconds)
+## 3. The script (70 to 110 words after the hook; 35 to 48 seconds)
 
 Before writing, load where the session has them: `short-form-video-script`,
 `storytelling-and-narrative`, `hook-writer`, `reels-script`. Then:
@@ -46,7 +50,7 @@ Before writing, load where the session has them: `short-form-video-script`,
    person, a turn. Keep the one a stranger must hear the end of. 11 words or
    fewer, true, not the headline.
 2. **First sentence takes it further**, and the story runs on from there as a
-   person tells it: who, which, because, so, until. Two to four sentences after
+   person tells it: who, which, because, so, until. Three to five sentences after
    the hook, none over 32 words, one short one at most. Read it aloud: if every
    line ends with a bump, join two.
    Listed: "He was a Chinese soldier. After prison he stayed. He married a local
@@ -125,6 +129,7 @@ commit, push, and send it to the owner with one line on what is better in it.
 | "doesn't leave enough time", "natural pauses" | rests between sentences; none in a rush |
 | "a bit faster" | 164 words a minute |
 | "103 is said ten three" | figures are put into words before they are said |
+| "why was he in prison … you need to narrate everything … people are curious" | the curious questions, section 2; up to 110 words |
 | "its like a child reading each sentence and full stop" | `whyChoppy`: joined sentences; a rest only where the story turns |
 | "the ending and starting is bad" | the finished film is listened to |
 | "the spy area is bad" | cut only in a real pause; a hole in a word is found |
