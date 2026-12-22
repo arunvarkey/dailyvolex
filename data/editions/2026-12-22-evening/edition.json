@@ -2415,7 +2415,7 @@
             "e164fcd4e3e77773"
           ],
           "moving": {
-            "at": "2026-12-22T20:27:06.592Z",
+            "at": "2026-12-22T22:09:11.189Z",
             "made": "india-14-moving"
           },
           "looked": [
@@ -4793,10 +4793,10 @@
           "caption": "data/editions/2026-12-22-evening/caption-india-14-moving.txt",
           "alts": "",
           "coverKey": "1|His past followed his grandchildren",
-          "drawn": "2026-12-22T20:27:06.592Z",
-          "seconds": 32,
+          "drawn": "2026-12-22T22:09:11.189Z",
+          "seconds": 42,
           "motion": {
-            "made": "2026-12-22T20:27:06.592Z",
+            "made": "2026-12-22T22:09:11.189Z",
             "script": "Two grandchildren of Wang Qi, a Chinese soldier arrested in India in 1963 on suspicion of spying, have received OBC certificates.",
             "headline": "Two grandchildren of a Chinese soldier held in 1963 get OBC certificates",
             "figures": [
@@ -4804,7 +4804,7 @@
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
-            "cut": 2,
+            "cut": 3,
             "form": 13,
             "better": [
               "The opening picture fills the whole screen, where the foot of it was black",
@@ -4814,19 +4814,57 @@
               "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 3.71,
-              "wpm": 141,
-              "sharp": 800,
+              "shot": 4.42,
+              "wpm": 180,
+              "sharp": 720,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "In 1963, India arrested this man as a suspected spy.",
-            "heard": 0.9691558441558442,
+            "heard": 1,
             "look": "paper",
             "mood": "conflict",
             "music": "news bed, urgent",
-            "narration": "In 1963, India arrested this man as a suspected spy. He was a Chinese soldier, named Wang Qi. After prison he stayed in India, and married a local woman. But his past followed his grandchildren. For years, their family says, officials refused them an OBC certificate. It matters because it opens reserved college places and government jobs. Now, more than sixty years later, two of them have it.",
+            "narration": "In 1963, India arrested this man as a suspected spy. Wang Qi was a Chinese army surveyor who says he lost his way in a forest, just weeks after the two countries had been at war, and ended up in India. He was jailed for spying, and spent six years in prison until a court freed him in 1969. When he came out he settled in a village in Madhya Pradesh, where he married a local woman and raised a family. But his past followed them, and for years, the family says, officials refused his grandchildren the OBC certificate that opens reserved college places and government jobs, because he was Chinese. Now two of them have it.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "prison",
+                "kind": "number",
+                "big": "6 years",
+                "small": "in an Indian prison",
+                "icon": "landmark"
+              },
+              {
+                "say": 3,
+                "word": "settled",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "mp",
+                    "label": "Settled in Madhya Pradesh"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "OBC",
+                "kind": "list",
+                "title": "An OBC certificate opens",
+                "items": [
+                  {
+                    "icon": "graduation-cap",
+                    "label": "College places"
+                  },
+                  {
+                    "icon": "building-2",
+                    "label": "Government jobs"
+                  }
+                ]
+              }
+            ],
             "pictures": [
               {
                 "url": "https://images.news18.com/ibnlive/uploads/2026/12/Untitled-Design-2026-12-5436d52a6ae7f2f7af4ac564a68311f7.png",
@@ -4839,16 +4877,29 @@
                 "pageUrl": "https://www.tribuneindia.com/news/india/grandchildren-of-chinese-soldier-detained-after-1962-war-finally-get-obc-certificates-in-mp/",
                 "look": "c5c5c59c94a62e2c",
                 "middle": "c6c6c59c96a62e6c"
+              },
+              {
+                "url": "https://www.irishtimes.com/resizer/v2/QDDQGIOHKMKGVCEX4XAWZPT56I.jpg?smart=true&auth=6706728165b928edb703f31f7fb05ae720f9cbecbf4e33f603cb19f952428024&width=1200&height=630",
+                "pageUrl": "https://www.irishtimes.com/news/world/asia-pacific/chinese-soldier-trapped-in-india-goes-home-after-54-years-1.2972697",
+                "look": "cddd4969050b1b13",
+                "middle": "17bb8ccca24a26a2",
+                "file": true
+              },
+              {
+                "url": "https://globalnews.ca/wp-content/uploads/2017/02/reunion_thumb.jpg?quality=65&strip=all&w=720&h=379&crop=1",
+                "pageUrl": "https://globalnews.ca/news/3245976/touching-family-reunion-for-chinese-veteran-stranded-in-india-for-54-years/",
+                "look": "40809193b133131b",
+                "middle": "802020346460391c",
+                "file": true
               }
             ],
-            "tries": 1,
             "ear": {
-              "heard": 0.986,
+              "heard": 0.991,
               "bad": []
             },
-            "whole": true
+            "tries": 1
           },
-          "checked": "2026-12-22T20:28:03.176Z",
+          "checked": null,
           "against": {
             "better": [
               "A quicker opening line",
@@ -7193,7 +7244,7 @@
             "The doctor in charge, Leopoldo Luque, was given 10 years in prison for homicide, and Luque's lawyer says they will appeal."
           ],
           "moving": {
-            "at": "2026-12-22T20:27:06.592Z",
+            "at": "2026-12-22T22:09:11.189Z",
             "made": "world-14-moving"
           },
           "looked": [
@@ -8229,10 +8280,10 @@
           "caption": "data/editions/2026-12-22-evening/caption-world-14-moving.txt",
           "alts": "",
           "coverKey": "1|Maradona's death was a crime, judges say",
-          "drawn": "2026-12-22T20:27:06.592Z",
-          "seconds": 29,
+          "drawn": "2026-12-22T22:09:11.189Z",
+          "seconds": 39,
           "motion": {
-            "made": "2026-12-22T20:27:06.592Z",
+            "made": "2026-12-22T22:09:11.189Z",
             "script": "Diego Maradona's doctor and five others who treated him have been convicted over his death in 2020, with prison terms of up to 10 years.",
             "headline": "Maradona’s doctor gets 10 years in prison over his death",
             "figures": [
@@ -8240,7 +8291,7 @@
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
-            "cut": 2,
+            "cut": 3,
             "form": 13,
             "better": [
               "The opening picture fills the whole screen, where the foot of it was black",
@@ -8250,19 +8301,47 @@
               "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 5.11,
-              "wpm": 154,
-              "sharp": 365,
+              "shot": 5.42,
+              "wpm": 178,
+              "sharp": 1024,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "Judges say Diego Maradona's death was a crime.",
-            "heard": 1,
+            "heard": 0.9904761904761905,
             "look": "top",
             "mood": "justice",
             "music": "news bed, standard",
-            "narration": "Judges say Diego Maradona's death was a crime. He had a heart attack at home in 2020, after minor brain surgery. But prosecutors said it could have been prevented. They said his home care was chaotic, and warning signs were ignored. Now his doctor is guilty of homicide, and sentenced to 10 years. Five others who treated him were convicted too. Some of them plan to appeal.",
+            "narration": "Judges say Diego Maradona's death was a crime. The football legend died at 60, in November 2020, while he was recovering at home from brain surgery for a blood clot. Prosecutors said he could have been saved, but the team looking after him ignored signs that his health was getting worse, and took too long to send him to hospital. On Tuesday a court in Argentina agreed, and convicted six of the seven people on trial, among them a psychiatrist, a psychologist and two nurses. The doctor in charge, Leopoldo Luque, was given 10 years in prison for homicide, and Luque's lawyer says they will appeal.",
+            "scenes": [
+              {
+                "say": 3,
+                "word": "six",
+                "kind": "people",
+                "total": 7,
+                "parts": [
+                  {
+                    "n": 6,
+                    "label": "convicted",
+                    "tone": "rust"
+                  },
+                  {
+                    "n": 1,
+                    "label": "cleared",
+                    "tone": "green"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "10",
+                "kind": "number",
+                "big": "10 years",
+                "small": "in prison for his doctor",
+                "icon": "gavel"
+              }
+            ],
             "pictures": [
               {
                 "url": "https://s.france24.com/media/display/fd3a809e-ce87-11f1-825c-bd65831edece/w:1024/p:16x9/AP26294565079879.jpg",
@@ -8277,22 +8356,25 @@
                 "middle": "0a56d748ccd8b0b8"
               },
               {
-                "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Argentina_celebrando_copa_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-                "pageUrl": "https://en.wikipedia.org/wiki/Diego_Maradona",
-                "look": "c6dac2b69ef363c7",
-                "middle": "92c0b3a6969af763",
-                "file": true,
-                "name": "Diego Maradona"
+                "url": "https://i.cbc.ca/ais/e8a59eb3-8c7f-4b39-a4ca-e6ea3a61f89f,1797951905421/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C310%2C5472%2C3078%29%3B",
+                "pageUrl": "https://www.cbc.ca/news/world/argentina-maradona-doctors-sentencing-9.7471520",
+                "look": "0c0c1d1d1d191b16",
+                "middle": "16143c3e6e6c3933"
+              },
+              {
+                "url": "https://www.thenationalnews.com/resizer/v2/QNBJ26J2D4AT7NZPVMPPSGE7LM.jpg?auth=2cefd8832df6013caae6e0eb2e8e2bd53a15fd71ea45eca7caf7ca12324afb58&smart=true&width=1200&height=630",
+                "pageUrl": "https://www.thenationalnews.com/news/us/2026/12/22/argentine-court-convicts-six-in-diego-maradona-homicide-trial-and-gives-doctor-10-years/",
+                "look": "3a9b3c9c8c8dcfc5",
+                "middle": "ec54561995068405"
               }
             ],
-            "tries": 3,
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "whole": true
+            "tries": 1
           },
-          "checked": "2026-12-22T20:28:03.176Z",
+          "checked": null,
           "against": {
             "better": [
               "Shorter",
@@ -10276,6 +10358,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T21:43:59.614Z",
+  "revisedAt": "2026-12-22T22:09:11.189Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
