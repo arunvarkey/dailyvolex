@@ -8023,6 +8023,16 @@ ok('and the word above the headline follows the desk',
       && /Not posted: `india-2` — withdrawn since this was offered — the same visit/.test(both.remainingNote)
       && /nothing to post: india-2 was withdrawn/.test(only.error || '');
   })());
+  ok('a story moved into the next list still goes out as it was approved — unless it was taken back there', (() => {
+    const link = 'https://a/one', named = ed => { ed.sections[0].stories[1].link = link; return ed; };
+    const offered = named(edOf([withSecond(), other()])), now = named(edOf([withSecond(), other()]));
+    withdraw(now, 'india-2', 'Carried into 2026-12-22-evening as world-4');
+    const list = why => ({ id: '2026-12-22-evening', sections: [{ id: 'world', stories: [{ link, ...(why ? { withdrawn: why } : {}) }] }] });
+    const go = plan(offered, '/approve india-2', { current: now, later: id => (id === '2026-12-22-evening' ? list() : null) });
+    const blind = plan(offered, '/approve india-2', { current: now });
+    const back = plan(offered, '/approve india-2', { current: now, later: () => list('The reports were wrong') });
+    return go.posts?.map(p => p.id).join() === 'india-2' && blind.posts?.length === 1 && /The reports were wrong/.test(back.error || '');
+  })());
   ok('nor a post that was changed since — it is approved as it is now', (() => {
     const offered = edOf([withSecond(), other()]), now = edOf([withSecond(), other()]);
     RV.stamp(now, now.sections[0].stories[0]);

@@ -3224,6 +3224,15 @@ is built, tested when it is, and written up here when it lands.
     before the next. A question of a word or two that the listener does not
     hear is a take to say again.
 
+98. **An approval outlives its list (2026-12-22).** The Buffalo 5 Ws was
+    approved for 13:30 from the midday list; at noon the evening list was
+    built and carried the story over, which marks it withdrawn in the old one.
+    At 13:29 the run read that mark as a withdrawal and refused. Where the mark
+    says the story was moved (`movedOn`), the run now looks at the list it went
+    to: still standing there, it goes out as approved; taken back there, it is
+    held back with that list's reason. `carry-reels.mjs` also reads what is
+    held and what is out fresh from main before it carries.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

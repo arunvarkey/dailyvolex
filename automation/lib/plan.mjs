@@ -38,6 +38,9 @@ import { dayOfRoundup, indiaDay, dateWords } from './roundup.mjs';
 
 const WORDS = { ALL: 'all', REEL: 'reel', NOW: 'now', EVENING: 'evening' };
 
+/* A story that left a list by being carried into the next one (lib/edition.mjs, carryInto). */
+export const movedOn = why => (/^Carried into (\d{4}-\d{2}-\d{2}[\w-]*) as /.exec(String(why || '')) || [])[1] || null;
+
 /* Decide what an approval comment asks for.
  *
  * Pure. `exists` is injected so the caller can check the files are really
@@ -45,7 +48,7 @@ const WORDS = { ALL: 'all', REEL: 'reel', NOW: 'now', EVENING: 'evening' };
  */
 export function plan(edition, comment, {
   owner = null, repo = null, sha = null, exists = () => true, fromOffer = true,
-  now = Date.now(), current = null,
+  now = Date.now(), current = null, later = null,
 } = {}) {
   const available = allPosts(edition);
   /* The posts that stand on their own: a story's cards, the round-up's
@@ -159,6 +162,15 @@ export function plan(edition, comment, {
       if (!ofAStory) return true;
       const stands = storyOf(current, p), offered = storyOf(edition, p);
       if (!stands) return true;
+      /* Moved into the day's next list is not taken back. The Buffalo 5 Ws was approved at 12:02 for
+         13:30, the evening list took its story at 12:05, and at 13:29 its approval was refused as
+         withdrawn (2026-12-22): what the owner approved goes out, whatever list the story is in. */
+      if (movedOn(stands.withdrawn)) {
+        // …unless it was taken back there: `later` reads that list as it stands.
+        const to = movedOn(stands.withdrawn), there = later ? storiesOf(later(to) || {}).find(st => st.link && st.link === stands.link) : null;
+        if (there?.withdrawn && !movedOn(there.withdrawn)) { heldBack.push({ id: p.id, why: `withdrawn since this was offered — ${there.withdrawn}` }); return false; }
+        return true;
+      }
       if (stands.withdrawn) { heldBack.push({ id: p.id, why: `withdrawn since this was offered — ${stands.withdrawn}` }); return false; }
       // What was drawn again is the cards; the Reel is as it was made.
       if (p.kind !== 'carousel') return true;

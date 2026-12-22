@@ -178,6 +178,11 @@ async function cmdPlan() {
   const current = currentFile ? await readJson(join(ROOT, currentFile), null) : null;
   const decided = plan(edition, comment, {
     ...repoSlug(), sha, current,
+    // Another list as it stands on main: where a story of this one was moved to (lib/plan.mjs, movedOn).
+    later: id => {
+      try { return JSON.parse(execFileSync('git', ['show', `origin/main:data/editions/${id}/edition.json`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] })); }
+      catch { return null; }
+    },
     exists: f => existsSync(join(ROOT, f)),
     /* Where the approval came from: the offer itself, or an issue the app on
        the phone opened. The workflow reads that off the event and carries it

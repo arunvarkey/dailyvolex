@@ -93,8 +93,16 @@ async function main() {
   const to = await load(ROOT, toId);
   if (to.kind !== 'daily') { console.log(`carry-reels: ${toId} is not a day's list`); return; }
   const day = toId.slice(0, 10);
-  const held = (await readJson(join(ROOT, 'data/held.json'), { held: [] }))?.held || [];
-  const posted = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] }))?.posted || [];
+  /* What is approved and out as it stands on main this minute, not as it was when this build began:
+     a build takes minutes, and an approval given in them was carried off with its story (2026-12-22). */
+  const now = async (file, empty) => {
+    try {
+      execFileSync('git', ['fetch', '-q', 'origin', 'main'], { cwd: ROOT, stdio: 'ignore', timeout: 30000 });
+      return JSON.parse(execFileSync('git', ['show', `origin/main:${file}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }));
+    } catch { return readJson(join(ROOT, file), empty); }
+  };
+  const held = (await now('data/held.json', { held: [] }))?.held || [];
+  const posted = (await now('data/ledger.json', { posted: [] }))?.posted || [];
   // Today's earlier lists of the day, oldest first.
   const earlier = readdirSync(join(ROOT, 'data/editions')).filter(d => d.startsWith(day) && d !== toId).sort();
   const done = new Set();
