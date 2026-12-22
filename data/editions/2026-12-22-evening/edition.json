@@ -3552,11 +3552,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Air India Employee Beats Wife To Death With Hammer At Delhi Home, Calls Police After Killing”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Air India Employee Beats Wife To Death With Hammer At Delhi Home, Calls Police After Killing”. The card carries the photograph published with the report.",
+          "withdrawn": "A private family's tragedy; the employer in the headline has no part in it"
         },
         {
           "headline": "Gujarat: Ex IAS officer sentenced to seven years for taking Rs 1 crore bribe in land transfer case",
-          "display": "Gujarat: Ex IAS officer sentenced to seven years for taking Rs 1 crore bribe in land transfer case",
+          "display": "Retired IAS officer gets seven years over a Rs 1 crore land bribe",
           "original": "Gujarat: Ex IAS officer sentenced to seven years for taking Rs 1 crore bribe in land transfer case",
           "truncated": false,
           "lostAttribution": false,
@@ -3624,23 +3625,15 @@
           "passOn": true,
           "link": "https://www.deccanherald.com/india/gujarat-ex-ias-officer-sentenced-to-seven-years-for-taking-rs-1-crore-bribe-in-land-transfer-case-4264138",
           "summary": "Judge P M Unadkat announced the quantum of punishment in an order passed on Tuesday, after the court had earlier convicted Langa",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
-            "Judge P M Unadkat announced the quantum of punishment in an order passed on Tuesday, after the court had earlier convicted Langa",
-            "A sessions court in Gandhinagar on Tuesday evening sentenced retired Indian Administrative Service (IAS) officer and former district collector SK Langa to seven years of imprisonment in a corruption case involving the illegal allotment of government land in Pethapur in 2019.",
-            "The court also imposed fines under various sections of the law."
+            "Judge P M Unadkat announced the quantum of punishment in an order passed on Tuesday, after the court had earlier convicted Langa"
           ],
           "readFrom": "Hindustan Times",
           "more": [
             [
               "According to the prosecution, Langa misused his official position to allot government land to private individuals in exchange of a bribe of ₹1 crore.",
-              "In one instance, an applicant who sought 4,200 square metres was allotted 6,100 square metres, although revenue officials had rejected private claims to the land in 2014 and 2017.",
-              "The prosecution also alleged that mandatory legal procedures, including review, were bypassed."
-            ],
-            [
-              "The state government subsequently challenged the orders.",
-              "The prosecution examined 26 witnesses, including Langa’s brother-in-law, linked to an alleged ₹85 lakh bribe transaction, who turned hostile.",
-              "He, however, admitted during cross-examination that his mobile number appeared on applications for measurement of the disputed land."
+              "In one instance, an applicant who sought 4,200 square metres was allotted 6,100 square metres, although revenue officials had rejected private claims to the land in 2014 and 2017."
             ]
           ],
           "feedImage": "https://cf-images.assettype.com/deccanherald/2024-11-21/r4rluhs5/bribe.jpg",
@@ -3668,7 +3661,20 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Gujarat: Ex IAS officer sentenced to seven years for taking Rs 1 crore bribe in land transfer case”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Retired IAS officer gets seven years over a Rs 1 crore land bribe”.",
+          "ours": "SK Langa, a retired IAS officer, has been sentenced to seven years in jail over government land in Gujarat and a bribe of Rs 1 crore.",
+          "revised": 4,
+          "theirHeadline": "Gujarat: Ex IAS officer sentenced to seven years for taking Rs 1 crore bribe in land transfer case",
+          "ownHeadline": true,
+          "coverLine": "What one crore bought from a collector",
+          "hook": "What did one crore rupees buy from a district collector?",
+          "told": [
+            "Government land, the prosecution said.",
+            "Retired IAS officer SK Langa was the collector.",
+            "One applicant asked for 4,200 square metres and was given 6,100.",
+            "But officials had already rejected private claims to the land.",
+            "Now a court in Gujarat has sentenced Langa to seven years."
+          ]
         },
         {
           "headline": "Delhi Declaration: India-Saudi Arabia Call For Interfaith Dialogue, Action Against Extremism",
@@ -3780,7 +3786,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi Declaration: India-Saudi Arabia Call For Interfaith Dialogue, Action Against Extremism”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi Declaration: India-Saudi Arabia Call For Interfaith Dialogue, Action Against Extremism”. The card carries the photograph published with the report.",
+          "withdrawn": "Two governments' joint statement; nothing has happened yet"
         }
       ],
       "posts": [
@@ -4096,58 +4103,19 @@
         },
         {
           "kind": "carousel",
-          "id": "india-23",
-          "story": "Air India Employee Beats Wife To Death With Hammer At Delhi Home, Calls Police After Killing",
-          "files": [
-            "data/editions/2026-12-22-evening/india/23/slide-1.jpg",
-            "data/editions/2026-12-22-evening/india/23/slide-2.jpg",
-            "data/editions/2026-12-22-evening/india/23/slide-3.jpg",
-            "data/editions/2026-12-22-evening/india/23/slide-4.jpg",
-            "data/editions/2026-12-22-evening/india/23/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-22-evening/india/23/slide-1.jpg",
-          "small": "data/editions/2026-12-22-evening/india/23/small.jpg",
-          "drawn": "2026-12-22T15:33:20.174Z",
-          "alts": "data/editions/2026-12-22-evening/india/23/alt.json",
-          "caption": "data/editions/2026-12-22-evening/caption-india-23.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-24",
-          "story": "Gujarat: Ex IAS officer sentenced to seven years for taking Rs 1 crore bribe in land transfer case",
+          "story": "Retired IAS officer gets seven years over a Rs 1 crore land bribe",
           "files": [
             "data/editions/2026-12-22-evening/india/24/slide-1.jpg",
             "data/editions/2026-12-22-evening/india/24/slide-2.jpg",
             "data/editions/2026-12-22-evening/india/24/slide-3.jpg",
-            "data/editions/2026-12-22-evening/india/24/slide-4.jpg",
-            "data/editions/2026-12-22-evening/india/24/slide-5.jpg"
+            "data/editions/2026-12-22-evening/india/24/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-22-evening/india/24/slide-1.jpg",
           "small": "data/editions/2026-12-22-evening/india/24/small.jpg",
-          "drawn": "2026-12-22T15:33:25.508Z",
+          "drawn": "2026-12-22T15:38:16.450Z",
           "alts": "data/editions/2026-12-22-evening/india/24/alt.json",
           "caption": "data/editions/2026-12-22-evening/caption-india-24.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-25",
-          "story": "Delhi Declaration: India-Saudi Arabia Call For Interfaith Dialogue, Action Against Extremism",
-          "files": [
-            "data/editions/2026-12-22-evening/india/25/slide-1.jpg",
-            "data/editions/2026-12-22-evening/india/25/slide-2.jpg",
-            "data/editions/2026-12-22-evening/india/25/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-22-evening/india/25/slide-1.jpg",
-          "small": "data/editions/2026-12-22-evening/india/25/small.jpg",
-          "drawn": "2026-12-22T15:33:28.806Z",
-          "alts": "data/editions/2026-12-22-evening/india/25/alt.json",
-          "caption": "data/editions/2026-12-22-evening/caption-india-25.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -5979,7 +5947,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ukraine claims first successful FP-7 ballistic missile strike”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ukraine claims first successful FP-7 ballistic missile strike”. The card carries the photograph published with the report.",
+          "withdrawn": "One side's claim; what was hit and where is not said"
         },
         {
           "headline": "China warns US to stop disrupting its ties with Latin America after visa revocations",
@@ -6112,7 +6081,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China warns US to stop disrupting its ties with Latin America after visa revocations”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China warns US to stop disrupting its ties with Latin America after visa revocations”. The card carries the photograph published with the report.",
+          "withdrawn": "One government's answer to another; words, not news"
         }
       ],
       "posts": [
@@ -6637,44 +6607,6 @@
             ],
             "tries": 1
           }
-        },
-        {
-          "kind": "carousel",
-          "id": "world-12",
-          "story": "Ukraine claims first successful FP-7 ballistic missile strike",
-          "files": [
-            "data/editions/2026-12-22-evening/world/12/slide-1.jpg",
-            "data/editions/2026-12-22-evening/world/12/slide-2.jpg",
-            "data/editions/2026-12-22-evening/world/12/slide-3.jpg",
-            "data/editions/2026-12-22-evening/world/12/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-22-evening/world/12/slide-1.jpg",
-          "small": "data/editions/2026-12-22-evening/world/12/small.jpg",
-          "drawn": "2026-12-22T15:33:33.639Z",
-          "alts": "data/editions/2026-12-22-evening/world/12/alt.json",
-          "caption": "data/editions/2026-12-22-evening/caption-world-12.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-13",
-          "story": "China warns US to stop disrupting its ties with Latin America after visa revocations",
-          "files": [
-            "data/editions/2026-12-22-evening/world/13/slide-1.jpg",
-            "data/editions/2026-12-22-evening/world/13/slide-2.jpg",
-            "data/editions/2026-12-22-evening/world/13/slide-3.jpg",
-            "data/editions/2026-12-22-evening/world/13/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-22-evening/world/13/slide-1.jpg",
-          "small": "data/editions/2026-12-22-evening/world/13/small.jpg",
-          "drawn": "2026-12-22T15:33:38.546Z",
-          "alts": "data/editions/2026-12-22-evening/world/13/alt.json",
-          "caption": "data/editions/2026-12-22-evening/caption-world-13.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
         }
       ]
     },
@@ -8169,9 +8101,7 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — every candidate failed to download (not an image (binary/octet-stream))",
     "INDIA: no photo — no picture — the owner’s choice",
-    "INDIA: Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"Delhi Declaration: India-Saudi Arabia Call F…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “India And Saudi Arabia Unveil Delhi Declaration On Religious Harmony, Counter Extremism”.",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: \"Serbia’s explosives factory blast has now ki…\" — The headline keeps this as somebody’s account; AP News states it as fact: “Death toll from Serbia’s explosives factory blasts climbs to 20”.",
     "INTERNATIONAL: \"Serbia’s explosives factory blast has now ki…\" — The Straits Times and Reuters carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
@@ -8186,18 +8116,15 @@
     "INTERNATIONAL: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
     "INTERNATIONAL: also carried by CBC — not counted as corroboration.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
-    "INTERNATIONAL: also carried by CNA — not counted as corroboration.",
-    "INTERNATIONAL: \"China warns US to stop disrupting its ties w…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “China decries US disruption of its Latin America ties after visas revoked”.",
-    "INTERNATIONAL: \"China warns US to stop disrupting its ties w…\" — CNA and Reuters carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "BUSINESS: \"Roblox and its CEO sued in the US over child…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “US Federal Trade Commission sues Roblox, CEO over child safety and privacy”.",
     "BUSINESS: no photo — no picture — the owner’s choice",
     "BUSINESS: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SPORTS: no photo — no picture — the owner’s choice",
     "SPORTS: \"Fraser-McGurk hits the Big Bash's fastest ce…\" — The headline keeps this as somebody’s account; India Today states it as fact: “PSL-bound Jake Fraser-McGurk scripts history, hits fastest century in BBL history”.",
-    "11 of 29 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "7 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T15:33:08.899Z",
-  "revisedAt": "2026-12-22T15:35:49.223Z",
-  "checkedAt": "2026-12-22T14:30:55.063Z"
+  "revisedAt": "2026-12-22T15:38:12.711Z",
+  "checkedAt": "2026-12-22T15:33:08.899Z"
 }

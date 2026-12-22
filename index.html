@@ -1785,7 +1785,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-22-o'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-22-p'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -7182,10 +7182,8 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   const lineupHtml = !T ? ''
     : linedUp.length
       ? `<p class="today-lineup"><b>Lined up:</b> ${linedUp.length} post${linedUp.length > 1 ? 's' : ''}, the next at
-         <b>${esc(clockOf(linedUp[0]))}</b>${linedUp.length > 1
-           ? `, the last at <b>${esc(clockOf(linedUp[linedUp.length - 1]))}</b>` : ''}${
-           abroad ? ` by your phone’s clock (${esc(T.indiaClock(linedUp[0]))}${linedUp.length > 1
-             ? '–' + esc(T.indiaClock(linedUp[linedUp.length - 1])) : ''} in India)` : ''}. None of these has been posted yet.${
+         <b>${esc(bothClocks(linedUp[0]))}</b>${linedUp.length > 1
+           ? `, the last at <b>${esc(bothClocks(linedUp[linedUp.length - 1]))}</b>` : ''}. None of these has been posted yet.${
          waiting.length ? ` Approve more and they follow, ${esc(pace)}.` : ''}</p>${allNowHtml}`
       : waiting.length
         ? `<p class="today-lineup"><b>Nothing is lined up.</b> Approve a few and they go out ${esc(pace)}.</p>`
@@ -8029,7 +8027,7 @@ async function loadSpecials() {
   const here = iso => new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
     .toLowerCase().replace(/\s+/g, ' ');
   const abroad = !!T && here(Date.now()) !== T.indiaClock(Date.now());
-  const bothClocks = iso => (!T || !abroad) ? here(iso) : `${here(iso)} (${T.indiaClock(iso)} in India)`;
+  const bothClocks = iso => (!T || !abroad) ? here(iso) : `${T.indiaClock(iso)} India time (${here(iso)} on your clock)`;
 
   let data = null;
   try {
