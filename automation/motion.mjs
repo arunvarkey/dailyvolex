@@ -825,7 +825,7 @@ async function attach(now) {
     await writeFile(join(ROOT, caption), words || `${story.display || story.headline}\n`, 'utf8');
     attachPost(edition, at.section.id, {
       kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, caption, alts: '',
-      seconds: Math.round(m.seconds),
+      seconds: Math.round(m.seconds), checked: null,
       motion: { made: new Date(now).toISOString(), ...m.motion },
     });
     story.moving = { at: new Date(now).toISOString(), made: id };
@@ -866,7 +866,7 @@ async function attachFive(m, edition, { held, posted, now }) {
   await writeFile(join(ROOT, caption), `${story.fivew.hook} The 5 Ws.\n\n${words || `${story.display || story.headline}\n`}`, 'utf8');
   attachPost(edition, at.section.id, {
     kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, caption, alts: '',
-    seconds: Math.round(m.seconds),
+    seconds: Math.round(m.seconds), checked: null,
     explain: { made: new Date(now).toISOString(), ...m.explain },
   });
   story.explained = { at: new Date(now).toISOString(), made: id };
@@ -884,12 +884,33 @@ async function drop() {
   const reel = (at.section.posts || []).find(p => p.id === movingIdOf(at.post.id));
   const pic = reel?.motion?.pictures?.[Number(arg('picture'))];
   if (!pic) throw new Error(`${movingIdOf(at.post.id)} has no picture ${arg('picture')}`);
-  if (Number(arg('picture')) === 0) throw new Error('picture 0 is the story’s own: take it off the story (revise.mjs --what nopicture)');
+  // A story with no picture of its own: its Reel's first picture is another newsroom's, passed over as any other.
+  if (Number(arg('picture')) === 0 && !bareOf(at.story)) throw new Error('picture 0 is the story’s own: take it off the story (revise.mjs --what nopicture)');
   at.story.photoPassed = [...new Set([...(at.story.photoPassed || []), pic.url])];
   // And by its look, so the same frame from another newsroom is passed over too.
   if (pic.look) at.story.photoPassedLooks = [...new Set([...(at.story.photoPassedLooks || []), pic.look, pic.middle].filter(Boolean))];
   await saveInPlace(ROOT, edition);
   say(`${pic.url} passed over for “${at.post.story}”: its Reel is made again without it after the push`);
+}
+
+/* A Reel looked at, frame by frame, and found right (the owner, 2026-12-22:
+   the Chinakuri Reel was posted from the app at 07:39, before it was looked
+   at, with a newsroom's headline card in it). Until it is, the app shows it
+   as being checked and offers no button to post it. A Reel made again is
+   looked at again: attach() clears the mark.
+     node automation/motion.mjs --checked --edition <id> --reels india-3-moving,india-9-5w */
+async function checkedReels() {
+  const edition = await load(ROOT, arg('edition'));
+  const ids = String(arg('reels') || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (!ids.length) throw new Error('which Reels? --reels india-3-moving,india-9-5w');
+  const now = new Date().toISOString();
+  for (const id of ids) {
+    const p = edition.sections.flatMap(s => s.posts || []).find(x => x.id === id && x.kind === 'video' && (x.motion || x.explain));
+    if (!p) throw new Error(`there is no Reel ${id} in ${edition.id}`);
+    p.checked = now;
+  }
+  await saveInPlace(ROOT, edition);
+  say(`${ids.length} Reel(s) marked as looked at in ${edition.id}: ${ids.join(', ')}`);
 }
 
 export async function main() {
@@ -912,6 +933,7 @@ export async function main() {
   }
   if (flag('attach')) { await attach(now); return; }
   if (flag('drop')) { await drop(); return; }
+  if (flag('checked')) { await checkedReels(); return; }
   if (arg('trial')) {
     // "<edition>:<post>" a moving Reel; "<edition>:<post>:5w" the 5 Ws.
     const jobs = arg('trial').split(',').filter(Boolean).map(x => { const [edition, post, kind] = x.split(':'); return { edition, post, ...(kind === '5w' ? { kind: 'five', trial: true } : {}) }; });
@@ -931,7 +953,7 @@ export async function main() {
     if (make.length) say(`${make.length} to make or make again on the builder after the push: ${make.map(m => `${m.edition} ${m.post}`).join(', ')}`);
     return;
   }
-  throw new Error('say what to do: --plan, --make, --attach, --again, --drop or --trial (see the top of this file)');
+  throw new Error('say what to do: --plan, --make, --attach, --again, --drop, --checked or --trial (see the top of this file)');
 }
 
 if (process.argv[1] && basename(process.argv[1]) === 'motion.mjs')

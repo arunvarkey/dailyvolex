@@ -95,13 +95,18 @@ const GRAPHICS_ONLY = /(?:^|\.)(?:livelaw\.in|barandbench\.com|verdictum\.in)$/i
 // …and Indian PSU's, whose pictures are cards of its own headline under its name (the Chinakuri families' Reel, the same day).
 const STAMPED = /(?:^|\.)(?:socialnews\.xyz|indianpsu\.com)$/i;
 const SHARE_CARD = /thenewsmill\.com\/tnm-og\//i;
+/* …and pictures that are not of any news by their very names: a newsroom's
+   template for its social posts, a writer's profile picture. The Karnataka
+   earthquake's Reel of 2026-12-22 cut to both ("…Social-Thumbnail-Template…",
+   "5W1H-Profile-Pictures_Abhay…"). */
+const NOT_NEWS_BY_NAME = /(?:thumbnail[-_ ]?template|social[-_ ]?thumbnail|profile[-_ ]?pictures?|author[-_ ]?(?:photo|image|pic)|avatar)/i;
 
 export function isFurniture(url) {
   const path = String(url || '').split('?')[0];
   let host = '';
   try { host = new URL(String(url)).hostname; } catch { /* not an address: judged by its path */ }
   return FURNITURE.test(path) || NO_PICTURE_OF_ITS_OWN.test(path) || ITS_MARK_ON_IT.test(path) || GRAPHICS_ONLY.test(host)
-    || STAMPED.test(host) || SHARE_CARD.test(path);
+    || STAMPED.test(host) || SHARE_CARD.test(path) || NOT_NEWS_BY_NAME.test(path);
 }
 
 /* A picture a newsroom has put its own name on for sharing — and the same

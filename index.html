@@ -1742,7 +1742,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-22-a'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-22-b'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6608,7 +6608,9 @@ async function loadToday() {
             ? ` · read by an AI voice (Instagram shows its AI label) · ${(c.motion.pictures || []).length || 1} picture${(c.motion.pictures || []).length > 1 ? 's' : ''} of the story · our news sound under the voice`
             : ' · the story’s own picture, its figure, its line as captions, our music') : ''}. Watch it with the sound on before you approve.
           It is a post of its own: approving the cards does not post it.</p>
-        ${actionHtml(mine, doneC, doneC ? 0 : sentAt(mine))}
+        ${(c.motion || c.explain) && !c.checked && !doneC && !sentAt(mine) && !heldAt(mine)
+          ? '<p class="today-whennote">Being checked frame by frame — it can be posted once that is done.</p>'
+          : actionHtml(mine, doneC, doneC ? 0 : sentAt(mine))}
         ${canOff ? `<a class="today-btn ghost today-clipoff" data-change="remove" target="_blank" rel="noopener"
              href="${changeUrl('remove', c.id)}">Take this Reel off</a>` : ''}
       </div>`;
@@ -6863,7 +6865,9 @@ async function loadToday() {
   const readyReels = [...todo, ...indexed.filter(x => wentOut(x.p))].flatMap(x => (x.p.clips || [])
     .filter(c => (todo.includes(x) ? (c.motion || c.explain) : c.explain) && (c.files || []).length)
     .map(c => ({ c, p: x.p, mine: { id: c.id, images: [c.cover || c.files[0]], reel: null, isClip: true } })))
-    .filter(r => !(postedHere.get(r.c.id) || sentAt(r.mine) || heldAt(r.mine)) && !(r.p.stories || [r.p]).some(notReadYet));
+    .filter(r => !(postedHere.get(r.c.id) || sentAt(r.mine) || heldAt(r.mine)) && !(r.p.stories || [r.p]).some(notReadYet))
+    // A Reel not yet looked at frame by frame is not offered here (2026-12-22: one went out with a newsroom's card in it).
+    .filter(r => r.c.checked);
   const reelIds = [];
   for (const r of readyReels) { if (('/approve ' + [...reelIds, r.c.id].join(' ') + ' now').length > 250) break; reelIds.push(r.c.id); }
   const reelsReadyHtml = readyReels.length ? `<section class="today-reels" aria-label="Reels ready to post">
