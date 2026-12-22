@@ -34,7 +34,7 @@ export const END_BEATS = 4;            // "Send this to someone · Follow"
 // The owner, 2026-12-20: "make reels from now on" (and 2026-12-15, "make 10 reels everyday"):
 // ten a day, every story read with its own line and photograph, the biggest first.
 // The owner, 2026-12-22: "Need to make more reels" — sixteen a day, five a run (was ten and four).
-export const MOST_PER_RUN = 8;         // a run of the Moving Reels job
+export const MOST_PER_RUN = 12;         // a run of the Moving Reels job
 /* Twice what is posted (timing.mjs, SIX), so that the owner chooses — and in
    the day's own shares: made in list order, India's desk came first and took
    the run, and of 23 Reels posted in a week 12 were India's and 6 the world's

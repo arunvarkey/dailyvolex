@@ -10325,9 +10325,9 @@ ok('and the word above the headline follows the desk',
     (() => { const l = [...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' });
       return MO.inTurn(l).slice(0, 6).map(x => x.id).join('') === 'awsbxc' && MO.inTurn(l, { india: 6 }).slice(0, 4).map(x => x.id).join('') === 'wsxy' + '' && MO.inTurn(l).length === l.length
         && MO.inTurn(l.filter(x => x.section === 'india')).length === 7; })(), MO.inTurn([...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' })).map(x => x.id).join(''));
-  ok('the stories with a picture of their own get one, best first, eight a run at most, none past the day\'s twenty-four; with `others`, one whose picture was taken off after them',
+  ok('the stories with a picture of their own get one, best first, twelve a run at most, none past the day\'s twenty-four; with `others`, one whose picture was taken off after them',
     JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2","india-1"]'
-    && MO.MOST_PER_RUN === 8 && MO.MOST_PER_DAY === 24
+    && MO.MOST_PER_RUN === 12 && MO.MOST_PER_DAY === 24
     && JSON.stringify(MO.candidates(ed, { others: true }).map(c => c.post)) === '["india-3","india-2","india-1","india-5"]'
     && MO.candidates({ ...ed, sections: [sec([{ ...story, display: 'E', tier: 'lead', photo: null, noPhoto: true, movingTried: new Date().toISOString() }])] }, { others: true }).length === 0
     && MO.candidates(ed, { room: 1 }).length === 1 && MO.candidates(ed, { room: 0 }).length === 0
@@ -10641,7 +10641,7 @@ ok('and the word above the headline follows the desk',
     const AIx = await import('./lib/articleimage.mjs');
     ok('a legal site\'s picture is a graphic with its name on it, never a photograph to use',
       AIx.isFurniture('https://www.livelaw.in/h-upload/2026/01/13/646498-madhya-pradesh-and-sc.webp')
-      && AIx.isFurniture('https://www.barandbench.com/wp-content/uploads/2026/12/sc.jpg') && AIx.isFurniture('https://verdictum.in/x/y.jpg')
+      && AIx.isFurniture('https://www.barandbench.com/wp-content/uploads/2026/12/sc.jpg') && AIx.isFurniture('https://verdictum.in/x/y.jpg') && AIx.isFurniture('https://cdn.thelawadvice.com/website/news/0c9bc847.png')
       && !AIx.isFurniture('https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/afc7/live/e5009a90.jpg')
       && !AIx.isFurniture('https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/supreme-court-170028948-16x9_1.jpg'));
   }
