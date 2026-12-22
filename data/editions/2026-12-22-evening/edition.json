@@ -4544,7 +4544,6 @@
           "coverKey": "1|No more spot booking at Sabarimala",
           "drawn": "2026-12-22T18:22:44.782Z",
           "seconds": 31,
-          "checked": null,
           "motion": {
             "made": "2026-12-22T18:22:44.782Z",
             "script": "Kerala High Court has ordered spot booking at Sabarimala to stop from December 25, and pilgrims will need a virtual queue pass.",
@@ -4599,7 +4598,8 @@
                 "middle": "33ba08cc55e7ee80"
               }
             ],
-            "tries": 1
+            "tries": 1,
+            "whole": true
           }
         },
         {
@@ -7898,9 +7898,40 @@
                 "name": "Diego Maradona"
               }
             ],
-            "tries": 1
+            "tries": 1,
+            "whole": true
           },
-          "checked": null
+          "checked": "2026-12-22T18:25:53.374Z",
+          "against": {
+            "better": [
+              "Shorter",
+              "A quicker opening line",
+              "More pictures",
+              "A clearer voice",
+              "A steadier speaking pace",
+              "Shorter sentences",
+              "Nothing too long for one breath",
+              "Plainer words",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters"
+            ],
+            "best": [
+              "Bigger pictures",
+              "Bigger words",
+              "Fewer words on the cover",
+              "A better ending",
+              "An opening line that is not the headline again",
+              "Nothing said twice",
+              "No shot seen twice"
+            ],
+            "behind": [
+              "Sharper pictures",
+              "Quicker cuts"
+            ]
+          }
         }
       ]
     },
