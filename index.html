@@ -673,6 +673,19 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .six-head{font-size:.9rem;line-height:1.3;color:var(--ui-strong)}
 .six-what{font-size:.76rem;color:var(--ui-muted)}
 .today-six .today-whennote{margin:.6rem 0 0}
+.today-six .six-routine{margin:0 0 .7rem;padding:.55rem .7rem;border-radius:10px;background:var(--ui-bg)}
+.today-six .six-routine li,.today-six .six-gone li{display:block;padding:.22rem 0;border:0;font-size:.86rem;line-height:1.35}
+.today-six .six-routine b{margin-right:.35rem}
+.today-six .six-routine .is-done{opacity:.55}
+.today-six .six-routine .is-done b::before{content:'✓ '}
+.today-six .six-gone{list-style:none;margin:0 0 .5rem;padding:0}
+.today-six .six-gone li{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:baseline;border-top:1px solid var(--ui-border);padding:.45rem 0}
+.today-six .six-gone span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.today-six .six-gone i{font-style:normal;font-size:.76rem;color:var(--ui-muted)}
+.today-six .six-gone .is-out i a{color:#2E6B4F}
+.today-six .six-stock{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center;margin:.3rem 0 .4rem;font-size:.8rem;color:var(--ui-muted)}
+.today-six .six-stock span{border:1px solid var(--ui-border2);border-radius:999px;padding:.12rem .55rem}
+.today-six .six-stock .is-full{border-color:#2E6B4F;color:#2E6B4F}
 .six-other{flex:0 0 auto;min-height:44px;padding:0 .5rem;border:0;background:transparent;color:var(--tp);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
 /* What failed: red, first. */
 .today-fail{list-style:none;margin:.3rem 0 1rem;padding:.3rem .85rem;border-radius:12px;background:var(--bad-bg)}
@@ -1768,7 +1781,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-22-h'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-22-j'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6533,7 +6546,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       if (/-roundup$/.test(String(e.edition || ''))) continue;
       heldTotal++;
       spokenFor.push(p.due);
-      if (!p.failed && Date.parse(p.due) > Date.now()) { linedUp.push(p.due); heldGroups.push({ due: p.due, desk: String(p.id).split('-')[0] }); }
+      if (!p.failed && Date.parse(p.due) > Date.now()) { linedUp.push(p.due); heldGroups.push({ due: p.due, desk: String(p.id).split('-')[0], label: p.label || p.id }); }
       if (p.failed || Date.now() - Date.parse(p.due) > 20 * 60000) notOut.push({ ...p, runUrl: e.runUrl || '' });
       if (e.edition === data.id) heldPosts.set(p.id, { due: p.due, runUrl: e.runUrl || '', failed: !!p.failed });
     }
@@ -6991,7 +7004,11 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     const open = free.filter(p => dayOf(p.due) === dayOf(free[0].due)), isNow = dayOf(free[0].due) === dayStart;
     const tier = st => ({ lead: 0, significant: 1 }[st && st.tier] ?? 2) * 10;
     const byId = new Map();
-    const add = (id, story, section, form, rank, show) => { if (!skip.has(id)) byId.set(id, { id, story, group: groupOf(section), form, rank, show }); };
+    // Never a story that is out today or approved already, from this list or an earlier one: Buffalo was
+    // approved from the midday list and proposed again from the evening's (2026-12-22).
+    const plainName = x => String(x || '').replace(/ \((?:reel|the 5 ws)\)$/i, '').trim().toLowerCase();
+    const spoken = new Set([...outToday.map(r => r.title), ...heldGroups.map(h => h.label)].map(plainName));
+    const add = (id, story, section, form, rank, show) => { if (!skip.has(id) && !spoken.has(plainName(story))) byId.set(id, { id, story, group: groupOf(section), form, rank, show }); };
     for (const r of readyReels) add(r.c.id, r.p.headline, r.p.section, r.c.explain ? 'five' : 'reel', tier((r.p.stories || [])[0]),
       { img: r.c.small || r.c.cover, v: vOf(r.c), head: reelHead(r), what: r.c.explain ? 'The 5 Ws' : 'Reel', secs: r.c.seconds });
     for (const { p } of waiting) {
@@ -7002,10 +7019,30 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     }
     const done = [...outToday.map(r => r.section), ...heldGroups.filter(h => dayOf(h.due) === dayOf(free[0].due)).map(h => h.desk)];
     const plan = T.propose(open, [...byId.values()], { done: isNow ? done.map(groupOf) : [] });
-    const ids = plan.map(x => x.item.id), used = T.SIX.length - open.length;
+    const ids = plan.map(x => x.item.id);
+    /* The whole day on one page (the owner, 2026-12-22: "make a plan for everday
+       make the app ready for it"): what is out, what is approved and waiting, and
+       under them what is proposed for the places left. */
+    const gone = !isNow ? [] : [
+      ...outToday.map(r => ({ at: r.posted, words: r.title || r.post, state: 'Posted', link: r.permalink })),
+      ...heldGroups.filter(h => dayOf(h.due) === dayStart).map(h => ({ at: h.due, words: h.label, state: 'Approved, waiting' })),
+    ].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    const goneHtml = gone.length ? `<ul class="six-gone">${gone.map(g => `<li class="${g.link ? 'is-out' : ''}"><b>${esc(here(g.at))}</b>
+        <span>${esc(String(g.words).replace(/ \(reel\)$/, ''))}</span><i>${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${g.state}</a>` : g.state}</i></li>`).join('')}</ul>` : '';
+    /* The two times a day the owner is needed. Places before the owner is up are
+       approved the evening before: an approval takes the next free place. */
+    const at = i => esc(here(new Date(T.indiaMidnight(Date.now()).getTime() + T.SIX[i].at * 60000)));
+    const early = isNow ? [] : open.slice(0, 3);
+    const routine = `<ol class="six-routine" aria-label="Your two checks a day">
+        <li class="${isNow && !open.length ? 'is-done' : ''}"><b>1. Before ${at(3)}</b> Approve ${at(3)}, ${at(4)} and ${at(5)}.</li>
+        <li class="${early.length ? 'is-now' : ''}"><b>2. After ${at(5)}</b> Approve tomorrow’s ${at(0)}, ${at(1)} and ${at(2)}. They go out by themselves.</li></ol>`;
+    const have = { india: 0, world: 0, other: 0 };
+    for (const r of readyReels) have[groupOf(r.p.section)]++;
+    const stock = `<p class="six-stock">Reels ready: ${GROUPS.map(([g, name]) => `<span class="${have[g] >= T.SHARE[g] ? 'is-full' : ''}">${esc(name)} ${have[g]} of ${T.SHARE[g]}</span>`).join('')}</p>`;
     return `<section class="today-six" aria-label="Six posts a day">
-      <h3 class="today-desk">${isNow ? 'Today’s six' : 'Tomorrow’s six'}<span>${isNow && outToday.length ? `${outToday.length} out · ` : ''}${open.length} place${open.length === 1 ? '' : 's'} open</span></h3>
-      ${plan.length ? `<ol>${plan.map(({ place, item }) => `<li>
+      <h3 class="today-desk">${isNow ? 'Today’s plan' : 'Tomorrow’s plan'}<span>${isNow && outToday.length ? `${outToday.length} out · ` : ''}${open.length} place${open.length === 1 ? '' : 's'} open</span></h3>
+      ${routine}${goneHtml}${stock}
+      ${plan.length ? `<ol class="six-next">${plan.map(({ place, item }) => `<li>
           <img src="${esc(item.show.img || '')}${item.show.v}" alt="" loading="lazy">
           <div><b class="six-when">${esc(here(place.due))}${abroad ? ` <i>${esc(T.indiaClock(place.due))} in India</i>` : ''}</b>
             <span class="six-head">${esc(item.show.head)}</span>

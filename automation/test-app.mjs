@@ -612,11 +612,11 @@ try {
   await js(`loadToday()`, true);
   await wait(300);
   const six = await js(`(() => { const s = document.querySelector('#todayBody .today-six'); const b = s && s.querySelector('.today-six-go'); if (!b) return null;
-      const u = new URL(b.href); return { ids: b.dataset.approve.split(' '), title: u.searchParams.get('title'), body: u.searchParams.get('body'), path: u.pathname, rows: s.querySelectorAll('li').length,
+      const u = new URL(b.href); return { ids: b.dataset.approve.split(' '), title: u.searchParams.get('title'), body: u.searchParams.get('body'), path: u.pathname, rows: s.querySelectorAll('.six-next li').length, routine: s.querySelectorAll('.six-routine li').length,
         first: document.querySelector('#todayBody .today-six, #todayBody details.today-post') === s, words: b.textContent.trim(), skip: s.querySelector('.six-other').dataset.skip }; })()`);
   ok('the day’s six stand first: one tap approves what is proposed, never a story still being read, never more than six',
     !!six && six.ids.length >= 1 && six.ids.length <= 6 && six.rows === six.ids.length && !six.ids.includes(lateId) && new Set(six.ids).size === six.ids.length
-      && six.title === '/approve ' + six.ids.join(' ') && /edition: /.test(six.body) && six.path.endsWith('/issues/new') && six.first && /^Approve /.test(six.words), JSON.stringify(six));
+      && six.title === '/approve ' + six.ids.join(' ') && /edition: /.test(six.body) && six.path.endsWith('/issues/new') && six.routine === 2 && six.first && /^Approve /.test(six.words), JSON.stringify(six));
   await js(`document.querySelector('#todayBody .today-six .six-other').click()`);
   await wait(600);
   ok('“Another” passes a proposal over for the next, and nothing is approved by it',

@@ -182,14 +182,15 @@ export function owed(editions = []) {
   const out = [];
   for (const e of editions) {
     if (!e || ['correction', 'roundup'].includes(e.kind) || e.own) continue;
-    const bare = [], unsaid = [], unseen = [], ready = { india: 0, world: 0, other: 0 };
+    const bare = [], unsaid = [], unseen = [], hookless = [], ready = { india: 0, world: 0, other: 0 };
     for (const s of e.sections || []) for (const p of s.posts || []) {
       const st = (s.stories || []).find(x => (x.display || x.headline) === p.story);
-      if (p.kind === 'carousel' && st && !st.withdrawn) { if (!st.ownHeadline) bare.push(p.id); if (!st.ours) unsaid.push(p.id); }
+      if (p.kind === 'carousel' && st && !st.withdrawn) { if (!st.ownHeadline) bare.push(p.id); if (!st.ours) unsaid.push(p.id); if ((st.told || []).length && !st.hook) hookless.push(p.id); }
       if (p.kind === 'video' && (p.motion || p.explain)) { if (p.checked) ready[s.id === 'india' || s.id === 'world' ? s.id : 'other']++; else unseen.push(p.id); }
     }
     if (bare.length) out.push(`${e.id}: under a newsroom’s headline (headline.mjs --say): ${bare.join(', ')}`);
     if (unsaid.length) out.push(`${e.id}: without our line (ours.mjs --line; then told.mjs --say … --cover …): ${unsaid.join(', ')}`);
+    if (hookless.length) out.push(`${e.id}: told, but without a hook, so no Reel is made (told.mjs --hook): ${hookless.join(', ')}`);
     if (unseen.length) out.push(`${e.id}: Reels not looked at, one frame a second (motion.mjs --checked --reels …, or --drop): ${unseen.join(', ')}`);
     if (e.kind === 'daily' || !e.kind) out.push(`${e.id}: Reels ready for the six (3 India, 2 world, 1 other a day): India ${ready.india}, world ${ready.world}, other ${ready.other}`);
   }

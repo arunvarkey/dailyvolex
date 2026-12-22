@@ -529,7 +529,8 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = 
       if (bareOf(story) && (!others || now - Date.parse(story.movingTried || 0) < TRIED_HOURS * 3600000)) continue;
       if (!breaking && !BIG.includes(story.tier)) continue;
       if (!scriptOf(story) || (voice && !String(story.ours || '').trim())) continue;
-      if (told && !(Array.isArray(story.told) && story.told.length)) continue;
+      // Told, and with a hook to open on: every Reel has one (2026-12-22).
+      if (told && !(Array.isArray(story.told) && story.told.length && story.hook)) continue;
       if ((sec.posts || []).some(p => isMoving(p) && p.of === post.id)) continue;
       out.push({ section: sec.id, post: post.id, story, rank: (breaking ? -1 : tier[story.tier]) + (bareOf(story) ? 10 : 0) });
     }
@@ -776,6 +777,16 @@ export function reelsToCarry(edition, { notOut = () => true } = {}) {
       if (!notOut(post.id) || !notOut(film.id)) continue;
       seen.add(film.of);
       out.push({ section: sec.id, post: post.id, film: film.id });
+    }
+    /* And a story written for a Reel — a hook and a telling, or a 5 Ws — whose
+       Reel is not made yet: a new list closed the last one's best stories
+       before their turn came (2026-12-22, seven of them), and new Reels are
+       made only for the list the app shows. */
+    for (const post of (sec.posts || []).filter(p => p.kind === 'carousel' && !seen.has(p.id))) {
+      const story = (sec.stories || []).find(st => (st.display || st.headline) === post.story);
+      if (!story || story.withdrawn || !notOut(post.id)) continue;
+      if ((sec.posts || []).some(p => p.kind === 'video' && p.of === post.id)) continue;
+      if ((story.hook && (story.told || []).length) || story.fivew?.form >= 3) out.push({ section: sec.id, post: post.id, film: null });
     }
   }
   return out;

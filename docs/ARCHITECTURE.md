@@ -3177,6 +3177,32 @@ is built, tested when it is, and written up here when it lands.
     (`HANGING`). A line that begins "Per the news report" or "According to
     media reports" is handed on from nobody named, and is not a card's.
 
+95. **A hook, one reading, four builders, a plan (2026-12-22).** The owner:
+    "make a plan for everday make the app ready for it i want more reels which
+    are really good the audio again is a big problem for 5 w its really bad we
+    dont have a hook so people wont watch the video".
+    *The audio:* the voice reads a Reel whole when its lines are named
+    `-p0.wav`, `-p1.wav`…; the 5 Ws' were `-l0.wav`, so each — "Who?" among
+    them — was a recording by itself, in its own tone. They are named as the
+    others now, the asked questions are left on the paper, and a script is 60
+    to 135 words (it was up to 260, 80 seconds). A take with a line not heard
+    as written is said again whole and the better of the two kept (`sayWell`).
+    A script of the older form is no script (`forNow`), and its Reel comes off.
+    *The hook:* `story.hook` (`told.mjs --hook`, `whyNotOpening`): 14 words at
+    most, true, not bait, not the headline. It is said from the first tenth of
+    a second and is the whole screen while it is (`drawHook`), and no news Reel
+    is made without one. The sign-off is five words.
+    *More:* one builder made every Reel in turn, six in 77 minutes; the run's
+    plan is now shared by up to four (`shareOf`, motion.yml), each putting its
+    own in as soon as they are made. And a story written for a Reel not made
+    yet comes into the day's next list (`reelsToCarry`): seven had been lost
+    with the midday list.
+    *The plan:* the app's first panel is the day: the owner's two checks
+    (before 11:30, today's three; after 16:00, tomorrow's first three), what is
+    out, what waits, what is proposed, and how many Reels are ready against
+    the day's share. A story out or approved from an earlier list is never
+    proposed again.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

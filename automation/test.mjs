@@ -4988,6 +4988,9 @@ await (async () => {
       smallName('a/b/moving-cover.jpg') === 'a/b/moving-cover-small.jpg' && smallCanvas().includes(`c.width = ${CARD_SMALL}`)
       && smallCover('/nowhere', 'none.jpg') === '' && smallCover('/nowhere', '') === '');
     const page = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
+    ok('the plan shows the day whole — what is out, what waits, the two checks — and proposes no story out or approved already, from whatever list',
+      /const spoken = new Set\(\[\.\.\.outToday\.map\(r => r\.title\), \.\.\.heldGroups\.map\(h => h\.label\)\]/.test(page) && page.includes('!spoken.has(plainName(story))')
+      && page.includes('six-routine') && page.includes('six-gone') && page.includes('Today’s plan'));
     ok('the list draws the small copy where a post has one, and the card itself where it has not',
       page.includes('esc(post.small || slides[0])') && page.includes("esc(r.c.small || r.c.cover || '')") && page.includes("esc(c.small || c.cover || '')"));
     const from = page.slice(page.indexOf('async function loadToday('), page.indexOf("document.getElementById('refreshTop');"));
@@ -10536,8 +10539,9 @@ ok('and the word above the headline follows the desk',
       const ed = { kind: 'daily', sections: [{ id: 'world', stories: [{ display: 'A', tier: 'lead', photo: { url: 'x' }, ours: 'The Senate met and voted on a package of nominees after midnight.' },
         { display: 'B', tier: 'lead', photo: { url: 'y' }, ours: 'The Senate met and voted on a package of nominees after midnight.', told }],
         posts: [{ kind: 'carousel', id: 'world-1', story: 'A' }, { kind: 'carousel', id: 'world-2', story: 'B' }] }] };
-      ok('a new Reel is made only of a story given our own telling ("Senate reel is good make reels like this")',
-        JSON.stringify(MO.candidates(ed, { voice: 'presenter', told: true }).map(c => c.post)) === '["world-2"]'
+      ok('a new Reel is made only of a story given our own telling and a hook ("Senate reel is good make reels like this")',
+        JSON.stringify(MO.candidates({ ...ed, sections: ed.sections.map(s => ({ ...s, stories: s.stories.map(x => ({ ...x, hook: 'A vote went the other way.' })) })) }, { voice: 'presenter', told: true }).map(c => c.post)) === '["world-2"]'
+        && !MO.candidates(ed, { voice: 'presenter', told: true }).length
         && MO.candidates(ed, { voice: 'presenter' }).length === 2
         && /candidates\(edition, \{ voice: VOICE, told: true, others: true, now, /.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
     }
@@ -10882,6 +10886,10 @@ ok('and the word above the headline follows the desk',
     const picked = reelsToCarry(morning, { notOut: id => !gone.has(id) }).map(r => r.post).join();
     ok('a moving Reel still to offer in an earlier list is carried; one posted, one of a withdrawn story, or a clip is not',
       picked === 'india-1', picked);
+    const wrote = { id: 'd', kind: 'daily', sections: [{ id: 'world', stories: [st('A', { hook: 'Why?', told: ['x.'] }), st('B', { told: ['x.'] }), st('C', { fivew: { form: 3 } }), st('D', { hook: 'Why?', told: ['x.'], withdrawn: 'x' }), st('E', { hook: 'Why?', told: ['x.'] })],
+      posts: [car('world-1', 'A'), car('world-2', 'B'), car('world-3', 'C'), car('world-4', 'D'), car('world-5', 'E')] }] };
+    ok('and a story written for a Reel not made yet comes with them: one with its hook and telling, or its 5 Ws — not one gone out or taken off',
+      reelsToCarry(wrote, { notOut: id => id !== 'world-5' }).map(r => r.post).join() === 'world-1,world-3');
   }
   const { mergeEdition } = await import('./lib/merge.mjs');
   const st = (link, extra = {}) => ({ headline: link, source: 'X', link, ...extra });

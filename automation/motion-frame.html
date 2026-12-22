@@ -452,7 +452,7 @@ function drawHook(t) {
     ws.forEach(w => {
       const at = h.words[i]?.at ?? 0, next = h.words[i + 1]?.at ?? at + 0.4, p = clamp((t - at) / 0.12);
       const y = y0 + size * 0.86 + li * size * lh;
-      ctx.globalAlpha = 0.34 + 0.66 * p;
+      ctx.globalAlpha = 0.52 + 0.48 * p;
       ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 3;
       ctx.fillStyle = (t >= at && t < Math.max(next, at + 0.12)) || /\d/.test(w) ? LIT : '#FFFFFF';
       ctx.fillText(w, x, y);
