@@ -611,11 +611,22 @@ try {
   writeFileSync(EDITION_FILE, JSON.stringify(own, null, 2) + '\n');
   await js(`loadToday()`, true);
   await wait(300);
+  // The owner, wanting two Reels, approved twelve posts from the plan, ten of them cards (2026-12-22).
+  ok('the plan proposes Reels only: cards are never in what one tap approves', await js(`!document.querySelector('#todayBody .today-six .today-six-go')`));
+  // A Reel looked at on two of its stories, and one not looked at yet.
+  const free = (await js(`${undecided}.map(d => d.dataset.id)`)).filter(id => id !== lateId).slice(0, 3);
+  const reelFor = (sec, id, checked) => { const p = sec.posts.find(x => x.id === id && x.kind === 'carousel');
+    return { kind: 'video', id: id + '-moving', of: id, story: p.story, files: [p.files[0]], cover: p.files[0], poster: p.files[0], caption: p.caption, alts: '', seconds: 28, checked, motion: { voice: 'v', form: 12, pictures: [] } }; };
+  for (const sec of own.sections) for (const [k, id] of free.entries())
+    if ((sec.posts || []).some(p => p.id === id && p.kind === 'carousel')) sec.posts = [...sec.posts, reelFor(sec, id, k < 2 ? readTo : null)];
+  writeFileSync(EDITION_FILE, JSON.stringify(own, null, 2) + '\n');
+  await js(`loadToday()`, true);
+  await wait(300);
   const six = await js(`(() => { const s = document.querySelector('#todayBody .today-six'); const b = s && s.querySelector('.today-six-go'); if (!b) return null;
       const u = new URL(b.href); return { ids: b.dataset.approve.split(' '), title: u.searchParams.get('title'), body: u.searchParams.get('body'), path: u.pathname, rows: s.querySelectorAll('.six-next li').length, routine: s.querySelectorAll('.six-routine li').length,
         first: document.querySelector('#todayBody .today-six, #todayBody details.today-post') === s, words: b.textContent.trim(), skip: s.querySelector('.six-other').dataset.skip }; })()`);
   ok('the day’s six stand first: one tap approves what is proposed, never a story still being read, never more than six',
-    !!six && six.ids.length >= 1 && six.ids.length <= 6 && six.rows === six.ids.length && !six.ids.includes(lateId) && new Set(six.ids).size === six.ids.length
+    !!six && six.ids.length === 2 && six.ids.every(id => /-moving$/.test(id)) && !six.ids.includes(free[2] + '-moving') && six.rows === six.ids.length && !six.ids.includes(lateId) && new Set(six.ids).size === six.ids.length
       && six.title === '/approve ' + six.ids.join(' ') && /edition: /.test(six.body) && six.path.endsWith('/issues/new') && six.routine === 2 && six.first && /^Approve /.test(six.words), JSON.stringify(six));
   await js(`document.querySelector('#todayBody .today-six .six-other').click()`);
   await wait(600);

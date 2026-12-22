@@ -1785,7 +1785,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-22-p'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-22-q'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -7030,12 +7030,11 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     const add = (id, story, section, form, rank, show) => { if (!skip.has(id) && !spoken.has(plainName(story))) byId.set(id, { id, story, group: groupOf(section), form, rank, show }); };
     for (const r of readyReels) add(r.c.id, r.p.headline, r.p.section, r.c.explain ? 'five' : 'reel', tier((r.p.stories || [])[0]),
       { img: r.c.small || r.c.cover, v: vOf(r.c), head: reelHead(r), what: r.c.explain ? 'The 5 Ws' : 'Reel', secs: r.c.seconds });
-    for (const { p } of waiting) {
-      const st = (p.stories || [])[0];
-      const reelOut = (p.clips || []).some(c => postedHere.get(c.id) || heldAt({ id: c.id }) || sentAt({ id: c.id }));
-      if (!st || !st.ownHeadline || notReadYet(st) || reelOut) continue;
-      add(p.id, p.headline, p.section, 'cards', tier(st) + (st.photo ? 0 : 4), { img: p.small || p.images[0], v: vOf(p), head: p.headline, what: `${p.images.length} cards` });
-    }
+    /* Reels only. The plan filled its empty places with cards, and on
+       2026-12-22 the owner, wanting two Reels, approved the whole of it twice:
+       twelve posts, ten of them cards, one of them about to be out of date.
+       What one tap approves is what is recommended, and nothing beside it;
+       cards are in the list below, to be ticked by whoever wants one. */
     const done = [...outToday.map(r => r.section), ...heldGroups.filter(h => dayOf(h.due) === dayOf(free[0].due)).map(h => h.desk)];
     const plan = T.propose(open, [...byId.values()], { done: isNow ? done.map(groupOf) : [] });
     const ids = plan.map(x => x.item.id);
@@ -7071,7 +7070,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
         <a class="today-btn today-approve today-six-go" data-approve="${ids.map(esc).join(' ')}" target="_blank" rel="noopener"
            href="${approveUrl(ids.join(' '))}">Approve ${ids.length === 1 ? 'this one' : `these ${ids.length}`}</a>
         <p class="today-whennote">Each goes out at its time. Nothing goes out until you press the green Create button on GitHub.${
-          plan.length < open.length ? ` ${open.length - plan.length} more place${open.length - plan.length === 1 ? ' is' : 's are'} open: more is being made and checked.` : ''}</p>`
+          plan.length < open.length ? ` ${open.length - plan.length} more place${open.length - plan.length === 1 ? ' is' : 's are'} open: more Reels are being made and checked.` : ''}</p>`
         : `<p class="today-whennote">Nothing is ready for the next place yet: Reels are being made and checked.${skip.size ? ' <button type="button" class="six-other" data-skip="">Start the choice again</button>' : ''}</p>`}
     </section>`;
   })();
