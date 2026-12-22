@@ -1,0 +1,465 @@
+{
+  "id": "2026-12-22-breaking-0130",
+  "kind": "breaking",
+  "builtAt": "2026-12-22T01:30:53.756Z",
+  "pool": 1976,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "moneycontrol: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1976,
+    "published": 1,
+    "refused": 1859,
+    "consideredNotChosen": 116,
+    "byRule": {
+      "older than the window": {
+        "count": 1806,
+        "samples": [
+          {
+            "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Large mosaic unearthed at school where Aristotle taught Alexander the Great",
+            "source": "BBC News"
+          },
+          {
+            "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
+            "source": "BBC News"
+          },
+          {
+            "title": "Two polar bears killed in Iceland after rare sighting in country",
+            "source": "BBC News"
+          },
+          {
+            "title": "Drug-carrying drones leave India's Punjab gripped by fear and addiction",
+            "source": "BBC News"
+          },
+          {
+            "title": "Greenland's PM says plan made in case he was seized by US",
+            "source": "BBC News"
+          },
+          {
+            "title": "Why Canada is asking citizens to keep cash on hand",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 28,
+        "samples": [
+          {
+            "title": "Who is Saddam Haftar, eastern Libya’s new military commander?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Local 10 World News @6:30 PM",
+            "source": "WPLG Local 10"
+          },
+          {
+            "title": "Fries, coffins, cars: A second ‘China shock’ alarms Europe",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Hong Kong can ill afford to ignore Beijing’s governance warnings",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "What next for Philippines’ Pax Silica hub after US architect’s exit?",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Perishables, LPG stuck at border",
+            "source": "Dawn"
+          },
+          {
+            "title": "Quaid’s 150th birth anniversary concert draws thousands",
+            "source": "Dawn"
+          },
+          {
+            "title": "Used small cars defy market uncertainty",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "RTA reduces transport fares",
+            "source": "Dawn"
+          },
+          {
+            "title": "JazzSure debuts",
+            "source": "Dawn"
+          },
+          {
+            "title": "Preserving legacy",
+            "source": "Dawn"
+          },
+          {
+            "title": "Prepared for the pushback?",
+            "source": "Dawn"
+          },
+          {
+            "title": "INTERNET PACKAGES",
+            "source": "Dawn"
+          },
+          {
+            "title": "Unequal standards",
+            "source": "Dawn"
+          },
+          {
+            "title": "Nepra’s acting chief appointed",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "not news": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Iran war live: IRGC claims Kuwait attack; 3 Iranians killed in Iraq strike",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "News in Pics | December 22, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Winter vacation in colleges from 24th",
+            "source": "Dawn"
+          },
+          {
+            "title": "IND vs SRI: India vs Sri Lanka, 1st T20I, 22 Dec 2026 – Videos",
+            "source": "BCCI"
+          },
+          {
+            "title": "Live: Piyush Goyal to make statement on US, EU trade deals in Lok Sabha today",
+            "source": "India Today"
+          },
+          {
+            "title": "cmkamal.up.gov.in CM Kamal Yojana 1st Installment LIVE: PM Modi to Send ₹10,000 to Women on December 22",
+            "source": "Jagran Josh"
+          },
+          {
+            "title": "Global Market Today: Asian stocks muted in early trade after US rally",
+            "source": "Economic Times"
+          },
+          {
+            "title": "'Love Bite' BO day 4: Santhanam's zombie comedy hits Rs. 12.13 cr",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Egypt, Syria unite",
+            "source": "Dawn"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1951: Seventy-five years ago: World Bank loan",
+            "source": "Dawn"
+          },
+          {
+            "title": "News On AIR | December 22, 2026 6:54 AM",
+            "source": "News On AIR"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Jensen Huang scandal fallout: US Congress passes legislation aimed at stricter export controls on AI chips to China",
+            "source": "Mint"
+          },
+          {
+            "title": "Govt turns to AI to improve highway project reports",
+            "source": "Mint"
+          },
+          {
+            "title": "India’s top law firms step up partner hiring by 27% in FY27",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "CM launches initiative for rural women",
+            "source": "Dawn"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 37,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 5,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 15,
+    "gnews-newsminute": 3,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 0,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 31,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 20,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Iran Claims Drone Attack On Air Base In Kuwait Used By US Military",
+          "display": "Iran Claims Drone Attack On Air Base In Kuwait Used By US Military",
+          "original": "Iran Claims Drone Attack On Air Base In Kuwait Used By US Military",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Iran Claims Drone Attack On Air Base In Kuwait Used By US Military",
+                "link": "https://www.ndtv.com/world-news/iran-claims-drone-attack-on-air-base-in-kuwait-used-by-us-military-12496793#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Sirens sound as Kuwait comes under Iranian attack",
+                "link": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Kuwait responds to 'hostile drone and missile threats' as warning sirens sound nationwide",
+                "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOcHZQMmlmNGpqbUV0eGVfMU9ieVNFT2NLS2hOZklMZ0xTUjFCalRlNjZNMVdjVXcwb05OejZfMjRQdlBGWFpQQWlSN2tfQlZoSjZacEpZUnpSOGFFelJvY3o4em5ZRGEwWlE1RFZMNHZPeG5vZ2pVVG01X3VzR2NxS3FQOHR6UFFkYU51cE9PWWFWR3VYZk5jczc0UlowVXNwYm96aGZQaklVVlFsYTVNcE90UHlROWs2dDdDOE1MeDZJVlZMRUxHdHdZVFlwb1NKaGFULVBtc3RIQVZJZkFNZTBBWGXSAeoBQVVfeXFMTlJJanZvbGd3amdraGlUaUotaWd2SHhYbVdITnhzc0FPdFpjbHh0R0NwYmhRa0dtNk9wbjktVnNZdjh6SkZZNmhIQ09DYUpWMERfd1AtTUZPaW1keHZCUG1UbUxMcThPbEd1MXMzdnZVWnhZcVIzY21IZ2xjU2x5VEllZDhNZm9QVThQNHF3ZGtxRnVBXzgtb09IdEp1MlBDVE9jZTJuT1FZLTF4djJDdjRWRDQxUEtLSU8xdzgxM1JxVjNiUEdvZXcta0JoaVNkX1p6Y3h3YVdVWHQyUndSVVRIdkxKVUVybEd3?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Sirens sound as Kuwait comes under Iranian attack”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · NDTV · Hindustan Times",
+          "sourceNames": [
+            "Al Jazeera",
+            "NDTV",
+            "Hindustan Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Adani Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "KuwaitArmyGHQ",
+              "url": "https://x.com/KuwaitArmyGHQ/status/2135129581740843063",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.ndtv.com/world-news/iran-claims-drone-attack-on-air-base-in-kuwait-used-by-us-military-12496793#publisher=newsstand",
+          "summary": "Sirens sounded across Kuwait City as the military responded to missile and drone threats.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Sirens sounded across Kuwait City as the military responded to missile and drone threats.",
+            "Kuwait’s armed forces said they were responding to “hostile drone and missile threats” on Monday.",
+            "The General Staff of the Kuwaiti Army confirmed the ongoing interception operations in an official statement on X. Military officials warned residents that loud explosions heard across cities resulted from air defences destroying aerial targets."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Authorities urged citizens to remain calm, seek immediate shelter, and follow official safety instructions.",
+              "The military did not immediately confirm any casualties or identify the exact launch origin.",
+              "On December 14, Iran’s Islamic Revolutionary Guard Corps targeted a communications facility at Kuwait's Ali Al Salem Air Base."
+            ],
+            [
+              "Falling debris from that explosion killed two Italian technicians working for defence contractor Rheinmetall Italia and injured two others.",
+              "Both Kuwait and Italy blamed Iran for the November attack, though Iranian Foreign Minister Abbas Araghchi denied involvement and called for a joint investigation.",
+              "The conflict has steadily grown hostile since February 28, when the United States and Israel launched military operations against Iran."
+            ]
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-12/ljvburbdy_kuwait-airbase_625x300_22_December_26.jpeg",
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/22/sirens-sound-as-kuwait-comes-under-iranian-attack?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNajZmQVpVU3FSYVYwZ1IzSFlCLVZmdFpaUUUtd0V0akZQa1VneUkyY25NRjV4TGZuZEZFd1hRWjZhVks5LTZDcEM4d1pHdTdfTVhzUnc5dUxSWk8wbXQ2QWo2cDJVTkVDbHkyN3dmNV9HUTh3UV9LMDdSVnpfNHg5bzRlUk9wZkJwZkxFZHRXUzViX1JqUzZnYXRqX1NvQzNrZl9jZld1VG5wWUXSAbMBQVVfeXFMTXBEWGVLZEY2YlFWTXNTUFBWR0VHSURwQnMxWm02eWRSOGdTOUUxUy1OTEhhZDRCTjVmcDEtTXB3M3hKTk1xX3gwcjF2NHNsUHU0aDhSbF9fUVh1ZGRqX1VxRWpfSkgyX2RYcklPOExLcjllQ0JMUFpJUEZ1aURSazY1LU53SHdqM2pkaGhtTzJvSi1xZ05QOE43ZDZMU2pmVjJpNmxDY0tVNW15QU9tY0lwUzQ?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/iran-claims-drone-attack-on-air-base-in-kuwait-used-by-us-military-12496793"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOcHZQMmlmNGpqbUV0eGVfMU9ieVNFT2NLS2hOZklMZ0xTUjFCalRlNjZNMVdjVXcwb05OejZfMjRQdlBGWFpQQWlSN2tfQlZoSjZacEpZUnpSOGFFelJvY3o4em5ZRGEwWlE1RFZMNHZPeG5vZ2pVVG01X3VzR2NxS3FQOHR6UFFkYU51cE9PWWFWR3VYZk5jczc0UlowVXNwYm96aGZQaklVVlFsYTVNcE90UHlROWs2dDdDOE1MeDZJVlZMRUxHdHdZVFlwb1NKaGFULVBtc3RIQVZJZkFNZTBBWGXSAeoBQVVfeXFMTlJJanZvbGd3amdraGlUaUotaWd2SHhYbVdITnhzc0FPdFpjbHh0R0NwYmhRa0dtNk9wbjktVnNZdjh6SkZZNmhIQ09DYUpWMERfd1AtTUZPaW1keHZCUG1UbUxMcThPbEd1MXMzdnZVWnhZcVIzY21IZ2xjU2x5VEllZDhNZm9QVThQNHF3ZGtxRnVBXzgtb09IdEp1MlBDVE9jZTJuT1FZLTF4djJDdjRWRDQxUEtLSU8xdzgxM1JxVjNiUEdvZXcta0JoaVNkX1p6Y3h3YVdVWHQyUndSVVRIdkxKVUVybEd3?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null,
+              "article": "https://www.hindustantimes.com/world-news/kuwait-responds-to-hostile-drone-and-missile-threats-as-warning-sirens-sound-nationwide-101797893272903.html"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/iran-claims-drone-attack-on-air-base-in-kuwait-used-by-us-military-12496793#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/ljvburbdy_kuwait-airbase_625x300_22_December_26.jpeg"
+            }
+          ],
+          "published": "2026-12-22T00:25:15.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.9,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/world-news/iran-claims-drone-attack-on-air-base-in-kuwait-used-by-us-military-12496793#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/ljvburbdy_kuwait-airbase_625x300_22_December_26.jpeg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Iran Claims Drone Attack On Air Base In Kuwait Used By US Military”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Iran Claims Drone Attack On Air Base In Kuwait Used By US Military",
+          "files": [
+            "data/editions/2026-12-22-breaking-0130/world/1/slide-1.jpg",
+            "data/editions/2026-12-22-breaking-0130/world/1/slide-2.jpg",
+            "data/editions/2026-12-22-breaking-0130/world/1/slide-3.jpg",
+            "data/editions/2026-12-22-breaking-0130/world/1/slide-4.jpg",
+            "data/editions/2026-12-22-breaking-0130/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-22-breaking-0130/world/1/slide-1.jpg",
+          "alts": "data/editions/2026-12-22-breaking-0130/world/1/alt.json",
+          "caption": "data/editions/2026-12-22-breaking-0130/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Iran Claims Drone Attack On Air Base In Kuwa…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Sirens sound as Kuwait comes under Iranian attack”.",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; moneycontrol: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
