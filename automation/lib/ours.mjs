@@ -34,6 +34,8 @@ export const PLAIN = new Set(['A', 'An', 'The', 'In', 'On', 'At', 'Of', 'For', '
   'Some', 'Many', 'More', 'Most', 'All', 'Both', 'Each', 'Every', 'No', 'Not', 'Now', 'Still', 'Later', 'Earlier', 'Since', 'Until',
   'If', 'Who', 'What', 'Where', 'Why', 'How', 'Which', 'Officials', 'Authorities', 'Rescuers', 'Residents', 'People']);
 
+const MONTHS = new Set(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']);
+
 const flat = s => String(s || '').normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 
 /* Everything the newsrooms said about the story, as one text. */
@@ -60,7 +62,8 @@ export function whyNotOurs(line, story) {
   if (text.length > OURS_MAX) why.push(`it is too long for one plain sentence (${text.length} characters, ${OURS_MAX} at most)`);
   if (!/[.]$/.test(text)) why.push('it does not end as a sentence does, with a full stop');
   if (/[!?]/.test(text)) why.push('it asks or exclaims; a summary states');
-  if (/[“”"]|(?:^|\s)'|'(?:\s|$)/.test(text)) why.push('it quotes somebody; a quotation is not our own words');
+  // (Not a plural's apostrophe: "families' patience", refused 2026-12-22.)
+  if (/[“”"]|(?:^|\s)'|(?<!s)'(?:\s|$)/.test(text)) why.push('it quotes somebody; a quotation is not our own words');
   if ((text.match(/[.](?=\s+[A-Z])/g) || []).length) why.push('it is more than one sentence');
   const loaded = text.match(LOADED);
   if (loaded) why.push(`“${loaded[0]}” takes a side or raises the voice`);
@@ -72,7 +75,9 @@ export function whyNotOurs(line, story) {
   // Every name in it is one they printed: a capitalised word not at the start.
   const words = text.replace(/[.,;:()]/g, ' ').split(/\s+/).filter(Boolean);
   const strayNames = [...new Set(words.map(w => w.replace(/'s$/, '')).filter(w => /^[A-Z][a-zA-Z'-]+$/.test(w) && !PLAIN.has(w)
-    && !new RegExp(`\\b${w.replace(/[-']/g, m => '\\' + m)}`, 'i').test(pool)))];
+    && !new RegExp(`\\b${w.replace(/[-']/g, m => '\\' + m)}`, 'i').test(pool)
+    // A month they wrote short: "Dec 12" is December.
+    && !(MONTHS.has(w) && new RegExp(`\\b${w.slice(0, 3)}t?\\b`).test(pool))))];
   if (strayNames.length) why.push(`${strayNames.join(', ')} ${strayNames.length === 1 ? 'is' : 'are'} not named in the story's own reports`);
   // Ours, not theirs again.
   const lower = text.toLowerCase().replace(/[.]$/, '');
@@ -127,6 +132,31 @@ export function whyNotCover(line, story) {
   if (/[.]$/.test(text)) why.push('a cover line does not end in a full stop');
   // The rest as our own line is judged, less what is about being a whole sentence.
   why.push(...whyNotOurs(`${text}.`, story).filter(w => !/^it is too (?:short|long)|newsrooms' own lines/.test(w)));
+  return why;
+}
+
+/* What is wrong with a Reel's hook (story.hook, told.mjs --hook): the first
+   thing said and the only thing on the screen for its first two or three
+   seconds. The owner, 2026-12-22: "we dont have a hook so people wont watch
+   the video". One short sentence — a plain fact that surprises, or a question
+   the Reel then answers — held to what they reported as every line of ours
+   is, and never bait: it may not promise what the story does not tell. */
+export const HOOK_LEAST = 18, HOOK_MOST = 80, HOOK_WORDS = 14;
+const BAIT = /\b(?:you won't believe|wait for it|wait till|watch till|till the end|what happened next|nobody is talking|no one is talking|here's why|this is why|you need to know|gone wrong|the truth about|mind-?blowing|insane|crazy|viral)\b/i;
+export function whyNotOpening(line, story) {
+  const text = flat(line);
+  if (!text) return ['there is no hook'];
+  const why = [], plain = s => flat(s).toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').trim();
+  if (text.length < HOOK_LEAST || text.length > HOOK_MOST) why.push(`a hook is ${HOOK_LEAST} to ${HOOK_MOST} characters (it is ${text.length})`);
+  const n = text.split(' ').length;
+  if (n > HOOK_WORDS) why.push(`it is ${n} words; ${HOOK_WORDS} at most, said in three seconds`);
+  if (!/[.?]$/.test(text)) why.push('it ends in a full stop or a question mark');
+  const bait = text.match(BAIT);
+  if (bait) why.push(`“${bait[0]}” is bait`);
+  if (plain(text) === plain(story?.display || story?.headline)) why.push('it is the headline, which is on the screen already');
+  const first = (text.match(/^[A-Z][a-z]+/) || [''])[0];
+  const said = first && (STARTERS.has(first) || new RegExp(`\\b${first.toLowerCase()}\\b`).test(storyText(story))) ? first.toLowerCase() + text.slice(first.length) : text;
+  why.push(...whyNotOurs(said.replace(/\?$/, '.'), story).filter(w => !/^it is too (?:short|long)|newsrooms' own lines/.test(w)));
   return why;
 }
 

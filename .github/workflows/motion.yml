@@ -31,9 +31,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  motion:
+  # What there is to make, once for everybody; and the covers, a minute's work.
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 25
+    outputs:
+      work: ${{ steps.plan.outputs.work }}
+      builders: ${{ steps.plan.outputs.builders }}
+      plan: ${{ steps.plan.outputs.plan }}
+      make: ${{ steps.plan.outputs.make }}
     # The voice: ElevenLabs when the owner has saved a key for it (the secret
     # ELEVENLABS_API_KEY; the owner, 2026-12-20: "improve it to eleven labs"),
     # else CosyVoice 3 (the owner's choice by ear, 2026-12-21). Only whether there is a key is read here; the key itself is
@@ -75,8 +81,32 @@ jobs:
           done
           echo "could not push" >&2
           exit 1
+
+  # Up to four builders at once (automation/motion.mjs, BUILDERS): one alone took
+  # 77 minutes over six Reels (2026-12-22). Each makes its share of the one plan
+  # and puts it in as soon as it is made.
+  motion:
+    needs: plan
+    if: needs.plan.outputs.work == 'yes'
+    strategy:
+      fail-fast: false
+      matrix:
+        builder: ${{ fromJSON(needs.plan.outputs.builders) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      DV_VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && 'eleven-daniel' || 'cosyvoice3' }}
+      DV_PLAN: ${{ needs.plan.outputs.plan }}
+      DV_SHARE: ${{ matrix.builder }}/${{ strategy.job-total }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Keep the voice between runs
-        if: steps.plan.outputs.make == 'yes'
+        if: needs.plan.outputs.make == 'yes'
         uses: actions/cache@v4
         with:
           path: |
@@ -87,12 +117,12 @@ jobs:
           restore-keys: motion-v2-
       # CosyVoice wants Python 3.10 (its pinned libraries are built for it).
       - uses: actions/setup-python@v5
-        if: steps.plan.outputs.make == 'yes'
+        if: needs.plan.outputs.make == 'yes'
         with:
           python-version: '3.10'
       - name: Make them in the ElevenLabs voice
         id: eleven
-        if: steps.plan.outputs.make == 'yes' && env.DV_VOICE != 'cosyvoice3'
+        if: needs.plan.outputs.make == 'yes' && env.DV_VOICE != 'cosyvoice3'
         continue-on-error: true
         timeout-minutes: 25
         env:
@@ -109,7 +139,7 @@ jobs:
       # say them (no credits left, the key taken back) — a Reel in CosyVoice
       # rather than none; it is made again in the ElevenLabs voice once that works.
       - name: Make them in the presenter's voice
-        if: steps.plan.outputs.make == 'yes' && (env.DV_VOICE == 'cosyvoice3' || steps.eleven.outcome == 'failure')
+        if: needs.plan.outputs.make == 'yes' && (env.DV_VOICE == 'cosyvoice3' || steps.eleven.outcome == 'failure')
         timeout-minutes: 120
         env:
           DV_SAY: python3 automation/lib/open_say.py cosyvoice3 work/voice
@@ -120,18 +150,17 @@ jobs:
           automation/voice-setup-cosy.sh
           DV_VOICE=cosyvoice3 node automation/motion.mjs --make
       - name: Put them in the newest lists
-        if: steps.plan.outputs.work == 'yes'
         run: |
           git config user.name "dailyvolex-bot"
           git config user.email "noreply@github.com"
-          for i in 1 2 3 4 5; do
+          for i in 1 2 3 4 5 6 7 8; do
             git fetch -q origin main && git reset -q --hard origin/main
             node automation/motion.mjs --attach
             git add -A data/editions
             if git diff --cached --quiet; then echo "nothing to put in"; exit 0; fi
             git commit -q -m "Moving Reel with a voice"
             if git push -q origin HEAD:main; then echo "pushed on attempt $i"; exit 0; fi
-            sleep $((i * 4))
+            sleep $((i * 3 + RANDOM % 5))
           done
           echo "could not push" >&2
           exit 1

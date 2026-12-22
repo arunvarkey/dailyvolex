@@ -10278,6 +10278,7 @@ ok('and the word above the headline follows the desk',
   ok('captions come three words or so at a time, a name or a figure never split, no word left alone',
     P.every(p => p.length <= 5) && P.some(p => p.join(' ').includes('Luigi Mangione')) && P.some(p => p.join(' ').includes('35 years'))
     && !P.some(p => p.length === 1), JSON.stringify(P));
+  const OW = await import('./lib/ours.mjs'), MB = await import('./motion.mjs');
   const story = { display: 'Ecuador floods kill 11, 12 missing amid El Nino storms', tier: 'lead', photo: { path: 'x.jpg' },
     ours: 'Floods in the western Ecuadorian towns of San Vicente and Manta killed at least 11 people and left 12 missing, emergency services said.' };
   const tl = MO.timeline(story);
@@ -10306,9 +10307,9 @@ ok('and the word above the headline follows the desk',
     (() => { const l = [...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' });
       return MO.inTurn(l).slice(0, 6).map(x => x.id).join('') === 'awsbxc' && MO.inTurn(l, { india: 6 }).slice(0, 4).map(x => x.id).join('') === 'wsxy' + '' && MO.inTurn(l).length === l.length
         && MO.inTurn(l.filter(x => x.section === 'india')).length === 7; })(), MO.inTurn([...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' })).map(x => x.id).join(''));
-  ok('the stories with a picture of their own get one, best first, five a run at most, none past the day\'s twelve; with `others`, one whose picture was taken off after them',
+  ok('the stories with a picture of their own get one, best first, eight a run at most, none past the day\'s twelve; with `others`, one whose picture was taken off after them',
     JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2","india-1"]'
-    && MO.MOST_PER_RUN === 5 && MO.MOST_PER_DAY === 12
+    && MO.MOST_PER_RUN === 8 && MO.MOST_PER_DAY === 12
     && JSON.stringify(MO.candidates(ed, { others: true }).map(c => c.post)) === '["india-3","india-2","india-1","india-5"]'
     && MO.candidates({ ...ed, sections: [sec([{ ...story, display: 'E', tier: 'lead', photo: null, noPhoto: true, movingTried: new Date().toISOString() }])] }, { others: true }).length === 0
     && MO.candidates(ed, { room: 1 }).length === 1 && MO.candidates(ed, { room: 0 }).length === 0
@@ -10316,6 +10317,24 @@ ok('and the word above the headline follows the desk',
   const made = { kind: 'video', id: 'india-1-moving', of: 'india-1', motion: { script: story.ours, headline: 'A' } };
   const one = st => ({ id: 'E1', sections: [sec([st], [made])] });
   const usedOwn = { ...made, motion: { ...made.motion, pictures: [{ url: 'https://n/own.jpg' }] } };
+  ok('a Reel with a hook opens on it: said at once, its words the screen and not captions, the report after it as it lifts; nothing counted up over it', (() => {
+    const st = { ...story, hook: 'A river took two towns in one night.', told: ['Floods hit two towns.', 'Eleven people were killed.'] };
+    const told = MO.narrationOf(st), t2 = MO.voicedTimeline(st, { parts: told.map(text => ({ text, seconds: 2.5 })), close: 1.5, pictures: 2 });
+    return told[0] === st.hook && told.length === 3 && t2.voice.lineAt < 0.2 && t2.numberAt === null
+      && t2.hook.words.map(x => x.w).join(' ') === st.hook && !t2.captions.some(c => c.at < t2.hook.until - 0.01) && t2.captions[0].words[0] === 'Floods'
+      && t2.hook.until > 2.4 && t2.hook.until < 3.2 && !MO.voicedTimeline({ ...st, hook: null }, { parts: told.slice(1).map(text => ({ text, seconds: 2.5 })) }).hook;
+  })());
+  ok('a hook is one short true sentence: not bait, not the headline again, nothing the reports do not say', (() => {
+    const st = { display: 'Ecuador floods kill 11', details: ['Floods hit the town of Manta on Dec 12, killing 11 people.'] };
+    return !OW.whyNotOpening('Eleven people were killed in one town in December.'.replace('Eleven people', 'In Manta, 11 people'), st).length
+      && OW.whyNotOpening('You won’t believe what this flood did.', st).some(w => /bait/.test(w)) && OW.whyNotOpening('Ecuador floods kill 11.', st).some(w => /headline/.test(w))
+      && OW.whyNotOpening('The flood killed 40 people in Manta.', st).some(w => /40/.test(w)) && OW.whyNotOpening('A flood came', st).length > 0
+      && !OW.whyNotOurs('Floods hit the town of Manta in December, and families’ homes were lost there.', st).length;
+  })());
+  ok('a run is shared between builders working at once, each Reel made by one of them, and a lone Reel by a lone builder', (() => {
+    const all = [...'abcdefghi'], parts = Array.from({ length: MB.buildersFor(9) }, (_, k) => MB.shareOf(all, k, MB.buildersFor(9)));
+    return parts.length === 4 && parts.flat().sort().join('') === 'abcdefghi' && parts.every(p => p.length <= 3) && MB.buildersFor(1) === 1 && MB.buildersFor(0) === 1;
+  })());
   ok('a moving Reel whose story was taken off is taken off; one whose story lost its picture keeps its Reel unless the Reel holds that picture — then it is taken off and made again from others; one whose line changed is made again; one gone out is left',
     MO.stale(one({ ...story, display: 'A', withdrawn: 'x' }))[0]?.off === true
     && MO.stale(one({ ...story, display: 'A', photo: null, noPhoto: true })).length === 0
@@ -11109,6 +11128,7 @@ ok('and the word above the headline follows the desk',
       part('when', ['On Monday, December 21, around 1:30 p.m., in Sangam Vihar in south Delhi.']),
       part('why', ['The cause is not yet known, but a preliminary probe suggested brake failure.'], ['brake failure suspected']),
       part('now', ['Police are investigating the crash, and the injured are being treated in hospital.'])],
+    form: X.FIVE_FORM,
     date: '2026-12-21', time: 'around 1:30 p.m.', place: { map: 'india', id: 'dl', name: 'Delhi', pin: 'Sangam Vihar' }, count: null,
   };
   const maps = { india: { dl: 'Delhi', jk: 'Jammu and Kashmir' }, world: {} };
@@ -11116,12 +11136,12 @@ ok('and the word above the headline follows the desk',
   const strayFigure = X.whyNotFive({ ...good, parts: good.parts.map(p => p.w === 'who' ? { ...p, chips: [{ text: 'Route No. 441' }] } : p) }, story, { reports, on: '2026-12-21', maps });
   const strayName = X.whyNotFive({ ...good, parts: good.parts.map(p => p.w === 'why' ? { ...p, say: ['Officials told Reuters the brakes had failed on the route.'] } : p) }, story, { reports, on: '2026-12-21', maps });
   const order = X.whyNotFive({ ...good, parts: [...good.parts].reverse() }, story, { reports, on: '2026-12-21', maps });
-  const noQuestion = X.whyNotFive({ ...good, hook: 'A city bus crashed into people at a Delhi red light.' }, story, { reports, on: '2026-12-21', maps });
+  const noQuestion = X.whyNotFive({ ...good, hook: 'A city bus crashed into people at a red light in Delhi and nobody there had any time at all' }, story, { reports, on: '2026-12-21', maps });
   const disputed = X.whyNotFive({ ...good, place: { map: 'india', id: 'jk', name: 'Jammu and Kashmir' } }, { ...story, details: [...story.details, 'It was in Jammu and Kashmir.'] }, { reports, on: '2026-12-21', maps });
   const old = X.whyNotFive({ ...good, date: '2026-11-01' }, story, { reports, on: '2026-12-21', maps });
-  ok('a 5 Ws is held to the reports: a figure or a name they lack, the parts out of order, a hook that is not a question, a disputed border, an old day — and a good one passes',
+  ok('a 5 Ws is held to the reports: a figure or a name they lack, the parts out of order, a hook too long to say in three seconds, a disputed border, an old day — and a good one passes',
     !clean.length && strayFigure.some(w => /441/.test(w)) && strayName.some(w => /Reuters/.test(w)) && order.some(w => /in that order/.test(w))
-    && noQuestion.some(w => /question mark/.test(w)) && disputed.some(w => /disputed/.test(w)) && old.some(w => /history/.test(w)),
+    && noQuestion.some(w => /14 at most/.test(w)) && noQuestion.some(w => /full stop or a question mark/.test(w)) && disputed.some(w => /disputed/.test(w)) && old.some(w => /history/.test(w)),
     JSON.stringify({ clean, strayFigure, strayName }));
   // The lines said and when: every part opens on its question, and the labels land when their words are said.
   const lines = X.linesOf(good);
@@ -11129,8 +11149,9 @@ ok('and the word above the headline follows the desk',
   const tl = X.explainTimeline(good, secs, []);
   const who = tl.parts.find(p => p.w === 'who'), what = tl.parts.find(p => p.w === 'what');
   const killed = tl.chips.find(c => /killed/.test(c.text));
-  ok('the voice asks each question before its answer, and a part ends where the next begins; a label lands when its words are said',
-    lines[0].text === good.hook && lines[2].text.startsWith('Who? ') && lines[lines.length - 1].text === X.CLOSE
+  ok('the voice opens on the hook at once and tells the story straight through, the questions left on the paper; a part ends where the next begins; a label lands when its words are said',
+    lines[0].text === good.hook && lines[1].text === good.parts[0].say[0] && !lines.some(l => /^(?:Who|What happened|When and where|Why|And now)\?/.test(l.text)) && lines[lines.length - 1].text === X.CLOSE
+    && tl.voice[0] < 0.2 && tl.total < 60
     && who.end === what.at && tl.parts[0].w === 'intro' && tl.parts[tl.parts.length - 1].w === 'end'
     && killed.at >= what.at && killed.at < what.end && tl.captions.every((c, i) => !i || c.at >= tl.captions[i - 1].at)
     && Math.abs(tl.total - (tl.voice[tl.voice.length - 1] + secs[secs.length - 1] + X.END_HOLD)) < 0.01,
@@ -11141,13 +11162,14 @@ ok('and the word above the headline follows the desk',
     && X.iconFor('at least eight killed') === null && X.iconFor('Supreme Court ruling') === 'gavel' && X.iconFor('15 demands') === 'megaphone',
     JSON.stringify([X.clockOf('around 1:30 p.m.'), X.dayWords('2026-12-21')]));
   // A 5 Ws beside its story: made, made again when its script changes, taken off with its story; one gone out is left.
-  ok('a 5 Ws map puts no dot where we do not know the place, and one made with a dot is made again', (() => {
+  ok('a 5 Ws map puts no dot where we do not know the place; one made in an older form is made again, and one written for it taken off', (() => {
     const page = readFileSync(join(TEST_ROOT, 'automation/explain-frame.html'), 'utf8');
     const e = five => ({ id: 'E', sections: [{ id: 'india', stories: [{ headline: 'H', fivew: five }],
       posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }, { id: 'india-1-5w', kind: 'video', of: 'india-1', explain: { script: X.scriptOfFive(five), voice: 'v', form: 1 } }] }] });
-    const again = five => X.fiveStale(e(five), { voice: 'v' }).length;
+    const again = five => X.fiveStale(e(five), { voice: 'v' })[0];
     return !/pinOf|\.arc\(px/.test(page) && page.includes("[S.place.pin, S.place.name].filter(Boolean).join(', ')")
-      && again(good) === 1 && again({ ...good, place: null }) === 0;
+      && again(good)?.again === true && again({ ...good, form: undefined })?.off === true
+      && !X.fiveCandidates({ sections: [{ id: 'india', stories: [{ headline: 'H', fivew: { ...good, form: 2 } }], posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }] }] }).length;
   })());
   const ed = (fivew, extra = {}) => ({ id: '2026-12-21-evening', sections: [{ id: 'india', stories: [{ headline: 'H', fivew, ...extra }],
     posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }, { id: 'india-1-5w', kind: 'video', of: 'india-1', explain: { script: X.scriptOfFive(good), voice: 'v', form: X.FIVE_FORM } }] }] });

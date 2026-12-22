@@ -225,8 +225,15 @@ export async function plan(now = Date.now()) {
     for (const c of inTurn(list, made, FIVE_SHARE).slice(0, Math.max(0, FIVE_PER_DAY - sum(made))))
       fives.push({ edition: c.edition, post: c.post, kind: 'five' });
   }
-  return { off, make: [...make.slice(0, MOST_PER_RUN), ...fives.slice(0, 2)] };
+  return { off, make: [...make.slice(0, MOST_PER_RUN), ...fives.slice(0, FIVE_PER_RUN)] };
 }
+const FIVE_PER_RUN = 3;
+/* The run's Reels are shared between builders working at once: one had made
+   them all, one after another, and six took 77 minutes (2026-12-22). A share
+   is every nth of the plan, so each has a breaking or lead story first. */
+export const BUILDERS = 4;
+export const buildersFor = n => Math.min(BUILDERS, Math.max(1, Math.ceil(n / 2)));
+export const shareOf = (make, k, n) => make.filter((_, i) => i % n === k);
 
 /* ---- the pictures ---- */
 
@@ -513,6 +520,34 @@ async function hearAll(todo) {
   try { return JSON.parse(r.stdout.trim().split('\n').pop()); } catch { return null; }
 }
 
+/* Every Reel's lines said, and listened to. One with a line not heard as
+   written is said again whole, in another take, and the better take kept: a
+   line said again by itself comes back in another tone than its neighbours,
+   and a second take is not always the better (2026-12-22). `reels` is
+   [{ r, texts, outs }]; `also` the lines beside them (an opener, the
+   sign-off). r.heard is how much of it a listener heard as written. */
+async function sayWell(reels, also = null) {
+  const lines = also || reels.flatMap(x => x.texts.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: x.outs[i] })));
+  const secs = await sayAll(lines), heard = await hearAll(lines);
+  if (!heard) return { secs, heard };
+  const shares = (x, outs, s, h) => x.texts.map((t, i) => alignWords(pieces(t).flat(), h?.[outs[i]], s[outs[i]]).heardShare);
+  const mean = a => a.reduce((n, v) => n + v, 0) / Math.max(1, a.length), good = a => Math.min(...a) + mean(a);
+  for (const x of reels) { x.first = shares(x, x.outs, secs, heard); x.r.heard = mean(x.first); }
+  const again = reels.filter(x => x.first.some(v => v < HEARD_ENOUGH));
+  if (!again.length) return { secs, heard };
+  say(`  said again in another take, a line not heard as written: ${again.map(x => x.r.post.id).join(', ')}`);
+  const second = out => out.replace(/-p(\d+)\.wav$/, '-take2-p$1.wav');
+  const redo = again.flatMap(x => x.texts.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: second(x.outs[i]) })));
+  const secs2 = await sayAll(redo, { CB_SEED: '11' }), heard2 = (await hearAll(redo)) || {};
+  for (const x of again) {
+    const outs2 = x.outs.map(second), now = shares(x, outs2, secs2, heard2);
+    if (good(now) <= good(x.first)) { say(`  ${x.r.post.id}: the first take was the better`); continue; }
+    for (const [i, out] of x.outs.entries()) { await copyFile(outs2[i], out); secs[out] = secs2[outs2[i]]; heard[out] = heard2[outs2[i]]; }
+    x.r.heard = mean(now);
+  }
+  return { secs, heard };
+}
+
 /* ---- the film ---- */
 
 /* Draw a Reel: its frames, and under them a soundtrack — the one handed over
@@ -604,7 +639,8 @@ async function makeAll(jobs, outDir) {
     if (!pics.length) { say(`  ${j.post}: no picture to move`); TRIED.push({ edition: j.edition, post: j.post }); continue; }
     const view = { ...at.story, ours: told.join(' '), line: at.story.ours };
     ready.push({ ...j, ...at, edition, key, pics, view,
-      open: edition.kind === 'breaking' ? join(WORK, `${key}-open.wav`) : null,
+      // A hook is a better opening than being told that it is breaking news; the strap says so.
+      open: edition.kind === 'breaking' && !at.story.hook ? join(WORK, `${key}-open.wav`) : null,
       told, parts: told.map((_, i) => join(WORK, `${key}-p${i}.wav`)) });
   }
   if (!ready.length) return [];
@@ -614,21 +650,10 @@ async function makeAll(jobs, outDir) {
     ...(r.open ? [{ text: OPENER, voice: VOICE, out: r.open }] : []),
     ...r.told.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: r.parts[i] }))]),
     { text: SIGN_OFF, voice: VOICE, out: close }];
-  const secs = await sayAll(lines);
   /* Listened to (the owner, 2026-12-20: "i want improvement in everything"):
      the captions are put on the words as they are said, and a Reel whose
-     voice garbled or cut short a line is said again, once, in another take. */
-  const heard = await hearAll(lines);
-  const share = (r, i) => alignWords(pieces(r.told[i]).flat(), heard?.[r.parts[i]], secs[r.parts[i]]).heardShare;
-  if (heard) {
-    const again = ready.filter(r => r.told.some((_, i) => share(r, i) < HEARD_ENOUGH));
-    if (again.length) {
-      say(`  said again in another take, a line not heard as written: ${again.map(r => r.post.id).join(', ')}`);
-      const redo = lines.filter(x => again.some(r => r.parts.includes(x.out) || x.out === r.open));
-      Object.assign(secs, await sayAll(redo, { CB_SEED: '11' }));
-      Object.assign(heard, (await hearAll(redo)) || {});
-    }
-  }
+     voice garbled or cut short a line is said again (sayWell). */
+  const { secs, heard } = await sayWell(ready.map(r => ({ r, texts: r.told, outs: r.parts })), lines);
   const made = [];
   let look = await lastLook();
   const { server, port } = await serve(ROOT);
@@ -659,7 +684,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, form: FORM, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
+                    voice: VOICE, form: FORM, hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
@@ -696,23 +721,12 @@ async function makeFive(jobs, outDir) {
       try { pics = (await picturesFor(edition, at.story, at.post, key, { told: lines.map(l => l.text), desk: at.section.id })).filter(p => !p.clip).slice(0, FIVE_PICTURES); }
       catch (e) { say(`  ${j.post}: its pictures could not be had (${e.message}); on paper alone`); }
     }
-    ready.push({ ...j, ...at, edition, key, five, lines, pics, outs: lines.map((_, i) => join(WORK, `${key}-l${i}.wav`)) });
+    // Named as a news Reel's sentences are ("-p3.wav"), so the voice reads them whole, in
+    // one breath after another (chatterbox_say.py, reel_of): "-l3.wav" was each by itself.
+    ready.push({ ...j, ...at, edition, key, five, lines, pics, outs: lines.map((_, i) => join(WORK, `${key}-p${i}.wav`)) });
   }
   if (!ready.length) return [];
-  const todo = ready.flatMap(r => r.lines.map((l, i) => ({ text: forSpeech(l.text), voice: VOICE, out: r.outs[i] })));
-  const secs = await sayAll(todo);
-  const heard = await hearAll(todo);
-  if (heard) {
-    const again = todo.filter((x, k) => {
-      const r = ready.find(y => y.outs.includes(x.out)), i = r.outs.indexOf(x.out);
-      return alignWords(pieces(r.lines[i].text).flat(), heard[x.out], secs[x.out]).heardShare < HEARD_ENOUGH;
-    });
-    if (again.length) {
-      say(`  said again in another take, ${again.length} line(s) not heard as written`);
-      Object.assign(secs, await sayAll(again, { CB_SEED: '11' }));
-      Object.assign(heard, (await hearAll(again)) || {});
-    }
-  }
+  const { secs, heard } = await sayWell(ready.map(r => ({ r, texts: r.lines.map(l => l.text), outs: r.outs })));
   const made = [];
   const { server, port } = await serve(ROOT);
   const chrome = await launchChrome({ port: 9362 });
@@ -730,11 +744,11 @@ async function makeFive(jobs, outDir) {
         await mkdir(dir.root, { recursive: true });
         const film = dir.film.replace(/moving\.mp4$/, 'moving-5w.mp4'), cover = dir.cover.replace(/moving-cover\.jpg$/, 'moving-5w-cover.jpg');
         const face = await coverFor(chrome, port, { story: { ...r.story, fivew: r.five }, five: true, desk: r.section.label, pics: r.pics });
-        const seconds = await draw(chrome, port, spec, film, cover, { audio, page: 'explain-frame.html', coverAt: Math.min(2.2, tl.voice[1] || 2.2), first: face.bytes });
+        const seconds = await draw(chrome, port, spec, film, cover, { audio, page: 'explain-frame.html', coverAt: 1, first: face.bytes });
         made.push({ coverKey: face.key,
           kind: 'five', edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film, cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
-          explain: { script: scriptOfFive(r.five), voice: VOICE, form: FIVE_FORM, mood, music: `news bed, ${variant}`, hook: r.five.hook,
+          explain: { script: scriptOfFive(r.five), voice: VOICE, form: FIVE_FORM, heard: r.heard ?? null, mood, music: `news bed, ${variant}`, hook: r.five.hook,
                      narration: r.lines.map(l => l.text).join(' '),
                      pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}) })) },
         });
@@ -997,12 +1011,15 @@ export async function main() {
     say(JSON.stringify(p, null, 1));
     const out = process.env.GITHUB_OUTPUT;
     const covers = (await coversWanted(now)).length;
-    if (out) appendFileSync(out, `covers=${covers ? 'yes' : 'no'}\nmake=${p.make.length ? 'yes' : 'no'}\nwork=${p.make.length || p.off.length ? 'yes' : 'no'}\n`);
+    if (out) appendFileSync(out, `covers=${covers ? 'yes' : 'no'}\nbuilders=${JSON.stringify(Array.from({ length: buildersFor(p.make.length) }, (_, i) => i))}\nplan=${JSON.stringify(p)}\nmake=${p.make.length ? 'yes' : 'no'}\nwork=${p.make.length || p.off.length ? 'yes' : 'no'}\n`);
     return;
   }
   if (flag('make')) {
-    const p = await plan(now);
-    say(`${p.make.length} moving Reel(s) to make, ${p.off.length} to take off`);
+    // One plan for every builder (motion.yml), or its own where it works alone.
+    const p = process.env.DV_PLAN ? JSON.parse(process.env.DV_PLAN) : await plan(now);
+    const [k, n] = String(process.env.DV_SHARE || '0/1').split('/').map(Number);
+    p.make = shareOf(p.make, k, n);
+    say(`${p.make.length} moving Reel(s) to make here, ${p.off.length} to take off`);
     const out = r => ({ root: join(WORK, 'out', r.key), film: join(WORK, 'out', r.key, 'moving.mp4'), cover: join(WORK, 'out', r.key, 'moving-cover.jpg') });
     const made = [...await makeAll(p.make.filter(j => j.kind !== 'five'), out), ...await makeFive(p.make.filter(j => j.kind === 'five'), out)];
     await writeFile(MADE, JSON.stringify({ made, tried: TRIED }, null, 1));

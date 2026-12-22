@@ -156,29 +156,26 @@ function drawTop(t) {
 
 const tagOpt = size => ({ font: `800 ${size}px ${SERIF}`, size, bg: YELLOW, padX: 26, padY: 14, rot: -2 });
 
+/* The hook: the question or the fact, as big as the paper holds, from the
+   first frame, and the story's picture under it. Nothing before it — it had
+   been the date, then a list of the five questions. */
 function drawIntro(t) {
-  const p = TL.parts.find(x => x.w === 'intro'), end = p.end, b = TL.introB;
-  // First: the day, the question, the picture.
-  const first = t < b + 0.3;
-  if (first) {
-    label(S.dayWords, PAD, 232, { font: `700 42px ${SERIF}`, size: 42, rot: -1.6 }, life(t, 0.15, b));
-    const pic = S.slots.intro != null && IMGS.length, hs = pic ? 78 : 96;
-    const hf = `700 ${hs}px ${SERIF}`, lines = wrap(S.hook, hf, W - 2 * PAD - 52);
-    let y = pic ? 360 : Math.max(380, 760 - lines.length * (hs * 1.1 + 40) / 2);
-    lines.forEach((l, i) => {
-      const box = label(l, PAD + (i % 2 ? 18 : 0), y, { font: hf, size: hs, lh: hs * 1.1, rot: TURN[i] * 0.5, padY: 12 }, life(t, 0.4 + 0.14 * i, b));
-      y += (box ? box.h : hs * 1.4) + 18;
-    });
-    if (IMGS[S.slots.intro] != null && IMGS.length) {
-      const ph = Math.min(560, CONTENT_BOTTOM - y - 40);
-      if (ph > 300) photo(IMGS[S.slots.intro], 100, y + 34, W - 200, ph, life(t, 0.9, b), -1.4, 1 + 0.06 * clamp(t / Math.max(1, b)), S.files[S.slots.intro] ? 'FILE' : '');
-    }
+  const end = TL.parts.find(x => x.w === 'intro').end;
+  const pic = S.slots.intro != null && IMGS.length;
+  let hs = pic ? 104 : 128, hf, lines;
+  for (;; hs -= 4) {
+    hf = `800 ${hs}px ${SERIF}`; lines = wrap(S.hook, hf, W - 2 * PAD - 52);
+    if (hs <= 72 || lines.length * (hs * 1.1 + 42) <= (pic ? 620 : 980)) break;
   }
-  // Then the five questions, one under another, as the voice says it will take them one at a time.
-  const qs = ['WHO?', 'WHAT?', 'WHEN?', 'WHERE?', 'WHY?'];
-  qs.forEach((q, i) => {
-    label(q, i % 2 ? 420 : 130, 330 + i * 170, { ...tagOpt(76), bg: CARD, rot: TURN[i + 2] }, life(t, b + 0.1 + i * 0.22, end));
+  let y = pic ? 230 : Math.max(250, 730 - lines.length * (hs * 1.1 + 42) / 2);
+  lines.forEach((l, i) => {
+    const box = label(l, PAD + (i % 2 ? 18 : 0), y, { font: hf, size: hs, lh: hs * 1.1, rot: TURN[i] * 0.5, padY: 12, bg: i === lines.length - 1 ? YELLOW : CARD }, life(t, 0.02 + 0.09 * i, end));
+    y += (box ? box.h : hs * 1.4) + 18;
   });
+  if (pic) {
+    const ph = Math.min(600, 1480 - y - 40);
+    if (ph > 280) photo(IMGS[S.slots.intro], 90, y + 30, W - 180, ph, life(t, 0.12, end), -1.4, 1 + 0.08 * clamp(t / Math.max(1, end)), S.files[S.slots.intro] ? 'FILE' : '');
+  }
 }
 
 /* A column of labels from `y`, each landing when its words are said. With
@@ -335,9 +332,9 @@ function drawWhen(t, part) {
 
 function drawEnd(t, part) {
   ['WHO', 'WHAT', 'WHEN', 'WHERE', 'WHY'].forEach((q, i) => {
-    label(`${q} ✓`, i % 2 ? 380 : 150, 300 + i * 150, { ...tagOpt(64), bg: CARD, rot: TURN[i + 1] }, life(t, part.at + 0.1 + i * 0.16, null));
+    label(`${q} ✓`, i % 2 ? 380 : 150, 300 + i * 150, { ...tagOpt(64), bg: CARD, rot: TURN[i + 1] }, life(t, part.at + 0.05 + i * 0.08, null));
   });
-  const k = easeOut((t - part.at - 1.0) / 0.5);
+  const k = easeOut((t - part.at - 0.45) / 0.4);
   if (k > 0) {
     ctx.save(); ctx.globalAlpha = k; ctx.textAlign = 'center';
     ctx.font = `700 120px ${SERIF}`;
@@ -356,7 +353,8 @@ function drawCaption(t) {
   const cs = TL.captions;
   let c = null;
   for (const x of cs) if (t >= x.at) c = x;
-  if (!c) return;
+  // The hook is on the paper already, large.
+  if (!c || c.part === 'intro') return;
   const k = cs.indexOf(c), next = cs[k + 1] ? cs[k + 1].at : TL.total;
   if (t >= next || t - c.at > 6) return;
   // A word wider than the page is drawn smaller, whole.

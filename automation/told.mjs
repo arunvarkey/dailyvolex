@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find, whyNot, stamp } from './lib/revise.mjs';
-import { whyNotTold, whyNotCover } from './lib/ours.mjs';
+import { whyNotTold, whyNotCover, whyNotOpening } from './lib/ours.mjs';
 import { readJson } from './lib/store.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,8 +31,8 @@ export const sentencesOf = text => String(text || '').replace(/\s+/g, ' ').trim(
   .split(/(?<![A-Z]\.[A-Z]\.)(?<!\b(?:Mr|Mrs|Ms|Dr|St|No|Mt|Jr|Sr)\.)(?<!(?:^|\s)[A-Z]\.)(?<=[^\s.][.])\s+(?=[A-Z0-9“"'‘])/).map(s => s.trim()).filter(Boolean);
 
 async function main() {
-  const id = arg('edition'), postId = arg('post'), say = arg('say'), cover = arg('cover'), clear = has('clear');
-  if (!id || !postId || (!say && !cover && !clear)) throw new Error('usage: told.mjs --edition <id> --post <id> (--say "…" | --clear)');
+  const id = arg('edition'), postId = arg('post'), say = arg('say'), cover = arg('cover'), hook = arg('hook'), clear = has('clear');
+  if (!id || !postId || (!say && !cover && !hook && !clear)) throw new Error('usage: told.mjs --edition <id> --post <id> (--say "…" --hook "…" --cover "…" | --clear)');
   const edition = await load(ROOT, id);
   const held = (await readJson(join(ROOT, 'data/held.json'), { held: [] })).held || [];
   const posted = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
@@ -45,7 +45,12 @@ async function main() {
     if (why.length) throw new Error(`the cover line is not set on ${postId}: ${why.join('; ')}`);
     story.coverLine = cover.replace(/\s+/g, ' ').trim();
   }
-  if (clear) { delete story.told; delete story.coverLine; }
+  if (hook) {
+    const why = whyNotOpening(hook, story);
+    if (why.length) throw new Error(`the hook is not set on ${postId}: ${why.join('; ')}`);
+    story.hook = hook.replace(/\s+/g, ' ').trim();
+  }
+  if (clear) { delete story.told; delete story.coverLine; delete story.hook; }
   else if (say) {
     const told = sentencesOf(say);
     const why = whyNotTold(told, story);
@@ -57,6 +62,7 @@ async function main() {
   const wrong = validate(await load(ROOT, id));
   if (wrong.length) throw new Error(`the edition is not fit to offer after the change: ${wrong.join('; ')}`);
   if (cover) console.log(`${postId}: on its cover, “${story.coverLine}”`);
+  if (hook) console.log(`${postId}: opens on “${story.hook}”`);
   if (say || clear) console.log(clear ? `${postId}: our telling is taken off` : `${postId}: ${story.told.length} sentences, ${story.told.join(' ').split(/\s+/).length} words`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(err => { console.error(`told: ${err.message}`); process.exit(1); });

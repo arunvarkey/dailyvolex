@@ -34,7 +34,7 @@ export const END_BEATS = 4;            // "Send this to someone · Follow"
 // The owner, 2026-12-20: "make reels from now on" (and 2026-12-15, "make 10 reels everyday"):
 // ten a day, every story read with its own line and photograph, the biggest first.
 // The owner, 2026-12-22: "Need to make more reels" — sixteen a day, five a run (was ten and four).
-export const MOST_PER_RUN = 5;         // a run of the Moving Reels job
+export const MOST_PER_RUN = 8;         // a run of the Moving Reels job
 /* Twice what is posted (timing.mjs, SIX), so that the owner chooses — and in
    the day's own shares: made in list order, India's desk came first and took
    the run, and of 23 Reels posted in a week 12 were India's and 6 the world's
@@ -188,7 +188,8 @@ export function narrationOf(story) {
      have a narrative style"): our own telling, written when the story is
      read (automation/told.mjs; lib/ours.mjs, whyNotTold, holds it to what
      the newsrooms reported). Where there is none, the lines as before. */
-  if (Array.isArray(story?.told) && story.told.length && story?.ours) return story.told.map(t => String(t).trim()).filter(Boolean);
+  // The hook first (story.hook, told.mjs --hook): said, and alone on the screen while it is.
+  if (Array.isArray(story?.told) && story.told.length && story?.ours) return [story.hook, ...story.told].map(t => String(t || '').trim()).filter(Boolean);
   const ours = scriptOf(story);
   if (!ours) return [];
   const words = t => String(t || '').toLowerCase().match(/[\p{L}\p{N}']+/gu) || [];
@@ -259,12 +260,14 @@ export function timeline(story) {
    (`open` 0 when there is none). Pure. */
 export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
-export const SIGN_OFF = "That's the latest. Follow Daily Volex for more.";
-export const FORM = 9;                  // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
+export const SIGN_OFF = 'Follow Daily Volex for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in
+export const HOOK_AT = 0.12, HOOK_REST = 0.2;             // a Reel with a hook speaks at once
+export const FORM = 10;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
 export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1 }) {
-  const nums = hookOf(story);
-  const hookEnd = nums.length ? 2.4 : 1.8;
-  const lineAt = r3(open ? VOICE_AT + open + GAP : VOICE_AT);
+  const hooked = !!story?.hook && !!parts && parts.length > 1;
+  const nums = hooked ? [] : hookOf(story);
+  let hookEnd = nums.length ? 2.4 : 1.8;
+  const lineAt = r3(open ? VOICE_AT + open + GAP : hooked ? HOOK_AT : VOICE_AT);
   // Each sentence said by itself, a breath between; its captions share out its own time.
   const said = parts && parts.length ? parts : [{ text: scriptOf(story), seconds: line }];
   const captions = [], partsAt = [];
@@ -295,12 +298,21 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
     }
     t += part.seconds;
   });
+  /* The hook's own words are the screen while it is said (motion-frame.html,
+     drawHook), so they are not captions as well. */
+  let hook = null;
+  if (hooked) {
+    const mine = pieces(said[0].text).length, caps = captions.splice(0, mine);
+    hookEnd = r3(partsAt[0] + said[0].seconds + HOOK_REST);
+    hook = { until: hookEnd, words: caps.flatMap(c => c.words.map((w, i) => ({ w, at: r3(c.at + i * c.step) }))) };
+  }
   const endAt = r3(Math.max(hookEnd + 1, t + TAIL));
   const closeAt = r3(endAt + 0.3);
   const tl = {
     beat: BEAT, numberAt: nums.length ? LEAD : null, countEnd: nums.length ? LEAD + 0.7 : null, hookEnd, captions,
     endAt, total: r3(Math.max(endAt + END_SECONDS, closeAt + close + 0.8)),
     voice: { openAt: open ? VOICE_AT : null, lineAt, partsAt, closeAt: close ? closeAt : null },
+    ...(hook ? { hook } : {}),
   };
   tl.cuts = shotPlan(tl, pictures);
   tl.shots = tl.cuts.map(c => c.at);
@@ -548,7 +560,8 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
         || (p.motion.pictures || []).some(x => passedOver(story, x.url, x.pageUrl))
         || (voice && p.motion.voice !== voice && String(story.ours || '').trim())
         || (sound && p.motion.voice && !String(p.motion.music || '').startsWith(sound))
-        || (form && p.motion.voice && (p.motion.form || 1) !== form)
+        // (One made before hooks, whose story has none written, stands as it is.)
+        || (form && p.motion.voice && (p.motion.form || 1) !== form && !(p.motion.form === 9 && !story.hook))
         || (p.motion.narration != null && p.motion.narration !== narrationOf(story).join(' ')))
         out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
     }

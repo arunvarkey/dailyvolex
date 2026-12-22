@@ -312,26 +312,29 @@ ok('moving Reels are made by their own job, started by a push that changes a lis
     && doc.concurrency?.group === 'dailyvolex-motion' && doc.concurrency['cancel-in-progress'] === false;
 })());
 ok('the job plans first, and fetches a voice only when there is a Reel to make', (() => {
-  const steps = docs['motion.yml']?.jobs?.motion?.steps || [];
-  const plan = steps.findIndex(x => /motion\.mjs --plan/.test(x.run || ''));
+  const doc = docs['motion.yml'], steps = doc?.jobs?.motion?.steps || [];
+  const plan = (doc?.jobs?.plan?.steps || []).some(x => /motion\.mjs --plan/.test(x.run || '')) && doc.jobs.motion.needs === 'plan';
   const makes = steps.filter(x => /motion\.mjs --make/.test(x.run || ''));
   const onyx = makes.find(x => /voice-setup(-cosy)?\.sh/.test(x.run || '')), eleven = makes.find(x => /eleven_say/.test(x.env?.DV_SAY || ''));
-  return plan >= 0 && makes.length === 2 && !!onyx && !!eleven
-    && makes.every(x => steps.indexOf(x) > plan && String(x.if || '').startsWith("steps.plan.outputs.make == 'yes'") && x.env?.DV_SAY && x.env?.DV_NET === '1')
+  return plan && makes.length === 2 && !!onyx && !!eleven
+    // Several builders at once, on the one plan, each its own share.
+    && /fromJSON\(needs\.plan\.outputs\.builders\)/.test(doc.jobs.motion.strategy?.matrix?.builder || '') && doc.jobs.motion.strategy['fail-fast'] === false
+    && doc.jobs.motion.env?.DV_PLAN === '${{ needs.plan.outputs.plan }}' && doc.jobs.motion.env?.DV_SHARE === '${{ matrix.builder }}/${{ strategy.job-total }}'
+    && makes.every(x => String(x.if || '').startsWith("needs.plan.outputs.make == 'yes'") && x.env?.DV_SAY && x.env?.DV_NET === '1')
     // The open voice when there is no ElevenLabs key, or when ElevenLabs could not say them: a Reel rather than none.
     // Since 2026-12-21 it is CosyVoice 3 ("cosyvoice sounds better use it").
     && /env\.DV_VOICE == 'cosyvoice3'/.test(onyx.if) && /open_say\.py cosyvoice3/.test(onyx.env.DV_SAY) && /steps\.eleven\.outcome == 'failure'/.test(onyx.if)
     && eleven.id === 'eleven' && eleven['continue-on-error'] === true && steps.indexOf(eleven) < steps.indexOf(onyx);
 })());
 ok('each Reel is put into the newest copy of its list: main fetched again just before, every time it tries', (() => {
-  const steps = docs['motion.yml']?.jobs?.motion?.steps || [];
+  const steps = ['plan', 'motion'].flatMap(j => docs['motion.yml']?.jobs?.[j]?.steps || []);
   const safe = (cmd, says) => { const st = steps.find(x => cmd.test(x.run || '')), run = st?.run || '';
     return !!st && /for i in/.test(run) && run.indexOf('git reset -q --hard origin/main') < run.search(cmd)
       && run.indexOf('git fetch') < run.indexOf('git reset') && says.test(run) && !/--force|-f\b/.test(run); };
   return safe(/motion\.mjs --attach\s/, /git commit -q -m "Moving Reel/) && safe(/motion\.mjs --attach-covers/, /git commit -q -m "Covers/);
 })());
 ok('the covers are drawn before the voices are fetched, and cannot stop a Reel being made', (() => {
-  const steps = docs['motion.yml']?.jobs?.motion?.steps || [];
+  const steps = ['plan', 'motion'].flatMap(j => docs['motion.yml']?.jobs?.[j]?.steps || []);
   const at = f => steps.findIndex(f), c = at(x => /motion\.mjs --covers/.test(x.run || ''));
   return c > at(x => /motion\.mjs --plan/.test(x.run || '')) && c < at(x => /motion\.mjs --make/.test(x.run || ''))
     && steps[c]['continue-on-error'] === true && steps[c].if === "steps.plan.outputs.covers == 'yes'" && !steps[c].env;

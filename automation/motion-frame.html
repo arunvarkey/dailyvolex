@@ -242,7 +242,7 @@ function fmt(target, p) {
    before it if they say how much, the figure counting up, what it counts. */
 function drawNumber(t) {
   const nums = S.numbers || [];
-  if (!nums.length || t < TL.numberAt || t > TL.hookEnd) return;
+  if (!nums.length || TL.numberAt == null || t < TL.numberAt || t > TL.hookEnd) return;
   const inP = back((t - TL.numberAt) / 0.35), outP = easeOut((TL.hookEnd - t) / 0.2);
   const count = easeOut((t - TL.numberAt) / (TL.countEnd - TL.numberAt));
   ctx.save();
@@ -409,8 +409,59 @@ function drawWhere(t) {
 
 function draw(t) {
   ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
-  drawPhoto(t); drawWhere(t); drawHead(t); drawNumber(t); drawCaption(t); drawEnd(t);
+  // Under the hook there is nothing to see: the Reel begins as it lifts.
+  if (TL.hook && t < TL.hook.until) { drawHook(t); return; }
+  drawPhoto(t); drawWhere(t); drawHead(t); drawNumber(t); drawCaption(t); drawEnd(t); drawHook(t);
 }
+
+/* The hook: the first two or three seconds, one short sentence as big as the
+   screen will hold, over the story's own picture, each word lit as it is said
+   (the owner, 2026-12-22: "we dont have a hook so people wont watch the
+   video"). Then it lifts away and the report is under it. */
+const NIGHT = '#14110D', LIT = '#F7C948';
+function drawHook(t) {
+  const h = TL.hook;
+  if (!h || !HOOKED || t >= h.until + 0.35) return;
+  const up = easeIO((t - h.until) / 0.35), PH = 1180;
+  ctx.save(); ctx.translate(0, -H * up);
+  ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H);
+  const f = TL.cuts ? framing({ ...TL.cuts[0], move: 'wide' }, 0, t) : { img: IMGS[0] };
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, PH); ctx.clip();
+  cover(f.img, 0, 0, W, PH, 1.2 - 0.14 * easeOut(t / Math.max(1.5, h.until)), 0.5, S.focusY ?? 0.42);
+  ctx.restore();
+  let g = ctx.createLinearGradient(0, 520, 0, PH);
+  g.addColorStop(0, 'rgba(20,17,13,0)'); g.addColorStop(0.55, 'rgba(20,17,13,0.72)'); g.addColorStop(1, NIGHT);
+  ctx.fillStyle = g; ctx.fillRect(0, 520, W, PH - 519);
+  g = ctx.createLinearGradient(0, 0, 0, 260);
+  g.addColorStop(0, 'rgba(20,17,13,0.6)'); g.addColorStop(1, 'rgba(20,17,13,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 260);
+  // The name, small, clear of Instagram's own row; the desk over the words.
+  ctx.font = `700 52px ${SERIF}`;
+  ctx.fillStyle = '#FFFFFF'; ctx.fillText('Daily', PAD, 190);
+  const dw = ctx.measureText('Daily').width;
+  ctx.fillStyle = '#F2B49B'; ctx.fillText('Volex', PAD + dw, 190);
+  const { font, size, lines, lh } = HOOKED, bh = lines.length * size * lh, y0 = 1480 - bh;
+  ctx.font = /^BREAKING/.test(S.desk) ? `800 34px ${SANS}` : `600 32px ${MONO}`;
+  const tw = ctx.measureText(S.desk).width + 36;
+  ctx.fillStyle = RUST; round(PAD, y0 - 86, tw, 56, 8); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.fillText(S.desk, PAD + 18, y0 - 47);
+  ctx.font = font;
+  let i = 0;
+  lines.forEach((ws, li) => {
+    let x = PAD;
+    ws.forEach(w => {
+      const at = h.words[i]?.at ?? 0, next = h.words[i + 1]?.at ?? at + 0.4, p = clamp((t - at) / 0.12);
+      const y = y0 + size * 0.86 + li * size * lh;
+      ctx.globalAlpha = 0.34 + 0.66 * p;
+      ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 3;
+      ctx.fillStyle = (t >= at && t < Math.max(next, at + 0.12)) || /\d/.test(w) ? LIT : '#FFFFFF';
+      ctx.fillText(w, x, y);
+      x += ctx.measureText(w + ' ').width; i++;
+    });
+  });
+  ctx.restore();
+}
+let HOOKED = null;
 
 window.dvLoad = async (spec) => {
   S = spec; TL = spec.timeline; FIGS = new Set((spec.numbers || []).map(n => String(n.n)));
@@ -424,6 +475,7 @@ window.dvLoad = async (spec) => {
   HEAD = S.look === 'top' ? fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46], W - 2 * PAD, 250, 1.08)
     : S.look === 'frame' ? fit(S.headline, 700, SERIF, [72, 66, 62, 58, 54, 50], W - 2 * PAD, 290, 1.08)
     : fit(S.headline, 700, SERIF, [74, 68, 64, 60, 56, 52], W - 2 * PAD, 330, 1.1);
+  HOOKED = TL.hook ? fit(TL.hook.words.map(x => x.w).join(' '), 700, SERIF, [150, 140, 130, 120, 110, 100, 92, 84], W - 2 * PAD, 620, 1.04) : null;
   window.dvFontsOk = faces.every(f => document.fonts.check(f));
   window.dvReady = true;
   return { ok: window.dvFontsOk, seconds: TL.total };

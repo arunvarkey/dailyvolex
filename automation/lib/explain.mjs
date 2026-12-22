@@ -29,18 +29,24 @@ import { whyNotOurs, storyText, STARTERS } from './ours.mjs';
 import { pieces, alignWords } from './motion.mjs';
 
 export const WS = ['who', 'what', 'when', 'why', 'now'];
-// What the voice asks before each part; the tag on the paper says it shorter.
-export const ASK = { who: 'Who?', what: 'What happened?', when: 'When and where?', why: 'Why?', now: 'And now?' };
+/* The questions are on the paper and not in the voice. It asked each one, after
+   "Let's take it one question at a time", and every line was a recording by
+   itself, so the tone began again at each: the owner, 2026-12-22, "the audio
+   again is a big problem for 5 w its really bad we dont have a hook". Now it
+   opens on the hook and tells the story straight through, in one reading. */
 export const TAG = { who: 'WHO?', what: 'WHAT?', when: 'WHEN & WHERE?', why: 'WHY?', now: 'NOW?' };
-export const INTRO = "Let's take it one question at a time.";
-export const CLOSE = "That's the story in five questions. Follow Daily Volex for more.";
-export const FIVE_MOST_WORDS = 260, FIVE_LEAST_WORDS = 90, PART_MOST = 3, CHIPS_MOST = 4;
-export const CHIP_MOST = 48, CHIP_LEAST = 3, HOOK_MOST = 100, HOOK_LEAST = 20;
+export const CLOSE = 'Follow Daily Volex for more.';
+// Under a minute: at 260 words they ran to 80 seconds.
+export const FIVE_MOST_WORDS = 135, FIVE_LEAST_WORDS = 60, PART_MOST = 3, CHIPS_MOST = 4;
+export const CHIP_MOST = 48, CHIP_LEAST = 3, HOOK_MOST = 80, HOOK_LEAST = 18, HOOK_WORDS = 14;
 export const MOST_PER_DAY = 4;           // five-W Reels a day, across the lists: one is posted each evening (timing.mjs, SIX), so there is a choice
 export const FIVE_SHARE = { india: 2, world: 2, other: 1 };   // "India one day, the world the next"
-export const FIVE_FORM = 2;              // made again when the form changes
-// 2 changed the map only (no dot where we do not know the place): one without a map stands as it is.
-const formOver = (made, five) => (made || 0) !== FIVE_FORM && !(made === 1 && !five?.place);
+/* 3: told straight through in one reading, the hook first, under a minute. A
+   script written for the form before answers questions the voice no longer
+   asks ("Payton Gendron, 23, who killed…"), so it is no script for this one:
+   its Reel is taken off, and is made again once it has been written again. */
+export const FIVE_FORM = 3;
+export const forNow = five => !!five && five.form === FIVE_FORM;
 
 const flat = s => String(s || '').normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 const figures = s => (flat(s).match(/\d[\d,]*(?:\.\d+)?/g) || []).map(n => n.replace(/,/g, ''));
@@ -90,7 +96,8 @@ function whyNotSaid(s, story, reports) {
 /* The hook: one question, of what the story is about. */
 function whyNotHook(hook, story, reports) {
   const h = flat(hook), why = [];
-  if (!h.endsWith('?')) why.push('the hook is a question: it ends with a question mark');
+  if (!/[.?]$/.test(h)) why.push('the hook ends in a full stop or a question mark');
+  if (h.split(' ').length > HOOK_WORDS) why.push(`the hook is ${h.split(' ').length} words; ${HOOK_WORDS} at most, said in three seconds`);
   if (h.length < HOOK_LEAST || h.length > HOOK_MOST) why.push(`the hook is ${h.length} characters; ${HOOK_LEAST} to ${HOOK_MOST}`);
   if ((h.match(/\?/g) || []).length > 1) why.push('the hook is one question');
   // Held as a sentence is, once its question is put as a statement.
@@ -125,7 +132,7 @@ export function whyNotFive(five, story, { reports = null, on = null, maps = null
     if (chips.length > CHIPS_MOST) why.push(`${p.w}: ${chips.length} labels; ${CHIPS_MOST} at most`);
     chips.forEach((c, i) => whyNotChip(c.text, story, reports).forEach(w => why.push(`${p.w}, label ${i + 1} (“${c.text}”): ${w}`)));
   }
-  if (words > FIVE_MOST_WORDS) why.push(`it is ${words} words; ${FIVE_MOST_WORDS} at most, about a minute and three quarters`);
+  if (words > FIVE_MOST_WORDS) why.push(`it is ${words} words; ${FIVE_MOST_WORDS} at most, under a minute`);
   if (words < FIVE_LEAST_WORDS) why.push(`it is ${words} words; ${FIVE_LEAST_WORDS} at least, or it is not explained`);
   // When it happened: a day, not after the list, and not long before it.
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(five.date || ''))) why.push('the day it happened is wanted (YYYY-MM-DD)');
@@ -170,10 +177,8 @@ export function countIn(n, text) {
 
 /* The lines the voice says, in order, each with the part it belongs to. */
 export function linesOf(five) {
-  const out = [{ part: 'intro', text: flat(five.hook) }, { part: 'intro', text: INTRO }];
-  for (const p of five.parts || []) {
-    (p.say || []).map(flat).filter(Boolean).forEach((s, i) => out.push({ part: p.w, text: i ? s : `${ASK[p.w]} ${s}` }));
-  }
+  const out = [{ part: 'intro', text: flat(five.hook) }];
+  for (const p of five.parts || []) (p.say || []).map(flat).filter(Boolean).forEach(s => out.push({ part: p.w, text: s }));
   out.push({ part: 'end', text: CLOSE });
   return out;
 }
@@ -186,7 +191,7 @@ export const scriptOfFive = five => JSON.stringify({ hook: five?.hook, parts: fi
    `heard[i]` what a listener heard of it ([[word, start, end], …]) or null.
    Each part opens on its tag a moment before its question is asked; its
    labels land as their words are said, or else spread through it. Pure. */
-export const START = 0.6, GAP_LINE = 0.3, GAP_PART = 0.75, END_HOLD = 1.6;
+export const START = 0.12, GAP_LINE = 0.26, GAP_PART = 0.42, END_HOLD = 1.1;
 export function explainTimeline(five, seconds, heard = []) {
   const lines = linesOf(five);
   const at = [], captions = [];
@@ -276,7 +281,7 @@ export function fiveCandidates(edition, { room = MOST_PER_DAY } = {}) {
   for (const sec of edition?.sections || []) for (const post of sec.posts || []) {
     if (post.kind !== 'carousel') continue;
     const story = (sec.stories || []).find(st => (st.display || st.headline) === post.story);
-    if (!story || story.withdrawn || !story.fivew) continue;
+    if (!story || story.withdrawn || !forNow(story.fivew)) continue;
     if ((sec.posts || []).some(p => isFive(p) && p.of === post.id)) continue;
     out.push({ section: sec.id, post: post.id, story });
   }
@@ -294,8 +299,8 @@ export function fiveStale(edition, { held = [], posted = [], voice = null } = {}
     if (!isFive(p) || gone(p.id)) continue;
     const post = (sec.posts || []).find(x => x.id === p.of);
     const story = post && (sec.stories || []).find(st => (st.display || st.headline) === post.story);
-    if (!story || story.withdrawn || !story.fivew) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
-    else if (p.explain.script !== scriptOfFive(story.fivew) || (voice && p.explain.voice !== voice) || formOver(p.explain.form, story.fivew))
+    if (!story || story.withdrawn || !forNow(story.fivew)) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
+    else if (p.explain.script !== scriptOfFive(story.fivew) || (voice && p.explain.voice !== voice) || p.explain.form !== FIVE_FORM)
       out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
   }
   return out;
@@ -427,7 +432,6 @@ export function specOfFive(five, { timeline: tl, photos = [], files = [], maps =
   const d = new Date(`${five.date}T12:00:00Z`);
   const used = new Set(tl.chips.map(c => c.icon).filter(Boolean));
   const region = five.place && maps?.[five.place.map]?.regions?.[five.place.id];
-  const voice1 = tl.voice[1] ?? tl.parts[1]?.at ?? 2;
   return {
     hook: five.hook, dayWords: dayWords(five.date), month: `${MONTH[d.getUTCMonth()]} ${d.getUTCFullYear()}`, day: String(d.getUTCDate()),
     tags: TAG, slots: slotsFor(photos.length), photos, files,
@@ -435,6 +439,6 @@ export function specOfFive(five, { timeline: tl, photos = [], files = [], maps =
     place: region ? { name: five.place.name || region.name, pin: five.place.pin || null, d: mainlandOf(region.d) } : null,
     clock: five.time ? clockOf(five.time) : null, time: five.time || null,
     count: five.count ? { w: five.count.w, n: five.count.n, words: `${five.count.n} ${five.count.label}` } : null,
-    timeline: { ...tl, introB: Math.max(1.5, voice1 - 0.15) },
+    timeline: tl,
   };
 }

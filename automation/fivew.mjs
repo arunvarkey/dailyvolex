@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find, whyNot, stamp } from './lib/revise.mjs';
-import { whyNotFive, WS, iconFor, scriptOfFive } from './lib/explain.mjs';
+import { whyNotFive, WS, iconFor, scriptOfFive, FIVE_FORM } from './lib/explain.mjs';
 import { sentencesOf } from './told.mjs';
 import { reportFor, reportsOf } from './reports.mjs';
 import { readJson } from './lib/store.mjs';
@@ -99,6 +99,7 @@ async function main() {
       count = { w: m[1], n: +m[2], label: m[3].trim() };
     }
     const five = {
+      form: FIVE_FORM,
       hook: String(arg('hook') || '').trim(),
       parts: WS.map(w => partOf(w, arg(w), icons)),
       date: arg('date'), time: arg('time') || null,
