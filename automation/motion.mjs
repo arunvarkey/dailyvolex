@@ -57,7 +57,7 @@ import { coverageFeeds, otherReports, isStockish, fileWanted, fileByAddress } fr
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH } from './lib/motion.mjs';
+import { clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, badlySaid } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -533,7 +533,8 @@ async function sayWell(reels, also = null) {
   const shares = (x, outs, s, h) => x.texts.map((t, i) => alignWords(pieces(t).flat(), h?.[outs[i]], s[outs[i]]).heardShare);
   const mean = a => a.reduce((n, v) => n + v, 0) / Math.max(1, a.length), good = a => Math.min(...a) + mean(a);
   for (const x of reels) { x.first = shares(x, x.outs, secs, heard); x.r.heard = mean(x.first); }
-  const again = reels.filter(x => x.first.some(v => v < HEARD_ENOUGH));
+  // The voice has listened to itself and said each run up to four times (open_say.py), so only one still badly said.
+  const again = reels.filter(x => x.r.heard < HEARD_ENOUGH);
   if (!again.length) return { secs, heard };
   say(`  said again in another take, a line not heard as written: ${again.map(x => x.r.post.id).join(', ')}`);
   const second = out => out.replace(/-p(\d+)\.wav$/, '-take2-p$1.wav');
@@ -854,7 +855,7 @@ async function attach(now) {
     attachPost(edition, at.section.id, {
       kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, small: smallCover(ROOT, cover), caption, alts: '', coverKey: m.coverKey || null, drawn: new Date(now).toISOString(),
       seconds: Math.round(m.seconds), checked: null,
-      motion: { made: new Date(now).toISOString(), ...m.motion },
+      motion: { made: new Date(now).toISOString(), ...m.motion, tries: triesOf(at.section, id, m.motion) },
     });
     story.moving = { at: new Date(now).toISOString(), made: id };
     changed.set(m.edition, edition);
@@ -895,7 +896,7 @@ async function attachFive(m, edition, { held, posted, now }) {
   attachPost(edition, at.section.id, {
     kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, small: smallCover(ROOT, cover), caption, alts: '', coverKey: m.coverKey || null, drawn: new Date(now).toISOString(),
     seconds: Math.round(m.seconds), checked: null,
-    explain: { made: new Date(now).toISOString(), ...m.explain },
+    explain: { made: new Date(now).toISOString(), ...m.explain, tries: triesOf(at.section, id, m.explain) },
   });
   story.explained = { at: new Date(now).toISOString(), made: id };
   say(`  ${m.edition} ${id}: put in (${m.mood}, ${m.pictures} picture(s))`);
@@ -905,6 +906,12 @@ async function attachFive(m, edition, { held, posted, now }) {
 /* A picture that should not be in a Reel: passed over for its story (it is
    never used for it again), and the Reel made again without it after the
    push (stale: "a picture in it was passed over"). */
+/* How many times these words have been said for this Reel (lib/motion.mjs, HEARD_TRIES). */
+export function triesOf(section, id, made) {
+  const was = (section?.posts || []).find(p => p.id === id), old = was?.motion || was?.explain;
+  return old && old.heard != null && old.narration === made.narration ? (old.tries || 1) + 1 : 1;
+}
+
 async function drop() {
   const edition = await load(ROOT, arg('edition'));
   const at = find(edition, arg('post'));
@@ -997,6 +1004,7 @@ async function checkedReels() {
     const p = edition.sections.flatMap(s => s.posts || []).find(x => x.id === id && x.kind === 'video' && (x.motion || x.explain));
     if (!p) throw new Error(`there is no Reel ${id} in ${edition.id}`);
     const home = strayReel(edition.sections.find(s => (s.posts || []).includes(p)), p);
+    if (badlySaid(p.motion || p.explain)) throw new Error(`${id}: a listener heard ${Math.round(100 * (p.motion || p.explain).heard)}% of its words — it is made again, not offered`);
     if (home) throw new Error(`${id} is the Reel of ${home}, not of the story it sits under — it cannot be offered`);
     p.checked = now;
   }

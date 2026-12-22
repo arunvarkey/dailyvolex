@@ -563,6 +563,7 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
         || (sound && p.motion.voice && !String(p.motion.music || '').startsWith(sound))
         // (One made before hooks, whose story has none written, stands as it is.)
         || (form && p.motion.voice && (p.motion.form || 1) !== form && !(p.motion.form === 9 && !story.hook))
+        || (badlySaid(p.motion) && (p.motion.tries || 1) < HEARD_TRIES)
         || (p.motion.narration != null && p.motion.narration !== narrationOf(story).join(' ')))
         out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
     }
@@ -606,6 +607,11 @@ export function alignWords(printed, heard, seconds = null) {
   return { times, heardShare: counted ? matched / counted : 1 };
 }
 export const HEARD_ENOUGH = 0.8;
+/* A Reel of which a listener heard less than this is not offered, and is made
+   again, three times at most: on 2026-12-22 one was put in with under half its
+   words heard — the voice had left whole phrases out. */
+export const HEARD_TRIES = 3;
+export const badlySaid = m => m?.heard != null && m.heard < HEARD_ENOUGH;
 
 /* The words as a newsreader says them, for the voice only — the captions
    keep the printed words. A model reading "Rs 92.5 cr", "No. 3", "US" or

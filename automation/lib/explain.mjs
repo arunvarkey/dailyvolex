@@ -26,7 +26,7 @@
  * only in the hook. Pure.
  */
 import { whyNotOurs, storyText, STARTERS } from './ours.mjs';
-import { pieces, alignWords } from './motion.mjs';
+import { pieces, alignWords, badlySaid, HEARD_TRIES } from './motion.mjs';
 
 export const WS = ['who', 'what', 'when', 'why', 'now'];
 /* The questions are on the paper and not in the voice. It asked each one, after
@@ -300,7 +300,8 @@ export function fiveStale(edition, { held = [], posted = [], voice = null } = {}
     const post = (sec.posts || []).find(x => x.id === p.of);
     const story = post && (sec.stories || []).find(st => (st.display || st.headline) === post.story);
     if (!story || story.withdrawn || !forNow(story.fivew)) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
-    else if (p.explain.script !== scriptOfFive(story.fivew) || (voice && p.explain.voice !== voice) || p.explain.form !== FIVE_FORM)
+    else if (p.explain.script !== scriptOfFive(story.fivew) || (voice && p.explain.voice !== voice) || p.explain.form !== FIVE_FORM
+      || (badlySaid(p.explain) && (p.explain.tries || 1) < HEARD_TRIES))
       out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
   }
   return out;

@@ -3203,6 +3203,18 @@ is built, tested when it is, and written up here when it lands.
     the day's share. A story out or approved from an earlier list is never
     proposed again.
 
+96. **The voice listens to itself (2026-12-22).** Read whole, up to seventy
+    words at a time, the voice left phrases out: of the first eight Reels made
+    that way a listener heard under four-fifths of the words of five, under
+    half of two, and a second take of the whole was no better each time. Now a
+    run is two or three sentences (`RUN_WORDS`), listened to as it is made and
+    said again up to four times until it is heard whole (`best_take`), brought
+    to one level with the rest, and cut where the listener heard one sentence
+    end and the next begin rather than at the likeliest pause
+    (`cuts_as_heard`). A Reel still heard under four-fifths may not be passed
+    (`badlySaid`), and is made again, three times at most. The number is kept
+    with the Reel (`heard`), as nobody here can listen to it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

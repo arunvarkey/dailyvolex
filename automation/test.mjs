@@ -10327,6 +10327,13 @@ ok('and the word above the headline follows the desk',
       && t2.hook.words.map(x => x.w).join(' ') === st.hook && !t2.captions.some(c => c.at < t2.hook.until - 0.01) && t2.captions[0].words[0] === 'Floods'
       && t2.hook.until > 2.4 && t2.hook.until < 3.2 && !MO.voicedTimeline({ ...st, hook: null }, { parts: told.slice(1).map(text => ({ text, seconds: 2.5 })) }).hook;
   })());
+  ok('a Reel a listener heard badly is made again, three times at most, and may not be passed; one heard well is left', (() => {
+    const st = { ...story, display: 'A' }, reel = (heard, tries) => ({ id: 'E1', sections: [{ id: 'india', stories: [st], posts: [{ kind: 'carousel', id: 'india-1', story: 'A' },
+      { kind: 'video', id: 'india-1-moving', of: 'india-1', motion: { script: story.ours, headline: 'A', heard, tries } }] }] });
+    return MO.stale(reel(0.49, 1))[0]?.again === true && !MO.stale(reel(0.49, 3)).length && !MO.stale(reel(0.96, 1)).length && !MO.stale(reel(undefined, 1)).length
+      && MB.triesOf(reel(0.49, 2).sections[0], 'india-1-moving', { narration: undefined }) === 3 && MB.triesOf({ posts: [] }, 'x', {}) === 1
+      && /badlySaid\(p\.motion \|\| p\.explain\)\) throw/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+  })());
   ok('a hook is one short true sentence: not bait, not the headline again, nothing the reports do not say', (() => {
     const st = { display: 'Ecuador floods kill 11', details: ['Floods hit the town of Manta on Dec 12, killing 11 people.'] };
     return !OW.whyNotOpening('Eleven people were killed in one town in December.'.replace('Eleven people', 'In Manta, 11 people'), st).length
@@ -10482,6 +10489,8 @@ ok('and the word above the headline follows the desk',
       const r = spawnSync('python3', [join(TEST_ROOT, 'automation/test_chatterbox_split.py')], { encoding: 'utf8', cwd: TEST_ROOT });
       ok('a story read whole is cut back into its sentences at its pauses, in runs of at most seventy words, each line known by its Reel',
         r.status === 0 && /^ok\n\[\[0\], \[1, 2\]\] \('2026-12-20-world-6', 2\) \(None, None\)/.test(r.stdout), r.stdout + r.stderr);
+      const o = spawnSync('python3', [join(TEST_ROOT, 'automation/test_open_say.py')], { encoding: 'utf8', cwd: TEST_ROOT });
+      ok('the voice listens to each run and says it again until it is heard whole; runs are cut where the sentences were heard to meet', o.status === 0 && (o.stdout.match(/^PASS/gm) || []).length === 7, o.stdout + o.stderr);
     } else console.log('SKIP  the voice\'s cutting, as numpy is not here');
   }
   /* 2026-12-20: "it still sounds like ai" — and a voice reading "Rs 92.5 cr" as it is printed is one reason. */

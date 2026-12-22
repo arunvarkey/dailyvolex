@@ -20,8 +20,10 @@ whole and cut back out at their pauses, as the voice in use reads them.
 """
 import json
 import os
+import re
 import sys
 import tempfile
+from difflib import SequenceMatcher
 
 import numpy as np
 
@@ -29,6 +31,103 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chatterbox_say import chunks_of, cuts_at_pauses, reel_of, trimmed, write  # noqa: E402
 
 RATE = 24000
+
+# Each run of a Reel is short, and is listened to before it is kept. Read
+# seventy words at a time the voice left whole phrases out: of the eight Reels
+# of 2026-12-22 at midday a listener heard under four-fifths of the words of
+# five, and under half of two; and a second take of the whole was no better.
+RUN_WORDS = 36           # two or three sentences: long enough to flow, short enough to be said whole
+TAKES, GOOD = 4, 0.93
+COUNTING = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+               "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand lakh "
+               "crore million billion point percent and th st nd rd".split())
+
+
+def plain(word):
+    return re.sub(r"[^a-z0-9]", "", str(word).lower())
+
+
+def words_of(text):
+    return [w for w in (plain(x) for x in re.split(r"[\s\-\u2013\u2014]+", text)) if w]
+
+
+def same(a, b):
+    """One word heard as another spelling of it: a name is seldom written as it is printed."""
+    return a == b or (min(len(a), len(b)) > 3 and SequenceMatcher(None, a, b).ratio() >= 0.7)
+
+
+def matched(said, heard):
+    """Which heard word each said word is, in order (the longest run in common), or None."""
+    n, m = len(said), len(heard)
+    d = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for j in range(m - 1, -1, -1):
+            d[i][j] = d[i + 1][j + 1] + 1 if same(said[i], heard[j]) else max(d[i + 1][j], d[i][j + 1])
+    out, i, j = [None] * n, 0, 0
+    while i < n and j < m:
+        if same(said[i], heard[j]) and d[i][j] == d[i + 1][j + 1] + 1:
+            out[i] = j; i += 1; j += 1
+        elif d[i + 1][j] >= d[i][j + 1]:
+            i += 1
+        else:
+            j += 1
+    return out
+
+
+def well_said(text, heard):
+    """How much of `text` was heard, less what was said that is not in it: 1 is all of it and nothing else.
+    Numbers are left out: said "thirteen thousand", they are heard "13,000"."""
+    counts = lambda ws: [w for w in ws if not w.isdigit() and w not in COUNTING]
+    said, got = counts(words_of(text)), counts([w for h in heard for w in words_of(h[0])])
+    if not said:
+        return 1.0
+    hits = sum(x is not None for x in matched(said, got))
+    return hits / len(said) - 0.5 * max(0, len(got) - len(said)) / len(said)
+
+
+def cuts_as_heard(x, rate, texts, heard):
+    """Where each sentence after the first begins: between the last word heard of the one before and
+    its own first, at the quietest moment there. None where a sentence was not heard at all."""
+    flat, at = [], []
+    for h in heard:
+        for w in words_of(h[0]):
+            flat.append(w); at.append((h[1], h[2]))
+    said = [words_of(t) for t in texts]
+    hit = matched([w for ws in said for w in ws], flat)
+    ends, i = [], 0
+    for ws in said:
+        got = [j for j in hit[i:i + len(ws)] if j is not None]
+        if not got:
+            return None
+        ends.append((at[got[0]][0], at[got[-1]][1])); i += len(ws)
+    frame, cuts = int(0.01 * rate), []
+    for (_, end), (start, _) in zip(ends[:-1], ends[1:]):
+        lo, hi = int(min(end, start) * rate), int(max(end, start) * rate)
+        lo, hi = max(0, lo - frame), min(len(x), hi + frame)
+        steps = range(lo, max(lo + 1, hi - frame), frame)
+        cuts.append(min(steps, key=lambda s: float(np.mean(x[s:s + frame] ** 2))) + frame // 2)
+    return cuts if all(a < b for a, b in zip(cuts, cuts[1:])) else None
+
+
+def levelled(x, target=0.085):
+    """Every run as loud as the next: its speech, not its silences, brought to one level."""
+    loud = np.abs(x) > 0.02
+    rms = float(np.sqrt(np.mean(x[loud] ** 2))) if loud.any() else 0.0
+    return np.clip(x * min(2.5, max(0.4, target / rms)), -0.99, 0.99).astype(np.float32) if rms else x
+
+
+def best_take(say, listen, text, takes=TAKES, good=GOOD):
+    """Said until it is heard whole, `takes` times at most; the best of them, what was heard of it, and how well."""
+    best = None
+    for k in range(takes):
+        x = trimmed(say(text, k), RATE)
+        heard = listen(x)
+        score = well_said(text, heard)
+        if best is None or score > best[2]:
+            best = (x, heard, score)
+        if score >= good:
+            break
+    return best
 
 
 def load(path, rate=RATE):
@@ -39,7 +138,7 @@ def load(path, rate=RATE):
 
 
 def speaker(engine, ref):
-    """A function that says one text in the presenter's voice, at RATE."""
+    """A function that says one text in the presenter's voice, at RATE; another `take` is another reading."""
     seed = int(os.environ.get("CB_SEED", "7"))
     if engine == "cosyvoice3":
         root = os.environ.get("COSYVOICE_DIR", "work/cosyvoice")
@@ -53,7 +152,8 @@ def speaker(engine, ref):
         heard = " ".join(s.text.strip() for s in WhisperModel("base.en", device="cpu", compute_type="int8").transcribe(load(ref, 16000))[0])
         prompt = "You are a helpful assistant.<|endofprompt|>" + heard
 
-        def say(text):
+        def say(text, take=0):
+            torch.manual_seed(seed + 101 * take)
             parts = [j["tts_speech"].squeeze().cpu().numpy() for j in m.inference_zero_shot(text, prompt, ref, stream=False)]
             x = np.concatenate(parts).astype(np.float32)
             return resample(x, m.sample_rate)
@@ -67,7 +167,8 @@ def speaker(engine, ref):
         m = IndexTTS2(cfg_path=os.path.join(root, "checkpoints", "config.yaml"), model_dir=os.path.join(root, "checkpoints"),
                       use_bf16=False, device="cpu")
 
-        def say(text):
+        def say(text, take=0):
+            torch.manual_seed(seed + 101 * take)
             with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
                 out = f.name
             m.infer(spk_audio_prompt=ref, text=text, output_path=out, lang="EN", verbose=False)
@@ -85,6 +186,18 @@ def resample(x, rate):
     return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
 
 
+def listener():
+    """What a listener hears in a take: [[word, start, end], …]."""
+    from faster_whisper import WhisperModel
+    ear = WhisperModel("base.en", device="cpu", compute_type="int8")
+
+    def listen(x):
+        n = int(round(len(x) * 16000 / RATE))
+        y = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+        return [[w.word.strip(), w.start, w.end] for s in ear.transcribe(y, word_timestamps=True, language="en")[0] for w in (s.words or [])]
+    return listen
+
+
 def main():
     # What the models print goes to the log, not to the answer: the answer is
     # the one line motion.mjs reads, and IndexTTS printed after it (the first
@@ -96,6 +209,7 @@ def main():
     os.environ.setdefault("TQDM_DISABLE", "1")
     engine, refs, todo = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3]))
     say = speaker(engine, os.path.join(refs, "ref-presenter.wav"))
+    listen = listener()
     seconds, reels = {}, {}
     for item in todo:
         key, k = reel_of(item["out"])
@@ -105,19 +219,22 @@ def main():
     for key, parts in reels.items():
         parts.sort(key=lambda p: p[0])
         items = [it for _, it in parts]
-        for run in chunks_of([it["text"] for it in items]):
+        for run in chunks_of([it["text"] for it in items], RUN_WORDS):
             told = [items[i] for i in run]
-            x = trimmed(say(" ".join(it["text"] for it in told)), RATE)
-            edges = [0] + cuts_at_pauses(x, RATE, [len(it["text"]) for it in told]) + [len(x)]
+            x, heard, score = best_take(say, listen, " ".join(it["text"] for it in told))
+            x = levelled(x)
+            cuts = cuts_as_heard(x, RATE, [it["text"] for it in told], heard) if len(told) > 1 else []
+            edges = [0] + (cuts if cuts is not None else cuts_at_pauses(x, RATE, [len(it["text"]) for it in told])) + [len(x)]
             for it, a, b in zip(told, edges[:-1], edges[1:]):
                 piece = trimmed(x[a:b], RATE)
                 write(it["out"], piece, RATE)
                 seconds[it["out"]] = len(piece) / RATE
-            print(f"said {key} whole in {engine}: {len(x) / RATE:.1f}s in {len(told)} sentences", file=sys.stderr, flush=True)
+            print(f"said {key} in {engine}: {len(x) / RATE:.1f}s, {len(told)} sentences, {score:.2f} heard", file=sys.stderr, flush=True)
     for item in todo:
         if id(item) in whole:
             continue
-        x = trimmed(say(item["text"]), RATE)
+        x, _, _ = best_take(say, listen, item["text"])
+        x = levelled(x)
         write(item["out"], x, RATE)
         seconds[item["out"]] = len(x) / RATE
         print(f"said {len(x) / RATE:.1f}s in {engine}", file=sys.stderr, flush=True)
