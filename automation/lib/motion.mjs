@@ -95,8 +95,9 @@ const COUNTS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
   twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
 const DIGITS = /^[₹$£€]?\d[\d,]*(?:\.\d+)?%?$/u;
 const NAMING = /^(?:sector|ward|phase|block|gate|platform|route|highway|nh|sh|article|section|clause|rule|no|number|chapter|flight|room|plot|house|tower|floor|stage|level|grade|class|round|game|match|test|episode|season|part|act|bill|unit|zone|lane|road|street|pocket|terminal|pier|berth|bay|runway|line|bus|train|coach|seat|row|item|exhibit|case|fir|cr|wing|camp|post|pillar|km|kilometre|mile|milestone)$/i;
-// The end of a label that says nothing: "fire tenders were".
-const HANGING = new Set(['were', 'was', 'is', 'are', 'be', 'been', 'has', 'have', 'had', 'will', 'would']);
+// The end of a label that says nothing: "fire tenders were"; or that waits for more: "Arabs fled across" (2026-12-22).
+const HANGING = new Set(['were', 'was', 'is', 'are', 'be', 'been', 'has', 'have', 'had', 'will', 'would',
+  'across', 'into', 'onto', 'through', 'within', 'over', 'under', 'near', 'along', 'around', 'between', 'since', 'until', 'amid', 'toward', 'towards', 'against', 'during']);
 export function figures(text) {
   const words = String(text || '').split(/\s+/).filter(Boolean), out = [];
   let skip = -1;

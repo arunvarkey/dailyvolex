@@ -317,7 +317,7 @@
       "stories": [
         {
           "headline": "History-sheeter among two shot dead in court complex in Rajasthan's Ajmer",
-          "display": "History-sheeter among two shot dead in court complex in Rajasthan's Ajmer",
+          "display": "Two killed in a shooting inside an Ajmer court complex",
           "original": "History-sheeter among two shot dead in court complex in Rajasthan's Ajmer",
           "truncated": false,
           "lostAttribution": false,
@@ -434,7 +434,7 @@
           "tier": "lead",
           "score": 17.6,
           "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
+            "path": "work/photos/india/own-2026-12-22-breaking-0901-india-1.jpg",
             "credit": "Photo: The Hindu",
             "license": "publisher",
             "pageUrl": "https://www.thehindu.com/news/national/rajasthan/two-shot-dead-in-ajmer-court-complex-lawyer-injured/article71844300.ece",
@@ -447,8 +447,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “History-sheeter among two shot dead in court complex in Rajasthan's Ajmer”. The card carries the photograph published with the report.",
-          "revised": 4,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two killed in a shooting inside an Ajmer court complex”. The card carries the photograph published with the report.",
+          "revised": 5,
           "ours": "Two people were shot dead inside a court complex in Ajmer on Tuesday, and a lawyer was injured.",
           "coverLine": "Two shot dead in Ajmer court complex",
           "told": [
@@ -461,14 +461,32 @@
           "moving": {
             "at": "2026-12-22T11:40:04.825Z",
             "made": "india-1-moving"
-          }
+          },
+          "photoPassed": [
+            "https://static.toiimg.com/photo/msid-136944471,imgsize-84669.cms",
+            "https://cf-images.assettype.com/deccanherald/2026-12-22/qzagojwl/1001.PNG",
+            "https://imgs.etvbharat.com/etvbharat/prod-images/22-12-2026/1200-675-28408306-thumbnail-16x9-ajmer-aspera.jpg",
+            "https://cdn.gs-now.com/cdn-cgi/image/width=1200,height=630,q=80/media/post/2026/12/e134cd4abca6fbaa9f3a0bbb8d0e2e69.png"
+          ],
+          "photoPassedLooks": [
+            "9199181872f8a2e3",
+            "70787839f1ec2020",
+            "c68f95b1b2b2b713",
+            "9b89b571b1313332",
+            "cb8f89c98ea6e4e2",
+            "04444e9989636362",
+            "4e43919dccaececb",
+            "372034960f4d459c"
+          ],
+          "theirHeadline": "History-sheeter among two shot dead in court complex in Rajasthan's Ajmer",
+          "ownHeadline": true
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "History-sheeter among two shot dead in court complex in Rajasthan's Ajmer",
+          "story": "Two killed in a shooting inside an Ajmer court complex",
           "files": [
             "data/editions/2026-12-22-breaking-0901/india/1/slide-1.jpg",
             "data/editions/2026-12-22-breaking-0901/india/1/slide-2.jpg",
@@ -482,14 +500,14 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper",
-          "drawn": "2026-12-22T09:46:19.535Z",
+          "drawn": "2026-12-22T11:43:15.512Z",
           "small": "data/editions/2026-12-22-breaking-0901/india/1/small.jpg"
         },
         {
           "kind": "video",
           "id": "india-1-moving",
           "of": "india-1",
-          "story": "History-sheeter among two shot dead in court complex in Rajasthan's Ajmer",
+          "story": "Two killed in a shooting inside an Ajmer court complex",
           "files": [
             "data/editions/2026-12-22-breaking-0901/india/1/moving.mp4"
           ],
@@ -556,6 +574,6 @@
     "Feeds that failed: gnews-sports: HTTP 429",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-22T11:40:04.825Z",
+  "revisedAt": "2026-12-22T11:43:08.655Z",
   "checkedAt": "2026-12-22T09:01:31.182Z"
 }

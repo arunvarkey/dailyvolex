@@ -278,13 +278,14 @@ function drawNumber(t) {
     nums.forEach((n, i) => {
       const y = by + 165 + i * 220;
       big(fmt(n.n, count), cx, y, 150, i ? RUST : INK, bw - 80);
-      small([n.pre, n.label].filter(Boolean).join(' '), cx, y + 58, 40, SOFT, bw - 80);
+      small([n.pre, n.label].filter(Boolean).join(' '), cx, y + 66, 40, SOFT, bw - 80);
     });
   } else {
     const n = nums[0];
     small(n.pre, cx, by + 86, 46, SOFT, bw - 80);
-    big(fmt(n.n, count), cx, by + 300, 250, INK, bw - 80);
-    small(n.label, cx, by + 375, 58, RUST, bw - 80);
+    // Room under the figure for its comma, which stood in the words (2026-12-22, "13,000").
+    big(fmt(n.n, count), cx, by + 284, 250, INK, bw - 80);
+    small(n.label, cx, by + 386, 56, RUST, bw - 80);
   }
   ctx.restore();
 }

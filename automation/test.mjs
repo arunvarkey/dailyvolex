@@ -10647,7 +10647,11 @@ ok('and the word above the headline follows the desk',
     const surat = { display: 'Nine killed as fire breaks out at furniture warehouse in Surat',
       line: 'Nine people were killed when a fire broke out at a furniture unit in Surat.',
       ours: 'Nine people were killed when a fire broke out at a furniture unit in Surat. Around 10 to 12 fire tenders were rushed to the spot.' };
-    ok('a count written as a word is a figure, with what it counts — but not "one", and not a word count with nothing after it',
+      ok('what a figure counts does not end on a word that waits for more',
+      MO.figures('Nearly 13,000 Arabs fled across the border last week')[0].label === 'Arabs fled'
+      && MO.figures('Floods cut off 40 villages across the state')[0].label === 'villages'
+      && MO.figures('The airline laid off 1,200 workers over the winter')[0].label === 'workers');
+  ok('a count written as a word is a figure, with what it counts — but not "one", and not a word count with nothing after it',
       fig('Nine killed as fire breaks out at furniture warehouse in Surat') === '[{"n":"9","pre":"","label":"killed"}]'
       && fig('One of the biggest confirmation votes') === '[]' && fig('the two.') === '[]'
       && fig('China cancels ‘Dune: Part Three’ premiere and some screenings') === '[]'
