@@ -742,7 +742,7 @@ async function makeFive(jobs, outDir) {
         const audio = join(WORK, `${r.key}-mix.wav`);
         await mixAt({ files: r.outs, at: tl.voice, total: tl.total, variant, into: audio, key: r.key, endAt: tl.parts.find(p => p.w === 'end').at });
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
-        const spec = specOfFive(r.five, { timeline: tl, photos: web, files: r.pics.map(p => !!p.file), maps, icons });
+        const spec = specOfFive(r.five, { timeline: tl, photos: web, files: r.pics.map(p => !!p.file), maps, icons, ask: endingOf(r.story) });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const film = dir.film.replace(/moving\.mp4$/, 'moving-5w.mp4'), cover = dir.cover.replace(/moving-cover\.jpg$/, 'moving-5w-cover.jpg');

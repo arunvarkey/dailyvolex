@@ -29,6 +29,13 @@ export const BETTER = {
       'Slower, near the pace of a newsreader',
       'The voice is listened to and said again where it drops a word',
     ] },
+    5: { on: '2026-12-22', what: [
+      'No empty page: a picture on every question, where one stood bare for five seconds',
+      'Bigger pictures, labels and words, filling the page',
+      'Two shots of each picture, the second closer',
+      'Shorter: about 40 seconds, where it ran to 51',
+      'It ends on a question about the story, or on our name where people were hurt',
+    ] },
   },
 };
 export const FIVE = 5;

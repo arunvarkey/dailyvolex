@@ -1850,7 +1850,7 @@
           "stat": null,
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Chinakuri mine families win permanent jobs after refusing the bodies”. The card carries the photograph published with the report.",
-          "revised": 11,
+          "revised": 12,
           "ours": "Eastern Coalfields has agreed to give permanent jobs to relatives of six workers killed in the Chinakuri mine blast, after their families refused to accept the bodies.",
           "told": [
             "Eastern Coalfields has agreed to give permanent jobs to the families of six miners killed in the Chinakuri mine blast.",
@@ -1859,27 +1859,24 @@
             "Twenty workers remain feared trapped."
           ],
           "fivew": {
-            "form": 3,
+            "form": 5,
             "hook": "Why would a family refuse to take a miner's body home?",
             "parts": [
               {
                 "w": "who",
                 "say": [
-                  "The relatives of six workers killed in the Chinakuri mine blast did, even after DNA tests confirmed who they were."
+                  "The relatives of six workers killed in the Chinakuri mine blast did."
                 ],
                 "chips": [
                   {
                     "text": "relatives of six workers"
-                  },
-                  {
-                    "text": "bodies refused"
                   }
                 ]
               },
               {
                 "w": "what",
                 "say": [
-                  "They said they had been promised permanent jobs with Coal India, and were then offered jobs in private firms instead."
+                  "They were promised permanent jobs with Coal India, then offered jobs in private firms instead."
                 ],
                 "chips": [
                   {
@@ -1895,7 +1892,7 @@
               {
                 "w": "when",
                 "say": [
-                  "The DNA tests were confirmed on Monday, at a mine in Bengal where rescuers are still working underground."
+                  "DNA tests confirmed who the six were on Monday, at a mine in Bengal."
                 ],
                 "chips": [
                   {
@@ -1920,15 +1917,12 @@
                 "w": "now",
                 "say": [
                   "Eastern Coalfields has now agreed to give them.",
-                  "Rescuers have recovered 36 of the 42 bodies located underground, and twenty workers remain feared trapped."
+                  "Twenty workers remain feared trapped."
                 ],
                 "chips": [
                   {
                     "text": "permanent jobs agreed",
                     "icon": "briefcase"
-                  },
-                  {
-                    "text": "36 of 42 bodies recovered"
                   }
                 ]
               }
@@ -1942,7 +1936,7 @@
               "pin": "Chinakuri"
             },
             "count": null,
-            "at": "2026-12-22T12:17:46.595Z"
+            "at": "2026-12-22T14:02:09.709Z"
           },
           "explained": {
             "at": "2026-12-22T13:47:13.946Z",
@@ -3695,24 +3689,20 @@
             "https://c.ndtvimg.com/2026-12/xfjubyk39_payton-gendron_625x300_22_December_26.jpeg"
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 7,
+          "revised": 8,
           "ours": "A US jury convicted Payton Gendron of hate crimes for killing 10 Black people at a Buffalo supermarket in 2022, and will decide next year on a death sentence.",
           "fivew": {
-            "form": 3,
+            "form": 5,
             "hook": "Why could this gunman now face the death penalty?",
             "parts": [
               {
                 "w": "who",
                 "say": [
-                  "Payton Gendron, 23, killed 10 Black people at a supermarket in Buffalo in 2022.",
-                  "He is already serving a life sentence, after pleading guilty to murder in a state court."
+                  "Payton Gendron, 23, killed 10 Black people in Buffalo, and is already serving a life sentence."
                 ],
                 "chips": [
                   {
                     "text": "Payton Gendron, 23"
-                  },
-                  {
-                    "text": "10 people killed"
                   },
                   {
                     "text": "already serving life"
@@ -3722,22 +3712,19 @@
               {
                 "w": "what",
                 "say": [
-                  "Now a federal jury has found him guilty of hate crimes, on more than 20 charges."
+                  "Now a federal jury has found him guilty of hate crimes."
                 ],
                 "chips": [
                   {
                     "text": "guilty of hate crimes",
                     "icon": "gavel"
-                  },
-                  {
-                    "text": "more than 20 charges"
                   }
                 ]
               },
               {
                 "w": "when",
                 "say": [
-                  "The attack was in May 2022, at Tops Friendly Market in Buffalo, New York."
+                  "The attack was in May 2022, at Tops Friendly Market in New York state."
                 ],
                 "chips": [
                   {
@@ -3751,22 +3738,19 @@
               {
                 "w": "why",
                 "say": [
-                  "He drove more than 320 kilometres to a store in a predominantly Black neighbourhood, and killed people because they were Black."
+                  "He drove more than 320 kilometres to a predominantly Black neighbourhood."
                 ],
                 "chips": [
                   {
                     "text": "drove more than 320 kilometres",
                     "icon": "car"
-                  },
-                  {
-                    "text": "killed because they were Black"
                   }
                 ]
               },
               {
                 "w": "now",
                 "say": [
-                  "The same jury will return early next year to decide whether he will receive a death sentence."
+                  "The same jury decides early next year whether he will receive a death sentence."
                 ],
                 "chips": [
                   {
@@ -3784,7 +3768,7 @@
               "pin": "Buffalo"
             },
             "count": null,
-            "at": "2026-12-22T12:19:12.428Z"
+            "at": "2026-12-22T14:02:09.598Z"
           },
           "explained": {
             "at": "2026-12-22T13:48:52.574Z",
@@ -3933,7 +3917,7 @@
           "stat": null,
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nigeria shuts border crossings as nearly 13,000 people flee Niger”. The card carries the photograph published with the report.",
-          "revised": 12,
+          "revised": 13,
           "ours": "Nigeria has shut some border crossings with Niger after nearly 13,000 Arabs fled across the border last week.",
           "coverLine": "Nigeria shuts some Niger border crossings",
           "told": [
@@ -3943,13 +3927,13 @@
             "Human Rights Watch says the mass expulsion violates Niger's human rights obligations."
           ],
           "fivew": {
-            "form": 3,
+            "form": 5,
             "hook": "Why are nearly 13,000 people fleeing Niger?",
             "parts": [
               {
                 "w": "who",
                 "say": [
-                  "The Mahamid are an Arab minority, and they began settling in Niger in the early 1970s."
+                  "The Mahamid are an Arab minority, settled in Niger since the early 1970s."
                 ],
                 "chips": [
                   {
@@ -3963,7 +3947,7 @@
               {
                 "w": "what",
                 "say": [
-                  "Last week nearly 13,000 Arabs fled across the border into Nigeria, which has now shut some of its crossings."
+                  "Last week nearly 13,000 Arabs fled into Nigeria, which has now shut some of its border crossings."
                 ],
                 "chips": [
                   {
@@ -3977,7 +3961,7 @@
               {
                 "w": "when",
                 "say": [
-                  "They have been crossing into Yobe state, and have been told to leave Niger by the end of the year."
+                  "They are crossing into Yobe state, with orders to leave Niger by the end of the year."
                 ],
                 "chips": [
                   {
@@ -3988,14 +3972,11 @@
               {
                 "w": "why",
                 "say": [
-                  "Niger ordered the Mahamid out last month and accuses them of supporting jihadis, whose insurgency it has battled for many years."
+                  "Niger accuses them of supporting jihadis."
                 ],
                 "chips": [
                   {
                     "text": "accused of supporting jihadis"
-                  },
-                  {
-                    "text": "an insurgency for many years"
                   }
                 ]
               },
@@ -4020,7 +4001,7 @@
               "pin": "Yobe state"
             },
             "count": null,
-            "at": "2026-12-22T12:17:46.502Z"
+            "at": "2026-12-22T14:02:09.462Z"
           },
           "moving": {
             "at": "2026-12-22T13:47:13.946Z",
@@ -6225,6 +6206,6 @@
     "8 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T13:33:29.578Z",
-  "revisedAt": "2026-12-22T13:59:15.182Z",
+  "revisedAt": "2026-12-22T14:02:09.710Z",
   "checkedAt": "2026-12-22T13:33:29.578Z"
 }

@@ -104,7 +104,7 @@ function drawIcon(name, x, y, size, colour) {
 }
 
 /* A photograph of the story, printed and taped down, moving a little. */
-function photo(img, x, y, w, h, lf, rot, zoom, tag) {
+function photo(img, x, y, w, h, lf, rot, zoom, tag, fx = 0.5) {
   if (!lf || !img) return;
   ctx.save(); ctx.globalAlpha = lf.a;
   ctx.translate(x + w / 2, y + h / 2 + lf.dy); ctx.rotate(rad(rot + lf.turn)); ctx.scale(lf.s, lf.s); ctx.translate(-w / 2, -h / 2);
@@ -113,7 +113,7 @@ function photo(img, x, y, w, h, lf, rot, zoom, tag) {
   const b = 16, iw = w - 2 * b, ih = h - 2 * b;
   ctx.save(); ctx.beginPath(); ctx.rect(b, b, iw, ih); ctx.clip();
   const r = Math.max(iw / img.width, ih / img.height) * zoom, dw = img.width * r, dh = img.height * r;
-  ctx.drawImage(img, b + (iw - dw) / 2, b + (ih - dh) * 0.42, dw, dh);
+  ctx.drawImage(img, b + (iw - dw) * fx, b + (ih - dh) * 0.42, dw, dh);
   ctx.restore();
   if (tag) {
     ctx.font = `700 24px ${MONO}`; const tw = ctx.measureText(tag).width + 24;
@@ -132,24 +132,19 @@ function photo(img, x, y, w, h, lf, rot, zoom, tag) {
 function drawTop(t) {
   const k = easeOut(t / 0.4);
   ctx.save(); ctx.globalAlpha = k;
-  ctx.font = `700 26px ${MONO}`;
-  const bw = ctx.measureText('THE 5 Ws').width + 30;
-  ctx.fillStyle = RUST; ctx.fillRect(PAD, 112, bw, 46);
-  ctx.fillStyle = '#FFF'; ctx.fillText('THE 5 Ws', PAD + 15, 144);
   const part = TL.parts.find(p => t >= p.at && t < p.end)?.w || 'intro';
-  const tabs = [['who', 'WHO'], ['what', 'WHAT'], ['when', 'WHEN·WHERE'], ['why', 'WHY'], ['now', 'NOW']];
-  ctx.font = `700 22px ${MONO}`;
-  let x = W - PAD;
-  const order = tabs.map(x => x[0]);
-  for (const [w, name] of [...tabs].reverse()) {
-    const tw = ctx.measureText(name).width + 20;
-    x -= tw;
+  // Across the whole width, large enough to read, each filling as it is answered: how far there is to go.
+  const tabs = [['who', 'WHO'], ['what', 'WHAT'], ['when', 'WHEN'], ['why', 'WHY'], ['now', 'NOW']];
+  ctx.font = `700 34px ${MONO}`; ctx.textAlign = 'center';
+  const order = tabs.map(x => x[0]), tw = (W - 2 * PAD - 4 * 12) / 5;
+  let x = PAD;
+  for (const [w, name] of tabs) {
     const done = part === 'end' || order.indexOf(w) < order.indexOf(part);
     ctx.fillStyle = w === part ? YELLOW : done ? 'rgba(252,249,242,0.95)' : 'rgba(252,249,242,0.55)';
-    ctx.fillRect(x, 118, tw, 38);
+    ctx.fillRect(x, 124, tw, 62);
     ctx.fillStyle = w === part ? INK : done ? INK : 'rgba(31,26,20,0.38)';
-    ctx.fillText(name, x + 10, 144);
-    x -= 8;
+    ctx.fillText(name, x + tw / 2, 167);
+    x += tw + 12;
   }
   ctx.restore();
 }
@@ -180,8 +175,8 @@ function drawIntro(t) {
 
 /* A column of labels from `y`, each landing when its words are said. With
    room (`spread`), they are spread down the page rather than bunched at the top. */
-function chipColumn(t, w, y, end, size, { spread = false, least = 30 } = {}) {
-  const mine = TL.chips.filter(c => c.w === w);
+function chipColumn(t, w, y, end, size, { spread = false, least = 30, soon = null } = {}) {
+  const mine = TL.chips.filter(c => c.w === w).map((c, i) => (i || soon == null ? c : { ...c, at: Math.min(c.at, soon) }));
   let s = size;
   const opt = (c, sz) => ({ font: `700 ${sz}px ${SERIF}`, size: sz, icon: c.icon, max: W - 2 * PAD - 120 });
   let gap = 30;
@@ -239,18 +234,24 @@ function drawGrid(t, x, y, w, n, at, end, words) {
 
 function drawPart(t, part) {
   const w = part.w;
-  label(S.tags[w], PAD, 226, tagOpt(84), life(t, part.at, part.end));
-  let y = 400;
+  label(S.tags[w], PAD, 226, tagOpt(100), life(t, part.at, part.end));
+  let y = 402;
   if (S.count && S.count.w === w) {
     y += drawGrid(t, PAD + 40, y, W - 2 * PAD - 80, S.count.n, TL.count, part.end, S.count.words) + 30;
   } else if (S.slots[w] != null && IMGS.length) {
     const img = IMGS[S.slots[w]];
     const span = Math.max(1, part.end - part.at);
     // The more labels, the smaller the print, so the labels stay large enough to read.
-    const n = TL.chips.filter(c => c.w === w).length, ph = n >= 4 ? 360 : n === 3 ? 420 : 500;
-    photo(img, 110, y, W - 220, ph, life(t, part.at + 0.25, part.end), TURN[WSI[w]] * 0.6, 1.02 + 0.07 * clamp((t - part.at) / span), S.files[S.slots[w]] ? 'FILE' : '');
-    y += ph + 50;
-    chipColumn(t, w, y, part.end, 50, { least: 40 });
+    const n = TL.chips.filter(c => c.w === w).length, ph = n >= 4 ? 420 : n === 3 ? 500 : 590;
+    /* Two shots of it, the second closer on one side and landing with a snap;
+       one seen earlier starts close, so it is not the same picture again. */
+    const again = ['intro', 'what', 'who', 'now', 'why'].findIndex(x => S.slots[x] === S.slots[w]) !== ['intro', 'what', 'who', 'now', 'why'].indexOf(w);
+    const cut = part.at + span * 0.52, second = span > 4 && t >= cut, close = second !== again;
+    const snap = second ? 0.08 * (1 - easeOut((t - cut) / 0.26)) : 0, k = clamp((t - (second ? cut : part.at)) / (span * 0.5));
+    photo(img, 70, y, W - 140, ph, life(t, part.at + 0.1, part.end), TURN[WSI[w]] * 0.5, (close ? 1.42 : 1.02) + 0.08 * k + snap,
+      S.files[S.slots[w]] ? 'FILE' : '', close ? (WSI[w] % 2 ? 0.8 : 0.2) : 0.5);
+    y += ph + 44;
+    chipColumn(t, w, y, part.end, 62, { least: 42 });
     return;
   } else {
     // No photograph: a symbol among its labels, drawn large on a card — one not drawn for an earlier part.
@@ -262,7 +263,8 @@ function drawPart(t, part) {
       chipColumn(t, w, y, part.end, 54, { spread: true });
       return;
     }
-    chipColumn(t, w, 420, part.end, 66, { spread: true });
+    // Nothing else on the page: its first label does not wait for its word.
+    chipColumn(t, w, 420, part.end, 72, { spread: true, soon: part.at + 0.4 });
     return;
   }
   chipColumn(t, w, y, part.end, y < 600 ? 60 : 46);
@@ -322,7 +324,7 @@ function drawWhen(t, part) {
          middle of whatever outline was drawn, and it said Buffalo is in
          Nebraska (2026-12-22): we have outlines, not where towns are. */
       const pl = life(t, TL.cards.map + 0.8, part.end);
-      if (pl) label([S.place.pin, S.place.name].filter(Boolean).join(', '), box.x + 4, box.y + box.h + 8, { font: `700 36px ${SERIF}`, size: 36, rot: -1.2, max: 700 }, pl);
+      if (pl) label([S.place.pin, S.place.name].filter(Boolean).join(', '), box.x + 4, box.y + box.h + 8, { font: `700 46px ${SERIF}`, size: 46, rot: -1.2, max: 800 }, pl);
       y = box.y + box.h + 106;
     }
   }
@@ -331,6 +333,7 @@ function drawWhen(t, part) {
 }
 
 function drawEnd(t, part) {
+  if (S.ask) return drawAsk(t, part);
   ['WHO', 'WHAT', 'WHEN', 'WHERE', 'WHY'].forEach((q, i) => {
     label(`${q} ✓`, i % 2 ? 380 : 150, 300 + i * 150, { ...tagOpt(64), bg: CARD, rot: TURN[i + 1] }, life(t, part.at + 0.05 + i * 0.08, null));
   });
@@ -348,6 +351,28 @@ function drawEnd(t, part) {
   }
 }
 
+/* The question the Reel ends on, about this story, slapped down a line at a
+   time as the hook was; then the name. */
+function drawAsk(t, part) {
+  let hs = 108, hf, lines;
+  for (;; hs -= 4) { hf = `800 ${hs}px ${SERIF}`; lines = wrap(S.ask, hf, W - 2 * PAD - 52); if (hs <= 68 || lines.length * (hs * 1.1 + 42) <= 620) break; }
+  let y = 300;
+  lines.forEach((l, i) => {
+    const box = label(l, PAD + (i % 2 ? 18 : 0), y, { font: hf, size: hs, lh: hs * 1.1, rot: TURN[i] * 0.5, padY: 12, bg: i === lines.length - 1 ? YELLOW : CARD }, life(t, part.at + 0.05 + 0.1 * i, null));
+    y += (box ? box.h : hs * 1.4) + 18;
+  });
+  label('Tell us in the comments', PAD, y + 24, { font: `700 48px ${SANS}`, size: 48, bg: RUST, fg: '#FFF', rot: -1 }, life(t, part.at + 0.6, null));
+  const k = easeOut((t - part.at - 0.9) / 0.4), ny = Math.max(1130, y + 260);
+  if (k > 0) {
+    ctx.save(); ctx.globalAlpha = k;
+    ctx.font = `700 110px ${SERIF}`;
+    ctx.fillStyle = INK; ctx.fillText('Daily', PAD, ny);
+    ctx.fillStyle = RUST; ctx.fillText('Volex', PAD + ctx.measureText('Daily').width, ny);
+    ctx.fillStyle = INK; ctx.font = `700 46px ${SANS}`; ctx.fillText('Follow @dailyvolex', PAD, ny + 76);
+    ctx.restore();
+  }
+}
+
 /* The words as they are said: the piece being said, its word lit with a marker. */
 function drawCaption(t) {
   const cs = TL.captions;
@@ -358,15 +383,15 @@ function drawCaption(t) {
   const k = cs.indexOf(c), next = cs[k + 1] ? cs[k + 1].at : TL.total;
   if (t >= next || t - c.at > 6) return;
   // A word wider than the page is drawn smaller, whole.
-  ctx.font = `800 64px ${SANS}`;
-  const size = Math.floor(64 * Math.min(1, (W - 2 * PAD - 40) / Math.max(1, ...c.words.map(w => ctx.measureText(w).width))));
+  ctx.font = `800 88px ${SANS}`;
+  const size = Math.floor(88 * Math.min(1, (W - 2 * PAD - 40) / Math.max(1, ...c.words.map(w => ctx.measureText(w).width))));
   const font = `800 ${size}px ${SANS}`;
   ctx.font = font;
   const lines = [];
   let cur = [];
   for (const w of c.words) { if (cur.length && ctx.measureText([...cur, w].join(' ')).width > W - 2 * PAD - 40) { lines.push(cur); cur = [w]; } else cur.push(w); }
   if (cur.length) lines.push(cur);
-  const lh = Math.round(size * 1.31), pop = back((t - c.at) / 0.14);
+  const lh = Math.round(size * 1.24), pop = back((t - c.at) / 0.14);
   ctx.save();
   const cy = CAP_Y + (lines.length * lh) / 2;
   ctx.translate(W / 2, cy); ctx.scale(0.94 + 0.06 * pop, 0.94 + 0.06 * pop); ctx.translate(-W / 2, -cy);

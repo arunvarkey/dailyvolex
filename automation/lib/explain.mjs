@@ -42,7 +42,8 @@ export const ASK = { who: 'Who?', what: 'What happened?', when: 'When and where?
 export const TAG = { who: 'WHO?', what: 'WHAT?', when: 'WHEN & WHERE?', why: 'WHY?', now: 'NOW?' };
 export const CLOSE = 'Follow Daily Volex for more.';
 // Under a minute: at 260 words they ran to 80 seconds.
-export const FIVE_MOST_WORDS = 135, FIVE_LEAST_WORDS = 60, PART_MOST = 3, CHIPS_MOST = 4;
+// And under 45 (2026-12-22, "5 improvements in every video"): at 109 words said they ran to 51.
+export const FIVE_MOST_WORDS = 85, FIVE_LEAST_WORDS = 50, PART_MOST = 3, CHIPS_MOST = 4;
 export const CHIP_MOST = 48, CHIP_LEAST = 3, HOOK_MOST = 80, HOOK_LEAST = 18, HOOK_WORDS = 14;
 export const MOST_PER_DAY = 4;           // five-W Reels a day, across the lists: one is posted each evening (timing.mjs, SIX), so there is a choice
 export const FIVE_SHARE = { india: 2, world: 2, other: 1 };   // "India one day, the world the next"
@@ -51,7 +52,8 @@ export const FIVE_SHARE = { india: 2, world: 2, other: 1 };   // "India one day,
    asks ("Payton Gendron, 23, who killed…"), so it is no script for this one:
    its Reel is taken off, and is made again once it has been written again. */
 // 4: the same scripts, the questions asked and a pause left after each, and the voice slower.
-export const FIVE_FORM = 4;
+// 5: five things better (lib/better.mjs) — no empty page, larger, two shots a part, shorter, an end that asks.
+export const FIVE_FORM = 5;
 export const forNow = five => !!five && five.form >= 3;
 
 const flat = s => String(s || '').normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
@@ -138,7 +140,7 @@ export function whyNotFive(five, story, { reports = null, on = null, maps = null
     if (chips.length > CHIPS_MOST) why.push(`${p.w}: ${chips.length} labels; ${CHIPS_MOST} at most`);
     chips.forEach((c, i) => whyNotChip(c.text, story, reports).forEach(w => why.push(`${p.w}, label ${i + 1} (“${c.text}”): ${w}`)));
   }
-  if (words > FIVE_MOST_WORDS) why.push(`it is ${words} words; ${FIVE_MOST_WORDS} at most, under a minute`);
+  if (words > FIVE_MOST_WORDS) why.push(`it is ${words} words; ${FIVE_MOST_WORDS} at most, about forty seconds`);
   if (words < FIVE_LEAST_WORDS) why.push(`it is ${words} words; ${FIVE_LEAST_WORDS} at least, or it is not explained`);
   // When it happened: a day, not after the list, and not long before it.
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(five.date || ''))) why.push('the day it happened is wanted (YYYY-MM-DD)');
@@ -248,9 +250,9 @@ export function explainTimeline(five, seconds, heard = []) {
   }
   const when = parts.find(x => x.w === 'when');
   const cards = {
-    calendar: round(when.at + 0.35),
-    clock: five.time ? round(when.at + 0.9) : null,
-    map: five.place ? round(when.at + (five.time ? 1.5 : 1.0)) : null,
+    calendar: round(when.at + 0.12),
+    clock: five.time ? round(when.at + 0.7) : null,
+    map: five.place ? round(when.at + (five.time ? 0.9 : 0.3)) : null,
   };
   let count = null;
   if (five.count) {
@@ -374,13 +376,16 @@ export function iconFor(text, icons = null) {
 
 const MONTH = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 /* Which picture goes where: the story's own with the question, then WHAT,
-   WHO, NOW and WHY as there are more. One picture is seen twice, framed
-   differently. */
+   WHO, NOW and WHY as there are more. One seen again is framed closer. */
 export function slotsFor(n) {
   const order = ['intro', 'what', 'who', 'now', 'why'], slots = {};
   if (n <= 0) return slots;
   order.slice(0, n).forEach((w, k) => { slots[w] = k; });
-  if (n === 1) slots.what = 0;
+  /* No part is an empty page: WHY? stood five seconds on bare paper, its two
+     labels waiting for their words (2026-12-22, Nigeria's). A part with no
+     picture of its own takes one already seen, framed close (motion's CLOSE). */
+  if (n === 1) { slots.what = 0; slots.why = 0; }
+  else order.slice(n).forEach((w, k) => { slots[w] = k % n; });
   return slots;
 }
 
@@ -438,12 +443,12 @@ export function mainlandOf(d) {
 }
 
 /* What the page is told to draw. `maps` and `icons` are automation/explain/'s. Pure. */
-export function specOfFive(five, { timeline: tl, photos = [], files = [], maps = null, icons = null }) {
+export function specOfFive(five, { timeline: tl, photos = [], files = [], maps = null, icons = null, ask = null }) {
   const d = new Date(`${five.date}T12:00:00Z`);
   const used = new Set(tl.chips.map(c => c.icon).filter(Boolean));
   const region = five.place && maps?.[five.place.map]?.regions?.[five.place.id];
   return {
-    hook: five.hook, dayWords: dayWords(five.date), month: `${MONTH[d.getUTCMonth()]} ${d.getUTCFullYear()}`, day: String(d.getUTCDate()),
+    ask: ask || null, hook: five.hook, dayWords: dayWords(five.date), month: `${MONTH[d.getUTCMonth()]} ${d.getUTCFullYear()}`, day: String(d.getUTCDate()),
     tags: TAG, slots: slotsFor(photos.length), photos, files,
     icons: Object.fromEntries([...used].filter(k => icons?.[k]).map(k => [k, icons[k]])),
     place: region ? { name: five.place.name || region.name, pin: five.place.pin || null, d: mainlandOf(region.d) } : null,

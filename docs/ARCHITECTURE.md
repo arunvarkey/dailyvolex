@@ -3253,6 +3253,11 @@ is built, tested when it is, and written up here when it lands.
     search whose families had been told nobody was alive. `GRAVE` now reads
     our telling as well, and knows "deadliest", "disaster" and "grieving".
 
+    The 5 Ws the same day (`FIVE_FORM` 5): WHY? had stood five seconds on bare
+    paper, so a part with no picture takes one already seen, framed close
+    (`slotsFor`); pictures, labels and words are larger; each picture has two
+    shots; a script is 85 words at most, about 40 seconds; and the end asks.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

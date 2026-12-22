@@ -11178,11 +11178,11 @@ ok('and the word above the headline follows the desk',
   const part = (w, say, chips = []) => ({ w, say, chips: chips.map(text => ({ text })) });
   const good = {
     hook: 'How did a city bus crash into people at a Delhi red light?',
-    parts: [part('who', ['A DTC electric bus on Route No. 440, heading through south Delhi on an ordinary afternoon.'], ['DTC electric bus']),
-      part('what', ['The bus lost control near Hamdard red light and hit vehicles and pedestrians waiting there.', 'At least eight people were killed and 35 were injured.'], ['at least eight killed, 35 injured']),
+    parts: [part('who', ['A DTC electric bus on Route No. 440, heading through south Delhi.'], ['DTC electric bus']),
+      part('what', ['The bus lost control near Hamdard red light and hit vehicles and pedestrians.', 'At least eight people were killed and 35 were injured.'], ['at least eight killed, 35 injured']),
       part('when', ['On Monday, December 21, around 1:30 p.m., in Sangam Vihar in south Delhi.']),
       part('why', ['The cause is not yet known, but a preliminary probe suggested brake failure.'], ['brake failure suspected']),
-      part('now', ['Police are investigating the crash, and the injured are being treated in hospital.'])],
+      part('now', ['Police are investigating the crash, and the injured are in hospital.'])],
     form: X.FIVE_FORM,
     date: '2026-12-21', time: 'around 1:30 p.m.', place: { map: 'india', id: 'dl', name: 'Delhi', pin: 'Sangam Vihar' }, count: null,
   };
@@ -11194,6 +11194,10 @@ ok('and the word above the headline follows the desk',
   const noQuestion = X.whyNotFive({ ...good, hook: 'A city bus crashed into people at a red light in Delhi and nobody there had any time at all' }, story, { reports, on: '2026-12-21', maps });
   const disputed = X.whyNotFive({ ...good, place: { map: 'india', id: 'jk', name: 'Jammu and Kashmir' } }, { ...story, details: [...story.details, 'It was in Jammu and Kashmir.'] }, { reports, on: '2026-12-21', maps });
   const old = X.whyNotFive({ ...good, date: '2026-11-01' }, story, { reports, on: '2026-12-21', maps });
+  ok('no question of a 5 Ws is an empty page: with one picture it is seen twice, with two or more every part has one', [1, 2, 3, 4, 5].every(n => {
+    const s = X.slotsFor(n);
+    return n === 1 ? s.what === 0 && s.why === 0 : ['who', 'what', 'why', 'now'].every(w => s[w] >= 0 && s[w] < n);
+  }) && !Object.keys(X.slotsFor(0)).length);
   ok('a 5 Ws is held to the reports: a figure or a name they lack, the parts out of order, a hook too long to say in three seconds, a disputed border, an old day — and a good one passes',
     !clean.length && strayFigure.some(w => /441/.test(w)) && strayName.some(w => /Reuters/.test(w)) && order.some(w => /in that order/.test(w))
     && noQuestion.some(w => /14 at most/.test(w)) && noQuestion.some(w => /full stop or a question mark/.test(w)) && disputed.some(w => /disputed/.test(w)) && old.some(w => /history/.test(w)),
