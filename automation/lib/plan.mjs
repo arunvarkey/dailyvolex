@@ -214,7 +214,8 @@ export function plan(edition, comment, {
       ...(p.as ? { as: p.as } : {}),
       /* A moving Reel read by a voice made by a model (the owner, 2026-12-19:
          "AI voice with label"): Instagram is told, and labels it. */
-      ...(p.motion?.voice || p.ai ? { ai: true } : {}),
+      // …and the 5 Ws, read by the same voice (lib/explain.mjs).
+      ...(p.motion?.voice || p.explain?.voice || p.ai ? { ai: true } : {}),
       // Pinned to the approved commit. What posts has to be what the issue
       // showed: the breaking watch rewrites the working files every fifteen
       // minutes, so approving an hour-old issue used to publish a different

@@ -2980,6 +2980,54 @@ is built, tested when it is, and written up here when it lands.
     named on the channel: those lines were covered with the paper beside
     them, and its last line — "our sources are on screen" — was cut.
 
+82. **The 5 Ws, beside the news (2026-12-22).** After their own video went
+    out the owner asked: "We need more productive reels lke i made today",
+    then "Also i need news", "I want bith". So the news Reels stay as they
+    are, and a big story can have a second Reel: the story explained in five
+    questions, on paper, as theirs was. Four pieces:
+    - **The reports.** A card carries two or three of a newsroom's lines;
+      five questions need the rest of what was reported. Newsroom pages can
+      only be had on the builder, so after each list is pushed
+      (.github/workflows/reports.yml, automation/reports.mjs) each newsroom's
+      report of the lead and significant stories is read by itself and its
+      whole sentences kept in data/editions/<id>/reports.json — excerpts,
+      forty sentences a newsroom at most, for the writer and the checks, never
+      printed. Several newsrooms refuse the builder (HTTP 403); the others are
+      enough.
+    - **The script.** Written when the story is read (automation/fivew.mjs):
+      a hook that is a question, then WHO, WHAT, WHEN & WHERE, WHY and NOW,
+      each one to three sentences said after its question and up to four
+      short labels, the day, the time, the place for the map, a count for a
+      grid. lib/explain.mjs, whyNotFive, holds every sentence and label to
+      what our own line is held to, against the cards and the reports: no
+      figure or name they lack ("8" is refused where the reports say
+      "eight"), nothing quoted, no side taken, a question only in the hook,
+      the parts in order, about 90 to 260 words. A border that is disputed —
+      India's own, Jammu and Kashmir, Pakistan, China, Israel and Palestine,
+      Taiwan, Western Sahara — is never drawn: the map shows one state or one
+      country, never the country of India.
+    - **The page.** automation/explain-frame.html draws it frame by frame, as
+      motion-frame.html draws the news Reels: the paper desk, a yellow tag for
+      each question, the five along the top, labels slapped down as their
+      words are said, a calendar, a clock set to the time, the place's
+      outline drawn in with a dot, a grid for a count, the story's own
+      photographs taped down where it has them — and where it has none, the
+      symbol of one of its labels drawn large on a card (Lucide's, ISC). No
+      symbol is drawn for a death or a hurt. The words under it light one at
+      a time as the voice says them.
+    - **The making.** The Moving Reels job makes them (motion.mjs, makeFive)
+      after the news Reels of its run, in the same voice and through the same
+      listener, under our news sound, and puts each beside its story as a
+      video post of its own, `india-3-5w`, captioned with its question.
+      Three a day at most. A script changed is made again; a story taken off
+      takes it off. The app shows it with the Reels ready to post — even when
+      the story's cards have gone out, since a story is often explained after
+      it is news. Instagram is told its voice is AI, as with every Reel read
+      by one.
+    The first was tried on the builder, offered nowhere: the Delhi bus crash
+    of 21 December, two newsrooms' reports, eight killed, the cause not yet
+    established — said so, as the reports say it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

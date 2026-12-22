@@ -11042,6 +11042,12 @@ ok('and the word above the headline follows the desk',
   const F = await import('./fivew.mjs');
   const icons = { search: ['M0 0'], users: ['M0 0'], gavel: ['M0 0'] };
   const pt = F.partOf('why', 'It was not known. A probe began. || probe begun @search | the crowd | court ruling @none', icons);
+  const P5 = await import('./lib/plan.mjs');
+  const ed5 = { id: '2026-12-21-evening', kind: 'daily', sections: [{ id: 'india', posts: [{ id: 'india-18', kind: 'carousel', files: ['a.jpg'], story: 'H' },
+    { id: 'india-18-5w', kind: 'video', of: 'india-18', files: ['m.mp4'], cover: 'c.jpg', caption: 'c.txt', explain: { voice: 'cosyvoice3' } }] }] };
+  const p5 = P5.plan(ed5, '/approve india-18-5w now');
+  ok('a 5 Ws is approved by its own name, as a video with its cover, and Instagram is told its voice is AI',
+    !p5.error && p5.posts.length === 1 && p5.posts[0].kind === 'video' && p5.posts[0].ai === true && p5.posts[0].of === 'india-18' && p5.posts[0].cover === 'c.jpg', JSON.stringify(p5));
   ok('a part is written as its sentences, then its labels, a symbol picked from the words unless one is named',
     pt.say.length === 2 && JSON.stringify(pt.chips) === JSON.stringify([{ text: 'probe begun', icon: 'search' }, { text: 'the crowd', icon: 'users' }, { text: 'court ruling' }]));
 }

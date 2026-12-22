@@ -1,6 +1,6 @@
 /* The 5 Ws: a story explained in five questions, on paper.
  *
- * The owner, 2026-12-21, after making one himself — the tribal protesters in
+ * The owner, 2026-12-21, after making one of their own — the tribal protesters in
  * Chhattisgarh's Assembly, told as WHO? WHAT? WHEN & WHERE? WHY? NOW? on
  * paper labels, a narrator's voice and the words under it — "We need more
  * productive reels like i made today", "Also i need news", "I want both".

@@ -1742,7 +1742,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-21-d'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-22-a'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6598,12 +6598,13 @@ async function loadToday() {
     // Taken off by itself — the cards stay — while it can still be.
     const canOff = !(doneC || sentAt(mine) || heldAt(mine));
     return `<div class="today-reel today-clip" data-clip="${esc(c.id)}">
-        <p class="tp-changehead">${c.motion ? (c.motion.voice ? 'Moving Reel — AI voice, music and captions' : 'Moving Reel — music and captions') : 'Reel from the clip going round'}</p>
+        <p class="tp-changehead">${c.explain ? 'The 5 Ws — the story in five questions, on paper, AI voice' : c.motion ? (c.motion.voice ? 'Moving Reel — AI voice, music and captions' : 'Moving Reel — music and captions') : 'Reel from the clip going round'}</p>
         <video src="${esc(c.files[0])}${v}" controls playsinline preload="metadata"
                poster="${esc(c.cover || '')}${v}"></video>
         <p class="today-reelnote">${c.seconds ? esc(String(c.seconds)) + 's' : 'A Reel'}${
           c.clip && c.clip.by ? ` · video by @${esc(c.clip.by)}` : ''}${
-          c.motion ? (c.motion.voice
+          c.explain ? ` · WHO, WHAT, WHEN &amp; WHERE, WHY and NOW, read by an AI voice (Instagram shows its AI label) · ${(c.explain.pictures || []).length ? `${c.explain.pictures.length} picture${c.explain.pictures.length > 1 ? 's' : ''} of the story` : 'drawn on paper'} · our news sound under the voice`
+          : c.motion ? (c.motion.voice
             ? ` · read by an AI voice (Instagram shows its AI label) · ${(c.motion.pictures || []).length || 1} picture${(c.motion.pictures || []).length > 1 ? 's' : ''} of the story · our news sound under the voice`
             : ' · the story’s own picture, its figure, its line as captions, our music') : ''}. Watch it with the sound on before you approve.
           It is a post of its own: approving the cards does not post it.</p>
@@ -6857,7 +6858,10 @@ async function loadToday() {
      this minute ("every reel … we need to post immediately", 2026-12-16), and
      all of them in one tap. A Reel of a story still being read is not here;
      the approval is still the owner's, on GitHub, as every post's is. */
-  const readyReels = todo.flatMap(x => (x.p.clips || []).filter(c => c.motion && (c.files || []).length)
+  /* …and the 5 Ws of a story whose cards have gone out: it is made after,
+     for the stories that need explaining, and is a post of its own. */
+  const readyReels = [...todo, ...indexed.filter(x => wentOut(x.p))].flatMap(x => (x.p.clips || [])
+    .filter(c => (todo.includes(x) ? (c.motion || c.explain) : c.explain) && (c.files || []).length)
     .map(c => ({ c, p: x.p, mine: { id: c.id, images: [c.cover || c.files[0]], reel: null, isClip: true } })))
     .filter(r => !(postedHere.get(r.c.id) || sentAt(r.mine) || heldAt(r.mine)) && !(r.p.stories || [r.p]).some(notReadYet));
   const reelIds = [];
@@ -6866,7 +6870,7 @@ async function loadToday() {
       <h3 class="today-desk">Reels ready<span>${readyReels.length} to post</span></h3>
       <div class="today-reelrow">${readyReels.map(r => `<div class="today-reelcard">
           <video src="${esc(r.c.files[0])}${v}" controls playsinline preload="none" poster="${esc(r.c.cover || '')}${v}"></video>
-          <p>${esc(String(r.p.story || r.c.story || '').slice(0, 90))}${r.c.seconds ? ` · ${esc(String(r.c.seconds))}s` : ''}</p>
+          <p>${r.c.explain ? '<b>The 5 Ws</b> · ' : ''}${esc(String(r.p.story || r.c.story || '').slice(0, 90))}${r.c.seconds ? ` · ${esc(String(r.c.seconds))}s` : ''}</p>
           <a class="today-btn today-approve" data-approve="${esc(r.c.id)}" target="_blank" rel="noopener"
              href="${approveUrl(r.c.id + ' now')}">Post this Reel now</a>
         </div>`).join('')}</div>
