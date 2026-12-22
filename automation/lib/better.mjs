@@ -152,6 +152,23 @@ export function against(now, before) {
   return { better, best, behind, ok: better.length >= FIVE || !behind.length };
 }
 
+/* The Reel of a story that has gone out already, in whatever list and under
+   whatever headline: null when there is none. The owner, 2026-12-22: "dont
+   remake old posted reels". The mine families' Reel was posted at 07:43 from
+   the midday list; the evening list carried the story, under our headline by
+   then, and its Reel was made again and sent to the owner as new. Every
+   headline the story has had is tried against what was posted (`same`:
+   select.mjs, toldAlready), and its reports' addresses. Pure. */
+export function reelOut(story, posted, same) {
+  const page = u => String(u || '').split(/[?#]/)[0];
+  const heads = [story?.headline, story?.original, story?.display, ...(story?.framing?.versions || []).map(v => v?.title)].filter(Boolean);
+  const pages = new Set([story?.link, ...(story?.sources || []).map(s => s?.link)].filter(Boolean).map(page));
+  return (posted || []).filter(r => r?.kind === 'video' && r.section !== 'roundup').find(r => {
+    const title = String(r.title || '').replace(/\s*\(reel\)$/, '');
+    return (r.more && pages.has(page(r.more))) || (title && heads.some(h => same(h, [{ title }])));
+  }) || null;
+}
+
 /* The last Reel of a kind that went out: its ledger row, or null. */
 export function lastOut(posted, kind, { not = null } = {}) {
   const end = kind === 'five' ? /-5w$/ : /-moving$/;

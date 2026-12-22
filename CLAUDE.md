@@ -22,6 +22,15 @@ points" (2026-12-22, and: "memorise it").
 - A new look (`FORM`, `FIVE_FORM`) names its own five in `BETTER`.
 - Tell the owner, with each Reel, what is better in it.
 
+- **"always make new reels"** (2026-12-22): new stories before old Reels made
+  again. The builder takes them in that order; write a hook and a telling for
+  every kept story as soon as it is read, so there is always a new one to make.
+- **"dont remake old posted reels"** (2026-12-22): a story with a Reel out has had
+  its turn — no second news Reel, no 5 Ws, not under another headline, not from
+  a later list, not even if the owner has since deleted it. `reelOut` refuses it;
+  a real new development (a verdict, a rescue, a new death toll) is a new story.
+  A newer look is not a reason to make an unposted one again either.
+
 ### The script comes first
 
 "script and things like that are also important" (2026-12-22). Before anything

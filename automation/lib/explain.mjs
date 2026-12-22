@@ -302,7 +302,7 @@ export function fiveCandidates(edition, { room = MOST_PER_DAY } = {}) {
 /* The five-W Reels that are no longer right: their story was taken off or
    its script taken away (taken off), or the script, the voice or the form
    changed (made again). Held and posted ones are left as they are. Pure. */
-export function fiveStale(edition, { held = [], posted = [], voice = null } = {}) {
+export function fiveStale(edition, { held = [], posted = [], voice = null, form = true } = {}) {
   const out = [];
   const gone = id => (posted || []).some(r => r.edition === edition.id && r.post === id)
     || (held || []).some(e => e?.edition === edition.id && (e.posts || []).some(p => p.id === id));
@@ -311,7 +311,7 @@ export function fiveStale(edition, { held = [], posted = [], voice = null } = {}
     const post = (sec.posts || []).find(x => x.id === p.of);
     const story = post && (sec.stories || []).find(st => (st.display || st.headline) === post.story);
     if (!story || story.withdrawn || !forNow(story.fivew)) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
-    else if (p.explain.script !== scriptOfFive(story.fivew) || (voice && p.explain.voice !== voice) || p.explain.form !== FIVE_FORM
+    else if (p.explain.script !== scriptOfFive(story.fivew) || (voice && p.explain.voice !== voice) || (form && p.explain.form !== FIVE_FORM)
       || (badlySaid(p.explain) && (p.explain.tries || 1) < HEARD_TRIES))
       out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
   }

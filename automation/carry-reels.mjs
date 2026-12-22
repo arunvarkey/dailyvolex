@@ -25,6 +25,8 @@ import { find, stamp, whyNot } from './lib/revise.mjs';
 import { reelsToCarry, movingIdOf } from './lib/motion.mjs';
 import { fiveIdOf } from './lib/explain.mjs';
 import { readJson } from './lib/store.mjs';
+import { reelOut } from './lib/better.mjs';
+import { toldAlready } from './lib/select.mjs';
 import { serve, drawPost, renderOptions } from './render.mjs';
 import { smallCover } from './lib/small.mjs';
 
@@ -116,6 +118,8 @@ async function main() {
         || held.some(e => e?.edition === fromId && (e.posts || []).some(p => p.id === id));
       const notOut = id => /-(?:moving|5w)$/.test(id) ? !filmOut(id) : !whyNot(from, id, { held, posted });
       for (const r of reelsToCarry(from, { notOut })) {
+        // A story whose Reel has gone out has had its turn (the owner, 2026-12-22: "dont remake old posted reels").
+        if (reelOut(find(from, r.post)?.story, posted, toldAlready)) continue;
         try {
           const now = await carry(fromId, r.post, toId, port);
           console.log(`carry-reels: ${fromId} ${r.post} and its Reel → ${toId} ${now}`);

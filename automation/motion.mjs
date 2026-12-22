@@ -62,7 +62,8 @@ import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiv
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
 import { endingOf } from './caption.mjs';
-import { betterOf, measure, against, lastOut } from './lib/better.mjs';
+import { betterOf, measure, against, lastOut, reelOut } from './lib/better.mjs';
+import { toldAlready } from './lib/select.mjs';
 import { reportFor } from './reports.mjs';
 import { smallCover } from './lib/small.mjs';
 import { coverTitle, coverOf, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
@@ -156,8 +157,10 @@ function find(edition, postId) {
 
 /* What today's lists need: the Reels to take off, those to make again (their
    line changed, a picture was passed over, or they were made before the
-   voice), and new ones — those to make again first, MOST_PER_RUN made in a
-   run, MOST_PER_DAY a day. */
+   voice), and new ones — the new ones first (the owner, 2026-12-22: "always
+   make new reels"), MOST_PER_RUN made in a run, MOST_PER_DAY a day. That
+   afternoon a run was all remakes, eight of them, and nine stories just
+   written waited behind it. */
 /* A Reel is made again only where it can still be approved: a list of the
    last FRESH_HOURS, or one the app shows (data/today.json). On 2026-12-20
    the new looks were made first for three of yesterday's Reels, whose offers
@@ -174,20 +177,24 @@ export const newWanted = (edition, now, regular = null) =>
 
 export async function plan(now = Date.now()) {
   const { held, posted } = await records();
-  const off = [], make = [];
+  const off = [], again = [], make = [];
   const today = await readJson(join(ROOT, 'data/today.json'), {});
   const shown = new Set([today?.regular?.id, ...(today?.breaking || []).map(b => b?.id)].filter(Boolean));
   for (const id of await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
-    for (const s of stale(edition, { held, posted, voice: VOICE, sound: SOUND, form: FORM })) {
-      if (s.off) off.push({ edition: id, id: s.id });
-      else if (remakeWanted(edition, now, shown)) make.push({ edition: id, post: s.of, again: true, shown: shown.has(id) });
+    const isOut = s => { const st = s.story || find(edition, s.of)?.story; return !!st && !!reelOut(st, posted, toldAlready); };
+    /* What is wrong in it is put right; an older form alone is not a reason to
+       make it again (the owner, 2026-12-22: "always make new reels"), and one
+       whose story has a Reel out already is taken off. */
+    for (const s of stale(edition, { held, posted, voice: VOICE, sound: SOUND })) {
+      if (s.off || isOut(s)) off.push({ edition: id, id: s.id });
+      else if (remakeWanted(edition, now, shown)) again.push({ edition: id, post: s.of, again: true, shown: shown.has(id) });
     }
   }
   // The list the app shows first.
-  make.sort((a, b) => Number(!!b.shown) - Number(!!a.shown));
-  for (const m of make) delete m.shown;
+  again.sort((a, b) => Number(!!b.shown) - Number(!!a.shown));
+  for (const m of again) delete m.shown;
   // New ones: the day's lists together, each group of desks in its turn (lib/motion.mjs, inTurn).
   const wanted = {};
   for (const id of await lists(now)) {
@@ -196,7 +203,7 @@ export async function plan(now = Date.now()) {
     // New Reels for new lists: yesterday's are looked at to be put right, not to be added to.
     if (!newWanted(edition, now, today?.regular?.id)) continue;
     (wanted[id.slice(0, 10)] ??= []).push(...candidates(edition, { voice: VOICE, told: true, others: true, now, most: Infinity, room: Infinity })
-      .map(c => ({ ...c, edition: id })));
+      .filter(c => !reelOut(c.story, posted, toldAlready)).map(c => ({ ...c, edition: id })));
   }
   for (const [day, list] of Object.entries(wanted)) {
     const made = await madeOn(day), room = MOST_PER_DAY - sum(made);
@@ -216,17 +223,19 @@ export async function plan(now = Date.now()) {
   for (const id of await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
-    for (const s of fiveStale(edition, { held, posted, voice: VOICE })) {
-      if (s.off) off.push({ edition: id, id: s.id });
+    for (const s of fiveStale(edition, { held, posted, voice: VOICE, form: false })) {
+      if (s.off || (s.story && reelOut(s.story, posted, toldAlready))) off.push({ edition: id, id: s.id });
       else fives.push({ edition: id, post: s.of, kind: 'five', again: true });
     }
-    (asked[id.slice(0, 10)] ??= []).push(...fiveCandidates(edition, { room: Infinity }).map(c => ({ ...c, edition: id })));
+    (asked[id.slice(0, 10)] ??= []).push(...fiveCandidates(edition, { room: Infinity }).filter(c => !reelOut(c.story, posted, toldAlready)).map(c => ({ ...c, edition: id })));
   }
   for (const [day, list] of Object.entries(asked)) {
     const made = await madeOn(day, isFive);
     for (const c of inTurn(list, made, FIVE_SHARE).slice(0, Math.max(0, FIVE_PER_DAY - sum(made))))
       fives.push({ edition: c.edition, post: c.post, kind: 'five' });
   }
+  make.push(...again);
+  fives.sort((a, b) => Number(!!a.again) - Number(!!b.again));
   return { off, make: [...make.slice(0, MOST_PER_RUN), ...fives.slice(0, FIVE_PER_RUN)] };
 }
 const FIVE_PER_RUN = 3;
@@ -442,6 +451,8 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   kept.where = files.find(f => f.place)?.name || null;
   for (const f of files) {
     if (kept.length >= MOST_IN_REEL) break;
+    // Three of the news itself are enough: a portrait from years ago, small and soft, came round three times in the Fraser-McGurk Reel (2026-12-22).
+    if (kept.filter(p => !p.file).length >= ENOUGH_NEWS) break;
     if (passedOver(story, f.url)) continue;
     if (!fileWanted(f, story)) { say(`  file picture of ${f.title}: not the one the story is about${f.place ? ' (a place)' : ''}`); continue; }
     const raw = join(dir, `${key}-f${k}.raw`), out = join(dir, `${key}-f${k}.jpg`);
@@ -997,6 +1008,7 @@ async function attachCovers(now) {
    as being checked and offers no button to post it. A Reel made again is
    looked at again: attach() clears the mark.
      node automation/motion.mjs --checked --edition <id> --reels india-3-moving,india-9-5w */
+const ENOUGH_NEWS = 3;
 const asksOf = story => (!endingOf(story) || story.ask ? 2 : 1);
 /* Beside the last Reel of its kind that went out (lib/better.mjs, against):
    better in five points, or out of points. `--anyway "why"` passes one that is
@@ -1018,6 +1030,8 @@ async function checkedReels() {
     if (!p) throw new Error(`there is no Reel ${id} in ${edition.id}`);
     const home = strayReel(edition.sections.find(s => (s.posts || []).includes(p)), p);
     if (badlySaid(p.motion || p.explain)) throw new Error(`${id}: a listener heard ${Math.round(100 * (p.motion || p.explain).heard)}% of its words — it is made again, not offered`);
+    const before = reelOut(find(edition, p.of)?.story, await rowsOut(), toldAlready);
+    if (before) throw new Error(`${id}: its story has a Reel out already (“${before.title}”, ${before.posted.slice(0, 16)}) — make a new story instead`);
     if (home) throw new Error(`${id} is the Reel of ${home}, not of the story it sits under — it cannot be offered`);
     const side = await besideTheLast(p);
     if (!side.ok && !arg('anyway')) throw new Error(`${id} is better than the last one posted in ${side.better.length} point(s) (${side.better.join(', ') || 'none'}); five are wanted, or every point at its best. Still to better: ${side.behind.join(', ')}`);

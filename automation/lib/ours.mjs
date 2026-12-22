@@ -192,7 +192,8 @@ export const STARTERS = new Set(['Among', 'Whether', 'What', 'When', 'Where', 'W
   'Once', 'Since', 'Until', 'While', 'Then', 'Now', 'Later', 'Earlier', 'Meanwhile', 'Still', 'But', 'And', 'So', 'Yet', 'Here', 'There',
   'Both', 'Each', 'All', 'Some', 'Many', 'Most', 'Few', 'None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
   'Officials', 'Police', 'Investigators', 'Rescuers', 'Doctors', 'Witnesses', 'Residents', 'Hours', 'Days', 'By', 'With', 'Without', 'Despite',
-  'During', 'Over', 'Under', 'Inside', 'Outside', 'Near', 'Across', 'Within', 'Last', 'Next', 'Late', 'Early', 'Overnight', 'Later', 'Soon', 'Everyone', 'Everybody', 'Nobody', 'Others', 'Another', 'Only', 'Even']);
+  'During', 'Over', 'Under', 'Inside', 'Outside', 'Near', 'Across', 'Within', 'Last', 'Next', 'Late', 'Early', 'Overnight', 'Later', 'Soon', 'Everyone', 'Everybody', 'Nobody', 'Others', 'Another', 'Only', 'Even',
+  'Can', 'Could', 'Did', 'Do', 'Does', 'Is', 'Are', 'Was', 'Were', 'Would', 'Will', 'Has', 'Have']);
 export const TOLD_MOST_WORDS = 60, TOLD_LEAST = 2, TOLD_MOST = 6, TOLD_SENTENCE_MAX = 220;
 /* Written to be heard (the owner, 2026-12-22: "script and things like that are
    also important"): the listener has one go at it. */

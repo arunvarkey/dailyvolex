@@ -3279,6 +3279,18 @@ is built, tested when it is, and written up here when it lands.
     The owner's standing rules are in `CLAUDE.md`, the hourly check in
     `docs/HOURLY.md`: a rule kept only in a conversation is lost with it.
 
+101. **New Reels, not old ones again (2026-12-22).** "Always make new reels",
+    "dont remake old posted reels". The mine families' Reel went out at 07:43
+    and was deleted by the owner; the story was carried twice, got our
+    headline, and its Reel was made a third time and sent as new. `reelOut`
+    tries every headline a story has had, and its reports' addresses, against
+    the Reels posted; `--plan`, `--checked` and `carry-reels.mjs` all ask it.
+    New stories are first in a run, a newer form is no longer a reason to make
+    one again, and a day may have 24 (`MOST_PER_DAY`). On the way: a portrait
+    from the files is not used where three pictures of the news are
+    (`ENOUGH_NEWS`), a Reel opens on the first picture light enough to see
+    (`openingPicture`), and no caption runs to three lines.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -10325,9 +10325,9 @@ ok('and the word above the headline follows the desk',
     (() => { const l = [...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' });
       return MO.inTurn(l).slice(0, 6).map(x => x.id).join('') === 'awsbxc' && MO.inTurn(l, { india: 6 }).slice(0, 4).map(x => x.id).join('') === 'wsxy' + '' && MO.inTurn(l).length === l.length
         && MO.inTurn(l.filter(x => x.section === 'india')).length === 7; })(), MO.inTurn([...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' })).map(x => x.id).join(''));
-  ok('the stories with a picture of their own get one, best first, eight a run at most, none past the day\'s sixteen; with `others`, one whose picture was taken off after them',
+  ok('the stories with a picture of their own get one, best first, eight a run at most, none past the day\'s twenty-four; with `others`, one whose picture was taken off after them',
     JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2","india-1"]'
-    && MO.MOST_PER_RUN === 8 && MO.MOST_PER_DAY === 16
+    && MO.MOST_PER_RUN === 8 && MO.MOST_PER_DAY === 24
     && JSON.stringify(MO.candidates(ed, { others: true }).map(c => c.post)) === '["india-3","india-2","india-1","india-5"]'
     && MO.candidates({ ...ed, sections: [sec([{ ...story, display: 'E', tier: 'lead', photo: null, noPhoto: true, movingTried: new Date().toISOString() }])] }, { others: true }).length === 0
     && MO.candidates(ed, { room: 1 }).length === 1 && MO.candidates(ed, { room: 0 }).length === 0
@@ -10681,6 +10681,16 @@ ok('and the word above the headline follows the desk',
       return first.ok && first.better.length >= 5 && !top.better.length && !top.behind.length && top.ok && !poor.ok && poor.behind.includes('More pictures') && poor.behind.includes('Quicker cuts')
         && BET.lastOut(rows, 'news').post === 'a-2-moving' && BET.lastOut(rows, 'five').post === 'a-3-5w' && BET.lastOut([], 'news') === null
         && BET.measure('news', { tl: { cuts: [{ at: 0 }, { at: 4 }, { at: 6.5 }], endAt: 10, voice: { lineAt: 0.12 } }, words: 25, widths: [900, 1200], asks: 2 }).shot === 3.5;
+    })());
+    ok('a story with a Reel out is not made again, under our headline or theirs; a new development is', await (async () => {
+      const { toldAlready } = await import('./lib/select.mjs');
+      const rows = [{ kind: 'video', post: 'india-9-moving', edition: 'e', posted: '2026-12-22T07:43:00Z', title: 'Bengal: ECL agrees to offer permanent jobs to kin of 6 deceased workers in Chinakuri mine blast (reel)', more: 'https://example.org/ecl?x=1' },
+        { kind: 'video', post: 'tech-1-moving', edition: 'e', posted: '2026-12-21T10:04:00Z', title: 'SpaceX postpones Starship ‘double catch’ test flight (reel)' }];
+      const again = { headline: 'Chinakuri mine families win permanent jobs after refusing the bodies', original: 'Bengal: ECL agrees to offer permanent jobs to kin of 6 deceased workers in Chinakuri mine blast' };
+      return BET.reelOut(again, rows, toldAlready)?.post === 'india-9-moving'
+        && !!BET.reelOut({ headline: 'x', sources: [{ link: 'https://example.org/ecl#y' }] }, rows, toldAlready)
+        && !BET.reelOut({ headline: 'SpaceX flies Starship again, aiming to get the whole rocket back' }, rows, toldAlready)
+        && !BET.reelOut(again, [{ ...rows[0], kind: 'carousel' }], toldAlready);
     })());
     ok('a script is measured as it is heard: long sentences, long words, the headline again, a thing said twice', (() => {
       const good = BET.scriptMarks('How did a reclined seat put a man in jail?', 'How did a reclined seat put a man in jail? The captain turned the plane around. But it did not end there.', 'Punch over a seat turns a plane back');

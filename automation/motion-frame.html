@@ -318,6 +318,8 @@ function drawCaption(t) {
   // One line where a little smaller makes it one; two otherwise.
   const text = c.words.join(' '), long = ctx.measureText(text).width * size / CAP;
   if (long > room && long * 78 / size <= room) size = Math.floor(size * room / long);
+  // Never three lines: "Jake | Fraser-McGurk | has" ran down into Instagram's own caption (2026-12-22).
+  while (size > 60 && wrap(text, `800 ${size}px ${SANS}`, room).length > 2) size -= 4;
   const font = `800 ${size}px ${SANS}`;
   ctx.font = font;
   const lines = wrap(text, font, room);
@@ -364,13 +366,13 @@ function drawEnd(t) {
   if (ASKED) { drawAsk(e, out); ctx.restore(); return; }
   // The story's own picture, small, as the last of it.
   const k = easeOut((e - 0.25) / 0.45);
-  if (k > 0 && IMGS[0]) {
+  if (k > 0 && IMGS[OPEN]) {
     const cw = 720, ch = 405, cx = (W - cw) / 2, cy = 430 + (1 - k) * 60;
     ctx.save(); ctx.globalAlpha = out * k;
     ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
     ctx.fillStyle = '#000'; round(cx, cy, cw, ch, 22); ctx.fill(); ctx.shadowColor = 'transparent';
     ctx.beginPath(); round(cx, cy, cw, ch, 22); ctx.clip();
-    cover(IMGS[0], cx, cy, cw, ch, 1.05, 0.5, S.focusY ?? 0.42);
+    cover(IMGS[OPEN], cx, cy, cw, ch, 1.05, 0.5, S.focusY ?? 0.42);
     ctx.restore();
   }
   ctx.textAlign = 'center';
@@ -406,10 +408,10 @@ function drawEnd(t) {
    is what they stop for — then the name and the follow under it. */
 function drawAsk(e, out) {
   const k = easeOut((e - 0.2) / 0.4), cw = W - 2 * PAD, ch = 500, cy = 250;
-  if (k > 0 && IMGS[0]) {
+  if (k > 0 && IMGS[OPEN]) {
     ctx.save(); ctx.globalAlpha = out * k; ctx.translate(0, (1 - k) * 60);
     ctx.beginPath(); round(PAD, cy, cw, ch, 24); ctx.clip();
-    cover(IMGS[0], PAD, cy, cw, ch, 1.04 + 0.03 * clamp(e / 3), 0.5, S.focusY ?? 0.42);
+    cover(IMGS[OPEN], PAD, cy, cw, ch, 1.04 + 0.03 * clamp(e / 3), 0.5, S.focusY ?? 0.42);
     ctx.restore();
   }
   const { font, size, lines, lh } = ASKED;
@@ -471,7 +473,7 @@ function drawHook(t) {
   const up = easeIO((t - h.until) / 0.35), PH = 1180;
   ctx.save(); ctx.translate(0, -H * up);
   ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H);
-  const f = TL.cuts ? framing({ ...TL.cuts[0], move: 'wide' }, 0, t) : { img: IMGS[0] };
+  const f = TL.cuts ? framing({ ...TL.cuts[0], pic: OPEN, move: 'wide' }, 0, t) : { img: IMGS[OPEN] };
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, PH); ctx.clip();
   cover(f.img, 0, 0, W, PH, 1.2 - 0.14 * easeOut(t / Math.max(1.5, h.until)), 0.5, S.focusY ?? 0.42);
   ctx.restore();
@@ -507,7 +509,23 @@ function drawHook(t) {
   });
   ctx.restore();
 }
-let HOOKED = null, ASKED = null;
+let HOOKED = null, ASKED = null, OPEN = 0;
+/* The picture the Reel opens on: the first that is light enough to see behind
+   the words — the mine families' opened on a crowd at night, nearly black, with
+   two bright pictures waiting (2026-12-22). A file picture never opens it. */
+function openingPicture() {
+  const c = document.createElement('canvas'); c.width = 32; c.height = 20;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  const light = IMGS.map((img, i) => {
+    if ((S.files || [])[i]) return -1;
+    g.drawImage(img, 0, 0, 32, 20);
+    const d = g.getImageData(0, 0, 32, 20).data; let sum = 0;
+    for (let k = 0; k < d.length; k += 4) sum += 0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2];
+    return sum / (d.length / 4);
+  });
+  const ok = light.findIndex(x => x >= 62);
+  return ok >= 0 ? ok : Math.max(0, light.indexOf(Math.max(...light)));
+}
 
 window.dvLoad = async (spec) => {
   S = spec; TL = spec.timeline; FIGS = new Set((spec.numbers || []).map(n => String(n.n)));
@@ -518,6 +536,7 @@ window.dvLoad = async (spec) => {
   CLIPS = await Promise.all((spec.clips || []).map(c => (c && c.frames && c.frames.length ? Promise.all(c.frames.map(load)) : null)));
   const faces = ['700 40px Newsreader', '500 40px Newsreader', '700 40px Inter', '800 40px Inter', '600 40px "JetBrains Mono"'];
   await Promise.all(faces.map(f => document.fonts.load(f))); await document.fonts.ready;
+  OPEN = openingPicture();
   HEAD = fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46, 42], W - 2 * PAD, 146, 1.06);
   ASKED = S.ask ? fit(S.ask, 700, SERIF, [96, 90, 84, 78, 72, 66], W - 2 * PAD, 330, 1.08) : null;
   HOOKED = TL.hook ? fit(TL.hook.words.map(x => x.w).join(' '), 700, SERIF, [150, 140, 130, 120, 110, 100, 92, 84], W - 2 * PAD, 620, 1.04) : null;
