@@ -285,8 +285,8 @@ export function timeline(story) {
 export const LEAD = 0.25, GAP = 0.35, TAIL = 0.45, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
 export const SIGN_OFF = 'Follow Daily Volex for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in
-export const HOOK_AT = 0.12, HOOK_REST = 0.2, HOOK_PAUSE = 0.75;             // a Reel with a hook speaks at once
-export const FORM = 12;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
+export const HOOK_AT = 0.12, HOOK_REST = 0.2, HOOK_PAUSE = 0.75, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once
+export const FORM = 13;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
 export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1 }) {
   const hooked = !!story?.hook && !!parts && parts.length > 1;
   const nums = hooked ? [] : hookOf(story);
@@ -330,6 +330,11 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
     hookEnd = r3(partsAt[0] + said[0].seconds + HOOK_REST);
     hook = { until: hookEnd, words: caps.flatMap(c => c.words.map((w, i) => ({ w, at: r3(c.at + i * c.step) }))) };
   }
+  /* The hook stays until the next sentence is about to be said, and lifts as
+     its first words come: with it gone sooner, the screen had a picture and
+     not a word on it for half a second, just where people decide to leave
+     (2026-12-22). */
+  if (hooked && captions.length) hook.until = hookEnd = r3(Math.max(hookEnd, captions[0].at - HOOK_LIFT));
   for (const [i, c] of captions.entries()) {
     const before = captions[i - 1]?.words;
     c.key = keyWords(c.words, !before || /[.?!]["”’']?$/.test(before[before.length - 1]));
@@ -356,7 +361,7 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
    picture is cut into different framings of itself. Each shot moves: in,
    across, out, up, back. Pure. */
 export const SHOT = 2.6, SHOT_ONE = 2.4, SHOT_LEAST = 1.7;   // 3.2, 3.0 and 2.2 until 2026-12-22
-const MOVES = ['in', 'across', 'out', 'rise', 'back'];
+const MOVES = ['in', 'across', 'out', 'rise', 'back'], AGAIN = ['nearL', 'nearR', 'wide', 'rise'];
 /* One picture is cut as a camera would cut one scene: close on one side,
    wide, close on the other (the owner, 2026-12-20, of a Reel that sat on one
    photograph for 28 seconds: "use more interesting methods"). */
@@ -385,10 +390,11 @@ export function shotPlan(tl, pictures = 1) {
   };
   const cuts = [{ at: 0, pic: 0, move: 'in' }];
   const push = at => {
-    const pic = pick(at, cuts[cuts.length - 1].pic);
+    const pic = pick(at, cuts[cuts.length - 1].pic), before = cuts.filter(c => c.pic === pic).length;
     shown.add(pic);
+    // One that comes back comes back nearer, on one side and then the other (motion-frame.html, still).
     const moves = n > 1 ? MOVES : ONE_MOVES;
-    cuts.push({ at: r3(at), pic, move: moves[cuts.length % moves.length] });
+    cuts.push({ at: r3(at), pic, move: n > 1 && before ? AGAIN[(before - 1) % AGAIN.length] : moves[cuts.length % moves.length] });
   };
   // The cuts on a name are kept first; an ordinary cut gives way to one that is near.
   const fixed = [...new Set(said.filter(at => at != null && at >= tl.hookEnd + SHOT_LEAST && tl.endAt - at >= SHOT_LEAST))].sort((x, y) => x - y);

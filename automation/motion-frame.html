@@ -69,6 +69,34 @@ function round(x, y, w, h, r) {
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
 
+/* Where the person in a picture is, across it (0 to 1): the middle of what is
+   the colour of skin, when that is little and all in one place — one face, or
+   a few together. null for a crowd, a street, a building. A shot that travels
+   used to leave the one speaking half out of the frame (2026-12-22: the
+   foreign ministry's spokesman, cut in two at the edge). */
+const PERSON_LEAST = 0.02, PERSON_MOST = 0.35, PERSON_SPREAD = 0.15;
+function personAt(img) {
+  const w = 72, h = Math.max(12, Math.round(72 * img.height / img.width)), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data; let n = 0, sx = 0, sxx = 0;
+  for (let y = 0; y < h * 0.8; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, r = d[i], gr = d[i + 1], b = d[i + 2];
+    const cb = 128 - 0.169 * r - 0.331 * gr + 0.5 * b, cr = 128 + 0.5 * r - 0.419 * gr - 0.081 * b, l = 0.3 * r + 0.59 * gr + 0.11 * b;
+    if (cb < 80 || cb > 126 || cr < 137 || cr > 172 || l < 45 || l > 235) continue;
+    const at = (x + 0.5) / w; n++; sx += at; sxx += at * at;
+  }
+  const share = n / (w * h * 0.8); if (share < PERSON_LEAST || share > PERSON_MOST) return null;
+  const m = sx / n; return Math.sqrt(Math.max(0, sxx / n - m * m)) <= PERSON_SPREAD ? m : null;
+}
+let PERSON = [];
+// A shot's place across the picture, kept to where the person stays between the edges.
+function hold(pic, img, w, h, zoom, fx) {
+  const m = PERSON[pic]; if (m == null) return fx;
+  const seen = w / (img.width * Math.max(w / img.width, h / img.height) * zoom); if (seen > 0.99) return fx;
+  const at = k => clamp((m - k * seen) / (1 - seen)), from = at(0.64), to = at(0.36);
+  return from + (to - from) * clamp(fx);
+}
+
 /* Three shots made from the one picture, cut on the beat: in, across, out.
    The last moments return to the first frame, so the loop is seamless. */
 function shot3(t) {
@@ -111,6 +139,9 @@ function still(cut, img, pic, e, f) {
     // operator would on a single scene: one photograph, several shots.
     case 'closeL': return { img, pic, zoom: 1.5 + 0.06 * e, fx: 0.22 + 0.06 * e, fy: f };
     case 'closeR': return { img, pic, zoom: 1.56 - 0.06 * e, fx: 0.8 - 0.06 * e, fy: f };
+    // A picture that comes back is not the same shot again: nearer, on one side and then the other.
+    case 'nearL': return { img, pic, zoom: 1.36 + 0.05 * e, fx: 0.18 + 0.12 * e, fy: f };
+    case 'nearR': return { img, pic, zoom: 1.41 - 0.05 * e, fx: 0.84 - 0.12 * e, fy: f };
     case 'wide': return { img, pic, zoom: 1.02 + 0.03 * e, fx: long ? 0.12 + 0.76 * e : 0.5, fy: f };
     default: return { img, pic, zoom: 1.0 + 0.12 * e, fx: 0.5, fy: f };
   }
@@ -163,7 +194,7 @@ function drawPhoto(t) {
       const dw = l.img.width * k, dh = l.img.height * k, dx = x0 + (w0 - dw) / 2, dy = PHOTO_Y + (PHOTO_H - dh) / 2;
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 10;
       ctx.drawImage(l.img, dx, dy, dw, dh); ctx.restore();
-    } else cover(l.img, x0, PHOTO_Y, w0, PHOTO_H, l.zoom, l.fx, l.fy);
+    } else cover(l.img, x0, PHOTO_Y, w0, PHOTO_H, l.zoom, hold(l.pic, l.img, w0, PHOTO_H, l.zoom, l.fx), l.fy);
   }
   /* A file picture says so (lib/filepics.mjs): the person or place named,
      not a photograph of the day. */
@@ -304,6 +335,41 @@ function drawNumber(t) {
 
 /* Captions: a piece at a time, each word lighting up as it comes. */
 const CAP = 98;
+/* A caption with a number in it: the number half as big again as the words
+   round it, for the ones who read and do not listen — "Another 122 Indians"
+   was three words the same size (2026-12-22). Two lines at most. */
+const FIGURE = 1.5, isFigure = w => /\d/.test(w);
+function drawFigureCaption(c, t, pop) {
+  const room = W - 2 * PAD, font = s => `800 ${s}px ${SANS}`;
+  const lay = size => {
+    const items = c.words.map((w, i) => { const s = isFigure(w) ? Math.round(size * FIGURE) : size; ctx.font = font(s); return { w, i, s, wide: ctx.measureText(w).width }; });
+    const gap = size * 0.27, lines = [[]]; let x = 0;
+    for (const it of items) {
+      const l = lines[lines.length - 1];
+      if (l.length && x + gap + it.wide > room) { lines.push([it]); x = it.wide; } else { x += (l.length ? gap : 0) + it.wide; l.push(it); }
+    }
+    return { gap, lines, fits: lines.length <= 2 && items.every(it => it.wide <= room) };
+  };
+  let size = CAP, p = lay(size);
+  while (!p.fits && size > 56) { size -= 4; p = lay(size); }
+  const tall = p.lines.map(l => Math.max(...l.map(it => it.s)) * 1.06), bh = tall.reduce((a, b) => a + b, 0) + 40, cx = W / 2, by = L.capY - 14, dark = S.look !== 'top';
+  ctx.save();
+  ctx.translate(cx, by + bh / 2); ctx.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop); ctx.translate(-cx, -(by + bh / 2));
+  if (dark) { ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 4; }
+  let y = by + 20;
+  p.lines.forEach((l, k) => {
+    let x = cx - (l.reduce((a, it) => a + it.wide, 0) + p.gap * (l.length - 1)) / 2;
+    const base = y + tall[k] * 0.82;
+    for (const it of l) {
+      ctx.font = font(it.s);
+      ctx.fillStyle = isFigure(it.w) || (c.key || []).includes(it.i) ? (dark ? LIT : RUST) : dark ? '#FFFFFF' : INK;
+      ctx.globalAlpha = t >= c.at + it.i * c.step ? 1 : 0.4;
+      ctx.fillText(it.w, x, base); x += it.wide + p.gap;
+    }
+    y += tall[k];
+  });
+  ctx.restore();
+}
 function drawCaption(t) {
   const cs = TL.captions;
   let c = null;
@@ -313,6 +379,7 @@ function drawCaption(t) {
   if (t >= next) return;
   const pop = back((t - c.at) / 0.16);
   // A word wider than the page is drawn smaller, whole: "Malayadipatti-Karivalamvandanallur" lost both its ends (2026-12-22).
+  if (c.words.some(isFigure)) return drawFigureCaption(c, t, pop);
   ctx.font = `800 ${CAP}px ${SANS}`;
   const room = W - 2 * PAD; let size = Math.floor(CAP * Math.min(1, room / Math.max(1, ...c.words.map(w => ctx.measureText(w).width))));
   // One line where a little smaller makes it one; two otherwise.
@@ -469,17 +536,27 @@ function draw(t) {
    video"). Then it lifts away and the report is under it. */
 function drawHook(t) {
   const h = TL.hook;
-  if (!h || !HOOKED || t >= h.until + 0.35) return;
-  const up = easeIO((t - h.until) / 0.35), PH = 1180;
+  if (!h || !HOOKED || t >= h.until + LIFT) return;
+  const up = easeIO((t - h.until) / LIFT), PH = 1240;
   ctx.save(); ctx.translate(0, -H * up);
   ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, W, H);
   const f = TL.cuts ? framing({ ...TL.cuts[0], pic: OPEN, move: 'wide' }, 0, t) : { img: IMGS[OPEN] };
-  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, PH); ctx.clip();
-  cover(f.img, 0, 0, W, PH, 1.2 - 0.14 * easeOut(t / Math.max(1.5, h.until)), 0.5, S.focusY ?? 0.42);
-  ctx.restore();
-  let g = ctx.createLinearGradient(0, 520, 0, PH);
-  g.addColorStop(0, 'rgba(20,17,13,0)'); g.addColorStop(0.55, 'rgba(20,17,13,0.72)'); g.addColorStop(1, NIGHT);
-  ctx.fillStyle = g; ctx.fillRect(0, 520, W, PH - 519);
+  /* The picture is the whole screen: its lower part carries on under the
+     words, soft, in its own colours. That was black, and with the words above
+     Instagram's own caption, a quarter of the first thing seen was nothing. */
+  const z = 1.2 - 0.14 * easeOut(t / Math.max(1.5, h.until)), fx = hold(OPEN, f.img, W, PH, z, 0.5), fy = S.focusY ?? 0.42;
+  ctx.save(); ctx.filter = 'blur(38px) saturate(1.25) brightness(0.9)';
+  cover(f.img, -90, PH - 560, W + 180, H - PH + 650, 1.05, fx, 1); ctx.restore();
+  if (!SOFT_EDGE) { SOFT_EDGE = document.createElement('canvas'); SOFT_EDGE.width = W; SOFT_EDGE.height = PH; }
+  const o = SOFT_EDGE.getContext('2d'); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, PH);
+  const r = Math.max(W / f.img.width, PH / f.img.height) * z, dw0 = f.img.width * r, dh0 = f.img.height * r;
+  o.drawImage(f.img, (W - dw0) * fx, (PH - dh0) * fy, dw0, dh0);
+  const fade = o.createLinearGradient(0, PH - 330, 0, PH); fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+  o.globalCompositeOperation = 'destination-in'; o.fillStyle = fade; o.fillRect(0, 0, W, PH);
+  ctx.drawImage(SOFT_EDGE, 0, 0);
+  let g = ctx.createLinearGradient(0, 520, 0, H);
+  g.addColorStop(0, 'rgba(20,17,13,0)'); g.addColorStop(0.28, 'rgba(20,17,13,0.66)'); g.addColorStop(0.7, 'rgba(20,17,13,0.74)'); g.addColorStop(1, 'rgba(20,17,13,0.6)');
+  ctx.fillStyle = g; ctx.fillRect(0, 520, W, H - 520);
   g = ctx.createLinearGradient(0, 0, 0, 260);
   g.addColorStop(0, 'rgba(20,17,13,0.6)'); g.addColorStop(1, 'rgba(20,17,13,0)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, 260);
@@ -509,7 +586,8 @@ function drawHook(t) {
   });
   ctx.restore();
 }
-let HOOKED = null, ASKED = null, OPEN = 0;
+let HOOKED = null, ASKED = null, OPEN = 0, SOFT_EDGE = null;
+const LIFT = 0.35;                      // the hook lifting away: lib/motion.mjs, HOOK_LIFT
 /* The picture the Reel opens on: the first that is light enough to see behind
    the words — the mine families' opened on a crowd at night, nearly black, with
    two bright pictures waiting (2026-12-22). A file picture never opens it. */
@@ -537,12 +615,13 @@ window.dvLoad = async (spec) => {
   const faces = ['700 40px Newsreader', '500 40px Newsreader', '700 40px Inter', '800 40px Inter', '600 40px "JetBrains Mono"'];
   await Promise.all(faces.map(f => document.fonts.load(f))); await document.fonts.ready;
   OPEN = openingPicture();
+  PERSON = IMGS.map((img, i) => ((S.files || [])[i] || CLIPS[i] ? null : personAt(img)));
   HEAD = fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46, 42], W - 2 * PAD, 146, 1.06);
   ASKED = S.ask ? fit(S.ask, 700, SERIF, [96, 90, 84, 78, 72, 66], W - 2 * PAD, 330, 1.08) : null;
   HOOKED = TL.hook ? fit(TL.hook.words.map(x => x.w).join(' '), 700, SERIF, [150, 140, 130, 120, 110, 100, 92, 84], W - 2 * PAD, 620, 1.04) : null;
   window.dvFontsOk = faces.every(f => document.fonts.check(f));
   window.dvReady = true;
-  return { ok: window.dvFontsOk, seconds: TL.total };
+  return { ok: window.dvFontsOk, seconds: TL.total, people: PERSON.filter(x => x != null).length };
 };
 window.dvFrame = (t, q = 0.93) => { draw(+t); return cv.toDataURL('image/jpeg', q); };
 </script></body></html>

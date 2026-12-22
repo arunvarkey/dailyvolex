@@ -3302,6 +3302,19 @@ is built, tested when it is, and written up here when it lands.
     pictures. A Reel is not put in if its telling changed while it was made,
     and one whose hook was taken back is taken off (`stale`).
 
+103. **Form 13, and five more points (2026-12-22).** The Wales Reel was at its
+    best in all sixteen points, so the next could not be better in five. Five
+    more were added (`POINTS`), each with the change to the drawing that makes
+    it so: the opening picture is the whole screen, where its lowest third was
+    black; the hook stays until the next words are about to be said
+    (`HOOK_LIFT`), where half a second had no words at all; a number in a
+    caption is half as big again as the words round it (`drawFigureCaption`);
+    a picture that comes back is a nearer shot, on one side and then the other
+    (`AGAIN`); and a shot that travels keeps the person in it (`personAt`: the
+    middle of what is the colour of skin, when that is little and in one
+    place), where the foreign ministry's spokesman had been cut in two at the
+    edge. Reels made already are left as they are.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

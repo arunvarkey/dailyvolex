@@ -20,6 +20,13 @@ export const BETTER = {
       'A new shot every two to three seconds, each landing with a snap',
       'It ends on a question about this story, or on our name where people were hurt',
     ] },
+    13: { on: '2026-12-22', what: [
+      'The opening picture fills the whole screen, where the foot of it was black',
+      'No empty moment: the opening line stays until the next words come',
+      'Numbers stand out: half as big again as the words round them, as they are said',
+      'A picture that comes back is a new, nearer shot, not the same one again',
+      'The person in a picture stays in it while the shot moves',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [
@@ -90,6 +97,12 @@ export const POINTS = [
   { key: 'plain', say: 'Plainer words', lower: true, step: 0.02, best: { news: 0.07, five: 0.07 } },
   { key: 'fresh', say: 'An opening line that is not the headline again', lower: true, step: 0.05, best: { news: 0.34, five: 0.5 } },
   { key: 'twice', say: 'Nothing said twice', lower: true, step: 0.03, best: { news: 0.12, five: 0.15 } },
+  // Five more, the same day, once a Reel had been at its best in all sixteen (Wales, world-2). A news Reel's only.
+  { key: 'open', say: 'An opening that fills the screen', step: 100, best: { news: 1920 } },
+  { key: 'blank', say: 'No empty moment after the opening line', lower: true, step: 0.2, best: { news: 0.15 } },
+  { key: 'figure', say: 'Numbers that stand out', step: 10, best: { news: 147 } },
+  { key: 'again', say: 'No shot seen twice', lower: true, step: 1, best: { news: 0 } },
+  { key: 'person', say: 'The person stays in the picture', step: 1, best: { news: 1 } },
 ];
 /* What a script is like to listen to, from its words alone: how long its
    sentences run, how many of its words are long ones, how much of the opening
@@ -112,28 +125,32 @@ export function scriptMarks(hook, narration, headline) {
 }
 export const NEWSREADER = 148;          // words a minute
 const count = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
-const SIZES = { news: f => (f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
+const SIZES = { news: f => ({ ...(f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }),
+  ...(f >= 13 ? { open: 1920, figure: 147, person: 1, blank: 0 } : { open: 1180, figure: f >= 12 ? 98 : 78, person: 0, blank: 0.35 }) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
 
 /* What only the making knows, kept with the Reel (motion.measured). `asks`:
    2 a question written for it, or none allowed (people were hurt); 1 the general one. */
 export function measure(kind, { tl, words, widths = [], asks = 1 }) {
-  let shots, spoken;
+  let shots, spoken, more = {};
   if (kind === 'five') {
     const parts = tl.parts.filter(p => !['intro', 'when', 'end'].includes(p.w)).map(p => p.end - p.at);
     shots = parts.map(s => (s > 4 ? s * 0.52 : s)); spoken = tl.total - 1.2;
   } else {
     const at = [...tl.cuts.map(c => c.at).filter(x => x < tl.endAt), tl.endAt];
     shots = at.slice(1).map((x, i) => x - at[i]).slice(1); spoken = tl.endAt - (tl.voice?.lineAt || 0) - 0.45;
+    // The shots a viewer sees: not the one under the opening line. The same picture framed the same way is the same shot.
+    const seen = tl.cuts.filter(c => c.at >= tl.hookEnd - 1e-6 && c.at < tl.endAt).map(c => `${c.pic} ${c.move}`);
+    more = { again: seen.length - new Set(seen).size, ...(tl.hook && tl.captions[0] ? { blank: +Math.max(0, tl.captions[0].at - tl.hookEnd - 0.35).toFixed(2) } : {}) };
   }
   return { shot: +Math.max(0, ...shots).toFixed(2), wpm: Math.round(words / Math.max(1, spoken) * 60),
-    sharp: widths.length ? Math.min(...widths) : null, asks };
+    sharp: widths.length ? Math.min(...widths) : null, asks, ...more };
 }
 
 /* A Reel's own numbers, from its post; null where nothing was measured (one made before this). */
 export function marksOf(post) {
   const kind = post?.explain ? 'five' : 'news', m = post?.motion || post?.explain || {}, x = m.measured || {};
   return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length,
-    ...SIZES[kind](m.form || 1), sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.heard ?? null,
+    ...SIZES[kind](m.form || 1), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.heard ?? null,
     pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
     ...scriptMarks(m.hook, m.narration, m.headline || post?.story),
     cover: post?.coverKey ? count(String(post.coverKey).split('|').slice(1).join(' ')) : null, ask: x.asks ?? 0 };
