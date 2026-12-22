@@ -336,7 +336,8 @@ export const ICON_WORDS = [
   [/\b(?:wins?|won|titles?|trophy|cup|champions?\w*|final)\b/i, 'trophy'],
   [/\b(?:medals?|gold|silver|bronze)\b/i, 'medal'],
   [/\b(?:deals?|agreements?|pacts?|talks|summit|treaty)\b/i, 'handshake'],
-  [/\b(?:crore|lakh|rupees|rs|₹|compensation|ex gratia|fines?|funds?|budget|cost\w*|pay\w*|salar\w*|prices?)\b/i, 'banknote'],
+  // Not "pay…" by itself: "Payton Gendron" drew a banknote (2026-12-22).
+  [/(?:\b(?:crore|lakh|rupees|rs|compensation|ex gratia|fines?|funds?|budget|costs?|costing|pay|pays|paid|payments?|payouts?|salar(?:y|ies)|prices?)\b|₹)/i, 'banknote'],
   [/\b(?:per ?cent|%|rates?|inflation|growth)\b/i, 'percent'],
   [/\b(?:jobs?|employ\w*|quota|reservation)\b/i, 'briefcase'],
   [/\b(?:fuel|petrol|diesel|oil|gas)\b/i, 'fuel'],
@@ -365,6 +366,59 @@ export function slotsFor(n) {
   return slots;
 }
 
+/* An outline as absolute moves and lines, one part per island: "M x y L …
+   Z" — whatever mix of relative and absolute commands it was drawn with.
+   Curves are kept as their end points, which is enough for an outline the
+   size of a card. Pure. */
+export function partsOfPath(d) {
+  const toks = String(d || '').match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g) || [];
+  const parts = [];
+  let i = 0, cmd = 'M', x = 0, y = 0, sx = 0, sy = 0, cur = null;
+  const num = () => parseFloat(toks[i++]);
+  while (i < toks.length) {
+    if (/^[a-zA-Z]$/.test(toks[i])) cmd = toks[i++];
+    const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase();
+    if (C === 'Z') { if (cur) cur.pts.push([sx, sy]); x = sx; y = sy; cur = null; continue; }
+    if (C === 'M') {
+      const nx = (rel ? x : 0) + num(), ny = (rel ? y : 0) + num();
+      x = sx = nx; y = sy = ny; cur = { pts: [[x, y]] }; parts.push(cur);
+      cmd = rel ? 'l' : 'L';
+      continue;
+    }
+    if (!cur) { cur = { pts: [[x, y]] }; parts.push(cur); }
+    if (C === 'H') x = (rel ? x : 0) + num();
+    else if (C === 'V') y = (rel ? y : 0) + num();
+    else {
+      const n = { L: 2, T: 2, C: 6, S: 4, Q: 4, A: 7 }[C];
+      if (!n) { i++; continue; }
+      const v = []; for (let k = 0; k < n; k++) v.push(num());
+      if (v.some(Number.isNaN)) break;
+      x = (rel ? x : 0) + v[n - 2]; y = (rel ? y : 0) + v[n - 1];
+    }
+    cur.pts.push([x, y]);
+  }
+  return parts.filter(p => p.pts.length > 2).map(p => {
+    const xs = p.pts.map(q => q[0]), ys = p.pts.map(q => q[1]);
+    const box = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+    return { d: `M${p.pts.map(q => `${+q[0].toFixed(1)} ${+q[1].toFixed(1)}`).join('L')}Z`, box };
+  });
+}
+
+/* The land a map card draws: the largest part, and the islands near it —
+   never a far one that stretches the card across the world (the United
+   States' outline reaches over the edge of the map with Alaska's islands,
+   and was drawn as a speck in a corner, 2026-12-22). Pure. */
+export function mainlandOf(d) {
+  const parts = partsOfPath(d);
+  if (!parts.length) return d;
+  const main = parts.reduce((a, b) => (b.box.w * b.box.h > a.box.w * a.box.h ? b : a));
+  const near = p => {
+    const cx = p.box.x + p.box.w / 2, cy = p.box.y + p.box.h / 2, m = main.box, gx = m.w * 0.15, gy = m.h * 0.15;
+    return cx >= m.x - gx && cx <= m.x + m.w + gx && cy >= m.y - gy && cy <= m.y + m.h + gy;
+  };
+  return parts.filter(p => p === main || near(p)).map(p => p.d).join('');
+}
+
 /* What the page is told to draw. `maps` and `icons` are automation/explain/'s. Pure. */
 export function specOfFive(five, { timeline: tl, photos = [], files = [], maps = null, icons = null }) {
   const d = new Date(`${five.date}T12:00:00Z`);
@@ -375,7 +429,7 @@ export function specOfFive(five, { timeline: tl, photos = [], files = [], maps =
     hook: five.hook, dayWords: dayWords(five.date), month: `${MONTH[d.getUTCMonth()]} ${d.getUTCFullYear()}`, day: String(d.getUTCDate()),
     tags: TAG, slots: slotsFor(photos.length), photos, files,
     icons: Object.fromEntries([...used].filter(k => icons?.[k]).map(k => [k, icons[k]])),
-    place: region ? { name: five.place.name || region.name, pin: five.place.pin || null, d: region.d } : null,
+    place: region ? { name: five.place.name || region.name, pin: five.place.pin || null, d: mainlandOf(region.d) } : null,
     clock: five.time ? clockOf(five.time) : null, time: five.time || null,
     count: five.count ? { w: five.count.w, n: five.count.n, words: `${five.count.n} ${five.count.label}` } : null,
     timeline: { ...tl, introB: Math.max(1.5, voice1 - 0.15) },

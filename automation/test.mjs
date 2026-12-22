@@ -11035,6 +11035,12 @@ ok('and the word above the headline follows the desk',
     && !X.fiveStale(ed(changed), { voice: 'v', posted: [{ edition: '2026-12-21-evening', post: 'india-1-5w' }] }).length
     && X.fiveCandidates({ sections: [{ id: 'india', stories: [{ headline: 'H', fivew: good }], posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }] }] }).length === 1
     && !X.fiveCandidates(ed(good)).length);
+  // A country drawn by its mainland: the United States' outline reaches across the map with Alaska's islands.
+  const box = d => { const ps = X.partsOfPath(d); const xs = ps.flatMap(p => [p.box.x, p.box.x + p.box.w]); return [Math.min(...xs), Math.max(...xs)]; };
+  const far = 'M0 0L10 0L10 10L0 10ZM100 0L140 0L140 40L100 40ZM300 0L302 0L302 2Z', [lo, hi] = box(X.mainlandOf(far));
+  ok('a map card draws the land and the islands near it, not one far across the map; and no symbol is drawn from part of a name',
+    lo === 100 && hi === 140 && X.partsOfPath('m10 10l5 0l0 5z').length === 1 && X.iconFor('Payton Gendron, 23') === null && X.iconFor('compensation paid') === 'banknote',
+    JSON.stringify([lo, hi]));
   const R = await import('./reports.mjs');
   ok('a report is kept as its whole sentences that say something, without the page around it',
     JSON.stringify(R.sentencesOfArticle(['The bus crashed on Monday near the red light. Also read: another story about buses here. Short.', 'Subscribe to our newsletter for daily updates now.']))
