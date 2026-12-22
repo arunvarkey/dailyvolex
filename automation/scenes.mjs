@@ -5,7 +5,7 @@
  *
  *   node automation/scenes.mjs --edition <id> --post india-3 --set '[{"say":2,"word":"prison","kind":"number","big":"6 years","small":"in prison","icon":"landmark"}]'
  *   node automation/scenes.mjs --edition <id> --post india-3 --pages "url,url"   pages whose own photographs may be used: of the same people before this news, shown as FILE; "now:https://…" for a page of this news
- *   node automation/scenes.mjs --edition <id> --post india-3 --who "part of the picture's address|Leopoldo Luque|Maradona's doctor"   shown only as the name is said, the name under it
+ *   node automation/scenes.mjs --edition <id> --post india-3 --who "part of the picture's address|Leopoldo Luque|Maradona's doctor|0.5"   shown only as the name is said, held on them (0.5: how far across the picture they stand), the name under it
  *   node automation/scenes.mjs --edition <id> --post india-3 --clear
  *   node automation/scenes.mjs --edition <id> --post india-3 --look work/scene   draws each, to be looked at first
  *
@@ -57,11 +57,12 @@ export async function main() {
     if (urls.length) story.picturePages = urls; else delete story.picturePages;
   }
   if (who) {
-    const [match, name, role] = who.split('|').map(x => x.trim()), told = [story.hook, ...(story.told || [])].join(' ');
+    const [match, name, role, across] = who.split('|').map(x => x.trim()), told = [story.hook, ...(story.told || [])].join(' ');
     if (!match || match.length < 6 || !name || !role) throw new Error('--who "part of its address|Name|who they are"');
     if (!told.includes(name.split(' ').pop())) throw new Error(`${name} is not named in the telling: a picture of them has no place in it`);
+    const x = across == null ? 0.5 : Number(across); if (!(x >= 0 && x <= 1)) throw new Error('how far across the picture they stand: 0 to 1');
     if (role.length > 40) throw new Error(`“${role}” is ${role.length} characters; 40 at most`);
-    story.pictureWho = [...(story.pictureWho || []).filter(x => x.match !== match), { match, name, role }];
+    story.pictureWho = [...(story.pictureWho || []).filter(x => x.match !== match), { match, name, role, at: x }];
     story.scenes = story.scenes || [];
   }
   if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; }

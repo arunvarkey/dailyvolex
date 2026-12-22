@@ -388,7 +388,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   let n = 0;
   for (const g of groups) {
     if (distinctPictures(found).length >= MOST_PICTURES || n >= 48) break;
-    const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u) && !others.has(u) && !MARKED.test(u));
+    const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u, g.pageUrl) && !others.has(u) && !MARKED.test(u));
     if (!tries.length) continue;
     tries.forEach(u => seen.add(u));
     if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or library picture, passed over`); continue; }
@@ -754,7 +754,7 @@ async function makeAll(jobs, outDir) {
     /* Who is in a picture (scenes.mjs --who): it is shown as that name is said, with the name under it, and not again.
        The doctor's lawyer stood there, near, as the voice said "a psychiatrist, a psychologist and two nurses" had been
        convicted (Maradona, 2026-12-22): nobody is shown under words that are not about them. */
-    for (const p of pics) { const w = (at.story.pictureWho || []).find(x => String(p.url).includes(x.match)); if (w) p.who = { name: w.name, role: w.role }; }
+    for (const p of pics) { const w = (at.story.pictureWho || []).find(x => String(p.url).includes(x.match)); if (w) p.who = { name: w.name, role: w.role, at: w.at ?? 0.5 }; }
     if (!pics.length) { say(`  ${j.post}: no picture to move`); TRIED.push({ edition: j.edition, post: j.post }); continue; }
     const view = { ...at.story, ours: told.join(' '), line: at.story.ours };
     // (A voice with something wrong in it is not kept.)
@@ -813,7 +813,7 @@ async function makeAll(jobs, outDir) {
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
                     voice: VOICE, pace: PACE, cut: CUT, form: FORM, better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
-                    pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
+                    pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
       } catch (e) { say(`  ${r.post.id}: not made — ${e.message}`); }

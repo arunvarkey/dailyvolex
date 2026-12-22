@@ -10745,11 +10745,12 @@ ok('and the word above the headline follows the desk',
       return slow.every(p => Math.abs(p - MO.HIT_SPEED / 4.2) < 0.01) && quick.every(p => p < 1 && p > 0.9) && uneven[0] * 5.4 <= MO.HIT_MOST + 0.01 && MO.matchedPace(texts, [0, 0]).every(p => p === 1)
         && /matchedPace\(x\.texts/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
     })());
+    ok('a picture from a page passed over is not taken again: its Reel was made three times and turned away at the door', /passedOver\(story, u, g\.pageUrl\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
     ok('somebody named in a picture is shown as their name is said, and at no other words', (() => {
       const st = { headline: 'x', ours: 'x', hook: 'Judges say his death was a crime.', told: ['A court convicted six of the seven people on trial, among them a psychiatrist, a psychologist and two nurses.', 'The doctor in charge, Leopoldo Luque, was given ten years in prison, and says he will appeal against it in the new year.'] };
       const tl = MO.voicedTimeline(st, { parts: MO.narrationOf(st).map(text => ({ text, seconds: text.split(' ').length / 2.6 })), close: 1.5, pictures: [{}, {}, { name: 'Leopoldo Luque', once: true }] });
       const mine = tl.cuts.filter(c => c.pic === 2), said = tl.captions.find(c => c.words.some(w => /^Luque/.test(w)));
-      return mine.length === 1 && Math.abs(mine[0].at - said.at) < 0.011 && tl.cuts.filter(c => c.pic < 2).length >= 3;
+      return mine.length === 1 && mine[0].move === 'named' && Math.abs(mine[0].at - said.at) < 0.011 && tl.cuts.filter(c => c.pic < 2).length >= 3;
     })());
     ok('a picture of our own comes in on its word, once, and stays to be read; it says nothing the story does not, and draws no disputed border', await (async () => {
       const SC = await import('./lib/scenes.mjs');

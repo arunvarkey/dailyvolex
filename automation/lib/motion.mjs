@@ -449,7 +449,7 @@ export function shotPlan(tl, pictures = 1) {
     shown.add(pic);
     // One that comes back comes back nearer, on one side and then the other (motion-frame.html, still).
     const moves = n > 1 ? MOVES : ONE_MOVES;
-    cuts.push({ at: r3(at), pic, move: n > 1 && before ? AGAIN[(before - 1) % AGAIN.length] : moves[cuts.length % moves.length] });
+    cuts.push({ at: r3(at), pic, move: list[pic]?.once ? 'named' : n > 1 && before ? AGAIN[(before - 1) % AGAIN.length] : moves[cuts.length % moves.length] });
   };
   // The cuts on a name are kept first; an ordinary cut gives way to one that is near.
   const fixed = [...new Set(said.filter(at => at != null && at >= tl.hookEnd + SHOT_LEAST && tl.endAt - at >= SHOT_LEAST))].sort((x, y) => x - y);
@@ -689,7 +689,7 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
         || (badlySaid(p.motion) && (p.motion.tries || 1) < HEARD_TRIES)
         || (p.motion.narration != null && JSON.stringify(p.motion.scenes || []) !== JSON.stringify(story.scenes || []))
         // Somebody in a picture named since: shown only as they are spoken of.
-        || (p.motion.narration != null && (story.pictureWho || []).some(w => (p.motion.pictures || []).some(x => String(x.url).includes(w.match) && x.who !== w.name)))
+        || (p.motion.narration != null && (story.pictureWho || []).some(w => (p.motion.pictures || []).some(x => String(x.url).includes(w.match) && (x.who !== w.name || (x.whoAt ?? null) !== (w.at ?? null)))))
         || (p.motion.narration != null && p.motion.narration !== narrationOf(story).join(' ')))
         out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
     }

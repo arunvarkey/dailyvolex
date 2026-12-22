@@ -149,6 +149,9 @@ function still(cut, img, pic, e, f) {
     // A picture that comes back is not the same shot again: nearer, on one side and then the other.
     case 'nearL': return { img, pic, zoom: 1.36 + 0.05 * e, fx: 0.18 + 0.12 * e, fy: head };
     case 'nearR': return { img, pic, zoom: 1.41 - 0.05 * e, fx: 0.84 - 0.12 * e, fy: head };
+    // Somebody named: held on them, near, and never travelling to the one beside them, whose face the name would then stand under.
+    case 'named': { const z = 1.55 + 0.05 * e, seen = Math.min(1, W / (img.width * Math.max(W / img.width, PHOTO_H / img.height) * z)), m = ((S.straps || [])[pic] || {}).at ?? 0.5;
+      return { img, pic, zoom: z, fx: seen > 0.99 ? 0.5 : clamp((m - seen / 2) / (1 - seen)), fy: head, still: true }; }
     case 'wide': return { img, pic, zoom: 1.02 + 0.03 * e, fx: long ? 0.12 + 0.76 * e : 0.5, fy: f };
     default: return { img, pic, zoom: 1.0 + 0.12 * e, fx: 0.5, fy: f };
   }
@@ -203,7 +206,7 @@ function drawPhoto(t) {
       const dw = l.img.width * k, dh = l.img.height * k, dx = x0 + (w0 - dw) / 2, dy = PHOTO_Y + (PHOTO_H - dh) / 2;
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 10;
       ctx.drawImage(l.img, dx, dy, dw, dh); ctx.restore();
-    } else cover(l.img, x0, PHOTO_Y, w0, PHOTO_H, l.zoom, hold(l.pic, l.img, w0, PHOTO_H, l.zoom, l.fx), l.fy);
+    } else cover(l.img, x0, PHOTO_Y, w0, PHOTO_H, l.zoom, l.still ? l.fx : hold(l.pic, l.img, w0, PHOTO_H, l.zoom, l.fx), l.fy);
   }
   /* A file picture says so (lib/filepics.mjs): the person or place named,
      not a photograph of the day. */

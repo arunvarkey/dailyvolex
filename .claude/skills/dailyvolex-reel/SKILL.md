@@ -101,7 +101,8 @@ sentence that begins with a word the last one ended on.
 - **Nobody is shown under words that are not about them.** A lawyer in the photograph
   while the voice says who was convicted is a libel. Find the caption; name the one it
   is of (`scenes.mjs --who "part of its address|Name|who they are"`: shown only as
-  the name is said), or drop it.
+  the name is said, held on them), or drop it. Several people close together and a
+  caption that says only "centre": drop it. A face is never how we tell who it is.
 - Bad: `motion.mjs --drop --edition E --post P --picture N`, highest first.
 
 ## 6. The one check
