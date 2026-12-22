@@ -3149,6 +3149,15 @@ is built, tested when it is, and written up here when it lands.
     port and writes it in its own profile, and a card is taken only from a
     page whose address is the one asked for.
 
+92. **The question under a caption reads the whole story (2026-12-22).** It
+    was refused under a headline with a death in it, and only the headline was
+    read. Our own headlines are plainer than the newsrooms', so a story could
+    lose the word and gain the question; one had been asked under a woman whose
+    husband was jailed for raping her. The newsroom's headline, our line and
+    the lines on the cards are read as well now, and "Does this change
+    anything for you?" is asked only where it could: a fare, a rule, an exam,
+    an app — not a pelican.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

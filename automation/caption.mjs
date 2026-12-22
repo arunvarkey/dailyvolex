@@ -46,19 +46,31 @@ const tagsFor = stories => tagLine(stories);
  *
  * Which question is chosen by the headline itself, so the same story always
  * gets the same one and a morning's posts do not all end identically. */
-const GRAVE = /\b(kill(s|ed|ing)?|dead|dies|died|deaths?|death toll|wounded|injured|massacre|shooting|gunman|gunmen|airstrikes?|air strikes?|bombing|bombed|hostages?|terror(ist|ists|ism)?|militants?|rape[ds]?|murder(s|ed)?|suicide|crash(es|ed)?|drown(s|ed)?|funeral|mourns?|victims?|quake|earthquake|flood(s|ed|ing)?|cyclone|landslide|stampede|collapse[ds]?|fire|blaze|blast|explosion|abuse[ds]?|assault(s|ed)?|missing|kidnap\w*|abduct\w*)\b/i;
+const GRAVE = /\b(kill(s|ed|ing)?|dead|dies|died|deaths?|death toll|wounded|injured|massacre|shooting|gunman|gunmen|airstrikes?|air strikes?|bombing|bombed|hostages?|terror(ist|ists|ism)?|militants?|rape[ds]?|murder(s|ed)?|suicide|crash(es|ed)?|drown(s|ed)?|funeral|mourns?|victims?|quake|earthquake|flood(s|ed|ing)?|cyclone|landslide|stampede|collapse[ds]?|fire|blaze|blast|explosion|abuse[ds]?|assault(s|ed)?|missing|kidnap\w*|abduct\w*|raping|rapists?|molest\w*|attack(s|ed|ers?)?|war|famine|hunger|starv\w+|refugees?|abortions?|slaughter\w*|critically|in critical|people critical|plough(s|ed)? into|runs? over)\b/i;
+/* “Does this change anything for you?” is only asked where it could: a price,
+ * a rule, a journey, an exam, the app in your hand. It was put under a
+ * pelican, a batter's century and a football captaincy (2026-12-22). */
+const YOURS = /\b(prices?|fares?|tolls?|tax(es)?|gst|fees?|interest rates?|repo rate|loans?|emi|salar(y|ies)|wages|pensions?|jobs?|recruitment|visas?|passports?|exams?|results|schools?|colleges?|universit(y|ies)|holidays?|trains?|railways?|metro|flights?|airports?|airlines?|trains|roads?|traffic|weather|rain|fog|heatwave|cold wave|power cuts?|electricity|water supply|petrol|diesel|lpg|gas cylinders?|gold|banks?|upi|aadhaar|ration|insurance|vaccines?|medicines?|facebook|instagram|whatsapp|youtube|passwords?|scams?|data (theft|breach)|foreigners|rules?)\b/i;
 const QUESTIONS = [
   'What do you make of this? Tell us in the comments.',
   'Does this change anything for you? Tell us in the comments.',
   'Is this being talked about where you are? Tell us in the comments.',
 ];
-export function questionFor(headline) {
+/* `rest` is everything else the post says or its newsroom said — the headline
+ * it had before ours, our own line, the lines on its cards. Our headlines are
+ * plainer than the newsrooms' (2026-12-22), and one that leaves out the word
+ * “killed” does not make the story one to ask about. */
+export function questionFor(headline, rest = '') {
   const h = String(headline || '');
-  if (!h || GRAVE.test(h)) return '';
+  if (!h || GRAVE.test(h) || GRAVE.test(String(rest || ''))) return '';
   let n = 0;
   for (const ch of h) n = (n * 31 + ch.codePointAt(0)) >>> 0;
-  return QUESTIONS[n % QUESTIONS.length];
+  const from = YOURS.test(h) ? QUESTIONS : QUESTIONS.filter(q => !/for you\?/.test(q));
+  return from[n % from.length];
 }
+/** Everything a post's reader is told beside its headline, for questionFor. */
+const theRest = entry => [entry.theirHeadline, entry.original, entry.ours, entry.summary,
+  ...[entry.details, entry.more, entry.more2].flat()].filter(x => typeof x === 'string').join(' ');
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);
@@ -108,7 +120,7 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
     // own function chooses them, so the caption says what the card says.
     const second = detailLinesOf(entry).join(' ');
     if (second) lines.push('', second);
-    const ask = questionFor(headline);
+    const ask = questionFor(headline, theRest(entry));
     if (ask) lines.push('', ask);
   }
 

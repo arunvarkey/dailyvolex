@@ -4973,6 +4973,15 @@ await (async () => {
     && questionFor('Stampede at temple leaves dozens injured') === ''
     && !/comments/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'world',
         display: 'Earthquake kills 40 in northern Afghanistan, officials say' })));
+  ok('nor under one whose plainer headline leaves the hurt out: the reports, our line and the cards are read too',
+    !/comments/.test(buildCaption({ ...story, display: 'Two buses meet on the Delhi road', ours: 'Seven people were injured when two buses met.' }))
+    && !/comments/.test(buildCaption({ ...story, display: 'A Delhi road is shut', theirHeadline: 'Man killed as bus ploughs into cars in Delhi' }))
+    && questionFor('Court sentences man to life for drugging and raping his wife') === '');
+  ok('“does this change anything for you” is asked only where it could',
+    ['A pelican has been this Greek island’s mascot for 70 years', 'Fraser-McGurk hits the Big Bash’s fastest century, off 32 balls',
+      'Ben Stokes gets his first franchise captaincy, with KKR', 'Two skeletons found in Tenkasi may go back 3,000 years']
+      .every(h => /comments/.test(questionFor(h)) && !/for you\?/.test(questionFor(h)))
+    && Array.from({ length: 30 }, (_, i) => questionFor(`Train fares rise by ${i} rupees`)).some(q => /for you\?/.test(q)));
   ok('the hashtags say which desk the story is on',
     /#IndiaNews/.test(cap) && !/#WorldNews/.test(cap)
     && /#WorldNews/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'world',
