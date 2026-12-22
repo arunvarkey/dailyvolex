@@ -11189,7 +11189,7 @@ ok('and the word above the headline follows the desk',
 
 /* 2026-12-21: four of the Gurugram fire Reel's five pictures were two video stills set side by side. */
 {
-  const { splitOf, isSplit } = await import('./lib/motion.mjs');
+  const { splitOf, isSplit, stackOf, isStack } = await import('./lib/motion.mjs');
   const w = 160, h = 120;
   const make = fn => { const g = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) g[y * w + x] = Math.max(0, Math.min(255, Math.round(fn(x, y)))); return g; };
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -11203,6 +11203,13 @@ ok('and the word above the headline follows the desk',
   ok('two pictures set side by side are seen as one made of two; a photograph with an edge in it is not',
     isSplit(a) && Math.abs(a.at - 0.5) < 0.02 && !isSplit(b) && !isSplit(c) && splitOf(null, w, h) === null,
     JSON.stringify({ a, b, c }));
+  // And one over the other (2026-12-22, Sabarimala); a horizon broken by what stands on it is not one.
+  const over = make((x, y) => y < 62 ? 80 + 25 * Math.sin(x / 6) : 190 + 20 * Math.sin(x / 11 + 1) - y / 9);
+  const land = make((x, y) => (y > 60 ? 90 : 170) + (x > 40 && x < 95 && y > 25 ? 90 - (y > 60 ? 90 : 170) + 8 * Math.sin(y / 4) : 0) + 10 * Math.sin(x / 7) * Math.sin(y / 5));
+  const d = stackOf(over, w, h), f = stackOf(land, w, h);
+  ok('two pictures set one over the other are seen as well; a horizon with something standing on it is not',
+    isStack(d) && Math.abs(d.at - 0.52) < 0.03 && !isStack(f) && !isStack(stackOf(busy, w, h)) && !isStack({ score: 4.2, strong: 0.82 }) && stackOf(null, w, h) === null
+    && /isStack\(over\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify({ d, f }));
 }
 
 /* 2026-12-21: which of our posts are no longer up, and what Meta says of each. */

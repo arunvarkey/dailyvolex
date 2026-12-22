@@ -3313,7 +3313,9 @@ is built, tested when it is, and written up here when it lands.
     (`AGAIN`); and a shot that travels keeps the person in it (`personAt`: the
     middle of what is the colour of skin, when that is little and in one
     place), where the foreign ministry's spokesman had been cut in two at the
-    edge. Reels made already are left as they are.
+    edge. Reels made already are left as they are. The first in the new form
+    had a picture that was two, one over the other: the check for pictures set
+    side by side is asked of the picture on its side as well (`stackOf`).
 
 ## What still grows
 

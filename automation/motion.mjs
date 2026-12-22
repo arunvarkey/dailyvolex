@@ -44,7 +44,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, passedLook, splitOf, isSplit } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -274,11 +274,13 @@ function hashOf(file, middle = false) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', vf, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 });
   return r.status === 0 && r.stdout.length >= 72 ? dhash(r.stdout) : null;
 }
-/* Whether a picture is two set side by side (lib/motion.mjs, splitOf). */
+/* Whether a picture is two set side by side, or one over the other (lib/motion.mjs, splitOf, stackOf). */
 const SEAM_W = 160, SEAM_H = 120;
 function seamOf(file) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', `scale=${SEAM_W}:${SEAM_H},format=gray`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 22 });
-  return r.status === 0 ? splitOf(r.stdout, SEAM_W, SEAM_H) : null;
+  if (r.status !== 0) return null;
+  const side = splitOf(r.stdout, SEAM_W, SEAM_H), over = stackOf(r.stdout, SEAM_W, SEAM_H);
+  return isStack(over) && !isSplit(side) ? { ...over, joined: true } : { ...side, joined: isSplit(side) };
 }
 
 /* A picture as the page will draw it: a JPEG no wider than 1600. */
@@ -382,7 +384,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         // Passed over before, under another newsroom's address (lib/motion.mjs, passedLook).
         if (passedLook(story, found[found.length - 1])) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — a picture passed over before, from another newsroom`); break; }
         const seam = seamOf(out);
-        if (isSplit(seam)) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — two pictures made into one (a join at ${seam.at}, ${seam.score}× · ${seam.strong}): passed over`); break; }
+        if (seam?.joined) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — two pictures made into one (a join at ${seam.at}, ${seam.score}× · ${seam.strong}): passed over`); break; }
         if (seam) say(`  pictures: ${g.who || 'a newsroom'} — its middle: ${seam.score}× · ${seam.strong} at ${seam.at}`);
         say(`  pictures: ${g.who || 'a newsroom'} — ${distinctPictures(found).length > before ? 'taken' : 'the same photograph as one taken, or too small'}`);
         break;

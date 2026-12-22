@@ -524,6 +524,18 @@ export function splitOf(gray, w, h) {
    pictures side by side — a spice heap, a portrait, a house — stood at 6×
    and the whole height (2026-12-22); no single photograph of the day did. */
 export const isSplit = s => !!s && ((s.score >= SPLIT.score && s.strong >= SPLIT.strong) || (s.score >= 5 && s.strong >= 0.98));
+/* Or one above the other: Sabarimala's crowd over Sabarimala's gate, for five
+   seconds of its Reel (2026-12-22). The same question of the picture on its
+   side. Of 258 cover pictures kept from three days one passed the line — a
+   newscast's banner across a whole frame, which is no photograph either; the
+   nearest true one, a board behind a speaker, stood at 0.82. */
+export function stackOf(gray, w, h) {
+  if (!gray || gray.length < w * h) return null;
+  const on = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) on[x * h + y] = gray[y * w + x];
+  return splitOf(on, h, w);
+}
+export const isStack = s => !!s && s.score >= 4 && s.strong >= 0.86;
 
 export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
   const kept = [];
