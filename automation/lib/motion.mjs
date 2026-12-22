@@ -438,7 +438,7 @@ export function shotPlan(tl, pictures = 1) {
     if (due.length) return due.sort((x, y) => said[x] - said[y])[0];
     if (waiting.length) return waiting.shift();
     // Everything due has been seen: back to one already shown, not the one on screen.
-    const seen = [...shown].filter(i => !list[i]?.scene).sort((x, y) => x - y), k = seen.indexOf(now);
+    const seen = [...shown].filter(i => !list[i]?.scene && !list[i]?.once).sort((x, y) => x - y), k = seen.indexOf(now);
     // After one of ours, the photograph longest unseen.
     const lastAt = i => cuts.reduce((a, c) => (c.pic === i ? c.at : a), -1);
     return k < 0 ? [...seen].sort((x, y) => lastAt(x) - lastAt(y))[0] : seen.length > 1 ? seen[(k + 1) % seen.length] : now;
@@ -687,7 +687,9 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
         // (One made before hooks, whose story has none written, stands as it is.)
         || (form && p.motion.voice && (p.motion.form || 1) !== form && !(p.motion.form === 9 && !story.hook))
         || (badlySaid(p.motion) && (p.motion.tries || 1) < HEARD_TRIES)
-        || (p.motion.narration != null && JSON.stringify(p.motion.scenes || null) !== JSON.stringify(story.scenes || null))
+        || (p.motion.narration != null && JSON.stringify(p.motion.scenes || []) !== JSON.stringify(story.scenes || []))
+        // Somebody in a picture named since: shown only as they are spoken of.
+        || (p.motion.narration != null && (story.pictureWho || []).some(w => (p.motion.pictures || []).some(x => String(x.url).includes(w.match) && x.who !== w.name)))
         || (p.motion.narration != null && p.motion.narration !== narrationOf(story).join(' ')))
         out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
     }

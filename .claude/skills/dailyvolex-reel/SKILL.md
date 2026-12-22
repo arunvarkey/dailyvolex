@@ -98,6 +98,10 @@ sentence that begins with a word the last one ended on.
   `number`, `people` (325 people as 325 figures), `bars` (a record beside the
   old one), `list` (what a paper opens, each with its icon), `map` (a state or a country; never a disputed border, and no view
   with Jammu and Kashmir in it). `--look work/scene` draws them first: look.
+- **Nobody is shown under words that are not about them.** A lawyer in the photograph
+  while the voice says who was convicted is a libel. Find the caption; name the one it
+  is of (`scenes.mjs --who "part of its address|Name|who they are"`: shown only as
+  the name is said), or drop it.
 - Bad: `motion.mjs --drop --edition E --post P --picture N`, highest first.
 
 ## 6. The one check

@@ -5,6 +5,7 @@
  *
  *   node automation/scenes.mjs --edition <id> --post india-3 --set '[{"say":2,"word":"prison","kind":"number","big":"6 years","small":"in prison","icon":"landmark"}]'
  *   node automation/scenes.mjs --edition <id> --post india-3 --pages "url,url"   pages whose own photographs may be used: of the same people before this news, shown as FILE; "now:https://…" for a page of this news
+ *   node automation/scenes.mjs --edition <id> --post india-3 --who "part of the picture's address|Leopoldo Luque|Maradona's doctor"   shown only as the name is said, the name under it
  *   node automation/scenes.mjs --edition <id> --post india-3 --clear
  *   node automation/scenes.mjs --edition <id> --post india-3 --look work/scene   draws each, to be looked at first
  *
@@ -40,8 +41,8 @@ async function look(scenes, into, size = [1080, 860]) {
 }
 
 export async function main() {
-  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), clear = process.argv.includes('--clear');
-  if (!id || !post || (!set && !pages && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --look <folder> | --clear)');
+  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), clear = process.argv.includes('--clear');
+  if (!id || !post || (!set && !pages && !who && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --look <folder> | --clear)');
   const edition = await load(ROOT, id), at = find(edition, post), story = at?.story;
   if (!story) throw new Error(`there is no ${post} in ${id}`);
   if (set) {
@@ -55,8 +56,16 @@ export async function main() {
     for (const u of urls) if (!/^(?:now:)?https:\/\//.test(u)) throw new Error(`${u} is not an address`);
     if (urls.length) story.picturePages = urls; else delete story.picturePages;
   }
-  if (clear) { delete story.scenes; delete story.picturePages; }
-  if (set || pages != null || clear) {
+  if (who) {
+    const [match, name, role] = who.split('|').map(x => x.trim()), told = [story.hook, ...(story.told || [])].join(' ');
+    if (!match || match.length < 6 || !name || !role) throw new Error('--who "part of its address|Name|who they are"');
+    if (!told.includes(name.split(' ').pop())) throw new Error(`${name} is not named in the telling: a picture of them has no place in it`);
+    if (role.length > 40) throw new Error(`“${role}” is ${role.length} characters; 40 at most`);
+    story.pictureWho = [...(story.pictureWho || []).filter(x => x.match !== match), { match, name, role }];
+    story.scenes = story.scenes || [];
+  }
+  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; }
+  if (set || pages != null || who || clear) {
     await saveInPlace(ROOT, edition);
     const wrong = validate(await load(ROOT, id));
     if (wrong.length) throw new Error(`the edition is not fit to offer after the change: ${wrong.join('; ')}`);
