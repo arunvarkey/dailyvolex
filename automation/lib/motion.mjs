@@ -23,6 +23,7 @@
  * (automation/motion-frame.html) and scores it (lib/score.mjs).
  */
 
+import { sceneAt } from './scenes.mjs';
 import { groupOf } from './timing.mjs';
 import { detailLinesOf, moreLinesOf } from './compose.mjs';
 
@@ -306,6 +307,18 @@ export function evened(text, seconds) {
   if (n < 5 || !(seconds > 0)) return 1;
   return +Math.min(1, Math.max(LEAST_SLOWED, MOST_SYLLABLES / (syllables(text) / seconds))).toFixed(3);
 }
+/* As fast as the Reel most watched on our own account (the owner, 2026-12-22: "match it with the speed of the highest
+   liked video i mean speech"). The Gurugram fire's, 1,201 views, measured on its film: 4.65 syllables a second inside
+   its sentences, some 185 words a minute, and a third of a second between them; the evening's Reels ran at 4.3 and
+   rested twice as long. So the whole of a Reel is brought to it, together, and no one line far past it. What each line
+   is played at, 1 for as it is. Pure. */
+export const HIT_SPEED = 4.65, HIT_MOST = 5.5;
+export function matchedPace(texts, seconds) {
+  const n = texts.map(syllables), known = texts.map((_, i) => seconds[i] > 0), all = n.reduce((a, x, i) => a + (known[i] ? x : 0), 0), secs = seconds.reduce((a, s, i) => a + (known[i] ? s : 0), 0);
+  if (!all || !secs) return texts.map(() => 1);
+  const by = Math.min(1.25, Math.max(0.88, HIT_SPEED / (all / secs)));
+  return texts.map((t, i) => (known[i] ? +Math.max(0.8, Math.min(by, HIT_MOST / (n[i] / seconds[i]))).toFixed(3) : 1));
+}
 /* A line of four words or fewer is said for its weight — "It is not." — and is left a moment longer. */
 /* A storyteller's way with it (the owner, 2026-12-22, of a narrator they sent thirty seconds of: "make our audio
    like that"). Measured: the first ten seconds at half the speed of the rest and quieter, with rests of 0.4 to 0.9 of
@@ -402,6 +415,8 @@ const MOVES = ['in', 'across', 'out', 'rise', 'back'], AGAIN = ['nearL', 'nearR'
    wide, close on the other (the owner, 2026-12-20, of a Reel that sat on one
    photograph for 28 seconds: "use more interesting methods"). */
 export const ONE_MOVES = ['in', 'closeL', 'wide', 'closeR', 'out', 'across'];
+// A drawn scene is read, not only seen: it stays longer.
+export const SCENE_HOLD = 3.6;
 export function shotPlan(tl, pictures = 1) {
   const list = Array.isArray(pictures) ? (pictures.length ? pictures : [{}]) : Array.from({ length: Math.max(1, Math.floor(pictures) || 1) }, () => ({}));
   const n = list.length, aim = n > 1 ? SHOT : SHOT_ONE;
@@ -409,20 +424,24 @@ export function shotPlan(tl, pictures = 1) {
      first caption with the name's last word in it is when the voice says it. */
   const clean = w => String(w).replace(/[^\p{L}\p{N}-]/gu, '');
   const said = list.map(p => {
+    // A picture of ours comes in on its own words (lib/scenes.mjs), and once.
+    if (p?.scene) return sceneAt(tl, p.scene);
     if (!p?.name) return null;
     const last = clean(String(p.name).split(/\s+/).pop());
     const c = (tl.captions || []).find(k => k.words.some(w => clean(w) === last));
     return c ? c.at : null;
   });
   const shown = new Set([0]);
-  const waiting = list.map((_, i) => i).filter(i => i && said[i] == null);
+  const waiting = list.map((_, i) => i).filter(i => i && said[i] == null && !list[i]?.scene);
   const pick = (at, now) => {
     const due = list.map((_, i) => i).filter(i => !shown.has(i) && said[i] != null && said[i] <= at + 1e-6);
     if (due.length) return due.sort((x, y) => said[x] - said[y])[0];
     if (waiting.length) return waiting.shift();
     // Everything due has been seen: back to one already shown, not the one on screen.
-    const seen = [...shown].sort((x, y) => x - y), k = seen.indexOf(now);
-    return seen.length > 1 ? seen[(k + 1) % seen.length] : now;
+    const seen = [...shown].filter(i => !list[i]?.scene).sort((x, y) => x - y), k = seen.indexOf(now);
+    // After one of ours, the photograph longest unseen.
+    const lastAt = i => cuts.reduce((a, c) => (c.pic === i ? c.at : a), -1);
+    return k < 0 ? [...seen].sort((x, y) => lastAt(x) - lastAt(y))[0] : seen.length > 1 ? seen[(k + 1) % seen.length] : now;
   };
   const cuts = [{ at: 0, pic: 0, move: 'in' }];
   const push = at => {
@@ -442,7 +461,7 @@ export function shotPlan(tl, pictures = 1) {
     const next = fixed.find(f => f > c.at);
     if (next != null && next - c.at < SHOT_LEAST) continue;
     // A caption a breath early is as good: cuts land on a caption, and they come every second or two.
-    if (c.at - last >= aim - 0.25) push(c.at);
+    if (c.at - last >= (list[cuts[cuts.length - 1].pic]?.scene ? SCENE_HOLD : aim) - 0.25) push(c.at);
   }
   return cuts;
 }
@@ -508,7 +527,7 @@ export function passedOver(story, url, pageUrl = null) {
    the frame, not one already kept — by its name, or by its look whole or in
    its middle square (a crop of the same frame) — four at most. Each is {url,
    width, height, hash, middle}. Pure. */
-export const MOST_PICTURES = 6, LEAST_EDGE = 700, MOST_IN_REEL = 6;   // the news's own six, and a file picture of the one it is about only where they fall short
+export const MOST_PICTURES = 10, LEAST_EDGE = 700, MOST_IN_REEL = 10;   // the news's own six, and a file picture of the one it is about only where they fall short
 /* A picture's look kept as hex (its difference hash), and a picture passed
    over by its look: an agency's frame comes from several newsrooms under as
    many addresses, and passing over one address let the next newsroom's
@@ -668,6 +687,7 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
         // (One made before hooks, whose story has none written, stands as it is.)
         || (form && p.motion.voice && (p.motion.form || 1) !== form && !(p.motion.form === 9 && !story.hook))
         || (badlySaid(p.motion) && (p.motion.tries || 1) < HEARD_TRIES)
+        || (p.motion.narration != null && JSON.stringify(p.motion.scenes || null) !== JSON.stringify(story.scenes || null))
         || (p.motion.narration != null && p.motion.narration !== narrationOf(story).join(' ')))
         out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });
     }
@@ -895,14 +915,14 @@ export function nextLook(last) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null }) {
+export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null }) {
   const nums = hookOf(story);
   return {
     // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
     where: where ? String(where).toUpperCase() : null,
     look: LOOKS.includes(look) ? look : 'paper',
     ask: ask || null,
-    clips: clips || [],
+    clips: clips || [], scenes: scenes || [],
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
     numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], focusY: 0.42,

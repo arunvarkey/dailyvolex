@@ -136,13 +136,20 @@ The rules below win over them, and nothing is ever made up.
 - Our own headline, our own line, our own telling. Every Reel opens on a hook.
 - Every picture is of this news: no AI, stock, logo, screenshot, watermark,
   rally, mugshot or old file picture. No picture twice in two posts.
+- **More pictures, or our own** ("try to get more pictures", "or be creative",
+  2026-12-22): up to ten photographs, pages named by hand where the search falls
+  short (`scenes.mjs --pages`; an older one of the same people says FILE), and up
+  to four drawn by us from the story's own facts: the years, a map, a figure, the
+  people counted, a record beside the old one (`scenes.mjs --set`, `--look`).
 - **The voice is the one with the most views on our own account** ("the voice should
   be the one with the highest view on instagram … our account", 2026-12-22): Chatterbox
   after the presenter, with feeling (`presenter-whole-feel`), which read the Gurugram
   fire's Reel: 1,201 views, 1,059 viewers, 9 seconds watched on average, by 22 December.
   Changed only when another voice's Reels are watched more.
 - It is clear, like a newsreader, and a bit faster than it was ("i want
-  the person speaking to be a bit faster", 2026-12-22): near 164 words a minute
-  with its rests (`PACE`, motion.mjs), no line over 5.2 syllables a second. Each question of a 5 Ws is asked aloud
+  the person speaking to be a bit faster", 2026-12-22): **as fast as our most watched
+  Reel** ("match it with the speed of the highest liked video i mean speech", the same
+  night): 4.65 syllables a second inside a sentence, a third of a second between
+  sentences, 171 words a minute in all (`matchedPace`). Each question of a 5 Ws is asked aloud
   and left a moment.
 - Every Reel has a designed cover, on Instagram, Facebook and Threads alike.

@@ -129,7 +129,7 @@ export function scriptMarks(hook, narration, headline, kind = 'five') {
     plain: r(words.filter(w => w.replace(/['’-]/g, '').length >= 10).length / Math.max(1, words.length)),
     fresh: open.length ? r(open.filter(w => head.has(w)).length / open.length) : 1, twice: r(again / Math.max(1, n)) };
 }
-export const NEWSREADER = 164;          // words a minute with its rests; 148 until the owner's "a bit faster" (2026-12-22)
+export const NEWSREADER = 171;          // words a minute with its rests; 148 until the owner's "a bit faster" (2026-12-22)
 const count = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const SIZES = { news: f => ({ ...(f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }),
   ...(f >= 13 ? { open: 1920, figure: 147, person: 1, blank: 0 } : { open: 1180, figure: f >= 12 ? 98 : 78, person: 0, blank: 0.35 }) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
@@ -155,7 +155,7 @@ export function measure(kind, { tl, words, widths = [], asks = 1 }) {
 /* A Reel's own numbers, from its post; null where nothing was measured (one made before this). */
 export function marksOf(post) {
   const kind = post?.explain ? 'five' : 'news', m = post?.motion || post?.explain || {}, x = m.measured || {};
-  return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length,
+  return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length + (m.scenes || []).length,
     ...SIZES[kind](m.form || 1), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
     pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
     ...scriptMarks(m.hook, m.narration, m.headline || post?.story, kind),

@@ -1,0 +1,67 @@
+#!/usr/bin/env node
+/* Pictures of our own in a story's Reel: the years of a life, a journey over a
+ * map, 325 people as 325 figures (automation/lib/scenes.mjs says what one may
+ * say; automation/scene-draw.js draws them).
+ *
+ *   node automation/scenes.mjs --edition <id> --post india-3 --set '[{"say":2,"word":"prison","kind":"number","big":"6 years","small":"in prison","icon":"landmark"}]'
+ *   node automation/scenes.mjs --edition <id> --post india-3 --pages "url,url"   pages whose own photographs may be used: of the same people before this news, shown as FILE; "now:https://…" for a page of this news
+ *   node automation/scenes.mjs --edition <id> --post india-3 --clear
+ *   node automation/scenes.mjs --edition <id> --post india-3 --look work/scene   draws each, to be looked at first
+ *
+ * The owner, 2026-12-22: "try to get more pictures", "or be creative". Whoever
+ * runs it commits and pushes; the Reel is made again with them.
+ */
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { load, saveInPlace, validate } from './lib/edition.mjs';
+import { find } from './lib/revise.mjs';
+import { whyNotScenes } from './lib/scenes.mjs';
+import { reportFor } from './reports.mjs';
+import { serve } from './render.mjs';
+import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const arg = name => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1] ?? '' : null; };
+const json = async p => JSON.parse(await readFile(join(ROOT, p), 'utf8'));
+
+async function look(scenes, into, size = [1080, 860]) {
+  await mkdir(into, { recursive: true });
+  const { server, port } = await serve(ROOT), chrome = await launchChrome({ port: 9377 });
+  try {
+    const page = await openPage(chrome.port, `http://127.0.0.1:${port}/automation/motion-frame.html`);
+    for (let i = 0; i < 60; i++) { try { if (await page.evaluate("typeof window.dvLoad === 'function'")) break; } catch {} await new Promise(r => setTimeout(r, 200)); }
+    for (const [i, s] of scenes.entries()) {
+      const url = await page.evaluate(`window.dvScene(${JSON.stringify(s)}, ${size[0]}, ${size[1]}, 3.4)`, true);
+      await writeFile(join(into, `${i + 1}-${s.kind}.jpg`), Buffer.from(url.split(',')[1], 'base64'));
+    }
+    page.close();
+  } finally { await closeChrome(chrome); server.close(); }
+}
+
+export async function main() {
+  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), clear = process.argv.includes('--clear');
+  if (!id || !post || (!set && !pages && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --look <folder> | --clear)');
+  const edition = await load(ROOT, id), at = find(edition, post), story = at?.story;
+  if (!story) throw new Error(`there is no ${post} in ${id}`);
+  if (set) {
+    const scenes = JSON.parse(set), read = (await reportFor(id, post))?.paragraphs || [];
+    const why = whyNotScenes(scenes, { ...story, read }, { maps: await json('automation/explain/maps.json'), icons: (await json('automation/explain/icons.json')).icons });
+    if (why.length) throw new Error(`not set on ${post}: ${why.join('; ')}`);
+    story.scenes = scenes;
+  }
+  if (pages != null) {
+    const urls = pages.split(',').map(x => x.trim()).filter(Boolean);
+    for (const u of urls) if (!/^(?:now:)?https:\/\//.test(u)) throw new Error(`${u} is not an address`);
+    if (urls.length) story.picturePages = urls; else delete story.picturePages;
+  }
+  if (clear) { delete story.scenes; delete story.picturePages; }
+  if (set || pages != null || clear) {
+    await saveInPlace(ROOT, edition);
+    const wrong = validate(await load(ROOT, id));
+    if (wrong.length) throw new Error(`the edition is not fit to offer after the change: ${wrong.join('; ')}`);
+    console.log(`${post}: ${(story.scenes || []).length} drawn picture(s), ${(story.picturePages || []).length} more page(s) to look on`);
+  }
+  if (into != null) { await look(story.scenes || [], join(ROOT, into || 'work/scene')); console.log(`drawn into ${into || 'work/scene'}`); }
+}
+if (process.argv[1] === fileURLToPath(import.meta.url)) main().then(() => process.exit(0), err => { console.error(`scenes: ${err.message}`); process.exit(1); });

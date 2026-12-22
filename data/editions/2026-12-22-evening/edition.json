@@ -2466,7 +2466,52 @@
           "whole": {
             "news": "Now two of them have it.",
             "matters": "But his past followed them, and for years, the family says, officials refused his grandchildren the OBC certificate that opens reserved college places and government jobs, because he was Chinese."
-          }
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "prison",
+              "kind": "number",
+              "big": "6 years",
+              "small": "in an Indian prison",
+              "icon": "landmark"
+            },
+            {
+              "say": 3,
+              "word": "settled",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "mp",
+                  "label": "Settled in Madhya Pradesh"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "OBC",
+              "kind": "list",
+              "title": "An OBC certificate opens",
+              "items": [
+                {
+                  "icon": "graduation-cap",
+                  "label": "College places"
+                },
+                {
+                  "icon": "building-2",
+                  "label": "Government jobs"
+                }
+              ]
+            }
+          ],
+          "picturePages": [
+            "https://www.scmp.com/news/china/society/article/2069860/pla-veteran-stranded-india-five-decades-longs-return-home",
+            "https://www.irishtimes.com/news/world/asia-pacific/chinese-soldier-trapped-in-india-goes-home-after-54-years-1.2972697",
+            "https://globalnews.ca/news/3245976/touching-family-reunion-for-chinese-veteran-stranded-in-india-for-54-years/",
+            "https://scroll.in/latest/829101/chinese-soldier-returns-home-after-five-decades-in-india",
+            "https://www.thequint.com/news/india/chinese-army-veteran-wang-qi-gets-visa-to-visit-family-in-india"
+          ]
         },
         {
           "headline": "LPG tanker with 5 Indian seafarers hit by projectile in Strait of Hormuz",
@@ -3086,6 +3131,47 @@
                 "https://www.yahoo.com/news/russia-enlists-indian-mercenaries-ukraine-144538703.html"
               ]
             }
+          ],
+          "scenes": [
+            {
+              "say": 2,
+              "word": "325",
+              "kind": "people",
+              "total": 325,
+              "parts": [
+                {
+                  "n": 63,
+                  "label": "have died",
+                  "tone": "rust"
+                },
+                {
+                  "n": 122,
+                  "label": "still there",
+                  "tone": "ink"
+                },
+                {
+                  "n": 140,
+                  "label": "came home",
+                  "tone": "green"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "Telangana",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "tg",
+                  "label": "Telangana"
+                }
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://www.freepressjournal.in/india/63-indians-recruited-into-russian-army-dead-centre-in-touch-with-moscow-over-122-others",
+            "now:https://theopenpress.in/article/63-indians-killed-in-russian-army-mea-says-122-still-with-russian-forces-warns-against-fake-job-offers"
           ]
         },
         {
@@ -6097,7 +6183,44 @@
           "whole": {
             "news": "When he was killed by a car in 1985 another pelican took his name, and today's Petros still walks the town each morning with the woman who looks after him.",
             "matters": "He was so loved that when he flew off to the next island, Tinos, Mykonos went to court to get him back, and won."
-          }
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "court",
+              "kind": "number",
+              "big": "Mykonos v Tinos",
+              "small": "The islands went to court over him",
+              "icon": "gavel"
+            },
+            {
+              "say": 4,
+              "kind": "years",
+              "items": [
+                {
+                  "y": "1950s",
+                  "t": "Rescued from the sea"
+                },
+                {
+                  "y": "1961",
+                  "t": "Meets Jackie Kennedy"
+                },
+                {
+                  "y": "1985",
+                  "t": "Killed by a car"
+                },
+                {
+                  "y": "2026",
+                  "t": "Another Petros walks the town"
+                }
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://www.washingtontimes.com/news/2026/dec/22/mykonos-celebrating-enduring-legacy-petros-pelican-famous-resident/",
+            "now:https://www.chron.com/news/world/article/mykonos-celebrates-the-enduring-legacy-of-petros-22592912.php",
+            "now:https://www.aol.com/articles/mykonos-celebrates-enduring-legacy-petros-050423000.html"
+          ]
         },
         {
           "headline": "Microsoft confirms Xbox outage, players face sign-in issues",
@@ -6505,7 +6628,25 @@
           "whole": {
             "news": "Iran blames the United States and says the attack will not go unanswered, but the US military will not comment.",
             "matters": "Iraq is caught in between, because its prime minister is backed by the US, yet he calls the strike a violation of international law and has ordered an investigation."
-          }
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "southern",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "iq",
+                  "label": "The strike: southern Iraq"
+                },
+                {
+                  "id": "ir",
+                  "label": "Iran"
+                }
+              ]
+            }
+          ]
         },
         {
           "headline": "Burnham urged to act after jailed Hong Kong media tycoon reportedly taken to hospital",
@@ -7063,7 +7204,40 @@
           "whole": {
             "news": "The doctor in charge, Leopoldo Luque, was given 10 years in prison for homicide, and Luque's lawyer says they will appeal.",
             "matters": "Prosecutors said he could have been saved, but the team looking after him ignored signs that his health was getting worse, and took too long to send him to hospital."
-          }
+          },
+          "scenes": [
+            {
+              "say": 3,
+              "word": "six",
+              "kind": "people",
+              "total": 7,
+              "parts": [
+                {
+                  "n": 6,
+                  "label": "convicted",
+                  "tone": "rust"
+                },
+                {
+                  "n": 1,
+                  "label": "cleared",
+                  "tone": "green"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "10",
+              "kind": "number",
+              "big": "10 years",
+              "small": "in prison for his doctor",
+              "icon": "gavel"
+            }
+          ],
+          "picturePages": [
+            "now:https://www.cbc.ca/news/world/argentina-maradona-doctors-sentencing-9.7471520",
+            "now:https://www.thenationalnews.com/news/us/2026/12/22/argentine-court-convicts-six-in-diego-maradona-homicide-trial-and-gives-doctor-10-years/",
+            "now:https://www.tbsnews.net/world/argentine-court-convicts-six-maradona-homicide-trial-doctor-gets-10-years-1640566"
+          ]
         },
         {
           "headline": "Belgrade mayor arrested on suspicion of concealing assets",
@@ -8304,7 +8478,17 @@
           "whole": {
             "news": "Now the US Congress has voted to ban bets on war, terrorism, assassination and anybody's death.",
             "matters": "This month a US soldier was convicted of fraud, because he had joined the raid that captured Venezuela's Nicolás Maduro, and won over $400,000 betting on it."
-          }
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "won",
+              "kind": "number",
+              "big": "$400,000",
+              "small": "won betting on his own raid",
+              "icon": "banknote"
+            }
+          ]
         },
         {
           "headline": "Shehbaz Sharif laments Indian economy grew rapidly while Pakistan 'just kept watching'",
@@ -9035,7 +9219,25 @@
           "whole": {
             "news": "His team lost a wicket to the very first ball, but he reached fifty in 18 balls and his century in 32, the fastest in the history of Australia's Big Bash League.",
             "matters": "The old one was 39 balls, and two men had shared it until Jake Fraser-McGurk, who is 24, went out to bat for Melbourne Renegades against Sydney Sixers."
-          }
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "century",
+              "kind": "bars",
+              "unit": "balls",
+              "items": [
+                {
+                  "n": 39,
+                  "label": "The old record"
+                },
+                {
+                  "n": 32,
+                  "label": "Jake Fraser-McGurk"
+                }
+              ]
+            }
+          ]
         },
         {
           "headline": "Vaibhav Sooryavanshi makes home T20I debut as India bowl first",

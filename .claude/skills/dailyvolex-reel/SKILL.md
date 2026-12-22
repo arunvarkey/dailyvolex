@@ -75,8 +75,9 @@ sentence that begins with a word the last one ended on.
 
 - `presenter-whole-feel`, the voice of our most watched Reel. Changed only when
   another is watched more.
-- Near 164 words a minute with rests, no line over 5.2 syllables a second. A
-  third of a second between sentences, half where the story turns.
+- The speed of our most watched Reel: 4.65 syllables a second inside a sentence,
+  171 words a minute with the rests (`matchedPace` does it). A third of a second
+  between sentences, half where the story turns.
 - The voice begins after the opening sound and ends before the closing one.
 - Our own news music, under the voice. The owner: "Music ours is good".
 - The builder listens to each sentence, then to the **finished film**
@@ -88,6 +89,15 @@ sentence that begins with a word the last one ended on.
   newscast frame, watermark, advert, rally, collage, mugshot, landmark, map of
   somewhere, too dark to see, a thin strip, or an old file picture. Four at least; none twice in two posts.
 - Judge them on the frame sheet **and** by the page each came from.
+- A story told whole needs eight or more shots. Not enough photographs: name
+  pages of the news, or older ones of the same people (shown as FILE):
+  `scenes.mjs --edition E --post P --pages "now:https://…,https://…"`.
+- **Then draw what no photograph shows**, two or three a Reel, each on the word
+  it is about: `--set '[{"say":2,"word":"prison","kind":"number","big":"6 years",
+  "small":"in prison","icon":"landmark"}]'`. Kinds: `years` (a life in dates),
+  `number`, `people` (325 people as 325 figures), `bars` (a record beside the
+  old one), `list` (what a paper opens, each with its icon), `map` (a state or a country; never a disputed border, and no view
+  with Jammu and Kashmir in it). `--look work/scene` draws them first: look.
 - Bad: `motion.mjs --drop --edition E --post P --picture N`, highest first.
 
 ## 6. The one check
@@ -127,7 +137,8 @@ commit, push, and send it to the owner with one line on what is better in it.
 | "we dont have a hook so people wont watch the video" | a telling without a hook is refused |
 | "we need the story to be complete … what is the relevance" | `--news`, `--matters`; `--checked` refuses the rest |
 | "doesn't leave enough time", "natural pauses" | rests between sentences; none in a rush |
-| "a bit faster" | 164 words a minute |
+| "a bit faster", "match it with the speed of the highest liked video" | `matchedPace` |
+| "try to get more pictures", "or be creative" | ten photographs, and our own drawn ones |
 | "103 is said ten three" | figures are put into words before they are said |
 | "why was he in prison … you need to narrate everything … people are curious" | the curious questions, section 2; up to 110 words |
 | "its like a child reading each sentence and full stop" | `whyChoppy`: joined sentences; a rest only where the story turns |

@@ -3410,6 +3410,16 @@ is built, tested when it is, and written up here when it lands.
     each story was asked what a stranger would ask, and the answers looked up
     on two newsrooms' pages and kept with it (story.looked).
 
+111. **As fast as the best, and our own pictures (2026-12-22).** "match it with
+    the speed of the highest liked video i mean speech": the Gurugram fire's
+    film, listened to, runs at 4.65 syllables a second inside its sentences
+    with a third of a second between; the evening's at 4.3 with twice the
+    rest. `matchedPace` brings a whole Reel to it (CUT 3). "try to get more
+    pictures", "or be creative": a Reel takes ten photographs, not six; pages
+    may be named for it (story.picturePages); and it draws its own, from the
+    story's facts, on the canvas as the words are said (scene-draw.js, held by
+    lib/scenes.mjs, set by scenes.mjs): years, a figure, people, bars, a map.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

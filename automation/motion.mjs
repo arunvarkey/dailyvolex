@@ -47,7 +47,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, evened, passedLook, splitOf, isSplit } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -91,8 +91,8 @@ export const VOICE = String(process.env.DV_VOICE || 'presenter-whole-feel').trim
    "i want the person speaking to be a bit faster". QUICKER is what a film made at the
    slower pace is put up by, whole, so it need not be voiced again (--quicken). */
 export const PACE = 1, QUICKER = 1.11;
-// How its sentences are cut apart: 2 in a real pause, each piece listened to (lib/open_say.py, cut_well); one cut the older way is said again.
-export const CUT = 2;
+// How its sentences are put together: 2 cut in a real pause, each piece listened to (lib/open_say.py, cut_well); 3 at the speed of the Reel most watched (matchedPace). One made the older way is said again.
+export const CUT = 3;
 const SOUND = 'news bed';      // what motion.music starts with: the channel's sound (lib/newsbed.mjs)
 const WORK = join(ROOT, 'work/motion');
 const MADE = join(WORK, 'made.json');
@@ -379,15 +379,20 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     for (const im of (await imagesFromArticle(link, { source: r.source })).slice(0, 2))
       groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: r.source });
   }
+  // And the pages named for it (automation/scenes.mjs --pages): "now:" ones are of this news; the others are of the same people before it, shown as FILE.
+  for (const p of story.picturePages || []) {
+    const now = p.startsWith('now:'), link = p.replace(/^now:/, '');
+    for (const im of (await imagesFromArticle(link, { source: null })).slice(0, 4)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now });
+  }
   const seen = new Set([story.photo?.url].filter(Boolean));
   let n = 0;
   for (const g of groups) {
-    if (distinctPictures(found).length >= MOST_PICTURES || n >= 24) break;
+    if (distinctPictures(found).length >= MOST_PICTURES || n >= 48) break;
     const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u) && !others.has(u) && !MARKED.test(u));
     if (!tries.length) continue;
     tries.forEach(u => seen.add(u));
     if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or library picture, passed over`); continue; }
-    if (tries.some(u => fileByAddress(u, story.published))) { say(`  pictures: ${g.who || 'a newsroom'} — put up a week or more before the story, a file picture: passed over`); continue; }
+    if (!g.file && tries.some(u => fileByAddress(u, story.published))) { say(`  pictures: ${g.who || 'a newsroom'} — put up a week or more before the story, a file picture: passed over`); continue; }
     for (const url of tries) {
       n++;
       const raw = join(dir, `${key}-c${n}.raw`), out = join(dir, `${key}-c${n}.jpg`);
@@ -396,6 +401,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         if (bytes < 12_000 || !normalise(raw, out)) continue;
         const before = distinctPictures(found).length;
         take(out, url, g.pageUrl);
+        if (g.file) found[found.length - 1].file = true;
         // Passed over before, under another newsroom's address (lib/motion.mjs, passedLook).
         if (passedLook(story, found[found.length - 1])) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — a picture passed over before, from another newsroom`); break; }
         const seam = seamOf(out);
@@ -557,12 +563,12 @@ async function hearAll(todo) {
    and a second take is not always the better (2026-12-22). `reels` is
    [{ r, texts, outs }]; `also` the lines beside them (an opener, the
    sign-off). r.heard is how much of it a listener heard as written. */
-/* Before it is listened to, each line is put to its pace: none in a rush (lib/motion.mjs, evened) — or, told as a storyteller tells it ("…-told"), each to its own pace and level (arcOf). */
+/* Before it is listened to, a Reel is put to its pace: that of the one most watched, and none in a rush (lib/motion.mjs, matchedPace) — or, told as a storyteller tells it ("…-told"), each to its own pace and level (arcOf). */
 const TOLD = VOICE.endsWith('-told');
 const HIT = 0.35;                       // the bed's opening and closing hits, under a voice (lib/newsbed.mjs)
 async function shaped(reels, outsOf, secs) {
-  for (const x of reels) for (const [i, a] of (TOLD ? arcOf(x.texts) : x.texts.map(t => ({ gain: 0, text: t }))).entries()) {
-    const f = outsOf(x)[i], pace = a.pace ?? evened(a.text, secs[f]); if (!existsSync(f) || (pace === 1 && !a.gain)) continue;
+  for (const x of reels) for (const [i, a] of (TOLD ? arcOf(x.texts) : matchedPace(x.texts, outsOf(x).map(f => secs[f])).map(pace => ({ gain: 0, pace }))).entries()) {
+    const f = outsOf(x)[i], pace = a.pace; if (!existsSync(f) || (pace === 1 && !a.gain)) continue;
     const to = f.replace(/\.wav$/, '-arc.wav');
     ffOk(['-i', f, '-af', `atempo=${pace},volume=${a.gain}dB`, '-ar', '24000', '-ac', '1', to]);
     await copyFile(to, f); secs[f] = (secs[f] || 0) / pace;
@@ -780,7 +786,7 @@ async function makeAll(jobs, outDir) {
             ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) };
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
-          pictures: r.pics.map(p => ({ name: p.file ? p.name : null })),
+          pictures: [...r.pics.map(p => ({ name: p.file ? p.name : null })), ...(r.story.scenes || []).map(scene => ({ scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
@@ -789,7 +795,8 @@ async function makeAll(jobs, outDir) {
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         look = nextLook(look);
-        const s = specOf(r.view, { desk, photo: web[0], photos: web, files: r.pics.map(p => !!p.file),
+        const ours = r.story.scenes || [];
+        const s = specOf(r.view, { desk, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours], files: r.pics.map(p => !!p.file),
           straps: r.pics.map(p => (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl, look,
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by } : null)),
           where: r.pics.find(p => p.place)?.name || r.pics.where || null, ask: endingOf(r.story) });
@@ -801,7 +808,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
+                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);

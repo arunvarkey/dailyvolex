@@ -10693,9 +10693,9 @@ ok('and the word above the headline follows the desk',
     /* And then: "every reel should be better than the old reel in 5 points until you run out of points". */
     ok('a Reel is offered only if it is better than the last one posted in five points, or has none left to better', (() => {
       const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: 13, whole: true, hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
-        measured: { shot: 2.9, wpm: 150, sharp: 1200, asks: 2 }, ...m } });
+        measured: { shot: 2.9, wpm: 165, sharp: 1200, asks: 2 }, ...m } });
       const old = { seconds: 40, coverKey: '1|A cover of nine words is more than wanted', motion: { form: 11, heard: 0.9, pictures: [{}] } };
-      const first = BET.against(reel(), old), top = BET.against(reel(), reel()), poor = BET.against(reel({}, { pictures: [{}], measured: { shot: 6, wpm: 150, sharp: 500, asks: 2 } }), reel());
+      const first = BET.against(reel(), old), top = BET.against(reel(), reel()), poor = BET.against(reel({}, { pictures: [{}], measured: { shot: 6, wpm: 165, sharp: 500, asks: 2 } }), reel());
       const rows = [{ post: 'a-1-moving', edition: 'e', posted: '2026-12-22T10:00:00Z' }, { post: 'a-2-moving', edition: 'e', posted: '2026-12-22T12:00:00Z' }, { post: 'a-3-5w', edition: 'e', posted: '2026-12-22T13:00:00Z' }];
       return first.ok && first.better.length >= 5 && !top.better.length && !top.behind.length && top.ok && !poor.ok && poor.behind.includes('More pictures') && poor.behind.includes('Quicker cuts')
         && BET.lastOut(rows, 'news').post === 'a-2-moving' && BET.lastOut(rows, 'five').post === 'a-3-5w' && BET.lastOut([], 'news') === null
@@ -10739,6 +10739,24 @@ ok('and the word above the headline follows the desk',
       return /if \(!m\.ear\) throw/.test(maker) && /j\.fresh \|\| badlySaid\(was\) \? null/.test(maker) && /await lastListen\(first/.test(maker) && /flag\('review'\)/.test(maker)
         && /ear-setup\.sh work\/voice\/ear \|\| echo/.test(setup) && readFileSync(join(TEST_ROOT, '.claude/skills/dailyvolex-reel/SKILL.md'), 'utf8').includes('--review');
     })());
+    ok('a Reel is brought to the speed of the one most watched, whole, and no one line far past it', (() => {
+      const texts = ['Wang Qi was a Chinese army surveyor who says he lost his way in a forest.', 'He was jailed for spying, and spent six years in prison.'], n = texts.map(MO.syllables);
+      const slow = MO.matchedPace(texts, n.map(x => x / 4.2)), quick = MO.matchedPace(texts, n.map(x => x / 5)), uneven = MO.matchedPace(texts, [n[0] / 5.4, n[1] / 3.6]);
+      return slow.every(p => Math.abs(p - MO.HIT_SPEED / 4.2) < 0.01) && quick.every(p => p < 1 && p > 0.9) && uneven[0] * 5.4 <= MO.HIT_MOST + 0.01 && MO.matchedPace(texts, [0, 0]).every(p => p === 1)
+        && /matchedPace\(x\.texts/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+    })());
+    ok('a picture of our own comes in on its word, once, and stays to be read; it says nothing the story does not, and draws no disputed border', await (async () => {
+      const SC = await import('./lib/scenes.mjs');
+      const st = { headline: 'x', ours: 'x', hook: 'India arrested this man in 1963 as a spy.', told: ['Wang Qi was a Chinese army surveyor who lost his way in a forest near the border and ended up in India.', 'He was jailed for spying, and spent six years in prison until a court freed him in 1969, long after the war.', 'When he came out he settled in a village in Madhya Pradesh, where he married a local woman and raised a family.'] };
+      const good = [{ say: 2, word: 'prison', kind: 'number', big: '6 years', small: 'in prison' }, { say: 3, kind: 'map', map: 'india', marks: [{ id: 'mp', label: 'Settled here' }] }];
+      const maps = { india: { regions: { mp: {} } }, world: { regions: { in: {} } } }, bad = x => SC.whyNotScenes(x, st, { maps, icons: { gavel: 1 } }).join(' | ');
+      const tl = MO.voicedTimeline(st, { parts: MO.narrationOf(st).map(text => ({ text, seconds: text.split(' ').length / 2.8 })), close: 1.5, pictures: [{}, {}, ...good.map(scene => ({ scene }))] });
+      const mine = tl.cuts.filter(c => c.pic >= 2), on = tl.captions.find(c => c.words.some(w => /^prison/.test(w)));
+      return !bad(good) && mine.length === 2 && mine[0].pic === 2 && Math.abs(mine[0].at - on.at) < 0.011 && Math.abs(mine[1].at - tl.voice.partsAt[3]) < 0.03
+        && /7 is not in the story/.test(bad([{ ...good[0], big: '7 years' }])) && /disputed/.test(bad([{ say: 3, kind: 'map', map: 'world', marks: [{ id: 'in', label: 'India' }] }]))
+        && /not said in sentence 2/.test(bad([{ ...good[0], word: 'forest' }])) && /no icon/.test(bad([{ ...good[0], icon: 'zebra' }])) && /has a scene already/.test(bad([good[0], good[0]]))
+        && /drawScene/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8')) && SC.KINDS.every(k => readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8').includes(`${k}(g, w, h, s, t`));
+    })());
     ok('told a storyteller\'s way it starts slow and quiet with longer rests, and builds; the opening line stays loud, and the timeline takes the rests', (() => {
       const t = ['In 1963, India arrested a Chinese soldier as a spy.', 'His name was Wang Qi.', 'Remember that name.', 'After prison, he stayed, and he married a local woman.', 'That should be the end of the story.', 'It is not.', 'His grandchildren asked for one piece of paper.', 'It opens college places, and government jobs.'];
       const a = MO.arcOf(t), last = a[a.length - 1];
@@ -10775,7 +10793,7 @@ ok('and the word above the headline follows the desk',
         && !is({}, { ...kept, cut: undefined })
         && MO.stale({ id: 'E', sections: [{ id: 'india', stories: [{ headline: 'H', ours: 'O.', photo: { url: 'p' } }], posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }, { id: 'india-1-moving', kind: 'video', of: 'india-1', motion: { voice: 'v', script: 'O.', headline: 'H' } }] }] }, { voice: 'v', cut: 2 })[0]?.again === true
         && !is({}, { ...kept, pace: undefined }) && PACE === 1 && QUICKER > 1.05 && QUICKER < 1.15 && /DV_SPEED: String\(PACE\)/.test(code)
-        && /"DV_SPEED", "1\.0"/.test(readFileSync(join(TEST_ROOT, 'automation/lib/open_say.py'), 'utf8')) && BET.NEWSREADER === 164
+        && /"DV_SPEED", "1\.0"/.test(readFileSync(join(TEST_ROOT, 'automation/lib/open_say.py'), 'utf8')) && BET.NEWSREADER === 171
         && !is({}, { ...kept, parts: [{ seconds: 1 }] }) && !is({}, { ...kept, close: 0 })
         && /its telling changed while it was made/.test(code);
     })());
