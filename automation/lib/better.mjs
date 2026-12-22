@@ -83,7 +83,7 @@ export const POINTS = [
   { key: 'heard', say: 'A clearer voice', step: 0.01, best: { news: 0.95, five: 0.95 } },
   { key: 'pace', say: 'A steadier speaking pace', lower: true, step: 3, best: { news: 14, five: 14 } },
   { key: 'cover', say: 'Fewer words on the cover', lower: true, step: 1, best: { news: 8, five: 9 } },
-  { key: 'ask', say: 'A question about the story at the end', step: 1, best: { news: 2, five: 2 } },
+  { key: 'ask', say: 'A better ending', step: 1, best: { news: 2, five: 2 } },
   // The script (the owner, the same day: "script and things like that are also important"): scriptMarks.
   { key: 'sentence', say: 'Shorter sentences', lower: true, step: 1, best: { news: 12, five: 13 } },
   { key: 'breath', say: 'Nothing too long for one breath', lower: true, step: 1, best: { news: 17, five: 19 } },
