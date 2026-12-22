@@ -192,6 +192,10 @@ export function standsOnACard(s, { min = 40, max = 240 } = {}) {
   if (/^[^'‘’"“”]*[A-Za-rt-z0-9]['’]\s/.test(t)) return false;
   // Signed by the service a company paid to carry it.
   if (isPaidRelease(t)) return false;
+  // Handed on from reports it does not name: "Per the news report, unidentified
+  // person allegedly trespassed into official residence of the Judge…" was the
+  // one line under a High Court's order (2026-12-22).
+  if (/^(?:as\s+)?(?:per|according\s+to)\s+(?:the\s+|a\s+|some\s+|local\s+)*(?:news|media|press)\s+reports?\b/i.test(t)) return false;
   /* How somebody took their own life is not printed, whoever published it:
      "…said that Bhullar hanged himself inside the jail." was a line on a
      breaking card on 2026-12-10. That a person died, where, and what is

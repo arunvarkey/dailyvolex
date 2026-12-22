@@ -7048,6 +7048,9 @@ ok('and the word above the headline follows the desk',
     const zw = String.fromCharCode(0x200b), wj = String.fromCharCode(0x2060), nj = String.fromCharCode(0x200c);
     return plainText(`a US F-16 fighter ${zw}jet ${nj}that crashed ${wj}near the Strait`) === 'a US F-16 fighter jet that crashed near the Strait';
   })());
+  ok('a line handed on from reports it does not name is not a card’s', !standsOnACard('Per the news report, unidentified person allegedly trespassed into official residence of the Judge and assaulted him.')
+    && !standsOnACard('According to media reports, the two men had been staying at a hotel near the station since Sunday.')
+    && standsOnACard('According to police, the two men had been staying at a hotel near the station since Sunday.'));
   ok('the newsroom’s own asking is not the story', !standsOnACard('CENTCOM did not immediately respond to an email request for comment.')
     && !standsOnACard('The company declined to comment on the reports when it was asked on Friday evening.')
     && !standsOnACard('The ministry could not be reached on Saturday, a public holiday in the capital.'));

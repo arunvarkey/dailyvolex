@@ -3170,6 +3170,13 @@ is built, tested when it is, and written up here when it lands.
     card and cover has a small copy (`lib/small.mjs`): 2.3 seconds and 1 MB
     the first time, 2.1 seconds and next to nothing after.
 
+94. **A figure card reads as one thing (2026-12-22).** On the first
+    international Reel "13,000" stood with its comma in the words under it,
+    and those words were "Arabs fled across". The figure has room under it
+    now, and what it counts never ends on a word that waits for more
+    (`HANGING`). A line that begins "Per the news report" or "According to
+    media reports" is handed on from nobody named, and is not a card's.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
