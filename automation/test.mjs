@@ -10692,6 +10692,8 @@ ok('and the word above the headline follows the desk',
         && !BET.reelOut({ headline: 'SpaceX flies Starship again, aiming to get the whole rocket back' }, rows, toldAlready)
         && !BET.reelOut(again, [{ ...rows[0], kind: 'carousel' }], toldAlready);
     })());
+    ok('pictures laid side by side are seen by a soft join too, if it runs the whole height; a picture of the day is not', MO.isSplit({ score: 6, strong: 1 }) && MO.isSplit({ score: 13, strong: 0.95 })
+      && !MO.isSplit({ score: 21.6, strong: 0.65 }) && !MO.isSplit({ score: 13.8, strong: 0.52 }) && !MO.isSplit({ score: 4.5, strong: 1 }) && !MO.isSplit(null));
     ok('a live page is never where a picture comes from; a report of the thing itself is', [
       'https://www.middleeasteye.net/live-blog/live-blog-update/revolutionary-guards-iraq-militia-commander-killed-iraq-attack-regional',
       'https://www.bbc.co.uk/news/live/c4gx', 'https://example.org/world/iran-iraq-attack-live-updates-123', 'https://example.org/iraq/liveblog/9'].every(MO.isVideoPage)

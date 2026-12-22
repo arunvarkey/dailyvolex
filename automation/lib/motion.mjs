@@ -514,7 +514,10 @@ export function splitOf(gray, w, h) {
   }
   return best;
 }
-export const isSplit = s => !!s && s.score >= SPLIT.score && s.strong >= SPLIT.strong;
+/* Or a join from top to bottom without a break, if a softer one: three
+   pictures side by side — a spice heap, a portrait, a house — stood at 6×
+   and the whole height (2026-12-22); no single photograph of the day did. */
+export const isSplit = s => !!s && ((s.score >= SPLIT.score && s.strong >= SPLIT.strong) || (s.score >= 5 && s.strong >= 0.98));
 
 export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
   const kept = [];

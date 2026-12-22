@@ -48,6 +48,8 @@ is drawn, the words must hold somebody who has never heard of the story.
    happens next, never on background.
 6. **Nothing twice.** Said aloud once before it is set; 60 words at most.
 7. The question at the end is about this story, one anybody can answer.
+8. **Still true when it goes out.** A Reel waits hours for its place: never "are
+   bowling first", "is under way", "tonight". A match waits for its result.
 
 ## 2. Reporting
 
