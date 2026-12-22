@@ -11243,7 +11243,13 @@ ok('and the word above the headline follows the desk',
 
 /* 2026-12-21: four of the Gurugram fire Reel's five pictures were two video stills set side by side. */
 {
-  const { splitOf, isSplit, stackOf, isStack } = await import('./lib/motion.mjs');
+  const { splitOf, isSplit, stackOf, isStack, nothingToSee } = await import('./lib/motion.mjs');
+  ok('a picture too dark to see anything in, or a strip cut from a wide one, is not a Reel\'s; a night street with its lamps on is', (() => {
+    const of = share => Uint8Array.from({ length: 4000 }, (_, i) => (i % 1000 < share * 1000 ? 200 : 45));
+    return /too dark/.test(nothingToSee(of(0.006))) && nothingToSee(of(0.08)) === null && nothingToSee(Uint8Array.from({ length: 4000 }, () => 100)) === null
+      && /strip/.test(nothingToSee(of(0.5), { width: 1200, height: 315 })) && nothingToSee(of(0.5), { width: 1200, height: 675 }) === null && nothingToSee(null) === null
+      && /seam\?\.bare/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+  })());
   const w = 160, h = 120;
   const make = fn => { const g = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) g[y * w + x] = Math.max(0, Math.min(255, Math.round(fn(x, y)))); return g; };
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;

@@ -76,7 +76,7 @@ sentence that begins with a word the last one ended on.
 
 - Every one of **this** news. Not AI, stock, staged, logo, sign, screenshot,
   newscast frame, watermark, advert, rally, collage, mugshot, landmark, map of
-  somewhere, or an old file picture. Four at least; none twice in two posts.
+  somewhere, too dark to see, a thin strip, or an old file picture. Four at least; none twice in two posts.
 - Judge them on the frame sheet **and** by the page each came from.
 - Bad: `motion.mjs --drop --edition E --post P --picture N`, highest first.
 

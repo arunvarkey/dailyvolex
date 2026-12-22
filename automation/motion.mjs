@@ -47,7 +47,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, evened, passedLook, splitOf, isSplit } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, evened, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -293,7 +293,9 @@ function seamOf(file) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', `scale=${SEAM_W}:${SEAM_H},format=gray`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 22 });
   if (r.status !== 0) return null;
   const side = splitOf(r.stdout, SEAM_W, SEAM_H), over = stackOf(r.stdout, SEAM_W, SEAM_H);
-  return isStack(over) && !isSplit(side) ? { ...over, joined: true } : { ...side, joined: isSplit(side) };
+  const box = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', file], { encoding: 'utf8' }).stdout?.trim().split(',').map(Number) || [];
+  const bare = nothingToSee(r.stdout, { width: box[0], height: box[1] });
+  return { ...(isStack(over) && !isSplit(side) ? { ...over, joined: true } : { ...side, joined: isSplit(side) }), ...(bare ? { bare } : {}) };
 }
 
 /* A picture as the page will draw it: a JPEG no wider than 1600. */
@@ -397,6 +399,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         // Passed over before, under another newsroom's address (lib/motion.mjs, passedLook).
         if (passedLook(story, found[found.length - 1])) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — a picture passed over before, from another newsroom`); break; }
         const seam = seamOf(out);
+        if (seam?.bare) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — ${seam.bare}: passed over`); continue; }
         if (seam?.joined) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — two pictures made into one (a join at ${seam.at}, ${seam.score}× · ${seam.strong}): passed over`); break; }
         if (seam) say(`  pictures: ${g.who || 'a newsroom'} — its middle: ${seam.score}× · ${seam.strong} at ${seam.at}`);
         say(`  pictures: ${g.who || 'a newsroom'} — ${distinctPictures(found).length > before ? 'taken' : 'the same photograph as one taken, or too small'}`);

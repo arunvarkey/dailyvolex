@@ -567,6 +567,17 @@ export function stackOf(gray, w, h) {
   return splitOf(on, h, w);
 }
 export const isStack = s => !!s && s.score >= 4 && s.strong >= 0.86;
+/* A picture with nothing to see in it: a night sky and the back of a lorry stood for three seconds of Iran's Reel
+   (2026-12-22), a strip 315 high cut from a wide one. Under one part in fifty of it lighter than 110, and dark all
+   over; of 34 covers used the darkest, a real one, had three. Or a strip, blown up to three times its height. Pure. */
+export function nothingToSee(gray, { width = 0, height = 0 } = {}) {
+  if (width && height && height < 420 && width / height > 2.6) return 'a strip cut from a wide picture';
+  const n = gray?.length || 0;
+  if (!n) return null;
+  let light = 0, sum = 0;
+  for (const x of gray) { sum += x; if (x > 110) light++; }
+  return light / n < 0.02 && sum / n < 62 ? 'too dark to see anything in' : null;
+}
 
 export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
   const kept = [];
