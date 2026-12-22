@@ -138,7 +138,7 @@ function drawTop(t) {
   ctx.fillStyle = '#FFF'; ctx.fillText('THE 5 Ws', PAD + 15, 144);
   const part = TL.parts.find(p => t >= p.at && t < p.end)?.w || 'intro';
   const tabs = [['who', 'WHO'], ['what', 'WHAT'], ['when', 'WHEN·WHERE'], ['why', 'WHY'], ['now', 'NOW']];
-  ctx.font = `700 20px ${MONO}`;
+  ctx.font = `700 22px ${MONO}`;
   let x = W - PAD;
   const order = tabs.map(x => x[0]);
   for (const [w, name] of [...tabs].reverse()) {
@@ -146,7 +146,7 @@ function drawTop(t) {
     x -= tw;
     const done = part === 'end' || order.indexOf(w) < order.indexOf(part);
     ctx.fillStyle = w === part ? YELLOW : done ? 'rgba(252,249,242,0.95)' : 'rgba(252,249,242,0.55)';
-    ctx.fillRect(x, 120, tw, 34);
+    ctx.fillRect(x, 118, tw, 38);
     ctx.fillStyle = w === part ? INK : done ? INK : 'rgba(31,26,20,0.38)';
     ctx.fillText(name, x + 10, 144);
     x -= 8;
@@ -162,11 +162,12 @@ function drawIntro(t) {
   const first = t < b + 0.3;
   if (first) {
     label(S.dayWords, PAD, 232, { font: `700 42px ${SERIF}`, size: 42, rot: -1.6 }, life(t, 0.15, b));
-    const hf = `700 78px ${SERIF}`, lines = wrap(S.hook, hf, W - 2 * PAD - 52);
-    let y = 360;
+    const pic = S.slots.intro != null && IMGS.length, hs = pic ? 78 : 96;
+    const hf = `700 ${hs}px ${SERIF}`, lines = wrap(S.hook, hf, W - 2 * PAD - 52);
+    let y = pic ? 360 : Math.max(380, 760 - lines.length * (hs * 1.1 + 40) / 2);
     lines.forEach((l, i) => {
-      const box = label(l, PAD + (i % 2 ? 18 : 0), y, { font: hf, size: 78, lh: 86, rot: TURN[i] * 0.5, padY: 12 }, life(t, 0.4 + 0.14 * i, b));
-      y += (box ? box.h : 110) + 14;
+      const box = label(l, PAD + (i % 2 ? 18 : 0), y, { font: hf, size: hs, lh: hs * 1.1, rot: TURN[i] * 0.5, padY: 12 }, life(t, 0.4 + 0.14 * i, b));
+      y += (box ? box.h : hs * 1.4) + 18;
     });
     if (IMGS[S.slots.intro] != null && IMGS.length) {
       const ph = Math.min(560, CONTENT_BOTTOM - y - 40);
@@ -180,18 +181,46 @@ function drawIntro(t) {
   });
 }
 
-/* A column of labels from `y`, each landing when its words are said. */
-function chipColumn(t, w, y, end, size) {
+/* A column of labels from `y`, each landing when its words are said. With
+   room (`spread`), they are spread down the page rather than bunched at the top. */
+function chipColumn(t, w, y, end, size, { spread = false, least = 30 } = {}) {
   const mine = TL.chips.filter(c => c.w === w);
   let s = size;
   const opt = (c, sz) => ({ font: `700 ${sz}px ${SERIF}`, size: sz, icon: c.icon, max: W - 2 * PAD - 120 });
-  // Smaller, if they would run into the words below.
-  while (s > 30 && y + mine.reduce((a, c) => a + measure(c.text, opt(c, s)) + 30, 0) > CONTENT_BOTTOM) s -= 4;
+  let gap = 30;
+  const tall = sz => mine.reduce((a, c) => a + measure(c.text, opt(c, sz)) + gap, 0);
+  // Closer, then smaller, if they would run into the words below.
+  if (y + tall(s) > CONTENT_BOTTOM) gap = 16;
+  while (s > least && y + tall(s) > CONTENT_BOTTOM) s -= 2;
+  let extra = 0;
+  if (spread && mine.length) {
+    const room = CONTENT_BOTTOM - y - tall(s);
+    extra = Math.min(70, room / (mine.length + 1));
+    y += Math.min(room / 3, extra);
+  }
   mine.forEach((c, i) => {
     const o = { ...opt(c, s), rot: TURN[i % TURN.length] };
     const box = label(c.text, PAD + (i % 2 ? 110 : 0), y, o, life(t, c.at, end));
-    y += (box ? box.h : measure(c.text, o)) + 30;
+    y += (box ? box.h : measure(c.text, o)) + gap + extra;
   });
+}
+
+/* A drawing on a card: the part's first symbol, large, in ink — where the
+   part has no photograph and no count to fill the page. */
+function hero(t, name, x, y, size, at, end, rot) {
+  const lf = life(t, at, end);
+  if (!lf || !S.icons[name]) return;
+  ctx.save(); ctx.globalAlpha = lf.a;
+  ctx.translate(x + size / 2, y + size / 2 + lf.dy); ctx.rotate(rad(rot + lf.turn)); ctx.scale(lf.s, lf.s); ctx.translate(-size / 2, -size / 2);
+  ctx.shadowColor = 'rgba(60,40,15,0.26)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+  ctx.fillStyle = CARD; ctx.fillRect(0, 0, size, size); ctx.shadowColor = 'transparent';
+  // Drawn in as a pen would cross the card: revealed from the left over half a second.
+  const k = easeIO((t - at - 0.1) / 0.6), m = size * 0.16;
+  ctx.beginPath(); ctx.rect(0, 0, size * k, size); ctx.clip();
+  ctx.translate(m, m); ctx.scale((size - 2 * m) / 24, (size - 2 * m) / 24);
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.35; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const d of S.icons[name]) ctx.stroke(new Path2D(d));
+  ctx.restore();
 }
 
 function drawGrid(t, x, y, w, n, at, end, words) {
@@ -220,8 +249,24 @@ function drawPart(t, part) {
   } else if (S.slots[w] != null && IMGS.length) {
     const img = IMGS[S.slots[w]];
     const span = Math.max(1, part.end - part.at);
-    photo(img, 110, y, W - 220, 500, life(t, part.at + 0.25, part.end), TURN[WSI[w]] * 0.6, 1.02 + 0.07 * clamp((t - part.at) / span), S.files[S.slots[w]] ? 'FILE' : '');
-    y += 560;
+    // The more labels, the smaller the print, so the labels stay large enough to read.
+    const n = TL.chips.filter(c => c.w === w).length, ph = n >= 4 ? 360 : n === 3 ? 420 : 500;
+    photo(img, 110, y, W - 220, ph, life(t, part.at + 0.25, part.end), TURN[WSI[w]] * 0.6, 1.02 + 0.07 * clamp((t - part.at) / span), S.files[S.slots[w]] ? 'FILE' : '');
+    y += ph + 50;
+    chipColumn(t, w, y, part.end, 50, { least: 40 });
+    return;
+  } else {
+    // No photograph: a symbol among its labels, drawn large on a card — one not drawn for an earlier part.
+    const name = S.heroes[w];
+    if (name) {
+      const n = TL.chips.filter(c => c.w === w).length, size = Math.max(280, Math.min(460, 900 - n * 125 - 60));
+      hero(t, name, (W - size) / 2 + (WSI[w] % 2 ? 60 : -60), 370, size, part.at + 0.35, part.end, WSI[w] % 2 ? -2.2 : 2.2);
+      y = 370 + size + 50;
+      chipColumn(t, w, y, part.end, 54, { spread: true });
+      return;
+    }
+    chipColumn(t, w, 420, part.end, 66, { spread: true });
+    return;
   }
   chipColumn(t, w, y, part.end, y < 600 ? 60 : 46);
 }
@@ -232,7 +277,7 @@ function drawWhen(t, part) {
   // The calendar: the month across red, the day large.
   const cl = life(t, TL.cards.calendar, part.end);
   if (cl) {
-    const x = W - PAD - 240, y = 330, w = 240, h = 250;
+    const x = W - PAD - 240, y = 372, w = 240, h = 250;
     ctx.save(); ctx.globalAlpha = cl.a; ctx.translate(x + w / 2, y + h / 2 + cl.dy); ctx.rotate(rad(2.5 + cl.turn)); ctx.scale(cl.s, cl.s); ctx.translate(-w / 2, -h / 2);
     ctx.shadowColor = 'rgba(60,40,15,0.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
     ctx.fillStyle = CARD; ctx.fillRect(0, 0, w, h); ctx.shadowColor = 'transparent';
@@ -244,7 +289,7 @@ function drawWhen(t, part) {
   // The clock, its hands at the time.
   const ck = S.clock && life(t, TL.cards.clock, part.end);
   if (ck) {
-    const cx = W - PAD - 120, cy = 720, r = 92;
+    const cx = W - PAD - 120, cy = 770, r = 92;
     ctx.save(); ctx.globalAlpha = ck.a; ctx.translate(cx, cy + ck.dy); ctx.rotate(rad(ck.turn)); ctx.scale(ck.s, ck.s);
     ctx.shadowColor = 'rgba(60,40,15,0.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
     ctx.fillStyle = CARD; ctx.beginPath(); ctx.arc(0, 0, r, 0, 2 * Math.PI); ctx.fill(); ctx.shadowColor = 'transparent';
@@ -339,7 +384,7 @@ function drawCaption(t) {
     const y = CAP_Y + size + li * lh;
     ws.forEach(w => {
       const ww = ctx.measureText(w).width;
-      const lit = t >= c.at + wi * c.step, now = lit && t < c.at + (wi + 1) * c.step + 0.06;
+      const lit = t >= c.at + wi * c.step, now = lit && (wi === c.words.length - 1 || t < c.at + (wi + 1) * c.step);
       if (now) { ctx.fillStyle = YELLOW; ctx.fillRect(x - 8, y - size * 0.8, ww + 16, size * 1.02); }
       ctx.fillStyle = lit ? INK : 'rgba(31,26,20,0.34)';
       ctx.fillText(w, x, y);
@@ -409,6 +454,12 @@ window.dvLoad = async (spec) => {
   const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
   IMGS = await Promise.all((spec.photos || []).map(load));
   PAPER = makePaper();
+  S.heroes = {};
+  const drawn = new Set();
+  for (const w of ['who', 'what', 'why', 'now']) {
+    const c = TL.chips.find(c => c.w === w && c.icon && S.icons[c.icon] && !drawn.has(c.icon));
+    if (c) { S.heroes[w] = c.icon; drawn.add(c.icon); }
+  }
   if (spec.place && spec.place.d) {
     const b = boxOf(spec.place.d);
     MAP = { path: new Path2D(spec.place.d), bx: b.x, by: b.y, bw: b.w, bh: b.h, len: 4 * (b.w + b.h) * 1.6 };

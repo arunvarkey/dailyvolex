@@ -10981,5 +10981,70 @@ ok('and the word above the headline follows the desk',
     JSON.stringify({ early, during, late, p: p.error }));
 }
 
+/* 2026-12-21: "We need more productive reels like i made today" … "I want both" — the 5 Ws. */
+{
+  const X = await import('./lib/explain.mjs');
+  const story = { headline: 'Bus crash in Delhi kills eight', details: ['A DTC bus on Route No. 440 hit vehicles near Hamdard in Sangam Vihar on Monday.'], ours: 'A DTC bus hit vehicles in Sangam Vihar.' };
+  const reports = { paragraphs: ['At least eight people were killed and 35 injured after a DTC electric bus lost control near Hamdard red light in south Delhi on December 21.', 'The accident was reported around 1:30 p.m.', 'Police said a preliminary probe suggested brake failure.'] };
+  const part = (w, say, chips = []) => ({ w, say, chips: chips.map(text => ({ text })) });
+  const good = {
+    hook: 'How did a city bus crash into people at a Delhi red light?',
+    parts: [part('who', ['A DTC electric bus on Route No. 440, heading through south Delhi on an ordinary afternoon.'], ['DTC electric bus']),
+      part('what', ['The bus lost control near Hamdard red light and hit vehicles and pedestrians waiting there.', 'At least eight people were killed and 35 were injured.'], ['at least eight killed, 35 injured']),
+      part('when', ['On Monday, December 21, around 1:30 p.m., in Sangam Vihar in south Delhi.']),
+      part('why', ['The cause is not yet known, but a preliminary probe suggested brake failure.'], ['brake failure suspected']),
+      part('now', ['Police are investigating the crash, and the injured are being treated in hospital.'])],
+    date: '2026-12-21', time: 'around 1:30 p.m.', place: { map: 'india', id: 'dl', name: 'Delhi', pin: 'Sangam Vihar' }, count: null,
+  };
+  const maps = { india: { dl: 'Delhi', jk: 'Jammu and Kashmir' }, world: {} };
+  const clean = X.whyNotFive(good, story, { reports, on: '2026-12-21', maps });
+  const strayFigure = X.whyNotFive({ ...good, parts: good.parts.map(p => p.w === 'who' ? { ...p, chips: [{ text: 'Route No. 441' }] } : p) }, story, { reports, on: '2026-12-21', maps });
+  const strayName = X.whyNotFive({ ...good, parts: good.parts.map(p => p.w === 'why' ? { ...p, say: ['Officials told Reuters the brakes had failed on the route.'] } : p) }, story, { reports, on: '2026-12-21', maps });
+  const order = X.whyNotFive({ ...good, parts: [...good.parts].reverse() }, story, { reports, on: '2026-12-21', maps });
+  const noQuestion = X.whyNotFive({ ...good, hook: 'A city bus crashed into people at a Delhi red light.' }, story, { reports, on: '2026-12-21', maps });
+  const disputed = X.whyNotFive({ ...good, place: { map: 'india', id: 'jk', name: 'Jammu and Kashmir' } }, { ...story, details: [...story.details, 'It was in Jammu and Kashmir.'] }, { reports, on: '2026-12-21', maps });
+  const old = X.whyNotFive({ ...good, date: '2026-11-01' }, story, { reports, on: '2026-12-21', maps });
+  ok('a 5 Ws is held to the reports: a figure or a name they lack, the parts out of order, a hook that is not a question, a disputed border, an old day — and a good one passes',
+    !clean.length && strayFigure.some(w => /441/.test(w)) && strayName.some(w => /Reuters/.test(w)) && order.some(w => /in that order/.test(w))
+    && noQuestion.some(w => /question mark/.test(w)) && disputed.some(w => /disputed/.test(w)) && old.some(w => /history/.test(w)),
+    JSON.stringify({ clean, strayFigure, strayName }));
+  // The lines said and when: every part opens on its question, and the labels land when their words are said.
+  const lines = X.linesOf(good);
+  const secs = lines.map(l => l.text.split(' ').length / 2.5);
+  const tl = X.explainTimeline(good, secs, []);
+  const who = tl.parts.find(p => p.w === 'who'), what = tl.parts.find(p => p.w === 'what');
+  const killed = tl.chips.find(c => /killed/.test(c.text));
+  ok('the voice asks each question before its answer, and a part ends where the next begins; a label lands when its words are said',
+    lines[0].text === good.hook && lines[2].text.startsWith('Who? ') && lines[lines.length - 1].text === X.CLOSE
+    && who.end === what.at && tl.parts[0].w === 'intro' && tl.parts[tl.parts.length - 1].w === 'end'
+    && killed.at >= what.at && killed.at < what.end && tl.captions.every((c, i) => !i || c.at >= tl.captions[i - 1].at)
+    && Math.abs(tl.total - (tl.voice[tl.voice.length - 1] + secs[secs.length - 1] + X.END_HOLD)) < 0.01,
+    JSON.stringify({ who, what, killed }));
+  ok('the clock reads the time as written, the day is said as the page says it, and no symbol is drawn for a death',
+    JSON.stringify(X.clockOf('around 1:30 p.m.')) === '{"h":13,"m":30}' && JSON.stringify(X.clockOf('just before 4 pm')) === '{"h":16,"m":0}'
+    && X.dayWords('2026-12-21') === 'Monday, 21 December 2026'
+    && X.iconFor('at least eight killed') === null && X.iconFor('Supreme Court ruling') === 'gavel' && X.iconFor('15 demands') === 'megaphone',
+    JSON.stringify([X.clockOf('around 1:30 p.m.'), X.dayWords('2026-12-21')]));
+  // A 5 Ws beside its story: made, made again when its script changes, taken off with its story; one gone out is left.
+  const ed = (fivew, extra = {}) => ({ id: '2026-12-21-evening', sections: [{ id: 'india', stories: [{ headline: 'H', fivew, ...extra }],
+    posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }, { id: 'india-1-5w', kind: 'video', of: 'india-1', explain: { script: X.scriptOfFive(good), voice: 'v', form: X.FIVE_FORM } }] }] });
+  const changed = { ...good, hook: 'What happened at a Delhi red light on Monday?' };
+  ok('a 5 Ws Reel is made again when its script or voice changes, taken off when its story is, and left alone once posted',
+    !X.fiveStale(ed(good), { voice: 'v' }).length && X.fiveStale(ed(changed), { voice: 'v' })[0]?.again
+    && X.fiveStale(ed(good), { voice: 'w' })[0]?.again && X.fiveStale(ed(good, { withdrawn: 'x' }), { voice: 'v' })[0]?.off
+    && !X.fiveStale(ed(changed), { voice: 'v', posted: [{ edition: '2026-12-21-evening', post: 'india-1-5w' }] }).length
+    && X.fiveCandidates({ sections: [{ id: 'india', stories: [{ headline: 'H', fivew: good }], posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }] }] }).length === 1
+    && !X.fiveCandidates(ed(good)).length);
+  const R = await import('./reports.mjs');
+  ok('a report is kept as its whole sentences that say something, without the page around it',
+    JSON.stringify(R.sentencesOfArticle(['The bus crashed on Monday near the red light. Also read: another story about buses here. Short.', 'Subscribe to our newsletter for daily updates now.']))
+      === JSON.stringify(['The bus crashed on Monday near the red light.']));
+  const F = await import('./fivew.mjs');
+  const icons = { search: ['M0 0'], users: ['M0 0'], gavel: ['M0 0'] };
+  const pt = F.partOf('why', 'It was not known. A probe began. || probe begun @search | the crowd | court ruling @none', icons);
+  ok('a part is written as its sentences, then its labels, a symbol picked from the words unless one is named',
+    pt.say.length === 2 && JSON.stringify(pt.chips) === JSON.stringify([{ text: 'probe begun', icon: 'search' }, { text: 'the crowd', icon: 'users' }, { text: 'court ruling' }]));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -1,0 +1,114 @@
+{
+ "hook": "How did a city bus end up crashing into people waiting at a Delhi red light?",
+ "parts": [
+  {
+   "w": "who",
+   "say": [
+    "A Delhi Transport Corporation electric bus on Route No. 440, heading towards Lado Sarai.",
+    "Its driver was arrested by the South Delhi police."
+   ],
+   "chips": [
+    {
+     "text": "DTC electric bus",
+     "icon": "bus"
+    },
+    {
+     "text": "Route No. 440"
+    },
+    {
+     "text": "driver arrested",
+     "icon": "shield"
+    }
+   ]
+  },
+  {
+   "w": "what",
+   "say": [
+    "The bus lost control and ploughed into vehicles and pedestrians waiting at a traffic signal.",
+    "It hit an autorickshaw, an e-rickshaw and motorcycles, then crashed into a wall at a Delhi Metro construction site.",
+    "At least eight people were killed and 35 were injured."
+   ],
+   "chips": [
+    {
+     "text": "vehicles and pedestrians hit",
+     "icon": "car"
+    },
+    {
+     "text": "autorickshaw crushed"
+    },
+    {
+     "text": "crashed into a Metro site wall",
+     "icon": "train-front"
+    },
+    {
+     "text": "at least eight killed, 35 injured"
+    }
+   ]
+  },
+  {
+   "w": "when",
+   "say": [
+    "On Monday, December 21, around 1:30 p.m., near the Hamdard red light on Mehrauli-Badarpur Road, in south Delhi's Sangam Vihar."
+   ],
+   "chips": [
+    {
+     "text": "Hamdard red light, MB Road",
+     "icon": "car"
+    }
+   ]
+  },
+  {
+   "w": "why",
+   "say": [
+    "The cause is not yet established.",
+    "A preliminary probe suggests brake failure, and the possibility of overspeeding is also being investigated."
+   ],
+   "chips": [
+    {
+     "text": "preliminary probe: brake failure",
+     "icon": "search"
+    },
+    {
+     "text": "overspeeding also investigated",
+     "icon": "search"
+    },
+    {
+     "text": "driver's blood sample sent for forensic analysis"
+    }
+   ]
+  },
+  {
+   "w": "now",
+   "say": [
+    "An FIR has been registered against the driver, and a magisterial inquiry has been ordered.",
+    "The DTC has been asked for a report within 24 hours, and several of the injured were referred to the AIIMS Trauma Centre."
+   ],
+   "chips": [
+    {
+     "text": "FIR against the driver",
+     "icon": "shield"
+    },
+    {
+     "text": "magisterial inquiry ordered",
+     "icon": "search"
+    },
+    {
+     "text": "DTC report within 24 hours",
+     "icon": "file-text"
+    },
+    {
+     "text": "injured at AIIMS Trauma Centre"
+    }
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "time": "around 1:30 p.m.",
+ "place": {
+  "map": "india",
+  "id": "dl",
+  "name": "Delhi",
+  "pin": "Sangam Vihar"
+ },
+ "count": null
+}

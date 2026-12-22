@@ -58,6 +58,9 @@ import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
 import { clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH } from './lib/motion.mjs';
+import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
+  FIVE_FORM, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
+import { reportFor } from './reports.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -190,7 +193,36 @@ export async function plan(now = Date.now()) {
       room[day]--;
     }
   }
-  return { off, make: make.slice(0, MOST_PER_RUN) };
+  /* The 5 Ws (lib/explain.mjs): each written by whoever read the story
+     (automation/fivew.mjs), so each is made — today's and yesterday's
+     lists, FIVE_PER_DAY a day — after the moving Reels of the run. */
+  const fives = [];
+  const fiveRoom = {};
+  for (const id of await lists(now)) {
+    const edition = await load(ROOT, id).catch(() => null);
+    if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
+    for (const s of fiveStale(edition, { held, posted, voice: VOICE })) {
+      if (s.off) off.push({ edition: id, id: s.id });
+      else fives.push({ edition: id, post: s.of, kind: 'five', again: true });
+    }
+    const day = id.slice(0, 10);
+    if (fiveRoom[day] == null) fiveRoom[day] = FIVE_PER_DAY - await fivesOn(day);
+    for (const c of fiveCandidates(edition, { room: fiveRoom[day] })) {
+      fives.push({ edition: id, post: c.post, kind: 'five' });
+      fiveRoom[day]--;
+    }
+  }
+  return { off, make: [...make.slice(0, MOST_PER_RUN), ...fives.slice(0, 2)] };
+}
+
+async function fivesOn(day) {
+  let n = 0, names = [];
+  try { names = await readdir(join(ROOT, 'data/editions')); } catch { return 0; }
+  for (const id of names.filter(x => x.startsWith(day))) {
+    const e = await readJson(join(ROOT, 'data/editions', id, 'edition.json'), null);
+    for (const s of e?.sections || []) n += (s.posts || []).filter(isFive).length;
+  }
+  return n;
 }
 
 /* ---- the pictures ---- */
@@ -618,6 +650,101 @@ async function makeAll(jobs, outDir) {
   return made;
 }
 
+/* The 5 Ws (lib/explain.mjs; the owner, 2026-12-21: "more productive reels
+   like i made today" … "I want both"): the script written for the story,
+   said line by line in the same voice, the captions on the words as heard,
+   the story's own pictures where it has them, drawn on paper by
+   automation/explain-frame.html under the voice and our news sound. */
+const FIVE_PICTURES = 4;
+async function makeFive(jobs, outDir) {
+  if (!jobs.length) return [];
+  await mkdir(WORK, { recursive: true });
+  const maps = JSON.parse(await readFile(join(ROOT, 'automation/explain/maps.json'), 'utf8'));
+  const icons = JSON.parse(await readFile(join(ROOT, 'automation/explain/icons.json'), 'utf8')).icons;
+  const ready = [];
+  for (const j of jobs) {
+    const edition = await load(ROOT, j.edition).catch(() => null);
+    const at = edition && find(edition, j.post);
+    // A trial's script may be in a file of its own (fivew.mjs --out), the list left as it is.
+    const trialFile = join(ROOT, 'trial/five', `${j.edition}--${j.post}.json`);
+    const five = j.trial && existsSync(trialFile) ? JSON.parse(await readFile(trialFile, 'utf8')) : at?.story?.fivew;
+    if (!five || at.story.withdrawn) { say(`  ${j.edition} ${j.post}: no 5 Ws to make`); continue; }
+    const key = `${j.edition}-${j.post}-5w`;
+    const lines = linesOf(five);
+    // Its pictures as a moving Reel's are found and checked — none, and it is drawn on paper alone.
+    let pics = [];
+    if (at.story.photo && !at.story.noPhoto) {
+      try { pics = (await picturesFor(edition, at.story, at.post, key, { told: lines.map(l => l.text), desk: at.section.id })).filter(p => !p.clip).slice(0, FIVE_PICTURES); }
+      catch (e) { say(`  ${j.post}: its pictures could not be had (${e.message}); on paper alone`); }
+    }
+    ready.push({ ...j, ...at, edition, key, five, lines, pics, outs: lines.map((_, i) => join(WORK, `${key}-l${i}.wav`)) });
+  }
+  if (!ready.length) return [];
+  const todo = ready.flatMap(r => r.lines.map((l, i) => ({ text: forSpeech(l.text), voice: VOICE, out: r.outs[i] })));
+  const secs = await sayAll(todo);
+  const heard = await hearAll(todo);
+  if (heard) {
+    const again = todo.filter((x, k) => {
+      const r = ready.find(y => y.outs.includes(x.out)), i = r.outs.indexOf(x.out);
+      return alignWords(pieces(r.lines[i].text).flat(), heard[x.out], secs[x.out]).heardShare < HEARD_ENOUGH;
+    });
+    if (again.length) {
+      say(`  said again in another take, ${again.length} line(s) not heard as written`);
+      Object.assign(secs, await sayAll(again, { CB_SEED: '11' }));
+      Object.assign(heard, (await hearAll(again)) || {});
+    }
+  }
+  const made = [];
+  const { server, port } = await serve(ROOT);
+  const chrome = await launchChrome({ port: 9362 });
+  try {
+    for (const r of ready) {
+      try {
+        const tl = explainTimeline(r.five, r.outs.map(o => secs[o] || 0), r.outs.map(o => heard?.[o] || null));
+        const mood = moodOf(r.story, r.section.id);
+        const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
+        const audio = join(WORK, `${r.key}-mix.wav`);
+        await mixAt({ files: r.outs, at: tl.voice, total: tl.total, variant, into: audio, key: r.key, endAt: tl.parts.find(p => p.w === 'end').at });
+        const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
+        const spec = specOfFive(r.five, { timeline: tl, photos: web, files: r.pics.map(p => !!p.file), maps, icons });
+        const dir = outDir(r);
+        await mkdir(dir.root, { recursive: true });
+        const film = dir.film.replace(/moving\.mp4$/, 'moving-5w.mp4'), cover = dir.cover.replace(/moving-cover\.jpg$/, 'moving-5w-cover.jpg');
+        const seconds = await draw(chrome, port, spec, film, cover, { audio, page: 'explain-frame.html', coverAt: Math.min(2.2, tl.voice[1] || 2.2) });
+        made.push({
+          kind: 'five', edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film, cover,
+          seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
+          explain: { script: scriptOfFive(r.five), voice: VOICE, form: FIVE_FORM, mood, music: `news bed, ${variant}`, hook: r.five.hook,
+                     narration: r.lines.map(l => l.text).join(' '),
+                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}) })) },
+        });
+        say(`  ${r.edition.id} ${fiveIdOf(r.post.id)}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}`);
+      } catch (e) { say(`  ${fiveIdOf(r.post.id)}: not made — ${e.message}`); }
+    }
+  } finally { await closeChrome(chrome); server.close(); }
+  return made;
+}
+
+/* The voice's lines, each at its time, through the broadcast chain, over our news sound. */
+async function mixAt({ files, at, total, variant, into, key, endAt }) {
+  const voice = join(WORK, `${key}-voice.wav`);
+  const parts = files.map((f, i) => [f, at[i]]).filter(([f, t]) => f && t != null && existsSync(f));
+  // Many lines: mixed in groups, as ffmpeg takes only so many inputs well.
+  const ins = parts.flatMap(([f]) => ['-i', f]);
+  const delays = parts.map(([, t], i) => { const ms = Math.round(t * 1000); return `[${i}]adelay=${ms}|${ms}[p${i}]`; }).join(';');
+  ffOk([...ins, '-filter_complex',
+    `${delays};${parts.map((_, i) => `[p${i}]`).join('')}amix=inputs=${parts.length}:normalize=0,${VOICE_CHAIN},aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:${total}[v]`,
+    '-map', '[v]', voice]);
+  const music = join(WORK, `${key}-bed.wav`);
+  await writeFile(music, wav(bed(total, variant, { endAt })));
+  ffOk(['-i', voice, '-i', music, '-filter_complex',
+    `[1]aformat=sample_rates=44100:channel_layouts=stereo,volume=${(VARIANTS[variant]?.level ?? 1) * 0.8}[m];`
+    + '[0]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.02:ratio=4:attack=15:release=300[duck];'
+    + '[duck][v2]amix=inputs=2:normalize=0:duration=first[pre];'
+    + `anoisesrc=color=pink:amplitude=0.0012:sample_rate=44100:duration=${total},lowpass=f=6000,aformat=channel_layouts=stereo[room];`
+    + '[pre][room]amix=inputs=2:normalize=0:duration=first[mix]', '-map', '[mix]', '-t', String(total), into]);
+}
+
 /* Take off, in the lists as they are now, the Reels of stories taken off or
    that lost their picture. */
 async function takeOff(now, { only = null } = {}) {
@@ -626,7 +753,7 @@ async function takeOff(now, { only = null } = {}) {
   for (const id of only ? [only] : await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition) continue;
-    const offs = stale(edition, { held, posted }).filter(s => s.off);
+    const offs = [...stale(edition, { held, posted }), ...fiveStale(edition, { held, posted })].filter(s => s.off);
     if (!offs.length) continue;
     for (const s of offs) {
       const p = (edition.sections.find(x => x.id === s.section).posts || []).find(x => x.id === s.id);
@@ -650,6 +777,11 @@ async function attach(now) {
   const changed = new Map();
   let n = 0;
   for (const m of made) {
+    if (m.kind === 'five') {
+      const edition = changed.get(m.edition) || await load(ROOT, m.edition).catch(() => null);
+      if (await attachFive(m, edition, { held, posted, now })) { changed.set(m.edition, edition); n++; }
+      continue;
+    }
     const edition = changed.get(m.edition) || await load(ROOT, m.edition).catch(() => null);
     const at = edition && find(edition, m.of);
     const story = at?.story, id = movingIdOf(m.of);
@@ -688,6 +820,36 @@ async function attach(now) {
   return { n, off };
 }
 
+/* A 5 Ws made, put beside its story's cards as a video post of its own
+   ("india-3-5w") — if its story is still on offer with the same script, and
+   it was not held or posted meanwhile. Its caption opens on its question. */
+async function attachFive(m, edition, { held, posted, now }) {
+  const at = edition && find(edition, m.of);
+  const story = at?.story, id = fiveIdOf(m.of);
+  const why = !story || story.withdrawn || !story.fivew ? 'its story or its 5 Ws are no longer on offer'
+    : scriptOfFive(story.fivew) !== m.explain.script ? 'its 5 Ws changed while it was made'
+    : m.explain.pictures.some(p => passedOver(story, p.url, p.pageUrl)) ? 'a picture in it was passed over meanwhile'
+    : posted.some(r => r.edition === m.edition && r.post === id) || held.some(e => e?.edition === m.edition && (e.posts || []).some(p => p.id === id)) ? 'it is held or posted'
+    : null;
+  if (why) { say(`  ${m.edition} ${id}: not put in — ${why}`); return false; }
+  const dir = dirname(at.post.files[0]);
+  const film = `${dir}/moving-5w.mp4`, cover = `${dir}/moving-5w-cover.jpg`;
+  const caption = `${dirname(at.post.caption)}/caption-${id}.txt`;
+  await copyFile(m.film, join(ROOT, film));
+  await copyFile(m.cover, join(ROOT, cover));
+  let words = '';
+  try { words = await readFile(join(ROOT, at.post.caption), 'utf8'); } catch {}
+  await writeFile(join(ROOT, caption), `${story.fivew.hook} The 5 Ws.\n\n${words || `${story.display || story.headline}\n`}`, 'utf8');
+  attachPost(edition, at.section.id, {
+    kind: 'video', id, of: m.of, story: at.post.story, files: [film], cover, poster: cover, caption, alts: '',
+    seconds: Math.round(m.seconds),
+    explain: { made: new Date(now).toISOString(), ...m.explain },
+  });
+  story.explained = { at: new Date(now).toISOString(), made: id };
+  say(`  ${m.edition} ${id}: put in (${m.mood}, ${m.pictures} picture(s))`);
+  return true;
+}
+
 /* A picture that should not be in a Reel: passed over for its story (it is
    never used for it again), and the Reel made again without it after the
    push (stale: "a picture in it was passed over"). */
@@ -718,7 +880,8 @@ export async function main() {
   if (flag('make')) {
     const p = await plan(now);
     say(`${p.make.length} moving Reel(s) to make, ${p.off.length} to take off`);
-    const made = await makeAll(p.make, r => ({ root: join(WORK, 'out', r.key), film: join(WORK, 'out', r.key, 'moving.mp4'), cover: join(WORK, 'out', r.key, 'moving-cover.jpg') }));
+    const out = r => ({ root: join(WORK, 'out', r.key), film: join(WORK, 'out', r.key, 'moving.mp4'), cover: join(WORK, 'out', r.key, 'moving-cover.jpg') });
+    const made = [...await makeAll(p.make.filter(j => j.kind !== 'five'), out), ...await makeFive(p.make.filter(j => j.kind === 'five'), out)];
     await writeFile(MADE, JSON.stringify({ made }, null, 1));
     say(`${made.length} made`);
     return;
@@ -726,11 +889,13 @@ export async function main() {
   if (flag('attach')) { await attach(now); return; }
   if (flag('drop')) { await drop(); return; }
   if (arg('trial')) {
-    const jobs = arg('trial').split(',').filter(Boolean).map(x => { const [edition, post] = x.split(':'); return { edition, post }; });
+    // "<edition>:<post>" a moving Reel; "<edition>:<post>:5w" the 5 Ws.
+    const jobs = arg('trial').split(',').filter(Boolean).map(x => { const [edition, post, kind] = x.split(':'); return { edition, post, ...(kind === '5w' ? { kind: 'five', trial: true } : {}) }; });
     const out = join(ROOT, 'trial/voice');
     await mkdir(out, { recursive: true });
-    const made = await makeAll(jobs, r => ({ root: out, film: join(out, `${r.key}-${VOICE}.mp4`), cover: join(out, `${r.key}-${VOICE}.jpg`) }));
-    const lines = made.map(m => `- ${basename(m.film)} — “${m.story}”: voice ${VOICE}, mood ${m.mood}, music: our ${m.music}, told in ${m.motion.narration.split(/(?<=[.!?]["”’']?)\s+/).length} sentences, ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${m.motion.pictures.map((x, i) => `\n  - picture ${i}${x.file ? ` (FILE: ${x.name})` : ''}: ${x.url}`).join('')}`);
+    const where = r => ({ root: out, film: join(out, `${r.key}-${VOICE}.mp4`), cover: join(out, `${r.key}-${VOICE}.jpg`) });
+    const made = [...await makeAll(jobs.filter(j => j.kind !== 'five'), where), ...await makeFive(jobs.filter(j => j.kind === 'five'), where)];
+    const lines = made.map(m => { const x = m.motion || m.explain; return `- ${basename(m.film)} — ${m.explain ? 'THE 5 Ws of ' : ''}“${m.story}”: voice ${VOICE}, mood ${m.mood}, music: our ${m.music}, told in ${x.narration.split(/(?<=[.!?]["”’']?)\s+/).length} sentences, ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${x.pictures.map((p, i) => `\n  - picture ${i}${p.file ? ` (FILE: ${p.name})` : ''}: ${p.url}`).join('')}`; });
     await writeFile(join(out, 'NOTE.md'), `# A trial — not on offer, cannot be posted\n\n${lines.join('\n')}\n`);
     lines.forEach(l => say(l));
     return;
