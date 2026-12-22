@@ -73,6 +73,9 @@ async function main() {
   if (cover) console.log(`${postId}: on its cover, “${story.coverLine}”`);
   if (hook) console.log(`${postId}: opens on “${story.hook}”`);
   if (ask) console.log(`${postId}: ends on “${story.ask}”`);
+  // One newsroom's "never returned" was not so (Wang Qi, 2026-12-22): the word that cannot bend is looked up.
+  const flat = [hook, say, cover].filter(Boolean).join(' ').match(/\b(?:never|nobody|no one|first(?: ever| time)?|only|last|always|oldest|youngest|biggest|largest|fastest)\b/gi);
+  if (flat) console.log(`${postId}: CHECK outside its reports — ${[...new Set(flat.map(x => x.toLowerCase()))].join(', ')}`);
   if (say || clear) console.log(clear ? `${postId}: our telling is taken off` : `${postId}: ${story.told.length} sentences, ${story.told.join(' ').split(/\s+/).length} words`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(err => { console.error(`told: ${err.message}`); process.exit(1); });

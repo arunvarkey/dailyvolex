@@ -48,7 +48,10 @@ is drawn, the words must hold somebody who has never heard of the story.
    happens next, never on background.
 6. **Nothing twice.** Said aloud once before it is set; 60 words at most.
 7. The question at the end is about this story, one anybody can answer.
-8. **Still true when it goes out.** A Reel waits hours for its place: never "are
+8. **A "never", a "first", an "only", a "last" is checked outside the story's own
+   reports** (a web search) before it is written. "He crossed the border in 1963
+   and never went home" came from a newsroom's own line; he went home in 2017.
+9. **Still true when it goes out.** A Reel waits hours for its place: never "are
    bowling first", "is under way", "tonight". A match waits for its result.
 
 ## 2. Reporting
