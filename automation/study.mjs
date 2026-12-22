@@ -63,7 +63,8 @@ export function toLookAt(media, n) {
 }
 
 async function main() {
-  const key = process.env.IG_ACCESS_TOKEN, me = process.env.IG_USER_ID, out = arg('out', 'work/study'), films = Number(arg('films', 4));
+  // A key for reading only, where the owner has made one: the one that posts is then not used here.
+  const key = process.env.IG_STATS_TOKEN || process.env.IG_ACCESS_TOKEN, me = process.env.IG_USER_ID, out = arg('out', 'work/study'), films = Number(arg('films', 4));
   if (!key || !me) throw new Error('needs IG_USER_ID and IG_ACCESS_TOKEN');
   await mkdir(join(out, 'strips'), { recursive: true });
   const base = ['caption', 'like_count', 'comments_count', 'media_type', 'media_product_type', 'timestamp', 'permalink', 'media_url'];
@@ -95,6 +96,9 @@ async function main() {
     }
     ours = { ...who, media, insightsRead: told, insightsWhy: why };
     console.log(`ours: ${who.followers_count} followers, ${media.length} posts, insights of ${told}${why ? ` (${why})` : ''}`);
+    // What anybody sees on our own page, one line a post: the artifact cannot be opened from everywhere.
+    if (process.argv.includes('--say')) for (const m of media)
+      console.log(['OUR', m.timestamp.slice(0, 16), m.media_product_type, m.like_count ?? '-', m.comments_count ?? '-', String(m.caption || '').split('\n')[0].slice(0, 90)].join(' | '));
     try { ours.demographics = await ask(`${me}/insights`, { metric: 'follower_demographics', period: 'lifetime', metric_type: 'total_value', breakdown: 'country' }, key); } catch (e) { ours.demographicsWhy = e.message; }
     try { ours.month = await ask(`${me}/insights`, { metric: 'reach,views,profile_views,accounts_engaged,follows_and_unfollows', period: 'day', metric_type: 'total_value', since: String(Math.floor(Date.now() / 1000) - 14 * 86400), until: String(Math.floor(Date.now() / 1000)) }, key); } catch (e) { ours.monthWhy = e.message; }
   } catch (e) { console.log(`ours: not read — ${e.message}`); }
@@ -116,4 +120,4 @@ async function main() {
   await writeFile(join(out, 'study.json'), JSON.stringify({ at: new Date().toISOString(), views: fields.includes('view_count'), accounts, ours }, null, 1));
   console.log(`${accounts.length} accounts, ${jobs.length} Reels looked at`);
 }
-if (process.argv[1]?.endsWith('study.mjs')) main().catch(e => { console.error(`study: ${clean(e.message, process.env.IG_ACCESS_TOKEN)}`); process.exit(1); });
+if (process.argv[1]?.endsWith('study.mjs')) main().catch(e => { console.error(`study: ${clean(clean(e.message, process.env.IG_ACCESS_TOKEN), process.env.IG_STATS_TOKEN)}`); process.exit(1); });

@@ -30,12 +30,13 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_STATS_TOKEN: ${{ secrets.IG_STATS_TOKEN }}
         run: |
           if ! ffmpeg -version >/dev/null 2>&1; then
             sudo apt-get update -qq
             sudo apt-get install -y -qq --no-install-recommends ffmpeg
           fi
-          node automation/study.mjs --out work/study
+          node automation/study.mjs --out work/study --say
       - uses: actions/upload-artifact@v4
         if: always()
         with:
