@@ -7245,7 +7245,7 @@
             "The doctor in charge, Leopoldo Luque, was given 10 years in prison for homicide, and Luque's lawyer says they will appeal."
           ],
           "moving": {
-            "at": "2026-12-22T22:38:02.861Z",
+            "at": "2026-12-22T22:51:35.622Z",
             "made": "world-14-moving"
           },
           "looked": [
@@ -8288,10 +8288,10 @@
           "caption": "data/editions/2026-12-22-evening/caption-world-14-moving.txt",
           "alts": "",
           "coverKey": "1|Maradona's death was a crime, judges say",
-          "drawn": "2026-12-22T22:38:02.861Z",
+          "drawn": "2026-12-22T22:51:35.622Z",
           "seconds": 39,
           "motion": {
-            "made": "2026-12-22T22:38:02.861Z",
+            "made": "2026-12-22T22:51:35.622Z",
             "script": "Diego Maradona's doctor and five others who treated him have been convicted over his death in 2020, with prison terms of up to 10 years.",
             "headline": "Maradona’s doctor gets 10 years in prison over his death",
             "figures": [
@@ -8309,7 +8309,7 @@
               "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 5.05,
+              "shot": 4.52,
               "wpm": 178,
               "sharp": 1024,
               "asks": 2,
@@ -8318,7 +8318,7 @@
             },
             "hook": "Judges say Diego Maradona's death was a crime.",
             "heard": 0.9904761904761905,
-            "look": "frame",
+            "look": "top",
             "mood": "justice",
             "music": "news bed, standard",
             "narration": "Judges say Diego Maradona's death was a crime. The football legend died at 60, in November 2020, while he was recovering at home from brain surgery for a blood clot. Prosecutors said he could have been saved, but the team looking after him ignored signs that his health was getting worse, and took too long to send him to hospital. On Tuesday a court in Argentina agreed, and convicted six of the seven people on trial, among them a psychiatrist, a psychologist and two nurses. The doctor in charge, Leopoldo Luque, was given 10 years in prison for homicide, and Luque's lawyer says they will appeal.",
@@ -8368,20 +8368,13 @@
                 "pageUrl": "https://www.cbc.ca/news/world/argentina-maradona-doctors-sentencing-9.7471520",
                 "look": "0c0c1d1d1d191b16",
                 "middle": "16143c3e6e6c3933"
-              },
-              {
-                "url": "https://www.thenationalnews.com/resizer/v2/QNBJ26J2D4AT7NZPVMPPSGE7LM.jpg?auth=2cefd8832df6013caae6e0eb2e8e2bd53a15fd71ea45eca7caf7ca12324afb58&smart=true&width=1200&height=630",
-                "pageUrl": "https://www.thenationalnews.com/news/us/2026/12/22/argentine-court-convicts-six-in-diego-maradona-homicide-trial-and-gives-doctor-10-years/",
-                "look": "3a9b3c9c8c8dcfc5",
-                "middle": "ec54561995068405",
-                "who": "Leopoldo Luque"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 3
           },
           "checked": null,
           "against": {
@@ -8673,7 +8666,11 @@
               "small": "won betting on his own raid",
               "icon": "banknote"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-22T22:51:35.622Z",
+            "made": "business-2-moving"
+          }
         },
         {
           "headline": "Shehbaz Sharif laments Indian economy grew rapidly while Pakistan 'just kept watching'",
@@ -8944,6 +8941,108 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "business-2-moving",
+          "of": "business-2",
+          "story": "US Congress votes to ban betting on deaths and wars",
+          "files": [
+            "data/editions/2026-12-22-evening/business/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-22-evening/business/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-22-evening/business/2/moving-cover.jpg",
+          "small": "data/editions/2026-12-22-evening/business/2/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-22-evening/caption-business-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|US bill to ban bets on death and war",
+          "drawn": "2026-12-22T22:51:35.622Z",
+          "seconds": 34,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-22T22:51:35.622Z",
+            "script": "The US Congress has passed the Death Bets Act to stop prediction markets such as Kalshi and Polymarket taking bets on deaths and wars.",
+            "headline": "US Congress votes to ban betting on deaths and wars",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 13,
+            "better": [
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
+            ],
+            "measured": {
+              "shot": 4.38,
+              "wpm": 172,
+              "sharp": 1200,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "People can bet money on wars and deaths.",
+            "heard": 0.9652777777777779,
+            "look": "paper",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "narration": "People can bet money on wars and deaths. They do it on websites called prediction markets, such as Polymarket, where people put money on what will happen in the real world. This month a US soldier was convicted of fraud, because he had joined the raid that captured Venezuela's Nicolás Maduro, and won over $400,000 betting on it. Now the US Congress has voted to ban bets on war, terrorism, assassination and anybody's death. Both parties backed it, but it is not law until President Donald Trump signs it.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "won",
+                "kind": "number",
+                "big": "$400,000",
+                "small": "won betting on his own raid",
+                "icon": "banknote"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://imagecodex.com/v1/media/146bd0f9-cdc6-4652-8a96-9c779ea9cc00/w=1600,h=900,fit=cover,f=jpg",
+                "pageUrl": "https://coincodex.com/article/97334/congress-passes-death-bets-act-limiting-prediction-markets/",
+                "look": "595b12b92a1a4b31",
+                "middle": "b02c244c6cd94c64"
+              },
+              {
+                "url": "https://startupfortune.com/wp-content/uploads/2026/12/kalshi-polymarket-adam-schiff.jpg",
+                "pageUrl": "https://startupfortune.com/congress-passes-the-death-bets-act-banning-war-and-death-contracts-on-kalshi-and-polymarket/",
+                "look": "2377dc9c9c191382",
+                "middle": "c1e75e5e361c9809"
+              },
+              {
+                "url": "https://bloximages.newyork1.vip.townnews.com/thederrick.com/content/tncms/assets/v3/editorial/1/2e/12ead60b-7caf-5082-bd9f-e326cb2d5131/6b2986b63d5ca.image.jpg",
+                "pageUrl": "https://www.thederrick.com/news/entertainment/congress-moves-to-ban-death-bets-on-prediction-markets/article_434301ab-cb5a-5e39-bb12-bc5132570b5b.html",
+                "look": "0656d9893996376a",
+                "middle": "0b93b40cfa3333aa"
+              },
+              {
+                "url": "https://unn.ua/img/2026/12/21/1797866473-3926-large.webp",
+                "pageUrl": "https://unn.ua/en/news/the-us-will-ban-bets-on-peoples-deaths-and-wars-congress-passed-a-law",
+                "look": "0c0c331320e4f4f2",
+                "middle": "0606b539e0a2b9e1"
+              },
+              {
+                "url": "https://static.seekingalpha.com/cdn/s3/uploads/getty_images/2263571393/image_2263571393.jpg?io=getty-c-og",
+                "pageUrl": "https://seekingalpha.com/news/4685578-congress-clears-bill-to-ban-prediction-market-bets-on-terrorism-death-or-war",
+                "look": "7366d48d0d0e0e87",
+                "middle": "d192120b372d5b47"
+              },
+              {
+                "url": "https://cdcgaming.com/wp-content/uploads/og-cache/163419.jpg",
+                "pageUrl": "https://cdcgaming.com/brief/congress-passes-bill-to-ban-prediction-market-bets-on-deaths-assassinations-and-wars/",
+                "look": "8303206464200606",
+                "middle": "0000a5e562602303"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10367,6 +10466,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T22:38:02.861Z",
+  "revisedAt": "2026-12-22T22:51:35.622Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
