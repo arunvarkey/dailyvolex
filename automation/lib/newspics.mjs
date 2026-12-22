@@ -28,7 +28,7 @@
 import { keyWords } from './select.mjs';
 import { namingWords, postWords } from './findstory.mjs';
 
-export const MORE_REPORTS = 6;            // other newsrooms' reports looked at, at most
+export const MORE_REPORTS = 12;            // other newsrooms' reports looked at, at most
 export const REPORT_HOURS = 48;           // how far from ours a report of the same event may be
 
 /* What to ask for the same event. A post's words are not a headline's:

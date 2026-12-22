@@ -384,7 +384,9 @@ function drawCaption(t) {
   if (t >= next || t - c.at > 6) return;
   // A word wider than the page is drawn smaller, whole.
   ctx.font = `800 88px ${SANS}`;
-  const size = Math.floor(88 * Math.min(1, (W - 2 * PAD - 40) / Math.max(1, ...c.words.map(w => ctx.measureText(w).width))));
+  let size = Math.floor(88 * Math.min(1, (W - 2 * PAD - 40) / Math.max(1, ...c.words.map(w => ctx.measureText(w).width))));
+  // Two lines at most: "a predominantly | Black | neighbourhood." ran to three (2026-12-22).
+  while (size > 56 && wrap(c.words.join(' '), `800 ${size}px ${SANS}`, W - 2 * PAD - 40).length > 2) size -= 4;
   const font = `800 ${size}px ${SANS}`;
   ctx.font = font;
   const lines = [];

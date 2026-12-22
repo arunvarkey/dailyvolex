@@ -11271,7 +11271,9 @@ ok('and the word above the headline follows the desk',
     !X.fiveStale(ed(good), { voice: 'v' }).length && X.fiveStale(ed(changed), { voice: 'v' })[0]?.again
     && X.fiveStale(ed(good), { voice: 'w' })[0]?.again && X.fiveStale(ed(good, { withdrawn: 'x' }), { voice: 'v' })[0]?.off
     && !X.fiveStale(ed(changed), { voice: 'v', posted: [{ edition: '2026-12-21-evening', post: 'india-1-5w' }] }).length
-    && X.fiveCandidates({ sections: [{ id: 'india', stories: [{ headline: 'H', fivew: good }], posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }] }] }).length === 1
+    && X.fiveCandidates({ sections: [{ id: 'india', stories: [{ headline: 'H', fivew: good, photo: { url: 'p' } }], posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }] }] }).length === 1
+    // With no photograph of the news there is none: Buffalo's was labels on bare paper (2026-12-22).
+    && X.fiveCandidates({ sections: [{ id: 'india', stories: [{ headline: 'H', fivew: good }], posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }] }] }).length === 0
     && !X.fiveCandidates(ed(good)).length);
   // A country drawn by its mainland: the United States' outline reaches across the map with Alaska's islands.
   const box = d => { const ps = X.partsOfPath(d); const xs = ps.flatMap(p => [p.box.x, p.box.x + p.box.w]); return [Math.min(...xs), Math.max(...xs)]; };

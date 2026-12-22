@@ -3289,7 +3289,9 @@ is built, tested when it is, and written up here when it lands.
     one again, and a day may have 24 (`MOST_PER_DAY`). On the way: a portrait
     from the files is not used where three pictures of the news are
     (`ENOUGH_NEWS`), a Reel opens on the first picture light enough to see
-    (`openingPicture`), and no caption runs to three lines.
+    (`openingPicture`), and no caption runs to three lines. A 5 Ws is made
+    only of a story with a photograph of the news; and twelve other newsrooms'
+    reports are opened for pictures, where it was six.
 
 ## What still grows
 

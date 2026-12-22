@@ -26,7 +26,7 @@
  * only in the hook. Pure.
  */
 import { whyNotOurs, storyText, STARTERS } from './ours.mjs';
-import { pieces, alignWords, badlySaid, HEARD_TRIES } from './motion.mjs';
+import { pieces, alignWords, badlySaid, HEARD_TRIES, bareOf } from './motion.mjs';
 
 export const WS = ['who', 'what', 'when', 'why', 'now'];
 /* Asked, and then a pause: the owner, 2026-12-22, of the voice: it says "Who…"
@@ -292,7 +292,9 @@ export function fiveCandidates(edition, { room = MOST_PER_DAY } = {}) {
   for (const sec of edition?.sections || []) for (const post of sec.posts || []) {
     if (post.kind !== 'carousel') continue;
     const story = (sec.stories || []).find(st => (st.display || st.headline) === post.story);
-    if (!story || story.withdrawn || !forNow(story.fivew)) continue;
+    /* With a picture of the news, or not at all: Buffalo's had none, and was
+       forty seconds of labels on bare paper (2026-12-22). */
+    if (!story || story.withdrawn || bareOf(story) || !forNow(story.fivew)) continue;
     if ((sec.posts || []).some(p => isFive(p) && p.of === post.id)) continue;
     out.push({ section: sec.id, post: post.id, story });
   }
@@ -310,7 +312,7 @@ export function fiveStale(edition, { held = [], posted = [], voice = null, form 
     if (!isFive(p) || gone(p.id)) continue;
     const post = (sec.posts || []).find(x => x.id === p.of);
     const story = post && (sec.stories || []).find(st => (st.display || st.headline) === post.story);
-    if (!story || story.withdrawn || !forNow(story.fivew)) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
+    if (!story || story.withdrawn || !forNow(story.fivew) || (p.explain.form >= 5 && p.explain.pictures?.length === 0)) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
     else if (p.explain.script !== scriptOfFive(story.fivew) || (voice && p.explain.voice !== voice) || (form && p.explain.form !== FIVE_FORM)
       || (badlySaid(p.explain) && (p.explain.tries || 1) < HEARD_TRIES))
       out.push({ section: sec.id, id: p.id, of: p.of, story, again: true });

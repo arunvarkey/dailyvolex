@@ -5250,50 +5250,6 @@
           "theme": "paper"
         },
         {
-          "kind": "video",
-          "id": "world-4-5w",
-          "of": "world-4",
-          "story": "Buffalo gunman guilty of hate crimes, death penalty decision to come",
-          "files": [
-            "data/editions/2026-12-22-evening/world/4/moving-5w.mp4"
-          ],
-          "cover": "data/editions/2026-12-22-evening/world/4/moving-5w-cover.jpg",
-          "poster": "data/editions/2026-12-22-evening/world/4/moving-5w-cover.jpg",
-          "caption": "data/editions/2026-12-22-evening/caption-world-4-5w.txt",
-          "alts": "",
-          "seconds": 41,
-          "explain": {
-            "made": "2026-12-22T14:50:57.787Z",
-            "script": "{\"hook\":\"Why could this gunman now face the death penalty?\",\"parts\":[{\"w\":\"who\",\"say\":[\"Payton Gendron, 23, killed 10 Black people in Buffalo, and is already serving a life sentence.\"],\"chips\":[{\"text\":\"Payton Gendron, 23\"},{\"text\":\"already serving life\"}]},{\"w\":\"what\",\"say\":[\"Now a federal jury has found him guilty of hate crimes.\"],\"chips\":[{\"text\":\"guilty of hate crimes\",\"icon\":\"gavel\"}]},{\"w\":\"when\",\"say\":[\"The attack was in May 2022, at Tops Friendly Market in New York state.\"],\"chips\":[{\"text\":\"Tops Friendly Market\"},{\"text\":\"the attack: May 2022\"}]},{\"w\":\"why\",\"say\":[\"He drove more than 320 kilometres to a predominantly Black neighbourhood.\"],\"chips\":[{\"text\":\"drove more than 320 kilometres\",\"icon\":\"car\"}]},{\"w\":\"now\",\"say\":[\"The same jury decides early next year whether he will receive a death sentence.\"],\"chips\":[{\"text\":\"the same jury decides early next year\"}]}],\"date\":\"2026-12-21\",\"time\":null,\"place\":{\"map\":\"world\",\"id\":\"us\",\"name\":\"United States\",\"pin\":\"Buffalo\"},\"count\":null}",
-            "voice": "cosyvoice3",
-            "form": 5,
-            "better": [
-              "No empty page: a picture on every question, where one stood bare for five seconds",
-              "Bigger pictures, labels and words, filling the page",
-              "Two shots of each picture, the second closer",
-              "Shorter: about 40 seconds, where it ran to 51",
-              "It ends on a question about the story, or on our name where people were hurt"
-            ],
-            "measured": {
-              "shot": 4.44,
-              "wpm": 134,
-              "sharp": null,
-              "asks": 2
-            },
-            "heard": 0.9796401515151515,
-            "mood": "justice",
-            "music": "news bed, standard",
-            "hook": "Why could this gunman now face the death penalty?",
-            "narration": "Why could this gunman now face the death penalty? Who? Payton Gendron, 23, killed 10 Black people in Buffalo, and is already serving a life sentence. What happened? Now a federal jury has found him guilty of hate crimes. When and where? The attack was in May 2022, at Tops Friendly Market in New York state. Why? He drove more than 320 kilometres to a predominantly Black neighbourhood. And now? The same jury decides early next year whether he will receive a death sentence. Follow Daily Volex for more.",
-            "pictures": [],
-            "tries": 1
-          },
-          "small": "data/editions/2026-12-22-evening/world/4/moving-5w-cover-small.jpg",
-          "coverKey": "1|Why could this gunman now face the death penalty?",
-          "drawn": "2026-12-22T14:50:57.787Z",
-          "checked": null
-        },
-        {
           "kind": "carousel",
           "id": "world-5",
           "story": "Nigeria shuts border crossings as nearly 13,000 people flee Niger",
@@ -5329,7 +5285,7 @@
           "coverKey": "1|Nigeria shuts some Niger border crossings",
           "drawn": "2026-12-22T14:50:57.787Z",
           "seconds": 31,
-          "checked": null,
+          "checked": "2026-12-22T14:51:47.099Z",
           "motion": {
             "made": "2026-12-22T14:50:57.787Z",
             "script": "Nigeria has shut some border crossings with Niger after nearly 13,000 Arabs fled across the border last week.",
@@ -5373,6 +5329,30 @@
               }
             ],
             "tries": 1
+          },
+          "against": {
+            "better": [
+              "A quicker opening line",
+              "Bigger pictures",
+              "Bigger words",
+              "Fewer words on the cover",
+              "A question about the story at the end",
+              "Shorter sentences",
+              "Nothing too long for one breath",
+              "An opening line that is not the headline again",
+              "Nothing said twice"
+            ],
+            "best": [
+              "Sharper pictures",
+              "A clearer voice",
+              "A steadier speaking pace"
+            ],
+            "behind": [
+              "Shorter",
+              "More pictures",
+              "Quicker cuts",
+              "Plainer words"
+            ]
           }
         },
         {
@@ -7122,6 +7102,6 @@
     "8 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T14:30:55.063Z",
-  "revisedAt": "2026-12-22T14:50:57.787Z",
+  "revisedAt": "2026-12-22T14:52:11.538Z",
   "checkedAt": "2026-12-22T14:30:55.063Z"
 }
