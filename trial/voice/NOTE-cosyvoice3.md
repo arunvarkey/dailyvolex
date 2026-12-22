@@ -1,4 +1,3 @@
 # A trial — not on offer, cannot be posted
 
-- 2026-12-21-breaking-1001-india-1-cosyvoice3.mp4 — “CLAT UG 2027: Consortium tells Delhi HC it will hold off counselling amid answer key row”: voice cosyvoice3, mood justice, music: our news bed, urgent, told in 5 sentences, 1 picture(s), 40.4 s
-  - picture 0: https://th-i.thgim.com/public/incoming/ebo4yi/article71840567.ece/alternates/LANDSCAPE_1200/20261206318L.jpg
+- 2026-12-21-evening-india-18-5w-cosyvoice3.mp4 — THE 5 Ws of “At least seven people critical after speeding DTC runs over several people in south Delhi’s Sangam Vihar”: voice cosyvoice3, mood justice, music: our news bed, standard, told in 20 sentences, 0 picture(s), 77.4 s
