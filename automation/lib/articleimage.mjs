@@ -93,7 +93,9 @@ const GRAPHICS_ONLY = /(?:^|\.)(?:livelaw\.in|barandbench\.com|verdictum\.in)$/i
    picture, with its name and "LATEST NEWS FROM ACROSS NORTHEAST INDIA" laid
    across the foot — its "tnm-og" copies are made for timelines. */
 // …and Indian PSU's, whose pictures are cards of its own headline under its name (the Chinakuri families' Reel, the same day).
-const STAMPED = /(?:^|\.)(?:socialnews\.xyz|indianpsu\.com)$/i;
+// (newscord.org draws a card of its own for every story — its name, a headline, a map of the wrong place, 2026-12-22;
+// the other site keeps the same maps in a store of its own.)
+const STAMPED = /(?:^|\.)(?:socialnews\.xyz|indianpsu\.com|newscord\.org|oymlyldfojehzjvvopyv\.supabase\.co)$/i;
 const SHARE_CARD = /thenewsmill\.com\/tnm-og\//i;
 /* …and pictures that are not of any news by their very names: a newsroom's
    template for its social posts, a writer's profile picture. The Karnataka
