@@ -359,13 +359,16 @@ function drawCaption(t) {
   if (!c) return;
   const k = cs.indexOf(c), next = cs[k + 1] ? cs[k + 1].at : TL.total;
   if (t >= next || t - c.at > 6) return;
-  const size = 64, font = `800 ${size}px ${SANS}`;
+  // A word wider than the page is drawn smaller, whole.
+  ctx.font = `800 64px ${SANS}`;
+  const size = Math.floor(64 * Math.min(1, (W - 2 * PAD - 40) / Math.max(1, ...c.words.map(w => ctx.measureText(w).width))));
+  const font = `800 ${size}px ${SANS}`;
   ctx.font = font;
   const lines = [];
   let cur = [];
   for (const w of c.words) { if (cur.length && ctx.measureText([...cur, w].join(' ')).width > W - 2 * PAD - 40) { lines.push(cur); cur = [w]; } else cur.push(w); }
   if (cur.length) lines.push(cur);
-  const lh = 84, pop = back((t - c.at) / 0.14);
+  const lh = Math.round(size * 1.31), pop = back((t - c.at) / 0.14);
   ctx.save();
   const cy = CAP_Y + (lines.length * lh) / 2;
   ctx.translate(W / 2, cy); ctx.scale(0.94 + 0.06 * pop, 0.94 + 0.06 * pop); ctx.translate(-W / 2, -cy);

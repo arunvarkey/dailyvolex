@@ -10545,6 +10545,14 @@ ok('and the word above the headline follows the desk',
       looks.map(l => l.name).join() === 'paper,top,frame' && /by = L\.capY/.test(page)
       && looks.every(l => l.cap >= l.y + l.h && l.cap + 2 * 92 + 46 < 1920 * 0.8), JSON.stringify(looks));
   }
+  /* 2026-12-22, the Tenkasi skeletons: "Malayadipatti-Karivalamvandanallur" ran off both sides, and "1 skeletons found" stood for a second. */
+  ok('a word wider than the page is drawn smaller, whole, in both kinds of Reel; ten or fewer is not counted up to', (() => {
+    const [m, e] = ['motion', 'explain'].map(f => readFileSync(join(TEST_ROOT, `automation/${f}-frame.html`), 'utf8'));
+    const src = /function fmt\(target, p\) \{[\s\S]*?\n\}/.exec(m)[0];
+    const fmt = new Function(`${src}; return fmt;`)();
+    return [m, e].every(x => /\.\.\.c\.words\.map\(w => ctx\.measureText\(w\)\.width\)/.test(x))
+      && fmt('2', 0.3) === '2' && fmt('10–12', 0.5) === '10–6' && fmt('40', 0.5) === '20' && fmt('1,456', 1) === '1,456';
+  })());
   ok('a Reel never takes its picture from the build\'s working copy by name — that name is the same in every build',
     !/story\.photo\??\.path/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
   ok('the Reel\'s headline colours its figures only, not a year',

@@ -230,6 +230,8 @@ function drawHead(t) {
 // Each number counts up by itself: "10–12" is two (lib/motion.mjs, figures).
 function fmt(target, p) {
   return String(target).replace(/\d[\d,]*(?:\.\d+)?/g, m => {
+    // Ten or fewer is not counted up to: "1 skeletons found" stood for a second (2026-12-22).
+    if (/^\d+$/.test(m) && +m <= 10) return m;
     const digits = m.replace(/,/g, ''), dec = (digits.split('.')[1] || '').length;
     const v = (parseFloat(digits) * p).toFixed(dec);
     return /,/.test(m) ? Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v;
@@ -296,11 +298,14 @@ function drawCaption(t) {
   const k = cs.indexOf(c), next = cs[k + 1] ? cs[k + 1].at : TL.endAt;
   if (t >= next) return;
   const pop = back((t - c.at) / 0.16);
-  const font = `800 78px ${SANS}`;
+  // A word wider than the page is drawn smaller, whole: "Malayadipatti-Karivalamvandanallur" lost both its ends (2026-12-22).
+  ctx.font = `800 78px ${SANS}`;
+  const room = W - 2 * PAD - 60, size = Math.floor(78 * Math.min(1, room / Math.max(1, ...c.words.map(w => ctx.measureText(w).width))));
+  const font = `800 ${size}px ${SANS}`;
   ctx.font = font;
   const text = c.words.join(' ');
-  const lines = wrap(text, font, W - 2 * PAD - 60);
-  const lh = 92, bh = lines.length * lh + 46;
+  const lines = wrap(text, font, room);
+  const lh = Math.round(size * 1.18), bh = lines.length * lh + 46;
   const bw = Math.max(...lines.map(l => ctx.measureText(l.join(' ')).width)) + 64;
   // Below the picture, never on it (the owner, 2026-12-19: "the captions need
   // to be either down or … visible enough to see the pictures"), and above
@@ -322,7 +327,7 @@ function drawCaption(t) {
       const lit = t >= c.at + wi * c.step;           // has this word come yet?
       const now = lit && t < c.at + (wi + 1) * c.step + 0.05;
       ctx.fillStyle = /\d/.test(w) || now ? RUST : (lit ? INK : 'rgba(22,19,15,0.28)');
-      ctx.fillText(w, x, by + 23 + 70 + li * lh);
+      ctx.fillText(w, x, by + 23 + size * 0.9 + li * lh);
       x += ctx.measureText(w + ' ').width; wi++;
     });
   });
