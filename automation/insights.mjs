@@ -163,7 +163,8 @@ export function applyMeasured(ledger, measured = []) {
 }
 
 async function main() {
-  const token = process.env.IG_ACCESS_TOKEN;
+  // The key that only reads, where the owner has made one: the one that posts is then not asked.
+  const token = process.env.IG_STATS_TOKEN || process.env.IG_ACCESS_TOKEN;
   const ledgerPath = join(ROOT, arg('ledger', 'data/ledger.json'));
   const weightsPath = join(ROOT, arg('weights', 'data/weights.json'));
   const ledger = await readJson(ledgerPath, { posted: [] });

@@ -3109,6 +3109,21 @@ is built, tested when it is, and written up here when it lands.
     them. It and test-app.mjs now refuse to run where there is a .git, except
     on the builder.
 
+89. **What the numbers say (2026-12-22).** The owner asked for a study of
+    accounts that do well and a plan from the data. The Instagram key may
+    not read another account's public numbers, nor our own reach ("(#10)",
+    still: item 70), so `automation/study.mjs` read only our page: 50
+    followers; of the last 100 posts, 21 Reels at 4.2 likes and 79 cards at
+    2.0, no card above 3; 53 posts on 18 December, 34 on the 21st. Instagram,
+    since 30 April 2026, does not recommend accounts whose photos, carousels
+    and reels are mostly not their own work. The plan put to the owner: six
+    posts a day (3 India, 2 international, 1 other), our own words on the
+    cards, the 5 Ws every evening, and a second key that only reads —
+    `IG_STATS_TOKEN`, with instagram_basic, instagram_manage_insights,
+    pages_show_list and pages_read_engagement — which insights.mjs and
+    study.mjs use when it is there, so that the key that posts is not touched.
+    And the owner's rule for every report: what failed comes first, in red.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
