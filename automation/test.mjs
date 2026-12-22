@@ -10745,6 +10745,10 @@ ok('and the word above the headline follows the desk',
       return slow.every(p => Math.abs(p - MO.HIT_SPEED / 4.2) < 0.01) && quick.every(p => p < 1 && p > 0.9) && uneven[0] * 5.4 <= MO.HIT_MOST + 0.01 && MO.matchedPace(texts, [0, 0]).every(p => p === 1)
         && /matchedPace\(x\.texts/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
     })());
+    ok('a share card with its headline drawn on it, and a site whose pictures a machine draws, are not a Reel\'s', (() => {
+      const re = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8').match(/const MARKED = \/(.+)\/i;/)?.[1], marked = u => new RegExp(re, 'i').test(u);
+      return marked('https://cdcgaming.com/wp-content/uploads/og-cache/163419.jpg') && marked('https://imagecodex.com/v1/media/1/w=1600') && marked('https://startupfortune.com/wp-content/uploads/a.jpg') && !marked('https://i.cbc.ca/ais/e8a5/full/max/0/default.jpg');
+    })());
     ok('a picture from a page passed over is not taken again: its Reel was made three times and turned away at the door', /passedOver\(story, u, g\.pageUrl\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
     ok('somebody named in a picture is shown as their name is said, and at no other words', (() => {
       const st = { headline: 'x', ours: 'x', hook: 'Judges say his death was a crime.', told: ['A court convicted six of the seven people on trial, among them a psychiatrist, a psychologist and two nurses.', 'The doctor in charge, Leopoldo Luque, was given ten years in prison, and says he will appeal against it in the new year.'] };

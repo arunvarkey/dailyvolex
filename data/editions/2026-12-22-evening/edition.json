@@ -8374,19 +8374,17 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 3
+            "tries": 3,
+            "whole": true
           },
-          "checked": null,
+          "checked": "2026-12-22T22:52:17.737Z",
           "against": {
             "better": [
-              "Shorter",
               "A quicker opening line",
               "More pictures",
               "A clearer voice",
               "A steadier speaking pace",
-              "Shorter sentences",
-              "Nothing too long for one breath",
-              "Plainer words",
+              "Nothing said twice",
               "An opening that fills the screen",
               "No empty moment after the opening line",
               "Numbers that stand out",
@@ -8394,16 +8392,19 @@
               "A whole story: what is new, and why it matters"
             ],
             "best": [
+              "Shorter",
               "Bigger pictures",
+              "Sharper pictures",
               "Bigger words",
               "Fewer words on the cover",
               "A better ending",
+              "Told as a story, one thing running into the next",
+              "Nothing too long for one breath",
+              "Plainer words",
               "An opening line that is not the headline again",
-              "Nothing said twice",
               "No shot seen twice"
             ],
             "behind": [
-              "Sharper pictures",
               "Quicker cuts"
             ]
           }
@@ -8643,30 +8644,8 @@
           "ours": "The US Congress has passed the Death Bets Act to stop prediction markets such as Kalshi and Polymarket taking bets on deaths and wars.",
           "carriedFrom": "2026-12-22-midday business-1",
           "addedAt": "2026-12-22T12:18:47.811Z",
-          "told": [
-            "They do it on websites called prediction markets, such as Polymarket, where people put money on what will happen in the real world.",
-            "This month a US soldier was convicted of fraud, because he had joined the raid that captured Venezuela's Nicolás Maduro, and won over $400,000 betting on it.",
-            "Now the US Congress has voted to ban bets on war, terrorism, assassination and anybody's death.",
-            "Both parties backed it, but it is not law until President Donald Trump signs it."
-          ],
-          "coverLine": "US bill to ban bets on death and war",
           "theirHeadline": "US passes bill to ban prediction market bets on death and war",
           "ownHeadline": true,
-          "hook": "People can bet money on wars and deaths.",
-          "whole": {
-            "news": "Now the US Congress has voted to ban bets on war, terrorism, assassination and anybody's death.",
-            "matters": "This month a US soldier was convicted of fraud, because he had joined the raid that captured Venezuela's Nicolás Maduro, and won over $400,000 betting on it."
-          },
-          "scenes": [
-            {
-              "say": 2,
-              "word": "won",
-              "kind": "number",
-              "big": "$400,000",
-              "small": "won betting on his own raid",
-              "icon": "banknote"
-            }
-          ],
           "moving": {
             "at": "2026-12-22T22:51:35.622Z",
             "made": "business-2-moving"
@@ -8941,108 +8920,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "business-2-moving",
-          "of": "business-2",
-          "story": "US Congress votes to ban betting on deaths and wars",
-          "files": [
-            "data/editions/2026-12-22-evening/business/2/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-22-evening/business/2/moving-cover.jpg",
-          "poster": "data/editions/2026-12-22-evening/business/2/moving-cover.jpg",
-          "small": "data/editions/2026-12-22-evening/business/2/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-22-evening/caption-business-2-moving.txt",
-          "alts": "",
-          "coverKey": "1|US bill to ban bets on death and war",
-          "drawn": "2026-12-22T22:51:35.622Z",
-          "seconds": 34,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-22T22:51:35.622Z",
-            "script": "The US Congress has passed the Death Bets Act to stop prediction markets such as Kalshi and Polymarket taking bets on deaths and wars.",
-            "headline": "US Congress votes to ban betting on deaths and wars",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 13,
-            "better": [
-              "The opening picture fills the whole screen, where the foot of it was black",
-              "No empty moment: the opening line stays until the next words come",
-              "Numbers stand out: half as big again as the words round them, as they are said",
-              "A picture that comes back is a new, nearer shot, not the same one again",
-              "The person in a picture stays in it while the shot moves"
-            ],
-            "measured": {
-              "shot": 4.38,
-              "wpm": 172,
-              "sharp": 1200,
-              "asks": 2,
-              "again": 0,
-              "blank": 0
-            },
-            "hook": "People can bet money on wars and deaths.",
-            "heard": 0.9652777777777779,
-            "look": "paper",
-            "mood": "grief",
-            "music": "news bed, sombre",
-            "narration": "People can bet money on wars and deaths. They do it on websites called prediction markets, such as Polymarket, where people put money on what will happen in the real world. This month a US soldier was convicted of fraud, because he had joined the raid that captured Venezuela's Nicolás Maduro, and won over $400,000 betting on it. Now the US Congress has voted to ban bets on war, terrorism, assassination and anybody's death. Both parties backed it, but it is not law until President Donald Trump signs it.",
-            "scenes": [
-              {
-                "say": 2,
-                "word": "won",
-                "kind": "number",
-                "big": "$400,000",
-                "small": "won betting on his own raid",
-                "icon": "banknote"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://imagecodex.com/v1/media/146bd0f9-cdc6-4652-8a96-9c779ea9cc00/w=1600,h=900,fit=cover,f=jpg",
-                "pageUrl": "https://coincodex.com/article/97334/congress-passes-death-bets-act-limiting-prediction-markets/",
-                "look": "595b12b92a1a4b31",
-                "middle": "b02c244c6cd94c64"
-              },
-              {
-                "url": "https://startupfortune.com/wp-content/uploads/2026/12/kalshi-polymarket-adam-schiff.jpg",
-                "pageUrl": "https://startupfortune.com/congress-passes-the-death-bets-act-banning-war-and-death-contracts-on-kalshi-and-polymarket/",
-                "look": "2377dc9c9c191382",
-                "middle": "c1e75e5e361c9809"
-              },
-              {
-                "url": "https://bloximages.newyork1.vip.townnews.com/thederrick.com/content/tncms/assets/v3/editorial/1/2e/12ead60b-7caf-5082-bd9f-e326cb2d5131/6b2986b63d5ca.image.jpg",
-                "pageUrl": "https://www.thederrick.com/news/entertainment/congress-moves-to-ban-death-bets-on-prediction-markets/article_434301ab-cb5a-5e39-bb12-bc5132570b5b.html",
-                "look": "0656d9893996376a",
-                "middle": "0b93b40cfa3333aa"
-              },
-              {
-                "url": "https://unn.ua/img/2026/12/21/1797866473-3926-large.webp",
-                "pageUrl": "https://unn.ua/en/news/the-us-will-ban-bets-on-peoples-deaths-and-wars-congress-passed-a-law",
-                "look": "0c0c331320e4f4f2",
-                "middle": "0606b539e0a2b9e1"
-              },
-              {
-                "url": "https://static.seekingalpha.com/cdn/s3/uploads/getty_images/2263571393/image_2263571393.jpg?io=getty-c-og",
-                "pageUrl": "https://seekingalpha.com/news/4685578-congress-clears-bill-to-ban-prediction-market-bets-on-terrorism-death-or-war",
-                "look": "7366d48d0d0e0e87",
-                "middle": "d192120b372d5b47"
-              },
-              {
-                "url": "https://cdcgaming.com/wp-content/uploads/og-cache/163419.jpg",
-                "pageUrl": "https://cdcgaming.com/brief/congress-passes-bill-to-ban-prediction-market-bets-on-deaths-assassinations-and-wars/",
-                "look": "8303206464200606",
-                "middle": "0000a5e562602303"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -10466,6 +10343,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T22:51:35.622Z",
+  "revisedAt": "2026-12-22T22:52:17.549Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
