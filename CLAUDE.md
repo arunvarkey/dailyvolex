@@ -54,7 +54,9 @@ is drawn, the words must hold somebody who has never heard of the story.
 ## 2. Reporting
 
 - What failed or went wrong comes **first**, each line with 🔴.
-- Short, plain words, UK time. The owner reads on a phone and is not technical.
+- Short, plain words. **India time first**, the UK's in brackets (the owner,
+  2026-12-22: "why are you following uk time"): "9:30 pm India (4 pm UK)".
+  The owner reads on a phone and is not technical.
 - Say nothing when there is nothing to say.
 
 ## 3. Never
@@ -71,8 +73,9 @@ is drawn, the words must hold somebody who has never heard of the story.
 
 ## 4. What goes out
 
-- Six a day (UK 2:30, 5:30, 7:30, 11:30, 13:30, 16:00): 3 India, 2 world, 1 other.
-  The owner approves twice a day, before 11:30 and after 16:00: good Reels are
+- Six a day at India's hours, 8 am, 11 am, 1 pm, 5 pm, 7 pm and 9:30 pm:
+  3 India, 2 world, 1 other. The owner approves twice a day, before 5 pm India
+  and after 9:30 pm India (11:30 am and 4 pm UK in winter): good Reels are
   ready before both.
 - Two newsrooms at least. Everything is read before the owner is offered it.
 - Our own headline, our own line, our own telling. Every Reel opens on a hook.
