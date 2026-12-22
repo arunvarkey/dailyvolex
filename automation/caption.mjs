@@ -46,7 +46,7 @@ const tagsFor = stories => tagLine(stories);
  *
  * Which question is chosen by the headline itself, so the same story always
  * gets the same one and a morning's posts do not all end identically. */
-const GRAVE = /\b(kill(s|ed|ing)?|dead|dies|died|deaths?|death toll|wounded|injured|massacre|shooting|gunman|gunmen|airstrikes?|air strikes?|bombing|bombed|hostages?|terror(ist|ists|ism)?|militants?|rape[ds]?|murder(s|ed)?|suicide|crash(es|ed)?|drown(s|ed)?|funeral|mourns?|victims?|quake|earthquake|flood(s|ed|ing)?|cyclone|landslide|stampede|collapse[ds]?|fire|blaze|blast|explosion|abuse[ds]?|assault(s|ed)?|missing|kidnap\w*|abduct\w*|raping|rapists?|molest\w*|attack(s|ed|ers?)?|war|famine|hunger|starv\w+|refugees?|abortions?|slaughter\w*|critically|in critical|people critical|plough(s|ed)? into|runs? over)\b/i;
+const GRAVE = /\b(deadl(y|iest)|disasters?|griev(e|es|ed|ing)|bereaved|survivors?|tragedy|tragic|trapped|funerals?|missiles?|projectiles?|attacks?|kill(s|ed|ing)?|dead|dies|died|deaths?|death toll|wounded|injured|massacre|shooting|gunman|gunmen|airstrikes?|air strikes?|bombing|bombed|hostages?|terror(ist|ists|ism)?|militants?|rape[ds]?|murder(s|ed)?|suicide|crash(es|ed)?|drown(s|ed)?|funeral|mourns?|victims?|quake|earthquake|flood(s|ed|ing)?|cyclone|landslide|stampede|collapse[ds]?|fire|blaze|blast|explosion|abuse[ds]?|assault(s|ed)?|missing|kidnap\w*|abduct\w*|raping|rapists?|molest\w*|attack(s|ed|ers?)?|war|famine|hunger|starv\w+|refugees?|abortions?|slaughter\w*|critically|in critical|people critical|plough(s|ed)? into|runs? over)\b/i;
 /* “Does this change anything for you?” is only asked where it could: a price,
  * a rule, a journey, an exam, the app in your hand. It was put under a
  * pelican, a batter's century and a football captaincy (2026-12-22). */
@@ -68,8 +68,13 @@ export function questionFor(headline, rest = '') {
   const from = YOURS.test(h) ? QUESTIONS : QUESTIONS.filter(q => !/for you\?/.test(q));
   return from[n % from.length];
 }
+/* What a story's Reel ends on: the question written for it, or the general one; nothing where none may be asked. */
+export const endingOf = story => {
+  const q = questionFor(story?.display || story?.headline, theRest(story || {}));
+  return q ? story.ask || q.replace(/\s*Tell us in the comments\.$/, '') : null;
+};
 /** Everything a post's reader is told beside its headline, for questionFor. */
-const theRest = entry => [entry.theirHeadline, entry.original, entry.ours, entry.summary,
+export const theRest = entry => [entry.theirHeadline, entry.original, entry.ours, entry.summary, entry.hook, ...(entry.told || []),
   ...[entry.details, entry.more, entry.more2].flat()].filter(x => typeof x === 'string').join(' ');
 
 function arg(name, fallback) {
@@ -121,7 +126,8 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
     const second = detailLinesOf(entry).join(' ');
     if (second) lines.push('', second);
     const ask = questionFor(headline, theRest(entry));
-    if (ask) lines.push('', ask);
+    // The question written for this story, where there is one (told.mjs --ask), and never where none may be asked.
+    if (ask) lines.push('', entry.ask ? `${entry.ask} Tell us in the comments.` : ask);
   }
 
   /* No outlet is named here.

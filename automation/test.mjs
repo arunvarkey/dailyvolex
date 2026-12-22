@@ -10641,12 +10641,36 @@ ok('and the word above the headline follows the desk',
       && !AIx.isFurniture('https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/supreme-court-170028948-16x9_1.jpg'));
   }
   {
+    const OWN = await import('./lib/ours.mjs'), CAP = await import('./caption.mjs'), BET = await import('./lib/better.mjs');
+    const { FIVE_FORM: FIVE_FORM_NOW } = await import('./lib/explain.mjs');
     // Every look (2026-12-20, "make a different reel each time"): captions under the picture, above the fifth Instagram covers.
     const page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8');
     const looks = [...page.matchAll(/^\s+(\w+):\s+\{ photoY: (\d+), photoH: (\d+), capY: (\d+)/gm)].map(m => ({ name: m[1], y: +m[2], h: +m[3], cap: +m[4] }));
     ok('in every look the captions sit below the picture, never on it, and above the bottom fifth Instagram covers',
       looks.map(l => l.name).join() === 'paper,top,frame' && /by = L\.capY/.test(page)
-      && looks.every(l => l.cap >= l.y + l.h && l.cap + 2 * 92 + 46 < 1920 * 0.8), JSON.stringify(looks));
+      && looks.every(l => l.cap >= l.y + l.h && l.cap + 23 + 98 * 0.9 + 110 + 20 < 1920 * 0.8), JSON.stringify(looks));
+    ok('the picture is most of what is on the screen, in every look', looks.every(l => l.h >= 850 && l.y <= 400), JSON.stringify(looks));
+    ok('a caption is not left hanging on “of” or “to”, and only the word that matters in it is in colour', (() => {
+      const ps = MO.pieces('Last month Niger ordered members of its Mahamid Arab minority to leave by the end of the year.');
+      const key = (ws, first) => MO.keyWords(ws, first).map(i => ws[i]).join();
+      return ps.some(p => p.join(' ') === 'ordered members') && !ps.some(p => /^(?:of|to|the)$/.test(p[p.length - 1])) && ps.flat().join(' ').startsWith('Last month Niger ordered members of its')
+        && key(['toll', 'has', 'risen', 'to', '20.']) === '20.' && key(['with', 'Multan', 'Sultans']) === 'Multan,Sultans' && key(['of', 'the', 'year,']) === ''
+        && key(['Families', 'refused'], true) === 'Families' && key(['accusing', 'them']) === 'accusing';
+    })());
+    ok('the end asks about the story itself, and nothing where people were hurt', (() => {
+      const st = { headline: 'Punch over a reclined seat turns a plane back', display: 'Reclined seat turns a plane back', summary: 'The captain turned the plane around over Singapore.', details: [], sources: [] };
+      const asked = { ...st, ask: 'Would you have turned the plane around?' };
+      return !OWN.whyNotAsk('Would you have turned the plane around?', st).length && OWN.whyNotAsk("Isn't this shameful?", st).some(w => /answer in it/.test(w))
+        && OWN.whyNotAsk('Tell us now', st).length && CAP.endingOf(asked) === asked.ask && CAP.endingOf(st) && !/comments/.test(CAP.endingOf(st))
+        && CAP.endingOf({ ...asked, told: ['Two people died on board.'] }) === null
+        && CAP.endingOf({ headline: 'Families clash with police at a mine', told: ['There is no chance of finding anyone alive, in the deadliest accident in 30 years.'] }) === null
+        && MO.spec(asked, { desk: 'World', photo: 'a', ask: CAP.endingOf(asked) }).ask === asked.ask;
+    })());
+    /* The owner, 2026-12-22: "you need to improve in every video, 5 improvements in every video". */
+    ok('no Reel is made in a new form without five things better in it, each its own, and the next five are asked for every day',
+      !BET.whyNotBetter('news', MO.FORM).length && !BET.whyNotBetter('five', FIVE_FORM_NOW).length && BET.whyNotBetter('news', 999).length
+      && /next five/.test(BET.owedBetter(Date.now() + 40 * 86400000)) && !BET.owedBetter(Date.parse('2026-12-22T20:00:00Z')),
+      JSON.stringify([BET.whyNotBetter('news', MO.FORM), BET.whyNotBetter('five', FIVE_FORM_NOW)]));
   }
   /* 2026-12-22, the Tenkasi skeletons: "Malayadipatti-Karivalamvandanallur" ran off both sides, and "1 skeletons found" stood for a second. */
   ok('a word wider than the page is drawn smaller, whole, in both kinds of Reel; ten or fewer is not counted up to', (() => {

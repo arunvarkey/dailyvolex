@@ -61,6 +61,8 @@ import { clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, ba
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
+import { endingOf } from './caption.mjs';
+import { betterOf } from './lib/better.mjs';
 import { reportFor } from './reports.mjs';
 import { smallCover } from './lib/small.mjs';
 import { coverTitle, coverOf, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
@@ -676,7 +678,7 @@ async function makeAll(jobs, outDir) {
         const s = specOf(r.view, { desk, photo: web[0], photos: web, files: r.pics.map(p => !!p.file),
           straps: r.pics.map(p => (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl, look,
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by } : null)),
-          where: r.pics.find(p => p.place)?.name || r.pics.where || null });
+          where: r.pics.find(p => p.place)?.name || r.pics.where || null, ask: endingOf(r.story) });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const face = await coverFor(chrome, port, { story: r.story, desk, pics: r.pics });
@@ -685,7 +687,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, form: FORM, hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
+                    voice: VOICE, form: FORM, better: betterOf('news', FORM), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
@@ -749,7 +751,7 @@ async function makeFive(jobs, outDir) {
         made.push({ coverKey: face.key,
           kind: 'five', edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film, cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
-          explain: { script: scriptOfFive(r.five), voice: VOICE, form: FIVE_FORM, heard: r.heard ?? null, mood, music: `news bed, ${variant}`, hook: r.five.hook,
+          explain: { script: scriptOfFive(r.five), voice: VOICE, form: FIVE_FORM, better: betterOf('five', FIVE_FORM), heard: r.heard ?? null, mood, music: `news bed, ${variant}`, hook: r.five.hook,
                      narration: r.lines.map(l => l.text).join(' '),
                      pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}) })) },
         });

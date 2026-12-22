@@ -3233,6 +3233,26 @@ is built, tested when it is, and written up here when it lands.
     held back with that list's reason. `carry-reels.mjs` also reads what is
     held and what is out fresh from main before it carries.
 
+99. **Five things better in every video (2026-12-22).** The owner: "from next
+    time onwards you need to improve in every video, 5 improvements in every
+    video". Looked at a frame a second, the last news Reel had its picture in
+    a third of the screen and the lowest quarter empty, ran 40 seconds with
+    the same four pictures twice round, lit "to", "the" and "of" in its
+    captions, and ended on a card nobody had a reason to answer. Form 12: the
+    picture fills nearly half the screen; a telling is 60 words at most
+    (`TOLD_MOST_WORDS`), under 30 seconds; captions are a quarter larger, with
+    only the figure, the name or the long word in colour (`keyWords`) and none
+    left hanging on "of"; a cut every 2.6 seconds that lands with a snap
+    (`SHOT`, `SNAP`); and an end that asks a question written for that story
+    (`story.ask`, `told.mjs --ask`, `whyNotAsk`) — or our name alone where
+    people were hurt (`endingOf`). `lib/better.mjs` keeps the five of every
+    form in the owner's words; the app shows them under the video, the tests
+    refuse a form with fewer, and the hourly reading asks for the next five
+    when the last are a day old.
+    On the way: a caption asked "What do you make of this?" under the mine
+    search whose families had been told nobody was alive. `GRAVE` now reads
+    our telling as well, and knows "deadliest", "disaster" and "grieving".
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

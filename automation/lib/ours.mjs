@@ -160,8 +160,29 @@ export function whyNotOpening(line, story) {
   return why;
 }
 
+/* What is wrong with the question a Reel ends on (story.ask): about this story
+   and nobody else's — "Would you have turned the plane around?" — where every
+   post ended on "What do you make of this?" (the owner, 2026-12-22: five
+   things better in every video). Short enough to read as it closes, open, and
+   never one with the answer in it. Whether a story may be asked about at all
+   is caption.mjs's to say (questionFor): not one where people were hurt. */
+export const ASK_LEAST = 14, ASK_MOST = 70, ASK_WORDS = 13;
+const LEADING = /^(?:don't|isn't|aren't|wasn't|shouldn't|doesn't|won't|why (?:do|does|did|won't|don't)|how (?:could|dare)|is it not)\b|\b(?:agree|disagree|shameful|disgrace|too far|enough is enough)\b/i;
+export function whyNotAsk(line, story) {
+  const text = flat(line);
+  if (!text) return ['there is no question'];
+  const why = [];
+  if (text.length < ASK_LEAST || text.length > ASK_MOST) why.push(`a question is ${ASK_LEAST} to ${ASK_MOST} characters (it is ${text.length})`);
+  if (text.split(' ').length > ASK_WORDS) why.push(`it is ${text.split(' ').length} words; ${ASK_WORDS} at most`);
+  if (!/^[^?]+\?$/.test(text)) why.push('it is one question, and ends in a question mark');
+  if (LEADING.test(text)) why.push('it has its answer in it');
+  // Its first word is a question's, not a name: "Would", "Did", "Is".
+  why.push(...whyNotOpening(text[0].toLowerCase() + text.slice(1), story).filter(w => !/^a hook is|^it is \d+ words|full stop or a question mark/.test(w)));
+  return why;
+}
+
 /* What is wrong with our telling of a story for its Reel (story.told): two
-   to six sentences, about 110 words at most (lib/motion.mjs, MOST_WORDS),
+   to six sentences, about sixty words at most (lib/motion.mjs, MOST_WORDS),
    told as a reporter tells it — what happened, then who and how, then what
    is known now and what comes next. Each sentence is held to what our own
    line is held to (whyNotOurs): nothing quoted, nothing that takes a side,
@@ -172,14 +193,14 @@ export const STARTERS = new Set(['Among', 'Whether', 'What', 'When', 'Where', 'W
   'Both', 'Each', 'All', 'Some', 'Many', 'Most', 'Few', 'None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten',
   'Officials', 'Police', 'Investigators', 'Rescuers', 'Doctors', 'Witnesses', 'Residents', 'Hours', 'Days', 'By', 'With', 'Without', 'Despite',
   'During', 'Over', 'Under', 'Inside', 'Outside', 'Near', 'Across', 'Within', 'Last', 'Next', 'Late', 'Early', 'Overnight', 'Later', 'Soon']);
-export const TOLD_MOST_WORDS = 110, TOLD_LEAST = 2, TOLD_MOST = 6, TOLD_SENTENCE_MAX = 220;
+export const TOLD_MOST_WORDS = 60, TOLD_LEAST = 2, TOLD_MOST = 6, TOLD_SENTENCE_MAX = 220;
 export function whyNotTold(sentences, story) {
   const list = (sentences || []).map(flat).filter(Boolean);
   if (list.length < TOLD_LEAST) return [`it is ${list.length} sentence${list.length === 1 ? '' : 's'}; a story told is ${TOLD_LEAST} at least`];
   const why = [];
   if (list.length > TOLD_MOST) why.push(`it is ${list.length} sentences; ${TOLD_MOST} at most`);
   const words = list.join(' ').split(/\s+/).length;
-  if (words > TOLD_MOST_WORDS) why.push(`it is ${words} words; ${TOLD_MOST_WORDS} at most, about forty seconds`);
+  if (words > TOLD_MOST_WORDS) why.push(`it is ${words} words; ${TOLD_MOST_WORDS} at most, so that the Reel is under thirty seconds`);
   const pool = storyText(story).toLowerCase();
   list.forEach((s, i) => {
     /* A sentence's first word is a capital by place, not by name: "Among

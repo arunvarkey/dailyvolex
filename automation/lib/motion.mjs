@@ -64,6 +64,7 @@ const MONTH = /^(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|ju
 const QUANT = /(?:more than|less than|fewer than|at least|up to|nearly|almost|about|around|over|under)$/i;
 const bare = w => String(w).replace(/[,.;:!?)\]”’"']+$/u, '').replace(/^[(\[“‘"']+/u, '');
 
+const HANGS = /^(?:of|the|a|an|to|in|on|at|by|for|from|and|or|with|into|its|his|her|their|as|that|than)$/;
 /* The script in pieces for the screen: three words or so, a break after a
    comma or a full stop, a name or a figure never split from the word after
    it ("Luigi Mangione", "66.3 trillion yen"), and no word left alone. */
@@ -79,8 +80,31 @@ export function pieces(text) {
       || /^(?:million|billion|trillion|crore|lakh|thousand|hundred)$/i.test(w));
     if (last || stop || (!join && (cur.length >= 3 || (cur.length === 2 && next.length > 9))) || cur.length >= 5) { out.push(cur); cur = []; }
   });
+  /* No piece left hanging on a joining word: "ordered members of | its Mahamid
+     Arab" is "ordered members | of its Mahamid Arab" (2026-12-22, once the
+     words were large enough for that "of" to take a line of its own). */
+  for (let i = 0; i + 1 < out.length; i++) {
+    const a = out[i], w = a[a.length - 1];
+    if (a.length > 1 && HANGS.test(w) && out[i + 1].length <= 4) out[i + 1].unshift(a.pop());
+  }
   for (let i = out.length - 1; i > 0; i--) if (out[i].length === 1 && out[i - 1].length <= 3) { out[i - 1].push(...out[i]); out.splice(i, 1); }
   return out;
+}
+
+/* Which words of a caption are in colour: its figure, or else the name in it,
+   or else its longest word if that is a long one — one thing a caption, so
+   that the eye goes to what matters. The word being said was coloured, whatever
+   it was, and of the 41 captions of one Reel 13 had “to”, “the” or “of” lit
+   (2026-12-22). `first` when the caption opens a sentence, whose capital says
+   nothing. Pure. */
+export function keyWords(words, first = false) {
+  const all = words.map((w, i) => i), clean = words.map(bare);
+  const figs = all.filter(i => /\d/.test(clean[i]));
+  if (figs.length) return figs;
+  const names = all.filter(i => /^\p{Lu}/u.test(clean[i]) && (i || !first) && !STOP.has(clean[i].toLowerCase()) && !/^(?:I|He|She|It|They|We|Its|His|Her|Their|This|Now|Last)$/.test(clean[i]));
+  if (names.length) return names;
+  const long = all.filter(i => clean[i].length >= 7).sort((a, b) => clean[b].length - clean[a].length);
+  return long.slice(0, 1);
 }
 
 /* The figures of a line, two at most, each with the words before and after
@@ -180,9 +204,9 @@ export function reportOf(story) {
    comes next. Each must add something: none that repeats one of our figures
    or whose words are mostly said already, none cut short of a full stop,
    none that guesses ("would have", "could have").
-   Five sentences and about 110 words at most — some forty seconds, said one
+   Five sentences and about sixty words at most — under thirty seconds, said one
    sentence at a time with a presenter's breath between (PAUSE). Pure. */
-export const PAUSE = 0.6, MOST_WORDS = 110, MOST_PARTS = 5;
+export const PAUSE = 0.6, MOST_WORDS = 60, MOST_PARTS = 5;
 export function narrationOf(story) {
   /* The story told as a story (the owner, 2026-12-20: "i want the story to
      have a narrative style"): our own telling, written when the story is
@@ -258,11 +282,11 @@ export function timeline(story) {
 
    `open`, `line` and `close` are the three readings' lengths in seconds
    (`open` 0 when there is none). Pure. */
-export const LEAD = 0.25, GAP = 0.35, TAIL = 0.7, END_SECONDS = 2.4, VOICE_AT = 0.45;
+export const LEAD = 0.25, GAP = 0.35, TAIL = 0.45, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
 export const SIGN_OFF = 'Follow Daily Volex for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in
 export const HOOK_AT = 0.12, HOOK_REST = 0.2, HOOK_PAUSE = 0.75;             // a Reel with a hook speaks at once
-export const FORM = 11;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
+export const FORM = 12;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
 export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1 }) {
   const hooked = !!story?.hook && !!parts && parts.length > 1;
   const nums = hooked ? [] : hookOf(story);
@@ -306,6 +330,10 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
     hookEnd = r3(partsAt[0] + said[0].seconds + HOOK_REST);
     hook = { until: hookEnd, words: caps.flatMap(c => c.words.map((w, i) => ({ w, at: r3(c.at + i * c.step) }))) };
   }
+  for (const [i, c] of captions.entries()) {
+    const before = captions[i - 1]?.words;
+    c.key = keyWords(c.words, !before || /[.?!]["”’']?$/.test(before[before.length - 1]));
+  }
   const endAt = r3(Math.max(hookEnd + 1, t + TAIL));
   const closeAt = r3(endAt + 0.3);
   const tl = {
@@ -327,7 +355,7 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
    turn, the story's own first, so each is seen before any comes back; one
    picture is cut into different framings of itself. Each shot moves: in,
    across, out, up, back. Pure. */
-export const SHOT = 3.2, SHOT_ONE = 3.0, SHOT_LEAST = 2.2;
+export const SHOT = 2.6, SHOT_ONE = 2.4, SHOT_LEAST = 1.7;   // 3.2, 3.0 and 2.2 until 2026-12-22
 const MOVES = ['in', 'across', 'out', 'rise', 'back'];
 /* One picture is cut as a camera would cut one scene: close on one side,
    wide, close on the other (the owner, 2026-12-20, of a Reel that sat on one
@@ -742,12 +770,13 @@ export function nextLook(last) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper', clips = null, where = null }) {
+export function spec(story, { desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null }) {
   const nums = hookOf(story);
   return {
     // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
     where: where ? String(where).toUpperCase() : null,
     look: LOOKS.includes(look) ? look : 'paper',
+    ask: ask || null,
     clips: clips || [],
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,

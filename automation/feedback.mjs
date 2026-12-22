@@ -14,6 +14,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
+import { owedBetter } from './lib/better.mjs';
 import { record, waiting, answer, receipt, labelOf, said, owed } from './lib/feedback.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -36,6 +37,8 @@ async function main() {
     const read = async f => { try { return JSON.parse(await readFile(join(ROOT, f), 'utf8')); } catch { return null; } };
     const today = await read('data/today.json');
     const shown = [today?.regular, ...(today?.breaking || [])].filter(b => b?.dir && (b === today.regular || Date.now() - Date.parse(b.builtAt) < 6 * 3600000));
+    const five = owedBetter();
+    if (five) console.log(`owed — ${five}`);
     for (const l of owed(await Promise.all(shown.map(b => read(`${b.dir}/edition.json`))))) console.log(`owed — ${l}`);
     if (!list.length) { console.log('nothing is waiting for an answer'); return; }
     for (const e of list) {
