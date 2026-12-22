@@ -682,6 +682,7 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .today-six .six-gone li{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:baseline;border-top:1px solid var(--ui-border);padding:.45rem 0}
 .today-six .six-gone span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .today-six .six-gone i{font-style:normal;font-size:.76rem;color:var(--ui-muted)}
+.today-six .six-gone i a{color:var(--ui-accent,#B23A14)}
 .today-six .six-gone .is-out i a{color:#2E6B4F}
 .today-six .six-stock{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center;margin:.3rem 0 .4rem;font-size:.8rem;color:var(--ui-muted)}
 .today-six .six-stock span{border:1px solid var(--ui-border2);border-radius:999px;padding:.12rem .55rem}
@@ -1781,7 +1782,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-22-j'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-22-l'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6546,7 +6547,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       if (/-roundup$/.test(String(e.edition || ''))) continue;
       heldTotal++;
       spokenFor.push(p.due);
-      if (!p.failed && Date.parse(p.due) > Date.now()) { linedUp.push(p.due); heldGroups.push({ due: p.due, desk: String(p.id).split('-')[0], label: p.label || p.id }); }
+      if (!p.failed && Date.parse(p.due) > Date.now()) { linedUp.push(p.due); heldGroups.push({ due: p.due, desk: String(p.id).split('-')[0], label: p.label || p.id, run: e.runUrl || '' }); }
       if (p.failed || Date.now() - Date.parse(p.due) > 20 * 60000) notOut.push({ ...p, runUrl: e.runUrl || '' });
       if (e.edition === data.id) heldPosts.set(p.id, { due: p.due, runUrl: e.runUrl || '', failed: !!p.failed });
     }
@@ -7025,10 +7026,11 @@ async function loadToday({ quiet = false, saved = false } = {}) {
        under them what is proposed for the places left. */
     const gone = !isNow ? [] : [
       ...outToday.map(r => ({ at: r.posted, words: r.title || r.post, state: 'Posted', link: r.permalink })),
-      ...heldGroups.filter(h => dayOf(h.due) === dayStart).map(h => ({ at: h.due, words: h.label, state: 'Approved, waiting' })),
+      ...heldGroups.filter(h => dayOf(h.due) === dayStart).map(h => ({ at: h.due, words: h.label, state: 'Approved, waiting', run: h.run })),
     ].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
     const goneHtml = gone.length ? `<ul class="six-gone">${gone.map(g => `<li class="${g.link ? 'is-out' : ''}"><b>${esc(here(g.at))}</b>
-        <span>${esc(String(g.words).replace(/ \(reel\)$/, ''))}</span><i>${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${g.state}</a>` : g.state}</i></li>`).join('')}</ul>` : '';
+        <span>${esc(String(g.words).replace(/ \(reel\)$/, ''))}</span><i>${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${g.state}</a>` : g.run ? `Waiting · <a href="${esc(g.run)}" target="_blank" rel="noopener">Stop it</a>` : g.state}</i></li>`).join('')}</ul>${
+          gone.some(g => g.run) ? '<p class="today-whennote">To stop one, tap Stop it, then <b>Cancel workflow</b> on GitHub. What was approved in the same tap stops with it.</p>' : ''}` : '';
     /* The two times a day the owner is needed. Places before the owner is up are
        approved the evening before: an approval takes the next free place. */
     const at = i => esc(here(new Date(T.indiaMidnight(Date.now()).getTime() + T.SIX[i].at * 60000)));
