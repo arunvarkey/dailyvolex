@@ -691,6 +691,8 @@ async function makeAll(jobs, outDir) {
     const other = join(ROOT, 'trial/told', `${j.edition}--${j.post}.json`);
     if (j.trial && existsSync(other)) { const t = JSON.parse(await readFile(other, 'utf8')); at.story = { ...at.story, hook: t.hook, told: t.told, ours: at.story.ours || t.told[0] }; }
     const key = `${j.edition}-${j.post}`;
+    // Its telling taken back after the plan was made: no Reel is made of the lines left (the Assam tribunal, 2026-12-22).
+    if (!(at.story.told || []).length) { say(`  ${j.post}: its telling was taken back`); continue; }
     // What the voice tells, a sentence at a time (lib/motion.mjs, narrationOf).
     const told = narrationOf(at.story);
     if (!told.length) { say(`  ${j.post}: nothing to tell`); continue; }
