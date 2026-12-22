@@ -152,7 +152,7 @@ export function measure(kind, { tl, words, widths = [], asks = 1 }) {
 export function marksOf(post) {
   const kind = post?.explain ? 'five' : 'news', m = post?.motion || post?.explain || {}, x = m.measured || {};
   return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length,
-    ...SIZES[kind](m.form || 1), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.heard ?? null,
+    ...SIZES[kind](m.form || 1), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
     pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
     ...scriptMarks(m.hook, m.narration, m.headline || post?.story),
     cover: post?.coverKey ? count(String(post.coverKey).split('|').slice(1).join(' ')) : null, ask: x.asks ?? 0 };

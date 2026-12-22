@@ -291,10 +291,15 @@ export const FORM = 13;                 // 2: the open and close; 3: told in sen
    the last, where the story lands, at 200. How much a line is slowed, 1 for as it is. Counted as it is said:
    "1963" is two words. Pure. */
 export const MOST_PACE = 178, LEAST_SLOWED = 0.84;
+/* Counted in syllables, not words, since the same evening: "They had been recruited into the Russian army" was a rush at
+   6.8 a second, and "Some of them plan to appeal" was none at 233 words a minute. A newsreader is near 4.8. */
+export const MOST_SYLLABLES = 5.2;
+export const syllables = text => forSpeech(String(text || '')).toLowerCase().split(/[\s\-\u2013\u2014]+/).map(w => w.replace(/[^\p{L}]/gu, '')).filter(Boolean)
+  .reduce((n, w) => n + Math.max(1, (w.replace(/(?<![aeiouy])e$|(?<=[^aeiouytd])ed$/, '').match(/[aeiouy]+/g) || []).length), 0);
 export function evened(text, seconds) {
   const n = forSpeech(text).trim().split(/\s+/).filter(Boolean).length;
   if (n < 5 || !(seconds > 0)) return 1;
-  return +Math.min(1, Math.max(LEAST_SLOWED, MOST_PACE / (n / seconds * 60))).toFixed(3);
+  return +Math.min(1, Math.max(LEAST_SLOWED, MOST_SYLLABLES / (syllables(text) / seconds))).toFixed(3);
 }
 /* A line of four words or fewer is said for its weight — "It is not." — and is left a moment longer. */
 /* A storyteller's way with it (the owner, 2026-12-22, of a narrator they sent thirty seconds of: "make our audio
@@ -694,7 +699,56 @@ export const HEARD_ENOUGH = 0.8;
    again, three times at most: on 2026-12-22 one was put in with under half its
    words heard — the voice had left whole phrases out. */
 export const HEARD_TRIES = 3;
-export const badlySaid = m => m?.heard != null && m.heard < HEARD_ENOUGH;
+export const badlySaid = m => (m?.heard != null && m.heard < HEARD_ENOUGH) || !!m?.ear?.bad?.length;
+
+/* The last listen: the finished film, with its music, as somebody's phone plays it (automation/lib/ear.py). The owner,
+   2026-12-22, of a film every check had passed: "th ending and starting is bad thr spy area is bad check again". What is
+   wrong with how it sounds, in plain words, and how much of it was heard. `told` its lines, `signOff` the last one;
+   `heard` [[word, second it begins], …]; `seconds` how long it runs; `parts` its lines as said by themselves
+   ({ seconds, times }: how long, and when each word begins). Figures are left out: written "Rs 90,000" and said in words. Pure. */
+const FIGURE = new Set(('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen '
+  + 'twenty thirty forty fifty sixty seventy eighty ninety hundred thousand lakh crore million billion point percent rupees pounds dollars rs').split(' '));
+const spoken = s => String(s || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[\s\-\u2013\u2014/]+/)
+  .map(w => w.replace(/[^\p{L}\p{N}]/gu, '')).filter(w => w && !/\d/.test(w) && !FIGURE.has(w));
+function alike(a, b) {
+  if (a === b) return true;
+  const n = a.length, m = b.length, most = Math.max(n, m);
+  if (most < 3) return false;
+  let row = Array.from({ length: m + 1 }, (_, j) => j);
+  for (let i = 1; i <= n; i++) { const next = [i]; for (let j = 1; j <= m; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); row = next; }
+  return 1 - row[m] / most >= (most < 5 ? 0.66 : 0.5);
+}
+export const RUSHED = 6, HOLE = 0.6;    // syllables a second; seconds
+export function earOf({ told = [], signOff = SIGN_OFF, heard = [], seconds = null, parts = null }) {
+  const lines = [...told, ...(signOff ? [signOff] : [])], said = lines.flatMap((l, i) => spoken(l).map(w => ({ w, i })));
+  const got = (heard || []).flatMap(([w, at]) => spoken(w).map(x => ({ w: x, at })));
+  const n = said.length, m = got.length, d = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) d[i][j] = Math.max(d[i + 1][j], d[i][j + 1], alike(said[i].w, got[j].w) ? d[i + 1][j + 1] + 1 : 0);
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (alike(said[i].w, got[j].w) && d[i][j] === d[i + 1][j + 1] + 1) { said[i].at = got[j].at; i++; j++; }
+    else if (d[i + 1][j] >= d[i][j + 1]) i++; else j++;
+  }
+  const of = i => said.filter(x => x.i === i), share = ws => (ws.length ? ws.filter(x => x.at != null).length / ws.length : 1);
+  const bad = [], last = lines.length - 1;
+  lines.forEach((l, i) => {
+    const ws = of(i), s = share(ws), lost = ws.filter(x => x.at == null).length;
+    if (i === 0 && lost > 1 && s < 0.8) bad.push(`the opening line is not clear: “${l}”`);
+    else if (i === last && s < 0.7) bad.push(`the ending is not clear: “${l}”`);
+    else if (i && i < last && lost > 1 && s < 0.65) bad.push(`a line is not clear: “${l}”`);
+    const long = parts?.[i]?.seconds;
+    if (i < last && long && String(l).split(/\s+/).length > 4 && syllables(l) / long > RUSHED) bad.push(`a line is in a rush: “${l}”`);
+  });
+  const whole = share(said);
+  if (whole < 0.85) bad.push(`only ${Math.round(whole * 100)}% of its words are clear`);
+  if (m && got[0].at < 0.12 && said[0]?.at != null && said[0].at < 0.12) bad.push('the voice begins on the very first moment, under the opening sound');
+  if (seconds && m && seconds - got[m - 1].at < 0.45) bad.push('it stops on its last word');
+  // A word left on the wrong side of a cut: "sp…" / "y. After prison": a long wait after the first word of a line, with no stop printed there.
+  (parts || []).forEach((p, i) => {
+    const ws = pieces(told[i] || '').flat(), t = p?.times || [];
+    if (ws.length > 2 && t.length > 1 && !/[,.;:?!\u2013\u2014]$/.test(ws[0]) && !/\d/.test(ws[0] + ws[1]) && t[1] - t[0] - 0.05 * ws[0].length > HOLE - 0.05) bad.push(`a hole after “${ws[0]}”: “${told[i]}”`);
+  });
+  return { heard: r3(whole), bad };
+}
 
 /* The words as a newsreader says them, for the voice only — the captions
    keep the printed words. A model reading "Rs 92.5 cr", "No. 3", "US" or

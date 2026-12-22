@@ -202,7 +202,7 @@ export const scriptOfFive = five => JSON.stringify({ hook: five?.hook, parts: fi
    `heard[i]` what a listener heard of it ([[word, start, end], …]) or null.
    Each part opens on its tag a moment before its question is asked; its
    labels land as their words are said, or else spread through it. Pure. */
-export const START = 0.12, GAP_LINE = 0.45, GAP_ASK = 0.6, GAP_PART = 0.8, END_HOLD = 1.1;
+export const START = 0.35, GAP_LINE = 0.45, GAP_ASK = 0.6, GAP_PART = 0.8, END_HOLD = 1.1;
 export function explainTimeline(five, seconds, heard = []) {
   const lines = linesOf(five);
   const at = [], captions = [];

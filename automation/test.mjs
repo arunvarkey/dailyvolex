@@ -10513,7 +10513,7 @@ ok('and the word above the headline follows the desk',
       ok('a story read whole is cut back into its sentences at its pauses, in runs of at most seventy words, each line known by its Reel',
         r.status === 0 && /^ok\n\[\[0\], \[1, 2\]\] \('2026-12-20-world-6', 2\) \(None, None\)/.test(r.stdout), r.stdout + r.stderr);
       const o = spawnSync('python3', [join(TEST_ROOT, 'automation/test_open_say.py')], { encoding: 'utf8', cwd: TEST_ROOT });
-      ok('the voice listens to each run and says it again until it is heard whole; runs are cut where the sentences were heard to meet', o.status === 0 && (o.stdout.match(/^PASS/gm) || []).length === 11, o.stdout + o.stderr);
+      ok('the voice listens to each run and says it again until it is heard whole; runs are cut where the sentences were heard to meet', o.status === 0 && (o.stdout.match(/^PASS/gm) || []).length === 12, o.stdout + o.stderr);
     } else console.log('SKIP  the voice\'s cutting, as numpy is not here');
   }
   /* 2026-12-20: "it still sounds like ai" — and a voice reading "Rs 92.5 cr" as it is printed is one reason. */
@@ -10704,9 +10704,30 @@ ok('and the word above the headline follows the desk',
         && FB.owed(list({ ...st, whole: null })).some(l => /not whole/.test(l)) && !FB.owed(list(st)).some(l => /not whole/.test(l))
         && /is not told whole/.test(maker) && BET.against({ seconds: 29, motion: { form: 13, whole: true } }, { seconds: 29, motion: { form: 13 } }).better.includes('A whole story: what is new, and why it matters');
     })());
-    ok('no line is said in a rush: a year is counted as it is said, a short line and one at its pace are left', MO.evened('Wang Qi was arrested in India in 1963 as a suspected spy.', 3.95) < 0.92
-      && MO.evened('Now two of his grandchildren have it, through their grandmother\'s community.', 3.3) < 0.95 && MO.evened('After prison he stayed, and married a local woman.', 3.5) === 1
+    ok('no line is said in a rush: counted in syllables as it is said, a year too; a short line and one at its pace are left', MO.evened('Wang Qi was arrested in India in 1963 as a suspected spy.', 3.95) < 0.96
+      && MO.evened('They had been recruited into the Russian army.', 1.9) === MO.LEAST_SLOWED && MO.evened('Now two of his grandchildren have it, through their grandmother\'s community.', 3.3) < 0.98
+      && MO.evened('After prison he stayed, and married a local woman.', 3.5) === 1 && MO.evened('Some of them plan to appeal.', 1.5) === 1
       && MO.evened('It is not.', 0.4) === 1 && MO.evened('A line of some words said far too quickly to follow at all.', 1) === MO.LEAST_SLOWED);
+    ok('the finished film is listened to: a start under the music, a hole in a word, a rush, a lost line or ending are each found, and a good one is left', (() => {
+      const told = ['In 1963, India arrested this man as a suspected spy.', 'After prison he stayed, and married a local woman.', 'His grandchildren asked for one certificate.'];
+      const at = (from, step, lines) => { let t = from; return lines.flatMap(l => { const o = l.split(' ').map(w => { const x = [w, +t.toFixed(2)]; t += step; return x; }); t += 0.5; return o; }); };
+      const all = [...told, MO.SIGN_OFF], parts = told.map(l => ({ seconds: 3.4, times: l.split(' ').map((_, i) => i * 0.35) })), secs = 16;
+      const bad = (heard, o = {}) => MO.earOf({ told, heard, parts, seconds: secs, ...o }).bad.join(' | ');
+      const good = at(0.3, 0.36, all), named = good.map(([w, t]) => [w.replace('certificate.', 'certificates').replace('1963,', 'nineteen sixty-three'), t]);
+      return !bad(good) && !bad(named) && MO.earOf({ told, heard: good, parts, seconds: secs }).heard === 1
+        && /under the opening sound/.test(bad(at(0, 0.36, all)))
+        && /a hole after “After”/.test(bad(good, { parts: parts.map((p, i) => (i === 1 ? { ...p, times: [0, 0.84, 1.16] } : p)) }))
+        && /in a rush: “After/.test(bad(good, { parts: parts.map((p, i) => (i === 1 ? { ...p, seconds: 1.8 } : p)) }))
+        && /the opening line is not clear/.test(bad(good.filter(([w]) => !['India', 'arrested', 'this', 'suspected'].includes(w))))
+        && /the ending is not clear/.test(bad(good.slice(0, -3))) && /a line is not clear: “After/.test(bad(good.filter(([w]) => !['prison', 'stayed,', 'married', 'local'].includes(w))))
+        && /stops on its last word/.test(bad(good, { seconds: good[good.length - 1][1] + 0.2 }))
+        && MO.badlySaid({ heard: 1, ear: { heard: 1, bad: ['x'] } }) && !MO.badlySaid({ heard: 1, ear: { heard: 1, bad: [] } });
+    })());
+    ok('no Reel is passed that nobody has listened to; one badly said is said another way, and the better take kept; one command shows all of it', (() => {
+      const maker = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), setup = readFileSync(join(TEST_ROOT, 'automation/voice-setup.sh'), 'utf8');
+      return /if \(!m\.ear\) throw/.test(maker) && /j\.fresh \|\| badlySaid\(was\) \? null/.test(maker) && /await lastListen\(first/.test(maker) && /flag\('review'\)/.test(maker)
+        && /ear-setup\.sh work\/voice\/ear \|\| echo/.test(setup) && readFileSync(join(TEST_ROOT, '.claude/skills/dailyvolex-reel/SKILL.md'), 'utf8').includes('--review');
+    })());
     ok('told a storyteller\'s way it starts slow and quiet with longer rests, and builds; the opening line stays loud, and the timeline takes the rests', (() => {
       const t = ['In 1963, India arrested a Chinese soldier as a spy.', 'His name was Wang Qi.', 'Remember that name.', 'After prison, he stayed, and he married a local woman.', 'That should be the end of the story.', 'It is not.', 'His grandchildren asked for one piece of paper.', 'It opens college places, and government jobs.'];
       const a = MO.arcOf(t), last = a[a.length - 1];
@@ -11313,10 +11334,10 @@ ok('and the word above the headline follows the desk',
   const tl = X.explainTimeline(good, secs, []);
   const who = tl.parts.find(p => p.w === 'who'), what = tl.parts.find(p => p.w === 'what');
   const killed = tl.chips.find(c => /killed/.test(c.text));
-  ok('the voice opens on the hook at once; each question is asked and a pause left after it, a longer one before the next; a part ends where the next begins; a label lands when its words are said',
+  ok('the voice opens on the hook at once, clear of the opening sound; each question is asked and a pause left after it, a longer one before the next; a part ends where the next begins; a label lands when its words are said',
     lines[0].text === good.hook && lines[1].text === 'Who?' && lines[1].ask && lines[2].text === good.parts[0].say[0] && lines.filter(l => l.ask).length === 5
     && tl.voice[2] - tl.voice[1] - secs[1] > 0.55 && tl.voice[1] - tl.voice[0] - secs[0] > 0.7 && lines[lines.length - 1].text === X.CLOSE
-    && tl.voice[0] < 0.2 && tl.total < 60
+    && tl.voice[0] < 0.4 && tl.voice[0] >= 0.3 && tl.total < 60
     && who.end === what.at && tl.parts[0].w === 'intro' && tl.parts[tl.parts.length - 1].w === 'end'
     && killed.at >= what.at && killed.at < what.end && tl.captions.every((c, i) => !i || c.at >= tl.captions[i - 1].at)
     && Math.abs(tl.total - (tl.voice[tl.voice.length - 1] + secs[secs.length - 1] + X.END_HOLD)) < 0.01,

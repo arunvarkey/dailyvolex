@@ -3365,6 +3365,23 @@ is built, tested when it is, and written up here when it lands.
     No line is said in a rush (`evened`: one ran at 210 words a minute). And
     the goodbye is "Follow us for more.", the name being on the screen.
 
+108. **The film is listened to, and one skill (2026-12-22).** "If you cannot
+    pull this off i am going to buy some other, i am fed up of asking you to
+    make everything better each time." The start, the end and "spy" had been
+    found by the owner's ear in a film every check had passed, because each
+    sentence was listened to before the music was put under it and nobody
+    listened to the film. A better listener does now (`lib/ear.py`: Parakeet,
+    free, four seconds a Reel), on the builder and by hand, and `earOf` says
+    in plain words what is wrong: a voice that begins under the opening
+    sound, a line or an ending not clear, a hole after a word, a rush. Tried
+    on the film the owner had sent back it found each fault the owner had
+    named. A film with one is said again in another take and the better kept;
+    one still bad is not offered (`badlySaid`) and is made again with another
+    seed, three times at most. A rush is counted in syllables, not words.
+    `motion.mjs --review` shows all there is to know of a Reel in one look,
+    and `.claude/skills/dailyvolex-reel` is the whole of the work in order,
+    with a line for each thing the owner has said and what now stops it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

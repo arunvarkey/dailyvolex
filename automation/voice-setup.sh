@@ -42,3 +42,5 @@ fi
 mkdir -p work/voice
 ffmpeg -y -hide_banner -loglevel error -i automation/voice/presenter.mp3 -t 12 -ac 1 -ar 24000 work/voice/ref-presenter.wav
 ls -la work/voice
+# The last listener, of the finished film (automation/lib/ear.py). A Reel is made without it where it cannot be had.
+automation/ear-setup.sh work/voice/ear || echo "the last listener could not be had" >&2

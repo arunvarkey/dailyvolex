@@ -1,0 +1,140 @@
+---
+name: dailyvolex-reel
+description: Everything a DailyVolex news Reel needs, from choosing the story to sending it to the owner - facts, whole story, hook, script, voice, music, pictures, cover, caption, and one check that must be all green. Use it for EVERY Reel, moving or 5 Ws, whenever a Reel is written, made, looked at, remade or sent, and whenever the owner says something about how one looks or sounds.
+---
+
+# A DailyVolex Reel, start to finish
+
+The owner, 2026-12-22: "Do we have a skill for all this like a big one", and
+"i am fed up of asking you to make everything better each time". So the owner
+does not ask twice. Whatever the owner says of a Reel is, the same day:
+
+1. put right in **every** Reel, not that one;
+2. turned into a check that a machine makes (`--review`), with its test;
+3. written here, in the owner's words, with the date.
+
+**A Reel is sent only when `--review` is green and it has been looked at.**
+Nothing is sent "to see what they think": the owner is not the tester.
+
+CLAUDE.md is the law; this is the order of work. Where they differ, CLAUDE.md
+is right.
+
+## 1. The story
+
+- New, and about people: people in danger, a wrong put right, a record, money
+  or rules that change somebody's day. An Indian city does best on our account
+  (Gurugram fire, 7:54 pm India: 1,201 views; the others far below it).
+- Two newsrooms at least. Not one side's claim, not party talk from either
+  side, not a preview, not publicity, not "sources say".
+- No Reel out already on it. No answer to "so what?": no Reel.
+- Ask who would send it to whom, and why. Nobody: a lower place, or cards only.
+
+## 2. The facts
+
+- Read every report on it. Write down the five: what happened and how it ended;
+  who they are; what is new; why it matters; what comes next.
+- What is missing is looked up on two newsrooms' own pages and kept:
+  `told.mjs --fact "…" --from "url,url"`.
+- A "first", "only", "never", "last" is searched for outside its own reports.
+
+## 3. The script (60 words; 25 to 30 seconds)
+
+Before writing, load where the session has them: `short-form-video-script`,
+`storytelling-and-narrative`, `hook-writer`, `reels-script`. Then:
+
+1. **Five hooks of different kinds** — a surprise, a question, a number, a
+   person, a turn. Keep the one a stranger must hear the end of. 11 words or
+   fewer, true, not the headline.
+2. **First sentence takes it further.** Then one thing a sentence, 12 words on
+   average, none over 20.
+3. **A turn before the middle** ("but", "then", "now").
+4. **The news and why it matters** are each a sentence of their own
+   (`--news N --matters N`).
+5. **The end is the strongest fact or what comes next**, and answers the hook.
+6. Letters nobody knows are explained or left out. Still true tomorrow.
+7. It works with the sound off: the captions alone tell it.
+8. Said aloud once. Ask "so what?". Then set it:
+
+```
+node automation/told.mjs --edition E --post P --hook "…" --say "…" --news N --matters N --cover "…" --ask "…"
+```
+
+Easy on the voice: short common words; a name that is hard to say goes once; no
+sentence that begins with a word the last one ended on.
+
+## 4. The voice and the sound (made on the builder)
+
+- `presenter-whole-feel`, the voice of our most watched Reel. Changed only when
+  another is watched more.
+- Near 164 words a minute with rests, no line over 5.2 syllables a second.
+- The voice begins after the opening sound and ends before the closing one.
+- Our own news music, under the voice. The owner: "Music ours is good".
+- The builder listens to each sentence, then to the **finished film**
+  (`automation/lib/ear.py`), and says a bad one again by itself.
+
+## 5. The pictures
+
+- Every one of **this** news. Not AI, stock, staged, logo, sign, screenshot,
+  newscast frame, watermark, advert, rally, collage, mugshot, landmark, map of
+  somewhere, or an old file picture. Four at least; none twice in two posts.
+- Judge them on the frame sheet **and** by the page each came from.
+- Bad: `motion.mjs --drop --edition E --post P --picture N`, highest first.
+
+## 6. The one check
+
+Once in a session: `automation/ear-setup.sh` (a minute, free). Then:
+
+```
+node automation/motion.mjs --review --edition E [--reels a,b]
+```
+
+It listens to the finished film, makes a sheet of its frames, lists where each
+picture is from, prints the script with its news and why it matters, sets it
+beside the last Reel posted, and shows 🔴 for whatever stands in the way:
+
+| 🔴 | What to do |
+|---|---|
+| the voice begins under the opening sound, the ending or a line is not clear | made again (it is, after the next push); twice the same: write that line in other words |
+| a hole after a word | made again |
+| a line is in a rush | shorten the line, or make it again |
+| not told whole | section 3, point 4 |
+| told again since | wait for the new film |
+| better in fewer than five points | more pictures, a shorter hook, a better question; or leave it out |
+
+Then, with your own eyes, every frame: a hook that can be read in two seconds,
+no head cut off, no caption over a face, no blank moment, numbers right, the
+cover right. Then the last question: **would a stranger who has never heard of
+this know what happened, who they are, why now, and why it matters?**
+
+All green: `node automation/motion.mjs --checked --edition E --reels a,b`,
+commit, push, and send it to the owner with one line on what is better in it.
+
+## 7. What the owner has said, and what now stops it
+
+| Said | Stopped by |
+|---|---|
+| "we dont have a hook so people wont watch the video" | a telling without a hook is refused |
+| "we need the story to be complete … what is the relevance" | `--news`, `--matters`; `--checked` refuses the rest |
+| "doesn't leave enough time", "natural pauses" | rests between sentences; none in a rush |
+| "a bit faster" | 164 words a minute |
+| "103 is said ten three" | figures are put into words before they are said |
+| "the ending and starting is bad" | the finished film is listened to |
+| "the spy area is bad" | cut only in a real pause; a hole in a word is found |
+| "the pictures should be part of the news" | section 5, and the page of each is shown |
+| "we dont want the same image for 2 posts" | refused |
+| "every reel should be better than the old reel in 5 points" | `better.mjs`; `--checked` refuses the rest |
+| "always make new reels", "dont remake old posted reels" | `reelOut` |
+| "why are you following uk time" | India first, always |
+
+A new line goes here the day the owner says it, with the check that stops it.
+
+## 8. Learning from what was watched
+
+On Sundays, or when the owner sends a screen of numbers: views, average watch
+time, sends and follows of each Reel, beside its hook, voice, story and hour.
+Do more of what the best three share; one change tried at a time.
+
+## Never
+
+Post, approve or start a publish run; ask for a key; name a newsroom; say how
+the channel is made; spend money; name a child; hint at what nobody has shown.

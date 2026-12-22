@@ -5,7 +5,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
-from open_say import RATE, best_take, cut_well, cuts_as_heard, edges_heard, levelled, well_said, words_of  # noqa: E402
+from open_say import RATE, best_take, cut_well, cuts_as_heard, edges_heard, levelled, stray, well_said, words_of  # noqa: E402
 
 TEXTS = ["He needed only 32 balls.", "Jake Fraser-McGurk did it in Sydney.", "The old record was shared."]
 
@@ -69,5 +69,9 @@ check("a piece that has lost its last word is known by its ends", edges_heard("A
       and not edges_heard("As a suspected spy.", [["As", 0, 1], ["a", 1, 2], ["suspected", 2, 3], ["spa", 3, 4]]) and edges_heard("He was held in 1963.", [["He", 0, 1], ["1963.", 1, 2]]))
 two = np.concatenate([tone(1.0), rest(0.3), tone(0.6), rest(0.5), tone(1.0)]).astype(np.float32)      # "One two. | Now, | three four." — the longer rest is inside
 says = lambda y: [["One", 0, 1], ["two.", 1, 2]] if len(y) < 1.2 * RATE and abs(len(y) / RATE - 1.0) < 0.15 else [["Now,", 0, 1], ["three", 1, 2], ["four.", 2, 3]] if len(y) > 1.9 * RATE and len(y) < 2.3 * RATE else [["two", 0, 1], ["Now", 1, 2]]
+scrap = np.concatenate([tone(0.22), rest(0.45), tone(1.5)]).astype(np.float32)      # "y / After prison he stayed"
+check("the tail of a word left at the head of the next sentence is known; a short word with a stop, and a sentence that flows, are not",
+      stray(scrap, RATE, "After prison he stayed.") and not stray(scrap, RATE, "No, he stayed.")
+      and not stray(np.concatenate([tone(0.22), rest(0.08), tone(1.5)]).astype(np.float32), RATE, "He stayed there."))
 best = cut_well(two, RATE, ["One two.", "Now, three four."], [["One", 0, 0.5], ["two.", 0.5, 1.0], ["Now,", 1.3, 1.9], ["three", 2.4, 2.9], ["four.", 2.9, 3.4]], says)
 check("each piece is listened to, and the cut moved where one has the other's words", len(best) == 1 and 1.0 < best[0] / RATE < 1.3)

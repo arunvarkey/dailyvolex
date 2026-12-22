@@ -152,13 +152,34 @@ def edges_heard(text, heard):
     return first and (figure(said[-1]) or same(said[-1], got[-1]) or (len(got) > 1 and said[-1] == got[-2] + got[-1]))
 
 
+def stray(x, rate, text=""):
+    """Whether a sentence cut out begins with the tail of the word before: a scrap of sound, then a wait — the "y" of
+    "spy" at the head of "After prison he stayed". A short first word with a stop printed after it is no scrap."""
+    if re.match(r"\S+[,.;:?!\u2013\u2014]", text):
+        return False
+    frame = int(0.01 * rate)
+    n = min(len(x), int(1.2 * rate)) // frame
+    if n < 40:
+        return False
+    level = np.sqrt((x[:n * frame].reshape(n, frame) ** 2).mean(1) + 1e-12)
+    loud = level > 0.09 * float(np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2))) if (np.abs(x) > 0.02).any() else np.zeros(n, bool)
+    on = np.flatnonzero(loud)
+    if not len(on):
+        return False
+    end = on[0]
+    while end < n and loud[end:end + 3].any():
+        end += 1
+    rest = np.flatnonzero(loud[end:])
+    return end - on[0] <= 30 and len(rest) > 0 and rest[0] >= 22
+
+
 def cut_well(x, rate, texts, heard, listen):
     """Cut into its sentences, each listened to by itself; where one has lost its first or last word, the other pauses near are tried."""
     cuts = cuts_as_heard(x, rate, texts, heard)
     if cuts is None:
         return None
     piece = lambda cs, k: trimmed(x[([0] + cs)[k]:(cs + [len(x)])[k]], rate)
-    whole = lambda cs, k: edges_heard(texts[k], listen(piece(cs, k)))
+    whole = lambda cs, k: not stray(piece(cs, k), rate, texts[k]) and edges_heard(texts[k], listen(piece(cs, k)))
     for k in range(len(cuts)):
         if whole(cuts, k) and whole(cuts, k + 1):
             continue

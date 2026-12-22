@@ -5,6 +5,14 @@ a newer one from the owner replaces an older one here, the same day it is given.
 The work done every hour is in `docs/HOURLY.md`; why each thing is built as it
 is, in `docs/ARCHITECTURE.md`.
 
+**Every Reel is made by one skill: `.claude/skills/dailyvolex-reel/SKILL.md`**
+("Do we have a skill for all this like a big one", and "i am fed up of asking you
+to make everything better each time", 2026-12-22). Read it before writing, looking
+at or sending one. No Reel is sent to the owner until `node automation/motion.mjs
+--review` shows nothing red — it listens to the finished film, music and all — and
+its frames have been looked at. What the owner says of one Reel is put right in all
+of them the same day, and made into a check, so it is never said twice.
+
 ## 1. Every Reel is better than the last one, in five points
 
 "every reel should be better than the old reel in 5 points until you run out of
@@ -62,8 +70,9 @@ Somebody who has never heard of it must know, by the end, five things:
 "script and things like that are also important" (2026-12-22). Before anything
 is drawn, the words must hold somebody who has never heard of the story.
 
-Three skills are read before writing, where the session has them (the owner asked
-which, the same day): `short-form-video-script` (the first three seconds, one idea a
+Four skills are read before writing, where the session has them (the owner asked
+which, the same day): `reels-script` (works with the sound off; who would send it to
+whom), `short-form-video-script` (the first three seconds, one idea a
 line, keep the hook's promise), `storytelling-and-narrative` (setup, turn, payoff;
 one real detail) and `hook-writer` (five openings of different kinds, the best kept).
 The rules below win over them, and nothing is ever made up.
@@ -123,6 +132,6 @@ The rules below win over them, and nothing is ever made up.
   Changed only when another voice's Reels are watched more.
 - It is clear, like a newsreader, and a bit faster than it was ("i want
   the person speaking to be a bit faster", 2026-12-22): near 164 words a minute
-  with its rests (`PACE`, motion.mjs). Each question of a 5 Ws is asked aloud
+  with its rests (`PACE`, motion.mjs), no line over 5.2 syllables a second. Each question of a 5 Ws is asked aloud
   and left a moment.
 - Every Reel has a designed cover, on Instagram, Facebook and Threads alike.

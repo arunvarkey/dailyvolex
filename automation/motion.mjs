@@ -31,6 +31,9 @@
  *   node automation/motion.mjs --drop --edition <id> --post <post> --picture <n>
  *        a picture of a Reel that should not be in it: passed over for the
  *        story, and the Reel made again without it
+ *   node automation/motion.mjs --review --edition <id> [--reels a,b]   everything about a Reel in one
+ *        look: listened to as a finished film (automation/ear-setup.sh first), a sheet of its frames
+ *        one a second (work/review/), where each picture is from, its script, and what stands in its way
  *   node automation/motion.mjs --trial E:P,E:P samples into trial/voice/, offered nowhere
  */
 
@@ -57,7 +60,7 @@ import { coverageFeeds, otherReports, isStockish, fileWanted, fileByAddress } fr
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, badlySaid } from './lib/motion.mjs';
+import { clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -587,6 +590,46 @@ async function sayWell(reels, also = null) {
   return { secs, heard };
 }
 
+/* The last listen (lib/motion.mjs, earOf): the finished films, music and all, heard by a better listener than the one
+   the voice hears itself with. DV_EAR is its command; here, automation/ear-setup.sh puts it where it is looked for.
+   {film: [[word, second], …]}, or null where it cannot be had — never in the way of the making. */
+const EAR = 'work/voice/ear';
+export const earCommand = () => String(process.env.DV_EAR || '').trim()
+  || (existsSync(join(ROOT, EAR, 'tokens.txt')) ? `${existsSync(join(ROOT, EAR, 'py/bin/python')) ? join(ROOT, EAR, 'py/bin/python') : 'python3'} automation/lib/ear.py ${EAR}` : null);
+async function listenTo(films) {
+  const cmd = earCommand();
+  if (!cmd || !films.length) return null;
+  await mkdir(WORK, { recursive: true });
+  const file = join(WORK, 'films.json'), [exe, ...rest] = cmd.split(/\s+/);
+  await writeFile(file, JSON.stringify(films));
+  const r = spawnSync(exe, [...rest, file], { encoding: 'utf8', maxBuffer: 1 << 24, cwd: ROOT });
+  if (r.status !== 0) { say(`  the last listener could not be had: ${String(r.stderr || r.error?.message).slice(-300)}`); return null; }
+  try { return JSON.parse(r.stdout.trim().split('\n').pop()); } catch { return null; }
+}
+/* What was made, listened to; one with something wrong in it is said and made again once, from another take, and the
+   better of the two is kept, with what is still wrong written on it (badlySaid: it is not offered, and is made again). */
+async function lastListen(made, again) {
+  const hear = async ms => {
+    const heard = await listenTo(ms.map(m => m.film));
+    if (heard) for (const m of ms) (m.motion || m.explain).ear = earOf({ told: m.said.told, parts: m.said.parts, ...(m.explain ? { signOff: null } : {}), heard: heard[m.film], seconds: m.seconds });
+    return !!heard;
+  };
+  if (!made.length || !await hear(made)) return made;
+  const ear = m => (m.motion || m.explain).ear, bad = made.filter(m => ear(m).bad.length);
+  for (const m of made) say(`  listened to ${m.of}${m.explain ? ' (5 Ws)' : ''}: ${Math.round(100 * ear(m).heard)}% heard${ear(m).bad.length ? ` — ${ear(m).bad.join('; ')}` : ', nothing wrong'}`);
+  if (!bad.length) return made;
+  process.env.CB_SEED = String(Number(process.env.CB_SEED || 7) + 1000);
+  const second = await again(bad);
+  await hear(second);
+  return made.map(m => {
+    const n = second.find(x => x.edition === m.edition && x.of === m.of && !x.explain === !m.explain);
+    if (!n || !ear(n)) return m;
+    const better = ear(n).bad.length < ear(m).bad.length || (ear(n).bad.length === ear(m).bad.length && ear(n).heard > ear(m).heard);
+    say(`  ${m.of}: said again — ${ear(n).bad.length ? ear(n).bad.join('; ') : 'nothing wrong now'}${better ? '' : ' (the first was the better)'}`);
+    return better ? n : m;
+  });
+}
+
 /* ---- the film ---- */
 
 /* Draw a Reel: its frames, and under them a soundtrack — the one handed over
@@ -701,7 +744,9 @@ async function makeAll(jobs, outDir) {
     const pics = await picturesFor(edition, at.story, at.post, key, { told, desk: at.section.id });
     if (!pics.length) { say(`  ${j.post}: no picture to move`); TRIED.push({ edition: j.edition, post: j.post }); continue; }
     const view = { ...at.story, ours: told.join(' '), line: at.story.ours };
-    const kept = await keptVoice(at, told, key, variantFor(moodOf(at.story, at.section.id), { breaking: edition.kind === 'breaking' }));
+    // (A voice with something wrong in it is not kept.)
+    const was = (at.section.posts || []).find(p => p.id === movingIdOf(at.post.id))?.motion;
+    const kept = j.fresh || badlySaid(was) ? null : await keptVoice(at, told, key, variantFor(moodOf(at.story, at.section.id), { breaking: edition.kind === 'breaking' }));
     if (kept) say(`  ${j.post}: its voice is kept; only the pictures are new`);
     ready.push({ ...j, ...at, edition, key, pics, view, kept, ...(kept ? { heard: kept.heard } : {}),
       // A hook is a better opening than being told that it is breaking news; the strap says so.
@@ -763,6 +808,13 @@ async function makeAll(jobs, outDir) {
   return made;
 }
 
+/* How many times a job's Reel was made and was not well said. */
+async function triedBefore(j) {
+  const at = find(await load(ROOT, j.edition).catch(() => null) || { sections: [] }, j.post);
+  const was = (at?.section?.posts || []).find(p => p.id === (j.kind === 'five' ? fiveIdOf : movingIdOf)(j.post)), m = was?.motion || was?.explain;
+  return badlySaid(m) ? m.tries || 1 : 0;
+}
+
 /* The 5 Ws (lib/explain.mjs; the owner, 2026-12-21: "more productive reels
    like i made today" … "I want both"): the script written for the story,
    said line by line in the same voice, the captions on the words as heard,
@@ -815,7 +867,8 @@ async function makeFive(jobs, outDir) {
         const face = await coverFor(chrome, port, { story: { ...r.story, fivew: r.five }, five: true, desk: r.section.label, pics: r.pics });
         const seconds = await draw(chrome, port, spec, film, cover, { audio, page: 'explain-frame.html', coverAt: 1, first: face.bytes });
         made.push({ coverKey: face.key,
-          kind: 'five', edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film, cover,
+          kind: 'five', said: { told: r.lines.map(l => l.text), parts: r.outs.map(o => ({ seconds: secs[o] || 0 })) },
+          edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film, cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           explain: { script: scriptOfFive(r.five), voice: VOICE, pace: PACE, form: FIVE_FORM, better: betterOf('five', FIVE_FORM), measured: measure('five', { tl, words: r.lines.map(l => l.text).join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), heard: r.heard ?? null, mood, music: `news bed, ${variant}`, hook: r.five.hook,
                      narration: r.lines.map(l => l.text).join(' '),
@@ -1103,6 +1156,48 @@ async function quicken() {
   await saveInPlace(ROOT, edition);
 }
 const rowsOut = async () => (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
+/* Films already in a list, listened to here; what was heard is kept with each. */
+async function listenHere(posts) {
+  const heard = await listenTo(posts.map(p => join(ROOT, p.files[0])));
+  if (!heard) return;
+  for (const p of posts) {
+    const v = p.motion ? await readJson(join(ROOT, dirname(p.files[0]), VOICE_FILE), null) : null, m = p.motion || p.explain;
+    const told = v?.told || String(m.narration || '').split(/(?<=[.?!])\s+(?=[\p{Lu}\d£₹$])/u);
+    m.ear = earOf({ told, parts: v?.parts || null, signOff: p.motion ? SIGN_OFF : null, heard: heard[join(ROOT, p.files[0])], seconds: p.seconds });
+  }
+}
+/* Everything about a Reel in one look, before it is passed or not. Nothing is passed here. */
+async function review() {
+  const edition = await load(ROOT, arg('edition')), want = String(arg('reels') || '').split(',').filter(Boolean), { held, posted } = await records();
+  const out = id => posted.some(r => r.edition === edition.id && r.post === id) || held.some(h => h?.edition === edition.id && (h.posts || []).some(x => x.id === id));
+  const posts = edition.sections.flatMap(s => s.posts || []).filter(p => p.kind === 'video' && (p.motion || p.explain) && (want.length ? want.includes(p.id) : !p.checked && !out(p.id)));
+  if (!posts.length) { say('no Reel to look at'); return; }
+  await listenHere(posts);
+  const dir = join(ROOT, 'work/review'); await mkdir(dir, { recursive: true });
+  let wrong = 0;
+  for (const p of posts) {
+    const m = p.motion || p.explain, story = find(edition, p.of)?.story, whole = p.motion ? wholeOf(story) : null, side = await besideTheLast(p);
+    const sheet = join(dir, `${edition.id}-${p.id}.jpg`);
+    ffOk(['-i', join(ROOT, p.files[0]), '-vf', `fps=1,scale=340:-1,tile=8x${Math.ceil((p.seconds + 1) / 8)}`, '-frames:v', '1', sheet]);
+    const stands = [...(m.ear ? m.ear.bad : ['nobody has listened to it (automation/ear-setup.sh)']), ...(m.heard != null && m.heard < HEARD_ENOUGH ? [`${Math.round(100 * m.heard)}% heard as it was made`] : []),
+      ...(p.motion && !whole ? ['its story is not told whole'] : []), ...(whole && ![whole.news, whole.matters].every(x => String(m.narration || '').includes(x)) ? ['it was told again since'] : []),
+      ...(side.ok ? [] : [`better than the last one posted in ${side.better.length} points, not five: still to better ${side.behind.join(', ')}`])];
+    wrong += stands.length ? 1 : 0;
+    say(`\n${stands.length ? '🔴' : '✅'} ${p.id} — ${p.seconds} s${m.ear ? `, ${Math.round(100 * m.ear.heard)}% heard` : ''}${out(p.id) ? ' (approved or posted: left as it is)' : ''}`);
+    stands.forEach(x => say(`   🔴 ${x}`));
+    say(`   “${m.narration}”`);
+    if (whole) say(`   the news: “${whole.news}”\n   why it matters: “${whole.matters}”`);
+    (m.pictures || []).forEach((x, i) => say(`   picture ${i}: ${x.url}  (${x.pageUrl || '-'})`));
+    say(`   frames: ${sheet}`);
+  }
+  // What was heard is kept with those still ours to change: one badly said is made again after the push.
+  if (posts.some(p => !out(p.id))) {
+    const now = await load(ROOT, edition.id);
+    for (const p of posts.filter(x => !out(x.id))) { const q = now.sections.flatMap(s => s.posts || []).find(x => x.id === p.id), m = q?.motion || q?.explain; if (m && (p.motion || p.explain).ear) m.ear = (p.motion || p.explain).ear; }
+    await saveInPlace(ROOT, now);
+  }
+  say(`\n${posts.length} Reel(s) looked at, ${wrong} with something in the way. Look at every frame sheet and every picture's page, then --checked.`);
+}
 async function checkedReels() {
   const edition = await load(ROOT, arg('edition'));
   const ids = String(arg('reels') || '').split(',').map(x => x.trim()).filter(Boolean);
@@ -1112,7 +1207,10 @@ async function checkedReels() {
     const p = edition.sections.flatMap(s => s.posts || []).find(x => x.id === id && x.kind === 'video' && (x.motion || x.explain));
     if (!p) throw new Error(`there is no Reel ${id} in ${edition.id}`);
     const home = strayReel(edition.sections.find(s => (s.posts || []).includes(p)), p);
-    if (badlySaid(p.motion || p.explain)) throw new Error(`${id}: a listener heard ${Math.round(100 * (p.motion || p.explain).heard)}% of its words — it is made again, not offered`);
+    const m = p.motion || p.explain;
+    if (!m.ear) await listenHere([p]);
+    if (!m.ear) throw new Error(`${id}: nobody has listened to it as a finished film — automation/ear-setup.sh, then --review`);
+    if (badlySaid(p.motion || p.explain)) throw new Error(`${id}: ${m.ear.bad.join('; ') || `a listener heard ${Math.round(100 * m.heard)}% of its words`} — it is made again, not offered`);
     const before = reelOut(find(edition, p.of)?.story, await rowsOut(), toldAlready);
     if (before) throw new Error(`${id}: its story has a Reel out already (“${before.title}”, ${before.posted.slice(0, 16)}) — make a new story instead`);
     if (home) throw new Error(`${id} is the Reel of ${home}, not of the story it sits under — it cannot be offered`);
@@ -1150,7 +1248,13 @@ export async function main() {
     p.make = shareOf(p.make, k, n);
     say(`${p.make.length} moving Reel(s) to make here, ${p.off.length} to take off`);
     const out = r => ({ root: join(WORK, 'out', r.key), film: join(WORK, 'out', r.key, 'moving.mp4'), cover: join(WORK, 'out', r.key, 'moving-cover.jpg') });
-    const made = [...await makeAll(p.make.filter(j => j.kind !== 'five'), out), ...await makeFive(p.make.filter(j => j.kind === 'five'), out)];
+    // One made before and not well said is not said the same way again.
+    const tries = Math.max(0, ...await Promise.all(p.make.map(triedBefore)));
+    if (tries && !process.env.CB_SEED) process.env.CB_SEED = String(7 + 22 * tries);
+    const both = async (jobs, to) => [...await makeAll(jobs.filter(j => j.kind !== 'five'), to), ...await makeFive(jobs.filter(j => j.kind === 'five'), to)];
+    const first = await both(p.make, out);
+    const second = r => ({ root: join(WORK, 'out2', r.key), film: join(WORK, 'out2', r.key, 'moving.mp4'), cover: join(WORK, 'out2', r.key, 'moving-cover.jpg') });
+    const made = await lastListen(first, bad => both(bad.map(m => ({ edition: m.edition, post: m.of, fresh: true, ...(m.explain ? { kind: 'five' } : {}) })), second));
     await writeFile(MADE, JSON.stringify({ made, tried: TRIED }, null, 1));
     say(`${made.length} made`);
     return;
@@ -1160,6 +1264,7 @@ export async function main() {
   if (flag('attach-covers')) { await attachCovers(now); return; }
   if (flag('drop')) { await drop(); return; }
   if (flag('checked')) { await checkedReels(); return; }
+  if (flag('review')) { await review(); return; }
   if (flag('quicken')) { await quicken(); return; }
   if (arg('trial')) {
     // "<edition>:<post>" a moving Reel; "<edition>:<post>:5w" the 5 Ws.
@@ -1180,7 +1285,7 @@ export async function main() {
     if (make.length) say(`${make.length} to make or make again on the builder after the push: ${make.map(m => `${m.edition} ${m.post}`).join(', ')}`);
     return;
   }
-  throw new Error('say what to do: --plan, --make, --attach, --again, --drop, --checked or --trial (see the top of this file)');
+  throw new Error('say what to do: --plan, --make, --attach, --again, --drop, --checked, --review or --trial (see the top of this file)');
 }
 
 if (process.argv[1] && basename(process.argv[1]) === 'motion.mjs')
