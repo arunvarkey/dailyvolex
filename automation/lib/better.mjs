@@ -61,3 +61,74 @@ export function owedBetter(now = Date.now()) {
   return last >= new Date(now).toISOString().slice(0, 10) ? null
     : `the next five improvements to the videos (lib/better.mjs; the last were on ${last})`;
 }
+
+/* And every Reel against the last one posted. The owner, the same day: "every
+   reel should be better than the old reel in 5 points until you run out of
+   points". So a Reel is measured as it is made (measure), and when it is
+   looked at (motion.mjs --checked) it is set beside the last of its kind that
+   went out: it is passed if it is better in five of these, or if each one it
+   is not better in is already at its best — which is what running out is.
+   One that is neither is not offered: more pictures are found for it, its
+   hook or its telling is made shorter, or it is left out.
+   `best` is where a point is as good as it need be; `step` the least that
+   counts as better. Pure. */
+export const POINTS = [
+  { key: 'seconds', say: 'Shorter', lower: true, step: 1, best: { news: 30, five: 43 } },
+  { key: 'hook', say: 'A quicker opening line', lower: true, step: 1, best: { news: 11, five: 11 } },
+  { key: 'pictures', say: 'More pictures', step: 1, best: { news: 4, five: 4 } },
+  { key: 'size', say: 'Bigger pictures', step: 20, best: { news: 850, five: 590 } },
+  { key: 'sharp', say: 'Sharper pictures', step: 50, best: { news: 1000, five: 1000 } },
+  { key: 'shot', say: 'Quicker cuts', lower: true, step: 0.2, best: { news: 3.4, five: 5 } },
+  { key: 'type', say: 'Bigger words', step: 4, best: { news: 98, five: 88 } },
+  { key: 'heard', say: 'A clearer voice', step: 0.01, best: { news: 0.95, five: 0.95 } },
+  { key: 'pace', say: 'A steadier speaking pace', lower: true, step: 3, best: { news: 14, five: 14 } },
+  { key: 'cover', say: 'Fewer words on the cover', lower: true, step: 1, best: { news: 8, five: 9 } },
+  { key: 'ask', say: 'A question about the story at the end', step: 1, best: { news: 2, five: 2 } },
+];
+export const NEWSREADER = 148;          // words a minute
+const count = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+const SIZES = { news: f => (f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
+
+/* What only the making knows, kept with the Reel (motion.measured). `asks`:
+   2 a question written for it, or none allowed (people were hurt); 1 the general one. */
+export function measure(kind, { tl, words, widths = [], asks = 1 }) {
+  let shots, spoken;
+  if (kind === 'five') {
+    const parts = tl.parts.filter(p => !['intro', 'when', 'end'].includes(p.w)).map(p => p.end - p.at);
+    shots = parts.map(s => (s > 4 ? s * 0.52 : s)); spoken = tl.total - 1.2;
+  } else {
+    const at = [...tl.cuts.map(c => c.at).filter(x => x < tl.endAt), tl.endAt];
+    shots = at.slice(1).map((x, i) => x - at[i]).slice(1); spoken = tl.endAt - (tl.voice?.lineAt || 0) - 0.45;
+  }
+  return { shot: +Math.max(0, ...shots).toFixed(2), wpm: Math.round(words / Math.max(1, spoken) * 60),
+    sharp: widths.length ? Math.min(...widths) : null, asks };
+}
+
+/* A Reel's own numbers, from its post; null where nothing was measured (one made before this). */
+export function marksOf(post) {
+  const kind = post?.explain ? 'five' : 'news', m = post?.motion || post?.explain || {}, x = m.measured || {};
+  return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length,
+    ...SIZES[kind](m.form || 1), sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.heard ?? null,
+    pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
+    cover: post?.coverKey ? count(String(post.coverKey).split('|').slice(1).join(' ')) : null, ask: x.asks ?? 0 };
+}
+
+/* One Reel beside the one before it (null: the first of its kind). */
+export function against(now, before) {
+  const a = marksOf(now), b = before ? marksOf(before) : null, better = [], best = [], behind = [];
+  for (const p of POINTS) {
+    const x = a[p.key], y = b?.[p.key], top = p.best[a.kind], sign = p.lower ? -1 : 1;
+    if (x == null) continue;                                   // nothing known of it: neither for nor against
+    if (y != null && sign * (x - y) >= p.step - 1e-9) better.push(p.say);
+    else if (sign * (x - top) >= -1e-9) best.push(p.say);
+    else behind.push(p.say);
+  }
+  return { better, best, behind, ok: better.length >= FIVE || !behind.length };
+}
+
+/* The last Reel of a kind that went out: its ledger row, or null. */
+export function lastOut(posted, kind, { not = null } = {}) {
+  const end = kind === 'five' ? /-5w$/ : /-moving$/;
+  return (posted || []).filter(r => r?.posted && end.test(String(r.post || '')) && r.post + r.edition !== not)
+    .sort((a, b) => Date.parse(b.posted) - Date.parse(a.posted))[0] || null;
+}

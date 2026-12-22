@@ -1785,7 +1785,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-22-m'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-22-n'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6710,8 +6710,15 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   /* The Reel made from a clip: watched here, and approved by its own name.
      It has its own state — gone out, lined up, sent — apart from the cards'. */
   // What is better in it than in the one before (automation/lib/better.mjs).
-  const betterHtml = five => Array.isArray(five) && five.length
-    ? `<details class="today-better"><summary>${five.length} things better in this video</summary><ul>${five.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : '';
+  const betterHtml = (five, side) => {
+    const li = xs => xs.map(x => `<li>${esc(x)}</li>`).join('');
+    if (side && Array.isArray(side.better) && side.better.length)
+      return `<details class="today-better"><summary>Better than the last one in ${side.better.length} way${side.better.length > 1 ? 's' : ''}</summary><ul>${li(side.better)}</ul>${
+        (side.best || []).length ? `<p>Already at its best: ${esc(side.best.join(', ').toLowerCase())}.</p>` : ''}${
+        (side.behind || []).length ? `<p>Still to improve: ${esc(side.behind.join(', ').toLowerCase())}.</p>` : ''}</details>`;
+    return Array.isArray(five) && five.length
+      ? `<details class="today-better"><summary>${five.length} things better in this video</summary><ul>${li(five)}</ul></details>` : '';
+  };
   const clipHtml = post => (post.clips || []).filter(c => (c.files || []).length).map(c => {
     const mine = { id: c.id, images: [c.cover || c.files[0]], reel: null, isClip: true, timed: !!(c.motion || c.explain) };
     const doneC = postedHere.get(c.id) || null;
@@ -6728,7 +6735,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
             ? ` · read by an AI voice (Instagram shows its AI label) · ${(c.motion.pictures || []).length || 1} picture${(c.motion.pictures || []).length > 1 ? 's' : ''} of the story · our news sound under the voice`
             : ' · the story’s own picture, its figure, its line as captions, our music') : ''}. Watch it with the sound on before you approve.
           It is a post of its own: approving the cards does not post it.</p>
-        ${betterHtml((c.motion || c.explain || {}).better)}
+        ${betterHtml((c.motion || c.explain || {}).better, c.against)}
         ${(c.motion || c.explain) && !c.checked && !doneC && !sentAt(mine) && !heldAt(mine)
           ? '<p class="today-whennote">Being checked frame by frame — it can be posted once that is done.</p>'
           : actionHtml(mine, doneC, doneC ? 0 : sentAt(mine))}

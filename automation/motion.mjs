@@ -62,7 +62,7 @@ import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiv
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
 import { endingOf } from './caption.mjs';
-import { betterOf } from './lib/better.mjs';
+import { betterOf, measure, against, lastOut } from './lib/better.mjs';
 import { reportFor } from './reports.mjs';
 import { smallCover } from './lib/small.mjs';
 import { coverTitle, coverOf, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
@@ -687,7 +687,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, form: FORM, better: betterOf('news', FORM), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
+                    voice: VOICE, form: FORM, better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
@@ -751,7 +751,7 @@ async function makeFive(jobs, outDir) {
         made.push({ coverKey: face.key,
           kind: 'five', edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film, cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
-          explain: { script: scriptOfFive(r.five), voice: VOICE, form: FIVE_FORM, better: betterOf('five', FIVE_FORM), heard: r.heard ?? null, mood, music: `news bed, ${variant}`, hook: r.five.hook,
+          explain: { script: scriptOfFive(r.five), voice: VOICE, form: FIVE_FORM, better: betterOf('five', FIVE_FORM), measured: measure('five', { tl, words: r.lines.map(l => l.text).join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), heard: r.heard ?? null, mood, music: `news bed, ${variant}`, hook: r.five.hook,
                      narration: r.lines.map(l => l.text).join(' '),
                      pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}) })) },
         });
@@ -997,6 +997,17 @@ async function attachCovers(now) {
    as being checked and offers no button to post it. A Reel made again is
    looked at again: attach() clears the mark.
      node automation/motion.mjs --checked --edition <id> --reels india-3-moving,india-9-5w */
+const asksOf = story => (!endingOf(story) || story.ask ? 2 : 1);
+/* Beside the last Reel of its kind that went out (lib/better.mjs, against):
+   better in five points, or out of points. `--anyway "why"` passes one that is
+   not, for the day there is nothing else; the app says what is still to better. */
+async function besideTheLast(p) {
+  const row = lastOut(await rowsOut(), p.explain ? 'five' : 'news');
+  let before = null;
+  if (row) try { before = (await load(ROOT, row.edition)).sections.flatMap(s => s.posts || []).find(x => x.id === row.post) || null; } catch {}
+  return against(p, before);
+}
+const rowsOut = async () => (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
 async function checkedReels() {
   const edition = await load(ROOT, arg('edition'));
   const ids = String(arg('reels') || '').split(',').map(x => x.trim()).filter(Boolean);
@@ -1008,6 +1019,10 @@ async function checkedReels() {
     const home = strayReel(edition.sections.find(s => (s.posts || []).includes(p)), p);
     if (badlySaid(p.motion || p.explain)) throw new Error(`${id}: a listener heard ${Math.round(100 * (p.motion || p.explain).heard)}% of its words — it is made again, not offered`);
     if (home) throw new Error(`${id} is the Reel of ${home}, not of the story it sits under — it cannot be offered`);
+    const side = await besideTheLast(p);
+    if (!side.ok && !arg('anyway')) throw new Error(`${id} is better than the last one posted in ${side.better.length} point(s) (${side.better.join(', ') || 'none'}); five are wanted, or every point at its best. Still to better: ${side.behind.join(', ')}`);
+    p.against = { better: side.better, best: side.best, behind: side.behind };
+    say(`${id}: better than the last one posted in ${side.better.length} — ${side.better.join(', ')}${side.best.length ? `; at its best in ${side.best.join(', ')}` : ''}${side.behind.length ? `; still to better: ${side.behind.join(', ')}` : ''}`);
     p.checked = now;
   }
   await saveInPlace(ROOT, edition);

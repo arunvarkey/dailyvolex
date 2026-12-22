@@ -10666,6 +10666,17 @@ ok('and the word above the headline follows the desk',
         && CAP.endingOf({ headline: 'Families clash with police at a mine', told: ['There is no chance of finding anyone alive, in the deadliest accident in 30 years.'] }) === null
         && MO.spec(asked, { desk: 'World', photo: 'a', ask: CAP.endingOf(asked) }).ask === asked.ask;
     })());
+    /* And then: "every reel should be better than the old reel in 5 points until you run out of points". */
+    ok('a Reel is offered only if it is better than the last one posted in five points, or has none left to better', (() => {
+      const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: 12, hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
+        measured: { shot: 2.9, wpm: 150, sharp: 1200, asks: 2 }, ...m } });
+      const old = { seconds: 40, coverKey: '1|A cover of nine words is more than wanted', motion: { form: 11, heard: 0.9, pictures: [{}] } };
+      const first = BET.against(reel(), old), top = BET.against(reel(), reel()), poor = BET.against(reel({}, { pictures: [{}], measured: { shot: 6, wpm: 150, sharp: 500, asks: 2 } }), reel());
+      const rows = [{ post: 'a-1-moving', edition: 'e', posted: '2026-12-22T10:00:00Z' }, { post: 'a-2-moving', edition: 'e', posted: '2026-12-22T12:00:00Z' }, { post: 'a-3-5w', edition: 'e', posted: '2026-12-22T13:00:00Z' }];
+      return first.ok && first.better.length >= 5 && !top.better.length && !top.behind.length && top.ok && !poor.ok && poor.behind.includes('More pictures') && poor.behind.includes('Quicker cuts')
+        && BET.lastOut(rows, 'news').post === 'a-2-moving' && BET.lastOut(rows, 'five').post === 'a-3-5w' && BET.lastOut([], 'news') === null
+        && BET.measure('news', { tl: { cuts: [{ at: 0 }, { at: 4 }, { at: 6.5 }], endAt: 10, voice: { lineAt: 0.12 } }, words: 25, widths: [900, 1200], asks: 2 }).shot === 3.5;
+    })());
     /* The owner, 2026-12-22: "you need to improve in every video, 5 improvements in every video". */
     ok('no Reel is made in a new form without five things better in it, each its own, and the next five are asked for every day',
       !BET.whyNotBetter('news', MO.FORM).length && !BET.whyNotBetter('five', FIVE_FORM_NOW).length && BET.whyNotBetter('news', 999).length

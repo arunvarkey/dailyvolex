@@ -3258,6 +3258,20 @@ is built, tested when it is, and written up here when it lands.
     (`slotsFor`); pictures, labels and words are larger; each picture has two
     shots; a script is 85 words at most, about 40 seconds; and the end asks.
 
+100. **Better than the last one, in five points (2026-12-22).** "Every reel
+    should be better than the old reel in 5 points until you run out of
+    points", and then "memorise it". A Reel is measured as it is made
+    (`better.mjs`, `measure`): its length, opening line, pictures and their
+    size and sharpness, longest shot, words, how well the voice is heard, its
+    pace, its cover and its last question. When it has been looked at,
+    `motion.mjs --checked` sets it beside the last of its kind that went out
+    (`against`) and refuses it unless five points are better or every other
+    is at its best (`POINTS`, `best`). Run against the day's old Reels it
+    refused all eight. When nearly every point is at its best, the next five
+    are added to `POINTS` — a point is never dropped to let a Reel through.
+    The owner's standing rules are in `CLAUDE.md`, the hourly check in
+    `docs/HOURLY.md`: a rule kept only in a conversation is lost with it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
