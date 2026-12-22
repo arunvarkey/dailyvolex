@@ -1786,7 +1786,7 @@
             "at": "2026-12-22T06:26:48.016Z"
           },
           "explained": {
-            "at": "2026-12-22T07:56:08.291Z",
+            "at": "2026-12-22T11:40:04.825Z",
             "made": "india-8-5w"
           },
           "carriedFrom": "2026-12-22 india-20",
@@ -1798,7 +1798,11 @@
             "acadede347516375",
             "564ecbaaabb8a5b4"
           ],
-          "coverLine": "Mine families to get permanent jobs"
+          "coverLine": "Mine families to get permanent jobs",
+          "moving": {
+            "at": "2026-12-22T11:40:04.825Z",
+            "made": "india-8-moving"
+          }
         },
         {
           "headline": "Home Ministry bars foreigners/OCIs from taking part in anti-government protests",
@@ -3250,7 +3254,8 @@
             "It is to be in place within two months.",
             "The order cites an alleged attack on a civil judge.",
             "An unidentified person is said to have entered the judge's official residence and used a sharp weapon, and the judge needed treatment at a hospital."
-          ]
+          ],
+          "movingTried": "2026-12-22T11:40:04.825Z"
         },
         {
           "headline": "NIA searches multiple locations in Tamil Nadu in probe into alleged LTTE links",
@@ -4441,12 +4446,12 @@
           "poster": "data/editions/2026-12-22-midday/india/8/moving-5w-cover.jpg",
           "caption": "data/editions/2026-12-22-midday/caption-india-8-5w.txt",
           "alts": "",
-          "seconds": 68,
+          "seconds": 70,
           "explain": {
-            "made": "2026-12-22T07:56:08.291Z",
+            "made": "2026-12-22T11:40:04.825Z",
             "script": "{\"hook\":\"Why did the families of the Chinakuri miners refuse to take their bodies?\",\"parts\":[{\"w\":\"who\",\"say\":[\"The families of six workers killed in the Chinakuri mine blast in Bengal, and Eastern Coalfields, which has now agreed to their demand.\"],\"chips\":[{\"text\":\"families of six miners\",\"icon\":\"house\"},{\"text\":\"Eastern Coalfields\",\"icon\":\"factory\"}]},{\"w\":\"what\",\"say\":[\"Eastern Coalfields agreed to give a permanent job to one family member of each of the six workers killed.\",\"It came after the families refused to accept the bodies, even though DNA tests had confirmed who they were.\"],\"chips\":[{\"text\":\"permanent jobs for six families\",\"icon\":\"briefcase\"},{\"text\":\"bodies refused\"},{\"text\":\"DNA tests confirmed identities\"}]},{\"w\":\"when\",\"say\":[\"On Monday, at the Chinakuri mine, where the blast struck.\"],\"chips\":[{\"text\":\"the Chinakuri mine\",\"icon\":\"factory\"}]},{\"w\":\"why\",\"say\":[\"The families said they had been offered jobs in private firms, not the permanent Coal India jobs they had been promised.\",\"They insisted on permanent jobs within Coal India or one of its subsidiaries.\"],\"chips\":[{\"text\":\"private-firm jobs offered\",\"icon\":\"briefcase\"},{\"text\":\"Coal India jobs demanded\",\"icon\":\"briefcase\"}]},{\"w\":\"now\",\"say\":[\"Rescuers recovered another body on Monday, taking the number recovered to 36 of the 42 located underground.\",\"Twenty workers remain feared trapped, as waterlogging and toxic gases keep hampering the search.\"],\"chips\":[{\"text\":\"36 of 42 bodies recovered\"},{\"text\":\"Twenty feared trapped\"}]}],\"date\":\"2026-12-21\",\"time\":null,\"place\":{\"map\":\"india\",\"id\":\"wb\",\"name\":\"West Bengal\",\"pin\":\"Chinakuri\"},\"count\":null}",
             "voice": "cosyvoice3",
-            "form": 1,
+            "form": 2,
             "mood": "grief",
             "music": "news bed, sombre",
             "hook": "Why did the families of the Chinakuri miners refuse to take their bodies?",
@@ -4469,17 +4474,13 @@
                 "pageUrl": "https://www.deccanherald.com/india/west-bengal/bengal-ecl-agrees-to-offer-permanent-jobs-to-kin-of-6-deceased-workers-in-chinakuri-mine-blast-4263170",
                 "look": "949999a7164c59d2",
                 "middle": "13382c65522e34b1"
-              },
-              {
-                "url": "https://www.chennaionline.com/wp-content/uploads/2026/12/Chinakuri-Mine-Blast-ECL-Offers-Jobs-to-Families-1200x900.jpg",
-                "pageUrl": "https://www.chennaionline.com/news/chinakuri-mine-blast-ecl-offers-jobs-to-families/",
-                "look": "8f0f135db7b9a474",
-                "middle": "070b1ada767d64d4"
               }
             ]
           },
           "checked": null,
-          "small": "data/editions/2026-12-22-midday/india/8/moving-5w-cover-small.jpg"
+          "small": "data/editions/2026-12-22-midday/india/8/moving-5w-cover-small.jpg",
+          "coverKey": "1|Why did the families of the Chinakuri miners refuse to take their bodies?",
+          "drawn": "2026-12-22T11:40:04.825Z"
         },
         {
           "kind": "carousel",
@@ -4836,6 +4837,58 @@
           "commentFile": "",
           "theme": "paper",
           "small": "data/editions/2026-12-22-midday/india/22/small.jpg"
+        },
+        {
+          "kind": "video",
+          "id": "india-8-moving",
+          "of": "india-8",
+          "story": "Bengal: ECL agrees to offer permanent jobs to kin of 6 deceased workers in Chinakuri mine blast",
+          "files": [
+            "data/editions/2026-12-22-midday/india/8/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-22-midday/india/8/moving-cover.jpg",
+          "poster": "data/editions/2026-12-22-midday/india/8/moving-cover.jpg",
+          "small": "data/editions/2026-12-22-midday/india/8/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-22-midday/caption-india-8-moving.txt",
+          "alts": "",
+          "coverKey": "1|Mine families to get permanent jobs",
+          "drawn": "2026-12-22T11:40:04.825Z",
+          "seconds": 34,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-22T11:40:04.825Z",
+            "script": "Eastern Coalfields has agreed to give permanent jobs to relatives of six workers killed in the Chinakuri mine blast, after their families refused to accept the bodies.",
+            "headline": "Bengal: ECL agrees to offer permanent jobs to kin of 6 deceased workers in Chinakuri mine blast",
+            "figures": [
+              "6"
+            ],
+            "voice": "cosyvoice3",
+            "form": 9,
+            "look": "frame",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "narration": "Eastern Coalfields has agreed to give permanent jobs to the families of six miners killed in the Chinakuri mine blast. The decision came after the families refused to accept the bodies, even though DNA tests on Monday had confirmed who they were. They said they had been offered jobs in private firms instead of the permanent Coal India jobs they were promised. Rescuers recovered another body on Monday, taking the number recovered to 36 of the 42 located underground, and twenty workers remain feared trapped.",
+            "pictures": [
+              {
+                "url": "https://th-i.thgim.com/public/incoming/gq3s3c/article71843769.ece/alternates/LANDSCAPE_1200/2026-12-20T200319Z_493815050_RC2OBPA2WIG7_RTRMADP_3_INDIA-BLAST-MINE.JPG",
+                "pageUrl": "https://www.thehindu.com/news/national/west-bengal/chinakuri-mine-blast-ecl-agrees-to-offer-permanent-jobs-to-kin-of-6-deceased-workers/article71843755.ece",
+                "look": "00880e8e0e0e0d08",
+                "middle": "0014160d454f2b08"
+              },
+              {
+                "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/chinakuri-no-3-coal-mine--chinakuri-mine-accident-20030051-16x9.jpeg?VersionId=7NQUfoR1Wz7ZasxvlDXK6Zi7JMhMVEOJ",
+                "pageUrl": "https://www.indiatoday.in/india/story/chinakuri-mine-blast-ecl-permanent-jobs-six-workers-kin-ptag-3066361-2026-12-22?utm_source=rss",
+                "look": "999995454eaaabbc",
+                "middle": "3c3c7202934d4d6f"
+              },
+              {
+                "url": "https://cf-images.assettype.com/deccanherald/2026-12-22/aflasijt/file88zxq9p8s4n1h1q23e2g.jpg",
+                "pageUrl": "https://www.deccanherald.com/india/west-bengal/bengal-ecl-agrees-to-offer-permanent-jobs-to-kin-of-6-deceased-workers-in-chinakuri-mine-blast-4263170",
+                "look": "949999a7164c59d2",
+                "middle": "13382c65522e34b1"
+              }
+            ]
+          }
         }
       ]
     },
@@ -5494,7 +5547,7 @@
             "at": "2026-12-22T03:41:58.824Z"
           },
           "explained": {
-            "at": "2026-12-22T04:37:42.805Z",
+            "at": "2026-12-22T11:40:04.825Z",
             "made": "world-4-5w"
           },
           "carriedFrom": "2026-12-22 world-1",
@@ -5985,6 +6038,10 @@
             },
             "count": null,
             "at": "2026-12-22T09:47:13.944Z"
+          },
+          "moving": {
+            "at": "2026-12-22T11:40:04.825Z",
+            "made": "world-7-moving"
           }
         },
         {
@@ -6550,12 +6607,12 @@
           "poster": "data/editions/2026-12-22-midday/world/4/moving-5w-cover.jpg",
           "caption": "data/editions/2026-12-22-midday/caption-world-4-5w.txt",
           "alts": "",
-          "seconds": 70,
+          "seconds": 72,
           "explain": {
-            "made": "2026-12-22T04:37:42.805Z",
+            "made": "2026-12-22T11:40:04.825Z",
             "script": "{\"hook\":\"Why could the Buffalo supermarket gunman now face the death penalty?\",\"parts\":[{\"w\":\"who\",\"say\":[\"Payton Gendron, 23, who killed 10 Black people at a Buffalo supermarket in 2022.\",\"He is already serving a life sentence after pleading guilty to murder in a state court.\"],\"chips\":[{\"text\":\"Payton Gendron, 23\"},{\"text\":\"10 people killed\"},{\"text\":\"already serving life\"}]},{\"w\":\"what\",\"say\":[\"A federal jury convicted him of racial hate crimes, returning a guilty verdict on more than 20 charges.\",\"The US Justice Department took him to trial on federal charges, separate from the state case.\"],\"chips\":[{\"text\":\"convicted of hate crimes\",\"icon\":\"gavel\"},{\"text\":\"more than 20 charges\"},{\"text\":\"a federal trial\"}]},{\"w\":\"when\",\"say\":[\"The verdict came on Monday, in a US federal court.\",\"The attack itself was in May 2022, at Tops Friendly Market in a predominantly Black neighbourhood of Buffalo, New York.\"],\"chips\":[{\"text\":\"Tops Friendly Market\"},{\"text\":\"the attack: May 2022\"}]},{\"w\":\"why\",\"say\":[\"He killed people because they were Black, after driving more than 320 kilometres to a store in a predominantly Black neighbourhood.\",\"The jury saw his writings, in which he said he believed the white race was superior.\"],\"chips\":[{\"text\":\"killed because they were Black\"},{\"text\":\"drove more than 320 kilometres\",\"icon\":\"car\"},{\"text\":\"his writings shown to the jury\"}]},{\"w\":\"now\",\"say\":[\"The same jury will return to the US District Court early next year to decide whether he will receive a death sentence.\"],\"chips\":[{\"text\":\"death sentence decided early next year\",\"icon\":\"gavel\"},{\"text\":\"the same jury\"}]}],\"date\":\"2026-12-21\",\"time\":null,\"place\":{\"map\":\"world\",\"id\":\"us\",\"name\":\"United States\",\"pin\":\"Buffalo\"},\"count\":null}",
             "voice": "cosyvoice3",
-            "form": 1,
+            "form": 2,
             "mood": "justice",
             "music": "news bed, standard",
             "hook": "Why could the Buffalo supermarket gunman now face the death penalty?",
@@ -6563,7 +6620,9 @@
             "pictures": []
           },
           "checked": null,
-          "small": "data/editions/2026-12-22-midday/world/4/moving-5w-cover-small.jpg"
+          "small": "data/editions/2026-12-22-midday/world/4/moving-5w-cover-small.jpg",
+          "coverKey": "1|Why could the Buffalo supermarket gunman now face the death penalty?",
+          "drawn": "2026-12-22T11:40:04.825Z"
         },
         {
           "kind": "carousel",
@@ -6699,6 +6758,64 @@
           "commentFile": "",
           "theme": "paper",
           "small": "data/editions/2026-12-22-midday/world/11/small.jpg"
+        },
+        {
+          "kind": "video",
+          "id": "world-7-moving",
+          "of": "world-7",
+          "story": "Nigeria shuts some Niger border crossings over refugee influx",
+          "files": [
+            "data/editions/2026-12-22-midday/world/7/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-22-midday/world/7/moving-cover.jpg",
+          "poster": "data/editions/2026-12-22-midday/world/7/moving-cover.jpg",
+          "small": "data/editions/2026-12-22-midday/world/7/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-22-midday/caption-world-7-moving.txt",
+          "alts": "",
+          "coverKey": "1|Nigeria shuts some Niger border crossings",
+          "drawn": "2026-12-22T11:40:04.825Z",
+          "seconds": 33,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-22T11:40:04.825Z",
+            "script": "Nigeria has shut some border crossings with Niger after nearly 13,000 Arabs fled across the border last week.",
+            "headline": "Nigeria shuts some Niger border crossings over refugee influx",
+            "figures": [
+              "13,000"
+            ],
+            "voice": "cosyvoice3",
+            "form": 9,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "narration": "Nigeria has shut some of its border crossings with Niger. Nigerian authorities say nearly 13,000 Arabs fled into Yobe state, in the north-east, last week. Last month Niger ordered its Mahamid Arab minority to leave by the end of the year, accusing them of supporting jihadis. The Mahamid began settling in Niger in the early 1970s, after being driven out of eastern Chad. Human Rights Watch says the mass expulsion violates Niger's human rights obligations.",
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/d9a2ef2a1aa3ae53c62a2ed7db03877b6d6923a8001de81c44689175db62773f?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/nigeria-shuts-some-niger-border-crossings-over-refugee-influx",
+                "look": "69616fcee66686c3",
+                "middle": "ccccce8fcb4b4f89"
+              },
+              {
+                "url": "https://cdn.sanity.io/images/83r2m4ky/production/9f7335f6c47976b27c9f4f3c6f3ac029e6b55692-1672x941.png?w=1200&fit=max&fm=jpg&q=65",
+                "pageUrl": "https://antigua.news/2026/12/22/nigeria-niger-border-closures-mahamid-arabs-yobe",
+                "look": "9991b938b8787879",
+                "middle": "34347cceecec8cec"
+              },
+              {
+                "url": "https://media.internazionale.it/images/2026/12/22/366941-hd.jpeg",
+                "pageUrl": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/22/nigeria-shuts-some-niger-border-crossings-over-refugee-influx",
+                "look": "176969eee646c743",
+                "middle": "37cccdcfcbaf8b41"
+              },
+              {
+                "url": "https://www.morebranches.com/wp-content/uploads/2026/12/image-6.jpg",
+                "pageUrl": "https://www.morebranches.com/mahamid-arabs-expelled-niger-yobe-border-closure/",
+                "look": "fffe5655d1514733",
+                "middle": "7fb793929a908339"
+              }
+            ]
+          }
         }
       ]
     },
@@ -8507,6 +8624,6 @@
     "7 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T11:02:34.005Z",
-  "revisedAt": "2026-12-22T11:26:38.653Z",
+  "revisedAt": "2026-12-22T11:40:04.825Z",
   "checkedAt": "2026-12-22T11:02:34.005Z"
 }
