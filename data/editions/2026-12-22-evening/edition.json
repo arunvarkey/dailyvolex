@@ -3442,7 +3442,7 @@
             "That means anyone going will need a virtual queue pass, booked online before they set out."
           ],
           "moving": {
-            "at": "2026-12-22T20:34:06.978Z",
+            "at": "2026-12-22T21:40:57.100Z",
             "made": "india-21-moving"
           },
           "photoPassed": [
@@ -4676,16 +4676,16 @@
           "caption": "data/editions/2026-12-22-evening/caption-india-21-moving.txt",
           "alts": "",
           "coverKey": "1|No more spot booking at Sabarimala",
-          "drawn": "2026-12-22T20:34:06.978Z",
-          "seconds": 29,
+          "drawn": "2026-12-22T21:40:57.100Z",
+          "seconds": 26,
           "motion": {
-            "made": "2026-12-22T20:34:06.978Z",
+            "made": "2026-12-22T21:40:57.100Z",
             "script": "Kerala High Court has ordered spot booking at Sabarimala to stop from December 25, and pilgrims will need a virtual queue pass.",
             "headline": "Sabarimala stops spot booking from December 25 after High Court order",
             "figures": [],
             "voice": "presenter-whole-feel",
             "pace": 1,
-            "cut": 2,
+            "cut": 3,
             "form": 13,
             "better": [
               "The opening picture fills the whole screen, where the foot of it was black",
@@ -4695,19 +4695,19 @@
               "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 3.97,
-              "wpm": 154,
+              "shot": 3.12,
+              "wpm": 178,
               "sharp": 1200,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "From December 25, you cannot just turn up at Sabarimala.",
-            "heard": 0.905808080808081,
+            "heard": 0.8856854838709678,
             "look": "paper",
             "mood": "justice",
             "music": "news bed, standard",
-            "narration": "From December 25, you cannot just turn up at Sabarimala. Crowds there have grown so big that pilgrims face long delays. The Kerala temple already has a limit of 90,000 people a day. But many were arriving without booking, hoping for a place on the spot. Now Kerala High Court has ordered spot booking to stop. Anyone going will need a virtual queue pass, booked online first.",
+            "narration": "From December 25, you cannot just turn up at Sabarimala. The Kerala temple has a limit of 90,000 people a day, but many were arriving without a booking, hoping for a place on the spot, and pilgrims now face long delays. So Kerala High Court has ordered spot booking to stop. That means anyone going will need a virtual queue pass, booked online before they set out.",
             "pictures": [
               {
                 "url": "https://cf-images.assettype.com/deccanherald/2026-12-22/vc08ftsz/file88t2iwjjq44gdolzimt.jpg",
@@ -4734,11 +4734,11 @@
                 "middle": "33ba08cc55e7ee80"
               }
             ],
-            "tries": 3,
             "ear": {
-              "heard": 0.986,
+              "heard": 1,
               "bad": []
-            }
+            },
+            "tries": 1
           },
           "checked": null
         },
@@ -6120,7 +6120,7 @@
           "carriedFrom": "2026-12-22-midday world-11",
           "ask": "Is there an animal everyone knows where you live?",
           "moving": {
-            "at": "2026-12-22T21:00:09.693Z",
+            "at": "2026-12-22T21:40:57.100Z",
             "made": "world-7-moving"
           },
           "photoPassed": [
@@ -8029,10 +8029,10 @@
           "caption": "data/editions/2026-12-22-evening/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|The pelican that Mykonos made its mascot",
-          "drawn": "2026-12-22T21:00:09.693Z",
-          "seconds": 31,
+          "drawn": "2026-12-22T21:40:57.100Z",
+          "seconds": 40,
           "motion": {
-            "made": "2026-12-22T21:00:09.693Z",
+            "made": "2026-12-22T21:40:57.100Z",
             "script": "Mykonos has kept a pelican as its mascot for 70 years, ever since a local fisherman rescued the first one, Petros, from the sea.",
             "headline": "A pelican has been this Greek island’s mascot for 70 years",
             "figures": [
@@ -8040,7 +8040,7 @@
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
-            "cut": 2,
+            "cut": 3,
             "form": 13,
             "better": [
               "The opening picture fills the whole screen, where the foot of it was black",
@@ -8050,31 +8050,57 @@
               "The person in a picture stays in it while the shot moves"
             ],
             "measured": {
-              "shot": 4.13,
-              "wpm": 150,
+              "shot": 3.96,
+              "wpm": 181,
               "sharp": 1200,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "Why has a Greek island kept a pelican for 70 years?",
-            "heard": 1,
-            "look": "frame",
+            "heard": 0.9783333333333333,
+            "look": "top",
             "mood": "hope",
             "music": "news bed, light",
-            "narration": "Why has a Greek island kept a pelican for 70 years? A fisherman on Mykonos rescued two young pelicans from the sea. Only one survived, and people named him Petros. He became part of island life. Then the tourists came, and the pelican became the face of the island. When he died, another took his name, and then another. This year the island is celebrating 70 years of Petros.",
+            "narration": "Why has a Greek island kept a pelican for 70 years? In the 1950s a fisherman on Mykonos rescued two young pelicans from the sea, and the one that survived was named Petros and became part of island life. He was so loved that when he flew off to the next island, Tinos, Mykonos went to court to get him back, and won. In 1961 he met Jackie Kennedy, and as the tourists came he became the face of the island. When he was killed by a car in 1985 another pelican took his name, and today's Petros still walks the town each morning with the woman who looks after him.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "court",
+                "kind": "number",
+                "big": "Mykonos v Tinos",
+                "small": "The islands went to court over him",
+                "icon": "gavel"
+              },
+              {
+                "say": 4,
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "1950s",
+                    "t": "Rescued from the sea"
+                  },
+                  {
+                    "y": "1961",
+                    "t": "Meets Jackie Kennedy"
+                  },
+                  {
+                    "y": "1985",
+                    "t": "Killed by a car"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "Another Petros walks the town"
+                  }
+                ]
+              }
+            ],
             "pictures": [
               {
                 "url": "https://cassette.sphdigital.com.sg/image/straitstimes/6bfd8b6ceeacf9b27006000aeb267ad826b026a43ef8784c9abb2a2099c35f71?t=og",
                 "pageUrl": "https://www.straitstimes.com/world/europe/greeces-mykonos-celebrates-the-enduring-legacy-of-petros-the-pelican-its-most-famous-resident",
                 "look": "9d9d8d0f4d0d2d4c",
                 "middle": "5b3d6e878e26669e"
-              },
-              {
-                "url": "https://bloximages.chicago2.vip.townnews.com/wvnews.com/content/tncms/assets/v3/editorial/5/16/516558da-c03a-5f6a-96cd-dd8ad13ab098/6b2a1989b434c.image.jpg",
-                "pageUrl": "https://www.wvnews.com/newsfeed/world/photos-of-petros-the-pelican-the-beloved-mascot-of-the-greek-island-of-mykonos/image_516558da-c03a-5f6a-96cd-dd8ad13ab098.html",
-                "look": "04356326564e6d19",
-                "middle": "0466e1a69b8fce3e"
               },
               {
                 "url": "https://idsb.tmgrup.com.tr/ly/uploads/images/2026/12/22/thumbs/1200x675/475981.jpg",
@@ -8089,17 +8115,17 @@
                 "middle": "e0e0d4eca6964272"
               },
               {
-                "url": "https://bloximages.chicago2.vip.townnews.com/goshennews.com/content/tncms/assets/v3/editorial/3/b9/3b9b4607-d7dc-5610-8571-4a79470e2cdc/6b2a06cc7cfa9.image.jpg",
-                "pageUrl": "https://www.goshennews.com/news/national_news/greece-mykonos-pelican-mascot/image_3b9b4607-d7dc-5610-8571-4a79470e2cdc.html",
-                "look": "1b33834666d4b2f3",
-                "middle": "197908c3c3b269e1"
+                "url": "https://hermes.media.static.aol.com/media/2026/12/22/201d3b38-5a12-31d5-be84-74321401dec8/fdae499e-52f2-458c-a62e-0de297ce9130.jpg",
+                "pageUrl": "https://www.aol.com/articles/mykonos-celebrates-enduring-legacy-petros-050423000.html",
+                "look": "0f1f160c055363a7",
+                "middle": "0f3d33261391e963"
               }
             ],
             "ear": {
-              "heard": 1,
+              "heard": 0.991,
               "bad": []
             },
-            "tries": 4
+            "tries": 1
           },
           "checked": null
         },
@@ -10164,6 +10190,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T16:33:48.906Z",
-  "revisedAt": "2026-12-22T21:11:18.777Z",
+  "revisedAt": "2026-12-22T21:40:57.100Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
