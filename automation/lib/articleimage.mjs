@@ -391,6 +391,9 @@ export function biggerVariants(url) {
                     .replace(/\/(standard|news)\/(\d{2,4})\//, '/$1/1024/');
     if (bumped !== u) out.push(bumped);
   }
+  // TownNews (hundreds of local papers): the whole photograph is kept, and ?crop= cuts a card from it — which took the
+  // top off a woman's head in the pelican's Reel (2026-12-22).
+  if (/^https?:\/\/bloximages\.[^/]*townnews\.com\/[^?]+\?(?:.*&)?crop=/i.test(u)) return [u.replace(/\?.*$/, '')];
   // A width in the query: ?w=240, &width=320
   if (/[?&](w|width|size)=\d{2,4}\b/i.test(u))
     out.push(u.replace(/([?&](?:w|width|size)=)\d{2,4}\b/gi, '$11200'));

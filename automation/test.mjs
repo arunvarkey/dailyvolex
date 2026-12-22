@@ -3759,6 +3759,8 @@ ok('the feed picture reaches the item',
    BBC named its picture in its RSS and it was 240 pixels wide — five
    kilobytes, rejected as furniture, which was the right call about the wrong
    thing. The size is in the URL, as it is for most news CDNs. */
+ok('a local paper\'s photograph is taken whole, not the card cut from it',
+  biggerVariants('https://bloximages.chicago2.vip.townnews.com/x.com/content/tncms/6b2a.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630')[0] === 'https://bloximages.chicago2.vip.townnews.com/x.com/content/tncms/6b2a.image.jpg');
 ok('a BBC thumbnail is asked for at a usable size',
   biggerVariants('https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/808c/live/f04.jpg')[0]
   === 'https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/808c/live/f04.jpg');
