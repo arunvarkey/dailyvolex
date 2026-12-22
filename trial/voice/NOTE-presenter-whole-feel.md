@@ -1,6 +1,7 @@
 # A trial — not on offer, cannot be posted
 
-- 2026-12-22-evening-world-14-presenter-whole-feel.mp4 — “Maradona’s doctor gets 10 years in prison over his death”: voice presenter-whole-feel, mood justice, music: our news bed, standard, told in 7 sentences, 3 picture(s), 27.7 s
-  - picture 0: https://s.france24.com/media/display/fd3a809e-ce87-11f1-825c-bd65831edece/w:1024/p:16x9/AP26294565079879.jpg
-  - picture 1: https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/32cb5b15-f1b0-4a5c-ae71-e1a385adb3d3_f89e0baa.jpg?itok=9y0oPSzY&v=1797957006
-  - picture 2 (FILE: Diego Maradona): https://upload.wikimedia.org/wikipedia/commons/4/48/Argentina_celebrando_copa_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled
+- 2026-12-22-evening-india-14-presenter-whole-feel.mp4 — “Two grandchildren of a Chinese soldier held in 1963 get OBC certificates”: voice presenter-whole-feel, mood conflict, music: our news bed, urgent, told in 6 sentences, 4 picture(s), 42.3 s, 99% heard
+  - picture 0: https://images.news18.com/ibnlive/uploads/2026/12/Untitled-Design-2026-12-5436d52a6ae7f2f7af4ac564a68311f7.png
+  - picture 1: https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTBjODhhZWYwLWZlMDItMTFmMS1iN2EyLTFkODBiNWVkMDQxMy5wbmc=
+  - picture 2 (FILE: undefined): https://www.irishtimes.com/resizer/v2/QDDQGIOHKMKGVCEX4XAWZPT56I.jpg?smart=true&auth=6706728165b928edb703f31f7fb05ae720f9cbecbf4e33f603cb19f952428024&width=1200&height=630
+  - picture 3 (FILE: undefined): https://globalnews.ca/wp-content/uploads/2017/02/reunion_thumb.jpg?quality=65&strip=all&w=720&h=379&crop=1
