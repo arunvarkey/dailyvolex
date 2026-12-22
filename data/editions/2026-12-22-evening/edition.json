@@ -2514,19 +2514,10 @@
           "stat": null,
           "backdrop": "editorial",
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Tanker with five Indian crew struck in the Strait of Hormuz, all safe”.",
-          "revised": 8,
+          "revised": 9,
           "ours": "Two tankers with Indians on board were struck by projectiles, one of them in the Strait of Hormuz, and all the crew are safe.",
-          "coverLine": "Tanker with 5 Indian crew hit in Hormuz",
-          "told": [
-            "It is an LPG tanker, and a projectile struck it in the Strait of Hormuz on December 21.",
-            "Everyone on board is safe.",
-            "But it was not the only one.",
-            "A second tanker with Indians on board was struck too.",
-            "And on Sunday a drone targeted a ship off Iraq, with 21 Indian seafarers on it."
-          ],
           "theirHeadline": "LPG tanker with 5 Indian seafarers hit by projectile in Strait of Hormuz",
           "ownHeadline": true,
-          "hook": "Five Indians were on this tanker when it was hit.",
           "carriedFrom": "2026-12-22-midday india-21",
           "moving": {
             "at": "2026-12-22T15:59:37.295Z",
@@ -3282,11 +3273,14 @@
             "made": "india-21-moving"
           },
           "photoPassed": [
-            "https://cdn.thelawadvice.com/website/news/0c9bc847-a5fa-4736-9d25-9b88745bebc4.png"
+            "https://cdn.thelawadvice.com/website/news/0c9bc847-a5fa-4736-9d25-9b88745bebc4.png",
+            "https://images3.keralakaumudi.com/newstrack/uploads/news_files/2026/12/NMAN0727044/web/image/sabarimala-kerala-high-co.1.4161520.webp"
           ],
           "photoPassedLooks": [
             "449b9f179d6c0cc8",
-            "071e7b232fae4f14"
+            "071e7b232fae4f14",
+            "072626123660630b",
+            "076727b573e5a5ad"
           ]
         },
         {
@@ -4117,152 +4111,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "india-12-moving",
-          "of": "india-12",
-          "story": "SpaceX flies Starship again, aiming to get the whole rocket back",
-          "files": [
-            "data/editions/2026-12-22-evening/india/12/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-22-evening/india/12/moving-cover.jpg",
-          "poster": "data/editions/2026-12-22-evening/india/12/moving-cover.jpg",
-          "small": "data/editions/2026-12-22-evening/india/12/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-22-evening/caption-india-12-moving.txt",
-          "alts": "",
-          "coverKey": "1|Starship launches on a key test flight",
-          "drawn": "2026-12-22T15:57:40.639Z",
-          "seconds": 28,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-22T15:57:40.639Z",
-            "script": "SpaceX launched its Starship rocket from Texas on Monday, and its booster flew back to be caught by the launch pad's arms as it tries for a first full recovery.",
-            "headline": "SpaceX flies Starship again, aiming to get the whole rocket back",
-            "figures": [],
-            "voice": "cosyvoice3",
-            "form": 12,
-            "better": [
-              "Bigger pictures: they fill nearly half the screen, a third more than before",
-              "Shorter: under 30 seconds, where they ran to 40",
-              "Bigger words, and only the word that matters is in colour",
-              "A new shot every two to three seconds, each landing with a snap",
-              "It ends on a question about this story, or on our name where people were hurt"
-            ],
-            "measured": {
-              "shot": 4.24,
-              "wpm": 161,
-              "sharp": 1200,
-              "asks": 2
-            },
-            "hook": "This rocket booster flew back and was caught by mechanical arms.",
-            "heard": 0.9888888888888889,
-            "look": "top",
-            "mood": "science",
-            "music": "news bed, standard",
-            "narration": "This rocket booster flew back and was caught by mechanical arms. SpaceX launched its giant Starship from Texas on Monday. The booster pulled a perfect U-turn and flew back at nearly the speed of sound. Then it slowly lowered itself into the arms on the pad. But that was only half the aim. SpaceX wants the whole rocket back, and that has never been done.",
-            "pictures": [
-              {
-                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/a8babe296f512c00acd27aa1965cc6447e1848cb9151dd172db421a1ff27283c?t=og",
-                "pageUrl": "https://www.straitstimes.com/world/united-states/spacex-launches-16th-starship-aiming-for-first-tower-catch-of-entire-vehicle",
-                "look": "1313a6acece86b9f",
-                "middle": "5212626e6ec8c91d"
-              },
-              {
-                "url": "https://static.independent.co.uk/2026/12/22/08/2026-12-22T012146Z_554905527_RC2FCPAFMGB1_RTRMADP_3_SPACEX-STARSHIP.JPG?trim=2,0,3,0&width=1200&height=800&crop=1200:800",
-                "pageUrl": "https://www.independent.co.uk/bulletin/news/spacex-starship-entire-orbital-spacecraft-b3106939.html",
-                "look": "0327262727262727",
-                "middle": "0223232323032323"
-              }
-            ],
-            "tries": 1
-          }
-        },
-        {
-          "kind": "video",
-          "id": "india-15-moving",
-          "of": "india-15",
-          "story": "Tanker with five Indian crew struck in the Strait of Hormuz, all safe",
-          "files": [
-            "data/editions/2026-12-22-evening/india/15/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-22-evening/india/15/moving-cover.jpg",
-          "poster": "data/editions/2026-12-22-evening/india/15/moving-cover.jpg",
-          "small": "data/editions/2026-12-22-evening/india/15/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-22-evening/caption-india-15-moving.txt",
-          "alts": "",
-          "coverKey": "1|Tanker with 5 Indian crew hit in Hormuz",
-          "drawn": "2026-12-22T15:59:37.295Z",
-          "seconds": 27,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-22T15:59:37.295Z",
-            "script": "Two tankers with Indians on board were struck by projectiles, one of them in the Strait of Hormuz, and all the crew are safe.",
-            "headline": "Tanker with five Indian crew struck in the Strait of Hormuz, all safe",
-            "figures": [
-              "5"
-            ],
-            "voice": "cosyvoice3",
-            "form": 12,
-            "better": [
-              "Bigger pictures: they fill nearly half the screen, a third more than before",
-              "Shorter: under 30 seconds, where they ran to 40",
-              "Bigger words, and only the word that matters is in colour",
-              "A new shot every two to three seconds, each landing with a snap",
-              "It ends on a question about this story, or on our name where people were hurt"
-            ],
-            "measured": {
-              "shot": 3.42,
-              "wpm": 167,
-              "sharp": 700,
-              "asks": 2
-            },
-            "hook": "Five Indians were on this tanker when it was hit.",
-            "heard": 0.9907407407407408,
-            "look": "frame",
-            "mood": "serious",
-            "music": "news bed, standard",
-            "narration": "Five Indians were on this tanker when it was hit. It is an LPG tanker, and a projectile struck it in the Strait of Hormuz on December 21. Everyone on board is safe. But it was not the only one. A second tanker with Indians on board was struck too. And on Sunday a drone targeted a ship off Iraq, with 21 Indian seafarers on it.",
-            "pictures": [
-              {
-                "url": "https://media.ptcnews.tv/wp-content/uploads/2026/12/33b4ca623bc9775c1d47306e45753238_1280X720.webp",
-                "pageUrl": "https://www.ptcnews.tv/world-news/strait-of-hormuz-tanker-attack-indian-seafarers-safe-4433089",
-                "look": "1f1f532d31170f1f",
-                "middle": "3f5e15ae6c21071f"
-              },
-              {
-                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWRjNDgyY2EwLWZlMTItMTFmMS1iN2EyLTFkODBiNWVkMDQxMy5qcGc=",
-                "pageUrl": "https://www.tribuneindia.com/news/india/lpg-tanker-carrying-5-indians-struck-by-projectile-in-strait-of-hormuz-crew-safe/",
-                "look": "00000b2000000300",
-                "middle": "08008dc400000300"
-              },
-              {
-                "url": "https://digg.com/world-business/8lhoy7g9/opengraph-image?d05e320490a96d63",
-                "pageUrl": "https://digg.com/world-business/8lhoy7g9",
-                "look": "1d437179f0f0e8f0",
-                "middle": "3b8cecfce8f0cce9"
-              },
-              {
-                "url": "https://news24online.com/wp-content/uploads/2026/12/LPG.jpg-3.jpeg",
-                "pageUrl": "https://news24online.com/world/strait-of-hormuz-lpg-tanker-with-5-indians-on-board-hit-by-projectile-all-crew-members-safe/965196/",
-                "look": "76ae9c9cbcb8be87",
-                "middle": "7bf73e16de7c9793"
-              },
-              {
-                "url": "https://www.agniban.com/wp-content/uploads/2026/12/1-14.jpg",
-                "pageUrl": "https://www.agniban.com/attack-on-lpg-tanker-in-the-strait-of-hormuz-five-indians-on-board-safe/",
-                "look": "f8f0b1b1b0b4f0b0",
-                "middle": "b4b030b0322670f0"
-              },
-              {
-                "url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-72320,resizemode-75,msid-136944884/nri/latest-updates/lpg-tanker-mt-sheng-hai-long-with-five-indians-hit-by-projectile-in-strait-of-hormuz.jpg",
-                "pageUrl": "https://m.economictimes.com/nri/latest-updates/lpg-tanker-mt-sheng-hai-long-with-five-indians-hit-by-projectile-in-strait-of-hormuz/articleshow/136944884.cms",
-                "look": "17070f071b190649",
-                "middle": "170d0d071a19278d"
-              }
-            ],
-            "tries": 1
-          }
         }
       ]
     },
@@ -5385,7 +5233,14 @@
           "moving": {
             "at": "2026-12-22T15:57:40.639Z",
             "made": "world-7-moving"
-          }
+          },
+          "photoPassed": [
+            "https://bloximages.chicago2.vip.townnews.com/hjnews.com/content/tncms/assets/v3/editorial/a/f8/af811e1f-3ceb-530f-b5e8-9502b0773dd1/6b2a1745b77cf.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize"
+          ],
+          "photoPassedLooks": [
+            "35778324565e6d6d",
+            "6262004757198e8e"
+          ]
         },
         {
           "headline": "Microsoft confirms Xbox outage, players face sign-in issues",
@@ -7720,7 +7575,8 @@
           "photoPassed": [
             "https://wenewsenglish.com/wp-content/uploads/2026/12/fraser-canva.jpg",
             "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-external,imgname-image-5c1844f9-37f9-4c68-8681-7b06262267b5.png",
-            "https://upload.wikimedia.org/wikipedia/commons/c/c1/260328_D3_Jake_Fraser-McGurk_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+            "https://upload.wikimedia.org/wikipedia/commons/c/c1/260328_D3_Jake_Fraser-McGurk_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+            "https://media.ai11.in/media/filer_public/cb/82/cb824b4f-dff3-4648-863a-6b99dec965be/jake-fraser-mcgurk-hits-record-32-ball-century-in-big-bash-league-3886-card-20261222093551.jpg"
           ],
           "photoPassedLooks": [
             "65141dcc4ecf2626",
@@ -7728,7 +7584,9 @@
             "62a3677b6eac7333",
             "d461c299cb6e63f2",
             "4c61713749e2f6b6",
-            "6171f73349caf2d6"
+            "6171f73349caf2d6",
+            "cc8ec0ccccccc8cc",
+            "9e5f10848c8ccc8e"
           ],
           "ask": "Is this the fastest century you have ever seen?"
         },
@@ -8403,6 +8261,6 @@
     "7 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T15:33:08.899Z",
-  "revisedAt": "2026-12-22T15:59:37.295Z",
+  "revisedAt": "2026-12-22T16:02:09.209Z",
   "checkedAt": "2026-12-22T15:33:08.899Z"
 }
