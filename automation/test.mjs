@@ -11353,6 +11353,15 @@ ok('and the word above the headline follows the desk',
       const H = await import('./headline.mjs'), l1 = 'Alysson scores twice as ten-man Aston Villa win at Chelsea', l2 = 'The home side twice had goals ruled out by VAR in the second half.';
       return H.linesUnder({ headline: 'x', display: 'Aston Villa win at Chelsea with ten men, Alysson scoring twice', details: [l1, l2] }).join() === l2
         && H.linesUnder({ headline: 'x', display: 'Aston Villa win at Chelsea with ten men, Alysson scoring twice', details: [l1] }) === null; })());
+  ok('a Chrome that does not come up is started again, three times, before the run is given up', await (async () => {
+    const { launchChrome: go, CHROME_TRIES } = await import('./lib/cdp.mjs');
+    let n = 0; const quiet = console.error; console.error = () => {};
+    try {
+      const got = await go({ start: async () => (++n < 3 ? null : { port: 1 }) });
+      const never = await go({ start: async () => null }).then(() => '', e => e.message);
+      return got.port === 1 && n === 3 && CHROME_TRIES === 3 && /3 times over/.test(never);
+    } finally { console.error = quiet; }
+  })());
   ok('every drawing job has a Chrome of its own, and a card is taken only from the page asked for',
     /--remote-debugging-port=0/.test(readFileSync(join(TEST_ROOT, 'automation/lib/cdp.mjs'), 'utf8')) && /DevToolsActivePort/.test(readFileSync(join(TEST_ROOT, 'automation/lib/cdp.mjs'), 'utf8'))
     && /if \(at !== new URL\(url\)\.href\) throw/.test(readFileSync(join(TEST_ROOT, 'automation/render.mjs'), 'utf8')));

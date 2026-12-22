@@ -36,10 +36,22 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
    answering there and drew through it: on 2026-12-22 a card from the sample
    list was saved as the Buffalo story's first card. Seen on the app's screen
    before it was pushed. */
-export async function launchChrome(_ = {}) {
+/* A Chrome that does not come up in twenty seconds is started again, afresh:
+   on 2026-12-22 one did not, once, on GitHub's machine, and the whole run
+   failed with it. `start` is one attempt (null when it did not come up). */
+export const CHROME_TRIES = 3;
+export async function launchChrome({ start = startChrome, tries = CHROME_TRIES } = {}) {
   const bin = await firstExisting(CHROME_CANDIDATES);
   if (!bin) throw new Error('no Chrome found — set CHROME_PATH');
+  for (let i = 1; i <= tries; i++) {
+    const chrome = await start(bin);
+    if (chrome) return chrome;
+    if (i < tries) console.error(`Chrome did not start (try ${i} of ${tries}); starting it again`);
+  }
+  throw new Error(`Chrome did not start, ${tries} times over`);
+}
 
+async function startChrome(bin) {
   const profile = await mkdtemp(join(tmpdir(), 'dv-chrome-'));
   const child = spawn(bin, [
     '--headless=new',
@@ -61,9 +73,9 @@ export async function launchChrome(_ = {}) {
     } catch { /* not up yet */ }
     await wait(200);
   }
-  child.kill();
-  await rm(profile, { recursive: true, force: true });
-  throw new Error('Chrome did not start');
+  try { child.kill('SIGKILL'); } catch {}
+  await rm(profile, { recursive: true, force: true }).catch(() => {});
+  return null;
 }
 
 export async function closeChrome(chrome) {
