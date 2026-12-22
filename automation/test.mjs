@@ -10692,6 +10692,11 @@ ok('and the word above the headline follows the desk',
         && !BET.reelOut({ headline: 'SpaceX flies Starship again, aiming to get the whole rocket back' }, rows, toldAlready)
         && !BET.reelOut(again, [{ ...rows[0], kind: 'carousel' }], toldAlready);
     })());
+    ok('a live page is never where a picture comes from; a report of the thing itself is', [
+      'https://www.middleeasteye.net/live-blog/live-blog-update/revolutionary-guards-iraq-militia-commander-killed-iraq-attack-regional',
+      'https://www.bbc.co.uk/news/live/c4gx', 'https://example.org/world/iran-iraq-attack-live-updates-123', 'https://example.org/iraq/liveblog/9'].every(MO.isVideoPage)
+      && !['https://www.straitstimes.com/world/middle-east/iran-condemns-us-attack-in-iraq-that-killed-three-iranians', 'https://example.org/news/olive-farms-of-delhi',
+        'https://example.org/entertainment/oliver-lives-again', 'https://example.org/sport/liverpool-win'].some(MO.isVideoPage));
     ok('a script is measured as it is heard: long sentences, long words, the headline again, a thing said twice', (() => {
       const good = BET.scriptMarks('How did a reclined seat put a man in jail?', 'How did a reclined seat put a man in jail? The captain turned the plane around. But it did not end there.', 'Punch over a seat turns a plane back');
       const poor = BET.scriptMarks('Punch over a seat turns a plane back', 'Punch over a seat turns a plane back. The unprecedented international investigation into the unprecedented incident was subsequently transferred to investigators of the metropolitan administration on Monday.', 'Punch over a seat turns a plane back');

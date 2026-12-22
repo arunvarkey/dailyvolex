@@ -441,6 +441,12 @@ export function photoName(url) {
 export function isVideoPage(url) {
   let path = '', host = '';
   try { const u = new URL(String(url)); path = u.pathname; host = u.hostname; } catch { return false; }
+  /* Nor a live page: its picture is the page's, of whatever led that day. A
+     Gaza live blog had an entry on the attack in Iraq, and its photograph —
+     two boys beside a body, "PalestinianIsraelGazaConflict" — was put over
+     "members of Iran's Revolutionary Guards were killed" (2026-12-22, seen
+     before it was offered). */
+  if (/\/(?:live-?blogs?|live-?updates?|live-?coverage|live)(?:\/|-|$)/i.test(path) || /-live(?:-?blog|-?updates?)?(?:[-/.]|$)/i.test(path)) return true;
   return /(?:^|\.)(?:youtube\.com|youtu\.be)$/i.test(host) || /\/(?:videos?|watch|tv|live-?tv|clips?)(?:\/|$)/i.test(path);
 }
 
