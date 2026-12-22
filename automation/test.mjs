@@ -10694,6 +10694,20 @@ ok('and the word above the headline follows the desk',
     })());
     ok('pictures laid side by side are seen by a soft join too, if it runs the whole height; a picture of the day is not', MO.isSplit({ score: 6, strong: 1 }) && MO.isSplit({ score: 13, strong: 0.95 })
       && !MO.isSplit({ score: 21.6, strong: 0.65 }) && !MO.isSplit({ score: 13.8, strong: 0.52 }) && !MO.isSplit({ score: 4.5, strong: 1 }) && !MO.isSplit(null));
+    ok('a Reel whose pictures change keeps its voice: the same words, voice and music, and nothing else', await (async () => {
+      const { sameVoice, VOICE_FILE } = await import('./motion.mjs');
+      const kept = { voice: 'v', told: ['One.', 'Two.'], variant: 'standard', open: 0, close: 1.6, parts: [{ seconds: 1, times: [0] }, { seconds: 2 }], heard: 0.98 };
+      const is = (o, k = kept) => sameVoice(k, { told: ['One.', 'Two.'], voice: 'v', variant: 'standard', ...o });
+      const code = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+      return VOICE_FILE === 'moving-voice.json' && is({}) && !is({ told: ['One.', 'Three.'] }) && !is({ voice: 'w' }) && !is({ variant: 'urgent' }) && !is({}, null)
+        && !is({}, { ...kept, parts: [{ seconds: 1 }] }) && !is({}, { ...kept, close: 0 })
+        && /its telling changed while it was made/.test(code);
+    })());
+    ok('a Reel whose hook and telling were taken back is taken off, not made again from the lines left', (() => {
+      const e = hook => ({ id: 'E', sections: [{ id: 'india', stories: [{ headline: 'H', ours: 'O.', photo: { url: 'p' }, ...(hook ? { hook } : {}) }],
+        posts: [{ id: 'india-1', kind: 'carousel', story: 'H' }, { id: 'india-1-moving', kind: 'video', of: 'india-1', motion: { script: 'O.', headline: 'H', hook: 'A hook.' } }] }] });
+      return MO.stale(e(null))[0]?.off === true && !MO.stale(e('A hook.')).some(x => x.off);
+    })());
     ok('a live page is never where a picture comes from; a report of the thing itself is', [
       'https://www.middleeasteye.net/live-blog/live-blog-update/revolutionary-guards-iraq-militia-commander-killed-iraq-attack-regional',
       'https://www.bbc.co.uk/news/live/c4gx', 'https://example.org/world/iran-iraq-attack-live-updates-123', 'https://example.org/iraq/liveblog/9'].every(MO.isVideoPage)

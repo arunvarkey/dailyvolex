@@ -3293,6 +3293,15 @@ is built, tested when it is, and written up here when it lands.
     only of a story with a photograph of the news; and twelve other newsrooms'
     reports are opened for pictures, where it was six.
 
+102. **One picture out, not twenty minutes (2026-12-22).** Nine of the day's
+    Reels were held back for one picture each — a Gaza photograph in a report
+    on Iraq, an agency's title card, a law site's logo, two pictures joined —
+    and each was voiced again from nothing. The words and how they were said
+    are kept beside the film now (`moving-voice.json`, `sameVoice`): with the
+    same telling, voice and music, the film's own sound goes under the new
+    pictures. A Reel is not put in if its telling changed while it was made,
+    and one whose hook was taken back is taken off (`stale`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -638,6 +638,25 @@ async function coverFor(chrome, port, { story, five = false, desk, pics }) {
 /* Make the Reels of `jobs` ({edition, post}) into `outDir(job)`: pictures
    first (fetched), then every line said at once, then each mixed and drawn.
    Returns what was made, and why anything was not. */
+/* The voice of a Reel made already, when only its pictures are to change: the
+   words and how they were said are kept beside the film (moving-voice.json),
+   and the sound is the film's own — the voice and its music do not know which
+   picture is on. On 2026-12-22 seven Reels were made again for one picture
+   each, and twenty minutes of each was the voice saying the same words.
+   null when there is none, or its words or its voice are not these. */
+export const VOICE_FILE = 'moving-voice.json';
+export function sameVoice(kept, { told, voice, variant = null }) {
+  return !!kept && kept.voice === voice && JSON.stringify(kept.told) === JSON.stringify(told) && (!variant || kept.variant === variant)
+    && (kept.parts || []).length === told.length && kept.parts.every(p => p.seconds > 0) && kept.close > 0;
+}
+async function keptVoice(at, told, key, variant) {
+  const dir = join(ROOT, dirname(at.post.files[0])), film = join(dir, 'moving.mp4');
+  const kept = await readJson(join(dir, VOICE_FILE), null);
+  if (!sameVoice(kept, { told, voice: VOICE, variant }) || !existsSync(film)) return null;
+  const sound = join(WORK, `${key}-kept.wav`);
+  const p = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', film, '-vn', '-c:a', 'pcm_s16le', sound], { encoding: 'utf8' });
+  return p.status === 0 && existsSync(sound) ? { ...kept, sound } : null;
+}
 async function makeAll(jobs, outDir) {
   await mkdir(WORK, { recursive: true });
   const ready = [];
@@ -652,7 +671,9 @@ async function makeAll(jobs, outDir) {
     const pics = await picturesFor(edition, at.story, at.post, key, { told, desk: at.section.id });
     if (!pics.length) { say(`  ${j.post}: no picture to move`); TRIED.push({ edition: j.edition, post: j.post }); continue; }
     const view = { ...at.story, ours: told.join(' '), line: at.story.ours };
-    ready.push({ ...j, ...at, edition, key, pics, view,
+    const kept = await keptVoice(at, told, key, variantFor(moodOf(at.story, at.section.id), { breaking: edition.kind === 'breaking' }));
+    if (kept) say(`  ${j.post}: its voice is kept; only the pictures are new`);
+    ready.push({ ...j, ...at, edition, key, pics, view, kept, ...(kept ? { heard: kept.heard } : {}),
       // A hook is a better opening than being told that it is breaking news; the strap says so.
       open: edition.kind === 'breaking' && !at.story.hook ? join(WORK, `${key}-open.wav`) : null,
       told, parts: told.map((_, i) => join(WORK, `${key}-p${i}.wav`)) });
@@ -660,14 +681,15 @@ async function makeAll(jobs, outDir) {
   if (!ready.length) return [];
   // The headline is not read: it is written for the eye (lib/motion.mjs, voicedTimeline).
   const close = join(WORK, 'sign-off.wav');
-  const lines = [...ready.flatMap(r => [
+  const fresh = ready.filter(r => !r.kept);
+  const lines = [...fresh.flatMap(r => [
     ...(r.open ? [{ text: OPENER, voice: VOICE, out: r.open }] : []),
     ...r.told.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: r.parts[i] }))]),
     { text: SIGN_OFF, voice: VOICE, out: close }];
   /* Listened to (the owner, 2026-12-20: "i want improvement in everything"):
      the captions are put on the words as they are said, and a Reel whose
      voice garbled or cut short a line is said again (sayWell). */
-  const { secs, heard } = await sayWell(ready.map(r => ({ r, texts: r.told, outs: r.parts })), lines);
+  const { secs, heard } = fresh.length ? await sayWell(fresh.map(r => ({ r, texts: r.told, outs: r.parts })), lines) : { secs: {}, heard: null };
   const made = [];
   let look = await lastLook();
   const { server, port } = await serve(ROOT);
@@ -675,14 +697,16 @@ async function makeAll(jobs, outDir) {
   try {
     for (const r of ready) {
       try {
-        const tl = voicedTimeline(r.view, { open: r.open ? secs[r.open] || 0 : 0, close: secs[close] || 0,
+        const said = r.kept ? { open: r.kept.open, close: r.kept.close, parts: r.kept.parts }
+          : { open: r.open ? secs[r.open] || 0 : 0, close: secs[close] || 0, parts: r.told.map((text, i) => ({ seconds: secs[r.parts[i]] || 0,
+            ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) };
+        const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           pictures: r.pics.map(p => ({ name: p.file ? p.name : null })),
-          parts: r.told.map((text, i) => ({ text, seconds: secs[r.parts[i]] || 0,
-            ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) });
+          parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
-        const audio = join(WORK, `${r.key}-mix.wav`);
-        await mix({ open: r.open, parts: r.parts, close, tl, variant, into: audio, key: r.key });
+        const audio = r.kept ? r.kept.sound : join(WORK, `${r.key}-mix.wav`);
+        if (!r.kept) await mix({ open: r.open, parts: r.parts, close, tl, variant, into: audio, key: r.key });
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         look = nextLook(look);
@@ -694,7 +718,7 @@ async function makeAll(jobs, outDir) {
         await mkdir(dir.root, { recursive: true });
         const face = await coverFor(chrome, port, { story: r.story, desk, pics: r.pics });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio, first: face.bytes });
-        made.push({ coverKey: face.key,
+        made.push({ coverKey: face.key, said: { voice: VOICE, told: r.told, variant, heard: r.heard ?? null, ...said },
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
@@ -853,6 +877,8 @@ async function attach(now) {
     const story = at?.story, id = movingIdOf(m.of);
     const why = !story || story.withdrawn ? 'its story is no longer on offer'
       : scriptOf(story) !== m.motion.script || (story.display || story.headline) !== m.motion.headline ? 'its line changed while it was made'
+      // Starship's was put in after its telling was taken off, saying what the evening might have made untrue (2026-12-22).
+      : m.motion.narration != null && m.motion.narration !== narrationOf(story).join(' ') ? 'its telling changed while it was made'
       : m.motion.pictures.some(p => passedOver(story, p.url, p.pageUrl)) ? 'a picture in it was passed over meanwhile'
       : posted.some(r => r.edition === m.edition && r.post === id) || held.some(e => e?.edition === m.edition && (e.posts || []).some(p => p.id === id)) ? 'its Reel is held or posted'
       : null;
@@ -861,6 +887,7 @@ async function attach(now) {
     const film = `${dir}/moving.mp4`, cover = `${dir}/moving-cover.jpg`;
     const caption = `${dirname(at.post.caption)}/caption-${id}.txt`;
     await copyFile(m.film, join(ROOT, film));
+    if (m.said) await writeFile(join(ROOT, dir, VOICE_FILE), JSON.stringify(m.said) + '\n', 'utf8');
     await copyFile(m.cover, join(ROOT, cover));
     let words = '';
     try { words = await readFile(join(ROOT, at.post.caption), 'utf8'); } catch {}

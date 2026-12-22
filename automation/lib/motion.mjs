@@ -592,7 +592,8 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
       const story = post && (sec.stories || []).find(st => (st.display || st.headline) === post.story);
       // Taken off with its story; and — a story with no picture of its own, whose Reel holds one passed
       // over since — taken off at once rather than left on offer while it is made again.
-      if (!story || story.withdrawn) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
+      // …or its telling was taken back: a Reel is not made of what is left (Starship, 2026-12-22).
+      if (!story || story.withdrawn || (p.motion.hook && !story.hook)) out.push({ section: sec.id, id: p.id, of: p.of, off: true });
       else if (bareOf(story) && (p.motion.pictures || []).some(x => passedOver(story, x.url, x.pageUrl))) out.push({ section: sec.id, id: p.id, of: p.of, off: true, again: true });
       else if (p.motion.script !== scriptOf(story) || p.motion.headline !== (story.display || story.headline)
         || (p.motion.pictures || []).some(x => passedOver(story, x.url, x.pageUrl))
