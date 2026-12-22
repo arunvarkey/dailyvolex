@@ -1959,7 +1959,7 @@
           ],
           "coverLine": "Mine families to get permanent jobs",
           "moving": {
-            "at": "2026-12-22T11:40:04.825Z",
+            "at": "2026-12-22T12:55:52.011Z",
             "made": "india-11-moving"
           },
           "theirHeadline": "Bengal: ECL agrees to offer permanent jobs to kin of 6 deceased workers in Chinakuri mine blast",
@@ -2592,22 +2592,24 @@
           "caption": "data/editions/2026-12-22-evening/caption-india-11-moving.txt",
           "alts": "",
           "coverKey": "1|Mine families to get permanent jobs",
-          "drawn": "2026-12-22T11:40:04.825Z",
-          "seconds": 34,
+          "drawn": "2026-12-22T12:55:52.011Z",
+          "seconds": 36,
           "checked": null,
           "motion": {
-            "made": "2026-12-22T11:40:04.825Z",
+            "made": "2026-12-22T12:55:52.011Z",
             "script": "Eastern Coalfields has agreed to give permanent jobs to relatives of six workers killed in the Chinakuri mine blast, after their families refused to accept the bodies.",
-            "headline": "Bengal: ECL agrees to offer permanent jobs to kin of 6 deceased workers in Chinakuri mine blast",
+            "headline": "Chinakuri mine families win permanent jobs after refusing the bodies",
             "figures": [
               "6"
             ],
             "voice": "cosyvoice3",
-            "form": 9,
-            "look": "frame",
+            "form": 10,
+            "hook": "Why would a family refuse to take a miner's body home?",
+            "heard": 0.9444268774703557,
+            "look": "paper",
             "mood": "grief",
             "music": "news bed, sombre",
-            "narration": "Eastern Coalfields has agreed to give permanent jobs to the families of six miners killed in the Chinakuri mine blast. The decision came after the families refused to accept the bodies, even though DNA tests on Monday had confirmed who they were. They said they had been offered jobs in private firms instead of the permanent Coal India jobs they were promised. Rescuers recovered another body on Monday, taking the number recovered to 36 of the 42 located underground, and twenty workers remain feared trapped.",
+            "narration": "Why would a family refuse to take a miner's body home? Eastern Coalfields has agreed to give permanent jobs to the families of six miners killed in the Chinakuri mine blast. The decision came after the families refused to accept the bodies, even though DNA tests on Monday had confirmed who they were. They said they had been offered jobs in private firms instead of the permanent Coal India jobs they were promised. Rescuers recovered another body on Monday, taking the number recovered to 36 of the 42 located underground, and twenty workers remain feared trapped.",
             "pictures": [
               {
                 "url": "https://th-i.thgim.com/public/incoming/gq3s3c/article71843769.ece/alternates/LANDSCAPE_1200/2026-12-20T200319Z_493815050_RC2OBPA2WIG7_RTRMADP_3_INDIA-BLAST-MINE.JPG",
@@ -2626,6 +2628,12 @@
                 "pageUrl": "https://www.deccanherald.com/india/west-bengal/bengal-ecl-agrees-to-offer-permanent-jobs-to-kin-of-6-deceased-workers-in-chinakuri-mine-blast-4263170",
                 "look": "949999a7164c59d2",
                 "middle": "13382c65522e34b1"
+              },
+              {
+                "url": "https://digg.com/world-business/a2souhoe/opengraph-image?d05e320490a96d63",
+                "pageUrl": "https://digg.com/world-business/a2souhoe",
+                "look": "07830707171323c3",
+                "middle": "831013173371c0c6"
               }
             ]
           }
@@ -2969,7 +2977,11 @@
             "One more person has died in hospital, and three more victims have been confirmed by forensic experts.",
             "Serbian authorities, assisted by EU prosecutors, are investigating the cause, and the Kremlin denies Russia was to blame."
           ],
-          "coverLine": "The blast that emptied a Serbian neighbourhood"
+          "coverLine": "The blast that emptied a Serbian neighbourhood",
+          "moving": {
+            "at": "2026-12-22T12:55:52.011Z",
+            "made": "world-1-moving"
+          }
         },
         {
           "headline": "Charity raises £13m in just over a month to save 800-year-old Welsh estate",
@@ -3672,7 +3684,11 @@
           "theirHeadline": "Nigeria shuts some Niger border crossings over refugee influx",
           "ownHeadline": true,
           "carriedFrom": "2026-12-22-midday world-7",
-          "hook": "What happens when a country orders a whole people to leave?"
+          "hook": "What happens when a country orders a whole people to leave?",
+          "explained": {
+            "at": "2026-12-22T12:55:52.011Z",
+            "made": "world-5-5w"
+          }
         },
         {
           "headline": "Singapore jails man who punched passenger for reclining seat on flight",
@@ -4152,6 +4168,121 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-1-moving",
+          "of": "world-1",
+          "story": "Serbia’s explosives factory blast has now killed 20 people",
+          "files": [
+            "data/editions/2026-12-22-evening/world/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-22-evening/world/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-22-evening/world/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-22-evening/world/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-22-evening/caption-world-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|The blast that emptied a Serbian neighbourhood",
+          "drawn": "2026-12-22T12:55:52.011Z",
+          "seconds": 29,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-22T12:55:52.011Z",
+            "script": "The death toll from the blast at a state-owned explosives plant outside Belgrade in Serbia has risen to 20, and Russia denies it was to blame.",
+            "headline": "Serbia’s explosives factory blast has now killed 20 people",
+            "figures": [
+              "20"
+            ],
+            "voice": "cosyvoice3",
+            "form": 10,
+            "hook": "One factory blast forced thousands of people from their homes.",
+            "heard": 0.49183006535947715,
+            "look": "top",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "narration": "One factory blast forced thousands of people from their homes. It happened on December 12 at a state-owned explosives plant in Serbia, outside the capital Belgrade. The blast ripped through a residential area and damaged hundreds of houses. Now the death toll has risen to 20. One more person has died in hospital, and three more victims have been confirmed by forensic experts. Serbian authorities, assisted by EU prosecutors, are investigating the cause, and the Kremlin denies Russia was to blame.",
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/c786b9b978a0791903dac56246c3eedd8edb08c1569c9dd0677f305a092a4b14?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/europe/death-toll-in-serbia-explosives-blast-rises-to-20-russia-denies-involvement",
+                "look": "6767ce85ddccc76d",
+                "middle": "c38b05572e0e8bd3"
+              },
+              {
+                "url": "https://media.internazionale.it/images/2026/12/22/366973-hd.jpeg",
+                "pageUrl": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/22/death-toll-in-serbia-explosives-blast-rises-to-20-russia-denies-involvement",
+                "look": "8212021699934d19",
+                "middle": "ababcb1b34339c38"
+              },
+              {
+                "url": "https://static.dw.com/image/80216903_6.jpg",
+                "pageUrl": "https://www.dw.com/en/serbia-to-seek-international-help-over-arms-factory-blast/a-80268491",
+                "look": "0f0b331d07030fc5",
+                "middle": "0719f09e03012587"
+              },
+              {
+                "url": "https://thedefensepost.com/wp-content/uploads/2026/12/tdp-eu-prosecutors-serbia-probe-explosives-0.jpg",
+                "pageUrl": "https://thedefensepost.com/2026/12/22/eu-prosecutors-serbia-probe-explosives/",
+                "look": "7c8f859431717018",
+                "middle": "7e2e129272f2f2bc"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-5-5w",
+          "of": "world-5",
+          "story": "Nigeria shuts border crossings as nearly 13,000 people flee Niger",
+          "files": [
+            "data/editions/2026-12-22-evening/world/5/moving-5w.mp4"
+          ],
+          "cover": "data/editions/2026-12-22-evening/world/5/moving-5w-cover.jpg",
+          "poster": "data/editions/2026-12-22-evening/world/5/moving-5w-cover.jpg",
+          "small": "data/editions/2026-12-22-evening/world/5/moving-5w-cover-small.jpg",
+          "caption": "data/editions/2026-12-22-evening/caption-world-5-5w.txt",
+          "alts": "",
+          "coverKey": "1|Why are nearly 13,000 people fleeing Niger?",
+          "drawn": "2026-12-22T12:55:52.011Z",
+          "seconds": 38,
+          "checked": null,
+          "explain": {
+            "made": "2026-12-22T12:55:52.011Z",
+            "script": "{\"hook\":\"Why are nearly 13,000 people fleeing Niger?\",\"parts\":[{\"w\":\"who\",\"say\":[\"The Mahamid are an Arab minority, and they began settling in Niger in the early 1970s.\"],\"chips\":[{\"text\":\"Mahamid Arab minority\"},{\"text\":\"in Niger since the early 1970s\"}]},{\"w\":\"what\",\"say\":[\"Last week nearly 13,000 Arabs fled across the border into Nigeria, which has now shut some of its crossings.\"],\"chips\":[{\"text\":\"nearly 13,000 fled\"},{\"text\":\"border crossings shut\"}]},{\"w\":\"when\",\"say\":[\"They have been crossing into Yobe state, and have been told to leave Niger by the end of the year.\"],\"chips\":[{\"text\":\"out by the end of the year\"}]},{\"w\":\"why\",\"say\":[\"Niger ordered the Mahamid out last month and accuses them of supporting jihadis, whose insurgency it has battled for many years.\"],\"chips\":[{\"text\":\"accused of supporting jihadis\"},{\"text\":\"an insurgency for many years\"}]},{\"w\":\"now\",\"say\":[\"Human Rights Watch says the mass expulsion violates Niger's human rights obligations.\"],\"chips\":[{\"text\":\"a mass expulsion\"}]}],\"date\":\"2026-12-22\",\"time\":null,\"place\":{\"map\":\"world\",\"id\":\"ng\",\"name\":\"Nigeria\",\"pin\":\"Yobe state\"},\"count\":null}",
+            "voice": "cosyvoice3",
+            "form": 3,
+            "heard": 0.9542158968850698,
+            "mood": "serious",
+            "music": "news bed, standard",
+            "hook": "Why are nearly 13,000 people fleeing Niger?",
+            "narration": "Why are nearly 13,000 people fleeing Niger? The Mahamid are an Arab minority, and they began settling in Niger in the early 1970s. Last week nearly 13,000 Arabs fled across the border into Nigeria, which has now shut some of its crossings. They have been crossing into Yobe state, and have been told to leave Niger by the end of the year. Niger ordered the Mahamid out last month and accuses them of supporting jihadis, whose insurgency it has battled for many years. Human Rights Watch says the mass expulsion violates Niger's human rights obligations. Follow Daily Volex for more.",
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/d9a2ef2a1aa3ae53c62a2ed7db03877b6d6923a8001de81c44689175db62773f?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/nigeria-shuts-some-niger-border-crossings-over-refugee-influx",
+                "look": "69616fcee66686c3",
+                "middle": "ccccce8fcb4b4f89"
+              },
+              {
+                "url": "https://www.morebranches.com/wp-content/uploads/2026/12/image-6.jpg",
+                "pageUrl": "https://www.morebranches.com/mahamid-arabs-expelled-niger-yobe-border-closure/",
+                "look": "fffe5655d1514733",
+                "middle": "7fb793929a908339"
+              },
+              {
+                "url": "https://img.turkiyetoday.com/images/2026/12/22/nigeria-shuts-some-niger-border-crossings-as-migrants-top-20000-3235034_20261222115747.jpg",
+                "pageUrl": "https://www.turkiyetoday.com/world/nigeria-shuts-some-niger-border-crossings-as-migrants-top-20000-3235034",
+                "look": "656c6c6c6c6eb4b1",
+                "middle": "d6c6cfcecedf7770"
+              },
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/584a/live/4acc3850-fde2-11f1-b2ba-512104b4ad08.jpg",
+                "pageUrl": "https://www.bbc.com/news/articles/cxvgg3pz8zl2o",
+                "look": "1e9e9fc145d696bc",
+                "middle": "3b33338a0a33325e"
+              }
+            ]
+          }
         }
       ]
     },
@@ -5156,6 +5287,6 @@
     "7 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T12:18:47.811Z",
-  "revisedAt": "2026-12-22T12:50:56.572Z",
+  "revisedAt": "2026-12-22T12:55:52.011Z",
   "checkedAt": "2026-12-22T12:18:47.811Z"
 }
