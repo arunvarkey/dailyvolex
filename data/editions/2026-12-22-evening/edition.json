@@ -3364,7 +3364,7 @@
           ],
           "coverLine": "The blast that emptied a Serbian neighbourhood",
           "moving": {
-            "at": "2026-12-22T12:55:52.011Z",
+            "at": "2026-12-22T13:48:52.574Z",
             "made": "world-1-moving"
           }
         },
@@ -3819,7 +3819,7 @@
             "at": "2026-12-22T12:19:12.428Z"
           },
           "explained": {
-            "at": "2026-12-22T12:48:24.834Z",
+            "at": "2026-12-22T13:48:52.574Z",
             "made": "world-4-5w"
           },
           "carriedFrom": "2026-12-22-midday world-4",
@@ -4694,22 +4694,23 @@
           "poster": "data/editions/2026-12-22-evening/world/4/moving-5w-cover.jpg",
           "caption": "data/editions/2026-12-22-evening/caption-world-4-5w.txt",
           "alts": "",
-          "seconds": 38,
+          "seconds": 53,
           "explain": {
-            "made": "2026-12-22T12:48:24.834Z",
+            "made": "2026-12-22T13:48:52.574Z",
             "script": "{\"hook\":\"Why could this gunman now face the death penalty?\",\"parts\":[{\"w\":\"who\",\"say\":[\"Payton Gendron, 23, killed 10 Black people at a supermarket in Buffalo in 2022.\",\"He is already serving a life sentence, after pleading guilty to murder in a state court.\"],\"chips\":[{\"text\":\"Payton Gendron, 23\"},{\"text\":\"10 people killed\"},{\"text\":\"already serving life\"}]},{\"w\":\"what\",\"say\":[\"Now a federal jury has found him guilty of hate crimes, on more than 20 charges.\"],\"chips\":[{\"text\":\"guilty of hate crimes\",\"icon\":\"gavel\"},{\"text\":\"more than 20 charges\"}]},{\"w\":\"when\",\"say\":[\"The attack was in May 2022, at Tops Friendly Market in Buffalo, New York.\"],\"chips\":[{\"text\":\"Tops Friendly Market\"},{\"text\":\"the attack: May 2022\"}]},{\"w\":\"why\",\"say\":[\"He drove more than 320 kilometres to a store in a predominantly Black neighbourhood, and killed people because they were Black.\"],\"chips\":[{\"text\":\"drove more than 320 kilometres\",\"icon\":\"car\"},{\"text\":\"killed because they were Black\"}]},{\"w\":\"now\",\"say\":[\"The same jury will return early next year to decide whether he will receive a death sentence.\"],\"chips\":[{\"text\":\"the same jury decides early next year\"}]}],\"date\":\"2026-12-21\",\"time\":null,\"place\":{\"map\":\"world\",\"id\":\"us\",\"name\":\"United States\",\"pin\":\"Buffalo\"},\"count\":null}",
             "voice": "cosyvoice3",
-            "form": 3,
-            "heard": 0.7741596638655462,
+            "form": 4,
+            "heard": 0.9615384615384616,
             "mood": "justice",
             "music": "news bed, standard",
             "hook": "Why could this gunman now face the death penalty?",
-            "narration": "Why could this gunman now face the death penalty? Payton Gendron, 23, killed 10 Black people at a supermarket in Buffalo in 2022. He is already serving a life sentence, after pleading guilty to murder in a state court. Now a federal jury has found him guilty of hate crimes, on more than 20 charges. The attack was in May 2022, at Tops Friendly Market in Buffalo, New York. He drove more than 320 kilometres to a store in a predominantly Black neighbourhood, and killed people because they were Black. The same jury will return early next year to decide whether he will receive a death sentence. Follow Daily Volex for more.",
-            "pictures": []
+            "narration": "Why could this gunman now face the death penalty? Who? Payton Gendron, 23, killed 10 Black people at a supermarket in Buffalo in 2022. He is already serving a life sentence, after pleading guilty to murder in a state court. What happened? Now a federal jury has found him guilty of hate crimes, on more than 20 charges. When and where? The attack was in May 2022, at Tops Friendly Market in Buffalo, New York. Why? He drove more than 320 kilometres to a store in a predominantly Black neighbourhood, and killed people because they were Black. And now? The same jury will return early next year to decide whether he will receive a death sentence. Follow Daily Volex for more.",
+            "pictures": [],
+            "tries": 1
           },
           "small": "data/editions/2026-12-22-evening/world/4/moving-5w-cover-small.jpg",
           "coverKey": "1|Why could this gunman now face the death penalty?",
-          "drawn": "2026-12-22T12:48:24.834Z",
+          "drawn": "2026-12-22T13:48:52.574Z",
           "checked": null
         },
         {
@@ -4846,21 +4847,21 @@
           "caption": "data/editions/2026-12-22-evening/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|The blast that emptied a Serbian neighbourhood",
-          "drawn": "2026-12-22T12:55:52.011Z",
-          "seconds": 29,
+          "drawn": "2026-12-22T13:48:52.574Z",
+          "seconds": 38,
           "checked": null,
           "motion": {
-            "made": "2026-12-22T12:55:52.011Z",
+            "made": "2026-12-22T13:48:52.574Z",
             "script": "The death toll from the blast at a state-owned explosives plant outside Belgrade in Serbia has risen to 20, and Russia denies it was to blame.",
             "headline": "Serbia’s explosives factory blast has now killed 20 people",
             "figures": [
               "20"
             ],
             "voice": "cosyvoice3",
-            "form": 10,
+            "form": 11,
             "hook": "One factory blast forced thousands of people from their homes.",
-            "heard": 0.49183006535947715,
-            "look": "top",
+            "heard": 0.9583333333333334,
+            "look": "paper",
             "mood": "grief",
             "music": "news bed, sombre",
             "narration": "One factory blast forced thousands of people from their homes. It happened on December 12 at a state-owned explosives plant in Serbia, outside the capital Belgrade. The blast ripped through a residential area and damaged hundreds of houses. Now the death toll has risen to 20. One more person has died in hospital, and three more victims have been confirmed by forensic experts. Serbian authorities, assisted by EU prosecutors, are investigating the cause, and the Kremlin denies Russia was to blame.",
@@ -4878,18 +4879,25 @@
                 "middle": "ababcb1b34339c38"
               },
               {
-                "url": "https://static.dw.com/image/80216903_6.jpg",
-                "pageUrl": "https://www.dw.com/en/serbia-to-seek-international-help-over-arms-factory-blast/a-80268491",
-                "look": "0f0b331d07030fc5",
-                "middle": "0719f09e03012587"
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b2a61dc47e11-1797939676.jpg?resize=1920%2C1440",
+                "pageUrl": "https://www.aljazeera.com/news/2026/12/22/death-toll-in-serbia-blasts-rises-to-20-as-russia-denies-involvement",
+                "look": "1152161c1c49c382",
+                "middle": "5293331e1ca88901"
               },
               {
-                "url": "https://thedefensepost.com/wp-content/uploads/2026/12/tdp-eu-prosecutors-serbia-probe-explosives-0.jpg",
-                "pageUrl": "https://thedefensepost.com/2026/12/22/eu-prosecutors-serbia-probe-explosives/",
-                "look": "7c8f859431717018",
-                "middle": "7e2e129272f2f2bc"
+                "url": "https://imagedelivery.net/qIvImu8MgTZD-kGvW-i83w/production.gdh/uploads/news/c1b078ec-a1c4-4c6f-90dc-bd4978217c2f.jpg/w=1200,h=630,fit=cover,gravity=auto,quality=85",
+                "pageUrl": "https://clashreport.com/world/articles/russia-seeks-role-in-serbia-blast-probe-as-death-toll-climbs-to-20-ro56mbqb31",
+                "look": "2f274fc1c3cbc947",
+                "middle": "cfc7921a99988883"
+              },
+              {
+                "url": "https://imagedelivery.net/qIvImu8MgTZD-kGvW-i83w/production.gdh/uploads/news/0825924f-7290-412b-b074-8651a368b8a8.jpg/public",
+                "pageUrl": "https://clashreport.com/world/articles/russia-seeks-role-in-serbia-blast-probe-as-death-toll-climbs-to-20-ro56mbqb31",
+                "look": "b3332f67c9c3c3cb",
+                "middle": "30dbefd5d21a9988"
               }
-            ]
+            ],
+            "tries": 2
           }
         },
         {
@@ -6272,6 +6280,6 @@
     "13 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-22T13:33:29.578Z",
-  "revisedAt": "2026-12-22T13:47:13.946Z",
+  "revisedAt": "2026-12-22T13:48:52.574Z",
   "checkedAt": "2026-12-22T12:18:47.811Z"
 }
